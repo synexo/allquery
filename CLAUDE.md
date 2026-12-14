@@ -309,6 +309,22 @@ Read it all before changing anything. When you learn something the next session 
 - **Finds**: `findHooks` (core.ts) run when a search turns up no cache; foraging is one, once per player per region
   per day (`foraged:<pid>` on the region), spawned by key (`forage:<pid>:<region>:<day>`).
 
+## How the world works (stage 11, generator v10: peaceful roads to power)
+
+- **Version gates** as before: everything here checks the game's `version >= 10` (`HONOURS_V` in systems/honours.ts)
+  and works only in realms drawn at version 5 or later. Draws use the `polity` stream.
+- **Honours** (`packs/honours`, one entry per government id, also read by the chronicle as `SuccessionDef`): four ranks
+  with standing, service and fee; `serves` weighs the deeds that count as service. Ranks live on the player
+  (`player.honours[realm]`); a rank is read by `fineHooks` (society.ts), `talkHooks` (core.ts) and choosings.
+  **Service must never count a fight** (Nemesis rule 3; `tests/tiers.test.ts` checks every government).
+- **Trades** (`packs/trades`): `workHooks` (society.ts) promote by skill level and raise the wage; `player.trades`.
+- **Choosings** (`engine/chronicle.ts`): `electionDay(R, k)` is closed form; a player's `stand:<k>:<pid>` prop, written
+  before the day, is counted against `incumbentScore(R, k)` inside `rulerAt`. Never count anything but those props
+  and the seed, so every shard and every reader gets the same ruler.
+- **Marriage**: `wed:<n>` on the throne makes the heir of reign n crown with the player as `consort` (only when that
+  reign passes to the heir). `player.rules` is set for an elected ruler and a consort, and cleared by the honours tick
+  when their reign is over; throne.ts refuses a consort's abdication.
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -416,6 +432,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Dungeons: levels, stairs, doors and keys, lairs, hoards | `tests/dungeons.test.ts` | you add a dungeon theme or change how levels are drawn or joined |
 | Version 8 needs, played through | `tests/needs8.test.ts` | you add a need type or change how one is made real or finished |
 | Bounties, dealers, found coin and foraging | `tests/earn.test.ts` | you add a bounty, a dealer, a forage entry or anything a player can find or loot that's worth money |
+| Honours, trades, choosings and royal marriage | `tests/honours.test.ts` | you add a rank, a trade, a government or anything that changes who rules |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 

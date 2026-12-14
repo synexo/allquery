@@ -11,7 +11,7 @@ import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.j
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
-import type { Thing } from '../engine/world.js';
+import type { Thing, Actor } from '../engine/world.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
@@ -250,7 +250,7 @@ export const coreSystem: System = {
         const shop = shopOf(c, p);
         const known = recall(c, p);
         const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
-        return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...need,
+        return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
           { t: 'suggest', s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }];
       }
       if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
@@ -364,6 +364,8 @@ export const cacheHooks: ((c: GameContext) => { chance: number; kinds: string[] 
  * that answers speaks; none answering leaves the old words.
  */
 /** Run when a search turns up no cache; `again` when this room was searched before (say only what is new). */
+/** Lines a person adds when greeted (stage 11: how they address someone of rank). */
+export const talkHooks: ((c: GameContext, a: Actor) => Line[])[] = [];
 export const findHooks: ((c: GameContext, again: boolean) => Line[] | null)[] = [];
 const found = (c: GameContext, fallback: string, again = false): Line[] => {
   for (const h of findHooks) { const r = h(c, again); if (r) return r; }

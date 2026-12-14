@@ -94,9 +94,9 @@ Since v5. Pack **core** (`packs/genres/cyberpunk.json`).
   - **lines**: Towers of glass and concrete crowd together, wrapped in neon., Stalls and noodle bars fill every gap beneath the walkways., A corporate arcology looms over everything, its top lost in cloud.
   - **buildings**: megablock, noodle bar, holo-billboard
   - **trades**
-    - **id**: street-docs; **word**: street docs; **kind**: [chop shop](kinds.md#chop-shop)
-    - **id**: fixers; **word**: fixers; **kind**: [fixer booth](kinds.md#fixer-booth)
-    - **id**: netrunners; **word**: netrunners; **kind**: [net den](kinds.md#net-den)
+    - **id**: street-docs; **word**: street docs; **kind**: chop shop
+    - **id**: fixers; **word**: fixers; **kind**: fixer booth
+    - **id**: netrunners; **word**: netrunners; **kind**: net den
   - **elder**: corp-liaison
   - **residents**: street-doc, fixer, netrunner, noodle-cook, enforcer
 - **road**
@@ -139,10 +139,10 @@ Since v2. Pack **core** (`packs/genres/high-fantasy.json`).
   - **lines**: Timber houses lean together around a well, their eaves hung with charms., Smoke rises from carved chimneys, and somewhere a smith is hammering., Banners in faded colours hang from the gables.
   - **buildings**: timber hall, well, market stall, shrine bell
   - **trades**
-    - **id**: smiths; **word**: smiths; **kind**: [anvil](kinds.md#anvil)
-    - **id**: weavers; **word**: weavers; **kind**: [loom](kinds.md#loom)
-    - **id**: brewers; **word**: brewers; **kind**: [brewing vat](kinds.md#brewing-vat)
-    - **id**: herbalists; **word**: herbalists; **kind**: [drying rack](kinds.md#drying-rack)
+    - **id**: smiths; **word**: smiths; **kind**: anvil
+    - **id**: weavers; **word**: weavers; **kind**: loom
+    - **id**: brewers; **word**: brewers; **kind**: brewing vat
+    - **id**: herbalists; **word**: herbalists; **kind**: drying rack
   - **elder**: alderman
   - **residents**: smith, weaver, innkeeper, cleric, farmer
 - **road**
@@ -186,9 +186,9 @@ Since v5. Pack **core** (`packs/genres/mythology.json`).
   - **lines**: White houses climb the hillside around a marble temple., A stoa of columns shades the market from the sun., Statues of heroes stand in the square, their painted eyes chipped and staring.
   - **buildings**: marble temple, olive press, stoa
   - **trades**
-    - **id**: potters; **word**: potters; **kind**: [pottery wheel](kinds.md#pottery-wheel)
-    - **id**: oil-pressers; **word**: olive pressers; **kind**: [olive press](kinds.md#olive-press)
-    - **id**: smiths; **word**: bronze smiths; **kind**: [anvil](kinds.md#anvil)
+    - **id**: potters; **word**: potters; **kind**: pottery wheel
+    - **id**: oil-pressers; **word**: olive pressers; **kind**: olive press
+    - **id**: smiths; **word**: bronze smiths; **kind**: anvil
   - **elder**: archon
   - **residents**: oracle, potter, bronze-smith, hoplite, farmer
 - **road**
@@ -232,9 +232,9 @@ Since v5. Pack **core** (`packs/genres/nuclear-wastes.json`).
   - **lines**: A great steel hatch stands open in the ground; the town lives below and above it., Lead sheets are hammered over every window., A decontamination arch hisses at the town gate.
   - **buildings**: shelter hatch, decon arch, lead shack
   - **trades**
-    - **id**: rad-doctors; **word**: rad doctors; **kind**: [decon booth](kinds.md#decon-booth)
-    - **id**: water-sellers; **word**: water sellers; **kind**: [water purifier](kinds.md#water-purifier)
-    - **id**: salvagers; **word**: salvagers; **kind**: [scrap heap](kinds.md#scrap-heap)
+    - **id**: rad-doctors; **word**: rad doctors; **kind**: decon booth
+    - **id**: water-sellers; **word**: water sellers; **kind**: water purifier
+    - **id**: salvagers; **word**: salvagers; **kind**: scrap heap
   - **elder**: shelter-warden
   - **residents**: rad-doctor, water-seller, salvager, guard, glow-priest
 - **road**
@@ -278,9 +278,9 @@ Since v5. Pack **core** (`packs/genres/pirates.json`).
   - **lines**: Ships ride at anchor in a sheltered cove below a tumble of shacks., Nets hang drying between the houses, and every door has a lantern., A gibbet creaks on the harbour wall; the crows have been at it.
   - **buildings**: harbour wall, rum tavern, chandlery
   - **trades**
-    - **id**: shipwrights; **word**: shipwrights; **kind**: [slipway](kinds.md#slipway)
-    - **id**: fishers; **word**: fishers; **kind**: [fish market](kinds.md#fish-market)
-    - **id**: fences; **word**: fences; **kind**: [smuggler cellar](kinds.md#smuggler-cellar)
+    - **id**: shipwrights; **word**: shipwrights; **kind**: slipway
+    - **id**: fishers; **word**: fishers; **kind**: fish market
+    - **id**: fences; **word**: fences; **kind**: smuggler cellar
   - **elder**: harbourmaster
   - **residents**: quartermaster, ships-surgeon, shipwright, fishwife, bosun
 - **road**
@@ -326,10 +326,10 @@ Since v2. Pack **core** (`packs/genres/post-apocalypse.json`).
   - **lines**: A barricade of car doors and corrugated iron rings a cluster of shacks., Shacks of sheet metal crowd together behind a wall of old tyres., A watchtower of scaffolding looks out over the shacks.
   - **buildings**: scrap shack, water tank, barter table
   - **trades**
-    - **id**: tinkers; **word**: tinkers; **kind**: [workbench](kinds.md#workbench)
-    - **id**: water; **word**: clean water; **kind**: [still](kinds.md#still)
-    - **id**: scavengers; **word**: scavengers; **kind**: [scrap heap](kinds.md#scrap-heap)
-    - **id**: growers; **word**: growers; **kind**: [grow rack](kinds.md#grow-rack)
+    - **id**: tinkers; **word**: tinkers; **kind**: workbench
+    - **id**: water; **word**: clean water; **kind**: still
+    - **id**: scavengers; **word**: scavengers; **kind**: scrap heap
+    - **id**: growers; **word**: growers; **kind**: grow rack
   - **elder**: boss
   - **residents**: tinker, medic, grower, guard
 - **road**
@@ -374,9 +374,9 @@ Since v5. Pack **core** (`packs/genres/robots.json`).
   - **lines**: Machines of every size walk, roll and hover between stacked containers., Charging pylons stand in rows, each with a robot plugged in and dozing., A great crane arm swings overhead, sorting parts into bins.
   - **buildings**: charging dock, container stack, signal mast
   - **trades**
-    - **id**: repairers; **word**: repair units; **kind**: [repair bay](kinds.md#repair-bay)
-    - **id**: fabricators; **word**: fabricators; **kind**: [fabricator](kinds.md#fabricator)
-    - **id**: archivists; **word**: archivists; **kind**: [data archive](kinds.md#data-archive)
+    - **id**: repairers; **word**: repair units; **kind**: repair bay
+    - **id**: fabricators; **word**: fabricators; **kind**: fabricator
+    - **id**: archivists; **word**: archivists; **kind**: data archive
   - **elder**: overseer-unit
   - **residents**: repair-unit, fabricator-unit, archivist-unit, sentry-unit, human-tinker
 - **road**
@@ -420,9 +420,9 @@ Since v5. Pack **core** (`packs/genres/solarpunk.json`).
   - **lines**: Houses of timber and glass are half-buried in gardens., Every roof is green or glittering with solar panels., Children chase each other between the vegetable beds and the repair sheds.
   - **buildings**: green house, wind turbine, community hall
   - **trades**
-    - **id**: growers; **word**: growers; **kind**: [vertical garden](kinds.md#vertical-garden)
-    - **id**: menders; **word**: menders; **kind**: [repair cafe](kinds.md#repair-cafe)
-    - **id**: herbalists; **word**: herbalists; **kind**: [drying rack](kinds.md#drying-rack)
+    - **id**: growers; **word**: growers; **kind**: vertical garden
+    - **id**: menders; **word**: menders; **kind**: repair cafe
+    - **id**: herbalists; **word**: herbalists; **kind**: drying rack
   - **elder**: assembly-speaker
   - **residents**: mender, herbalist, grower, bee-keeper, farmer
 - **road**
@@ -466,9 +466,9 @@ Since v5. Pack **core** (`packs/genres/space-opera.json`).
   - **lines**: Prefab domes cluster around a scorched landing field., Starships of every shape sit on the field, some steaming, some rusting., A control tower blinks above the domes; beings of a dozen worlds crowd the market.
   - **buildings**: landing pad, prefab dome, control tower
   - **trades**
-    - **id**: mechanics; **word**: starship mechanics; **kind**: [hangar](kinds.md#hangar)
-    - **id**: traders; **word**: spice traders; **kind**: [spice market](kinds.md#spice-market)
-    - **id**: medics; **word**: medics; **kind**: [medbay](kinds.md#medbay)
+    - **id**: mechanics; **word**: starship mechanics; **kind**: hangar
+    - **id**: traders; **word**: spice traders; **kind**: spice market
+    - **id**: medics; **word**: medics; **kind**: medbay
   - **elder**: port-master
   - **residents**: ship-mechanic, spice-trader, medic-droid, port-guard, cantina-keeper
 - **road**
@@ -512,9 +512,9 @@ Since v5. Pack **core** (`packs/genres/steampunk.json`).
   - **lines**: Brick chimneys stand over the rooftops, each puffing its own smoke., A clock tower with a glass face rules the square; its gears turn in plain sight., Pipes run along every wall, hissing where the joints leak.
   - **buildings**: clock tower, airship mast, brick terrace
   - **trades**
-    - **id**: engineers; **word**: engineers; **kind**: [steam forge](kinds.md#steam-forge)
-    - **id**: clockmakers; **word**: clockmakers; **kind**: [clockwork bench](kinds.md#clockwork-bench)
-    - **id**: surgeons; **word**: surgeons; **kind**: [surgery](kinds.md#surgery)
+    - **id**: engineers; **word**: engineers; **kind**: steam forge
+    - **id**: clockmakers; **word**: clockmakers; **kind**: clockwork bench
+    - **id**: surgeons; **word**: surgeons; **kind**: surgery
   - **elder**: alderman
   - **residents**: engineer, clockmaker, surgeon, constable, grower
 - **road**
@@ -558,9 +558,9 @@ Since v5. Pack **core** (`packs/genres/supernatural.json`).
   - **lines**: Clapboard houses line a quiet street; every porch has a light left on., A white church stands at the end of the street, its bell rope tied off., There is a diner, a gas station and a sheriff's office, and nobody outside.
   - **buildings**: white church, diner, sheriff station
   - **trades**
-    - **id**: witches; **word**: hedge witches; **kind**: [herb shop](kinds.md#herb-shop)
-    - **id**: hunters; **word**: ghost hunters; **kind**: [gun cabinet](kinds.md#gun-cabinet)
-    - **id**: cooks; **word**: cooks; **kind**: [diner counter](kinds.md#diner-counter)
+    - **id**: witches; **word**: hedge witches; **kind**: herb shop
+    - **id**: hunters; **word**: ghost hunters; **kind**: gun cabinet
+    - **id**: cooks; **word**: cooks; **kind**: diner counter
   - **elder**: mayor
   - **residents**: hedge-witch, ghost-hunter, sheriff, short-order-cook
 - **road**
@@ -605,9 +605,9 @@ Since v5. Pack **core** (`packs/genres/sword-sorcery.json`).
   - **lines**: A great mead hall with dragon-headed gables stands above a scatter of huts., Shields hang along the palisade, each painted with a beast., Skulls of great beasts are nailed above the gate.
   - **buildings**: mead hall, palisade gate, fire pit
   - **trades**
-    - **id**: sword-smiths; **word**: sword smiths; **kind**: [anvil](kinds.md#anvil)
-    - **id**: sellswords; **word**: sellswords; **kind**: [weapon rack](kinds.md#weapon-rack)
-    - **id**: brewers; **word**: mead brewers; **kind**: [brewing vat](kinds.md#brewing-vat)
+    - **id**: sword-smiths; **word**: sword smiths; **kind**: anvil
+    - **id**: sellswords; **word**: sellswords; **kind**: weapon rack
+    - **id**: brewers; **word**: mead brewers; **kind**: brewing vat
   - **elder**: chieftain
   - **residents**: skald, sellsword, bone-setter, smith, farmer
 - **road**
@@ -651,9 +651,9 @@ Since v5. Pack **core** (`packs/genres/utopia.json`).
   - **lines**: White towers rise from gardens, linked by glass bridges., Everyone here wears the same pale clothes and the same calm smile., A great screen shows the Council speaking, kindly, to no one in particular.
   - **buildings**: harmony tower, info kiosk, meditation garden
   - **trades**
-    - **id**: clinicians; **word**: wellness clinicians; **kind**: [wellness clinic](kinds.md#wellness-clinic)
-    - **id**: dispensers; **word**: dispensers; **kind**: [ration dispenser](kinds.md#ration-dispenser)
-    - **id**: makers; **word**: makers; **kind**: [maker studio](kinds.md#maker-studio)
+    - **id**: clinicians; **word**: wellness clinicians; **kind**: wellness clinic
+    - **id**: dispensers; **word**: dispensers; **kind**: ration dispenser
+    - **id**: makers; **word**: makers; **kind**: maker studio
   - **elder**: harmony-steward
   - **residents**: clinician, dispenser, maker, compliance-officer, citizen
 - **road**
@@ -697,9 +697,9 @@ Since v5. Pack **core** (`packs/genres/weird-west.json`).
   - **lines**: False-fronted buildings line a single dusty street., A hitching rail runs the length of the boardwalk; a horse flicks its tail., A gallows stands at the end of the street, empty for now.
   - **buildings**: saloon, jailhouse, water trough
   - **trades**
-    - **id**: gunsmiths; **word**: gunsmiths; **kind**: [gunsmith bench](kinds.md#gunsmith-bench)
-    - **id**: prospectors; **word**: prospectors; **kind**: [assay office](kinds.md#assay-office)
-    - **id**: liverymen; **word**: liverymen; **kind**: [livery stable](kinds.md#livery-stable)
+    - **id**: gunsmiths; **word**: gunsmiths; **kind**: gunsmith bench
+    - **id**: prospectors; **word**: prospectors; **kind**: assay office
+    - **id**: liverymen; **word**: liverymen; **kind**: livery stable
   - **elder**: marshal
   - **residents**: barkeep, gunsmith, sawbones, prospector, deputy
 - **road**
@@ -740,9 +740,9 @@ Since v2. Pack **core** (`packs/genres/wild.json`).
   - **lines**: A few low cottages stand around a patch of common grass., Cottages huddle together here, their chimneys smoking.
   - **buildings**: cottage, well
   - **trades**
-    - **id**: sheep; **word**: sheep; **kind**: [sheepfold](kinds.md#sheepfold)
-    - **id**: charcoal; **word**: charcoal; **kind**: [charcoal clamp](kinds.md#charcoal-clamp)
-    - **id**: fish; **word**: fish; **kind**: [fish weir](kinds.md#fish-weir)
+    - **id**: sheep; **word**: sheep; **kind**: sheepfold
+    - **id**: charcoal; **word**: charcoal; **kind**: charcoal clamp
+    - **id**: fish; **word**: fish; **kind**: fish weir
   - **elder**: reeve
   - **residents**: shepherd-v2, farmer, innkeeper
 - **road**

@@ -2,12 +2,13 @@
 
 # Verbs
 
-Kind `verbs`: 170 entries. [All kinds](README.md).
+Kind `verbs`: 174 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
+| `packs/grammar/verbs-v10-power.json` | v10 | 4 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
@@ -48,6 +49,7 @@ Kind `verbs`: 170 entries. [All kinds](README.md).
 | [abdicate](verbs.md#abdicate) |  | v5 |
 | [accept](verbs.md#accept) |  | v3 |
 | [account](verbs.md#account) |  | v6 |
+| [advance](verbs.md#advance) |  | v10 |
 | [age](verbs.md#age) |  | v6 |
 | [alias](verbs.md#alias) |  | v2 |
 | [animate](verbs.md#animate) |  | v6 |
@@ -119,6 +121,7 @@ Kind `verbs`: 170 entries. [All kinds](README.md).
 | [holidays](verbs.md#holidays) |  | v5 |
 | [home](verbs.md#home) |  | v4 |
 | [homerules](verbs.md#homerules) |  | v5 |
+| [honours](verbs.md#honours) |  | v10 |
 | [hull](verbs.md#hull) |  | v6 |
 | [ignore](verbs.md#ignore) |  | v7 |
 | [insult](verbs.md#insult) |  | v5 |
@@ -148,6 +151,7 @@ Kind `verbs`: 170 entries. [All kinds](README.md).
 | [pray](verbs.md#pray) |  | v5 |
 | [promote](verbs.md#promote) |  | v7 |
 | [prophecy](verbs.md#prophecy) |  | v6 |
+| [propose](verbs.md#propose) |  | v10 |
 | [psay](verbs.md#psay) |  | v7 |
 | [pvp](verbs.md#pvp) |  | v7 |
 | [quests](verbs.md#quests) |  | v3 |
@@ -180,6 +184,7 @@ Kind `verbs`: 170 entries. [All kinds](README.md).
 | [songs](verbs.md#songs) |  | v6 |
 | [spells](verbs.md#spells) |  | v5 |
 | [spread](verbs.md#spread) |  | v5 |
+| [stand](verbs.md#stand) |  | v10 |
 | [standing](verbs.md#standing) |  | v4 |
 | [status](verbs.md#status) |  | v3 |
 | [steal](verbs.md#steal) |  | v4 |
@@ -251,6 +256,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
 - **help**: account (what the bank holds of yours and what you owe)
 
 **Named by**: [account (paraphrases)](paraphrases.md#account)
+
+<a id="advance"></a>
+
+### advance
+
+Since v10. Pack **power** (`packs/grammar/verbs-v10-power.json`).
+
+- **words**: seek advancement, advance, ask for a title, ask to be knighted, seek a title, rise in rank, seek promotion, ask for advancement
+- **args**: none
+- **help**: seek advancement (at court: be raised one rank, if you stand well enough, have served the realm and pay the fee)
+
+**Named by**: [advance (paraphrases)](paraphrases.md#advance)
 
 <a id="age"></a>
 
@@ -1104,6 +1121,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
 
 **Named by**: [homerules (paraphrases)](paraphrases.md#homerules)
 
+<a id="honours"></a>
+
+### honours
+
+Since v10. Pack **power** (`packs/grammar/verbs-v10-power.json`).
+
+- **words**: honours, honors, ranks, my rank, rank, nobility, peerage, my honours, succession
+- **args**: none
+- **help**: honours (the ranks this realm gives, what the next needs, how its ruler is chosen and your trade)
+
+**Named by**: [honours (paraphrases)](paraphrases.md#honours)
+
 <a id="hull"></a>
 
 ### hull
@@ -1451,6 +1480,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-legends.json`).
 - **help**: prophecy (a seer tells what is coming for this realm, for a small fee)
 
 **Named by**: [prophecy (paraphrases)](paraphrases.md#prophecy)
+
+<a id="propose"></a>
+
+### propose
+
+Since v10. Pack **power** (`packs/grammar/verbs-v10-power.json`).
+
+- **words**: propose, propose marriage, propose to the heir, ask for the heir's hand, ask for the heirs hand, marry the heir, seek the heir's hand, court the heir, woo the heir
+- **args**: none
+- **help**: propose (at court, with high rank: ask the heir to the throne to marry you, once a season)
+
+**Named by**: [propose (paraphrases)](paraphrases.md#propose)
 
 <a id="psay"></a>
 
@@ -1833,6 +1874,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
 - **help**: spread a rumour that \<words\>
 
 **Named by**: [spread (paraphrases)](paraphrases.md#spread)
+
+<a id="stand"></a>
+
+### stand
+
+Since v10. Pack **power** (`packs/grammar/verbs-v10-power.json`).
+
+- **words**: stand for election, stand for office, run for office, run for election, put my name forward, stand for the throne, campaign, stand for
+- **args**: text
+- **help**: stand for election (at court, before a choosing: put your name forward to rule; you need rank)
+
+**Named by**: [stand (paraphrases)](paraphrases.md#stand)
 
 <a id="standing"></a>
 

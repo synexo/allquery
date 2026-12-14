@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "power",
+  "kind": "deeds",
+  "since": 10,
+  "description": "Deeds of peaceful roads to power (generator v10).",
+  "entries": [
+    { "id": "honoured", "values": { "loyalty": 1, "lawfulness": 1 }, "verbs": ["was made", "was raised to", "was named"], "sizes": ["{what}", "{what}, before the whole court"], "spreads": true },
+    { "id": "stand", "values": { "courage": 1 }, "verbs": ["stood", "put their name forward", "went before the people"], "sizes": ["{what}", "{what}, to much talk"], "spreads": true },
+    { "id": "elected", "values": { "lawfulness": 2, "loyalty": 1 }, "verbs": ["was chosen", "was elected", "won the choosing as"], "sizes": ["{what}", "{what}, by a wide margin"], "spreads": true },
+    { "id": "wed-heir", "values": { "loyalty": 2 }, "verbs": ["was promised to", "won the hand of", "will wed"], "sizes": ["{what}", "{what}, to the court's delight"], "spreads": true }
+  ]
+}

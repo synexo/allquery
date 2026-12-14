@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "power",
+  "kind": "verbs",
+  "since": 10,
+  "description": "Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage.",
+  "entries": [
+    {
+      "id": "honours",
+      "words": ["honours", "honors", "ranks", "my rank", "rank", "nobility", "peerage", "my honours", "succession"],
+      "args": "none",
+      "help": "honours (the ranks this realm gives, what the next needs, how its ruler is chosen and your trade)"
+    },
+    {
+      "id": "advance",
+      "words": ["seek advancement", "advance", "ask for a title", "ask to be knighted", "seek a title", "rise in rank", "seek promotion", "ask for advancement"],
+      "args": "none",
+      "help": "seek advancement (at court: be raised one rank, if you stand well enough, have served the realm and pay the fee)"
+    },
+    {
+      "id": "stand",
+      "words": ["stand for election", "stand for office", "run for office", "run for election", "put my name forward", "stand for the throne", "campaign", "stand for"],
+      "args": "text",
+      "help": "stand for election (at court, before a choosing: put your name forward to rule; you need rank)"
+    },
+    {
+      "id": "propose",
+      "words": ["propose", "propose marriage", "propose to the heir", "ask for the heir's hand", "ask for the heirs hand", "marry the heir", "seek the heir's hand", "court the heir", "woo the heir"],
+      "args": "none",
+      "help": "propose (at court, with high rank: ask the heir to the throne to marry you, once a season)"
+    }
+  ]
+}

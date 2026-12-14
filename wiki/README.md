@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2585 entries in 100 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2619 entries in 102 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -90,12 +90,14 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Charters](charters.md) | 19 | Money rules of each kind of government (version 6, realms drawn at 6 or later): the toll on roads into the realm, whether it keeps a bank and at what weekly interest (percent), goods it outlaws (one i |
 | [Laws](laws.md) | 6 | Laws a government may make. |
 | [Factions](factions.md) | 18 | Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. |
-| [Deeds](deeds.md) | 54 | Deeds: what a character does that others hear about. |
+| [Deeds](deeds.md) | 58 | Deeds: what a character does that others hear about. |
 | [Rumour distortions](rumours.md) | 4 | How rumours distort as they are retold, one chance per town they pass through. |
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
 | [Dealers](dealers.md) | 14 | Dealers (generator v9): shopkeepers who also buy what nobody else in their town would, at a poorer price, so every find and every trophy has a buyer. |
 | [Bounties](bounties.md) | 15 | Bounties (generator v9): each week a settlement's elder or keeper of the peace pays for one hostile lair near it to be dealt with. |
+| [Honours](honours.md) | 19 | Honours and how each government chooses its ruler (generator v10): four ranks a player rises through at court by standing, service and a fee, and whether the throne passes by heredity (so a royal marr |
+| [Trades](trades.md) | 3 | Ranks in a trade (generator v10): reached by skill in the work you do for people, they raise your wage and count with councils that choose rulers by merit. |
 | [Petitions heard by a realm's court (version 7)](petitions.md) | 3 | What a realm's court hears from players at a town square (version 7): a pardon, a guild charter or a hearing. |
 | [Name grammars](names.md) | 12 | Name grammars: each part is a list to pick from, or an optional part with a chance. |
 
@@ -138,10 +140,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 170 | Verbs of generator version 2. |
+| [Verbs](verbs.md) | 174 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 169 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 173 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
 | [Phrases](phrases.md) | 28 | Reusable lines the text renderer picks from. |
 | [Guided first hour](guide.md) | 10 | The guided first hour: goals in order, each with a hint. |

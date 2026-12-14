@@ -69,6 +69,36 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v10
+
+Peaceful roads to power: a crown can now be earned without killing whoever wears it. Regions and realms pinned at
+v1 to v9 look exactly as before (their snapshots and golden hashes still pass); everything here is drawn on its own
+stream (`polity`) and only in games at v10, in realms drawn at version 5 or later.
+
+- **Honours** (systems/honours.ts, packs/honours): every government gives four ranks (a kingdom's knight, banneret,
+  marcher lord and royal councillor; a free town's freeman, guild warden, alderman and magistrate; and so on for all
+  eighteen). At
+  court, `seek advancement` raises you one rank if you stand well enough with the realm, have served it (deeds done
+  inside it, weighed by what its government values: needs met, bounties, the sick cured, battles fought, debts
+  cleared) and pay the fee (`sink:honours`). A rank halves fines in its realm (`fineHooks` in systems/society.ts),
+  changes how people greet you (`talkHooks` in systems/core.ts), and lets you go further. `honours` shows the ranks,
+  what the next one needs and how the realm's ruler is chosen.
+- **Trades** (packs/trades, `workHooks` in systems/society.ts): working for people raises you to apprentice,
+  journeyman and master in that work's skill, which raises the wage by a quarter, a half or double, and counts with
+  councils that choose by merit.
+- **Chosen rulers** (engine/chronicle.ts): elections, councils and acclamation come round every one to four years on
+  a closed-form day. A player of the second rank may `stand for election` at court in the 24 days before; what they
+  bring (standing, rank and trade, by the government's weights) is written then (`stand:<k>:<pid>` on the throne), and
+  `rulerAt` counts it against the sitting ruler's closed-form weight on the day. A winner rules until the next choosing
+  and may stand again. The count is a pure function of the seed and the props, so it comes out the same whoever looks
+  first, on any shard.
+- **Royal marriage**: where the throne passes by heredity, a player of the third rank may `propose` to the heir at
+  court, once a season. If the heir says yes (`wed:<n>`), then when the heir is crowned the player rules beside them as
+  consort (above the law, named at court, unable to abdicate a throne that isn't theirs), unless a coup gets there
+  first. The reign ends as the heir's does.
+- Deeds `honoured`, `stand`, `elected` and `wed-heir`; journal steps `honour`, `trade`, `wed` and `rule`, which the
+  goal-driven bots count. Nothing here reads a fight (the Nemesis rules; `tests/tiers.test.ts`).
+
 ## Generator v9
 
 Ways to earn. Regions and realms pinned at v1 to v8 look exactly as before (their snapshots and golden hashes still

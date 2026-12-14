@@ -87,10 +87,11 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
   const seen = !!h.rm.settlement || !!c.actorHere();
   if (!seen) return [];
   const R = c.world.society.realmOf(h.rx, h.ry);
-  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + L.fine });
+  const fine = fineFor(c, L.fine);
+  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + fine });
   recordDeed(c, 'break-law', what);
   const cur = localCurrency(c);
-  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(L.fine, cur) + '. Type pay fine to settle it.' }];
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(fine, cur) + '. Type pay fine to settle it.' }];
 }
 
 /** Version 5: a fine for a law that isn't in the realm's code but in force for a while (quarantine). Seen only in town or by someone. */
@@ -99,10 +100,16 @@ export function levyFine(c: GameContext, amount: number, deed: string, what: str
   const h = here(c);
   if (!h.on || (!h.rm.settlement && !c.actorHere())) return [];
   const R = c.world.society.realmOf(h.rx, h.ry);
-  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + amount });
+  const fine = fineFor(c, amount);
+  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + fine });
   recordDeed(c, deed, what);
-  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: line + ' You owe a fine of ' + money(amount, localCurrency(c)) + '. Type pay fine to settle it.' }];
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: line + ' You owe a fine of ' + money(fine, localCurrency(c)) + '. Type pay fine to settle it.' }];
 }
+/** Stage 11: systems that lower a fine (a rank halves it in its realm). */
+export const fineHooks: ((c: GameContext, fine: number) => number)[] = [];
+const fineFor = (c: GameContext, fine: number) => fineHooks.reduce((f, h) => h(c, f), fine);
+/** Stage 11: systems that change a wage before it is paid, with lines to show after it. */
+export const workHooks: ((c: GameContext, J: JobDef, a: Actor, wage: number) => { wage: number; lines: Line[] })[] = [];
 /** Version 5: laws in force for a while (a quarantine), added to the laws a realm keeps. */
 export const lawHooks: ((c: GameContext) => Line[])[] = [];
 
@@ -175,7 +182,7 @@ function standing(c: GameContext): Line[] {
 
 // ---------------------------------------------------------------- jobs
 
-interface JobDef { id: string; people: string[]; word: string; line: string; wage: number; fatigue: number; skill: string; [k: string]: unknown }
+export interface JobDef { id: string; people: string[]; word: string; line: string; wage: number; fatigue: number; skill: string; [k: string]: unknown }
 
 function work(c: GameContext): Line[] {
   const h = here(c);
@@ -196,12 +203,14 @@ function work(c: GameContext): Line[] {
   practise(c.registry, c.player, J.skill, 2);
   // a good year pays better
   const R = c.world.society.realmOf(h.rx, h.ry);
-  const wage = Math.max(1, Math.round(J.wage * c.chronicle.fortune(R, today(c))));
+  let wage = Math.max(1, Math.round(J.wage * c.chronicle.fortune(R, today(c))));
+  const extra: Line[] = [];
+  for (const h of workHooks) { const r = h(c, J, a, wage); wage = r.wage; extra.push(...r.lines); }
   pay(c, 'faucet:wage', acct, wage, cur, why);
   like(c, a.id, 3);
   recordDeed(c, 'work', a.name);
   c.player.turn += 6;
-  return [{ t: 'text', s: J.line.replace('{name}', a.name) }, { t: 'text', s: a.name + ' pays you ' + money(wage, cur) + '.' }];
+  return [{ t: 'text', s: J.line.replace('{name}', a.name) }, { t: 'text', s: a.name + ' pays you ' + money(wage, cur) + '.' }, ...extra];
 }
 
 // ---------------------------------------------------------------- stealth and theft

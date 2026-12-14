@@ -1,0 +1,12 @@
+{
+  "name": "v10-power",
+  "seed": "lantern",
+  "steps": [
+    { "send": "look" },
+    { "send": "honours", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "seek advancement", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "stand for election", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "propose to the heir", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "work", "expectNot": ["undefined", "{", "NaN"] }
+  ]
+}

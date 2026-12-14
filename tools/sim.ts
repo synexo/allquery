@@ -715,6 +715,7 @@ export const GOALS: Record<string, string> = {
   train: 'learned a way', quest: 'met a need', kill: 'killed a foe', delve: 'reached a hoard', craft: 'made a thing',
   property: 'owned a home', build: 'built', bond: 'gained a companion', learn: 'learned a power', artifact: 'found an artifact',
   war: 'fought in a war', rule: 'took a throne', cure: 'was cured', bounty: 'collected a bounty',
+  honour: 'was given a rank', trade: 'rose in a trade', wed: 'won an heir\'s hand',
 };
 
 /** Reads a finished game's progress (deaths by cause, skills, money, quests and kills). */

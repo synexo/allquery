@@ -2,13 +2,14 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 169 entries. [All kinds](README.md).
+Kind `paraphrases`: 173 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/paraphrases/core.json` | v4 | 69 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). Slots {thing}, {creature}, {ware}, {dir}, {person} and {topic} are filled from the packs when the model trains. A pack that adds a verb adds its paraphrases here or in its own paraphrases file. |
+| `packs/paraphrases/v10-power.json` | v10 | 4 | Paraphrases for peaceful roads to power (generator v10). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -43,6 +44,7 @@ Kind `paraphrases`: 169 entries. [All kinds](README.md).
 | [abdicate](paraphrases.md#abdicate) |  | v5 |
 | [accept](paraphrases.md#accept) |  | v4 |
 | [account](paraphrases.md#account) |  | v6 |
+| [advance](paraphrases.md#advance) |  | v10 |
 | [age](paraphrases.md#age) |  | v6 |
 | [alias](paraphrases.md#alias) |  | v4 |
 | [animate](paraphrases.md#animate) |  | v6 |
@@ -114,6 +116,7 @@ Kind `paraphrases`: 169 entries. [All kinds](README.md).
 | [holidays](paraphrases.md#holidays) |  | v5 |
 | [home](paraphrases.md#home) |  | v4 |
 | [homerules](paraphrases.md#homerules) |  | v5 |
+| [honours](paraphrases.md#honours) |  | v10 |
 | [hull](paraphrases.md#hull) |  | v6 |
 | [ignore](paraphrases.md#ignore) |  | v7 |
 | [insult](paraphrases.md#insult) |  | v5 |
@@ -144,6 +147,7 @@ Kind `paraphrases`: 169 entries. [All kinds](README.md).
 | [pray](paraphrases.md#pray) |  | v5 |
 | [promote](paraphrases.md#promote) |  | v7 |
 | [prophecy](paraphrases.md#prophecy) |  | v6 |
+| [propose](paraphrases.md#propose) |  | v10 |
 | [psay](paraphrases.md#psay) |  | v7 |
 | [pvp](paraphrases.md#pvp) |  | v7 |
 | [quests](paraphrases.md#quests) |  | v4 |
@@ -174,6 +178,7 @@ Kind `paraphrases`: 169 entries. [All kinds](README.md).
 | [songs](paraphrases.md#songs) |  | v6 |
 | [spells](paraphrases.md#spells) |  | v5 |
 | [spread](paraphrases.md#spread) |  | v5 |
+| [stand](paraphrases.md#stand) |  | v10 |
 | [standing](paraphrases.md#standing) |  | v4 |
 | [status](paraphrases.md#status) |  | v4 |
 | [steal](paraphrases.md#steal) |  | v4 |
@@ -236,6 +241,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-finance.json`).
 
 - **verb**: [account](verbs.md#account)
 - **phrases**: what do i have in the bank, check my savings, what is in my bank account, how much is my debt, show me my bank balance, how much do i owe the bank
+
+<a id="advance"></a>
+
+### advance
+
+Since v10. Pack **power** (`packs/paraphrases/v10-power.json`).
+
+- **verb**: [advance](verbs.md#advance)
+- **phrases**: make me a knight, i want a noble title, raise me to a higher title, grant me a title for my service, i have served the realm reward me with rank, make me a lord
 
 <a id="age"></a>
 
@@ -876,6 +890,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 - **verb**: [homerules](verbs.md#homerules)
 - **phrases**: let anyone sleep in my home, lock my house to strangers, open my home to travellers, keep others out of my hut, close my home
 
+<a id="honours"></a>
+
+### honours
+
+Since v10. Pack **power** (`packs/paraphrases/v10-power.json`).
+
+- **verb**: [honours](verbs.md#honours)
+- **phrases**: what rank do i hold here, what titles can i earn in this realm, what rank could i earn, how do people rise to a title here, who will rule next and how are they chosen, what is my standing at court
+
 <a id="hull"></a>
 
 ### hull
@@ -1146,6 +1169,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-legends.json`).
 - **verb**: [prophecy](verbs.md#prophecy)
 - **phrases**: tell me the future, what does fate hold, see what is coming, ask the seer for a prophecy, read the omens for me, what will happen to this realm
 
+<a id="propose"></a>
+
+### propose
+
+Since v10. Pack **power** (`packs/paraphrases/v10-power.json`).
+
+- **verb**: [propose](verbs.md#propose)
+- **phrases**: will the prince marry me, i want to wed the princess, will the heir marry me, i want to marry into the royal family, ask the prince to wed me, make the heir my spouse
+
 <a id="psay"></a>
 
 ### psay
@@ -1415,6 +1447,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-lore.json`).
 
 - **verb**: [spread](verbs.md#spread)
 - **phrases**: spread a rumour that the mayor is a thief, tell everyone the bridge is haunted, start a rumor about the king, gossip that the well is poisoned, put word about that the mine is cursed
+
+<a id="stand"></a>
+
+### stand
+
+Since v10. Pack **power** (`packs/paraphrases/v10-power.json`).
+
+- **verb**: [stand](verbs.md#stand)
+- **phrases**: i want to be elected, vote for me as ruler, i want to be elected ruler, enter me in the vote, i want to lead this realm by vote, let the council choose me
 
 <a id="standing"></a>
 
