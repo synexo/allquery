@@ -1,0 +1,60 @@
+{
+ "pack": "core",
+ "kind": "paraphrase-slots",
+ "since": 4,
+ "description": "Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. {thing}, {creature} and {ware} come from the kinds, creatures and shops packs.",
+ "entries": [
+  {
+   "id": "dir",
+   "words": [
+    "north",
+    "south",
+    "east",
+    "west",
+    "up",
+    "down",
+    "northwards",
+    "southwards",
+    "eastwards",
+    "westwards"
+   ]
+  },
+  {
+   "id": "person",
+   "words": [
+    "the guard",
+    "the woman",
+    "the man",
+    "the old man",
+    "the trader",
+    "the stranger",
+    "her",
+    "him",
+    "them",
+    "the farmer",
+    "the smith"
+   ]
+  },
+  {
+   "id": "topic",
+   "words": [
+    "water",
+    "the town",
+    "the ruins",
+    "the road",
+    "the forest",
+    "the war",
+    "the old king",
+    "the market",
+    "the river",
+    "the mountains",
+    "the plague",
+    "work",
+    "the tower",
+    "the queen",
+    "bandits",
+    "the crossing"
+   ]
+  }
+ ]
+}
