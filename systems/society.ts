@@ -639,7 +639,13 @@ function travellerLine(c: GameContext, s: Seen, line?: 'talk'): string {
   const robbedAt = j.path[j.robbedAt] ? xyz(j.path[j.robbedAt]!) : [s.t.home.x, s.t.home.y];
   const place = c.world.regionName(...c.world.regionCoords(robbedAt[0]!, robbedAt[1]!));
   return tpl.replace('{name}', s.t.name).replace('{word}', D.word).replace('{beast}', beast).replace('{load}', load)
-    .replace('{heading}', heading).replace('{dest}', target.name).replace('{from}', s.t.home.name).replace('{place}', place);
+    .replace('{heading}', heading).replace('{dest}', target.name).replace('{from}', s.t.home.name).replace('{place}', place)
+    .replace('{faith}', () => faithOf(c, s.t.home));
+}
+/** The god a traveller's home keeps faith with (version 5 pilgrims speak of it): the patron of its region. */
+function faithOf(c: GameContext, home: { x: number; y: number }): string {
+  const g = c.world.powers.patronAt(...c.world.regionCoords(home.x, home.y));
+  return g ? g.name : 'the old gods';
 }
 
 /** Buy goods from a merchant here (town buy calls this when the words match their goods). */

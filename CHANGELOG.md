@@ -60,6 +60,7 @@ Fixes:
 - Goods bought from a travelling merchant now reach the pack (they were made straight into it, where the pack never
   lists them).
 - Speaking ill of a god nobody in this world worships says so, rather than cursing the local patron by mistake.
+- A travelling seeker speaks of the god of their home, where the line once showed a blank slot.
 
 Tests: `tests/gate-stage5.test.ts` (the stage gate on three seeds), `powers`, `lore`, `people5`, `making5` and
 `world5` tests, the `v5-verbs` scenario, and four new bots (mage, settler, rider, courtier).
