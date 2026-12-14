@@ -23,7 +23,8 @@
     "contact": "tsx scripts/contact.ts",
     "intent": "tsx scripts/intent.ts",
     "load": "tsx scripts/load.ts",
-    "wiki": "tsx scripts/wiki.ts"
+    "wiki": "tsx scripts/wiki.ts",
+    "balance": "tsx scripts/balance.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -979,7 +979,7 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
 - **args**: object
 - **help**: hack \<machine\>
 
-**Named by**: [hack (paraphrases)](paraphrases.md#hack)
+**Named by**: [hack (paraphrases)](paraphrases.md#hack), [hacking (skills)](skills.md#hacking)
 
 <a id="harvest"></a>
 

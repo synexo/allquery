@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2537 entries in 97 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2538 entries in 97 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -17,7 +17,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Looks](looks.md) | 5 | How a character looks (version 6), apart from race and skin: each attribute and its values. |
 | [Roles](roles.md) | 15 | Roles: what a character does, as a tag bundle. |
 | [Stats](stats.md) | 5 | The stat core: five universal stats every genre maps onto. |
-| [Skills](skills.md) | 11 | Skills rise with use. |
+| [Skills](skills.md) | 12 | Skills rise with use. |
 | [Abilities](abilities.md) | 8 | Abilities: actions with costs. |
 | [Actor traits](traits.md) | 6 | Personality traits: how a person greets you and talks about themselves. |
 | [Backstories](backstories.md) | 17 | Backstories: who a character was before they opened their eyes, revealed by clues (a dream, a birthplace, a kinsman). |

@@ -97,6 +97,10 @@ function checkReferences(reg: Registry, systems: typeof coreSystems) {
     if (eff.type === 'spawn') needKind(String(eff.kind), 'event ' + e.id);
     if (eff.type === 'awaken' && !reg.get('latent', String(eff.latent))) problems.push('event ' + e.id + ' wakes unknown latent ' + eff.latent);
   }
+  // origins and roles lean skills: every skill they name must exist (a missing one crashed train)
+  for (const k of ['origins', 'roles']) for (const b of reg.all<{ skills?: Record<string, number> } & { id: string }>(k)) {
+    for (const sk of Object.keys(b.skills ?? {})) if (!reg.get('skills', sk)) problems.push(k.slice(0, -1) + ' ' + b.id + ' leans skill "' + sk + '", which no pack defines');
+  }
   return problems;
 }
 

@@ -37,9 +37,14 @@ export interface BotState {
   /** Shared worlds (simulateCrowd): this bot's name and the names of the other players. */
   me?: string;
   others?: string[];
+  /** Words that warn of a hazard zone (each hazard's line and warning), so a careful bot can step back out. */
+  hazards?: string[];
 }
 
 export type Bot = (s: BotState) => string;
+
+/** The line and warning of every hazard, as a bot reads them. */
+const hazardWords = (reg: Registry): string[] => reg.all<{ line?: string; warn?: string } & import('../engine/packs.js').Entry>('hazards').flatMap((h) => [h.line, h.warn]).filter((x): x is string => !!x);
 
 const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
 
@@ -489,7 +494,117 @@ const delver: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver };
+const DIRS = /to the (north-?east|north-?west|south-?east|south-?west|north|south|east|west)\b/i;
+/** A step toward a heading such as "southeast", or null. */
+function stepToward(s: BotState, h: string | undefined): string | null {
+  if (!h) return null;
+  const want = s.exits.filter((d) => (h.includes('north') && d === 'n') || (h.includes('south') && d === 's') || (h.includes('east') && d === 'e') || (h.includes('west') && d === 'w'));
+  if (want.length && s.r() < 0.8) return 'go ' + pick(s.r, want);
+  const flat = s.exits.filter((d) => d !== 'u' && d !== 'd');
+  return flat.length ? 'go ' + pick(s.r, flat) : null;
+}
+
+/**
+ * Goal-driven: plays the way a player climbs from nobody. It keeps itself watered and fed, finds a town, works for
+ * coin, learns a way, takes on people's needs and follows where they send it, buys a light and goes down into a
+ * dungeon. Its run's progress (goals reached) is what balance reports and CI limits read.
+ */
+const adventurer: Bot = (s) => unstick(s, climb(s));
+
+/** Breaks back-and-forth: after a few familiar rooms in a row, never step straight back, and wander a while. */
+function unstick(s: BotState, cmd: string): string {
+  const m = s.memo, text = lastText(s).join(' ');
+  m.fam = /This place is familiar/.test(text) ? String(Number(m.fam ?? 0) + 1) : '0';
+  const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u' };
+  const dir = /^go ([nsewud])$/.exec(cmd)?.[1];
+  if (Number(m.wander ?? 0) > 0) {
+    m.wander = String(Number(m.wander) - 1);
+    if (dir) { const ok = s.exits.filter((d) => d !== back[m.prev ?? ''] && d !== 'd' && d !== 'u'); if (ok.length) { const keep = m.wdir && ok.includes(m.wdir) ? m.wdir : pick(s.r, ok); m.wdir = keep; m.prev = keep; return 'go ' + keep; } }
+  } else if (Number(m.fam) >= 4) { m.wander = '12'; m.wdir = ''; m.fam = '0'; }
+  if (dir) m.prev = dir;
+  return cmd;
+}
+
+const climb = (s: BotState): string => {
+  const m = s.memo, text = lastText(s).join(' '), low = text.toLowerCase();
+  const n = Number(m.n ?? 0) + 1; m.n = String(n);
+  const town = /houses of|heart of|inside the barricade|square of|this is [A-Z][a-z]+, a /i.test(text) || /, an? [a-z ]+ of [A-Z][a-z]+, is here/.test(text);
+  if (town) { m.town = String(n); delete m.goTown; }
+  const inTown = m.town !== undefined && n - Number(m.town) < 3;
+  const person = /is here\./.test(text);
+  const coin = Number(/Purse: (\d+)/.exec(text)?.[1] ?? m.coin ?? 20);
+  if (/Purse: /.test(text)) m.coin = String(coin);
+  // danger first: step back out of a hazard zone the way you came
+  const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
+  if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; return 'go ' + back[m.prev]; }
+  if (/badly hurt|can barely stand|bleeding/.test(low)) return pick(s.r, ['flee', 'rest', 'use salve', 'go up']);
+  if (/attacks you|bites you|claws you|strikes you|lunges at you/.test(low)) return s.r() < 0.5 ? 'attack' : 'flee';
+  // water: drink where there is some, else ask and walk the way you are told
+  if (/water is|you drink|drink deep/.test(low)) { delete m.thirst; delete m.water; }
+  if (/thirsty|parched|dying of thirst/.test(low)) m.thirst = '1';
+  if (m.thirst) {
+    if (/lake|river|stream|pond|spring|well|water tank|fountain|lakeshore|shore/.test(low) && !/no water here/.test(low)) return 'drink';
+    const w = /water|lake|river|well|spring|shore/i.test(text) ? DIRS.exec(text) : null;
+    if (w) m.water = w[1]!.replace('-', '').toLowerCase();
+    if (person && !/ask .* about water/.test(m.last ?? '')) return (m.last = 'ask about water');
+    if (n % 6 === 0) return (m.last = 'where is water');
+    if (n % 9 === 0) return 'drink';
+    const go = stepToward(s, m.water);
+    if (go) return go;
+  }
+  // food: pick up what grows or lies about, eat it when hungry, buy it in town
+  const food = /\b(berries|apple|raw meat|meat|bread|cheese|potato|bean pod|salted fish|jerky|ration bar|ration pack|canned beans|honey|greens|algae cake|nutrient cube|pie slice)\b/.exec(low);
+  if (food && !/you take|you eat|not food/.test(low) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
+  if (/hungry|starving/.test(low)) m.hunger = '1';
+  if (/you eat/.test(low)) delete m.hunger;
+  if (m.hunger) {
+    if (n % 3 === 0) return 'eat ' + pick(s.r, ['meat', 'berries', 'apple', 'bread', 'fish', 'beans', 'bar', 'potato', 'jerky', 'cheese', 'greens', 'cake', 'cube', 'pack']);
+    if (inTown && n % 3 === 1) return pick(s.r, ['buy bread', 'buy food', 'buy meat', 'buy ration bar', 'buy beans']);
+  }
+  if (/tired|exhausted/.test(low) && s.r() < 0.5) return 'sleep';
+  // goals, in order: a town, coin, a way, needs, a light, the deep
+  const ways = /teach the ways of an? ([a-z -]+?)(?:,| or|\.|")/i.exec(text);
+  if (ways) m.way = ways[1]!.trim();
+  if (/You are an? [a-z ]+ now|already know the ways/.test(text)) m.trained = '1';
+  if (/Type accept/.test(text)) return 'accept';
+  if (inTown) {
+    if (person && !m.asked) { m.asked = '1'; return 'talk'; }
+    if (n % 5 === 0 && !/enough for one day/.test(low)) return 'work';
+    if (!m.trained && m.way && coin >= 12 && n % 3 === 0) return 'train ' + m.way;
+    if (!m.trained && person && n % 7 === 0) return 'train';
+    if (m.trained && !m.light && coin >= 8 && n % 4 === 0) { return pick(s.r, ['buy torch', 'buy lamp', 'buy lantern', 'wares']); }
+    if (/you buy (?:a |an )?(torch|lamp|lantern|candle)/.test(low)) m.light = '1';
+    if (n % 11 === 0) return 'quests';
+    if (s.r() < 0.35 && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
+    if (person && s.r() < 0.3) return pick(s.r, ['talk', 'ask about the dungeon', 'ask about danger', 'ask about work']);
+    return pick(s.r, ['look', 'work', 'talk', 'wait']);
+  }
+  // out in the country: follow what the quests list or people said, then dungeons, then home to town
+  if (/Type quests|What you have taken on/.test(text)) { const d = DIRS.exec(text); if (d) m.quest = d[1]!.replace('-', '').toLowerCase(); }
+  if (/You find |arrived safely|You are paid|Done; go back|go back and tell/.test(text)) { delete m.quest; m.goTown = '1'; }
+  if (/(?:dungeon|Deep|Crypt|Tomb|Barrow|Diggings|Tunnels|Derelict|Shelter|Vault|Sewers?|Grotto|Foundry|Undercity)[^.]*to the/i.test(text)) { const d = DIRS.exec(text); if (d) m.deep = d[1]!.replace('-', '').toLowerCase(); }
+  if (/you are there/.test(low) && s.exits.includes('d')) return 'go down';
+  if (/stairs lead down|steps lead down/.test(low) && s.exits.includes('d') && (m.light || s.r() < 0.3)) return 'go down';
+  if (/level \d+ of|first of its/.test(low)) {
+    const foe = low.match(/\b(?:a|an|the) ([a-z-]+) (?:is here|watches you|guards|growls|circles|stalks)/);
+    if (foe && s.r() < 0.5) return 'attack ' + foe[1];
+    if (/key|keycard/.test(low) && s.r() < 0.4) return 'take key';
+    if (/locked/.test(low) && s.r() < 0.5) return 'unlock door with key';
+    if (s.r() < 0.1) return 'search';
+    if (s.r() < 0.05) return 'go up';
+    return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'go up';
+  }
+  if (m.quest && n % 10 === 0) return 'quests';
+  if (m.quest) { const go = stepToward(s, m.quest); if (go) return go; }
+  if (m.trained && !m.deep && n % 25 === 0) return 'where is the dungeon';
+  if (m.deep && m.trained) { if (n % 12 === 0) return 'where is the dungeon'; const go = stepToward(s, m.deep); if (go) return go; }
+  if (person && s.r() < 0.5) return pick(s.r, ['talk', 'ask about water', 'ask about the village', 'ask about the dungeon']);
+  const go = headTo(s, 'where is the village');
+  if (go) return go;
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver, adventurer };
 
 export interface SimOptions {
   registry: Registry;
@@ -542,7 +657,16 @@ export interface Progress {
   spent: Record<string, number>;
   quests: number;
   kills: number;
+  /** Steps on the climb from nobody that this run reached (a way learned, a need met, a kill, a dungeon's hoard...). */
+  goals: string[];
 }
+
+/** Journal kinds that mark a step up, and what a report calls them. */
+export const GOALS: Record<string, string> = {
+  train: 'learned a way', quest: 'met a need', kill: 'killed a foe', delve: 'reached a hoard', craft: 'made a thing',
+  property: 'owned a home', build: 'built', bond: 'gained a companion', learn: 'learned a power', artifact: 'found an artifact',
+  war: 'fought in a war', rule: 'took a throne', cure: 'was cured',
+};
 
 /** Reads a finished game's progress (deaths by cause, skills, money, quests and kills). */
 export function progressOf(game: ReturnType<typeof createGame>): Progress {
@@ -571,7 +695,9 @@ export function progressOf(game: ReturnType<typeof createGame>): Progress {
       if (d.by === p.id && (d as { prop?: string }).prop === 'dead' && (d as { value?: unknown }).value) kills++;
     }
   }
-  return { deaths: p.deaths ?? 0, causes, role: p.role ?? 'none', skills, milestones: (p.milestones ?? []).length, coin, earned, spent, quests, kills };
+  const goals = [...new Set((p.journal ?? []).map((j) => GOALS[j.kind]).filter((g): g is string => !!g))];
+  if (coin >= 100) goals.push('had 100 coin');
+  return { deaths: p.deaths ?? 0, causes, role: p.role ?? 'none', skills, milestones: (p.milestones ?? []).length, coin, earned, spent, quests, kills, goals };
 }
 
 /** What a text-only player reads: text, and pictures of one thing in words (scenes are left out, as before). */
@@ -672,7 +798,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   const fail = (m: string) => { if (failures.length < 50) failures.push(m); };
   const bot = BOTS[o.bot];
   if (!bot) throw new Error('No bot "' + o.bot + '". Bots: ' + Object.keys(BOTS).join(', '));
-  const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs'), memo: {} };
+  const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, hazards: hazardWords(o.registry) };
   const clock = manualClock();
   let saved: Save | null = null;
   let send: (s: string) => Promise<TurnResult>;
@@ -813,7 +939,7 @@ export function simulateCrowd(o: CrowdOptions): CrowdReport {
     const r = w.command(id, 'look');
     const g = w.game(id)!;
     const last: TurnResult = { ...messagesFor(g, r.lines), queries: r.queries, status: statusOf(g) };
-    const state: BotState = { turn: 0, last, nouns: [], exits: [], r: rng((o.botSeed ?? h32(o.seed)) + i * 7919), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, me: names[i], others: names.filter((_, j) => j !== i) };
+    const state: BotState = { turn: 0, last, nouns: [], exits: [], r: rng((o.botSeed ?? h32(o.seed)) + i * 7919), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, hazards: hazardWords(o.registry), me: names[i], others: names.filter((_, j) => j !== i) };
     return { id, bot, state, until: 0 };
   });
   let waits = 0;

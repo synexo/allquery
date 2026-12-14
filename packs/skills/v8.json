@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/skills.schema.json",
+  "pack": "core",
+  "kind": "skills",
+  "since": 8,
+  "description": "Skills that systems already used but no pack named: hacking (the netrunner's way and the hack verb).",
+  "entries": [
+    {
+      "id": "hacking",
+      "word": "hacking",
+      "stat": "mind",
+      "verbs": [
+        "hack"
+      ]
+    }
+  ]
+}

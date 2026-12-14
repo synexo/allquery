@@ -34,7 +34,7 @@ for (const seed of seeds) for (const bot of bots) {
   if (r.progress) {
     const P = r.progress, top = Object.entries(P.skills).sort((a, b) => b[1] - a[1])[0];
     const causes = Object.entries(P.causes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => n + ' ' + k).join(', ');
-    console.log('     ' + `${P.deaths} deaths${causes ? ' (' + causes + ')' : ''}, role ${P.role}, best skill ${top ? top[0] + ' ' + top[1] : 'none'}, ${P.milestones} milestones, ${P.coin} coin, ${P.quests} quests, ${P.kills} kills`);
+    console.log('     ' + `${P.deaths} deaths${causes ? ' (' + causes + ')' : ''}, role ${P.role}, best skill ${top ? top[0] + ' ' + top[1] : 'none'}, ${P.milestones} milestones, ${P.coin} coin, ${P.quests} quests, ${P.kills} kills${P.goals.length ? '; reached: ' + P.goals.join(', ') : ''}`);
   }
   for (const m of r.failures) console.log('     ' + m);
   failed += r.failures.length ? 1 : 0;
