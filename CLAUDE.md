@@ -326,11 +326,11 @@ holds a test for each rule; keep them passing and add one when you add anything 
   mechanics (`engine/lore.ts`, tongues); players aren't expected to learn them.
 - No business model yet (later perhaps a subscription or cosmetics). Nothing in the game is ever sold for real
   money, and coin never connects to real money.
-- **Characters start generic (stage 6, games at v6 and later).** The game still picks an origin (background,
-  stat leanings, abilities). Race, gender and physical look start unknown and the class shows as none; the first
-  time the character sees themselves (a mirror, still water, any reflection) the player chooses them. Origins that
-  are really a kind of being (elf-kin, mutant, synthetic, god-born) become race choices there instead of being
-  picked at the start. Characters made before v6 keep what they have.
+- **Characters start generic and are reshaped at their first reflection (stage 6, games at v6 and later).** The
+  game still picks an origin, which may set race, gender and look along with background, stat leanings and
+  abilities; the class starts as none. The first time the character sees themselves (a mirror, still water, any
+  reflection) the player is shown what they look like and may keep it or change any of it (race, gender, physical
+  attributes), told in-world as magic. Characters made before v6 keep what they have.
 - **PvP is opt-in, everywhere.** No player can attack another player who hasn't opted in, in any zone, lawless
   ones included. Local law can still punish PvP between two players who have both opted in. Stage 7's gate tests it.
 - **Players talk (stage 7)**: say and shout nearby, private messages between players, party and guild channels,
