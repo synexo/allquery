@@ -61,7 +61,7 @@ describe('households', () => {
   });
   it('people do not age before version 6', () => {
     const { game } = newGame('age-c', { fixedVersion: 5 }); play(game, ['look']);
-    const c = ctxOf(game), W = game.world, rm = W.room(...W.start(), 0);
+    const c = ctxOf(game), W = game.world, rm = W.room(...W.start());
     if (rm.actor) expect(personNow(c, rm.actor)).toBe(rm.actor);
     expect(play(game, ['age']).join('\n')).not.toMatch(/years old/);
   });

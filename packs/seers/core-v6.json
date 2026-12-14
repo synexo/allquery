@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/seers.schema.json",
+  "pack": "core",
+  "kind": "seers",
+  "since": 6,
+  "description": "People who can foretell what is coming (version 6), systems/prophecy.ts. The id is a person (packs/people).",
+  "entries": [
+    {
+      "id": "cleric",
+      "art": "closes their eyes and prays over your hands",
+      "clarity": 0.6
+    },
+    {
+      "id": "wandering-mage",
+      "art": "traces signs in the air that glow and fade",
+      "clarity": 0.5
+    },
+    {
+      "id": "oracle",
+      "art": "breathes the smoke and speaks in another voice",
+      "clarity": 0.8
+    },
+    {
+      "id": "witch-woman",
+      "art": "throws a handful of bones and reads how they fall",
+      "clarity": 0.5
+    },
+    {
+      "id": "hedge-witch",
+      "art": "stirs a bowl of water and watches the ripples",
+      "clarity": 0.4
+    },
+    {
+      "id": "glow-priest",
+      "art": "stares into the glow until their eyes run",
+      "clarity": 0.6
+    }
+  ]
+}

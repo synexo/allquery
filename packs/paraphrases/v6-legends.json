@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for player legends and prophecy (version 6).",
+  "entries": [
+    {
+      "id": "songs",
+      "verb": "songs",
+      "phrases": [
+        "what songs do people sing about me",
+        "listen to the bard",
+        "are there ballads of my deeds",
+        "hear the tavern songs",
+        "what stories are sung here",
+        "do they sing of heroes"
+      ]
+    },
+    {
+      "id": "prophecy",
+      "verb": "prophecy",
+      "phrases": [
+        "tell me the future",
+        "what does fate hold",
+        "see what is coming",
+        "ask the seer for a prophecy",
+        "read the omens for me",
+        "what will happen to this realm"
+      ]
+    }
+  ]
+}

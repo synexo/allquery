@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of player legends and prophecy (version 6).",
+  "entries": [
+    {
+      "id": "songs",
+      "words": [
+        "songs",
+        "ballads",
+        "sagas",
+        "listen to the songs",
+        "what do they sing",
+        "songs about me"
+      ],
+      "args": "none",
+      "help": "songs (what a town sings of the deeds of players, as the years change them)"
+    },
+    {
+      "id": "prophecy",
+      "words": [
+        "prophecy",
+        "foretell",
+        "fortune",
+        "tell my fortune",
+        "read my fortune",
+        "the future",
+        "omens",
+        "fate"
+      ],
+      "args": "none",
+      "help": "prophecy (a seer tells what is coming for this realm, for a small fee)"
+    }
+  ]
+}

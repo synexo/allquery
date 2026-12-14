@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/songforms.schema.json",
+  "pack": "core",
+  "kind": "songforms",
+  "since": 6,
+  "description": "How a region sings of a player's deed (version 6), systems/legends.ts.",
+  "entries": [
+    {
+      "id": "ballad",
+      "word": "ballad",
+      "weight": 3,
+      "line": "There is a ballad sung here of how {when}{deed}."
+    },
+    {
+      "id": "drinking-song",
+      "word": "drinking song",
+      "weight": 2,
+      "line": "In the taverns they roar a song of how {when}{deed}."
+    },
+    {
+      "id": "lullaby",
+      "word": "lullaby",
+      "weight": 1,
+      "line": "Parents here sing their children to sleep with how {when}{deed}."
+    },
+    {
+      "id": "saga",
+      "word": "saga",
+      "weight": 2,
+      "line": "The old ones tell a long saga of how {when}{deed}."
+    }
+  ]
+}
