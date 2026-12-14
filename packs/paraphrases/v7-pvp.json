@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 7,
+  "description": "Paraphrases for opt-in fights between players (version 7).",
+  "entries": [
+    {
+      "id": "pvp",
+      "verb": "pvp",
+      "phrases": [
+        "turn on player fighting",
+        "I agree to fight other players",
+        "let other players attack me",
+        "turn off player versus player"
+      ]
+    },
+    {
+      "id": "duel",
+      "verb": "duel",
+      "phrases": [
+        "challenge him to a duel",
+        "fight her in a fair duel",
+        "I accept the duel",
+        "duel that player"
+      ]
+    },
+    {
+      "id": "yield",
+      "verb": "yield",
+      "phrases": [
+        "I give up",
+        "surrender the duel",
+        "stop fighting I concede",
+        "admit defeat"
+      ]
+    }
+  ]
+}

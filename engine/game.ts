@@ -48,13 +48,15 @@ export interface Player extends Life {
   known?: Record<string, 1>;
   /** Live events (operator deltas) this player has already been shown. */
   heard?: Record<string, 1>;
-  /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
   /** Stage 7 (shared worlds): players whose talk and letters this player doesn't want, by id. */
   ignores?: string[];
   /** Stage 7: who last spoke to this player privately (for `reply`). */
   replyTo?: string;
   /** Stage 7: this player agrees to fights with other players who also agree (opt-in PvP). */
   pvp?: boolean;
+  /** Stage 7: when this player last struck or was struck by another player (clock ms). */
+  pvpAt?: number;
+  /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
   guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string };
 }
 
