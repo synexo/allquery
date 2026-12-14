@@ -2,6 +2,22 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found in stage 7
+
+- **A shared world is one JSON file**, rewritten whole (debounced, atomic). Fine for a beta; a big world needs a
+  delta log per region, appended, with region snapshots (stage 8, with log compaction).
+- **Decay and the litter limit scan the whole log** each tick or drop. An index of dropped things by owner and
+  region would make them cheap.
+- **Duel challenges and trade windows live in memory**: a server restart forgets an open challenge or trade (nothing
+  moves until it is accepted, so nothing is lost).
+- **Busy places slow by pacing commands**, not by slowing world time there; time dilation (SECURITY.md, the research
+  doc) still applies to the whole world.
+- **Hostile creatures' fights still roll from the public seed**, like raiders and disasters (stage 6 note).
+- **An account is a bearer token in the browser**: no password, email or recovery. Losing the browser's storage
+  loses the characters.
+- **Erasure covers names, carvings, place names and letters**: guild names and petitions stay as written, and an
+  operator should moderate them on request.
+
 ## Found in stage 6
 
 - **A household's heir shows a new name only where people are read through `actorIn`** (describing the room,
@@ -15,7 +31,7 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   still read only news. A song could count toward a title where news never reached.
 - **Breeding is within one kind**: crossbreeds (a mule from a horse and a donkey) would need a pack of crosses.
 - **The heir is the same player**: a player can't choose among children, adopt, or leave things to another
-  player; that needs accounts (stage 7).
+  player. Accounts now exist (stage 7), so this is a matter of rules.
 
 ## Found in stage 5
 
@@ -23,7 +39,7 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   shelter and a home there. The design wants new rooms with addresses like generated ones (an inside, a cellar);
   that needs a room-address scheme for player-made places.
 - **Homes can't be shared or left to another player**: an owner sets open or closed, an abandoned home falls to
-  ruin and can be taken, and since stage 6 a player's child inherits it. Co-owning one needs accounts (stage 7).
+  ruin and can be taken, and since stage 6 a player's child inherits it. A guild can now hold a house together (stage 7), but two players can't co-own one.
 - **The food web is a short list**: predators name what they eat by id or tag (`packs/foodweb`), and over-hunting
   brings them to town for a week. Prey numbers don't recover or crash over seasons, and herbivores don't eat crops.
 - **Disasters come from the public seed**: anyone with the seed can foresee next season's flood. Draw it from the
@@ -87,14 +103,11 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found in stage 1
 
-- **Per-person erasure keys** are designed (SECURITY.md) but need accounts. Stage 7.
-- **Shared worlds**: one world, many players, a server referee for shared finite things (`stock` on kinds is
-  recorded but not enforced), spreading newcomers across many safe starts. Stage 7.
 - **Action durations and time dilation**: the clock has a rate hook; actions don't take time yet. Stage 7.
 - **Events trigger by the player's turn count**; they should trigger by world time or world state once worlds
   are shared.
-- **Operator console**: CLI only. A live console and a web view need accounts and a running world (stage 7).
-- **Mute and ignore** arrive with chat.
+- **Operator console**: CLI only, and it edits files, so the server must be stopped first. A live console and a
+  web view that act on a running world are still to come.
 - **Moderation word list** is short and English-only; matching is whole words with common endings.
 - **Log compaction / region snapshots**: saves grow with every delta. Fine for now; needed before big worlds.
 - **Carrying capacity** is unlimited.

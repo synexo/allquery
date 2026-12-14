@@ -226,6 +226,31 @@ Read it all before changing anything. When you learn something the next session 
   are always vague). Saves nothing but the fee.
 - **Secret layer**: stage 6 adds no secret facts (SECURITY.md says why for each system).
 
+## How the world works (stage 7, generator v7)
+
+- **Version gates** as before: play that changes checks the game's `version >= 7`. Stage 7 adds little to
+  generation (only the `starts` stream); it is about many players in one world.
+- **Shared worlds** (`engine/shared.ts`): `createSharedWorld(save, opts)` runs one `WorldParts`/`DeltaStore` and one
+  clock for every character; each character is a `Game` over it. Systems reach other players only through
+  `c.peers` (online, here, near, find, nameOf, send, ctx, allow); `peers` is absent in single-player games, so every
+  stage 7 verb says something sensible alone. Lines for other players go to their inbox (`poll`).
+- **Server accounts** (`server/worlds.ts`): an account token holds up to eight characters, each with an erasure
+  key; files are named by a hash of the token. Worlds live in `data/worlds/<seed>/world.json`. Calls:
+  `/api/account`, `characters`, `character`, `rename`, `erase`, `play`, `act` (with `inputs` for batches), `poll`,
+  `leave`, and `GET /api/sync?seed=&since=` (public deltas only, `isPublic`). The old `/api/open` and `/api/send`
+  are a world for one session, as before.
+- **Hooks**: `takeHooks` and `dropHooks` (systems/core.ts) refuse a take or a drop; `homeGuestHooks`
+  (building.ts) shelters guests in a home; `fightHooks` (combat.ts) take over `attack` when the target is a player.
+- **PvP** (`systems/pvp.ts`): opt-in everywhere (`pvp on`), never in a sanctuary unless it is a duel both
+  accepted; fights between players are non-lethal and touch only the two players' hp (Nemesis rules hold).
+- **Fellowship** (`systems/fellowship.ts`): parties, guilds (`guild:<n>`), trade windows (in memory until
+  accepted, then one step), newcomer home claims (`claim` prop, `CLAIM_WEEKS`), petitions (`packs/petitions`).
+- **Scale** (`engine/shared.ts`, `systems/upkeep.ts`): busy regions answer `wait` (pacing, `LOAD_*`), things a
+  player drops decay after `DECAY_DAYS` (moved to `decay`), `LITTER_LIMIT` per player per region, hidden caches
+  per player (`@<pid>`), `revertPlayer` with `revertCascade` so the log still conserves.
+- **Erasure** (`engine/seal.ts`, `store.useSeals`): player text naming a character is sealed under their key; with
+  the key gone it opens as `ERASED`. Never store a token or a key in a world file.
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -256,6 +281,8 @@ npm run golden:browsers         # cross-browser hashes (needs: npx playwright in
 npm run operator -- <session> <seed> inspect 0,0,0   # operator console (usage at the top of scripts/operator.ts)
 npm run reconcile                # nightly: conservation over every save in ./data (exit 1 on problems)
 ALLQUERY_ACTOR_MEMORY=off npm start  # actor tiers and gossip off (on by default; see stage 3)
+npm run operator -- world <seed> revert-player <id> --as <you> --reason "..."   # a shared world (stage 7)
+npm run sim -- --crowd 12        # twelve bots in one shared world per seed
 npm run contact                  # contact sheets of every art kit, as PNG and text, in ./contact
 npm run intent -- "grab the rock"   # what the advisor's intent model makes of some words (--check: accuracy)
 ```
@@ -305,6 +332,11 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Breeding, natures, summons, constructs | `tests/bonds6.test.ts` | you add a nature, a binding or anything about young ones |
 | Aging and generations | `tests/aging.test.ts` | you change ages, lifespans or what passes to an heir |
 | Legends and prophecy | `tests/legends.test.ts` | you add a song form, a drift, a seer or an omen |
+| Shared worlds and talk | `tests/shared.test.ts` | you change what players see of each other or how talk reaches them |
+| Parties, guilds, trade, claims, petitions | `tests/fellowship.test.ts` | you add a group rule, a petition or a way to trade |
+| PvP and duels | `tests/pvp.test.ts` | you change who may fight whom, or law over fights |
+| Scale: caches, load, litter, decay, revert, erasure | `tests/world7.test.ts` | you add anything per player, anything that decays or anything a revert must undo |
+| Stage 7 gate over HTTP | `tests/gate-stage7.test.ts` | you add a shared-world API call or anything two clients must agree on |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -318,7 +350,11 @@ unique, and world stats in sane ranges.
   crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs),
   survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals), pilgrim (follows roads), mage (powers, gods, wishes, portals), settler (builds and
   farms), rider (buys a mount and travels), courtier (identity, companions, lore and the throne), engineer (machines and
-  producers), banker (banks, debt, fences, war and seers) and keeper (breeding, bindings, vessels, age and songs). `state.memo` keeps a bot's notes between turns.
+  producers), banker (banks, debt, fences, war and seers), keeper (breeding, bindings, vessels, age and songs), social (talk,
+  parties, guilds, trades, letters) and duellist (pvp and duels). `state.memo` keeps a bot's notes between turns;
+  `state.me` and `state.others` name the players in a shared world.
+- **A crowd** (`simulateCrowd`, `npm run sim -- --crowd N`): many bots in one shared world taking turns, checked
+  for conservation, unique ids, bounds and that a reload shows every player the same room.
 - **Add an invariant**: a check in `checkTurn` (every turn) or `checkWorld` (periodic), with a message that
   says what broke. Economy and politics invariants go here as those systems arrive.
 - CI runs scenarios and every bot on two seeds; `ALLQUERY_SIM_TURNS` and `ALLQUERY_SWEEP` raise the counts.
@@ -342,15 +378,15 @@ generation). 3. `npm run lock`. 4. `npm run check`. 5. After a version bump, `np
 | Secret generation layer with a server-held key | **Done**: `engine/secrets.ts`, SEARCH caches, tests |
 | Integer addresses with stated bounds | **Done**: `engine/coords.ts`, edge exits, golden corners |
 | People by id, names at read time | **Done**: `ident` deltas, ids in history |
-| A key per person for erasure | **Designed**, not built: SECURITY.md; needs accounts (stage 7) |
-| Shared-world time: server clock, durations, time dilation | **Partly**: server clock done; durations and dilation designed (stage 7) |
+| A key per person for erasure | **Done**: a key per character, sealed player text (`engine/seal.ts`), `/api/erase` |
+| Shared-world time: server clock, durations, time dilation | **Partly**: server clock done, busy regions pace commands; durations and true time dilation not built |
 | Conservation and anti-duplication | **Done**: atomic transfers, unique delta ids, faucet registry, a money ledger with faucets and sinks, nightly reconciliation (`npm run reconcile`) |
 | Kill switches | **Done**: `ALLQUERY_DISABLE` turns verbs or effects off |
 | Moderation of player text | **Done** for carvings and names, plus REPORT; chat moderation comes with chat |
-| Operator tools with an audit log | **Done** as a CLI (`server/operator.ts`): inspect, revert (delta, player, since a time), moderate, freeze, move, live events, gaps; a live web console comes with accounts (stage 7) |
+| Operator tools with an audit log | **Done** as a CLI (`server/operator.ts`): inspect, revert (delta, player, since a time), moderate, freeze, move, live events, gaps; a live web console is still to come |
 | Structured scene messages | **Done**: `engine/protocol.ts`, with `alt` text and tappable `options` |
-| Safe newcomer starts | **Partly**: lawful sanctuary start, and the guide steers newcomers toward the nearest settlement; spreading newcomers over many starts needs shared worlds (stage 7) |
-| Rule for shared finite things | **Partly**: shop stock is shared or per player (`stock` on kinds) with contention tests; full enforcement when worlds are shared (stage 7) |
+| Safe newcomer starts | **Done**: lawful sanctuary starts that spread out when crowded, PvP opt-in, newcomer home claims, and the guide steers newcomers toward the nearest settlement |
+| Rule for shared finite things | **Done**: one store per shared world referees shop stock (`stock` on kinds), caches are per player, loot turns per party |
 
 ## Actors and the Nemesis patent
 

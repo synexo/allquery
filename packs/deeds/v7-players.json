@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 7,
+  "description": "Deeds between players in a shared world (version 7).",
+  "entries": [
+    {
+      "id": "found-guild",
+      "values": {
+        "industry": 1,
+        "loyalty": 1
+      },
+      "verbs": [
+        "founded",
+        "chartered",
+        "raised the banner of"
+      ],
+      "sizes": [
+        "{what}",
+        "the guild {what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "win-duel",
+      "values": {
+        "valour": 1,
+        "courage": 1
+      },
+      "verbs": [
+        "bested",
+        "beat in a fair duel",
+        "humbled"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} before a crowd"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "attack-player",
+      "values": {
+        "cruelty": 1,
+        "lawfulness": -1
+      },
+      "verbs": [
+        "attacked",
+        "waylaid",
+        "beat"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} on the road"
+      ],
+      "spreads": true
+    }
+  ]
+}

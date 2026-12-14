@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 7,
+  "description": "Verbs of opt-in fights between players (version 7).",
+  "entries": [
+    {
+      "id": "pvp",
+      "words": [
+        "pvp",
+        "player fights",
+        "fight players",
+        "pvp mode"
+      ],
+      "args": "text",
+      "help": "pvp on, pvp off (agree or not to fights with other players who agree)"
+    },
+    {
+      "id": "duel",
+      "words": [
+        "duel",
+        "challenge",
+        "challenge to a duel",
+        "accept duel",
+        "accept challenge"
+      ],
+      "args": "text",
+      "help": "duel <player> (challenge; they answer duel <you> to accept)"
+    },
+    {
+      "id": "yield",
+      "words": [
+        "yield",
+        "surrender",
+        "give up the fight",
+        "concede"
+      ],
+      "args": "none",
+      "help": "yield (end a duel you are losing)"
+    }
+  ]
+}

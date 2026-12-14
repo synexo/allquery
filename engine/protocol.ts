@@ -50,6 +50,8 @@ export interface Hello {
   generator: number;
   /** Hash of every loaded pack entry (Registry.hash()). */
   packs: string;
+  /** Stage 7: the server hosts shared worlds with accounts (POST /api/account and the calls after it). */
+  shared?: boolean;
 }
 
 export interface Status {
@@ -72,6 +74,12 @@ export interface TurnResult {
   /** The generator queries this turn made (shown to curious players). */
   queries: string[];
   status: Status;
+  /** Shared worlds: players online in this world now. */
+  online?: number;
+  /** Shared worlds: a busy region asks the client to wait this long (ms) before the next command. */
+  wait?: number;
+  /** Shared worlds: how many commands of a batch ran. */
+  done?: number;
 }
 
 /** What a front end talks to. Local (engine in the client) and remote (server) both implement it. */
@@ -81,5 +89,7 @@ export interface Session {
   /** Send one line the player typed. */
   send(input: string): Promise<TurnResult>;
   /** Where this session runs, for display. */
-  readonly where: 'local' | 'server';
+  readonly where: 'local' | 'server' | 'shared';
+  /** Shared worlds: talk and news that arrived since the last turn (clients ask every few seconds). */
+  poll?(): Promise<Message[]>;
 }

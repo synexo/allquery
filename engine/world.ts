@@ -42,6 +42,12 @@ export interface WorldOptions {
   realmVersion?: (bx: number, by: number) => number;
   /** Things the deltas created (by events or actions): their kind and the version they were made at. */
   spawned?: (id: string) => { kind: string; at: string; v: number } | undefined;
+  /**
+   * Stage 7: regions made sanctuary because a shared world opened a new lawful
+   * start there (engine/shared.ts). Only regions nobody had seen are ever added,
+   * so no place a player knew changes its law.
+   */
+  sanctuaries?: (rx: number, ry: number) => boolean;
 }
 
 export interface Region {
@@ -583,6 +589,20 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     }
     return [0, 0, 0];
   }
+  /**
+   * Stage 7: a lawful start inside region rx,ry (a shared world opens more than
+   * one so newcomers spread out): the open ground nearest its middle, with no
+   * site or settlement on it, or its middle when there is none.
+   */
+  function startIn(rx: number, ry: number): [number, number, number] {
+    const cx = rx * REGION_SIZE + (REGION_SIZE >> 1), cy = ry * REGION_SIZE + (REGION_SIZE >> 1);
+    for (let rad = 0; rad < REGION_SIZE >> 1; rad++) for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== rad) continue;
+      const x = cx + dx, y = cy + dy;
+      if (V1_START_BIOMES.includes(biomeAt(x, y)) && !siteAt(x, y) && !places.settlementAt(x, y)) return [x, y, 0];
+    }
+    return [cx, cy, 0];
+  }
 
   // ---------- law ----------
   /**
@@ -595,7 +615,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   function lawAt(x: number, y: number): 'sanctuary' | 'local' {
     const [sx, sy] = start();
     const [rx, ry] = regionCoords(x, y), [srx, sry] = regionCoords(sx, sy);
-    return Math.max(Math.abs(rx - srx), Math.abs(ry - sry)) <= SANCTUARY_RADIUS ? 'sanctuary' : 'local';
+    if (Math.max(Math.abs(rx - srx), Math.abs(ry - sry)) <= SANCTUARY_RADIUS) return 'sanctuary';
+    return opts.sanctuaries?.(rx, ry) ? 'sanctuary' : 'local';
   }
 
   // ---------- latent properties ----------
@@ -608,7 +629,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
     genres, places, society, powers, lore,
-    findWater, findSite, start, lawAt, latents, nameFrom, phrases,
+    findWater, findSite, start, startIn, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,
   };

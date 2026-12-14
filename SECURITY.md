@@ -63,16 +63,23 @@ The key itself is never revealed; rotating it changes only secrets nobody has fo
 ## Players and their data
 
 - History stores player ids, never names; names are looked up when shown (`ident` deltas).
-- **Erasure (designed, stage 7)**: each person gets their own key; their personal data (name, player text) is
-  stored encrypted under it, so deleting the key erases them everywhere, history included, without rewriting
-  the log. Until accounts exist, the operator can hide or replace any player text (`moderate`).
-- A session id is a private token; the character id in history is a different, public id.
+- **Erasure (stage 7)**: each character in a shared world has its own key (in its account file). Their name,
+  carvings, place names and letters are sealed under it (`engine/seal.ts`, HMAC-SHA-256 as a stream), so
+  deleting the character deletes the key and their words read as "[erased]" everywhere, history included,
+  without rewriting the log. The operator can still hide or replace any player text (`moderate`).
+- A session id or account token is a private bearer token; account files are named by a hash of the token and
+  never hold it. The character id in history is a different, public id.
+- `GET /api/sync` publishes only public deltas: reports, aliases, letters and secret spawns stay on the server.
+- **Per-player secret facts (stage 7)**: in a shared world a hidden cache is found once per player (its id ends in
+  the finder's id), so one player finding it spoils nothing for another. Stage 7 systems add no other secret
+  facts: parties, guilds, trades, petitions, duels and litter are public by nature.
 
 ## Abuse and safety
 
 - Player text is checked (`engine/moderation.ts`): length limits, no links, no control characters, a word list
   in `packs/moderation/`. Players can REPORT anything; operators review reports.
-- Rate limit: 10 commands burst, 4 a second per session. Request bodies over 64 KB are refused.
+- Rate limit: 10 commands burst, 4 a second per session (per account token in shared worlds). Busy regions also
+  ask clients to wait (`wait`), and a batch of commands counts each one against the limit. Request bodies over 64 KB are refused.
 - Kill switch: `ALLQUERY_DISABLE=verb,effect` switches a verb or event effect off without a deploy.
 - Operator actions (`npm run operator`) append to `<data>/audit.log` and never delete history: a revert or a
   moderation is itself a delta.

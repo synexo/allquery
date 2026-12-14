@@ -25,6 +25,8 @@ export interface Art4 {
   things: { id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[] }[];
   person: { id: string; body: string; cloak: number; ill: boolean } | null;
   travellers: { id: string; body: string; beast: string | null; cloak: number }[];
+  /** Stage 7: other players standing here (shared worlds), drawn as figures in the foreground. */
+  players?: { id: string; body: string; cloak: number }[];
   creatures: { id: string; kind: string; tags: string[]; boss: boolean }[];
   /** Marks on the scene itself: overlay part ids ('trap:sprung', 'house:owned', 'plague:mark'). */
   marks: string[];
@@ -96,6 +98,7 @@ export function renderScene(sc: Scene4, kitAny: ArtKit | null, opts: { eyesClose
   const people = kit.people();
   if (a.person) person(cv, kit, a.person.body, a.person.id, a.person.cloak, a.person.ill, 86, 90, light, G.accent, null);
   a.travellers.forEach((t, i) => person(cv, kit, t.body, t.id, t.cloak, false, 104 + i * 12, 91, light, G.accent, t.beast));
+  (a.players ?? []).slice(0, 4).forEach((p, i) => person(cv, kit, p.body, p.id, p.cloak, false, 30 + i * 12, 94, light, G.accent, null));
   void people;
 
   // a rare place has a light of its own: motes that drift, more the rarer it is

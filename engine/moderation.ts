@@ -4,8 +4,8 @@
  *
  * This is the first line only. Moderators can also hide or replace any text
  * after the fact with a `moderate` delta, players can REPORT what they see, and
- * history stores author ids, never names (see deltas.ts). Mute and ignore come
- * with player chat (stage 7).
+ * history stores author ids, never names (see deltas.ts). Since stage 7 talk and
+ * letters pass here too, and players can ignore each other (systems/talk.ts).
  *
  * Word lists live in packs (kind `moderation`), so they grow without code.
  */
@@ -13,7 +13,7 @@ import type { Registry } from './packs.js';
 
 export interface ModerationDef { id: string; words: string[]; [k: string]: unknown }
 
-export const LIMITS = { name: 40, carve: 60, report: 200, rumour: 100 } as const;
+export const LIMITS = { name: 40, carve: 60, report: 200, rumour: 100, say: 200, letter: 500 } as const;
 
 export type TextCheck = { ok: true; text: string } | { ok: false; reason: string };
 

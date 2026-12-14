@@ -14,6 +14,7 @@ export type * from './types.js';
 export { render as renderPixels, W as PIXEL_W, H as PIXEL_H } from './render/pixel.js';
 export * from './protocol.js';
 export * from './session.js';
+export * from './shared.js';
 export * from './clock.js';
 export * from './coords.js';
 export * from './secrets.js';
@@ -36,3 +37,4 @@ export { renderScene, animates, bodyOf, type Art4, type Scene4 } from './art/sce
 export { renderArt, ART_SIZE, type ArtSpec, type MapSpec, type CloseupSpec, type PortraitSpec } from './art/views.js';
 export { artKit, ART_V, type ArtKit, type PaletteDef } from './art/kit.js';
 export type { PartDef } from './art/sprite.js';
+export * from './seal.js';

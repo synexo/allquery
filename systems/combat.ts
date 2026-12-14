@@ -125,12 +125,18 @@ function weaponFor(c: GameContext, ranged: boolean): { o: Thing | null; w: { dam
   return any ? { o: any, w: c.world.kindDef(any.kind).weapon! } : null;
 }
 
+/** Stage 7: a later system may take an attack aimed at someone who isn't a creature (another player). */
+export const fightHooks: ((c: GameContext, words: string[], ranged: boolean) => Line[] | null)[] = [];
+/** The weapon a player fights with, for systems that resolve fights of their own. */
+export function weaponOf(c: GameContext, ranged: boolean) { return weaponFor(c, ranged); }
+
 function attack(c: GameContext, i: Intent, ranged: boolean): Line[] {
   if (!v3(c)) return say('You think better of it.');
   ensureLife(c);
   const v = vowed(c, ranged ? 'shoot' : 'attack');
   if (v) return say('You swore a ' + v.word + '\'s vow: ' + v.text);
   const words = i.text.toLowerCase().split(/\s+(?:with|using)\s+/)[0]!.split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  if (c.version >= 7) for (const h of fightHooks) { const r = h(c, words, ranged); if (r) return r; }
   const k = findCreature(c, words);
   if (!k) {
     const a = c.actorHere();

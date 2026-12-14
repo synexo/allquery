@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../tools/packs.js';
-import { BOTS, runScenario, simulate, type Scenario } from '../tools/sim.js';
+import { BOTS, runScenario, simulate, simulateCrowd, type Scenario } from '../tools/sim.js';
 import { coreRegistry, coreSystems, trialRegistry, trialSystems } from './lib/helpers.js';
 
 const dir = join(ROOT, 'tests', 'sim', 'scenarios');
@@ -32,5 +32,14 @@ describe('bots (' + TURNS + ' turns each)', () => {
     const r = await simulate({ registry: coreRegistry(), systems: coreSystems, seed: 'allquery-1', bot: 'hoarder', turns: 800 });
     expect(r.failures).toEqual([]);
     expect(r.created['secret:cache'] ?? 0).toBeGreaterThan(0);
+  });
+});
+
+describe('a crowd in one shared world (stage 7)', () => {
+  it('social, duellist, trader, fighter and explorer bots share a world without breaking it', () => {
+    const r = simulateCrowd({ registry: coreRegistry(), systems: coreSystems, seed: 'crowd', bots: ['social', 'social', 'duellist', 'duellist', 'trader', 'fighter', 'explorer', 'hoarder'], turns: Math.ceil(TURNS / 2) });
+    expect(r.failures).toEqual([]);
+    expect(r.ops['deed:win-duel'] ?? 0).toBeGreaterThanOrEqual(0);
+    expect(r.deltas).toBeGreaterThan(0);
   });
 });

@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 7,
+  "description": "Verbs of talk between players in a shared world (version 7).",
+  "entries": [
+    {
+      "id": "say",
+      "words": [
+        "say",
+        "utter",
+        "say aloud",
+        "say out loud"
+      ],
+      "args": "line",
+      "help": "say <words> (everyone in this room hears you)"
+    },
+    {
+      "id": "shout",
+      "words": [
+        "shout",
+        "yell",
+        "holler",
+        "bellow",
+        "cry out",
+        "call out"
+      ],
+      "args": "line",
+      "help": "shout <words> (heard a few rooms away)"
+    },
+    {
+      "id": "emote",
+      "words": [
+        "emote",
+        "pose",
+        "gesture",
+        "act out"
+      ],
+      "args": "line",
+      "help": "emote <what you do> (emote waves: the room sees \"Ana waves.\")"
+    },
+    {
+      "id": "tell",
+      "words": [
+        "tell",
+        "whisper to",
+        "message",
+        "msg",
+        "pm",
+        "dm",
+        "send a message to",
+        "private message"
+      ],
+      "args": "line",
+      "help": "tell <player> <words> (a private message to someone online)"
+    },
+    {
+      "id": "reply",
+      "words": [
+        "reply",
+        "respond",
+        "answer back",
+        "write back"
+      ],
+      "args": "line",
+      "help": "reply <words> (back to whoever last told you something)"
+    },
+    {
+      "id": "who",
+      "words": [
+        "who",
+        "who is online",
+        "who is here",
+        "who else is here",
+        "players",
+        "online",
+        "who is around"
+      ],
+      "args": "none",
+      "help": "who (other players in the world now)"
+    },
+    {
+      "id": "ignore",
+      "words": [
+        "ignore",
+        "mute",
+        "block"
+      ],
+      "args": "text",
+      "help": "ignore <player> (stop hearing them: talk and letters)"
+    },
+    {
+      "id": "unignore",
+      "words": [
+        "unignore",
+        "unmute",
+        "unblock",
+        "stop ignoring"
+      ],
+      "args": "text",
+      "help": "unignore <player>"
+    },
+    {
+      "id": "post",
+      "words": [
+        "post",
+        "post letter",
+        "post a letter",
+        "post a letter to",
+        "mail",
+        "mail a letter",
+        "send a letter",
+        "send letter",
+        "write a letter to",
+        "write letter to",
+        "write a letter",
+        "write letter"
+      ],
+      "args": "line",
+      "help": "post <player> <letter> (from a town; reaches them even while they are away)"
+    }
+  ]
+}

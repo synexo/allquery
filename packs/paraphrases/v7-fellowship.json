@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 7,
+  "description": "Paraphrases for parties, guilds, trade, claims and petitions (version 7).",
+  "entries": [
+    {
+      "id": "invite",
+      "verb": "invite",
+      "phrases": [
+        "invite her to my party",
+        "ask him to come along with me",
+        "bring this player into my group",
+        "let them travel with my party"
+      ]
+    },
+    {
+      "id": "ginvite",
+      "verb": "ginvite",
+      "phrases": [
+        "invite him into my guild",
+        "recruit this player to the guild",
+        "bring her into our guild",
+        "make them a guild member"
+      ]
+    },
+    {
+      "id": "join",
+      "verb": "join",
+      "phrases": [
+        "join their party",
+        "accept the invitation",
+        "yes I will join you",
+        "become part of their group"
+      ]
+    },
+    {
+      "id": "quit",
+      "verb": "quit",
+      "phrases": [
+        "leave my party",
+        "quit the guild",
+        "I want to go my own way",
+        "stop being in this group"
+      ]
+    },
+    {
+      "id": "psay",
+      "verb": "psay",
+      "phrases": [
+        "tell my party we should go north",
+        "message everyone in my party",
+        "let the group know I found water",
+        "chat with my party"
+      ]
+    },
+    {
+      "id": "gsay",
+      "verb": "gsay",
+      "phrases": [
+        "tell my guild about the dragon",
+        "message the whole guild",
+        "let the guild know I am back",
+        "chat with my guildmates"
+      ]
+    },
+    {
+      "id": "fellows",
+      "verb": "fellows",
+      "phrases": [
+        "show my party members",
+        "show my guild members",
+        "list my guildmates",
+        "list my group and where they are"
+      ]
+    },
+    {
+      "id": "loot",
+      "verb": "loot",
+      "phrases": [
+        "share the loot in turns",
+        "set the party loot rule",
+        "let anyone take the spoils",
+        "how does my party split loot"
+      ]
+    },
+    {
+      "id": "promote",
+      "verb": "promote",
+      "phrases": [
+        "make him an officer",
+        "raise her rank in the guild",
+        "give this member a higher rank",
+        "promote them to leader"
+      ]
+    },
+    {
+      "id": "demote",
+      "verb": "demote",
+      "phrases": [
+        "lower his rank",
+        "take away her officer rank",
+        "make them a plain member again",
+        "demote this officer"
+      ]
+    },
+    {
+      "id": "tithe",
+      "verb": "tithe",
+      "phrases": [
+        "give five coins to the guild",
+        "put money in the guild treasury",
+        "donate to my guild",
+        "pay the guild some coin"
+      ]
+    },
+    {
+      "id": "draw",
+      "verb": "draw",
+      "phrases": [
+        "take ten coins from the guild treasury",
+        "withdraw coin from the guild",
+        "get money out of the treasury",
+        "draw guild funds"
+      ]
+    },
+    {
+      "id": "gclaim",
+      "verb": "gclaim",
+      "phrases": [
+        "give my house to the guild",
+        "make my home a guild house",
+        "let the guild use my home",
+        "claim this home for the guild"
+      ]
+    },
+    {
+      "id": "trade",
+      "verb": "trade",
+      "phrases": [
+        "trade with this player",
+        "offer my sword to her",
+        "exchange goods with him",
+        "open a trade with them"
+      ]
+    },
+    {
+      "id": "petition",
+      "verb": "petition",
+      "phrases": [
+        "ask the court for a pardon",
+        "petition for a guild charter",
+        "appeal to the ruler",
+        "plead my case to the court"
+      ]
+    },
+    {
+      "id": "laws-v7",
+      "verb": "laws",
+      "phrases": [
+        "who makes the rules in this land",
+        "what rules apply to us here",
+        "who is in charge of the law here",
+        "which rules hold in this realm"
+      ]
+    }
+  ]
+}

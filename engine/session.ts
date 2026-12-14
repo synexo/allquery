@@ -46,6 +46,30 @@ export interface SessionOptions {
   fixedVersion?: number;
 }
 
+/** Where a player stands and how the world is, for the status bar (engine/protocol.ts). */
+export function statusOf(game: Game): Status {
+  const a = game.address();
+  return { seed: game.seed, region: a.region, x: a.x, y: a.y, z: a.z, v: a.v, changes: game.deltaCount(), woke: game.player.woke, law: game.world.lawAt(a.x, a.y), hour: game.ctx.hour() };
+}
+
+function sceneMessage(game: Game): Message {
+  const a = game.address();
+  return { kind: 'scene', scene: game.scene(), caption: a.region + ' · ' + a.x + ', ' + a.y + (a.z ? ', ' + a.z : ''), alt: game.sceneAlt() };
+}
+
+/** Turn engine lines into protocol messages, putting a picture just before each room description. */
+export function messagesFor(game: Game, lines: Line[]): { messages: Message[]; meta: Line[] } {
+  const messages: Message[] = [], meta: Line[] = [];
+  let pictured = false;
+  for (const l of lines) {
+    if (l.t === 'meta') { meta.push(l); continue; }
+    if (l.t === 'title' && !pictured) { messages.push(sceneMessage(game)); pictured = true; }
+    if (l.t === 'art' && l.art) { messages.push({ kind: 'art', art: l.art, alt: l.s }); continue; }
+    messages.push(l.opts?.length ? { kind: 'text', style: l.t, text: l.s, options: l.opts } : { kind: 'text', style: l.t, text: l.s });
+  }
+  return { messages, meta };
+}
+
 export function createSessionCore(opts: SessionOptions) {
   let game: Game;
 
@@ -59,28 +83,8 @@ export function createSessionCore(opts: SessionOptions) {
     opts.storage.setLast?.(seed);
   }
 
-  function status(): Status {
-    const a = game.address();
-    return { seed: game.save().seed, region: a.region, x: a.x, y: a.y, z: a.z, v: a.v, changes: game.deltaCount(), woke: game.player.woke, law: game.world.lawAt(a.x, a.y), hour: game.ctx.hour() };
-  }
-
-  function sceneMessage(): Message {
-    const a = game.address();
-    return { kind: 'scene', scene: game.scene(), caption: a.region + ' · ' + a.x + ', ' + a.y + (a.z ? ', ' + a.z : ''), alt: game.sceneAlt() };
-  }
-
-  /** Turn engine lines into messages, putting a picture just before each room description. */
-  function toMessages(lines: Line[]): { messages: Message[]; meta: Line[] } {
-    const messages: Message[] = [], meta: Line[] = [];
-    let pictured = false;
-    for (const l of lines) {
-      if (l.t === 'meta') { meta.push(l); continue; }
-      if (l.t === 'title' && !pictured) { messages.push(sceneMessage()); pictured = true; }
-      if (l.t === 'art' && l.art) { messages.push({ kind: 'art', art: l.art, alt: l.s }); continue; }
-      messages.push(l.opts?.length ? { kind: 'text', style: l.t, text: l.s, options: l.opts } : { kind: 'text', style: l.t, text: l.s });
-    }
-    return { messages, meta };
-  }
+  const status = (): Status => statusOf(game);
+  const toMessages = (lines: Line[]) => messagesFor(game, lines);
 
   function result(messages: Message[], queries: string[]): TurnResult {
     opts.storage.store(game.save());

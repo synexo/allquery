@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 7,
+  "description": "Verbs of parties, guilds, trade between players, claims and petitions (version 7).",
+  "entries": [
+    {
+      "id": "invite",
+      "words": [
+        "invite",
+        "party invite",
+        "invite to party",
+        "ask to join"
+      ],
+      "args": "text",
+      "help": "invite <player> (to your party)"
+    },
+    {
+      "id": "ginvite",
+      "words": [
+        "guild invite",
+        "invite to guild",
+        "recruit"
+      ],
+      "args": "text",
+      "help": "guild invite <player> (officers bring players into your guild)"
+    },
+    {
+      "id": "join",
+      "words": [
+        "join",
+        "join party",
+        "join guild",
+        "accept invite",
+        "accept invitation"
+      ],
+      "args": "text",
+      "help": "join (accept an invitation to a party or guild)"
+    },
+    {
+      "id": "quit",
+      "words": [
+        "quit",
+        "leave party",
+        "quit party",
+        "leave guild",
+        "quit guild",
+        "leave group"
+      ],
+      "args": "text",
+      "help": "leave party, leave guild"
+    },
+    {
+      "id": "psay",
+      "words": [
+        "psay",
+        "party say",
+        "party chat",
+        "tell party",
+        "say to party"
+      ],
+      "args": "line",
+      "help": "party say <words> (your party hears you anywhere)"
+    },
+    {
+      "id": "gsay",
+      "words": [
+        "gsay",
+        "guild say",
+        "guild chat",
+        "tell guild",
+        "say to guild"
+      ],
+      "args": "line",
+      "help": "guild say <words> (your guild hears you anywhere)"
+    },
+    {
+      "id": "fellows",
+      "words": [
+        "fellows",
+        "my party",
+        "my guild",
+        "party members",
+        "guild members",
+        "who is in my party"
+      ],
+      "args": "none",
+      "help": "fellows (your party and guild, where they are and what they did last)"
+    },
+    {
+      "id": "loot",
+      "words": [
+        "loot",
+        "loot rule",
+        "loot rules",
+        "share loot"
+      ],
+      "args": "text",
+      "help": "loot turns, loot free (how your party shares what kills leave)"
+    },
+    {
+      "id": "promote",
+      "words": [
+        "promote",
+        "raise rank"
+      ],
+      "args": "text",
+      "help": "promote <member> (a guild's leader raises a rank)"
+    },
+    {
+      "id": "demote",
+      "words": [
+        "demote",
+        "lower rank"
+      ],
+      "args": "text",
+      "help": "demote <member>"
+    },
+    {
+      "id": "tithe",
+      "words": [
+        "tithe",
+        "donate",
+        "pay into treasury",
+        "guild deposit"
+      ],
+      "args": "text",
+      "help": "tithe <n> (put coin into your guild's treasury)"
+    },
+    {
+      "id": "draw",
+      "words": [
+        "draw",
+        "draw from treasury",
+        "guild withdraw",
+        "take from treasury"
+      ],
+      "args": "text",
+      "help": "draw <n> (officers take coin from the guild's treasury)"
+    },
+    {
+      "id": "gclaim",
+      "words": [
+        "guild claim",
+        "give home to guild",
+        "guild house"
+      ],
+      "args": "none",
+      "help": "guild claim (give the home you stand in to your guild)"
+    },
+    {
+      "id": "trade",
+      "words": [
+        "trade",
+        "trade with",
+        "barter with",
+        "haggle with",
+        "swap with"
+      ],
+      "args": "text",
+      "help": "trade with <player>, trade offer <thing|n coin>, trade accept, trade cancel"
+    },
+    {
+      "id": "petition",
+      "words": [
+        "petition",
+        "petition the court",
+        "appeal to",
+        "plead with the court"
+      ],
+      "args": "text",
+      "help": "petition pardon, petition charter <guild name>, petition hearing (at a town's square)"
+    }
+  ]
+}

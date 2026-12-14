@@ -51,14 +51,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # the browser download sometimes stalls: give each try a time limit and try up to three times
+      # the browser download sometimes stalls: give each try a time limit and try up to three times.
+      # A stalled try can leave apt holding its lock, so clear that before the next one.
       - name: Install browsers
-        timeout-minutes: 20
+        timeout-minutes: 25
         shell: bash
         run: |
           for i in 1 2 3; do
-            timeout 360 npx playwright install --with-deps chromium firefox webkit && exit 0
+            timeout -k 15 360 npx playwright install --with-deps chromium firefox webkit && exit 0
             echo "Browser install try $i stalled or failed; trying again."
+            sudo pkill -f 'apt-get|dpkg' || true
+            for w in $(seq 1 60); do sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock >/dev/null 2>&1 || break; sleep 2; done
+            sudo dpkg --configure -a || true
           done
           exit 1
       - run: npm run golden:browsers

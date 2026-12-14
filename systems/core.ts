@@ -11,6 +11,7 @@ import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.j
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
+import type { Thing } from '../engine/world.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
@@ -200,6 +201,8 @@ export const coreSystem: System = {
       const out: Line[] = [];
       for (const s of chosen) {
         if (!s.o.portable) { out.push({ t: 'text', s: 'The ' + s.o.name + ' won\'t budge.' }); continue; }
+        const no = takeHooks.map((h) => h(c, s.o)).find((x) => x);
+        if (no) { out.push({ t: 'text', s: no }); continue; }
         if (!c.transfer(s.o.id, placeOf(c, s), c.invKey)) { out.push({ t: 'text', s: 'The ' + s.o.name + ' is gone.' }); continue; }
         c.player.last = s.o.id;
         c.q('delta.write(' + s.o.id + ' → inventory)');
@@ -212,6 +215,8 @@ export const coreSystem: System = {
       const r = c.resolve(i.object, pool);
       if ('err' in r) return say('text', r.all ? 'You carry nothing.' : r.err.replace('see no', 'have no').replace(' here', ''));
       return r.list.map((s) => {
+        const no = dropHooks.map((h) => h(c, s.o)).find((x) => x);
+        if (no) return { t: 'text', s: no } as Line;
         if (!c.transfer(s.o.id, c.invKey, c.key())) return { t: 'text', s: 'You no longer have the ' + s.o.name + '.' } as Line;
         c.q('delta.write(' + s.o.id + ' → room ' + c.key() + ')');
         return { t: 'text', s: 'You put down the ' + s.o.name + '.' } as Line;
@@ -231,6 +236,7 @@ export const coreSystem: System = {
       c.q('describe(object ' + o.id + ', writing)');
       const board = boardText(c, o.kind);
       if (board) return board;
+      for (const h of readHooks) { const r = h(c, o); if (r) return r; }
       if (o.readable && o.facts) c.learn(o.facts);
       return say('text', o.readable && o.text ? o.text : 'There is nothing written on the ' + o.name + '.');
     },
@@ -289,6 +295,7 @@ export const coreSystem: System = {
     report: (c, i) => {
       const text = i.text.trim().slice(0, 200);
       if (!text) return say('text', 'Report what? Say what is wrong, for example: report the name of this place is rude');
+      for (const h of reportHooks) { const r = h(c, text); if (r) return r; }
       const target = c.store.nameOf(c.key())?.did ?? c.store.carvings(c.key()).at(-1)?.did ?? 'room:' + c.key();
       c.record({ op: 'report', target, text });
       return say('text', 'Thank you. A moderator will look at it.');
@@ -329,6 +336,15 @@ export const coreSystem: System = {
   },
 };
 
+/** Stage 7: a report about something a later system owns (a player's words). Null when it isn't theirs. */
+/** Stage 7: a system may refuse a take (claims, a party's turns at loot) with a reason. */
+/** Stage 7: a system may refuse a drop (a player's limit on things left lying in one region) with a reason. */
+export const dropHooks: ((c: GameContext, o: Thing) => string | null)[] = [];
+export const takeHooks: ((c: GameContext, o: Thing) => string | null)[] = [];
+export const reportHooks: ((c: GameContext, text: string) => Line[] | null)[] = [];
+/** Stage 7: later systems that write on things (a player's letter) read them out here. Null when it isn't theirs. */
+export const readHooks: ((c: GameContext, o: Thing) => Line[] | null)[] = [];
+
 /** Kinds a hidden cache can hold, by chance. Secret: drawn from the server key, never the seed. */
 const CACHE_KINDS = ['coin', 'key', 'knife', 'ribbon', 'crystal', 'candle'];
 const CACHE_CHANCE = 1 / 12;
@@ -336,7 +352,7 @@ const CACHE_CHANCE = 1 / 12;
 /**
  * SEARCH digs for what's hidden here. Whether a room hides a cache, and what's
  * in it, comes from the secret layer, so no client can map caches from the seed.
- * Each room can be searched out once per world.
+ * Each room can be searched out once per world (from version 7, once per player: each finds their own).
  */
 function search(c: GameContext): Line[] {
   const [x, y, z] = c.pos(), k = c.key();
@@ -346,16 +362,20 @@ function search(c: GameContext): Line[] {
   if (trap.length) return trap;
   const art = loreHooks.search?.(c);
   if (art) return art;
-  if (c.store.prop('room:' + k, 'searched')) return say('text', 'Someone has already searched here thoroughly.');
-  c.record({ op: 'set', id: 'room:' + k, prop: 'searched', value: true });
+  // stage 7 (shared worlds): a cache is loot for each player, found once by each, so nobody races a newcomer to it
+  const mine = c.version >= 7, flag = mine ? 'searched:' + c.player.id : 'searched';
+  if (c.store.prop('room:' + k, flag)) return say('text', mine ? 'You have already searched here thoroughly.' : 'Someone has already searched here thoroughly.');
+  c.record({ op: 'set', id: 'room:' + k, prop: flag, value: true });
   if (z > 0 || c.secrets.draw('cache', k, 'present') >= CACHE_CHANCE) return say('text', 'You search the ground but find nothing hidden here.');
   const r = c.secrets.stream('cache', k, 'kind');
   const kind = CACHE_KINDS[Math.floor(r() * CACHE_KINDS.length)]!;
   if (!c.registry.get('kinds', kind)) return say('text', 'You search the ground but find nothing hidden here.');
-  const id = 'cache:' + k + '#' + kind;
+  const id = 'cache:' + k + '#' + kind + (mine ? '@' + c.player.id : '');
   c.record({ op: 'spawn', id, kind, at: k, v: c.version, source: 'secret:cache' });
   c.q('delta.write(spawn ' + id + ')');
   void x; void y;
+  // your own find goes straight into your pack, so nobody else in the room can pick it up first
+  if (mine && c.transfer(id, k, c.invKey)) return say('text', 'You dig where the ground looks disturbed, turn up ' + an(c.world.object(id)?.name ?? kind) + ', and pocket it.');
   return say('text', 'You dig where the ground looks disturbed and turn up ' + an(c.world.object(id)?.name ?? kind) + '.');
 }
 

@@ -30,6 +30,7 @@ import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
 import { bodyOf, type Art4 } from './art/scene.js';
+import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
 
@@ -47,6 +48,14 @@ export interface Player extends Life {
   known?: Record<string, 1>;
   /** Live events (operator deltas) this player has already been shown. */
   heard?: Record<string, 1>;
+  /** Stage 7 (shared worlds): players whose talk and letters this player doesn't want, by id. */
+  ignores?: string[];
+  /** Stage 7: who last spoke to this player privately (for `reply`). */
+  replyTo?: string;
+  /** Stage 7: this player agrees to fights with other players who also agree (opt-in PvP). */
+  pvp?: boolean;
+  /** Stage 7: when this player last struck or was struck by another player (clock ms). */
+  pvpAt?: number;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
   guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string };
 }
@@ -71,7 +80,7 @@ export const moveHooks: {
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull', 'age', 'songs']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull', 'age', 'songs', 'say', 'shout', 'emote', 'tell', 'reply', 'who', 'ignore', 'unignore']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -109,28 +118,43 @@ export interface GameOptions {
    * clear of the Nemesis patent (CLAUDE.md). On by default on the server.
    */
   actorMemory?: boolean;
+  /** Stage 7: the world this player shares with others (one log and one generated world for everyone). */
+  shared?: WorldParts;
+  /** Stage 7: one parser for every player of a shared world (it is the same for all of them). */
+  parser?: Parser;
+  /** Stage 7: where a new character first wakes (a shared world spreads newcomers over many lawful starts). */
+  startFor?: (player: string) => [number, number, number];
+  /** Stage 7: the other players of a shared world, for presence, talk, trade and fights. Absent when playing alone. */
+  peers?: Peers;
+  /** Stage 7: one gap log for every player of a shared world. */
+  gaps?: Gap[];
 }
 
 export function currentVersion(registry: Registry): number {
   return Math.max(CODE_GENERATOR_VERSION, registry.latest);
 }
 
-export function createGame(save: Save, opts: GameOptions) {
+/**
+ * What every player of one world shares (stage 7): the delta log, the
+ * generated world and the closed-form systems read from it. A single-player
+ * game makes its own; a shared world makes one and gives it to every player.
+ */
+export interface WorldParts {
+  store: DeltaStore;
+  version: number;
+  W: World;
+  calendar: ReturnType<typeof createCalendar>;
+  creatures: ReturnType<typeof createCreatures>;
+  chronicle: ReturnType<typeof createChronicle>;
+  disasters: ReturnType<typeof createDisasters>;
+  travellers: ReturnType<typeof createTravellers>;
+}
+
+export function createWorldParts(seed: string, deltas: Delta[], opts: Pick<GameOptions, 'registry' | 'fixedVersion' | 'clock'> & { sanctuaries?: (rx: number, ry: number) => boolean }): WorldParts {
   const reg = opts.registry;
   const version = opts.fixedVersion ?? currentVersion(reg);
-  const store = new DeltaStore(save.deltas);
-  const player: Player = structuredClone(save.player);
-  if (!player.id) throw new Error('A save needs a player id');
+  const store = new DeltaStore(deltas);
   const clock = opts.clock ?? systemClock;
-  const secrets = opts.secrets ?? null;
-  const disabled = new Set(opts.disabled ?? []);
-  const invKey = 'inv:' + player.id;
-  const combined = combineSystems(opts.systems);
-  const { effects } = combined;
-  const gaps: Gap[] = structuredClone(save.gaps ?? []);
-  const parser: Parser = createParser(reg, version);
-  let Q: string[] = [];
-  const q = (s: string) => { Q.push(s); };
 
   /** The version a region was first observed at; pins it now if this is the first look. */
   function versionOf(rx: number, ry: number): number {
@@ -170,20 +194,40 @@ export function createGame(save: Save, opts: GameOptions) {
     return at;
   }
 
-  const W: World = createWorld(save.seed, {
+  const W: World = createWorld(seed, {
     registry: reg,
     versionOf,
     realmVersion,
     spawned: (id) => { const s = store.spawn(id); return s ? { kind: s.kind, at: s.at, v: s.v } : undefined; },
+    ...(opts.sanctuaries ? { sanctuaries: opts.sanctuaries } : {}),
   });
-  if (!player.pos) player.pos = W.start();
   const calendar = createCalendar(W, reg);
   const creatures = createCreatures(W, reg, store, calendar);
   // version 4: the world's coarse history and its travellers
   const chronicle = createChronicle(W.S, reg, W.society);
   const disasters = createDisasters(W, reg);
   const travellers = createTravellers(W, reg, store);
+  return { store, version, W, calendar, creatures, chronicle, disasters, travellers };
+}
 
+export function createGame(save: Save, opts: GameOptions) {
+  const reg = opts.registry;
+  const parts = opts.shared ?? createWorldParts(save.seed, save.deltas, opts);
+  const { store, version, W, calendar, creatures, chronicle, disasters, travellers } = parts;
+  const player: Player = structuredClone(save.player);
+  if (!player.id) throw new Error('A save needs a player id');
+  const clock = opts.clock ?? systemClock;
+  const secrets = opts.secrets ?? null;
+  const disabled = new Set(opts.disabled ?? []);
+  const invKey = 'inv:' + player.id;
+  const combined = combineSystems(opts.systems);
+  const { effects } = combined;
+  const gaps: Gap[] = opts.gaps ?? structuredClone(save.gaps ?? []);
+  const parser: Parser = opts.parser ?? createParser(reg, version);
+  let Q: string[] = [];
+  const q = (s: string) => { Q.push(s); };
+
+  if (!player.pos) player.pos = opts.startFor?.(player.id) ?? W.start();
   const pos = () => player.pos!;
   const key = () => pos().join(',');
   const hour = () => worldHour(clock.now());
@@ -309,6 +353,9 @@ export function createGame(save: Save, opts: GameOptions) {
     const aged = who?.age === undefined ? 'a ' : who.age >= ELDER ? 'an old ' : who.age < 25 ? 'a young ' : 'a ';
     if (who) L.push({ t: 'npc', s: who.name + ', ' + aged + who.trait + ' ' + who.role + (who.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
     else if (rm.actor) L.push({ t: 'dim', s: 'Nobody is home. ' + (version >= 6 ? personNow(ctx, rm.actor).name : rm.actor.name) + ', the ' + rm.actor.role + ', is ' + awayWord(whereabouts(reg, rm.actor.person, phase())) + '.' });
+    // version 7: other players standing here (a shared world)
+    const others = version >= 7 ? opts.peers?.here() ?? [] : [];
+    if (others.length) L.push({ t: 'npc', s: list(others.map((p) => p.name)) + (others.length > 1 ? ' are' : ' is') + ' here.' });
     const objs = roomThings(k);
     if (dark) L.push({ t: 'dim', s: 'It is too dark to make anything out. A light would help.' });
     else {
@@ -437,6 +484,8 @@ export function createGame(save: Save, opts: GameOptions) {
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
     regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, disasters, travellers,
     actorMemory: opts.actorMemory === true,
+    /** Stage 7: the other players of a shared world (null when playing alone). */
+    peers: opts.peers ?? null,
   };
 
   function act(intent: Intent): Line[] {
@@ -522,6 +571,8 @@ export function createGame(save: Save, opts: GameOptions) {
       exits: W.exits(x, y, z),
       carved: store.carvings(key()).length > 0,
       art4: picture4(x, y, z, rm),
+      // version 7: other players here, by name (read now, so renames show at once)
+      ...(version >= 7 ? { players: (opts.peers?.here() ?? []).map((p) => p.name) } : {}),
     };
   }
 
@@ -548,6 +599,8 @@ export function createGame(save: Save, opts: GameOptions) {
     if (who && !dark) a.person = { id: who.id, body: bodyOf(who.role, rm.genre), cloak: who.cloak, ill: false };
     if (!dark) a.creatures = creatures.creaturesAt(x, y, z, now).map((k) => ({ id: k.id, kind: k.def.id, tags: k.def.tags ?? [], boss: !!k.def.boss }));
     if (store.carvings(key()).length) a.marks.push('carved');
+    // version 7: the other players here, as figures
+    if (version >= 7 && opts.peers && !dark) a.players = opts.peers.here().map((p) => ({ id: p.id, body: bodyOf('traveller', rm.genre), cloak: h32('cloak:' + p.id, 0) % 8 }));
     for (const sys of opts.systems) sys.picture?.(ctx, a);
     return a;
   }
@@ -563,11 +616,13 @@ export function createGame(save: Save, opts: GameOptions) {
     const objs = roomThings(key());
     if (objs.length) s += ' In it: ' + things(objs) + '.';
     if (actorIn(rm)) s += ' ' + actorIn(rm)!.name + ' stands there.';
+    const others = version >= 7 ? opts.peers?.here() ?? [] : [];
+    if (others.length) s += ' ' + list(others.map((p) => p.name)) + (others.length > 1 ? ' stand' : ' stands') + ' with you.';
     return s;
   }
 
   return {
-    command, scene, sceneAlt, world: W, store, player, version, parser, ctx,
+    command, scene, sceneAlt, world: W, store, player, version, parser, ctx, seed: save.seed,
     deltaCount: () => store.changeCount(),
     address: () => { const [x, y, z] = pos(), R = W.regionOf(x, y); return { region: R.name, rx: R.rx, ry: R.ry, x, y, z, v: R.v }; },
     save: (): Save => ({ format: SAVE_FORMAT, seed: save.seed, player: structuredClone(player), deltas: store.toJSON(), ...(gaps.length ? { gaps: structuredClone(gaps) } : {}) }),

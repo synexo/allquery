@@ -20,6 +20,7 @@
  * `revert`, which hides its target from every read.
  */
 
+import { ERASED } from './seal.js';
 export interface Envelope {
   did: string;
   by: string;
@@ -114,6 +115,9 @@ export class DeltaStore {
   private replaced = new Map<string, string>();
   private reports: Of<'report'>[] = [];
   private money = new Map<string, Map<string, number>>();
+  /** Stage 7: seal player text under its writer's key, and open it again (engine/seal.ts). */
+  private sealer?: (person: string, nonce: string, text: string) => string;
+  private opener: (s: string) => string = (s) => s;
 
   constructor(log: Delta[] = []) {
     for (const d of log) this.push(d);
@@ -123,9 +127,51 @@ export class DeltaStore {
   /** Write a new delta with a fresh envelope. Throws TransferConflict for an invalid move. */
   record(body: DeltaBody, by: string, at: number, gv: number): Delta {
     const n = (this.authored.get(by) ?? 0) + 1;
-    const d = { ...body, did: by + '.' + n, by, t: at, sv: DELTA_SCHEMA, gv } as Delta;
+    const did = by + '.' + n;
+    const d = { ...this.sealed(body, by, did), did, by, t: at, sv: DELTA_SCHEMA, gv } as Delta;
     this.append(d);
     return d;
+  }
+
+  /**
+   * Stage 7, erasure by key: from now on, player text written through `record` (display names, carvings,
+   * place names, letters) is sealed under its writer's key, and every read opens it. Call again with the same
+   * functions after a key is deleted, and the erased person's text reads as ERASED everywhere.
+   */
+  useSeals(sealer: (person: string, nonce: string, text: string) => string, opener: (s: string) => string): void {
+    this.sealer = sealer; this.opener = opener;
+    this.rebuild();
+  }
+  /**
+   * Append reverts of many deltas at once (a bulk revert) and rebuild once. Pins and deltas already reverted are
+   * skipped. Returns the ids reverted.
+   */
+  revertAll(targets: Iterable<string>, by: string, at: number, gv: number, reason?: string): string[] {
+    const done = new Set(this.log.filter((d) => d.op === 'revert').map((d) => (d as Of<'revert'>).target));
+    const pins = new Set(this.log.filter((d) => d.op === 'pin').map((d) => d.did));
+    const out: string[] = [];
+    for (const target of targets) {
+      if (done.has(target) || pins.has(target) || !this.dids.has(target)) continue;
+      const n = (this.authored.get(by) ?? 0) + 1;
+      this.push({ op: 'revert', target, ...(reason ? { reason } : {}), did: by + '.' + n, by, t: at, sv: DELTA_SCHEMA, gv } as Delta);
+      done.add(target); out.push(target);
+    }
+    if (out.length) this.rebuild();
+    return out;
+  }
+
+  /** Read player text that may be sealed (letters and anything else a system stores in a prop). */
+  open(s: string): string { return this.opener(s); }
+  private sealed(body: DeltaBody, by: string, did: string): DeltaBody {
+    const S = this.sealer;
+    if (!S) return body;
+    if (body.op === 'carve' || body.op === 'name') return { ...body, text: S(by, did, body.text) };
+    if (body.op === 'ident') return { ...body, name: S(body.player, did, body.name) };
+    if (body.op === 'set' && body.prop === 'letter' && body.value && typeof (body.value as { text?: unknown }).text === 'string') {
+      const v = body.value as { text: string };
+      return { ...body, value: { ...v, text: S(by, did, v.text) } };
+    }
+    return body;
   }
 
   /**
@@ -214,14 +260,14 @@ export class DeltaStore {
         const c = d as Of<'carve'>;
         if (c.did && this.hidden.has(c.did)) break;
         const list = this.carved.get(c.at) ?? [];
-        list.push({ text: (c.did && this.replaced.get(c.did)) ?? c.text, by: c.by ?? 'unknown', did: c.did ?? '' });
+        list.push({ text: (c.did && this.replaced.get(c.did)) ?? this.opener(c.text), by: c.by ?? 'unknown', did: c.did ?? '' });
         this.carved.set(c.at, list);
         break;
       }
       case 'name': {
         const n = d as Of<'name'>;
         if (n.did && this.hidden.has(n.did)) { this.names.delete(n.at); break; }
-        this.names.set(n.at, { text: (n.did && this.replaced.get(n.did)) ?? n.text, by: n.by ?? 'unknown', did: n.did ?? '' });
+        this.names.set(n.at, { text: (n.did && this.replaced.get(n.did)) ?? this.opener(n.text), by: n.by ?? 'unknown', did: n.did ?? '' });
         break;
       }
       case 'event': {
@@ -236,7 +282,9 @@ export class DeltaStore {
       }
       case 'ident': {
         const i = d as Of<'ident'>;
-        this.idents.set(i.player, i.name);
+        const name = this.opener(i.name);
+        if (name === ERASED) this.idents.delete(i.player);
+        else this.idents.set(i.player, name);
         break;
       }
       case 'report':
@@ -316,6 +364,44 @@ export interface ConservationReport {
   moves: number;
   /** Anything that breaks conservation; must always be empty. */
   problems: string[];
+}
+
+/**
+ * What else must be reverted with these deltas so the log still conserves (stage 7, bulk revert of one
+ * player): every later move of a thing whose spawn or earlier move is reverted, and every later payment that
+ * would overdraw its payer once these are gone. Runs to a fixed point; returns the whole set.
+ */
+export function revertCascade(log: readonly Delta[], start: Iterable<string>): Set<string> {
+  const out = new Set(start);
+  for (const d of log) if (d.op === 'revert') out.add('\u0000already:' + (d as Of<'revert'>).target);
+  const gone = (d: Delta) => !!d.did && (out.has(d.did) || out.has('\u0000already:' + d.did));
+  for (let changed = true; changed;) {
+    changed = false;
+    const at = new Map<string, string>(), dead = new Set<string>(), bal = new Map<string, number>();
+    for (const d of log) {
+      if (d.op === 'revert' || !d.did) continue;
+      if (gone(d)) {
+        if (d.op === 'spawn') dead.add((d as Of<'spawn'>).id);
+        continue;
+      }
+      if (d.op === 'spawn') { const sp = d as Of<'spawn'>; if (!at.has(sp.id)) at.set(sp.id, sp.at); }
+      else if (d.op === 'move') {
+        const m = d as Of<'move'>, prev = at.get(m.id);
+        if (dead.has(m.id) || (prev !== undefined && m.from !== undefined && prev !== m.from)) { out.add(d.did); changed = true; continue; }
+        at.set(m.id, m.to);
+      } else if (d.op === 'pay') {
+        const m = d as Of<'pay'>;
+        if (!isFaucet(m.from)) {
+          const k = m.from + '\u0000' + m.cur, has = bal.get(k) ?? 0;
+          if (has < m.amount) { out.add(d.did); changed = true; continue; }
+          bal.set(k, has - m.amount);
+        }
+        if (!isSink(m.to)) { const k = m.to + '\u0000' + m.cur; bal.set(k, (bal.get(k) ?? 0) + m.amount); }
+      }
+    }
+  }
+  for (const k of [...out]) if (k.startsWith('\u0000already:')) out.delete(k);
+  return out;
 }
 
 /**

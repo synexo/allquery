@@ -54,7 +54,7 @@ function here(c: GameContext) {
   return { x, y, z, rx, ry, R, on: v4(c) && R.v >= 4, rm: c.world.room(x, y, z) };
 }
 const today = (c: GameContext) => worldDay(c.clock.now());
-const weekOf = (c: GameContext) => Math.floor(today(c) / 7);
+export const weekOf = (c: GameContext) => Math.floor(today(c) / 7);
 
 // ---------------------------------------------------------------- laws
 
