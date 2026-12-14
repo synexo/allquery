@@ -14,7 +14,7 @@
 
 /** Rooms from the origin to the edge of the world, on each axis (2^20). */
 export const COORD_LIMIT = 1_048_576;
-export const Z_MIN = -1;
+export const Z_MIN = -8;
 export const Z_MAX = 1;
 
 export function inBounds(x: number, y: number, z: number): boolean {

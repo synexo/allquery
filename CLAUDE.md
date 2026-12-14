@@ -276,6 +276,26 @@ Read it all before changing anything. When you learn something the next session 
   at build with `ALLQUERY_SERVER`); `clients/app` wraps it with Capacitor (its own package.json; the game never
   depends on it). The server allows the app shells' origins on `/api` (`ALLQUERY_ORIGINS` adds more).
 
+## How the world works (stage 9, generator v8: dungeons and needs)
+
+- **Version gates** as before: dungeons draw only in regions pinned at v8 or later (`DUNGEON_V`), and the new needs
+  come only to people in v8 regions of games at v8 (`NEEDS_V`). Addresses now reach `Z_MIN = -8`; v1 to v7 regions
+  have nothing below -1.
+- **Dungeons** (`engine/dungeons.ts`, `packs/dungeons`, `systems/dungeons.ts`): at most one per region, themed by
+  the region's genre, on the `dungeon` stream. A level is a maze in the region's middle; its rooms join only by its
+  own `links`, and caves never open into it. Stairs join a level's `down` to the next level's `entry`. Most levels
+  have a door (`#dd`, a kind with a `lock`) whose key (`#dk`) lies on the near side; the door blocks only from the
+  near side (`moveHooks.exit`). Lairs come from the level's foe tier, never roam, and the last level's hoard (`#dt`)
+  has a guardian. The entrance goes in the landmark index (`dungeonOf` in places), so people and maps point to it.
+  Reaching the hoard is the `delve` deed. Caches use `cacheHooks` (systems/core.ts); traps grow with depth. Both
+  stay in the secret layer.
+- **Needs** (`packs/needs/v8.json`, `systems/quests.ts`): lost-person, escort, rescue, recover, retrieve,
+  investigate, repair, cure, guard, negotiate and smuggle, each made real by `makeReal8` or the person has none. In
+  v8 regions a person weighs their needs in a fresh order each week (`needs` stream), so new kinds never crowd out
+  old ones; older regions keep the old order. `then` chains one need to the next (`chained` needs are never drawn on
+  their own); `gifts` is a thing given with the coin (spawned once by key, `gift:<quest>:<pid>`). Things a need puts
+  in the world (`lost:<quest>`, `parcel:<quest>:<pid>`) are spawned once by key.
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -378,6 +398,8 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Region shards, clashes, budgets, interest, reload rules | `tests/cluster.test.ts` | you change how shards split, check or share work, or add a delta op (give it `writeKeys`) |
 | Stage 8 gate: load test on shards, hot reload, nearby sync | `tests/gate-stage8.test.ts`, `tools/load.ts` | you change the server's hosts, reloads or anything many players do at once |
 | Phone apps and the installable page | `tests/app.test.ts` | you change the page's shell, manifest, service worker or the app wrapper |
+| Dungeons: levels, stairs, doors and keys, lairs, hoards | `tests/dungeons.test.ts` | you add a dungeon theme or change how levels are drawn or joined |
+| Version 8 needs, played through | `tests/needs8.test.ts` | you add a need type or change how one is made real or finished |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
@@ -393,7 +415,8 @@ unique, and world stats in sane ranges.
   survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals), pilgrim (follows roads), mage (powers, gods, wishes, portals), settler (builds and
   farms), rider (buys a mount and travels), courtier (identity, companions, lore and the throne), engineer (machines and
   producers), banker (banks, debt, fences, war and seers), keeper (breeding, bindings, vessels, age and songs), social (talk,
-  parties, guilds, trades, letters) and duellist (pvp and duels). `state.memo` keeps a bot's notes between turns;
+  parties, guilds, trades, letters), duellist (pvp and duels) and delver (asks the way to dungeons, goes down, unlocks
+  doors). Runs report the deepest level reached. `state.memo` keeps a bot's notes between turns;
   `state.me` and `state.others` name the players in a shared world.
 - **A crowd** (`simulateCrowd`, `npm run sim -- --crowd N`): many bots in one shared world taking turns, checked
   for conservation, unique ids, bounds and that a reload shows every player the same room.

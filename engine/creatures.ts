@@ -85,6 +85,11 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     if (R.v >= 5) { const h = hungryAt(x, y, z); if (h.length) return h; }
     const rm = W.room(x, y, z);
     if (!rm.exists || rm.settlement || (z === 0 && rm.site)) return [];
+    // version 8: a dungeon's rooms hold only the lairs its level was drawn with
+    if (rm.dungeon) {
+      const dg = W.dungeons.at(x, y, z), id = dg?.L.lairs.get(x + ',' + y), C = id ? reg.get<CreatureDef>('creatures', id) : undefined;
+      return C ? [{ id: 'cr@' + rm.key + ':' + C.id, def: C }] : [];
+    }
     const key = rm.key, danger = dangerAt(x, y, z), safe = W.lawAt(x, y) === 'sanctuary';
     for (const C of reg.at<CreatureDef>('creatures', R.v)) {
       if ((C.z ?? 0) !== z || !C.biomes.includes(rm.biome)) continue;
@@ -121,6 +126,8 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     const held = store.prop(id, 'held') as { at: string; until: number } | undefined;
     if (held && now < held.until) return held.at;
     if (!C.range) return lairKey;
+    // dungeon dwellers keep to their own room (doors and stairs would otherwise mean nothing)
+    if (lairKey.includes(',-') && W.room(...(lairKey.split(',').map(Number) as [number, number, number])).dungeon) return lairKey;
     const [x, y, z] = lairKey.split(',').map(Number) as [number, number, number];
     const h = Math.floor(worldMinutes(now) / 60);
     const r = stream(S, 'roam', id, 'h:' + h);

@@ -117,7 +117,7 @@ Since v4. Pack **core** (`packs/creatures/v4.json`).
   - **dies**: The barrow king crumbles to dust, its crown rolling across the floor.
 - **recovers**: 60
 
-**Named by**: [holy-silver (counters)](counters.md#holy-silver)
+**Named by**: [holy-silver (counters)](counters.md#holy-silver), [crypt (dungeons)](dungeons.md#crypt), [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="bats"></a>
 
@@ -144,6 +144,8 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **flee**: The bats stream away into the dark.
   - **dies**: The last of the bats drop.
 - **recovers**: 4
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [sewer (dungeons)](dungeons.md#sewer), [tomb (dungeons)](dungeons.md#tomb), [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="bear"></a>
 
@@ -200,6 +202,8 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The behemoth falls like a building.
 - **recovers**: 14
 
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
+
 <a id="black-dog"></a>
 
 ### black-dog
@@ -226,7 +230,7 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **dies**: The black dog dissolves into smoke.
 - **recovers**: 40
 
-**Named by**: [holy-silver (counters)](counters.md#holy-silver)
+**Named by**: [holy-silver (counters)](counters.md#holy-silver), [crypt (dungeons)](dungeons.md#crypt), [mine (dungeons)](dungeons.md#mine)
 
 <a id="blight-beetle"></a>
 
@@ -253,6 +257,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The beetle flies off with a buzz.
   - **dies**: The beetle crunches.
 - **recovers**: 40
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="boar"></a>
 
@@ -306,6 +312,8 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The lurker rolls over and floats.
 - **recovers**: 4
 
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [undercity (dungeons)](dungeons.md#undercity)
+
 <a id="bronze-bull"></a>
 
 ### bronze-bull
@@ -332,6 +340,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **dies**: The bronze bull topples with a clang and goes still.
 - **recovers**: 60
 
+**Named by**: [tomb (dungeons)](dungeons.md#tomb)
+
 <a id="cave-spider"></a>
 
 ### cave-spider
@@ -357,6 +367,8 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **flee**: The spider scuttles into a crack.
   - **dies**: The spider curls up, twitching.
 - **recovers**: 4
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb), [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="clockwork-hound"></a>
 
@@ -385,6 +397,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **recovers**: 40
 - **resist**: [poison](damage.md#poison) 3, [data](damage.md#data) -2
 
+**Named by**: [mine (dungeons)](dungeons.md#mine)
+
 <a id="compliance-drone"></a>
 
 ### compliance-drone
@@ -412,6 +426,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **recovers**: 40
 - **resist**: [poison](damage.md#poison) 3, [data](damage.md#data) -2
 
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [vault (dungeons)](dungeons.md#vault)
+
 <a id="crab"></a>
 
 ### crab
@@ -436,6 +452,8 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **flee**: The crab scuttles under a stone.
   - **dies**: The crab's legs curl up.
 - **recovers**: 4
+
+**Named by**: [grotto (dungeons)](dungeons.md#grotto)
 
 <a id="crow"></a>
 
@@ -487,6 +505,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The cyberpsycho screams and runs.
   - **dies**: The cyberpsycho collapses, sparking.
 - **recovers**: 40
+
+**Named by**: [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault)
 
 <a id="deer"></a>
 
@@ -542,7 +562,7 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **recovers**: 40
 - **group**: 1, 3
 
-**Named by**: [holy-silver (counters)](counters.md#holy-silver)
+**Named by**: [holy-silver (counters)](counters.md#holy-silver), [grotto (dungeons)](dungeons.md#grotto)
 
 <a id="ghoul"></a>
 
@@ -571,7 +591,7 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The ghoul collapses into a heap.
 - **recovers**: 4
 
-**Named by**: [holy-silver (counters)](counters.md#holy-silver), [cull-raiders (needs)](needs.md#cull-raiders)
+**Named by**: [holy-silver (counters)](counters.md#holy-silver), [bunker (dungeons)](dungeons.md#bunker), [cull-raiders (needs)](needs.md#cull-raiders)
 
 <a id="glass-scorpion"></a>
 
@@ -600,6 +620,8 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The scorpion shatters.
 - **recovers**: 8
 
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
+
 <a id="glow-roach"></a>
 
 ### glow-roach
@@ -626,6 +648,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **dies**: The glow roach pops with a sizzle.
 - **recovers**: 40
 - **group**: 2, 4
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
 
 <a id="goat"></a>
 
@@ -681,7 +705,7 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The goblin falls with a squeal.
 - **recovers**: 4
 
-**Named by**: [cull-goblins (needs)](needs.md#cull-goblins)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [cull-goblins (needs)](needs.md#cull-goblins)
 
 <a id="great-elk"></a>
 
@@ -762,6 +786,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **recovers**: 40
 - **group**: 1, 3
 
+**Named by**: [tomb (dungeons)](dungeons.md#tomb)
+
 <a id="mutant-brute"></a>
 
 ### mutant-brute
@@ -787,6 +813,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The mutant brute roars and lumbers away.
   - **dies**: The mutant brute crashes down like a falling wall.
 - **recovers**: 60
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
 
 <a id="ox"></a>
 
@@ -843,7 +871,7 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The rats lie twitching.
 - **recovers**: 4
 
-**Named by**: [cull-raiders (needs)](needs.md#cull-raiders)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [sewer (dungeons)](dungeons.md#sewer), [cull-raiders (needs)](needs.md#cull-raiders)
 
 <a id="raider"></a>
 
@@ -872,7 +900,7 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The raider goes down and stays down.
 - **recovers**: 4
 
-**Named by**: [cull-raiders (needs)](needs.md#cull-raiders)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [cull-raiders (needs)](needs.md#cull-raiders)
 
 <a id="rattler"></a>
 
@@ -899,6 +927,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The rattlesnake slides under a rock.
   - **dies**: The rattlesnake goes limp.
 - **recovers**: 40
+
+**Named by**: [mine (dungeons)](dungeons.md#mine)
 
 <a id="restless-ghost"></a>
 
@@ -927,7 +957,7 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **recovers**: 40
 - **resist**: [kinetic](damage.md#kinetic) 2, [pierce](damage.md#pierce) 2, [holy](damage.md#holy) -2
 
-**Named by**: [holy-silver (counters)](counters.md#holy-silver)
+**Named by**: [holy-silver (counters)](counters.md#holy-silver), [crypt (dungeons)](dungeons.md#crypt)
 
 <a id="rewilded-bear"></a>
 
@@ -954,6 +984,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The bear lumbers away.
   - **dies**: The bear falls heavily.
 - **recovers**: 40
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="rogue-drone"></a>
 
@@ -983,6 +1015,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **resist**: [poison](damage.md#poison) 3, [data](damage.md#data) -2
 - **group**: 1, 3
 
+**Named by**: [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault)
+
 <a id="runaway-automaton"></a>
 
 ### runaway-automaton
@@ -1010,6 +1044,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **recovers**: 60
 - **resist**: [poison](damage.md#poison) 3, [data](damage.md#data) -2
 
+**Named by**: [foundry (dungeons)](dungeons.md#foundry), [mine (dungeons)](dungeons.md#mine), [undercity (dungeons)](dungeons.md#undercity), [vault (dungeons)](dungeons.md#vault)
+
 <a id="sabre-cat"></a>
 
 ### sabre-cat
@@ -1035,6 +1071,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The sabre cat slinks away into the rocks.
   - **dies**: The sabre cat falls, its great fangs in the dust.
 - **recovers**: 40
+
+**Named by**: [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="scrap-crawler"></a>
 
@@ -1062,6 +1100,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **dies**: The scrap crawler falls to pieces.
 - **recovers**: 40
 - **resist**: [poison](damage.md#poison) 3, [data](damage.md#data) -2
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [foundry (dungeons)](dungeons.md#foundry)
 
 <a id="sea-serpent"></a>
 
@@ -1091,6 +1131,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **boss**: true
 - **resist**: [kinetic](damage.md#kinetic) 2, [pierce](damage.md#pierce) 1, [cold](damage.md#cold) 2
 
+**Named by**: [grotto (dungeons)](dungeons.md#grotto)
+
 <a id="serpent-man"></a>
 
 ### serpent-man
@@ -1117,6 +1159,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **dies**: The serpent man collapses, its scales going dull.
 - **recovers**: 40
 - **group**: 1, 2
+
+**Named by**: [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="troll"></a>
 
@@ -1145,7 +1189,7 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The troll topples with a crash.
 - **recovers**: 10
 
-**Named by**: [cull-goblins (needs)](needs.md#cull-goblins)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [cull-goblins (needs)](needs.md#cull-goblins)
 
 <a id="vault-horror"></a>
 
@@ -1176,6 +1220,8 @@ Since v4. Pack **core** (`packs/creatures/v4.json`).
   - **dies**: The vault horror shudders and is still.
 - **recovers**: 60
 
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
+
 <a id="void-raider"></a>
 
 ### void-raider
@@ -1202,6 +1248,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **dies**: The void raider falls in a smell of scorched armour.
 - **recovers**: 40
 - **group**: 1, 3
+
+**Named by**: [derelict (dungeons)](dungeons.md#derelict)
 
 <a id="war-frame"></a>
 
@@ -1231,6 +1279,8 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **resist**: [kinetic](damage.md#kinetic) 2, [pierce](damage.md#pierce) 2, [poison](damage.md#poison) 3, [data](damage.md#data) -2
 - **boss**: true
 
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault)
+
 <a id="wendigo"></a>
 
 ### wendigo
@@ -1259,7 +1309,7 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
 - **boss**: true
 - **resist**: [cold](damage.md#cold) 5, [fire](damage.md#fire) -2
 
-**Named by**: [holy-silver (counters)](counters.md#holy-silver)
+**Named by**: [holy-silver (counters)](counters.md#holy-silver), [crypt (dungeons)](dungeons.md#crypt), [mine (dungeons)](dungeons.md#mine)
 
 <a id="wisp"></a>
 
@@ -1318,7 +1368,7 @@ Since v3. Pack **core** (`packs/creatures/core.json`).
   - **dies**: The wolf falls with a last snarl.
 - **recovers**: 4
 
-**Named by**: [cull-goblins (needs)](needs.md#cull-goblins), [cull-wolves (needs)](needs.md#cull-wolves)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [cull-goblins (needs)](needs.md#cull-goblins), [cull-wolves (needs)](needs.md#cull-wolves)
 
 <a id="wyvern"></a>
 
@@ -1372,3 +1422,5 @@ Since v5. Pack **core** (`packs/creatures/v5.json`).
   - **flee**: The xeno stalker vanishes into a crack.
   - **dies**: The xeno stalker screams and goes still, acid hissing from its wounds.
 - **recovers**: 60
+
+**Named by**: [derelict (dungeons)](dungeons.md#derelict)

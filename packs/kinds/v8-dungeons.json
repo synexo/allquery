@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "dungeons",
+  "kind": "kinds",
+  "since": 8,
+  "description": "Dungeon doors (generator v8): each level's locked door, opened with its key, any key of that kind, or a lockpick.",
+  "entries": [
+    {
+      "id": "barred door",
+      "adjectives": [
+        "iron-barred",
+        "heavy",
+        "old"
+      ],
+      "portable": false,
+      "examine": [
+        "A heavy door of oak and iron bars, its lock as big as your hand.",
+        "The door is scarred where something tried to break through."
+      ],
+      "tags": [
+        "fixture",
+        "wood",
+        "metal",
+        "lockable"
+      ],
+      "lock": {
+        "key": "iron-key",
+        "difficulty": 9,
+        "chance": 1
+      }
+    },
+    {
+      "id": "blast door",
+      "adjectives": [
+        "steel",
+        "massive",
+        "scarred"
+      ],
+      "portable": false,
+      "examine": [
+        "A massive steel door with a card reader beside it.",
+        "Warning stripes run around its frame."
+      ],
+      "tags": [
+        "fixture",
+        "metal",
+        "tech",
+        "lockable"
+      ],
+      "lock": {
+        "key": "keycard",
+        "difficulty": 11,
+        "chance": 1
+      }
+    }
+  ]
+}

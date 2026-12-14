@@ -354,6 +354,12 @@ const CACHE_CHANCE = 1 / 12;
  * in it, comes from the secret layer, so no client can map caches from the seed.
  * Each room can be searched out once per world (from version 7, once per player: each finds their own).
  */
+/**
+ * Later systems that make caches likelier or richer in some rooms (version 8 dungeons):
+ * the first that answers sets the chance and what a cache there may hold.
+ */
+export const cacheHooks: ((c: GameContext) => { chance: number; kinds: string[] } | null)[] = [];
+
 function search(c: GameContext): Line[] {
   const [x, y, z] = c.pos(), k = c.key();
   c.q('secret(room ' + k + ', cache)');
@@ -366,9 +372,12 @@ function search(c: GameContext): Line[] {
   const mine = c.version >= 7, flag = mine ? 'searched:' + c.player.id : 'searched';
   if (c.store.prop('room:' + k, flag)) return say('text', mine ? 'You have already searched here thoroughly.' : 'Someone has already searched here thoroughly.');
   c.record({ op: 'set', id: 'room:' + k, prop: flag, value: true });
-  if (z > 0 || c.secrets.draw('cache', k, 'present') >= CACHE_CHANCE) return say('text', 'You search the ground but find nothing hidden here.');
+  let hook: { chance: number; kinds: string[] } | null = null;
+  for (const h of cacheHooks) if ((hook = h(c))) break;
+  const kinds = hook?.kinds.length ? hook.kinds : CACHE_KINDS;
+  if (z > 0 || c.secrets.draw('cache', k, 'present') >= (hook ? hook.chance : CACHE_CHANCE)) return say('text', 'You search the ground but find nothing hidden here.');
   const r = c.secrets.stream('cache', k, 'kind');
-  const kind = CACHE_KINDS[Math.floor(r() * CACHE_KINDS.length)]!;
+  const kind = kinds[Math.floor(r() * kinds.length)]!;
   if (!c.registry.get('kinds', kind)) return say('text', 'You search the ground but find nothing hidden here.');
   const id = 'cache:' + k + '#' + kind + (mine ? '@' + c.player.id : '');
   c.record({ op: 'spawn', id, kind, at: k, v: c.version, source: 'secret:cache' });

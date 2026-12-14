@@ -28,6 +28,7 @@ import { createSociety } from './society.js';
 import { createPowers } from './powers.js';
 import { createLore } from './lore.js';
 import { createPlaces, type Settlement } from './places.js';
+import { createDungeons, linkKey } from './dungeons.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
 export const REGION_SIZE = 16;
@@ -87,6 +88,8 @@ export interface Room {
   settlement?: { id: string; name: string; word: string; square: boolean; trade: string };
   road?: { links: string[]; ends: string[] };
   force?: string; air?: string;
+  /** Version 8: a dungeon's room (its theme, level and depth). */
+  dungeon?: { id: string; name: string; theme: string; level: number; depth: number; entry: boolean; down: boolean; hoard: boolean };
 }
 
 export interface Thing {
@@ -221,6 +224,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   const places = createPlaces({
     S, reg, genres, regionSize: REGION_SIZE, versionOfRegion: versionOf, rawBiome, biomeDef, regionName,
     landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached, society,
+    dungeonOf: (rx, ry) => dungeons.inRegion(rx, ry),
   });
   // version 5: the pantheon, power sources and portals (a fixed draw; never pins)
   const powers = createPowers({ S, reg, genres, places, regionSize: REGION_SIZE, rawBiome, biomeDef, nameFrom });
@@ -241,6 +245,12 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       return null;
     });
   }
+  // version 8: dungeons under some regions (a fixed draw per region, on the 'dungeon' stream)
+  const dungeons = createDungeons({
+    S, reg, regionSize: REGION_SIZE, versionOf, nameFrom, cached,
+    genreAt: (x, y, v) => genres.blend(x, y, v)?.top ?? null,
+    openGround: (x, y) => biomeDef(biomeAt(x, y)).passable && !siteAt(x, y) && !places.settlementAt(x, y) && lawAt(x, y) !== 'sanctuary',
+  });
   function caveExists(x: number, y: number): boolean {
     const s = siteAt(x, y);
     if (s && s.down) return true;
@@ -256,9 +266,19 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       if (z === 0) { biome = biomeAt(x, y); site = siteAt(x, y); exists = biomeDef(biome).passable; }
       else if (z < 0) { const above = siteAt(x, y); biome = above?.downBiome ?? 'cave'; exists = z === -1 && caveExists(x, y); }
       else { const below = siteAt(x, y); exists = z === 1 && !!below?.up; biome = below?.upBiome ?? 'canopy'; }
+      // version 8: under a dungeon's block the dungeon's rooms take the place of caves
+      const dg = z < 0 && v >= 8 && dungeons.under(x, y, z) ? dungeons.at(x, y, z) : null;
+      if (z < 0 && v >= 8 && dungeons.under(x, y, z)) { exists = !!dg; if (dg) biome = dg.D.def.biome; }
       const B = biomeDef(biome);
       const kinds: string[] = [];
       const extraIds: { id: string; kind: string }[] = [];
+      if (dg) {
+        const { D, L, cell } = dg;
+        if (L.key === cell) extraIds.push({ id: key + '#dk', kind: D.def.key });
+        if (L.hoard === cell) extraIds.push({ id: key + '#dt', kind: D.def.hoard });
+        if (L.door && L.door[0] === cell) extraIds.push({ id: key + '#dd', kind: D.def.door });
+        (L.loot.get(cell) ?? []).forEach((k, i) => extraIds.push({ id: key + '#dl.' + i, kind: k }));
+      }
       let setpiece: Resolved<SetpieceDef> | null = null;
       if (exists) {
         if (site && z === 0) site.fixtures?.forEach((k) => kinds.push(k));
@@ -268,7 +288,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         if (z === 0 && site) for (const ex of site.extras ?? []) if (draw(S, 'room', key, 'extra:' + ex.kind) < ex.chance) kinds.push(ex.kind);
         if (key === start().join(',')) kinds.push('note');
         if (z === 0 && !site) { const r = stream(S, 'room', key, 'find'); if (chance(r, 0.04)) kinds.push(pick(r, V1_FINDS)); }
-        if (z === -1) { const r = stream(S, 'room', key, 'find'); if (chance(r, 0.15)) kinds.push(pick(r, V1_CAVE_FINDS)); }
+        if (z === -1 && !dg) { const r = stream(S, 'room', key, 'find'); if (chance(r, 0.15)) kinds.push(pick(r, V1_CAVE_FINDS)); }
         // kinds that place themselves, each on its own stream (packs add these freely)
         for (const k of reg.at<KindDef>('kinds', v)) {
           const sp = k.spawn;
@@ -315,6 +335,11 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         more: B.more?.length && chance(rm, 0.7) ? pick(rm, B.more) : '',
       };
       if (v2) Object.assign(out, v2.fields);
+      if (dg) {
+        const { D, L, cell } = dg;
+        out.genre = D.genre;
+        out.dungeon = { id: D.id, name: D.name, theme: D.def.id, level: L.n, depth: D.depth, entry: L.entry === cell, down: L.down === cell, hoard: L.hoard === cell };
+      }
       return out;
     });
   }
@@ -412,6 +437,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     for (const d of DIRS()) {
       if (d.dz) {
         const t = room(x, y, z + d.dz);
+        // into, out of and within a dungeon only by its stairs
+        if ((here.dungeon || t.dungeon || here.v >= 8 && dungeons.under(x, y, Math.min(z, z + d.dz))) && !dungeons.stairs(x, y, z, d.dz)) continue;
         if (t.exists) out[d.id] = { to: [x, y, z + d.dz] };
         continue;
       }
@@ -426,6 +453,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
           continue;
         }
         out[d.id] = { to: [x + d.dx, y + d.dy, z] };
+      } else if (here.dungeon || t.dungeon) {
+        if (here.dungeon && t.dungeon && here.dungeon.id === t.dungeon.id && dungeons.level(dungeons.inRegion(...regionCoords(x, y))!, -z).links.has(linkKey(x + ',' + y, t.x + ',' + t.y))) out[d.id] = { to: [x + d.dx, y + d.dy, z] };
       } else if (z === -1 && t.exists && edge(here.key, t.key) >= 20) out[d.id] = { to: [x + d.dx, y + d.dy, z] };
     }
     return out;
@@ -628,7 +657,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   return {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
-    genres, places, society, powers, lore,
+    genres, places, society, powers, lore, dungeons,
     findWater, findSite, start, startIn, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,

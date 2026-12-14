@@ -30,7 +30,17 @@ import { localCurrency, money, pay, playerAccount, worth } from '../engine/econo
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
 import { recordDeed } from '../engine/rumours.js';
-import { giveCure } from './society.js';
+import { giveCure, personIll } from './society.js';
+import { charterAt, contrabandOf } from './finance.js';
+import { check, practise, skillLevel } from '../engine/body.js';
+import { stats } from '../engine/life.js';
+import { DUNGEON_V } from '../engine/dungeons.js';
+import { pick } from '../engine/streams.js';
+
+/** Needs from generator version 8 (escorts, rescues, investigations ...) come only to people in regions first seen at 8 or later. */
+export const NEEDS_V = 8;
+/** Creatures that make a lair a real danger to someone held there or a thing stolen to it. */
+const HOSTILE = new Set(['predator', 'territorial']);
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
@@ -41,6 +51,8 @@ export interface Need {
   N: NeedDef; epoch: number; actor: Actor;
   /** What makes it real: where the animal is, the lair to clear, the person to reach. */
   target?: string; targetName?: string; creature?: string; lair?: string;
+  /** Version 8: who it is about, what was lost (a kind), and the dungeon level of a retrieval. */
+  who?: string; item?: string;
   /** Already met (by anyone) or already failed. */
   met?: unknown; failed?: unknown;
   ends: number;
@@ -64,15 +76,121 @@ function strayTo(c: GameContext, a: Actor, N: NeedDef, e: number): string | null
 }
 
 /** The nearest real lair of one of these creatures within a walk of home. */
-function lairNear(c: GameContext, a: Actor, ids: string[]): { lair: string; at: string; C: CreatureDef } | null {
+function lairNear(c: GameContext, a: Actor, ids: string[] | ((C: CreatureDef) => boolean)): { lair: string; at: string; C: CreatureDef } | null {
   const [x, y] = xyz(keyOf(a));
+  const ok = typeof ids === 'function' ? ids : (C: CreatureDef) => ids.includes(C.id);
   let best: { lair: string; at: string; C: CreatureDef; d: number } | null = null;
   for (let dx = -8; dx <= 8; dx++) for (let dy = -8; dy <= 8; dy++) {
     const d = Math.max(Math.abs(dx), Math.abs(dy));
     if (best && d >= best.d) continue;
-    for (const L of c.creatures.lairsAt(x + dx, y + dy, 0)) if (ids.includes(L.def.id)) best = { lair: L.id, at: (x + dx) + ',' + (y + dy) + ',0', C: L.def, d };
+    for (const L of c.creatures.lairsAt(x + dx, y + dy, 0)) if (ok(L.def)) best = { lair: L.id, at: (x + dx) + ',' + (y + dy) + ',0', C: L.def, d };
   }
   return best;
+}
+/** A hostile lair near home: from the need's own list, or any that would really hurt someone. */
+const hostileNear = (c: GameContext, a: Actor, N: NeedDef) => lairNear(c, a, N.creatures?.length ? N.creatures : (C) => HOSTILE.has(C.behaviour) && C.danger >= 1);
+
+/** Another settlement within reach whose square has someone to meet, maybe only in another realm. */
+function townNear(c: GameContext, a: Actor, rad: number, r: () => number, ok?: (x: number, y: number) => boolean): { x: number; y: number; name: string; who: Actor } | null {
+  const [ax, ay] = xyz(keyOf(a));
+  const towns = c.world.places.near(ax, ay, rad).filter((s) => s.type === 'settlement' && s.id !== a.home && (!ok || ok(s.x, s.y)));
+  for (let i = 0; i < 4 && towns.length; i++) {
+    const S = towns.splice(Math.floor(r() * towns.length), 1)[0]!;
+    const sq = c.world.room(S.x, S.y, 0);
+    if (sq.actor) return { x: S.x, y: S.y, name: S.name, who: sq.actor };
+  }
+  return null;
+}
+const otherRealm = (c: GameContext, a: Actor) => {
+  const [ax, ay] = xyz(keyOf(a)), home = c.world.society.realmOf(...c.world.regionCoords(ax, ay)).id;
+  return (x: number, y: number) => c.world.society.realmOf(...c.world.regionCoords(x, y)).id !== home;
+};
+
+/** A version 8 need made real: who, where and what, each on the need's own stream. Null if it can't be. */
+function makeReal8(c: GameContext, a: Actor, N: NeedDef, e: number, need: Need): Need | null {
+  const [ax, ay] = xyz(keyOf(a));
+  const r = stream(c.world.S, 'need:' + N.id, a.id, 'real:' + e);
+  const who = () => c.world.nameFrom('person', stream(c.world.S, 'need:' + N.id, a.id, 'who:' + e));
+  const nameOf = (x: Actor) => c.version >= 6 ? personNow(c, x).name : x.name;
+  switch (N.type) {
+    case 'lost-person': {
+      const t = strayTo(c, a, N, e);
+      if (!t) return null;
+      need.target = t; need.who = who();
+      return need;
+    }
+    case 'escort': {
+      const T = townNear(c, a, 3, r);
+      if (!T) return null;
+      need.target = T.x + ',' + T.y + ',0'; need.targetName = nameOf(T.who) + ' the ' + T.who.role + '|' + T.name; need.who = who();
+      return need;
+    }
+    case 'rescue': case 'recover': {
+      const L = hostileNear(c, a, N);
+      if (!L) return null;
+      need.lair = L.lair; need.target = L.at; need.creature = L.C.id;
+      if (N.type === 'rescue') need.who = who();
+      else { if (!N.items?.length) return null; need.item = pick(r, N.items); }
+      return need;
+    }
+    case 'retrieve': {
+      if (!N.items?.length || c.version < DUNGEON_V) return null;
+      const [rx, ry] = c.world.regionCoords(ax, ay);
+      let D = null as ReturnType<typeof c.world.dungeons.inRegion>;
+      for (let rad = 0; rad <= 1 && !D; rad++) for (let dx = -rad; dx <= rad && !D; dx++) for (let dy = -rad; dy <= rad && !D; dy++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === rad) D = c.world.dungeons.inRegion(rx + dx, ry + dy);
+      }
+      if (!D) return null;
+      const n = Math.min(D.depth, 1 + int(r, 1, 2)), L = c.world.dungeons.level(D, n);
+      const cells = [...L.cells].filter((k) => k !== L.entry).sort();
+      need.target = pick(r, cells) + ',' + -n; need.targetName = D.name + '|' + n; need.item = pick(r, N.items);
+      return need;
+    }
+    case 'investigate': {
+      const opts: { at: string; name: string }[] = [];
+      if (N.what !== 'dungeon') for (const L of c.world.places.near(ax, ay, 2)) if (L.type === 'landmark' && L.d >= 3) opts.push({ at: L.x + ',' + L.y + ',0', name: L.name });
+      if (N.what !== 'landmark' && c.version >= DUNGEON_V) {
+        const [rx, ry] = c.world.regionCoords(ax, ay);
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+          const D = c.world.dungeons.inRegion(rx + dx, ry + dy);
+          if (D) opts.push({ at: D.x + ',' + D.y + ',0', name: D.name });
+        }
+      }
+      if (!opts.length) return null;
+      const o = pick(r, opts);
+      need.target = o.at; need.targetName = o.name;
+      return need;
+    }
+    case 'cure': return personIll(c, a) ? need : null;
+    case 'guard': {
+      const L = hostileNear(c, a, N);
+      if (!L) return null;
+      need.creature = L.C.id; need.target = L.at;
+      return need;
+    }
+    case 'negotiate': {
+      const T = townNear(c, a, 4, r, otherRealm(c, a)) ?? townNear(c, a, 3, r);
+      if (!T) return null;
+      need.target = T.x + ',' + T.y + ',0'; need.targetName = nameOf(T.who) + ' the ' + T.who.role + '|' + T.name;
+      return need;
+    }
+    case 'smuggle': {
+      if (!N.items?.length) return null;
+      const away = otherRealm(c, a);
+      const T = townNear(c, a, 4, r, (x, y) => {
+        if (!away(x, y)) return false;
+        const ch = charterAt(c, x, y), tag = ch && contrabandOf(c, ch.R, ch.C);
+        return !!tag && N.items!.some((k) => c.world.kindDef(k).tags?.includes(tag));
+      });
+      if (!T) return null;
+      const ch = charterAt(c, T.x, T.y)!, tag = contrabandOf(c, ch.R, ch.C)!;
+      need.target = T.x + ',' + T.y + ',0'; need.targetName = nameOf(T.who) + ' the ' + T.who.role + '|' + T.name;
+      need.item = pick(r, N.items.filter((k) => c.world.kindDef(k).tags?.includes(tag)));
+      return need;
+    }
+    case 'repair': return N.wants?.length ? need : null;
+    default: return null;
+  }
 }
 
 /** The need this person has now, if any, made real. */
@@ -81,17 +199,45 @@ export function needOf(c: GameContext, a: Actor | null, now = c.clock.now(), onl
   const [ax, ay] = xyz(keyOf(a));
   if (c.world.regionOf(ax, ay).v < 3) return null;
   const day = worldDay(now);
-  for (const N of c.registry.all<NeedDef>('needs')) {
+  // version 8 needs come only to people in regions first seen at 8 or later, and come up first there
+  const v = Math.min(c.version, c.world.regionOf(ax, ay).v);
+  const all = c.registry.all<NeedDef>('needs').filter((N) => N.since < NEEDS_V || v >= NEEDS_V);
+  // from version 8 the needs a person might have are weighed in an order of their own, new each world week, so no kind crowds out the rest
+  const week = Math.floor(day / 7);
+  const defs = v >= NEEDS_V ? all.map((N) => [draw(c.world.S, 'needs', a.id, 'order:' + week + ':' + N.id), N] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]) : all;
+  for (const N of defs) {
+    if (N.chained) continue;
+    // a cure is wanted only by someone who is really ill
+    if (N.type === 'cure' && (N.since ?? 0) >= NEEDS_V && !personIll(c, a)) continue;
     if (N.jobs && !N.jobs.includes(a.person)) continue;
     if (N.genres && !(a.genre && N.genres.includes(a.genre))) continue;
     const e = Math.floor(day / N.days);
     if (draw(c.world.S, 'need:' + N.id, a.id, 'epoch:' + e) >= N.chance) continue;
     // one need at a time: the first that comes up is theirs, and if it can't be made real they have none
-    if (only && N.type !== only) return null;
-    const need: Need = { N, epoch: e, actor: a, ends: epochEnds(N, e) };
+    if (only && N.type !== only && !N.then) return null;
+    let need = realNeed(c, a, N, e, epochEnds(N, e));
+    // a chain: once a step is met, the person's need is the next step, until the end of the chain
+    while (need?.met && need.N.then) {
+      const T = c.registry.get<NeedDef>('needs', need.N.then);
+      const next = T ? realNeed(c, a, T, e, need.ends + realMsFor(T.days * 1440)) : null;
+      if (!next) break;
+      need = next;
+    }
+    if (only && need && need.N.type !== only) return null;
+    return need;
+  }
+  return null;
+}
+
+/** One need of one person for one stretch of days, made real (or null). */
+function realNeed(c: GameContext, a: Actor, N: NeedDef, e: number, ends: number): Need | null {
+  const [ax, ay] = xyz(keyOf(a));
+  {
+    const need: Need = { N, epoch: e, actor: a, ends };
     const state = c.store.prop(a.id, needProp(N, e)) as { done?: string; failed?: boolean } | undefined;
     if (state?.done) need.met = state.done;
     if (state?.failed) need.failed = true;
+    if ((N.since ?? 0) >= NEEDS_V) return makeReal8(c, a, N, e, need);
     if (N.type === 'lost-animal') {
       const t = strayTo(c, a, N, e);
       if (!t) return null;
@@ -120,12 +266,18 @@ function where(c: GameContext, from: string, to: string): string {
 }
 
 function askText(c: GameContext, n: Need): string {
+  return fillNeed(c, n.N.ask, n, n.target ? where(c, keyOf(n.actor), n.target) : 'nearby');
+}
+/** A need's words with its facts put in: who, what, where, the creature, the place. */
+function fillNeed(c: GameContext, text: string, n: { N: NeedDef; creature?: string; targetName?: string; who?: string; item?: string }, whereWord = 'nearby'): string {
   const C = n.creature ? c.registry.get<CreatureDef>('creatures', n.creature) : undefined;
   const [who, place] = (n.targetName ?? '|').split('|');
-  return n.N.ask
-    .replace('{target}', who ?? '').replace('{place}', place ?? '')
-    .replace('{creature}', C ? (n.N.type === 'cull' ? an(C.word) : C.word) : '')
-    .replace('{where}', n.target ? where(c, keyOf(n.actor), n.target) : 'nearby');
+  const item = n.item ? (c.registry.get('kinds', n.item) ? n.item : c.world.object(n.item)?.kind ?? '') : '';
+  const all = (s: string, k: string, v: string) => s.split(k).join(v);
+  let s = all(all(all(text, '{who}', n.who ?? ''), '{item}', item), '{target}', who ?? '');
+  s = all(s, '{place}', place ?? '');
+  s = s.replace('{creature}', C ? (n.N.type === 'cull' ? an(C.word) : C.word) : '');
+  return s.replace('{where}', whereWord);
 }
 
 const mine = (c: GameContext) => (c.player.quests ??= []);
@@ -137,8 +289,29 @@ function reward(c: GameContext, n: Need, q: QuestRecord): number {
     case 'lost-animal': return 12;
     case 'cull': return 10 + 6 * (C?.danger ?? 1);
     case 'deliver': { const [x, y] = xyz(q.home), [tx, ty] = xyz(q.target!); return 8 + Math.ceil(Math.max(Math.abs(tx - x), Math.abs(ty - y)) / 4); }
+    // version 8
+    case 'lost-person': return 14;
+    case 'escort': case 'smuggle': { const [x, y] = xyz(q.home), [tx, ty] = xyz(q.target!); return (n.N.type === 'smuggle' ? 20 : 10) + Math.ceil(Math.max(Math.abs(tx - x), Math.abs(ty - y)) / 3); }
+    case 'rescue': return 14 + 6 * (C?.danger ?? 1);
+    case 'recover': return 12 + 4 * (C?.danger ?? 1);
+    case 'retrieve': return 16 + 6 * Number(q.targetName?.split('|')[1] ?? 1);
+    case 'investigate': return 12;
+    case 'cure': return 20;
+    case 'guard': return 14 + 2 * (C?.danger ?? 1);
+    case 'negotiate': return 18;
     default: return 10;
   }
+}
+
+/** Something the person has to give besides coin, one drawn per need (made once, by key). */
+function gift(c: GameContext, q: QuestRecord, N: NeedDef): Line[] {
+  if (!N.gifts?.length) return [];
+  const kind = pick(stream(c.world.S, 'need:' + N.id, q.actor, 'gift:' + q.epoch), N.gifts);
+  const id = 'gift:' + q.id + ':' + c.player.id;
+  if (!c.registry.get('kinds', kind) || c.store.spawn(id)) return [];
+  c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'quest-gift' });
+  if (!c.transfer(id, c.key(), c.invKey)) return [];
+  return [{ t: 'text', s: q.actorName + ' gives you ' + an(c.world.object(id)?.name ?? kind) + ' as well.' }];
 }
 
 /** A need is met: the world remembers, the person pays and thinks better of you. */
@@ -148,7 +321,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
   const out: Line[] = [];
   const N = c.registry.require<NeedDef>('needs', q.need);
   if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { done: c.player.id } });
-  out.push({ t: 'npc', s: q.actorName + ': "' + N.thanks + '"' });
+  out.push({ t: 'npc', s: q.actorName + ': "' + fillNeed(c, N.thanks, { N, ...q }) + '"' });
   if (N.type === 'cull') {
     const [x, y] = xyz(q.home), [rx, ry] = c.world.regionCoords(x, y);
     for (const cr of N.creatures ?? []) c.record({ op: 'set', id: 'region:' + rx + ',' + ry, prop: 'culled:' + cr, value: c.clock.now() + realMsFor(N.days * 1440 * 2) });
@@ -158,6 +331,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
   const [hx, hy] = xyz(q.home);
   const cur = localCurrency(c, a?.genre, hx, hy);
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' });
+  out.push(...gift(c, q, N));
   like(c, q.actor, 20);
   recordDeed(c, 'finish-need', q.actorName);
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
@@ -169,10 +343,18 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
   if (!v3(c)) return [];
   ensureLife(c);
   const out: Line[] = [];
+  // version 8: terms carried to someone elsewhere are talked through with them
+  for (const q of mine(c)) if (q.state === 'open' && q.type === 'negotiate' && q.target === c.key() && !q.progress && a.id !== q.actor) return negotiate(c, q, a);
   for (const q of openWith(c, a.id)) {
     const N = c.registry.require<NeedDef>('needs', q.need);
     if (q.type === 'lost-animal' && q.following) return complete(c, q);
     if (q.type === 'cull' && (q.progress ?? 0) >= 1) return complete(c, q);
+    if ((q.type === 'investigate' || q.type === 'negotiate') && (q.progress ?? 0) >= 1) return complete(c, q);
+    if ((q.type === 'lost-person' || q.type === 'rescue') && q.following && q.home === c.key()) return complete(c, q);
+    if (q.type === 'repair') out.push({ t: 'npc', s: a.name + ': "Have you found something to mend it with? ' + cap(list(N.wants ?? [])) + ' would do."' });
+    else if (q.type === 'recover' || q.type === 'retrieve') out.push({ t: 'npc', s: a.name + ': "Did you find it? The ' + (q.item ? c.world.object(q.item)?.name ?? 'thing' : 'thing') + ', I mean."' });
+    else if (q.type === 'guard') out.push({ t: 'npc', s: a.name + ': "Stay close by the house a while longer, please."' });
+    else
     if (q.type === 'fetch') out.push({ t: 'npc', s: a.name + ': "Did you bring the ' + list(N.wants ?? []) + '? Give it here when you have it."' });
     else out.push({ t: 'npc', s: a.name + ': "Any luck?"' });
     return out;
@@ -180,7 +362,7 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
   const n = needOf(c, a);
   if (!n) return [];
   if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : [];
-  if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + n.N.fail + '"' }];
+  if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + fillNeed(c, n.N.fail, n) + '"' }];
   if (mine(c).some((q) => q.id === questId(n))) return [];
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
 }
@@ -212,6 +394,18 @@ function accept(c: GameContext): Line[] {
     q.item = item;
     out.push({ t: 'text', s: a.name + ' hands you a sealed letter.' });
   }
+  if (n.who) q.who = n.who;
+  if (n.N.type === 'escort') { q.following = true; out.push({ t: 'text', s: n.who + ' shoulders a pack and falls in beside you.' }); }
+  if (n.N.type === 'guard') q.turns = n.N.turns ?? 30;
+  // a thing stolen to a lair, lost in a dungeon or packed to be smuggled is really there, once, for whoever goes
+  if ((n.N.type === 'recover' || n.N.type === 'retrieve' || n.N.type === 'smuggle') && n.item) {
+    const item = (n.N.type === 'smuggle' ? 'parcel:' : 'lost:') + id + (n.N.type === 'smuggle' ? ':' + c.player.id : '');
+    if (n.N.type === 'smuggle') {
+      if (!c.store.spawn(item)) { c.record({ op: 'spawn', id: item, kind: n.item, at: c.key(), v: c.version, source: 'quest' }); c.transfer(item, c.key(), c.invKey); }
+      out.push({ t: 'text', s: a.name + ' slips you ' + an(c.world.kindDef(n.item).id) + ', well wrapped. "Don\'t let the guards see it."' });
+    } else if (!c.store.spawn(item)) c.record({ op: 'spawn', id: item, kind: n.item, at: n.target!, v: c.version, source: 'quest' });
+    q.item = item;
+  }
   mine(c).push(q);
   out.push({ t: 'dim', s: 'Type quests to see what you have taken on.' });
   return out;
@@ -228,9 +422,36 @@ function quests(c: GameContext): Line[] {
     if (q.type === 'cull') s += (q.progress ?? 0) >= 1 ? ' Done; go back and say so.' : ' The lair is ' + where(c, c.key(), q.target!) + '.';
     if (q.type === 'deliver') s += ' Take the letter to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
     if (q.type === 'fetch') s += ' Give them ' + list(N.wants ?? []) + '.';
+    if (q.type === 'repair') s += ' Bring something ' + list(N.wants ?? []) + ' to mend it with.';
+    if (q.type === 'lost-person') s += q.following ? ' ' + q.who + ' is with you; take them home.' : ' ' + q.who + ' was last seen ' + where(c, q.home, q.target!) + ' of home.';
+    if (q.type === 'rescue') s += q.following ? ' ' + q.who + ' is with you; take them home.' : ' ' + q.who + ' is held at a lair ' + where(c, c.key(), q.target!) + '.';
+    if (q.type === 'escort') s += ' Bring ' + q.who + ' safely to ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
+    if (q.type === 'recover') s += ' What was stolen lies at a lair ' + where(c, c.key(), q.target!) + '.';
+    if (q.type === 'retrieve') s += ' It was lost on level ' + q.targetName!.split('|')[1] + ' of ' + q.targetName!.split('|')[0] + '.';
+    if (q.type === 'investigate') s += (q.progress ?? 0) >= 1 ? ' You have seen it; go back and tell them.' : ' Look into ' + q.targetName + ', ' + where(c, c.key(), q.target!) + '.';
+    if (q.type === 'cure') s += ' Bring something that cures what ails them.';
+    if (q.type === 'guard') s += ' Stand watch by their home: ' + Math.max(0, (q.turns ?? 30) - (q.progress ?? 0)) + ' turns more.';
+    if (q.type === 'negotiate') s += (q.progress ?? 0) >= 1 ? ' Agreed; go back and tell them.' : ' Talk terms with ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
+    if (q.type === 'smuggle') s += ' Get the parcel to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + ', past the guards.';
     out.push({ t: 'text', s });
   }
   return out;
+}
+
+/** Talking terms with the person a negotiation was carried to: a check of presence and trade. */
+function negotiate(c: GameContext, q: QuestRecord, a: Actor): Line[] {
+  const N = c.registry.require<NeedDef>('needs', q.need);
+  const st = stats(c), day = worldDay(c.clock.now());
+  const tries = (c.store.prop(q.actor, 'talks:' + q.id + ':' + c.player.id) as number | undefined) ?? -1;
+  if (tries === day) return [{ t: 'npc', s: a.name + ': "We have talked enough for one day. Come back tomorrow."' }];
+  const r = check(c.world.S, c.player.id, 'negotiate:' + q.id, day, (st.presence ?? 2) + skillLevel(c.registry, c.player, 'trade'), N.difficulty ?? 7);
+  practise(c.registry, c.player, 'trade');
+  if (!r.ok) {
+    c.record({ op: 'set', id: q.actor, prop: 'talks:' + q.id + ':' + c.player.id, value: day });
+    return [{ t: 'npc', s: a.name + ' hears you out and shakes their head. "Not on those terms. Try me another day."' }];
+  }
+  q.progress = 1;
+  return [{ t: 'npc', s: a.name + ' thinks it over, then nods. "Tell ' + q.actorName + ' we have a bargain."' }];
 }
 
 /** Give something to the person here: a fetch, a delivery, or a gift. */
@@ -256,10 +477,38 @@ export function give(c: GameContext, i: Intent): Line[] {
     like(c, a.id, 5);
     return out.concat(complete(c, del));
   }
+  // version 8: a smuggled parcel to the one it was meant for; a lost or stolen thing back to its owner
+  const sm = mine(c).find((q) => q.state === 'open' && q.type === 'smuggle' && q.item === o.id);
+  if (sm) {
+    if (sm.target !== c.key()) return say(a.name + ' won\'t touch it. "Not for me, and keep your voice down."');
+    if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
+    recordDeed(c, 'smuggle', a.name);
+    return [{ t: 'npc', s: a.name + ' takes the parcel without a word and it vanishes under the counter.' } as Line].concat(complete(c, sm));
+  }
+  const back = openWith(c, a.id).find((q) => (q.type === 'recover' || q.type === 'retrieve') && q.item === o.id);
+  if (back) {
+    if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
+    return [{ t: 'text', s: 'You give ' + a.name + ' the ' + o.name + '.' } as Line].concat(complete(c, back));
+  }
   if (c.version >= 4 && o.tags.includes('cure')) {
     const tags = o.tags;
     const cured = giveCure(c, a, tags);
-    if (cured) { if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.'); return cured; }
+    if (cured) {
+      if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
+      const cq = openWith(c, a.id).find((q) => q.type === 'cure');
+      return cq ? cured.concat(complete(c, cq)) : cured;
+    }
+  }
+  const mend = openWith(c, a.id).find((q) => q.type === 'repair');
+  if (mend) {
+    const N = c.registry.require<NeedDef>('needs', mend.need);
+    if ((N.wants ?? []).every((t) => o.tags.includes(t))) {
+      if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
+      const rose = practise(c.registry, c.player, 'craft');
+      const out: Line[] = [{ t: 'text', s: 'You and ' + a.name + ' set to work with the ' + o.name + ', and between you it is mended.' }];
+      if (rose) out.push({ t: 'dim', s: 'You are getting better at making things.' });
+      return out.concat(complete(c, mend));
+    }
   }
   const fetch = openWith(c, a.id).find((q) => q.type === 'fetch');
   if (fetch) {
@@ -305,6 +554,38 @@ function tick(c: GameContext): Line[] {
       out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
       continue;
     }
+    if (q.type === 'lost-person' || q.type === 'rescue') {
+      if (!q.following && q.target === c.key()) {
+        // someone held at a lair comes away only once the lair is clear
+        const n = q.type === 'rescue' ? needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(now, q.until - 1)) : null;
+        const C = q.creature ? c.registry.get<CreatureDef>('creatures', q.creature) : undefined;
+        if (n?.lair && C && c.creatures.individuals(n.lair, C, now).length) {
+          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C.plural ?? C.word + 's') + '. You will have to deal with them first.' }); }
+        } else {
+          q.following = true;
+          out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
+        }
+      } else if (q.following && q.home === c.key()) {
+        const a = c.actorHere();
+        if (a && a.id === q.actor) out.push(...complete(c, q));
+      }
+    }
+    if (q.type === 'escort' && q.target === c.key()) {
+      out.push({ t: 'text', s: q.who + ' has arrived safely in ' + q.targetName!.split('|')[1] + ' and thanks you.' });
+      out.push(...complete(c, q));
+      continue;
+    }
+    if (q.type === 'investigate' && !q.progress && q.target === c.key()) {
+      q.progress = 1;
+      out.push({ t: 'hint', s: 'This is ' + q.targetName + '. You have seen what ' + q.actorName + ' wanted to know about; go back and tell them.' });
+    }
+    if (q.type === 'guard' && q.home === c.key()) {
+      q.progress = (q.progress ?? 0) + 1;
+      if (q.progress >= (q.turns ?? 30)) {
+        const a = c.actorHere();
+        if (a && a.id === q.actor) { out.push({ t: 'text', s: 'Your watch is over, and nothing got past you.' }); out.push(...complete(c, q)); }
+      }
+    }
     if (q.type === 'lost-animal') {
       if (!q.following && q.target === c.key()) {
         q.following = true;
@@ -323,7 +604,8 @@ function tick(c: GameContext): Line[] {
 function present(c: GameContext): Line[] {
   if (!v3(c)) return [];
   const out: Line[] = [];
-  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following) {
+  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && q.who) out.push({ t: 'npc', s: q.who + ' is with you.' });
+  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && !q.who) {
     const C = c.registry.get<CreatureDef>('creatures', q.creature ?? '');
     out.push({ t: 'npc', s: 'The ' + (C?.word ?? 'animal') + ' plods behind you on its rope.' });
   }

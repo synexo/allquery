@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schemas/palettes.schema.json",
+  "pack": "dungeons",
+  "kind": "palettes",
+  "since": 8,
+  "description": "Map colours of dungeon rooms (generator v8).",
+  "entries": [
+    {
+      "id": "biome:crypt",
+      "of": "biome",
+      "map": "#4a4450"
+    },
+    {
+      "id": "biome:tomb",
+      "of": "biome",
+      "map": "#7a6440"
+    },
+    {
+      "id": "biome:mine",
+      "of": "biome",
+      "map": "#4a3a2a"
+    },
+    {
+      "id": "biome:grotto",
+      "of": "biome",
+      "map": "#2a4a4a"
+    },
+    {
+      "id": "biome:sewer",
+      "of": "biome",
+      "map": "#3a4232"
+    },
+    {
+      "id": "biome:vault",
+      "of": "biome",
+      "map": "#8a8e96"
+    },
+    {
+      "id": "biome:foundry",
+      "of": "biome",
+      "map": "#5a3a2a"
+    },
+    {
+      "id": "biome:derelict",
+      "of": "biome",
+      "map": "#3a4050"
+    },
+    {
+      "id": "biome:bunker",
+      "of": "biome",
+      "map": "#52504a"
+    },
+    {
+      "id": "biome:undercity",
+      "of": "biome",
+      "map": "#3a5a3a"
+    }
+  ]
+}

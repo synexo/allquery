@@ -212,10 +212,15 @@ const quester: Bot = (s) => {
     return ['talk', /accept/i.test(text) ? 'accept' : 'quests', 'give letter', 'give ' + (s.nouns[0] ?? 'it')][stay]!;
   }
   s.memo.stay = '0';
+  // version 8 needs send it places: the quests list says which way
+  if (s.r() < 0.06) return 'quests';
+  if (/locked/i.test(text) && s.r() < 0.5) return 'unlock door with key';
+  if (/held by|stands here|lies here|parcel/i.test(text) && s.r() < 0.4) return pick(s.r, ['attack', 'take all', 'search']);
+  if (/stairs lead down/i.test(text) && s.r() < 0.4) return 'go down';
   const go = headTo(s, 'where is the village');
   if (go) return go;
   const x = s.r();
-  if (x < 0.1) return pick(s.r, ['quests', 'journal', 'accept', 'status']);
+  if (x < 0.1) return pick(s.r, ['quests', 'journal', 'accept', 'status', 'wait']);
   if (x < 0.18 && s.nouns.length) return pick(s.r, ['take ', 'examine ', 'attack ']) + pick(s.r, s.nouns);
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
@@ -442,7 +447,49 @@ const duellist: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist };
+/** Asks after dungeons, goes down, takes keys, unlocks doors, fights what lairs there and searches. Tests dungeons (v8). */
+const delver: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  const low = text.toLowerCase();
+  const under = /level \d+ of|first of its|deepest place|stairs lead down/i.test(text);
+  if (/badly hurt|can barely stand/.test(low)) return pick(s.r, ['flee', 'go up', 'rest', 'use salve', 'eat']);
+  const foe = low.match(/\b(?:a|an|the) ([a-z-]+(?: [a-z-]+)?) (?:is here|watches you|lunges|growls|circles|hisses|attacks|bares|stalks|drifts|guards)/);
+  if (foe && s.r() < 0.6) return 'attack ' + foe[1]!.split(' ').pop();
+  if (/\b(key|keycard)\b/.test(low) && s.r() < 0.5 && !/you take/.test(low)) return pick(s.r, ['take key', 'take keycard']);
+  if (/locked/.test(low) && s.r() < 0.6) return pick(s.r, ['unlock door', 'unlock door with key', 'unlock door with keycard', 'unlock door with lockpick']);
+  if (/(strongbox|locker|chest|hoard)/.test(low) && s.r() < 0.4) return pick(s.r, ['open strongbox', 'open locker', 'open chest', 'take all']);
+  if (/you are there/.test(low) && s.exits.includes('d')) return 'go down';
+  if (/too dark/.test(low) && s.r() < 0.25) return pick(s.r, ['light torch', 'light lamp', 'make torch', 'light candle']);
+  if ((under || /stairs|steps lead|way down|hatch|shaft/.test(low)) && s.exits.includes('d') && s.r() < 0.6) return 'go down';
+  if (under) {
+    if (s.r() < 0.12) return 'search';
+    if (s.r() < 0.06) return pick(s.r, ['journal', 'status', 'inventory', 'map']);
+    return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'go up';
+  }
+  // above ground: ask people where the dungeons are, then keep walking the way they said, checking now and then
+  const told = text.match(/(?:dungeon|depths|Deep|Crypt|Tomb|Barrow|Diggings|Tunnels|Derelict|Shelter|Vault|Sewers?|Grotto|Foundry|Undercity)[^.]*?to the (north-?east|north-?west|south-?east|south-?west|north|south|east|west)\b/i)
+    ?? text.match(/to the (north-?east|north-?west|south-?east|south-?west|north|south|east|west)\b[^.]*?(?:dungeon|Deep|Crypt|Tomb|Barrow|Diggings|Tunnels|Derelict|Shelter|Vault|Sewers?|Grotto|Foundry|Undercity)/i);
+  if (told) { s.memo.dh = told[1]!.replace('-', '').toLowerCase(); s.memo.near = /close by|short walk/.test(text) ? '1' : ''; }
+  if (/you remember|lies|you will find/i.test(text) && !told && /here|right here/i.test(text)) delete s.memo.dh;
+  const n = Number(s.memo.dn ?? 0) + 1;
+  s.memo.dn = String(n);
+  if (s.memo.dh) {
+    if (n % (s.memo.near ? 4 : 15) === 0) return 'where is the dungeon';
+    const h = s.memo.dh;
+    const want = s.exits.filter((d) => (h.includes('north') && d === 'n') || (h.includes('south') && d === 's') || (h.includes('east') && d === 'e') || (h.includes('west') && d === 'w'));
+    if (want.length && s.r() < 0.8) return 'go ' + pick(s.r, want);
+    return s.exits.length ? 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits) : 'look';
+  }
+  if (/is here\./.test(text) && s.r() < 0.7) return pick(s.r, ['ask about the dungeon', 'ask about the depths', 'where is the dungeon']);
+  if (n % 20 === 0) return 'where is the dungeon';
+  const go = headTo(s, 'where is the village');
+  if (go && s.r() < 0.7) return go;
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver };
 
 export interface SimOptions {
   registry: Registry;
@@ -465,6 +512,8 @@ export interface SimOptions {
 export interface SimReport {
   seed: string; bot: string; turns: number;
   rooms: number; deltas: number; carried: number; unknownWords: number;
+  /** The lowest level reached (0 on the ground, -n n rooms down). */
+  deepest: number;
   created: Record<string, number>;
   failures: string[];
   /** The guided first hour: which goals the player finished, and whether the guide is done. */
@@ -653,6 +702,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   }
   let unknown = 0;
   const rooms = new Set<string>();
+  let deepest = 0;
   for (let t = 0; t < o.turns; t++) {
     state.turn = t;
     const input = t === 0 ? 'look' : bot(state);
@@ -666,6 +716,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     if (/I don't know the word/.test(text)) unknown++;
     if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { state.nouns = nounsFrom(text); state.exits = exitsFrom(text); }
     rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
+    deepest = Math.min(deepest, r.status.z);
     state.last = r;
     if (core && (t % CHECK_EVERY === CHECK_EVERY - 1 || t === o.turns - 1) && saved) {
       try { checkWorld(saved, o.registry, o.systems, core.game(), fail); }
@@ -679,7 +730,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   const c = finalSave ? conservation(finalSave.deltas) : { created: {}, moves: 0, problems: [] };
   const carried = core ? core.game().ctx.inventory().length : 0;
   const report: SimReport = {
-    seed: o.seed, bot: o.bot, turns: o.turns, rooms: rooms.size,
+    seed: o.seed, bot: o.bot, turns: o.turns, rooms: rooms.size, deepest,
     deltas: finalSave ? finalSave.deltas.length : 0, carried, unknownWords: unknown, created: c.created, failures,
     ops: opsOf(finalSave),
     progress,

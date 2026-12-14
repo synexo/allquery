@@ -46,6 +46,8 @@ export interface PlacesDeps {
   biomeDef: (id: string) => Resolved<BiomeDef>;
   regionName: (rx: number, ry: number) => string;
   landmarkOf: (rx: number, ry: number) => { x: number; y: number; def: Resolved<SiteDef> } | null;
+  /** Version 8: the dungeon under a region, if any (its entrance goes in the index, so it can be asked after). */
+  dungeonOf?: (rx: number, ry: number) => { id: string; name: string; x: number; y: number; def: { id: string; word: string } } | null;
   nameFrom: (grammar: string, r: Rng) => string;
   cached: <T>(k: string, fn: () => T) => T;
   /** Version 4: cultures name places in their own sounds. */
@@ -232,6 +234,8 @@ export function createPlaces(d: PlacesDeps) {
           const B = d.biomeDef(d.rawBiome(cx + dx, cy + dy));
           if (B.water) { out.push({ id: 'water:' + id, type: 'water', name: 'the ' + B.label + ' of ' + d.regionName(rx, ry), x: cx + dx, y: cy + dy, words: ['water', 'lake', 'river', 'drink', B.label] }); break outer; }
         }
+        const D = v >= 8 ? d.dungeonOf?.(rx, ry) : null;
+        if (D) out.push({ id: 'dg:' + id, type: 'landmark', name: D.name, x: D.x, y: D.y, words: ['dungeon', 'depths', 'down', D.def.id, D.def.word, ...D.name.toLowerCase().split(' ').filter((w) => w.length > 3)] });
         for (const h of history(v)) if (h.rx === rx && h.ry === ry) out.push({ id: 'hist:' + h.id, type: 'history', name: h.place, x: rx * N + 8, y: ry * N + 8, words: h.words });
       }
       return out;

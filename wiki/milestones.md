@@ -2,13 +2,14 @@
 
 # Milestones
 
-Kind `milestones`: 6 entries. [All kinds](README.md).
+Kind `milestones`: 7 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/milestones/core.json` | v3 | 6 | Milestones: first deeds that unlock something new. Growth is wide (abilities, tags), with height capped (a stat rises by at most 2 from milestones). |
+| `packs/milestones/v8-dungeons.json` | v8 | 1 | Milestones of dungeons (generator v8). |
 
 ## Fields
 
@@ -23,12 +24,26 @@ Kind `milestones`: 6 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [delver](milestones.md#delver) | Delver | v8 |
 | [far-walker](milestones.md#far-walker) | Far walker | v3 |
 | [first-blood](milestones.md#first-blood) | First blood | v3 |
 | [good-neighbour](milestones.md#good-neighbour) | Good neighbour | v3 |
 | [maker](milestones.md#maker) | Maker | v3 |
 | [monster-slayer](milestones.md#monster-slayer) | Monster slayer | v3 |
 | [survivor](milestones.md#survivor) | Survivor | v3 |
+
+<a id="delver"></a>
+
+### delver
+
+Since v8. Pack **dungeons** (`packs/milestones/v8-dungeons.json`).
+
+- **word**: Delver
+- **when**
+  - **kind**: delve
+- **unlocks**
+  - **stat**: [will](stats.md#will)
+- **text**: You have gone down to the bottom of a dungeon and come out of it changed.
 
 <a id="far-walker"></a>
 

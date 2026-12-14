@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 52 entries. [All kinds](README.md).
+Kind `deeds`: 53 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -21,6 +21,7 @@ Kind `deeds`: 52 entries. [All kinds](README.md).
 | `packs/deeds/v6-vessels.json` | v6 | 1 | Deeds of vehicle combat (version 6). |
 | `packs/deeds/v6-war.json` | v6 | 1 | Deeds of war (version 6). |
 | `packs/deeds/v7-players.json` | v7 | 3 | Deeds between players in a shared world (version 7). |
+| `packs/deeds/v8-dungeons.json` | v8 | 1 | Deeds of dungeons (generator v8). |
 
 ## Fields
 
@@ -55,6 +56,7 @@ Kind `deeds`: 52 entries. [All kinds](README.md).
 | [cure-sick](deeds.md#cure-sick) |  | v4 |
 | [deface](deeds.md#deface) |  | v5 |
 | [default](deeds.md#default) |  | v6 |
+| [delve](deeds.md#delve) |  | v8 |
 | [discover](deeds.md#discover) |  | v5 |
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
 | [fight-war](deeds.md#fight-war) |  | v6 |
@@ -310,6 +312,17 @@ Since v6. Pack **core** (`packs/deeds/v6-finance.json`).
 - **values**: lawfulness -1, generosity -1
 - **verbs**: walked away from, never paid, ran out on
 - **sizes**: {what}, {what}, and owes it still
+- **spreads**: true
+
+<a id="delve"></a>
+
+### delve
+
+Since v8. Pack **dungeons** (`packs/deeds/v8-dungeons.json`).
+
+- **values**: valour 1
+- **verbs**: went down to the bottom of, came back up alive from the depths of, cleared the way through
+- **sizes**: {what}
 - **spreads**: true
 
 <a id="discover"></a>
