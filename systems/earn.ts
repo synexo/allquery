@@ -29,6 +29,7 @@ import type { Entry, Resolved } from '../engine/packs.js';
 import type { CreatureDef, GenreDef, KindDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import type { Settlement } from '../engine/places.js';
+import type { Creature } from '../engine/creatures.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { worldDay } from '../engine/calendar.js';
 import { draw, pick, pickWeighted, stream } from '../engine/streams.js';
@@ -38,7 +39,7 @@ import { practise, skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
 import { an, compass, distWord, fill } from '../engine/text.js';
-import { killHooks } from './combat.js';
+import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks } from './town.js';
 
@@ -149,7 +150,8 @@ function collect(c: GameContext): Line[] {
 }
 
 /** A kill is noted on the player, for bounties: which lair, which day. */
-killHooks.push((c, k) => {
+/** A kill counts for a bounty: whoever struck the last blow, and (stage 12) a party member who fought it too. */
+function slewIt(c: GameContext, k: Creature): Line[] {
   if (!on(c)) return [];
   const p = c.player as Slayer;
   const slew = (p.slew ??= {});
@@ -158,7 +160,9 @@ killHooks.push((c, k) => {
   const keys = Object.keys(slew);
   if (keys.length > SLEW_LIMIT) for (const old of keys.slice(0, keys.length - SLEW_LIMIT)) delete slew[old];
   return [];
-});
+}
+killHooks.push(slewIt);
+shareHooks.push(slewIt);
 
 /** Dealers: a shopkeeper who also buys these tags, at their margin. */
 wantHooks.push((c, a, o) => {

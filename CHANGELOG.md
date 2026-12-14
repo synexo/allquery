@@ -69,6 +69,22 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v11
+
+Group fights. Nothing in the world's generation changes (v1 to v10 snapshots and golden hashes still pass); play changes
+only in shared worlds, for players in a party, in games at v11.
+
+- **Side by side** (systems/group.ts, packs/tactics): a party member's strike is noted on the creature
+  (`struck:<pid>`). Striking a creature that others of your party here struck in the last ten minutes finds an
+  opening: +1 to the hit for each, up to +2 (`flank`, through `swingHooks` in systems/combat.ts).
+- **One fight**: a creature angry at one of your party fights you too while you stand with them (`angerHooks`), so
+  the danger is shared instead of falling on whoever struck first.
+- **Guarding**: `guard <name>` steps in front of a party member here for six turns; a creature's attack on them comes
+  to you, rolled against your own dodge and armour (`hitHooks`). `guard nobody` stops.
+- **Shared kills**: everyone in the party here who fought the creature has the kill count for them: their journal, a
+  cull they were asked for, and a bounty (`shareHooks`, which systems/earn.ts also reads).
+- The Nemesis rules hold: all of it is in-fight state on the one creature fought (`tests/tiers.test.ts`).
+
 ## Generator v10
 
 Peaceful roads to power: a crown can now be earned without killing whoever wears it. Regions and realms pinned at

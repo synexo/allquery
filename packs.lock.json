@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -1339,6 +1339,7 @@
     "paraphrases/gods": "3667331518ccd20e",
     "paraphrases/goods": "650e6b823cbace7f",
     "paraphrases/gsay": "2436683b3c39a494",
+    "paraphrases/guard": "7f761270e7f51698",
     "paraphrases/hack": "cf973656431dd0ae",
     "paraphrases/harvest": "6d3352e3df9e4d13",
     "paraphrases/help": "c088be8180842bbb",
@@ -2190,6 +2191,9 @@
     "suppressions/perfect-quiet": "5d192b2cf16a57a6",
     "suppressions/strange-fuel": "701b65639619b205",
     "suppressions/wild-fizz": "0ce95ad2c46173a1",
+    "tactics/flank": "87963dfec72c8b15",
+    "tactics/guard": "894a1659312d113b",
+    "tactics/share": "8930d0c3f9a00960",
     "tags/animal": "a52caa81ce18efb3",
     "tags/armour": "097056aa8e353727",
     "tags/artifact": "e184c8f6b07fb6ba",
@@ -2477,6 +2481,7 @@
     "verbs/gods": "82c9fc781f4c8986",
     "verbs/goods": "180036c2a23d2800",
     "verbs/gsay": "39cf85ce6a96694e",
+    "verbs/guard": "da339347101d629e",
     "verbs/hack": "5328f496973fd538",
     "verbs/harvest": "556a64dd53bc835b",
     "verbs/help": "801acb8bb317305f",

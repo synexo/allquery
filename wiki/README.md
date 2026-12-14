@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2619 entries in 102 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2624 entries in 103 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -73,6 +73,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Diseases](diseases.md) | 15 | Diseases: conditions with transmission tags (air, touch, water, bite, data, belief) that spread along roads and trade routes as epidemics, then burn out. |
 | [Damage types](damage.md) | 9 | Damage types. |
 | [Counters](counters.md) | 5 | Counters (version 5): what carried things do against a force. |
+| [Tactics](tactics.md) | 3 | How a party fights together (stage 12, generator v11): side by side, guarding each other, and sharing what a kill counts for. |
 
 ## People and society
 
@@ -140,10 +141,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 174 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
+| [Verbs](verbs.md) | 175 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 173 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 174 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
 | [Phrases](phrases.md) | 28 | Reusable lines the text renderer picks from. |
 | [Guided first hour](guide.md) | 10 | The guided first hour: goals in order, each with a hint. |

@@ -57,6 +57,15 @@ export function engage(c: GameContext, k: Creature): void {
   if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
 }
 
+/** Stage 12: a bonus to a player's swing at a creature (allies on it), and the chance to note the strike. */
+export const swingHooks: ((c: GameContext, k: Creature) => { bonus: number; lines: Line[] })[] = [];
+/** Stage 12: a creature here fights this player though its anger is someone else's (a party it is fighting). */
+export const angerHooks: ((c: GameContext, k: Creature) => boolean)[] = [];
+/** Stage 12: a creature's attack on this player taken by someone else (a guard); the lines, or null. */
+export const hitHooks: ((c: GameContext, k: Creature, when: string) => Line[] | null)[] = [];
+/** Stage 12: what a share of a kill gives a player who fought it but didn't strike the last blow (bounties). */
+export const shareHooks: ((c: GameContext, k: Creature) => Line[])[] = [];
+
 /** Version 5: what else follows a kill (ecology counts the prey). */
 export const killHooks: ((c: GameContext, k: Creature) => Line[])[] = [];
 
@@ -89,10 +98,12 @@ export function strike(c: GameContext, k: Creature, dmgBase: number, type: strin
   const st = stats(c);
   // version 5: blessed silver against the dead, cold iron against the fey
   dmgBase += countersAgainst(c, k.def).bane;
+  const before: Line[] = [];
+  for (const h of swingHooks) { const r = h(c, k); bonus += r.bonus; before.push(...r.lines); }
   const sw = playerSwing(c.world.S, c.player.id, k.id, c.player.turn, purpose, skillLevel(c.registry, c.player, skill) + bonus, st[stat] ?? 2, k.def.defence, dmgBase, type, k.def.resist ?? {});
   engage(c, k);
   const rose = practise(c.registry, c.player, skill);
-  const out: Line[] = [];
+  const out: Line[] = [...before];
   if (!sw.hit) out.push({ t: 'text', s: 'You miss the ' + nameOf(k.def) + '.' });
   else {
     const dmg = sw.dmg;
@@ -242,6 +253,7 @@ export function creatureHits(c: GameContext, k: Creature, when = ''): Line[] {
   // version 5: some things a creature will not come near
   const shy = countersAgainst(c, k.def).shy;
   if (shy) return [{ t: 'dim', s: shy.line.replace('{creature}', nameOf(k.def)) }];
+  for (const h of hitHooks) { const r = h(c, k, when); if (r) return r; }
   const sw = creatureSwing(c.world.S, k.id, c.player.id, c.player.turn, k.def, st.reflex ?? 2, resistOf(c));
   if (!sw.hit) return [{ t: 'dim', s: 'The ' + nameOf(k.def) + ' lunges' + (when ? ' ' + when : '') + ', but you twist away.' }];
   const dmg = sw.dmg;
@@ -268,7 +280,7 @@ function tick(c: GameContext): Line[] {
     if (unnoticed(c, k.id)) continue;
     // version 5: calmed by a spell, or shut down by a hacker, for a while
     if (c.version >= 5 && Math.max(Number(c.store.prop(k.id, 'off') ?? 0), Number(c.store.prop(k.id, 'calm') ?? 0)) > c.clock.now()) continue;
-    if (angry && beh !== 'wary' && beh !== 'tame') fights = true;
+    if ((angry || angerHooks.some((h) => h(c, k))) && beh !== 'wary' && beh !== 'tame') fights = true;
     else if (beh === 'predator') fights = draw(c.world.S, 'notice', k.id, 'turn:' + c.player.turn) < (c.lightHere() === 'bright' ? 0.5 : 0.7);
     else if (beh === 'territorial') fights = linger >= 1;
     if (!fights) continue;

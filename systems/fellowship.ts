@@ -74,7 +74,7 @@ const on = (c: GameContext) => c.version >= FELLOWSHIP_V;
 const OFF = 'There is nobody else in this world to band together with.';
 
 // ---- membership (deltas) ----
-const memberOf = (c: GameContext, pid: string, kind: 'party' | 'guild') => (c.store.prop('member:' + pid, kind) as string | null | undefined) ?? null;
+export const memberOf = (c: GameContext, pid: string, kind: 'party' | 'guild') => (c.store.prop('member:' + pid, kind) as string | null | undefined) ?? null;
 const membersOf = (c: GameContext, group: string) => c.store.propsOf(group).filter(([k, v]) => k.startsWith('m:') && v).map(([k]) => k.slice(2));
 const rankOf = (c: GameContext, guild: string, pid: string) => (c.store.prop(guild, 'm:' + pid) as Rank | null | undefined) ?? null;
 const guildName = (c: GameContext, guild: string) => String(c.store.prop(guild, 'name') ?? 'a guild');

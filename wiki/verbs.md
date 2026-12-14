@@ -2,13 +2,14 @@
 
 # Verbs
 
-Kind `verbs`: 174 entries. [All kinds](README.md).
+Kind `verbs`: 175 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/grammar/verbs-v10-power.json` | v10 | 4 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
+| `packs/grammar/verbs-v11-group.json` | v11 | 1 | Verbs of fighting together (generator v11). |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
@@ -112,6 +113,7 @@ Kind `verbs`: 174 entries. [All kinds](README.md).
 | [gods](verbs.md#gods) |  | v5 |
 | [goods](verbs.md#goods) |  | v6 |
 | [gsay](verbs.md#gsay) |  | v7 |
+| [guard](verbs.md#guard) |  | v11 |
 | [hack](verbs.md#hack) |  | v5 |
 | [harvest](verbs.md#harvest) |  | v5 |
 | [help](verbs.md#help) |  | v1 |
@@ -1012,6 +1014,18 @@ Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
 - **help**: guild say \<words\> (your guild hears you anywhere)
 
 **Named by**: [gsay (paraphrases)](paraphrases.md#gsay)
+
+<a id="guard"></a>
+
+### guard
+
+Since v11. Pack **group** (`packs/grammar/verbs-v11-group.json`).
+
+- **words**: guard, protect, defend, shield, stand guard over, watch over, cover
+- **args**: text
+- **help**: guard \<name\> (step in front of someone of your party here: attacks on them come to you for a few turns; guard nobody to stop)
+
+**Named by**: [guard (paraphrases)](paraphrases.md#guard)
 
 <a id="hack"></a>
 

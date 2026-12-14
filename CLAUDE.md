@@ -325,6 +325,19 @@ Read it all before changing anything. When you learn something the next session 
   reign passes to the heir). `player.rules` is set for an elected ruler and a consort, and cleared by the honours tick
   when their reign is over; throne.ts refuses a consort's abdication.
 
+## How the world works (stage 12, generator v11: group fights)
+
+- **Version gates** as before: everything here checks the game's `version >= 11` (`GROUP_V` in systems/group.ts)
+  and needs `c.peers` (a shared world) and a party; alone, nothing changes.
+- **Hooks in combat** (systems/combat.ts): `swingHooks` (a bonus and lines for a strike), `angerHooks` (a creature
+  fights you for someone else's anger), `hitHooks` (an attack taken by someone else) and `shareHooks` (what a share
+  of a kill gives a player who didn't strike the last blow; earn.ts adds the bounty credit). A system that adds
+  something a kill counts for should add it to `shareHooks` too.
+- **In-fight state**: `struck:<pid>` on the creature, written only for party members. Never read it on any other
+  creature, and never keep it past the fight's meaning (`tactics` minutes).
+- **Other players' state**: a guard's hurt and a share's journal are written on the other player's game through
+  `c.peers.ctx(id)` (the same shard, since they stand in the same room); their lines go by `c.peers.send`.
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -433,6 +446,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Version 8 needs, played through | `tests/needs8.test.ts` | you add a need type or change how one is made real or finished |
 | Bounties, dealers, found coin and foraging | `tests/earn.test.ts` | you add a bounty, a dealer, a forage entry or anything a player can find or loot that's worth money |
 | Honours, trades, choosings and royal marriage | `tests/honours.test.ts` | you add a rank, a trade, a government or anything that changes who rules |
+| Group fights: flanking, shared anger, guarding, shared kills | `tests/group.test.ts` | you add a tactic, or anything a kill counts for (`shareHooks`) |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 
@@ -498,7 +512,7 @@ There is no review step; these rules are the design, and every session keeps to 
 
 1. **No knock-on from a fight.** An encounter between a player and a hostile creature or actor never changes
    the stats, rank, title, name, abilities or tier of any *other* hostile creature or actor. Fighting changes only
-   in-fight state on the one fought (`hp`, `angry`, `held`, `dead`). A lair's next occupant is drawn fresh with
+   in-fight state on the one fought (`hp`, `angry`, `held`, `dead`, and a party's `struck:<pid>`). A lair's next occupant is drawn fresh with
    its kind's stats.
 2. **No personal memory of players.** No actor keeps a record of encounters with a player. People know players
    only through public news (`engine/rumours.ts`: the same for everyone in a region, blurred by distance and

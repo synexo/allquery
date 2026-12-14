@@ -1,0 +1,10 @@
+{
+  "name": "v11-group",
+  "seed": "lantern",
+  "steps": [
+    { "send": "look" },
+    { "send": "guard", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "guard nobody", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "attack", "expectNot": ["undefined", "{", "NaN"] }
+  ]
+}

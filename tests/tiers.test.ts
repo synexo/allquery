@@ -176,4 +176,22 @@ describe('design around the Nemesis patent', () => {
     // and no government counts a fight as service to the realm
     for (const H of c.registry.all<{ id: string; serves: Record<string, number> }>('honours')) for (const f of ['kill-creature', 'slay-boss', 'win-duel', 'attack-player']) expect(H.serves[f] ?? 0).toBe(0);
   });
+  it('rule 1: a party fighting together writes only on the creature it fights', async () => {
+    const { sharedWorld } = await import('./lib/shared.js');
+    const { swingHooks } = await import('../systems/combat.js');
+    const { w } = sharedWorld('nemesis-group');
+    w.join('ana', 'Ana'); w.join('bo', 'Bo');
+    w.command('ana', 'wait'); w.command('bo', 'wait');
+    w.command('ana', 'invite Bo'); w.command('bo', 'join');
+    const c = w.game('ana')!.ctx, b = w.game('bo')!.ctx;
+    const wolf = c.registry.require<CreatureDef>('creatures', 'wolf') as Resolved<CreatureDef>;
+    const k = { id: 'cr@' + c.key() + ':wolf~0.0', lair: 'cr@' + c.key() + ':wolf', def: wolf, hp: wolf.hp, at: c.key() };
+    const n = c.store.log.length;
+    for (const g of [c, b, c]) swingHooks.forEach((h) => h(g, k));
+    kill(c, k);
+    for (const d of c.store.log.slice(n)) {
+      const id = (d as { id?: string }).id ?? '';
+      if (d.op === 'set' && id.startsWith('cr@')) expect(id.startsWith(k.lair), id).toBe(true);
+    }
+  });
 });
