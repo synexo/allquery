@@ -250,6 +250,8 @@ describe('companions and pets', () => {
     let tamed = false;
     for (let i = 0; i < 20 && !tamed; i++) { give(game, food); tamed = play(game, ['tame ' + k.def.word]).join('\n').includes('it follows'); }
     expect(tamed).toBe(true);
+    // a version 6 creature has traits that change these rates (tests/bonds6.test.ts covers them)
+    for (const m of game.player.companions!) delete m.tags;
     expect(c.store.prop(k.id, 'tamed')).toBe(c.player.id);
     expect(c.creatures.creaturesAt(...game.player.pos!, c.clock.now()).some((x) => x.id === k.id)).toBe(false);
     expect(play(game, ['companions']).join('\n')).toContain('Your ' + k.def.word + ': loyal');

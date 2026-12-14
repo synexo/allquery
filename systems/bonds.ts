@@ -47,11 +47,17 @@ export const WAGE = 6;
 export const LOYALTY_MAX = 10;
 const DAY = () => realMsFor(24 * 60);
 
+/** Version 6 hooks: after a creature is tamed (to give it traits), and when any companion parts (to put back what a construct was made of). */
+export const tameHooks: ((c: GameContext, m: Companion) => void)[] = [];
+export const partHooks: ((c: GameContext, m: Companion, why: 'left' | 'dismissed') => void)[] = [];
+
 const companionsOf = (c: GameContext): Companion[] => (c.player.companions ??= []);
-const period = (m: Companion) => (m.kind === 'person' ? WAGE_DAYS : FEED_DAYS) * DAY();
+// a bound thing (version 6) never eats; a small young one bred in version 6 eats half as often
+const period = (m: Companion) => (m.kind === 'bound' ? Number.POSITIVE_INFINITY : (m.kind === 'person' ? WAGE_DAYS : FEED_DAYS * (m.tags?.includes('small') ? 2 : 1)) * DAY());
 /** Days a companion's need has gone unmet. */
 export function overdue(c: GameContext, m: Companion, now = c.clock.now()): number {
-  return Math.max(0, Math.floor((now - m.fed - period(m)) / DAY()));
+  // a hardy one (version 6 trait) loses loyalty half as fast
+  return Math.max(0, Math.floor((now - m.fed - period(m)) / DAY() / (m.tags?.includes('hardy') ? 2 : 1)));
 }
 /** Whether a companion's need has fallen due (hungry, or a wage owed). */
 export const due = (c: GameContext, m: Companion, now = c.clock.now()) => now - m.fed >= period(m);
@@ -89,7 +95,9 @@ function tame(c: GameContext, i: Intent): Line[] {
   if (!r.ok) return say('The ' + C.word + ' snatches the ' + food.name + ' and backs away. Perhaps another time.');
   c.record({ op: 'set', id: k.id, prop: 'tamed', value: c.player.id });
   const now = c.clock.now();
-  companionsOf(c).push({ id: k.id, kind: 'creature', def: C.id, name: C.word, since: now, fed: now, loyalty: 5 });
+  const tamed: Companion = { id: k.id, kind: 'creature', def: C.id, name: C.word, since: now, fed: now, loyalty: 5 };
+  companionsOf(c).push(tamed);
+  for (const h of tameHooks) h(c, tamed);
   recordDeed(c, 'tame', an(C.word));
   return [{ t: 'event', s: 'The ' + C.word + ' eats from your hand, and when you move on, it follows.' }, { t: 'dim', s: 'Feed it every ' + FEED_DAYS + ' days or so, or it will drift away.' }, ...journalAdd(c, 'bond', 'Tamed ' + an(C.word) + '.')];
 }
@@ -126,6 +134,7 @@ function feed(c: GameContext, i: Intent): Line[] {
   const m = findCompanion(c, wordsOf(c, i));
   if (!m) return say('You have no companion by that name.');
   if (m.kind === 'person') return say(m.name + ' eats from their own pack; it is their wage they care about.');
+  if (m.kind === 'bound') return say('Your ' + m.name + ' needs no food.');
   const C = c.registry.require<CreatureDef>('creatures', m.def);
   const food = foodFor(c, C);
   if (!food) return say('You have nothing your ' + m.name + ' would eat' + (C.behaviour === 'predator' ? '. It wants meat.' : '.'));
@@ -139,9 +148,10 @@ function feed(c: GameContext, i: Intent): Line[] {
 /** A companion goes: the creature back to the wild, the person home. */
 function part(c: GameContext, m: Companion, why: 'left' | 'dismissed'): Line[] {
   c.player.companions = companionsOf(c).filter((x) => x !== m);
-  c.record({ op: 'set', id: m.id, prop: m.kind === 'creature' ? 'tamed' : 'hiredBy', value: null });
+  c.record({ op: 'set', id: m.id, prop: m.kind === 'creature' ? 'tamed' : m.kind === 'bound' ? 'bound' : 'hiredBy', value: null });
   if (m.kind === 'person' && why === 'left') like(c, m.id, -15);
-  const line = why === 'dismissed'
+  for (const h of partHooks) h(c, m, why);
+  const line = m.kind === 'bound' ? 'Your ' + m.name + (why === 'dismissed' ? ' is released, and is gone.' : ' fades and is gone.') : why === 'dismissed'
     ? (m.kind === 'creature' ? 'Your ' + m.name + ' lingers a moment, then turns back to the wild.' : m.name + ' nods, and heads for home.')
     : (m.kind === 'creature' ? 'Your ' + m.name + ', hungry and forgotten, slips away back to the wild.' : m.name + ', unpaid, has had enough. They leave you and head for home.');
   return [{ t: 'event', s: line }, ...journalAdd(c, 'bond', (why === 'left' ? 'Lost ' : 'Parted with ') + (m.kind === 'creature' ? 'my ' + m.name : m.name) + '.')];
@@ -170,8 +180,8 @@ function companions(c: GameContext): Line[] {
   const out: Line[] = [{ t: 'title', s: 'Who travels with you' }];
   for (const m of ms) {
     const l = loyaltyOf(c, m), late = overdue(c, m);
-    const need = m.kind === 'person' ? (late ? 'Their wage is ' + late + ' day' + (late > 1 ? 's' : '') + ' late.' : due(c, m) ? 'Their wage is due.' : 'Paid up.') : (due(c, m) ? 'Hungry.' : 'Fed.');
-    out.push({ t: 'text', s: (m.kind === 'creature' ? 'Your ' + m.name : cap(m.name) + ', ' + an(m.def)) + ': ' + loyaltyWord(l) + '. ' + need });
+    const need = m.kind === 'bound' ? (m.until ? 'It will fade before long.' : 'It needs nothing.') : m.kind === 'person' ? (late ? 'Their wage is ' + late + ' day' + (late > 1 ? 's' : '') + ' late.' : due(c, m) ? 'Their wage is due.' : 'Paid up.') : (due(c, m) ? 'Hungry.' : 'Fed.');
+    out.push({ t: 'text', s: (m.kind !== 'person' ? 'Your ' + m.name : cap(m.name) + ', ' + an(m.def)) + ': ' + loyaltyWord(l) + '. ' + need + (m.tags?.length ? ' ' + (m.kind === 'person' ? 'They are ' : 'It is ') + list(m.tags) + '.' : '') });
     const mem = memoriesOf(c, m);
     if (mem.length) out.push({ t: 'dim', s: (m.kind === 'creature' ? 'It' : 'They') + ' remember' + (m.kind === 'creature' ? 's ' : ' ') + list(mem) + '.' });
   }
@@ -199,11 +209,11 @@ function tick(c: GameContext): Line[] {
   for (const m of companionsOf(c)) {
     const k = foes.find((f) => Number(c.store.prop(f.id, 'hp') ?? f.hp) > 0 && !c.store.prop(f.id, 'dead'));
     if (!k || loyaltyOf(c, m) < 3) continue;
-    const power = m.kind === 'creature' ? c.registry.require<CreatureDef>('creatures', m.def).attack : 3;
+    const power = (m.attack ?? (m.kind === 'creature' ? c.registry.require<CreatureDef>('creatures', m.def).attack : 3)) + (m.tags?.includes('large') ? 1 : 0);
     const dmg = int(stream(c.world.S, 'companion', m.id, k.id + ':' + c.player.turn), 0, power + 1);
     const hp = Number(c.store.prop(k.id, 'hp') ?? k.hp) - dmg;
-    if (dmg <= 0) { out.push({ t: 'dim', s: (m.kind === 'creature' ? 'Your ' + m.name : m.name) + ' goes for the ' + k.def.word + ' and misses.' }); continue; }
-    out.push({ t: 'text', s: (m.kind === 'creature' ? 'Your ' + m.name : m.name) + ' strikes the ' + k.def.word + '.' });
+    if (dmg <= 0) { out.push({ t: 'dim', s: (m.kind !== 'person' ? 'Your ' + m.name : m.name) + ' goes for the ' + k.def.word + ' and misses.' }); continue; }
+    out.push({ t: 'text', s: (m.kind !== 'person' ? 'Your ' + m.name : m.name) + ' strikes the ' + k.def.word + '.' });
     c.record({ op: 'set', id: k.id, prop: 'hp', value: Math.max(0, hp) });
     if (hp <= 0) out.push(...kill(c, k));
   }
@@ -214,7 +224,8 @@ function present(c: GameContext): Line[] {
   if (!v5(c) || !c.player.companions?.length) return [];
   return companionsOf(c).map((m) => {
     const hungry = due(c, m);
-    return m.kind === 'creature'
+    if (m.line) return { t: 'npc' as const, s: m.line };
+    return m.kind !== 'person'
       ? { t: 'npc' as const, s: 'Your ' + m.name + (hungry ? ' trails behind you, ribs showing.' : ' keeps at your heels.') }
       : { t: 'npc' as const, s: cap(m.name) + ', your ' + m.def + (hungry ? ', is grumbling about pay.' : ', keeps close.') };
   });

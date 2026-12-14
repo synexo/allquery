@@ -101,6 +101,11 @@ export function workingHere(c: GameContext, does: MachineSpec['does'], k = c.key
   return machinesHere(c, k).some((o) => machineOf(c, o)!.does === does && network(c, o.id).powered);
 }
 
+/** Whether any machine network here has power now (constructs recharge from it). */
+export function poweredHere(c: GameContext, k = c.key()): boolean {
+  return on(c) && machinesHere(c, k).some((o) => network(c, o.id).powered);
+}
+
 function pick(c: GameContext, words: string[]): Thing | undefined {
   const here = machinesHere(c);
   if (!words.length) return here[0];

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 6,
+  "description": "Deeds of breeding, summons and constructs (version 6).",
+  "entries": [
+    {
+      "id": "breed",
+      "values": {
+        "industry": 1
+      },
+      "verbs": [
+        "bred",
+        "raised"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} of their own"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "summon",
+      "values": {
+        "courage": 1
+      },
+      "verbs": [
+        "summoned",
+        "called up"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} out of thin air"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "animate",
+      "values": {
+        "industry": 1
+      },
+      "verbs": [
+        "made",
+        "brought to life"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} with their own hands"
+      ],
+      "spreads": true
+    }
+  ]
+}

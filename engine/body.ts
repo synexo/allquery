@@ -74,6 +74,11 @@ export interface Life {
   riding?: string;
   /** Version 6: raiders closing on the vehicle you ride (in-fight state only: what they have taken). */
   raid?: { raider: string; hurt: number; n: number };
+  /** Version 6: a young one on the way (from companions `a` and `b`, the `n`th bred), due at world clock `due`. */
+  brood?: { a: string; b: string; due: number; n: number };
+  /** Version 6: how many young have been bred, and how many things bound. */
+  bred?: number;
+  bound?: number;
   /** An illness they carry: the disease, and the clock time it runs out. */
   sick?: { disease: string; until: number; since: number };
   /** Traps they have spotted (room keys), so they step around them. */
@@ -105,8 +110,8 @@ export interface Life {
 export interface Companion {
   /** The creature individual's id, or the person's actor id. */
   id: string;
-  kind: 'creature' | 'person';
-  /** Creature def id, or the person's role. */
+  kind: 'creature' | 'person' | 'bound';
+  /** Creature def id, or the person's role (or, for a bound thing, its binding id). */
   def: string;
   name: string;
   /** World clock when they joined, and when they were last fed or paid. */
@@ -117,6 +122,13 @@ export interface Companion {
   /** The wage per week (people only), in `cur`. */
   wage?: number;
   cur?: string;
+  /** Version 6: a young one bred from two companions carries its own tags (mixed from its parents) and attack. */
+  tags?: string[];
+  attack?: number;
+  /** Version 6: what you see of a bound thing in the room ("Your clay golem stands behind you."). */
+  line?: string;
+  /** Version 6: a summoning fades at this world clock time. */
+  until?: number;
 }
 
 /** A quest a player took on: a real need of a real person (packs/needs). */

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of breeding, summons and constructs (version 6).",
+  "entries": [
+    {
+      "id": "breed",
+      "words": [
+        "breed",
+        "mate",
+        "pair",
+        "raise young",
+        "breed animals"
+      ],
+      "args": "text",
+      "help": "breed <animals> (two of the same kind, loyal and long with you)"
+    },
+    {
+      "id": "summon",
+      "words": [
+        "summon",
+        "conjure",
+        "call up",
+        "call forth",
+        "invoke"
+      ],
+      "args": "text",
+      "help": "summon <spirit> (a creature bound to you for a while, paid in power)"
+    },
+    {
+      "id": "animate",
+      "words": [
+        "animate",
+        "assemble",
+        "bring to life",
+        "construct"
+      ],
+      "args": "text",
+      "help": "animate <construct> (a creature made from materials you carry)"
+    },
+    {
+      "id": "recharge",
+      "words": [
+        "recharge",
+        "wind up",
+        "power up",
+        "charge up"
+      ],
+      "args": "text",
+      "help": "recharge <construct> (where machines have power)"
+    }
+  ]
+}
