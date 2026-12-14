@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags of identity (version 5).",
+  "entries": [
+    {
+      "id": "disguise",
+      "description": "Worn, it hides your face: news of what you do tells of the disguise, and people who have heard of you may not see through it."
+    },
+    {
+      "id": "translator",
+      "description": "Carried, you follow every tongue: people tell you the old stories whatever they speak."
+    }
+  ]
+}

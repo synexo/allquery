@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schemas/traps.schema.json",
+  "pack": "core",
+  "kind": "traps",
+  "since": 5,
+  "description": "Traps of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "labyrinth-blade",
+      "word": "swinging blade",
+      "genres": [
+        "mythology"
+      ],
+      "damage": 6,
+      "type": "kinetic",
+      "notice": 3,
+      "chance": 0.08,
+      "hidden": "A thin slot runs across the wall at neck height.",
+      "sprung": "A bronze blade swings out of the wall!",
+      "disarmed": "You jam the slot with a stone; the blade grinds and stops.",
+      "line": "A bronze blade hangs still from a slot in the wall."
+    },
+    {
+      "id": "snake-pit",
+      "word": "snake pit",
+      "genres": [
+        "sword-sorcery"
+      ],
+      "damage": 5,
+      "type": "poison",
+      "notice": 2,
+      "chance": 0.08,
+      "hidden": "The ground ahead is covered with suspiciously fresh straw.",
+      "sprung": "The floor gives way into a pit of hissing snakes!",
+      "disarmed": "You find the pit's edge and lay a plank across it.",
+      "line": "A plank lies over a pit of sleeping snakes."
+    },
+    {
+      "id": "salt-circle",
+      "word": "broken salt circle",
+      "genres": [
+        "supernatural"
+      ],
+      "damage": 5,
+      "type": "cold",
+      "notice": 3,
+      "chance": 0.08,
+      "hidden": "A circle of salt on the floor has a single gap in it.",
+      "sprung": "Cold hands seize you from nowhere!",
+      "disarmed": "You close the gap in the circle with a pinch of salt.",
+      "line": "A closed salt circle lies on the floor."
+    },
+    {
+      "id": "steam-jet",
+      "word": "steam jet",
+      "genres": [
+        "steampunk"
+      ],
+      "damage": 6,
+      "type": "fire",
+      "notice": 3,
+      "chance": 0.1,
+      "hidden": "A valve on the wall is turned the wrong way.",
+      "sprung": "A jet of scalding steam blasts out!",
+      "disarmed": "You turn the valve back and the pipe sighs.",
+      "line": "A valve hisses gently, safe now."
+    },
+    {
+      "id": "bear-trap",
+      "word": "bear trap",
+      "genres": [
+        "weird-west",
+        "nuclear-wastes"
+      ],
+      "damage": 6,
+      "type": "pierce",
+      "notice": 2,
+      "chance": 0.1,
+      "hidden": "Something metal glints under the dust.",
+      "sprung": "Iron jaws snap shut on your leg!",
+      "disarmed": "You spring the jaws with a stick.",
+      "line": "A sprung bear trap lies open in the dust."
+    },
+    {
+      "id": "deadfall-net",
+      "word": "boarding net",
+      "genres": [
+        "pirates"
+      ],
+      "damage": 4,
+      "type": "kinetic",
+      "notice": 3,
+      "chance": 0.08,
+      "hidden": "A rope runs up into the rigging above you.",
+      "sprung": "A weighted net drops on you and a club follows!",
+      "disarmed": "You cut the rope and the net falls harmlessly.",
+      "line": "A cut net lies in a heap."
+    },
+    {
+      "id": "turret",
+      "word": "auto-turret",
+      "genres": [
+        "cyberpunk",
+        "space-opera"
+      ],
+      "damage": 7,
+      "type": "pierce",
+      "notice": 3,
+      "chance": 0.08,
+      "hidden": "A small lens on the ceiling tracks you.",
+      "sprung": "An auto-turret drops from the ceiling and fires!",
+      "disarmed": "You find the turret's cable and pull it.",
+      "line": "A dead turret dangles from the ceiling."
+    },
+    {
+      "id": "shock-plate",
+      "word": "shock plate",
+      "genres": [
+        "robots",
+        "utopia"
+      ],
+      "damage": 6,
+      "type": "data",
+      "notice": 3,
+      "chance": 0.08,
+      "hidden": "One floor plate is slightly brighter than the rest.",
+      "sprung": "Electricity arcs up through your boots!",
+      "disarmed": "You short the plate with a bit of metal.",
+      "line": "A scorched floor plate, dead now."
+    },
+    {
+      "id": "vine-snare",
+      "word": "vine snare",
+      "genres": [
+        "solarpunk"
+      ],
+      "damage": 3,
+      "type": "kinetic",
+      "notice": 3,
+      "chance": 0.08,
+      "hidden": "Vines are woven across the path in a very tidy knot.",
+      "sprung": "The vines whip tight around your ankles and haul you up!",
+      "disarmed": "You untie the knot and the vines sag.",
+      "line": "Untied vines hang across the path."
+    }
+  ]
+}

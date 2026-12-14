@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 5,
+  "description": "Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting.",
+  "entries": [
+    {
+      "id": "thing:old-blade",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        ".......w",
+        "......wk",
+        ".....wk.",
+        "....wk..",
+        "k..wk...",
+        ".kak....",
+        "..kk....",
+        ".k..k..."
+      ],
+      "kinds": [
+        "ancient blade"
+      ]
+    },
+    {
+      "id": "thing:old-crown",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "k.k.k.k.",
+        "kakakak.",
+        "k1k1k1k.",
+        "kkkkkkk.",
+        "kaaaaak.",
+        "kkkkkkk."
+      ],
+      "kinds": [
+        "old crown"
+      ]
+    },
+    {
+      "id": "thing:old-codex",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".kkkkkk.",
+        ".k2222kk",
+        ".k2ww2kk",
+        ".k2ww2kk",
+        ".k2222kk",
+        ".kkkkkkk",
+        "..kkkkkk"
+      ],
+      "kinds": [
+        "lost codex"
+      ]
+    },
+    {
+      "id": "thing:proto-core",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..kwwk..",
+        ".kw11wk.",
+        "kw1aa1wk",
+        "kw1aa1wk",
+        ".kw11wk.",
+        "..kwwk..",
+        "...kk..."
+      ],
+      "kinds": [
+        "prototype core"
+      ]
+    },
+    {
+      "id": "thing:idol",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..k11k..",
+        "..1aa1..",
+        "...11...",
+        "..1111..",
+        ".1.11.1.",
+        "...11...",
+        "..1111.."
+      ],
+      "kinds": [
+        "relic idol"
+      ]
+    },
+    {
+      "id": "thing:star-compass",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..kkkk..",
+        ".k....k.",
+        "k..a...k",
+        "k...a..k",
+        "k..w...k",
+        "k.w....k",
+        ".k....k.",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "star compass"
+      ]
+    },
+    {
+      "id": "overlay:lore:stone",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkk...",
+        ".k1k1k..",
+        ".k111k..",
+        ".kk1kk..",
+        ".k1k1k..",
+        ".k111k..",
+        "kkkkkkk."
+      ],
+      "mark": "lore:stone"
+    },
+    {
+      "id": "overlay:lore:earth",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "...a.a..",
+        "..aa.aa.",
+        ".a.aa.a.",
+        "aaaaaaaa"
+      ],
+      "mark": "lore:earth"
+    },
+    {
+      "id": "overlay:art:work",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "kkkkkkkk",
+        "k1a2w12k",
+        "k2a1w21k",
+        "k1a2w12k",
+        "kkkkkkkk",
+        "........",
+        "........",
+        "........"
+      ],
+      "mark": "art:work"
+    },
+    {
+      "id": "overlay:festival",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "a.......",
+        ".a.....w",
+        "..a...w.",
+        "...a.w..",
+        "1..aw..2",
+        ".1..w.2.",
+        "..1...2.",
+        "........"
+      ],
+      "mark": "festival"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
  * The core system: the verbs of stage 0, and the generic event effects
  * (spawn, awaken) that let packs bring new things into visited places.
  */
+import { loreHooks } from '../engine/lore.js';
 import { boardText, trapSearch } from './society.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
@@ -343,6 +344,8 @@ function search(c: GameContext): Line[] {
   if (!c.secrets) return say('text', 'You search the ground but find nothing hidden here.');
   const trap = trapSearch(c);
   if (trap.length) return trap;
+  const art = loreHooks.search?.(c);
+  if (art) return art;
   if (c.store.prop('room:' + k, 'searched')) return say('text', 'Someone has already searched here thoroughly.');
   c.record({ op: 'set', id: 'room:' + k, prop: 'searched', value: true });
   if (z > 0 || c.secrets.draw('cache', k, 'present') >= CACHE_CHANCE) return say('text', 'You search the ground but find nothing hidden here.');

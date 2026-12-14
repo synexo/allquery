@@ -24,6 +24,8 @@ import { createCreatures } from './creatures.js';
 import type { Life } from './body.js';
 import { isIn, whereabouts, awayWord } from './schedule.js';
 import { createChronicle } from './chronicle.js';
+import { createDisasters } from './disasters.js';
+import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
 import { bodyOf, type Art4 } from './art/scene.js';
@@ -45,16 +47,27 @@ export interface Player extends Life {
   /** Live events (operator deltas) this player has already been shown. */
   heard?: Record<string, 1>;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
-  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[] };
+  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string };
 }
 
 /** A line the game could not answer well, for designers (the gap log). Never world state. */
 /** A live event is heard by players who come within one world day of it (world minutes). */
 const LIVE_HEARD_FOR = 24 * 60;
+
+/**
+ * Version 5 movement hooks (transports, quarantine): `exit` may open a blocked
+ * way (a boat over deep water) or close an open one (a town shut by quarantine);
+ * `after` adds lines once the player has moved. Each returns null when it
+ * isn't its business. Set by systems at load, read only in version 5 games.
+ */
+export const moveHooks: {
+  exit: ((c: GameContext, dir: string, e: import('./world.js').Exit | undefined) => import('./world.js').Exit | null)[];
+  after: ((c: GameContext, dir: string, from: [number, number, number]) => Line[])[];
+} = { exit: [], after: [] };
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -125,9 +138,38 @@ export function createGame(save: Save, opts: GameOptions) {
     return version;
   }
 
+  /**
+   * The version a realm is drawn at (stage 5). A realm read in a version 5 game
+   * is pinned then, like a region. A realm that has no pin but lies within three
+   * realms of a region first seen at version 4 may have been read by version 4
+   * code (borders, wars and epidemics reach that far), so it stays at 4.
+   */
+  let legacyRealms: Set<string> | null = null;
+  function realmVersion(bx: number, by: number): number {
+    if (opts.fixedVersion !== undefined) return opts.fixedVersion;
+    if (version < 5) return version;
+    const id = 'realm:' + bx + ',' + by;
+    const v = store.pinned(id);
+    if (v !== undefined) return v;
+    if (!legacyRealms) {
+      legacyRealms = new Set();
+      for (const d of store.log) {
+        const p = d as { op: string; region?: string; v?: number };
+        if (p.op !== 'pin' || p.v !== 4 || String(p.region).startsWith('realm:')) continue;
+        const [rx, ry] = String(p.region).split(',').map(Number) as [number, number];
+        legacyRealms.add(Math.floor(rx / REALM_SIZE) + ',' + Math.floor(ry / REALM_SIZE));
+      }
+    }
+    let at = version;
+    if (legacyRealms.size) for (let dx = -3; dx <= 3 && at === version; dx++) for (let dy = -3; dy <= 3; dy++) if (legacyRealms.has(bx + dx + ',' + (by + dy))) { at = 4; break; }
+    store.record({ op: 'pin', region: id, v: at }, 'world', clock.now(), version);
+    return at;
+  }
+
   const W: World = createWorld(save.seed, {
     registry: reg,
     versionOf,
+    realmVersion,
     spawned: (id) => { const s = store.spawn(id); return s ? { kind: s.kind, at: s.at, v: s.v } : undefined; },
   });
   if (!player.pos) player.pos = W.start();
@@ -135,6 +177,7 @@ export function createGame(save: Save, opts: GameOptions) {
   const creatures = createCreatures(W, reg, store, calendar);
   // version 4: the world's coarse history and its travellers
   const chronicle = createChronicle(W.S, reg, W.society);
+  const disasters = createDisasters(W, reg);
   const travellers = createTravellers(W, reg, store);
 
   const pos = () => player.pos!;
@@ -196,8 +239,8 @@ export function createGame(save: Save, opts: GameOptions) {
     }
     if (words[0] === 'all' || words[0] === 'everything') return pool.length ? { list: pool, all: true } : { err: 'There is nothing here.', all: true };
     const phrase = words.join(' ');
-    let m = pool.filter((s) => s.o.name === phrase || s.o.noun === phrase);
-    if (!m.length) m = pool.filter((s) => words.every((w) => s.o.name.split(/[\s-]+/).some((p) => p.startsWith(w) && w.length >= 2) || s.o.name.includes(w)));
+    let m = pool.filter((s) => s.o.name.toLowerCase() === phrase || s.o.noun === phrase || s.o.name.toLowerCase() === 'the ' + phrase);
+    if (!m.length) m = pool.filter((s) => { const nm = s.o.name.toLowerCase(); return words.every((w) => nm.split(/[\s-]+/).some((p) => p.startsWith(w) && w.length >= 2) || nm.includes(w)); });
     if (!m.length) return { err: 'You see no ' + phrase + ' here.' };
     if (m.length > 1) {
       const names = [...new Set(m.map((s) => s.o.name))];
@@ -211,6 +254,8 @@ export function createGame(save: Save, opts: GameOptions) {
   /** The person here now (version 3 people keep hours: someone out in the fields isn't here at noon). */
   function actorIn(rm: Room): Actor | null {
     const a = rm.actor;
+    // version 5: someone hired travels with whoever hired them, not at home
+    if (a && version >= 5 && store.prop(a.id, 'hiredBy')) return null;
     return a && isIn(reg, a, phase(), rm.v, version) ? a : null;
   }
   function actorHere() { return actorIn(W.room(...pos())); }
@@ -225,7 +270,8 @@ export function createGame(save: Save, opts: GameOptions) {
     const [x, y, z] = pos();
     if (version < 3 || W.regionOf(x, y).v < 3) return 'bright';
     const lit = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire');
-    const here = inventory().some(lit) || roomThings(key()).some(lit);
+    // version 5: a light spell or a flare lights the way (a `light` buff on the player)
+    const here = inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && ((player.buffs?.light ?? 0) > player.turn || Object.values(player.parts ?? {}).some((p) => reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', p)?.tags?.includes('darkvision')));
     return calendar.light(x, y, z, clock.now(), here);
   }
 
@@ -297,14 +343,17 @@ export function createGame(save: Save, opts: GameOptions) {
   function move(d: string): Line[] {
     const ex = W.exits(...pos());
     q('exits(room ' + key() + ')');
-    const e = ex[d];
+    let e = ex[d];
+    if (version >= 5) for (const h of moveHooks.exit) e = h(ctx, d, e) ?? e;
+    const from = [...pos()] as [number, number, number];
     const dname = reg.require<import('./types.js').DirectionDef>('directions', d).name;
     if (!e) return [{ t: 'text', s: d === 'u' ? 'There is nothing to climb here.' : d === 'd' ? 'There is no way down here.' : 'You can\'t go that way.' }];
     if (e.blocked) return [{ t: 'text', s: e.blocked + ' blocks the way ' + dname + '.' }];
     player.pos = [...e.to!] as [number, number, number];
     const k = key(), again = !!player.seen[k];
     player.seen[k] = 1;
-    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(describe(false));
+    const extra = version >= 5 ? moveHooks.after.flatMap((h) => h(ctx, d, from)) : [];
+    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, describe(false));
   }
 
   // ---- world events: the only way new content reaches places already seen ----
@@ -379,7 +428,7 @@ export function createGame(save: Save, opts: GameOptions) {
     world: W, store, player, registry: reg, version, parser, clock, secrets, invKey,
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
-    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, travellers,
+    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, disasters, travellers,
     actorMemory: opts.actorMemory === true,
   };
 
@@ -445,6 +494,8 @@ export function createGame(save: Save, opts: GameOptions) {
       out = out.concat(fireEvents());
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }
+    // version 5: a named thing already carries its article ("the Sword of Belo"), so drop the one put before it
+    if (version >= 5) for (const l of out) if (typeof l.s === 'string' && / the [A-Z]/.test(l.s)) l.s = l.s.replace(/\b(?:[Tt]he|[Aa]n?) (?=the [A-Z])/g, '');
     return { lines: out, queries: Q };
   }
 

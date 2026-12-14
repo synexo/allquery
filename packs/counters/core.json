@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/counters.schema.json",
+  "pack": "core",
+  "kind": "counters",
+  "since": 5,
+  "description": "Counters (version 5): what carried things do against a force. Iron against fey, faraday cages against spirits, lead against radiation. A countered creature keeps its distance; a bane weapon hits it harder.",
+  "entries": [
+    {
+      "id": "cold-iron",
+      "word": "cold iron",
+      "carried": [
+        "cold-iron"
+      ],
+      "creatures": [
+        "wisp"
+      ],
+      "creatureTags": [
+        "fey"
+      ],
+      "shy": true,
+      "bane": 2,
+      "resist": {
+        "arcane": 1
+      },
+      "line": "The {creature} shies away from your cold iron."
+    },
+    {
+      "id": "faraday",
+      "word": "a faraday mesh",
+      "carried": [
+        "faraday"
+      ],
+      "creatureTags": [
+        "spirit"
+      ],
+      "shy": true,
+      "resist": {
+        "data": 2
+      },
+      "line": "The {creature} slides off your faraday mesh like water off oilcloth."
+    },
+    {
+      "id": "lead",
+      "word": "lead",
+      "carried": [
+        "rad-proof"
+      ],
+      "resist": {
+        "rad": 2
+      },
+      "line": ""
+    },
+    {
+      "id": "salt",
+      "word": "salt",
+      "carried": [
+        "warded"
+      ],
+      "creatureTags": [
+        "spirit"
+      ],
+      "shy": true,
+      "line": "The {creature} won't cross the salt you carry."
+    },
+    {
+      "id": "holy-silver",
+      "word": "blessed silver",
+      "carried": [
+        "holy"
+      ],
+      "creatures": [
+        "ghoul",
+        "barrow-king",
+        "drowned-sailor",
+        "restless-ghost",
+        "wendigo",
+        "black-dog"
+      ],
+      "bane": 2,
+      "line": ""
+    }
+  ]
+}

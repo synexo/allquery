@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/hacks.schema.json",
+  "pack": "core",
+  "kind": "hacks",
+  "since": 5,
+  "description": "Hacking (version 5): spells for machines, as rules over networked and locked tags. A breach is recorded on the thing, so it stays breached for you.",
+  "entries": [
+    {
+      "id": "unlock",
+      "needs": [
+        "networked"
+      ],
+      "effect": "unlock",
+      "difficulty": 6,
+      "text": "The lock's little light turns from red to green.",
+      "fail": "The lock buzzes angrily and stays shut.",
+      "locked": true
+    },
+    {
+      "id": "read-net",
+      "needs": [
+        "networked",
+        "readable"
+      ],
+      "effect": "reveal",
+      "difficulty": 5,
+      "text": "Old records scroll past: maps, names, places.",
+      "fail": "The screen fills with static and a warning in red."
+    },
+    {
+      "id": "dispense",
+      "needs": [
+        "networked",
+        "container"
+      ],
+      "effect": "dispense",
+      "difficulty": 6,
+      "text": "Something clunks down into the tray.",
+      "fail": "The machine flashes TAMPER ALERT and goes dark."
+    },
+    {
+      "id": "shutdown",
+      "needs": [
+        "machine"
+      ],
+      "effect": "shutdown",
+      "difficulty": 7,
+      "text": "The {name} twitches, its lights go dim, and it stops.",
+      "fail": "The {name} shrugs off your intrusion."
+    }
+  ]
+}

@@ -84,6 +84,9 @@ const guided: Bot = (s) => {
   if (opts.length && s.r() < 0.5) return pick(s.r, opts);
   const tip = lastText(s, 'hint').join(' ').toLowerCase();
   const npc = lastText(s, 'npc').join(' ');
+  // a suggestion in words ("You could try: ask gruko about this place") is followed as written
+  const could = lastText(s).join(' ').match(/You could try: (ask [a-z' -]+? about [a-z' -]+?)(?:,| or |\.|$)/);
+  if (could && s.r() < 0.7) return could[1]!;
   if (tip.includes('examine') && s.nouns.length) return 'examine ' + pick(s.r, s.nouns);
   if (tip.includes('take') && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
   if (tip.includes('read')) return 'read ' + (s.nouns.length ? pick(s.r, s.nouns) : 'note');
@@ -264,12 +267,100 @@ const pilgrim: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim };
+/** Looks after the body first: eats, drinks and sleeps when it says so. Null when nothing is pressing. */
+function cope(s: BotState): string | null {
+  const text = lastText(s).join(' ').toLowerCase();
+  if (/hungry|starving/.test(text) && s.r() < 0.6) return pick(s.r, ['eat', 'eat meat', 'eat berries', 'eat bread', 'buy bread']);
+  if (/thirsty|parched/.test(text) && s.r() < 0.6) return pick(s.r, ['drink', 'drink water', 'fill flask']);
+  if (/tired|exhausted/.test(text) && s.r() < 0.6) return pick(s.r, ['sleep', 'rest']);
+  if (/attacks you|bites you|claws you|strikes you|lunges/.test(text) && s.r() < 0.7) return pick(s.r, ['flee', 'attack']);
+  return null;
+}
+
+/** Learns and uses powers: casts, studies books, hacks, prays and insults, wishes, steps through portals. Tests sources, spells, gods, curses, wishes and portals. */
+const mage: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  if (/rift gate|fairy ring|jump-pad|wormhole|storm drain|standing stones/i.test(text) && s.r() < 0.5) return pick(s.r, ['step through', 'traverse', 'step through gate']);
+  if (/terminal|console|machine|drone|lock/i.test(text) && s.r() < 0.4) return pick(s.r, ['hack', 'hack terminal', 'hack lock', 'hack drone']);
+  if (/shrine|altar|idol/i.test(text) && s.r() < 0.5) return pick(s.r, ['pray', 'offer bread', 'offer coin', 'gods']);
+  if (/grimoire|tome|book|scroll|codex/i.test(text) && s.r() < 0.5) return pick(s.r, ['take book', 'take grimoire', 'take scroll', 'memorise grimoire', 'memorise book', 'memorise scroll']);
+  if (/lamp|wishing|genie/i.test(text) && s.r() < 0.4) return pick(s.r, ['take lamp', 'wish for a knife', 'wish for bread', 'wish for gold', 'wish for a rope']);
+  const x = s.r();
+  if (x < 0.12) return pick(s.r, ['spells', 'cast witchlight', 'cast flame-dart', 'cast knock', 'cast mend', 'pray', 'insult the gods', 'gods', 'convert 5 to shells', 'search']);
+  if (x < 0.2 && s.nouns.length) return pick(s.r, ['take ', 'examine ', 'read ']) + pick(s.r, s.nouns);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Gathers and builds, farms and keeps a home: build, plant, water, harvest, home rules, repair and demolish. Tests building, farming and homes. */
+const settler: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  // once something is planted, stay near it: water in dry weather and come back to harvest
+  if (/is ripe|ready to harvest/i.test(text)) return 'harvest';
+  if (s.memo.planted && s.r() < 0.5) return pick(s.r, ['crops', 'water', 'fill flask', 'wait', 'harvest', 'sleep']);
+  if (/You plant/.test(text)) s.memo.planted = '1';
+  const x = s.r();
+  if (/wood|log|branch|bough|plank|stone|seed|hide|scrap|metal/i.test(text) && x < 0.4 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (x < 0.55) return pick(s.r, ['build lean-to', 'build hut', 'build cottage', 'build workbench', 'plant seed', 'plant wheat seed', 'plant herb seed', 'plant potato', 'home rules open', 'home rules closed', 'repair hut', 'demolish lean-to', 'buy seed', 'search']);
+  if (x < 0.62) return pick(s.r, ['look', 'status', 'journal', 'inventory', 'search']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'search';
+};
+
+/** Works in a town until it can buy a mount or a vehicle there, then rides it, travels far, refuels and feeds it, crosses water. Tests transports, fuel, the crossing rules and travel. */
+const rider: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  const offer = text.match(/could also buy (?:an? )?([a-z -]+?) \(/);
+  if (offer) s.memo.want = offer[1]!;
+  const yours = text.match(/the ([a-z -]+) is yours/);
+  if (yours) s.memo.own = yours[1]!;
+  if (s.memo.own) {
+    const x = s.r();
+    if (x < 0.3) return pick(s.r, ['ride ' + s.memo.own, 'refuel', 'feed ' + s.memo.own, 'dismount', 'status']);
+    if (x < 0.45) return pick(s.r, ['travel to the village', 'travel to the town', 'travel to the city', 'fly to the city', 'map']);
+    return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+  }
+  if (/is here\.|square|heart of/i.test(text) || s.memo.town === '1') {
+    s.memo.town = '1';
+    if (s.memo.want && s.r() < 0.2) return 'buy ' + s.memo.want;
+    if (/You don't have enough/.test(text) || s.r() < 0.6) return pick(s.r, ['work', 'work', 'work', 'wares', 'buy fuel', 'buy coal sack']);
+    if (s.r() < 0.1 && s.exits.length) { s.memo.town = ''; return 'go ' + pick(s.r, s.exits); }
+    return 'wares';
+  }
+  const go = headTo(s, 'where is the village');
+  if (go) return go;
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Lives among people: names, disguises, tongues, companions, art, legends, feast days, the court and its throne. Tests identity, bonds, lore and succession. */
+const courtier: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  const seat = text.match(/court of [A-Z][\w' -]+ sits in ([A-Z][\w' -]+?)\./);
+  if (seat) s.memo.seat = seat[1]!;
+  if (/is here\.|square|heart of|court/i.test(text) && s.r() < 0.6) {
+    return pick(s.r, ['court', 'assassinate the ruler', 'claim the throne', 'abdicate', 'take seal', 'legends', 'holidays', 'titles', 'compose song', 'compose a poem about the sea', 'spread rumour that the queen is ill', 'deface', 'hire', 'tame', 'companions', 'feed', 'dismiss', 'disguise', 'go by Ash', 'tongues', 'news', 'history', 'standing']);
+  }
+  const go = headTo(s, s.memo.seat ? 'where is ' + s.memo.seat : pick(s.r, ['court', 'where is the village']));
+  if (go && s.r() < 0.7) return go;
+  const x = s.r();
+  if (x < 0.1) return pick(s.r, ['tame', 'companions', 'feed', 'tongues', 'body', 'brews', 'scribe', 'augment']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier };
 
 export interface SimOptions {
   registry: Registry;
   systems: System[];
   seed: string;
+  /** Called after every turn with the command and the text it got back (for debugging a bot). */
+  trace?: (turn: number, input: string, text: string) => void;
   bot: string;
   turns: number;
   /** Random seed for the bot's choices. */
@@ -432,6 +523,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     clock.advance(o.clockStep ?? 5000);
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
+    if (o.trace) o.trace(t, input, text);
     if (/I don't know the word/.test(text)) unknown++;
     if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { state.nouns = nounsFrom(text); state.exits = exitsFrom(text); }
     rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
@@ -464,6 +556,8 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
 export interface Scenario {
   name: string;
   seed: string;
+  /** The generator version the scenario was written for (default: the newest). */
+  version?: number;
   steps: { send: string; expect?: string[]; expectNot?: string[] }[];
 }
 
@@ -472,7 +566,7 @@ export function runScenario(sc: Scenario, registry: Registry, systems: System[])
   let saved: Save | null = null;
   const clock = manualClock();
   const core = createSessionCore({
-    registry, systems, playerId: 'scenario', clock, secretKey: SIM_SECRET,
+    registry, systems, playerId: 'scenario', clock, secretKey: SIM_SECRET, fixedVersion: sc.version,
     storage: { load: () => saved, store: (s) => { saved = structuredClone(s); }, clear: () => { saved = null; } },
   });
   const failures: string[] = [];

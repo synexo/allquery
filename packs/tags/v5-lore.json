@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags of lore (version 5).",
+  "entries": [
+    {
+      "id": "artifact",
+      "description": "A named artifact with a history: legends and the lore verb read it, and no wish can make one."
+    },
+    {
+      "id": "unique",
+      "description": "There is only one in the world: wishes refuse it."
+    },
+    {
+      "id": "regalia",
+      "description": "A crown or seal of rule: whoever holds it may claim a vacant throne."
+    },
+    {
+      "id": "compass",
+      "description": "Points toward the nearest lost artifact when you look at it."
+    }
+  ]
+}

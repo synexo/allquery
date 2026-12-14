@@ -174,3 +174,14 @@ describe('secret layer and version gates', () => {
     expect(worldDay(h.clock.now())).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe('traveller lines', () => {
+  it('use only the slots the game fills (a seeker once spoke of "{faith}")', () => {
+    const filled = new Set(['name', 'word', 'beast', 'load', 'heading', 'dest', 'from', 'place', 'faith']);
+    for (const T of coreRegistry().all<{ id: string; lines: Record<string, string> }>('travellers')) {
+      for (const [k, line] of Object.entries(T.lines)) for (const m of line.matchAll(/\{(\w+)\}/g)) {
+        expect(filled.has(m[1]!), T.id + '.' + k + ' uses {' + m[1] + '}').toBe(true);
+      }
+    }
+  });
+});

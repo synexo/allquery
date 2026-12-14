@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/hazards.schema.json",
+  "pack": "core",
+  "kind": "hazards",
+  "since": 5,
+  "description": "Hazards of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "hot-zone",
+      "word": "the hot zone",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "threshold": 0.62,
+      "damage": "rad",
+      "amount": 2,
+      "every": 2,
+      "protect": [
+        "rad-proof",
+        "rad-hardy"
+      ],
+      "line": "The ground here is glassed and the air hums. Nothing grows.",
+      "warn": "Your counter screams and your skin burns: this is a hot zone.",
+      "danger": 3
+    },
+    {
+      "id": "grave-chill",
+      "word": "grave chill",
+      "genres": [
+        "supernatural"
+      ],
+      "threshold": 0.7,
+      "damage": "cold",
+      "amount": 1,
+      "every": 3,
+      "protect": [
+        "warded"
+      ],
+      "line": "The air here is cold as a grave, and your breath fogs.",
+      "warn": "A cold that isn't weather creeps into your bones.",
+      "danger": 1
+    }
+  ]
+}

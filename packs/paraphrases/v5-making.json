@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 5,
+  "description": "Paraphrases for farming, travel and homes (version 5).",
+  "entries": [
+    {
+      "id": "plant",
+      "verb": "plant",
+      "phrases": [
+        "plant the seed here",
+        "sow the wheat",
+        "put the potato in the ground",
+        "plant something",
+        "sow seeds in the field"
+      ]
+    },
+    {
+      "id": "water",
+      "verb": "water",
+      "phrases": [
+        "water the plants",
+        "give the crops some water",
+        "water my field",
+        "pour water on the seedlings",
+        "irrigate the garden"
+      ]
+    },
+    {
+      "id": "harvest",
+      "verb": "harvest",
+      "phrases": [
+        "harvest the crop",
+        "pick what i grew",
+        "bring in the wheat",
+        "dig up the potatoes",
+        "gather the harvest"
+      ]
+    },
+    {
+      "id": "crops",
+      "verb": "crops",
+      "phrases": [
+        "how are my crops",
+        "what have i planted",
+        "is anything ripe",
+        "check my fields",
+        "how is the garden growing"
+      ]
+    },
+    {
+      "id": "ride",
+      "verb": "ride",
+      "phrases": [
+        "ride the horse",
+        "get on the bike",
+        "board the boat",
+        "climb into the airship",
+        "mount up"
+      ]
+    },
+    {
+      "id": "dismount",
+      "verb": "dismount",
+      "phrases": [
+        "get off the horse",
+        "climb out of the boat",
+        "leave the bike here",
+        "step down from the carpet",
+        "dismount here"
+      ]
+    },
+    {
+      "id": "refuel",
+      "verb": "refuel",
+      "phrases": [
+        "feed my horse",
+        "fill up the tank",
+        "put fuel in the buggy",
+        "give the griffin some meat",
+        "charge the hoverbike"
+      ]
+    },
+    {
+      "id": "travel",
+      "verb": "travel",
+      "phrases": [
+        "fly to the town",
+        "ride to the village",
+        "sail to the city",
+        "take me to the market town",
+        "travel to somewhere i know"
+      ]
+    },
+    {
+      "id": "repair",
+      "verb": "repair",
+      "phrases": [
+        "repair the ruined hut",
+        "fix up the old house",
+        "mend the shack",
+        "rebuild the cottage",
+        "make the ruin livable"
+      ]
+    },
+    {
+      "id": "homerules",
+      "verb": "homerules",
+      "phrases": [
+        "let anyone sleep in my home",
+        "lock my house to strangers",
+        "open my home to travellers",
+        "keep others out of my hut",
+        "close my home"
+      ]
+    },
+    {
+      "id": "demolish",
+      "verb": "demolish",
+      "phrases": [
+        "tear down the lean-to",
+        "pull down my hut",
+        "take the shack apart",
+        "knock down what i built",
+        "demolish the dome"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Named artifacts (version 5): the kinds a lost artifact can be. Each does something: the blade cuts deep, the crown lets you claim a throne, the codex teaches, the core holds charge, the idol wards off the dead, and the compass points to lost things.",
+  "entries": [
+    {
+      "id": "ancient blade",
+      "adjectives": [
+        "ancient"
+      ],
+      "portable": true,
+      "examine": [
+        "An old blade that has kept its edge for an age."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "artifact",
+        "unique"
+      ],
+      "weapon": {
+        "damage": 7,
+        "type": "kinetic",
+        "stat": "body"
+      },
+      "value": 40
+    },
+    {
+      "id": "old crown",
+      "adjectives": [
+        "old"
+      ],
+      "portable": true,
+      "examine": [
+        "A crown of tarnished gold. Whoever wears it could claim a throne."
+      ],
+      "tags": [
+        "metal",
+        "hoard",
+        "small",
+        "regalia",
+        "artifact",
+        "unique"
+      ],
+      "value": 50
+    },
+    {
+      "id": "lost codex",
+      "adjectives": [
+        "lost"
+      ],
+      "portable": true,
+      "examine": [
+        "A book bound in something that is not leather. Study it and you might learn a spell."
+      ],
+      "tags": [
+        "paper",
+        "readable",
+        "spellbook",
+        "magic",
+        "artifact",
+        "unique"
+      ],
+      "teaches": "mana",
+      "writing": "spells:mana",
+      "value": 40
+    },
+    {
+      "id": "prototype core",
+      "adjectives": [
+        "prototype"
+      ],
+      "portable": true,
+      "examine": [
+        "A machine heart that still hums. It holds a great deal of charge."
+      ],
+      "tags": [
+        "tech",
+        "metal",
+        "charged",
+        "artifact",
+        "unique"
+      ],
+      "power": {
+        "charge": 20
+      },
+      "value": 45
+    },
+    {
+      "id": "relic idol",
+      "adjectives": [
+        "relic"
+      ],
+      "portable": true,
+      "examine": [
+        "A small idol, worn smooth by hands. The dead shy away from it."
+      ],
+      "tags": [
+        "stone",
+        "holy",
+        "small",
+        "artifact",
+        "unique"
+      ],
+      "value": 40
+    },
+    {
+      "id": "star compass",
+      "adjectives": [
+        "star"
+      ],
+      "portable": true,
+      "examine": [
+        "A compass whose needle does not point north. It swings toward lost things."
+      ],
+      "tags": [
+        "metal",
+        "tool",
+        "small",
+        "compass",
+        "artifact",
+        "unique"
+      ],
+      "value": 40
+    }
+  ]
+}

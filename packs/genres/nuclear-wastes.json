@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Nuclear wastes: shelter towns in a glowing ruin. Strong where decay and strangeness are both high.",
+  "entries": [
+    {
+      "id": "nuclear-wastes",
+      "name": "nuclear wastes",
+      "base": 3.37,
+      "axes": {
+        "decay": 1.6,
+        "strangeness": 0.9,
+        "tech": 0.7,
+        "order": -0.4
+      },
+      "costumes": {
+        "currency": "water chits",
+        "healer": "rad doctor",
+        "light": "glowing tube",
+        "energy": "salvaged reactors",
+        "vessel": "lead-plated crawler",
+        "threat": "the glow and what it made",
+        "ruler": "the shelter warden",
+        "faith": "the Children of the Atom"
+      },
+      "air": [
+        "The sky glows a sick green at the horizon.",
+        "Your skin prickles. Somewhere near, the ground is hot.",
+        "A geiger counter clicks faster and faster from somewhere, then stops.",
+        "Ash falls like grey snow, warm on your face."
+      ],
+      "airChance": 0.5,
+      "finds": [
+        {
+          "kind": "rad pills",
+          "chance": 0.008
+        },
+        {
+          "kind": "geiger counter",
+          "chance": 0.005
+        },
+        {
+          "kind": "water chit",
+          "chance": 0.015
+        },
+        {
+          "kind": "warning sign",
+          "chance": 0.012,
+          "biomes": [
+            "meadow",
+            "heath",
+            "scrub",
+            "hills",
+            "crags"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.35,
+        "names": "holdfast",
+        "word": "shelter town",
+        "square": "The yard above the shelter hatch",
+        "street": "A tunnel lit by glowing tubes",
+        "lines": [
+          "A great steel hatch stands open in the ground; the town lives below and above it.",
+          "Lead sheets are hammered over every window.",
+          "A decontamination arch hisses at the town gate."
+        ],
+        "buildings": [
+          "shelter hatch",
+          "decon arch",
+          "lead shack"
+        ],
+        "trades": [
+          {
+            "id": "rad-doctors",
+            "word": "rad doctors",
+            "kind": "decon booth"
+          },
+          {
+            "id": "water-sellers",
+            "word": "water sellers",
+            "kind": "water purifier"
+          },
+          {
+            "id": "salvagers",
+            "word": "salvagers",
+            "kind": "scrap heap"
+          }
+        ],
+        "elder": "shelter-warden",
+        "residents": [
+          "rad-doctor",
+          "water-seller",
+          "salvager",
+          "guard",
+          "glow-priest"
+        ]
+      },
+      "road": {
+        "title": "A marked path",
+        "line": "A path marked with painted stakes runs {dirs}, keeping walkers off the hot ground."
+      },
+      "people": [
+        "salvager",
+        "glow-priest",
+        "pedlar"
+      ]
+    }
+  ]
+}

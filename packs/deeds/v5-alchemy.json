@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 5,
+  "description": "Deeds of alchemy and healing (version 5).",
+  "entries": [
+    {
+      "id": "brew",
+      "values": {},
+      "verbs": [
+        "brewed",
+        "mixed"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "throw-brew",
+      "values": {
+        "valour": 1
+      },
+      "verbs": [
+        "threw",
+        "hurled"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "break-quarantine",
+      "values": {
+        "lawfulness": -2,
+        "cruelty": 1
+      },
+      "verbs": [
+        "broke",
+        "slipped through"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} while sick"
+      ],
+      "spreads": true
+    }
+  ]
+}

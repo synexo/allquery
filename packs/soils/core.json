@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schemas/soils.schema.json",
+  "pack": "core",
+  "kind": "soils",
+  "since": 5,
+  "description": "How well things grow in each biome (version 5): fertility from 0 (nothing grows) to 1.",
+  "entries": [
+    {
+      "id": "meadow",
+      "fertility": 1.0
+    },
+    {
+      "id": "heath",
+      "fertility": 0.6
+    },
+    {
+      "id": "scrub",
+      "fertility": 0.4
+    },
+    {
+      "id": "woods",
+      "fertility": 0.7
+    },
+    {
+      "id": "forest",
+      "fertility": 0.6
+    },
+    {
+      "id": "marsh",
+      "fertility": 0.7
+    },
+    {
+      "id": "hills",
+      "fertility": 0.7
+    },
+    {
+      "id": "shore",
+      "fertility": 0.5
+    },
+    {
+      "id": "crags",
+      "fertility": 0.2
+    },
+    {
+      "id": "snow",
+      "fertility": 0.1
+    },
+    {
+      "id": "barrow",
+      "fertility": 0.3
+    },
+    {
+      "id": "canopy",
+      "fertility": 0.5
+    },
+    {
+      "id": "towertop",
+      "fertility": 0.2
+    },
+    {
+      "id": "peak",
+      "fertility": 0.0
+    },
+    {
+      "id": "cave",
+      "fertility": 0.0
+    },
+    {
+      "id": "lake",
+      "fertility": 0.0
+    }
+  ]
+}

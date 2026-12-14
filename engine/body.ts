@@ -44,7 +44,12 @@ export interface Life {
   scars?: string[];
   milestones?: string[];
   /** What milestones unlocked. */
-  unlocked?: { abilities?: string[]; tags?: string[]; stats?: Record<string, number> };
+  unlocked?: { abilities?: string[]; tags?: string[]; stats?: Record<string, number>; spells?: string[] };
+  /** Version 5: pooled power (mana, faith, psi) and the turn each last regained a point. */
+  pools?: Record<string, number>;
+  poolsAt?: Record<string, number>;
+  /** Version 5: blessings and curses on them: id to the world clock when it ends. */
+  afflictions?: Record<string, number>;
   deaths?: number;
   /** Permadeath came: the character can only look. */
   ended?: boolean;
@@ -63,6 +68,8 @@ export interface Life {
   // ----- stage 4 -----
   /** Moving quietly (the sneak verb), until they act openly. */
   sneaking?: boolean;
+  /** The transport they ride (a thing id; it is kept at 'riding:<player id>'). Version 5. */
+  riding?: string;
   /** An illness they carry: the disease, and the clock time it runs out. */
   sick?: { disease: string; until: number; since: number };
   /** Traps they have spotted (room keys), so they step around them. */
@@ -71,6 +78,41 @@ export interface Life {
   past?: string[];
   /** The last room the tick looked at for traps and arrivals. */
   lastTick?: string;
+  // ----- stage 5 -----
+  /** The name they go by now, if not their own (moderated player text), and names gone by before. */
+  alias?: string;
+  aliases?: string[];
+  /** Tongues they speak (culture names), and practice toward ones they are learning. */
+  tongues?: string[];
+  tongueXp?: Record<string, number>;
+  /** Who travels with them: tamed creatures and hired people. */
+  companions?: Companion[];
+  /** The realm whose throne they hold, if any. */
+  rules?: string;
+  /** Changed parts of the body (packs/augments): slot to augment id (a cyber arm, a mutation, a blessing). */
+  parts?: Record<string, string>;
+  /** Brews they have come to need: brew id to doses taken and the clock time of the last. */
+  habits?: Record<string, { n: number; last: number }>;
+  /** Brews found by trying (ids in packs/brews). */
+  brews?: string[];
+}
+
+/** A companion (version 5): a bonded creature or a hired person, with loyalty, needs and memories. */
+export interface Companion {
+  /** The creature individual's id, or the person's actor id. */
+  id: string;
+  kind: 'creature' | 'person';
+  /** Creature def id, or the person's role. */
+  def: string;
+  name: string;
+  /** World clock when they joined, and when they were last fed or paid. */
+  since: number;
+  fed: number;
+  /** Loyalty when last fed or paid (0 to 10); it falls by a point for each day their needs go unmet. */
+  loyalty: number;
+  /** The wage per week (people only), in `cur`. */
+  wage?: number;
+  cur?: string;
 }
 
 /** A quest a player took on: a real need of a real person (packs/needs). */
@@ -95,6 +137,8 @@ export function statsOf(reg: Registry, life: Life): Record<string, number> {
   if (life.origin) add(reg.get<BundleDef>('origins', life.origin)?.stats);
   if (life.role) add(reg.get<BundleDef>('roles', life.role)?.stats);
   add(life.unlocked?.stats);
+  for (const id of Object.keys(life.afflictions ?? {})) add(reg.get<{ stats?: Record<string, number> } & import('./packs.js').Entry>('curses', id)?.stats);
+  for (const id of Object.values(life.parts ?? {})) add(reg.get<{ stats?: Record<string, number> } & import('./packs.js').Entry>('augments', id)?.stats);
   for (const k of Object.keys(out)) out[k] = Math.max(1, Math.min(STAT_CAP, out[k]!));
   return out;
 }
@@ -129,6 +173,7 @@ export function selfTags(reg: Registry, life: Life, turn: number): string[] {
   for (const b of [life.origin ? reg.get<BundleDef>('origins', life.origin) : undefined, life.role ? reg.get<BundleDef>('roles', life.role) : undefined]) for (const x of b?.tags ?? []) t.add(x);
   for (const x of life.unlocked?.tags ?? []) t.add(x);
   for (const x of life.scars ?? []) t.add(x);
+  for (const id of Object.values(life.parts ?? {})) for (const x of reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', id)?.tags ?? []) t.add(x);
   for (const [x, until] of Object.entries(life.buffs ?? {})) if (until > turn) t.add(x);
   return [...t];
 }

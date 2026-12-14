@@ -13,5 +13,16 @@ import { craftSystem } from './craft.js';
 import { townSystem } from './town.js';
 import { questsSystem } from './quests.js';
 import { societySystem } from './society.js';
+import { powersSystem } from './powers.js';
+import { loreSystem } from './lore.js';
+import { identitySystem } from './identity.js';
+import { alchemySystem } from './alchemy.js';
+import { changesSystem } from './changes.js';
+import { bondsSystem } from './bonds.js';
+import { throneSystem } from './throne.js';
+import { buildingSystem } from './building.js';
+import { farmingSystem } from './farming.js';
+import { transportSystem } from './transport.js';
+import { ecologySystem } from './ecology.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem];

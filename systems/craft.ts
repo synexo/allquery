@@ -25,6 +25,13 @@ const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 
 interface Plan { R: RecipeDef; inputs: Thing[]; missing: string[] }
 
+/**
+ * Version 5 making (alchemy, building): each hook may take a `make` first and
+ * returns null when the words aren't its business; `recipes` adds each hook's
+ * lines. The words are the player's, filler dropped.
+ */
+export const makeHooks: { make: (c: GameContext, i: Intent, words: string[]) => Line[] | null; recipes?: (c: GameContext) => Line[] }[] = [];
+
 const MASS = new Set(['wood', 'metal', 'stone', 'cloth', 'meat', 'fungus', 'hide', 'bone', 'glass', 'leather', 'scrap']);
 const QUALITIES = new Set(['small', 'large', 'raw', 'sharp', 'heavy', 'light', 'dry', 'wet', 'hot', 'cold', 'flammable', 'burning']);
 
@@ -79,6 +86,7 @@ function recipes(c: GameContext): Line[] {
   const out: Line[] = [];
   if (ready.length) out.push({ t: 'text', s: 'With what you have here, you could make ' + list(ready.map((R) => an(R.makes))) + '.' });
   if (kn.length) out.push({ t: 'dim', s: 'You also know how to make ' + list(kn.map((R) => an(R.makes))) + ', given the parts.' });
+  if (c.version >= 5) for (const h of makeHooks) out.push(...(h.recipes?.(c) ?? []));
   if (!out.length) out.push({ t: 'text', s: 'Nothing comes to mind from what you carry. Gather things and look again.' });
   return out;
 }
@@ -87,6 +95,7 @@ function make(c: GameContext, i: Intent): Line[] {
   if (!v3(c)) return say('You fiddle with what you have, but nothing comes of it.');
   ensureLife(c);
   const want = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some');
+  if (c.version >= 5) for (const h of makeHooks) { const r = h.make(c, i, want); if (r) return r; }
   if (!want.length) return recipes(c);
   const all = c.registry.at<RecipeDef>('recipes', c.version);
   const fits = all.filter((R) => want.every((w) => R.makes.split(' ').some((p) => p.startsWith(w)) || R.id.split('-').some((p) => p.startsWith(w))));
@@ -111,7 +120,12 @@ function make(c: GameContext, i: Intent): Line[] {
   c.player.last = id;
   const out: Line[] = [{ t: 'text', s: p.R.text }];
   const rose = practise(c.registry, c.player, 'craft');
-  if (!known(c, p.R)) { (c.player.recipes ??= []).push(p.R.id); out.push({ t: 'dim', s: 'You will remember how to make ' + an(p.R.makes) + '.' }); }
+  if (!known(c, p.R)) {
+    (c.player.recipes ??= []).push(p.R.id);
+    out.push({ t: 'dim', s: 'You will remember how to make ' + an(p.R.makes) + '.' });
+    // version 5: a recipe found by trying goes in the journal with what it takes
+    if (c.version >= 5) out.push(...journalAdd(c, 'recipe', 'Found how to make ' + an(p.R.makes) + ' from ' + list(p.inputs.map((o) => an(o.name))) + '.'));
+  }
   if (rose) out.push({ t: 'dim', s: 'Your hands are getting surer.' });
   out.push(...journalAdd(c, 'craft', 'Made ' + an(p.R.makes) + '.'));
   return out;

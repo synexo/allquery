@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 5,
+  "description": "Verbs of farming, travel and homes (version 5). Building is a kind of making: build and make already raise structures.",
+  "entries": [
+    {
+      "id": "plant",
+      "words": [
+        "plant",
+        "sow",
+        "plant seed",
+        "sow seed"
+      ],
+      "args": "text",
+      "help": "plant <seed> (sow a seed in the ground here)"
+    },
+    {
+      "id": "water",
+      "words": [
+        "water",
+        "irrigate",
+        "water crops",
+        "water plants"
+      ],
+      "args": "text",
+      "help": "water <plot> (water what you planted here)"
+    },
+    {
+      "id": "harvest",
+      "words": [
+        "harvest",
+        "reap",
+        "bring in",
+        "dig up"
+      ],
+      "args": "text",
+      "help": "harvest (bring in a ripe crop here)"
+    },
+    {
+      "id": "crops",
+      "words": [
+        "crops",
+        "fields",
+        "my crops",
+        "my fields",
+        "garden"
+      ],
+      "args": "none",
+      "help": "crops (how what you planted is growing)"
+    },
+    {
+      "id": "ride",
+      "words": [
+        "ride",
+        "mount",
+        "board",
+        "get on",
+        "get in",
+        "climb aboard"
+      ],
+      "args": "text",
+      "help": "ride <transport> (get on a horse, boat or vehicle here)"
+    },
+    {
+      "id": "dismount",
+      "words": [
+        "dismount",
+        "get off",
+        "get out",
+        "disembark",
+        "step down"
+      ],
+      "args": "none",
+      "help": "dismount (get off and leave your transport here)"
+    },
+    {
+      "id": "refuel",
+      "words": [
+        "refuel",
+        "fuel up",
+        "top up",
+        "feed mount",
+        "water horse"
+      ],
+      "args": "text",
+      "help": "refuel (feed or fuel what you ride from what you carry)"
+    },
+    {
+      "id": "travel",
+      "words": [
+        "travel to",
+        "ride to",
+        "fly to",
+        "sail to",
+        "drive to",
+        "journey to"
+      ],
+      "args": "text",
+      "help": "travel to <place you know> (go there by what you ride)"
+    },
+    {
+      "id": "repair",
+      "words": [
+        "repair",
+        "mend",
+        "fix up",
+        "rebuild"
+      ],
+      "args": "text",
+      "help": "repair <building> (mend a ruined home and take it)"
+    },
+    {
+      "id": "homerules",
+      "words": [
+        "home rules",
+        "house rules",
+        "open home",
+        "close home",
+        "open my home",
+        "close my home"
+      ],
+      "args": "text",
+      "help": "home rules open|closed (who may shelter in your home)"
+    },
+    {
+      "id": "demolish",
+      "words": [
+        "demolish",
+        "tear down",
+        "pull down",
+        "take down"
+      ],
+      "args": "text",
+      "help": "demolish <building> (take down what you built and get the materials back)"
+    }
+  ]
+}

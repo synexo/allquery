@@ -1,0 +1,465 @@
+{
+  "$schema": "../../schemas/people.schema.json",
+  "pack": "core",
+  "kind": "people",
+  "since": 5,
+  "description": "People of the stage 5 genres: elders, residents and wanderers.",
+  "entries": [
+    {
+      "id": "archon",
+      "role": "archon",
+      "job": "keep the laws of the polis",
+      "knows": 1
+    },
+    {
+      "id": "oracle",
+      "role": "oracle",
+      "job": "read the will of the gods",
+      "knows": 2
+    },
+    {
+      "id": "potter",
+      "role": "potter",
+      "job": "throw pots for the market",
+      "knows": 0
+    },
+    {
+      "id": "bronze-smith",
+      "role": "bronze smith",
+      "job": "cast bronze for blades and cauldrons",
+      "knows": 0
+    },
+    {
+      "id": "hoplite",
+      "role": "hoplite",
+      "job": "stand guard with spear and shield",
+      "knows": 1
+    },
+    {
+      "id": "rhapsode",
+      "role": "rhapsode",
+      "job": "sing the old stories from town to town",
+      "knows": 4
+    },
+    {
+      "id": "pilgrim-myth",
+      "role": "pilgrim",
+      "job": "walk to the shrines of the gods",
+      "knows": 3
+    },
+    {
+      "id": "chieftain",
+      "role": "chieftain",
+      "job": "hold the steading by strength",
+      "knows": 2
+    },
+    {
+      "id": "skald",
+      "role": "skald",
+      "job": "keep the mead hall and its songs",
+      "knows": 2
+    },
+    {
+      "id": "sellsword",
+      "role": "sellsword",
+      "job": "sell a sword to whoever pays",
+      "knows": 3
+    },
+    {
+      "id": "bone-setter",
+      "role": "bone-setter",
+      "job": "set bones and stitch wounds",
+      "knows": 1
+    },
+    {
+      "id": "witch-woman",
+      "role": "witch",
+      "job": "trade in charms and curses",
+      "knows": 3
+    },
+    {
+      "id": "mayor",
+      "role": "mayor",
+      "job": "keep the town running and its secrets kept",
+      "knows": 1
+    },
+    {
+      "id": "hedge-witch",
+      "role": "hedge witch",
+      "job": "sell charms, herbs and advice",
+      "knows": 2
+    },
+    {
+      "id": "ghost-hunter",
+      "role": "ghost hunter",
+      "job": "hunt what walks at night",
+      "knows": 3
+    },
+    {
+      "id": "sheriff",
+      "role": "sheriff",
+      "job": "keep the peace, mostly",
+      "knows": 1
+    },
+    {
+      "id": "short-order-cook",
+      "role": "cook",
+      "job": "keep the diner's griddle hot",
+      "knows": 1
+    },
+    {
+      "id": "drifter-sn",
+      "role": "drifter",
+      "job": "hitch rides from town to town",
+      "knows": 4
+    },
+    {
+      "id": "engineer",
+      "role": "engineer",
+      "job": "keep the engines running",
+      "knows": 1
+    },
+    {
+      "id": "clockmaker",
+      "role": "clockmaker",
+      "job": "build clocks and clockwork",
+      "knows": 1
+    },
+    {
+      "id": "surgeon",
+      "role": "surgeon",
+      "job": "patch up the injured with steel and steam",
+      "knows": 1
+    },
+    {
+      "id": "constable",
+      "role": "constable",
+      "job": "keep the Governor's peace",
+      "knows": 1
+    },
+    {
+      "id": "aeronaut",
+      "role": "aeronaut",
+      "job": "fly the airship routes",
+      "knows": 4
+    },
+    {
+      "id": "marshal",
+      "role": "marshal",
+      "job": "keep the law in a lawless town",
+      "knows": 2
+    },
+    {
+      "id": "barkeep",
+      "role": "barkeep",
+      "job": "pour whiskey and hear everything",
+      "knows": 2
+    },
+    {
+      "id": "gunsmith",
+      "role": "gunsmith",
+      "job": "make and mend guns",
+      "knows": 1
+    },
+    {
+      "id": "sawbones",
+      "role": "sawbones",
+      "job": "dig out bullets and set bones",
+      "knows": 1
+    },
+    {
+      "id": "prospector",
+      "role": "prospector",
+      "job": "pan for silver and ghost rock",
+      "knows": 3
+    },
+    {
+      "id": "deputy",
+      "role": "deputy",
+      "job": "back up the marshal",
+      "knows": 1
+    },
+    {
+      "id": "preacher",
+      "role": "preacher",
+      "job": "ride the circuit preaching fire",
+      "knows": 4
+    },
+    {
+      "id": "harbourmaster",
+      "role": "harbourmaster",
+      "job": "rule the harbour and collect the dues",
+      "knows": 2
+    },
+    {
+      "id": "quartermaster",
+      "role": "quartermaster",
+      "job": "sell stores and share out the plunder",
+      "knows": 2
+    },
+    {
+      "id": "ships-surgeon",
+      "role": "ship's surgeon",
+      "job": "saw off limbs and stitch cuts",
+      "knows": 1
+    },
+    {
+      "id": "shipwright",
+      "role": "shipwright",
+      "job": "build and mend ships",
+      "knows": 1
+    },
+    {
+      "id": "fishwife",
+      "role": "fishwife",
+      "job": "sell the morning's catch",
+      "knows": 0
+    },
+    {
+      "id": "bosun",
+      "role": "bosun",
+      "job": "keep the crews in line",
+      "knows": 1
+    },
+    {
+      "id": "buccaneer",
+      "role": "buccaneer",
+      "job": "sail for plunder",
+      "knows": 4
+    },
+    {
+      "id": "smuggler",
+      "role": "smuggler",
+      "job": "run goods past the navy",
+      "knows": 4
+    },
+    {
+      "id": "corp-liaison",
+      "role": "corp liaison",
+      "job": "speak for the board in the sprawl",
+      "knows": 2
+    },
+    {
+      "id": "street-doc",
+      "role": "street doc",
+      "job": "install chrome and patch holes",
+      "knows": 1
+    },
+    {
+      "id": "fixer",
+      "role": "fixer",
+      "job": "arrange jobs and sell what's hot",
+      "knows": 3
+    },
+    {
+      "id": "netrunner",
+      "role": "netrunner",
+      "job": "break into systems for pay",
+      "knows": 3
+    },
+    {
+      "id": "noodle-cook",
+      "role": "noodle cook",
+      "job": "keep the noodle bar steaming",
+      "knows": 1
+    },
+    {
+      "id": "enforcer",
+      "role": "corp enforcer",
+      "job": "keep the board's order",
+      "knows": 1
+    },
+    {
+      "id": "courier-cy",
+      "role": "courier",
+      "job": "run data across the sprawl",
+      "knows": 4
+    },
+    {
+      "id": "overseer-unit",
+      "role": "overseer",
+      "job": "run the depot's processes",
+      "knows": 2
+    },
+    {
+      "id": "repair-unit",
+      "role": "repair unit",
+      "job": "repair machines and patch people",
+      "knows": 1
+    },
+    {
+      "id": "fabricator-unit",
+      "role": "fabricator",
+      "job": "print parts and tools",
+      "knows": 1
+    },
+    {
+      "id": "archivist-unit",
+      "role": "archivist",
+      "job": "keep the depot's memory",
+      "knows": 4
+    },
+    {
+      "id": "sentry-unit",
+      "role": "sentry",
+      "job": "guard the depot",
+      "knows": 1
+    },
+    {
+      "id": "human-tinker",
+      "role": "tinker",
+      "job": "trade with the machines and live among them",
+      "knows": 1
+    },
+    {
+      "id": "wanderer-unit",
+      "role": "wandering machine",
+      "job": "walk the world, looking for its maker",
+      "knows": 4
+    },
+    {
+      "id": "port-master",
+      "role": "port master",
+      "job": "run the starport and its fees",
+      "knows": 3
+    },
+    {
+      "id": "ship-mechanic",
+      "role": "starship mechanic",
+      "job": "fix ships and anything else",
+      "knows": 2
+    },
+    {
+      "id": "spice-trader",
+      "role": "spice trader",
+      "job": "buy and sell from a hundred worlds",
+      "knows": 4
+    },
+    {
+      "id": "medic-droid",
+      "role": "medic droid",
+      "job": "patch up anyone who pays",
+      "knows": 1
+    },
+    {
+      "id": "port-guard",
+      "role": "port guard",
+      "job": "keep the peace on the field",
+      "knows": 1
+    },
+    {
+      "id": "cantina-keeper",
+      "role": "cantina keeper",
+      "job": "keep the cantina and its secrets",
+      "knows": 3
+    },
+    {
+      "id": "star-pilot",
+      "role": "star pilot",
+      "job": "fly cargo between the stars",
+      "knows": 4
+    },
+    {
+      "id": "bounty-hunter",
+      "role": "bounty hunter",
+      "job": "hunt people for a price",
+      "knows": 4
+    },
+    {
+      "id": "harmony-steward",
+      "role": "harmony steward",
+      "job": "keep the arcology content",
+      "knows": 2
+    },
+    {
+      "id": "clinician",
+      "role": "wellness clinician",
+      "job": "keep everyone well and calm",
+      "knows": 1
+    },
+    {
+      "id": "dispenser",
+      "role": "dispenser",
+      "job": "hand out the daily rations",
+      "knows": 1
+    },
+    {
+      "id": "maker",
+      "role": "maker",
+      "job": "make beautiful, useful things",
+      "knows": 1
+    },
+    {
+      "id": "compliance-officer",
+      "role": "compliance officer",
+      "job": "keep everyone in harmony",
+      "knows": 1
+    },
+    {
+      "id": "citizen",
+      "role": "citizen",
+      "job": "live a good and happy life",
+      "knows": 2
+    },
+    {
+      "id": "dissident",
+      "role": "dissident",
+      "job": "whisper that something is wrong",
+      "knows": 4
+    },
+    {
+      "id": "assembly-speaker",
+      "role": "assembly speaker",
+      "job": "speak for the commons' assembly",
+      "knows": 2
+    },
+    {
+      "id": "mender",
+      "role": "mender",
+      "job": "fix anything and waste nothing",
+      "knows": 1
+    },
+    {
+      "id": "bee-keeper",
+      "role": "beekeeper",
+      "job": "keep the hives and the honey",
+      "knows": 0
+    },
+    {
+      "id": "seed-carrier",
+      "role": "seed carrier",
+      "job": "carry seeds between the commons",
+      "knows": 4
+    },
+    {
+      "id": "shelter-warden",
+      "role": "shelter warden",
+      "job": "rule the shelter and its air",
+      "knows": 1
+    },
+    {
+      "id": "rad-doctor",
+      "role": "rad doctor",
+      "job": "flush out the glow and treat burns",
+      "knows": 1
+    },
+    {
+      "id": "water-seller",
+      "role": "water seller",
+      "job": "sell clean water, at a price",
+      "knows": 1
+    },
+    {
+      "id": "salvager",
+      "role": "salvager",
+      "job": "dig the ruins for anything useful",
+      "knows": 3
+    },
+    {
+      "id": "glow-priest",
+      "role": "glow priest",
+      "job": "preach the holy light of the Atom",
+      "knows": 3
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import type { BundleDef, DeathDef, KindDef, MilestoneDef, VowDef, GenreDef } fro
 import { freshBody, statsOf, maxHp, maxStamina, maxFocus, selfTags, type Body } from './body.js';
 import { pick } from './streams.js';
 import { fill } from './text.js';
+import type { CounterDef, CurseDef } from './powers.js';
 import { currencyOf, localCurrency, pay, playerAccount, START_PURSE, money } from './economy.js';
 
 /** Journal entries kept in full; older ones fold into a count (the story still reads back). */
@@ -63,6 +64,14 @@ export function gear(c: GameContext): { weapon: Thing | null; worn: Thing[] } {
 export function resistOf(c: GameContext): Record<string, number> {
   const out: Record<string, number> = {};
   for (const o of gear(c).worn) for (const [k, v] of Object.entries(c.world.kindDef(o.kind).armour ?? {})) out[k] = (out[k] ?? 0) + v;
+  // version 5: blessings and curses, and counters carried (lead against radiation)
+  if (c.version >= 5) {
+    const add = (m?: Record<string, number>) => { for (const [k, v] of Object.entries(m ?? {})) out[k] = (out[k] ?? 0) + v; };
+    for (const id of Object.keys(c.player.afflictions ?? {})) add(c.registry.get<CurseDef>('curses', id)?.resist);
+    for (const id of Object.values(c.player.parts ?? {})) add(c.registry.get<CurseDef>('augments', id)?.resist);
+    const carried = protections(c);
+    for (const C of c.registry.all<CounterDef>('counters')) if (C.resist && C.carried.some((t) => carried.has(t))) add(C.resist);
+  }
   return out;
 }
 

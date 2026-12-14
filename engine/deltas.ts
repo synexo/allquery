@@ -44,7 +44,7 @@ export type DeltaBody =
    */
   | { op: 'move'; id: string; from: string; to: string }
   /** A new thing exists that generation didn't make. `source` names its faucet: every thing comes from a named faucet. */
-  | { op: 'spawn'; id: string; kind: string; at: string; v: number; source: string }
+  | { op: 'spawn'; id: string; kind: string; at: string; v: number; source: string; /** What it was built from (stage 5): those things move into it. */ materials?: string[] }
   /** A property of a thing or place changed, e.g. open = true. */
   | { op: 'set'; id: string; prop: string; value: unknown }
   | { op: 'carve'; at: string; text: string }
@@ -271,6 +271,8 @@ export class DeltaStore {
   }
   prop(id: string, prop: string): unknown { return this.props.get(id)?.get(prop); }
   /** Has anything been set on this id? (an actor or thing with a record of its own) */
+  /** Every prop set on one id, in the order first set (lists of works, holidays and the like). */
+  propsOf(id: string): [string, unknown][] { return [...(this.props.get(id) ?? new Map<string, unknown>()).entries()]; }
   changed(id: string): boolean { return (this.props.get(id)?.size ?? 0) > 0; }
   carvings(at: string): PlayerText[] { return this.carved.get(at) ?? []; }
   nameOf(at: string): PlayerText | undefined { return this.names.get(at); }

@@ -42,6 +42,8 @@ export interface SessionOptions {
   disabled?: string[];
   /** Actor memory and promotion (off unless an operator turns it on). */
   actorMemory?: boolean;
+  /** Play at this generator version instead of the newest (scenarios written for an older version use it). */
+  fixedVersion?: number;
 }
 
 export function createSessionCore(opts: SessionOptions) {
@@ -51,7 +53,7 @@ export function createSessionCore(opts: SessionOptions) {
     let save = opts.storage.load(seed);
     if (!save || save.format !== SAVE_FORMAT || save.seed !== seed || !save.player?.id) save = newSave(seed, opts.playerId, opts.playerName);
     game = createGame(save, {
-      registry: opts.registry, systems: opts.systems, clock: opts.clock, disabled: opts.disabled, actorMemory: opts.actorMemory === true,
+      registry: opts.registry, systems: opts.systems, clock: opts.clock, disabled: opts.disabled, actorMemory: opts.actorMemory === true, fixedVersion: opts.fixedVersion,
       secrets: opts.secretKey ? createSecrets(opts.secretKey, seed) : null,
     });
     opts.storage.setLast?.(seed);

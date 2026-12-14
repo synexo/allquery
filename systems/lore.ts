@@ -1,0 +1,413 @@
+/**
+ * Lore (stage 5): named artifacts and the mysteries of where they lie, legends
+ * and myths, the first to find the old places, planted rumours, works of art,
+ * feast days and titles.
+ *
+ * - Where an artifact lies is a secret fact: a cell near the heart of the
+ *   place it was lost, drawn from the server key (`c.secrets`). Three clues
+ *   point to it at real addresses: the legend people tell names the place; a
+ *   mark at the heart of that place says how far and which way (its words
+ *   come from the key, so offline they are worn away); and the earth is turned
+ *   over beside it. SEARCH there finds it (`secret:artifact`). The finder is
+ *   recorded: a deed that travels as news, a legend proven true, a feast day.
+ * - Lost artifacts only lie in regions drawn at version 5 or later, so no
+ *   place anyone saw before changes: if the place it was lost was seen
+ *   earlier, it lies in the nearest region that wasn't.
+ * - Works of art in towns (packs/artworks) are about real things: the nearest
+ *   event of history, the patron god, the ruler, or a deed whose news has
+ *   reached the town. Players make works (`compose`) and spoil them (`deface`);
+ *   both are props on the room's `works:` id.
+ * - Feast days come from history, the gods and what players have done; on a
+ *   god's feast day prayer counts double.
+ * - Titles (packs/titles) are what people call you from the news of your deeds
+ *   that has reached them.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { Artifact, ArtworkDef, TitleDef } from '../engine/lore.js';
+import type { Deity } from '../engine/powers.js';
+import type { CultureDef } from '../engine/society.js';
+import type { Art4 } from '../engine/art/scene.js';
+import { loreHooks, LORE_YEAR } from '../engine/lore.js';
+import { v5 } from '../engine/powerplay.js';
+import { recordDeed, rumoursAt } from '../engine/rumours.js';
+import { barrierHere, practise, recognised } from './identity.js';
+import { rulerNow, toppled } from './throne.js';
+import { worldDay } from '../engine/calendar.js';
+import { checkPlayerText } from '../engine/moderation.js';
+import { journalAdd } from '../engine/life.js';
+import { cap, compass, list } from '../engine/text.js';
+import { int, pick, stream } from '../engine/streams.js';
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+const today = (c: GameContext) => worldDay(c.clock.now());
+const N = 16;
+/** How far from the heart of its place an artifact may lie (cells), and how far its turned earth shows. */
+export const REST_SPREAD = 4, NEAR = 1;
+
+function here(c: GameContext) {
+  const [x, y, z] = c.pos();
+  const [rx, ry] = c.world.regionCoords(x, y);
+  return { x, y, z, rx, ry, R: c.world.regionOf(x, y), rm: c.world.room(x, y, z) };
+}
+/** Lore runs in version 5 games, on the ground, in regions drawn at version 5 or later. */
+const loreHere = (c: GameContext) => { if (!v5(c)) return null; const h = here(c); return h.z === 0 && h.R.v >= 5 ? h : null; };
+
+// ---------- where things lie ----------
+/** The heart of a region: the nearest open ground to its middle. Reads rooms, so only call it for a region the player is in. */
+export function heartOf(c: GameContext, rx: number, ry: number): [number, number] {
+  const cx = rx * N + 8, cy = ry * N + 8;
+  for (let rad = 0; rad < 8; rad++) for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) !== rad) continue;
+    if (c.world.room(cx + dx, cy + dy, 0).exists) return [cx + dx, cy + dy];
+  }
+  return [cx, cy];
+}
+/**
+ * The region an artifact lies in: the place it was lost, or, if that was seen
+ * before version 5, the nearest region that wasn't (reads pins only; pins nothing).
+ */
+export function restRegion(c: GameContext, A: Artifact): [number, number] {
+  const ok = (rx: number, ry: number) => { const v = c.store.pinned(rx + ',' + ry); return v === undefined || v >= 5; };
+  const { rx, ry } = A.event;
+  for (let rad = 0; rad <= 4; rad++) for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) === rad && ok(rx + dx, ry + dy)) return [rx + dx, ry + dy];
+  }
+  return [rx, ry];
+}
+/** The secret cell where an artifact lies, or null without the server key. Only for the region the player is in. */
+export function restCell(c: GameContext, A: Artifact): [number, number] | null {
+  if (!c.secrets) return null;
+  const [rx, ry] = restRegion(c, A), [hx, hy] = heartOf(c, rx, ry);
+  const r = c.secrets.stream('artifact', A.id, 'where');
+  for (let i = 0; i < 16; i++) {
+    const dx = Math.floor(r() * (2 * REST_SPREAD + 1)) - REST_SPREAD, dy = Math.floor(r() * (2 * REST_SPREAD + 1)) - REST_SPREAD;
+    if (!dx && !dy) continue;
+    const x = hx + dx, y = hy + dy;
+    if (Math.floor(x / N) !== rx || Math.floor(y / N) !== ry) continue;
+    if (c.world.room(x, y, 0).exists) return [x, y];
+  }
+  return null;
+}
+const found = (c: GameContext, A: Artifact) => !!c.store.spawn(A.thing);
+/** The artifacts whose place is this region (found or not). */
+const artifactsLostIn = (c: GameContext, rx: number, ry: number) => c.world.lore.artifacts(c.version).filter((A) => { const [ax, ay] = restRegion(c, A); return ax === rx && ay === ry; });
+
+/** Who has an artifact now, in words. */
+export function holderOf(c: GameContext, A: Artifact): string {
+  if (!found(c, A)) return 'Nobody knows where it lies now.';
+  const at = c.store.locationOf(A.thing) ?? c.store.spawn(A.thing)!.at;
+  if (at.startsWith('inv:')) { const who = at.slice(4); return who === c.player.id ? 'You carry it now.' : c.nameOfPlayer(who) + ' carries it now.'; }
+  return at === c.key() ? 'It lies here.' : 'It was last seen near ' + c.world.regionOf(...(at.split(',').map(Number) as [number, number])).name + '.';
+}
+
+// ---------- the search ----------
+/** SEARCH where an artifact lies finds it, once in the world. */
+function searchArtifact(c: GameContext): Line[] | null {
+  const h = loreHere(c);
+  if (!h || !c.secrets) return null;
+  for (const A of artifactsLostIn(c, h.rx, h.ry)) {
+    if (found(c, A)) continue;
+    const cell = restCell(c, A);
+    if (!cell || cell[0] !== h.x || cell[1] !== h.y) continue;
+    c.q('secret(artifact ' + A.id + ', where)');
+    c.record({ op: 'spawn', id: A.thing, kind: A.def.kind, at: c.key(), v: c.version, source: 'secret:artifact' });
+    c.record({ op: 'set', id: 'legend:' + A.id, prop: 'provenBy', value: c.player.id });
+    // the realm keeps the day it was found as a feast
+    const R = c.world.society.realmOf(h.rx, h.ry);
+    c.record({ op: 'set', id: 'holidays:' + R.id, prop: 'found:' + A.id, value: { day: today(c) % LORE_YEAR, name: 'the Finding of ' + A.name } });
+    recordDeed(c, 'unearth', A.name);
+    const out: Line[] = [{ t: 'event', s: 'You dig where the earth was turned and uncover ' + A.name + '!' }, { t: 'text', s: c.world.lore.provenance(A) }];
+    out.push(...journalAdd(c, 'artifact', 'Found ' + A.name + '.'));
+    return out;
+  }
+  return null;
+}
+
+// ---------- present: clues, first finders, art and feasts ----------
+function clue(c: GameContext, A: Artifact, which: string): void {
+  const k = 'clue:' + c.player.id + ':' + which;
+  if (!c.store.prop('mystery:' + A.id, k)) c.record({ op: 'set', id: 'mystery:' + A.id, prop: k, value: true });
+}
+/** Clues a player has found to one artifact. */
+export const cluesFound = (c: GameContext, A: Artifact, pid = c.player.id) => c.store.propsOf('mystery:' + A.id).filter(([k]) => k.startsWith('clue:' + pid + ':')).length;
+
+function clueLines(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): Line[] {
+  const out: Line[] = [];
+  const lost = artifactsLostIn(c, h.rx, h.ry).filter((A) => !found(c, A));
+  if (!lost.length) return out;
+  const M = c.world.lore.mysteryFor(h.rm.genre);
+  const [hx, hy] = heartOf(c, h.rx, h.ry);
+  if (M && hx === h.x && hy === h.y) {
+    out.push({ t: 'text', s: M.heart });
+    for (const A of lost) {
+      const cell = restCell(c, A);
+      if (!cell) { out.push({ t: 'dim', s: M.worn }); continue; }
+      c.q('secret(artifact ' + A.id + ', where)');
+      out.push({ t: 'text', s: M.says.replace('{name}', cap(A.name)).replace('{dist}', String(Math.max(Math.abs(cell[0] - h.x), Math.abs(cell[1] - h.y)))).replace('{dir}', compass(cell[0] - h.x, cell[1] - h.y)) });
+      clue(c, A, 'heart');
+    }
+  }
+  if (M) for (const A of lost) {
+    const cell = restCell(c, A);
+    if (cell && Math.max(Math.abs(cell[0] - h.x), Math.abs(cell[1] - h.y)) <= NEAR) { out.push({ t: 'dim', s: M.near }); clue(c, A, 'near'); break; }
+  }
+  return out;
+}
+
+/** The first to stand at the heart of a place of deep history is recorded, and their deed is told. */
+function firstFinder(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): Line[] {
+  const out: Line[] = [];
+  for (const ev of c.world.places.history(c.version)) {
+    if (ev.rx !== h.rx || ev.ry !== h.ry) continue;
+    const [hx, hy] = heartOf(c, h.rx, h.ry);
+    if (hx !== h.x || hy !== h.y) continue;
+    const site = 'site:hist:' + ev.id;
+    const first = c.store.prop(site, 'firstBy') as string | undefined;
+    if (first) { if (first !== c.player.id) out.push({ t: 'dim', s: cap(c.nameOfPlayer(first)) + ' was the first in living memory to stand here.' }); continue; }
+    c.record({ op: 'set', id: site, prop: 'firstBy', value: c.player.id });
+    recordDeed(c, 'discover', ev.place);
+    c.learn(['hist:' + ev.id]);
+    out.push({ t: 'event', s: 'You are the first in living memory to stand where ' + ev.text + '.' });
+    out.push(...journalAdd(c, 'discover', 'Stood where ' + ev.text + '.'));
+  }
+  return out;
+}
+
+/** A town's own work of art, from its culture's packs and something real. */
+function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): { id: string; line: string; form: string } | null {
+  if (!h.rm.settlement?.square) return null;
+  const genre = h.rm.genre ?? 'wild';
+  const defs = c.registry.at<ArtworkDef>('artworks', 5).filter((a) => a.genres.includes(genre));
+  if (!defs.length) return null;
+  const D = pick(stream(c.world.S, 'artwork', h.rm.settlement.id, 'form'), defs);
+  let about: string | null = null;
+  if (D.about === 'history') about = c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null;
+  else if (D.about === 'god') { const g = c.world.powers.patronAt(h.rx, h.ry); about = g ? g.name + ', ' + c.world.powers.titleOf(g, genre) + ',' : null; }
+  else if (D.about === 'ruler') {
+    const R = c.world.society.realmOf(h.rx, h.ry), r = rulerNow(c, R), down = toppled(c, R);
+    about = r.vacant ? r.vacant.fallen + ', who ruled until lately' : r.player === c.player.id ? 'you, who rule as ' + r.title : r.name + ', who rules as ' + r.title;
+    if (down && !r.vacant) return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') + ' Beside it, the likeness of ' + down + ' has been torn down.' };
+  }
+  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant'); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
+  if (!about) return null;
+  return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
+}
+interface Work { form: string; about: string; by: string; day: number }
+/** Works players made here (newest last). */
+const madeWorks = (c: GameContext, key: string) => c.store.propsOf('works:' + key).filter(([k]) => k.startsWith('w:')).map(([k, v]) => ({ id: k.slice(2), ...(v as Work) }));
+const defaced = (c: GameContext, key: string, id: string) => !!c.store.prop('works:' + key, 'defaced:' + id);
+
+/** The feast days a place keeps, as day-of-year → name and what people do. */
+export function feastsAt(c: GameContext, rx: number, ry: number): { day: number; name: string; rite: string; god?: string }[] {
+  const L = c.world.lore, out: { day: number; name: string; rite: string; god?: string }[] = [];
+  const C = c.world.society.regionSociety(rx, ry).culture as CultureDef & { food: string[]; music: string };
+  const rite = 'There is ' + (C.food?.[0] ?? 'bread') + ' for everyone, and ' + (C.music ?? 'music') + '.';
+  for (const l of L.legendsAt(rx, ry, c.version).slice(0, 3)) out.push({ day: L.feastDay(l.event.id), name: 'the Remembrance of ' + l.place, rite });
+  const g = c.world.powers.patronAt(rx, ry);
+  if (g) out.push({ day: L.feastDay(g.id), name: g.name + "'s Day", rite: 'People leave gifts at the shrine of ' + g.name + '.', god: g.id });
+  const R = c.world.society.realmOf(rx, ry);
+  for (const [, v] of c.store.propsOf('holidays:' + R.id)) { const H = v as { day: number; name: string }; out.push({ day: H.day, name: H.name, rite }); }
+  return out.sort((a, b) => a.day - b.day || (a.name < b.name ? -1 : 1));
+}
+/** Whether today is a god's feast day where the player is (prayer counts double then). */
+export function isFeastOf(c: GameContext, g: Deity): boolean {
+  const h = loreHere(c);
+  if (!h) return false;
+  return feastsAt(c, h.rx, h.ry).some((f) => f.god === g.id && f.day === today(c) % LORE_YEAR);
+}
+
+/** The star compass points to the nearest artifact still lost. */
+function compassLine(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): Line[] {
+  const has = c.inventory().some((t) => t.tags.includes('compass'));
+  if (!has) return [];
+  let best: { d: number; dx: number; dy: number } | null = null;
+  for (const A of c.world.lore.artifacts(c.version)) {
+    if (found(c, A)) continue;
+    const [rx, ry] = restRegion(c, A);
+    const [tx, ty] = rx === h.rx && ry === h.ry ? (restCell(c, A) ?? heartOf(c, rx, ry)) : [rx * N + 8, ry * N + 8];
+    const d = Math.max(Math.abs(tx - h.x), Math.abs(ty - h.y));
+    if (!best || d < best.d) best = { d, dx: tx - h.x, dy: ty - h.y };
+  }
+  if (!best) return [{ t: 'dim', s: 'The compass needle spins idly. Nothing is lost any more.' }];
+  return [{ t: 'dim', s: best.d === 0 ? 'The compass needle points straight down.' : 'The compass needle swings to the ' + compass(best.dx, best.dy) + '.' }];
+}
+
+function present(c: GameContext): Line[] {
+  const h = loreHere(c);
+  if (!h) return [];
+  const out: Line[] = [...firstFinder(c, h), ...clueLines(c, h), ...compassLine(c, h)];
+  if (h.rm.settlement?.square) {
+    const w = townWork(c, h);
+    if (w) out.push({ t: 'dim', s: defaced(c, h.rm.key, w.id) ? 'Someone has defaced the ' + w.form + ' here.' : w.line });
+    for (const m of madeWorks(c, h.rm.key).slice(-2)) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : cap(c.nameOfPlayer(m.by)) + ' made a ' + m.form + ' here about ' + m.about + '.' });
+    for (const f of feastsAt(c, h.rx, h.ry)) if (f.day === today(c) % LORE_YEAR) out.push({ t: 'event', s: 'Today is ' + f.name + '. ' + f.rite });
+  }
+  return out;
+}
+
+function picture(c: GameContext, a: Art4): void {
+  const h = loreHere(c);
+  if (!h || c.lightHere() === 'dark') return;
+  const lost = artifactsLostIn(c, h.rx, h.ry).filter((A) => !found(c, A));
+  if (lost.length) {
+    const [hx, hy] = heartOf(c, h.rx, h.ry);
+    if (hx === h.x && hy === h.y) a.marks.push('lore:stone');
+    if (lost.some((A) => { const cell = restCell(c, A); return cell && Math.max(Math.abs(cell[0] - h.x), Math.abs(cell[1] - h.y)) <= NEAR; })) a.marks.push('lore:earth');
+  }
+  if (h.rm.settlement?.square) {
+    if (townWork(c, h) || madeWorks(c, h.rm.key).length) a.marks.push('art:work');
+    if (feastsAt(c, h.rx, h.ry).some((f) => f.day === today(c) % LORE_YEAR)) a.marks.push('festival');
+  }
+}
+
+// ---------- verbs ----------
+function legends(c: GameContext, i: Intent): Line[] {
+  if (!v5(c)) return say('Nobody here tells old stories.');
+  const h = here(c);
+  const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'about');
+  const L = c.world.lore;
+  // lore <artifact>: its story and who has it, if you have heard of it or hold it
+  if (words.length) {
+    const carried = new Set(c.inventory().map((t) => t.id));
+    const A = L.artifacts(c.version).find((x) => (carried.has(x.thing) || c.player.known?.['hist:' + x.id] || c.store.prop('legend:' + x.id, 'provenBy')) && words.some((w) => x.def.words.includes(w) || x.name.toLowerCase().includes(w)));
+    if (!A) return say('Nobody here knows a story by that name.');
+    const [rx, ry] = restRegion(c, A);
+    return [{ t: 'title', s: cap(A.name) }, { t: 'text', s: L.provenance(A) }, { t: 'text', s: found(c, A) ? holderOf(c, A) : 'They say it lies somewhere in ' + c.world.regionName(rx, ry) + '.' }, { t: 'dim', s: 'Clues you have found: ' + cluesFound(c, A) + ' of 2.' }];
+  }
+  const someone = c.actorHere();
+  if (!someone && !h.rm.settlement) return say('There is nobody here to tell you old stories. Try a town.');
+  const barrier = barrierHere(c);
+  if (barrier) {
+    const learned = practise(c, barrier);
+    if (!learned.length) return [{ t: 'text', s: 'The old stories here are told in ' + barrier + '. You catch a name or two, no more.' }, { t: 'dim', s: 'Keep listening and you will pick it up, or carry something that translates.' }];
+    return [...learned, ...legends(c, i)];
+  }
+  const out: Line[] = [{ t: 'title', s: 'What people tell here' }];
+  const ls = L.legendsAt(h.rx, h.ry, c.version).slice(0, 3);
+  for (const l of ls) {
+    c.learn(['hist:' + l.event.id]);
+    out.push({ t: 'text', s: l.text });
+    const A = L.artifacts(c.version).find((x) => x.id === l.event.id);
+    if (A) {
+      const [rx, ry] = restRegion(c, A);
+      out.push({ t: 'dim', s: 'They say ' + A.name + ' came out of it, and was lost in ' + c.world.regionName(rx, ry) + '.' });
+      const by = c.store.prop('legend:' + A.id, 'provenBy') as string | undefined;
+      if (by) out.push({ t: 'dim', s: l.place !== l.event.place ? 'But ' + cap(c.nameOfPlayer(by)) + ' found it, and showed it happened at ' + l.event.place + ', not ' + l.place + '.' : cap(c.nameOfPlayer(by)) + ' found it, so the story is true.' });
+    }
+    const first = c.store.prop('site:hist:' + l.event.id, 'firstBy') as string | undefined;
+    if (first) out.push({ t: 'dim', s: cap(c.nameOfPlayer(first)) + ' was the first in our time to stand there.' });
+  }
+  if (!ls.length) out.push({ t: 'text', s: 'No old stories reach this far.' });
+  const g = c.world.powers.patronAt(h.rx, h.ry);
+  if (g) out.push({ t: 'text', s: 'Of the gods they say: ' + c.world.lore.mythOf(g) });
+  return out;
+}
+
+function holidays(c: GameContext): Line[] {
+  const h = loreHere(c);
+  if (!h) return say('Nobody here keeps feast days that you know of.');
+  const fs = feastsAt(c, h.rx, h.ry), d = today(c) % LORE_YEAR;
+  if (!fs.length) return say('Nobody here keeps feast days.');
+  const out: Line[] = [{ t: 'title', s: 'Feast days kept here' }];
+  for (const f of fs) {
+    const ahead = (f.day - d + LORE_YEAR) % LORE_YEAR;
+    out.push({ t: 'text', s: cap(f.name) + ': ' + (ahead === 0 ? 'today. ' + f.rite : ahead === 1 ? 'tomorrow.' : 'in ' + ahead + ' days.') });
+  }
+  return out;
+}
+
+/** The titles people in a region call a player by, best first, from the news of their deeds that has reached them. */
+export function titlesIn(c: GameContext, rx: number, ry: number, pid = c.player.id): TitleDef[] {
+  if (!v5(c)) return [];
+  const n: Record<string, number> = {};
+  for (const r of rumoursAt(c, rx, ry)) if (r.deed.who === pid && (pid !== c.player.id || recognised(c, r.deed, rx, ry))) n[r.deed.act] = (n[r.deed.act] ?? 0) + 1;
+  return c.registry.all<TitleDef>('titles').filter((t) => (n[t.act] ?? 0) >= t.min).sort((a, b) => b.rank - a.rank || (a.id < b.id ? -1 : 1));
+}
+function titles(c: GameContext): Line[] {
+  if (!v5(c)) return say('Nobody calls you anything but your name.');
+  const h = here(c);
+  const ts = titlesIn(c, h.rx, h.ry);
+  if (!ts.length) return say('Nobody here has heard enough of you to give you a title.');
+  return [{ t: 'text', s: 'People here call you ' + c.nameOfPlayer(c.player.id).replace(/^you$/, 'by your name') + ' ' + ts[0]!.title + '. ' + ts[0]!.line }, ...(ts.length > 1 ? [{ t: 'dim' as const, s: 'Some also say ' + list(ts.slice(1, 3).map((t) => t.title)) + '.' }] : [])];
+}
+
+function spread(c: GameContext, i: Intent): Line[] {
+  if (!v5(c)) return say('Nobody here would listen.');
+  const h = here(c);
+  if (!c.actorHere() && !h.rm.settlement) return say('There is nobody here to whisper it to. Try a town.');
+  const raw = i.text.replace(/^(that|how)\s+/i, '').trim();
+  if (!raw) return say('Spread a rumour that what?');
+  const chk = checkPlayerText(raw, 'rumour', c.registry);
+  if (!chk.ok) return say(chk.reason);
+  recordDeed(c, 'plant', chk.text.replace(/[.!?]+$/, ''));
+  c.player.turn += 1;
+  return say('You let it slip, as if it were common knowledge. News travels; in a day or two others will be saying it.');
+}
+
+const FORMS = ['song', 'poem', 'mural', 'play', 'statue', 'painting', 'ballad', 'hymn'];
+function compose(c: GameContext, i: Intent): Line[] {
+  if (!v5(c)) return say('You hum a little tune.');
+  const h = loreHere(c);
+  if (!h || !h.rm.settlement?.square) return say('Make art where people will see it: in a town square.');
+  const t = (i.verb === 'compose' ? i.raw : i.raw).toLowerCase();
+  const form = FORMS.find((f) => t.includes(f)) ?? (/\bpaint/.test(t) ? 'painting' : /\bsculpt/.test(t) ? 'statue' : /\bperform/.test(t) ? 'play' : 'song');
+  const m = /\b(?:about|of|for)\s+(.+)$/.exec(i.text);
+  const about = (m?.[1] ?? 'your travels').trim();
+  const chk = checkPlayerText(about, 'carve', c.registry);
+  if (!chk.ok) return say(chk.reason);
+  const n = madeWorks(c, h.rm.key).length;
+  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: 'w:' + c.player.id + ':' + n, value: { form, about: chk.text, by: c.player.id, day: today(c) } });
+  recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
+  c.player.turn += 1;
+  return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + ', and people stop to take it in.' }, ...journalAdd(c, 'art', 'Made a ' + form + ' about ' + chk.text + '.')];
+}
+
+function deface(c: GameContext, i: Intent): Line[] {
+  if (!v5(c)) return say('There is nothing here to deface.');
+  const h = loreHere(c);
+  if (!h || !h.rm.settlement?.square) return say('There is no work of art here.');
+  const words = i.object;
+  const w = townWork(c, h), mine = madeWorks(c, h.rm.key);
+  const cands = [...(w ? [{ id: w.id, form: w.form }] : []), ...mine.map((m) => ({ id: m.id, form: m.form }))].filter((x) => !defaced(c, h.rm.key, x.id));
+  const pickOne = cands.find((x) => !words.length || words.some((v) => x.form.startsWith(v) || v === 'art' || v === 'work')) ?? null;
+  if (!pickOne) return say('There is no such work here to spoil.');
+  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: 'defaced:' + pickOne.id, value: c.player.id });
+  recordDeed(c, 'deface', 'the ' + pickOne.form + ' of ' + h.rm.settlement.name);
+  c.player.turn += 1;
+  return say('You spoil the ' + pickOne.form + '. People look away, and then at you.');
+}
+
+/** What a person with lore says when asked about you, or about an artifact they have heard of. */
+function askHook(c: GameContext, a: { name: string; homeRegion?: [number, number] }, words: string[]): Line[] | null {
+  if (!v5(c)) return null;
+  const reply = (s: string): Line[] => [{ t: 'npc', s: a.name + ' says, "' + s + '"' }];
+  const h = here(c);
+  if (words.some((w) => ['me', 'myself', 'title', 'titles', 'renown'].includes(w))) {
+    const ts = titlesIn(c, h.rx, h.ry);
+    return reply(ts.length ? 'I know who you are: ' + ts[0]!.title + '. ' + ts[0]!.line : 'I have not heard of you. Should I have?');
+  }
+  const [hx, hy] = a.homeRegion ?? [h.rx, h.ry];
+  for (const A of c.world.lore.artifacts(c.version)) {
+    if (!words.some((w) => A.def.words.includes(w) || A.name.toLowerCase().split(' ').includes(w))) continue;
+    if (Math.max(Math.abs(A.event.rx - hx), Math.abs(A.event.ry - hy)) > 6) continue;
+    const [rx, ry] = restRegion(c, A);
+    c.learn(['hist:' + A.id]);
+    return reply(found(c, A) ? 'They say ' + A.name + ' has been found. ' + holderOf(c, A) : 'They say ' + A.name + ' was lost in ' + c.world.regionName(rx, ry) + '. Look for the old mark at the heart of it.');
+  }
+  return null;
+}
+
+loreHooks.search = searchArtifact;
+loreHooks.ask = askHook;
+loreHooks.feast = isFeastOf;
+
+export const loreSystem: System = {
+  id: 'lore',
+  description: 'Named artifacts and their mysteries, legends and myths, first finders, planted rumours, art, feast days and titles (stage 5).',
+  actions: { legends, holidays: (c) => holidays(c), titles: (c) => titles(c), spread, compose, deface },
+  present,
+  picture,
+};
+void int;

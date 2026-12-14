@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 5,
+  "description": "Verbs of people (version 5): names and disguises, tongues, companions and pets, and thrones.",
+  "entries": [
+    {
+      "id": "goby",
+      "words": [
+        "go by",
+        "call myself",
+        "introduce myself as",
+        "my name is",
+        "use the name",
+        "take the name",
+        "rename myself",
+        "new name"
+      ],
+      "args": "text",
+      "help": "go by <name> | go by my own name"
+    },
+    {
+      "id": "disguise",
+      "words": [
+        "disguise",
+        "disguise myself",
+        "put on a disguise",
+        "hide my face",
+        "mask myself"
+      ],
+      "args": "none",
+      "help": "disguise (wear a disguise you carry)"
+    },
+    {
+      "id": "tongues",
+      "words": [
+        "tongues",
+        "languages",
+        "language",
+        "what do they speak",
+        "what language",
+        "which tongue"
+      ],
+      "args": "none",
+      "help": "tongues"
+    },
+    {
+      "id": "tame",
+      "words": [
+        "tame",
+        "befriend",
+        "make friends with",
+        "win over",
+        "coax"
+      ],
+      "args": "text",
+      "help": "tame <animal>"
+    },
+    {
+      "id": "hire",
+      "words": [
+        "hire",
+        "employ",
+        "take on",
+        "recruit",
+        "pay to come"
+      ],
+      "args": "text",
+      "help": "hire <person>"
+    },
+    {
+      "id": "feed",
+      "words": [
+        "feed",
+        "give food to",
+        "give my pet food"
+      ],
+      "args": "text",
+      "help": "feed <companion>"
+    },
+    {
+      "id": "dismiss",
+      "words": [
+        "dismiss",
+        "send away",
+        "let go",
+        "release",
+        "part with"
+      ],
+      "args": "text",
+      "help": "dismiss <companion>"
+    },
+    {
+      "id": "companions",
+      "words": [
+        "companions",
+        "companion",
+        "pets",
+        "pet",
+        "followers",
+        "party",
+        "who is with me"
+      ],
+      "args": "none",
+      "help": "companions"
+    },
+    {
+      "id": "assassinate",
+      "words": [
+        "assassinate",
+        "murder the ruler",
+        "kill the ruler",
+        "kill the king",
+        "kill the queen",
+        "regicide"
+      ],
+      "args": "text",
+      "help": "assassinate (the ruler, at court)"
+    },
+    {
+      "id": "claim",
+      "words": [
+        "claim",
+        "claim the throne",
+        "claim throne",
+        "take the throne",
+        "seize the throne",
+        "crown myself"
+      ],
+      "args": "text",
+      "help": "claim (the empty throne, at court)"
+    },
+    {
+      "id": "abdicate",
+      "words": [
+        "abdicate",
+        "give up the throne",
+        "step down",
+        "renounce the throne"
+      ],
+      "args": "none",
+      "help": "abdicate"
+    },
+    {
+      "id": "court",
+      "words": [
+        "court",
+        "throne",
+        "the court",
+        "royal court",
+        "empty throne"
+      ],
+      "args": "none",
+      "help": "court"
+    }
+  ]
+}

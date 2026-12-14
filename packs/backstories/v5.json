@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/backstories.schema.json",
+  "pack": "core",
+  "kind": "backstories",
+  "since": 5,
+  "description": "Pasts for characters who wake in the stage 5 genres.",
+  "entries": [
+    {
+      "id": "oracle-told",
+      "genres": [
+        "mythology"
+      ],
+      "line": "An oracle told your fate, and you ran from it.",
+      "dream": "You dream of smoke in a temple at {home}, and a voice saying your name.",
+      "kin": "aunt",
+      "greet": "{name} goes pale. \"The oracle said you would come back. I didn't believe it.\"",
+      "welcome": 20
+    },
+    {
+      "id": "blood-feud",
+      "genres": [
+        "sword-sorcery",
+        "weird-west"
+      ],
+      "line": "A feud took your family, and you left before it took you.",
+      "dream": "You dream of a burning hall at {home}, and your mother's sword.",
+      "kin": "uncle",
+      "greet": "{name} grips your arm hard. \"The feud is over. You can come home.\"",
+      "welcome": 20
+    },
+    {
+      "id": "strange-night",
+      "genres": [
+        "supernatural"
+      ],
+      "line": "One night something came to your town, and in the morning you were gone.",
+      "dream": "You dream of porch lights in {home}, going out one by one.",
+      "kin": "best friend",
+      "greet": "{name} stares at you. \"We searched the woods for a month. Where did it take you?\"",
+      "welcome": 20
+    },
+    {
+      "id": "apprentice-flight",
+      "genres": [
+        "steampunk"
+      ],
+      "line": "You broke your indenture and fled the works one smoky night.",
+      "dream": "You dream of the clock tower at {home}, its hands running backward.",
+      "kin": "old master",
+      "greet": "{name} raises an eyebrow. \"The runaway apprentice returns. I kept your bench.\"",
+      "welcome": 20
+    },
+    {
+      "id": "marooned",
+      "genres": [
+        "pirates"
+      ],
+      "line": "Your crew marooned you, and you swore you'd never sail again.",
+      "dream": "You dream of the harbour lights at {home}, and a ship leaving without you.",
+      "kin": "old shipmate",
+      "greet": "{name} laughs and claps your back. \"Marooned and back again! Drinks are on you.\"",
+      "welcome": 20
+    },
+    {
+      "id": "wiped",
+      "genres": [
+        "cyberpunk",
+        "robots"
+      ],
+      "line": "Someone wiped your memory, and left only a city's name in your head.",
+      "dream": "You dream in static of a street in {home}, and a door code you can't quite read.",
+      "kin": "fixer",
+      "greet": "{name} squints. \"They said you got flatlined. Guess not.\"",
+      "welcome": 20
+    },
+    {
+      "id": "stowaway",
+      "genres": [
+        "space-opera"
+      ],
+      "line": "You stowed away on a freighter to get off your homeworld.",
+      "dream": "You dream of the landing field at {home}, and a ship lifting off.",
+      "kin": "cousin",
+      "greet": "{name} shakes their head. \"You stowed away. Your mother still won't talk about it.\"",
+      "welcome": 20
+    },
+    {
+      "id": "dissent",
+      "genres": [
+        "utopia",
+        "solarpunk"
+      ],
+      "line": "You asked one question too many, and had to leave.",
+      "dream": "You dream of the gardens at {home}, too quiet and too clean.",
+      "kin": "sibling",
+      "greet": "{name} hugs you, then looks around nervously. \"Don't ask any questions this time.\"",
+      "welcome": 20
+    },
+    {
+      "id": "shelter-born",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "line": "You were sent out of the shelter when the air ran short.",
+      "dream": "You dream of the hatch at {home} closing above you.",
+      "kin": "crèche-mate",
+      "greet": "{name} stares at your counter. \"They said the wastes took you. You're barely hot.\"",
+      "welcome": 20
+    }
+  ]
+}

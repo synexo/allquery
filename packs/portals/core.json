@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/portals.schema.json",
+  "pack": "core",
+  "kind": "portals",
+  "since": 5,
+  "description": "Portals (version 5): a structure with two addresses. The far end is a hash of the portal id, so it is the same for every player; leads limits it to places of those genres. The far side is drawn the first time anyone steps through.",
+  "entries": [
+    {
+      "id": "fairy-ring",
+      "kind": "fairy ring",
+      "genres": [
+        "wild",
+        "high-fantasy",
+        "mythology",
+        "supernatural",
+        "solarpunk"
+      ],
+      "chance": 0.2,
+      "cost": {
+        "source": "mana",
+        "amount": 2
+      },
+      "line": "A ring of pale mushrooms stands in the grass. The air inside it shimmers.",
+      "arrive": "You step out of a ring of mushrooms, dizzy, into a different light."
+    },
+    {
+      "id": "rift-gate",
+      "kind": "rift gate",
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology"
+      ],
+      "chance": 0.15,
+      "leads": [
+        "cyberpunk",
+        "space-opera",
+        "robots",
+        "steampunk"
+      ],
+      "cost": {
+        "source": "mana",
+        "amount": 3
+      },
+      "line": "Two standing stones lean together, and between them hangs a crack of cold blue light. Strange hums come through it.",
+      "arrive": "You fall through blue light and land hard. Somewhere, a machine is humming."
+    },
+    {
+      "id": "jump-pad",
+      "kind": "jump pad",
+      "genres": [
+        "space-opera",
+        "cyberpunk",
+        "robots",
+        "utopia"
+      ],
+      "chance": 0.2,
+      "cost": {
+        "source": "charge",
+        "amount": 2
+      },
+      "line": "A round pad set into the ground glows with a slow pulse, waiting for someone to stand on it.",
+      "arrive": "The world blinks white, and you are somewhere else entirely."
+    },
+    {
+      "id": "wormhole",
+      "kind": "wormhole",
+      "genres": [
+        "space-opera",
+        "nuclear-wastes",
+        "weird-west"
+      ],
+      "chance": 0.1,
+      "leads": [
+        "pirates",
+        "mythology",
+        "weird-west",
+        "sword-sorcery"
+      ],
+      "line": "The air folds in on itself here: a slow whirlpool of starlight hangs a foot off the ground.",
+      "arrive": "You tumble out of the dark between stars, into a place that smells of old times."
+    },
+    {
+      "id": "storm-drain",
+      "kind": "storm drain",
+      "genres": [
+        "post-apocalypse",
+        "cyberpunk",
+        "steampunk"
+      ],
+      "chance": 0.12,
+      "leads": [
+        "steampunk",
+        "weird-west",
+        "post-apocalypse"
+      ],
+      "line": "A rusted grate covers an old storm drain. Warm air rises from it, smelling of coal smoke from long ago.",
+      "arrive": "You climb out of a drain into air that smells of coal and horses."
+    }
+  ]
+}

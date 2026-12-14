@@ -58,10 +58,31 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     return Math.min(5, n);
   }
 
+  /**
+   * Hungry predators (version 5 ecology): when people hunt out a predator's prey
+   * near a settlement, the predator comes to the settlement's square for a while
+   * (a `set` of 'eco:<predator>' on the region, written when the prey was killed).
+   */
+  function hungryAt(x: number, y: number, z: number): { id: string; def: Resolved<CreatureDef> }[] {
+    if (z !== 0) return [];
+    const R = W.regionOf(x, y);
+    if (R.v < 5 || W.lawAt(x, y) === 'sanctuary') return [];
+    const s = W.places.settlement(R.rx, R.ry);
+    if (!s || s.x !== x || s.y !== y) return [];
+    const out: { id: string; def: Resolved<CreatureDef> }[] = [];
+    for (const [prop, until] of store.propsOf('region:' + R.rx + ',' + R.ry)) {
+      if (!prop.startsWith('eco:') || typeof until !== 'number') continue;
+      const def = reg.get<CreatureDef>('creatures', prop.slice(4));
+      if (def) out.push({ id: 'cr@' + x + ',' + y + ',0:' + def.id + '!eco', def });
+    }
+    return out;
+  }
+
   /** Lairs in one room (version 3 regions), each creature on its own stream. */
   function lairsAt(x: number, y: number, z: number): { id: string; def: Resolved<CreatureDef> }[] {
     const R = W.regionOf(x, y);
     if (R.v < 3) return [];
+    if (R.v >= 5) { const h = hungryAt(x, y, z); if (h.length) return h; }
     const rm = W.room(x, y, z);
     if (!rm.exists || rm.settlement || (z === 0 && rm.site)) return [];
     const key = rm.key, danger = dangerAt(x, y, z), safe = W.lawAt(x, y) === 'sanctuary';
@@ -85,10 +106,13 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     const [rx, ry] = W.regionCoords(lx, ly);
     const culled = store.prop('region:' + rx + ',' + ry, 'culled:' + C.id) as number | undefined;
     if (culled !== undefined && now < culled) return [];
+    // hungry predators stay only while the prey is scarce
+    if (lairId.endsWith('!eco')) { const until = store.prop('region:' + rx + ',' + ry, 'eco:' + C.id) as number | undefined; if (until === undefined || now >= until) return []; }
     const [lo, hi] = C.group ?? [1, 1];
     const n = int(stream(S, 'creature:' + C.id, lairId + '~' + gen, 'group'), lo, hi);
     const out: string[] = [];
-    for (let i = 0; i < n; i++) { const id = lairId + '~' + gen + '.' + i; if (!store.prop(id, 'dead')) out.push(id); }
+    // a creature someone tamed (version 5) travels with them, not with its lair
+    for (let i = 0; i < n; i++) { const id = lairId + '~' + gen + '.' + i; if (!store.prop(id, 'dead') && !store.prop(id, 'tamed')) out.push(id); }
     return out;
   }
 

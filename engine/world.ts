@@ -25,6 +25,8 @@ import type { ActorDef, BiomeDef, KindDef, SetpieceDef, LatentDef, NameDef, Phra
 import { cap, compass, distWord, fill, list } from './text.js';
 import { createGenres } from './genre.js';
 import { createSociety } from './society.js';
+import { createPowers } from './powers.js';
+import { createLore } from './lore.js';
 import { createPlaces, type Settlement } from './places.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
@@ -36,6 +38,8 @@ export interface WorldOptions {
   registry: Registry;
   /** Generator version for a region. The game pins a region the first time this is asked. */
   versionOf: (rx: number, ry: number) => number;
+  /** Generator version for a realm (stage 5). The game pins a realm the first time this is asked. */
+  realmVersion?: (bx: number, by: number) => number;
   /** Things the deltas created (by events or actions): their kind and the version they were made at. */
   spawned?: (id: string) => { kind: string; at: string; v: number } | undefined;
 }
@@ -205,11 +209,15 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   // ---------- version 2: genre axes, settlements, roads, history, the landmark index ----------
   const genres = createGenres(S, reg);
   // version 4: realms, cultures and laws (read from the genre field; never pins)
-  const society = createSociety(S, reg, genres, REGION_SIZE);
+  const society = createSociety(S, reg, genres, REGION_SIZE, opts.realmVersion);
   const places = createPlaces({
     S, reg, genres, regionSize: REGION_SIZE, versionOfRegion: versionOf, rawBiome, biomeDef, regionName,
     landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached, society,
   });
+  // version 5: the pantheon, power sources and portals (a fixed draw; never pins)
+  const powers = createPowers({ S, reg, genres, places, regionSize: REGION_SIZE, rawBiome, biomeDef, nameFrom });
+  // version 5: artifacts, legends, myths and feast days (a fixed draw from deep history; never pins)
+  const lore = createLore({ S, reg, places, regionSize: REGION_SIZE, nameFrom, regionName, pantheon: powers.pantheon });
 
   /** The site (landmark or minor feature) at a ground cell, if any. */
   function siteAt(x: number, y: number): Resolved<SiteDef> | null {
@@ -272,6 +280,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       // version 2: settlements, genre finds and forces, each on its own stream
       const v2 = v >= 2 && exists && z === 0 ? v2Room(x, y, key, site) : null;
       if (v2) extraIds.push(...v2.things);
+      // version 5: portals, shrines, the patron's finds and books of power
+      if (v >= 5 && exists && z === 0) extraIds.push(...powers.roomExtras(x, y, key, v, !!places.settlementAt(x, y)?.square));
       let actor: Actor | null = null;
       if (v2) actor = v2.actor;
       else if (exists && z === 0) {
@@ -455,6 +465,9 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       };
       if (material) t.material = material;
       if (K.mass) t.mass = true;
+      // a named artifact goes by its own name, and its examine tells its story
+      const A = lore.artifactByThing(id);
+      if (A) { t.adj = ''; t.name = A.name; t.examine = K.examine[0] + ' ' + lore.provenance(A); }
       if (K.container) {
         const r = stream(S, 'object', id, 'contents');
         const n = int(r, K.container.min, K.container.max);
@@ -474,6 +487,12 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     if (mode === 'marks') {
       const marks = phrases('marks');
       return { text: 'The marks show ' + pick(r, marks) + ', then ' + pick(r, marks) + ', then ' + pick(r, marks) + '.', facts: [] };
+    }
+    if (mode.startsWith('spells:')) {
+      // a book of power lists the spells of its source, as they are written in packs/spells
+      const src = mode.slice(7);
+      const ss = reg.at<{ id: string; word: string; power: string; text: string } & import('./packs.js').Entry>('spells', 5).filter((x) => x.power === src);
+      return { text: ss.length ? 'It teaches ' + list(ss.map((x) => x.word)) + '. Study it to learn one.' : 'The pages are blank.', facts: [] };
     }
     if (mode !== 'note') return factWriting(id, mode, r);
     return { text: noteWriting(id, r), facts: [] };
@@ -586,7 +605,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   return {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
-    genres, places, society,
+    genres, places, society, powers, lore,
     findWater, findSite, start, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,

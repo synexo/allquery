@@ -1,0 +1,410 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Things of powers (version 5): sources held in things, books that teach spells, counters, wish-granters, shrines and portals.",
+  "entries": [
+    {
+      "id": "fuel can",
+      "adjectives": [
+        "dented",
+        "red",
+        "sloshing"
+      ],
+      "portable": true,
+      "examine": [
+        "A can of fuel with a screw cap. It sloshes when you shake it."
+      ],
+      "tags": [
+        "metal",
+        "fuelled",
+        "flammable"
+      ],
+      "value": 6,
+      "power": {
+        "fuel": 8
+      }
+    },
+    {
+      "id": "mana crystal",
+      "adjectives": [
+        "violet",
+        "humming",
+        "cloudy"
+      ],
+      "portable": true,
+      "examine": [
+        "A crystal that hums against your palm. Magic is packed inside it."
+      ],
+      "tags": [
+        "mineral",
+        "magic",
+        "small"
+      ],
+      "refills": {
+        "mana": 4
+      },
+      "value": 10,
+      "spawn": {
+        "biomes": [
+          "cave"
+        ],
+        "chance": 0.01,
+        "z": -1
+      }
+    },
+    {
+      "id": "holy water",
+      "adjectives": [
+        "blessed",
+        "clear",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "A small flask of water blessed by a priest."
+      ],
+      "tags": [
+        "glass",
+        "holy",
+        "cure",
+        "small"
+      ],
+      "refills": {
+        "faith": 3
+      },
+      "value": 6
+    },
+    {
+      "id": "faraday cloak",
+      "adjectives": [
+        "copper-threaded",
+        "grey",
+        "crackling"
+      ],
+      "portable": true,
+      "examine": [
+        "A cloak woven through with fine copper mesh. Static clings to it."
+      ],
+      "tags": [
+        "cloth",
+        "faraday"
+      ],
+      "armour": {
+        "data": 1
+      },
+      "wear": "worn",
+      "value": 14
+    },
+    {
+      "id": "cold iron charm",
+      "adjectives": [
+        "black",
+        "plain",
+        "cold"
+      ],
+      "portable": true,
+      "examine": [
+        "A plain twist of black iron on a cord. It stays cold however long you hold it."
+      ],
+      "tags": [
+        "metal",
+        "cold-iron",
+        "small"
+      ],
+      "value": 5
+    },
+    {
+      "id": "grimoire",
+      "adjectives": [
+        "leather-bound",
+        "musty",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A book of spells, written in a crabbed hand. Study it and you might learn one."
+      ],
+      "tags": [
+        "paper",
+        "readable",
+        "spellbook",
+        "magic"
+      ],
+      "teaches": "mana",
+      "writing": "spells:mana",
+      "value": 20
+    },
+    {
+      "id": "prayer book",
+      "adjectives": [
+        "worn",
+        "gilt-edged",
+        "small"
+      ],
+      "portable": true,
+      "examine": [
+        "A book of prayers, its pages soft with use. Study it and you might learn one."
+      ],
+      "tags": [
+        "paper",
+        "readable",
+        "spellbook",
+        "holy",
+        "small"
+      ],
+      "teaches": "faith",
+      "writing": "spells:faith",
+      "value": 12
+    },
+    {
+      "id": "psi primer",
+      "adjectives": [
+        "thin",
+        "strange",
+        "annotated"
+      ],
+      "portable": true,
+      "examine": [
+        "A thin book of exercises for the mind, full of diagrams that seem to move. Study it and you might learn one."
+      ],
+      "tags": [
+        "paper",
+        "readable",
+        "spellbook",
+        "small"
+      ],
+      "teaches": "psi",
+      "writing": "spells:psi",
+      "value": 15
+    },
+    {
+      "id": "tech manual",
+      "adjectives": [
+        "greasy",
+        "dog-eared",
+        "thick"
+      ],
+      "portable": true,
+      "examine": [
+        "A manual of gadgets and wiring diagrams. Study it and you might learn a trick."
+      ],
+      "tags": [
+        "paper",
+        "readable",
+        "spellbook",
+        "tech"
+      ],
+      "teaches": "charge",
+      "writing": "spells:charge",
+      "value": 12
+    },
+    {
+      "id": "fuel guide",
+      "adjectives": [
+        "oil-stained",
+        "thin",
+        "practical"
+      ],
+      "portable": true,
+      "examine": [
+        "A pamphlet on burning fuel to useful ends. Study it and you might learn a trick."
+      ],
+      "tags": [
+        "paper",
+        "readable",
+        "spellbook",
+        "small"
+      ],
+      "teaches": "fuel",
+      "writing": "spells:fuel",
+      "value": 8
+    },
+    {
+      "id": "brass lamp",
+      "adjectives": [
+        "tarnished",
+        "old",
+        "curious"
+      ],
+      "portable": true,
+      "examine": [
+        "An old oil lamp of brass. When you hold it, something inside seems to wait."
+      ],
+      "tags": [
+        "metal",
+        "wish-granting",
+        "small"
+      ],
+      "wishes": 8,
+      "value": 40,
+      "spawn": {
+        "biomes": [
+          "desert",
+          "dunes",
+          "cave"
+        ],
+        "chance": 0.002
+      }
+    },
+    {
+      "id": "wishing well",
+      "adjectives": [
+        "mossy",
+        "deep",
+        "old"
+      ],
+      "portable": false,
+      "examine": [
+        "An old stone well. Coins glint far down in the dark water. People say it grants wishes."
+      ],
+      "tags": [
+        "stone",
+        "wish-granting",
+        "water-source",
+        "large",
+        "fixture"
+      ],
+      "wishes": 6,
+      "spawn": {
+        "biomes": [
+          "meadow",
+          "forest",
+          "hills"
+        ],
+        "chance": 0.002
+      }
+    },
+    {
+      "id": "reality engine",
+      "adjectives": [
+        "humming",
+        "impossible",
+        "glassy"
+      ],
+      "portable": false,
+      "examine": [
+        "A machine that seems to be thinking about the room. A screen asks: WHAT DO YOU WANT?"
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "wish-granting",
+        "networked",
+        "large",
+        "fixture"
+      ],
+      "wishes": 10
+    },
+    {
+      "id": "shrine",
+      "adjectives": [
+        "small",
+        "painted",
+        "flower-strewn"
+      ],
+      "portable": false,
+      "examine": [
+        "A small shrine with a carved figure and offerings at its foot."
+      ],
+      "tags": [
+        "stone",
+        "holy",
+        "shrine",
+        "fixture"
+      ]
+    },
+    {
+      "id": "fairy ring",
+      "adjectives": [
+        "pale",
+        "perfect",
+        "shimmering"
+      ],
+      "portable": false,
+      "examine": [
+        "A ring of pale mushrooms, too perfect to be chance. The air inside it shimmers."
+      ],
+      "tags": [
+        "fungus",
+        "portal",
+        "magic",
+        "fixture"
+      ]
+    },
+    {
+      "id": "rift gate",
+      "adjectives": [
+        "cracked",
+        "humming",
+        "cold"
+      ],
+      "portable": false,
+      "examine": [
+        "Two standing stones lean together, and between them hangs a crack of blue light."
+      ],
+      "tags": [
+        "stone",
+        "portal",
+        "magic",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "jump pad",
+      "adjectives": [
+        "glowing",
+        "round",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A round pad set into the ground. Its rim pulses slowly with light."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "portal",
+        "networked",
+        "fixture"
+      ]
+    },
+    {
+      "id": "wormhole",
+      "adjectives": [
+        "swirling",
+        "silent",
+        "starry"
+      ],
+      "portable": false,
+      "examine": [
+        "A slow whirlpool of starlight hangs in the air."
+      ],
+      "tags": [
+        "portal",
+        "magic",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "storm drain",
+      "adjectives": [
+        "rusted",
+        "steaming",
+        "old"
+      ],
+      "portable": false,
+      "examine": [
+        "A rusted grate over a deep drain. Warm air rises from below."
+      ],
+      "tags": [
+        "metal",
+        "portal",
+        "fixture"
+      ]
+    }
+  ]
+}

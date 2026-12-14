@@ -52,7 +52,7 @@ function wear(c: GameContext, i: Intent): Line[] {
   const o = carried(c, i.object);
   if (Array.isArray(o)) return o;
   const K = c.world.kindDef(o.kind);
-  if (!K.armour && !o.tags.some((t) => ['warm', 'waterproof', 'cool', 'rad-proof', 'masked', 'warded'].includes(t))) return say('You can\'t wear the ' + o.name + '.');
+  if (!K.armour && !o.tags.some((t) => ['warm', 'waterproof', 'cool', 'rad-proof', 'masked', 'warded', 'disguise'].includes(t))) return say('You can\'t wear the ' + o.name + '.');
   const e = (c.player.equipped ??= {});
   const worn = (e.worn ??= []);
   if (worn.includes(o.id)) return say('You are already wearing the ' + o.name + '.');

@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/brewsides.schema.json",
+  "pack": "core",
+  "kind": "brewsides",
+  "since": 5,
+  "description": "Side effects (version 5): a property in a brew that its rule didn't need does something of its own to whoever drinks it.",
+  "entries": [
+    {
+      "id": "volatile",
+      "word": "jittery",
+      "line": "Your hands won't stop shaking.",
+      "body": {
+        "stamina": -3
+      }
+    },
+    {
+      "id": "corrosive",
+      "word": "burning",
+      "line": "It burns all the way down.",
+      "body": {
+        "hp": -2
+      }
+    },
+    {
+      "id": "luminous",
+      "word": "glowing",
+      "line": "Your skin glows faintly; you won't hide easily for a while.",
+      "body": {
+        "glow": 1
+      }
+    },
+    {
+      "id": "warming",
+      "word": "flushed",
+      "line": "You break out in a sweat and need water.",
+      "body": {
+        "thirst": 25
+      }
+    },
+    {
+      "id": "calming",
+      "word": "drowsy",
+      "line": "A heavy sleepiness comes over you.",
+      "body": {
+        "fatigue": 25
+      }
+    },
+    {
+      "id": "binding",
+      "word": "bloated",
+      "line": "It sits in your stomach like a stone.",
+      "body": {
+        "hunger": -20
+      }
+    }
+  ]
+}

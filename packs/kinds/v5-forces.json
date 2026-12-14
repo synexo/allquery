@@ -1,0 +1,262 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Fixtures where forces show themselves.",
+  "entries": [
+    {
+      "id": "mutant bloom",
+      "adjectives": [
+        "glowing",
+        "spiralling",
+        "oversized"
+      ],
+      "portable": false,
+      "examine": [
+        "A flower as tall as you, glowing faintly, its petals in a spiral."
+      ],
+      "tags": [
+        "plant",
+        "magic",
+        "unstable",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "flickering rune stone",
+      "adjectives": [
+        "humming",
+        "cracked",
+        "flickering"
+      ],
+      "portable": false,
+      "examine": [
+        "A rune stone whose runes flicker green and violet in turn."
+      ],
+      "tags": [
+        "stone",
+        "magic",
+        "unstable",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "engine altar",
+      "adjectives": [
+        "oiled",
+        "smoking",
+        "gear-hung"
+      ],
+      "portable": false,
+      "examine": [
+        "An altar built around a steam engine. Offerings of oil are poured on it."
+      ],
+      "tags": [
+        "metal",
+        "holy",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "haunted terminal",
+      "adjectives": [
+        "flickering",
+        "cold",
+        "whispering"
+      ],
+      "portable": false,
+      "examine": [
+        "A terminal that shows a face when nobody is looking at it."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "magic",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "terminal"
+    },
+    {
+      "id": "star-sail wreck",
+      "adjectives": [
+        "shimmering",
+        "tattered",
+        "beached"
+      ],
+      "portable": false,
+      "examine": [
+        "A wrecked galleon with sails of shimmering foil, beached far from any sea."
+      ],
+      "tags": [
+        "wood",
+        "tech",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "doubloon",
+          "ration pack",
+          "star chart"
+        ],
+        "min": 0,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "cracked harmony screen",
+      "adjectives": [
+        "cracked",
+        "smiling",
+        "flickering"
+      ],
+      "portable": false,
+      "examine": [
+        "A great screen, cracked across, still showing a smiling face."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "bronze sentinel",
+      "adjectives": [
+        "towering",
+        "green",
+        "watchful"
+      ],
+      "portable": false,
+      "examine": [
+        "A bronze giant stands guard, its eyes following you."
+      ],
+      "tags": [
+        "metal",
+        "magic",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "aether engine",
+      "adjectives": [
+        "humming",
+        "blue-sparking",
+        "brass"
+      ],
+      "portable": false,
+      "examine": [
+        "A brass engine full of blue fire. It hums a little tune."
+      ],
+      "tags": [
+        "metal",
+        "magic",
+        "tech",
+        "unstable",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "haunted mine",
+      "adjectives": [
+        "boarded",
+        "cold",
+        "dark"
+      ],
+      "portable": false,
+      "examine": [
+        "A boarded-up mine mouth. Picks still ring inside, though no one is there."
+      ],
+      "tags": [
+        "wood",
+        "stone",
+        "magic",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "garden robot",
+      "adjectives": [
+        "mossy",
+        "patient",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A mossy old robot, gently pruning a vine."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "plant",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "dragon-prow wreck",
+      "adjectives": [
+        "broken",
+        "carved",
+        "weathered"
+      ],
+      "portable": false,
+      "examine": [
+        "The wreck of a longship, its dragon prow still snarling."
+      ],
+      "tags": [
+        "wood",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "gold ring",
+          "bronze dagger"
+        ],
+        "min": 0,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "street shrine",
+      "adjectives": [
+        "neon-lit",
+        "incense-hung",
+        "cluttered"
+      ],
+      "portable": false,
+      "examine": [
+        "A tiny shrine under the neon, hung with charms and circuit boards."
+      ],
+      "tags": [
+        "metal",
+        "magic",
+        "tech",
+        "holy",
+        "large",
+        "fixture"
+      ]
+    }
+  ]
+}

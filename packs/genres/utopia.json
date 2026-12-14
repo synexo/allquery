@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Utopia: white arcologies where everyone is happy, or else. Strong where order is very high and nothing decays.",
+  "entries": [
+    {
+      "id": "utopia",
+      "name": "utopia",
+      "base": 1.8,
+      "axes": {
+        "order": 1.8,
+        "tech": 0.7,
+        "decay": -1.0
+      },
+      "costumes": {
+        "currency": "merit points",
+        "healer": "wellness clinician",
+        "light": "light ribbon",
+        "energy": "clean power",
+        "vessel": "pod car",
+        "threat": "dissent",
+        "ruler": "the Council of Harmony",
+        "faith": "the Common Good"
+      },
+      "air": [
+        "Soft music plays from somewhere, always just too quiet to name.",
+        "Everything here is very clean; even the grass looks combed.",
+        "A calm voice reminds everyone to be happy.",
+        "Pod cars glide past in perfect lines, nobody in them looking out."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "nutrient cube",
+          "chance": 0.02
+        },
+        {
+          "kind": "comm band",
+          "chance": 0.008
+        },
+        {
+          "kind": "merit token",
+          "chance": 0.015
+        },
+        {
+          "kind": "public fountain",
+          "chance": 0.01,
+          "biomes": [
+            "meadow",
+            "heath",
+            "hills",
+            "shore"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.6,
+        "names": "arcology",
+        "word": "arcology",
+        "square": "The Harmony Plaza",
+        "street": "A spotless walkway",
+        "lines": [
+          "White towers rise from gardens, linked by glass bridges.",
+          "Everyone here wears the same pale clothes and the same calm smile.",
+          "A great screen shows the Council speaking, kindly, to no one in particular."
+        ],
+        "buildings": [
+          "harmony tower",
+          "info kiosk",
+          "meditation garden"
+        ],
+        "trades": [
+          {
+            "id": "clinicians",
+            "word": "wellness clinicians",
+            "kind": "wellness clinic"
+          },
+          {
+            "id": "dispensers",
+            "word": "dispensers",
+            "kind": "ration dispenser"
+          },
+          {
+            "id": "makers",
+            "word": "makers",
+            "kind": "maker studio"
+          }
+        ],
+        "elder": "harmony-steward",
+        "residents": [
+          "clinician",
+          "dispenser",
+          "maker",
+          "compliance-officer",
+          "citizen"
+        ]
+      },
+      "road": {
+        "title": "A pod-car track",
+        "line": "A smooth white track runs {dirs}; pod cars hum past every few minutes."
+      },
+      "people": [
+        "dissident",
+        "citizen",
+        "pedlar"
+      ]
+    }
+  ]
+}

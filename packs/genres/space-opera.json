@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Space opera: starports, starships and empires. Strong where scale is vast and tech high.",
+  "entries": [
+    {
+      "id": "space-opera",
+      "name": "space opera",
+      "base": 1.76,
+      "axes": {
+        "scale": 1.7,
+        "tech": 1.0,
+        "sea": 0.3
+      },
+      "costumes": {
+        "currency": "galactic credits",
+        "healer": "medic droid",
+        "light": "glow panel",
+        "energy": "fusion",
+        "vessel": "starship",
+        "threat": "void raiders and the Empire",
+        "ruler": "the Viceroy",
+        "faith": "the Light Between Stars"
+      },
+      "air": [
+        "A starship screams overhead, low and fast, and is gone.",
+        "Two moons hang in the day sky, one cracked.",
+        "The air smells of hot metal and alien spice.",
+        "A beam of light stabs down from orbit far away, then winks out."
+      ],
+      "airChance": 0.45,
+      "finds": [
+        {
+          "kind": "ration pack",
+          "chance": 0.02
+        },
+        {
+          "kind": "star chart",
+          "chance": 0.006
+        },
+        {
+          "kind": "galactic credit chit",
+          "chance": 0.015
+        },
+        {
+          "kind": "crashed escape pod",
+          "chance": 0.008,
+          "biomes": [
+            "meadow",
+            "heath",
+            "scrub",
+            "hills",
+            "crags",
+            "snow"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.5,
+        "names": "station",
+        "word": "starport",
+        "square": "The landing field",
+        "street": "A corridor of prefab domes",
+        "lines": [
+          "Prefab domes cluster around a scorched landing field.",
+          "Starships of every shape sit on the field, some steaming, some rusting.",
+          "A control tower blinks above the domes; beings of a dozen worlds crowd the market."
+        ],
+        "buildings": [
+          "landing pad",
+          "prefab dome",
+          "control tower"
+        ],
+        "trades": [
+          {
+            "id": "mechanics",
+            "word": "starship mechanics",
+            "kind": "hangar"
+          },
+          {
+            "id": "traders",
+            "word": "spice traders",
+            "kind": "spice market"
+          },
+          {
+            "id": "medics",
+            "word": "medics",
+            "kind": "medbay"
+          }
+        ],
+        "elder": "port-master",
+        "residents": [
+          "ship-mechanic",
+          "spice-trader",
+          "medic-droid",
+          "port-guard",
+          "cantina-keeper"
+        ]
+      },
+      "road": {
+        "title": "A transit line",
+        "line": "Glowing transit markers run {dirs}, guiding hovercraft over the ground."
+      },
+      "people": [
+        "star-pilot",
+        "bounty-hunter",
+        "pedlar"
+      ]
+    }
+  ]
+}

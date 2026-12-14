@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Steampunk: brass, steam and airships under a Governor's order. Strong where tech and order both run high and nothing has decayed yet.",
+  "entries": [
+    {
+      "id": "steampunk",
+      "name": "steampunk",
+      "base": 3.63,
+      "axes": {
+        "tech": 0.9,
+        "order": 1.0,
+        "magic": -0.5,
+        "decay": -0.4
+      },
+      "costumes": {
+        "currency": "brass sovereigns",
+        "healer": "surgeon",
+        "light": "gas lamp",
+        "energy": "steam and coal",
+        "vessel": "airship",
+        "threat": "anarchists and runaway engines",
+        "ruler": "the Lord Governor",
+        "faith": "the Church of the Great Engine"
+      },
+      "air": [
+        "A great airship drones overhead, its shadow sliding over the ground.",
+        "Somewhere a steam whistle shrieks the hour.",
+        "Soot drifts down like black snow.",
+        "The ground hums faintly with the beat of distant engines."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "brass cog",
+          "chance": 0.03
+        },
+        {
+          "kind": "pocket watch",
+          "chance": 0.006
+        },
+        {
+          "kind": "brass goggles",
+          "chance": 0.006
+        },
+        {
+          "kind": "steam pipe",
+          "chance": 0.012,
+          "biomes": [
+            "meadow",
+            "heath",
+            "hills",
+            "scrub"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.55,
+        "names": "works",
+        "word": "town",
+        "square": "The clock square",
+        "street": "A gas-lit street of brick",
+        "lines": [
+          "Brick chimneys stand over the rooftops, each puffing its own smoke.",
+          "A clock tower with a glass face rules the square; its gears turn in plain sight.",
+          "Pipes run along every wall, hissing where the joints leak."
+        ],
+        "buildings": [
+          "clock tower",
+          "airship mast",
+          "brick terrace"
+        ],
+        "trades": [
+          {
+            "id": "engineers",
+            "word": "engineers",
+            "kind": "steam forge"
+          },
+          {
+            "id": "clockmakers",
+            "word": "clockmakers",
+            "kind": "clockwork bench"
+          },
+          {
+            "id": "surgeons",
+            "word": "surgeons",
+            "kind": "surgery"
+          }
+        ],
+        "elder": "alderman",
+        "residents": [
+          "engineer",
+          "clockmaker",
+          "surgeon",
+          "constable",
+          "grower"
+        ]
+      },
+      "road": {
+        "title": "A rail line",
+        "line": "Iron rails run {dirs} on a raised bed of cinders, warm to the touch."
+      },
+      "people": [
+        "aeronaut",
+        "courier",
+        "pedlar"
+      ]
+    }
+  ]
+}

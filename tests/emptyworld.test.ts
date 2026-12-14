@@ -66,10 +66,10 @@ describe.each(['allquery-1', 'moss', 'x7'])('an empty world, seed %s', (seed) =>
   it('a player who comes back after years finds the same world, with its history told', () => {
     const g = opened(seed);
     g.clock.advance(DAY * YEARS * YEAR_DAYS);
-    const before = g.game.store.log.filter((d) => d.op !== 'history').length;
+    const before = g.game.store.log.filter((d) => d.op !== 'history' && !(d.op === 'pin' && String((d as { region?: string }).region).startsWith('realm:'))).length;
     const out = g.game.command('history').lines.map((l) => l.s).join('\n');
     expect(out).toMatch(/years ago|This year|Last year/);
-    // the tick wrote history and nothing else
-    expect(g.game.store.log.filter((d) => d.op !== 'history').length).toBeLessThanOrEqual(before + 1);
+    // the tick wrote history and nothing else (realms read for the first time are pinned to a version, like regions)
+    expect(g.game.store.log.filter((d) => d.op !== 'history' && !(d.op === 'pin' && String((d as { region?: string }).region).startsWith('realm:'))).length).toBeLessThanOrEqual(before + 1);
   });
 });

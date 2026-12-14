@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/regionals.schema.json",
+  "pack": "core",
+  "kind": "regionals",
+  "since": 5,
+  "description": "Regional events (version 5): big deeds change the world around them for a while. Each starts from a deed, reaches the regions its news reaches within its radius, and lasts its days: an uproar where the law goes unkept, a crowning, a land freed of a great beast, the unease after a wish, the anger after blasphemy.",
+  "entries": [
+    {
+      "id": "unrest",
+      "deed": "regicide",
+      "radius": 4,
+      "days": 6,
+      "line": "The realm is in uproar since its ruler was slain. Nobody is keeping the law, and goods are dear.",
+      "lawless": true,
+      "priceMult": 1.2,
+      "mark": "unrest"
+    },
+    {
+      "id": "coronation",
+      "deed": "claim-throne",
+      "radius": 4,
+      "days": 3,
+      "line": "Bunting hangs everywhere for the new ruler's crowning, and traders are in a generous mood.",
+      "priceMult": 0.9,
+      "mark": "festival"
+    },
+    {
+      "id": "beast-slain",
+      "deed": "slay-boss",
+      "radius": 2,
+      "days": 6,
+      "line": "Since the great beast fell, people travel freely again and goods are cheaper.",
+      "priceMult": 0.95
+    },
+    {
+      "id": "wish-wake",
+      "deed": "wish",
+      "radius": 2,
+      "days": 2,
+      "line": "Strange lights hang in the air since a wish was granted nearby. People are uneasy, and prices have crept up.",
+      "priceMult": 1.1
+    },
+    {
+      "id": "outrage",
+      "deed": "blaspheme",
+      "radius": 1,
+      "days": 2,
+      "line": "People are angry since someone spoke against the gods here, and they charge strangers more.",
+      "priceMult": 1.05
+    }
+  ]
+}

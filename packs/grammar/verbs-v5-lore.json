@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 5,
+  "description": "Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art.",
+  "entries": [
+    {
+      "id": "legends",
+      "words": [
+        "legends",
+        "legend",
+        "myths",
+        "myth",
+        "lore",
+        "old stories",
+        "tell me a legend",
+        "tell a story",
+        "stories of old",
+        "the story of"
+      ],
+      "args": "text",
+      "help": "legends | lore <artifact>"
+    },
+    {
+      "id": "holidays",
+      "words": [
+        "holidays",
+        "holiday",
+        "festivals",
+        "festival",
+        "feasts",
+        "feast days",
+        "what feast is it"
+      ],
+      "args": "none",
+      "help": "holidays"
+    },
+    {
+      "id": "titles",
+      "words": [
+        "titles",
+        "my titles",
+        "what do they call me",
+        "my title",
+        "what am i called"
+      ],
+      "args": "none",
+      "help": "titles"
+    },
+    {
+      "id": "spread",
+      "words": [
+        "spread",
+        "spread a rumour",
+        "spread a rumor",
+        "start a rumour",
+        "start a rumor",
+        "plant a rumour",
+        "plant a rumor",
+        "whisper that",
+        "spread word that",
+        "put it about that"
+      ],
+      "args": "text",
+      "help": "spread a rumour that <words>"
+    },
+    {
+      "id": "compose",
+      "words": [
+        "compose",
+        "sing",
+        "sculpt",
+        "perform",
+        "paint",
+        "write a song",
+        "write a song about",
+        "write a poem",
+        "write a poem about",
+        "paint a mural",
+        "paint a mural of",
+        "make art",
+        "make a song"
+      ],
+      "args": "text",
+      "help": "compose a <song|poem|mural|play> about <topic>"
+    },
+    {
+      "id": "deface",
+      "words": [
+        "deface",
+        "vandalise",
+        "vandalize",
+        "spoil the art",
+        "tear down the art"
+      ],
+      "args": "object",
+      "help": "deface <work>"
+    }
+  ]
+}

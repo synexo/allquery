@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 5,
+  "description": "Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things.",
+  "entries": [
+    {
+      "id": "throw",
+      "words": [
+        "throw",
+        "hurl",
+        "lob",
+        "toss",
+        "chuck"
+      ],
+      "args": "text",
+      "help": "throw <brew> at <creature or thing>"
+    },
+    {
+      "id": "scribe",
+      "words": [
+        "scribe",
+        "write down",
+        "write out",
+        "write recipe",
+        "note down",
+        "copy recipe"
+      ],
+      "args": "text",
+      "help": "scribe <brew> (write a brew on paper to sell or share)"
+    },
+    {
+      "id": "brews",
+      "words": [
+        "brews",
+        "alchemy",
+        "potions",
+        "my brews",
+        "known brews"
+      ],
+      "args": "none",
+      "help": "brews (what you know of alchemy)"
+    }
+  ]
+}

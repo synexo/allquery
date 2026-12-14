@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schemas/history.schema.json",
+  "pack": "core",
+  "kind": "history",
+  "since": 5,
+  "description": "Deep history of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "titans-fell",
+      "genre": "mythology",
+      "text": "the gods cast down the titan {name} at {place}, and the mountains still smoke there",
+      "names": "person",
+      "years": [
+        900,
+        3000
+      ],
+      "words": [
+        "titan",
+        "gods"
+      ]
+    },
+    {
+      "id": "hero-labours",
+      "genre": "mythology",
+      "text": "the hero {name} finished the last labour at {place}",
+      "names": "person",
+      "years": [
+        200,
+        700
+      ],
+      "words": [
+        "hero",
+        "labour"
+      ]
+    },
+    {
+      "id": "black-tower-rose",
+      "genre": "sword-sorcery",
+      "text": "the sorcerer {name} raised a black tower at {place} in a single night",
+      "names": "person",
+      "years": [
+        100,
+        500
+      ],
+      "words": [
+        "tower",
+        "sorcerer"
+      ]
+    },
+    {
+      "id": "first-haunting",
+      "genre": "supernatural",
+      "text": "the first lights were seen over the woods at {place}, and {name} was never found",
+      "names": "person",
+      "years": [
+        40,
+        150
+      ],
+      "words": [
+        "lights",
+        "woods"
+      ]
+    },
+    {
+      "id": "great-engine",
+      "genre": "steampunk",
+      "text": "the engineer {name} lit the first great engine at {place}",
+      "names": "person",
+      "years": [
+        100,
+        300
+      ],
+      "words": [
+        "engine",
+        "steam"
+      ]
+    },
+    {
+      "id": "gold-rush",
+      "genre": "weird-west",
+      "text": "{name} struck ghost rock at {place}, and the rush began",
+      "names": "person",
+      "years": [
+        40,
+        160
+      ],
+      "words": [
+        "rush",
+        "ghost rock"
+      ]
+    },
+    {
+      "id": "great-armada",
+      "genre": "pirates",
+      "text": "the pirate fleet under {name} burned the navy's armada off {place}",
+      "names": "person",
+      "years": [
+        80,
+        300
+      ],
+      "words": [
+        "armada",
+        "fleet"
+      ]
+    },
+    {
+      "id": "corp-wars",
+      "genre": "cyberpunk",
+      "text": "the corporations fought the Data War over {place}, and {name} won it",
+      "names": "person",
+      "years": [
+        20,
+        80
+      ],
+      "words": [
+        "war",
+        "data"
+      ]
+    },
+    {
+      "id": "first-waking",
+      "genre": "robots",
+      "text": "the first machine, {name}, woke at {place} and found its makers gone",
+      "names": "person",
+      "years": [
+        100,
+        500
+      ],
+      "words": [
+        "machine",
+        "waking"
+      ]
+    },
+    {
+      "id": "first-landing",
+      "genre": "space-opera",
+      "text": "the starship {name} made the first landing at {place}",
+      "names": "ship",
+      "years": [
+        200,
+        800
+      ],
+      "words": [
+        "starship",
+        "landing"
+      ]
+    },
+    {
+      "id": "harmony-founded",
+      "genre": "utopia",
+      "text": "the Council founded the Harmony at {place}, and {name} was its first speaker",
+      "names": "person",
+      "years": [
+        50,
+        200
+      ],
+      "words": [
+        "harmony",
+        "council"
+      ]
+    },
+    {
+      "id": "great-greening",
+      "genre": "solarpunk",
+      "text": "{name} planted the first commons at {place}, on the bones of a dead city",
+      "names": "person",
+      "years": [
+        40,
+        160
+      ],
+      "words": [
+        "commons",
+        "greening"
+      ]
+    },
+    {
+      "id": "the-detonation",
+      "genre": "nuclear-wastes",
+      "text": "the bomb fell on {place}; {name} closed the shelter door just in time",
+      "names": "person",
+      "years": [
+        60,
+        250
+      ],
+      "words": [
+        "bomb",
+        "shelter"
+      ]
+    }
+  ]
+}

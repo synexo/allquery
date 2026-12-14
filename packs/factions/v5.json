@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schemas/factions.schema.json",
+  "pack": "core",
+  "kind": "factions",
+  "since": 5,
+  "description": "Factions of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "hero-cult",
+      "name": "the Cult of Heroes",
+      "genres": [
+        "mythology"
+      ],
+      "weights": {
+        "valour": 3,
+        "mercy": 1,
+        "cruelty": -1
+      },
+      "line": "The Cult of Heroes honours those who face monsters, and remembers their names."
+    },
+    {
+      "id": "black-tower",
+      "name": "the Black Tower",
+      "genres": [
+        "sword-sorcery"
+      ],
+      "weights": {
+        "cruelty": 2,
+        "greed": 1,
+        "mercy": -2
+      },
+      "line": "The sorcerers of the Black Tower buy souls and sell power."
+    },
+    {
+      "id": "night-watch",
+      "name": "the Night Watch",
+      "genres": [
+        "supernatural",
+        "weird-west"
+      ],
+      "weights": {
+        "valour": 2,
+        "honesty": 1,
+        "loyalty": 1
+      },
+      "line": "The Night Watch keep quiet records of every haunting, and a list of who helped."
+    },
+    {
+      "id": "engineers-guild",
+      "name": "the Engineers' Guild",
+      "genres": [
+        "steampunk"
+      ],
+      "weights": {
+        "lawfulness": 2,
+        "honesty": 2,
+        "greed": 1
+      },
+      "line": "The Engineers' Guild owns every patent worth having."
+    },
+    {
+      "id": "desperadoes",
+      "name": "the Desperadoes",
+      "genres": [
+        "weird-west",
+        "nuclear-wastes"
+      ],
+      "weights": {
+        "greed": 2,
+        "lawfulness": -2,
+        "loyalty": 1
+      },
+      "line": "The Desperadoes take what they want and pay in lead."
+    },
+    {
+      "id": "free-captains",
+      "name": "the Free Captains",
+      "genres": [
+        "pirates",
+        "space-opera"
+      ],
+      "weights": {
+        "loyalty": 2,
+        "greed": 1,
+        "lawfulness": -1
+      },
+      "line": "The Free Captains split plunder fairly and keep the code."
+    },
+    {
+      "id": "ghost-net",
+      "name": "the Ghost Net",
+      "genres": [
+        "cyberpunk",
+        "robots"
+      ],
+      "weights": {
+        "honesty": 1,
+        "lawfulness": -2,
+        "generosity": 1
+      },
+      "line": "The Ghost Net leaks the corporations' secrets to anyone who'll listen."
+    },
+    {
+      "id": "makers-memory",
+      "name": "the Makers' Memory",
+      "genres": [
+        "robots"
+      ],
+      "weights": {
+        "honesty": 2,
+        "mercy": 1,
+        "cruelty": -2
+      },
+      "line": "The Makers' Memory seeks the people who built the first machines."
+    },
+    {
+      "id": "rebellion",
+      "name": "the Rebellion",
+      "genres": [
+        "space-opera",
+        "utopia"
+      ],
+      "weights": {
+        "valour": 2,
+        "mercy": 1,
+        "lawfulness": -2
+      },
+      "line": "The Rebellion fights the Viceroy's order, one world at a time."
+    },
+    {
+      "id": "quiet-ones",
+      "name": "the Quiet Ones",
+      "genres": [
+        "utopia"
+      ],
+      "weights": {
+        "honesty": 3,
+        "lawfulness": -1
+      },
+      "line": "The Quiet Ones meet where the screens can't see, and say what's true."
+    },
+    {
+      "id": "seed-keepers",
+      "name": "the Seed Keepers",
+      "genres": [
+        "solarpunk",
+        "wild"
+      ],
+      "weights": {
+        "generosity": 3,
+        "mercy": 1,
+        "greed": -2
+      },
+      "line": "The Seed Keepers carry the world's seeds from commons to commons."
+    },
+    {
+      "id": "children-of-atom",
+      "name": "the Children of the Atom",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "weights": {
+        "loyalty": 2,
+        "mercy": -1,
+        "honesty": 1
+      },
+      "line": "The Children of the Atom bless the glow and those it changes."
+    }
+  ]
+}

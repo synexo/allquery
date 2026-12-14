@@ -7,6 +7,7 @@
  * genre's costumes. Answers come from the dialogue grammar (packs/text/dialogue).
  * A question nobody here could answer goes to the gap log.
  */
+import { loreHooks, tongueHooks } from '../engine/lore.js';
 import type { Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Actor } from '../engine/world.js';
@@ -40,6 +41,12 @@ export function knownEntries(c: GameContext, a: Actor): IndexEntry[] {
 
 /** Answer `ask <person> about <topic>` for a version 2 person. */
 export function askPerson(c: GameContext, a: Actor, topic: string[]): Line[] {
+  // version 5: the old days are told in the speaker's own tongue
+  const tg = tongueHooks.ask?.(c, a, topic.filter((w) => !['the', 'a', 'an', 'of', 'to'].includes(w)));
+  if (tg?.block) return tg.lines;
+  return [...(tg?.lines ?? []), ...answer(c, a, topic)];
+}
+function answer(c: GameContext, a: Actor, topic: string[]): Line[] {
   const W = c.world, [x, y, z] = c.pos(), rm = W.room(x, y, z);
   const P = c.registry.require<PersonDef>('people', a.person!);
   const G = c.registry.require<GenreDef>('genres', a.genre!);
@@ -49,6 +56,8 @@ export function askPerson(c: GameContext, a: Actor, topic: string[]): Line[] {
   c.q('knows(actor ' + a.name + ', ' + (words.join(' ') || 'nothing') + ')');
   if (!words.length) return reply('Ask me about something, then. This place, the roads, the old days.');
   const w = words[words.length - 1]!, all = words.join(' ');
+  const lore = loreHooks.ask?.(c, a, words);
+  if (lore) return lore;
   const home = a.home ? W.places.index(...a.homeRegion!).find((e) => e.id === a.home) : undefined;
   if (SELF.includes(w) || w === a.name.toLowerCase()) {
     const trait = c.registry.require<TraitDef>('traits', a.trait);

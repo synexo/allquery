@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Things of identity and rule (version 5): disguises that change what news can pin on you, translators that let you follow any tongue, and the seal of office that lets someone claim an empty throne.",
+  "entries": [
+    {
+      "id": "false beard",
+      "adjectives": [
+        "false",
+        "bushy"
+      ],
+      "portable": true,
+      "examine": [
+        "A beard of dyed horsehair on a thin cord. Worn, it changes a face more than you'd think."
+      ],
+      "tags": [
+        "cloth",
+        "small",
+        "disguise"
+      ],
+      "value": 6
+    },
+    {
+      "id": "hooded cowl",
+      "adjectives": [
+        "hooded",
+        "deep"
+      ],
+      "portable": true,
+      "examine": [
+        "A deep hood that keeps a face in shadow. Nobody looks twice at a pilgrim."
+      ],
+      "tags": [
+        "cloth",
+        "warm",
+        "disguise"
+      ],
+      "value": 7
+    },
+    {
+      "id": "domino mask",
+      "adjectives": [
+        "domino",
+        "black"
+      ],
+      "portable": true,
+      "examine": [
+        "A strip of black silk with eye holes. It hides little, and yet people only remember the mask."
+      ],
+      "tags": [
+        "cloth",
+        "small",
+        "disguise"
+      ],
+      "value": 5
+    },
+    {
+      "id": "holo-mask",
+      "adjectives": [
+        "holo",
+        "flickering"
+      ],
+      "portable": true,
+      "examine": [
+        "A band that throws a borrowed face over your own. The light catches a little at the edges."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "disguise"
+      ],
+      "value": 14
+    },
+    {
+      "id": "phrasebook",
+      "adjectives": [
+        "dog-eared",
+        "pocket"
+      ],
+      "portable": true,
+      "examine": [
+        "A pocket phrasebook of every tongue spoken on the roads. With it you can follow what people say."
+      ],
+      "tags": [
+        "paper",
+        "goods",
+        "small",
+        "translator"
+      ],
+      "value": 8
+    },
+    {
+      "id": "translator bud",
+      "adjectives": [
+        "translator",
+        "ear"
+      ],
+      "portable": true,
+      "examine": [
+        "A bud that sits in the ear and whispers what people mean in your own tongue."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "translator"
+      ],
+      "value": 16
+    },
+    {
+      "id": "seal of office",
+      "adjectives": [
+        "heavy",
+        "gold"
+      ],
+      "portable": true,
+      "examine": [
+        "The seal a ruler signs laws with. Whoever holds it can claim an empty throne."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "regalia"
+      ],
+      "value": 30
+    }
+  ]
+}

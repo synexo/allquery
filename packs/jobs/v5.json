@@ -1,0 +1,292 @@
+{
+  "$schema": "../../schemas/jobs.schema.json",
+  "pack": "core",
+  "kind": "jobs",
+  "since": 5,
+  "description": "Work for hire in the stage 5 genres.",
+  "entries": [
+    {
+      "id": "press-work",
+      "people": [
+        "potter"
+      ],
+      "word": "working the press and the kiln",
+      "line": "You help {name} fire pots and press oil until your arms ache.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "craft"
+    },
+    {
+      "id": "watch-duty",
+      "people": [
+        "hoplite"
+      ],
+      "word": "standing watch",
+      "line": "You stand watch with {name}, shield on your arm, until the change of guard.",
+      "wage": 5,
+      "fatigue": 15,
+      "skill": "melee"
+    },
+    {
+      "id": "hall-work",
+      "people": [
+        "skald"
+      ],
+      "word": "serving in the mead hall",
+      "line": "You haul mead and turn the spits for {name} until the singing stops.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "trade"
+    },
+    {
+      "id": "raid-guard",
+      "people": [
+        "sellsword",
+        "chieftain"
+      ],
+      "word": "riding guard",
+      "line": "You ride the bounds with {name}, watching for raiders.",
+      "wage": 6,
+      "fatigue": 25,
+      "skill": "melee"
+    },
+    {
+      "id": "diner-shift",
+      "people": [
+        "short-order-cook"
+      ],
+      "word": "working a diner shift",
+      "line": "You flip burgers and pour coffee beside {name} until the night shift comes in.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "trade"
+    },
+    {
+      "id": "night-watch",
+      "people": [
+        "ghost-hunter",
+        "sheriff"
+      ],
+      "word": "riding the night watch",
+      "line": "You ride the county roads with {name}, shining a light into the trees.",
+      "wage": 6,
+      "fatigue": 25,
+      "skill": "perception"
+    },
+    {
+      "id": "engine-shift",
+      "people": [
+        "engineer",
+        "clockmaker"
+      ],
+      "word": "a shift at the engines",
+      "line": "You shovel coal and tighten valves for {name} until the whistle blows.",
+      "wage": 5,
+      "fatigue": 25,
+      "skill": "craft"
+    },
+    {
+      "id": "constable-round",
+      "people": [
+        "constable"
+      ],
+      "word": "walking the beat",
+      "line": "You walk the gas-lit streets with {name}, rattling doors.",
+      "wage": 5,
+      "fatigue": 15,
+      "skill": "perception"
+    },
+    {
+      "id": "stable-work",
+      "people": [
+        "barkeep",
+        "prospector"
+      ],
+      "word": "mucking out and hauling",
+      "line": "You haul water and muck out stalls for {name} until sundown.",
+      "wage": 4,
+      "fatigue": 25,
+      "skill": "survival"
+    },
+    {
+      "id": "posse",
+      "people": [
+        "marshal",
+        "deputy"
+      ],
+      "word": "riding with the posse",
+      "line": "You ride out with {name} after a gang of rustlers.",
+      "wage": 7,
+      "fatigue": 30,
+      "skill": "ranged"
+    },
+    {
+      "id": "dock-work",
+      "people": [
+        "quartermaster",
+        "shipwright",
+        "fishwife"
+      ],
+      "word": "working the docks",
+      "line": "You haul cargo and mend nets for {name} until the tide turns.",
+      "wage": 5,
+      "fatigue": 25,
+      "skill": "survival"
+    },
+    {
+      "id": "press-ganged",
+      "people": [
+        "bosun"
+      ],
+      "word": "crewing a ship",
+      "line": "You crew a ship out past the headland under {name}'s eye, and back again.",
+      "wage": 7,
+      "fatigue": 30,
+      "skill": "survival"
+    },
+    {
+      "id": "courier-run",
+      "people": [
+        "fixer",
+        "courier-cy"
+      ],
+      "word": "running a courier job",
+      "line": "You run a sealed package across the sprawl for {name}, dodging drones.",
+      "wage": 7,
+      "fatigue": 25,
+      "skill": "stealth"
+    },
+    {
+      "id": "noodle-shift",
+      "people": [
+        "noodle-cook"
+      ],
+      "word": "working the noodle bar",
+      "line": "You stir broth and wash bowls for {name} through the rush.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "trade"
+    },
+    {
+      "id": "corp-security",
+      "people": [
+        "enforcer"
+      ],
+      "word": "pulling a security shift",
+      "line": "You stand at a corp gate with {name}, scanning faces.",
+      "wage": 6,
+      "fatigue": 15,
+      "skill": "perception"
+    },
+    {
+      "id": "sorting-shift",
+      "people": [
+        "fabricator-unit",
+        "human-tinker",
+        "repair-unit"
+      ],
+      "word": "sorting parts",
+      "line": "You sort parts into bins for {name}, who checks every one.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "craft"
+    },
+    {
+      "id": "patrol-loop",
+      "people": [
+        "sentry-unit"
+      ],
+      "word": "walking the patrol loop",
+      "line": "You walk the depot fence with {name}, logging every gap.",
+      "wage": 5,
+      "fatigue": 15,
+      "skill": "perception"
+    },
+    {
+      "id": "cargo-loading",
+      "people": [
+        "ship-mechanic",
+        "spice-trader",
+        "star-pilot"
+      ],
+      "word": "loading cargo",
+      "line": "You load crates into a freighter for {name} until the hold is full.",
+      "wage": 6,
+      "fatigue": 25,
+      "skill": "survival"
+    },
+    {
+      "id": "field-patrol",
+      "people": [
+        "port-guard",
+        "port-master"
+      ],
+      "word": "patrolling the field",
+      "line": "You patrol the landing field with {name}, checking manifests.",
+      "wage": 5,
+      "fatigue": 15,
+      "skill": "perception"
+    },
+    {
+      "id": "civic-duty",
+      "people": [
+        "harmony-steward",
+        "dispenser",
+        "citizen"
+      ],
+      "word": "doing civic duty",
+      "line": "You tidy the plaza and hand out rations with {name}, smiling all the while.",
+      "wage": 4,
+      "fatigue": 15,
+      "skill": "trade"
+    },
+    {
+      "id": "compliance-round",
+      "people": [
+        "compliance-officer"
+      ],
+      "word": "walking a compliance round",
+      "line": "You walk the walkways with {name}, gently reminding people to be happy.",
+      "wage": 5,
+      "fatigue": 15,
+      "skill": "perception"
+    },
+    {
+      "id": "garden-shift",
+      "people": [
+        "bee-keeper",
+        "mender",
+        "assembly-speaker"
+      ],
+      "word": "a shift in the gardens",
+      "line": "You weed beds and carry water with {name} as the sun goes over.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "survival"
+    },
+    {
+      "id": "filter-changing",
+      "people": [
+        "water-seller",
+        "rad-doctor"
+      ],
+      "word": "changing filters",
+      "line": "You change filters and scrub tanks for {name} until your hands are raw.",
+      "wage": 5,
+      "fatigue": 25,
+      "skill": "craft"
+    },
+    {
+      "id": "salvage-run",
+      "people": [
+        "salvager",
+        "shelter-warden"
+      ],
+      "word": "a salvage run",
+      "line": "You dig through a hot ruin with {name}, watching the counter.",
+      "wage": 7,
+      "fatigue": 30,
+      "skill": "survival"
+    }
+  ]
+}

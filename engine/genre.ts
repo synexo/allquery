@@ -68,7 +68,9 @@ export function createGenres(S: number, reg: Registry) {
     const gs = reg.at<GenreDef>('genres', v);
     if (!gs.length) return null;
     const a = axes(x, y);
-    const raw = gs.map((g) => ({ id: g.id, w: weightOf(g, a) }));
+    // From version 5 there are fifteen genres, so each claim is sharpened once more:
+    // otherwise most of the world would be borderland.
+    const raw = gs.map((g) => { const w = weightOf(g, a); return { id: g.id, w: v >= 5 ? w * w : w }; });
     const total = raw.reduce((s, r) => s + r.w, 0) || 1;
     const weights = raw.map((r) => ({ id: r.id, w: r.w / total })).sort((p, q) => q.w - p.w || (p.id < q.id ? -1 : 1));
     const top = weights[0]!, sec = weights[1];

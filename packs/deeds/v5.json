@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 5,
+  "description": "Deeds of version 5: prayer, offerings, blasphemy, hacking, wishing and crossing portals. Gods weigh these as factions do.",
+  "entries": [
+    {
+      "id": "pray",
+      "values": {
+        "loyalty": 1
+      },
+      "verbs": [
+        "prayed at",
+        "prayed long at"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "offer",
+      "values": {
+        "generosity": 1
+      },
+      "verbs": [
+        "left an offering at",
+        "made a rich offering at",
+        "emptied their pockets at"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "blaspheme",
+      "values": {
+        "honesty": 1,
+        "loyalty": -2
+      },
+      "verbs": [
+        "mocked",
+        "cursed",
+        "spat on"
+      ],
+      "sizes": [
+        "{what}",
+        "the great {what}",
+        "{what} and all their priests"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "hack",
+      "values": {
+        "honesty": -1,
+        "lawfulness": -1
+      },
+      "verbs": [
+        "broke into",
+        "cracked",
+        "gutted"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "every machine in {what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "wish",
+      "values": {
+        "greed": 1
+      },
+      "verbs": [
+        "wished on",
+        "made a wish on",
+        "bent the world with"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "traverse",
+      "values": {
+        "valour": 1
+      },
+      "verbs": [
+        "stepped through",
+        "vanished into",
+        "walked out of the world through"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": true
+    }
+  ]
+}

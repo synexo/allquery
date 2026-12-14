@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 5,
+  "description": "Guide lines added with version 5: pointing a newcomer back to writing they walked past.",
+  "entries": [
+    {
+      "id": "guide.back",
+      "options": [
+        "There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it."
+      ]
+    }
+  ]
+}

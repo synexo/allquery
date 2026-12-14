@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schemas/roles.schema.json",
+  "pack": "core",
+  "kind": "roles",
+  "since": 5,
+  "description": "Roles of version 5: ways of the new genres, each taught by people of those genres. A role can teach spells (packs/spells) as well as abilities.",
+  "entries": [
+    {
+      "id": "witch",
+      "word": "witch",
+      "genres": [
+        "supernatural",
+        "high-fantasy",
+        "sword-sorcery"
+      ],
+      "stats": {
+        "mind": 1,
+        "will": 1
+      },
+      "skills": {
+        "power": 2,
+        "lore": 1
+      },
+      "spells": [
+        "flame-dart",
+        "witchlight",
+        "knock"
+      ],
+      "teachers": [
+        "witch-woman",
+        "hedge-witch",
+        "wandering-mage"
+      ]
+    },
+    {
+      "id": "priest",
+      "word": "priest",
+      "genres": [
+        "mythology",
+        "weird-west",
+        "supernatural"
+      ],
+      "stats": {
+        "will": 1,
+        "presence": 1
+      },
+      "skills": {
+        "healing": 1,
+        "lore": 1
+      },
+      "spells": [
+        "mend-wounds",
+        "bless",
+        "holy-fire"
+      ],
+      "teachers": [
+        "oracle",
+        "preacher",
+        "glow-priest",
+        "cleric"
+      ]
+    },
+    {
+      "id": "exorcist",
+      "word": "exorcist",
+      "genres": [
+        "supernatural",
+        "weird-west"
+      ],
+      "stats": {
+        "will": 2
+      },
+      "skills": {
+        "lore": 1
+      },
+      "spells": [
+        "banish",
+        "bless"
+      ],
+      "teachers": [
+        "ghost-hunter",
+        "preacher"
+      ]
+    },
+    {
+      "id": "psion",
+      "word": "psion",
+      "genres": [
+        "space-opera",
+        "nuclear-wastes"
+      ],
+      "stats": {
+        "mind": 2
+      },
+      "skills": {
+        "power": 2
+      },
+      "spells": [
+        "mind-spike",
+        "calm-mind",
+        "crush"
+      ],
+      "teachers": [
+        "star-pilot",
+        "glow-priest",
+        "oracle"
+      ]
+    },
+    {
+      "id": "netrunner",
+      "word": "netrunner",
+      "genres": [
+        "cyberpunk"
+      ],
+      "stats": {
+        "mind": 1,
+        "reflex": 1
+      },
+      "skills": {
+        "hacking": 2
+      },
+      "spells": [
+        "overload",
+        "scan"
+      ],
+      "teachers": [
+        "netrunner",
+        "fixer"
+      ]
+    },
+    {
+      "id": "gadgeteer",
+      "word": "gadgeteer",
+      "genres": [
+        "steampunk",
+        "robots",
+        "solarpunk"
+      ],
+      "stats": {
+        "mind": 2
+      },
+      "skills": {
+        "craft": 2
+      },
+      "spells": [
+        "arc-cutter",
+        "flare",
+        "overload"
+      ],
+      "teachers": [
+        "engineer",
+        "clockmaker",
+        "maker",
+        "repair-unit",
+        "ship-mechanic"
+      ]
+    },
+    {
+      "id": "gunslinger",
+      "word": "gunslinger",
+      "genres": [
+        "weird-west",
+        "pirates"
+      ],
+      "stats": {
+        "reflex": 2
+      },
+      "skills": {
+        "ranged": 2
+      },
+      "abilities": [
+        "aimed-shot"
+      ],
+      "teachers": [
+        "marshal",
+        "gunsmith",
+        "bounty-hunter",
+        "buccaneer"
+      ]
+    },
+    {
+      "id": "wastelander",
+      "word": "wastelander",
+      "genres": [
+        "nuclear-wastes",
+        "post-apocalypse"
+      ],
+      "stats": {
+        "body": 1,
+        "will": 1
+      },
+      "skills": {
+        "survival": 2
+      },
+      "spells": [
+        "flamer"
+      ],
+      "teachers": [
+        "salvager",
+        "shelter-warden",
+        "rad-doctor"
+      ]
+    }
+  ]
+}

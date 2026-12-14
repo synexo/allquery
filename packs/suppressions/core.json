@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/suppressions.schema.json",
+  "pack": "core",
+  "kind": "suppressions",
+  "since": 5,
+  "description": "Suppression zones (version 5): places where a power source fails, whatever the axis says. A force or a very strong axis can drown a source out.",
+  "entries": [
+    {
+      "id": "grid-hum",
+      "sources": [
+        "mana"
+      ],
+      "above": {
+        "tech": 1.3
+      },
+      "line": "The hum of machines here drowns out the magic."
+    },
+    {
+      "id": "wild-fizz",
+      "sources": [
+        "charge"
+      ],
+      "force": "wild-magic",
+      "line": "Wild magic fizzes in your devices and kills the charge."
+    },
+    {
+      "id": "perfect-quiet",
+      "sources": [
+        "psi"
+      ],
+      "above": {
+        "order": 1.4
+      },
+      "line": "The perfect order of this place leaves no room for stray thoughts."
+    },
+    {
+      "id": "godless-machine",
+      "sources": [
+        "faith"
+      ],
+      "force": "ghost-in-the-machine",
+      "line": "The haunted network here swallows prayers whole."
+    },
+    {
+      "id": "strange-fuel",
+      "sources": [
+        "fuel"
+      ],
+      "above": {
+        "strangeness": 1.6
+      },
+      "line": "Fire behaves oddly here and will not catch on the fuel."
+    }
+  ]
+}

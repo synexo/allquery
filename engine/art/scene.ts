@@ -40,9 +40,10 @@ const PATTERNS = ['plain', 'stripes', 'checks', 'dots', 'zigzag'] as const;
 export const PATTERN_NAMES: readonly string[] = PATTERNS;
 
 /** Whether a version 4 scene has anything that light animation moves. */
-export function animates(sc: Scene4, kit: ArtKit): boolean {
+export function animates(sc: Scene4, kitAny: ArtKit): boolean {
   const a = sc.art4;
   if (!a) return false;
+  const kit = kitAny.at(sc.v);
   if (a.weather && (kit.weather(a.weather)?.particles ?? 'none') !== 'none') return true;
   if (a.town && sc.phase !== 'day') return true;
   if (RARITY_MOTES[a.rarity]) return true;
@@ -50,9 +51,10 @@ export function animates(sc: Scene4, kit: ArtKit): boolean {
 }
 
 /** Draw a scene. Pass the art kit for version 4 scenes; frame moves light animation (0 is the still picture). */
-export function renderScene(sc: Scene4, kit: ArtKit | null, opts: { eyesClosed?: boolean; frame?: number } = {}): Uint8ClampedArray {
+export function renderScene(sc: Scene4, kitAny: ArtKit | null, opts: { eyesClosed?: boolean; frame?: number } = {}): Uint8ClampedArray {
   const a = sc.art4;
-  if (!a || !kit) return render(sc, opts.eyesClosed ? { eyesClosed: true } : undefined);
+  if (!a || !kitAny) return render(sc, opts.eyesClosed ? { eyesClosed: true } : undefined);
+  const kit = kitAny.at(sc.v);
   const base = render({ ...sc, objs: [], actor: null } as PixelScene);
   const cv = new Canvas(W, H, base);
   const frame = opts.frame ?? 0;

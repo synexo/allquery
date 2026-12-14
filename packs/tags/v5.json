@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags for stage 5 creatures and characters.",
+  "entries": [
+    {
+      "id": "machine",
+      "description": "Built, not born: immune to poison, weak to data attacks, and drawn as a machine."
+    },
+    {
+      "id": "spirit",
+      "description": "A thing of the other side: physical blows pass through it, holy things hurt it."
+    },
+    {
+      "id": "flying",
+      "description": "Moves through the air: it can follow you over water and rough ground."
+    },
+    {
+      "id": "insect",
+      "description": "A many-legged crawling thing; birds and lizards eat it."
+    },
+    {
+      "id": "serpent",
+      "description": "A long scaled creature of the water."
+    },
+    {
+      "id": "rad-hardy",
+      "description": "Carried by someone the glow can't hurt much: protects against radiation hazards."
+    }
+  ]
+}

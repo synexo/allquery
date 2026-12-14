@@ -1,0 +1,227 @@
+{
+  "$schema": "../../schemas/origins.schema.json",
+  "pack": "core",
+  "kind": "origins",
+  "since": 5,
+  "description": "Origins for characters who start in the stage 5 genres.",
+  "entries": [
+    {
+      "id": "demigod",
+      "word": "god-born",
+      "genres": [
+        "mythology"
+      ],
+      "stats": {
+        "body": 1,
+        "presence": 1
+      },
+      "skills": {
+        "lore": 1
+      },
+      "abilities": [
+        "power-strike"
+      ],
+      "story": "One of your parents was a god, or so your mother always said."
+    },
+    {
+      "id": "barbarian",
+      "word": "hill-wild",
+      "genres": [
+        "sword-sorcery"
+      ],
+      "stats": {
+        "body": 2
+      },
+      "skills": {
+        "melee": 1
+      },
+      "abilities": [
+        "power-strike"
+      ],
+      "story": "You came down from the cold hills with nothing but a sword and a grudge."
+    },
+    {
+      "id": "seventh-child",
+      "word": "seventh-born",
+      "genres": [
+        "supernatural"
+      ],
+      "stats": {
+        "will": 1,
+        "mind": 1
+      },
+      "skills": {
+        "perception": 1
+      },
+      "abilities": [
+        "ward"
+      ],
+      "story": "You were the seventh child of a seventh child, and you have always seen too much."
+    },
+    {
+      "id": "guild-apprentice",
+      "word": "guild-trained",
+      "genres": [
+        "steampunk"
+      ],
+      "stats": {
+        "mind": 2
+      },
+      "skills": {
+        "craft": 1
+      },
+      "abilities": [
+        "patch-up"
+      ],
+      "story": "You learned engines before you learned to read."
+    },
+    {
+      "id": "gunslinger",
+      "word": "trail-hardened",
+      "genres": [
+        "weird-west"
+      ],
+      "stats": {
+        "reflex": 2
+      },
+      "skills": {
+        "ranged": 1
+      },
+      "abilities": [
+        "aimed-shot"
+      ],
+      "story": "You are quick with a gun, and quicker to leave town."
+    },
+    {
+      "id": "sea-born",
+      "word": "sea-born",
+      "genres": [
+        "pirates"
+      ],
+      "stats": {
+        "reflex": 1,
+        "body": 1
+      },
+      "skills": {
+        "survival": 1
+      },
+      "abilities": [
+        "second-wind"
+      ],
+      "story": "You were born on a ship and never learned to walk straight on land."
+    },
+    {
+      "id": "chromed",
+      "word": "chromed",
+      "genres": [
+        "cyberpunk"
+      ],
+      "stats": {
+        "reflex": 1,
+        "mind": 1
+      },
+      "skills": {
+        "stealth": 1
+      },
+      "abilities": [
+        "static-pulse"
+      ],
+      "story": "Half of you is chrome now, and you are still paying for it."
+    },
+    {
+      "id": "synthetic",
+      "word": "synthetic",
+      "genres": [
+        "robots"
+      ],
+      "stats": {
+        "mind": 1,
+        "body": 1
+      },
+      "skills": {
+        "craft": 1
+      },
+      "abilities": [
+        "static-pulse"
+      ],
+      "story": "You were built, not born, and you have never been sure by whom.",
+      "tags": [
+        "rad-hardy"
+      ]
+    },
+    {
+      "id": "spacer",
+      "word": "star-raised",
+      "genres": [
+        "space-opera"
+      ],
+      "stats": {
+        "reflex": 1,
+        "mind": 1
+      },
+      "skills": {
+        "ranged": 1
+      },
+      "abilities": [
+        "aimed-shot"
+      ],
+      "story": "You grew up between the stars, and the ground still feels too still."
+    },
+    {
+      "id": "citizen-born",
+      "word": "polis-born",
+      "genres": [
+        "utopia"
+      ],
+      "stats": {
+        "presence": 2
+      },
+      "skills": {
+        "trade": 1
+      },
+      "abilities": [
+        "mend"
+      ],
+      "story": "You were a perfectly happy citizen, until one day you weren't."
+    },
+    {
+      "id": "commoner",
+      "word": "commons-raised",
+      "genres": [
+        "solarpunk"
+      ],
+      "stats": {
+        "will": 1,
+        "presence": 1
+      },
+      "skills": {
+        "survival": 1
+      },
+      "abilities": [
+        "mend"
+      ],
+      "story": "You grew up in a commons where everyone fixed everything together."
+    },
+    {
+      "id": "glow-touched",
+      "word": "glow-touched",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "stats": {
+        "body": 1,
+        "will": 1
+      },
+      "skills": {
+        "survival": 1
+      },
+      "abilities": [
+        "second-wind"
+      ],
+      "story": "You were born in the glow, and it changed you a little.",
+      "tags": [
+        "rad-hardy"
+      ]
+    }
+  ]
+}

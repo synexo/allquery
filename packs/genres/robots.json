@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Robots: depots of machines who have built a world without their makers. Strong where tech and strangeness are high and the gods are far.",
+  "entries": [
+    {
+      "id": "robots",
+      "name": "robots",
+      "base": 1.87,
+      "axes": {
+        "tech": 1.5,
+        "strangeness": 0.8,
+        "divinity": -0.9
+      },
+      "shuns": [
+        "magic",
+        "holy"
+      ],
+      "costumes": {
+        "currency": "compute cycles",
+        "healer": "repair unit",
+        "light": "status LED",
+        "energy": "power cells",
+        "vessel": "cargo crawler",
+        "threat": "rogue machines",
+        "ruler": "the Prime Process",
+        "faith": "the First Code"
+      },
+      "air": [
+        "Somewhere servos whine and click in a steady rhythm.",
+        "A swarm of tiny repair drones streams past like bright insects.",
+        "The ground is laid with metal plates that ring under your feet.",
+        "A voice on a loudspeaker counts down from ten, then starts again."
+      ],
+      "airChance": 0.45,
+      "finds": [
+        {
+          "kind": "servo",
+          "chance": 0.025
+        },
+        {
+          "kind": "power cell",
+          "chance": 0.012
+        },
+        {
+          "kind": "scrap",
+          "chance": 0.03
+        },
+        {
+          "kind": "scrapped robot",
+          "chance": 0.012,
+          "biomes": [
+            "meadow",
+            "heath",
+            "scrub",
+            "hills",
+            "crags"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.45,
+        "names": "depot",
+        "word": "depot",
+        "square": "The charging yard",
+        "street": "A lane between stacked containers",
+        "lines": [
+          "Machines of every size walk, roll and hover between stacked containers.",
+          "Charging pylons stand in rows, each with a robot plugged in and dozing.",
+          "A great crane arm swings overhead, sorting parts into bins."
+        ],
+        "buildings": [
+          "charging dock",
+          "container stack",
+          "signal mast"
+        ],
+        "trades": [
+          {
+            "id": "repairers",
+            "word": "repair units",
+            "kind": "repair bay"
+          },
+          {
+            "id": "fabricators",
+            "word": "fabricators",
+            "kind": "fabricator"
+          },
+          {
+            "id": "archivists",
+            "word": "archivists",
+            "kind": "data archive"
+          }
+        ],
+        "elder": "overseer-unit",
+        "residents": [
+          "repair-unit",
+          "fabricator-unit",
+          "archivist-unit",
+          "sentry-unit",
+          "human-tinker"
+        ]
+      },
+      "road": {
+        "title": "A guide rail",
+        "line": "A guide rail runs {dirs}, a strip of metal laid in the ground with lights every few paces."
+      },
+      "people": [
+        "wanderer-unit",
+        "courier",
+        "pedlar"
+      ]
+    }
+  ]
+}

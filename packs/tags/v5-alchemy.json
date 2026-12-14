@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags of alchemy (version 5).",
+  "entries": [
+    {
+      "id": "reagent",
+      "description": "Good in a brew: what it adds comes from its other tags (packs/reagents)."
+    },
+    {
+      "id": "brew",
+      "description": "A brew: drinking or throwing it does what its rule says (packs/brews)."
+    },
+    {
+      "id": "vessel-brew",
+      "description": "Comes in a small bottle or vial."
+    },
+    {
+      "id": "thrown",
+      "description": "Meant to be thrown at something."
+    },
+    {
+      "id": "stimulant",
+      "description": "Brings strength back at once; people come to need it."
+    },
+    {
+      "id": "mutagen",
+      "description": "Changes the body of whoever drinks it."
+    },
+    {
+      "id": "recipe",
+      "description": "Has a brew written on it; study it to learn the brew."
+    }
+  ]
+}

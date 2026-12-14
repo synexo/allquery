@@ -1,0 +1,251 @@
+/**
+ * Transports (stage 5, version 5 games).
+ *
+ * A horse, a rowboat, a hoverbike or a shuttle is a thing with a movement
+ * ability (land, water, air, space) and a fuel or stamina cost
+ * (packs/transports), sold in towns whose genre suits it (paid to
+ * sink:property). You ride one (it moves to 'riding:<player>' and goes where
+ * you go) and dismount to leave it in a room.
+ *
+ * - Water carries you over deep water to the far shore; air and space carry
+ *   you over water, rock faces and thorns too. A body with gills swims a
+ *   single stretch of water without help.
+ * - Land, air and space take you straight to a place you know (travel to):
+ *   land within LAND_REACH regions, air AIR_REACH, space SPACE_REACH.
+ * - Every move costs fuel; living mounts get their strength back by resting
+ *   (a pure function of the time since they last worked), machines only from
+ *   fuel you feed them. A rowboat is rowed with your own stamina; a sloop
+ *   sails for nothing.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { Entry } from '../engine/packs.js';
+import type { Exit, Thing } from '../engine/world.js';
+import type { Art4 } from '../engine/art/scene.js';
+import { moveHooks } from '../engine/game.js';
+import { ensureLife, journalAdd } from '../engine/life.js';
+import { selfTags } from '../engine/body.js';
+import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
+import { realMsFor } from '../engine/clock.js';
+import { list } from '../engine/text.js';
+import { v5 } from '../engine/powerplay.js';
+import { buyHooks } from './town.js';
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+
+export interface TransportDef extends Entry { ability: ('land' | 'water' | 'air' | 'space')[]; feeds: string[]; max: number; cost: number; genres: string[]; price: number }
+export interface Fuel { n: number; t: number }
+
+/** Regions a transport reaches in one journey. Cells crossed over water or rock at most. A mount regains this share of its strength a world day. */
+export const LAND_REACH = 3, AIR_REACH = 5, SPACE_REACH = 8, CROSS_MAX = 8, REST_PER_DAY = 0.5;
+/** What one piece of food gives a mount; a piece of fuel fills a machine. */
+export const FEED_GIVES = 12;
+
+const defOf = (c: GameContext, kind: string) => c.registry.get<TransportDef>('transports', kind) ?? null;
+const ridingKey = (c: GameContext) => 'riding:' + c.player.id;
+/** What you ride, if anything. */
+export function riding(c: GameContext): { o: Thing; T: TransportDef } | null {
+  const id = c.player.riding;
+  if (!id) return null;
+  const o = c.thing(id);
+  const T = o ? defOf(c, o.kind) : null;
+  return o && T ? { o, T } : null;
+}
+
+/** Fuel or strength left. Living mounts rest back to full; machines keep what they had. */
+export function fuelOf(c: GameContext, o: Thing, T: TransportDef, now = c.clock.now()): number {
+  if (!T.max) return 0;
+  const f = c.store.prop(o.id, 'fuel') as Fuel | undefined;
+  if (!f) return T.max;
+  if (!o.tags.includes('mount')) return f.n;
+  const days = (now - f.t) / realMsFor(1440);
+  return Math.min(T.max, Math.floor(f.n + days * T.max * REST_PER_DAY));
+}
+
+/** Spend fuel (or the rider's own strength, for a rowed boat). False when there isn't enough. */
+function burn(c: GameContext, o: Thing, T: TransportDef, k: number): boolean {
+  if (k <= 0) return true;
+  if (!T.max) {
+    if (!T.cost) return true;
+    const b = ensureLife(c);
+    if (b.stamina < k) return false;
+    b.stamina -= k;
+    return true;
+  }
+  const n = fuelOf(c, o, T);
+  if (n < k) return false;
+  c.record({ op: 'set', id: o.id, prop: 'fuel', value: { n: n - k, t: c.clock.now() } satisfies Fuel });
+  return true;
+}
+
+const outOf = (o: Thing) => o.tags.includes('mount') ? 'The ' + o.name + ' is too tired to go on. Let it rest, or feed it.' : 'The ' + o.name + ' is out of fuel. Type refuel with fuel in your pack.';
+const pending = new WeakMap<GameContext, string>();
+
+/** Open a blocked way (water, rock, thorns) for what you ride, or for gills. */
+function crossing(c: GameContext, dir: string, e: Exit | undefined): Exit | null {
+  if (!e?.blocked || e.blocked === 'The edge of the world') return null;
+  const D = c.registry.get<{ id: string; dx: number; dy: number; dz?: number }>('directions', dir);
+  const [x, y, z] = c.pos();
+  if (!D || D.dz || z !== 0) return null;
+  const water = e.blocked === 'Deep water';
+  const r = riding(c);
+  const can = (r && (r.T.ability.includes('air') || r.T.ability.includes('space') || (water && r.T.ability.includes('water'))));
+  const gills = !r && water && selfTags(c.registry, c.player, c.player.turn).includes('gills');
+  if (!can && !gills) return null;
+  // the far side: the first room that exists in that direction
+  for (let k = 1; k <= CROSS_MAX; k++) {
+    const nx = x + D.dx * k, ny = y + D.dy * k;
+    if (!c.world.room(nx, ny, 0).exists) continue;
+    if (gills) {
+      if (k > 2) return { blocked: 'Deep water too wide to swim' };
+      pending.set(c, 'You dive in and swim, breathing the water, and climb out on the far side.');
+      return { to: [nx, ny, 0] };
+    }
+    const cost = r!.T.cost * (k - 1);
+    if (!burn(c, r!.o, r!.T, cost)) return { blocked: e.blocked + ', and ' + (r!.T.max ? outOf(r!.o).toLowerCase().replace(/\.$/, ',') : 'you are too tired to row,') + ' which' };
+    pending.set(c, water && !r!.T.ability.includes('air') ? 'You take the ' + r!.o.name + ' across the water to the far side.' : 'You rise over ' + (water ? 'the water' : 'the way') + ' on your ' + r!.o.name + ' and come down beyond it.');
+    return { to: [nx, ny, 0] };
+  }
+  return null;
+}
+
+/** Riding over land costs what you ride a little; a boat dragged overland costs nothing. */
+function after(c: GameContext): Line[] {
+  const out: Line[] = [];
+  const p = pending.get(c);
+  if (p) { pending.delete(c); out.push({ t: 'text', s: p }); return out; }
+  const r = riding(c);
+  if (r && r.T.ability.includes('land') && r.T.max && c.pos()[2] === 0) {
+    if (!burn(c, r.o, r.T, r.T.cost)) out.push({ t: 'dim', s: outOf(r.o) });
+  }
+  return out;
+}
+
+function transportsHere(c: GameContext): Thing[] { return c.roomThings(c.key()).filter((o) => o.tags.includes('transport')); }
+
+function ride(c: GameContext, i: Intent): Line[] {
+  if (!v5(c)) return say('There is nothing here to ride.');
+  if (c.player.riding) return say('You are already riding.');
+  const here = transportsHere(c);
+  const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  const r = words.length ? c.resolve(words, here.map((o) => ({ o, where: 'room' as const }))) : here.length ? { list: [{ o: here[0]! }] } : { err: 'none' };
+  if ('err' in r) {
+    if (words.length && c.creatures.creaturesAt(...c.pos(), c.clock.now()).length) return say('It won\'t let you ride it. Buy a mount in a town, or tame a companion.');
+    return say(here.length ? 'There is nothing like that here to ride.' : 'There is nothing here to ride. Towns sell mounts and vehicles that suit their world.');
+  }
+  const o = r.list[0]!.o;
+  const own = c.store.prop(o.id, 'owner') as string | undefined;
+  if (own && own !== c.player.id) return say('The ' + o.name + ' isn\'t yours.');
+  if (!c.transfer(o.id, c.key(), ridingKey(c))) return say('It is gone.');
+  c.player.riding = o.id;
+  const T = defOf(c, o.kind)!;
+  const what = T.ability.includes('space') ? 'Wherever you have been or been told of, it can take you: type travel to and the place.' : T.ability.includes('air') ? 'It flies over water and rock, and can take you to places you know: type travel to and the place.' : T.ability.includes('water') && !T.ability.includes('land') ? 'It takes you across deep water; on land you drag it along.' : 'It can take you to places you know nearby: type travel to and the place.';
+  return say((o.tags.includes('mount') ? 'You mount the ' : 'You climb aboard the ') + o.name + '. ' + what);
+}
+
+function dismount(c: GameContext): Line[] {
+  const r = riding(c);
+  if (!r) return say('You aren\'t riding anything.');
+  if (c.pos()[2] !== 0 && !r.o.tags.includes('mount') && !r.T.ability.includes('land')) return say('There is nowhere to leave it here.');
+  c.transfer(r.o.id, ridingKey(c), c.key());
+  delete c.player.riding;
+  return say('You get off and leave the ' + r.o.name + ' here.');
+}
+
+function refuel(c: GameContext): Line[] {
+  if (!v5(c)) return say('You have nothing to refuel.');
+  const r = riding(c) ?? (() => { const o = transportsHere(c).find((t) => (c.store.prop(t.id, 'owner') as string | undefined) === c.player.id); const T = o ? defOf(c, o.kind) : null; return o && T ? { o, T } : null; })();
+  if (!r) return say('You have nothing here to refuel.');
+  if (!r.T.max) return say('The ' + r.o.name + (r.T.cost ? ' runs on your own arms.' : ' runs on the wind.'));
+  const n = fuelOf(c, r.o, r.T);
+  if (n >= r.T.max) return say('The ' + r.o.name + ' is full.');
+  const food = c.inventory().filter((o) => r.T.feeds.some((t) => o.tags.includes(t)) && c.player.equipped?.wield !== o.id);
+  if (!food.length) return say('You have nothing the ' + r.o.name + ' can take. It needs ' + list(r.T.feeds.map((t) => t === 'fuelled' ? 'a can of fuel' : t === 'charged' ? 'a power cell' : t)) + '.');
+  let m = n, used = 0;
+  for (const o of food) {
+    if (m >= r.T.max) break;
+    c.transfer(o.id, c.invKey, r.o.tags.includes('mount') ? 'eaten' : 'used');
+    m = Math.min(r.T.max, m + (r.o.tags.includes('mount') ? FEED_GIVES : r.T.max));
+    used++;
+  }
+  c.record({ op: 'set', id: r.o.id, prop: 'fuel', value: { n: m, t: c.clock.now() } satisfies Fuel });
+  return say(r.o.tags.includes('mount') ? 'The ' + r.o.name + ' eats ' + (used > 1 ? used + ' pieces' : 'it') + ' gladly.' : 'You fuel the ' + r.o.name + '. It is ' + (m >= r.T.max ? 'full.' : 'part full.'));
+}
+
+/** Places you could travel to: known or seen, within the reach of what you ride, nearest first. */
+function destinations(c: GameContext, T: TransportDef) {
+  const [x, y] = c.pos();
+  const reach = T.ability.includes('space') ? SPACE_REACH : T.ability.includes('air') ? AIR_REACH : T.ability.includes('land') ? LAND_REACH : 0;
+  if (!reach) return [];
+  return c.world.places.near(x, y, reach).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists);
+}
+
+function travel(c: GameContext, i: Intent): Line[] {
+  if (!v5(c)) return say('You go on foot.');
+  const r = riding(c);
+  if (!r) return say('On foot, you go one way at a time. Ride something to travel far.');
+  if (c.pos()[2] !== 0) return say('Not from under the ground.');
+  const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  const all = destinations(c, r.T);
+  if (!all.length) return say(r.T.ability.some((a) => a !== 'water') ? 'You know of nowhere near enough to travel to. Find places, or ask people about them.' : 'A boat only takes you across water.');
+  const e = words.length ? all.find((k) => words.every((w) => k.words.includes(w) || k.name.toLowerCase().includes(w))) : undefined;
+  if (!e) return say('You could travel to ' + list(all.slice(0, 5).map((k) => k.name)) + '.');
+  const cost = r.T.cost * Math.max(1, Math.ceil(e.d / 8));
+  if (!burn(c, r.o, r.T, cost)) return say(outOf(r.o));
+  c.player.pos = [e.x, e.y, 0];
+  c.player.seen[c.key()] = 1;
+  c.player.turn += Math.max(1, Math.ceil(e.d / 8));
+  const how = r.T.ability.includes('space') ? 'The ' + r.o.name + ' lifts, arcs over the world and sets you down at ' : r.T.ability.includes('air') ? 'You fly high over the land and come down at ' : 'You ride hard and come to ';
+  return [{ t: 'text', s: how + e.name + '.' }, ...journalAdd(c, 'travel', 'Travelled to ' + e.name + ' by ' + r.o.name + '.'), ...c.describe(true)];
+}
+
+/** Transports a town sells: those whose genres include the town's. */
+function forSale(c: GameContext): TransportDef[] {
+  const [x, y, z] = c.pos();
+  const rm = c.world.room(x, y, z);
+  if (!rm.settlement || z !== 0 || c.world.regionOf(x, y).v < 5) return [];
+  const g = rm.genre ?? 'wild';
+  return c.registry.all<TransportDef>('transports').filter((T) => T.genres.includes(g));
+}
+
+buyHooks.push({
+  buy(c, words) {
+    const T = forSale(c).find((t) => t.id === words.join(' ') || words.every((w) => t.id.split(/[\s-]+/).some((p) => p.startsWith(w))));
+    if (!T) return null;
+    const cur = localCurrency(c);
+    if (!pay(c, playerAccount(c.player.id), 'sink:property', T.price, cur, 'transport ' + T.id)) return say(an(T.id) + ' costs ' + money(T.price, cur) + '. You don\'t have enough.');
+    const n = (c.player.tally?.rides ?? 0) + 1;
+    (c.player.tally ??= {}).rides = n;
+    const id = 'ride:' + c.player.id + ':' + n;
+    c.record({ op: 'spawn', id, kind: T.id, at: c.key(), v: c.version, source: 'stable' });
+    c.record({ op: 'set', id, prop: 'owner', value: c.player.id });
+    c.player.last = id;
+    return [{ t: 'text', s: 'You pay ' + money(T.price, cur) + ' and the ' + T.id + ' is yours. It waits here; type ride ' + T.id + '.' }, ...journalAdd(c, 'property', 'Bought ' + an(T.id) + '.')];
+  },
+  wares(c) {
+    const ts = forSale(c);
+    if (!ts.length) return [];
+    const cur = localCurrency(c);
+    return [{ t: 'dim', s: 'In town you could also buy ' + list(ts.map((T) => an(T.id) + ' (' + money(T.price, cur) + ')')) + '.' }];
+  },
+});
+moveHooks.exit.unshift((c, d, e) => (v5(c) ? crossing(c, d, e) : null));
+moveHooks.after.push((c) => (v5(c) ? after(c) : []));
+
+export const transportSystem: System = {
+  id: 'transport',
+  description: 'Mounts and vehicles: buying, riding, fuel and stamina, crossing water and rock, and travel to known places (stage 5).',
+  actions: { ride, dismount: (c) => dismount(c), refuel: (c) => refuel(c), travel },
+  present(c) {
+    const r = v5(c) ? riding(c) : null;
+    if (!r) return [];
+    const n = fuelOf(c, r.o, r.T);
+    return [{ t: 'dim', s: 'You are riding your ' + r.o.name + (r.T.max ? (r.o.tags.includes('mount') ? ' (strength ' : ' (fuel ') + n + ' of ' + r.T.max + ').' : '.') }];
+  },
+  picture(c, art: Art4) {
+    const r = v5(c) ? riding(c) : null;
+    if (r) art.marks.push('riding');
+  },
+};

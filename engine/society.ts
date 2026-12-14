@@ -18,6 +18,12 @@
  *   deeds by its own values (no single good-evil axis).
  *
  * Nothing here pins a region: it reads the genre field directly.
+ *
+ * Versions (stage 5): a realm is drawn at its own version, from the genres,
+ * governments, cultures and laws of that version. The game decides a realm's
+ * version the first time anything reads it and pins it (`realmVersion`), the
+ * way regions are pinned, so a realm someone has heard of never changes when
+ * later packs land. Realms read before realm pins existed stay at version 4.
  */
 import type { Entry, Registry, Resolved } from './packs.js';
 import type { Genres } from './genre.js';
@@ -46,6 +52,8 @@ export interface VirtueDef extends Entry { id: string; good: string; bad: string
 
 export interface Realm {
   id: string; bx: number; by: number;
+  /** The version the realm was drawn at (4 for every realm read before stage 5). */
+  v: number;
   /** The seat: the region the realm is ruled from. */
   seat: [number, number];
   genre: string; government: Resolved<GovernmentDef>; culture: Resolved<CultureDef>;
@@ -67,7 +75,7 @@ export interface RegionSociety {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function createSociety(S: number, reg: Registry, genres: Genres, regionSize: number) {
+export function createSociety(S: number, reg: Registry, genres: Genres, regionSize: number, realmVersion: (bx: number, by: number) => number = () => SOCIETY_V) {
   const memo = new Map<string, unknown>();
   function cached<T>(k: string, fn: () => T): T {
     if (memo.has(k)) return memo.get(k) as T;
@@ -98,22 +106,23 @@ export function createSociety(S: number, reg: Registry, genres: Genres, regionSi
   const weightFor = (gw: Record<string, number>, blend: { id: string; w: number }[]) => blend.reduce((a, b) => a + (gw[b.id] ?? 0) * b.w, 0);
 
   function realmAt(bx: number, by: number): Realm {
-    return cached('realm' + bx + ',' + by, () => {
+    const v = Math.max(SOCIETY_V, realmVersion(bx, by));
+    return cached('realm' + bx + ',' + by + '@' + v, () => {
       const id = bx + ',' + by;
       const sr = stream(S, 'realm', id, 'seat');
       const seat: [number, number] = [bx * REALM_SIZE + int(sr, 0, REALM_SIZE - 1), by * REALM_SIZE + int(sr, 0, REALM_SIZE - 1)];
       const cx = seat[0] * regionSize + regionSize / 2, cy = seat[1] * regionSize + regionSize / 2;
-      const bl = genres.blend(cx, cy, SOCIETY_V);
+      const bl = genres.blend(cx, cy, v);
       const blend = bl ? bl.weights : [{ id: 'wild', w: 1 }];
       const genre = bl ? bl.top : 'wild';
-      const govs = reg.at<GovernmentDef>('governments', SOCIETY_V).map((g) => ({ g, weight: weightFor(g.genres, blend) })).filter((x) => x.weight > 0);
-      const cults = reg.at<CultureDef>('cultures', SOCIETY_V).map((c) => ({ c, weight: weightFor(c.genres, blend) })).filter((x) => x.weight > 0);
-      const government = (govs.length ? pickWeighted(stream(S, 'realm', id, 'government'), govs).g : reg.at<GovernmentDef>('governments', SOCIETY_V)[0]!);
-      const culture = (cults.length ? pickWeighted(stream(S, 'realm', id, 'culture'), cults).c : reg.at<CultureDef>('cultures', SOCIETY_V)[0]!);
+      const govs = reg.at<GovernmentDef>('governments', v).map((g) => ({ g, weight: weightFor(g.genres, blend) })).filter((x) => x.weight > 0);
+      const cults = reg.at<CultureDef>('cultures', v).map((c) => ({ c, weight: weightFor(c.genres, blend) })).filter((x) => x.weight > 0);
+      const government = (govs.length ? pickWeighted(stream(S, 'realm', id, 'government'), govs).g : reg.at<GovernmentDef>('governments', v)[0]!);
+      const culture = (cults.length ? pickWeighted(stream(S, 'realm', id, 'culture'), cults).c : reg.at<CultureDef>('cultures', v)[0]!);
       const name = placeName(culture, stream(S, 'realm', id, 'name'));
-      const laws = government.laws.map((l) => reg.get<LawDef>('laws', l)).filter((l): l is Resolved<LawDef> => !!l && l.since <= SOCIETY_V);
+      const laws = government.laws.map((l) => reg.get<LawDef>('laws', l)).filter((l): l is Resolved<LawDef> => !!l && l.since <= v);
       return {
-        id, bx, by, seat, genre, government, culture, name,
+        id, bx, by, v, seat, genre, government, culture, name,
         title: government.title.replace('{name}', name),
         currency: name + ' ' + government.currency,
         laws, faction: 'realm:' + id,
@@ -127,8 +136,8 @@ export function createSociety(S: number, reg: Registry, genres: Genres, regionSi
   const orderOf = (rx: number, ry: number) => genres.axes(rx * regionSize + regionSize / 2, ry * regionSize + regionSize / 2).order;
 
   function regionSociety(rx: number, ry: number): RegionSociety {
-    return cached('rs' + rx + ',' + ry, () => {
-      const realm = realmOf(rx, ry);
+    const realm = realmOf(rx, ry);
+    return cached('rs' + rx + ',' + ry + '@' + realm.v, () => {
       let border: Resolved<CultureDef> | null = null;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
         const other = realmOf(rx + dx, ry + dy);
@@ -150,7 +159,7 @@ export function createSociety(S: number, reg: Registry, genres: Genres, regionSi
   function factionsAt(rx: number, ry: number): { id: string; name: string; weights: Record<string, number>; line: string }[] {
     const realm = realmOf(rx, ry);
     const out = [{ id: realm.faction, name: realm.title, weights: realm.government.weights, line: realm.title + ' is ruled from its ' + realm.government.seat + '.' }];
-    for (const F of reg.at<FactionDef>('factions', SOCIETY_V)) if (F.genres.includes(realm.genre)) out.push({ id: 'order:' + F.id, name: F.name, weights: F.weights, line: F.line });
+    for (const F of reg.at<FactionDef>('factions', realm.v)) if (F.genres.includes(realm.genre)) out.push({ id: 'order:' + F.id, name: F.name, weights: F.weights, line: F.line });
     return out;
   }
 

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags of building, farming and travel (version 5).",
+  "entries": [
+    {
+      "id": "seed",
+      "description": "Can be planted to grow a crop (packs/crops)."
+    },
+    {
+      "id": "grain",
+      "description": "Can be baked into bread over a fire."
+    },
+    {
+      "id": "plot",
+      "description": "A planted patch of ground."
+    },
+    {
+      "id": "fuel",
+      "description": "Burns or powers an engine: refuels a transport."
+    },
+    {
+      "id": "transport",
+      "description": "Can be ridden or driven (packs/transports)."
+    },
+    {
+      "id": "mount",
+      "description": "A living animal you ride; it eats instead of burning fuel."
+    },
+    {
+      "id": "vehicle",
+      "description": "A made thing that carries you."
+    }
+  ]
+}

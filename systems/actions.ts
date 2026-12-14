@@ -13,6 +13,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { ActionDef, BiomeDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
 import { fill } from '../engine/text.js';
+import { powerHooks } from '../engine/powers.js';
 
 const say = (s: string): Line[] => [{ t: 'text', s }];
 const placeOf = (c: GameContext, s: ScopeItem) => (s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key());
@@ -35,14 +36,15 @@ function toolFor(c: GameContext, tags: string[], target: Thing): Thing | null {
 export const matches = (r: ActionDef, o: Thing) => r.needs.every((t) => o.tags.includes(t)) && !(r.not ?? []).some((t) => o.tags.includes(t));
 
 /** Apply the rule for a verb to a thing in scope. Exported for tests and the sim. */
-export function applyRule(c: GameContext, verb: string, s: ScopeItem): Line[] {
+/** `given` names a tool that is not a thing (a spell): it stands in for the tool the rule needs. */
+export function applyRule(c: GameContext, verb: string, s: ScopeItem, given?: string): Line[] {
   const o = s.o;
   c.player.last = o.id;
   const rules = c.registry.all<ActionDef>('actions').filter((r) => r.verb === verb);
   const rule = rules.find((r) => matches(r, o));
   if (!rule) return say('You can\'t ' + verb + ' the ' + o.name + '.');
   let tool: Thing | null = null;
-  if (rule.tool) {
+  if (rule.tool && !given) {
     tool = toolFor(c, rule.tool, o);
     if (!tool) return say(rule.noTool ?? 'You have nothing to ' + verb + ' it with.');
   }
@@ -66,10 +68,12 @@ export function applyRule(c: GameContext, verb: string, s: ScopeItem): Line[] {
   }
   (rule.effect.yields ?? []).forEach((k, i) => spawnHere(k, i + 1));
   c.q('delta.write(' + rule.id + ': ' + o.id + (made.length ? ' → ' + made.join(', ') : '') + ')');
-  return say(fill(rule.text, { name: o.name, tool: tool?.name ?? '' }));
+  return say(fill(rule.text, { name: o.name, tool: tool?.name ?? given ?? '' }));
 }
 
 function handle(c: GameContext, i: Intent): Line[] {
+  // version 5: `hack` is a word of `cut`; a machine or a networked thing is hacked, not cut
+  if (c.version >= 5 && /^hack/i.test(i.raw)) { const h = powerHooks.hack?.(c, i); if (h) return h; }
   if (!i.object.length) return say(i.raw.split(' ')[0]!.replace(/^./, (m) => m.toUpperCase()) + ' what?');
   const r = c.resolve(i.object, c.scope());
   if ('err' in r) return say(r.err);

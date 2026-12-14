@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 5,
+  "description": "Paraphrases for the verbs of changed bodies (version 5).",
+  "entries": [
+    {
+      "id": "augment",
+      "verb": "augment",
+      "phrases": [
+        "fit me with a cyber arm",
+        "i want optic implants",
+        "get the lingo chip installed",
+        "put dermal plating in me",
+        "augment my legs"
+      ]
+    },
+    {
+      "id": "body",
+      "verb": "body",
+      "phrases": [
+        "what implants do i have",
+        "have i mutated",
+        "show my changed parts",
+        "what is different about my body",
+        "list my augments"
+      ]
+    }
+  ]
+}

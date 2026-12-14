@@ -1,0 +1,390 @@
+{
+  "name": "version 5 verbs: powers, gods, lore, making, farming, transports, homes, identity, companions and thrones with nobody near",
+  "seed": "allquery-1",
+  "version": 5,
+  "steps": [
+    {
+      "send": "spells",
+      "expect": [
+        "Your powers",
+        "You know no spells yet."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "traverse",
+      "expect": [
+        "There is no way through anything here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "wish for a knife",
+      "expect": [
+        "nothing here to hear it"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "gods",
+      "expect": [
+        "The gods",
+        "Tama, the lawgiver, holds sway here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "pray",
+      "expect": [
+        "You pray to Tama, the lawgiver."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "insult zelra",
+      "expect": [
+        "Nobody in this world worships a god called Zelra."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "convert",
+      "expect": [
+        "Convert how much of what into what?"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "legends",
+      "expect": [
+        "There is nobody here to tell you old stories."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "holidays",
+      "expect": [
+        "Feast days kept here",
+        "Tama's Day"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "titles",
+      "expect": [
+        "Nobody here has heard enough of you"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "spread rumour",
+      "expect": [
+        "There is nobody here to whisper it to."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "compose song",
+      "expect": [
+        "in a town square"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "deface",
+      "expect": [
+        "There is no work of art here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "plant seed",
+      "expect": [
+        "You have no seed to plant."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "water",
+      "expect": [
+        "You have nothing planted here to water."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "harvest",
+      "expect": [
+        "You have nothing planted here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "crops",
+      "expect": [
+        "You have nothing planted."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "ride",
+      "expect": [
+        "There is nothing here to ride."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "dismount",
+      "expect": [
+        "You aren't riding anything."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "refuel",
+      "expect": [
+        "You have nothing here to refuel."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "travel to the village",
+      "expect": [
+        "Ride something to travel far."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "home rules open",
+      "expect": [
+        "You have no home here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "demolish",
+      "expect": [
+        "You haven't built anything here to take down."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "build lean-to",
+      "expect": [
+        "To build a lean-to you still need 4 more wood pieces."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "scribe",
+      "expect": [
+        "You know no brews to write down."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "brews",
+      "expect": [
+        "You have found no brews yet."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "disguise",
+      "expect": [
+        "You have nothing to disguise yourself with."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "tongues",
+      "expect": [
+        "You speak Velish."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "tame",
+      "expect": [
+        "There is nothing here to tame."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "hire",
+      "expect": [
+        "There is nobody here to hire."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "companions",
+      "expect": [
+        "You travel alone."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "assassinate the ruler",
+      "expect": [
+        "There is no ruler here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "claim the throne",
+      "expect": [
+        "A throne is claimed at court"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "abdicate",
+      "expect": [
+        "You hold no throne to give up."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "court",
+      "expect": [
+        "The court of Daramere sits in"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "augment",
+      "expect": [
+        "You need a clinic that fits parts"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "body",
+      "expect": [
+        "Your body is unchanged."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "go by Ash",
+      "expect": [
+        "From now on you go by Ash."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    }
+  ]
+}

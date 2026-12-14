@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/myths.schema.json",
+  "pack": "core",
+  "kind": "myths",
+  "since": 5,
+  "description": "Myths told of the gods (version 5). Each god has one, chosen by its domains; it names a rival, which is why the two gods are jealous of each other.",
+  "entries": [
+    {
+      "id": "stolen-fire",
+      "domains": [
+        "forge",
+        "trickery",
+        "war"
+      ],
+      "text": "{god} stole the first fire from {rival} and hid it in {place}, and {rival} has never forgiven it."
+    },
+    {
+      "id": "drowned-land",
+      "domains": [
+        "sea",
+        "sky",
+        "death"
+      ],
+      "text": "{god} drowned a land to spite {rival}, and only {place} stood above the water."
+    },
+    {
+      "id": "long-winter",
+      "domains": [
+        "harvest",
+        "night",
+        "wild"
+      ],
+      "text": "{god} slept through a whole year while {rival} ruled, and that was the long winter; it ended at {place}."
+    },
+    {
+      "id": "broken-scales",
+      "domains": [
+        "order",
+        "wealth",
+        "knowledge"
+      ],
+      "text": "{god} weighed the world against {rival} on scales of brass, and the scales broke over {place}."
+    },
+    {
+      "id": "healed-wound",
+      "domains": [
+        "healing",
+        "order",
+        "harvest"
+      ],
+      "text": "{god} healed the wound {rival} gave the earth, and the scar is {place}."
+    },
+    {
+      "id": "iron-dream",
+      "domains": [
+        "machines",
+        "knowledge",
+        "forge"
+      ],
+      "text": "{god} dreamed the first machine, and {rival} tried to unmake it at {place}."
+    },
+    {
+      "id": "twin-stars",
+      "domains": [
+        "sky",
+        "night",
+        "trickery",
+        "sea",
+        "war",
+        "death",
+        "wild",
+        "machines",
+        "wealth",
+        "healing",
+        "knowledge",
+        "forge",
+        "harvest",
+        "order"
+      ],
+      "text": "{god} and {rival} were once one star, and they split over {place}."
+    }
+  ]
+}

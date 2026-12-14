@@ -29,6 +29,8 @@ import { like } from '../engine/opinion.js';
 import { remember } from '../engine/tiers.js';
 import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
+import { countersAgainst, usePower } from '../engine/powerplay.js';
+import { powerHooks } from '../engine/powers.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -41,7 +43,7 @@ const nameOf = (C: CreatureDef) => C.word;
 const plural = (C: CreatureDef) => C.plural ?? C.word + 's';
 
 /** Find a creature here by any word of its name. */
-function findCreature(c: GameContext, words: string[]): Creature | null {
+export function findCreature(c: GameContext, words: string[]): Creature | null {
   const here = creaturesHere(c);
   if (!here.length) return null;
   if (!words.length) return here.find((k) => HOSTILE.has(k.def.behaviour) || c.store.prop(k.id, 'angry')) ?? here[0]!;
@@ -51,13 +53,16 @@ function findCreature(c: GameContext, words: string[]): Creature | null {
     ?? null;
 }
 
-function engage(c: GameContext, k: Creature): void {
+export function engage(c: GameContext, k: Creature): void {
   c.record({ op: 'set', id: k.id, prop: 'held', value: { at: c.key(), until: c.clock.now() + realMsFor(ENGAGED_MIN) } });
   if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
 }
 
+/** Version 5: what else follows a kill (ecology counts the prey). */
+export const killHooks: ((c: GameContext, k: Creature) => Line[])[] = [];
+
 /** A creature dies: it leaves what it yields, and if its lair is empty the lair rests until it recovers. */
-function kill(c: GameContext, k: Creature): Line[] {
+export function kill(c: GameContext, k: Creature): Line[] {
   const out: Line[] = [{ t: 'text', s: k.def.lines.dies }];
   c.record({ op: 'set', id: k.id, prop: 'dead', value: true });
   (k.def.yields ?? []).forEach((kind, n) => {
@@ -75,13 +80,16 @@ function kill(c: GameContext, k: Creature): Line[] {
   if (k.def.boss && k.def.yields?.length) out.push(...hoardProvenance(c, k.def.yields.map((_, n) => 'kill:' + k.id + ':' + n)));
   out.push(...journalAdd(c, 'kill', 'Killed ' + an(k.def.word) + '.', k.def.danger));
   out.push(...questKill(c, k.lair));
+  if (c.version >= 5) for (const h of killHooks) out.push(...h(c, k));
   return out;
 }
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 
 /** Strike a creature: a hit check, damage after resistance, death or flight. */
-function strike(c: GameContext, k: Creature, dmgBase: number, type: string, stat: string, skill: string, purpose: string, bonus = 0): Line[] {
+export function strike(c: GameContext, k: Creature, dmgBase: number, type: string, stat: string, skill: string, purpose: string, bonus = 0): Line[] {
   const st = stats(c);
+  // version 5: blessed silver against the dead, cold iron against the fey
+  dmgBase += countersAgainst(c, k.def).bane;
   const sw = playerSwing(c.world.S, c.player.id, k.id, c.player.turn, purpose, skillLevel(c.registry, c.player, skill) + bonus, st[stat] ?? 2, k.def.defence, dmgBase, type, k.def.resist ?? {});
   engage(c, k);
   const rose = practise(c.registry, c.player, skill);
@@ -159,6 +167,8 @@ function useThing(c: GameContext, words: string[]): Line[] | null {
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return null;
   const o = r.list[0]!.o, K = c.world.kindDef(o.kind);
+  const power = usePower(c, o);
+  if (power) return power;
   if (!K.nourish?.heal || !o.tags.includes('medicine')) return say('You can\'t think how to use the ' + o.name + ' here.');
   if (!c.transfer(o.id, c.invKey, 'used')) return say('The ' + o.name + ' is gone.');
   const n = heal(c, K.nourish.heal + Math.floor(skillLevel(c.registry, c.player, 'healing') / 2));
@@ -174,6 +184,9 @@ function useAbility(c: GameContext, i: Intent): Line[] {
   let A: AbilityDef | undefined, rest = '';
   for (const a of mine) for (const w of [a.word, ...a.words]) if (text === w || text.startsWith(w + ' ')) { if (!A || w.length > rest.length) { A = a; rest = text.slice(w.length).trim(); } }
   if (!A) {
+    // version 5: `cast` and `invoke` are words of `use`, so a spell is tried before a thing
+    const spell = c.version >= 5 ? powerHooks.cast?.(c, i) : null;
+    if (spell) return spell;
     const thing = useThing(c, i.object);
     if (thing) return thing;
     return say(mine.length ? 'You know how to use: ' + list(mine.map((a) => a.word)) + '.' : 'You have no abilities yet. Train with someone whose trade can teach one.');
@@ -220,8 +233,11 @@ function flee(c: GameContext): Line[] {
 }
 
 /** A creature attacks the player. */
-function creatureHits(c: GameContext, k: Creature, when = ''): Line[] {
+export function creatureHits(c: GameContext, k: Creature, when = ''): Line[] {
   const st = stats(c);
+  // version 5: some things a creature will not come near
+  const shy = countersAgainst(c, k.def).shy;
+  if (shy) return [{ t: 'dim', s: shy.line.replace('{creature}', nameOf(k.def)) }];
   const sw = creatureSwing(c.world.S, k.id, c.player.id, c.player.turn, k.def, st.reflex ?? 2, resistOf(c));
   if (!sw.hit) return [{ t: 'dim', s: 'The ' + nameOf(k.def) + ' lunges' + (when ? ' ' + when : '') + ', but you twist away.' }];
   const dmg = sw.dmg;
@@ -246,6 +262,8 @@ function tick(c: GameContext): Line[] {
     const beh = k.def.behaviour;
     let fights = false;
     if (unnoticed(c, k.id)) continue;
+    // version 5: calmed by a spell, or shut down by a hacker, for a while
+    if (c.version >= 5 && Math.max(Number(c.store.prop(k.id, 'off') ?? 0), Number(c.store.prop(k.id, 'calm') ?? 0)) > c.clock.now()) continue;
     if (angry && beh !== 'wary' && beh !== 'tame') fights = true;
     else if (beh === 'predator') fights = draw(c.world.S, 'notice', k.id, 'turn:' + c.player.turn) < (c.lightHere() === 'bright' ? 0.5 : 0.7);
     else if (beh === 'territorial') fights = linger >= 1;

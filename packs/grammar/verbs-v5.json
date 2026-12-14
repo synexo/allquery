@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 5,
+  "description": "Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion.",
+  "entries": [
+    {
+      "id": "cast",
+      "words": [
+        "channel",
+        "cast a spell",
+        "cast spell",
+        "spellcast"
+      ],
+      "args": "text",
+      "help": "cast <spell> [at <target>] (or channel <spell>)"
+    },
+    {
+      "id": "spells",
+      "words": [
+        "spells",
+        "my spells",
+        "grimoire",
+        "powers"
+      ],
+      "args": "none",
+      "help": "spells"
+    },
+    {
+      "id": "study",
+      "words": [
+        "learn from",
+        "memorise",
+        "memorize",
+        "pore over",
+        "learn spells from"
+      ],
+      "args": "object",
+      "help": "study <book>"
+    },
+    {
+      "id": "hack",
+      "words": [
+        "jack into",
+        "hack into",
+        "breach",
+        "crack"
+      ],
+      "args": "object",
+      "help": "hack <machine>"
+    },
+    {
+      "id": "traverse",
+      "words": [
+        "traverse",
+        "step through",
+        "go through",
+        "pass through",
+        "jump through"
+      ],
+      "args": "object",
+      "help": "step through <portal>"
+    },
+    {
+      "id": "wish",
+      "words": [
+        "wish",
+        "i wish",
+        "make a wish"
+      ],
+      "args": "text",
+      "help": "wish for <thing> | wish <thing> open | wish to be at <place>"
+    },
+    {
+      "id": "pray",
+      "words": [
+        "pray",
+        "worship",
+        "kneel"
+      ],
+      "args": "text",
+      "help": "pray [to <god>]"
+    },
+    {
+      "id": "offer",
+      "words": [
+        "sacrifice",
+        "leave an offering of",
+        "make an offering of",
+        "offer up"
+      ],
+      "args": "object",
+      "help": "offer <thing>"
+    },
+    {
+      "id": "insult",
+      "words": [
+        "insult",
+        "blaspheme",
+        "curse the gods",
+        "mock"
+      ],
+      "args": "text",
+      "help": "insult <god>"
+    },
+    {
+      "id": "gods",
+      "words": [
+        "gods",
+        "pantheon",
+        "deities",
+        "who are the gods"
+      ],
+      "args": "none",
+      "help": "gods"
+    },
+    {
+      "id": "convert",
+      "words": [
+        "convert",
+        "exchange",
+        "change money",
+        "swap"
+      ],
+      "args": "text",
+      "help": "convert <amount> <from> to <to>"
+    }
+  ]
+}

@@ -78,10 +78,11 @@ export function createTravellers(W: World, reg: Registry, store: DeltaStore) {
   /** Travellers whose home is the settlement in a region (version 4 regions only). */
   function travellersOf(rx: number, ry: number): Traveller[] {
     return cached('tr' + rx + ',' + ry, () => {
-      if (W.region(rx, ry).v < 4) return [];
+      const v = W.region(rx, ry).v;
+      if (v < 4) return [];
       const st = W.places.settlement(rx, ry);
       if (!st) return [];
-      const defs = reg.at<TravellerDef>('travellers', 4).filter((t) => t.genres.includes(st.genre));
+      const defs = reg.at<TravellerDef>('travellers', v).filter((t) => t.genres.includes(st.genre));
       if (!defs.length) return [];
       const n = int(stream(S, 'traveller', st.id, 'count'), 1, 2);
       const out: Traveller[] = [];
@@ -122,14 +123,14 @@ export function createTravellers(W: World, reg: Registry, store: DeltaStore) {
     });
   }
 
-  const goodsKinds = (genre: string) => reg.at<KindDef & { genres?: string[] }>('kinds', 4).filter((k) => (k.tags ?? []).includes('goods') && (!k.genres || k.genres.includes(genre))).map((k) => k.id).sort();
+  const goodsKinds = (genre: string, v: number) => reg.at<KindDef & { genres?: string[] }>('kinds', Math.max(4, v)).filter((k) => (k.tags ?? []).includes('goods') && (!k.genres || k.genres.includes(genre))).map((k) => k.id).sort();
 
   /** The plan for one epoch: drawn from the seed and the traveller's goal, overridden by saved history. */
   function journey(t: Traveller, epoch: number): Journey {
     return cached('j' + t.id + ':' + epoch, () => {
       const r = stream(S, 'journey', t.id, 'e' + epoch);
       const ds = destinations(t);
-      const goods = t.def.carries === 'goods' ? goodsKinds(t.home.genre) : [];
+      const goods = t.def.carries === 'goods' ? goodsKinds(t.home.genre, W.region(t.home.rx, t.home.ry).v) : [];
       const j: Journey = { epoch, dest: null, path: [], depart: 0, outcome: 'home', robbedAt: -1, goods: null, load: 0 };
       if (!ds.length) return j;
       const d = pick(r, ds);

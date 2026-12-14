@@ -1,0 +1,439 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 5,
+  "description": "Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card.",
+  "entries": [
+    {
+      "id": "thing:emberroot",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...aa...",
+        "..a1a...",
+        "...a1a..",
+        "..a11a..",
+        ".a1..1a.",
+        "a1....1a",
+        "........"
+      ],
+      "kinds": [
+        "emberroot"
+      ]
+    },
+    {
+      "id": "thing:glue-moss",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..1111..",
+        ".111111.",
+        "11a11a11",
+        "111111a1",
+        ".1a11111",
+        "..1111..",
+        "........"
+      ],
+      "kinds": [
+        "glue-moss"
+      ]
+    },
+    {
+      "id": "thing:puffball",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...ww...",
+        "..wwww..",
+        ".wwwwww.",
+        ".wwwwww.",
+        "..wwww..",
+        "...kk...",
+        "........"
+      ],
+      "kinds": [
+        "puffball"
+      ]
+    },
+    {
+      "id": "thing:dreamleaf",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "....ww..",
+        "...www..",
+        "..www1..",
+        ".www1...",
+        "..w1....",
+        ".k......",
+        "........"
+      ],
+      "kinds": [
+        "dreamleaf"
+      ]
+    },
+    {
+      "id": "thing:acid-thistle",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..a.a...",
+        "...a....",
+        ".a1a1a..",
+        "..111...",
+        "...1....",
+        "...1....",
+        "...1....",
+        "........"
+      ],
+      "kinds": [
+        "acid-thistle"
+      ]
+    },
+    {
+      "id": "thing:glowcap",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..wwww..",
+        ".w1111w.",
+        "w111111w",
+        "...kk...",
+        "...kk...",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "glowcap"
+      ]
+    },
+    {
+      "id": "thing:nano-gel",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...kk...",
+        "...ww...",
+        "..w11w..",
+        "..w11w..",
+        "..w11w..",
+        "..wwww..",
+        "........"
+      ],
+      "kinds": [
+        "nano-gel"
+      ]
+    },
+    {
+      "id": "thing:stim-powder",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "...ww...",
+        "..wwww..",
+        ".wwwwww.",
+        "wwwwwwww",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "stim-powder"
+      ]
+    },
+    {
+      "id": "thing:rad-salt",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..a..a..",
+        ".a1aa1a.",
+        "a111111a",
+        ".a1111a.",
+        "..aaaa..",
+        "........"
+      ],
+      "kinds": [
+        "rad-salt"
+      ]
+    },
+    {
+      "id": "thing:recipe-card",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".kkkkkk.",
+        ".k1111k.",
+        ".k2222k.",
+        ".k1111k.",
+        ".k2222k.",
+        ".kkkkkk.",
+        "........"
+      ],
+      "kinds": [
+        "recipe card"
+      ]
+    },
+    {
+      "id": "thing:brew-salve",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        ".k1111k.",
+        ".k1aa1k.",
+        ".k1aa1k.",
+        ".k1111k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "mending salve",
+        "poultice",
+        "patch-up spray",
+        "stim paste",
+        "med-nanites",
+        "regen tonic"
+      ]
+    },
+    {
+      "id": "thing:brew-remedy",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...kk...",
+        "..k11k..",
+        ".k1111k.",
+        ".k1aa1k.",
+        ".k1111k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "potion of health",
+        "fever tea",
+        "antiviral shot",
+        "cure-all chem",
+        "immune nanites",
+        "gene cure"
+      ]
+    },
+    {
+      "id": "thing:brew-flash",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...ww...",
+        "...kk...",
+        "..kwwk..",
+        ".kwwwwk.",
+        ".kwwwwk.",
+        ".kwwwwk.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "flash potion",
+        "flare pod",
+        "flashbang",
+        "flash chem",
+        "strobe swarm",
+        "dazzle vial"
+      ]
+    },
+    {
+      "id": "thing:brew-fire",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...a....",
+        "..aa....",
+        "...kk...",
+        "..k11k..",
+        ".k1aa1k.",
+        ".k1111k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "dragonfire flask",
+        "pitch bomb",
+        "firebomb",
+        "napalm jar",
+        "thermite swarm",
+        "plasma vial"
+      ]
+    },
+    {
+      "id": "thing:brew-acid",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...kk...",
+        "..k11k..",
+        "..k11k..",
+        ".k1111k.",
+        ".k1a1ak.",
+        ".kkkkkk.",
+        "........"
+      ],
+      "kinds": [
+        "aqua regia",
+        "rot-sap",
+        "acid shot",
+        "acid jar",
+        "disassembler swarm",
+        "dissolving gel"
+      ]
+    },
+    {
+      "id": "thing:brew-sleep",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..w.w...",
+        "...w....",
+        "...kk...",
+        "..k22k..",
+        ".k2222k.",
+        ".k2222k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "sleeping draught",
+        "dreamsmoke",
+        "knockout gas",
+        "sleep chem",
+        "sedative swarm",
+        "calm mist"
+      ]
+    },
+    {
+      "id": "thing:brew-glow",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..w..w..",
+        "...kk...",
+        "..kwwk..",
+        ".kw11wk.",
+        ".kw11wk.",
+        ".kwwwwk.",
+        "..kkkk..",
+        "w......w"
+      ],
+      "kinds": [
+        "blessed draught",
+        "moonmilk",
+        "glow shot",
+        "glow chem",
+        "lumen nanites",
+        "clarity tonic"
+      ]
+    },
+    {
+      "id": "thing:brew-tonic",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...kk...",
+        "...kk...",
+        "..k11k..",
+        "..k1ak..",
+        "..k11k..",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "vigour potion",
+        "bitter tonic",
+        "speed",
+        "jet chem",
+        "overclock swarm",
+        "vigour tonic"
+      ]
+    },
+    {
+      "id": "thing:brew-purge",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..k22k..",
+        "..k22k..",
+        ".k2222k.",
+        ".k2aa2k.",
+        ".k2222k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "purging potion",
+        "bitterroot draught",
+        "detox shot",
+        "rad-away",
+        "flush nanites",
+        "cleanse tonic"
+      ]
+    },
+    {
+      "id": "thing:brew-mutagen",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...kk...",
+        ".kk11kk.",
+        "k11aa11k",
+        "k1a11a1k",
+        ".k1111k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "potion of change",
+        "wildroot brew",
+        "splice",
+        "mutagen chem",
+        "rewrite swarm",
+        "gene splice"
+      ]
+    }
+  ]
+}

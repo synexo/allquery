@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "What the stage 5 creatures leave behind.",
+  "entries": [
+    {
+      "id": "ectoplasm",
+      "adjectives": [
+        "glistening",
+        "cold",
+        "faintly glowing"
+      ],
+      "portable": true,
+      "examine": [
+        "A smear of cold, glowing ectoplasm. Hedge witches pay for it."
+      ],
+      "tags": [
+        "remains",
+        "small",
+        "magic"
+      ],
+      "value": 4
+    },
+    {
+      "id": "serpent scale",
+      "adjectives": [
+        "huge",
+        "blue-green",
+        "iridescent"
+      ],
+      "portable": true,
+      "examine": [
+        "A scale from a sea serpent, as big as a shield."
+      ],
+      "tags": [
+        "hide",
+        "hoard",
+        "large"
+      ],
+      "armour": {
+        "kinetic": 2
+      },
+      "value": 12
+    },
+    {
+      "id": "xeno chitin",
+      "adjectives": [
+        "black",
+        "glossy",
+        "acid-pitted"
+      ],
+      "portable": true,
+      "examine": [
+        "A plate of glossy alien chitin."
+      ],
+      "tags": [
+        "hide",
+        "hoard"
+      ],
+      "value": 9
+    },
+    {
+      "id": "chitin shard",
+      "adjectives": [
+        "shiny",
+        "brittle",
+        "curved"
+      ],
+      "portable": true,
+      "examine": [
+        "A shard of insect shell."
+      ],
+      "tags": [
+        "remains",
+        "small",
+        "brittle"
+      ],
+      "value": 1
+    }
+  ]
+}

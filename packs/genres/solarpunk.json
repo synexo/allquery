@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Solarpunk: green commons that mend the world. Strong where decay has been turned back and tech serves the land.",
+  "entries": [
+    {
+      "id": "solarpunk",
+      "name": "solarpunk",
+      "base": 3.7,
+      "axes": {
+        "decay": -1.4,
+        "tech": 0.6,
+        "order": 0.4,
+        "sea": -0.3
+      },
+      "costumes": {
+        "currency": "time credits",
+        "healer": "herbalist co-op",
+        "light": "solar lantern",
+        "energy": "sun and wind",
+        "vessel": "cargo bike",
+        "threat": "blight and old-world machines",
+        "ruler": "the assembly",
+        "faith": "the Green Covenant"
+      },
+      "air": [
+        "Wind turbines turn slowly on the hills, white against the sky.",
+        "Bees drone in flowers that grow everywhere, even on the roofs.",
+        "Someone is singing while they work, and others join in.",
+        "Solar panels glitter like water on every slope."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "seed packet",
+          "chance": 0.02
+        },
+        {
+          "kind": "solar lantern",
+          "chance": 0.006
+        },
+        {
+          "kind": "time credit slip",
+          "chance": 0.015
+        },
+        {
+          "kind": "rain garden",
+          "chance": 0.01,
+          "biomes": [
+            "meadow",
+            "woods",
+            "heath",
+            "marsh",
+            "hills"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.55,
+        "names": "place",
+        "word": "commons",
+        "square": "The commons green",
+        "street": "A lane under vine-covered trellises",
+        "lines": [
+          "Houses of timber and glass are half-buried in gardens.",
+          "Every roof is green or glittering with solar panels.",
+          "Children chase each other between the vegetable beds and the repair sheds."
+        ],
+        "buildings": [
+          "green house",
+          "wind turbine",
+          "community hall"
+        ],
+        "trades": [
+          {
+            "id": "growers",
+            "word": "growers",
+            "kind": "vertical garden"
+          },
+          {
+            "id": "menders",
+            "word": "menders",
+            "kind": "repair cafe"
+          },
+          {
+            "id": "herbalists",
+            "word": "herbalists",
+            "kind": "drying rack"
+          }
+        ],
+        "elder": "assembly-speaker",
+        "residents": [
+          "mender",
+          "herbalist",
+          "grower",
+          "bee-keeper",
+          "farmer"
+        ]
+      },
+      "road": {
+        "title": "A greenway",
+        "line": "A greenway of packed earth and wildflowers runs {dirs}, shaded by fruit trees."
+      },
+      "people": [
+        "seed-carrier",
+        "courier",
+        "pedlar"
+      ]
+    }
+  ]
+}

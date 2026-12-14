@@ -16,7 +16,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
-import type { BundleDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
+import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { ensureLife, journalAdd, vowed } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
@@ -58,8 +58,8 @@ export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   const [x, y] = a.id.slice(6).split(',').map(Number) as [number, number];
   const v = c.world.regionOf(x, y).v, week = weekOf(c), op = opinion(c, a.id);
   // a shop keeps what belongs in its world: no gadgets in a fantasy town, no spells in the wasteland
-  const strange = a.genre === 'high-fantasy' ? 'tech' : a.genre === 'post-apocalypse' ? 'magic' : null;
-  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || t === strange);
+  const shuns = a.genre === 'high-fantasy' ? ['tech'] : a.genre === 'post-apocalypse' ? ['magic'] : c.registry.get<GenreDef>('genres', a.genre ?? '')?.shuns ?? [];
+  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || shuns.includes(t));
   const pool = c.registry.at<KindDef>('kinds', v).filter(sells).map((K) => K.id).sort();
   const made = (S.made ?? []).filter((k) => pool.includes(k));
   const r = stream(c.world.S, 'shop', a.id, 'stock:' + week);
@@ -106,15 +106,16 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
 }
 
 function wares(c: GameContext): Line[] {
+  const extra = c.version >= 5 ? buyHooks.flatMap((h) => h.wares?.(c) ?? []) : [];
   const at = atShop(c);
-  if (Array.isArray(at)) return at;
+  if (Array.isArray(at)) return extra.length ? extra : at;
   const { a, S, cur } = at;
   const offers = stock(c, a, S);
   const out: Line[] = [{ t: 'npc', s: S.lines.open.replace('{name}', a.name) }];
   if (!offers.length) out.push({ t: 'text', s: 'The shelves are bare this week.' });
   for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
-  return out;
+  return out.concat(extra);
 }
 
 /** Foreign money is taken at a loss: a quarter more of it than the local price. */
@@ -126,9 +127,13 @@ export function tenderFor(c: GameContext, price: number, cur: string): { amount:
   return null;
 }
 
+/** Version 5: buying what no shop keeps on a shelf (a horse at the stables, a part at a clinic). Null when not its business. */
+export const buyHooks: { buy: (c: GameContext, words: string[]) => Line[] | null; wares?: (c: GameContext) => Line[] }[] = [];
+
 function buy(c: GameContext, i: Intent): Line[] {
   if (c.version >= 4) {
     const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some' && w !== 'the');
+    if (c.version >= 5 && words.length) for (const h of buyHooks) { const r = h.buy(c, words); if (r) return r; }
     if (words.length && words.every((w) => ['house', 'home', 'empty'].includes(w))) { const h = buyHouse(c); if (h) return h; }
     if (words.length) { const m = merchantBuy(c, words); if (m) return m; }
   }
@@ -200,7 +205,8 @@ function train(c: GameContext, i: Intent): Line[] {
   }
   const R = roles.find((x) => x.id === w || x.word === w || x.word.startsWith(w));
   if (R) {
-    if (p.role === R.id || (p.unlocked?.abilities ?? []).some((x) => (R.abilities ?? []).includes(x)) && (R.abilities ?? []).every((x) => (p.unlocked?.abilities ?? []).includes(x))) return say('You already know the ways of a ' + R.word + '.');
+    const rs = (R as { spells?: string[] }).spells ?? [];
+    if (p.role === R.id || [...(R.abilities ?? []), ...rs].length > 0 && (R.abilities ?? []).every((x) => (p.unlocked?.abilities ?? []).includes(x)) && rs.every((x) => (p.unlocked?.spells ?? []).includes(x))) return say('You already know the ways of a ' + R.word + '.');
     const fee = tenderFor(c, TRAIN_FEE, cur);
     if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'train ' + R.id)) return say('That costs ' + money(TRAIN_FEE, cur) + ', and you haven\'t got it.');
     const out: Line[] = [];
@@ -211,7 +217,12 @@ function train(c: GameContext, i: Intent): Line[] {
       // wide growth: a second way's abilities, never its stats
       const u = (p.unlocked ??= {});
       u.abilities = [...new Set([...(u.abilities ?? []), ...(R.abilities ?? [])])];
-      out.push({ t: 'text', s: a.name + ' shows you what a ' + R.word + ' knows. You learn ' + list((R.abilities ?? []).map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('abilities', x)?.word ?? x)) + '.' });
+      // version 5: a way can teach spells as well as abilities
+      const sp = (R as { spells?: string[] }).spells ?? [];
+      if (sp.length) u.spells = [...new Set([...(u.spells ?? []), ...sp])];
+      const learnt = [...(R.abilities ?? []).map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('abilities', x)?.word ?? x),
+        ...sp.map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('spells', x)?.word ?? x)];
+      out.push({ t: 'text', s: a.name + ' shows you what a ' + R.word + ' knows. You learn ' + list(learnt) + '.' });
     }
     c.player.turn += 4;
     like(c, a.id, 3);

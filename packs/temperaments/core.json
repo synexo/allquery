@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/temperaments.schema.json",
+  "pack": "core",
+  "kind": "temperaments",
+  "since": 5,
+  "description": "How a deity takes what mortals do (version 5): how fast favour rises and falls, and how low it may fall before the deity curses someone.",
+  "entries": [
+    {
+      "id": "kindly",
+      "word": "kindly",
+      "gain": 1.5,
+      "loss": 0.5,
+      "wrath": -9,
+      "line": "slow to anger and quick to forgive"
+    },
+    {
+      "id": "stern",
+      "word": "stern",
+      "gain": 1.0,
+      "loss": 1.0,
+      "wrath": -6,
+      "line": "fair, but never forgets a slight"
+    },
+    {
+      "id": "jealous",
+      "word": "jealous",
+      "gain": 1.0,
+      "loss": 1.5,
+      "wrath": -5,
+      "line": "jealous of every prayer said to another"
+    },
+    {
+      "id": "fickle",
+      "word": "fickle",
+      "gain": 1.5,
+      "loss": 1.5,
+      "wrath": -6,
+      "line": "changeable as the weather"
+    },
+    {
+      "id": "wrathful",
+      "word": "wrathful",
+      "gain": 0.75,
+      "loss": 2.0,
+      "wrath": -4,
+      "line": "quick to anger and slow to forget"
+    },
+    {
+      "id": "aloof",
+      "word": "aloof",
+      "gain": 0.5,
+      "loss": 0.5,
+      "wrath": -10,
+      "line": "distant, and hard to move either way"
+    }
+  ]
+}

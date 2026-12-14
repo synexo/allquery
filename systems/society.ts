@@ -14,6 +14,8 @@
  * they woke are drawn from the server's key. Without the key (an offline game)
  * there are no traps and the past stays dark.
  */
+import { lawlessHere } from '../engine/regionals.js';
+import { byOrder, historyText, ruleSentence, rulerNow, rulesHere } from './throne.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -24,7 +26,7 @@ import type { LawDef } from '../engine/society.js';
 import type { TravellerDef, Traveller, Whereabouts, Journey } from '../engine/travellers.js';
 import { budget } from '../engine/travellers.js';
 import { ensureLife, hurt, journalAdd, stats } from '../engine/life.js';
-import { check, practise, skillLevel, NEED_MAX } from '../engine/body.js';
+import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.js';
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick, stream } from '../engine/streams.js';
@@ -78,6 +80,8 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
   if (!v4(c)) return [];
   const L = lawsHere(c).find((l) => l.act === act);
   if (!L) return [];
+  // version 5: nobody keeps the law in uproar, and a ruler is above their own
+  if (c.version >= 5 && (lawlessHere(c) || rulesHere(c))) return [];
   const h = here(c);
   const seen = !!h.rm.settlement || !!c.actorHere();
   if (!seen) return [];
@@ -87,6 +91,19 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
   const cur = localCurrency(c);
   return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(L.fine, cur) + '. Type pay fine to settle it.' }];
 }
+
+/** Version 5: a fine for a law that isn't in the realm's code but in force for a while (quarantine). Seen only in town or by someone. */
+export function levyFine(c: GameContext, amount: number, deed: string, what: string, line: string): Line[] {
+  if (c.version >= 5 && (lawlessHere(c) || rulesHere(c))) return [];
+  const h = here(c);
+  if (!h.on || (!h.rm.settlement && !c.actorHere())) return [];
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + amount });
+  recordDeed(c, deed, what);
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: line + ' You owe a fine of ' + money(amount, localCurrency(c)) + '. Type pay fine to settle it.' }];
+}
+/** Version 5: laws in force for a while (a quarantine), added to the laws a realm keeps. */
+export const lawHooks: ((c: GameContext) => Line[])[] = [];
 
 /** A tariff, where one is in force: the tax on a purchase, paid to the realm. Returns the tax charged (0 if none). */
 export function tariff(c: GameContext, price: number, cur: string): number {
@@ -102,12 +119,12 @@ function laws(c: GameContext): Line[] {
   const h = here(c);
   if (!h.on) return say('Nobody here talks of laws you can make sense of.');
   const rs = c.world.society.regionSociety(h.rx, h.ry), R = rs.realm;
-  const ruler = c.chronicle.rulerOn(R, today(c));
   const out: Line[] = [{ t: 'title', s: cap(R.title) }];
-  out.push({ t: 'text', s: cap(ruler.name) + ' rules as ' + ruler.title + ', from the ' + R.government.seat + ' in ' + c.world.regionName(...R.seat) + '.' });
+  out.push({ t: 'text', s: ruleSentence(c, R) });
   const ls = rs.laws;
   if (!ls.length) out.push({ t: 'text', s: 'Out here the law is thin; nobody enforces much.' });
   for (const l of ls) out.push({ t: 'text', s: l.line + (l.where === 'settlement' ? ' (in towns)' : '') });
+  if (c.version >= 5) for (const hk of lawHooks) out.push(...hk(c));
   const owed = finesOwed(c, R.faction);
   if (owed) out.push({ t: 'dim', s: 'You owe ' + money(owed, localCurrency(c)) + ' in fines here.' });
   const wars = c.chronicle.warsOf(R, today(c));
@@ -134,7 +151,7 @@ function news(c: GameContext): Line[] {
   for (const t of travellersHere(c)) if (t.w.phase !== 'robbed') out.push({ t: 'npc', s: travellerLine(c, t, 'talk') });
   // the realm's recent history, and plagues near
   const R = c.world.society.realmOf(h.rx, h.ry);
-  for (const e of c.chronicle.events(R, Math.max(0, today(c) - SEASON_DAYS), today(c)).slice(-3)) out.push({ t: 'text', s: e.text });
+  for (const e of c.chronicle.events(R, Math.max(0, today(c) - SEASON_DAYS), today(c), c.store).slice(-3)) out.push({ t: 'text', s: historyText(c, e.text) });
   for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c))) out.push({ t: 'text', s: e.outbreak.disease.line });
   const wars = c.chronicle.warsOf(R, today(c));
   if (wars.length) out.push({ t: 'text', s: 'There is war with ' + list(wars.map((w) => w.name)) + '.' });
@@ -206,6 +223,7 @@ export function unnoticed(c: GameContext, creatureId: string): boolean {
 function sneak(c: GameContext): Line[] {
   if (!v4(c)) return say('You move as quietly as you can.');
   ensureLife(c);
+  if (c.version >= 5 && !c.player.sneaking && (c.player.buffs?.glowing ?? 0) > c.player.turn) return say('You are glowing too brightly to sneak anywhere.');
   c.player.sneaking = !c.player.sneaking;
   if (!c.player.sneaking) return say('You stop creeping and walk openly.');
   return say('You keep low and move quietly.' + (c.lightHere() === 'bright' ? ' It is hard to hide in this light.' : ''));
@@ -254,10 +272,11 @@ interface TrapDef { id: string; word: string; genres: string[]; damage: number; 
 export function trapAt(c: GameContext, key: string): Resolved<TrapDef> | null {
   if (!v4(c) || !c.secrets) return null;
   const [x, y, z] = xyz(key);
-  if (z !== -1 || c.world.regionOf(x, y).v < 4) return null;
+  const v = c.world.regionOf(x, y).v;
+  if (z !== -1 || v < 4) return null;
   const rm = c.world.room(x, y, z);
   if (!rm.exists) return null;
-  for (const T of c.registry.at<TrapDef>('traps', 4)) {
+  for (const T of c.registry.at<TrapDef>('traps', v)) {
     if (rm.genre && !T.genres.includes(rm.genre)) continue;
     if (c.secrets.draw('trap:' + T.id, key, 'present') < T.chance) return T;
   }
@@ -383,6 +402,8 @@ function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
   if (!h.on || h.z !== 0) return out;
   for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c))) {
     const E = e.outbreak.disease;
+    // version 5: a body changed against it (a rad-proof mutation, a blessing) doesn't catch it
+    if (c.version >= 5 && E.cure.some((t) => t !== 'medicine' && selfTags(c.registry, c.player, c.player.turn).includes(t))) continue;
     // close quarters (air, touch, belief) spread in towns; water and bites in the wild
     const town = !!h.rm.settlement;
     const via = E.transmission.some((t) => (town ? ['air', 'touch', 'belief', 'data'] : ['water', 'bite']).includes(t));
@@ -400,6 +421,19 @@ function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
 // ---------------------------------------------------------------- property
 
 export const HOUSE_PRICE = 120, UPKEEP = 5, SQUAT_WEEKS = 3;
+/** A home someone built (version 5) falls to ruin when its owner stays away this many weeks. */
+export const RUIN_WEEKS = 4;
+export interface HomeOwner { pid: string; week: number; built?: boolean }
+/** The built home in this room, if any (version 5): who owns it, and whether it is yours, in ruins or closed to others. */
+export function builtHomeHere(c: GameContext): { id: string; name: string; own: HomeOwner | null; mine: boolean; ruined: boolean; closed: boolean } | null {
+  const H = c.roomThings(c.key()).find((o) => o.id.startsWith('build:') && c.store.prop(o.id, 'owner'));
+  if (!H) return null;
+  const own = c.store.prop(H.id, 'owner') as HomeOwner;
+  const ruined = weekOf(c) - own.week >= RUIN_WEEKS;
+  return { id: H.id, name: H.name, own, mine: own.pid === c.player.id && !ruined, ruined, closed: c.store.prop(H.id, 'rules') === 'closed' };
+}
+/** Version 5: the home verb in a room with a built home (building answers it). */
+export const homeHooks: ((c: GameContext) => Line[] | null)[] = [];
 const ownerOf = (c: GameContext, id: string) => c.store.prop(id, 'owner') as { pid: string; week: number } | null | undefined;
 /** The house in this room, if one stands here. */
 function houseHere(c: GameContext) { return c.roomThings(c.key()).find((o) => o.kind === 'empty house') ?? null; }
@@ -408,6 +442,7 @@ function lapsed(c: GameContext, own: { pid: string; week: number }): boolean { r
 /** The player owns the house in this room (and it hasn't lapsed). */
 export function ownsHere(c: GameContext): boolean {
   if (!v4(c)) return false;
+  if (c.version >= 5 && builtHomeHere(c)?.mine) return true;
   const H = houseHere(c);
   const own = H ? ownerOf(c, H.id) : null;
   return !!own && own.pid === c.player.id && !lapsed(c, own);
@@ -428,6 +463,7 @@ export function buyHouse(c: GameContext): Line[] | null {
 
 function homeVerb(c: GameContext): Line[] {
   if (!v4(c)) return say('You have no home but the road.');
+  if (c.version >= 5) for (const h of homeHooks) { const r = h(c); if (r) return r; }
   const H = houseHere(c);
   const cur = localCurrency(c);
   if (H) {
@@ -479,14 +515,13 @@ export function pastOf(c: GameContext): Past | null {
   const [sx, sy] = c.world.start();
   const R = c.world.regionOf(sx, sy);
   const g = c.world.room(sx, sy, 0).genre ?? 'wild';
-  const all = c.registry.at<BackstoryDef>('backstories', 4);
+  const all = c.registry.at<BackstoryDef>('backstories', Math.max(4, R.v));
   const opts = all.filter((b) => b.genres.includes(g));
   const story = pick(c.secrets.stream('past', c.player.id, 'story'), opts.length ? opts : all);
   const homes = c.world.places.near(sx, sy, 3).filter((e) => e.type === 'settlement');
   if (!homes.length || !story) return null;
   const home = pick(c.secrets.stream('past', c.player.id, 'home'), homes.slice().sort((a, b) => (a.id < b.id ? -1 : 1)));
   const sq = c.world.room(home.x, home.y, 0);
-  void R;
   return { story, home: { id: home.id, name: home.name, x: home.x, y: home.y }, kin: sq.actor?.name ?? '' };
 }
 const knowsPast = (c: GameContext, f: string) => (c.player.past ?? []).includes(f);
@@ -543,13 +578,13 @@ function history(c: GameContext): Line[] {
   const R = c.world.society.realmOf(h.rx, h.ry);
   const out: Line[] = [{ t: 'title', s: 'The chronicle of ' + R.name }];
   const written = c.chronicle.recorded(c.store, R.id);
-  const rows = written.length ? written : c.chronicle.events(R, today(c) - 2 * 48, today(c));
+  const rows = written.length ? written : c.chronicle.events(R, today(c) - 2 * 48, today(c), c.store);
   const y0 = c.chronicle.yearOf(today(c));
   const when = (day: number) => { const n = y0 - c.chronicle.yearOf(day); return n <= 0 ? 'This year' : n === 1 ? 'Last year' : n + ' years ago'; };
-  for (const e of rows.slice(-8)) out.push({ t: 'text', s: when(e.day) + ': ' + e.text });
+  for (const e of rows.slice(-8)) out.push({ t: 'text', s: when(e.day) + ': ' + historyText(c, e.text) });
   if (!rows.length) out.push({ t: 'text', s: 'Nothing worth writing down has happened in living memory.' });
-  const ruler = c.chronicle.rulerOn(R, today(c));
-  out.push({ t: 'dim', s: 'Now ' + ruler.name + ' rules as ' + ruler.title + '.' });
+  const r = rulerNow(c, R);
+  out.push({ t: 'dim', s: r.vacant ? ruleSentence(c, R, r) : r.player === c.player.id ? 'Now you rule as ' + r.title + '.' : 'Now ' + r.name + ' rules as ' + r.title + '.' });
   return out;
 }
 
@@ -604,7 +639,13 @@ function travellerLine(c: GameContext, s: Seen, line?: 'talk'): string {
   const robbedAt = j.path[j.robbedAt] ? xyz(j.path[j.robbedAt]!) : [s.t.home.x, s.t.home.y];
   const place = c.world.regionName(...c.world.regionCoords(robbedAt[0]!, robbedAt[1]!));
   return tpl.replace('{name}', s.t.name).replace('{word}', D.word).replace('{beast}', beast).replace('{load}', load)
-    .replace('{heading}', heading).replace('{dest}', target.name).replace('{from}', s.t.home.name).replace('{place}', place);
+    .replace('{heading}', heading).replace('{dest}', target.name).replace('{from}', s.t.home.name).replace('{place}', place)
+    .replace('{faith}', () => faithOf(c, s.t.home));
+}
+/** The god a traveller's home keeps faith with (version 5 pilgrims speak of it): the patron of its region. */
+function faithOf(c: GameContext, home: { x: number; y: number }): string {
+  const g = c.world.powers.patronAt(...c.world.regionCoords(home.x, home.y));
+  return g ? g.name : 'the old gods';
 }
 
 /** Buy goods from a merchant here (town buy calls this when the words match their goods). */
@@ -620,7 +661,9 @@ export function merchantBuy(c: GameContext, words: string[]): Line[] | null {
     const cur = localCurrency(c);
     const price = Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2));
     if (!pay(c, playerAccount(c.player.id), actorAccount(s.t.id), price, cur, 'goods ' + left[0])) return say(s.t.name + ' wants ' + money(price, cur) + ' for ' + an(j.goods) + '. You can\'t pay that.');
-    c.record({ op: 'spawn', id: left[0]!, kind: j.goods, at: c.invKey, v: c.version, source: 'trade:' + s.t.id });
+    // spawned where you stand and handed over (a spawn straight into a pack is never listed in it)
+    c.record({ op: 'spawn', id: left[0]!, kind: j.goods, at: c.key(), v: c.version, source: 'trade:' + s.t.id });
+    c.transfer(left[0]!, c.key(), c.invKey);
     const tax = tariff(c, price, cur);
     return say('You buy ' + an(j.goods) + ' from ' + s.t.name + ' for ' + money(price, cur) + (tax ? ', and ' + money(tax, cur) + ' tariff' : '') + '.');
   }
@@ -660,8 +703,8 @@ export function boardText(c: GameContext, kind: string): Line[] | null {
   if (!h.on) return null;
   if (kind === 'notice board') {
     const ls = lawsHere(c);
-    const R = c.world.society.realmOf(h.rx, h.ry), ruler = c.chronicle.rulerOn(R, today(c));
-    return [{ t: 'title', s: 'By order of ' + ruler.name + ', ' + ruler.title + ' of ' + R.name },
+    const R = c.world.society.realmOf(h.rx, h.ry);
+    return [{ t: 'title', s: byOrder(c, R) },
       ...(ls.length ? ls.map((l) => ({ t: 'text' as const, s: l.line })) : [{ t: 'text' as const, s: 'The board is bare of laws; only old nail holes.' }])];
   }
   // the market board: what merchants bring this week, and where the money went
