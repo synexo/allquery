@@ -49,7 +49,7 @@ describe('the intent model', () => {
       : p));
     const held = reg.all<ParaphraseDef>('paraphrases').flatMap((e) => e.phrases.filter((_, i) => i % 5 === 2).map((ph) => [fillSlots(ph), e.verb] as const));
     const r2 = registryFrom(files);
-    const m = intentModel(r2, createParser(r2, 4).verbs, parser.filler);
+    const m = intentModel(r2, createParser(r2, r2.latest).verbs, parser.filler);
     let top1 = 0, top3 = 0;
     for (const [s, verb] of held) {
       const g = classify(m, s, parser.filler).map((x) => x.verb);

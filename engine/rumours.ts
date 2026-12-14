@@ -86,6 +86,8 @@ export function rumourAt(c: GameContext, d: DeedDelta, rx: number, ry: number, n
     else if (k.field === 'who') blur = true;
     else if (k.field === 'where') { const r = stream(c.world.S, 'rumour', d.did, 'drift:' + i); drift = [dx + (r() < 0.5 ? -1 : 1), dy + (r() < 0.5 ? -1 : 1)]; }
   }
+  // a planted rumour is told as it was whispered: nobody knows who started it, and nobody knows if it is true
+  if (d.act === 'plant') return { deed: d, def, arrived, hops, text: 'They say ' + d.what + '.', truth: 0, swell: 0 };
   const who = blur ? 'a stranger' : c.nameOfPlayer(d.who) === 'you' ? 'you' : c.nameOfPlayer(d.who);
   const where = drift ? c.world.regionName(drift[0], drift[1]) : d.place;
   const v = def.verbs[Math.min(verb, def.verbs.length - 1)]!;

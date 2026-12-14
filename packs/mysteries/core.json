@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/mysteries.schema.json",
+  "pack": "core",
+  "kind": "mysteries",
+  "since": 5,
+  "description": "How the clues to a lost artifact read in each kind of place: a mark at the heart of the place it was lost, and turned earth where it lies.",
+  "entries": [
+    {
+      "id": "stone",
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "supernatural",
+        "utopia",
+        "solarpunk"
+      ],
+      "heart": "An old standing stone here is cut with letters.",
+      "says": "The letters read: \"{name} sleeps {dist} paces to the {dir}.\"",
+      "worn": "The letters on the stone are too worn to read.",
+      "near": "The ground here was turned over long ago, and the grass grows oddly."
+    },
+    {
+      "id": "cairn",
+      "genres": [
+        "wild",
+        "weird-west",
+        "post-apocalypse",
+        "nuclear-wastes",
+        "pirates"
+      ],
+      "heart": "A cairn of stones marks this spot, with a flat stone scratched on top.",
+      "says": "Scratched on the stone: \"{name}, {dist} paces {dir}.\"",
+      "worn": "Whatever was scratched on the stone has weathered away.",
+      "near": "The earth here sounds hollow underfoot."
+    },
+    {
+      "id": "plaque",
+      "genres": [
+        "steampunk",
+        "space-opera",
+        "robots",
+        "cyberpunk"
+      ],
+      "heart": "A dented plaque is bolted to something here, its lettering half rubbed off.",
+      "says": "What's left of the plaque reads: \"{name}: {dist} units {dir}.\"",
+      "worn": "The plaque has been rubbed blank.",
+      "near": "A faint hum comes from under your feet."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/artifacts.schema.json",
+  "pack": "core",
+  "kind": "artifacts",
+  "since": 5,
+  "description": "Named artifacts (version 5): one may come out of each event of deep history, made by someone and lost by someone else. Where it lies is a secret; clues point to it.",
+  "entries": [
+    {
+      "id": "blade",
+      "kind": "ancient blade",
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "wild",
+        "pirates",
+        "supernatural"
+      ],
+      "nouns": [
+        "Blade",
+        "Sword",
+        "Edge",
+        "Fang"
+      ],
+      "words": [
+        "blade",
+        "sword",
+        "edge",
+        "fang"
+      ]
+    },
+    {
+      "id": "crown",
+      "kind": "old crown",
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "steampunk",
+        "utopia",
+        "pirates"
+      ],
+      "nouns": [
+        "Crown",
+        "Circlet",
+        "Diadem"
+      ],
+      "words": [
+        "crown",
+        "circlet",
+        "diadem"
+      ]
+    },
+    {
+      "id": "codex",
+      "kind": "lost codex",
+      "genres": [
+        "high-fantasy",
+        "supernatural",
+        "mythology",
+        "sword-sorcery",
+        "solarpunk",
+        "utopia"
+      ],
+      "nouns": [
+        "Codex",
+        "Book",
+        "Testament"
+      ],
+      "words": [
+        "codex",
+        "book",
+        "testament"
+      ]
+    },
+    {
+      "id": "core",
+      "kind": "prototype core",
+      "genres": [
+        "cyberpunk",
+        "space-opera",
+        "robots",
+        "utopia",
+        "nuclear-wastes",
+        "post-apocalypse",
+        "solarpunk"
+      ],
+      "nouns": [
+        "Core",
+        "Engine",
+        "Heart"
+      ],
+      "words": [
+        "core",
+        "engine",
+        "heart"
+      ]
+    },
+    {
+      "id": "idol",
+      "kind": "relic idol",
+      "genres": [
+        "mythology",
+        "supernatural",
+        "wild",
+        "weird-west",
+        "pirates",
+        "post-apocalypse",
+        "nuclear-wastes"
+      ],
+      "nouns": [
+        "Idol",
+        "Effigy",
+        "Saint"
+      ],
+      "words": [
+        "idol",
+        "effigy",
+        "saint"
+      ]
+    },
+    {
+      "id": "compass",
+      "kind": "star compass",
+      "genres": [
+        "space-opera",
+        "steampunk",
+        "pirates",
+        "weird-west",
+        "robots",
+        "cyberpunk"
+      ],
+      "nouns": [
+        "Compass",
+        "Lodestar",
+        "Needle"
+      ],
+      "words": [
+        "compass",
+        "lodestar",
+        "needle"
+      ]
+    }
+  ]
+}

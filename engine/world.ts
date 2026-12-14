@@ -26,6 +26,7 @@ import { cap, compass, distWord, fill, list } from './text.js';
 import { createGenres } from './genre.js';
 import { createSociety } from './society.js';
 import { createPowers } from './powers.js';
+import { createLore } from './lore.js';
 import { createPlaces, type Settlement } from './places.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
@@ -215,6 +216,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   });
   // version 5: the pantheon, power sources and portals (a fixed draw; never pins)
   const powers = createPowers({ S, reg, genres, places, regionSize: REGION_SIZE, rawBiome, biomeDef, nameFrom });
+  // version 5: artifacts, legends, myths and feast days (a fixed draw from deep history; never pins)
+  const lore = createLore({ S, reg, places, regionSize: REGION_SIZE, nameFrom, regionName, pantheon: powers.pantheon });
 
   /** The site (landmark or minor feature) at a ground cell, if any. */
   function siteAt(x: number, y: number): Resolved<SiteDef> | null {
@@ -462,6 +465,9 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       };
       if (material) t.material = material;
       if (K.mass) t.mass = true;
+      // a named artifact goes by its own name, and its examine tells its story
+      const A = lore.artifactByThing(id);
+      if (A) { t.adj = ''; t.name = A.name; t.examine = K.examine[0] + ' ' + lore.provenance(A); }
       if (K.container) {
         const r = stream(S, 'object', id, 'contents');
         const n = int(r, K.container.min, K.container.max);
@@ -599,7 +605,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   return {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
-    genres, places, society, powers,
+    genres, places, society, powers, lore,
     findWater, findSite, start, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,

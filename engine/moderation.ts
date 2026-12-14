@@ -13,7 +13,7 @@ import type { Registry } from './packs.js';
 
 export interface ModerationDef { id: string; words: string[]; [k: string]: unknown }
 
-export const LIMITS = { name: 40, carve: 60, report: 200 } as const;
+export const LIMITS = { name: 40, carve: 60, report: 200, rumour: 100 } as const;
 
 export type TextCheck = { ok: true; text: string } | { ok: false; reason: string };
 

@@ -7,6 +7,7 @@
  * genre's costumes. Answers come from the dialogue grammar (packs/text/dialogue).
  * A question nobody here could answer goes to the gap log.
  */
+import { loreHooks } from '../engine/lore.js';
 import type { Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Actor } from '../engine/world.js';
@@ -49,6 +50,8 @@ export function askPerson(c: GameContext, a: Actor, topic: string[]): Line[] {
   c.q('knows(actor ' + a.name + ', ' + (words.join(' ') || 'nothing') + ')');
   if (!words.length) return reply('Ask me about something, then. This place, the roads, the old days.');
   const w = words[words.length - 1]!, all = words.join(' ');
+  const lore = loreHooks.ask?.(c, a, words);
+  if (lore) return lore;
   const home = a.home ? W.places.index(...a.homeRegion!).find((e) => e.id === a.home) : undefined;
   if (SELF.includes(w) || w === a.name.toLowerCase()) {
     const trait = c.registry.require<TraitDef>('traits', a.trait);

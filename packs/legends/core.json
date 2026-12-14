@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/legends.schema.json",
+  "pack": "core",
+  "kind": "legends",
+  "since": 5,
+  "description": "How old stories drift as they are retold (version 5): each generation, in each region the story passes through, it may change in one of these ways.",
+  "entries": [
+    {
+      "id": "forgotten-name",
+      "weight": 3,
+      "field": "who",
+      "line": "The name has been forgotten."
+    },
+    {
+      "id": "older",
+      "weight": 2,
+      "field": "when",
+      "line": "It is told as far older than it is."
+    },
+    {
+      "id": "elsewhere",
+      "weight": 2,
+      "field": "where",
+      "line": "It is told as happening somewhere else."
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import type { KindDef, GenreDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
 import type { ConversionDef, CurseDef, Deity, DomainDef, HackDef, PortalDef, SourceDef, SpellDef, TemperamentDef } from '../engine/powers.js';
 import { POWERS_V, powerHooks } from '../engine/powers.js';
+import { loreHooks } from '../engine/lore.js';
 import { available, spend, gain, regen, afflict, liftable, liftCurse, blocked, poolMax, holders, v5 } from '../engine/powerplay.js';
 import { check, practise, skillLevel } from '../engine/body.js';
 import { ensureLife, heal, stats, journalAdd } from '../engine/life.js';
@@ -447,7 +448,10 @@ function pray(c: GameContext, i: Intent): Line[] {
     c.record({ op: 'set', id: g.id, prop: key, value: dayOf(c) });
     const got = gain(c, 'faith', 3);
     if (got) out.push({ t: 'dim', s: 'Your faith rises by ' + got + '.' });
-    out.push(...shift(c, g, 1));
+    // on the god's feast day, prayer counts double
+    const feast = loreHooks.feast?.(c, g) ?? false;
+    if (feast) out.push({ t: 'dim', s: 'It is ' + g.name + "'s feast day, and your prayer is heard twice over." });
+    out.push(...shift(c, g, feast ? 2 : 1));
   } else out.push({ t: 'dim', s: 'You have prayed to ' + g.name + ' today already.' });
   for (const C of liftable(c, 'pray', [], favourOf(c, g))) out.push(...liftCurse(c, C));
   c.player.turn += 1;

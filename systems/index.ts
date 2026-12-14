@@ -14,5 +14,6 @@ import { townSystem } from './town.js';
 import { questsSystem } from './quests.js';
 import { societySystem } from './society.js';
 import { powersSystem } from './powers.js';
+import { loreSystem } from './lore.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem];

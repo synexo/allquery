@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/artworks.schema.json",
+  "pack": "core",
+  "kind": "artworks",
+  "since": 5,
+  "description": "Works of art people make in towns (version 5): what form they take in each kind of place, and what they are about.",
+  "entries": [
+    {
+      "id": "mural",
+      "form": "mural",
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "utopia",
+        "solarpunk",
+        "wild"
+      ],
+      "about": "history",
+      "line": "A painted mural on a wall here shows how {about}."
+    },
+    {
+      "id": "statue",
+      "form": "statue",
+      "genres": [
+        "mythology",
+        "utopia",
+        "steampunk",
+        "high-fantasy",
+        "space-opera"
+      ],
+      "about": "god",
+      "line": "A weathered statue of {about} stands here."
+    },
+    {
+      "id": "song",
+      "form": "song",
+      "genres": [
+        "pirates",
+        "weird-west",
+        "wild",
+        "sword-sorcery",
+        "post-apocalypse",
+        "supernatural"
+      ],
+      "about": "deed",
+      "line": "Someone is singing a song about how {about}."
+    },
+    {
+      "id": "play",
+      "form": "play",
+      "genres": [
+        "high-fantasy",
+        "steampunk",
+        "utopia",
+        "supernatural"
+      ],
+      "about": "ruler",
+      "line": "A bill posted here announces a play about {about}."
+    },
+    {
+      "id": "hologram",
+      "form": "hologram",
+      "genres": [
+        "cyberpunk",
+        "space-opera",
+        "robots",
+        "nuclear-wastes"
+      ],
+      "about": "history",
+      "line": "A flickering hologram here replays how {about}."
+    }
+  ]
+}

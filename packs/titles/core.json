@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/titles.schema.json",
+  "pack": "core",
+  "kind": "titles",
+  "since": 5,
+  "description": "Titles people give a character when news of enough of their deeds has reached them (version 5). The highest title by rank wins.",
+  "entries": [
+    {
+      "id": "finder",
+      "act": "unearth",
+      "min": 1,
+      "rank": 5,
+      "title": "the Finder",
+      "line": "They say you found what was lost."
+    },
+    {
+      "id": "pathfinder",
+      "act": "discover",
+      "min": 2,
+      "rank": 3,
+      "title": "the Pathfinder",
+      "line": "They say you have walked where the old stories happened."
+    },
+    {
+      "id": "slayer",
+      "act": "kill",
+      "min": 8,
+      "rank": 4,
+      "title": "the Slayer",
+      "line": "They say many beasts have fallen to you."
+    },
+    {
+      "id": "devout",
+      "act": "pray",
+      "min": 6,
+      "rank": 2,
+      "title": "the Devout",
+      "line": "They say you pray at every shrine."
+    },
+    {
+      "id": "generous",
+      "act": "offer",
+      "min": 4,
+      "rank": 2,
+      "title": "the Generous",
+      "line": "They say you give to the gods freely."
+    },
+    {
+      "id": "wishmaker",
+      "act": "wish",
+      "min": 3,
+      "rank": 4,
+      "title": "the Wishmaker",
+      "line": "They say wishes come true around you."
+    },
+    {
+      "id": "ghost",
+      "act": "hack",
+      "min": 4,
+      "rank": 3,
+      "title": "the Ghost",
+      "line": "They say no lock or system keeps you out."
+    },
+    {
+      "id": "wanderer",
+      "act": "traverse",
+      "min": 2,
+      "rank": 3,
+      "title": "the Wanderer",
+      "line": "They say you walk between worlds."
+    },
+    {
+      "id": "outlaw",
+      "act": "break-law",
+      "min": 4,
+      "rank": 4,
+      "title": "the Outlaw",
+      "line": "They say you answer to no law."
+    },
+    {
+      "id": "poet",
+      "act": "compose",
+      "min": 2,
+      "rank": 2,
+      "title": "the Poet",
+      "line": "They say your songs are sung in the inns."
+    }
+  ]
+}

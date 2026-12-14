@@ -271,6 +271,8 @@ export class DeltaStore {
   }
   prop(id: string, prop: string): unknown { return this.props.get(id)?.get(prop); }
   /** Has anything been set on this id? (an actor or thing with a record of its own) */
+  /** Every prop set on one id, in the order first set (lists of works, holidays and the like). */
+  propsOf(id: string): [string, unknown][] { return [...(this.props.get(id) ?? new Map<string, unknown>()).entries()]; }
   changed(id: string): boolean { return (this.props.get(id)?.size ?? 0) > 0; }
   carvings(at: string): PlayerText[] { return this.carved.get(at) ?? []; }
   nameOf(at: string): PlayerText | undefined { return this.names.get(at); }

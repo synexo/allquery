@@ -226,8 +226,8 @@ export function createGame(save: Save, opts: GameOptions) {
     }
     if (words[0] === 'all' || words[0] === 'everything') return pool.length ? { list: pool, all: true } : { err: 'There is nothing here.', all: true };
     const phrase = words.join(' ');
-    let m = pool.filter((s) => s.o.name === phrase || s.o.noun === phrase);
-    if (!m.length) m = pool.filter((s) => words.every((w) => s.o.name.split(/[\s-]+/).some((p) => p.startsWith(w) && w.length >= 2) || s.o.name.includes(w)));
+    let m = pool.filter((s) => s.o.name.toLowerCase() === phrase || s.o.noun === phrase || s.o.name.toLowerCase() === 'the ' + phrase);
+    if (!m.length) m = pool.filter((s) => { const nm = s.o.name.toLowerCase(); return words.every((w) => nm.split(/[\s-]+/).some((p) => p.startsWith(w) && w.length >= 2) || nm.includes(w)); });
     if (!m.length) return { err: 'You see no ' + phrase + ' here.' };
     if (m.length > 1) {
       const names = [...new Set(m.map((s) => s.o.name))];
@@ -476,6 +476,8 @@ export function createGame(save: Save, opts: GameOptions) {
       out = out.concat(fireEvents());
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }
+    // version 5: a named thing already carries its article ("the Sword of Belo"), so drop the one put before it
+    if (version >= 5) for (const l of out) if (typeof l.s === 'string' && / the [A-Z]/.test(l.s)) l.s = l.s.replace(/\b(?:[Tt]he|[Aa]n?) (?=the [A-Z])/g, '');
     return { lines: out, queries: Q };
   }
 

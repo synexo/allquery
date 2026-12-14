@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 5,
+  "description": "Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour.",
+  "entries": [
+    {
+      "id": "unearth",
+      "values": {
+        "valour": 1,
+        "honesty": 1
+      },
+      "verbs": [
+        "unearthed",
+        "dug up"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}, which had been lost for an age"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "discover",
+      "values": {
+        "valour": 1
+      },
+      "verbs": [
+        "found the old place of",
+        "walked into the legend of"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "compose",
+      "values": {
+        "generosity": 1
+      },
+      "verbs": [
+        "made",
+        "wrote"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}, and everyone sings it"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "deface",
+      "values": {
+        "loyalty": -1,
+        "lawfulness": -1
+      },
+      "verbs": [
+        "defaced",
+        "spoiled"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} for no reason at all"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "plant",
+      "values": {},
+      "verbs": [
+        "say"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": true
+    }
+  ]
+}
