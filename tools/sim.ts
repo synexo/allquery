@@ -295,7 +295,8 @@ export interface SimReport {
   days: number;
 }
 
-function textOf(m: Message[]): string { return m.filter((x) => x.kind === 'text').map((x) => (x as { text: string }).text).join('\n'); }
+/** What a text-only player reads: text, and pictures of one thing in words (scenes are left out, as before). */
+function textOf(m: Message[]): string { return m.map((x) => (x.kind === 'text' ? x.text : x.kind === 'art' ? x.alt : null)).filter((t): t is string => t !== null).join('\n'); }
 
 function nounsFrom(text: string): string[] {
   const out = new Set<string>();
@@ -325,6 +326,14 @@ function checkTurn(r: TurnResult, input: string, fail: (m: string) => void): voi
     } else if (m.kind === 'scene') {
       if (!m.scene || typeof m.scene.biome !== 'string') fail('scene without a biome for "' + input + '"');
       if (typeof m.alt !== 'string' || m.alt.length < 10) fail('a picture with no words for screen readers after "' + input + '"');
+    } else if (m.kind === 'art') {
+      if (typeof m.alt !== 'string' || m.alt.length < 10 || /undefined|NaN|\[object /.test(m.alt)) fail('a picture with no words, or broken words, after "' + input + '": ' + m.alt);
+      if (m.art.view === 'map') {
+        const w = m.art.rows[0]?.length ?? 0;
+        if (!m.art.rows.length || m.art.rows.some((r) => r.length !== w)) fail('a map with uneven rows after "' + input + '"');
+        for (const r of m.art.rows) for (const ch of r) if (!(ch in m.art.legend)) fail('a map cell with no colour (' + ch + ') after "' + input + '"');
+        if (!m.art.marks.some((k) => k.mark === 'you')) fail('a map without you on it after "' + input + '"');
+      }
     } else fail('unknown message kind ' + (m as { kind: string }).kind);
   }
   const s = r.status;

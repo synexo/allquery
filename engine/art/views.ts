@@ -1,0 +1,101 @@
+/**
+ * The other zoom levels (stage 4): the world map, a region map, the local map,
+ * a close-up of one thing, and a portrait of one person. Each is a plain data
+ * spec (ArtSpec) sent beside its words (alt), and drawn by renderArt with the
+ * same part kits and palettes as scenes. A client never invents what it draws.
+ */
+import { h32 } from '../hash.js';
+import { Canvas, hex, mix, paint, stamp, type RGB } from './sprite.js';
+import type { ArtKit } from './kit.js';
+
+export interface MapSpec {
+  view: 'map'; zoom: 'world' | 'region' | 'local';
+  /** Cells, one character each, rows from north to south. */
+  rows: string[];
+  /** What each character is: a palette colour ('#rrggbb'). */
+  legend: Record<string, string>;
+  /** Pixels per cell. */
+  cell: number;
+  /** Marks drawn over cells: you, settlements, seats, sites. */
+  marks: { x: number; y: number; mark: 'you' | 'settlement' | 'seat' | 'site' | 'rare' }[];
+  /** Region or realm borders: cells whose east or south edge is a border. */
+  borders?: string[];
+}
+export interface CloseupSpec { view: 'closeup'; id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[]; genre: string | null }
+export interface PortraitSpec {
+  view: 'portrait'; id: string; body: string; cloak: number; ill: boolean;
+  /** -1 cold, 0 even, 1 warm: how they feel about you. */
+  mood: number; genre: string | null; tint: string | null;
+}
+export type ArtSpec = MapSpec | CloseupSpec | PortraitSpec;
+
+export const ART_SIZE = 48;
+
+export function renderArt(spec: ArtSpec, kit: ArtKit, frame = 0): { w: number; h: number; d: Uint8ClampedArray } {
+  if (spec.view === 'map') return renderMap(spec, kit);
+  if (spec.view === 'closeup') return renderCloseup(spec, kit, frame);
+  return renderPortrait(spec, kit);
+}
+
+export function renderMap(m: MapSpec, kit: ArtKit): { w: number; h: number; d: Uint8ClampedArray } {
+  const cols = m.rows[0]?.length ?? 0, s = m.cell;
+  const cv = new Canvas(cols * s, m.rows.length * s);
+  const C = kit.map();
+  m.rows.forEach((row, j) => {
+    for (let i = 0; i < cols; i++) {
+      const col = hex(m.legend[row[i]!] ?? '#1a1a22');
+      for (let v = 0; v < s; v++) for (let u = 0; u < s; u++) {
+        const n = (h32(i + ',' + j + ':' + u + ',' + v) % 5) - 2;
+        cv.set(i * s + u, j * s + v, [col[0] + n * 2, col[1] + n * 2, col[2] + n * 2]);
+      }
+      const b = m.borders?.[j]?.[i];
+      if (b === 'e' || b === 'b') for (let v = 0; v < s; v++) cv.set(i * s + s - 1, j * s + v, C.border ?? [42, 32, 24]);
+      if (b === 's' || b === 'b') for (let u = 0; u < s; u++) cv.set(i * s + u, j * s + s - 1, C.border ?? [42, 32, 24]);
+    }
+  });
+  for (const mk of m.marks) {
+    const c = C[mk.mark] ?? [255, 255, 255], x = mk.x * s, y = mk.y * s;
+    if (mk.mark === 'you') { for (let k = -1; k <= s; k++) { cv.set(x + k, y + Math.floor(s / 2), c); cv.set(x + Math.floor(s / 2), y + k, c); } }
+    else if (mk.mark === 'seat') { cv.rect(x + 1, y + 1, Math.max(1, s - 2), Math.max(1, s - 2), c); cv.set(x + Math.floor(s / 2), y, c); }
+    else if (mk.mark === 'rare') cv.set(x + Math.floor(s / 2), y + Math.floor(s / 2), c);
+    else cv.rect(x + Math.floor(s / 4), y + Math.floor(s / 4), Math.max(1, Math.ceil(s / 2)), Math.max(1, Math.ceil(s / 2)), c);
+  }
+  return { w: cv.w, h: cv.h, d: cv.d };
+}
+
+export function renderCloseup(c: CloseupSpec, kit: ArtKit, frame = 0): { w: number; h: number; d: Uint8ClampedArray } {
+  const cv = new Canvas(ART_SIZE, ART_SIZE), G = kit.genre(c.genre);
+  // a plain ground to set it on, lit from the top left
+  for (let y = 0; y < ART_SIZE; y++) for (let x = 0; x < ART_SIZE; x++) {
+    const k = 0.55 + 0.35 * (1 - (x + y) / (2 * ART_SIZE));
+    const n = (h32('ground:' + x + ',' + y, h32(c.id)) % 7) - 3;
+    cv.set(x, y, [70 * k + n, 66 * k + n, 60 * k + n]);
+  }
+  cv.wash(G.wash, G.strength);
+  const P = kit.thingPart(c.kind, c.tags, c.fixture);
+  const s = Math.max(1, Math.floor((ART_SIZE - 6) / Math.max(P.w, P.h)));
+  stamp(cv, P, ART_SIZE / 2, ART_SIZE - Math.floor((ART_SIZE - P.h * s) / 2), paint({ ramp: kit.ramp(c.tags), a: G.accent }), { scale: s, frame, texture: h32(c.id) });
+  const marks = [...(c.state ? ['state:' + c.state] : []), ...c.marks];
+  marks.forEach((m, i) => { const O = kit.part('overlay:' + m); if (O) stamp(cv, O, 4 + i * 18, 4, paint({ ramp: kit.ramp(['remains']), a: G.accent }), { scale: 2, frame, anchor: 'topleft' }); });
+  return { w: cv.w, h: cv.h, d: cv.d };
+}
+
+/** The layers a portrait is made of, chosen by the person's own id and what is true of them. */
+export function portraitLayers(p: PortraitSpec, kit: ArtKit): string[] {
+  const h = h32(p.id);
+  const pick = (layer: string, n: number) => { const opts = kit.kit('portrait').filter((x) => x.layer === layer); return opts.length ? opts[(h >>> n) % opts.length]!.id : null; };
+  const hat = p.body === 'armour' ? 'portrait:hat:helm' : p.body === 'robe' ? 'portrait:hat:hood' : p.body === 'rags' ? ((h & 1) ? 'portrait:hat:mask' : 'portrait:hat:scarf') : ((h & 2) ? 'portrait:hat:cap' : 'portrait:hat:none');
+  const mouth = p.mood > 0 ? 'portrait:mouth:smile' : p.mood < 0 ? 'portrait:mouth:frown' : 'portrait:mouth:flat';
+  return ['portrait:collar', pick('face', 0), pick('eyes', 3), mouth, pick('hair', 6), hat].filter((x): x is string => !!x && !!kit.part(x));
+}
+
+export function renderPortrait(p: PortraitSpec, kit: ArtKit): { w: number; h: number; d: Uint8ClampedArray } {
+  const cv = new Canvas(ART_SIZE, ART_SIZE), G = kit.genre(p.genre), P = kit.people(), h = h32(p.id);
+  const tint: RGB = p.tint ? hex(p.tint) : G.accent;
+  for (let y = 0; y < ART_SIZE; y++) for (let x = 0; x < ART_SIZE; x++) cv.set(x, y, mix(mix(tint, [20, 18, 24], 0.55), [0, 0, 0], y / (ART_SIZE * 2.5)));
+  const skin = P.skin[h % P.skin.length]!;
+  const pt = paint({ s: p.ill ? mix(skin, [120, 170, 90], 0.45) : skin, h: P.hair[(h >>> 4) % P.hair.length]!, c: P.cloak[p.cloak % P.cloak.length] ?? P.cloak[0]!, a: tint, ramp: kit.ramp(['metal']) });
+  for (const id of portraitLayers(p, kit)) stamp(cv, kit.part(id)!, 0, 0, pt, { scale: 3, anchor: 'topleft' });
+  if (p.ill) { const O = kit.part('overlay:sick'); if (O) stamp(cv, O, 30, 2, paint({ g: [150, 210, 90] }), { scale: 2, anchor: 'topleft' }); }
+  return { w: cv.w, h: cv.h, d: cv.d };
+}

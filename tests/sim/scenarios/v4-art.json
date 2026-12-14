@@ -1,0 +1,13 @@
+{
+  "name": "version 4 pictures: maps at every zoom, close-ups and their words",
+  "seed": "allquery-1",
+  "steps": [
+    { "send": "look" },
+    { "send": "map", "expect": ["A map of the rooms around you, with you at the centre", "Type map region or map world"] },
+    { "send": "map region", "expect": ["A map of the regions around you. You are in Ulton Crags, in the Kingdom of Daramere."] },
+    { "send": "map realm", "expect": ["A map of the regions around you."] },
+    { "send": "map world", "expect": ["A map of the world as you know it. You are in the Kingdom of Daramere.", "You have been in no other realm yet."] },
+    { "send": "n", "expect": ["sharp flint"] },
+    { "send": "examine flint", "expect": ["A close look at the sharp flint.", "Struck against steel it would spark."], "expectNot": ["undefined"] }
+  ]
+}

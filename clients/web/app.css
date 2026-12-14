@@ -46,7 +46,11 @@ form{display:flex;gap:8px}
 .msg.suggest{color:var(--dim);margin-bottom:0}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .opts button{min-height:36px;font-size:13px;border-color:var(--moss)}
-figure.scene .alt{margin:0;padding:10px 12px;border-left:3px solid var(--moss);color:var(--ink);background:var(--panel);border-radius:4px}
+figure.art{margin:6px 0;align-self:flex-start}
+figure.art canvas{display:block;image-rendering:pixelated;border-radius:8px;background:#000;box-shadow:0 0 0 1px var(--line)}
+figure.art.map canvas{width:min(100%,384px);height:auto}
+figure.art.closeup canvas,figure.art.portrait canvas{width:144px;height:144px}
+figure.art .alt,figure.scene .alt{margin:0;padding:10px 12px;border-left:3px solid var(--moss);color:var(--ink);background:var(--panel);border-radius:4px}
 .gear{margin-left:auto;min-height:32px;font-size:12px}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:min(92vw,460px);padding:16px 18px}
 dialog::backdrop{background:rgba(0,0,0,.55)}

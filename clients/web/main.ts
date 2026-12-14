@@ -3,8 +3,8 @@
  * protocol. All world logic lives in the engine (in the page or on the
  * server); this file only shows messages and sends what the player types.
  */
-import { renderPixels, PIXEL_W, PIXEL_H, type Message, type Session, type TurnResult } from '../../engine/index.js';
-import { localSession, remoteSession, lastSeed } from './sessions.js';
+import { renderScene, renderArt, artKit, animates, PIXEL_W, PIXEL_H, type Message, type Session, type TurnResult, type Scene4 } from '../../engine/index.js';
+import { localSession, remoteSession, lastSeed, registry } from './sessions.js';
 import { loadSettings, saveSettings, applySettings, cue, CHOICES, type Settings } from './settings.js';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -16,29 +16,63 @@ applySettings(settings);
 
 function add(el: HTMLElement) { log.appendChild(el); }
 
+const kit = artKit(registry);
+
+/** Light animation: only the newest scene moves, a few frames a second, and never when motion is reduced. */
+let animation: { stop(): void } | null = null;
+const reduceMotion = () => settings.motion === 'reduced' || (settings.motion === 'system' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function animate(cv: HTMLCanvasElement, sc: Scene4) {
+  animation?.stop();
+  animation = null;
+  if (reduceMotion() || !animates(sc, kit)) return;
+  const ctx = cv.getContext('2d')!;
+  let frame = 0;
+  const timer = setInterval(() => {
+    if (!cv.isConnected || reduceMotion()) { clearInterval(timer); return; }
+    frame = (frame + 1) % 840;
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(renderScene(sc, kit, { frame })), PIXEL_W, PIXEL_H), 0, 0);
+  }, 250);
+  animation = { stop: () => clearInterval(timer) };
+}
+
+function figure(cls: string, alt: string, caption: string | null, draw: (() => HTMLCanvasElement) | null) {
+  const fig = document.createElement('figure');
+  fig.className = cls;
+  if (settings.pictures === 'words' || !draw) {
+    const p = document.createElement('p');
+    p.className = 'alt';
+    p.textContent = alt;
+    fig.append(p);
+  } else {
+    const cv = draw();
+    cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', alt);
+    fig.append(cv);
+  }
+  if (caption) { const cap = document.createElement('figcaption'); cap.textContent = caption; fig.append(cap); }
+  add(fig);
+}
+
 function showMessage(m: Message) {
   if (m.kind === 'scene') {
-    const fig = document.createElement('figure');
-    fig.className = 'scene';
-    const alt = m.alt || 'Picture of ' + m.caption;
-    if (settings.pictures === 'words') {
-      const p = document.createElement('p');
-      p.className = 'alt';
-      p.textContent = alt;
-      fig.append(p);
-    } else {
+    figure('scene', m.alt || 'Picture of ' + m.caption, m.caption, () => {
       const cv = document.createElement('canvas');
       cv.width = PIXEL_W; cv.height = PIXEL_H;
-      cv.setAttribute('role', 'img');
-      cv.setAttribute('aria-label', alt);
-      const buf = renderPixels(m.scene);
-      cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(buf), PIXEL_W, PIXEL_H), 0, 0);
-      fig.append(cv);
-    }
-    const cap = document.createElement('figcaption');
-    cap.textContent = m.caption;
-    fig.append(cap);
-    add(fig);
+      const sc = m.scene as Scene4;
+      cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(renderScene(sc, kit)), PIXEL_W, PIXEL_H), 0, 0);
+      animate(cv, sc);
+      return cv;
+    });
+    return;
+  }
+  if (m.kind === 'art') {
+    figure('art ' + m.art.view, m.alt, null, () => {
+      const pic = renderArt(m.art, kit);
+      const cv = document.createElement('canvas');
+      cv.width = pic.w; cv.height = pic.h;
+      cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(pic.d), pic.w, pic.h), 0, 0);
+      return cv;
+    });
     return;
   }
   if (m.style === 'title') cue('place', settings);

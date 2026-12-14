@@ -74,6 +74,7 @@ export function createSessionCore(opts: SessionOptions) {
     for (const l of lines) {
       if (l.t === 'meta') { meta.push(l); continue; }
       if (l.t === 'title' && !pictured) { messages.push(sceneMessage()); pictured = true; }
+      if (l.t === 'art' && l.art) { messages.push({ kind: 'art', art: l.art, alt: l.s }); continue; }
       messages.push(l.opts?.length ? { kind: 'text', style: l.t, text: l.s, options: l.opts } : { kind: 'text', style: l.t, text: l.s });
     }
     return { messages, meta };

@@ -25,6 +25,8 @@ import type { Life } from './body.js';
 import { isIn, whereabouts, awayWord } from './schedule.js';
 import { createChronicle } from './chronicle.js';
 import { createTravellers } from './travellers.js';
+import { rarityOf } from './rarity.js';
+import { bodyOf, type Art4 } from './art/scene.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
 
@@ -461,7 +463,35 @@ export function createGame(save: Save, opts: GameOptions) {
       roomSeed: h32('room:' + key(), W.S),
       exits: W.exits(x, y, z),
       carved: store.carvings(key()).length > 0,
+      art4: picture4(x, y, z, rm),
     };
+  }
+
+  /** What a version 4 picture shows beyond the stage 1 scene (null before version 4, so old pictures never change). */
+  function picture4(x: number, y: number, z: number, rm: ReturnType<typeof W.room>): Art4 | null {
+    if (version < 4 || rm.v < 4) return null;
+    const [rx, ry] = W.regionCoords(x, y);
+    const C = z === 0 && W.society ? W.society.regionSociety(rx, ry).culture : null;
+    const now = clock.now();
+    const dark = lightHere() === 'dark';
+    const a: Art4 = {
+      genre: rm.genre ?? null,
+      culture: C ? { roof: C.art.roof, pattern: C.art.pattern, tint: C.art.tint, wall: C.art.wall } : null,
+      town: rm.settlement && z === 0 ? { square: !!rm.settlement.square } : null,
+      weather: z >= 0 ? calendar.weather(rx, ry, now)?.id ?? null : null,
+      things: dark ? [] : roomThings(key()).map((o) => {
+        const K = W.kindDef(o.kind), st = store.prop(o.id, 'state');
+        return { id: o.id, kind: o.kind, tags: o.tags, fixture: !K.portable, state: typeof st === 'string' ? st : null, marks: [] as string[] };
+      }),
+      person: null, travellers: [], creatures: [], marks: [],
+      rarity: rarityOf(W, x, y, z, creatures),
+    };
+    const who = actorIn(rm);
+    if (who && !dark) a.person = { id: who.id, body: bodyOf(who.role, rm.genre), cloak: who.cloak, ill: false };
+    if (!dark) a.creatures = creatures.creaturesAt(x, y, z, now).map((k) => ({ id: k.id, kind: k.def.id, tags: k.def.tags ?? [], boss: !!k.def.boss }));
+    if (store.carvings(key()).length) a.marks.push('carved');
+    for (const sys of opts.systems) sys.picture?.(ctx, a);
+    return a;
   }
 
   /** The picture in words: the same facts the picture is drawn from, for screen readers and text-only clients. */

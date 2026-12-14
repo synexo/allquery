@@ -54,6 +54,14 @@ export interface Actor {
   culture?: string;
 }
 
+/** A kind's tags with those its material implies (what rules and pictures read), and its material. */
+export function kindTags(reg: Registry, K: KindDef): { material: string | undefined; tags: string[] } {
+  const mats = reg.all<MaterialDef>('materials');
+  const material = (K.tags ?? []).find((t) => mats.some((m) => m.id === t));
+  const implied = material ? mats.find((m) => m.id === material)!.implies ?? [] : [];
+  return { material, tags: [...new Set([...(K.tags ?? []), ...implied])] };
+}
+
 export interface Room {
   key: string; x: number; y: number; z: number; v: number;
   exists: boolean; biome: string; site: Resolved<SiteDef> | null;
@@ -438,13 +446,11 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       if (!kind) return null;
       const K = kindDef(kind);
       const adj = pick(stream(S, 'object', id, 'adjective'), K.adjectives);
-      const mats = reg.all<MaterialDef>('materials');
-      const material = (K.tags ?? []).find((t) => mats.some((m) => m.id === t));
-      const implied = material ? mats.find((m) => m.id === material)!.implies ?? [] : [];
+      const { material, tags } = kindTags(reg, K);
       const t: Thing = {
         id, kind, noun: kind, adj, name: adj + ' ' + kind, v,
         portable: !!K.portable, container: !!K.container, alwaysOpen: !!K.container?.alwaysOpen, readable: !!K.writing,
-        examine: pick(stream(S, 'object', id, 'examine'), K.examine), tags: [...new Set([...(K.tags ?? []), ...implied])],
+        examine: pick(stream(S, 'object', id, 'examine'), K.examine), tags,
         contentKinds: [], contents: [],
       };
       if (material) t.material = material;

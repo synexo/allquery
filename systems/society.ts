@@ -34,6 +34,8 @@ import { like, opinion } from '../engine/opinion.js';
 import { whereabouts } from '../engine/schedule.js';
 import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '../engine/rumours.js';
 import { rarityOf, rarityLine } from '../engine/rarity.js';
+import { bodyOf, type Art4 } from '../engine/art/scene.js';
+import { h32 } from '../engine/hash.js';
 import { localCurrency } from '../engine/economy.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -725,6 +727,25 @@ function present(c: GameContext): Line[] {
   return out;
 }
 
+/** What the society system adds to a version 4 picture: travellers, a sick person, a trap you know of, your house, a plague. No deltas: a picture changes nothing. */
+function picture(c: GameContext, a: Art4): void {
+  const h = here(c);
+  if (!h.on || c.lightHere() === 'dark') return;
+  const genre = h.rm.genre ?? 'wild';
+  a.travellers = travellersHere(c).slice(0, 2).map((s) => ({
+    id: s.t.id, body: s.t.def.id === 'pilgrim' ? 'robe' : bodyOf('traveller', genre === 'high-fantasy' ? 'wild' : genre),
+    beast: s.w.phase === 'robbed' ? null : s.t.def.beast[genre] ?? null, cloak: h32(s.t.id) % 6,
+  }));
+  const p = c.actorHere();
+  if (a.person && p && personIll(c, p)) a.person.ill = true;
+  const k = c.key(), T = trapAt(c, k), st = trapState(c, k);
+  if (T && st) a.marks.push('trap:' + st);
+  else if (T && c.player.traps?.[k]) a.marks.push('trap:hidden');
+  if (ownsHere(c)) a.marks.push('house:owned');
+  if (h.z === 0 && c.chronicle.epidemicsAt(h.rx, h.ry, today(c)).length) a.marks.push('plague:mark');
+  for (const t of a.things) if (c.store.prop(t.id, 'set')) t.marks.push('snare:set');
+}
+
 export const societySystem: System = {
   id: 'society',
   description: 'Realms, laws, news, reputation, jobs, property, stealth, traps, disease, travellers and the past (stage 4).',
@@ -742,5 +763,5 @@ export const societySystem: System = {
     set: setThing,
     home: (c) => homeVerb(c),
   },
-  tick, describe, present,
+  tick, describe, present, picture,
 };

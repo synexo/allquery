@@ -8,16 +8,22 @@
  * Content (things, places, words, events) belongs in packs. A system should
  * only hold the rules that read that content.
  */
+import type { Art4 } from './art/scene.js';
+import type { ArtSpec } from './art/views.js';
 import type { Intent } from './grammar.js';
 import type { EventDef, EventEffect } from './types.js';
 import type { GameContext } from './game.js';
 
-export type LineType = 'title' | 'text' | 'dim' | 'npc' | 'exits' | 'pre' | 'meta' | 'event' | 'hint' | 'suggest';
+export type LineType = 'title' | 'text' | 'dim' | 'npc' | 'exits' | 'pre' | 'meta' | 'event' | 'hint' | 'suggest' | 'art';
 /**
  * One line of output. `opts` (on 'suggest' lines) are real commands a client may
  * offer as taps; the text always says the same thing for clients that can't.
  */
-export interface Line { t: LineType; s: string; arg?: string; opts?: string[] }
+export interface Line {
+  t: LineType; s: string; arg?: string; opts?: string[];
+  /** Version 4 'art' lines: a picture (a map, a close-up, a portrait) drawn from these facts; `s` is the same picture in words. */
+  art?: ArtSpec;
+}
 
 export type ActionHandler = (ctx: GameContext, intent: Intent) => Line[];
 export type EffectHandler = (ctx: GameContext, effect: EventEffect, event: EventDef) => Line[];
@@ -49,6 +55,12 @@ export interface System {
   describe?: (ctx: GameContext) => string[];
   /** Extra lines after a room's description (creatures, people on their rounds). */
   present?: (ctx: GameContext) => Line[];
+  /**
+   * Version 4 scenes: add what this system knows to the picture (a sick
+   * person, a traveller, a sprung trap). Draw only what the player could see;
+   * every field you set must have a visual (tests/art.test.ts).
+   */
+  picture?: (ctx: GameContext, art: Art4) => void;
 }
 
 /** The handler for a verb: a system's own handler first, then a system that claims it from pack data. */

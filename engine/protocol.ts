@@ -8,6 +8,7 @@
  */
 import type { LineType } from './systems.js';
 import type { Scene } from './game.js';
+import type { ArtSpec } from './art/views.js';
 
 export type Message =
   /** A line of text. `style` says how to show it (title, npc speech, dim aside...). */
@@ -25,7 +26,13 @@ export type Message =
       kind: 'scene'; scene: Scene; caption: string;
       /** The picture in words, built from the same facts the picture is drawn from. Screen readers read this; a text-only client shows it instead of the picture. */
       alt: string;
-    };
+    }
+  /**
+   * A picture of one thing (version 4): a map at any zoom, a close-up or a
+   * portrait. Structured like a scene, drawn by the shared renderer
+   * (engine/art/views.ts); `alt` is the same picture in words.
+   */
+  | { kind: 'art'; art: ArtSpec; alt: string };
 
 /** Bump when a message shape changes in a way old clients can't read. Add fields freely (clients ignore unknown ones). */
 export const PROTOCOL_VERSION = 1;

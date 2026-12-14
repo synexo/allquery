@@ -13,7 +13,8 @@ const ls = {
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* storage may be unavailable */ } },
 };
 
-const registry = registryFrom(packFiles);
+/** The packs this client was built with; pictures are drawn from their art kits. */
+export const registry = registryFrom(packFiles);
 
 /** This browser's character id and secret-layer key, made once. Local worlds only; a server keeps its own. */
 function localIdentity() {
