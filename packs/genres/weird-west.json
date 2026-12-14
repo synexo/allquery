@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Weird west: frontier towns, outlaws and strange things in the desert. Strong where order is weak and strangeness high.",
+  "entries": [
+    {
+      "id": "weird-west",
+      "name": "weird west",
+      "base": 3.21,
+      "axes": {
+        "order": -1.2,
+        "strangeness": 1.0,
+        "tech": 0.4,
+        "sea": -0.6
+      },
+      "costumes": {
+        "currency": "silver dollars",
+        "healer": "sawbones",
+        "light": "kerosene lantern",
+        "energy": "ghost rock",
+        "vessel": "stagecoach",
+        "threat": "outlaws and things in the desert",
+        "ruler": "the marshal",
+        "faith": "the travelling preacher"
+      },
+      "air": [
+        "Tumbleweed rolls past, though there's no wind.",
+        "A coyote howls, and another answers that doesn't sound like a coyote.",
+        "The heat shimmers, and for a moment you see a town that isn't there.",
+        "Somewhere a church bell rings, though there's no church for miles."
+      ],
+      "airChance": 0.45,
+      "finds": [
+        {
+          "kind": "silver dollar",
+          "chance": 0.02
+        },
+        {
+          "kind": "ghost rock",
+          "chance": 0.006
+        },
+        {
+          "kind": "cattle skull",
+          "chance": 0.015,
+          "biomes": [
+            "scrub",
+            "heath",
+            "crags",
+            "hills"
+          ]
+        },
+        {
+          "kind": "abandoned wagon",
+          "chance": 0.008,
+          "biomes": [
+            "scrub",
+            "heath",
+            "meadow",
+            "hills"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.4,
+        "names": "frontier",
+        "word": "town",
+        "square": "Main Street, in front of the saloon",
+        "street": "A dusty boardwalk",
+        "lines": [
+          "False-fronted buildings line a single dusty street.",
+          "A hitching rail runs the length of the boardwalk; a horse flicks its tail.",
+          "A gallows stands at the end of the street, empty for now."
+        ],
+        "buildings": [
+          "saloon",
+          "jailhouse",
+          "water trough"
+        ],
+        "trades": [
+          {
+            "id": "gunsmiths",
+            "word": "gunsmiths",
+            "kind": "gunsmith bench"
+          },
+          {
+            "id": "prospectors",
+            "word": "prospectors",
+            "kind": "assay office"
+          },
+          {
+            "id": "liverymen",
+            "word": "liverymen",
+            "kind": "livery stable"
+          }
+        ],
+        "elder": "marshal",
+        "residents": [
+          "barkeep",
+          "gunsmith",
+          "sawbones",
+          "prospector",
+          "deputy"
+        ]
+      },
+      "road": {
+        "title": "A stage trail",
+        "line": "A stagecoach trail runs {dirs}, two ruts through the scrub."
+      },
+      "people": [
+        "prospector",
+        "preacher",
+        "pedlar"
+      ]
+    }
+  ]
+}

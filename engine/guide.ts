@@ -24,6 +24,14 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
     g.off = true;
     return [{ t: 'hint', s: 'You know your way around now. Type help any time to see everything you can do.' }];
   }
+  const readStep = left.find((s) => s.when === 'readable');
+  const readable = readStep ? c.scope().find((x) => x.o.readable) : undefined;
+  if (readStep && readable) {
+    const [x, y, z] = c.pos();
+    g.readAt = { x, y, z, name: readable.o.name };
+    // the guide sent the player back here: the hint comes at once, so they don't walk past it again
+    if (g.back === c.key()) { delete g.back; g.shown++; g.last = c.player.turn; return [{ t: 'hint', s: readStep.hint }]; }
+  }
   const wait = HINT_GAPS[Math.min(g.shown, HINT_GAPS.length - 1)]!;
   if (c.player.turn - g.last < wait) return [];
   if (out.some((l) => l.t === 'hint' || l.t === 'suggest' || (l.t === 'dim' && l.s.startsWith('Try')))) return [];
@@ -45,6 +53,8 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
  * per step. This is how the guide steers newcomers into the shared, lived-in band.
  */
 function steer(c: GameContext, left: GuideDef[], g: NonNullable<GameContext['player']['guide']>): Line[] {
+  const back = goBack(c, left, g);
+  if (back) return back;
   const step = left.find((s) => s.away && s.when === 'actor' && !(g.steered ?? []).includes(s.id));
   if (!step) return [];
   const [x, y] = c.pos();
@@ -56,4 +66,22 @@ function steer(c: GameContext, left: GuideDef[], g: NonNullable<GameContext['pla
   g.last = c.player.turn;
   c.q('guide.steer(' + town.id + ')');
   return [{ t: 'hint', s: fill(step.away!, { dir: compass(town.x - x, town.y - y), dist: distWord(town.d) }) }];
+}
+
+/**
+ * The player walked away from the writing before the guide could mention it:
+ * point back to the last readable thing they passed, with a heading they can follow.
+ * The hint comes again (fading like the others) until they get there.
+ */
+function goBack(c: GameContext, left: GuideDef[], g: NonNullable<GameContext['player']['guide']>): Line[] | null {
+  const at = g.readAt;
+  if (!at || !left.some((s) => s.when === 'readable')) return null;
+  const [x, y, z] = c.pos();
+  if (x === at.x && y === at.y) return null;
+  g.back = [at.x, at.y, at.z].join(',');
+  g.shown++;
+  g.last = c.player.turn;
+  const phrase = c.registry.get<{ id: string; options: string[] }>('phrases', 'guide.back')?.options[0]
+    ?? 'There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it.';
+  return [{ t: 'hint', s: fill(phrase, { thing: at.name, dir: compass(at.x - x, at.y - y), dist: distWord(Math.max(Math.abs(at.x - x), Math.abs(at.y - y))) }) }];
 }

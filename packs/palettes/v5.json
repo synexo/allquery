@@ -1,0 +1,216 @@
+{
+  "$schema": "../../schemas/palettes.schema.json",
+  "pack": "core",
+  "kind": "palettes",
+  "since": 5,
+  "description": "Colours of the stage 5 genres and their weather.",
+  "entries": [
+    {
+      "id": "genre:mythology",
+      "of": "genre",
+      "wash": "#e0c890",
+      "strength": 0.12,
+      "accent": "#3a6ab0",
+      "map": "#c8b070"
+    },
+    {
+      "id": "genre:sword-sorcery",
+      "of": "genre",
+      "wash": "#8a4a3a",
+      "strength": 0.15,
+      "accent": "#4ac85a",
+      "map": "#8a6a4a"
+    },
+    {
+      "id": "genre:supernatural",
+      "of": "genre",
+      "wash": "#4a5a7a",
+      "strength": 0.2,
+      "accent": "#c8c0a0",
+      "map": "#4a5a6a"
+    },
+    {
+      "id": "genre:steampunk",
+      "of": "genre",
+      "wash": "#a07040",
+      "strength": 0.18,
+      "accent": "#d0a040",
+      "map": "#9a7a5a"
+    },
+    {
+      "id": "genre:weird-west",
+      "of": "genre",
+      "wash": "#d0a060",
+      "strength": 0.2,
+      "accent": "#a03a2a",
+      "map": "#c8a070"
+    },
+    {
+      "id": "genre:pirates",
+      "of": "genre",
+      "wash": "#3a7aa0",
+      "strength": 0.12,
+      "accent": "#e0c040",
+      "map": "#4a8ab0"
+    },
+    {
+      "id": "genre:cyberpunk",
+      "of": "genre",
+      "wash": "#6a3a9a",
+      "strength": 0.25,
+      "accent": "#ff3ac8",
+      "map": "#5a3a7a"
+    },
+    {
+      "id": "genre:robots",
+      "of": "genre",
+      "wash": "#7a8a9a",
+      "strength": 0.2,
+      "accent": "#40c8e0",
+      "map": "#8a9aaa"
+    },
+    {
+      "id": "genre:space-opera",
+      "of": "genre",
+      "wash": "#3a3a6a",
+      "strength": 0.18,
+      "accent": "#e0e040",
+      "map": "#4a4a8a"
+    },
+    {
+      "id": "genre:utopia",
+      "of": "genre",
+      "wash": "#e8f0f8",
+      "strength": 0.15,
+      "accent": "#40a0e0",
+      "map": "#d0e0ea"
+    },
+    {
+      "id": "genre:solarpunk",
+      "of": "genre",
+      "wash": "#8ac85a",
+      "strength": 0.12,
+      "accent": "#f0c030",
+      "map": "#7ab84a"
+    },
+    {
+      "id": "genre:nuclear-wastes",
+      "of": "genre",
+      "wash": "#7a8a3a",
+      "strength": 0.28,
+      "accent": "#a8ff40",
+      "map": "#7a7a4a"
+    },
+    {
+      "id": "weather:neon-rain",
+      "of": "weather",
+      "particles": "streak",
+      "color": "#ff60d0",
+      "density": 90,
+      "wash": "#5a3a8a",
+      "strength": 0.15
+    },
+    {
+      "id": "weather:acid-drizzle",
+      "of": "weather",
+      "particles": "streak",
+      "color": "#c8e050",
+      "density": 50,
+      "wash": "#6a7a3a",
+      "strength": 0.15
+    },
+    {
+      "id": "weather:dust-storm",
+      "of": "weather",
+      "particles": "haze",
+      "color": "#c8a070",
+      "density": 0,
+      "wash": "#b08a5a",
+      "strength": 0.45
+    },
+    {
+      "id": "weather:squall",
+      "of": "weather",
+      "particles": "streak",
+      "color": "#d0e0f0",
+      "density": 120,
+      "wash": "#4a5a6a",
+      "strength": 0.25,
+      "flash": true
+    },
+    {
+      "id": "weather:meteor-shower",
+      "of": "weather",
+      "particles": "streak",
+      "color": "#ffd080",
+      "density": 12,
+      "wash": "#20204a",
+      "strength": 0.1
+    },
+    {
+      "id": "weather:smog",
+      "of": "weather",
+      "particles": "haze",
+      "color": "#c8b870",
+      "density": 0,
+      "wash": "#a09060",
+      "strength": 0.38
+    },
+    {
+      "id": "weather:pollen-drift",
+      "of": "weather",
+      "particles": "flake",
+      "color": "#f0d060",
+      "density": 40,
+      "wash": "#e0d080",
+      "strength": 0.06
+    },
+    {
+      "id": "weather:omen-storm",
+      "of": "weather",
+      "particles": "streak",
+      "color": "#e0e8ff",
+      "density": 80,
+      "wash": "#3a3a5a",
+      "strength": 0.3,
+      "flash": true
+    },
+    {
+      "id": "weather:witching-fog",
+      "of": "weather",
+      "particles": "haze",
+      "color": "#a0b0a8",
+      "density": 0,
+      "wash": "#6a7a7a",
+      "strength": 0.42
+    },
+    {
+      "id": "weather:sorcerous-gale",
+      "of": "weather",
+      "particles": "flake",
+      "color": "#60ff80",
+      "density": 60,
+      "wash": "#3a5a3a",
+      "strength": 0.12
+    },
+    {
+      "id": "weather:calm-mist",
+      "of": "weather",
+      "particles": "shimmer",
+      "color": "#f0f0ff",
+      "density": 30,
+      "wash": "#e0e0f0",
+      "strength": 0.2
+    },
+    {
+      "id": "weather:static-storm",
+      "of": "weather",
+      "particles": "streak",
+      "color": "#80e0ff",
+      "density": 30,
+      "wash": "#4a6a7a",
+      "strength": 0.12,
+      "flash": true
+    }
+  ]
+}

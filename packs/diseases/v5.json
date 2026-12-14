@@ -1,0 +1,259 @@
+{
+  "$schema": "../../schemas/diseases.schema.json",
+  "pack": "core",
+  "kind": "diseases",
+  "since": 5,
+  "description": "Diseases of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "gods-wrath",
+      "word": "the gods' wrath",
+      "genres": [
+        "mythology"
+      ],
+      "transmission": [
+        "belief",
+        "air"
+      ],
+      "chance": 0.15,
+      "days": 5,
+      "reach": 4,
+      "severity": 2,
+      "symptoms": {
+        "fatigue": 3,
+        "stamina": -1
+      },
+      "line": "A plague has come; the priests say some god is angry.",
+      "catch": "Your skin burns with fever. The gods' wrath has found you.",
+      "sick": "{name} prays feverishly.",
+      "cure": [
+        "holy",
+        "medicine"
+      ]
+    },
+    {
+      "id": "red-flux",
+      "word": "the red flux",
+      "genres": [
+        "sword-sorcery",
+        "weird-west"
+      ],
+      "transmission": [
+        "water",
+        "bite"
+      ],
+      "chance": 0.25,
+      "days": 4,
+      "reach": 3,
+      "severity": 2,
+      "symptoms": {
+        "thirst": 3
+      },
+      "line": "The red flux is going round; people sit doubled over.",
+      "catch": "Your guts twist. The red flux.",
+      "sick": "{name} is grey and sweating.",
+      "cure": [
+        "medicine"
+      ]
+    },
+    {
+      "id": "night-terrors",
+      "word": "the night terrors",
+      "genres": [
+        "supernatural"
+      ],
+      "transmission": [
+        "belief"
+      ],
+      "chance": 0.2,
+      "days": 4,
+      "reach": 5,
+      "severity": 1,
+      "symptoms": {
+        "fatigue": 4
+      },
+      "line": "Nobody here sleeps; they all dream of the same door.",
+      "catch": "You know about the door now. You'll dream of it tonight.",
+      "sick": "{name} has the red eyes of the sleepless.",
+      "cure": [
+        "warded",
+        "medicine"
+      ]
+    },
+    {
+      "id": "black-lung",
+      "word": "black lung",
+      "genres": [
+        "steampunk"
+      ],
+      "transmission": [
+        "air"
+      ],
+      "chance": 0.25,
+      "days": 6,
+      "reach": 3,
+      "severity": 1,
+      "symptoms": {
+        "stamina": -1,
+        "fatigue": 2
+      },
+      "line": "Coughing echoes down every street; the smoke is thick this week.",
+      "catch": "Your chest fills with a black cough.",
+      "sick": "{name} coughs into a sooty handkerchief.",
+      "cure": [
+        "medicine"
+      ]
+    },
+    {
+      "id": "scurvy",
+      "word": "scurvy",
+      "genres": [
+        "pirates"
+      ],
+      "transmission": [
+        "touch",
+        "water"
+      ],
+      "chance": 0.2,
+      "days": 6,
+      "reach": 2,
+      "severity": 1,
+      "symptoms": {
+        "hunger": 2,
+        "stamina": -1
+      },
+      "line": "Sailors here have loose teeth and bleeding gums.",
+      "catch": "Your gums ache and your joints throb. Scurvy.",
+      "sick": "{name} winces as they chew.",
+      "cure": [
+        "food",
+        "medicine"
+      ]
+    },
+    {
+      "id": "neural-static",
+      "word": "neural static",
+      "genres": [
+        "cyberpunk",
+        "robots"
+      ],
+      "transmission": [
+        "data"
+      ],
+      "chance": 0.25,
+      "days": 3,
+      "reach": 5,
+      "severity": 2,
+      "symptoms": {
+        "fatigue": 3
+      },
+      "line": "A virus is jumping implant to implant; people twitch in the street.",
+      "catch": "Your vision fills with static. Neural static.",
+      "sick": "{name} keeps blinking away static.",
+      "cure": [
+        "tech",
+        "medicine"
+      ]
+    },
+    {
+      "id": "xeno-spores",
+      "word": "xeno spores",
+      "genres": [
+        "space-opera"
+      ],
+      "transmission": [
+        "air",
+        "touch"
+      ],
+      "chance": 0.2,
+      "days": 5,
+      "reach": 4,
+      "severity": 2,
+      "symptoms": {
+        "thirst": 2,
+        "stamina": -1
+      },
+      "line": "Alien spores drift through the domes; masks are everywhere.",
+      "catch": "Your lungs itch, then burn. Xeno spores.",
+      "sick": "{name} breathes with a wet rattle.",
+      "cure": [
+        "medicine",
+        "masked"
+      ]
+    },
+    {
+      "id": "grey-malaise",
+      "word": "the grey malaise",
+      "genres": [
+        "utopia"
+      ],
+      "transmission": [
+        "belief"
+      ],
+      "chance": 0.15,
+      "days": 5,
+      "reach": 4,
+      "severity": 1,
+      "symptoms": {
+        "fatigue": 2
+      },
+      "line": "People here smile, but their eyes have gone flat and grey.",
+      "catch": "The colour drains out of everything. The grey malaise.",
+      "sick": "{name} smiles without meaning it.",
+      "cure": [
+        "medicine"
+      ]
+    },
+    {
+      "id": "blight-cough",
+      "word": "blight cough",
+      "genres": [
+        "solarpunk",
+        "wild"
+      ],
+      "transmission": [
+        "air"
+      ],
+      "chance": 0.2,
+      "days": 4,
+      "reach": 3,
+      "severity": 1,
+      "symptoms": {
+        "stamina": -1
+      },
+      "line": "Blight is in the crops and in the people's chests.",
+      "catch": "A sour cough catches in your throat.",
+      "sick": "{name} coughs between the vegetable beds.",
+      "cure": [
+        "herb",
+        "medicine"
+      ]
+    },
+    {
+      "id": "glow-sickness",
+      "word": "the glow sickness",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "transmission": [
+        "water",
+        "air"
+      ],
+      "chance": 0.3,
+      "days": 6,
+      "reach": 3,
+      "severity": 3,
+      "symptoms": {
+        "hunger": 2,
+        "stamina": -2
+      },
+      "line": "The sick lie in rows here, hair falling out.",
+      "catch": "Your hair comes out in your hand. The glow sickness.",
+      "sick": "{name} has lost most of their hair.",
+      "cure": [
+        "rad-proof",
+        "medicine"
+      ]
+    }
+  ]
+}

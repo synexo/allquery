@@ -13,3 +13,7 @@ bounds), and the world's log must pass the conservation check at the end.
 
 Run them with `npm run sim` or `npm test`. Add a scenario whenever you add a
 verb, a system or fix a bug, so it never comes back.
+
+A scenario written for an older generator version says so with `"version": N`;
+it then plays a world of that version, so later versions can change the start
+without breaking it. Scenarios with no version play the newest world.

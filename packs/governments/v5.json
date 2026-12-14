@@ -1,0 +1,274 @@
+{
+  "$schema": "../../schemas/governments.schema.json",
+  "pack": "core",
+  "kind": "governments",
+  "since": 5,
+  "description": "Governments of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "polis-league",
+      "word": "league of poleis",
+      "genres": {
+        "mythology": 3
+      },
+      "title": "the Polis of {name}",
+      "ruler": "archon",
+      "rulerAlt": "archon",
+      "currency": "obols",
+      "seat": "acropolis",
+      "weights": {
+        "honesty": 2,
+        "valour": 2,
+        "lawfulness": 1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff"
+      ]
+    },
+    {
+      "id": "jarldom",
+      "word": "jarldom",
+      "genres": {
+        "sword-sorcery": 3
+      },
+      "title": "the Jarldom of {name}",
+      "ruler": "jarl",
+      "rulerAlt": "jarl",
+      "currency": "gold rings",
+      "seat": "mead hall",
+      "weights": {
+        "valour": 3,
+        "loyalty": 2,
+        "mercy": -1
+      },
+      "laws": [
+        "no-theft"
+      ]
+    },
+    {
+      "id": "county",
+      "word": "county",
+      "genres": {
+        "supernatural": 3
+      },
+      "title": "{name} County",
+      "ruler": "mayor",
+      "rulerAlt": "mayor",
+      "currency": "dollars",
+      "seat": "town hall",
+      "weights": {
+        "honesty": 1,
+        "lawfulness": 1,
+        "loyalty": 1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "curfew"
+      ]
+    },
+    {
+      "id": "governorate",
+      "word": "governorate",
+      "genres": {
+        "steampunk": 3
+      },
+      "title": "the Governorate of {name}",
+      "ruler": "Lord Governor",
+      "rulerAlt": "Lady Governor",
+      "currency": "sovereigns",
+      "seat": "Governor's house",
+      "weights": {
+        "lawfulness": 3,
+        "honesty": 1,
+        "generosity": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff",
+        "curfew",
+        "no-weapons"
+      ]
+    },
+    {
+      "id": "territory",
+      "word": "territory",
+      "genres": {
+        "weird-west": 3
+      },
+      "title": "the {name} Territory",
+      "ruler": "marshal",
+      "rulerAlt": "marshal",
+      "currency": "silver dollars",
+      "seat": "jailhouse",
+      "weights": {
+        "valour": 2,
+        "lawfulness": 1,
+        "mercy": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft"
+      ]
+    },
+    {
+      "id": "brethren",
+      "word": "brethren of the coast",
+      "genres": {
+        "pirates": 3
+      },
+      "title": "the Brethren of {name}",
+      "ruler": "pirate king",
+      "rulerAlt": "pirate queen",
+      "currency": "doubloons",
+      "seat": "flagship",
+      "weights": {
+        "loyalty": 2,
+        "greed": 1,
+        "lawfulness": -1
+      },
+      "laws": [
+        "no-theft"
+      ]
+    },
+    {
+      "id": "corporate-zone",
+      "word": "corporate zone",
+      "genres": {
+        "cyberpunk": 3
+      },
+      "title": "the {name} Corporate Zone",
+      "ruler": "CEO",
+      "rulerAlt": "CEO",
+      "currency": "credits",
+      "seat": "corporate tower",
+      "weights": {
+        "lawfulness": 2,
+        "greed": 2,
+        "mercy": -2
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff",
+        "no-weapons",
+        "curfew"
+      ]
+    },
+    {
+      "id": "process",
+      "word": "machine process",
+      "genres": {
+        "robots": 3
+      },
+      "title": "the Process of {name}",
+      "ruler": "Prime Process",
+      "rulerAlt": "Prime Process",
+      "currency": "compute",
+      "seat": "core",
+      "weights": {
+        "honesty": 2,
+        "lawfulness": 2,
+        "cruelty": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "curfew"
+      ]
+    },
+    {
+      "id": "viceroyalty",
+      "word": "viceroyalty",
+      "genres": {
+        "space-opera": 3
+      },
+      "title": "the {name} Sector",
+      "ruler": "viceroy",
+      "rulerAlt": "vicereine",
+      "currency": "galactic credits",
+      "seat": "orbital palace",
+      "weights": {
+        "loyalty": 2,
+        "lawfulness": 1,
+        "valour": 1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff",
+        "no-weapons"
+      ]
+    },
+    {
+      "id": "harmony",
+      "word": "harmony",
+      "genres": {
+        "utopia": 3
+      },
+      "title": "the Harmony of {name}",
+      "ruler": "First Harmonist",
+      "rulerAlt": "First Harmonist",
+      "currency": "merit",
+      "seat": "Harmony Tower",
+      "weights": {
+        "lawfulness": 3,
+        "generosity": 1,
+        "honesty": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "curfew",
+        "no-weapons",
+        "no-magic"
+      ]
+    },
+    {
+      "id": "assembly",
+      "word": "people's assembly",
+      "genres": {
+        "solarpunk": 3
+      },
+      "title": "the Commons of {name}",
+      "ruler": "convenor",
+      "rulerAlt": "convenor",
+      "currency": "time credits",
+      "seat": "assembly hall",
+      "weights": {
+        "generosity": 3,
+        "honesty": 1,
+        "greed": -2
+      },
+      "laws": [
+        "no-violence",
+        "no-theft"
+      ]
+    },
+    {
+      "id": "shelter-command",
+      "word": "shelter command",
+      "genres": {
+        "nuclear-wastes": 3
+      },
+      "title": "the Shelter of {name}",
+      "ruler": "warden",
+      "rulerAlt": "warden",
+      "currency": "water chits",
+      "seat": "shelter",
+      "weights": {
+        "lawfulness": 2,
+        "loyalty": 1,
+        "mercy": -1
+      },
+      "laws": [
+        "no-theft",
+        "tariff",
+        "no-weapons"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,14 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v5
+
+Stage 5: powers and the full mesh (in progress; the full entry lands with the stage).
+
+- Twelve new genres, each with towns, people, shops, things, a culture, a government, a faction, creatures, a death,
+  weather, history and colours. Older regions keep their three genres.
+- Realms and pictures keep the version they were first seen at.
+
 ## Generator v4
 
 Stage 4: society, simulation and pixel art. Regions pinned at v1, v2 or v3 look exactly as before (their

@@ -84,6 +84,9 @@ const guided: Bot = (s) => {
   if (opts.length && s.r() < 0.5) return pick(s.r, opts);
   const tip = lastText(s, 'hint').join(' ').toLowerCase();
   const npc = lastText(s, 'npc').join(' ');
+  // a suggestion in words ("You could try: ask gruko about this place") is followed as written
+  const could = lastText(s).join(' ').match(/You could try: (ask [a-z' -]+? about [a-z' -]+?)(?:,| or |\.|$)/);
+  if (could && s.r() < 0.7) return could[1]!;
   if (tip.includes('examine') && s.nouns.length) return 'examine ' + pick(s.r, s.nouns);
   if (tip.includes('take') && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
   if (tip.includes('read')) return 'read ' + (s.nouns.length ? pick(s.r, s.nouns) : 'note');
@@ -270,6 +273,8 @@ export interface SimOptions {
   registry: Registry;
   systems: System[];
   seed: string;
+  /** Called after every turn with the command and the text it got back (for debugging a bot). */
+  trace?: (turn: number, input: string, text: string) => void;
   bot: string;
   turns: number;
   /** Random seed for the bot's choices. */
@@ -432,6 +437,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     clock.advance(o.clockStep ?? 5000);
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
+    if (o.trace) o.trace(t, input, text);
     if (/I don't know the word/.test(text)) unknown++;
     if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { state.nouns = nounsFrom(text); state.exits = exitsFrom(text); }
     rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
@@ -464,6 +470,8 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
 export interface Scenario {
   name: string;
   seed: string;
+  /** The generator version the scenario was written for (default: the newest). */
+  version?: number;
   steps: { send: string; expect?: string[]; expectNot?: string[] }[];
 }
 
@@ -472,7 +480,7 @@ export function runScenario(sc: Scenario, registry: Registry, systems: System[])
   let saved: Save | null = null;
   const clock = manualClock();
   const core = createSessionCore({
-    registry, systems, playerId: 'scenario', clock, secretKey: SIM_SECRET,
+    registry, systems, playerId: 'scenario', clock, secretKey: SIM_SECRET, fixedVersion: sc.version,
     storage: { load: () => saved, store: (s) => { saved = structuredClone(s); }, clear: () => { saved = null; } },
   });
   const failures: string[] = [];

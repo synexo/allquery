@@ -18,19 +18,21 @@ import { TIERS } from '../engine/rarity.js';
 
 const reg = coreRegistry();
 const kit = artKit(reg);
+/** Coverage is checked at the newest version, so every new pack needs its pictures. */
+const AV = Math.max(ART_V, reg.latest);
 /** Portrait layers that stand for something missing (no hair, no hat) and so draw nothing. */
 const ABSENT = new Set(['portrait:hair:bald', 'portrait:hat:none']);
 const SLOTS = /^[.123kwafgshc]*$/;
 
 const land = (over: Partial<Art4> = {}, phase = 'day'): Scene4 => ({
-  z: 0, v: 4, biome: 'meadow', site: null, phase, objs: [], actor: null, regionSeed: 11, roomSeed: 22, carved: false,
+  z: 0, v: AV, biome: 'meadow', site: null, phase, objs: [], actor: null, regionSeed: 11, roomSeed: 22, carved: false,
   art4: { genre: 'wild', culture: null, town: null, weather: null, things: [], person: null, travellers: [], creatures: [], marks: [], rarity: 'plain', ...over },
 });
 const same = (a: Uint8ClampedArray, b: Uint8ClampedArray) => a.length === b.length && a.every((v, i) => v === b[i]);
 const differs = (a: Scene4, b: Scene4) => !same(renderScene(a, kit), renderScene(b, kit));
 
 describe('part kits and palettes', () => {
-  const parts = reg.at<PartDef>('parts', ART_V);
+  const parts = reg.at<PartDef>('parts', AV);
   it('every part is well formed: its rows match its size and use only paint slots', () => {
     expect(parts.length).toBeGreaterThan(100);
     for (const p of parts) {
@@ -49,25 +51,25 @@ describe('part kits and palettes', () => {
     }
   });
   it('every kind of thing is drawn by a part chosen for it', () => {
-    for (const K of reg.at<KindDef>('kinds', ART_V)) {
+    for (const K of reg.at<KindDef>('kinds', AV)) {
       const { tags } = kindTags(reg, K);
       expect(kit.covers(K.id, tags, !K.portable), K.id).toBe(true);
     }
   });
   it('every creature, roof, pattern, beast, state, genre, weather and biome has a visual', () => {
-    for (const C of reg.at<CreatureDef>('creatures', ART_V)) expect(kit.coversCreature(C.id, C.tags ?? []), C.id).toBe(true);
-    for (const C of reg.at<CultureDef>('cultures', ART_V)) {
+    for (const C of reg.at<CreatureDef>('creatures', AV)) expect(kit.coversCreature(C.id, C.tags ?? []), C.id).toBe(true);
+    for (const C of reg.at<CultureDef>('cultures', AV)) {
       expect(kit.roof(C.art.roof).roof, C.id + ' roof').toBe(C.art.roof);
       expect(PATTERN_NAMES, C.id + ' pattern').toContain(C.art.pattern);
       expect(C.art.tint).toMatch(/^#[0-9a-f]{6}$/i);
       expect(C.art.wall).toMatch(/^#[0-9a-f]{6}$/i);
     }
-    for (const T of reg.at<{ id: string; beast?: Record<string, string> }>('travellers', ART_V)) for (const w of Object.values(T.beast ?? {})) expect(kit.beast(w), T.id + ': ' + w).not.toBeNull();
-    for (const S of reg.at<StateDef>('states', ART_V)) expect(kit.part('overlay:state:' + S.id), S.id).not.toBeNull();
+    for (const T of reg.at<{ id: string; beast?: Record<string, string> }>('travellers', AV)) for (const w of Object.values(T.beast ?? {})) expect(kit.beast(w), T.id + ': ' + w).not.toBeNull();
+    for (const S of reg.at<StateDef>('states', AV)) expect(kit.part('overlay:state:' + S.id), S.id).not.toBeNull();
     for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'snare:set', 'house:owned', 'plague:mark', 'boss:crown', 'sick', 'carved']) expect(kit.part('overlay:' + m), m).not.toBeNull();
-    for (const G of reg.at<{ id: string }>('genres', ART_V)) expect(reg.at<{ id: string }>('palettes', ART_V).some((p) => p.id === 'genre:' + G.id), G.id).toBe(true);
-    for (const w of reg.at<{ id: string }>('weather', ART_V)) expect(kit.weather(w.id), w.id).not.toBeNull();
-    for (const b of reg.at<BiomeDef>('biomes', ART_V)) expect(reg.at<{ id: string }>('palettes', ART_V).some((p) => p.id === 'biome:' + b.id), b.id).toBe(true);
+    for (const G of reg.at<{ id: string }>('genres', AV)) expect(reg.at<{ id: string }>('palettes', AV).some((p) => p.id === 'genre:' + G.id), G.id).toBe(true);
+    for (const w of reg.at<{ id: string }>('weather', AV)) expect(kit.weather(w.id), w.id).not.toBeNull();
+    for (const b of reg.at<BiomeDef>('biomes', AV)) expect(reg.at<{ id: string }>('palettes', AV).some((p) => p.id === 'biome:' + b.id), b.id).toBe(true);
     for (const body of ['robe', 'coat', 'rags', 'armour']) expect(kit.part('body:' + body), body).not.toBeNull();
   });
 });
@@ -76,14 +78,14 @@ describe('gate: every scene feature has a visual', () => {
   const base = land();
   it('genre', () => expect(differs(base, land({ genre: 'post-apocalypse' }))).toBe(true));
   it('weather: every weather but a clear sky', () => {
-    for (const w of reg.at<{ id: string }>('weather', ART_V)) if (w.id !== 'clear') expect(differs(base, land({ weather: w.id })), w.id).toBe(true);
+    for (const w of reg.at<{ id: string }>('weather', AV)) if (w.id !== 'clear') expect(differs(base, land({ weather: w.id })), w.id).toBe(true);
   });
   it('a town, and every part of a culture: roof, pattern, tint and wall', () => {
     const C = { roof: 'peaked', pattern: 'plain', tint: '#5c6fa8', wall: '#c9b48c' };
     const town = land({ town: { square: false }, culture: C });
     expect(differs(base, town)).toBe(true);
     expect(differs(town, land({ town: { square: true }, culture: C }))).toBe(true);
-    for (const roof of reg.at<PartDef>('parts', ART_V).filter((p) => p.kit === 'roof').map((p) => p.roof!)) if (roof !== C.roof) expect(differs(town, land({ town: { square: false }, culture: { ...C, roof } })), roof).toBe(true);
+    for (const roof of reg.at<PartDef>('parts', AV).filter((p) => p.kit === 'roof').map((p) => p.roof!)) if (roof !== C.roof) expect(differs(town, land({ town: { square: false }, culture: { ...C, roof } })), roof).toBe(true);
     for (const pattern of PATTERN_NAMES) if (pattern !== C.pattern) expect(differs(town, land({ town: { square: false }, culture: { ...C, pattern } })), pattern).toBe(true);
     expect(differs(town, land({ town: { square: false }, culture: { ...C, tint: '#d4a64a' } }))).toBe(true);
     expect(differs(town, land({ town: { square: false }, culture: { ...C, wall: '#6a5a4a' } }))).toBe(true);
@@ -92,7 +94,7 @@ describe('gate: every scene feature has a visual', () => {
     const lamp = { id: 'x#1', kind: 'lamp', tags: ['metal'], fixture: false, state: null as string | null, marks: [] as string[] };
     const one = land({ things: [lamp] });
     expect(differs(base, one)).toBe(true);
-    for (const S of reg.at<StateDef>('states', ART_V)) expect(differs(one, land({ things: [{ ...lamp, state: S.id }] })), S.id).toBe(true);
+    for (const S of reg.at<StateDef>('states', AV)) expect(differs(one, land({ things: [{ ...lamp, state: S.id }] })), S.id).toBe(true);
     expect(differs(one, land({ things: [{ ...lamp, marks: ['snare:set'] }] }))).toBe(true);
     expect(differs(one, land({ things: [{ ...lamp, fixture: true }] }))).toBe(true);
   });
@@ -190,9 +192,9 @@ describe('contact sheets', () => {
     const names = sheets.map((s) => s.name);
     for (const n of ['things', 'creatures', 'cultures', 'weather', 'portraits', 'people', 'map']) expect(names).toContain(n);
     const by = (n: string) => sheets.find((s) => s.name === n)!;
-    expect(by('things').labels.length).toBe(reg.at<KindDef>('kinds', ART_V).filter((K) => !K.deprecated).length);
-    expect(by('creatures').labels.length).toBe(reg.at<CreatureDef>('creatures', ART_V).filter((C) => !C.deprecated).length);
-    expect(by('weather').labels.length).toBe(reg.at('weather', ART_V).length);
+    expect(by('things').labels.length).toBe(reg.at<KindDef>('kinds', AV).filter((K) => !K.deprecated).length);
+    expect(by('creatures').labels.length).toBe(reg.at<CreatureDef>('creatures', AV).filter((C) => !C.deprecated).length);
+    expect(by('weather').labels.length).toBe(reg.at('weather', AV).length);
     for (const s of sheets) expect(s.d.length, s.name).toBe(s.w * s.h * 4);
   });
   it('are the same every time', () => {
@@ -201,7 +203,7 @@ describe('contact sheets', () => {
   });
   it('no two kinds of thing look alike unless they share a part on purpose', () => {
     // Kinds that share a part are listed so a new kind never silently borrows another's look.
-    const things = reg.at<KindDef>('kinds', ART_V).filter((K) => !K.deprecated);
+    const things = reg.at<KindDef>('kinds', AV).filter((K) => !K.deprecated);
     const parts = new Set(things.map((K) => kit.thingPart(K.id, kindTags(reg, K).tags, !K.portable).id));
     expect(parts.size / things.length).toBeGreaterThan(0.45);
   });

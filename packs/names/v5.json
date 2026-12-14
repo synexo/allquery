@@ -1,0 +1,229 @@
+{
+  "$schema": "../../schemas/names.schema.json",
+  "pack": "core",
+  "kind": "names",
+  "since": 5,
+  "description": "Name grammars for the stage 5 genres' settlements.",
+  "entries": [
+    {
+      "id": "polis",
+      "parts": [
+        [
+          "Ath",
+          "Kor",
+          "Mel",
+          "Del",
+          "Thes",
+          "Ar",
+          "Myk",
+          "Lem",
+          "Pyl",
+          "Eph",
+          "Nax",
+          "Sel"
+        ],
+        [
+          "os",
+          "ae",
+          "ene",
+          "inth",
+          "ios",
+          "a",
+          "ara",
+          "es",
+          "ikon",
+          "oe"
+        ]
+      ]
+    },
+    {
+      "id": "works",
+      "parts": [
+        [
+          "Brass",
+          "Coal",
+          "Gear",
+          "Smoke",
+          "Copper",
+          "Steam",
+          "Rivet",
+          "Boiler",
+          "Kettle",
+          "Piston"
+        ],
+        [
+          "ton",
+          "bury",
+          "field",
+          "port",
+          " Cross",
+          " Works",
+          "ley",
+          "wick",
+          "ham",
+          " Junction"
+        ]
+      ]
+    },
+    {
+      "id": "frontier",
+      "parts": [
+        [
+          "Dead",
+          "Silver",
+          "Lone",
+          "Dry",
+          "Rattle",
+          "Coffin",
+          "Bitter",
+          "Tombstone",
+          "Red",
+          "Last"
+        ],
+        [
+          " Gulch",
+          " Creek",
+          " Rock",
+          " Springs",
+          " Bend",
+          " Flats",
+          " Wells",
+          " Mesa",
+          " Canyon",
+          " Hope"
+        ]
+      ]
+    },
+    {
+      "id": "cove",
+      "parts": [
+        [
+          "Skull",
+          "Rum",
+          "Black",
+          "Gull",
+          "Wreck",
+          "Dead Man's",
+          "Cutlass",
+          "Mermaid",
+          "Salt",
+          "Hangman's"
+        ],
+        [
+          " Cove",
+          " Bay",
+          " Harbour",
+          " Point",
+          " Haven",
+          " Reach",
+          " Key",
+          " Landing"
+        ]
+      ]
+    },
+    {
+      "id": "sprawl",
+      "parts": [
+        [
+          "Neo",
+          "Night",
+          "Chrome",
+          "Kowloon",
+          "Sector ",
+          "Glass",
+          "Neon",
+          "Zero",
+          "Grid",
+          "Data"
+        ],
+        [
+          "city",
+          " Heights",
+          " Blocks",
+          "town",
+          " Stack",
+          "port",
+          " Arcade",
+          " 9",
+          " Underside"
+        ]
+      ]
+    },
+    {
+      "id": "depot",
+      "parts": [
+        [
+          "Unit",
+          "Node",
+          "Depot",
+          "Grid",
+          "Cell",
+          "Array",
+          "Core",
+          "Bay"
+        ],
+        [
+          " 7",
+          " 12",
+          " 31",
+          " 404",
+          " Alpha",
+          " Prime",
+          " Omega",
+          " 88",
+          " 256",
+          " Theta"
+        ]
+      ]
+    },
+    {
+      "id": "station",
+      "parts": [
+        [
+          "Port ",
+          "Station ",
+          "Outpost ",
+          "Haven ",
+          "Freeport ",
+          "Landing "
+        ],
+        [
+          "Vega",
+          "Kessel",
+          "Orion",
+          "Tycho",
+          "Altair",
+          "Nova",
+          "Sirius",
+          "Rigel",
+          "Lyra",
+          "Draco"
+        ]
+      ]
+    },
+    {
+      "id": "arcology",
+      "parts": [
+        [
+          "Harmony",
+          "Concord",
+          "Serenity",
+          "Unity",
+          "Accord",
+          "Clarity",
+          "Amity",
+          "Grace"
+        ],
+        [
+          " One",
+          " Prime",
+          " Heights",
+          " Gardens",
+          " Spire",
+          " Point",
+          " Vale"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Pirates: coves, ships and plunder. Strong where the sea axis runs high and the law runs thin.",
+  "entries": [
+    {
+      "id": "pirates",
+      "name": "pirates",
+      "base": 0.74,
+      "axes": {
+        "sea": 1.8,
+        "order": -0.8
+      },
+      "costumes": {
+        "currency": "doubloons",
+        "healer": "ship's surgeon",
+        "light": "ship's lantern",
+        "energy": "wind and sail",
+        "vessel": "brigantine",
+        "threat": "the navy and the sea itself",
+        "ruler": "the pirate king",
+        "faith": "the Drowned Lady"
+      },
+      "air": [
+        "Gulls wheel and scream over the water.",
+        "The salt wind snaps at your clothes.",
+        "Far out, a ship's sail shows white against the sky, then is gone.",
+        "Somewhere a fiddle plays a sea shanty, badly."
+      ],
+      "airChance": 0.45,
+      "finds": [
+        {
+          "kind": "doubloon",
+          "chance": 0.02
+        },
+        {
+          "kind": "message in a bottle",
+          "chance": 0.006,
+          "biomes": [
+            "shore"
+          ]
+        },
+        {
+          "kind": "cutlass",
+          "chance": 0.004
+        },
+        {
+          "kind": "beached longboat",
+          "chance": 0.015,
+          "biomes": [
+            "shore",
+            "marsh"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.5,
+        "names": "cove",
+        "word": "port",
+        "square": "The harbour front",
+        "street": "A crooked alley of taverns",
+        "lines": [
+          "Ships ride at anchor in a sheltered cove below a tumble of shacks.",
+          "Nets hang drying between the houses, and every door has a lantern.",
+          "A gibbet creaks on the harbour wall; the crows have been at it."
+        ],
+        "buildings": [
+          "harbour wall",
+          "rum tavern",
+          "chandlery"
+        ],
+        "trades": [
+          {
+            "id": "shipwrights",
+            "word": "shipwrights",
+            "kind": "slipway"
+          },
+          {
+            "id": "fishers",
+            "word": "fishers",
+            "kind": "fish market"
+          },
+          {
+            "id": "fences",
+            "word": "fences",
+            "kind": "smuggler cellar"
+          }
+        ],
+        "elder": "harbourmaster",
+        "residents": [
+          "quartermaster",
+          "ships-surgeon",
+          "shipwright",
+          "fishwife",
+          "bosun"
+        ]
+      },
+      "road": {
+        "title": "A coast path",
+        "line": "A cliff-top path runs {dirs}, with steps cut down to hidden coves."
+      },
+      "people": [
+        "buccaneer",
+        "smuggler",
+        "pedlar"
+      ]
+    }
+  ]
+}

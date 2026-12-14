@@ -16,7 +16,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
-import type { BundleDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
+import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { ensureLife, journalAdd, vowed } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
@@ -58,8 +58,8 @@ export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   const [x, y] = a.id.slice(6).split(',').map(Number) as [number, number];
   const v = c.world.regionOf(x, y).v, week = weekOf(c), op = opinion(c, a.id);
   // a shop keeps what belongs in its world: no gadgets in a fantasy town, no spells in the wasteland
-  const strange = a.genre === 'high-fantasy' ? 'tech' : a.genre === 'post-apocalypse' ? 'magic' : null;
-  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || t === strange);
+  const shuns = a.genre === 'high-fantasy' ? ['tech'] : a.genre === 'post-apocalypse' ? ['magic'] : c.registry.get<GenreDef>('genres', a.genre ?? '')?.shuns ?? [];
+  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || shuns.includes(t));
   const pool = c.registry.at<KindDef>('kinds', v).filter(sells).map((K) => K.id).sort();
   const made = (S.made ?? []).filter((k) => pool.includes(k));
   const r = stream(c.world.S, 'shop', a.id, 'stock:' + week);

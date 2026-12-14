@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/travellers.schema.json",
+  "pack": "core",
+  "kind": "travellers",
+  "since": 5,
+  "description": "Travellers on the roads of the stage 5 genres (the older travellers keep to the older genres).",
+  "entries": [
+    {
+      "id": "trader",
+      "word": "trader",
+      "genres": [
+        "mythology",
+        "sword-sorcery",
+        "supernatural",
+        "steampunk",
+        "weird-west",
+        "pirates",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia",
+        "solarpunk",
+        "nuclear-wastes"
+      ],
+      "weight": 3,
+      "carries": "goods",
+      "beast": {
+        "mythology": "a donkey",
+        "sword-sorcery": "a shaggy pony",
+        "supernatural": "a pickup truck",
+        "steampunk": "a steam carriage",
+        "weird-west": "a horse",
+        "pirates": "a sea chest",
+        "cyberpunk": "a hover bike",
+        "robots": "a cargo drone",
+        "space-opera": "a hover sled",
+        "utopia": "a pod car",
+        "solarpunk": "a cargo bike",
+        "nuclear-wastes": "a lead-plated cart"
+      },
+      "lines": {
+        "passing": "{name}, a {word}, passes with {beast} loaded with {load}, bound {heading} for {dest}.",
+        "home": "{name}, a {word}, is mending gear between trips.",
+        "trading": "{name}, a {word} from {from}, has {load} for sale.",
+        "robbed": "{name}, a {word}, has nothing left. \"Robbed near {place},\" they say bitterly.",
+        "talk": "\"They're paying well for goods in {dest},\" {name} says."
+      }
+    },
+    {
+      "id": "seeker",
+      "word": "seeker",
+      "genres": [
+        "mythology",
+        "sword-sorcery",
+        "supernatural",
+        "steampunk",
+        "weird-west",
+        "pirates",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia",
+        "solarpunk",
+        "nuclear-wastes"
+      ],
+      "weight": 1,
+      "carries": "faith",
+      "beast": {
+        "mythology": "a staff",
+        "sword-sorcery": "a staff",
+        "supernatural": "a data slate",
+        "steampunk": "a data slate",
+        "weird-west": "a staff",
+        "pirates": "a staff",
+        "cyberpunk": "a data slate",
+        "robots": "a data slate",
+        "space-opera": "a data slate",
+        "utopia": "a data slate",
+        "solarpunk": "a staff",
+        "nuclear-wastes": "a data slate"
+      },
+      "lines": {
+        "passing": "{name}, a {word} with {beast}, walks {heading} toward {dest}, looking at nothing.",
+        "home": "{name}, a {word}, sits in quiet thought.",
+        "trading": "{name}, a {word} from {from}, speaks of {faith} to anyone who stops.",
+        "robbed": "{name}, a {word}, sits by the road with a bloody lip. \"Near {place}. I forgive them.\"",
+        "talk": "\"Everything you seek is on the road to {dest},\" {name} says."
+      }
+    },
+    {
+      "id": "runner",
+      "word": "runner",
+      "genres": [
+        "mythology",
+        "sword-sorcery",
+        "supernatural",
+        "steampunk",
+        "weird-west",
+        "pirates",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia",
+        "solarpunk",
+        "nuclear-wastes"
+      ],
+      "weight": 2,
+      "carries": "news",
+      "beast": {
+        "mythology": "a satchel of letters",
+        "sword-sorcery": "a satchel of letters",
+        "supernatural": "a data slate",
+        "steampunk": "a data slate",
+        "weird-west": "a satchel of letters",
+        "pirates": "a satchel of letters",
+        "cyberpunk": "a data slate",
+        "robots": "a data slate",
+        "space-opera": "a data slate",
+        "utopia": "a data slate",
+        "solarpunk": "a satchel of letters",
+        "nuclear-wastes": "a data slate"
+      },
+      "lines": {
+        "passing": "{name}, a {word} with {beast}, hurries {heading} toward {dest}.",
+        "home": "{name}, a {word}, is waiting for word to carry.",
+        "trading": "{name}, a {word} from {from}, is passing on the news.",
+        "robbed": "{name}, a {word}, has lost everything they carried. \"Ambushed, near {place}.\"",
+        "talk": "\"Fresh word from {from},\" {name} says."
+      }
+    }
+  ]
+}

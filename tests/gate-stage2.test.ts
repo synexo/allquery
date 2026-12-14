@@ -36,7 +36,8 @@ describe.each(SEEDS)('stage 2 gate, seed %s', (seed) => {
     save.player.pos = [x0, y, 0];
     save.player.woke = true;
     save.player.guide = { done: [], shown: 0, last: 0, off: true };
-    const { game } = newGame(seed, { save });
+    // the walk was found in a version 2 world, so it is played in one (stage 5 walks a version 5 border)
+    const { game } = newGame(seed, { save, fixedVersion: 2 });
     const genres: string[] = [];
     let borders = 0;
     for (let i = 0; i < 50; i++) {

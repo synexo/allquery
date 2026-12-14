@@ -111,6 +111,8 @@ export interface GenreDef extends Entry {
   base?: number;
   /** Axis name to signed gain: positive pulls toward the high end, negative toward the low end. */
   axes?: Record<string, number>;
+  /** Tags its shops never sell, because they don't belong in this world (no gadgets in a world of swords). */
+  shuns?: string[];
   /** The genre's word for each neutral concept: currency, healer, light, energy, vessel, threat, ruler, faith. */
   costumes: Record<string, string>;
   /** Atmosphere lines for ground rooms, one picked per room. */

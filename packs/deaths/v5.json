@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/deaths.schema.json",
+  "pack": "core",
+  "kind": "deaths",
+  "since": 5,
+  "description": "How death works in each stage 5 genre.",
+  "entries": [
+    {
+      "id": "shade-death",
+      "genre": "mythology",
+      "wake": "shrine",
+      "cost": [
+        "grave",
+        "scar"
+      ],
+      "scar": "shade-touched",
+      "text": "You walk the grey shore of the dead, and the ferryman turns you back. You wake on a temple step, colder than you were."
+    },
+    {
+      "id": "valhalla-death",
+      "genre": "sword-sorcery",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt"
+      ],
+      "debt": 8,
+      "text": "You see a great hall full of the dead, and they laugh and send you back. The {healer} spits. \"Not your time, then.\""
+    },
+    {
+      "id": "haunt-death",
+      "genre": "supernatural",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "scar"
+      ],
+      "scar": "haunted",
+      "text": "For a while you watch yourself from the corner of a room. Then the {healer} says a word, and you are back inside. Something came back with you."
+    },
+    {
+      "id": "surgery-death",
+      "genre": "steampunk",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt",
+        "scar"
+      ],
+      "debt": 12,
+      "scar": "brass-stitched",
+      "text": "You wake on a steel table, stitched with brass wire. The {healer} hands you the bill."
+    },
+    {
+      "id": "boot-hill-death",
+      "genre": "weird-west",
+      "wake": "settlement",
+      "cost": [
+        "grave"
+      ],
+      "text": "You claw your way out of a shallow grave on Boot Hill. The {healer} drops their shovel. \"Well, I'll be.\""
+    },
+    {
+      "id": "drowned-death",
+      "genre": "pirates",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt"
+      ],
+      "debt": 8,
+      "text": "The Drowned Lady looks at you a long time, then lets you go. You cough up seawater on the dock while the {healer} holds out a hand for payment."
+    },
+    {
+      "id": "backup-death",
+      "genre": "cyberpunk",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt",
+        "scar"
+      ],
+      "debt": 15,
+      "scar": "rebooted",
+      "text": "Your backup loads with a jolt. The {healer} unplugs the cable. \"That's a lot of creds, choom. Don't make it a habit.\""
+    },
+    {
+      "id": "reboot-death",
+      "genre": "robots",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt"
+      ],
+      "debt": 10,
+      "text": "A {healer} restarts your heart with a clinical zap. \"REPAIR COMPLETE. INVOICE ISSUED.\""
+    },
+    {
+      "id": "clone-death",
+      "genre": "space-opera",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt",
+        "scar"
+      ],
+      "debt": 14,
+      "scar": "cloned",
+      "text": "You wake in a tank of green gel. The {healer} says your last body is out there somewhere, with your things."
+    },
+    {
+      "id": "reconditioning-death",
+      "genre": "utopia",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "scar"
+      ],
+      "scar": "reconditioned",
+      "text": "A {healer} smiles down at you. \"There was an accident, but you're fine now. Everything is fine.\" You feel very calm."
+    },
+    {
+      "id": "compost-death",
+      "genre": "solarpunk",
+      "wake": "settlement",
+      "cost": [
+        "grave"
+      ],
+      "text": "You wake in a sunny room full of plants. The {healer} squeezes your hand. \"We nearly planted you under an apple tree.\""
+    },
+    {
+      "id": "glow-death",
+      "genre": "nuclear-wastes",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt",
+        "scar"
+      ],
+      "debt": 8,
+      "scar": "glowing",
+      "text": "The {healer} pulls you out of the decon shower, still steaming. You glow a little in the dark now."
+    }
+  ]
+}

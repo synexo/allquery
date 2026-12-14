@@ -46,7 +46,7 @@ export interface Player extends Life {
   /** Live events (operator deltas) this player has already been shown. */
   heard?: Record<string, 1>;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
-  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[] };
+  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string };
 }
 
 /** A line the game could not answer well, for designers (the gap log). Never world state. */

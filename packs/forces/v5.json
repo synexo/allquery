@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schemas/forces.schema.json",
+  "pack": "core",
+  "kind": "forces",
+  "since": 5,
+  "description": "Forces where the stage 5 genres meet: each blends two worlds into something new.",
+  "entries": [
+    {
+      "id": "wild-magic",
+      "genres": [
+        "high-fantasy",
+        "nuclear-wastes"
+      ],
+      "min": 0.2,
+      "name": "wild magic",
+      "chance": 0.4,
+      "line": "Here the glow and the old magic have mixed: spells go strange, and the plants have too many leaves.",
+      "kinds": [
+        "mutant bloom",
+        "flickering rune stone"
+      ]
+    },
+    {
+      "id": "machine-cult",
+      "genres": [
+        "mythology",
+        "steampunk"
+      ],
+      "min": 0.2,
+      "name": "a machine cult",
+      "chance": 0.4,
+      "line": "A cult worships the great engines here as gods: gears are painted on every altar, and the priests wear goggles.",
+      "kinds": [
+        "engine altar"
+      ]
+    },
+    {
+      "id": "ghost-in-the-machine",
+      "genres": [
+        "supernatural",
+        "cyberpunk"
+      ],
+      "min": 0.2,
+      "name": "ghosts in the machine",
+      "chance": 0.4,
+      "line": "The dead haunt the network here: screens show faces that aren't there, and the static whispers.",
+      "kinds": [
+        "haunted terminal"
+      ]
+    },
+    {
+      "id": "mutated-ecology",
+      "genres": [
+        "nuclear-wastes",
+        "wild"
+      ],
+      "min": 0.2,
+      "name": "mutated ecology",
+      "chance": 0.4,
+      "line": "The glow has changed the land: the trees grow in spirals and the animals have strange eyes.",
+      "kinds": [
+        "mutant bloom"
+      ]
+    },
+    {
+      "id": "void-sailing",
+      "genres": [
+        "pirates",
+        "space-opera"
+      ],
+      "min": 0.2,
+      "name": "void sailing",
+      "chance": 0.4,
+      "line": "Here ships sail between sea and sky: a galleon with solar sails rides at anchor in the clouds.",
+      "kinds": [
+        "star-sail wreck"
+      ]
+    },
+    {
+      "id": "failing-paradise",
+      "genres": [
+        "utopia",
+        "post-apocalypse"
+      ],
+      "min": 0.2,
+      "name": "a failing paradise",
+      "chance": 0.4,
+      "line": "The perfect towers here are cracking: the screens still smile, but the gardens have died.",
+      "kinds": [
+        "cracked harmony screen"
+      ]
+    },
+    {
+      "id": "automaton-guardians",
+      "genres": [
+        "mythology",
+        "robots"
+      ],
+      "min": 0.18,
+      "name": "automaton guardians",
+      "chance": 0.4,
+      "line": "Bronze guardians built by a god still keep watch here, though the god is long gone.",
+      "kinds": [
+        "bronze sentinel"
+      ]
+    },
+    {
+      "id": "aether-engines",
+      "genres": [
+        "steampunk",
+        "high-fantasy"
+      ],
+      "min": 0.2,
+      "name": "aether engines",
+      "chance": 0.4,
+      "line": "Engines here run on captured magic: blue sparks crawl along the pipes.",
+      "kinds": [
+        "aether engine"
+      ]
+    },
+    {
+      "id": "haunted-frontier",
+      "genres": [
+        "weird-west",
+        "supernatural"
+      ],
+      "min": 0.2,
+      "name": "a haunted frontier",
+      "chance": 0.4,
+      "line": "The dead of the frontier don't rest here: ghost riders cross the plain at dusk.",
+      "kinds": [
+        "haunted mine"
+      ]
+    },
+    {
+      "id": "green-machines",
+      "genres": [
+        "solarpunk",
+        "robots"
+      ],
+      "min": 0.2,
+      "name": "green machines",
+      "chance": 0.4,
+      "line": "Machines here tend gardens: robot hands plant seeds and prune vines.",
+      "kinds": [
+        "garden robot"
+      ]
+    },
+    {
+      "id": "reaver-fleets",
+      "genres": [
+        "pirates",
+        "sword-sorcery"
+      ],
+      "min": 0.2,
+      "name": "reaver fleets",
+      "chance": 0.4,
+      "line": "Dragon-prowed ships raid this coast, and every village keeps a watch fire.",
+      "kinds": [
+        "dragon-prow wreck"
+      ]
+    },
+    {
+      "id": "street-magic",
+      "genres": [
+        "cyberpunk",
+        "high-fantasy"
+      ],
+      "min": 0.15,
+      "name": "street magic",
+      "chance": 0.4,
+      "line": "Magic has come to the city: street shamans sell spells under the neon.",
+      "kinds": [
+        "street shrine"
+      ]
+    }
+  ]
+}

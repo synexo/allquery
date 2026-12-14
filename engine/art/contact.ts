@@ -62,14 +62,14 @@ const sceneTile = (label: string, sc: Scene4, kit: ArtKit): Tile => ({ label, w:
 /** Every sheet for the packs a registry holds, by name. */
 export function contactSheets(reg: Registry, kit: ArtKit): Sheet[] {
   const out: Sheet[] = [];
-  const biome = reg.at<BiomeDef>('biomes', ART_V).find((b) => b.id === 'meadow')?.id ?? reg.at<BiomeDef>('biomes', ART_V)[0]!.id;
+  const biome = reg.at<BiomeDef>('biomes', kit.v).find((b) => b.id === 'meadow')?.id ?? reg.at<BiomeDef>('biomes', kit.v)[0]!.id;
 
   // every part of every kit, as drawn
-  const kits = [...new Set(reg.at<PartDef>('parts', ART_V).map((p) => p.kit))].sort();
+  const kits = [...new Set(reg.at<PartDef>('parts', kit.v).map((p) => p.kit))].sort();
   for (const k of kits) out.push(sheetOf('kit-' + k.replace(/[^a-z0-9]+/g, '-'), kit.kit(k).map((p) => partTile(kit, p, kit.ramp(p.tags ?? ['wood'])))));
 
   // every kind of thing, close up, in its own material
-  const kinds = reg.at<KindDef>('kinds', ART_V).filter((K) => !K.deprecated);
+  const kinds = reg.at<KindDef>('kinds', kit.v).filter((K) => !K.deprecated);
   out.push(sheetOf('things', kinds.map((K) => {
     const { tags } = kindTags(reg, K);
     const t = renderCloseup({ view: 'closeup', id: 'contact:' + K.id, kind: K.id, tags, fixture: !K.portable, state: null, marks: [], genre: null }, kit);
@@ -77,7 +77,7 @@ export function contactSheets(reg: Registry, kit: ArtKit): Sheet[] {
   })));
 
   // every creature
-  const creatures = reg.at<CreatureDef>('creatures', ART_V).filter((C) => !C.deprecated);
+  const creatures = reg.at<CreatureDef>('creatures', kit.v).filter((C) => !C.deprecated);
   out.push(sheetOf('creatures', creatures.map((C) => {
     const tags = C.tags ?? [];
     const ramp = tags.includes('magic') ? kit.ramp(['magic']) : tags.includes('humanoid') ? kit.ramp(['cloth']) : kit.ramp(['pelt']);
@@ -85,7 +85,7 @@ export function contactSheets(reg: Registry, kit: ArtKit): Sheet[] {
   })));
 
   // every culture's houses at dusk, so windows show
-  const cultures = reg.at<CultureDef>('cultures', ART_V);
+  const cultures = reg.at<CultureDef>('cultures', kit.v);
   out.push(sheetOf('cultures', cultures.map((C) => {
     const sc = land(biome, 'dusk', 'culture:' + C.id);
     sc.art4 = { ...emptyArt(Object.entries(C.genres).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null), culture: { ...C.art }, town: { square: true } };
@@ -93,7 +93,7 @@ export function contactSheets(reg: Registry, kit: ArtKit): Sheet[] {
   }), 4));
 
   // every weather over the same land
-  const weathers = reg.at<{ id: string } & Record<string, unknown>>('weather', ART_V);
+  const weathers = reg.at<{ id: string } & Record<string, unknown>>('weather', kit.v);
   out.push(sheetOf('weather', weathers.map((w) => {
     const sc = land(biome, 'day', 'weather');
     sc.art4 = { ...emptyArt(null), weather: w.id };
@@ -101,7 +101,7 @@ export function contactSheets(reg: Registry, kit: ArtKit): Sheet[] {
   }), 4));
 
   // people: every body in every genre, and portraits in every mood
-  const genres = [null, ...reg.at<{ id: string }>('genres', ART_V).map((g) => g.id)];
+  const genres = [null, ...reg.at<{ id: string }>('genres', kit.v).map((g) => g.id)];
   const bodies = kit.kit('body').map((p) => p.id.replace(/^body:/, ''));
   const portraits: Tile[] = [];
   genres.forEach((g, gi) => bodies.forEach((b, bi) => [-1, 0, 1].forEach((mood) => {
@@ -120,7 +120,7 @@ export function contactSheets(reg: Registry, kit: ArtKit): Sheet[] {
   }), 4));
 
   // maps: every biome's colour and every mark
-  const biomes = reg.at<BiomeDef>('biomes', ART_V);
+  const biomes = reg.at<BiomeDef>('biomes', kit.v);
   const letters = 'abcdefghijklmnopqrstuvwxyz';
   const legend: Record<string, string> = {};
   biomes.forEach((b, i) => { legend[letters[i % 26]!] = rgbHex(kit.biome(b.id)); });

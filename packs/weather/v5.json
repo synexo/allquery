@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schemas/weather.schema.json",
+  "pack": "core",
+  "kind": "weather",
+  "since": 5,
+  "description": "Weather of the stage 5 genres.",
+  "entries": [
+    {
+      "id": "neon-rain",
+      "word": "neon rain",
+      "weight": 3,
+      "genres": [
+        "cyberpunk"
+      ],
+      "lines": [
+        "Rain falls through the neon in pink and blue streaks."
+      ],
+      "exposure": [
+        "wet"
+      ]
+    },
+    {
+      "id": "acid-drizzle",
+      "word": "acid drizzle",
+      "weight": 1,
+      "genres": [
+        "cyberpunk",
+        "nuclear-wastes"
+      ],
+      "lines": [
+        "A sour drizzle stings your skin and eats at the paint."
+      ],
+      "exposure": [
+        "wet"
+      ],
+      "dim": 1
+    },
+    {
+      "id": "dust-storm",
+      "word": "dust storm",
+      "weight": 2,
+      "genres": [
+        "weird-west",
+        "nuclear-wastes"
+      ],
+      "lines": [
+        "A dust storm roars across the land; you can barely see."
+      ],
+      "dim": 2
+    },
+    {
+      "id": "squall",
+      "word": "squall",
+      "weight": 2,
+      "genres": [
+        "pirates"
+      ],
+      "lines": [
+        "A squall sweeps in off the sea, all spray and slashing rain."
+      ],
+      "exposure": [
+        "wet",
+        "cold"
+      ],
+      "dim": 1
+    },
+    {
+      "id": "meteor-shower",
+      "word": "meteor shower",
+      "weight": 1,
+      "genres": [
+        "space-opera"
+      ],
+      "lines": [
+        "Meteors streak across the sky in silent lines of fire."
+      ]
+    },
+    {
+      "id": "smog",
+      "word": "smog",
+      "weight": 3,
+      "genres": [
+        "steampunk"
+      ],
+      "lines": [
+        "Yellow smog hangs thick in the air; lamps glow like ghosts."
+      ],
+      "dim": 2
+    },
+    {
+      "id": "pollen-drift",
+      "word": "pollen drift",
+      "weight": 2,
+      "genres": [
+        "solarpunk"
+      ],
+      "lines": [
+        "Golden pollen drifts on the warm air like slow snow."
+      ]
+    },
+    {
+      "id": "omen-storm",
+      "word": "omen storm",
+      "weight": 1,
+      "genres": [
+        "mythology"
+      ],
+      "lines": [
+        "Lightning strikes the same hill three times. Everyone here knows what that means."
+      ],
+      "dim": 1,
+      "exposure": [
+        "wet"
+      ]
+    },
+    {
+      "id": "witching-fog",
+      "word": "witching fog",
+      "weight": 2,
+      "genres": [
+        "supernatural"
+      ],
+      "lines": [
+        "A fog comes up out of nowhere, and shapes move in it."
+      ],
+      "dim": 2
+    },
+    {
+      "id": "sorcerous-gale",
+      "word": "sorcerous gale",
+      "weight": 1,
+      "genres": [
+        "sword-sorcery"
+      ],
+      "lines": [
+        "A howling wind carries green sparks and the sound of distant chanting."
+      ],
+      "dim": 1,
+      "exposure": [
+        "cold"
+      ]
+    },
+    {
+      "id": "calm-mist",
+      "word": "calming mist",
+      "weight": 2,
+      "genres": [
+        "utopia"
+      ],
+      "lines": [
+        "A fine, sweet-smelling mist drifts down from the towers. You feel calmer."
+      ]
+    },
+    {
+      "id": "static-storm",
+      "word": "static storm",
+      "weight": 1,
+      "genres": [
+        "robots"
+      ],
+      "lines": [
+        "The air crackles with static; every machine twitches."
+      ],
+      "dim": 1
+    }
+  ]
+}

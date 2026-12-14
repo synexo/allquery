@@ -1,0 +1,2451 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 5,
+  "description": "Pictures for version 5: things, buildings, creatures, beasts and roofs of the twelve new genres.",
+  "entries": [
+    {
+      "id": "fixture:temple",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..11111111..",
+        ".1111111111.",
+        "kkkkkkkkkkkk",
+        ".w2.w2.w2.w.",
+        ".w2.w2.w2.w.",
+        ".w2.w2.w2.w.",
+        ".w2.w2.w2.w.",
+        ".w2.w2.w2.w.",
+        "111111111111",
+        "222222222222",
+        "............"
+      ],
+      "kinds": [
+        "marble temple",
+        "stoa"
+      ]
+    },
+    {
+      "id": "fixture:column",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "...1111.....",
+        "...w22......",
+        "...w22......",
+        "...w22......",
+        "...w22......",
+        "...w22..3...",
+        "...w22.233..",
+        "..1111223333",
+        "..2222.3333.",
+        "............"
+      ],
+      "kinds": [
+        "broken column"
+      ]
+    },
+    {
+      "id": "fixture:idol",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "......kk....",
+        "....1a12k...",
+        ".1112222k...",
+        "11w222222kk.",
+        "122222222223",
+        ".2222222233.",
+        "..333333.3..",
+        "............"
+      ],
+      "kinds": [
+        "toppled idol"
+      ]
+    },
+    {
+      "id": "fixture:clocktower",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        ".....11.....",
+        "....1222....",
+        "....1222....",
+        "...kwwwwk...",
+        "...kw1k2k...",
+        "...kwwkwk...",
+        "...k1222k...",
+        "...k1222k...",
+        "...k1222k...",
+        "...k1a22k...",
+        "..k122222k..",
+        "..kkkkkkkkk."
+      ],
+      "kinds": [
+        "clock tower"
+      ]
+    },
+    {
+      "id": "fixture:spire",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        ".....w......",
+        ".....1......",
+        "....122.....",
+        "....122.....",
+        "...1a222....",
+        "...12222....",
+        "...1a222....",
+        "...12222....",
+        "..1222223...",
+        "..12a2223...",
+        ".122222233..",
+        ".kkkkkkkkk.."
+      ],
+      "kinds": [
+        "harmony tower",
+        "control tower"
+      ]
+    },
+    {
+      "id": "fixture:falsefront",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        ".kkkkkkkkkk.",
+        ".k11111111k.",
+        ".k1aaaaaa1k.",
+        ".k11111111k.",
+        "122222222223",
+        "1kwk222kwk23",
+        "1kkk222kkk23",
+        "122222222223",
+        "1222kk222223",
+        "1222kk222223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "saloon",
+        "sheriff station",
+        "jailhouse",
+        "diner",
+        "assay office"
+      ]
+    },
+    {
+      "id": "fixture:stable",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "....11111...",
+        "..111111111.",
+        ".11111111112",
+        "122222222223",
+        "1kk2kk2kk223",
+        "1kk2kk2kk223",
+        "1kk2kk2kk223",
+        "1kk2kk2kk223",
+        "122222222223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "livery stable"
+      ]
+    },
+    {
+      "id": "fixture:mine",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "....kkkk....",
+        "...k1111k...",
+        "..k1kkkk1k..",
+        "..k1kkkk1k..",
+        "..k1kkkk1k..",
+        "..k1kkkk1k..",
+        ".2k1kkkk1k3.",
+        "22233333.333",
+        "............"
+      ],
+      "kinds": [
+        "haunted mine"
+      ]
+    },
+    {
+      "id": "fixture:runestone",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "....111.....",
+        "...1222k....",
+        "...1a22k....",
+        "...12a2k....",
+        "...1a22k....",
+        "...122ak....",
+        "...1a22k....",
+        "...1222k....",
+        "..12222kk...",
+        "..2223333...",
+        "............"
+      ],
+      "kinds": [
+        "flickering rune stone"
+      ]
+    },
+    {
+      "id": "fixture:fountain",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        ".....ww.....",
+        "....w..w....",
+        "....w11w....",
+        ".....12.....",
+        ".....12.....",
+        "..w11111w...",
+        ".1aaaaaaa2..",
+        "122222222223",
+        "122222222223",
+        ".3333333333.",
+        "............"
+      ],
+      "kinds": [
+        "public fountain",
+        "water purifier"
+      ]
+    },
+    {
+      "id": "fixture:trough",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "111111111112",
+        "1aaaaaaaaa23",
+        "122222222223",
+        ".2.......3..",
+        ".3.......3.."
+      ],
+      "kinds": [
+        "water trough"
+      ]
+    },
+    {
+      "id": "fixture:megablock",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "kkkkkkkkkkkk",
+        "k1a1a1a1a12k",
+        "k1111111112k",
+        "k1a1a1a1a12k",
+        "k1111111112k",
+        "k1a1a1a1a12k",
+        "k1111111112k",
+        "k1a1a1a1a12k",
+        "k1111111112k",
+        "k1a1a1a1a12k",
+        "k11112k11112",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "megablock",
+        "brick terrace"
+      ]
+    },
+    {
+      "id": "fixture:containers",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "111111222222",
+        "1k1k1k2k2k23",
+        "1k1k1k2k2k23",
+        "aaaaaa111111",
+        "akakak1k1k13",
+        "akakak1k1k13",
+        "222222aaaaaa",
+        "2k2k2kakakak",
+        "2k2k2kakakak"
+      ],
+      "kinds": [
+        "container stack"
+      ]
+    },
+    {
+      "id": "fixture:pad",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "...a....a...",
+        "..k111111k..",
+        ".1w11ww11w2.",
+        "122222222223",
+        ".3333333333."
+      ],
+      "kinds": [
+        "landing pad",
+        "charging dock"
+      ]
+    },
+    {
+      "id": "fixture:hangar",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "....11112...",
+        "..111111222.",
+        ".11111111222",
+        "122222222223",
+        "12kkkkkkkk23",
+        "12kkkkkkkk23",
+        "12kkkkkkkk23",
+        "12kkkkkkkk23",
+        "122222222223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "hangar",
+        "repair bay"
+      ]
+    },
+    {
+      "id": "fixture:dome",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "....1111....",
+        "..11ww1122..",
+        ".1ww111122..",
+        ".1w11112222.",
+        "111111122223",
+        "122222222223",
+        "12kk2222kk23",
+        "12kk2222kk23",
+        "122222222223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "prefab dome",
+        "green house"
+      ]
+    },
+    {
+      "id": "fixture:garden",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "..a.....a...",
+        ".aaa...aaa..",
+        "..a..a..a...",
+        "..2.aaa.2...",
+        "..2..a..2...",
+        "11111211111.",
+        "1aaaaaaaaa22",
+        "122222222223",
+        ".3333333333."
+      ],
+      "kinds": [
+        "meditation garden",
+        "rain garden"
+      ]
+    },
+    {
+      "id": "fixture:hatch",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....kkkk....",
+        "...k1111k...",
+        "..k11aa11k..",
+        "..k1a22a1k..",
+        "..k11aa11k..",
+        "22kkkkkkkk33",
+        "22233333.333"
+      ],
+      "kinds": [
+        "shelter hatch",
+        "smuggler cellar"
+      ]
+    },
+    {
+      "id": "fixture:wreck",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "......k.....",
+        "......k.....",
+        ".....k1.....",
+        "....k111....",
+        "...k1111....",
+        "..k1111111..",
+        "22222222222.",
+        "k2222222223k",
+        ".k33333333k.",
+        "..kkkkkkkk..",
+        "............"
+      ],
+      "kinds": [
+        "star-sail wreck",
+        "dragon-prow wreck",
+        "beached longboat"
+      ]
+    },
+    {
+      "id": "fixture:pod",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "....1111....",
+        "...1ww112...",
+        "..11w11122..",
+        "..1111a122..",
+        "..12222223..",
+        ".k12222223k.",
+        "22333333333.",
+        "2.2.3.3.3.33"
+      ],
+      "kinds": [
+        "crashed escape pod"
+      ]
+    },
+    {
+      "id": "fixture:wagon",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "..1111111...",
+        ".1........1.",
+        ".1........1.",
+        "122222222222",
+        "122222222223",
+        "1kk2222222kk",
+        "k12k.....k12",
+        "kk1k.....kk1",
+        ".kk.......kk"
+      ],
+      "kinds": [
+        "abandoned wagon"
+      ]
+    },
+    {
+      "id": "fixture:screen",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "kkkkkkkkkkkk",
+        "kaaaaaaaaaak",
+        "ka1aa1a1aaak",
+        "kaaaaaaaaaak",
+        "kaa1a1aa1aak",
+        "kaaaaaaaaaak",
+        "kkkkkkkkkkkk",
+        ".....kk.....",
+        ".....kk.....",
+        ".....kk.....",
+        "....kkkk....",
+        "...kkkkkk..."
+      ],
+      "kinds": [
+        "holo-billboard",
+        "cracked harmony screen"
+      ]
+    },
+    {
+      "id": "fixture:kiosk",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "...kkkkkk...",
+        "...kaaaak...",
+        "...ka1aak...",
+        "...kaaaak...",
+        "...kkkkkk...",
+        "...k1111k...",
+        "...k1ww1k...",
+        "...k1111k...",
+        "...k1111k...",
+        "..kkkkkkkk.."
+      ],
+      "kinds": [
+        "info kiosk",
+        "haunted terminal",
+        "net den"
+      ]
+    },
+    {
+      "id": "fixture:vendor",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..kkkkkkkk..",
+        "..k111111k..",
+        "..k1aa1a1k..",
+        "..k1aa1a1k..",
+        "..k111111k..",
+        "..k1kkkk1k..",
+        "..k1aaaa1k..",
+        "..k111111k..",
+        "..k1kkk11k..",
+        "..k111111k..",
+        "..kkkkkkkk.."
+      ],
+      "kinds": [
+        "vending machine",
+        "ration dispenser"
+      ]
+    },
+    {
+      "id": "fixture:rack",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..kkkkkkkk..",
+        "..k1w11w1k..",
+        "..k111111k..",
+        "..kaaaaaak..",
+        "..k1w11w1k..",
+        "..k111111k..",
+        "..kaaaaaak..",
+        "..k1w11w1k..",
+        "..k111111k..",
+        "..kaaaaaak..",
+        "..kkkkkkkk.."
+      ],
+      "kinds": [
+        "compute core",
+        "data archive"
+      ]
+    },
+    {
+      "id": "fixture:engine",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "....k..k....",
+        "....k..k....",
+        "...1111112..",
+        "..1w111a122.",
+        "..11111a122.",
+        "..1kkkkkk22.",
+        "..1k2222k22.",
+        "..1kkkkkk22.",
+        "..1111111223",
+        ".k22222222k3",
+        "kk22222222kk",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "aether engine",
+        "engine altar",
+        "steam forge"
+      ]
+    },
+    {
+      "id": "fixture:pipes",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "...ww.......",
+        "....w.......",
+        "..kkk...kkk.",
+        "..k1k...k1k.",
+        "..k1kkkkk1k.",
+        "..k11111111k",
+        "..k1kkkkk1k.",
+        "..k1k...k1k.",
+        "..k1k...k1k.",
+        "..k2k...k2k.",
+        "..kkk...kkk."
+      ],
+      "kinds": [
+        "steam pipe"
+      ]
+    },
+    {
+      "id": "fixture:turbine",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "....1.......",
+        "....1.......",
+        "....1..1....",
+        ".....11.....",
+        "....1k11....",
+        "...1..k.....",
+        "..1...k.....",
+        "......k.....",
+        "......k.....",
+        "......k.....",
+        ".....kkk....",
+        "....kkkkk..."
+      ],
+      "kinds": [
+        "wind turbine"
+      ]
+    },
+    {
+      "id": "fixture:mast",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "......a.....",
+        "......k.....",
+        "....k.k.k...",
+        ".....kkk....",
+        "......k.....",
+        "....k.k.k...",
+        ".....kkk....",
+        "......k.....",
+        "......k.....",
+        ".....kkk....",
+        "....k.k.k...",
+        "...kkkkkkk.."
+      ],
+      "kinds": [
+        "signal mast",
+        "airship mast"
+      ]
+    },
+    {
+      "id": "fixture:market-stall",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "aaaaaaaaaaaa",
+        "a1a1a1a1a1a1",
+        "............",
+        "k..........k",
+        "k..........k",
+        "k..........k",
+        "k1122ww3322k",
+        "kkkkkkkkkkkk",
+        "k2222222223k",
+        "k2222222223k",
+        "k2222222223k",
+        "k3333333333k"
+      ],
+      "kinds": [
+        "fish market",
+        "spice market",
+        "herb shop",
+        "street shrine"
+      ]
+    },
+    {
+      "id": "fixture:booth",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..kkkkkkkk..",
+        ".kaaaaaaaak.",
+        "kaaaaaaaaaak",
+        "k1kkkkkkkk1k",
+        "k1k......k1k",
+        "k1k.aa...k1k",
+        "k1kkkkkkkk1k",
+        "k1222222221k",
+        "k1222222221k",
+        "k1222222221k",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "noodle bar",
+        "fixer booth"
+      ]
+    },
+    {
+      "id": "fixture:gate",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "k.k.k..k.k.k",
+        "1k1k1..1k1k1",
+        "121212.21212",
+        "121212121212",
+        "12121kkk2121",
+        "1212k...k212",
+        "1212k...k212",
+        "1212k...k212",
+        "1212k...k212",
+        "1212k...k212",
+        "2323k...k323"
+      ],
+      "kinds": [
+        "palisade gate"
+      ]
+    },
+    {
+      "id": "fixture:lychgate",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "....1111....",
+        "..11111112..",
+        ".1111111122.",
+        "..k......k..",
+        "..1......2..",
+        "..1......2..",
+        "..1......2..",
+        "..1......2..",
+        "..1......2..",
+        "kk1kkkkkk2kk"
+      ],
+      "kinds": [
+        "lych gate"
+      ]
+    },
+    {
+      "id": "fixture:arch",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "...kkkkkk...",
+        "..kaaaaaak..",
+        ".ka1kkkk1ak.",
+        ".k1k....k1k.",
+        ".k1k....k1k.",
+        ".k1k....k1k.",
+        ".k1k....k1k.",
+        ".k1k....k1k.",
+        ".k1k....k1k.",
+        ".k2k....k2k.",
+        "kkkk....kkkk"
+      ],
+      "kinds": [
+        "decon arch",
+        "decon booth"
+      ]
+    },
+    {
+      "id": "fixture:seawall",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "w.w..w...w..",
+        "111111111111",
+        "1k1k1k1k1k12",
+        "122222222223",
+        "1k2k2k2k2k23",
+        "122222222223",
+        "2a2a2a2a2a23",
+        "aaaaaaaaaaaa"
+      ],
+      "kinds": [
+        "harbour wall"
+      ]
+    },
+    {
+      "id": "fixture:longhall",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        ".....11.....",
+        "...111122...",
+        ".1111111122.",
+        "11111111112k",
+        "1a2222222a2k",
+        "122k2222k22k",
+        "122k2222k22k",
+        "1222222222kk",
+        "122222222223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "mead hall",
+        "rum tavern",
+        "community hall",
+        "chandlery"
+      ]
+    },
+    {
+      "id": "fixture:church",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        ".....a......",
+        ".....1......",
+        "....121.....",
+        "....121.....",
+        "...11112....",
+        "..1111112...",
+        "..12kk222...",
+        "..12kk222...",
+        ".1222222223.",
+        ".12kk2kk223.",
+        ".1222kk2223.",
+        ".kkkkkkkkkk."
+      ],
+      "kinds": [
+        "white church"
+      ]
+    },
+    {
+      "id": "fixture:press",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "....kkkk....",
+        ".....kk.....",
+        ".....kk.....",
+        "..kkkkkkkk..",
+        "..k111111k..",
+        "..k1aaaa1k..",
+        "..k111111k..",
+        ".k22222222k.",
+        ".k22222222k.",
+        ".kkkkkkkkkk."
+      ],
+      "kinds": [
+        "olive press"
+      ]
+    },
+    {
+      "id": "fixture:wheel",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "....1111....",
+        "...1a22a1...",
+        "....1221....",
+        ".....kk.....",
+        "..11111112..",
+        ".122222222..",
+        ".2.......3..",
+        ".3.......3.."
+      ],
+      "kinds": [
+        "pottery wheel"
+      ]
+    },
+    {
+      "id": "fixture:firepit",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "....f.g.....",
+        ".....fgf....",
+        "....gfffg...",
+        "...ffgggff..",
+        "..k1k1k1k1..",
+        ".k2k2k2k2k3.",
+        ".2222222233.",
+        "............"
+      ],
+      "kinds": [
+        "fire pit"
+      ]
+    },
+    {
+      "id": "fixture:sentinel",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "....111.....",
+        "....1kw.....",
+        "....122.....",
+        "..111112....",
+        ".1.1a2.2....",
+        ".1.1222.2...",
+        "...1222.....",
+        "...1..2.....",
+        "...1..2.....",
+        "..11..22....",
+        ".2223333333."
+      ],
+      "kinds": [
+        "bronze sentinel",
+        "garden robot"
+      ]
+    },
+    {
+      "id": "fixture:robotheap",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "......111...",
+        ".....1k1k2..",
+        "...a.1112...",
+        "..k11111222.",
+        ".1kk1k1122..",
+        "1122w2222k3.",
+        "22222k223333",
+        "............"
+      ],
+      "kinds": [
+        "scrapped robot"
+      ]
+    },
+    {
+      "id": "fixture:bench",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "....kk......",
+        "...kaak.....",
+        "...kkk..ww..",
+        "..k...k.1...",
+        "111111111112",
+        "1aa22w222223",
+        "122222222223",
+        ".2........3.",
+        ".2........3.",
+        ".3........3."
+      ],
+      "kinds": [
+        "gunsmith bench",
+        "clockwork bench",
+        "arc welder"
+      ]
+    },
+    {
+      "id": "fixture:workshop",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "....1111....",
+        "..11111111..",
+        ".1111111111.",
+        "122222222223",
+        "1kkkkkkkkk23",
+        "1ka1k2wk2k23",
+        "1kkkkkkkkk23",
+        "122222222223",
+        "12kk222kk223",
+        "12kk222kk223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "maker studio",
+        "repair cafe",
+        "fabricator"
+      ]
+    },
+    {
+      "id": "fixture:slip",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "k..........k",
+        "k..........k",
+        "k...1111...k",
+        "k.11111112.k",
+        "k.22222223.k",
+        "k..222223..k",
+        "kkkkkkkkkkkk",
+        "2.2.2.2.2.2.",
+        "333333333333",
+        "............"
+      ],
+      "kinds": [
+        "slipway"
+      ]
+    },
+    {
+      "id": "fixture:clinic",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "....kkkk....",
+        "....kaak....",
+        "..kkkaakkk..",
+        "..kaaaaaak..",
+        "..kkkaakkk..",
+        "....kaak....",
+        "111111111112",
+        "1ww22222ww23",
+        "122222222223",
+        "1222kk222223",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "surgery",
+        "medbay",
+        "wellness clinic",
+        "chop shop"
+      ]
+    },
+    {
+      "id": "fixture:armoury",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..kkkkkkkk..",
+        "..k1kk1k1k..",
+        "..k1kk1k1k..",
+        "..k1kk1k1k..",
+        "..k1kk1k1k..",
+        "..k2kk2k2k..",
+        "..k2kk2k2k..",
+        "..k3kk3k3k..",
+        "..kkkkkkkk..",
+        "..k111111k..",
+        "..kkkkkkkk.."
+      ],
+      "kinds": [
+        "weapon rack",
+        "gun cabinet"
+      ]
+    },
+    {
+      "id": "fixture:leadshack",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        ".1111111111.",
+        ".1k1k1k1k12.",
+        ".1111111112.",
+        ".1kk22222k2.",
+        ".1kk2ww22k2.",
+        ".1kk22222k2.",
+        ".1kk22222k2.",
+        ".1222222222.",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "lead shack"
+      ]
+    },
+    {
+      "id": "thing:data-chip",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..kkkk..",
+        "..kaak..",
+        "..kaak..",
+        "..k1wk..",
+        "..kkkk..",
+        ".k.k.k.."
+      ],
+      "kinds": [
+        "data chip"
+      ]
+    },
+    {
+      "id": "thing:band",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        ".k....k.",
+        "k.kaak.k",
+        "k.kaak.k",
+        ".k....k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "comm band"
+      ]
+    },
+    {
+      "id": "thing:chart",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "k111111k",
+        "k1a1w11k",
+        "k11a1a1k",
+        "k1w1a11k",
+        "k111111k",
+        "........"
+      ],
+      "kinds": [
+        "star chart"
+      ]
+    },
+    {
+      "id": "thing:glass-lantern",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..k..k..",
+        "..kkkk..",
+        "..kffk..",
+        "..kfgk..",
+        "..kgfk..",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "solar lantern",
+        "kerosene lamp"
+      ]
+    },
+    {
+      "id": "thing:watch",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...k....",
+        "..1111..",
+        ".1wkw12.",
+        ".1wkk12.",
+        ".1www12.",
+        "..2223..",
+        "........"
+      ],
+      "kinds": [
+        "pocket watch"
+      ]
+    },
+    {
+      "id": "thing:cog",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..1.1...",
+        ".11111..",
+        "111k112.",
+        ".1kkk12.",
+        "111k122.",
+        ".12222..",
+        "..2.3..."
+      ],
+      "kinds": [
+        "brass cog",
+        "servo"
+      ]
+    },
+    {
+      "id": "thing:cell",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..kkkk..",
+        "..k11k..",
+        "..kaak..",
+        "..kaak..",
+        "..k22k..",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "power cell"
+      ]
+    },
+    {
+      "id": "thing:stick-card",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        ".kkkkkk.",
+        ".k1a11k.",
+        ".k1111k.",
+        ".kkkkkk.",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "credstick"
+      ]
+    },
+    {
+      "id": "thing:rifle",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "........",
+        "kkkkkkk.",
+        "....1k22",
+        "....k.23",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "shotgun",
+        "flintlock"
+      ]
+    },
+    {
+      "id": "thing:revolver",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "........",
+        ".kkkkk..",
+        ".kk1kk2.",
+        "...k.22.",
+        "....k23.",
+        "........"
+      ],
+      "kinds": [
+        "six-shooter",
+        "steam pistol"
+      ]
+    },
+    {
+      "id": "thing:blaster",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        ".aakkkk.",
+        "kkkkkkk.",
+        "...k122.",
+        "...k.23.",
+        "....k3..",
+        "........"
+      ],
+      "kinds": [
+        "blaster",
+        "smart pistol"
+      ]
+    },
+    {
+      "id": "thing:axe",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..111...",
+        ".1kk12..",
+        "..1k2...",
+        "...k....",
+        "...k....",
+        "...k....",
+        "...k....",
+        "...k...."
+      ],
+      "kinds": [
+        "great axe"
+      ]
+    },
+    {
+      "id": "thing:cutlass",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......w.",
+        ".....w1.",
+        "....w1..",
+        "...w1...",
+        "..aa....",
+        ".k.a....",
+        "k......."
+      ],
+      "kinds": [
+        "cutlass",
+        "mono-knife",
+        "vibro-blade"
+      ]
+    },
+    {
+      "id": "thing:bottle",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...12...",
+        "...12...",
+        "..1112..",
+        "..1aa2..",
+        "..1aa2..",
+        "..1223..",
+        "........"
+      ],
+      "kinds": [
+        "bottle of whiskey",
+        "message in a bottle",
+        "purified water"
+      ]
+    },
+    {
+      "id": "thing:cask",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..1112..",
+        ".k1111k.",
+        ".1222223",
+        ".k2222k3",
+        ".1222223",
+        ".k2333k.",
+        "........"
+      ],
+      "kinds": [
+        "cask of rum"
+      ]
+    },
+    {
+      "id": "thing:amphora",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..1..2..",
+        "..1112..",
+        "...12...",
+        "..1122..",
+        ".112223.",
+        ".122223.",
+        "..2233..",
+        "...33..."
+      ],
+      "kinds": [
+        "amphora of oil"
+      ]
+    },
+    {
+      "id": "thing:horn",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......1.",
+        ".....12.",
+        "....122.",
+        "..1122..",
+        ".1aa2...",
+        "1aa2....",
+        "........"
+      ],
+      "kinds": [
+        "horn of mead"
+      ]
+    },
+    {
+      "id": "thing:skull",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "1......1",
+        ".1....1.",
+        "..1111..",
+        ".1k11k1.",
+        ".111111.",
+        "..1kk1..",
+        "...11..."
+      ],
+      "kinds": [
+        "cattle skull"
+      ]
+    },
+    {
+      "id": "thing:bowl",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...ww...",
+        "..w..w..",
+        "........",
+        "1aaaaaa2",
+        "12222223",
+        ".122223.",
+        "..2233.."
+      ],
+      "kinds": [
+        "bowl of noodles"
+      ]
+    },
+    {
+      "id": "thing:cube",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..1112..",
+        ".1w1122.",
+        ".111222.",
+        ".122223.",
+        "..2233..",
+        "........"
+      ],
+      "kinds": [
+        "nutrient cube",
+        "ration pack"
+      ]
+    },
+    {
+      "id": "thing:jar",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        "..1111..",
+        ".1aaaa2.",
+        ".1aaaa2.",
+        ".1aaaa2.",
+        ".122223.",
+        "........"
+      ],
+      "kinds": [
+        "jar of honey",
+        "tin of tea"
+      ]
+    },
+    {
+      "id": "thing:picture-card",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".kkkkk..",
+        ".k1a1k..",
+        ".kaaak..",
+        ".k1a1k..",
+        ".k111k..",
+        ".kkkkk..",
+        "........"
+      ],
+      "kinds": [
+        "tarot card",
+        "old photograph"
+      ]
+    },
+    {
+      "id": "thing:packet",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        "..k11k..",
+        "..1aa1..",
+        "..1aa1..",
+        "..1111..",
+        "..2222..",
+        "........"
+      ],
+      "kinds": [
+        "seed packet"
+      ]
+    },
+    {
+      "id": "thing:goggles",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "kk....kk",
+        "kwakkwak",
+        "kaakkaak",
+        ".kk..kk.",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "brass goggles"
+      ]
+    },
+    {
+      "id": "thing:baton",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".....ww.",
+        ".....aw.",
+        "....k...",
+        "...k....",
+        "..k.....",
+        ".k......",
+        "........"
+      ],
+      "kinds": [
+        "stun baton"
+      ]
+    },
+    {
+      "id": "thing:geiger",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...k....",
+        "..kkkkk.",
+        "..kaaak.",
+        "..k1w1k.",
+        "..k111k.",
+        "..kkkkk.",
+        "........"
+      ],
+      "kinds": [
+        "geiger counter"
+      ]
+    },
+    {
+      "id": "thing:fish",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "1.......",
+        "11.1112.",
+        ".1wk1222",
+        "11.1222.",
+        "1.......",
+        "........"
+      ],
+      "kinds": [
+        "salted fish"
+      ]
+    },
+    {
+      "id": "thing:figurine",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...11...",
+        "...1k...",
+        "..1112..",
+        ".1.12.2.",
+        "...12...",
+        "...12...",
+        "..1223..",
+        "........"
+      ],
+      "kinds": [
+        "votive figurine",
+        "jade idol"
+      ]
+    },
+    {
+      "id": "thing:ring",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "....w...",
+        "...aa...",
+        "..1..2..",
+        "..1..2..",
+        "...12...",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "gold ring"
+      ]
+    },
+    {
+      "id": "thing:hard-scale",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...11...",
+        "..1w12..",
+        ".112222.",
+        ".122223.",
+        "..2223..",
+        "...33...",
+        "........"
+      ],
+      "kinds": [
+        "serpent scale",
+        "xeno chitin",
+        "chitin shard"
+      ]
+    },
+    {
+      "id": "thing:ecto",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..www...",
+        ".w111w..",
+        ".w1111w.",
+        "..w11w..",
+        "...ww...",
+        "....w...",
+        "........"
+      ],
+      "kinds": [
+        "ectoplasm"
+      ]
+    },
+    {
+      "id": "thing:injector",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......k.",
+        ".....k..",
+        "...1a...",
+        "..1a1...",
+        ".1a1....",
+        "k1......",
+        "........"
+      ],
+      "kinds": [
+        "stim injector"
+      ]
+    },
+    {
+      "id": "thing:patch",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        ".111112.",
+        ".1kaak2.",
+        ".1aaaa2.",
+        ".1kaak2.",
+        ".222223.",
+        "........"
+      ],
+      "kinds": [
+        "bacta patch",
+        "calm patch"
+      ]
+    },
+    {
+      "id": "thing:pills",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        "..1111..",
+        "..kkkk..",
+        "..kaak..",
+        "..kaak..",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "rad pills"
+      ]
+    },
+    {
+      "id": "thing:obol",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..1112..",
+        ".1kk122.",
+        ".1k1k22.",
+        ".1kk122.",
+        "..2223..",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "bronze obol",
+        "doubloon",
+        "silver dollar"
+      ]
+    },
+    {
+      "id": "thing:chit",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "kkkkkkk.",
+        "k1a111k.",
+        "k111a1k.",
+        "kkkkkkk.",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "galactic credit chit",
+        "time credit slip",
+        "water chit",
+        "merit token"
+      ]
+    },
+    {
+      "id": "thing:pie",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "....w...",
+        "...1ww..",
+        "..1112w.",
+        ".1aaaa2.",
+        "12222223",
+        "........"
+      ],
+      "kinds": [
+        "pie slice"
+      ]
+    },
+    {
+      "id": "thing:greens",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".a..a...",
+        "..aa.a..",
+        ".aaaaa..",
+        "1111112.",
+        ".122223.",
+        "..2233..",
+        "........"
+      ],
+      "kinds": [
+        "basket of greens",
+        "vertical garden"
+      ]
+    },
+    {
+      "id": "thing:branch",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......a.",
+        "....aa1.",
+        "...1a...",
+        "..1..a..",
+        ".1......",
+        "1.......",
+        "........"
+      ],
+      "kinds": [
+        "olive branch"
+      ]
+    },
+    {
+      "id": "thing:rope",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..1111..",
+        ".12..21.",
+        ".1.12.1.",
+        ".1.21.1.",
+        ".12..21.",
+        "..2222..",
+        "........"
+      ],
+      "kinds": [
+        "rope"
+      ]
+    },
+    {
+      "id": "thing:photo-print",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "kkkkkkk.",
+        "kaa1a1k.",
+        "k1aa1ak.",
+        "kaa1aak.",
+        "kkkkkkk.",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "art print"
+      ]
+    },
+    {
+      "id": "thing:crate-chips",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".kkkkkk.",
+        ".k1a1ak.",
+        ".kkkkkk.",
+        ".k2222k.",
+        ".k2a22k.",
+        ".kkkkkk.",
+        "........"
+      ],
+      "kinds": [
+        "crate of chips",
+        "crate of spice"
+      ]
+    },
+    {
+      "id": "thing:mask-lead",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..1111..",
+        ".1kkkk2.",
+        ".1kwwk2.",
+        ".112222.",
+        ".12kk22.",
+        "..2223..",
+        "........"
+      ],
+      "kinds": [
+        "lead apron"
+      ]
+    },
+    {
+      "id": "thing:repair-kit",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..k.k...",
+        "..k.k...",
+        "..kkkk..",
+        "..k11k..",
+        "..k22k..",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "repair kit"
+      ]
+    },
+    {
+      "id": "creature:bull",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "1........1",
+        ".1.1111.1.",
+        "..1kw11...",
+        ".11111222.",
+        "1222222222",
+        ".222222223",
+        ".2.2...2.3",
+        ".3.3...3.3"
+      ],
+      "kinds": [
+        "bronze-bull"
+      ]
+    },
+    {
+      "id": "creature:hound",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..........",
+        "........1.",
+        ".......1k2",
+        "1.122222a2",
+        ".12222222.",
+        "..222222..",
+        "..2.2.2.2.",
+        "..3.3.3.3."
+      ],
+      "kinds": [
+        "clockwork-hound"
+      ]
+    },
+    {
+      "id": "creature:drone",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..........",
+        "kk..kk..kk",
+        "..kkkkkk..",
+        ".k1111112k",
+        ".k1aak112k",
+        "..k2222k..",
+        "...k..k...",
+        ".........."
+      ],
+      "kinds": [
+        "compliance-drone",
+        "rogue-drone"
+      ]
+    },
+    {
+      "id": "creature:ghost",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "...www....",
+        "..w111w...",
+        ".w1k1k1w..",
+        ".w11111w..",
+        ".w11111w..",
+        "..w111w...",
+        "...w1w.w..",
+        "....w....."
+      ],
+      "kinds": [
+        "restless-ghost"
+      ]
+    },
+    {
+      "id": "creature:automaton",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "...1111...",
+        "...1aa2...",
+        "...1122...",
+        ".11111222.",
+        "1.122222.2",
+        "..122222..",
+        "..12..22..",
+        ".kk2..2kk."
+      ],
+      "kinds": [
+        "runaway-automaton",
+        "war-frame"
+      ]
+    },
+    {
+      "id": "creature:crawler",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..........",
+        "..........",
+        "...1111...",
+        ".k1aak12k.",
+        "k1222222k.",
+        ".kk2kk2kk.",
+        "k.k..k.k.k",
+        ".........."
+      ],
+      "kinds": [
+        "scrap-crawler"
+      ]
+    },
+    {
+      "id": "creature:serpent",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..........",
+        "......11..",
+        ".....1kw1.",
+        "....12222.",
+        "..1222....",
+        "122222.122",
+        ".222222232",
+        "..3333333."
+      ],
+      "kinds": [
+        "sea-serpent"
+      ]
+    },
+    {
+      "id": "creature:wendigo",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "1.1...1.1.",
+        ".1.1.1.1..",
+        "..11111...",
+        "..1kwk12..",
+        "...1112...",
+        "..122222..",
+        ".2.2222.2.",
+        "..2.22.2.."
+      ],
+      "kinds": [
+        "wendigo"
+      ]
+    },
+    {
+      "id": "beast:donkey",
+      "kit": "beast",
+      "w": 12,
+      "h": 8,
+      "rows": [
+        "1.........1.",
+        "..........22",
+        ".2222222222.",
+        "22222222222.",
+        ".2222222222.",
+        ".2.2....2.2.",
+        ".2.2....2.2.",
+        ".3.3....3.3."
+      ],
+      "beast": "donkey",
+      "words": [
+        "a donkey"
+      ]
+    },
+    {
+      "id": "beast:pony",
+      "kit": "beast",
+      "w": 12,
+      "h": 8,
+      "rows": [
+        "..........22",
+        ".........232",
+        ".2222222232.",
+        "2222222222..",
+        "12222222222.",
+        ".22222222222",
+        ".2.2....2.2.",
+        ".3.3....3.3."
+      ],
+      "beast": "pony",
+      "words": [
+        "a shaggy pony"
+      ]
+    },
+    {
+      "id": "beast:horse",
+      "kit": "beast",
+      "w": 12,
+      "h": 9,
+      "rows": [
+        "...........2",
+        "..........22",
+        "..........2.",
+        ".222222222..",
+        "2222222222..",
+        ".2.2....2.2.",
+        ".2.2....2.2.",
+        ".2.2....2.2.",
+        ".3.3....3.3."
+      ],
+      "beast": "horse",
+      "words": [
+        "a horse"
+      ]
+    },
+    {
+      "id": "beast:truck",
+      "kit": "beast",
+      "w": 12,
+      "h": 8,
+      "rows": [
+        "......kkkk..",
+        "......kwwak.",
+        "11111111aaak",
+        "1222222222ak",
+        "1222222222ak",
+        "kkkkkkkkkkkk",
+        "..kk....kk..",
+        ".k1k...k1k.."
+      ],
+      "beast": "truck",
+      "words": [
+        "a pickup truck"
+      ]
+    },
+    {
+      "id": "beast:steamcar",
+      "kit": "beast",
+      "w": 12,
+      "h": 8,
+      "rows": [
+        "..kk........",
+        "..k.ww......",
+        "..kk..kkkk..",
+        "111111kwwk..",
+        "1aaaa2kkkk..",
+        "122222222222",
+        "kkkkkkkkkkkk",
+        ".kk1k..kk1k."
+      ],
+      "beast": "steamcar",
+      "words": [
+        "a steam carriage"
+      ]
+    },
+    {
+      "id": "beast:chest",
+      "kit": "beast",
+      "w": 10,
+      "h": 7,
+      "rows": [
+        "..........",
+        ".kkkkkkkk.",
+        ".k111111k.",
+        ".kaaaaaak.",
+        ".k22aa22k.",
+        ".k222222k.",
+        ".kkkkkkkk."
+      ],
+      "beast": "chest",
+      "words": [
+        "a sea chest"
+      ]
+    },
+    {
+      "id": "beast:hoverbike",
+      "kit": "beast",
+      "w": 12,
+      "h": 7,
+      "rows": [
+        "..........k.",
+        "........kk..",
+        ".1111111aaa.",
+        "122222222223",
+        ".kkkkkkkkk..",
+        "............",
+        ".ww.....ww.."
+      ],
+      "beast": "hoverbike",
+      "words": [
+        "a hover bike"
+      ]
+    },
+    {
+      "id": "beast:cargodrone",
+      "kit": "beast",
+      "w": 12,
+      "h": 8,
+      "rows": [
+        "kk..kk..kk..",
+        "..kkkkkk....",
+        ".k111111k...",
+        ".k1aaaa1k...",
+        ".k222222k...",
+        "..k....k....",
+        "..k1111k....",
+        "..k2222k...."
+      ],
+      "beast": "cargodrone",
+      "words": [
+        "a cargo drone"
+      ]
+    },
+    {
+      "id": "beast:sled",
+      "kit": "beast",
+      "w": 12,
+      "h": 8,
+      "rows": [
+        "............",
+        ".kkkkkkkkk..",
+        ".k1111111k..",
+        ".k1aa1aa1k..",
+        "12222222222.",
+        "kkkkkkkkkkk.",
+        "............",
+        ".w..w..w..w."
+      ],
+      "beast": "sled",
+      "words": [
+        "a hover sled"
+      ]
+    },
+    {
+      "id": "beast:podcar",
+      "kit": "beast",
+      "w": 12,
+      "h": 7,
+      "rows": [
+        "...111111...",
+        "..1ww1ww12..",
+        ".1111111122.",
+        "122222222223",
+        "1222aa222223",
+        "kkkkkkkkkkkk",
+        "..ww....ww.."
+      ],
+      "beast": "podcar",
+      "words": [
+        "a pod car"
+      ]
+    },
+    {
+      "id": "beast:cargobike",
+      "kit": "beast",
+      "w": 11,
+      "h": 8,
+      "rows": [
+        "...........",
+        ".kkkk......",
+        ".k11k...k..",
+        ".kaak..k...",
+        ".kkkkkkk...",
+        "k.k..k.k...",
+        ".kkk..kkk..",
+        "..k....k..."
+      ],
+      "beast": "cargobike",
+      "words": [
+        "a cargo bike"
+      ]
+    },
+    {
+      "id": "beast:leadcart",
+      "kit": "beast",
+      "w": 12,
+      "h": 6,
+      "rows": [
+        ".k11111111k.",
+        ".k1k1k1k1kk.",
+        ".k22222222kk",
+        ".kkkkkkkkkk.",
+        "..k2k..k2k..",
+        "...k....k..."
+      ],
+      "beast": "leadcart",
+      "words": [
+        "a lead-plated cart"
+      ]
+    },
+    {
+      "id": "beast:slate",
+      "kit": "beast",
+      "w": 6,
+      "h": 7,
+      "rows": [
+        ".kkkk.",
+        "kaaaak",
+        "ka11ak",
+        "kaaaak",
+        "ka1aak",
+        "kaaaak",
+        ".kkkk."
+      ],
+      "beast": "slate",
+      "words": [
+        "a data slate"
+      ]
+    },
+    {
+      "id": "roof:spire",
+      "kit": "roof",
+      "w": 16,
+      "h": 6,
+      "rows": [
+        ".......a........",
+        ".......11.......",
+        "......1aa2......",
+        "....11aaaa22....",
+        "..11aaaaaaaa22..",
+        "kkkkkkkkkkkkkkkk"
+      ],
+      "roof": "spire"
+    },
+    {
+      "id": "roof:sawtooth",
+      "kit": "roof",
+      "w": 16,
+      "h": 6,
+      "rows": [
+        "................",
+        ".1...1...1...1..",
+        ".11..11..11..11.",
+        ".1a1.1a1.1a1.1a1",
+        "1aaa1aaa1aaa1aaa",
+        "kkkkkkkkkkkkkkkk"
+      ],
+      "roof": "sawtooth"
+    }
+  ]
+}

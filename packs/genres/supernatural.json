@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Supernatural: quiet towns where things come out at night. Strong where strangeness runs high and the gods are near.",
+  "entries": [
+    {
+      "id": "supernatural",
+      "name": "supernatural",
+      "base": 1.76,
+      "axes": {
+        "strangeness": 1.6,
+        "divinity": 0.6,
+        "magic": 0.3
+      },
+      "costumes": {
+        "currency": "dollars",
+        "healer": "hedge witch",
+        "light": "flashlight",
+        "energy": "belief",
+        "vessel": "pickup truck",
+        "threat": "things that come out at night",
+        "ruler": "the mayor",
+        "faith": "the little white church"
+      },
+      "air": [
+        "A dog barks somewhere and then stops very suddenly.",
+        "The streetlights flicker in a pattern, as if spelling something out.",
+        "You have the feeling that someone just said your name.",
+        "The trees here grow bent, as if listening to the ground."
+      ],
+      "airChance": 0.45,
+      "finds": [
+        {
+          "kind": "salt pouch",
+          "chance": 0.015
+        },
+        {
+          "kind": "tarot card",
+          "chance": 0.01
+        },
+        {
+          "kind": "old photograph",
+          "chance": 0.008
+        },
+        {
+          "kind": "lych gate",
+          "chance": 0.006,
+          "biomes": [
+            "meadow",
+            "woods",
+            "heath",
+            "hills"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.5,
+        "names": "place",
+        "word": "town",
+        "square": "Main Street",
+        "street": "A quiet street of clapboard houses",
+        "lines": [
+          "Clapboard houses line a quiet street; every porch has a light left on.",
+          "A white church stands at the end of the street, its bell rope tied off.",
+          "There is a diner, a gas station and a sheriff's office, and nobody outside."
+        ],
+        "buildings": [
+          "white church",
+          "diner",
+          "sheriff station"
+        ],
+        "trades": [
+          {
+            "id": "witches",
+            "word": "hedge witches",
+            "kind": "herb shop"
+          },
+          {
+            "id": "hunters",
+            "word": "ghost hunters",
+            "kind": "gun cabinet"
+          },
+          {
+            "id": "cooks",
+            "word": "cooks",
+            "kind": "diner counter"
+          }
+        ],
+        "elder": "mayor",
+        "residents": [
+          "hedge-witch",
+          "ghost-hunter",
+          "sheriff",
+          "short-order-cook"
+        ]
+      },
+      "road": {
+        "title": "A county road",
+        "line": "A two-lane county road runs {dirs}. The mile markers count the wrong way."
+      },
+      "people": [
+        "drifter-sn",
+        "ghost-hunter",
+        "pedlar"
+      ]
+    }
+  ]
+}

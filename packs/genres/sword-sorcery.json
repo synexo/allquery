@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Sword and sorcery: lawless steadings, mead halls and sorcerers in black towers. Strong where magic is dark and order is weak.",
+  "entries": [
+    {
+      "id": "sword-sorcery",
+      "name": "sword and sorcery",
+      "base": 1.46,
+      "axes": {
+        "magic": 0.9,
+        "order": -1.5,
+        "tech": -1.0
+      },
+      "shuns": [
+        "tech"
+      ],
+      "costumes": {
+        "currency": "gold rings",
+        "healer": "bone-setter",
+        "light": "pitch torch",
+        "energy": "blood and dark pacts",
+        "vessel": "war galley",
+        "threat": "sorcerers in black towers",
+        "ruler": "the chieftain",
+        "faith": "the grim old gods"
+      },
+      "air": [
+        "Drums beat somewhere far off, slow and heavy.",
+        "A vulture glides low, watching you.",
+        "The wind brings the smell of wood smoke and spilled blood.",
+        "Strange green lightning flickers on the horizon, though there are no clouds."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "bronze dagger",
+          "chance": 0.008
+        },
+        {
+          "kind": "jade idol",
+          "chance": 0.004
+        },
+        {
+          "kind": "gold ring",
+          "chance": 0.015
+        },
+        {
+          "kind": "toppled idol",
+          "chance": 0.01,
+          "biomes": [
+            "scrub",
+            "hills",
+            "crags",
+            "heath",
+            "forest"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.4,
+        "names": "place",
+        "word": "steading",
+        "square": "The yard before the mead hall",
+        "street": "A muddy lane",
+        "lines": [
+          "A great mead hall with dragon-headed gables stands above a scatter of huts.",
+          "Shields hang along the palisade, each painted with a beast.",
+          "Skulls of great beasts are nailed above the gate."
+        ],
+        "buildings": [
+          "mead hall",
+          "palisade gate",
+          "fire pit"
+        ],
+        "trades": [
+          {
+            "id": "sword-smiths",
+            "word": "sword smiths",
+            "kind": "anvil"
+          },
+          {
+            "id": "sellswords",
+            "word": "sellswords",
+            "kind": "weapon rack"
+          },
+          {
+            "id": "brewers",
+            "word": "mead brewers",
+            "kind": "brewing vat"
+          }
+        ],
+        "elder": "chieftain",
+        "residents": [
+          "skald",
+          "sellsword",
+          "bone-setter",
+          "smith",
+          "farmer"
+        ]
+      },
+      "road": {
+        "title": "A war trail",
+        "line": "A rutted war trail runs {dirs}, churned by hooves and marked with cairns."
+      },
+      "people": [
+        "sellsword",
+        "witch-woman",
+        "pedlar"
+      ]
+    }
+  ]
+}

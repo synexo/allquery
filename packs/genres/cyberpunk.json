@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Cyberpunk: neon sprawls under corporate towers. Strong where tech is high, order corporate and the world gone to seed.",
+  "entries": [
+    {
+      "id": "cyberpunk",
+      "name": "cyberpunk",
+      "base": 3.5,
+      "axes": {
+        "tech": 1.6,
+        "order": 0.6,
+        "decay": 0.6,
+        "divinity": -0.5
+      },
+      "shuns": [
+        "magic"
+      ],
+      "costumes": {
+        "currency": "credits",
+        "healer": "street doc",
+        "light": "neon tube",
+        "energy": "the grid",
+        "vessel": "maglev",
+        "threat": "the corporations",
+        "ruler": "the board",
+        "faith": "the Net"
+      },
+      "air": [
+        "Rain hisses on hot neon. Somewhere an ad sings your name.",
+        "A drone buzzes overhead, its red eye sweeping the street.",
+        "The air tastes of ozone and frying noodles.",
+        "A billboard flickers, and for a second shows a face you don't know, crying."
+      ],
+      "airChance": 0.5,
+      "finds": [
+        {
+          "kind": "credstick",
+          "chance": 0.015
+        },
+        {
+          "kind": "data chip",
+          "chance": 0.012
+        },
+        {
+          "kind": "stim injector",
+          "chance": 0.004
+        },
+        {
+          "kind": "vending machine",
+          "chance": 0.01,
+          "biomes": [
+            "meadow",
+            "heath",
+            "scrub",
+            "hills",
+            "shore"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.6,
+        "names": "sprawl",
+        "word": "sprawl",
+        "square": "A plaza under the holo-billboards",
+        "street": "A neon-lit alley",
+        "lines": [
+          "Towers of glass and concrete crowd together, wrapped in neon.",
+          "Stalls and noodle bars fill every gap beneath the walkways.",
+          "A corporate arcology looms over everything, its top lost in cloud."
+        ],
+        "buildings": [
+          "megablock",
+          "noodle bar",
+          "holo-billboard"
+        ],
+        "trades": [
+          {
+            "id": "street-docs",
+            "word": "street docs",
+            "kind": "chop shop"
+          },
+          {
+            "id": "fixers",
+            "word": "fixers",
+            "kind": "fixer booth"
+          },
+          {
+            "id": "netrunners",
+            "word": "netrunners",
+            "kind": "net den"
+          }
+        ],
+        "elder": "corp-liaison",
+        "residents": [
+          "street-doc",
+          "fixer",
+          "netrunner",
+          "noodle-cook",
+          "enforcer"
+        ]
+      },
+      "road": {
+        "title": "An expressway",
+        "line": "An elevated expressway runs {dirs} on concrete pillars, humming with traffic you never see."
+      },
+      "people": [
+        "netrunner",
+        "courier-cy",
+        "pedlar"
+      ]
+    }
+  ]
+}

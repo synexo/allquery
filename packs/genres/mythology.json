@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 5,
+  "description": "Mythology: gods walk close to the earth, heroes are made in the agora, and monsters are sent as punishment. Strong where divinity runs high and magic answers prayer.",
+  "entries": [
+    {
+      "id": "mythology",
+      "name": "mythology",
+      "base": 1.57,
+      "axes": {
+        "divinity": 1.7,
+        "magic": 0.8,
+        "tech": -0.6
+      },
+      "costumes": {
+        "currency": "bronze obols",
+        "healer": "oracle",
+        "light": "oil lamp",
+        "energy": "the favour of the gods",
+        "vessel": "trireme",
+        "threat": "monsters sent by jealous gods",
+        "ruler": "the tyrant",
+        "faith": "the Twelve on the Mountain"
+      },
+      "air": [
+        "Somewhere above the clouds, thunder rolls once and stops, as if someone is listening.",
+        "The scent of crushed thyme and old incense hangs on the warm air.",
+        "A white bird circles three times overhead and flies west.",
+        "Cicadas sing in the olive trees, loud and endless."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "bronze obol",
+          "chance": 0.02
+        },
+        {
+          "kind": "votive figurine",
+          "chance": 0.01
+        },
+        {
+          "kind": "olive branch",
+          "chance": 0.03,
+          "biomes": [
+            "meadow",
+            "hills",
+            "scrub",
+            "heath"
+          ]
+        },
+        {
+          "kind": "broken column",
+          "chance": 0.012,
+          "biomes": [
+            "meadow",
+            "hills",
+            "scrub",
+            "heath",
+            "shore"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.5,
+        "names": "polis",
+        "word": "polis",
+        "square": "The agora",
+        "street": "A whitewashed street",
+        "lines": [
+          "White houses climb the hillside around a marble temple.",
+          "A stoa of columns shades the market from the sun.",
+          "Statues of heroes stand in the square, their painted eyes chipped and staring."
+        ],
+        "buildings": [
+          "marble temple",
+          "olive press",
+          "stoa"
+        ],
+        "trades": [
+          {
+            "id": "potters",
+            "word": "potters",
+            "kind": "pottery wheel"
+          },
+          {
+            "id": "oil-pressers",
+            "word": "olive pressers",
+            "kind": "olive press"
+          },
+          {
+            "id": "smiths",
+            "word": "bronze smiths",
+            "kind": "anvil"
+          }
+        ],
+        "elder": "archon",
+        "residents": [
+          "oracle",
+          "potter",
+          "bronze-smith",
+          "hoplite",
+          "farmer"
+        ]
+      },
+      "road": {
+        "title": "A sacred way",
+        "line": "A paved sacred way runs {dirs}, lined with little shrines and stone markers."
+      },
+      "people": [
+        "rhapsode",
+        "pilgrim-myth",
+        "pedlar"
+      ]
+    }
+  ]
+}

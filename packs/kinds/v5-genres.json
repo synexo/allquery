@@ -1,0 +1,3014 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Things of the stage 5 genres: finds, goods, weapons and the buildings of their towns.",
+  "entries": [
+    {
+      "id": "bronze obol",
+      "adjectives": [
+        "green",
+        "worn",
+        "stamped"
+      ],
+      "portable": true,
+      "examine": [
+        "A small bronze coin stamped with an owl."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "votive figurine",
+      "adjectives": [
+        "clay",
+        "painted",
+        "tiny"
+      ],
+      "portable": true,
+      "examine": [
+        "A little clay figure left as an offering to a god."
+      ],
+      "tags": [
+        "stone",
+        "small",
+        "holy"
+      ],
+      "value": 3
+    },
+    {
+      "id": "olive branch",
+      "adjectives": [
+        "silver-leaved",
+        "fresh",
+        "slender"
+      ],
+      "portable": true,
+      "examine": [
+        "A branch of olive, a sign of peace."
+      ],
+      "tags": [
+        "wood",
+        "plant",
+        "small"
+      ]
+    },
+    {
+      "id": "bronze spear",
+      "adjectives": [
+        "leaf-bladed",
+        "long",
+        "green"
+      ],
+      "portable": true,
+      "examine": [
+        "A long spear with a leaf-shaped bronze blade."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "long"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "pierce",
+        "stat": "body"
+      },
+      "value": 5
+    },
+    {
+      "id": "amphora of oil",
+      "adjectives": [
+        "tall",
+        "painted",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "A tall painted jar of olive oil."
+      ],
+      "tags": [
+        "vessel",
+        "food",
+        "goods"
+      ],
+      "genres": [
+        "mythology"
+      ],
+      "nourish": {
+        "hunger": 10
+      },
+      "value": 4
+    },
+    {
+      "id": "broken column",
+      "adjectives": [
+        "fallen",
+        "fluted",
+        "marble"
+      ],
+      "portable": false,
+      "examine": [
+        "A fluted marble column lies broken in the grass. A name was carved on it once."
+      ],
+      "tags": [
+        "stone",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "marble temple",
+      "adjectives": [
+        "gleaming",
+        "columned",
+        "ancient"
+      ],
+      "portable": false,
+      "examine": [
+        "A temple of white marble. Smoke from the altar curls up between the columns."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "holy",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "olive press",
+      "adjectives": [
+        "creaking",
+        "stone",
+        "oily"
+      ],
+      "portable": false,
+      "examine": [
+        "A great stone press. The olive pressers here make oil for the whole polis."
+      ],
+      "tags": [
+        "stone",
+        "trade",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "stoa",
+      "adjectives": [
+        "shady",
+        "long",
+        "columned"
+      ],
+      "portable": false,
+      "examine": [
+        "A long colonnade where people talk in the shade."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "pottery wheel",
+      "adjectives": [
+        "spinning",
+        "clay-spattered",
+        "worn"
+      ],
+      "portable": false,
+      "examine": [
+        "A potter's wheel and a kiln. The potters here sell jars and cups."
+      ],
+      "tags": [
+        "stone",
+        "trade",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "bronze dagger",
+      "adjectives": [
+        "wicked",
+        "curved",
+        "notched"
+      ],
+      "portable": true,
+      "examine": [
+        "A curved bronze dagger with a hilt of bone."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "small"
+      ],
+      "weapon": {
+        "damage": 4,
+        "type": "pierce",
+        "stat": "reflex"
+      },
+      "value": 3
+    },
+    {
+      "id": "jade idol",
+      "adjectives": [
+        "green",
+        "squat",
+        "grinning"
+      ],
+      "portable": true,
+      "examine": [
+        "A squat jade idol with ruby eyes. It seems to grin at you."
+      ],
+      "tags": [
+        "stone",
+        "small",
+        "hoard",
+        "magic"
+      ],
+      "value": 12
+    },
+    {
+      "id": "gold ring",
+      "adjectives": [
+        "heavy",
+        "twisted",
+        "bright"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy twisted ring of gold. Out here, gold rings are money."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "great axe",
+      "adjectives": [
+        "bearded",
+        "heavy",
+        "notched"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy bearded axe, meant for two hands."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "heavy"
+      ],
+      "weapon": {
+        "damage": 7,
+        "type": "kinetic",
+        "stat": "body"
+      },
+      "value": 6
+    },
+    {
+      "id": "horn of mead",
+      "adjectives": [
+        "foaming",
+        "carved",
+        "brimming"
+      ],
+      "portable": true,
+      "examine": [
+        "A drinking horn full of sweet, strong mead."
+      ],
+      "tags": [
+        "drink",
+        "vessel",
+        "goods"
+      ],
+      "genres": [
+        "sword-sorcery"
+      ],
+      "nourish": {
+        "thirst": 30,
+        "hunger": 5
+      },
+      "value": 3
+    },
+    {
+      "id": "toppled idol",
+      "adjectives": [
+        "moss-grown",
+        "fallen",
+        "leering"
+      ],
+      "portable": false,
+      "examine": [
+        "A huge stone idol lies on its face. Old blood has dried in the cracks."
+      ],
+      "tags": [
+        "stone",
+        "magic",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "mead hall",
+      "adjectives": [
+        "smoky",
+        "carved",
+        "long"
+      ],
+      "portable": false,
+      "examine": [
+        "A long hall with carved dragon heads on its gables. Laughter and smoke spill out."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "palisade gate",
+      "adjectives": [
+        "spiked",
+        "heavy",
+        "log-built"
+      ],
+      "portable": false,
+      "examine": [
+        "A gate of sharpened logs, hung with shields."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "fire pit",
+      "adjectives": [
+        "roaring",
+        "ringed",
+        "deep"
+      ],
+      "portable": false,
+      "examine": [
+        "A deep pit of coals ringed with stones, where meat turns on spits."
+      ],
+      "tags": [
+        "stone",
+        "fire",
+        "light-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "weapon rack",
+      "adjectives": [
+        "crowded",
+        "battered",
+        "oiled"
+      ],
+      "portable": false,
+      "examine": [
+        "A rack of swords and axes. The sellswords here hire out their arms."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "weapon",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "salt pouch",
+      "adjectives": [
+        "coarse",
+        "knotted",
+        "white"
+      ],
+      "portable": true,
+      "examine": [
+        "A pouch of coarse salt. Things that walk at night won't cross a line of it."
+      ],
+      "tags": [
+        "mineral",
+        "small",
+        "warded"
+      ],
+      "armour": {
+        "arcane": 1
+      },
+      "value": 2
+    },
+    {
+      "id": "tarot card",
+      "adjectives": [
+        "dog-eared",
+        "painted",
+        "faded"
+      ],
+      "portable": true,
+      "examine": [
+        "A single tarot card: the Tower."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "magic"
+      ]
+    },
+    {
+      "id": "old photograph",
+      "adjectives": [
+        "sepia",
+        "creased",
+        "curled"
+      ],
+      "portable": true,
+      "examine": [
+        "An old photograph of the town. Someone's face has been scratched out."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "readable"
+      ],
+      "writing": "map"
+    },
+    {
+      "id": "shotgun",
+      "adjectives": [
+        "sawn-off",
+        "rusty",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A sawn-off shotgun. Loaded with rock salt."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "kinetic",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 6
+    },
+    {
+      "id": "pie slice",
+      "adjectives": [
+        "warm",
+        "cherry",
+        "lattice-topped"
+      ],
+      "portable": true,
+      "examine": [
+        "A slice of cherry pie, still warm."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "baked"
+      ],
+      "nourish": {
+        "hunger": 25
+      },
+      "value": 2,
+      "mass": true
+    },
+    {
+      "id": "lych gate",
+      "adjectives": [
+        "mossy",
+        "roofed",
+        "crooked"
+      ],
+      "portable": false,
+      "examine": [
+        "A roofed gate into an overgrown churchyard. The gate swings though there's no wind."
+      ],
+      "tags": [
+        "wood",
+        "holy",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "white church",
+      "adjectives": [
+        "white",
+        "steepled",
+        "shuttered"
+      ],
+      "portable": false,
+      "examine": [
+        "A small white church with a steeple. The doors are shut and salted."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "holy",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "diner",
+      "adjectives": [
+        "chrome",
+        "neon-lit",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A chrome diner with a flickering sign. Coffee is always on."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "sheriff station",
+      "adjectives": [
+        "brick",
+        "flag-hung",
+        "quiet"
+      ],
+      "portable": false,
+      "examine": [
+        "A brick office with a flag outside. The radio inside crackles with static."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "herb shop",
+      "adjectives": [
+        "cluttered",
+        "fragrant",
+        "dim"
+      ],
+      "portable": false,
+      "examine": [
+        "A dim shop of jars and bundles. The hedge witches here sell charms."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "herb",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "gun cabinet",
+      "adjectives": [
+        "locked",
+        "glass-fronted",
+        "oiled"
+      ],
+      "portable": false,
+      "examine": [
+        "A cabinet of guns and silver. The ghost hunters here will sell you what works."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "weapon",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "diner counter",
+      "adjectives": [
+        "formica",
+        "sticky",
+        "long"
+      ],
+      "portable": false,
+      "examine": [
+        "A long counter with stools. The cooks here feed the town."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "brass cog",
+      "adjectives": [
+        "toothed",
+        "bright",
+        "greasy"
+      ],
+      "portable": true,
+      "examine": [
+        "A brass cog from some engine."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "tech"
+      ]
+    },
+    {
+      "id": "pocket watch",
+      "adjectives": [
+        "ticking",
+        "engraved",
+        "gold"
+      ],
+      "portable": true,
+      "examine": [
+        "A fine pocket watch. It still ticks."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "tech",
+        "tool"
+      ],
+      "value": 8
+    },
+    {
+      "id": "brass goggles",
+      "adjectives": [
+        "tinted",
+        "brass-rimmed",
+        "scratched"
+      ],
+      "portable": true,
+      "examine": [
+        "Brass goggles with smoked lenses."
+      ],
+      "tags": [
+        "metal",
+        "glass",
+        "small",
+        "masked"
+      ],
+      "armour": {
+        "fire": 1
+      },
+      "value": 4
+    },
+    {
+      "id": "steam pistol",
+      "adjectives": [
+        "hissing",
+        "brass",
+        "ornate"
+      ],
+      "portable": true,
+      "examine": [
+        "A brass pistol driven by a little boiler. It hisses when cocked."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "pierce",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 7
+    },
+    {
+      "id": "tin of tea",
+      "adjectives": [
+        "dented",
+        "fragrant",
+        "lacquered"
+      ],
+      "portable": true,
+      "examine": [
+        "A lacquered tin of strong black tea."
+      ],
+      "tags": [
+        "drink",
+        "small",
+        "goods",
+        "metal"
+      ],
+      "genres": [
+        "steampunk"
+      ],
+      "nourish": {
+        "thirst": 20
+      },
+      "value": 3
+    },
+    {
+      "id": "steam pipe",
+      "adjectives": [
+        "hissing",
+        "riveted",
+        "warm"
+      ],
+      "portable": false,
+      "examine": [
+        "A thick pipe rises from the ground and sinks again. Steam leaks from a valve."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "warm",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "clock tower",
+      "adjectives": [
+        "towering",
+        "glass-faced",
+        "ticking"
+      ],
+      "portable": false,
+      "examine": [
+        "A clock tower with a glass face. You can see the gears turning inside."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "airship mast",
+      "adjectives": [
+        "tall",
+        "iron",
+        "ladder-hung"
+      ],
+      "portable": false,
+      "examine": [
+        "An iron mast where airships tie up. A ladder climbs into the clouds."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "brick terrace",
+      "adjectives": [
+        "sooty",
+        "narrow",
+        "chimneyed"
+      ],
+      "portable": false,
+      "examine": [
+        "A row of narrow brick houses, black with soot."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "steam forge",
+      "adjectives": [
+        "roaring",
+        "hammering",
+        "huge"
+      ],
+      "portable": false,
+      "examine": [
+        "A forge driven by a steam hammer. The engineers here build and mend engines."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "clockwork bench",
+      "adjectives": [
+        "tidy",
+        "lamp-lit",
+        "ticking"
+      ],
+      "portable": false,
+      "examine": [
+        "A bench covered with springs and tiny gears. The clockmakers here make wonders."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "tech",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "surgery",
+      "adjectives": [
+        "clean",
+        "brass-fitted",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A surgery of brass tools and steam sterilisers. The surgeons here mend people."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "medicine",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "silver dollar",
+      "adjectives": [
+        "bright",
+        "bitten",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A silver dollar. Someone has bitten it to check."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "ghost rock",
+      "adjectives": [
+        "black",
+        "glowing",
+        "humming"
+      ],
+      "portable": true,
+      "examine": [
+        "A lump of black ore that glows faintly and moans when warm."
+      ],
+      "tags": [
+        "mineral",
+        "small",
+        "magic",
+        "unstable"
+      ],
+      "value": 10
+    },
+    {
+      "id": "six-shooter",
+      "adjectives": [
+        "pearl-handled",
+        "worn",
+        "oiled"
+      ],
+      "portable": true,
+      "examine": [
+        "A six-shooter with a pearl handle."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "pierce",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 7
+    },
+    {
+      "id": "strip of jerky",
+      "adjectives": [
+        "dried",
+        "salty",
+        "tough"
+      ],
+      "portable": true,
+      "examine": [
+        "A strip of dried beef jerky."
+      ],
+      "tags": [
+        "food",
+        "meat",
+        "small",
+        "cooked"
+      ],
+      "nourish": {
+        "hunger": 25
+      },
+      "value": 1,
+      "mass": true
+    },
+    {
+      "id": "bottle of whiskey",
+      "adjectives": [
+        "amber",
+        "half-full",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "A bottle of rough whiskey."
+      ],
+      "tags": [
+        "drink",
+        "vessel",
+        "glass",
+        "goods"
+      ],
+      "genres": [
+        "weird-west"
+      ],
+      "nourish": {
+        "thirst": 15
+      },
+      "value": 3
+    },
+    {
+      "id": "cattle skull",
+      "adjectives": [
+        "bleached",
+        "horned",
+        "cracked"
+      ],
+      "portable": false,
+      "examine": [
+        "A bleached cattle skull, its horns wide. Someone has painted a symbol on it."
+      ],
+      "tags": [
+        "remains",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "abandoned wagon",
+      "adjectives": [
+        "broken-wheeled",
+        "canvas-torn",
+        "sun-bleached"
+      ],
+      "portable": false,
+      "examine": [
+        "A covered wagon, one wheel broken. Its canvas flaps in the wind."
+      ],
+      "tags": [
+        "wood",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "strip of jerky",
+          "silver dollar",
+          "rope",
+          "kerosene lamp"
+        ],
+        "min": 0,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "rope",
+      "adjectives": [
+        "coiled",
+        "hemp",
+        "frayed"
+      ],
+      "portable": true,
+      "examine": [
+        "A coil of hemp rope."
+      ],
+      "tags": [
+        "cord",
+        "small"
+      ],
+      "value": 1
+    },
+    {
+      "id": "kerosene lamp",
+      "adjectives": [
+        "sooty",
+        "tin",
+        "dented"
+      ],
+      "portable": true,
+      "examine": [
+        "A tin lamp with a little kerosene left."
+      ],
+      "tags": [
+        "metal",
+        "light-source"
+      ],
+      "value": 2
+    },
+    {
+      "id": "saloon",
+      "adjectives": [
+        "batwing-doored",
+        "noisy",
+        "false-fronted"
+      ],
+      "portable": false,
+      "examine": [
+        "A saloon with batwing doors. A piano plays the same song over and over."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "jailhouse",
+      "adjectives": [
+        "barred",
+        "stone",
+        "squat"
+      ],
+      "portable": false,
+      "examine": [
+        "A squat stone jail. Someone inside is singing."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "water trough",
+      "adjectives": [
+        "mossy",
+        "long",
+        "dripping"
+      ],
+      "portable": false,
+      "examine": [
+        "A long trough of water for horses. People drink from it too."
+      ],
+      "tags": [
+        "wood",
+        "water-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "gunsmith bench",
+      "adjectives": [
+        "oily",
+        "cluttered",
+        "loud"
+      ],
+      "portable": false,
+      "examine": [
+        "A bench of springs and barrels. The gunsmiths here make guns."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "weapon",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "assay office",
+      "adjectives": [
+        "dusty",
+        "scaled",
+        "barred"
+      ],
+      "portable": false,
+      "examine": [
+        "An office with brass scales and a barred window. The prospectors here weigh their finds."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "livery stable",
+      "adjectives": [
+        "straw-strewn",
+        "warm",
+        "horse-smelling"
+      ],
+      "portable": false,
+      "examine": [
+        "A stable of patient horses. The liverymen here hire them out."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "doubloon",
+      "adjectives": [
+        "gold",
+        "worn",
+        "foreign"
+      ],
+      "portable": true,
+      "examine": [
+        "A gold doubloon, worn smooth by many hands."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "message in a bottle",
+      "adjectives": [
+        "green",
+        "corked",
+        "sandy"
+      ],
+      "portable": true,
+      "examine": [
+        "A corked bottle with a rolled paper inside."
+      ],
+      "tags": [
+        "glass",
+        "small",
+        "readable",
+        "paper"
+      ],
+      "writing": "map"
+    },
+    {
+      "id": "cutlass",
+      "adjectives": [
+        "curved",
+        "notched",
+        "basket-hilted"
+      ],
+      "portable": true,
+      "examine": [
+        "A curved cutlass with a basket hilt."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp"
+      ],
+      "weapon": {
+        "damage": 5,
+        "type": "kinetic",
+        "stat": "reflex"
+      },
+      "value": 5
+    },
+    {
+      "id": "flintlock",
+      "adjectives": [
+        "long",
+        "ornate",
+        "powder-stained"
+      ],
+      "portable": true,
+      "examine": [
+        "A long flintlock pistol. One shot, then a club."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 7,
+        "type": "pierce",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 7
+    },
+    {
+      "id": "salted fish",
+      "adjectives": [
+        "dried",
+        "silver",
+        "salty"
+      ],
+      "portable": true,
+      "examine": [
+        "A whole salted fish."
+      ],
+      "tags": [
+        "food",
+        "meat",
+        "small",
+        "cooked"
+      ],
+      "nourish": {
+        "hunger": 25
+      },
+      "value": 1,
+      "mass": true
+    },
+    {
+      "id": "cask of rum",
+      "adjectives": [
+        "dark",
+        "heavy",
+        "sloshing"
+      ],
+      "portable": true,
+      "examine": [
+        "A small cask of dark rum."
+      ],
+      "tags": [
+        "drink",
+        "wood",
+        "goods"
+      ],
+      "genres": [
+        "pirates"
+      ],
+      "nourish": {
+        "thirst": 20
+      },
+      "value": 4
+    },
+    {
+      "id": "beached longboat",
+      "adjectives": [
+        "stove-in",
+        "barnacled",
+        "tarred"
+      ],
+      "portable": false,
+      "examine": [
+        "A longboat lies on its side, stove in. Something may still be in it."
+      ],
+      "tags": [
+        "wood",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "doubloon",
+          "salted fish",
+          "rope",
+          "cutlass"
+        ],
+        "min": 0,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "harbour wall",
+      "adjectives": [
+        "weed-hung",
+        "stone",
+        "lantern-lit"
+      ],
+      "portable": false,
+      "examine": [
+        "A stone harbour wall, slick with weed, where ships tie up."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "rum tavern",
+      "adjectives": [
+        "rowdy",
+        "low-beamed",
+        "smoky"
+      ],
+      "portable": false,
+      "examine": [
+        "A low tavern full of songs and fights."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "chandlery",
+      "adjectives": [
+        "rope-hung",
+        "crowded",
+        "tarry"
+      ],
+      "portable": false,
+      "examine": [
+        "A chandlery of rope, tar and sailcloth."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "slipway",
+      "adjectives": [
+        "sloping",
+        "timbered",
+        "busy"
+      ],
+      "portable": false,
+      "examine": [
+        "A slipway with a half-built hull on it. The shipwrights here build ships."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "fish market",
+      "adjectives": [
+        "stinking",
+        "noisy",
+        "gull-haunted"
+      ],
+      "portable": false,
+      "examine": [
+        "Tables of silver fish and shouting. The fishers here feed the port."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "food",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "smuggler cellar",
+      "adjectives": [
+        "damp",
+        "hidden",
+        "barrel-crowded"
+      ],
+      "portable": false,
+      "examine": [
+        "A cellar door under the tavern. The fences here ask no questions."
+      ],
+      "tags": [
+        "stone",
+        "trade",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "cask of rum",
+          "doubloon"
+        ],
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "id": "credstick",
+      "adjectives": [
+        "chrome",
+        "scuffed",
+        "blinking"
+      ],
+      "portable": true,
+      "examine": [
+        "A credstick. Its little light says it still holds credits."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "data chip",
+      "adjectives": [
+        "black",
+        "slim",
+        "warm"
+      ],
+      "portable": true,
+      "examine": [
+        "A data chip. Who knows what's on it."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "readable"
+      ],
+      "writing": "terminal",
+      "value": 4
+    },
+    {
+      "id": "stim injector",
+      "adjectives": [
+        "chrome",
+        "capped",
+        "single-use"
+      ],
+      "portable": true,
+      "examine": [
+        "A single-use stim injector."
+      ],
+      "tags": [
+        "medicine",
+        "small",
+        "tech"
+      ],
+      "nourish": {
+        "heal": 10
+      },
+      "value": 9
+    },
+    {
+      "id": "smart pistol",
+      "adjectives": [
+        "matte",
+        "humming",
+        "slim"
+      ],
+      "portable": true,
+      "examine": [
+        "A smart pistol that tracks targets for you."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "pierce",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 8
+    },
+    {
+      "id": "mono-knife",
+      "adjectives": [
+        "thin",
+        "flickering",
+        "deadly"
+      ],
+      "portable": true,
+      "examine": [
+        "A knife with a blade one molecule thick."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "tech",
+        "small"
+      ],
+      "weapon": {
+        "damage": 5,
+        "type": "pierce",
+        "stat": "reflex"
+      },
+      "value": 7
+    },
+    {
+      "id": "bowl of noodles",
+      "adjectives": [
+        "steaming",
+        "spicy",
+        "cheap"
+      ],
+      "portable": true,
+      "examine": [
+        "A bowl of synthetic noodles in hot broth."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "cooked"
+      ],
+      "nourish": {
+        "hunger": 30,
+        "thirst": 10
+      },
+      "value": 2,
+      "mass": true
+    },
+    {
+      "id": "crate of chips",
+      "adjectives": [
+        "sealed",
+        "stencilled",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed crate of black-market chips."
+      ],
+      "tags": [
+        "goods",
+        "tech"
+      ],
+      "genres": [
+        "cyberpunk",
+        "robots"
+      ],
+      "value": 8
+    },
+    {
+      "id": "vending machine",
+      "adjectives": [
+        "glowing",
+        "dented",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A battered vending machine. It still hums, and something still rattles inside."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "bowl of noodles",
+          "credstick",
+          "stim injector"
+        ],
+        "min": 0,
+        "max": 2
+      }
+    },
+    {
+      "id": "megablock",
+      "adjectives": [
+        "towering",
+        "grimy",
+        "window-studded"
+      ],
+      "portable": false,
+      "examine": [
+        "A megablock of a thousand flats, its windows like a wall of eyes."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "noodle bar",
+      "adjectives": [
+        "steamy",
+        "neon-lit",
+        "cramped"
+      ],
+      "portable": false,
+      "examine": [
+        "A cramped noodle bar under a red neon sign."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "holo-billboard",
+      "adjectives": [
+        "flickering",
+        "huge",
+        "singing"
+      ],
+      "portable": false,
+      "examine": [
+        "A huge holographic billboard selling something you can't afford."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "light-source",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "map"
+    },
+    {
+      "id": "chop shop",
+      "adjectives": [
+        "bloody",
+        "chrome-lined",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A back-room clinic of chrome arms and surgical lasers. The street docs here install cyberware."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "medicine",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "fixer booth",
+      "adjectives": [
+        "shadowed",
+        "screen-lit",
+        "cramped"
+      ],
+      "portable": false,
+      "examine": [
+        "A booth behind a bead curtain, lit by screens. The fixers here sell jobs and gear."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "net den",
+      "adjectives": [
+        "cable-strung",
+        "dark",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A dark room full of chairs and cables. The netrunners here sell their skills."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "terminal"
+    },
+    {
+      "id": "servo",
+      "adjectives": [
+        "whirring",
+        "small",
+        "greasy"
+      ],
+      "portable": true,
+      "examine": [
+        "A small servo motor, still in working order."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "tech"
+      ]
+    },
+    {
+      "id": "power cell",
+      "adjectives": [
+        "charged",
+        "glowing",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A power cell, its gauge showing a full charge."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "tech",
+        "unstable"
+      ],
+      "value": 6
+    },
+    {
+      "id": "arc welder",
+      "adjectives": [
+        "sparking",
+        "heavy",
+        "insulated"
+      ],
+      "portable": true,
+      "examine": [
+        "A hand-held arc welder. It doubles as a weapon."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "tech",
+        "tool",
+        "fire"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "fire",
+        "stat": "mind"
+      },
+      "value": 7
+    },
+    {
+      "id": "repair kit",
+      "adjectives": [
+        "compact",
+        "magnetic",
+        "well-stocked"
+      ],
+      "portable": true,
+      "examine": [
+        "A kit of patches, glue and nanite paste."
+      ],
+      "tags": [
+        "medicine",
+        "tool",
+        "tech",
+        "small"
+      ],
+      "nourish": {
+        "heal": 8
+      },
+      "value": 5
+    },
+    {
+      "id": "compute core",
+      "adjectives": [
+        "humming",
+        "sealed",
+        "warm"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed compute core, full of borrowed thought."
+      ],
+      "tags": [
+        "goods",
+        "tech"
+      ],
+      "genres": [
+        "robots"
+      ],
+      "value": 8
+    },
+    {
+      "id": "scrapped robot",
+      "adjectives": [
+        "dismembered",
+        "rusting",
+        "staring"
+      ],
+      "portable": false,
+      "examine": [
+        "A robot lies in pieces. Its eye still flickers when you come near."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "servo",
+          "power cell",
+          "scrap"
+        ],
+        "min": 1,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "charging dock",
+      "adjectives": [
+        "humming",
+        "cabled",
+        "busy"
+      ],
+      "portable": false,
+      "examine": [
+        "A row of charging docks. Machines sit plugged in, dozing."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "container stack",
+      "adjectives": [
+        "rusting",
+        "stencilled",
+        "towering"
+      ],
+      "portable": false,
+      "examine": [
+        "Shipping containers stacked five high; some are homes."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "signal mast",
+      "adjectives": [
+        "blinking",
+        "tall",
+        "cabled"
+      ],
+      "portable": false,
+      "examine": [
+        "A tall mast blinking with signal lights."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "light-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "repair bay",
+      "adjectives": [
+        "clean",
+        "tool-hung",
+        "bright"
+      ],
+      "portable": false,
+      "examine": [
+        "A bay of arms and lifts. The repair units here fix machines and people alike."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "medicine",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "fabricator",
+      "adjectives": [
+        "humming",
+        "glowing",
+        "busy"
+      ],
+      "portable": false,
+      "examine": [
+        "A fabricator printing parts layer by layer. The fabricators here sell what they print."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "data archive",
+      "adjectives": [
+        "humming",
+        "cold",
+        "endless"
+      ],
+      "portable": false,
+      "examine": [
+        "Racks of humming storage. The archivists here remember everything."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "terminal"
+    },
+    {
+      "id": "ration pack",
+      "adjectives": [
+        "foil-wrapped",
+        "dense",
+        "bland"
+      ],
+      "portable": true,
+      "examine": [
+        "A foil ration pack. It tastes of nothing, but fills you up."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "tech"
+      ],
+      "nourish": {
+        "hunger": 35
+      },
+      "value": 2,
+      "mass": true
+    },
+    {
+      "id": "star chart",
+      "adjectives": [
+        "glowing",
+        "folded",
+        "holographic"
+      ],
+      "portable": true,
+      "examine": [
+        "A folding holographic chart of the nearby lands."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "readable"
+      ],
+      "writing": "map",
+      "value": 4
+    },
+    {
+      "id": "galactic credit chit",
+      "adjectives": [
+        "plastic",
+        "chipped",
+        "stamped"
+      ],
+      "portable": true,
+      "examine": [
+        "A galactic credit chit."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "blaster",
+      "adjectives": [
+        "scorched",
+        "chunky",
+        "humming"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy blaster pistol, its barrel scorched."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 7,
+        "type": "fire",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 9
+    },
+    {
+      "id": "vibro-blade",
+      "adjectives": [
+        "humming",
+        "slim",
+        "glowing"
+      ],
+      "portable": true,
+      "examine": [
+        "A blade that hums with energy."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 6,
+        "type": "kinetic",
+        "stat": "reflex"
+      },
+      "value": 8
+    },
+    {
+      "id": "bacta patch",
+      "adjectives": [
+        "gel-filled",
+        "blue",
+        "sterile"
+      ],
+      "portable": true,
+      "examine": [
+        "A blue gel patch that knits wounds."
+      ],
+      "tags": [
+        "medicine",
+        "small",
+        "tech"
+      ],
+      "nourish": {
+        "heal": 10
+      },
+      "value": 8
+    },
+    {
+      "id": "crate of spice",
+      "adjectives": [
+        "sealed",
+        "fragrant",
+        "alien"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed crate of rare spice from another world."
+      ],
+      "tags": [
+        "goods",
+        "plant"
+      ],
+      "genres": [
+        "space-opera"
+      ],
+      "value": 9
+    },
+    {
+      "id": "crashed escape pod",
+      "adjectives": [
+        "scorched",
+        "half-buried",
+        "beeping"
+      ],
+      "portable": false,
+      "examine": [
+        "An escape pod lies in a scorched crater, still beeping."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "container",
+        "large",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "ration pack",
+          "bacta patch",
+          "galactic credit chit",
+          "star chart"
+        ],
+        "min": 1,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "landing pad",
+      "adjectives": [
+        "scorched",
+        "huge",
+        "marked"
+      ],
+      "portable": false,
+      "examine": [
+        "A landing pad scorched black by engines."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "prefab dome",
+      "adjectives": [
+        "white",
+        "dusty",
+        "airlocked"
+      ],
+      "portable": false,
+      "examine": [
+        "A prefab dome with an airlock door."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "control tower",
+      "adjectives": [
+        "blinking",
+        "tall",
+        "antenna-crowned"
+      ],
+      "portable": false,
+      "examine": [
+        "A control tower crowned with antennae, blinking at the sky."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "tech",
+        "light-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "hangar",
+      "adjectives": [
+        "cavernous",
+        "oily",
+        "echoing"
+      ],
+      "portable": false,
+      "examine": [
+        "A hangar where a ship hangs on cables. The mechanics here fix anything."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "tool",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "spice market",
+      "adjectives": [
+        "crowded",
+        "fragrant",
+        "many-tongued"
+      ],
+      "portable": false,
+      "examine": [
+        "Stalls of strange goods from a hundred worlds. The spice traders here sell anything."
+      ],
+      "tags": [
+        "cloth",
+        "trade",
+        "goods",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "medbay",
+      "adjectives": [
+        "white",
+        "humming",
+        "sterile"
+      ],
+      "portable": false,
+      "examine": [
+        "A white medbay with a humming droid. The medics here heal for a fee."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "medicine",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "nutrient cube",
+      "adjectives": [
+        "pale",
+        "perfect",
+        "odourless"
+      ],
+      "portable": true,
+      "examine": [
+        "A perfectly square cube of nutrients. It tastes of vanilla, faintly."
+      ],
+      "tags": [
+        "food",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 30,
+        "thirst": 5
+      },
+      "value": 1,
+      "mass": true
+    },
+    {
+      "id": "comm band",
+      "adjectives": [
+        "white",
+        "smooth",
+        "glowing"
+      ],
+      "portable": true,
+      "examine": [
+        "A wristband that keeps you in touch with the Council."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "readable"
+      ],
+      "writing": "map",
+      "value": 4
+    },
+    {
+      "id": "merit token",
+      "adjectives": [
+        "white",
+        "smooth",
+        "stamped"
+      ],
+      "portable": true,
+      "examine": [
+        "A merit token. Good citizens earn them."
+      ],
+      "tags": [
+        "tech",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "calm patch",
+      "adjectives": [
+        "pale",
+        "sticky",
+        "faintly scented"
+      ],
+      "portable": true,
+      "examine": [
+        "A patch that makes everything feel fine."
+      ],
+      "tags": [
+        "medicine",
+        "small",
+        "tech"
+      ],
+      "nourish": {
+        "heal": 6
+      },
+      "value": 4
+    },
+    {
+      "id": "stun baton",
+      "adjectives": [
+        "white",
+        "humming",
+        "rubber-gripped"
+      ],
+      "portable": true,
+      "examine": [
+        "A stun baton, for gently correcting dissent."
+      ],
+      "tags": [
+        "weapon",
+        "tech",
+        "rubber"
+      ],
+      "weapon": {
+        "damage": 4,
+        "type": "kinetic",
+        "stat": "body"
+      },
+      "value": 5
+    },
+    {
+      "id": "art print",
+      "adjectives": [
+        "serene",
+        "rolled",
+        "perfect"
+      ],
+      "portable": true,
+      "examine": [
+        "A beautiful print of a beautiful landscape."
+      ],
+      "tags": [
+        "paper",
+        "goods"
+      ],
+      "genres": [
+        "utopia",
+        "solarpunk"
+      ],
+      "value": 5
+    },
+    {
+      "id": "public fountain",
+      "adjectives": [
+        "sparkling",
+        "white",
+        "singing"
+      ],
+      "portable": false,
+      "examine": [
+        "A white fountain that sings softly. The water is perfectly clean."
+      ],
+      "tags": [
+        "stone",
+        "water-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "harmony tower",
+      "adjectives": [
+        "white",
+        "gleaming",
+        "garden-hung"
+      ],
+      "portable": false,
+      "examine": [
+        "A white tower hung with gardens."
+      ],
+      "tags": [
+        "stone",
+        "building",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "info kiosk",
+      "adjectives": [
+        "friendly",
+        "glowing",
+        "spotless"
+      ],
+      "portable": false,
+      "examine": [
+        "A kiosk that answers any question cheerfully."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "readable",
+        "large",
+        "fixture"
+      ],
+      "writing": "map"
+    },
+    {
+      "id": "meditation garden",
+      "adjectives": [
+        "raked",
+        "silent",
+        "perfect"
+      ],
+      "portable": false,
+      "examine": [
+        "A garden of raked gravel and silence."
+      ],
+      "tags": [
+        "stone",
+        "plant",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "wellness clinic",
+      "adjectives": [
+        "white",
+        "calm",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A white clinic. The wellness clinicians here heal body and mood."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "medicine",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "ration dispenser",
+      "adjectives": [
+        "humming",
+        "polite",
+        "white"
+      ],
+      "portable": false,
+      "examine": [
+        "A dispenser that hands out meals to good citizens."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "food",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "maker studio",
+      "adjectives": [
+        "bright",
+        "busy",
+        "tidy"
+      ],
+      "portable": false,
+      "examine": [
+        "A studio of printers and looms. The makers here create beautiful things."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tool",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "seed packet",
+      "adjectives": [
+        "paper",
+        "hand-labelled",
+        "rattling"
+      ],
+      "portable": true,
+      "examine": [
+        "A paper packet of seeds, labelled by hand."
+      ],
+      "tags": [
+        "paper",
+        "plant",
+        "small"
+      ]
+    },
+    {
+      "id": "solar lantern",
+      "adjectives": [
+        "folding",
+        "green",
+        "bright"
+      ],
+      "portable": true,
+      "examine": [
+        "A folding lantern that charges in the sun."
+      ],
+      "tags": [
+        "tech",
+        "light-source",
+        "small"
+      ],
+      "value": 4
+    },
+    {
+      "id": "time credit slip",
+      "adjectives": [
+        "hand-written",
+        "stamped",
+        "soft"
+      ],
+      "portable": true,
+      "examine": [
+        "A slip worth an hour of someone's work."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "jar of honey",
+      "adjectives": [
+        "golden",
+        "sticky",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "A jar of wildflower honey."
+      ],
+      "tags": [
+        "food",
+        "glass",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 20,
+        "heal": 2
+      },
+      "value": 3
+    },
+    {
+      "id": "pruning hook",
+      "adjectives": [
+        "sharp",
+        "curved",
+        "well-kept"
+      ],
+      "portable": true,
+      "examine": [
+        "A long pruning hook. It works as a weapon in a pinch."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "tool",
+        "long"
+      ],
+      "weapon": {
+        "damage": 4,
+        "type": "kinetic",
+        "stat": "body"
+      },
+      "value": 3
+    },
+    {
+      "id": "basket of greens",
+      "adjectives": [
+        "fresh",
+        "leafy",
+        "woven"
+      ],
+      "portable": true,
+      "examine": [
+        "A woven basket of fresh greens."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "goods"
+      ],
+      "genres": [
+        "solarpunk",
+        "utopia"
+      ],
+      "nourish": {
+        "hunger": 15,
+        "thirst": 5
+      },
+      "value": 2
+    },
+    {
+      "id": "rain garden",
+      "adjectives": [
+        "lush",
+        "pooled",
+        "buzzing"
+      ],
+      "portable": false,
+      "examine": [
+        "A sunken garden where rain pools among flowers."
+      ],
+      "tags": [
+        "plant",
+        "water-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "green house",
+      "adjectives": [
+        "glassy",
+        "steamy",
+        "lush"
+      ],
+      "portable": false,
+      "examine": [
+        "A glass house full of green things."
+      ],
+      "tags": [
+        "glass",
+        "building",
+        "plant",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "wind turbine",
+      "adjectives": [
+        "white",
+        "slow-turning",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A white wind turbine, turning slowly."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "community hall",
+      "adjectives": [
+        "timbered",
+        "bright",
+        "welcoming"
+      ],
+      "portable": false,
+      "examine": [
+        "A timber hall where the assembly meets."
+      ],
+      "tags": [
+        "wood",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "vertical garden",
+      "adjectives": [
+        "towering",
+        "dripping",
+        "green"
+      ],
+      "portable": false,
+      "examine": [
+        "A tower of growing beds. The growers here feed the commons."
+      ],
+      "tags": [
+        "plant",
+        "trade",
+        "food",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "repair cafe",
+      "adjectives": [
+        "cluttered",
+        "cosy",
+        "busy"
+      ],
+      "portable": false,
+      "examine": [
+        "A cafe full of broken things being fixed. The menders here fix anything."
+      ],
+      "tags": [
+        "wood",
+        "trade",
+        "tool",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "rad pills",
+      "adjectives": [
+        "chalky",
+        "orange",
+        "bitter"
+      ],
+      "portable": true,
+      "examine": [
+        "A strip of pills that flush radiation from the body."
+      ],
+      "tags": [
+        "medicine",
+        "small",
+        "rad-proof",
+        "cure"
+      ],
+      "nourish": {
+        "heal": 4
+      },
+      "value": 6
+    },
+    {
+      "id": "geiger counter",
+      "adjectives": [
+        "clicking",
+        "battered",
+        "yellow"
+      ],
+      "portable": true,
+      "examine": [
+        "A geiger counter. It clicks faster near the glow."
+      ],
+      "tags": [
+        "tech",
+        "tool",
+        "small"
+      ],
+      "value": 6
+    },
+    {
+      "id": "water chit",
+      "adjectives": [
+        "stamped",
+        "greasy",
+        "torn"
+      ],
+      "portable": true,
+      "examine": [
+        "A paper chit worth a cup of clean water."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "lead apron",
+      "adjectives": [
+        "heavy",
+        "grey",
+        "patched"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy lead apron. It keeps out the worst of the glow."
+      ],
+      "tags": [
+        "armour",
+        "metal",
+        "heavy",
+        "rad-proof"
+      ],
+      "armour": {
+        "rad": 3,
+        "kinetic": 1
+      },
+      "value": 6
+    },
+    {
+      "id": "purified water",
+      "adjectives": [
+        "clear",
+        "sealed",
+        "precious"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed jug of purified water."
+      ],
+      "tags": [
+        "drink",
+        "vessel",
+        "goods"
+      ],
+      "genres": [
+        "nuclear-wastes",
+        "post-apocalypse"
+      ],
+      "nourish": {
+        "thirst": 50
+      },
+      "value": 4
+    },
+    {
+      "id": "warning sign",
+      "adjectives": [
+        "faded",
+        "trefoil",
+        "bullet-holed"
+      ],
+      "portable": false,
+      "examine": [
+        "A faded sign with a trefoil and words: DANGER. DO NOT ENTER."
+      ],
+      "tags": [
+        "metal",
+        "readable",
+        "notice",
+        "large",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "shelter hatch",
+      "adjectives": [
+        "massive",
+        "steel",
+        "rust-streaked"
+      ],
+      "portable": false,
+      "examine": [
+        "A massive steel hatch, numbered, leading down into the shelter."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "decon arch",
+      "adjectives": [
+        "hissing",
+        "nozzle-lined",
+        "yellow"
+      ],
+      "portable": false,
+      "examine": [
+        "An arch of nozzles that sprays you clean of dust."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "water-source",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "lead shack",
+      "adjectives": [
+        "grey",
+        "heavy",
+        "windowless"
+      ],
+      "portable": false,
+      "examine": [
+        "A shack sheathed in lead plates."
+      ],
+      "tags": [
+        "metal",
+        "building",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "decon booth",
+      "adjectives": [
+        "clinical",
+        "humming",
+        "yellow"
+      ],
+      "portable": false,
+      "examine": [
+        "A booth of hoses and scanners. The rad doctors here flush out the glow."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "medicine",
+        "tech",
+        "large",
+        "fixture"
+      ]
+    },
+    {
+      "id": "water purifier",
+      "adjectives": [
+        "humming",
+        "filter-stacked",
+        "precious"
+      ],
+      "portable": false,
+      "examine": [
+        "A purifier stacked with filters. The water sellers here guard it with guns."
+      ],
+      "tags": [
+        "metal",
+        "trade",
+        "tech",
+        "water-source",
+        "large",
+        "fixture"
+      ]
+    }
+  ]
+}
