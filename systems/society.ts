@@ -388,6 +388,9 @@ export function giveCure(c: GameContext, a: Actor, tags: string[]): Line[] | nul
   return [{ t: 'npc', s: a.name + ' takes it gratefully. Within the hour the ' + D.word + ' begins to ease.' }];
 }
 
+/** How often (in acting turns) an illness's symptoms land: an illness of a few world days lasts thousands of turns. */
+export const SYMPTOM_TURNS = 20;
+
 function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
   const out: Line[] = [];
   const b = ensureLife(c);
@@ -396,7 +399,8 @@ function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
   if (D) {
     const sym = (D as unknown as { symptoms?: Record<string, number> }).symptoms ?? {};
     const body = b as unknown as Record<string, number>;
-    for (const [k, n] of Object.entries(sym)) if (typeof body[k] === 'number') body[k] = Math.max(0, Math.min(NEED_MAX, body[k]! + n));
+    // an illness lasts world days, so its symptoms come every SYMPTOM_TURNS acting turns, not on every one
+    if (c.player.turn % SYMPTOM_TURNS === 0) for (const [k, n] of Object.entries(sym)) if (typeof body[k] === 'number') body[k] = Math.max(0, Math.min(NEED_MAX, body[k]! + n));
     if (draw(c.world.S, 'symptom', c.player.id, 'turn:' + c.player.turn) < 0.1) out.push({ t: 'dim', s: 'The ' + D.word + ' drags at you.' });
     return out;
   }
