@@ -108,12 +108,32 @@ export interface Peers {
   isOnline(id: string): boolean;
   /** A player's display name now. */
   nameOf(id: string): string;
-  /** Send lines to another player: they see them with their next turn or poll. Dropped if they are gone. */
-  send(to: string, lines: Line[]): void;
+  /**
+   * Send lines to another player: they see them with their next turn or poll. Dropped if they are gone or
+   * ignore you. With replyTo, their `reply` answers you.
+   */
+  send(to: string, lines: Line[], opts?: { replyTo?: boolean }): void;
   /** Another online player's game context (a fight or a trade touches both sides). */
   ctx(id: string): GameContext | null;
   /** A small rate limit per player and kind of act (talk floods): true if allowed now. */
   allow(kind: string, perMinute: number): boolean;
+}
+
+/**
+ * Stage 8, region shards: this world is one shard of several, each a full copy of the log that runs the
+ * commands of the players standing in its regions (engine/cluster.ts). The link tells it about players on
+ * other shards and carries lines to them.
+ */
+export interface ClusterLink {
+  /** This shard's number, counted from 0, and how many there are. */
+  shard: number;
+  shards: number;
+  /** Players online on other shards, as last told: where they stand (interest management may leave far ones out). */
+  remote(): Peer[];
+  /** Names of every player online on another shard, near or far (who, tell). */
+  remoteOnline(): { id: string; name: string }[];
+  /** Hand lines to a player on another shard. */
+  send(to: string, lines: Line[], from: string, replyTo: boolean): void;
 }
 
 export interface SharedOptions extends Omit<GameOptions, 'shared' | 'parser' | 'startFor' | 'peers'> {
@@ -123,6 +143,10 @@ export interface SharedOptions extends Omit<GameOptions, 'shared' | 'parser' | '
   keys?: KeyRing;
   /** Let regions slow under load (on by default; tests of many players in one room turn it off). */
   slowUnderLoad?: boolean;
+  /** Stage 8: commands a region may take in LOAD_WINDOW_MS before it slows (its compute budget, sized to its server). */
+  loadLimit?: () => number;
+  /** Stage 8: one shard of several. */
+  cluster?: ClusterLink;
 }
 
 export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
@@ -136,6 +160,8 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
     for (let dx = -SANCTUARY_RADIUS; dx <= SANCTUARY_RADIUS; dx++) for (let dy = -SANCTUARY_RADIUS; dy <= SANCTUARY_RADIUS; dy++) sanctuary.add(rx + dx + ',' + (ry + dy));
   }
   parts = createWorldParts(save.seed, save.deltas ?? [], { ...opts, clock, sanctuaries: (rx, ry) => sanctuary.has(rx + ',' + ry) });
+  const cluster = opts.cluster;
+  if (cluster) parts.store.stripe = { of: cluster.shards + 1, at: cluster.shard };
   for (const s of startsOf()) noteSanctuary(s.rx, s.ry);
   const keys = opts.keys;
   const useSeals = () => keys && parts.store.useSeals((person, nonce, text) => { const k = keys.get(person); return k ? seal(k, person, nonce, text) : text; }, (t) => unseal(keys, t));
@@ -149,7 +175,8 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   const shares = () => parts.version >= SHARED_V;
   const W = parts.W;
   const nameOf = (id: string) => parts.store.displayName(id) ?? players[id]?.name ?? 'someone';
-  const isOnline = (id: string) => games.has(id) && clock.now() - (seen.get(id) ?? 0) < ONLINE_MS;
+  const localOnline = (id: string) => games.has(id) && clock.now() - (seen.get(id) ?? 0) < ONLINE_MS;
+  const isOnline = (id: string) => localOnline(id) || (!!cluster && cluster.remoteOnline().some((p) => p.id === id));
   const peerOf = (id: string): Peer => ({ id, name: nameOf(id), pos: [...games.get(id)!.player.pos!] as [number, number, number] });
 
   // ---- lawful starts, spread over the world ----
@@ -165,6 +192,12 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
       const q = games.get(id)!.player.pos;
       if (!q) continue;
       const [qx, qy] = W.regionCoords(q[0], q[1]);
+      if (Math.max(Math.abs(qx - rx), Math.abs(qy - ry)) <= SANCTUARY_RADIUS) n++;
+    }
+    // newcomers on other shards (the world tells a shard of those standing in a sanctuary when someone new wakes)
+    if (cluster) for (const q of cluster.remote()) {
+      if (games.has(q.id) || !Number.isFinite(q.pos[0])) continue;
+      const [qx, qy] = W.regionCoords(q.pos[0], q.pos[1]);
       if (Math.max(Math.abs(qx - rx), Math.abs(qy - ry)) <= SANCTUARY_RADIUS) n++;
     }
     return n;
@@ -206,29 +239,35 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   function peersFor(me: string): Peers {
     const mine = () => games.get(me)!.player.pos!;
     return {
-      online: () => [...games.keys()].filter((id) => id !== me && isOnline(id)).map(peerOf),
+      online: () => {
+        const local = [...games.keys()].filter((id) => id !== me && localOnline(id) && games.get(id)!.player.pos).map(peerOf);
+        if (!cluster) return local;
+        const where = new Map(cluster.remote().map((p) => [p.id, p.pos] as const));
+        return local.concat(cluster.remoteOnline().filter((p) => p.id !== me && !games.has(p.id)).map((p) => ({ id: p.id, name: p.name, pos: where.get(p.id) ?? [NaN, NaN, NaN] as [number, number, number] })));
+      },
       here: () => {
         const k = mine().join(',');
-        return [...games.keys()].filter((id) => id !== me && isOnline(id) && games.get(id)!.player.pos?.join(',') === k).map(peerOf);
+        return [...games.keys()].filter((id) => id !== me && localOnline(id) && games.get(id)!.player.pos?.join(',') === k).map(peerOf)
+          .concat(remoteNear(me, mine(), 0));
       },
       near: (rooms) => {
         const [x, y, z] = mine();
         return [...games.keys()].filter((id) => {
-          if (id === me || !isOnline(id)) return false;
-          const p = games.get(id)!.player.pos!;
-          return p[2] === z && Math.max(Math.abs(p[0] - x), Math.abs(p[1] - y)) <= rooms;
-        }).map(peerOf);
+          if (id === me || !localOnline(id)) return false;
+          const p = games.get(id)!.player.pos;
+          return !!p && p[2] === z && Math.max(Math.abs(p[0] - x), Math.abs(p[1] - y)) <= rooms;
+        }).map(peerOf).concat(remoteNear(me, mine(), rooms));
       },
       find: (name) => {
         const want = name.trim().toLowerCase();
         if (!want) return null;
-        for (const id of new Set([...Object.keys(players), ...games.keys()])) if (nameOf(id).toLowerCase() === want) return id;
+        for (const id of new Set([...Object.keys(players), ...games.keys(), ...(cluster ? cluster.remoteOnline().map((p) => p.id) : [])])) if (nameOf(id).toLowerCase() === want) return id;
         return null;
       },
       isOnline,
       nameOf,
-      send: (to, lines) => deliver(to, lines),
-      ctx: (id) => (isOnline(id) ? games.get(id)!.ctx : null),
+      send: (to, lines, o) => deliver(to, lines, me, !!o?.replyTo),
+      ctx: (id) => (localOnline(id) ? games.get(id)!.ctx : null),
       allow: (kind, perMinute) => {
         const k = me + '\u0000' + kind, now = clock.now();
         const list = (rates.get(k) ?? []).filter((t) => now - t < 60_000);
@@ -240,8 +279,22 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
     };
   }
 
-  function deliver(to: string, lines: Line[]): void {
-    if (!isOnline(to) || !lines.length) return;
+  /** Players on other shards within this many rooms (0: in this room). */
+  function remoteNear(me: string, [x, y, z]: [number, number, number], rooms: number): Peer[] {
+    if (!cluster) return [];
+    return cluster.remote().filter((p) => p.id !== me && !games.has(p.id) && p.pos[2] === z && Math.max(Math.abs(p.pos[0] - x), Math.abs(p.pos[1] - y)) <= rooms);
+  }
+
+  /** Lines for a player: their inbox here, or their shard. A player who ignores the sender never gets them. */
+  function deliver(to: string, lines: Line[], from?: string, replyTo = false): void {
+    if (!lines.length) return;
+    if (!localOnline(to)) {
+      if (cluster && from && isOnline(to)) cluster.send(to, lines, from, replyTo);
+      return;
+    }
+    const g = games.get(to)!;
+    if (from && g.player.ignores?.includes(from)) return;
+    if (replyTo && from) g.player.replyTo = from;
     const box = inbox.get(to) ?? [];
     box.push(...lines);
     if (box.length > INBOX_LIMIT) box.splice(0, box.length - INBOX_LIMIT);
@@ -257,6 +310,8 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
       if (name) p.name = name;
       g = createGame({ format: newSave(save.seed, id).format, seed: save.seed, player: p, deltas: [] }, {
         ...opts, clock, shared: parts, parser, gaps, peers: peersFor(id), startFor,
+        // with shards, the world itself writes the day's history (engine/cluster.ts); shards read it when it arrives
+        ...(cluster ? { worldTicks: false } : {}),
       });
       games.set(id, g);
     }
@@ -312,7 +367,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
     const recent = (load.get(r) ?? []).filter((t) => now - t < LOAD_WINDOW_MS);
     recent.push(now);
     load.set(r, recent);
-    const over = recent.length - LOAD_LIMIT;
+    const over = recent.length - (opts.loadLimit?.() ?? LOAD_LIMIT);
     if (over > 0) nextAt.set(id, now + Math.min(LOAD_MAX_MS, over * LOAD_STEP_MS));
     return 0;
   }
@@ -385,11 +440,49 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   }
 
   /** The world clock, once for everyone (the chronicle is the same whoever runs it). */
+  let clockGame: Game | null = null;
   function tick(): number {
-    const g = games.values().next().value as Game | undefined;
-    const n = g ? g.worldTick() : 0;
+    // any game reads the same chronicle; with nobody here a game of no one keeps the clock
+    const g = (games.values().next().value as Game | undefined)
+      ?? (clockGame ??= createGame({ format: newSave(save.seed, 'world:clock').format, seed: save.seed, player: newSave(save.seed, 'world:clock').player, deltas: [] }, { ...opts, clock, shared: parts, parser, gaps: [], startFor }));
+    const n = g.worldTick();
     return n + (shares() ? decay() : 0);
   }
+
+  // ---- stage 8: shards ----
+  /** A player moves to another shard: their state, taken off this one quietly (no one here sees them go). */
+  function handOff(id: string): Player | null {
+    const g = games.get(id);
+    const p = g ? structuredClone(g.player) : players[id] ? structuredClone(players[id]!) : null;
+    games.delete(id); seen.delete(id); inbox.delete(id);
+    if (p) players[id] = p;
+    return p;
+  }
+  /** A player arrives from another shard with their state (and anything waiting for them). */
+  function takeOver(id: string, p: Player, waiting: Line[] = []): Game {
+    games.delete(id);
+    players[id] = structuredClone(p);
+    const g = join(id);
+    if (waiting.length) inbox.set(id, waiting.slice(-INBOX_LIMIT));
+    return g;
+  }
+  /** Deltas another shard wrote, already accepted by the world: add them (all or none). */
+  function ingest(ds: readonly Delta[]): void {
+    const r = parts.store.appendAll(ds);
+    if (!r.ok) throw new Error('A shard could not take deltas the world accepted: ' + r.reason);
+    for (const d of ds) if (d.op === 'set' && (d as Delta & { id: string }).id === 'world:starts') {
+      const v = (d as Delta & { value: { rx: number; ry: number } }).value;
+      noteSanctuary(v.rx, v.ry);
+    }
+  }
+  /** Lines from a player on another shard. */
+  function deliverFrom(to: string, lines: Line[], from: string, replyTo: boolean): void { deliver(to, lines, from, replyTo); }
+  /** The world keeps a player's latest state while a shard runs them (for saves and the next hand-off). */
+  function remember(id: string, p: Player): void { players[id] = structuredClone(p); }
+  /** A player's last known state. */
+  function playerState(id: string): Player | null { const g = games.get(id); return g ? g.player : players[id] ?? null; }
+  /** Who is waiting for news here (their inboxes), to carry over when this copy is rebuilt. */
+  function inboxes(): Record<string, Line[]> { return Object.fromEntries(inbox); }
 
   function save_(): WorldSave {
     for (const [id, g] of games) players[id] = structuredClone(g.player);
@@ -400,6 +493,9 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   return {
     seed: save.seed, parts, store: parts.store, world: W, version: parts.version,
     join, leave, command, poll, tick, save: save_, isOnline, nameOf, revertPlayer, erase, since, decay, loadAt,
+    handOff, takeOver, ingest, deliverFrom, inboxes, remember, playerState, gaps: () => gaps,
+    /** Characters this copy runs now (online or not yet timed out). */
+    hosted: () => [...games.keys()],
     game: (id: string) => games.get(id),
     /** Characters online now. */
     online: () => [...games.keys()].filter(isOnline),

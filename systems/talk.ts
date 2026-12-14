@@ -99,9 +99,7 @@ function tellTo(c: GameContext, to: string, raw: string): Line[] {
   const t = clean(c, raw, 'say');
   if ('refused' in t) return t.refused;
   if (!ignores(c, to, c.player.id)) {
-    c.peers.send(to, [{ t: 'npc', s: c.peers.nameOf(c.player.id) + ' tells you: "' + t.text + '"' }]);
-    const them = c.peers.ctx(to);
-    if (them) them.player.replyTo = c.player.id;
+    c.peers.send(to, [{ t: 'npc', s: c.peers.nameOf(c.player.id) + ' tells you: "' + t.text + '"' }], { replyTo: true });
   }
   return say('You tell ' + name + ': "' + t.text + '"', 'dim');
 }
