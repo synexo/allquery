@@ -13,7 +13,7 @@ import type { Thing } from './world.js';
 import type { CreatureDef } from './types.js';
 import type { CounterDef, CurseDef, SourceDef } from './powers.js';
 import { statsOf } from './body.js';
-import { protections } from './life.js';
+import { clampBody, protections } from './life.js';
 import { realMsFor } from './clock.js';
 
 export const v5 = (c: GameContext) => c.version >= 5;
@@ -111,6 +111,7 @@ export function afflict(c: GameContext, id: string): Line[] {
   const C = c.registry.get<CurseDef>('curses', id);
   if (!C) return [];
   (c.player.afflictions ??= {})[id] = c.clock.now() + realMsFor(C.days * 24 * 60);
+  clampBody(c); // a curse that weakens lowers the most hp at once
   return [{ t: 'text', s: C.text }];
 }
 

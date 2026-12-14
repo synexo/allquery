@@ -478,7 +478,7 @@ export interface SimReport {
 /** What a text-only player reads: text, and pictures of one thing in words (scenes are left out, as before). */
 function textOf(m: Message[]): string { return m.map((x) => (x.kind === 'text' ? x.text : x.kind === 'art' ? x.alt : null)).filter((t): t is string => t !== null).join('\n'); }
 
-function nounsFrom(text: string): string[] {
+export function nounsFrom(text: string): string[] {
   const out = new Set<string>();
   for (const m of text.matchAll(/\b(?:a|an|the)\s+([a-z-]+(?:\s[a-z-]+)?)/gi)) {
     const w = m[1]!.toLowerCase().split(' ');
@@ -487,7 +487,7 @@ function nounsFrom(text: string): string[] {
   return [...out].slice(0, 12);
 }
 
-function exitsFrom(text: string): string[] {
+export function exitsFrom(text: string): string[] {
   const m = text.match(/You can go ([^.]+)\./);
   if (!m) return [];
   return m[1]!.replace(/ and /g, ', ').split(', ').map((d) => ({ north: 'n', south: 's', east: 'e', west: 'w', up: 'u', down: 'd' } as Record<string, string>)[d.trim()] ?? '').filter(Boolean);

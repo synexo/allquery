@@ -53,6 +53,15 @@ export function ensureLife(c: GameContext): Body {
 
 export const stats = (c: GameContext) => statsOf(c.registry, c.player);
 export const limits = (c: GameContext) => { const s = stats(c); return { hp: maxHp(s), stamina: maxStamina(s), focus: maxFocus(s) }; };
+/** Keeps hp, stamina and focus within their most, after anything that lowers the most (a curse that weakens). */
+export function clampBody(c: GameContext): void {
+  const b = c.player.body;
+  if (!b) return;
+  const lim = limits(c);
+  b.hp = Math.min(b.hp, lim.hp);
+  b.stamina = Math.min(b.stamina, lim.stamina);
+  b.focus = Math.min(b.focus, lim.focus);
+}
 
 /** Things carried that are worn or wielded. */
 export function gear(c: GameContext): { weapon: Thing | null; worn: Thing[] } {

@@ -5,6 +5,18 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Before beta: the content wiki, a quickstart and the full simulated play run.
+
+- **Content wiki** (`npm run wiki`, `tools/wiki.ts`): a page for every kind of pack entry with every entry, all its
+  fields, links to what it names and what names it, written from the packs into `wiki/` and checked by the tests
+  (`tests/wiki.test.ts`), so it can't fall out of date. The build puts the same pages at `/wiki/` on the server,
+  and every merge to main publishes them to GitHub Pages (`.github/workflows/wiki.yml`). Secret-layer facts,
+  entries and tags marked secret, and moderation lists are left out.
+- **README quickstart** for Windows and Linux: from cloning to playing in a browser and on a phone.
+- **Fixed, from the full simulated play run** (22 bots x 6 seeds x 6000 turns, 6 crowds of 16, 300 players on 4
+  shards): a curse that weakens (`wasting`) lowered the most hp without lowering hp, so a body could hold more than
+  its most. Now a curse clamps the body at once, and every acting turn keeps hp and focus within their most.
+
 Stage 8: phones and scale. Nothing generated changes (no new generator version).
 
 - **Region shards**: `ALLQUERY_SHARDS=n` (or `auto`) runs each shared world in n worker threads. Regions go to

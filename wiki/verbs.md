@@ -1,0 +1,2227 @@
+<!-- Written by npm run wiki from the packs. Do not edit by hand. -->
+
+# Verbs
+
+Kind `verbs`: 168 entries. [All kinds](README.md).
+
+## Packs
+
+| File | Since | Entries | What it adds |
+| --- | --- | --- | --- |
+| `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
+| `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
+| `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
+| `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
+| `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
+| `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
+| `packs/grammar/verbs-v5-making.json` | v5 | 11 | Verbs of farming, travel and homes (version 5). Building is a kind of making: build and make already raise structures. |
+| `packs/grammar/verbs-v5-people.json` | v5 | 12 | Verbs of people (version 5): names and disguises, tongues, companions and pets, and thrones. |
+| `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
+| `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
+| `packs/grammar/verbs-v6-bonds.json` | v6 | 4 | Verbs of breeding, summons and constructs (version 6). |
+| `packs/grammar/verbs-v6-finance.json` | v6 | 6 | Verbs of banks and black markets (version 6). |
+| `packs/grammar/verbs-v6-legends.json` | v6 | 2 | Verbs of player legends and prophecy (version 6). |
+| `packs/grammar/verbs-v6-looks.json` | v6 | 3 | Verbs of looks (version 6): seeing your reflection, and at the first reflection keeping or changing what you see. |
+| `packs/grammar/verbs-v6-machines.json` | v6 | 3 | Verbs of machines (version 6): joining machines with a cord, and seeing what a network gives. |
+| `packs/grammar/verbs-v6-trade.json` | v6 | 2 | Verbs of trade and production (version 6): what a town makes, and wrecking a producer. Repair goes through the repair verb. |
+| `packs/grammar/verbs-v6-vessels.json` | v6 | 2 | Verbs of vehicle combat (version 6). |
+| `packs/grammar/verbs-v6-war.json` | v6 | 2 | Verbs of war (version 6): news of the wars and fighting for a side at the front. |
+| `packs/grammar/verbs-v7-fellowship.json` | v7 | 15 | Verbs of parties, guilds, trade between players, claims and petitions (version 7). |
+| `packs/grammar/verbs-v7-pvp.json` | v7 | 3 | Verbs of opt-in fights between players (version 7). |
+| `packs/grammar/verbs-v7-talk.json` | v7 | 9 | Verbs of talk between players in a shared world (version 7). |
+| `packs/grammar/verbs.json` | v1 | 26 | The strict command grammar: every verb, the words that reach it, and what it takes. |
+
+## Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `words` | list of strings |  |
+| `help` | string |  |
+| `meta` | boolean |  |
+| `duration` | number | World minutes the action takes (enforced from stage 7). |
+
+## Entries
+
+| Id | Name | Since |
+| --- | --- | --- |
+| [abdicate](verbs.md#abdicate) |  | v5 |
+| [accept](verbs.md#accept) |  | v3 |
+| [account](verbs.md#account) |  | v6 |
+| [age](verbs.md#age) |  | v6 |
+| [alias](verbs.md#alias) |  | v2 |
+| [animate](verbs.md#animate) |  | v6 |
+| [ask](verbs.md#ask) |  | v1 |
+| [assassinate](verbs.md#assassinate) |  | v5 |
+| [attack](verbs.md#attack) |  | v3 |
+| [augment](verbs.md#augment) |  | v5 |
+| [body](verbs.md#body) |  | v5 |
+| [borrow](verbs.md#borrow) |  | v6 |
+| [break](verbs.md#break) |  | v2 |
+| [breed](verbs.md#breed) |  | v6 |
+| [brews](verbs.md#brews) |  | v5 |
+| [burn](verbs.md#burn) |  | v2 |
+| [buy](verbs.md#buy) |  | v3 |
+| [carve](verbs.md#carve) |  | v1 |
+| [cast](verbs.md#cast) |  | v5 |
+| [claim](verbs.md#claim) |  | v5 |
+| [climb](verbs.md#climb) |  | v1 |
+| [close](verbs.md#close) |  | v1 |
+| [companions](verbs.md#companions) |  | v5 |
+| [compose](verbs.md#compose) |  | v5 |
+| [connect](verbs.md#connect) |  | v6 |
+| [convert](verbs.md#convert) |  | v5 |
+| [court](verbs.md#court) |  | v5 |
+| [crops](verbs.md#crops) |  | v5 |
+| [cut](verbs.md#cut) |  | v2 |
+| [deface](verbs.md#deface) |  | v5 |
+| [demolish](verbs.md#demolish) |  | v5 |
+| [demote](verbs.md#demote) |  | v7 |
+| [deposit](verbs.md#deposit) |  | v6 |
+| [disarm](verbs.md#disarm) |  | v4 |
+| [disconnect](verbs.md#disconnect) |  | v6 |
+| [disguise](verbs.md#disguise) |  | v5 |
+| [dismiss](verbs.md#dismiss) |  | v5 |
+| [dismount](verbs.md#dismount) |  | v5 |
+| [douse](verbs.md#douse) |  | v2 |
+| [draw](verbs.md#draw) |  | v7 |
+| [drink](verbs.md#drink) |  | v1 |
+| [drop](verbs.md#drop) |  | v1 |
+| [duel](verbs.md#duel) |  | v7 |
+| [eat](verbs.md#eat) |  | v1 |
+| [emote](verbs.md#emote) |  | v7 |
+| [empty](verbs.md#empty) |  | v2 |
+| [enlist](verbs.md#enlist) |  | v6 |
+| [enter](verbs.md#enter) |  | v1 |
+| [examine](verbs.md#examine) |  | v1 |
+| [feed](verbs.md#feed) |  | v5 |
+| [fellows](verbs.md#fellows) |  | v7 |
+| [fence](verbs.md#fence) |  | v6 |
+| [fill](verbs.md#fill) |  | v2 |
+| [fire](verbs.md#fire) |  | v6 |
+| [flee](verbs.md#flee) |  | v3 |
+| [gclaim](verbs.md#gclaim) |  | v7 |
+| [ginvite](verbs.md#ginvite) |  | v7 |
+| [give](verbs.md#give) |  | v3 |
+| [go](verbs.md#go) |  | v1 |
+| [goby](verbs.md#goby) |  | v5 |
+| [gods](verbs.md#gods) |  | v5 |
+| [goods](verbs.md#goods) |  | v6 |
+| [gsay](verbs.md#gsay) |  | v7 |
+| [hack](verbs.md#hack) |  | v5 |
+| [harvest](verbs.md#harvest) |  | v5 |
+| [help](verbs.md#help) |  | v1 |
+| [hints](verbs.md#hints) |  | v2 |
+| [hire](verbs.md#hire) |  | v5 |
+| [history](verbs.md#history) |  | v4 |
+| [holidays](verbs.md#holidays) |  | v5 |
+| [home](verbs.md#home) |  | v4 |
+| [homerules](verbs.md#homerules) |  | v5 |
+| [hull](verbs.md#hull) |  | v6 |
+| [ignore](verbs.md#ignore) |  | v7 |
+| [insult](verbs.md#insult) |  | v5 |
+| [inventory](verbs.md#inventory) |  | v1 |
+| [invite](verbs.md#invite) |  | v7 |
+| [join](verbs.md#join) |  | v7 |
+| [journal](verbs.md#journal) |  | v3 |
+| [keep](verbs.md#keep) |  | v6 |
+| [laws](verbs.md#laws) |  | v4 |
+| [legends](verbs.md#legends) |  | v5 |
+| [light](verbs.md#light) |  | v2 |
+| [locate](verbs.md#locate) |  | v2 |
+| [lock](verbs.md#lock) |  | v3 |
+| [look](verbs.md#look) |  | v1 |
+| [loot](verbs.md#loot) |  | v7 |
+| [make](verbs.md#make) |  | v3 |
+| [map](verbs.md#map) |  | v1 |
+| [name](verbs.md#name) |  | v1 |
+| [news](verbs.md#news) |  | v4 |
+| [offer](verbs.md#offer) |  | v5 |
+| [open](verbs.md#open) |  | v1 |
+| [pay](verbs.md#pay) |  | v4 |
+| [petition](verbs.md#petition) |  | v7 |
+| [plant](verbs.md#plant) |  | v5 |
+| [post](verbs.md#post) |  | v7 |
+| [power](verbs.md#power) |  | v6 |
+| [pray](verbs.md#pray) |  | v5 |
+| [promote](verbs.md#promote) |  | v7 |
+| [prophecy](verbs.md#prophecy) |  | v6 |
+| [psay](verbs.md#psay) |  | v7 |
+| [pvp](verbs.md#pvp) |  | v7 |
+| [quests](verbs.md#quests) |  | v3 |
+| [quit](verbs.md#quit) |  | v7 |
+| [read](verbs.md#read) |  | v1 |
+| [recharge](verbs.md#recharge) |  | v6 |
+| [recipes](verbs.md#recipes) |  | v3 |
+| [reflect](verbs.md#reflect) |  | v6 |
+| [refuel](verbs.md#refuel) |  | v5 |
+| [remember](verbs.md#remember) |  | v4 |
+| [remove](verbs.md#remove) |  | v3 |
+| [repair](verbs.md#repair) |  | v5 |
+| [repay](verbs.md#repay) |  | v6 |
+| [reply](verbs.md#reply) |  | v7 |
+| [report](verbs.md#report) |  | v1 |
+| [reset](verbs.md#reset) |  | v1 |
+| [reshape](verbs.md#reshape) |  | v6 |
+| [ride](verbs.md#ride) |  | v5 |
+| [sabotage](verbs.md#sabotage) |  | v6 |
+| [say](verbs.md#say) |  | v7 |
+| [scribe](verbs.md#scribe) |  | v5 |
+| [search](verbs.md#search) |  | v1 |
+| [seed](verbs.md#seed) |  | v1 |
+| [sell](verbs.md#sell) |  | v3 |
+| [set](verbs.md#set) |  | v4 |
+| [shoot](verbs.md#shoot) |  | v3 |
+| [shout](verbs.md#shout) |  | v7 |
+| [sleep](verbs.md#sleep) |  | v3 |
+| [sneak](verbs.md#sneak) |  | v4 |
+| [songs](verbs.md#songs) |  | v6 |
+| [spells](verbs.md#spells) |  | v5 |
+| [spread](verbs.md#spread) |  | v5 |
+| [standing](verbs.md#standing) |  | v4 |
+| [status](verbs.md#status) |  | v3 |
+| [steal](verbs.md#steal) |  | v4 |
+| [study](verbs.md#study) |  | v5 |
+| [summon](verbs.md#summon) |  | v6 |
+| [take](verbs.md#take) |  | v1 |
+| [talk](verbs.md#talk) |  | v1 |
+| [tame](verbs.md#tame) |  | v5 |
+| [tell](verbs.md#tell) |  | v7 |
+| [throw](verbs.md#throw) |  | v5 |
+| [time](verbs.md#time) |  | v1 |
+| [tithe](verbs.md#tithe) |  | v7 |
+| [titles](verbs.md#titles) |  | v5 |
+| [tongues](verbs.md#tongues) |  | v5 |
+| [trade](verbs.md#trade) |  | v7 |
+| [train](verbs.md#train) |  | v3 |
+| [travel](verbs.md#travel) |  | v5 |
+| [traverse](verbs.md#traverse) |  | v5 |
+| [unalias](verbs.md#unalias) |  | v2 |
+| [unignore](verbs.md#unignore) |  | v7 |
+| [unlock](verbs.md#unlock) |  | v3 |
+| [use](verbs.md#use) |  | v3 |
+| [vow](verbs.md#vow) |  | v3 |
+| [wait](verbs.md#wait) |  | v1 |
+| [war](verbs.md#war) |  | v6 |
+| [wares](verbs.md#wares) |  | v3 |
+| [water](verbs.md#water) |  | v5 |
+| [wear](verbs.md#wear) |  | v3 |
+| [where](verbs.md#where) |  | v1 |
+| [who](verbs.md#who) |  | v7 |
+| [wield](verbs.md#wield) |  | v3 |
+| [wish](verbs.md#wish) |  | v5 |
+| [withdraw](verbs.md#withdraw) |  | v6 |
+| [work](verbs.md#work) |  | v4 |
+| [yield](verbs.md#yield) |  | v7 |
+
+<a id="abdicate"></a>
+
+### abdicate
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: abdicate, give up the throne, step down, renounce the throne
+- **args**: none
+- **help**: abdicate
+
+**Named by**: [abdicate (paraphrases)](paraphrases.md#abdicate)
+
+<a id="accept"></a>
+
+### accept
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: accept, agree, take the job, take job, i'll do it
+- **args**: text
+- **help**: accept
+
+**Named by**: [accept (paraphrases)](paraphrases.md#accept)
+
+<a id="account"></a>
+
+### account
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
+
+- **words**: account, bank, bank account, my account, balance, savings, how much do i owe
+- **args**: none
+- **help**: account (what the bank holds of yours and what you owe)
+
+**Named by**: [account (paraphrases)](paraphrases.md#account)
+
+<a id="age"></a>
+
+### age
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-aging.json`).
+
+- **words**: age, my age, how old am i, years, lineage, my line, family line, ancestors
+- **args**: none
+- **help**: age (your years, and those of your line before you)
+
+**Named by**: [age (paraphrases)](paraphrases.md#age)
+
+<a id="alias"></a>
+
+### alias
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: alias
+- **args**: text
+- **help**: alias \<phrase\> = \<command\>
+
+**Named by**: [alias (paraphrases)](paraphrases.md#alias)
+
+<a id="animate"></a>
+
+### animate
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
+
+- **words**: animate, assemble, bring to life, construct
+- **args**: text
+- **help**: animate \<construct\> (a creature made from materials you carry)
+
+**Named by**: [animate (paraphrases)](paraphrases.md#animate)
+
+<a id="ask"></a>
+
+### ask
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: ask
+- **args**: topic
+- **help**: ask \<person\> about \<topic\>
+
+**Named by**: [ask (guide)](guide.md#ask), [talk (guide)](guide.md#talk), [ask (paraphrases)](paraphrases.md#ask), [lore (skills)](skills.md#lore)
+
+<a id="assassinate"></a>
+
+### assassinate
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: assassinate, murder the ruler, kill the ruler, kill the king, kill the queen, regicide
+- **args**: text
+- **help**: assassinate (the ruler, at court)
+
+**Named by**: [assassinate (paraphrases)](paraphrases.md#assassinate)
+
+<a id="attack"></a>
+
+### attack
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: attack, fight, hit, strike, kill, punch, kick, stab, slash
+- **args**: text
+- **help**: attack \<creature\>
+
+**Named by**: [attack (paraphrases)](paraphrases.md#attack), [melee (skills)](skills.md#melee)
+
+<a id="augment"></a>
+
+### augment
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-changes.json`).
+
+- **words**: augment, implant, get implant, fit implant, install implant, get augmented, get a cyber
+- **args**: text
+- **help**: augment \<part\> (at a clinic that fits parts)
+
+**Named by**: [augment (paraphrases)](paraphrases.md#augment)
+
+<a id="body"></a>
+
+### body
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-changes.json`).
+
+- **words**: body, my body, implants, mutations, augments, parts
+- **args**: none
+- **help**: body (your changed parts)
+
+**Named by**: [body (paraphrases)](paraphrases.md#body)
+
+<a id="borrow"></a>
+
+### borrow
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
+
+- **words**: borrow, take a loan, take out a loan, loan me, ask for a loan
+- **args**: text
+- **help**: borrow \<amount\> (a loan from the bank, with interest)
+
+**Named by**: [borrow (paraphrases)](paraphrases.md#borrow)
+
+<a id="break"></a>
+
+### break
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: break, smash, shatter
+- **args**: object
+- **help**: break \<thing\>
+
+**Named by**: [break (actions)](actions.md#break), [break (paraphrases)](paraphrases.md#break)
+
+<a id="breed"></a>
+
+### breed
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
+
+- **words**: breed, mate, pair, raise young, breed animals
+- **args**: text
+- **help**: breed \<animals\> (two of the same kind, loyal and long with you)
+
+**Named by**: [breed (paraphrases)](paraphrases.md#breed)
+
+<a id="brews"></a>
+
+### brews
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-alchemy.json`).
+
+- **words**: brews, alchemy, potions, my brews, known brews
+- **args**: none
+- **help**: brews (what you know of alchemy)
+
+**Named by**: [brews (paraphrases)](paraphrases.md#brews)
+
+<a id="burn"></a>
+
+### burn
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: burn, ignite, set fire to, torch
+- **args**: object
+- **help**: burn \<thing\>
+
+**Named by**: [burn (actions)](actions.md#burn), [burn (paraphrases)](paraphrases.md#burn)
+
+<a id="buy"></a>
+
+### buy
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: buy, purchase
+- **args**: text
+- **help**: buy \<thing\>
+
+**Named by**: [buy (paraphrases)](paraphrases.md#buy), [trade (skills)](skills.md#trade)
+
+<a id="carve"></a>
+
+### carve
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: carve, write, scratch
+- **args**: text
+- **help**: carve \<words\>
+
+**Named by**: [carve (paraphrases)](paraphrases.md#carve)
+
+<a id="cast"></a>
+
+### cast
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: channel, cast a spell, cast spell, spellcast
+- **args**: text
+- **help**: cast \<spell\> \[at \<target\>\] (or channel \<spell\>)
+
+**Named by**: [cast (paraphrases)](paraphrases.md#cast)
+
+<a id="claim"></a>
+
+### claim
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: claim, claim the throne, claim throne, take the throne, seize the throne, crown myself
+- **args**: text
+- **help**: claim (the empty throne, at court)
+
+**Named by**: [claim (paraphrases)](paraphrases.md#claim)
+
+<a id="climb"></a>
+
+### climb
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: climb, climb up
+- **args**: none
+- **help**: climb
+
+**Named by**: [move (guide)](guide.md#move), [climb (paraphrases)](paraphrases.md#climb)
+
+<a id="close"></a>
+
+### close
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: close, shut
+- **args**: object
+- **help**: close \<thing\>
+
+**Named by**: [close (paraphrases)](paraphrases.md#close)
+
+<a id="companions"></a>
+
+### companions
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: companions, companion, pets, pet, followers, party, who is with me
+- **args**: none
+- **help**: companions
+
+**Named by**: [companions (paraphrases)](paraphrases.md#companions)
+
+<a id="compose"></a>
+
+### compose
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
+
+- **words**: compose, sing, sculpt, perform, paint, write a song, write a song about, write a poem, write a poem about, paint a mural, paint a mural of, make art, make a song
+- **args**: text
+- **help**: compose a \<song\|poem\|mural\|play\> about \<topic\>
+
+**Named by**: [compose (paraphrases)](paraphrases.md#compose)
+
+<a id="connect"></a>
+
+### connect
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-machines.json`).
+
+- **words**: connect, link up, hook up, wire up, lay a cord, run a cable, plug in, join up
+- **args**: direction
+- **help**: connect \<direction\> (lay a cord to the machine next door)
+
+**Named by**: [connect (paraphrases)](paraphrases.md#connect)
+
+<a id="convert"></a>
+
+### convert
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: convert, exchange, change money, swap
+- **args**: text
+- **help**: convert \<amount\> \<from\> to \<to\>
+
+**Named by**: [convert (paraphrases)](paraphrases.md#convert)
+
+<a id="court"></a>
+
+### court
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: court, throne, the court, royal court, empty throne
+- **args**: none
+- **help**: court
+
+**Named by**: [court (paraphrases)](paraphrases.md#court)
+
+<a id="crops"></a>
+
+### crops
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: crops, fields, my crops, my fields, garden
+- **args**: none
+- **help**: crops (how what you planted is growing)
+
+**Named by**: [crops (paraphrases)](paraphrases.md#crops)
+
+<a id="cut"></a>
+
+### cut
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: cut, chop, slice, saw, hack
+- **args**: object
+- **help**: cut \<thing\>
+
+**Named by**: [cut-cloth (actions)](actions.md#cut-cloth), [cut-plant (actions)](actions.md#cut-plant), [cut-timber (actions)](actions.md#cut-timber), [cut (paraphrases)](paraphrases.md#cut)
+
+<a id="deface"></a>
+
+### deface
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
+
+- **words**: deface, vandalise, vandalize, spoil the art, tear down the art
+- **args**: object
+- **help**: deface \<work\>
+
+**Named by**: [deface (paraphrases)](paraphrases.md#deface)
+
+<a id="demolish"></a>
+
+### demolish
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: demolish, tear down, pull down, take down
+- **args**: text
+- **help**: demolish \<building\> (take down what you built and get the materials back)
+
+**Named by**: [demolish (paraphrases)](paraphrases.md#demolish)
+
+<a id="demote"></a>
+
+### demote
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: demote, lower rank
+- **args**: text
+- **help**: demote \<member\>
+
+**Named by**: [demote (paraphrases)](paraphrases.md#demote)
+
+<a id="deposit"></a>
+
+### deposit
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
+
+- **words**: deposit, bank my, save money, put in the bank
+- **args**: text
+- **help**: deposit \<amount\> (keep coin safe at the bank)
+
+**Named by**: [deposit (paraphrases)](paraphrases.md#deposit)
+
+<a id="disarm"></a>
+
+### disarm
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: disarm, defuse, disable
+- **args**: text
+- **help**: disarm \<trap\>
+
+**Named by**: [disarm (paraphrases)](paraphrases.md#disarm), [perception (skills)](skills.md#perception)
+
+<a id="disconnect"></a>
+
+### disconnect
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-machines.json`).
+
+- **words**: disconnect, unplug, unhook, cut the cord
+- **args**: direction
+- **help**: disconnect \[direction\] (take the cord back)
+
+**Named by**: [disconnect (paraphrases)](paraphrases.md#disconnect)
+
+<a id="disguise"></a>
+
+### disguise
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: disguise, disguise myself, put on a disguise, hide my face, mask myself
+- **args**: none
+- **help**: disguise (wear a disguise you carry)
+
+**Named by**: [disguise (paraphrases)](paraphrases.md#disguise)
+
+<a id="dismiss"></a>
+
+### dismiss
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: dismiss, send away, let go, release, part with
+- **args**: text
+- **help**: dismiss \<companion\>
+
+**Named by**: [dismiss (paraphrases)](paraphrases.md#dismiss)
+
+<a id="dismount"></a>
+
+### dismount
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: dismount, get off, get out, disembark, step down
+- **args**: none
+- **help**: dismount (get off and leave your transport here)
+
+**Named by**: [dismount (paraphrases)](paraphrases.md#dismount)
+
+<a id="douse"></a>
+
+### douse
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: douse, extinguish, put out, snuff, blow out
+- **args**: object
+- **help**: douse \<thing\>
+
+**Named by**: [douse (actions)](actions.md#douse), [douse (paraphrases)](paraphrases.md#douse)
+
+<a id="draw"></a>
+
+### draw
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: draw, draw from treasury, guild withdraw, take from treasury
+- **args**: text
+- **help**: draw \<n\> (officers take coin from the guild's treasury)
+
+**Named by**: [draw (paraphrases)](paraphrases.md#draw)
+
+<a id="drink"></a>
+
+### drink
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: drink
+- **args**: none
+- **help**: drink
+
+**Named by**: [drink (paraphrases)](paraphrases.md#drink), [survival (skills)](skills.md#survival)
+
+<a id="drop"></a>
+
+### drop
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: drop, leave, discard, put down
+- **args**: object
+- **help**: drop \<thing\>
+
+**Named by**: [drop (paraphrases)](paraphrases.md#drop)
+
+<a id="duel"></a>
+
+### duel
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-pvp.json`).
+
+- **words**: duel, challenge, challenge to a duel, accept duel, accept challenge
+- **args**: text
+- **help**: duel \<player\> (challenge; they answer duel \<you\> to accept)
+
+**Named by**: [duel (paraphrases)](paraphrases.md#duel)
+
+<a id="eat"></a>
+
+### eat
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: eat
+- **args**: object
+- **help**: eat \<thing\>
+
+**Named by**: [eat (paraphrases)](paraphrases.md#eat), [survival (skills)](skills.md#survival)
+
+<a id="emote"></a>
+
+### emote
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: emote, pose, gesture, act out
+- **args**: line
+- **help**: emote \<what you do\> (emote waves: the room sees "Ana waves.")
+
+**Named by**: [emote (paraphrases)](paraphrases.md#emote)
+
+<a id="empty"></a>
+
+### empty
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: empty, pour out, tip out
+- **args**: object
+- **help**: empty \<thing\>
+
+**Named by**: [empty (actions)](actions.md#empty), [empty (paraphrases)](paraphrases.md#empty)
+
+<a id="enlist"></a>
+
+### enlist
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-war.json`).
+
+- **words**: enlist, fight for, join the war, join the army, take up arms, sign up to fight
+- **args**: text
+- **help**: enlist (fight for this realm in the next battle at the front)
+
+**Named by**: [enlist (paraphrases)](paraphrases.md#enlist)
+
+<a id="enter"></a>
+
+### enter
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: enter, descend, go in
+- **args**: none
+- **help**: enter
+
+**Named by**: [move (guide)](guide.md#move), [enter (paraphrases)](paraphrases.md#enter)
+
+<a id="examine"></a>
+
+### examine
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: examine, x, inspect, check, study, look at, look in, look inside, look into
+- **args**: object
+- **help**: examine \<thing\>
+
+**Named by**: [examine (guide)](guide.md#examine), [examine (paraphrases)](paraphrases.md#examine)
+
+<a id="feed"></a>
+
+### feed
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: feed, give food to, give my pet food
+- **args**: text
+- **help**: feed \<companion\>
+
+**Named by**: [feed (paraphrases)](paraphrases.md#feed)
+
+<a id="fellows"></a>
+
+### fellows
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: fellows, my party, my guild, party members, guild members, who is in my party
+- **args**: none
+- **help**: fellows (your party and guild, where they are and what they did last)
+
+**Named by**: [fellows (paraphrases)](paraphrases.md#fellows)
+
+<a id="fence"></a>
+
+### fence
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
+
+- **words**: fence, sell on the quiet, black market, smuggle
+- **args**: text
+- **help**: fence \<thing\> (sell outlawed goods on the quiet)
+
+**Named by**: [fence (paraphrases)](paraphrases.md#fence)
+
+<a id="fill"></a>
+
+### fill
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: fill
+- **args**: object
+- **help**: fill \<thing\>
+
+**Named by**: [fill (actions)](actions.md#fill), [fill (paraphrases)](paraphrases.md#fill)
+
+<a id="fire"></a>
+
+### fire
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-vessels.json`).
+
+- **words**: fire, fire the guns, open fire, broadside, fire cannons, fire back, shoot back
+- **args**: none
+- **help**: fire (your vehicle's guns, at raiders)
+
+**Named by**: [fire (paraphrases)](paraphrases.md#fire)
+
+<a id="flee"></a>
+
+### flee
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: flee, run away, escape, retreat
+- **args**: none
+- **help**: flee
+
+**Named by**: [flee (paraphrases)](paraphrases.md#flee)
+
+<a id="gclaim"></a>
+
+### gclaim
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: guild claim, give home to guild, guild house
+- **args**: none
+- **help**: guild claim (give the home you stand in to your guild)
+
+**Named by**: [gclaim (paraphrases)](paraphrases.md#gclaim)
+
+<a id="ginvite"></a>
+
+### ginvite
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: guild invite, invite to guild, recruit
+- **args**: text
+- **help**: guild invite \<player\> (officers bring players into your guild)
+
+**Named by**: [ginvite (paraphrases)](paraphrases.md#ginvite)
+
+<a id="give"></a>
+
+### give
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: give, hand, offer
+- **args**: text
+- **help**: give \<thing\> to \<person\>
+
+**Named by**: [give (paraphrases)](paraphrases.md#give)
+
+<a id="go"></a>
+
+### go
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: go, walk, move, run, head, travel
+- **args**: direction
+- **help**: go \<direction\>
+
+**Named by**: [move (guide)](guide.md#move), [go (paraphrases)](paraphrases.md#go)
+
+<a id="goby"></a>
+
+### goby
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: go by, call myself, introduce myself as, my name is, use the name, take the name, rename myself, new name
+- **args**: text
+- **help**: go by \<name\> \| go by my own name
+
+**Named by**: [goby (paraphrases)](paraphrases.md#goby)
+
+<a id="gods"></a>
+
+### gods
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: gods, pantheon, deities, who are the gods
+- **args**: none
+- **help**: gods
+
+**Named by**: [gods (paraphrases)](paraphrases.md#gods)
+
+<a id="goods"></a>
+
+### goods
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-trade.json`).
+
+- **words**: goods, production, industry, what do they make, what does this town make, what is made here, trade goods
+- **args**: none
+- **help**: goods (what this town makes and needs)
+
+**Named by**: [goods (paraphrases)](paraphrases.md#goods)
+
+<a id="gsay"></a>
+
+### gsay
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: gsay, guild say, guild chat, tell guild, say to guild
+- **args**: line
+- **help**: guild say \<words\> (your guild hears you anywhere)
+
+**Named by**: [gsay (paraphrases)](paraphrases.md#gsay)
+
+<a id="hack"></a>
+
+### hack
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: jack into, hack into, breach, crack
+- **args**: object
+- **help**: hack \<machine\>
+
+**Named by**: [hack (paraphrases)](paraphrases.md#hack)
+
+<a id="harvest"></a>
+
+### harvest
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: harvest, reap, bring in, dig up
+- **args**: text
+- **help**: harvest (bring in a ripe crop here)
+
+**Named by**: [harvest (paraphrases)](paraphrases.md#harvest)
+
+<a id="help"></a>
+
+### help
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: help, ?
+- **args**: none
+- **help**: help
+
+**Named by**: [help (paraphrases)](paraphrases.md#help)
+
+<a id="hints"></a>
+
+### hints
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: hints, hint
+- **args**: text
+- **help**: hints on\|off
+
+**Named by**: [hints (paraphrases)](paraphrases.md#hints)
+
+<a id="hire"></a>
+
+### hire
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: hire, employ, take on, recruit, pay to come
+- **args**: text
+- **help**: hire \<person\>
+
+**Named by**: [hire (paraphrases)](paraphrases.md#hire)
+
+<a id="history"></a>
+
+### history
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: history, chronicle, almanac, what happened
+- **args**: none
+- **help**: history
+
+**Named by**: [history (paraphrases)](paraphrases.md#history)
+
+<a id="holidays"></a>
+
+### holidays
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
+
+- **words**: holidays, holiday, festivals, festival, feasts, feast days, what feast is it
+- **args**: none
+- **help**: holidays
+
+**Named by**: [holidays (paraphrases)](paraphrases.md#holidays)
+
+<a id="home"></a>
+
+### home
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: home, my house, property
+- **args**: none
+- **help**: home
+
+**Named by**: [home (paraphrases)](paraphrases.md#home)
+
+<a id="homerules"></a>
+
+### homerules
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: home rules, house rules, open home, close home, open my home, close my home
+- **args**: text
+- **help**: home rules open\|closed (who may shelter in your home)
+
+**Named by**: [homerules (paraphrases)](paraphrases.md#homerules)
+
+<a id="hull"></a>
+
+### hull
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-vessels.json`).
+
+- **words**: hull, damage report, check the hull, vehicle, ship
+- **args**: none
+- **help**: hull (how your vehicle's parts stand)
+
+**Named by**: [hull (paraphrases)](paraphrases.md#hull)
+
+<a id="ignore"></a>
+
+### ignore
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: ignore, mute, block
+- **args**: text
+- **help**: ignore \<player\> (stop hearing them: talk and letters)
+
+**Named by**: [ignore (paraphrases)](paraphrases.md#ignore)
+
+<a id="insult"></a>
+
+### insult
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: insult, blaspheme, curse the gods, mock
+- **args**: text
+- **help**: insult \<god\>
+
+**Named by**: [insult (paraphrases)](paraphrases.md#insult)
+
+<a id="inventory"></a>
+
+### inventory
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: inventory, i, inv, items
+- **args**: none
+- **help**: inventory
+
+**Named by**: [inventory (guide)](guide.md#inventory), [inventory (paraphrases)](paraphrases.md#inventory)
+
+<a id="invite"></a>
+
+### invite
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: invite, party invite, invite to party, ask to join
+- **args**: text
+- **help**: invite \<player\> (to your party)
+
+**Named by**: [invite (paraphrases)](paraphrases.md#invite)
+
+<a id="join"></a>
+
+### join
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: join, join party, join guild, accept invite, accept invitation
+- **args**: text
+- **help**: join (accept an invitation to a party or guild)
+
+**Named by**: [join (paraphrases)](paraphrases.md#join)
+
+<a id="journal"></a>
+
+### journal
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: journal, story, diary, my story
+- **args**: text
+- **help**: journal \[all\]
+
+**Named by**: [journal (paraphrases)](paraphrases.md#journal)
+
+<a id="keep"></a>
+
+### keep
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-looks.json`).
+
+- **words**: keep, keep my look, keep it, keep this look, keep my face, that is me, that's me, i like it
+- **args**: text
+- **help**: keep my look (at your first reflection)
+
+**Named by**: [keep (paraphrases)](paraphrases.md#keep)
+
+<a id="laws"></a>
+
+### laws
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: laws, law, rules, the law
+- **args**: none
+- **help**: laws
+
+**Named by**: [laws (paraphrases)](paraphrases.md#laws), [laws-v7 (paraphrases)](paraphrases.md#laws-v7)
+
+<a id="legends"></a>
+
+### legends
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
+
+- **words**: legends, legend, myths, myth, lore, old stories, tell me a legend, tell a story, stories of old, the story of
+- **args**: text
+- **help**: legends \| lore \<artifact\>
+
+**Named by**: [legends (paraphrases)](paraphrases.md#legends)
+
+<a id="light"></a>
+
+### light
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: light, kindle
+- **args**: object
+- **help**: light \<thing\>
+
+**Named by**: [light-candle (actions)](actions.md#light-candle), [light-lamp (actions)](actions.md#light-lamp), [light (paraphrases)](paraphrases.md#light)
+
+<a id="locate"></a>
+
+### locate
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: where is, where are, where's, which way to, locate, find
+- **args**: text
+- **help**: where is \<place\>
+
+**Named by**: [locate (guide)](guide.md#locate), [locate (paraphrases)](paraphrases.md#locate)
+
+<a id="lock"></a>
+
+### lock
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: lock
+- **args**: text
+- **help**: lock \<thing\> \[with \<key\>\]
+
+**Named by**: [lock (paraphrases)](paraphrases.md#lock)
+
+<a id="look"></a>
+
+### look
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: look, l
+- **args**: none
+- **help**: look
+
+**Named by**: [look (guide)](guide.md#look), [look (paraphrases)](paraphrases.md#look)
+
+<a id="loot"></a>
+
+### loot
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: loot, loot rule, loot rules, share loot
+- **args**: text
+- **help**: loot turns, loot free (how your party shares what kills leave)
+
+**Named by**: [loot (paraphrases)](paraphrases.md#loot)
+
+<a id="make"></a>
+
+### make
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: make, craft, build, cook, brew, forge, sew, combine, mix
+- **args**: text
+- **help**: make \<thing\>
+
+**Named by**: [make (paraphrases)](paraphrases.md#make), [craft (skills)](skills.md#craft)
+
+<a id="map"></a>
+
+### map
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: map, m
+- **args**: none
+- **help**: map
+
+**Named by**: [map (guide)](guide.md#map), [map (paraphrases)](paraphrases.md#map)
+
+<a id="name"></a>
+
+### name
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: name, call, name this place, call this place, name this, call this
+- **args**: text
+- **help**: name this place \<words\>
+
+**Named by**: [name (paraphrases)](paraphrases.md#name)
+
+<a id="news"></a>
+
+### news
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: news, rumours, rumors, gossip, what news, any news
+- **args**: none
+- **help**: news
+
+**Named by**: [news (paraphrases)](paraphrases.md#news)
+
+<a id="offer"></a>
+
+### offer
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: sacrifice, leave an offering of, make an offering of, offer up
+- **args**: object
+- **help**: offer \<thing\>
+
+**Named by**: [offer (paraphrases)](paraphrases.md#offer)
+
+<a id="open"></a>
+
+### open
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: open
+- **args**: object
+- **help**: open \<thing\>
+
+**Named by**: [open (paraphrases)](paraphrases.md#open)
+
+<a id="pay"></a>
+
+### pay
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: pay, pay fine, pay bounty, pay upkeep, settle
+- **args**: text
+- **help**: pay \[fine\|upkeep\]
+
+**Named by**: [pay (paraphrases)](paraphrases.md#pay)
+
+<a id="petition"></a>
+
+### petition
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: petition, petition the court, appeal to, plead with the court
+- **args**: text
+- **help**: petition pardon, petition charter \<guild name\>, petition hearing (at a town's square)
+
+**Named by**: [petition (paraphrases)](paraphrases.md#petition)
+
+<a id="plant"></a>
+
+### plant
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: plant, sow, plant seed, sow seed
+- **args**: text
+- **help**: plant \<seed\> (sow a seed in the ground here)
+
+**Named by**: [plant (paraphrases)](paraphrases.md#plant)
+
+<a id="post"></a>
+
+### post
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: post, post letter, post a letter, post a letter to, mail, mail a letter, send a letter, send letter, write a letter to, write letter to, write a letter, write letter
+- **args**: line
+- **help**: post \<player\> \<letter\> (from a town; reaches them even while they are away)
+
+**Named by**: [post (paraphrases)](paraphrases.md#post)
+
+<a id="power"></a>
+
+### power
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-machines.json`).
+
+- **words**: power, network, power network, how much power, is it powered
+- **args**: none
+- **help**: power (what the machines here give and need)
+
+**Named by**: [power (paraphrases)](paraphrases.md#power)
+
+<a id="pray"></a>
+
+### pray
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: pray, worship, kneel
+- **args**: text
+- **help**: pray \[to \<god\>\]
+
+**Named by**: [pray (paraphrases)](paraphrases.md#pray)
+
+<a id="promote"></a>
+
+### promote
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: promote, raise rank
+- **args**: text
+- **help**: promote \<member\> (a guild's leader raises a rank)
+
+**Named by**: [promote (paraphrases)](paraphrases.md#promote)
+
+<a id="prophecy"></a>
+
+### prophecy
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-legends.json`).
+
+- **words**: prophecy, foretell, fortune, tell my fortune, read my fortune, the future, omens, fate
+- **args**: none
+- **help**: prophecy (a seer tells what is coming for this realm, for a small fee)
+
+**Named by**: [prophecy (paraphrases)](paraphrases.md#prophecy)
+
+<a id="psay"></a>
+
+### psay
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: psay, party say, party chat, tell party, say to party
+- **args**: line
+- **help**: party say \<words\> (your party hears you anywhere)
+
+**Named by**: [psay (paraphrases)](paraphrases.md#psay)
+
+<a id="pvp"></a>
+
+### pvp
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-pvp.json`).
+
+- **words**: pvp, player fights, fight players, pvp mode
+- **args**: text
+- **help**: pvp on, pvp off (agree or not to fights with other players who agree)
+
+**Named by**: [pvp (paraphrases)](paraphrases.md#pvp)
+
+<a id="quests"></a>
+
+### quests
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: quests, jobs, errands, tasks
+- **args**: none
+- **help**: quests
+
+**Named by**: [quests (paraphrases)](paraphrases.md#quests)
+
+<a id="quit"></a>
+
+### quit
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: quit, leave party, quit party, leave guild, quit guild, leave group
+- **args**: text
+- **help**: leave party, leave guild
+
+**Named by**: [quit (paraphrases)](paraphrases.md#quit)
+
+<a id="read"></a>
+
+### read
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: read
+- **args**: object
+- **help**: read \<thing\>
+
+**Named by**: [examine (guide)](guide.md#examine), [read (guide)](guide.md#read), [read (paraphrases)](paraphrases.md#read), [lore (skills)](skills.md#lore)
+
+<a id="recharge"></a>
+
+### recharge
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
+
+- **words**: recharge, wind up, power up, charge up
+- **args**: text
+- **help**: recharge \<construct\> (where machines have power)
+
+**Named by**: [recharge (paraphrases)](paraphrases.md#recharge)
+
+<a id="recipes"></a>
+
+### recipes
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: recipes, what can i make
+- **args**: none
+- **help**: recipes
+
+**Named by**: [recipes (paraphrases)](paraphrases.md#recipes)
+
+<a id="reflect"></a>
+
+### reflect
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-looks.json`).
+
+- **words**: reflect, reflection, my reflection, look at my reflection, look at your reflection, look at myself, look in the mirror, look in a mirror, look into the mirror, look in my mirror, look into the water, look in the water, gaze into the water, see myself, admire myself, what do i look like, mirror
+- **args**: text
+- **help**: look at my reflection (in still water or a mirror)
+
+**Named by**: [reflect (paraphrases)](paraphrases.md#reflect)
+
+<a id="refuel"></a>
+
+### refuel
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: refuel, fuel up, top up, feed mount, water horse
+- **args**: text
+- **help**: refuel (feed or fuel what you ride from what you carry)
+
+**Named by**: [refuel (paraphrases)](paraphrases.md#refuel)
+
+<a id="remember"></a>
+
+### remember
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: remember, recall, my past, who am i
+- **args**: none
+- **help**: remember
+
+**Named by**: [remember (paraphrases)](paraphrases.md#remember)
+
+<a id="remove"></a>
+
+### remove
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: remove, take off, unwield, unequip, doff, stow
+- **args**: object
+- **help**: remove \<thing you wear or hold\>
+
+**Named by**: [remove (paraphrases)](paraphrases.md#remove)
+
+<a id="repair"></a>
+
+### repair
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: repair, mend, fix up, rebuild
+- **args**: text
+- **help**: repair \<building\> (mend a ruined home and take it)
+
+**Named by**: [repair (paraphrases)](paraphrases.md#repair)
+
+<a id="repay"></a>
+
+### repay
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
+
+- **words**: repay, pay back, pay off, pay the loan, pay my debt, pay off my loan
+- **args**: text
+- **help**: repay \[amount\] (pay back what you owe the bank)
+
+**Named by**: [repay (paraphrases)](paraphrases.md#repay)
+
+<a id="reply"></a>
+
+### reply
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: reply, respond, answer back, write back
+- **args**: line
+- **help**: reply \<words\> (back to whoever last told you something)
+
+**Named by**: [reply (paraphrases)](paraphrases.md#reply)
+
+<a id="report"></a>
+
+### report
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: report
+- **args**: text
+- **help**: report \<what is wrong\>
+
+**Named by**: [report (paraphrases)](paraphrases.md#report)
+
+<a id="reset"></a>
+
+### reset
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: reset
+- **args**: none
+- **help**: reset
+- **meta**: true
+
+<a id="reshape"></a>
+
+### reshape
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-looks.json`).
+
+- **words**: reshape, reshape my, change my, turn me into, become
+- **args**: text
+- **help**: change my \<hair, eyes, build, height, gender, skin or race\> to \<what\> (at your first reflection)
+
+**Named by**: [reshape (paraphrases)](paraphrases.md#reshape)
+
+<a id="ride"></a>
+
+### ride
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: ride, mount, board, get on, get in, climb aboard
+- **args**: text
+- **help**: ride \<transport\> (get on a horse, boat or vehicle here)
+
+**Named by**: [ride (paraphrases)](paraphrases.md#ride)
+
+<a id="sabotage"></a>
+
+### sabotage
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-trade.json`).
+
+- **words**: sabotage, wreck, vandalise, vandalize, wreck the
+- **args**: text
+- **help**: sabotage \<producer\> (wreck a farm, mill or smithy)
+
+**Named by**: [sabotage (paraphrases)](paraphrases.md#sabotage)
+
+<a id="say"></a>
+
+### say
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: say, utter, say aloud, say out loud
+- **args**: line
+- **help**: say \<words\> (everyone in this room hears you)
+
+**Named by**: [plant (deeds)](deeds.md#plant), [say (paraphrases)](paraphrases.md#say)
+
+<a id="scribe"></a>
+
+### scribe
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-alchemy.json`).
+
+- **words**: scribe, write down, write out, write recipe, note down, copy recipe
+- **args**: text
+- **help**: scribe \<brew\> (write a brew on paper to sell or share)
+
+**Named by**: [scribe (paraphrases)](paraphrases.md#scribe)
+
+<a id="search"></a>
+
+### search
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: search, dig, hunt, forage, search here, dig here
+- **args**: none
+- **help**: search
+
+**Named by**: [search (paraphrases)](paraphrases.md#search), [perception (skills)](skills.md#perception), [survival (skills)](skills.md#survival)
+
+<a id="seed"></a>
+
+### seed
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: seed
+- **args**: text
+- **help**: seed \<word\>
+- **meta**: true
+
+<a id="sell"></a>
+
+### sell
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: sell
+- **args**: text
+- **help**: sell \<thing\>
+
+**Named by**: [sell (paraphrases)](paraphrases.md#sell), [trade (skills)](skills.md#trade)
+
+<a id="set"></a>
+
+### set
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: set, lay, put down a
+- **args**: object
+- **help**: set \<snare\>
+
+**Named by**: [set (paraphrases)](paraphrases.md#set)
+
+<a id="shoot"></a>
+
+### shoot
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: shoot, fire at, loose at, shoot at
+- **args**: text
+- **help**: shoot \<creature\>
+
+**Named by**: [shoot (paraphrases)](paraphrases.md#shoot), [ranged (skills)](skills.md#ranged)
+
+<a id="shout"></a>
+
+### shout
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: shout, yell, holler, bellow, cry out, call out
+- **args**: line
+- **help**: shout \<words\> (heard a few rooms away)
+
+**Named by**: [shout (paraphrases)](paraphrases.md#shout)
+
+<a id="sleep"></a>
+
+### sleep
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: sleep, nap, camp, bed down, lie down
+- **args**: none
+- **help**: sleep
+
+**Named by**: [sleep (paraphrases)](paraphrases.md#sleep), [survival (skills)](skills.md#survival)
+
+<a id="sneak"></a>
+
+### sneak
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: sneak, creep, skulk, go quietly, hide
+- **args**: none
+- **help**: sneak (again to stop)
+
+**Named by**: [sneak (paraphrases)](paraphrases.md#sneak), [stealth (skills)](skills.md#stealth)
+
+<a id="songs"></a>
+
+### songs
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-legends.json`).
+
+- **words**: songs, ballads, sagas, listen to the songs, what do they sing, songs about me
+- **args**: none
+- **help**: songs (what a town sings of the deeds of players, as the years change them)
+
+**Named by**: [songs (paraphrases)](paraphrases.md#songs)
+
+<a id="spells"></a>
+
+### spells
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: spells, my spells, grimoire, powers
+- **args**: none
+- **help**: spells
+
+**Named by**: [spells (paraphrases)](paraphrases.md#spells)
+
+<a id="spread"></a>
+
+### spread
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
+
+- **words**: spread, spread a rumour, spread a rumor, start a rumour, start a rumor, plant a rumour, plant a rumor, whisper that, spread word that, put it about that
+- **args**: text
+- **help**: spread a rumour that \<words\>
+
+**Named by**: [spread (paraphrases)](paraphrases.md#spread)
+
+<a id="standing"></a>
+
+### standing
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: standing, reputation, fame, renown, factions
+- **args**: none
+- **help**: standing
+
+**Named by**: [standing (paraphrases)](paraphrases.md#standing)
+
+<a id="status"></a>
+
+### status
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: status, stats, health, condition, me, score
+- **args**: none
+- **help**: status
+
+**Named by**: [status (paraphrases)](paraphrases.md#status)
+
+<a id="steal"></a>
+
+### steal
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: steal, pickpocket, pilfer, swipe, nick
+- **args**: text
+- **help**: steal \<thing\>
+
+**Named by**: [steal (paraphrases)](paraphrases.md#steal), [stealth (skills)](skills.md#stealth)
+
+<a id="study"></a>
+
+### study
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: learn from, memorise, memorize, pore over, learn spells from
+- **args**: object
+- **help**: study \<book\>
+
+**Named by**: [study (paraphrases)](paraphrases.md#study)
+
+<a id="summon"></a>
+
+### summon
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
+
+- **words**: summon, conjure, call up, call forth, invoke
+- **args**: text
+- **help**: summon \<spirit\> (a creature bound to you for a while, paid in power)
+
+**Named by**: [summon (paraphrases)](paraphrases.md#summon)
+
+<a id="take"></a>
+
+### take
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: take, get, grab, pick up, pick, collect
+- **args**: object
+- **help**: take \<thing\>
+
+**Named by**: [take (guide)](guide.md#take), [take (paraphrases)](paraphrases.md#take)
+
+<a id="talk"></a>
+
+### talk
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: talk, speak, greet, hello, hi, talk to, speak to
+- **args**: none
+- **help**: talk
+
+**Named by**: [talk (guide)](guide.md#talk), [talk (paraphrases)](paraphrases.md#talk)
+
+<a id="tame"></a>
+
+### tame
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: tame, befriend, make friends with, win over, coax
+- **args**: text
+- **help**: tame \<animal\>
+
+**Named by**: [tame (paraphrases)](paraphrases.md#tame)
+
+<a id="tell"></a>
+
+### tell
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: tell, whisper to, message, msg, pm, dm, send a message to, private message
+- **args**: line
+- **help**: tell \<player\> \<words\> (a private message to someone online)
+
+**Named by**: [tell (paraphrases)](paraphrases.md#tell)
+
+<a id="throw"></a>
+
+### throw
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-alchemy.json`).
+
+- **words**: throw, hurl, lob, toss, chuck
+- **args**: text
+- **help**: throw \<brew\> at \<creature or thing\>
+
+**Named by**: [throw (paraphrases)](paraphrases.md#throw)
+
+<a id="time"></a>
+
+### time
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: time
+- **args**: none
+- **help**: time
+
+**Named by**: [time (paraphrases)](paraphrases.md#time)
+
+<a id="tithe"></a>
+
+### tithe
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: tithe, donate, pay into treasury, guild deposit
+- **args**: text
+- **help**: tithe \<n\> (put coin into your guild's treasury)
+
+**Named by**: [tithe (paraphrases)](paraphrases.md#tithe)
+
+<a id="titles"></a>
+
+### titles
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
+
+- **words**: titles, my titles, what do they call me, my title, what am i called
+- **args**: none
+- **help**: titles
+
+**Named by**: [titles (paraphrases)](paraphrases.md#titles)
+
+<a id="tongues"></a>
+
+### tongues
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-people.json`).
+
+- **words**: tongues, languages, language, what do they speak, what language, which tongue
+- **args**: none
+- **help**: tongues
+
+**Named by**: [tongues (paraphrases)](paraphrases.md#tongues)
+
+<a id="trade"></a>
+
+### trade
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
+
+- **words**: trade, trade with, barter with, haggle with, swap with
+- **args**: text
+- **help**: trade with \<player\>, trade offer \<thing\|n coin\>, trade accept, trade cancel
+
+**Named by**: [trade (paraphrases)](paraphrases.md#trade)
+
+<a id="train"></a>
+
+### train
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: train, learn, practise, practice, teach me
+- **args**: text
+- **help**: train \[\<skill or ability\>\]
+
+**Named by**: [train (paraphrases)](paraphrases.md#train)
+
+<a id="travel"></a>
+
+### travel
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: travel to, ride to, fly to, sail to, drive to, journey to
+- **args**: text
+- **help**: travel to \<place you know\> (go there by what you ride)
+
+**Named by**: [travel (paraphrases)](paraphrases.md#travel)
+
+<a id="traverse"></a>
+
+### traverse
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: traverse, step through, go through, pass through, jump through
+- **args**: object
+- **help**: step through \<portal\>
+
+**Named by**: [traverse (paraphrases)](paraphrases.md#traverse)
+
+<a id="unalias"></a>
+
+### unalias
+
+Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
+
+- **words**: unalias
+- **args**: text
+
+**Named by**: [unalias (paraphrases)](paraphrases.md#unalias)
+
+<a id="unignore"></a>
+
+### unignore
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: unignore, unmute, unblock, stop ignoring
+- **args**: text
+- **help**: unignore \<player\>
+
+**Named by**: [unignore (paraphrases)](paraphrases.md#unignore)
+
+<a id="unlock"></a>
+
+### unlock
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: unlock, pick lock, pick the lock, force
+- **args**: text
+- **help**: unlock \<thing\> \[with \<key\>\]
+
+**Named by**: [unlock (paraphrases)](paraphrases.md#unlock), [locks (skills)](skills.md#locks)
+
+<a id="use"></a>
+
+### use
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: use, cast, invoke, apply
+- **args**: text
+- **help**: use \<ability or thing\> \[on \<creature\>\]
+
+**Named by**: [use (paraphrases)](paraphrases.md#use), [healing (skills)](skills.md#healing), [power (skills)](skills.md#power)
+
+<a id="vow"></a>
+
+### vow
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: vow, swear, oath, take a vow
+- **args**: text
+- **help**: vow \<vow\>
+
+**Named by**: [vow (paraphrases)](paraphrases.md#vow)
+
+<a id="wait"></a>
+
+### wait
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: wait, z, rest
+- **args**: none
+- **help**: wait
+
+**Named by**: [wait (paraphrases)](paraphrases.md#wait)
+
+<a id="war"></a>
+
+### war
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-war.json`).
+
+- **words**: war, wars, the war, front, the front, battles, treaties, diplomacy
+- **args**: none
+- **help**: war (the wars of this realm, its battles and treaties)
+
+**Named by**: [war (paraphrases)](paraphrases.md#war)
+
+<a id="wares"></a>
+
+### wares
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: wares, shop, browse, prices, what do you sell, what's for sale
+- **args**: none
+- **help**: wares
+
+**Named by**: [wares (paraphrases)](paraphrases.md#wares)
+
+<a id="water"></a>
+
+### water
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
+
+- **words**: water, irrigate, water crops, water plants
+- **args**: text
+- **help**: water \<plot\> (water what you planted here)
+
+**Named by**: [water (paraphrases)](paraphrases.md#water)
+
+<a id="wear"></a>
+
+### wear
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: wear, put on, don
+- **args**: object
+- **help**: wear \<clothing or armour\>
+
+**Named by**: [wear (paraphrases)](paraphrases.md#wear)
+
+<a id="where"></a>
+
+### where
+
+Since v1. Pack **core** (`packs/grammar/verbs.json`).
+
+- **words**: where, where am i, whereami
+- **args**: none
+- **help**: where
+
+**Named by**: [where (paraphrases)](paraphrases.md#where)
+
+<a id="who"></a>
+
+### who
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
+
+- **words**: who, who is online, who is here, who else is here, players, online, who is around
+- **args**: none
+- **help**: who (other players in the world now)
+
+**Named by**: [who (paraphrases)](paraphrases.md#who)
+
+<a id="wield"></a>
+
+### wield
+
+Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
+
+- **words**: wield, equip, hold, ready, arm
+- **args**: object
+- **help**: wield \<weapon\>
+
+**Named by**: [wield (paraphrases)](paraphrases.md#wield)
+
+<a id="wish"></a>
+
+### wish
+
+Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
+
+- **words**: wish, i wish, make a wish
+- **args**: text
+- **help**: wish for \<thing\> \| wish \<thing\> open \| wish to be at \<place\>
+
+**Named by**: [wish (paraphrases)](paraphrases.md#wish)
+
+<a id="withdraw"></a>
+
+### withdraw
+
+Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
+
+- **words**: withdraw, take out money, draw out
+- **args**: text
+- **help**: withdraw \[amount\] (take your savings out)
+
+**Named by**: [withdraw (paraphrases)](paraphrases.md#withdraw)
+
+<a id="work"></a>
+
+### work
+
+Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
+
+- **words**: work, labour, labor, do a shift, earn a wage
+- **args**: none
+- **help**: work
+
+**Named by**: [work (paraphrases)](paraphrases.md#work)
+
+<a id="yield"></a>
+
+### yield
+
+Since v7. Pack **core** (`packs/grammar/verbs-v7-pvp.json`).
+
+- **words**: yield, surrender, give up the fight, concede
+- **args**: none
+- **help**: yield (end a duel you are losing)
+
+**Named by**: [yield (paraphrases)](paraphrases.md#yield)

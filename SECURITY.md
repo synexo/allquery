@@ -98,3 +98,10 @@ The key itself is never revealed; rotating it changes only secrets nobody has fo
 
 Open a private security advisory on the GitHub repository, or contact the owner directly. Please don't open a
 public issue for anything that exposes secrets, saves or the key.
+
+## The content wiki
+
+The wiki (`wiki/`, `/wiki/` on the server and GitHub Pages) is public and made only from the packs, which are
+public anyway. It never shows a fact drawn from the server's key: where caches, traps and artifacts lie, or a
+character's past. Entries and tags marked `secret: true` are left out (`tests/wiki.test.ts` proves it), and so are
+moderation word lists.
