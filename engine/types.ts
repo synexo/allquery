@@ -49,6 +49,8 @@ export interface KindDef extends Entry {
   armour?: Record<string, number>;
   /** Version 3: eating or drinking it: how much hunger and thirst it takes away, and healing. */
   nourish?: { hunger?: number; thirst?: number; heal?: number };
+  /** Version 3: a mass noun ("some bread", not "a bread"). */
+  mass?: boolean;
   /** Version 3: a lock, opened by a key with this tag (or picked at this difficulty). */
   lock?: { key: string; difficulty: number; chance: number };
   /** Version 3: a fixed worth, added to the worth of its tags. */

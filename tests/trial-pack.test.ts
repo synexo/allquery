@@ -69,14 +69,16 @@ describe('trial pack', () => {
     expect(before).not.toContain('starlight');
   });
 
+  /** The trial pack's own set piece (core has set pieces of its own from version 3). */
+  const TRIAL_SETPIECE = 'crater';
   it('adds new things on their own only in regions first seen at the trial version', () => {
     const reg = trialRegistry();
     const W = createWorld('allquery-1', { registry: reg, versionOf: () => TRIAL_V });
     const W1 = createWorld('allquery-1', { registry: reg, versionOf: () => TRIAL_V - 1 });
     let found = 0, foundV1 = 0;
     for (let x = -60; x < 60; x++) for (let y = -60; y < 60; y++) {
-      if (W.room(x, y, 0).objs?.some((o) => o.kind === 'starshard') || W.room(x, y, 0).setpiece) found++;
-      if (W1.room(x, y, 0).objs?.some((o) => o.kind === 'starshard') || W1.room(x, y, 0).setpiece) foundV1++;
+      if (W.room(x, y, 0).objs?.some((o) => o.kind === 'starshard') || W.room(x, y, 0).setpiece === TRIAL_SETPIECE) found++;
+      if (W1.room(x, y, 0).objs?.some((o) => o.kind === 'starshard') || W1.room(x, y, 0).setpiece === TRIAL_SETPIECE) foundV1++;
     }
     expect(found).toBeGreaterThan(0);
     expect(foundV1).toBe(0);

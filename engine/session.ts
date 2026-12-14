@@ -40,6 +40,8 @@ export interface SessionOptions {
   secretKey?: SecretKey | null;
   /** Kill switch: verbs or effects switched off by an operator. */
   disabled?: string[];
+  /** Actor memory and promotion (off unless an operator turns it on). */
+  actorMemory?: boolean;
 }
 
 export function createSessionCore(opts: SessionOptions) {
@@ -49,7 +51,7 @@ export function createSessionCore(opts: SessionOptions) {
     let save = opts.storage.load(seed);
     if (!save || save.format !== SAVE_FORMAT || save.seed !== seed || !save.player?.id) save = newSave(seed, opts.playerId, opts.playerName);
     game = createGame(save, {
-      registry: opts.registry, systems: opts.systems, clock: opts.clock, disabled: opts.disabled,
+      registry: opts.registry, systems: opts.systems, clock: opts.clock, disabled: opts.disabled, actorMemory: opts.actorMemory === true,
       secrets: opts.secretKey ? createSecrets(opts.secretKey, seed) : null,
     });
     opts.storage.setLast?.(seed);

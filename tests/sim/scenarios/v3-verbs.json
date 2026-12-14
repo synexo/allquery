@@ -1,0 +1,29 @@
+{
+  "name": "version 3 verbs: body, journal, vows, crafting, fighting, trade and quests with nobody near",
+  "seed": "allquery-1",
+  "steps": [
+    { "send": "status", "expect": ["You are hill-born", "Health 19 of 19", "Fed, watered and fresh.", "Purse: 20 coin."] },
+    { "send": "journal", "expect": ["Your story so far", "You woke here, hill-born."] },
+    { "send": "recipes", "expect": ["Nothing comes to mind"] },
+    { "send": "take flint", "expect": ["You take the grey flint."] },
+    { "send": "make spear", "expect": ["To make a spear you still need some wood", "a cord to work with"], "expectNot": ["thing and"] },
+    { "send": "wield flint", "expect": ["The grey flint is no weapon."] },
+    { "send": "take note", "expect": ["You take the torn note."] },
+    { "send": "wear note", "expect": ["You can't wear the torn note."] },
+    { "send": "attack boulder", "expect": ["The lichened boulder is not something you can fight."] },
+    { "send": "attack me", "expect": ["You can't fight yourself."] },
+    { "send": "flee", "expect": ["There is nothing here to run from."] },
+    { "send": "sleep", "expect": ["You are not tired enough to sleep."] },
+    { "send": "drink", "expect": ["There is no water here."] },
+    { "send": "lock note", "expect": ["The note has no lock."] },
+    { "send": "wares", "expect": ["There is nobody here to trade with."] },
+    { "send": "quests", "expect": ["You have taken nothing on."] },
+    { "send": "accept", "expect": ["There is nobody here asking for anything."] },
+    { "send": "give flint", "expect": ["There is nobody here to give it to."] },
+    { "send": "train", "expect": ["There is nobody here who can teach you."] },
+    { "send": "vow", "expect": ["hermit:", "mortal:", "pilgrim:", "pacifist:"] },
+    { "send": "vow pacifist", "expect": ["You swear the pacifist's vow."] },
+    { "send": "attack boulder", "expect": ["You swore a pacifist's vow"] },
+    { "send": "status", "expect": ["Fed, watered and fresh."] }
+  ]
+}

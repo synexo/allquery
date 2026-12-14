@@ -14,6 +14,7 @@ import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
 import { questTalk } from './quests.js';
 import { shopOf } from './town.js';
+import { recall } from '../engine/tiers.js';
 import { eat as survivalEat, drink as survivalDrink, sleep } from './survival.js';
 
 /** Where a thing in scope is right now, for a transfer's `from`. */
@@ -214,8 +215,10 @@ export const coreSystem: System = {
       if (p.person && c.version >= 3) {
         const need = questTalk(c, p);
         const shop = shopOf(c, p);
-        return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, ...need,
-          { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place' + (shop ? ', or wares to see what they sell' : '') + '.' }];
+        const known = recall(c, p);
+        const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
+        return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...need,
+          { t: 'suggest', s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }];
       }
       if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
       return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about water, or about this place.' }];

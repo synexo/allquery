@@ -46,19 +46,19 @@ function tick(c: GameContext): Line[] {
   if (!v3(c) || c.player.ended) return [];
   const b = ensureLife(c), t = c.player.turn, lim = limits(c), out: Line[] = [];
   const [x, y, z] = c.pos();
-  // needs rise with effort
-  if (t % 3 === 0) b.hunger = Math.min(NEED_MAX, b.hunger + 1);
-  if (t % 2 === 0) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
-  if (t % 4 === 0) b.fatigue = Math.min(NEED_MAX, b.fatigue + 1);
+  // needs rise with effort: a few hundred actions before thirst turns dangerous, longer for hunger
+  if (t % 8 === 0) b.hunger = Math.min(NEED_MAX, b.hunger + 1);
+  if (t % 5 === 0) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
+  if (t % 6 === 0) b.fatigue = Math.min(NEED_MAX, b.fatigue + 1);
   // weather on the skin
   const prot = protections(c);
   const [rx, ry] = c.world.regionCoords(x, y);
   const w = z === 0 ? c.calendar.weather(rx, ry, c.clock.now()) : null;
   const ex = w && !sheltered(c) ? w.exposure ?? [] : [];
   let chill = -4;
-  if (ex.includes('cold') && !prot.has('warm')) chill = 3;
-  else if (ex.includes('wet') && !prot.has('waterproof')) chill = prot.has('warm') ? 0 : 1;
-  if (ex.includes('hot') && !prot.has('cool') && t % 2 === 1) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
+  if (ex.includes('cold') && !prot.has('warm')) chill = 1;
+  else if (ex.includes('wet') && !prot.has('waterproof')) chill = prot.has('warm') || t % 2 ? 0 : 1;
+  if (ex.includes('hot') && !prot.has('cool') && t % 5 === 2) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
   b.cold = Math.max(0, Math.min(NEED_MAX, b.cold + chill));
   // recovery when the body is looked after
   b.stamina = Math.min(lim.stamina, b.stamina + 1);
@@ -70,9 +70,9 @@ function tick(c: GameContext): Line[] {
   out.push(...warn(c, 'fatigue', b.fatigue, ['You are tired. Rest or sleep would help.', 'You are exhausted and stumbling.']));
   out.push(...warn(c, 'cold', b.cold, ['You are cold to the bone. Find shelter or something warm.', 'You are freezing.']));
   // what hurts
-  if (b.hunger >= NEED_MAX && t % 2 === 0) out.push(...hurt(c, 1, 'of hunger'));
-  if (b.thirst >= NEED_MAX && t % 2 === 0) out.push(...hurt(c, 1, 'of thirst'));
-  if (b.cold >= 60 && t % 3 === 0) out.push(...hurt(c, 1, 'of cold'));
+  if (b.hunger >= NEED_MAX && t % 3 === 0) out.push(...hurt(c, 1, 'of hunger'));
+  if (b.thirst >= NEED_MAX && t % 3 === 0) out.push(...hurt(c, 1, 'of thirst'));
+  if (b.cold >= 60 && t % 4 === 0) out.push(...hurt(c, 1, 'of cold'));
   const hz = c.calendar.hazardAt(...c.pos());
   if (hz && !hz.protect.some((p) => prot.has(p))) {
     const firstHere = (c.player.body as unknown as { hz?: string }).hz !== c.key();

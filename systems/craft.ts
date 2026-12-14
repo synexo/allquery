@@ -25,23 +25,46 @@ const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 
 interface Plan { R: RecipeDef; inputs: Thing[]; missing: string[] }
 
+const MASS = new Set(['wood', 'metal', 'stone', 'cloth', 'meat', 'fungus', 'hide', 'bone', 'glass', 'leather', 'scrap']);
+const QUALITIES = new Set(['small', 'large', 'raw', 'sharp', 'heavy', 'light', 'dry', 'wet', 'hot', 'cold', 'flammable', 'burning']);
+
+/** Tags as words a player can act on: ['sharp', 'stone'] is "a sharp stone", ['sharp'] is "something sharp". */
+function wanted(tags: readonly string[]): string {
+  const adj = tags.filter((t) => QUALITIES.has(t)), noun = tags.filter((t) => !QUALITIES.has(t));
+  if (!noun.length) return 'something ' + adj.join(' and ');
+  if (MASS.has(noun[noun.length - 1]!)) return adj.length ? an(adj.join(' ')) + ' piece of ' + noun.join(' ') : 'some ' + noun.join(' ');
+  return an([...adj, ...noun].join(' '));
+}
+
+const NUMBER = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+function wantedMany(tags: readonly string[], n: number): string {
+  const adj = tags.filter((t) => QUALITIES.has(t)), noun = tags.filter((t) => !QUALITIES.has(t));
+  const num = NUMBER[n] ?? String(n);
+  if (!noun.length) return num + ' things that are ' + adj.join(' and ');
+  if (MASS.has(noun[noun.length - 1]!)) return num + ' ' + (adj.length ? adj.join(' ') + ' ' : '') + 'pieces of ' + noun.join(' ');
+  return num + ' ' + [...adj, ...noun].join(' ') + 's';
+}
+
 /** What a recipe would use from what you carry, and what it still lacks. */
 export function plan(c: GameContext, R: RecipeDef): Plan {
   const inv = c.inventory().filter((o) => c.player.equipped?.wield !== o.id && !(c.player.equipped?.worn ?? []).includes(o.id));
   const used = new Set<string>();
   const inputs: Thing[] = [];
   const missing: string[] = [];
+  const lacking = new Map<string, { tags: readonly string[]; n: number }>();
   for (const inp of R.inputs) {
     for (let n = 0; n < (inp.count ?? 1); n++) {
       const o = inv.find((t) => !used.has(t.id) && inp.tags.every((g) => t.tags.includes(g)));
-      if (o) { used.add(o.id); inputs.push(o); } else missing.push(list(inp.tags) + ' thing');
+      if (o) { used.add(o.id); inputs.push(o); }
+      else { const k = inp.tags.join(','), e = lacking.get(k); if (e) e.n++; else lacking.set(k, { tags: inp.tags, n: 1 }); }
     }
   }
+  for (const { tags, n } of lacking.values()) missing.push(n === 1 ? wanted(tags) : wantedMany(tags, n));
   const all = c.inventory();
-  for (const t of R.tool ?? []) if (!all.some((o) => o.tags.includes(t))) missing.push(an(t) + ' to work with');
+  for (const t of R.tool ?? []) if (!all.some((o) => o.tags.includes(t))) missing.push(wanted([t]) + ' to work with');
   if (R.place?.length) {
     const here = [...c.roomThings(c.key()), ...all];
-    for (const p of R.place) if (!here.some((o) => o.tags.includes(p))) missing.push(p === 'fire' ? 'a fire' : an(p));
+    for (const p of R.place) if (!here.some((o) => o.tags.includes(p))) missing.push(p === 'fire' ? 'a fire' : p === 'tech' ? 'a workbench or machine nearby' : 'something ' + p + ' nearby');
   }
   return { R, inputs, missing };
 }

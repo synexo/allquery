@@ -18,7 +18,8 @@
     "snapshots:add": "tsx scripts/add-snapshots.ts",
     "golden:browsers": "node scripts/build.mjs --golden && node scripts/golden-browsers.mjs",
     "sim": "tsx scripts/sim.ts",
-    "operator": "tsx scripts/operator.ts"
+    "operator": "tsx scripts/operator.ts",
+    "reconcile": "tsx scripts/reconcile.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

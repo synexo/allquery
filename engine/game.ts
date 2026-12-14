@@ -49,6 +49,8 @@ export interface Player extends Life {
 const LIVE_HEARD_FOR = 24 * 60;
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
+/** Verbs that take no time (version 3): nothing ticks after them. */
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -80,6 +82,12 @@ export interface GameOptions {
   secrets?: Secrets | null;
   /** Kill switch: verbs or effect types switched off by an operator (e.g. after an exploit). */
   disabled?: string[];
+  /**
+   * Actor memory and promotion (stage 3): people who remember what you did and
+   * rise to near-player tier. Off unless an operator turns it on (the design
+   * doc asks for a patent check against the Nemesis patent before it ships).
+   */
+  actorMemory?: boolean;
 }
 
 export function currentVersion(registry: Registry): number {
@@ -365,6 +373,7 @@ export function createGame(save: Save, opts: GameOptions) {
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
     regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures,
+    actorMemory: opts.actorMemory === true,
   };
 
   function act(intent: Intent): Line[] {
@@ -409,7 +418,7 @@ export function createGame(save: Save, opts: GameOptions) {
       out = out.concat(res);
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
-      if (version >= 3 && !FROZEN_VERBS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
+      if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
       out = out.concat(fireEvents());
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }

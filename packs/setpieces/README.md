@@ -7,5 +7,6 @@ filled from tags and context. The generator places them on their own stream
 (`setpiece:<id>`), only in regions generated at or after the entry's `since`,
 so adding one never changes a place anyone has seen.
 
-Core has none yet; `tests/fixtures/trial-pack` shows one landing at version 2.
+Core adds three at version 3 (`core-v3.json`: a hunters' camp, an old battlefield and a hidden
+strongbox); `tests/fixtures/trial-pack` shows one landing from a separate pack.
 See recipes/add-setpiece.md.

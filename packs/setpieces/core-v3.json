@@ -1,0 +1,46 @@
+{
+  "pack": "core",
+  "kind": "setpieces",
+  "since": 3,
+  "description": "Stage 3 set pieces: rare rooms that put the new systems in reach (a lock to pick, gear to wield, hides to work). Each one is on its own stream, so they only appear in regions first drawn at version 3 or later.",
+  "entries": [
+    {
+      "id": "hunters-camp",
+      "biomes": ["woods", "forest", "heath"],
+      "chance": 0.006,
+      "title": "An abandoned camp",
+      "line": "Someone made camp here and left in a hurry: a lean-to of branches half fallen in, and a ring of stones around cold ashes.",
+      "fixtures": ["cold hearth"],
+      "slots": [
+        { "kinds": ["hide", "pelt"], "chance": 0.7 },
+        { "kinds": ["cord"], "chance": 0.5 },
+        { "kinds": ["spear", "hunting bow"], "chance": 0.25 },
+        { "kinds": ["bone"], "chance": 0.6 }
+      ]
+    },
+    {
+      "id": "old-battlefield",
+      "biomes": ["meadow", "hills", "heath", "scrub"],
+      "chance": 0.004,
+      "title": "An old battlefield",
+      "line": "Bones lie half sunk in the turf here, among rust-red shapes that were once weapons. The grass grows thin and pale.",
+      "fixtures": ["bone"],
+      "slots": [
+        { "kinds": ["crude blade", "short sword", "rebar club"], "chance": 0.6 },
+        { "kinds": ["bone"], "chance": 0.8 },
+        { "kinds": ["chain shirt", "leather jerkin"], "chance": 0.15 }
+      ]
+    },
+    {
+      "id": "hidden-strongbox",
+      "biomes": ["crags", "hills", "snow", "shore", "peak"],
+      "chance": 0.004,
+      "title": "A cairn of piled stones",
+      "line": "Under an overhang someone wedged an iron-bound box between two rocks and piled stones over it, not quite well enough.",
+      "fixtures": ["strongbox"],
+      "slots": [
+        { "kinds": ["rag", "bone"], "chance": 0.5 }
+      ]
+    }
+  ]
+}

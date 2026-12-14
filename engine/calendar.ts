@@ -85,6 +85,8 @@ export function createCalendar(W: World, reg: Registry) {
     const b = W.room(x, y, z).biome;
     const bl = W.genres.blend(x, y, R.v);
     if (W.lawAt(x, y) === 'sanctuary') return null;
+    // people settle where the land lets them live: no hazard inside a settlement
+    if (z === 0 && W.places.settlementAt(x, y)) return null;
     for (const h of reg.at<HazardDef>('hazards', R.v)) {
       if (h.genres && !(bl && h.genres.includes(bl.top))) continue;
       if (h.biomes && !h.biomes.includes(b)) continue;

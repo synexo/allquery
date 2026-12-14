@@ -25,7 +25,7 @@ import { whereabouts } from '../engine/schedule.js';
 import { actorAccount, currencyOf, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
-import { list } from '../engine/text.js';
+import { cap, list } from '../engine/text.js';
 import { v3 } from './survival.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -56,7 +56,9 @@ interface Offer { kind: string; K: KindDef; tags: string[]; price: number; take:
 export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   const [x, y] = a.id.slice(6).split(',').map(Number) as [number, number];
   const v = c.world.regionOf(x, y).v, week = weekOf(c), op = opinion(c, a.id);
-  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t));
+  // a shop keeps what belongs in its world: no gadgets in a fantasy town, no spells in the wasteland
+  const strange = a.genre === 'high-fantasy' ? 'tech' : a.genre === 'post-apocalypse' ? 'magic' : null;
+  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || t === strange);
   const pool = c.registry.at<KindDef>('kinds', v).filter(sells).map((K) => K.id).sort();
   const made = (S.made ?? []).filter((k) => pool.includes(k));
   const r = stream(c.world.S, 'shop', a.id, 'stock:' + week);
@@ -104,9 +106,18 @@ function wares(c: GameContext): Line[] {
   const offers = stock(c, a, S);
   const out: Line[] = [{ t: 'npc', s: S.lines.open.replace('{name}', a.name) }];
   if (!offers.length) out.push({ t: 'text', s: 'The shelves are bare this week.' });
-  for (const o of offers) out.push({ t: 'text', s: o.name + ': ' + money(o.price, cur) + '.' });
+  for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
   return out;
+}
+
+/** Foreign money is taken at a loss: a quarter more of it than the local price. */
+export const EXCHANGE = 1.25;
+export function tenderFor(c: GameContext, price: number, cur: string): { amount: number; cur: string } | null {
+  const purse = c.store.purse(playerAccount(c.player.id));
+  if ((purse[cur] ?? 0) >= price) return { amount: price, cur };
+  for (const [k, n] of Object.entries(purse).sort()) { const need = Math.ceil(price * EXCHANGE); if (k !== cur && n >= need) return { amount: need, cur: k }; }
+  return null;
 }
 
 function buy(c: GameContext, i: Intent): Line[] {
@@ -121,14 +132,15 @@ function buy(c: GameContext, i: Intent): Line[] {
   const o = offers.find((x) => x.name === words.join(' ')) ?? offers.find((x) => words.every((w) => x.name.split(/[\s-]+/).some((p) => p.startsWith(w))));
   if (!o) return say(a.name + ' shakes their head. "None of that here."');
   till(c, a, S, cur);
-  if (c.store.balance(playerAccount(c.player.id), cur) < o.price) return say('That is ' + money(o.price, cur) + ', and you haven\'t got it.');
-  if (!pay(c, playerAccount(c.player.id), actorAccount(a.id), o.price, cur, 'buy ' + o.kind)) return say('You can\'t pay for that.');
+  const tender = tenderFor(c, o.price, cur);
+  if (!tender) return say('That is ' + money(o.price, cur) + ', and you haven\'t got it.');
+  if (!pay(c, playerAccount(c.player.id), actorAccount(a.id), tender.amount, tender.cur, 'buy ' + o.kind)) return say('You can\'t pay for that.');
   const id = o.take();
-  if (!id) { pay(c, actorAccount(a.id), playerAccount(c.player.id), o.price, cur, 'refund ' + o.kind); return say('Someone else got there first.'); }
+  if (!id) { pay(c, actorAccount(a.id), playerAccount(c.player.id), tender.amount, tender.cur, 'refund ' + o.kind); return say('Someone else got there first.'); }
   c.player.last = id;
   practise(c.registry, c.player, 'trade');
   if (opinion(c, a.id) < 20) like(c, a.id, 1);
-  return say('You buy the ' + o.name + ' for ' + money(o.price, cur) + '.');
+  return say('You buy the ' + o.name + ' for ' + money(tender.amount, tender.cur) + '.' + (tender.cur !== cur ? ' ' + a.name + ' takes your ' + tender.cur + ' at a poor rate.' : ''));
 }
 
 function sell(c: GameContext, i: Intent): Line[] {
@@ -170,13 +182,15 @@ function train(c: GameContext, i: Intent): Line[] {
   const w = i.text.toLowerCase().trim();
   const skills = [...new Set(roles.flatMap((R) => Object.keys(R.skills ?? {})))];
   if (!w) {
-    return [{ t: 'npc', s: a.name + ' ' + opinionWord(opinion(c, a.id)) + '. "I can teach the ways of a ' + list(roles.map((R) => R.word)) + (skills.length ? ', or practice at ' + list(skills.map((s) => c.registry.require<SkillDef>('skills', s).word)) : '') + '."' },
+    const op = opinion(c, a.id);
+    return [{ t: 'npc', s: (op <= -5 || op >= 5 ? a.name + ' ' + opinionWord(op) + '. ' : '') + a.name + ' says, "I can teach the ways of a ' + list(roles.map((R) => R.word)) + (skills.length ? ', or practice at ' + list(skills.map((s) => c.registry.require<SkillDef>('skills', s).word)) : '') + '."' },
       { t: 'dim', s: 'A way costs ' + money(TRAIN_FEE, cur) + ', a lesson ' + money(SKILL_FEE, cur) + '. Type train and the name.' }];
   }
   const R = roles.find((x) => x.id === w || x.word === w || x.word.startsWith(w));
   if (R) {
     if (p.role === R.id || (p.unlocked?.abilities ?? []).some((x) => (R.abilities ?? []).includes(x)) && (R.abilities ?? []).every((x) => (p.unlocked?.abilities ?? []).includes(x))) return say('You already know the ways of a ' + R.word + '.');
-    if (!pay(c, playerAccount(p.id), actorAccount(a.id), TRAIN_FEE, cur, 'train ' + R.id)) return say('That costs ' + money(TRAIN_FEE, cur) + ', and you haven\'t got it.');
+    const fee = tenderFor(c, TRAIN_FEE, cur);
+    if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'train ' + R.id)) return say('That costs ' + money(TRAIN_FEE, cur) + ', and you haven\'t got it.');
     const out: Line[] = [];
     if (!p.role || p.role === 'drifter') {
       p.role = R.id;
@@ -194,7 +208,8 @@ function train(c: GameContext, i: Intent): Line[] {
   }
   const sk = skills.find((s) => s === w || c.registry.require<SkillDef>('skills', s).word.startsWith(w));
   if (!sk) return say(a.name + ' can\'t teach you that.');
-  if (!pay(c, playerAccount(p.id), actorAccount(a.id), SKILL_FEE, cur, 'lesson ' + sk)) return say('A lesson costs ' + money(SKILL_FEE, cur) + ', and you haven\'t got it.');
+  const fee = tenderFor(c, SKILL_FEE, cur);
+  if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'lesson ' + sk)) return say('A lesson costs ' + money(SKILL_FEE, cur) + ', and you haven\'t got it.');
   const rose = practise(c.registry, p, sk, 4);
   c.player.turn += 2;
   return say('You practise ' + c.registry.require<SkillDef>('skills', sk).word + ' with ' + a.name + '.' + (rose ? ' You feel the difference.' : ''));

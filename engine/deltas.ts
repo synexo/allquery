@@ -264,6 +264,8 @@ export class DeltaStore {
     return [...this.loc].filter(([, v]) => v.to === place).sort((a, b) => a[1].seq - b[1].seq).map(([id]) => id);
   }
   prop(id: string, prop: string): unknown { return this.props.get(id)?.get(prop); }
+  /** Has anything been set on this id? (an actor or thing with a record of its own) */
+  changed(id: string): boolean { return (this.props.get(id)?.size ?? 0) > 0; }
   carvings(at: string): PlayerText[] { return this.carved.get(at) ?? []; }
   nameOf(at: string): PlayerText | undefined { return this.names.get(at); }
   spawn(id: string) { return this.spawns.get(id); }
@@ -332,6 +334,7 @@ export function conservation(log: readonly Delta[]): ConservationReport {
       if (!s.source) problems.push('spawn without a faucet: ' + s.id);
       if (spawned.has(s.id)) problems.push('spawned twice: ' + s.id);
       spawned.add(s.id);
+      if (!at.has(s.id)) at.set(s.id, s.at);
       created[s.source ?? '?'] = (created[s.source ?? '?'] ?? 0) + 1;
     } else if (d.op === 'move') {
       const m = d as Of<'move'>;

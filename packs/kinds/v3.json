@@ -25,7 +25,8 @@
       "nourish": {
         "hunger": 15
       },
-      "value": 1
+      "value": 1,
+      "mass": true
     },
     {
       "id": "cooked meat",
@@ -48,7 +49,8 @@
         "hunger": 40,
         "heal": 2
       },
-      "value": 2
+      "value": 2,
+      "mass": true
     },
     {
       "id": "hide",
@@ -66,7 +68,8 @@
         "animal",
         "small"
       ],
-      "value": 2
+      "value": 2,
+      "mass": true
     },
     {
       "id": "pelt",
@@ -121,7 +124,8 @@
         "small",
         "light-source"
       ],
-      "value": 8
+      "value": 8,
+      "mass": true
     },
     {
       "id": "troll hide",
@@ -138,7 +142,8 @@
         "hide",
         "large"
       ],
-      "value": 14
+      "value": 14,
+      "mass": true
     },
     {
       "id": "wyvern scale",
@@ -195,7 +200,8 @@
       "nourish": {
         "hunger": 30
       },
-      "value": 1
+      "value": 1,
+      "mass": true
     },
     {
       "id": "cheese",
@@ -215,7 +221,8 @@
       "nourish": {
         "hunger": 35
       },
-      "value": 2
+      "value": 2,
+      "mass": true
     },
     {
       "id": "berries",
@@ -244,7 +251,8 @@
           "heath"
         ],
         "chance": 0.03
-      }
+      },
+      "mass": true
     },
     {
       "id": "apple",
@@ -309,7 +317,8 @@
         "hunger": 30,
         "thirst": 5
       },
-      "value": 3
+      "value": 3,
+      "mass": true
     },
     {
       "id": "water bottle",
@@ -391,7 +400,8 @@
       "nourish": {
         "heal": 9
       },
-      "value": 6
+      "value": 6,
+      "mass": true
     },
     {
       "id": "stimpak",
@@ -842,7 +852,8 @@
       ],
       "portable": false,
       "examine": [
-        "An iron-banded box with a big lock."
+        "Iron bands hold it shut, and the lock on its front is as big as your fist.",
+        "It is heavier than it looks. Something shifts inside when you push it."
       ],
       "tags": [
         "container",
@@ -981,7 +992,8 @@
         ],
         "chance": 0.02
       },
-      "value": 1
+      "value": 1,
+      "mass": true
     },
     {
       "id": "torch",

@@ -23,8 +23,10 @@ import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
 import { cap, list } from '../engine/text.js';
 import { v3 } from './survival.js';
+import { creatureSwing, playerSwing } from '../engine/power.js';
 import { questKill } from './quests.js';
 import { like } from '../engine/opinion.js';
+import { remember } from '../engine/tiers.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -60,7 +62,7 @@ function kill(c: GameContext, k: Creature): Line[] {
     const id = 'kill:' + k.id + ':' + n;
     if (!c.store.spawn(id)) c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'kill:' + k.def.id });
   });
-  if (k.def.yields?.length) out.push({ t: 'dim', s: 'It leaves ' + list(k.def.yields.map((y) => 'some ' + y)) + '.' });
+  if (k.def.yields?.length) out.push({ t: 'dim', s: 'It leaves ' + list(k.def.yields.map((y) => (c.world.kindDef(y).mass ? 'some ' + y : an(y)))) + '.' });
   const rest = c.creatures.individuals(k.lair, k.def, c.clock.now());
   if (!rest.length) {
     const gen = ((c.store.prop(k.lair, 'gen') as number | undefined) ?? 0) + 1;
@@ -76,18 +78,17 @@ const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 /** Strike a creature: a hit check, damage after resistance, death or flight. */
 function strike(c: GameContext, k: Creature, dmgBase: number, type: string, stat: string, skill: string, purpose: string, bonus = 0): Line[] {
   const st = stats(c);
-  const r = check(c.world.S, c.player.id, purpose + ':' + k.id, c.player.turn, (st[stat] ?? 2) + skillLevel(c.registry, c.player, skill) + bonus, 5 + k.def.defence);
+  const sw = playerSwing(c.world.S, c.player.id, k.id, c.player.turn, purpose, skillLevel(c.registry, c.player, skill) + bonus, st[stat] ?? 2, k.def.defence, dmgBase, type, k.def.resist ?? {});
   engage(c, k);
   const rose = practise(c.registry, c.player, skill);
   const out: Line[] = [];
-  if (!r.ok) out.push({ t: 'text', s: 'You miss the ' + nameOf(k.def) + '.' });
+  if (!sw.hit) out.push({ t: 'text', s: 'You miss the ' + nameOf(k.def) + '.' });
   else {
-    const raw = dmgBase + Math.floor((st[stat] ?? 2) / 3) + (r.margin >= 4 ? 2 : 0);
-    const dmg = afterResist(raw, type, k.def.resist ?? {});
+    const dmg = sw.dmg;
     const hp = k.hp - dmg;
     const D = c.registry.get<DamageDef>('damage', type);
     if (dmg <= 0) out.push({ t: 'text', s: 'You hit the ' + nameOf(k.def) + ', but the ' + (D?.word ?? type) + ' does nothing to it.' });
-    else out.push({ t: 'text', s: 'You hit the ' + nameOf(k.def) + (r.margin >= 4 ? ' hard' : '') + '.' });
+    else out.push({ t: 'text', s: 'You hit the ' + nameOf(k.def) + (sw.hard ? ' hard' : '') + '.' });
     c.record({ op: 'set', id: k.id, prop: 'hp', value: Math.max(0, hp) });
     if (hp <= 0) { out.push(...kill(c, k)); return out; }
     // safety: badly hurt, it tries to get away
@@ -123,6 +124,9 @@ function attack(c: GameContext, i: Intent, ranged: boolean): Line[] {
   if (!k) {
     const a = c.actorHere();
     if (a && words.some((w) => a.name.toLowerCase().startsWith(w) || a.role.includes(w))) return attackPerson(c, a);
+    if (words.some((w) => w === 'me' || w === 'myself' || w === 'self')) return say('You can\'t fight yourself.');
+    const o = words.length ? c.roomThings(c.key()).concat(c.inventory()).find((t) => words.some((w) => t.name.toLowerCase().split(/\s+/).includes(w))) : undefined;
+    if (o) return say('The ' + o.name + ' is not something you can fight.');
     return say(words.length ? 'There is no ' + words.join(' ') + ' here to fight.' : 'There is nothing here to fight.');
   }
   const wpn = weaponFor(c, ranged);
@@ -136,6 +140,7 @@ function attackPerson(c: GameContext, a: { id: string; name: string }): Line[] {
   const [x, y] = c.pos();
   if (c.world.lawAt(x, y) === 'sanctuary') return say('This is sanctuary ground. You cannot bring yourself to raise a hand here.');
   like(c, a.id, -40);
+  remember(c, a, 'raised a hand to me', -3);
   const rm = c.world.room(...c.pos());
   if (rm.settlement) return say(a.name + ' steps back and calls out, and faces turn your way. Not here, not among their own people.');
   return say(a.name + ' backs away from you, hands up. "Whatever you want, it isn\'t worth it."');
@@ -191,6 +196,7 @@ function flee(c: GameContext): Line[] {
   const open = Object.keys(ex).filter((d) => ex[d]!.to && d !== 'u' && d !== 'd');
   if (!open.length) return say('There is nowhere to run.');
   const angry = creaturesHere(c).filter((k) => c.store.prop(k.id, 'angry') === c.player.id || k.def.behaviour === 'predator');
+  if (!creaturesHere(c).length) return say('There is nothing here to run from.');
   const d = pick(c.world.streamFor('flee', c.player.id, 'turn:' + c.player.turn), open);
   const out: Line[] = [];
   const st = stats(c);
@@ -205,10 +211,9 @@ function flee(c: GameContext): Line[] {
 /** A creature attacks the player. */
 function creatureHits(c: GameContext, k: Creature, when = ''): Line[] {
   const st = stats(c);
-  const r = check(c.world.S, k.id, 'hit:' + c.player.id, c.player.turn, k.def.attack, 5 + Math.floor((st.reflex ?? 2) / 2));
-  if (!r.ok) return [{ t: 'dim', s: cap(nameOf(k.def)) + ' lunges' + (when ? ' ' + when : '') + ', but you twist away.' }];
-  const raw = 1 + Math.floor(k.def.attack / 2) + (r.margin >= 4 ? 1 : 0);
-  const dmg = afterResist(raw, k.def.damage, resistOf(c));
+  const sw = creatureSwing(c.world.S, k.id, c.player.id, c.player.turn, k.def, st.reflex ?? 2, resistOf(c));
+  if (!sw.hit) return [{ t: 'dim', s: 'The ' + nameOf(k.def) + ' lunges' + (when ? ' ' + when : '') + ', but you twist away.' }];
+  const dmg = sw.dmg;
   const out: Line[] = [{ t: 'text', s: k.def.lines.attack + (dmg <= 0 ? ' Your armour turns it.' : '') }];
   out.push(...hurt(c, dmg, 'to ' + an(k.def.word)));
   return out;

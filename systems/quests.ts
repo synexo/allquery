@@ -25,6 +25,7 @@ import { draw, int, stream } from '../engine/streams.js';
 import { cap, compass, distWord, list } from '../engine/text.js';
 import { currencyOf, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
+import { remember } from '../engine/tiers.js';
 import { v3 } from './survival.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -111,7 +112,7 @@ export function needOf(c: GameContext, a: Actor | null, now = c.clock.now(), onl
 function where(c: GameContext, from: string, to: string): string {
   const [x, y] = xyz(from), [tx, ty] = xyz(to);
   const d = Math.max(Math.abs(tx - x), Math.abs(ty - y));
-  return distWord(d) + ' to the ' + compass(tx - x, ty - y);
+  return d === 0 ? 'right here' : distWord(d) + ' to the ' + compass(tx - x, ty - y);
 }
 
 function askText(c: GameContext, n: Need): string {
@@ -153,6 +154,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
   const cur = currencyOf(c.registry, a?.genre);
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' });
   like(c, q.actor, 20);
+  remember(c, { id: q.actor }, 'helped with ' + N.word, 2);
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
   return out;
 }
