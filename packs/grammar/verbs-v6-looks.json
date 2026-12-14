@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of looks (version 6): seeing your reflection, and at the first reflection keeping or changing what you see.",
+  "entries": [
+    {
+      "id": "reflect",
+      "words": [
+        "reflect",
+        "reflection",
+        "my reflection",
+        "look at my reflection",
+        "look at your reflection",
+        "look at myself",
+        "look in the mirror",
+        "look in a mirror",
+        "look into the mirror",
+        "look in my mirror",
+        "look into the water",
+        "look in the water",
+        "gaze into the water",
+        "see myself",
+        "admire myself",
+        "what do i look like",
+        "mirror"
+      ],
+      "args": "text",
+      "help": "look at my reflection (in still water or a mirror)"
+    },
+    {
+      "id": "reshape",
+      "words": [
+        "reshape",
+        "reshape my",
+        "change my",
+        "turn me into",
+        "become"
+      ],
+      "args": "text",
+      "help": "change my <hair, eyes, build, height, gender, skin or race> to <what> (at your first reflection)"
+    },
+    {
+      "id": "keep",
+      "words": [
+        "keep",
+        "keep my look",
+        "keep it",
+        "keep this look",
+        "keep my face",
+        "that is me",
+        "that's me",
+        "i like it"
+      ],
+      "args": "text",
+      "help": "keep my look (at your first reflection)"
+    }
+  ]
+}

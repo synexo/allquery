@@ -37,6 +37,8 @@ export interface DeedDelta {
   did: string; by: string; t: number; act: string; who: string; at: string; what: string; place: string;
   /** Version 5: the disguise worn (its kind) and the name gone by, if any, when it was done. */
   mask?: string; as?: string;
+  /** Version 6: how the doer looked when it was done barefaced ("a tall copper-haired elven woman"). */
+  face?: string;
 }
 
 /**
@@ -47,7 +49,7 @@ export interface DeedDelta {
  * through it.
  */
 export const identityHooks: {
-  look?: (c: GameContext) => { mask: string | null; as: string | null };
+  look?: (c: GameContext) => { mask: string | null; as: string | null; face?: string | null };
   recognised?: (c: GameContext, d: DeedDelta, rx: number, ry: number) => boolean;
 } = {};
 export interface Rumour {
@@ -67,7 +69,7 @@ export function recordDeed(c: GameContext, act: string, what: string, place?: st
   const [x, y] = c.pos();
   const rm = c.world.room(x, y, 0);
   const look = c.version >= 5 ? identityHooks.look?.(c) : undefined;
-  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name, ...(look?.mask ? { mask: look.mask } : {}), ...(look?.as ? { as: look.as } : {}) });
+  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name, ...(look?.mask ? { mask: look.mask } : {}), ...(look?.as ? { as: look.as } : {}), ...(look?.face && !look.mask ? { face: look.face } : {}) });
 }
 
 const regionOfKey = (k: string): [number, number] => { const [x, y] = k.split(',').map(Number) as [number, number]; return [Math.floor(x / REGION_SIZE), Math.floor(y / REGION_SIZE)]; };
@@ -111,7 +113,10 @@ export function rumourAt(c: GameContext, d: DeedDelta, rx: number, ry: number, n
   // a verb like 'broke the law in' takes the place itself as its object
   const placeVerb = / (in|of|through)$/.test(v);
   const what = def.sizes[Math.min(size, def.sizes.length - 1)]!.replace('{what}', placeVerb ? where : d.what);
-  const text = (who === 'you' ? 'They say a traveller who looks a lot like you' : 'They say ' + who) + ' ' + v + ' ' + what + (placeVerb ? '' : ' near ' + where) + '.';
+  // version 6: news tells how the doer looked; if you have changed since, it no longer sounds like you
+  const faceNow = d.face && who === 'you' ? identityHooks.look?.(c).face ?? null : null;
+  const like = who === 'you' && (!d.face || d.face === faceNow);
+  const text = (like ? 'They say a traveller who looks a lot like you' : who === 'you' ? 'They say ' + d.face : 'They say ' + who) + ' ' + v + ' ' + what + (placeVerb ? '' : ' near ' + where) + '.';
   const swell = size + Math.max(0, verb - 1);
   return { deed: d, def, arrived, hops, text, truth: Math.max(0, Math.round((1 - 0.2 * n) * 100) / 100), swell };
 }

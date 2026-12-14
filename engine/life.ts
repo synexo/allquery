@@ -17,6 +17,7 @@ import { freshBody, statsOf, maxHp, maxStamina, maxFocus, selfTags, type Body } 
 import { pick } from './streams.js';
 import { fill } from './text.js';
 import type { CounterDef, CurseDef } from './powers.js';
+import { drawLook, LOOKS_V, raceOf } from './looks.js';
 import { currencyOf, localCurrency, pay, playerAccount, START_PURSE, money } from './economy.js';
 
 /** Journal entries kept in full; older ones fold into a count (the story still reads back). */
@@ -38,6 +39,8 @@ export function ensureLife(c: GameContext): Body {
     const opts = c.registry.all<BundleDef>('origins').filter((o) => !o.genres || o.genres.includes(g));
     p.origin = pick(c.world.streamFor('origin', p.id, 'pick'), opts.length ? opts : c.registry.all<BundleDef>('origins')).id;
     p.role = p.role ?? 'drifter';
+    // version 6: a race and a look come with the origin; the player first sees them at a reflection
+    if (c.version >= LOOKS_V && !p.look) p.look = drawLook(c, p.origin, g);
     const O = c.registry.require<BundleDef>('origins', p.origin);
     journalAdd(c, 'born', 'You woke here, ' + O.word + '. ' + (O.story ?? ''));
     const acct = playerAccount(p.id), cur = localCurrency(c, g);
@@ -71,6 +74,8 @@ export function resistOf(c: GameContext): Record<string, number> {
     for (const id of Object.values(c.player.parts ?? {})) add(c.registry.get<CurseDef>('augments', id)?.resist);
     const carried = protections(c);
     for (const C of c.registry.all<CounterDef>('counters')) if (C.resist && C.carried.some((t) => carried.has(t))) add(C.resist);
+    // version 6: the race's one resistance and one weakness
+    if (c.version >= LOOKS_V && c.player.look) add(raceOf(c.registry, c.player.look).resist);
   }
   return out;
 }

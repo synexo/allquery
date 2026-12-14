@@ -7,6 +7,7 @@
  * and shelter answer the weather: warm against cold, waterproof against wet,
  * cool against heat.
  */
+import { faceOf, LOOKS_V } from '../engine/looks.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -199,7 +200,13 @@ export function status(c: GameContext): Line[] {
   const b = ensureLife(c), lim = limits(c), st = stats(c), p = c.player, reg = c.registry;
   const out: Line[] = [];
   const O = p.origin ? reg.get('origins', p.origin) : undefined, Ro = p.role ? reg.get('roles', p.role) : undefined;
-  out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', a ' + ((Ro as { word?: string })?.word ?? 'drifter') + '.' + ((p.vows ?? []).length ? ' Vows: ' + list(p.vows!) + '.' : '') });
+  const vows = (p.vows ?? []).length ? ' Vows: ' + list(p.vows!) + '.' : '';
+  if (c.version >= LOOKS_V) {
+    // version 6: no calling until you take one, and no face until you see it
+    const calling = !p.role || p.role === 'drifter' ? 'with no calling yet' : 'a ' + ((Ro as { word?: string })?.word ?? p.role);
+    const face = !p.look ? '' : p.look.seen ? ' You are ' + faceOf(c, p.look) + '.' : ' You have not seen your own face yet.';
+    out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', ' + calling + '.' + face + vows });
+  } else out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', a ' + ((Ro as { word?: string })?.word ?? 'drifter') + '.' + vows });
   out.push({ t: 'text', s: 'Health ' + b.hp + ' of ' + lim.hp + ', stamina ' + b.stamina + ' of ' + lim.stamina + ', focus ' + b.focus + ' of ' + lim.focus + '.' });
   const needs = [needWord(b.hunger, ['fed', 'peckish', 'hungry', 'starving']), needWord(b.thirst, ['watered', 'thirsty', 'parched', 'desperate for water']), needWord(b.fatigue, ['fresh', 'weary', 'tired', 'exhausted'])];
   if (b.cold >= 30) needs.push(b.cold >= 60 ? 'freezing' : 'cold');

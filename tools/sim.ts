@@ -94,9 +94,16 @@ const guided: Bot = (s) => {
   if (tip.includes('map')) return 'map';
   if (tip.includes('where is')) return pick(s.r, ['where is the village', 'where is water', 'where is the market']);
   if (npc && /is here\./.test(npc)) { delete s.memo.heading; return s.r() < 0.5 ? 'talk' : 'ask about ' + pick(s.r, ['here', 'home', 'the road', 'water', 'the past', 'the market']); }
-  const told = lastText(s).join(' ').match(/to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
-  if (told) s.memo.heading = told[1]!.replace('-', '');
+  // the guide points back to writing passed by: remember what it was, and read it on arrival
+  const back = lastText(s).join(' ').match(/writing on the ([a-z' -]+?) you passed, (a short|a long|some|a)[a-z ]* walk/);
+  if (back) s.memo.want = back[1]!.split(' ').pop()!;
+  if (s.memo.want && s.nouns.includes(s.memo.want)) { const w = s.memo.want; delete s.memo.want; delete s.memo.heading; return 'read ' + w; }
+  const told = lastText(s).join(' ').match(/(short walk|long walk|walk)? ?to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
+  // follow a heading for a few steps only, then wait to be told again, so a long walk is not overshot
+  if (told) { s.memo.heading = told[2]!.replace('-', ''); s.memo.left = told[1] === 'long walk' ? '6' : '3'; }
+  if (s.memo.heading && Number(s.memo.left ?? 0) <= 0) delete s.memo.heading;
   if (s.memo.heading && s.exits.length && s.r() < 0.8) {
+    s.memo.left = String(Number(s.memo.left ?? 3) - 1);
     const want = s.exits.filter((d) => (s.memo.heading!.includes('north') && d === 'n') || (s.memo.heading!.includes('south') && d === 's') || (s.memo.heading!.includes('east') && d === 'e') || (s.memo.heading!.includes('west') && d === 'w'));
     if (want.length) return 'go ' + pick(s.r, want);
   }

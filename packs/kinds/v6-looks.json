@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 6,
+  "description": "Things to see yourself in (version 6): a mirror shows you your face, and the first time you see it you may change what you are.",
+  "entries": [
+    {
+      "id": "hand mirror",
+      "adjectives": [
+        "hand",
+        "small",
+        "round"
+      ],
+      "portable": true,
+      "examine": [
+        "A small round mirror of polished glass in a wooden frame. You could look at your reflection in it."
+      ],
+      "tags": [
+        "reflective",
+        "small",
+        "goods"
+      ],
+      "value": 4
+    },
+    {
+      "id": "polished shield",
+      "adjectives": [
+        "polished",
+        "bright"
+      ],
+      "portable": true,
+      "examine": [
+        "A round shield buffed to a mirror shine. It turns a blow, and it shows you your face."
+      ],
+      "tags": [
+        "reflective",
+        "metal",
+        "armour"
+      ],
+      "armour": {
+        "kinetic": 1
+      },
+      "value": 9
+    }
+  ]
+}
