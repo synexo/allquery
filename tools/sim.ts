@@ -7,6 +7,7 @@
  *   npm run sim                              # defaults: 3 seeds x 3 bots x 1500 turns
  *   npm run sim -- --turns 5000 --bots explorer,chaos,hoarder --seeds a,b,c
  *   npm run sim -- --http http://127.0.0.1:8080 --turns 300
+ *   npm run sim -- --crowd 12               # twelve bots in one shared world per seed (stage 7; 0 skips)
  *
  * Add a bot: write a function (state) => command below and add it to BOTS.
  * Add an invariant: add a check to `checkTurn` (every turn) or `checkWorld`
@@ -15,6 +16,7 @@
  */
 import {
   createSessionCore, conservation, createGame, limits, NEED_MAX, inBounds, manualClock, secretKeyFromHex, rng, h32,
+  createSharedWorld, newWorldSave, createSecrets, messagesFor, statusOf,
   type Registry, type Save, type System, type TurnResult, type Message, type VerbDef,
 } from '../engine/index.js';
 import { flowReport, type FlowReport } from '../engine/economy.js';
@@ -32,6 +34,9 @@ export interface BotState {
   verbs: VerbDef[];
   /** A bot's own notes between turns (a heading to follow, a plan). */
   memo: Record<string, string>;
+  /** Shared worlds (simulateCrowd): this bot's name and the names of the other players. */
+  me?: string;
+  others?: string[];
 }
 
 export type Bot = (s: BotState) => string;
@@ -401,7 +406,43 @@ const keeper: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper };
+/** Talks to other players every way there is, forms parties and guilds, trades and posts letters. Tests stage 7 talk and fellowship. */
+const social: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const other = s.others?.length ? pick(s.r, s.others) : 'someone';
+  const text = lastText(s).join(' ');
+  if (/invites you/i.test(text)) return 'join';
+  if (/opens a trade with you/i.test(text) && s.r() < 0.6) return pick(s.r, ['trade with ' + other, 'trade offer 1 coin', 'trade accept', 'trade cancel']);
+  const x = s.r();
+  if (x < 0.5) {
+    return pick(s.r, [
+      'say well met', 'shout is anyone near?', 'emote waves', 'tell ' + other + ' meet me by the road', 'reply on my way', 'who',
+      'invite ' + other, 'join', 'psay hold here', 'fellows', 'loot turns', 'loot free', 'quit party',
+      'petition charter The ' + (s.me ?? 'Wanderer') + ' Company', 'ginvite ' + other, 'gsay to me', 'promote ' + other, 'tithe 2', 'draw 1', 'guild claim',
+      'trade with ' + other, 'trade offer 1 coin', 'trade accept', 'trade cancel', 'post ' + other + ' greetings from afar', 'ignore ' + other, 'unignore ' + other,
+    ]);
+  }
+  if (x < 0.92) return pick(s.r, ['look', 'inventory', 'wait', 'status']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Agrees to fights with other players, challenges them to duels, accepts duels and yields when hurt. Tests stage 7 PvP. */
+const duellist: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const other = s.others?.length ? pick(s.r, s.others) : 'someone';
+  const text = lastText(s).join(' ');
+  const challenger = /(\w+) challenges you/i.exec(text)?.[1];
+  if (challenger) return 'duel ' + challenger;
+  if (/badly hurt|you can barely stand/i.test(text)) return 'yield';
+  const x = s.r();
+  if (x < 0.45) return pick(s.r, ['pvp on', 'pvp on', 'pvp off', 'duel ' + other, 'attack ' + other, 'hit ' + other, 'shoot ' + other, 'yield', 'laws', 'health']);
+  if (x < 0.93) return pick(s.r, ['look', 'wait', 'status']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist };
 
 export interface SimOptions {
   registry: Registry;
@@ -629,4 +670,86 @@ export function runScenario(sc: Scenario, registry: Registry, systems: System[])
   }
   if (saved) for (const p of conservation((saved as Save).deltas).problems) failures.push(sc.name + ': conservation: ' + p);
   return failures;
+}
+
+export interface CrowdOptions {
+  registry: Registry;
+  systems: System[];
+  seed: string;
+  /** One player per entry, each played by the named bot. */
+  bots: string[];
+  /** Rounds; every player acts once a round. */
+  turns: number;
+  botSeed?: number;
+  clockStep?: number;
+}
+
+export interface CrowdReport {
+  seed: string; bots: string[]; turns: number; deltas: number; rooms: number; waits: number;
+  failures: string[]; ops: Record<string, number>;
+}
+
+/**
+ * Stage 7: many bots in one shared world, taking turns, on one clock. Checks
+ * every turn like simulate(), and every CHECK_EVERY rounds that the log
+ * conserves, delta ids are unique, every player stands in bounds, and a world
+ * reloaded from its save shows every player the same room.
+ */
+export function simulateCrowd(o: CrowdOptions): CrowdReport {
+  const failures: string[] = [];
+  const fail = (m: string) => { if (failures.length < 50) failures.push(m); };
+  const clock = manualClock();
+  const w = createSharedWorld(newWorldSave(o.seed), { registry: o.registry, systems: o.systems, clock, secrets: createSecrets(SIM_SECRET, o.seed) });
+  const names = o.bots.map((b, i) => b[0]!.toUpperCase() + b.slice(1) + 'son' + 'abcdefghijklmnop'[i % 16]);
+  const players = o.bots.map((b, i) => {
+    const bot = BOTS[b];
+    if (!bot) throw new Error('No bot "' + b + '". Bots: ' + Object.keys(BOTS).join(', '));
+    const id = 'crowd-' + i;
+    w.join(id, names[i]);
+    const r = w.command(id, 'look');
+    const g = w.game(id)!;
+    const last: TurnResult = { ...messagesFor(g, r.lines), queries: r.queries, status: statusOf(g) };
+    const state: BotState = { turn: 0, last, nouns: [], exits: [], r: rng((o.botSeed ?? h32(o.seed)) + i * 7919), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, me: names[i], others: names.filter((_, j) => j !== i) };
+    return { id, bot, state, until: 0 };
+  });
+  let waits = 0;
+  const rooms = new Set<string>();
+  for (let t = 0; t < o.turns; t++) {
+    for (const p of players) {
+      if (clock.now() < p.until) continue;
+      p.state.turn = t;
+      const input = p.bot(p.state);
+      let res: ReturnType<typeof w.command>;
+      try { res = w.command(p.id, input); }
+      catch (e) { fail('crash on "' + input + '" by ' + p.id + ' at round ' + t + ': ' + ((e as Error).stack ?? e)); continue; }
+      if (res.wait) { waits++; p.until = clock.now() + res.wait; continue; }
+      const g = w.game(p.id)!;
+      const r: TurnResult = { ...messagesFor(g, [...res.lines, ...w.poll(p.id)]), queries: res.queries, status: statusOf(g) };
+      checkTurn(r, input, fail);
+      const text = textOf(r.messages);
+      if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { p.state.nouns = nounsFrom(text); p.state.exits = exitsFrom(text); }
+      rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
+      p.state.last = r;
+    }
+    clock.advance(o.clockStep ?? 5000);
+    if (t % 20 === 19) w.tick();
+    if (t % CHECK_EVERY === CHECK_EVERY - 1 || t === o.turns - 1) {
+      const save = w.save();
+      for (const pr of conservation(save.deltas).problems) fail('conservation: ' + pr);
+      const ids = new Set<string>();
+      for (const d of save.deltas) { if (!d.did) fail('delta without an id'); else if (ids.has(d.did)) fail('duplicate delta id ' + d.did); else ids.add(d.did); }
+      for (const p of players) { const pos = w.game(p.id)!.player.pos; if (pos && !inBounds(pos[0], pos[1], pos[2])) fail(p.id + ' stands out of bounds'); }
+      // a reload sees every room the way the live world does
+      const again = createSharedWorld(structuredClone(save), { registry: o.registry, systems: o.systems, clock, secrets: createSecrets(SIM_SECRET, o.seed) });
+      for (const p of players) {
+        const a = w.game(p.id)!, b = again.join(p.id);
+        if (!a.player.pos) continue;
+        const da = JSON.stringify(a.ctx.roomThings(a.ctx.key()).map((x) => x.id).sort()), db = JSON.stringify(b.ctx.roomThings(b.ctx.key()).map((x) => x.id).sort());
+        if (da !== db) fail('a reloaded world shows ' + p.id + ' a different room at ' + a.ctx.key());
+      }
+    }
+    if (failures.length >= 50) break;
+  }
+  const save = w.save();
+  return { seed: o.seed, bots: o.bots, turns: o.turns, deltas: save.deltas.length, rooms: rooms.size, waits, failures, ops: opsOf(save as unknown as Save) };
 }

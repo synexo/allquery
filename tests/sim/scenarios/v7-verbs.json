@@ -1,0 +1,84 @@
+{
+  "name": "v7-verbs",
+  "seed": "allquery-1",
+  "steps": [
+    {
+      "send": "look"
+    },
+    {
+      "send": "say hello, anyone?",
+      "expect": [
+        "nobody else walks this world"
+      ]
+    },
+    {
+      "send": "shout is anyone out there?"
+    },
+    {
+      "send": "emote stretches"
+    },
+    {
+      "send": "who",
+      "expect": [
+        "alone in this world"
+      ]
+    },
+    {
+      "send": "tell nobody hello"
+    },
+    {
+      "send": "fellows",
+      "expect": [
+        "You are in no party or guild"
+      ]
+    },
+    {
+      "send": "invite nobody"
+    },
+    {
+      "send": "join"
+    },
+    {
+      "send": "psay hello"
+    },
+    {
+      "send": "trade with nobody",
+      "expect": [
+        "nobody else in this world to trade with"
+      ]
+    },
+    {
+      "send": "pvp on",
+      "expect": [
+        "You agree to fight other players"
+      ]
+    },
+    {
+      "send": "pvp off",
+      "expect": [
+        "You no longer agree"
+      ]
+    },
+    {
+      "send": "duel nobody"
+    },
+    {
+      "send": "yield",
+      "expect": [
+        "You aren't in a duel"
+      ]
+    },
+    {
+      "send": "loot turns"
+    },
+    {
+      "send": "petition hearing",
+      "expect": [
+        "town's square"
+      ]
+    },
+    {
+      "send": "post nobody hello"
+    }
+  ]
+}

@@ -622,7 +622,7 @@ export function createGame(save: Save, opts: GameOptions) {
   }
 
   return {
-    command, scene, sceneAlt, world: W, store, player, version, parser, ctx,
+    command, scene, sceneAlt, world: W, store, player, version, parser, ctx, seed: save.seed,
     deltaCount: () => store.changeCount(),
     address: () => { const [x, y, z] = pos(), R = W.regionOf(x, y); return { region: R.name, rx: R.rx, ry: R.ry, x, y, z, v: R.v }; },
     save: (): Save => ({ format: SAVE_FORMAT, seed: save.seed, player: structuredClone(player), deltas: store.toJSON(), ...(gaps.length ? { gaps: structuredClone(gaps) } : {}) }),

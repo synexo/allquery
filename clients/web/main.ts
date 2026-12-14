@@ -4,7 +4,7 @@
  * server); this file only shows messages and sends what the player types.
  */
 import { renderScene, renderArt, artKit, animates, PIXEL_W, PIXEL_H, type Message, type Session, type TurnResult, type Scene4 } from '../../engine/index.js';
-import { localSession, remoteSession, lastSeed, registry } from './sessions.js';
+import { localSession, remoteSession, sharedSession, hello, lastSeed, registry } from './sessions.js';
 import { loadSettings, saveSettings, applySettings, cue, CHOICES, type Settings } from './settings.js';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -187,10 +187,21 @@ $('pad').addEventListener('click', (e) => { const b = (e.target as HTMLElement).
 
 async function start() {
   const params = new URL(location.href).searchParams;
-  const wantLocal = params.get('mode') === 'local';
-  session = (!wantLocal && (await remoteSession())) || localSession();
-  $('mode').textContent = session.where === 'server' ? 'on the server' : 'in this browser';
+  const mode = params.get('mode');
+  const h = mode === 'local' ? null : await hello();
+  session = !h ? localSession() : h.shared && mode !== 'solo' ? sharedSession() : ((await remoteSession()) ?? localSession());
+  $('mode').textContent = session.where === 'shared' ? 'shared with others on the server' : session.where === 'server' ? 'on the server' : 'in this browser';
   showResult(await session.open(params.get('seed') || lastSeed()));
   input.focus({ preventScroll: true });
+  // Shared worlds: what others say and do arrives every few seconds, between turns.
+  if (session.poll) {
+    setInterval(async () => {
+      if (busy || document.hidden) return;
+      try {
+        const m = await session.poll!();
+        if (m.length) { m.forEach(showMessage); scroller.scrollTop = scroller.scrollHeight; }
+      } catch { /* the next poll tries again */ }
+    }, 4000);
+  }
 }
 void start();

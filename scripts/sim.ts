@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadRegistry, ROOT } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
-import { BOTS, runScenario, simulate, type Scenario } from '../tools/sim.js';
+import { BOTS, runScenario, simulate, simulateCrowd, type Scenario } from '../tools/sim.js';
 
 const args = process.argv.slice(2);
 const opt = (n: string, d: string) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1]! : d; };
@@ -31,6 +31,16 @@ for (const seed of seeds) for (const bot of bots) {
   const r = await simulate({ registry, systems, seed, bot, turns, ...(http ? { http } : {}) });
   reports.push(r);
   console.log((r.failures.length ? 'FAIL ' : 'ok   ') + bot.padEnd(9) + ' ' + seed.padEnd(12) + ` ${r.turns} turns, ${r.rooms} rooms, ${r.deltas} deltas, carrying ${r.carried}, made ${JSON.stringify(r.created)}, ${Date.now() - t} ms`);
+  for (const m of r.failures) console.log('     ' + m);
+  failed += r.failures.length ? 1 : 0;
+}
+// stage 7: a crowd of bots in one shared world per seed (in-process only); --crowd 0 skips it
+const crowd = Number(opt('crowd', '8'));
+if (!http && crowd > 0) for (const seed of seeds) {
+  const t = Date.now();
+  const kinds = ['social', 'duellist', 'trader', 'fighter', 'explorer', 'hoarder', 'thief', 'settler'];
+  const r = simulateCrowd({ registry, systems, seed, bots: Array.from({ length: crowd }, (_, i) => kinds[i % kinds.length]!), turns: Math.ceil(turns / 2) });
+  console.log((r.failures.length ? 'FAIL ' : 'ok   ') + 'crowd of ' + crowd + ' ' + seed.padEnd(12) + ` ${r.turns} rounds, ${r.rooms} rooms, ${r.deltas} deltas, ${r.waits} waits, ${Date.now() - t} ms`);
   for (const m of r.failures) console.log('     ' + m);
   failed += r.failures.length ? 1 : 0;
 }

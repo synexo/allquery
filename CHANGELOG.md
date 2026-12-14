@@ -18,6 +18,44 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v7
+
+Stage 7: a shared world. Regions and realms pinned at v1 to v6 look exactly as before (their snapshots and golden
+hashes still pass); what follows changes play only in games at v7. One new stream: `starts`.
+
+- **Accounts and shared worlds**: the server holds accounts with up to eight characters each (`/api/account`,
+  `/api/character`, `/api/play`, `/api/act`, `/api/poll`, ...). Every character in a world shares one delta log and
+  one clock, and sees the others in the same room. Account files hold a hash of the token, never the token.
+  `GET /api/sync` gives the public delta feed (no reports, aliases, letters or secrets), so two clients can check
+  they agree. The web client plays shared worlds by default (`?mode=solo` for a world of your own, `?mode=local`
+  for one in the page).
+- **Lawful starts spread out**: when a start is crowded, a new sanctuary opens in country nobody has seen.
+- **Talk**: `say`, `shout` (a few rooms away), `emote`, `tell` and `reply` (private), `who`, `ignore`, and letters
+  posted from a town that reach players who are away (`post`). All of it is moderated and rate limited, and stores
+  player ids, not names.
+- **Parties and guilds**: `invite`, `join`, `quit`, party and guild channels (`psay`, `gsay`), `fellows`, loot
+  turns, guild ranks (`promote`, `demote`), a treasury (`tithe`, `draw`) and guild houses (`guild claim`).
+- **Player trading**: `trade with`, `trade offer`, `trade accept`: both sides see the whole deal, and it moves in
+  one step or not at all.
+- **Newcomer claims**: a newcomer's first home is theirs alone for twelve weeks; nobody else can take what lies in
+  it or take it over as a ruin.
+- **Petitions** to in-world governments at a town's square: a pardon (pay off a fine), a guild charter, a hearing.
+- **PvP is opt-in everywhere**: `pvp on|off`, `duel`, `yield`. Open fights need both players to have agreed and
+  never happen in a sanctuary; local law still punishes them. Duels are lawful anywhere, end at the first fall,
+  and nobody dies of one. The stage 7 gate checks that a newcomer at a start can't be attacked without consent.
+- **Shared and per-player loot at scale**: hidden caches are found once per player; loot turns hold what a kill
+  leaves for one party member for an hour.
+- **Busy places slow down**: a region with many commands in a short time asks clients to wait a little (`wait`).
+  Clients batch commands for automation (`inputs`, at most ten a call, within the rate limit).
+- **Delta decay and litter**: things a player drops and nobody touches for fourteen world days crumble away;
+  one player may leave at most forty things lying in a region (homes don't count).
+- **Bulk revert**: an operator can undo everything one player did, and what others did with it, in one step
+  (`npm run operator -- world <seed> revert-player <id> ...`); the log still conserves.
+- **Erasure**: what players write that names them is sealed under a key of their own; deleting a character deletes
+  the key, and their words read as erased everywhere.
+- New hooks: `takeHooks`, `dropHooks` (core.ts), `homeGuestHooks` (building.ts), `fightHooks` (combat.ts). New bots:
+  social, duellist, and a crowd runner (`simulateCrowd`, `npm run sim -- --crowd N`). New scenario: `v7-verbs.json`.
+
 ## Generator v6
 
 Stage 6: deep systems. Regions and realms pinned at v1 to v5 look exactly as before (their snapshots and golden

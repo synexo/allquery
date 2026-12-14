@@ -15,6 +15,14 @@
  *   npx tsx scripts/operator.ts <session-id> <seed> gaps
  *   npx tsx scripts/operator.ts <session-id> <seed> economy [ISO time]   (faucets and sinks per currency and region)
  *
+ * A shared world (stage 7) is named by the session id "world":
+ *
+ *   npx tsx scripts/operator.ts world <seed> revert-player <character-id> --as <name> --reason "..."
+ *
+ * There, revert-player also undoes what others did with that player's things
+ * (picked up what they dropped, spent what they paid), so the log still
+ * conserves; move needs a single-player session.
+ *
  * ALLQUERY_DATA picks the data folder (default ./data). Stop the server first,
  * or it may overwrite the file (a live console is stage 2).
  */
@@ -23,7 +31,7 @@ import { join, resolve } from 'node:path';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
 import { audit, economyReport, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
-import { inBounds } from '../engine/index.js';
+import { inBounds, revertCascade, type Delta } from '../engine/index.js';
 
 const args = process.argv.slice(2);
 const flag = (n: string) => { const i = args.indexOf('--' + n); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -32,16 +40,17 @@ const reason = flag('reason') ?? '';
 const [sid, seed, cmd, a, b] = args;
 if (!sid || !seed || !cmd) { console.error('usage: see the top of scripts/operator.ts'); process.exit(2); }
 const DATA = resolve(process.env.ALLQUERY_DATA ?? join(process.cwd(), 'data'));
-const path = join(DATA, 'sessions', sid + '.json');
-const file = JSON.parse(readFileSync(path, 'utf8'));
-const save = file.saves[seed];
+const shared = sid === 'world';
+const path = shared ? join(DATA, 'worlds', seed, 'world.json') : join(DATA, 'sessions', sid + '.json');
+let file = JSON.parse(readFileSync(path, 'utf8'));
+const save = shared ? file : file.saves[seed];
 if (!save) { console.error('No world "' + seed + '" in that session.'); process.exit(1); }
 const registry = loadRegistry();
 
 function write(next: unknown, action: string, target: string) {
   if (!operator) { console.error('Changes need --as <operator name>.'); process.exit(2); }
   if (!reason) { console.error('Changes need --reason "...".'); process.exit(2); }
-  file.saves[seed] = next;
+  if (shared) file = next; else file.saves[seed] = next;
   writeFileSync(path + '.tmp', JSON.stringify(file));
   renameSync(path + '.tmp', path);
   audit(DATA, { operator, action, target, reason, world: sid + '/' + seed });
@@ -54,7 +63,14 @@ switch (cmd) {
   case 'revert': write(revert(save, a!, operator ?? '', reason), 'revert', a!); break;
   case 'hide': write(moderate(save, a!, 'hide', operator ?? '', reason), 'hide', a!); break;
   case 'replace': write(moderate(save, a!, 'replace', operator ?? '', reason, b), 'replace', a!); break;
-  case 'revert-player': write(revertPlayer(save, a!, operator ?? '', reason), 'revert-player', a!); break;
+  case 'revert-player': {
+    if (!shared) { write(revertPlayer(save, a!, operator ?? '', reason), 'revert-player', a!); break; }
+    const mine = (save.deltas as Delta[]).filter((d) => d.by === a && d.did && d.op !== 'pin' && d.op !== 'revert' && d.op !== 'ident').map((d) => d.did!);
+    let next = save;
+    for (const did of revertCascade(save.deltas, mine)) if ((save.deltas as Delta[]).some((d) => d.did === did)) next = revert(next, did, operator ?? '', reason);
+    write(next, 'revert-player', a!);
+    break;
+  }
   case 'revert-since': {
     const t = Date.parse(a ?? '');
     if (!Number.isFinite(t)) { console.error('Give a time like 2026-12-14T06:00:00Z.'); process.exit(2); }
@@ -64,6 +80,7 @@ switch (cmd) {
   case 'freeze': write(freeze(save, a!, true, operator ?? '', reason), 'freeze', a!); break;
   case 'unfreeze': write(freeze(save, a!, false, operator ?? '', reason), 'unfreeze', a!); break;
   case 'move': {
+    if (shared) { console.error('In a shared world, move a character from the server (a live console comes later).'); process.exit(2); }
     const to = (a ?? '').split(',').map(Number) as [number, number, number];
     if (to.length !== 3 || to.some((n) => !Number.isInteger(n)) || !inBounds(to[0], to[1], to[2])) { console.error('Give an address inside the world, like 3,-4,0.'); process.exit(2); }
     write(movePlayer(save, to, operator ?? '', reason), 'move', a!);

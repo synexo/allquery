@@ -1,0 +1,154 @@
+/**
+ * The stage 7 gate, over HTTP against the real server:
+ *  1. two clients agree on every room after concurrent changes;
+ *  2. a newcomer cannot be attacked without consent in a starting area.
+ * Plus accounts with several characters, unique names, erasure, client
+ * automation within the rate limit, and the public sync feed.
+ */
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { AddressInfo } from 'node:net';
+import type { Server } from 'node:http';
+
+const data = mkdtempSync(join(tmpdir(), 'allquery-gate7-'));
+let base = '', server: Server;
+beforeAll(async () => {
+  process.env.ALLQUERY_NO_LISTEN = '1';
+  process.env.ALLQUERY_DATA = data;
+  delete process.env.ALLQUERY_SECRET_KEY;
+  server = (await import('../server/main.js')).server;
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  base = 'http://127.0.0.1:' + (server.address() as AddressInfo).port;
+});
+afterAll(async () => {
+  (await import('../server/main.js')).worlds.flushAll();
+  await new Promise<void>((r) => server.close(() => r()));
+  rmSync(data, { recursive: true, force: true });
+});
+
+type Msg = { kind: string; text?: string; scene?: Record<string, unknown> };
+type Turn = { messages: Msg[]; status: { x: number; y: number; z: number; law: string }; wait?: number; done?: number; error?: string };
+const post = async <T = Turn>(path: string, body: unknown): Promise<T> => {
+  for (let i = 0; i < 50; i++) {
+    const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 300)); continue; }
+    return (await r.json()) as T;
+  }
+  throw new Error('rate limited for too long');
+};
+const words = (t: Turn) => t.messages.filter((m) => m.kind === 'text').map((m) => m.text).join('\n');
+async function character(name: string, seed = 'gate-seven') {
+  const { token } = await post<{ token: string }>('/api/account', {});
+  const c = await post<{ id: string; name: string }>('/api/character', { token, name });
+  /** A client that respects the server's pacing: when told to wait, it waits and sends again. */
+  const act = async (input: string): Promise<Turn> => {
+    for (;;) {
+      const r = await post('/api/act', { token, character: c.id, seed, input });
+      if (!r.wait) return r;
+      await new Promise((ok) => setTimeout(ok, r.wait));
+    }
+  };
+  return { token, id: c.id, seed, act, play: () => post('/api/play', { token, character: c.id, seed }) };
+}
+/** A room as its scene shows it, without who is standing in it (that differs by who looks). */
+function room(t: Turn) {
+  const s = t.messages.find((m) => m.kind === 'scene')?.scene;
+  if (!s) return null;
+  return withoutPlayers(s);
+}
+function withoutPlayers(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(withoutPlayers);
+  if (!v || typeof v !== 'object') return v;
+  return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'players').map(([k, x]) => [k, withoutPlayers(x)]));
+}
+
+describe('stage 7 gate', () => {
+  it('two clients agree on every room after concurrent changes', async () => {
+    const ana = await character('Anaeth'), bo = await character('Borrin');
+    await ana.play(); await bo.play();
+    await ana.act('wait'); await bo.act('wait');
+    const visited = new Set<string>();
+    const dirs = ['n', 'e', 's', 'w'];
+    for (let round = 0; round < 6; round++) {
+      // both act at once: take and drop what lies here, carve, and walk
+      await Promise.all([
+        ana.act(round % 2 ? 'take all' : 'drop all'),
+        bo.act(round % 2 ? 'drop all' : 'take all'),
+        ana.act('carve round ' + round),
+        bo.act('look'),
+      ]);
+      const a = await ana.act('look');
+      visited.add([a.status.x, a.status.y, a.status.z].join(','));
+      const d = dirs[round % 4]!;
+      await Promise.all([ana.act('go ' + d), bo.act('go ' + d)]);
+    }
+    // now both walk back over every room and compare what they see
+    const a0 = await ana.act('look'), b0 = await bo.act('look');
+    expect(room(a0)).toEqual(room(b0));
+    const sync1 = await (await fetch(base + '/api/sync?seed=gate-seven&since=0')).json();
+    const sync2 = await (await fetch(base + '/api/sync?seed=gate-seven&since=0')).json();
+    expect(sync1).toEqual(sync2);
+    for (const d of ['s', 'w', 'n', 'e', 's', 'w']) {
+      const [a, b] = await Promise.all([ana.act('go ' + d), bo.act('go ' + d)]);
+      const ra = room(a), rb = room(b);
+      if (ra && rb && a.status.x === b.status.x && a.status.y === b.status.y) expect(ra).toEqual(rb);
+      const [la, lb] = await Promise.all([ana.act('look'), bo.act('look')]);
+      expect([la.status.x, la.status.y]).toEqual([lb.status.x, lb.status.y]);
+      expect(room(la)).toEqual(room(lb));
+    }
+  });
+
+  it('a newcomer cannot be attacked without consent in a starting area', async () => {
+    const cy = await character('Cyrrel', 'gate-seven-pvp'), dov = await character('Dovane', 'gate-seven-pvp');
+    await cy.play(); await dov.play();
+    await cy.act('wait'); await dov.act('wait');
+    const here = await dov.act('look');
+    expect(here.status.law).toBe('sanctuary');
+    const before = words(await dov.act('health'));
+    for (const how of ['attack Dovane', 'hit Dovane', 'shoot Dovane', 'pvp on', 'attack Dovane', 'kill Dovane']) await cy.act(how);
+    await dov.act('pvp on');
+    expect(words(await cy.act('attack Dovane'))).toMatch(/sanctuary ground/);
+    expect(words(await dov.act('health'))).toBe(before);
+  });
+});
+
+describe('accounts and shared worlds', () => {
+  it('an account holds several characters with unique names that can change', async () => {
+    const { token } = await post<{ token: string }>('/api/account', {});
+    const a = await post<{ id: string }>('/api/character', { token, name: 'Elsabet' });
+    const b = await post<{ id: string }>('/api/character', { token, name: 'Fenwick' });
+    expect(a.id).not.toBe(b.id);
+    expect((await post<{ error?: string }>('/api/character', { token, name: 'elsabet' })).error).toMatch(/already called/);
+    expect((await post<{ error?: string }>('/api/character', { token, name: 'www.bad.example' })).error).toMatch(/won't do/);
+    expect((await post<{ characters: { name: string }[] }>('/api/characters', { token })).characters.map((c) => c.name)).toEqual(['Elsabet', 'Fenwick']);
+    expect((await post<{ name: string }>('/api/rename', { token, character: b.id, name: 'Fenna' })).name).toBe('Fenna');
+    const r = await fetch(base + '/api/play', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: '00000000-0000-4000-8000-000000000000', character: a.id }) });
+    expect(r.status).toBe(403);
+    // the data folder never holds a token
+    for (const f of readdirSync(join(data, 'accounts'))) expect(readFileSync(join(data, 'accounts', f), 'utf8')).not.toContain(token);
+  });
+
+  it('client automation runs a batch of commands within the rate limit', async () => {
+    const g = await character('Gwenna');
+    await g.play();
+    const r = await post('/api/act', { token: g.token, character: g.id, seed: 'gate-seven', inputs: ['look', 'inventory', 'wait', 'look', 'time', 'look', 'wait', 'look', 'look', 'look', 'look', 'look'] });
+    expect(r.done).toBeGreaterThan(0);
+    expect(r.done).toBeLessThanOrEqual(10);
+  });
+
+  it('talk reaches others by poll, and erasing a character erases their words', async () => {
+    const h = await character('Halvard', 'gate-seven-talk'), i = await character('Ilsabet', 'gate-seven-talk');
+    await h.play(); await i.play();
+    await h.act('wait'); await i.act('wait');
+    await h.act('say hello from Halvard');
+    const p = await post<{ messages: Msg[] }>('/api/poll', { token: i.token, character: i.id, seed: i.seed });
+    expect(p.messages.map((m) => m.text).join('\n')).toMatch(/Halvard says: "hello from Halvard"/);
+    await h.act('carve Halvard woz here');
+    expect(words(await i.act('look'))).toMatch(/Halvard woz here/);
+    expect((await post<{ erased?: boolean }>('/api/erase', { token: h.token, character: h.id })).erased).toBe(true);
+    expect(words(await i.act('look'))).toMatch(/\[erased\]/);
+    expect(words(await i.act('look'))).not.toMatch(/Halvard/);
+  });
+});

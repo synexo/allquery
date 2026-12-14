@@ -281,7 +281,8 @@ function mayUse(c: GameContext, claim: { by: string; guild?: string }): boolean 
 }
 /** A player's first home in a version 7 world gets a newcomer's claim, once. */
 function firstHomeClaim(c: GameContext): Line[] {
-  if (!on(c) || c.store.prop('member:' + c.player.id, 'claimed')) return [];
+  // a claim protects a newcomer from other players, so it is made only in a shared world
+  if (!on(c) || !c.peers || c.store.prop('member:' + c.player.id, 'claimed')) return [];
   const H = builtHomeHere(c);
   if (!H || !H.mine) return [];
   c.record({ op: 'set', id: H.id, prop: 'claim', value: { pid: c.player.id, week: weekOf(c) } });
@@ -343,7 +344,7 @@ function window(c: GameContext, t: Trade): Line[] {
 
 function trade(c: GameContext, text: string): Line[] {
   if (!on(c)) return say('There is nobody to trade with but the shops.');
-  if (!c.peers) return say(OFF);
+  if (!c.peers) return say('There is nobody else in this world to trade with.');
   const map = tradeMap(c), me = c.player.id;
   const words = text.trim();
   const t = map.get(me);

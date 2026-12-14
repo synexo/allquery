@@ -19,9 +19,23 @@
  * different, public id, so history never reveals a session.
  *
  * API (JSON over HTTP, the shapes in engine/protocol.ts):
- *   GET  /api/hello                    -> Hello { name, protocol, generator, packs }
- *   POST /api/open { id?, seed }       -> TurnResult & { id }
+ *   GET  /api/hello                    -> Hello { name, protocol, generator, packs, shared }
+ *   POST /api/open { id?, seed }       -> TurnResult & { id }          (a world of your own)
  *   POST /api/send { id, input }       -> TurnResult
+ *
+ * Shared worlds (stage 7, server/worlds.ts). `token` is an account's private token:
+ *   POST /api/account {}                          -> { token }
+ *   POST /api/characters { token }                -> { characters: [{ id, name }] }
+ *   POST /api/character { token, name }           -> { id, name }
+ *   POST /api/rename { token, character, name }   -> { name }
+ *   POST /api/erase { token, character }          -> { erased }  (the character and their words, everywhere)
+ *   POST /api/play { token, character, seed? }    -> TurnResult & { online }
+ *   POST /api/act { token, character, seed?, input | inputs[] } -> TurnResult & { done, wait?, online }
+ *        inputs: up to 10 commands in a row (client automation); each one uses the rate limit, and the
+ *        batch stops early when the limit or a busy region says wait.
+ *   POST /api/poll { token, character, seed? }    -> { messages }  (talk and news since the last turn)
+ *   POST /api/leave { token, character, seed? }   -> { left }
+ *   GET  /api/sync?seed=&since=n                  -> { next, deltas }  (the public log, for clients and mirrors)
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { randomUUID } from 'node:crypto';
@@ -32,6 +46,7 @@ import packFiles from 'virtual:allquery-packs';
 import { createSessionCore, currentVersion, registryFrom, systemClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type Save, type SessionCore } from '../engine/index.js';
 import { systems } from '../systems/index.js';
 import { loadSecretKey } from './keys.js';
+import { createWorlds } from './worlds.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(process.env.ALLQUERY_WEB ?? join(HERE, '..', 'web'));
@@ -45,7 +60,8 @@ const secretKey = loadSecretKey(DATA);
 const DISABLED = (process.env.ALLQUERY_DISABLE ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 /** Actor tiers and gossip (engine/tiers.ts) are on unless an operator sets ALLQUERY_ACTOR_MEMORY=off. */
 const ACTOR_MEMORY = process.env.ALLQUERY_ACTOR_MEMORY !== 'off';
-const HELLO: Hello = { name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash() };
+const HELLO: Hello = { name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash(), shared: currentVersion(registry) >= 7 };
+const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY });
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
 interface SessionFile { player: string; saves: Record<string, Save>; last?: string }
@@ -125,6 +141,25 @@ function serveStatic(req: IncomingMessage, res: ServerResponse) {
   res.end(readFileSync(p));
 }
 
+const SHARED_CALLS = new Set(['/api/account', '/api/characters', '/api/character', '/api/rename', '/api/erase', '/api/play', '/api/act', '/api/poll', '/api/leave']);
+function shared(path: string, b: Record<string, unknown>, who: string): unknown {
+  switch (path) {
+    case '/api/account': return worlds.newAccount();
+    case '/api/characters': { const c = worlds.characters(b.token); return c ? { characters: c } : { error: 'no such account' }; }
+    case '/api/character': { const c = worlds.newCharacter(b.token, b.name); return 'error' in c ? c : { id: c.id, name: c.name }; }
+    case '/api/rename': return worlds.rename(b.token, b.character, b.name);
+    case '/api/erase': return worlds.erase(b.token, b.character);
+    case '/api/play': return worlds.play(b.token, b.character, b.seed);
+    case '/api/act': {
+      const inputs = Array.isArray(b.inputs) ? b.inputs.filter((x): x is string => typeof x === 'string') : [typeof b.input === 'string' ? b.input : 'look'];
+      return worlds.act(b.token, b.character, b.seed, inputs, () => allowed(who));
+    }
+    case '/api/poll': return worlds.poll(b.token, b.character, b.seed);
+    case '/api/leave': return worlds.leave(b.token, b.character, b.seed);
+  }
+  return { error: 'no such call' };
+}
+
 export const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url ?? '/', 'http://x').pathname;
@@ -142,6 +177,17 @@ export const server = createServer(async (req, res) => {
       const input = typeof b.input === 'string' ? b.input.slice(0, 500) : '';
       return json(res, 200, getSession(b.id).send(input));
     }
+    if (path === '/api/sync' && req.method === 'GET') {
+      const q = new URL(req.url ?? '/', 'http://x').searchParams;
+      return json(res, 200, worlds.sync(q.get('seed'), Math.max(0, Number(q.get('since')) || 0)));
+    }
+    if (req.method === 'POST' && SHARED_CALLS.has(path)) {
+      const b = await body(req);
+      const who = typeof b.token === 'string' ? b.token : 'anon:' + (req.socket.remoteAddress ?? '');
+      if (!allowed(who)) return json(res, 429, { error: 'slow down' });
+      const r = shared(path, b, who);
+      return json(res, r && typeof r === 'object' && 'error' in r ? (r.error === 'no such account' || r.error === 'no such character' ? 403 : 400) : 200, r);
+    }
     if (path.startsWith('/api/')) return json(res, 404, { error: 'no such call' });
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
     serveStatic(req, res);
@@ -152,7 +198,13 @@ export const server = createServer(async (req, res) => {
 
 /** The world clock keeps running with no players: every few minutes each loaded world writes its chronicle up to now. */
 const WORLD_TICK_MS = 10 * 60 * 1000;
-setInterval(() => { for (const s of sessions.values()) { try { s.tick(); } catch (e) { console.error('world tick failed:', (e as Error).message); } } }, WORLD_TICK_MS).unref();
+setInterval(() => {
+  for (const s of sessions.values()) { try { s.tick(); } catch (e) { console.error('world tick failed:', (e as Error).message); } }
+  try { worlds.tick(); } catch (e) { console.error('shared world tick failed:', (e as Error).message); }
+}, WORLD_TICK_MS).unref();
+/** Shared worlds are written a moment after they change; write them now when the server stops. */
+if (!process.env.ALLQUERY_NO_LISTEN) for (const sig of ['SIGINT', 'SIGTERM'] as const) process.once(sig, () => { try { worlds.flushAll(); } finally { process.exit(0); } });
+export { worlds };
 
 if (!process.env.ALLQUERY_NO_LISTEN) {
   server.listen(PORT, HOST, () => {

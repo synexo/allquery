@@ -1,10 +1,11 @@
 /**
- * The two ways the web client reaches a world. Both implement the shared
- * Session protocol, so the UI never knows which one it is talking to, and an
- * app port can reuse either.
+ * The three ways the web client reaches a world: in this page, on a server
+ * alone, or in a world shared with other players. All implement the Session
+ * protocol, so the UI never knows which one it is talking to, and an app port
+ * can reuse any of them.
  */
 import packFiles from 'virtual:allquery-packs';
-import { createSessionCore, registryFrom, newSecretKey, secretKeyFromHex, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type Save, type Session, type TurnResult } from '../../engine/index.js';
+import { createSessionCore, registryFrom, newSecretKey, secretKeyFromHex, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type Message, type Save, type Session, type TurnResult } from '../../engine/index.js';
 import { systems } from '../../systems/index.js';
 
 const KEY = (s: string) => 'allquery:save/1:' + s;
@@ -49,16 +50,22 @@ export function localSession(): Session {
   };
 }
 
-/** The engine runs on the Allquery server; the page only shows messages. */
-export async function remoteSession(base = ''): Promise<Session | null> {
+/** What the server says about itself, or null when no matching server answers. */
+export async function hello(base = ''): Promise<Hello | null> {
   try {
     const r = await fetch(base + '/api/hello');
     if (!r.ok) return null;
-    const hello = (await r.json()) as Hello;
-    if (hello.name !== 'allquery' || hello.protocol > PROTOCOL_VERSION) return null;
+    const h = (await r.json()) as Hello;
+    if (h.name !== 'allquery' || h.protocol > PROTOCOL_VERSION) return null;
     // Packs differ from this page's? The server is the authority, so it runs the world either way.
-    if (hello.packs !== registry.hash()) console.info('Allquery: server packs differ from this page; the server runs the world.');
+    if (h.packs !== registry.hash()) console.info('Allquery: server packs differ from this page; the server runs the world.');
+    return h;
   } catch { return null; }
+}
+
+/** The engine runs on the Allquery server, a world for this browser alone; the page only shows messages. */
+export async function remoteSession(base = ''): Promise<Session | null> {
+  if (!(await hello(base))) return null;
   let id = ls.get('allquery:session');
   const post = async (path: string, body: unknown): Promise<TurnResult & { id?: string }> => {
     const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -77,6 +84,67 @@ export async function remoteSession(base = ''): Promise<Session | null> {
       const r = await post('/api/send', { id, input });
       ls.set('allquery:last', r.status.seed);
       return r;
+    },
+  };
+}
+
+/**
+ * A world shared with other players on the server. This browser keeps its
+ * account token and character; the first time, the player's next line becomes
+ * their character's name. The server paces busy places (\`wait\`), and talk
+ * from others arrives through poll().
+ */
+export function sharedSession(base = ''): Session {
+  let token = ls.get('allquery:account'), character = ls.get('allquery:character'), seed = lastSeed();
+  let naming = false, until = 0;
+  const post = async <T>(path: string, body: unknown): Promise<T & { error?: string }> => {
+    const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.status === 429) return { error: 'Too many at once. Wait a moment.' } as T & { error?: string };
+    return r.json();
+  };
+  const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+  const say = (text: string, style: 'dim' | 'hint' | 'text' = 'dim'): TurnResult => ({
+    messages: [{ kind: 'text', style, text } as Message], queries: [],
+    status: { seed, region: '', x: 0, y: 0, z: 0, v: 0, changes: 0, woke: false, law: 'sanctuary', hour: 0 },
+  });
+  async function play(): Promise<TurnResult> {
+    const r = await post<TurnResult>('/api/play', { token, character, seed });
+    if (r.error) { ls.set('allquery:character', ''); character = null; naming = true; return say('Your character is gone from this server. What will you be called?', 'hint'); }
+    ls.set('allquery:last', r.status.seed);
+    return r;
+  }
+  return {
+    where: 'shared',
+    async open(s) {
+      seed = s;
+      if (!token) {
+        const a = await post<{ token: string }>('/api/account', {});
+        if (a.error || !a.token) return say('The server would not make an account just now (' + (a.error ?? 'no answer') + ').');
+        token = a.token; ls.set('allquery:account', token);
+      }
+      if (!character) { naming = true; return say('You share this world with others. What will you be called?', 'hint'); }
+      return play();
+    },
+    async send(input) {
+      if (naming) {
+        const c = await post<{ id: string }>('/api/character', { token, name: input });
+        if (c.error) return say(c.error, 'hint');
+        character = c.id; ls.set('allquery:character', character); naming = false;
+        return play();
+      }
+      if (Date.now() < until) await sleep(until - Date.now());
+      for (;;) {
+        const r = await post<TurnResult>('/api/act', { token, character, seed, input });
+        if (r.error) return say(r.error);
+        if (!r.wait) return r;
+        until = Date.now() + r.wait;
+        await sleep(r.wait);
+      }
+    },
+    async poll() {
+      if (!token || !character || naming) return [];
+      const r = await post<{ messages: Message[] }>('/api/poll', { token, character, seed });
+      return r.messages ?? [];
     },
   };
 }
