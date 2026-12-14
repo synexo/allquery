@@ -76,6 +76,35 @@ export interface Life {
   past?: string[];
   /** The last room the tick looked at for traps and arrivals. */
   lastTick?: string;
+  // ----- stage 5 -----
+  /** The name they go by now, if not their own (moderated player text), and names gone by before. */
+  alias?: string;
+  aliases?: string[];
+  /** Tongues they speak (culture names), and practice toward ones they are learning. */
+  tongues?: string[];
+  tongueXp?: Record<string, number>;
+  /** Who travels with them: tamed creatures and hired people. */
+  companions?: Companion[];
+  /** The realm whose throne they hold, if any. */
+  rules?: string;
+}
+
+/** A companion (version 5): a bonded creature or a hired person, with loyalty, needs and memories. */
+export interface Companion {
+  /** The creature individual's id, or the person's actor id. */
+  id: string;
+  kind: 'creature' | 'person';
+  /** Creature def id, or the person's role. */
+  def: string;
+  name: string;
+  /** World clock when they joined, and when they were last fed or paid. */
+  since: number;
+  fed: number;
+  /** Loyalty when last fed or paid (0 to 10); it falls by a point for each day their needs go unmet. */
+  loyalty: number;
+  /** The wage per week (people only), in `cur`. */
+  wage?: number;
+  cur?: string;
 }
 
 /** A quest a player took on: a real need of a real person (packs/needs). */

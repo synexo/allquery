@@ -14,6 +14,8 @@
  * they woke are drawn from the server's key. Without the key (an offline game)
  * there are no traps and the past stays dark.
  */
+import { lawlessHere } from '../engine/regionals.js';
+import { byOrder, historyText, ruleSentence, rulerNow, rulesHere } from './throne.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -78,6 +80,8 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
   if (!v4(c)) return [];
   const L = lawsHere(c).find((l) => l.act === act);
   if (!L) return [];
+  // version 5: nobody keeps the law in uproar, and a ruler is above their own
+  if (c.version >= 5 && (lawlessHere(c) || rulesHere(c))) return [];
   const h = here(c);
   const seen = !!h.rm.settlement || !!c.actorHere();
   if (!seen) return [];
@@ -102,9 +106,8 @@ function laws(c: GameContext): Line[] {
   const h = here(c);
   if (!h.on) return say('Nobody here talks of laws you can make sense of.');
   const rs = c.world.society.regionSociety(h.rx, h.ry), R = rs.realm;
-  const ruler = c.chronicle.rulerOn(R, today(c));
   const out: Line[] = [{ t: 'title', s: cap(R.title) }];
-  out.push({ t: 'text', s: cap(ruler.name) + ' rules as ' + ruler.title + ', from the ' + R.government.seat + ' in ' + c.world.regionName(...R.seat) + '.' });
+  out.push({ t: 'text', s: ruleSentence(c, R) });
   const ls = rs.laws;
   if (!ls.length) out.push({ t: 'text', s: 'Out here the law is thin; nobody enforces much.' });
   for (const l of ls) out.push({ t: 'text', s: l.line + (l.where === 'settlement' ? ' (in towns)' : '') });
@@ -134,7 +137,7 @@ function news(c: GameContext): Line[] {
   for (const t of travellersHere(c)) if (t.w.phase !== 'robbed') out.push({ t: 'npc', s: travellerLine(c, t, 'talk') });
   // the realm's recent history, and plagues near
   const R = c.world.society.realmOf(h.rx, h.ry);
-  for (const e of c.chronicle.events(R, Math.max(0, today(c) - SEASON_DAYS), today(c)).slice(-3)) out.push({ t: 'text', s: e.text });
+  for (const e of c.chronicle.events(R, Math.max(0, today(c) - SEASON_DAYS), today(c), c.store).slice(-3)) out.push({ t: 'text', s: historyText(c, e.text) });
   for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c))) out.push({ t: 'text', s: e.outbreak.disease.line });
   const wars = c.chronicle.warsOf(R, today(c));
   if (wars.length) out.push({ t: 'text', s: 'There is war with ' + list(wars.map((w) => w.name)) + '.' });
@@ -543,13 +546,13 @@ function history(c: GameContext): Line[] {
   const R = c.world.society.realmOf(h.rx, h.ry);
   const out: Line[] = [{ t: 'title', s: 'The chronicle of ' + R.name }];
   const written = c.chronicle.recorded(c.store, R.id);
-  const rows = written.length ? written : c.chronicle.events(R, today(c) - 2 * 48, today(c));
+  const rows = written.length ? written : c.chronicle.events(R, today(c) - 2 * 48, today(c), c.store);
   const y0 = c.chronicle.yearOf(today(c));
   const when = (day: number) => { const n = y0 - c.chronicle.yearOf(day); return n <= 0 ? 'This year' : n === 1 ? 'Last year' : n + ' years ago'; };
-  for (const e of rows.slice(-8)) out.push({ t: 'text', s: when(e.day) + ': ' + e.text });
+  for (const e of rows.slice(-8)) out.push({ t: 'text', s: when(e.day) + ': ' + historyText(c, e.text) });
   if (!rows.length) out.push({ t: 'text', s: 'Nothing worth writing down has happened in living memory.' });
-  const ruler = c.chronicle.rulerOn(R, today(c));
-  out.push({ t: 'dim', s: 'Now ' + ruler.name + ' rules as ' + ruler.title + '.' });
+  const r = rulerNow(c, R);
+  out.push({ t: 'dim', s: r.vacant ? ruleSentence(c, R, r) : r.player === c.player.id ? 'Now you rule as ' + r.title + '.' : 'Now ' + r.name + ' rules as ' + r.title + '.' });
   return out;
 }
 
@@ -660,8 +663,8 @@ export function boardText(c: GameContext, kind: string): Line[] | null {
   if (!h.on) return null;
   if (kind === 'notice board') {
     const ls = lawsHere(c);
-    const R = c.world.society.realmOf(h.rx, h.ry), ruler = c.chronicle.rulerOn(R, today(c));
-    return [{ t: 'title', s: 'By order of ' + ruler.name + ', ' + ruler.title + ' of ' + R.name },
+    const R = c.world.society.realmOf(h.rx, h.ry);
+    return [{ t: 'title', s: byOrder(c, R) },
       ...(ls.length ? ls.map((l) => ({ t: 'text' as const, s: l.line })) : [{ t: 'text' as const, s: 'The board is bare of laws; only old nail holes.' }])];
   }
   // the market board: what merchants bring this week, and where the money went

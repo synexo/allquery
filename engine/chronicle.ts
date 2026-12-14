@@ -33,9 +33,24 @@ export interface DiseaseDef {
   [k: string]: unknown;
 }
 
-export interface Ruler { realm: string; n: number; name: string; title: string; from: number; to: number }
+export interface Ruler {
+  realm: string; n: number; name: string; title: string; from: number; to: number;
+  /** Version 5 realms: how the reign began (an heir, a coup, a claim on an empty throne). */
+  how?: 'heir' | 'coup' | 'claim';
+  /** A player who holds the throne (their name is read when shown, never stored). */
+  player?: string;
+  /** The throne stands empty: the fallen ruler, how they fell, and the heir who will be crowned if nobody claims it. */
+  vacant?: { fallen: string; how: string; heir: string; by: string };
+}
+/** Days an empty throne waits for a claimant before the heir is crowned. */
+export const VACANCY_DAYS = 3;
+/** Chance a reign in a version 5 realm began with a coup. */
+export const COUP_CHANCE = 0.2;
+/** A throne event (props on `throne:<realm>`): a reign that fell, and a claim on the empty throne after it. */
+export interface ThroneFell { day: number; by: string; how: string }
+export interface ThroneClaim { day: number; by: string; title: string }
 export interface Outbreak { id: string; disease: Resolved<DiseaseDef>; realm: string; origin: [number, number]; start: number }
-export interface HistoryEntry { realm: string; day: number; kind: 'crowned' | 'war' | 'peace' | 'outbreak'; text: string; key: string }
+export interface HistoryEntry { realm: string; day: number; kind: 'crowned' | 'fell' | 'war' | 'peace' | 'outbreak'; text: string; key: string }
 
 export function createChronicle(S: number, reg: Registry, society: Society) {
   const memo = new Map<string, unknown>();
@@ -66,6 +81,42 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     const alt = r() < 0.5;
     const name = society.personName(R.culture, r);
     return { realm: R.id, n, name, title: (alt ? R.government.rulerAlt : R.government.ruler), from, to: from + reignLength(R.id, n) };
+  }
+
+  /**
+   * Who holds a realm's throne on a day, with what players did to it (version 5
+   * realms). The closed-form reigns stand until a reign falls (`fell:<n>` on
+   * `throne:<realm>`): the throne stands empty for VACANCY_DAYS, then goes to
+   * whoever claimed it (`claim:<n>`), or else to the heir, and the closed form
+   * carries on from there. A reign in a version 5 realm may have begun by a coup
+   * (its own stream), which changes how history tells it, not when. Realms drawn
+   * before version 5 answer exactly as rulerOn.
+   */
+  function rulerAt(R: Realm, day: number, store?: { propsOf(id: string): [string, unknown][] }): Ruler {
+    if (R.v < 5) return rulerOn(R, day);
+    const coup = (n: number) => n > 0 && draw(S, 'coup', R.id, 'reign:' + n) < COUP_CHANCE;
+    const named = (r: Ruler): Ruler => ({ ...r, how: coup(r.n) ? 'coup' : 'heir' });
+    const ev = new Map(store ? store.propsOf('throne:' + R.id) : []);
+    const falls = [...ev.entries()].filter(([k]) => k.startsWith('fell:')).map(([, v]) => v as ThroneFell).sort((a, b) => a.day - b.day);
+    if (!falls.length) return named(rulerOn(R, day));
+    let cur = named(rulerOn(R, Math.min(day, falls[0]!.day)));
+    for (let guard = 0; guard < 100000; guard++) {
+      const f = ev.get('fell:' + cur.n) as ThroneFell | undefined;
+      if (f && f.day >= cur.from && f.day < cur.to) {
+        if (day < f.day) return { ...cur, to: f.day };
+        const cl = ev.get('claim:' + cur.n) as ThroneClaim | undefined;
+        const end = cl && cl.day < f.day + VACANCY_DAYS ? cl.day : f.day + VACANCY_DAYS;
+        const heir = ruler(R, cur.n + 1, end);
+        if (day < end) return { realm: R.id, n: cur.n, name: 'the regency council', title: 'regents for the empty throne', from: f.day, to: end, vacant: { fallen: cur.player ? '{player:' + cur.player + '}' : cur.name, how: f.how, heir: heir.name, by: f.by } };
+        cur = cl && cl.day === end
+          ? { realm: R.id, n: cur.n + 1, name: '{player:' + cl.by + '}', title: cl.title, from: end, to: Infinity, how: 'claim', player: cl.by }
+          : { ...heir, how: 'heir' };
+        continue;
+      }
+      if (day < cur.to) return cur;
+      cur = named(ruler(R, cur.n + 1, cur.to));
+    }
+    return cur;
   }
 
   // ---------- relations, wars and fortune ----------
@@ -150,11 +201,23 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
   }
 
   /** What one realm's chronicle says happened on the days from..to (inclusive), in order. */
-  function events(R: Realm, from: number, to: number): HistoryEntry[] {
+  function events(R: Realm, from: number, to: number, store?: { propsOf(id: string): [string, unknown][] }): HistoryEntry[] {
     const out: HistoryEntry[] = [];
     // crownings
-    let rl = rulerOn(R, from);
-    for (;;) {
+    if (R.v >= 5) {
+      // version 5 realms: coups, fallen rulers, empty thrones and claims
+      let rl = rulerAt(R, from, store);
+      for (let guard = 0; guard < 10000; guard++) {
+        if (rl.from >= from && rl.from <= to) {
+          if (rl.vacant) out.push({ realm: R.id, day: rl.from, kind: 'fell', key: 'fell:' + rl.n, text: cap(rl.vacant.fallen) + ' ' + (rl.vacant.how === 'abdicated' ? 'gave up the throne' : rl.vacant.how === 'died' ? 'died' : 'was slain') + ', and the throne of ' + R.name + ' stood empty.' });
+          else if (rl.how === 'claim') out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' claimed the empty throne and was crowned ' + rl.title + ' of ' + R.name + '.' });
+          else if (rl.how === 'coup') out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' seized the throne of ' + R.name + ' in a coup and took the title of ' + rl.title + '.' });
+          else out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' was crowned ' + rl.title + ' of ' + R.name + '.' });
+        }
+        if (rl.to > to) break;
+        rl = rulerAt(R, rl.to, store);
+      }
+    } else for (let rl = rulerOn(R, from); ;) {
       if (rl.from >= from && rl.from <= to) out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' was crowned ' + rl.title + ' of ' + R.name + '.' });
       if (rl.to > to) break;
       rl = ruler(R, rl.n + 1, rl.to);
@@ -199,7 +262,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     // history is written from two years before anyone first came, so ticking daily or once a decade writes the same
     const from = first - 2 * YEAR_DAYS;
     for (const R of [...realms.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
-      for (const e of events(R, from, today)) {
+      for (const e of events(R, from, today, store)) {
         if (done.has(R.id + '|' + e.key)) continue;
         store.record({ op: "history", realm: R.id, day: e.day, kind: e.kind, key: e.key, text: e.text }, 'world', nowMs, gv);
         done.add(R.id + '|' + e.key);
@@ -214,7 +277,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     return store.log.filter((d) => d.op === 'history' && (d as { realm?: string }).realm === realm).map((d) => { const h = d as unknown as HistoryEntry; return { realm, day: Number(h.day), kind: h.kind, key: String(h.key), text: String(h.text) }; }).sort((a, b) => a.day - b.day);
   }
 
-  return { rulerOn, relation, warsOf, epidemicsAt, illness, fortune, events, worldTick, recorded, yearOf, outbreaksOf };
+  return { rulerOn, rulerAt, relation, warsOf, epidemicsAt, illness, fortune, events, worldTick, recorded, yearOf, outbreaksOf };
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

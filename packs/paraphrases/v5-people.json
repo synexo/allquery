@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 5,
+  "description": "Paraphrases for the verbs of people (version 5).",
+  "entries": [
+    {
+      "id": "goby",
+      "verb": "goby",
+      "phrases": [
+        "i want to go by a different name",
+        "call me {person} from now on",
+        "introduce myself as someone else",
+        "use a false name",
+        "i'll go by my own name again",
+        "change what people call me"
+      ]
+    },
+    {
+      "id": "disguise",
+      "verb": "disguise",
+      "phrases": [
+        "put on my disguise",
+        "hide my face so nobody knows me",
+        "wear the mask so they don't recognise me",
+        "disguise myself before going into town",
+        "make myself unrecognisable"
+      ]
+    },
+    {
+      "id": "tongues",
+      "verb": "tongues",
+      "phrases": [
+        "what languages do i speak",
+        "what tongue do people speak here",
+        "can i understand them",
+        "which languages am i learning",
+        "do they speak my language here"
+      ]
+    },
+    {
+      "id": "tame",
+      "verb": "tame",
+      "phrases": [
+        "tame the {creature}",
+        "make the {creature} my pet",
+        "befriend the {creature} with some food",
+        "win the {creature} over",
+        "get the {creature} to follow me"
+      ]
+    },
+    {
+      "id": "hire",
+      "verb": "hire",
+      "phrases": [
+        "hire {person} to come with me",
+        "pay {person} to travel with me",
+        "employ {person} as a guard",
+        "take {person} on as a companion",
+        "recruit someone to come along"
+      ]
+    },
+    {
+      "id": "feed",
+      "verb": "feed",
+      "phrases": [
+        "feed my pet",
+        "give my companion something to eat",
+        "feed the {creature} that follows me",
+        "my pet looks hungry, give it food"
+      ]
+    },
+    {
+      "id": "dismiss",
+      "verb": "dismiss",
+      "phrases": [
+        "send my pet away",
+        "let my companion go",
+        "dismiss {person}",
+        "i don't need you anymore, go home",
+        "release my pet back into the wild"
+      ]
+    },
+    {
+      "id": "companions",
+      "verb": "companions",
+      "phrases": [
+        "who is travelling with me",
+        "how is my pet",
+        "how loyal are my companions",
+        "show my companions",
+        "is my hireling happy"
+      ]
+    },
+    {
+      "id": "assassinate",
+      "verb": "assassinate",
+      "phrases": [
+        "kill the ruler",
+        "murder the king",
+        "assassinate the queen",
+        "do away with the king",
+        "strike down the ruler of this realm"
+      ]
+    },
+    {
+      "id": "claim",
+      "verb": "claim",
+      "phrases": [
+        "claim the empty throne",
+        "make myself ruler",
+        "take the throne for myself",
+        "crown myself king",
+        "claim the throne as queen"
+      ]
+    },
+    {
+      "id": "abdicate",
+      "verb": "abdicate",
+      "phrases": [
+        "give up the throne",
+        "i don't want to rule anymore",
+        "step down as ruler",
+        "renounce my crown"
+      ]
+    },
+    {
+      "id": "court",
+      "verb": "court",
+      "phrases": [
+        "who sits on the throne",
+        "show me the court",
+        "is the throne empty",
+        "where does the court sit",
+        "tell me about the throne"
+      ]
+    }
+  ]
+}

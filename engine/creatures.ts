@@ -88,7 +88,8 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     const [lo, hi] = C.group ?? [1, 1];
     const n = int(stream(S, 'creature:' + C.id, lairId + '~' + gen, 'group'), lo, hi);
     const out: string[] = [];
-    for (let i = 0; i < n; i++) { const id = lairId + '~' + gen + '.' + i; if (!store.prop(id, 'dead')) out.push(id); }
+    // a creature someone tamed (version 5) travels with them, not with its lair
+    for (let i = 0; i < n; i++) { const id = lairId + '~' + gen + '.' + i; if (!store.prop(id, 'dead') && !store.prop(id, 'tamed')) out.push(id); }
     return out;
   }
 

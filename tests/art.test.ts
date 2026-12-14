@@ -66,7 +66,8 @@ describe('part kits and palettes', () => {
     }
     for (const T of reg.at<{ id: string; beast?: Record<string, string> }>('travellers', AV)) for (const w of Object.values(T.beast ?? {})) expect(kit.beast(w), T.id + ': ' + w).not.toBeNull();
     for (const S of reg.at<StateDef>('states', AV)) expect(kit.part('overlay:state:' + S.id), S.id).not.toBeNull();
-    for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'snare:set', 'house:owned', 'plague:mark', 'boss:crown', 'sick', 'carved', 'lore:stone', 'lore:earth', 'art:work', 'festival']) expect(kit.part('overlay:' + m), m).not.toBeNull();
+    for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'snare:set', 'house:owned', 'plague:mark', 'boss:crown', 'sick', 'carved', 'lore:stone', 'lore:earth', 'art:work', 'festival', 'unrest']) expect(kit.part('overlay:' + m), m).not.toBeNull();
+    for (const E of reg.at<{ id: string; mark?: string }>('regionals', AV)) if (E.mark) expect(kit.part('overlay:' + E.mark), E.id).not.toBeNull();
     for (const G of reg.at<{ id: string }>('genres', AV)) expect(reg.at<{ id: string }>('palettes', AV).some((p) => p.id === 'genre:' + G.id), G.id).toBe(true);
     for (const w of reg.at<{ id: string }>('weather', AV)) expect(kit.weather(w.id), w.id).not.toBeNull();
     for (const b of reg.at<BiomeDef>('biomes', AV)) expect(reg.at<{ id: string }>('palettes', AV).some((p) => p.id === 'biome:' + b.id), b.id).toBe(true);
@@ -116,7 +117,7 @@ describe('gate: every scene feature has a visual', () => {
     expect(differs(c, land({ creatures: [{ id: 'c', kind: 'wolf', tags: ['beast'], boss: true }] }))).toBe(true);
   });
   it('marks on the scene', () => {
-    for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'house:owned', 'plague:mark', 'carved', 'lore:stone', 'lore:earth', 'art:work', 'festival']) expect(differs(base, land({ marks: [m] })), m).toBe(true);
+    for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'house:owned', 'plague:mark', 'carved', 'lore:stone', 'lore:earth', 'art:work', 'festival', 'unrest']) expect(differs(base, land({ marks: [m] })), m).toBe(true);
   });
   it('rarity: every tier above plain', () => {
     for (const t of TIERS) if (t !== 'plain') expect(differs(base, land({ rarity: t })), t).toBe(true);

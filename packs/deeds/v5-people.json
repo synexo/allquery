@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 5,
+  "description": "Deeds of people (version 5): killing a ruler, claiming a throne, and taming an animal.",
+  "entries": [
+    {
+      "id": "regicide",
+      "values": {
+        "cruelty": 2,
+        "lawfulness": -3,
+        "loyalty": -2,
+        "valour": 1
+      },
+      "verbs": [
+        "slew",
+        "murdered",
+        "cut down"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} in their own hall"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "claim-throne",
+      "values": {
+        "valour": 1,
+        "lawfulness": 1
+      },
+      "verbs": [
+        "claimed",
+        "seized",
+        "took"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} with the court on its knees"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "tame",
+      "values": {
+        "mercy": 1
+      },
+      "verbs": [
+        "tamed",
+        "won over"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} that would kill a grown man"
+      ],
+      "spreads": false
+    }
+  ]
+}

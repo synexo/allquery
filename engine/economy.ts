@@ -11,6 +11,7 @@
  *   by `pay` deltas: it appears from named faucets, leaves through sinks, and
  *   no other account can go below zero, so nothing is paid twice.
  */
+import { priceMultHere } from './regionals.js';
 import type { GameContext } from './game.js';
 import type { Registry } from './packs.js';
 import type { GenreDef, KindDef, ValueDef } from './types.js';
@@ -60,7 +61,8 @@ export function scarcity(c: GameContext, shopId: string, K: KindDef, madeHere: s
   const g = c.world.room(x, y, 0).genre;
   if (g === 'high-fantasy' && (K.tags ?? []).includes('tech')) s = 1.5;
   if (g === 'post-apocalypse' && (K.tags ?? []).includes('magic')) s = 1.5;
-  return s * (0.9 + 0.2 * draw(c.world.S, 'price', shopId, K.id));
+  // version 5: a regional event (a crowning, uproar, a beast slain) moves prices for a while
+  return s * (0.9 + 0.2 * draw(c.world.S, 'price', shopId, K.id)) * (c.version >= 5 ? priceMultHere(c) : 1);
 }
 
 /** The price a shop sells at and the price it buys at. Buying is always below selling. */

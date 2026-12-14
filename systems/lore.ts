@@ -32,6 +32,8 @@ import type { Art4 } from '../engine/art/scene.js';
 import { loreHooks, LORE_YEAR } from '../engine/lore.js';
 import { v5 } from '../engine/powerplay.js';
 import { recordDeed, rumoursAt } from '../engine/rumours.js';
+import { barrierHere, practise, recognised } from './identity.js';
+import { rulerNow, toppled } from './throne.js';
 import { worldDay } from '../engine/calendar.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import { journalAdd } from '../engine/life.js';
@@ -183,7 +185,11 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
   let about: string | null = null;
   if (D.about === 'history') about = c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null;
   else if (D.about === 'god') { const g = c.world.powers.patronAt(h.rx, h.ry); about = g ? g.name + ', ' + c.world.powers.titleOf(g, genre) + ',' : null; }
-  else if (D.about === 'ruler') { const R = c.world.society.realmOf(h.rx, h.ry); const r = c.chronicle.rulerOn(R, today(c)); about = r.name + ', who rules as ' + r.title; }
+  else if (D.about === 'ruler') {
+    const R = c.world.society.realmOf(h.rx, h.ry), r = rulerNow(c, R), down = toppled(c, R);
+    about = r.vacant ? r.vacant.fallen + ', who ruled until lately' : r.player === c.player.id ? 'you, who rule as ' + r.title : r.name + ', who rules as ' + r.title;
+    if (down && !r.vacant) return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') + ' Beside it, the likeness of ' + down + ' has been torn down.' };
+  }
   else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant'); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
@@ -272,6 +278,12 @@ function legends(c: GameContext, i: Intent): Line[] {
   }
   const someone = c.actorHere();
   if (!someone && !h.rm.settlement) return say('There is nobody here to tell you old stories. Try a town.');
+  const barrier = barrierHere(c);
+  if (barrier) {
+    const learned = practise(c, barrier);
+    if (!learned.length) return [{ t: 'text', s: 'The old stories here are told in ' + barrier + '. You catch a name or two, no more.' }, { t: 'dim', s: 'Keep listening and you will pick it up, or carry something that translates.' }];
+    return [...learned, ...legends(c, i)];
+  }
   const out: Line[] = [{ t: 'title', s: 'What people tell here' }];
   const ls = L.legendsAt(h.rx, h.ry, c.version).slice(0, 3);
   for (const l of ls) {
@@ -310,7 +322,7 @@ function holidays(c: GameContext): Line[] {
 export function titlesIn(c: GameContext, rx: number, ry: number, pid = c.player.id): TitleDef[] {
   if (!v5(c)) return [];
   const n: Record<string, number> = {};
-  for (const r of rumoursAt(c, rx, ry)) if (r.deed.who === pid) n[r.deed.act] = (n[r.deed.act] ?? 0) + 1;
+  for (const r of rumoursAt(c, rx, ry)) if (r.deed.who === pid && (pid !== c.player.id || recognised(c, r.deed, rx, ry))) n[r.deed.act] = (n[r.deed.act] ?? 0) + 1;
   return c.registry.all<TitleDef>('titles').filter((t) => (n[t.act] ?? 0) >= t.min).sort((a, b) => b.rank - a.rank || (a.id < b.id ? -1 : 1));
 }
 function titles(c: GameContext): Line[] {

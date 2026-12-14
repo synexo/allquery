@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 5,
+  "description": "Pictures for people (version 5): disguises, translators, the seal of office, and the smoke of a realm in uproar.",
+  "entries": [
+    {
+      "id": "thing:false-beard",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        ".k....k.",
+        ".kaaaak.",
+        ".aaaaaa.",
+        "..aaaa..",
+        "..aaaa..",
+        "...aa..."
+      ],
+      "kinds": [
+        "false beard"
+      ]
+    },
+    {
+      "id": "thing:cowl",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..k11k..",
+        ".k1kk1k.",
+        ".k1kk1k.",
+        ".k1111k.",
+        "k111111k",
+        "k111111k",
+        "kkkkkkkk"
+      ],
+      "kinds": [
+        "hooded cowl"
+      ]
+    },
+    {
+      "id": "thing:domino",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "kkkkkkkk",
+        "kk.kk.kk",
+        "kkkkkkkk",
+        "........",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "domino mask"
+      ]
+    },
+    {
+      "id": "thing:holo-mask",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..wwww..",
+        ".w1111w.",
+        ".w.11.w.",
+        ".w1111w.",
+        ".w1aa1w.",
+        "..wwww..",
+        "........"
+      ],
+      "kinds": [
+        "holo-mask"
+      ]
+    },
+    {
+      "id": "thing:phrasebook",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".kkkkkk.",
+        ".k2222k.",
+        ".k2ww2k.",
+        ".k2222k.",
+        ".k2ww2k.",
+        ".kkkkkk.",
+        "........"
+      ],
+      "kinds": [
+        "phrasebook"
+      ]
+    },
+    {
+      "id": "thing:translator-bud",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...kk...",
+        "..k11k..",
+        "..k1wk..",
+        "..k11k..",
+        "...kk...",
+        "....k...",
+        "........"
+      ],
+      "kinds": [
+        "translator bud"
+      ]
+    },
+    {
+      "id": "thing:seal",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...kk...",
+        "..k11k..",
+        "..k11k..",
+        ".kkkkkk.",
+        "k1a11a1k",
+        "k111111k",
+        ".kkkkkk."
+      ],
+      "kinds": [
+        "seal of office"
+      ]
+    },
+    {
+      "id": "overlay:unrest",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..a.....",
+        "..aa....",
+        ".aaa..k.",
+        ".a1a.k..",
+        "..a.k...",
+        "...k....",
+        "..k.....",
+        "kkkkkkkk"
+      ],
+      "mark": "unrest"
+    }
+  ]
+}

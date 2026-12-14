@@ -33,7 +33,23 @@ export const DISTORT_CHANCE = 0.35;
 export interface DeedDef { id: string; values: Record<string, number>; verbs: string[]; sizes: string[]; spreads: boolean; [k: string]: unknown }
 export interface DistortionDef { id: string; weight: number; field: 'size' | 'verb' | 'where' | 'who'; line: string; [k: string]: unknown }
 
-export interface DeedDelta { did: string; by: string; t: number; act: string; who: string; at: string; what: string; place: string }
+export interface DeedDelta {
+  did: string; by: string; t: number; act: string; who: string; at: string; what: string; place: string;
+  /** Version 5: the disguise worn (its kind) and the name gone by, if any, when it was done. */
+  mask?: string; as?: string;
+}
+
+/**
+ * Identity (version 5, systems/identity.ts sets these): what a player looks
+ * like now, and whether people in a region who have heard of a deed see that
+ * it was them. News of a masked deed tells of the mask, not the face; a deed
+ * done barefaced is pinned on you unless you're disguised now and nobody sees
+ * through it.
+ */
+export const identityHooks: {
+  look?: (c: GameContext) => { mask: string | null; as: string | null };
+  recognised?: (c: GameContext, d: DeedDelta, rx: number, ry: number) => boolean;
+} = {};
 export interface Rumour {
   deed: DeedDelta; def: Resolved<DeedDef>;
   /** When it reached the listener (clock ms) and how many regions it came. */
@@ -50,7 +66,8 @@ export function recordDeed(c: GameContext, act: string, what: string, place?: st
   if (!D) return;
   const [x, y] = c.pos();
   const rm = c.world.room(x, y, 0);
-  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name });
+  const look = c.version >= 5 ? identityHooks.look?.(c) : undefined;
+  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name, ...(look?.mask ? { mask: look.mask } : {}), ...(look?.as ? { as: look.as } : {}) });
 }
 
 const regionOfKey = (k: string): [number, number] => { const [x, y] = k.split(',').map(Number) as [number, number]; return [Math.floor(x / REGION_SIZE), Math.floor(y / REGION_SIZE)]; };
@@ -88,7 +105,7 @@ export function rumourAt(c: GameContext, d: DeedDelta, rx: number, ry: number, n
   }
   // a planted rumour is told as it was whispered: nobody knows who started it, and nobody knows if it is true
   if (d.act === 'plant') return { deed: d, def, arrived, hops, text: 'They say ' + d.what + '.', truth: 0, swell: 0 };
-  const who = blur ? 'a stranger' : c.nameOfPlayer(d.who) === 'you' ? 'you' : c.nameOfPlayer(d.who);
+  const who = blur ? 'a stranger' : d.mask ? 'someone in ' + (/^[aeiou]/.test(d.mask) ? 'an ' : 'a ') + d.mask : d.as ? d.as : c.nameOfPlayer(d.who) === 'you' ? 'you' : c.nameOfPlayer(d.who);
   const where = drift ? c.world.regionName(drift[0], drift[1]) : d.place;
   const v = def.verbs[Math.min(verb, def.verbs.length - 1)]!;
   // a verb like 'broke the law in' takes the place itself as its object
@@ -111,6 +128,7 @@ export function standingWith(c: GameContext, weights: Record<string, number>, rx
   let s = 0;
   for (const r of rumoursAt(c, rx, ry, now)) {
     if (r.deed.who !== pid) continue;
+    if (pid === c.player.id && identityHooks.recognised && !identityHooks.recognised(c, r.deed, rx, ry)) continue;
     let v = 0;
     for (const [k, n] of Object.entries(r.def.values)) v += (weights[k] ?? 0) * n;
     s += v * (1 + 0.25 * r.swell);
@@ -138,7 +156,7 @@ export function reputationIn(c: GameContext, rx: number, ry: number, pid = c.pla
   let s = standingWith(c, R.government.weights, rx, ry, pid);
   // a culture's taboo is a grave wrong in its own land
   const C = c.world.society.regionSociety(rx, ry).culture;
-  for (const r of rumoursAt(c, rx, ry)) if (r.deed.who === pid && r.deed.act === C.taboo.act && r.hops <= 1) s -= 3;
+  for (const r of rumoursAt(c, rx, ry)) if (r.deed.who === pid && r.deed.act === C.taboo.act && r.hops <= 1 && !(pid === c.player.id && identityHooks.recognised && !identityHooks.recognised(c, r.deed, rx, ry))) s -= 3;
   return Math.max(-40, Math.min(40, Math.round(s * 4)));
 }
 

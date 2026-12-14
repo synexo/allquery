@@ -31,6 +31,10 @@ export const loreHooks: {
   ask?: (c: import('./game.js').GameContext, a: { name: string; homeRegion?: [number, number] }, words: string[]) => import('./systems.js').Line[] | null;
   feast?: (c: import('./game.js').GameContext, g: Deity) => boolean;
 } = {};
+/** Tongues (systems/identity.ts): asking a person about the old days in a tongue you don't speak. */
+export const tongueHooks: {
+  ask?: (c: import('./game.js').GameContext, a: import('./world.js').Actor, words: string[]) => { lines: import('./systems.js').Line[]; block: boolean } | null;
+} = {};
 /** How far a legend travels (regions), and how many years make a generation. */
 export const LEGEND_RANGE = 8, GENERATION = 30, LEGEND_DRIFT = 0.25;
 /** Days in the world's year (four seasons of twelve days: engine/calendar.ts). */

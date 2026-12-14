@@ -55,7 +55,7 @@ const LIVE_HEARD_FOR = 24 * 60;
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -241,6 +241,8 @@ export function createGame(save: Save, opts: GameOptions) {
   /** The person here now (version 3 people keep hours: someone out in the fields isn't here at noon). */
   function actorIn(rm: Room): Actor | null {
     const a = rm.actor;
+    // version 5: someone hired travels with whoever hired them, not at home
+    if (a && version >= 5 && store.prop(a.id, 'hiredBy')) return null;
     return a && isIn(reg, a, phase(), rm.v, version) ? a : null;
   }
   function actorHere() { return actorIn(W.room(...pos())); }
