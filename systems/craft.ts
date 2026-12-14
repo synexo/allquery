@@ -73,7 +73,7 @@ const known = (c: GameContext, R: RecipeDef) => (c.player.recipes ?? []).include
 
 function recipes(c: GameContext): Line[] {
   if (!v3(c)) return say('You know no recipes yet.');
-  const all = c.registry.all<RecipeDef>('recipes');
+  const all = c.registry.at<RecipeDef>('recipes', c.version);
   const ready = all.filter((R) => !plan(c, R).missing.length);
   const kn = all.filter((R) => known(c, R) && !ready.includes(R));
   const out: Line[] = [];
@@ -88,7 +88,7 @@ function make(c: GameContext, i: Intent): Line[] {
   ensureLife(c);
   const want = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some');
   if (!want.length) return recipes(c);
-  const all = c.registry.all<RecipeDef>('recipes');
+  const all = c.registry.at<RecipeDef>('recipes', c.version);
   const fits = all.filter((R) => want.every((w) => R.makes.split(' ').some((p) => p.startsWith(w)) || R.id.split('-').some((p) => p.startsWith(w))));
   if (!fits.length) return say('You don\'t know how to make ' + an(want.join(' ')) + '.');
   const plans = fits.map((R) => plan(c, R)).sort((a, b) => a.missing.length - b.missing.length);

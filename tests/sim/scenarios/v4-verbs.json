@@ -1,0 +1,21 @@
+{
+  "name": "version 4 verbs: laws, standing, history, the past, stealth, theft and property with nobody near",
+  "seed": "allquery-1",
+  "steps": [
+    { "send": "news", "expect": ["There is nobody out here to tell you news."] },
+    { "send": "laws", "expect": ["The Kingdom of Daramere", "rules as queen", "Theft is punished by a fine"], "expectNot": ["undefined"] },
+    { "send": "standing", "expect": ["How you stand", "You are unknown to the Kingdom of Daramere."] },
+    { "send": "history", "expect": ["The chronicle of Daramere", "was crowned queen of Daramere."] },
+    { "send": "work", "expect": ["There is nobody here to work for."] },
+    { "send": "sneak", "expect": ["You keep low and move quietly."] },
+    { "send": "sneak", "expect": ["You stop creeping and walk openly."] },
+    { "send": "steal", "expect": ["There is nobody here to steal from."] },
+    { "send": "disarm", "expect": ["You find nothing here to disarm."] },
+    { "send": "remember", "expect": ["What you remember", "Dreams may bring something back."] },
+    { "send": "home", "expect": ["You own no house."] },
+    { "send": "pay fine", "expect": ["You owe nothing to the Kingdom of Daramere."] },
+    { "send": "pay upkeep", "expect": ["You have no house here to pay upkeep on."] },
+    { "send": "set snare", "expect": ["You are not carrying a snare."], "expectNot": ["You could try"] },
+    { "send": "status", "expect": ["Purse: 20 Daramere crowns."] }
+  ]
+}

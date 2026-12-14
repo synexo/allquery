@@ -112,6 +112,18 @@ export function createSessionCore(opts: SessionOptions) {
     return result(messages, r.queries);
   }
 
-  return { open, send, status, game: () => game };
+  /**
+   * The world clock between turns (stage 4): the server calls this on a timer
+   * so a world nobody is playing still keeps its chronicle. Saves only when it
+   * wrote something.
+   */
+  function tick(): number {
+    if (!game) return 0;
+    const n = game.worldTick();
+    if (n > 0) opts.storage.store(game.save());
+    return n;
+  }
+
+  return { open, send, status, tick, game: () => game };
 }
 export type SessionCore = ReturnType<typeof createSessionCore>;

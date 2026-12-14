@@ -46,7 +46,7 @@
           "line",
           "act",
           "fine",
-          "order",
+          "minOrder",
           "where"
         ],
         "properties": {
@@ -74,7 +74,7 @@
           "fine": {
             "type": "integer"
           },
-          "order": {
+          "minOrder": {
             "type": "number"
           },
           "where": {

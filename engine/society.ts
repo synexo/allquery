@@ -40,7 +40,7 @@ export interface GovernmentDef extends Entry {
   id: string; word: string; genres: Record<string, number>; title: string; ruler: string; rulerAlt: string;
   currency: string; seat: string; weights: Record<string, number>; laws: string[];
 }
-export interface LawDef extends Entry { id: string; line: string; act: string; fine: number; order: number; where: 'settlement' | 'realm'; rate?: number; abilities?: string[] }
+export interface LawDef extends Entry { id: string; line: string; act: string; fine: number; minOrder: number; where: 'settlement' | 'realm'; rate?: number; abilities?: string[] }
 export interface FactionDef extends Entry { id: string; name: string; genres: string[]; weights: Record<string, number>; line: string }
 export interface VirtueDef extends Entry { id: string; good: string; bad: string }
 
@@ -136,7 +136,7 @@ export function createSociety(S: number, reg: Registry, genres: Genres, regionSi
       }
       if (border && !chance(stream(S, 'realm', rx + ',' + ry, 'border'), 0.5)) border = null;
       const order = orderOf(rx, ry);
-      return { realm, culture: realm.culture, border, laws: realm.laws.filter((l) => order >= l.order) };
+      return { realm, culture: realm.culture, border, laws: realm.laws.filter((l) => order >= l.minOrder) };
     });
   }
 

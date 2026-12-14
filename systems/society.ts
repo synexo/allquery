@@ -302,7 +302,7 @@ function disarm(c: GameContext): Line[] {
 function setThing(c: GameContext, i: Intent): Line[] {
   if (!v4(c)) return say('You set it down.');
   const r = c.resolve(i.object, c.inventory().map((o) => ({ o, where: 'inv' as const })));
-  if ('err' in r) return say(i.object.length ? 'You aren\'t carrying that.' : 'Set what?');
+  if ('err' in r) return say(!i.object.length ? 'Set what?' : i.object.includes('snare') ? 'You are not carrying a snare. You can make one from cord and a stick of wood.' : 'You aren\'t carrying that.');
   const o = r.list[0]!.o;
   if (!o.tags.includes('trap')) return say('The ' + o.name + ' isn\'t something you can set.');
   const [, , z] = c.pos();
@@ -444,7 +444,7 @@ function homeVerb(c: GameContext): Line[] {
 function payVerb(c: GameContext, i: Intent): Line[] {
   const h = here(c);
   if (!h.on) return say('There is nobody here to pay.');
-  const words = i.text.toLowerCase();
+  const words = (i.raw + ' ' + i.text).toLowerCase();
   const cur = localCurrency(c), acct = playerAccount(c.player.id);
   if (/upkeep|house|rent/.test(words) || (!/fine|bounty/.test(words) && houseHere(c) && ownsHere(c))) {
     const H = houseHere(c);
