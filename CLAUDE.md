@@ -343,6 +343,8 @@ npm run intent -- "grab the rock"   # what the advisor's intent model makes of s
 ALLQUERY_SHARDS=4 npm start      # each shared world on 4 region shards in worker threads (auto: one per core but one)
 npm run build && npm run load -- --players 200 --turns 40 --shards 4   # load test against the built server
 npm run wiki                     # rewrite the content wiki in wiki/ from the packs (--check: is it current?)
+npm run balance                  # balance report: origins, roles, weapons, armour, abilities (--out file.md)
+npm run sim -- --bots adventurer --turns 4000 --crowd 0   # how far a goal-driven player gets (goals reached)
 ```
 
 ## Tests: what they are and how to add them
@@ -400,6 +402,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Phone apps and the installable page | `tests/app.test.ts` | you change the page's shell, manifest, service worker or the app wrapper |
 | Dungeons: levels, stairs, doors and keys, lairs, hoards | `tests/dungeons.test.ts` | you add a dungeon theme or change how levels are drawn or joined |
 | Version 8 needs, played through | `tests/needs8.test.ts` | you add a need type or change how one is made real or finished |
+| Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
@@ -416,7 +419,9 @@ unique, and world stats in sane ranges.
   farms), rider (buys a mount and travels), courtier (identity, companions, lore and the throne), engineer (machines and
   producers), banker (banks, debt, fences, war and seers), keeper (breeding, bindings, vessels, age and songs), social (talk,
   parties, guilds, trades, letters), duellist (pvp and duels) and delver (asks the way to dungeons, goes down, unlocks
-  doors). Runs report the deepest level reached. `state.memo` keeps a bot's notes between turns;
+  doors) and adventurer (goal-driven: keeps watered and fed, steps out of hazards, finds a town, works, learns a way,
+  meets needs, buys a light and goes down). Runs report the deepest level reached and the goals reached (`GOALS`:
+  journal kinds that mark a step up, plus 100 coin); add a journal kind there when you add a new step up. `state.memo` keeps a bot's notes between turns;
   `state.me` and `state.others` name the players in a shared world.
 - **A crowd** (`simulateCrowd`, `npm run sim -- --crowd N`): many bots in one shared world taking turns, checked
   for conservation, unique ids, bounds and that a reload shows every player the same room.

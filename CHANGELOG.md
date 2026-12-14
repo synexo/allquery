@@ -5,6 +5,20 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Play and balance testing.
+
+- **A goal-driven bot** (`adventurer` in tools/sim.ts) plays the way a player climbs: it drinks and eats, steps back
+  out of hazard zones, finds a town, works, learns a way, takes on needs and follows where they send it, buys a light
+  and goes down into dungeons. Every run now reports the goals reached (a way learned, a need met, a foe killed, a
+  hoard reached, a home, a throne and more) and the deepest level.
+- **Balance report** (`npm run balance`, tools/balance.ts): what every origin, role, weapon, armour and ability is
+  worth and how each origin and role fares in a fight, with limits in `tests/balance.test.ts`: origins (drawn by
+  chance) within a point of each other, no role a trap, every newcomer able to beat the weakest creatures, gear priced
+  in proportion. A progress limit checks a careful player gets somewhere and doesn't die too often.
+- **Fixed, from the adventurer bot**: training as a netrunner crashed, because the role leans a skill (`hacking`) that
+  no pack defined. The skill now exists (packs/skills/v8.json), and the pack tests check every skill an origin or
+  role names.
+
 Before beta: the content wiki, a quickstart and the full simulated play run.
 
 - **Content wiki** (`npm run wiki`, `tools/wiki.ts`): a page for every kind of pack entry with every entry, all its

@@ -4,6 +4,16 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found before beta
 
+- **The world is harsh for a careful player**: the adventurer bot, which drinks, eats and steps out of hazards, still
+  dies 3 to 6 times per 1000 turns (thirst, cold, hazard zones, bog gas), and in 2500 turns usually reaches one goal.
+  Water is far for a newcomer who starts with no flask and knows no place. Ways to earn and peaceful roads to power
+  (Joseph's picks) are next; a flask or a known spring at the start is worth weighing.
+- **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
+  spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
+  newcomer can't choose an origin. The first reflection could let them trade a point.
+- **"an useful"**: articles go by spelling, not sound. Fixing it changes text that snapshots of seen places hold, so
+  it needs a rule for how pure wording fixes may reach places already seen.
+
 - **Bots seldom advance in free play**: in 44 runs of 6000 turns no bot took a role or finished a quest, kills were 22
   in all, most ended with 0 to 20 coin, and thirst and hunger were most deaths (most bots never look for food or
   water). Goal-driven bots and progression limits in CI are next.

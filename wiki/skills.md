@@ -2,7 +2,7 @@
 
 # Skills
 
-Kind `skills`: 11 entries. [All kinds](README.md).
+Kind `skills`: 12 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `skills`: 11 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/skills/core.json` | v3 | 9 | Skills rise with use. Each leans on one stat; verbs that use it practise it. |
 | `packs/skills/v4.json` | v4 | 2 | Skills of generator version 4. |
+| `packs/skills/v8.json` | v8 | 1 | Skills that systems already used but no pack named: hacking (the netrunner's way and the hack verb). |
 
 ## Fields
 
@@ -24,6 +25,7 @@ Kind `skills`: 11 entries. [All kinds](README.md).
 | Id | Name | Since |
 | --- | --- | --- |
 | [craft](skills.md#craft) | making | v3 |
+| [hacking](skills.md#hacking) | hacking | v8 |
 | [healing](skills.md#healing) | healing | v3 |
 | [locks](skills.md#locks) | locks | v3 |
 | [lore](skills.md#lore) | lore | v3 |
@@ -46,6 +48,18 @@ Since v3. Pack **core** (`packs/skills/core.json`).
 - **verbs**: [make](verbs.md#make), combine
 
 **Named by**: [engine-shift (jobs)](jobs.md#engine-shift), [filter-changing (jobs)](jobs.md#filter-changing), [forge-work (jobs)](jobs.md#forge-work), [loom-work (jobs)](jobs.md#loom-work), [press-work (jobs)](jobs.md#press-work), [scrap-sorting (jobs)](jobs.md#scrap-sorting), [sorting-shift (jobs)](jobs.md#sorting-shift), [guild-apprentice (origins)](origins.md#guild-apprentice), [synthetic (origins)](origins.md#synthetic), [vault-born (origins)](origins.md#vault-born), [gadgeteer (roles)](roles.md#gadgeteer), [tinker (roles)](roles.md#tinker), [charge (sources)](sources.md#charge)
+
+<a id="hacking"></a>
+
+### hacking
+
+Since v8. Pack **core** (`packs/skills/v8.json`).
+
+- **word**: hacking
+- **stat**: [mind](stats.md#mind)
+- **verbs**: [hack](verbs.md#hack)
+
+**Named by**: [netrunner (roles)](roles.md#netrunner)
 
 <a id="healing"></a>
 

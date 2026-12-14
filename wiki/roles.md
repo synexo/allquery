@@ -153,7 +153,7 @@ Since v5. Pack **core** (`packs/roles/v5.json`).
 - **word**: netrunner
 - **genres**: [cyberpunk](genres.md#cyberpunk)
 - **stats**: [mind](stats.md#mind) 1, [reflex](stats.md#reflex) 1
-- **skills**: hacking 2
+- **skills**: [hacking](skills.md#hacking) 2
 - **spells**: [overload](spells.md#overload), [scan](spells.md#scan)
 - **teachers**: netrunner, fixer
 
