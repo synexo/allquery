@@ -18,10 +18,30 @@
  * takes newcomers until it is crowded, then a new lawful start opens in
  * country nobody has seen yet, and so on. A start region and its neighbours
  * are sanctuary from then on.
+ *
+ * Regions slow under load: when more commands arrive in one region than
+ * LOAD_LIMIT in LOAD_WINDOW_MS, each player there must wait a little longer
+ * between commands (time there runs slower for everyone in it), up to
+ * LOAD_MAX_MS. Quiet regions are never slowed.
+ *
+ * What players leave lying around decays: a thing a player dropped that has lain
+ * untouched for DECAY_DAYS world days (and is not in a home) is gone, by one
+ * move to `decay`, so a busy world doesn't fill with litter. A player can leave
+ * at most LITTER_LIMIT things lying in one region (systems/upkeep.ts).
+ *
+ * Operators can revert everything one player did in one step (`revertPlayer`);
+ * later acts that rested on it (someone picking up what they dropped, money
+ * they paid on) are reverted with it so the log still conserves.
+ *
+ * Erasure (engine/seal.ts): given a key ring, what players write that names
+ * them is sealed under their own key; `erase` forgets a character, and once
+ * the server has deleted their key, their words read as erased everywhere.
  */
 import { createGame, createWorldParts, newSave, GAP_LIMIT, type Game, type GameContext, type GameOptions, type Gap, type Player, type WorldParts } from './game.js';
 import { createParser } from './grammar.js';
-import type { Delta } from './deltas.js';
+import { revertCascade, type Delta } from './deltas.js';
+import { seal, unseal, type KeyRing } from './seal.js';
+import { realMsFor } from './clock.js';
 import type { Line } from './systems.js';
 import { systemClock } from './clock.js';
 import { stream, int } from './streams.js';
@@ -40,6 +60,20 @@ export const START_CLEAR = SANCTUARY_RADIUS + 1;
 export const ONLINE_MS = 10 * 60 * 1000;
 /** Lines kept for a player between turns (talk that arrives faster than they read is dropped, oldest first). */
 export const INBOX_LIMIT = 200;
+/** Regions slow under load: more than LOAD_LIMIT commands in LOAD_WINDOW_MS (real) makes each wait longer. */
+export const LOAD_WINDOW_MS = 10_000, LOAD_LIMIT = 60, LOAD_STEP_MS = 100, LOAD_MAX_MS = 5_000;
+/** World days a thing a player dropped lies untouched before it decays. */
+export const DECAY_DAYS = 14;
+/** What the public delta feed (`since`) leaves out: reports, aliases, letters and secret finds. */
+export function isPublic(d: Delta): boolean {
+  if (d.op === 'report' || d.op === 'alias') return false;
+  if (d.op === 'set') {
+    const x = d as Delta & { id: string; prop: string };
+    if (x.prop === 'letter' || x.id.startsWith('mail:') || x.id.startsWith('post:')) return false;
+  }
+  if (d.op === 'spawn' && String((d as Delta & { source?: string }).source ?? '').startsWith('secret:')) return false;
+  return true;
+}
 
 export interface WorldSave {
   format: typeof WORLD_FORMAT;
@@ -85,6 +119,10 @@ export interface Peers {
 export interface SharedOptions extends Omit<GameOptions, 'shared' | 'parser' | 'startFor' | 'peers'> {
   /** Make new starts for newcomers (on by default). */
   spreadStarts?: boolean;
+  /** Each person's key (engine/seal.ts): with it, what players write about themselves is sealed and erasable. */
+  keys?: KeyRing;
+  /** Let regions slow under load (on by default; tests of many players in one room turn it off). */
+  slowUnderLoad?: boolean;
 }
 
 export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
@@ -99,6 +137,9 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   }
   parts = createWorldParts(save.seed, save.deltas ?? [], { ...opts, clock, sanctuaries: (rx, ry) => sanctuary.has(rx + ',' + ry) });
   for (const s of startsOf()) noteSanctuary(s.rx, s.ry);
+  const keys = opts.keys;
+  const useSeals = () => keys && parts.store.useSeals((person, nonce, text) => { const k = keys.get(person); return k ? seal(k, person, nonce, text) : text; }, (t) => unseal(keys, t));
+  useSeals();
   const parser = createParser(opts.registry, parts.version);
   const games = new Map<string, Game>();
   const seen = new Map<string, number>();
@@ -239,9 +280,11 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   }
 
   /** Run one player's command. Others in the rooms they left and entered see them come and go. */
-  function command(id: string, input: string): { lines: Line[]; queries: string[] } {
+  function command(id: string, input: string): { lines: Line[]; queries: string[]; wait?: number } {
     const g = games.get(id) ?? join(id);
     seen.set(id, clock.now());
+    const slow = g.player.woke ? slowed(id, g.player.pos!) : 0;
+    if (slow > 0) return { lines: [{ t: 'dim', s: 'So many are here that everything takes longer. Wait a moment.' }], queries: [], wait: slow };
     const before = g.player.woke ? g.player.pos!.join(',') : null;
     const r = g.command(input);
     if (shares()) {
@@ -256,6 +299,75 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
     inbox.delete(id);
     return { lines: waiting.concat(r.lines), queries: r.queries };
   }
+  // ---- load: busy regions slow down ----
+  const load = new Map<string, number[]>();
+  const nextAt = new Map<string, number>();
+  /** How long this player must still wait before their next command here (0 = now), counting this one if not. */
+  function slowed(id: string, pos: [number, number, number]): number {
+    if (opts.slowUnderLoad === false) return 0;
+    const now = clock.now();
+    const wait = (nextAt.get(id) ?? 0) - now;
+    if (wait > 0) return wait;
+    const r = W.regionCoords(pos[0], pos[1]).join(',');
+    const recent = (load.get(r) ?? []).filter((t) => now - t < LOAD_WINDOW_MS);
+    recent.push(now);
+    load.set(r, recent);
+    const over = recent.length - LOAD_LIMIT;
+    if (over > 0) nextAt.set(id, now + Math.min(LOAD_MAX_MS, over * LOAD_STEP_MS));
+    return 0;
+  }
+  /** How busy a region is now: commands in the last LOAD_WINDOW_MS. */
+  function loadAt(rx: number, ry: number): number {
+    const now = clock.now();
+    return (load.get(rx + ',' + ry) ?? []).filter((t) => now - t < LOAD_WINDOW_MS).length;
+  }
+
+  // ---- decay of what players leave lying around ----
+  function decay(): number {
+    const store = parts.store, now = clock.now(), old = realMsFor(DECAY_DAYS * 24 * 60);
+    const last = new Map<string, Delta>();
+    for (const d of store.log) if (d.op === 'move') last.set((d as Delta & { id: string }).id, d);
+    const homes = new Set<string>();
+    for (const [id, d] of last) if (id.startsWith('build:') && store.prop(id, 'owner')) homes.add((d as Delta & { to: string }).to);
+    for (const d of store.log) if (d.op === 'spawn' && (d as Delta & { id: string }).id.startsWith('build:')) homes.add((d as Delta & { at: string }).at);
+    let n = 0;
+    for (const [id, d] of last) {
+      const m = d as Delta & { id: string; to: string };
+      if (!/^-?\d+,-?\d+,-?\d+$/.test(m.to) || homes.has(m.to) || store.locationOf(id) !== m.to) continue;
+      const by = d.by ?? '';
+      if (id.startsWith('build:') || id.startsWith('construct:') || (!players[by] && !games.has(by))) continue;
+      if (now - (d.t ?? now) < old) continue;
+      try { store.record({ op: 'move', id, from: m.to, to: 'decay' }, 'world', now, parts.version); n++; } catch { /* moved meanwhile */ }
+    }
+    return n;
+  }
+
+  // ---- operators ----
+  /**
+   * Revert everything one player did (a griefer's spree), and whatever later rested on it, in one step.
+   * Region pins and display names stay. Returns how many deltas were reverted, and how many of them were
+   * other players' acts that had to go with it.
+   */
+  function revertPlayer(pid: string, operator: string, reason: string): { reverted: number; others: number } {
+    const store = parts.store;
+    const mine = store.log.filter((d) => d.by === pid && d.did && d.op !== 'pin' && d.op !== 'revert' && d.op !== 'ident').map((d) => d.did!);
+    const all = revertCascade(store.log, mine);
+    const by = new Map(store.log.map((d) => [d.did, d.by] as const));
+    const done = store.revertAll(all, 'op:' + operator, clock.now(), parts.version, reason);
+    return { reverted: done.length, others: done.filter((x) => by.get(x) !== pid).length };
+  }
+  /** Forget a character in this world (erasure). Their key must already be gone from the key ring. */
+  function erase(pid: string): void {
+    leave(pid);
+    delete players[pid];
+    useSeals();
+  }
+  /** The public deltas from this position in the log on (sync for clients and other servers). */
+  function since(n: number): { next: number; deltas: Delta[] } {
+    const log = parts.store.log;
+    return { next: log.length, deltas: log.slice(Math.max(0, n)).filter(isPublic) };
+  }
+
   function watchers(k: string, not: string): string[] {
     return [...games.keys()].filter((o) => o !== not && isOnline(o) && games.get(o)!.player.pos?.join(',') === k);
   }
@@ -275,7 +387,8 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   /** The world clock, once for everyone (the chronicle is the same whoever runs it). */
   function tick(): number {
     const g = games.values().next().value as Game | undefined;
-    return g ? g.worldTick() : 0;
+    const n = g ? g.worldTick() : 0;
+    return n + (shares() ? decay() : 0);
   }
 
   function save_(): WorldSave {
@@ -286,7 +399,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
 
   return {
     seed: save.seed, parts, store: parts.store, world: W, version: parts.version,
-    join, leave, command, poll, tick, save: save_, isOnline, nameOf,
+    join, leave, command, poll, tick, save: save_, isOnline, nameOf, revertPlayer, erase, since, decay, loadAt,
     game: (id: string) => games.get(id),
     /** Characters online now. */
     online: () => [...games.keys()].filter(isOnline),

@@ -203,7 +203,7 @@ function deliver(c: GameContext): Line[] {
 function readLetter(c: GameContext, o: Thing): Line[] | null {
   const L = c.store.prop(o.id, 'letter') as { from: string; to: string; text: string } | undefined;
   if (!L) return null;
-  return [{ t: 'text', s: 'The letter reads: "' + L.text + '"' }, { t: 'dim', s: 'It is signed ' + c.nameOfPlayer(L.from) + '.' }];
+  return [{ t: 'text', s: 'The letter reads: "' + c.store.open(L.text) + '"' }, { t: 'dim', s: 'It is signed ' + c.nameOfPlayer(L.from) + '.' }];
 }
 readHooks.push(readLetter);
 reportHooks.push(reportPlayer);

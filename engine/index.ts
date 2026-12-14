@@ -37,3 +37,4 @@ export { renderScene, animates, bodyOf, type Art4, type Scene4 } from './art/sce
 export { renderArt, ART_SIZE, type ArtSpec, type MapSpec, type CloseupSpec, type PortraitSpec } from './art/views.js';
 export { artKit, ART_V, type ArtKit, type PaletteDef } from './art/kit.js';
 export type { PartDef } from './art/sprite.js';
+export * from './seal.js';
