@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schemas/bounties.schema.json",
+  "pack": "earn",
+  "kind": "bounties",
+  "since": 9,
+  "description": "Bounties (generator v9): each week a settlement's elder or keeper of the peace pays for one hostile lair near it to be dealt with.",
+  "entries": [
+    {
+      "id": "high-fantasy",
+      "genres": [
+        "high-fantasy"
+      ],
+      "people": [
+        "alderman",
+        "knight-errant"
+      ],
+      "word": "bounty",
+      "notice": "{name} points to a notice nailed to the market cross: a bounty of {reward} on {quarry} that lairs {where}.",
+      "none": "{name} shakes their head. \"No bounties this week. The roads are quiet, thank the gods.\"",
+      "paid": "{name} counts {reward} into your hand. \"For the {creature}. The village is grateful.\""
+    },
+    {
+      "id": "wild",
+      "genres": [
+        "wild"
+      ],
+      "people": [
+        "reeve"
+      ],
+      "word": "bounty",
+      "notice": "{name} scratches their chin. \"There's {reward} from the common purse for whoever deals with {quarry}. It lairs {where}.\"",
+      "none": "{name} says, \"Nothing's been taking the sheep this week. No bounty.\"",
+      "paid": "{name} pays you {reward} from the common purse. \"That {creature} won't trouble us again.\""
+    },
+    {
+      "id": "post-apocalypse",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "people": [
+        "boss",
+        "guard"
+      ],
+      "word": "bounty",
+      "notice": "{name} jerks a thumb at a board of scrap. \"{reward} for {quarry}. It nests {where}. Bring proof.\"",
+      "none": "{name} says, \"Nothing worth paying for out there this week.\"",
+      "paid": "{name} tosses you {reward}. \"Good. One less {creature} on the road.\""
+    },
+    {
+      "id": "cyberpunk",
+      "genres": [
+        "cyberpunk"
+      ],
+      "people": [
+        "corp-liaison",
+        "enforcer"
+      ],
+      "word": "contract",
+      "notice": "{name} flicks a contract to your feed: {reward} to remove {quarry}, last seen {where}.",
+      "none": "{name} says, \"No open contracts. Check back next cycle.\"",
+      "paid": "{name} transfers {reward}. \"Contract closed: one {creature}.\""
+    },
+    {
+      "id": "mythology",
+      "genres": [
+        "mythology"
+      ],
+      "people": [
+        "archon",
+        "hoplite"
+      ],
+      "word": "bounty",
+      "notice": "{name} says, \"The council offers {reward} to whoever slays {quarry}. It dens {where}.\"",
+      "none": "{name} says, \"The council has posted no bounty this week. The gods are kind.\"",
+      "paid": "{name} weighs out {reward}. \"For the {creature}. The polis honours you.\""
+    },
+    {
+      "id": "nuclear-wastes",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "people": [
+        "shelter-warden",
+        "guard"
+      ],
+      "word": "bounty",
+      "notice": "{name} taps a list on the hatch: {reward} in rations for {quarry}, {where}.",
+      "none": "{name} says, \"Nothing on the list this week. Stay below if you can.\"",
+      "paid": "{name} counts out {reward}. \"One less {creature} at the hatch.\""
+    },
+    {
+      "id": "pirates",
+      "genres": [
+        "pirates"
+      ],
+      "people": [
+        "harbourmaster",
+        "quartermaster"
+      ],
+      "word": "price",
+      "notice": "{name} says, \"There's a price of {reward} on {quarry}. You'll find it {where}.\"",
+      "none": "{name} says, \"No prices posted this week. Try the taverns.\"",
+      "paid": "{name} pays you {reward}. \"A fair price for the {creature}.\""
+    },
+    {
+      "id": "robots",
+      "genres": [
+        "robots"
+      ],
+      "people": [
+        "overseer-unit",
+        "sentry-unit"
+      ],
+      "word": "removal order",
+      "notice": "{name} displays a removal order: {quarry}, located {where}. Payment on completion: {reward}.",
+      "none": "{name} reports: \"No removal orders are open this cycle.\"",
+      "paid": "{name} transfers {reward}. \"Removal order complete: {creature}.\""
+    },
+    {
+      "id": "solarpunk",
+      "genres": [
+        "solarpunk"
+      ],
+      "people": [
+        "assembly-speaker"
+      ],
+      "word": "call for help",
+      "notice": "{name} says, \"The assembly asked for help with {quarry}. It keeps {where}. There's {reward} from the common fund for whoever moves it on for good.\"",
+      "none": "{name} says, \"No calls for help this week. Everyone's well.\"",
+      "paid": "{name} pays you {reward} from the common fund. \"Thank you for dealing with the {creature}.\""
+    },
+    {
+      "id": "space-opera",
+      "genres": [
+        "space-opera"
+      ],
+      "people": [
+        "port-master",
+        "port-guard",
+        "bounty-hunter"
+      ],
+      "word": "bounty",
+      "notice": "{name} brings up the bounty board: {quarry}, {where}. {reward} on confirmation.",
+      "none": "{name} says, \"Board's clear this week. Quiet sector.\"",
+      "paid": "{name} transfers {reward}. \"Bounty confirmed: one {creature}.\""
+    },
+    {
+      "id": "steampunk",
+      "genres": [
+        "steampunk"
+      ],
+      "people": [
+        "alderman",
+        "constable"
+      ],
+      "word": "reward",
+      "notice": "{name} shows you a printed handbill: a reward of {reward} for {quarry}, reported {where}.",
+      "none": "{name} says, \"No handbills this week. The streets are orderly.\"",
+      "paid": "{name} pays you {reward}. \"The ward thanks you for the {creature}.\""
+    },
+    {
+      "id": "supernatural",
+      "genres": [
+        "supernatural"
+      ],
+      "people": [
+        "mayor",
+        "sheriff",
+        "ghost-hunter"
+      ],
+      "word": "reward",
+      "notice": "{name} lowers their voice. \"There's {reward} for anyone who'll deal with {quarry}. It keeps {where}.\"",
+      "none": "{name} says, \"Nothing's been seen this week. Let's keep it that way.\"",
+      "paid": "{name} slides {reward} across. \"Nobody needs to know about the {creature}.\""
+    },
+    {
+      "id": "sword-sorcery",
+      "genres": [
+        "sword-sorcery"
+      ],
+      "people": [
+        "chieftain"
+      ],
+      "word": "blood price",
+      "notice": "{name} bangs a fist on the table. \"{reward} to whoever brings me the head of {quarry}! It lairs {where}.\"",
+      "none": "{name} says, \"No blood price this week. Drink, and wait.\"",
+      "paid": "{name} throws you {reward}. \"Ha! The {creature} is dead!\""
+    },
+    {
+      "id": "utopia",
+      "genres": [
+        "utopia"
+      ],
+      "people": [
+        "harmony-steward",
+        "compliance-officer"
+      ],
+      "word": "removal notice",
+      "notice": "{name} smiles. \"A removal notice is open for {quarry}, {where}. The Council credits {reward} on completion.\"",
+      "none": "{name} smiles. \"There are no removal notices. Everything is in harmony.\"",
+      "paid": "{name} credits you {reward}. \"Thank you, citizen. The {creature} is no longer a concern.\""
+    },
+    {
+      "id": "weird-west",
+      "genres": [
+        "weird-west"
+      ],
+      "people": [
+        "marshal",
+        "deputy"
+      ],
+      "word": "wanted poster",
+      "notice": "{name} nods at a poster on the jailhouse wall: {quarry}, wanted, {reward}. Seen {where}.",
+      "none": "{name} says, \"No posters this week. Quiet as a grave.\"",
+      "paid": "{name} counts out {reward}. \"That {creature} won't be missed.\""
+    }
+  ]
+}

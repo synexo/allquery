@@ -359,23 +359,33 @@ const CACHE_CHANCE = 1 / 12;
  * the first that answers sets the chance and what a cache there may hold.
  */
 export const cacheHooks: ((c: GameContext) => { chance: number; kinds: string[] } | null)[] = [];
+/**
+ * Version 9: what a search turns up when nothing is hidden (forage: herbs, stones, scrap). The first hook
+ * that answers speaks; none answering leaves the old words.
+ */
+/** Run when a search turns up no cache; `again` when this room was searched before (say only what is new). */
+export const findHooks: ((c: GameContext, again: boolean) => Line[] | null)[] = [];
+const found = (c: GameContext, fallback: string, again = false): Line[] => {
+  for (const h of findHooks) { const r = h(c, again); if (r) return r; }
+  return say('text', fallback);
+};
 
 function search(c: GameContext): Line[] {
   const [x, y, z] = c.pos(), k = c.key();
   c.q('secret(room ' + k + ', cache)');
-  if (!c.secrets) return say('text', 'You search the ground but find nothing hidden here.');
+  if (!c.secrets) return found(c, 'You search the ground but find nothing hidden here.');
   const trap = trapSearch(c);
   if (trap.length) return trap;
   const art = loreHooks.search?.(c);
   if (art) return art;
   // stage 7 (shared worlds): a cache is loot for each player, found once by each, so nobody races a newcomer to it
   const mine = c.version >= 7, flag = mine ? 'searched:' + c.player.id : 'searched';
-  if (c.store.prop('room:' + k, flag)) return say('text', mine ? 'You have already searched here thoroughly.' : 'Someone has already searched here thoroughly.');
+  if (c.store.prop('room:' + k, flag)) return found(c, mine ? 'You have already searched here thoroughly.' : 'Someone has already searched here thoroughly.', true);
   c.record({ op: 'set', id: 'room:' + k, prop: flag, value: true });
   let hook: { chance: number; kinds: string[] } | null = null;
   for (const h of cacheHooks) if ((hook = h(c))) break;
   const kinds = hook?.kinds.length ? hook.kinds : CACHE_KINDS;
-  if (z > 0 || c.secrets.draw('cache', k, 'present') >= (hook ? hook.chance : CACHE_CHANCE)) return say('text', 'You search the ground but find nothing hidden here.');
+  if (z > 0 || c.secrets.draw('cache', k, 'present') >= (hook ? hook.chance : CACHE_CHANCE)) return found(c, 'You search the ground but find nothing hidden here.');
   const r = c.secrets.stream('cache', k, 'kind');
   const kind = kinds[Math.floor(r() * kinds.length)]!;
   if (!c.registry.get('kinds', kind)) return say('text', 'You search the ground but find nothing hidden here.');

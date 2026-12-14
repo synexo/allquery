@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://allquery.dev/schemas/bounties.schema.json",
+  "title": "Bounties",
+  "description": "Open schema: unknown fields are allowed and kept, so packs can carry data a later system reads.",
+  "type": "object",
+  "required": [
+    "pack",
+    "kind",
+    "since",
+    "entries"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Pack name; files with the same name form one pack."
+    },
+    "kind": {
+      "const": "bounties"
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Packs this one builds on; they load first."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "genres",
+          "people",
+          "word",
+          "notice",
+          "none",
+          "paid"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9 _.:-]*$",
+            "description": "Unique within its kind, forever. No '/' or '#' (they mean something in thing ids)."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Generator version this entry joins at (defaults to the file's since)."
+          },
+          "deprecated": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "From this version, new generation stops using it; things made earlier keep it."
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Genres of the settlements whose people post this kind of bounty."
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Who posts it and pays it out: the settlement's elder and its keepers of the peace."
+          },
+          "word": {
+            "type": "string",
+            "description": "What it is called there (a bounty, a contract, a removal notice)."
+          },
+          "notice": {
+            "type": "string",
+            "description": "How the poster tells of it; {name} is the poster, {quarry} the creature with its article (a wolf), {where} the way there and {reward} the pay."
+          },
+          "none": {
+            "type": "string",
+            "description": "Said when nothing near the settlement needs killing this week; {name} is the poster."
+          },
+          "paid": {
+            "type": "string",
+            "description": "Said when the bounty is paid; {name}, {creature} and {reward}."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

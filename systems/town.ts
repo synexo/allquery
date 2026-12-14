@@ -173,9 +173,19 @@ function sell(c: GameContext, i: Intent): Line[] {
   if ('err' in r) return say(words.length ? 'You aren\'t carrying that.' : 'Sell what?');
   const o = r.list[0]!.o, K = c.world.kindDef(o.kind);
   if (c.version >= 6) for (const h of sellHooks) { const no = h(c, o); if (no) return no; }
-  if (!o.tags.some((t) => S.buys.includes(t)) || o.tags.some((t) => NEVER_SOLD.has(t))) return say(a.name + ' has no use for the ' + o.name + '.');
+  if (c.version >= 9) for (const h of cashHooks) { const r = h(c, a, o); if (r) return r; }
+  // version 9: a shop that lists remains (a bone-house, a salvager) buys them; nobody buys a grave
+  const never = (t: string) => NEVER_SOLD.has(t) && !(t === 'remains' && c.version >= 9 && S.buys.includes('remains'));
+  let margin = 1;
+  if (!o.tags.some((t) => S.buys.includes(t)) || o.tags.some(never)) {
+    let m: number | null = null;
+    if (c.version >= 9 && !o.tags.some(never)) for (const h of wantHooks) if ((m = h(c, a, o)) !== null) break;
+    if (m === null) return say(a.name + ' has no use for the ' + o.name + '.');
+    margin = m;
+  }
   const bonus = skillLevel(c.registry, c.player, 'trade');
-  const { buy: price } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  const price = Math.floor(full * margin);
   if (price <= 0) return say(a.name + ' turns the ' + o.name + ' over. "Not worth anything to me."');
   if (till(c, a, S, cur) < price) return say(a.name + ' would buy it, but hasn\'t the money this week.');
   if (!c.transfer(o.id, c.invKey, 'shop:' + a.id)) return say('It is gone.');
@@ -186,6 +196,14 @@ function sell(c: GameContext, i: Intent): Line[] {
   practise(c.registry, c.player, 'trade');
   return say('You sell the ' + o.name + ' for ' + money(price, cur) + '.');
 }
+
+/**
+ * Version 9: a shopkeeper who buys more than their shop's list (packs/dealers) says what share of a fair
+ * price they pay for this thing, or null when it isn't theirs to buy.
+ */
+export const wantHooks: ((c: GameContext, a: Actor, o: Thing) => number | null)[] = [];
+/** Version 9: a thing a shopkeeper takes some other way than buying it (found coin, changed into money). */
+export const cashHooks: ((c: GameContext, a: Actor, o: Thing) => Line[] | null)[] = [];
 
 /** Roles this person can teach. */
 const teaches = (c: GameContext, a: Actor) => c.registry.all<BundleDef>('roles').filter((R) => a.person && (R.teachers ?? []).includes(a.person));

@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 53 entries. [All kinds](README.md).
+Kind `deeds`: 54 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,6 +22,7 @@ Kind `deeds`: 53 entries. [All kinds](README.md).
 | `packs/deeds/v6-war.json` | v6 | 1 | Deeds of war (version 6). |
 | `packs/deeds/v7-players.json` | v7 | 3 | Deeds between players in a shared world (version 7). |
 | `packs/deeds/v8-dungeons.json` | v8 | 1 | Deeds of dungeons (generator v8). |
+| `packs/deeds/v9-earn.json` | v9 | 1 | Deeds of earning a living (generator v9). |
 
 ## Fields
 
@@ -42,6 +43,7 @@ Kind `deeds`: 53 entries. [All kinds](README.md).
 | [bare-weapon](deeds.md#bare-weapon) |  | v4 |
 | [beat-raiders](deeds.md#beat-raiders) |  | v6 |
 | [blaspheme](deeds.md#blaspheme) |  | v5 |
+| [bounty](deeds.md#bounty) |  | v9 |
 | [break-curfew](deeds.md#break-curfew) |  | v4 |
 | [break-law](deeds.md#break-law) |  | v4 |
 | [break-quarantine](deeds.md#break-quarantine) |  | v5 |
@@ -157,6 +159,17 @@ Since v5. Pack **core** (`packs/deeds/v5.json`).
 - **spreads**: true
 
 **Named by**: [outrage (regionals)](regionals.md#outrage)
+
+<a id="bounty"></a>
+
+### bounty
+
+Since v9. Pack **earn** (`packs/deeds/v9-earn.json`).
+
+- **values**: valour 1, lawfulness 1
+- **verbs**: hunted down, rid the land of, collected the price on
+- **sizes**: a {what}, a fearsome {what}
+- **spreads**: true
 
 <a id="break-curfew"></a>
 

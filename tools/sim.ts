@@ -517,7 +517,7 @@ function unstick(s: BotState, cmd: string): string {
   m.fam = /This place is familiar/.test(text) ? String(Number(m.fam ?? 0) + 1) : '0';
   const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u' };
   const dir = /^go ([nsewud])$/.exec(cmd)?.[1];
-  if (Number(m.wander ?? 0) > 0) {
+  if (Number(m.wander ?? 0) > 0 && !(m.hunt || m.goTown || m.collect || m.toSquare)) {
     m.wander = String(Number(m.wander) - 1);
     if (dir) { const ok = s.exits.filter((d) => d !== back[m.prev ?? ''] && d !== 'd' && d !== 'u'); if (ok.length) { const keep = m.wdir && ok.includes(m.wdir) ? m.wdir : pick(s.r, ok); m.wdir = keep; m.prev = keep; return 'go ' + keep; } }
   } else if (Number(m.fam) >= 4) { m.wander = '12'; m.wdir = ''; m.fam = '0'; }
@@ -530,6 +530,20 @@ const climb = (s: BotState): string => {
   const n = Number(m.n ?? 0) + 1; m.n = String(n);
   const town = /houses of|heart of|inside the barricade|square of|this is [A-Z][a-z]+, a /i.test(text) || /, an? [a-z ]+ of [A-Z][a-z]+, is here/.test(text);
   if (town) { m.town = String(n); delete m.goTown; }
+  const square = /This is [A-Z][a-z']+, an? /.test(text);
+  if (square) { delete m.homeDir; if (m.toSquare) { delete m.toSquare; m.bountyAt = '1'; } }
+  const home = /This is ([A-Z][a-z']+), an? |houses of ([A-Z][a-z']+) stand|, an? [a-z ]+ of ([A-Z][a-z']+), is here/.exec(text);
+  if (home) m.home = home[1] ?? home[2] ?? home[3]!;
+  const back2 = m.home ? new RegExp('You remember ' + m.home + ', [^.]*?to the (north-?east|north-?west|south-?east|south-?west|north|south|east|west)').exec(text) : null;
+  if (back2) m.homeDir = back2[1]!.replace('-', '').toLowerCase();
+  // there, but no town in sight: it wasn't a town after all (or it is gone), so forget it
+  if (m.home && /You are there/.test(text) && !town) { delete m.home; delete m.homeDir; }
+  /** Back to the town it knows: ask where it is now and then, and walk that way. */
+  const goHome = (): string | null => {
+    if (!m.home) return null;
+    if (!m.homeDir || n % 6 === 0) return 'where is ' + m.home;
+    return stepToward(s, m.homeDir);
+  };
   const inTown = m.town !== undefined && n - Number(m.town) < 3;
   const person = /is here\./.test(text);
   const coin = Number(/Purse: (\d+)/.exec(text)?.[1] ?? m.coin ?? 20);
@@ -547,19 +561,26 @@ const climb = (s: BotState): string => {
     const w = /water|lake|river|well|spring|shore/i.test(text) ? DIRS.exec(text) : null;
     if (w) m.water = w[1]!.replace('-', '').toLowerCase();
     if (person && !/ask .* about water/.test(m.last ?? '')) return (m.last = 'ask about water');
+    if (inTown && n % 4 === 0) return pick(s.r, ['buy water', 'buy drink', 'drink', 'buy ale']);
     if (n % 6 === 0) return (m.last = 'where is water');
     if (n % 9 === 0) return 'drink';
+    if (!m.water && !inTown) { const g = goHome(); if (g) return g; }
     const go = stepToward(s, m.water);
     if (go) return go;
   }
   // food: pick up what grows or lies about, eat it when hungry, buy it in town
   const food = /\b(berries|apple|raw meat|meat|bread|cheese|potato|bean pod|salted fish|jerky|ration bar|ration pack|canned beans|honey|greens|algae cake|nutrient cube|pie slice)\b/.exec(low);
   if (food && !/you take|you eat|not food/.test(low) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
+  const taken = /you (?:take|buy) (?:the |an? |some )?([a-z -]+?)(?:\.| for)/i.exec(text);
+  if (taken && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|food)\b/.test(taken[1]!)) { const f = (m.food ?? '').split('|').filter(Boolean); f.push(taken[1]!.trim().split(' ').pop()!); m.food = f.slice(-8).join('|'); }
   if (/hungry|starving/.test(low)) m.hunger = '1';
   if (/you eat/.test(low)) delete m.hunger;
+  if (/you aren't carrying|you have no|eat what/.test(low)) m.food = '';
   if (m.hunger) {
-    if (n % 3 === 0) return 'eat ' + pick(s.r, ['meat', 'berries', 'apple', 'bread', 'fish', 'beans', 'bar', 'potato', 'jerky', 'cheese', 'greens', 'cake', 'cube', 'pack']);
-    if (inTown && n % 3 === 1) return pick(s.r, ['buy bread', 'buy food', 'buy meat', 'buy ration bar', 'buy beans']);
+    const f = (m.food ?? '').split('|').filter(Boolean);
+    if (f.length && n % 2 === 0) { const it = f.pop()!; m.food = f.join('|'); return 'eat ' + it; }
+    if (inTown && n % 3 === 1) return pick(s.r, ['buy bread', 'buy food', 'buy meat', 'buy ration bar', 'buy beans', 'buy noodles', 'buy stew']);
+    if (!f.length && !inTown && n % 2 === 1) { const g = goHome(); if (g) return g; }
   }
   if (/tired|exhausted/.test(low) && s.r() < 0.5) return 'sleep';
   // goals, in order: a town, coin, a way, needs, a light, the deep
@@ -567,7 +588,23 @@ const climb = (s: BotState): string => {
   if (ways) m.way = ways[1]!.trim();
   if (/You are an? [a-z ]+ now|already know the ways/.test(text)) m.trained = '1';
   if (/Type accept/.test(text)) return 'accept';
+  // version 9 ways to earn: a bounty to hunt, loot and finds to sell
+  const got = /(?:you find|it leaves|turn up) (?:an? |some )([a-z -]+?)(?:\.| among| in | and| under| at)/i.exec(text);
+  if (got && !/nothing/.test(got[1]!)) { const l = (m.loot ?? '').split('|').filter(Boolean); l.push(got[1]!.trim().split(' ').pop()!); m.loot = l.slice(-6).join('|'); }
+  if (/Kill it, come back here/.test(text)) {
+    const d = DIRS.exec(text), q = / on (?:an? |the )?([a-z -]+?) that lairs/.exec(text);
+    if (d) { m.hunt = d[1]!.replace('-', '').toLowerCase(); m.huntN = '0'; m.huntMax = /close by/.test(text) ? '6' : /short walk/.test(text) ? '14' : '30'; }
+    if (q) m.quarry = q[1]!.trim().split(' ').pop()!;
+  }
+  if (/had this week's|nothing owed|someone has already dealt/i.test(text)) { delete m.hunt; delete m.collect; }
+  if (m.hunt && /dies|falls dead|collapses|is dead/.test(low)) { delete m.hunt; m.collect = '1'; m.goTown = '1'; }
   if (inTown) {
+    if (m.collect && person && n % 2 === 0) { if (/counts|pays you|transfers|credits you|throws you|tosses you|slides|weighs out/.test(low)) delete m.collect; else return 'collect bounty'; }
+    if (m.loot && person && n % 4 === 2) { const l = m.loot.split('|'); const it = l.pop()!; m.loot = l.join('|'); return 'sell ' + it; }
+    if (/doesn't pay bounties/.test(text)) m.toSquare = '1';
+    if (m.bountyAt && person) { delete m.bountyAt; if (!m.hunt) return 'bounties'; }
+    if (person && n % 9 === 4 && !m.hunt && !m.collect) return 'bounties';
+    if (m.toSquare && !square) { const g = goHome(); if (g) return g; }
     if (person && !m.asked) { m.asked = '1'; return 'talk'; }
     if (n % 5 === 0 && !/enough for one day/.test(low)) return 'work';
     if (!m.trained && m.way && coin >= 12 && n % 3 === 0) return 'train ' + m.way;
@@ -575,7 +612,7 @@ const climb = (s: BotState): string => {
     if (m.trained && !m.light && coin >= 8 && n % 4 === 0) { return pick(s.r, ['buy torch', 'buy lamp', 'buy lantern', 'wares']); }
     if (/you buy (?:a |an )?(torch|lamp|lantern|candle)/.test(low)) m.light = '1';
     if (n % 11 === 0) return 'quests';
-    if (s.r() < 0.35 && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
+    if (s.r() < 0.15 && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
     if (person && s.r() < 0.3) return pick(s.r, ['talk', 'ask about the dungeon', 'ask about danger', 'ask about work']);
     return pick(s.r, ['look', 'work', 'talk', 'wait']);
   }
@@ -594,11 +631,23 @@ const climb = (s: BotState): string => {
     if (s.r() < 0.05) return 'go up';
     return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'go up';
   }
+  if (m.hunt) {
+    if (m.quarry && new RegExp('\\b' + m.quarry + '\\b').test(low) && !/isn't here|no [a-z -]+ here|don't see|nothing called/.test(low)) return 'attack ' + m.quarry;
+    const foe = low.match(/\b(?:a|an|the) ([a-z-]+) (?:is here|watches you|guards|growls|circles|stalks|snarls|prowls|hisses|bars your way)/);
+    if (foe) return 'attack ' + foe[1];
+    const k = Number(m.huntN ?? 0) + 1, max = Number(m.huntMax ?? 10); m.huntN = String(k);
+    if (k > max + 16) { delete m.hunt; m.goTown = '1'; }
+    else if (k <= max) { const go = stepToward(s, m.hunt); if (go) return go; }
+    else { const flat = s.exits.filter((d) => d !== 'u' && d !== 'd'); if (flat.length) return 'go ' + pick(s.r, flat); }
+  }
+  if (n % 7 === 3 && !/level \d+ of/.test(low)) return 'search';
   if (m.quest && n % 10 === 0) return 'quests';
   if (m.quest) { const go = stepToward(s, m.quest); if (go) return go; }
   if (m.trained && !m.deep && n % 25 === 0) return 'where is the dungeon';
   if (m.deep && m.trained) { if (n % 12 === 0) return 'where is the dungeon'; const go = stepToward(s, m.deep); if (go) return go; }
   if (person && s.r() < 0.5) return pick(s.r, ['talk', 'ask about water', 'ask about the village', 'ask about the dungeon']);
+  const away = m.town === undefined ? 0 : n - Number(m.town);
+  if (m.goTown || m.collect || (m.loot && m.loot.split('|').length >= 3) || (away > 30 && !m.quest && !m.deep)) { const g = goHome(); if (g) return g; }
   const go = headTo(s, 'where is the village');
   if (go) return go;
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
@@ -611,7 +660,7 @@ export interface SimOptions {
   systems: System[];
   seed: string;
   /** Called after every turn with the command and the text it got back (for debugging a bot). */
-  trace?: (turn: number, input: string, text: string) => void;
+  trace?: (turn: number, input: string, text: string, memo?: Record<string, string>) => void;
   bot: string;
   turns: number;
   /** Random seed for the bot's choices. */
@@ -665,7 +714,7 @@ export interface Progress {
 export const GOALS: Record<string, string> = {
   train: 'learned a way', quest: 'met a need', kill: 'killed a foe', delve: 'reached a hoard', craft: 'made a thing',
   property: 'owned a home', build: 'built', bond: 'gained a companion', learn: 'learned a power', artifact: 'found an artifact',
-  war: 'fought in a war', rule: 'took a throne', cure: 'was cured',
+  war: 'fought in a war', rule: 'took a throne', cure: 'was cured', bounty: 'collected a bounty',
 };
 
 /** Reads a finished game's progress (deaths by cause, skills, money, quests and kills). */
@@ -838,7 +887,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     clock.advance(o.clockStep ?? 5000);
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
-    if (o.trace) o.trace(t, input, text);
+    if (o.trace) o.trace(t, input, text, state.memo);
     if (/I don't know the word/.test(text)) unknown++;
     if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { state.nouns = nounsFrom(text); state.exits = exitsFrom(text); }
     rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
