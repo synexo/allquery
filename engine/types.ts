@@ -43,6 +43,18 @@ export interface KindDef extends Entry {
   /** Appear on their own in rooms of these biomes, decided by the kind's own stream. */
   spawn?: { biomes: string[]; chance: number; z?: number };
   art?: { icon?: string; color?: string };
+  /** Version 3: a weapon (damage, type, ranged, the stat it uses). */
+  weapon?: { damage: number; type: string; ranged?: boolean; stat?: string };
+  /** Version 3: worn armour or clothing: resistance per damage type. */
+  armour?: Record<string, number>;
+  /** Version 3: eating or drinking it: how much hunger and thirst it takes away, and healing. */
+  nourish?: { hunger?: number; thirst?: number; heal?: number };
+  /** Version 3: a lock, opened by a key with this tag (or picked at this difficulty). */
+  lock?: { key: string; difficulty: number; chance: number };
+  /** Version 3: a fixed worth, added to the worth of its tags. */
+  value?: number;
+  /** Version 3: shared (one for everyone, first come), personal (each player finds their own) or secret. */
+  stock?: 'shared' | 'personal' | 'secret';
 }
 
 export interface NameDef extends Entry {
@@ -184,4 +196,179 @@ export interface GuideDef extends Entry {
   when?: string;
   /** For an 'actor' step when nobody is here: a hint toward the nearest settlement, with {dir} and {dist}. */
   away?: string;
+}
+
+// ---------------- generator version 3 ----------------
+
+/** A season of the world year (packs/seasons), in order. */
+export interface SeasonDef extends Entry {
+  order: number;
+  word: string;
+  /** Added to the temperature field (0..1) everywhere in this season. */
+  temp: number;
+  /** Lines for open ground, one picked per room per season. */
+  lines: string[];
+}
+
+/** A kind of weather (packs/weather). Weather is a function of region and world time. */
+export interface WeatherDef extends Entry {
+  word: string;
+  weight: number;
+  /** Only in these genres' regions (all genres if absent). */
+  genres?: string[];
+  /** Temperature range (field + season) it can happen in. */
+  temp?: [number, number];
+  /** Moisture range it can happen in. */
+  moist?: [number, number];
+  /** How much it darkens the day (0 none, 1 dim, 2 dark). */
+  dim?: number;
+  /** What it does to someone out in it: cold, wet, hot (clothing tags and shelter answer these). */
+  exposure?: string[];
+  lines: string[];
+}
+
+/** A hazard zone (packs/hazards): a field of its own where a genre or biome allows it. */
+export interface HazardDef extends Entry {
+  word: string;
+  genres?: string[];
+  biomes?: string[];
+  /** The zone covers cells where its own noise field is above this (0..1). */
+  threshold: number;
+  /** Damage type it deals, and how much every few turns. */
+  damage: string;
+  amount: number;
+  every: number;
+  /** Carried or worn things with any of these tags protect. */
+  protect: string[];
+  line: string;
+  warn: string;
+  /** How dangerous the zone makes a place (adds to danger). */
+  danger?: number;
+}
+
+/** A damage type (packs/damage). Things resist by tag. */
+export interface DamageDef extends Entry { word: string; verb: string }
+
+/** One of the five universal stats (packs/stats). */
+export interface StatDef extends Entry { word: string; about: string }
+
+/** A skill: rises with use, leans on one stat (packs/skills). */
+export interface SkillDef extends Entry { word: string; stat: string; verbs: string[] }
+
+/** An origin or a role: a bundle of stat leanings, tags and abilities (packs/origins, packs/roles). */
+export interface BundleDef extends Entry {
+  word: string;
+  genres?: string[];
+  stats: Record<string, number>;
+  tags?: string[];
+  abilities?: string[];
+  skills?: Record<string, number>;
+  story?: string;
+  /** Roles only: which jobs (people) can teach it. */
+  teachers?: string[];
+}
+
+/** An ability: an action with a cost (packs/abilities). */
+export interface AbilityDef extends Entry {
+  word: string;
+  words: string[];
+  /** What it does: damage to a target, healing to the user, or a tag the user takes for a while. */
+  effect: { damage?: number; type?: string; heal?: number; ranged?: boolean; grants?: string; turns?: number };
+  cost: { resource: 'stamina' | 'focus'; amount: number };
+  cooldown: number;
+  stat: string;
+  text: string;
+}
+
+/** A creature (packs/creatures): a thing with needs, behaviour and a body. */
+export interface CreatureDef extends Entry {
+  word: string;
+  plural?: string;
+  genres?: string[];
+  biomes: string[];
+  z?: number;
+  /** Lairs per room chance, scaled by place danger band. */
+  chance: number;
+  /** Danger band 0 (harmless) to 5 (deadly). */
+  danger: number;
+  behaviour: 'wary' | 'territorial' | 'predator' | 'tame' | 'curious';
+  hp: number;
+  attack: number;
+  damage: string;
+  defence: number;
+  resist?: Record<string, number>;
+  /** Rooms it wanders from its lair (0 = stays). */
+  range: number;
+  group?: [number, number];
+  /** What it leaves when killed (kinds). */
+  yields?: string[];
+  tags?: string[];
+  lines: { here: string; attack: string; flee: string; dies: string };
+  /** World days before a killed one's lair has a new one. */
+  recovers: number;
+}
+
+/** A crafting rule (packs/recipes): inputs by tags, a tool, a place, and the result. */
+export interface RecipeDef extends Entry {
+  makes: string;
+  inputs: { tags: string[]; count?: number }[];
+  tool?: string[];
+  place?: string[];
+  skill?: number;
+  text: string;
+}
+
+/** How dying works where a genre holds (packs/deaths). */
+export interface DeathDef extends Entry {
+  genre: string;
+  /** Where you wake: a site word, a settlement or the start. */
+  wake: string;
+  /** What it costs: drop everything into a grave, a scar, or a debt to the healers. */
+  cost: ('grave' | 'scar' | 'debt')[];
+  text: string;
+  scar?: string;
+  debt?: number;
+}
+
+/** A milestone (packs/milestones): a first deed that unlocks something. */
+export interface MilestoneDef extends Entry {
+  word: string;
+  /** What counts: a journal entry kind, optionally with a minimum. */
+  when: { kind: string; min?: number; danger?: number };
+  unlocks: { ability?: string; tag?: string; stat?: string };
+  text: string;
+}
+
+/** A vow (packs/vows): an optional challenge rule. */
+export interface VowDef extends Entry { word: string; forbids: string[]; text: string; permadeath?: boolean }
+
+/** A need an actor can have (packs/needs): the seed of a quest. */
+export interface NeedDef extends Entry {
+  word: string;
+  /** Which jobs (people ids) can have it. */
+  jobs?: string[];
+  genres?: string[];
+  type: 'lost-animal' | 'fetch' | 'deliver' | 'cull';
+  /** fetch: tags the wanted thing must carry. lost-animal and cull: creature ids. */
+  wants?: string[];
+  creatures?: string[];
+  chance: number;
+  ask: string;
+  thanks: string;
+  fail: string;
+  /** World days before it fails if nobody helps. */
+  days: number;
+}
+
+/** Item value per tag (packs/values): an item's worth is worked out from its tags. */
+export interface ValueDef extends Entry { tag: string; value: number }
+
+/** A daily routine for a job (packs/schedules): where they are at each part of the day. */
+export type Whereabouts = 'home' | 'work' | 'field' | 'square';
+export interface ScheduleDef extends Entry { jobs: string[]; night: Whereabouts; day: Whereabouts; dusk: Whereabouts; dawn: Whereabouts }
+
+/** A shop kept by a job (packs/shops): what it sells and buys by tag, and its weekly float. */
+export interface ShopDef extends Entry {
+  word: string; jobs: string[]; sells: string[]; buys: string[]; made?: string[]; float: number;
+  lines: { open: string; closed: string };
 }

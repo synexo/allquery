@@ -42,7 +42,10 @@ function candidates(c: GameContext): { verb: VerbDef; word: string; obj: string 
         : verb === 'open' || verb === 'close' ? !!o.container
           : verb === 'read' ? !!o.readable
             : verb === 'eat' ? o.tags.includes('food')
-              : true));
+              : verb === 'wield' ? where === 'inv' && !!c.world.kindDef(o.kind).weapon
+                : verb === 'wear' ? where === 'inv' && (!!c.world.kindDef(o.kind).armour || o.tags.some((t) => ['warm', 'waterproof', 'rad-proof', 'masked', 'warded'].includes(t)))
+                  : verb === 'remove' ? c.player.equipped?.wield === o.id || (c.player.equipped?.worn ?? []).includes(o.id)
+                    : true));
   for (const v of c.parser.verbs) {
     if (v.meta || !v.help) continue;
     const word = v.words[0]!;

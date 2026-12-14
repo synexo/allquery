@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schemas/roles.schema.json",
+  "pack": "core",
+  "kind": "roles",
+  "since": 3,
+  "description": "Roles: what a character does, as a tag bundle. Everyone starts as a drifter; people whose job fits can teach a role (train with them).",
+  "entries": [
+    {
+      "id": "drifter",
+      "word": "drifter",
+      "stats": {},
+      "skills": {},
+      "teachers": []
+    },
+    {
+      "id": "fighter",
+      "word": "fighter",
+      "stats": {
+        "body": 1,
+        "reflex": 1
+      },
+      "skills": {
+        "melee": 2
+      },
+      "abilities": [
+        "power-strike"
+      ],
+      "teachers": [
+        "guard",
+        "knight-errant",
+        "reeve",
+        "boss"
+      ]
+    },
+    {
+      "id": "hunter",
+      "word": "hunter",
+      "stats": {
+        "reflex": 1,
+        "will": 1
+      },
+      "skills": {
+        "ranged": 2,
+        "survival": 1
+      },
+      "abilities": [
+        "aimed-shot"
+      ],
+      "teachers": [
+        "shepherd-v2",
+        "drover",
+        "herbalist"
+      ]
+    },
+    {
+      "id": "mage",
+      "word": "mage",
+      "genres": [
+        "high-fantasy"
+      ],
+      "stats": {
+        "mind": 1,
+        "will": 1
+      },
+      "skills": {
+        "power": 2,
+        "lore": 1
+      },
+      "abilities": [
+        "fire-bolt",
+        "ward"
+      ],
+      "teachers": [
+        "wandering-mage",
+        "cleric"
+      ]
+    },
+    {
+      "id": "healer",
+      "word": "healer",
+      "stats": {
+        "mind": 1,
+        "presence": 1
+      },
+      "skills": {
+        "healing": 2
+      },
+      "abilities": [
+        "mend"
+      ],
+      "teachers": [
+        "cleric",
+        "medic",
+        "herbalist"
+      ]
+    },
+    {
+      "id": "tinker",
+      "word": "tinker",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "stats": {
+        "mind": 2
+      },
+      "skills": {
+        "craft": 2,
+        "locks": 1
+      },
+      "abilities": [
+        "static-pulse"
+      ],
+      "teachers": [
+        "tinker",
+        "scavenger"
+      ]
+    },
+    {
+      "id": "trader",
+      "word": "trader",
+      "stats": {
+        "presence": 2
+      },
+      "skills": {
+        "trade": 2
+      },
+      "abilities": [],
+      "teachers": [
+        "pedlar",
+        "innkeeper",
+        "courier"
+      ]
+    }
+  ]
+}

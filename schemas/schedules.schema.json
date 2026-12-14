@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://allquery.dev/schemas/schedules.schema.json",
+  "title": "Schedules",
+  "description": "Open schema: unknown fields are allowed and kept, so packs can carry data a later system reads.",
+  "type": "object",
+  "required": [
+    "pack",
+    "kind",
+    "since",
+    "entries"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Pack name; files with the same name form one pack."
+    },
+    "kind": {
+      "const": "schedules"
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Packs this one builds on; they load first."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "jobs",
+          "night",
+          "day",
+          "dusk",
+          "dawn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9 _.:-]*$",
+            "description": "Unique within its kind, forever. No '/' or '#' (they mean something in thing ids)."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Generator version this entry joins at (defaults to the file's since)."
+          },
+          "deprecated": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "From this version, new generation stops using it; things made earlier keep it."
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "night": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "dusk": {
+            "type": "string"
+          },
+          "dawn": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

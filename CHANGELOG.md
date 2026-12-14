@@ -3,6 +3,13 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v3
+
+Stage 3: core systems and actor tiers. Regions pinned at v1 or v2 look exactly as before (their snapshots and
+golden hashes still pass); everything below appears only in regions first seen at v3, and in games at v3.
+
+(Draft: filled in as stage 3 lands.)
+
 ## Generator v2
 
 Stage 2: world depth, the first genre blend and play for everyone. Regions pinned at v1 look exactly as before

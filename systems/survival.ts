@@ -1,0 +1,226 @@
+/**
+ * Survival (stage 3): needs, weather on the skin, hazards, sleep and status.
+ *
+ * Needs rise with what you do (each acting turn), not with the wall clock, so
+ * play is the same at any speed and replays the same way. Weather and hazards
+ * come from the calendar (a function of place and world time). Clothing tags
+ * and shelter answer the weather: warm against cold, waterproof against wet,
+ * cool against heat.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { SeasonDef, HistoryDef } from '../engine/types.js';
+import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
+import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
+import { cap, list } from '../engine/text.js';
+import { currencyOf, playerAccount, money } from '../engine/economy.js';
+import { HOSTILE } from '../engine/creatures.js';
+import { pick } from '../engine/streams.js';
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+export const v3 = (c: GameContext) => c.version >= 3;
+const regionV = (c: GameContext) => { const [x, y] = c.pos(); return c.world.regionOf(x, y).v; };
+
+/** Shelter: underground, inside a settlement, or beside a building. */
+export function sheltered(c: GameContext): boolean {
+  const [x, y, z] = c.pos();
+  if (z < 0) return true;
+  const rm = c.world.room(x, y, z);
+  if (rm.settlement) return true;
+  return c.roomThings(c.key()).some((o) => o.tags.includes('building') || o.tags.includes('built'));
+}
+
+/** Warn once when a need crosses a line, and again only after it eases. */
+function warn(c: GameContext, need: string, n: number, lines: [string, string]): Line[] {
+  const b = c.player.body as unknown as { warned?: Record<string, number> };
+  const w = (b.warned ??= {});
+  const level = n >= 90 ? 2 : n >= 70 ? 1 : 0;
+  const prev = w[need] ?? 0;
+  w[need] = level;
+  if (level > prev) return [{ t: 'dim', s: lines[level - 1]! }];
+  return [];
+}
+
+function tick(c: GameContext): Line[] {
+  if (!v3(c) || c.player.ended) return [];
+  const b = ensureLife(c), t = c.player.turn, lim = limits(c), out: Line[] = [];
+  const [x, y, z] = c.pos();
+  // needs rise with effort
+  if (t % 3 === 0) b.hunger = Math.min(NEED_MAX, b.hunger + 1);
+  if (t % 2 === 0) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
+  if (t % 4 === 0) b.fatigue = Math.min(NEED_MAX, b.fatigue + 1);
+  // weather on the skin
+  const prot = protections(c);
+  const [rx, ry] = c.world.regionCoords(x, y);
+  const w = z === 0 ? c.calendar.weather(rx, ry, c.clock.now()) : null;
+  const ex = w && !sheltered(c) ? w.exposure ?? [] : [];
+  let chill = -4;
+  if (ex.includes('cold') && !prot.has('warm')) chill = 3;
+  else if (ex.includes('wet') && !prot.has('waterproof')) chill = prot.has('warm') ? 0 : 1;
+  if (ex.includes('hot') && !prot.has('cool') && t % 2 === 1) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
+  b.cold = Math.max(0, Math.min(NEED_MAX, b.cold + chill));
+  // recovery when the body is looked after
+  b.stamina = Math.min(lim.stamina, b.stamina + 1);
+  if (t % 2 === 0) b.focus = Math.min(lim.focus, b.focus + 1);
+  const ok = b.hunger < 70 && b.thirst < 70 && b.fatigue < 80 && b.cold < 50;
+  if (ok && t % 5 === 0) heal(c, 1);
+  out.push(...warn(c, 'hunger', b.hunger, ['You are getting hungry.', 'You are starving. You need to eat soon.']));
+  out.push(...warn(c, 'thirst', b.thirst, ['Your mouth is dry. You need water.', 'Your thirst is desperate. Find water.']));
+  out.push(...warn(c, 'fatigue', b.fatigue, ['You are tired. Rest or sleep would help.', 'You are exhausted and stumbling.']));
+  out.push(...warn(c, 'cold', b.cold, ['You are cold to the bone. Find shelter or something warm.', 'You are freezing.']));
+  // what hurts
+  if (b.hunger >= NEED_MAX && t % 2 === 0) out.push(...hurt(c, 1, 'of hunger'));
+  if (b.thirst >= NEED_MAX && t % 2 === 0) out.push(...hurt(c, 1, 'of thirst'));
+  if (b.cold >= 60 && t % 3 === 0) out.push(...hurt(c, 1, 'of cold'));
+  const hz = c.calendar.hazardAt(...c.pos());
+  if (hz && !hz.protect.some((p) => prot.has(p))) {
+    const firstHere = (c.player.body as unknown as { hz?: string }).hz !== c.key();
+    (c.player.body as unknown as { hz?: string }).hz = c.key();
+    if (firstHere) out.push({ t: 'dim', s: hz.warn });
+    if (t % hz.every === 0) out.push(...hurt(c, hz.amount, 'of ' + hz.word));
+  }
+  return out;
+}
+
+/** What the sky, the season and any hazard add to a room's description. */
+function describe(c: GameContext): string[] {
+  if (!v3(c) || regionV(c) < 3) return [];
+  const [x, y, z] = c.pos(), out: string[] = [];
+  if (z === 0) {
+    const [rx, ry] = c.world.regionCoords(x, y);
+    const w = c.calendar.weather(rx, ry, c.clock.now());
+    if (w) out.push(pick(c.world.streamFor('weather', c.key(), 'line:' + w.id), w.lines));
+    const s = c.calendar.season(c.clock.now());
+    if (s && w?.id === 'clear') out.push(pick(c.world.streamFor('season', c.key(), s.id), (s as SeasonDef).lines));
+  }
+  const hz = c.calendar.hazardAt(x, y, z);
+  if (hz) out.push(hz.line);
+  return out;
+}
+
+// ---------- verbs ----------
+
+export function eat(c: GameContext, i: Intent): Line[] {
+  if (!v3(c)) return say('You think better of it.');
+  const b = ensureLife(c);
+  if (!i.object.length) return say('Eat what?');
+  const r = c.resolve(i.object, c.scope());
+  if ('err' in r) return say(r.err);
+  const s = r.list[0]!, o = s.o, K = c.world.kindDef(o.kind);
+  if (!K.nourish?.hunger && !o.tags.includes('food')) return say('The ' + o.name + ' is not food.');
+  const from = s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key();
+  if (!c.transfer(o.id, from, 'eaten')) return say('The ' + o.name + ' is gone.');
+  b.hunger = Math.max(0, b.hunger - (K.nourish?.hunger ?? 20));
+  if (K.nourish?.thirst) b.thirst = Math.max(0, b.thirst - K.nourish.thirst);
+  const healed = K.nourish?.heal ? heal(c, K.nourish.heal) : 0;
+  practise(c.registry, c.player, 'survival');
+  return say('You eat the ' + o.name + '.' + (healed ? ' You feel stronger for it.' : '') + (b.hunger < 20 ? ' You are full.' : ''));
+}
+
+export function drink(c: GameContext, _i: Intent): Line[] {
+  const [x, y, z] = c.pos();
+  const rm = c.world.room(x, y, z), B = c.world.biomeDef(rm.biome);
+  const fromRoom = B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source'));
+  if (!v3(c)) {
+    if (fromRoom) return say('You drink. The water is cold and clean.');
+    return say('There is no water here.');
+  }
+  const b = ensureLife(c);
+  if (fromRoom) { b.thirst = 0; practise(c.registry, c.player, 'survival'); return say('You drink deep. The water is cold and good.'); }
+  const flask = c.inventory().find((o) => o.tags.includes('vessel') && o.tags.includes('water-source'));
+  if (flask) {
+    c.record({ op: 'set', id: flask.id, prop: 'state', value: 'empty' });
+    b.thirst = Math.max(0, b.thirst - 60);
+    return say('You drink from the ' + flask.name.replace(/^full /, '') + ' until it is empty.');
+  }
+  const drinkable = c.inventory().find((o) => c.world.kindDef(o.kind).nourish?.thirst);
+  if (drinkable) return eat(c, { verb: 'eat', object: drinkable.name.split(' '), text: drinkable.name, raw: 'drink ' + drinkable.name });
+  return say('There is no water here. Ask someone, or fill a flask where there is.');
+}
+
+export function sleep(c: GameContext, deep: boolean): Line[] {
+  if (!v3(c)) return say('Time passes.');
+  const b = ensureLife(c), lim = limits(c);
+  if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return say('Not with danger this close.');
+  if (deep && b.fatigue < 25) return say('You are not tired enough to sleep.');
+  if (deep && vowed(c, 'sleep-out') && !sheltered(c)) return say('Your vow keeps you from sleeping in the open.');
+  const outdoors = !sheltered(c);
+  if (deep) {
+    b.fatigue = 0; b.stamina = lim.stamina; b.focus = lim.focus;
+    heal(c, 6);
+    b.hunger = Math.min(NEED_MAX, b.hunger + 8);
+    b.thirst = Math.min(NEED_MAX, b.thirst + 10);
+    c.player.turn += 8;
+    const out: Line[] = [{ t: 'text', s: 'You sleep' + (outdoors ? ' rough, under the open sky' : '') + '.' }];
+    const dream = dreamOf(c);
+    if (dream) out.push({ t: 'dim', s: dream });
+    out.push({ t: 'text', s: 'You wake rested.' });
+    return out;
+  }
+  b.fatigue = Math.max(0, b.fatigue - 15);
+  b.stamina = Math.min(lim.stamina, b.stamina + 4);
+  heal(c, 1);
+  c.player.turn += 2;
+  return say('You rest a while.');
+}
+
+/** Dreams are made from lore near where you sleep: a history event, or a place you have not been. */
+function dreamOf(c: GameContext): string | null {
+  const [x, y] = c.pos();
+  const R = c.world.regionOf(x, y);
+  const hs = c.world.places.history(R.v).slice().sort((a, b) => Math.max(Math.abs(a.rx - R.rx), Math.abs(a.ry - R.ry)) - Math.max(Math.abs(b.rx - R.rx), Math.abs(b.ry - R.ry)));
+  const r = c.world.streamFor('dream', c.player.id, 'turn:' + c.player.turn);
+  if (hs.length && r() < 0.6) { const h = hs[0]!; c.learn(['hist:' + h.id]); return 'You dream that ' + h.text + ', long ago.'; }
+  const near = c.world.places.near(x, y, 2).filter((e) => e.d > 0 && !c.player.known?.[e.id]);
+  if (near.length) { const e = pick(r, near); return 'You dream of ' + e.name + ', though you have never been there.'; }
+  return null;
+}
+
+export function status(c: GameContext): Line[] {
+  if (!v3(c)) return say('You feel well enough.');
+  const b = ensureLife(c), lim = limits(c), st = stats(c), p = c.player, reg = c.registry;
+  const out: Line[] = [];
+  const O = p.origin ? reg.get('origins', p.origin) : undefined, Ro = p.role ? reg.get('roles', p.role) : undefined;
+  out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', a ' + ((Ro as { word?: string })?.word ?? 'drifter') + '.' + ((p.vows ?? []).length ? ' Vows: ' + list(p.vows!) + '.' : '') });
+  out.push({ t: 'text', s: 'Health ' + b.hp + ' of ' + lim.hp + ', stamina ' + b.stamina + ' of ' + lim.stamina + ', focus ' + b.focus + ' of ' + lim.focus + '.' });
+  const needs = [needWord(b.hunger, ['fed', 'peckish', 'hungry', 'starving']), needWord(b.thirst, ['watered', 'thirsty', 'parched', 'desperate for water']), needWord(b.fatigue, ['fresh', 'weary', 'tired', 'exhausted'])];
+  if (b.cold >= 30) needs.push(b.cold >= 60 ? 'freezing' : 'cold');
+  out.push({ t: 'text', s: cap(list(needs)) + '.' });
+  out.push({ t: 'dim', s: 'Body ' + st.body + ', mind ' + st.mind + ', will ' + st.will + ', reflex ' + st.reflex + ', presence ' + st.presence + '.' });
+  const sk = reg.all('skills').map((s) => ({ s, l: skillLevel(reg, p, s.id) })).filter((x) => x.l > 0);
+  if (sk.length) out.push({ t: 'dim', s: 'Skills: ' + list(sk.map((x) => (x.s as { word?: string }).word + ' ' + x.l)) + '.' });
+  const purse = c.store.purse(playerAccount(p.id));
+  const coins = Object.entries(purse).map(([cur, n]) => money(n, cur));
+  out.push({ t: 'dim', s: 'Purse: ' + (coins.length ? list(coins) : 'empty') + '.' });
+  if ((p.scars ?? []).length) out.push({ t: 'dim', s: 'Marked: ' + list(p.scars!) + '.' });
+  void currencyOf;
+  return out;
+}
+
+function journal(c: GameContext, i: Intent): Line[] {
+  ensureLife(c);
+  const j = c.player.journal ?? [];
+  if (!j.length) return say('Your journal is empty.');
+  const n = /\ball\b/i.test(i.text) ? 40 : 8;
+  const out: Line[] = [{ t: 'title', s: 'Your story so far' }];
+  if (c.player.journalFolded) out.push({ t: 'dim', s: '(' + c.player.journalFolded + ' older entries are folded away.)' });
+  for (const e of j.slice(-n)) out.push({ t: 'text', s: e.text });
+  if (j.length > n) out.push({ t: 'dim', s: 'Type journal all to read further back.' });
+  return out;
+}
+
+export const survivalSystem: System = {
+  id: 'survival',
+  description: 'Needs, weather on the skin, hazard zones, sleep, status and the journal (stage 3).',
+  actions: {
+    sleep: (c) => sleep(c, true),
+    status: (c) => status(c),
+    journal: (c, i) => journal(c, i),
+  },
+  tick,
+  describe,
+};
+
+export { journalAdd };
+export type { HistoryDef };

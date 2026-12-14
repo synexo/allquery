@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/stats.schema.json",
+  "pack": "core",
+  "kind": "stats",
+  "since": 3,
+  "description": "The stat core: five universal stats every genre maps onto.",
+  "entries": [
+    {
+      "id": "body",
+      "word": "body",
+      "about": "strength, toughness, health"
+    },
+    {
+      "id": "mind",
+      "word": "mind",
+      "about": "learning, reasoning, focus"
+    },
+    {
+      "id": "will",
+      "word": "will",
+      "about": "nerve, faith, resisting"
+    },
+    {
+      "id": "reflex",
+      "word": "reflex",
+      "about": "speed, aim, balance"
+    },
+    {
+      "id": "presence",
+      "word": "presence",
+      "about": "charm, command, reading people"
+    }
+  ]
+}

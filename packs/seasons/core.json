@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/seasons.schema.json",
+  "pack": "core",
+  "kind": "seasons",
+  "since": 3,
+  "description": "The world year: four seasons of 12 world days each (a real day each). Seasons shift temperature everywhere and colour open ground.",
+  "entries": [
+    {
+      "id": "spring",
+      "order": 0,
+      "word": "spring",
+      "temp": 0.0,
+      "lines": [
+        "New growth pushes up everywhere.",
+        "The air smells of wet earth and green things.",
+        "Birds are loud about their business."
+      ]
+    },
+    {
+      "id": "summer",
+      "order": 1,
+      "word": "summer",
+      "temp": 0.15,
+      "lines": [
+        "The ground is warm underfoot.",
+        "Insects drone in the long light.",
+        "Everything is green and heavy with leaf."
+      ]
+    },
+    {
+      "id": "autumn",
+      "order": 2,
+      "word": "autumn",
+      "temp": -0.05,
+      "lines": [
+        "Leaves turn and drift.",
+        "There is a bite in the air at the edges of the day.",
+        "Seed heads rattle in the wind."
+      ]
+    },
+    {
+      "id": "winter",
+      "order": 3,
+      "word": "winter",
+      "temp": -0.25,
+      "lines": [
+        "Frost holds the ground hard.",
+        "The land is bare and quiet.",
+        "Your breath smokes in the cold."
+      ]
+    }
+  ]
+}

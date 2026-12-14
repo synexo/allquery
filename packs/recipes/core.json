@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schemas/recipes.schema.json",
+  "pack": "core",
+  "kind": "recipes",
+  "since": 3,
+  "description": "Crafting rules: inputs by tags, a tool and a place. Any things that fit a rule make its result, so a recipe can be found by trying. Results get value and art from the same systems as everything else.",
+  "entries": [
+    {
+      "id": "cook-meat",
+      "makes": "cooked meat",
+      "inputs": [
+        {
+          "tags": [
+            "meat",
+            "raw"
+          ]
+        }
+      ],
+      "place": [
+        "fire"
+      ],
+      "text": "You cook the meat over the fire until it spits and browns."
+    },
+    {
+      "id": "spear",
+      "makes": "spear",
+      "inputs": [
+        {
+          "tags": [
+            "wood"
+          ]
+        },
+        {
+          "tags": [
+            "sharp",
+            "stone"
+          ]
+        }
+      ],
+      "tool": [
+        "cord"
+      ],
+      "text": "You bind a sharp stone to a length of wood. It will do for a spear."
+    },
+    {
+      "id": "club",
+      "makes": "club",
+      "inputs": [
+        {
+          "tags": [
+            "wood",
+            "large"
+          ]
+        }
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "text": "You trim a heavy piece of wood into a club."
+    },
+    {
+      "id": "torch",
+      "makes": "torch",
+      "inputs": [
+        {
+          "tags": [
+            "wood",
+            "small"
+          ]
+        },
+        {
+          "tags": [
+            "cloth"
+          ]
+        }
+      ],
+      "text": "You wrap the rag round the stick. It will burn a long time."
+    },
+    {
+      "id": "bandage",
+      "makes": "bandage",
+      "inputs": [
+        {
+          "tags": [
+            "cloth"
+          ]
+        }
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "text": "You cut the cloth into clean strips and roll them."
+    },
+    {
+      "id": "salve",
+      "makes": "healing salve",
+      "inputs": [
+        {
+          "tags": [
+            "herb"
+          ]
+        },
+        {
+          "tags": [
+            "fungus"
+          ]
+        }
+      ],
+      "skill": 1,
+      "text": "You mash the herb and the mushroom into a green salve."
+    },
+    {
+      "id": "fur-cloak",
+      "makes": "fur cloak",
+      "inputs": [
+        {
+          "tags": [
+            "pelt"
+          ]
+        },
+        {
+          "tags": [
+            "cord"
+          ]
+        }
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "text": "You cut and lace the pelt into a hooded cloak."
+    },
+    {
+      "id": "jerkin",
+      "makes": "leather jerkin",
+      "inputs": [
+        {
+          "tags": [
+            "hide"
+          ]
+        },
+        {
+          "tags": [
+            "hide"
+          ]
+        }
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "skill": 1,
+      "text": "You cut and stitch the hides into a rough jerkin."
+    },
+    {
+      "id": "lockpick",
+      "makes": "lockpick",
+      "inputs": [
+        {
+          "tags": [
+            "metal",
+            "small"
+          ]
+        }
+      ],
+      "tool": [
+        "tool"
+      ],
+      "skill": 2,
+      "text": "You file a scrap of metal into a set of picks."
+    },
+    {
+      "id": "cord",
+      "makes": "cord",
+      "inputs": [
+        {
+          "tags": [
+            "plant"
+          ]
+        },
+        {
+          "tags": [
+            "plant"
+          ]
+        }
+      ],
+      "text": "You twist the fibres into a length of cord."
+    },
+    {
+      "id": "scrap-plate",
+      "makes": "scrap plate",
+      "inputs": [
+        {
+          "tags": [
+            "metal"
+          ]
+        },
+        {
+          "tags": [
+            "metal"
+          ]
+        }
+      ],
+      "tool": [
+        "tool"
+      ],
+      "place": [
+        "tech"
+      ],
+      "skill": 1,
+      "text": "You bolt the scrap together into crude plate."
+    }
+  ]
+}

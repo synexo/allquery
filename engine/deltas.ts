@@ -60,7 +60,14 @@ export type DeltaBody =
   /** A moderator hid or replaced player-written text (a carving or a place name). */
   | { op: 'moderate'; target: string; action: 'hide' | 'replace'; text?: string; reason?: string }
   /** A player reported something for moderators to look at. */
-  | { op: 'report'; target: string; text: string };
+  | { op: 'report'; target: string; text: string }
+  /**
+   * Money moved between accounts ('player:<id>', 'actor:<id>', ...). Money only
+   * appears from a named faucet ('faucet:<name>') and leaves through a sink
+   * ('sink:<name>'); any other account can never go below zero, so a payment
+   * can't be made twice or from nothing.
+   */
+  | { op: 'pay'; from: string; to: string; amount: number; cur: string; why?: string };
 
 export type Delta = (DeltaBody | { op: string; [k: string]: unknown }) & Partial<Envelope>;
 type Of<O extends DeltaBody['op']> = Extract<DeltaBody, { op: O }> & Partial<Envelope>;
@@ -70,6 +77,16 @@ export class TransferConflict extends Error {
     super('Transfer refused: ' + thing + ' is at ' + actual + ', not ' + expected);
   }
 }
+
+export class InsufficientFunds extends Error {
+  constructor(readonly account: string, readonly cur: string, readonly wanted: number, readonly has: number) {
+    super('Payment refused: ' + account + ' has ' + has + ' ' + cur + ', not ' + wanted);
+  }
+}
+
+/** Faucets mint money; sinks destroy it. Every other account must stay at or above zero. */
+export const isFaucet = (acct: string) => acct.startsWith('faucet:');
+export const isSink = (acct: string) => acct.startsWith('sink:');
 
 export interface PlayerText { text: string; by: string; did: string }
 
@@ -90,6 +107,7 @@ export class DeltaStore {
   private hidden = new Set<string>();
   private replaced = new Map<string, string>();
   private reports: Of<'report'>[] = [];
+  private money = new Map<string, Map<string, number>>();
 
   constructor(log: Delta[] = []) {
     for (const d of log) this.push(d);
@@ -116,6 +134,13 @@ export class DeltaStore {
       if (cur && m.from !== undefined && cur.to !== m.from) throw new TransferConflict(m.id, m.from, cur.to);
     }
     if (d.op === 'spawn' && this.spawns.has((d as Of<'spawn'>).id)) throw new Error('Spawn refused: ' + (d as Of<'spawn'>).id + ' already exists');
+    if (d.op === 'pay') {
+      const m = d as Of<'pay'>;
+      if (!(Number.isInteger(m.amount) && m.amount > 0)) throw new Error('Payment refused: amount must be a whole number above zero');
+      if (isSink(m.from)) throw new Error('Payment refused: money never comes back out of a sink');
+      if (isFaucet(m.to)) throw new Error('Payment refused: money never flows into a faucet');
+      if (!isFaucet(m.from)) { const has = this.balance(m.from, m.cur); if (has < m.amount) throw new InsufficientFunds(m.from, m.cur, m.amount, has); }
+    }
     if (d.op === 'revert') {
       const t = this.log.find((x) => x.did === (d as Of<'revert'>).target);
       if (t && t.op === 'pin') throw new Error('A region pin can never be reverted.');
@@ -139,7 +164,7 @@ export class DeltaStore {
   private rebuild(): void {
     this.loc.clear(); this.props.clear(); this.carved.clear(); this.names.clear(); this.pins.clear();
     this.spawns.clear(); this.spawnsAt.clear(); this.events.clear(); this.awake.clear(); this.idents.clear();
-    this.hidden.clear(); this.replaced.clear(); this.reports = [];
+    this.hidden.clear(); this.replaced.clear(); this.reports = []; this.money.clear();
     const reverted = new Set<string>();
     for (const d of this.log) {
       if (d.op === 'revert') reverted.add((d as Of<'revert'>).target);
@@ -211,6 +236,17 @@ export class DeltaStore {
       case 'report':
         this.reports.push(d as Of<'report'>);
         break;
+      case 'pay': {
+        const m = d as Of<'pay'>;
+        const add = (acct: string, n: number) => {
+          let b = this.money.get(acct);
+          if (!b) this.money.set(acct, (b = new Map()));
+          b.set(m.cur, (b.get(m.cur) ?? 0) + n);
+        };
+        add(m.from, -m.amount);
+        add(m.to, m.amount);
+        break;
+      }
       default:
         // unknown op from a newer engine: keep it in the log, ignore it here
         break;
@@ -238,6 +274,18 @@ export class DeltaStore {
   /** A player's current display name, looked up at read time. */
   displayName(player: string): string | undefined { return this.idents.get(player); }
   openReports(): readonly Of<'report'>[] { return this.reports; }
+  /** An account's money in one currency. */
+  balance(acct: string, cur: string): number { return this.money.get(acct)?.get(cur) ?? 0; }
+  /** Every currency an account holds (non-zero). */
+  purse(acct: string): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const [c, n] of this.money.get(acct) ?? []) if (n) out[c] = n;
+    return out;
+  }
+  /** Has this faucet already paid out under this reason? (one-off faucets: a starting purse, a shop's float) */
+  paidOnce(from: string, to: string, why: string): boolean {
+    return this.log.some((d) => d.op === 'pay' && (d as Of<'pay'>).from === from && (d as Of<'pay'>).to === to && (d as Of<'pay'>).why === why);
+  }
   /** All deltas written by one author (operators: rollback by player). */
   byAuthor(by: string): Delta[] { return this.log.filter((d) => d.by === by); }
 
@@ -252,6 +300,9 @@ export class DeltaStore {
 export interface ConservationReport {
   /** Things created, by faucet. */
   created: Record<string, number>;
+  /** Money minted by faucet and destroyed by sink, per currency ("faucet:start/caps"). */
+  minted: Record<string, number>;
+  sunk: Record<string, number>;
   moves: number;
   /** Anything that breaks conservation; must always be empty. */
   problems: string[];
@@ -271,6 +322,8 @@ export function conservation(log: readonly Delta[]): ConservationReport {
   const dids = new Set<string>();
   const reverted = new Set(log.filter((d) => d.op === 'revert').map((d) => (d as Of<'revert'>).target));
   let moves = 0;
+  const minted: Record<string, number> = {}, sunk: Record<string, number> = {};
+  const bal = new Map<string, number>();
   for (const d of log) {
     if (d.did) { if (dids.has(d.did)) problems.push('duplicate delta id ' + d.did); dids.add(d.did); }
     if (d.did && reverted.has(d.did)) continue;
@@ -286,7 +339,25 @@ export function conservation(log: readonly Delta[]): ConservationReport {
       const prev = at.get(m.id);
       if (prev !== undefined && prev !== m.from) problems.push('move of ' + m.id + ' from ' + m.from + ' but it was at ' + prev);
       at.set(m.id, m.to);
+    } else if (d.op === 'pay') {
+      const m = d as Of<'pay'>;
+      if (!(Number.isInteger(m.amount) && m.amount > 0)) problems.push('payment of a bad amount ' + m.amount + ' in ' + d.did);
+      if (isFaucet(m.from)) minted[m.from + '/' + m.cur] = (minted[m.from + '/' + m.cur] ?? 0) + m.amount;
+      else {
+        const k = m.from + '\u0000' + m.cur, has = bal.get(k) ?? 0;
+        if (has < m.amount) problems.push(m.from + ' paid ' + m.amount + ' ' + m.cur + ' but had ' + has);
+        bal.set(k, has - m.amount);
+      }
+      if (isSink(m.to)) sunk[m.to + '/' + m.cur] = (sunk[m.to + '/' + m.cur] ?? 0) + m.amount;
+      else { const k = m.to + '\u0000' + m.cur; bal.set(k, (bal.get(k) ?? 0) + m.amount); }
     }
   }
-  return { created, moves, problems };
+  // money in accounts = minted - sunk, per currency
+  const held: Record<string, number> = {};
+  for (const [k, n] of bal) { const cur = k.split('\u0000')[1]!; held[cur] = (held[cur] ?? 0) + n; }
+  const net: Record<string, number> = {};
+  for (const [k, n] of Object.entries(minted)) { const cur = k.split('/').pop()!; net[cur] = (net[cur] ?? 0) + n; }
+  for (const [k, n] of Object.entries(sunk)) { const cur = k.split('/').pop()!; net[cur] = (net[cur] ?? 0) - n; }
+  for (const cur of new Set([...Object.keys(held), ...Object.keys(net)])) if ((held[cur] ?? 0) !== (net[cur] ?? 0)) problems.push('money in ' + cur + ' does not add up: held ' + (held[cur] ?? 0) + ', minted less sunk ' + (net[cur] ?? 0));
+  return { created, minted, sunk, moves, problems };
 }

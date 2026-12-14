@@ -1,0 +1,738 @@
+{
+  "$schema": "../../schemas/creatures.schema.json",
+  "pack": "core",
+  "kind": "creatures",
+  "since": 3,
+  "description": "Creatures: things with needs (food, safety) and a behaviour. wary flees, curious watches, territorial warns then fights, predator hunts, tame does neither. Each lairs on its own stream where its biome, genre and the place's danger allow.",
+  "entries": [
+    {
+      "id": "hare",
+      "word": "hare",
+      "biomes": [
+        "meadow",
+        "heath",
+        "scrub",
+        "hills"
+      ],
+      "chance": 0.03,
+      "danger": 0,
+      "behaviour": "wary",
+      "hp": 3,
+      "attack": 0,
+      "damage": "kinetic",
+      "defence": 4,
+      "range": 2,
+      "yields": [
+        "raw meat"
+      ],
+      "tags": [
+        "animal",
+        "small"
+      ],
+      "lines": {
+        "here": "A hare sits up in the grass, ears turning.",
+        "attack": "The hare kicks out.",
+        "flee": "The hare bolts away in a zigzag.",
+        "dies": "The hare goes still."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "deer",
+      "word": "deer",
+      "plural": "deer",
+      "biomes": [
+        "woods",
+        "forest",
+        "meadow"
+      ],
+      "chance": 0.025,
+      "danger": 0,
+      "behaviour": "wary",
+      "hp": 8,
+      "attack": 1,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 3,
+      "group": [
+        1,
+        2
+      ],
+      "yields": [
+        "raw meat",
+        "hide"
+      ],
+      "tags": [
+        "animal"
+      ],
+      "lines": {
+        "here": "A deer watches you from between the trees, ready to run.",
+        "attack": "The deer lashes out with its hooves.",
+        "flee": "The deer springs away and is gone.",
+        "dies": "The deer falls and does not rise."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "crow",
+      "word": "crow",
+      "biomes": [
+        "meadow",
+        "heath",
+        "scrub",
+        "hills",
+        "woods",
+        "shore",
+        "snow"
+      ],
+      "chance": 0.02,
+      "danger": 0,
+      "behaviour": "curious",
+      "hp": 2,
+      "attack": 0,
+      "damage": "pierce",
+      "defence": 4,
+      "range": 3,
+      "yields": [
+        "feather"
+      ],
+      "tags": [
+        "animal",
+        "small"
+      ],
+      "lines": {
+        "here": "A crow hops nearby, watching you with one bright eye.",
+        "attack": "The crow pecks at you.",
+        "flee": "The crow flaps off, complaining.",
+        "dies": "The crow drops in a scatter of black feathers."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "crab",
+      "word": "shore crab",
+      "biomes": [
+        "shore"
+      ],
+      "chance": 0.04,
+      "danger": 0,
+      "behaviour": "territorial",
+      "hp": 4,
+      "attack": 1,
+      "damage": "pierce",
+      "defence": 4,
+      "range": 0,
+      "yields": [
+        "raw meat"
+      ],
+      "tags": [
+        "animal",
+        "small"
+      ],
+      "lines": {
+        "here": "A shore crab raises its claws at you from a rock.",
+        "attack": "The crab nips hard.",
+        "flee": "The crab scuttles under a stone.",
+        "dies": "The crab's legs curl up."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "ox",
+      "word": "ox",
+      "plural": "oxen",
+      "biomes": [
+        "meadow",
+        "hills",
+        "heath"
+      ],
+      "chance": 0,
+      "danger": 0,
+      "behaviour": "tame",
+      "hp": 14,
+      "attack": 2,
+      "damage": "kinetic",
+      "defence": 1,
+      "range": 2,
+      "yields": [
+        "raw meat",
+        "hide"
+      ],
+      "tags": [
+        "animal",
+        "livestock"
+      ],
+      "lines": {
+        "here": "A big, mild ox stands here, chewing.",
+        "attack": "The ox shoves you with its head.",
+        "flee": "The ox lumbers away.",
+        "dies": "The ox crashes down."
+      },
+      "recovers": 999
+    },
+    {
+      "id": "goat",
+      "word": "goat",
+      "biomes": [
+        "hills",
+        "crags",
+        "heath",
+        "scrub"
+      ],
+      "chance": 0,
+      "danger": 0,
+      "behaviour": "tame",
+      "hp": 6,
+      "attack": 1,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 2,
+      "yields": [
+        "raw meat",
+        "hide"
+      ],
+      "tags": [
+        "animal",
+        "livestock"
+      ],
+      "lines": {
+        "here": "A goat with a frayed rope round its neck eyes you.",
+        "attack": "The goat butts you.",
+        "flee": "The goat skips away over the rocks.",
+        "dies": "The goat lies still."
+      },
+      "recovers": 999
+    },
+    {
+      "id": "boar",
+      "word": "wild boar",
+      "biomes": [
+        "woods",
+        "forest",
+        "marsh"
+      ],
+      "chance": 0.02,
+      "danger": 1,
+      "behaviour": "territorial",
+      "hp": 12,
+      "attack": 3,
+      "damage": "kinetic",
+      "defence": 2,
+      "range": 1,
+      "yields": [
+        "raw meat",
+        "hide"
+      ],
+      "tags": [
+        "animal"
+      ],
+      "lines": {
+        "here": "A wild boar snorts and paws the ground, tusks low.",
+        "attack": "The boar slashes with its tusks.",
+        "flee": "The boar crashes off through the undergrowth.",
+        "dies": "The boar grunts once and dies."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "wolf",
+      "word": "wolf",
+      "plural": "wolves",
+      "genres": [
+        "wild",
+        "high-fantasy"
+      ],
+      "biomes": [
+        "woods",
+        "forest",
+        "heath",
+        "hills",
+        "snow"
+      ],
+      "chance": 0.018,
+      "danger": 2,
+      "behaviour": "predator",
+      "hp": 10,
+      "attack": 4,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 3,
+      "group": [
+        1,
+        3
+      ],
+      "yields": [
+        "raw meat",
+        "pelt"
+      ],
+      "tags": [
+        "animal"
+      ],
+      "lines": {
+        "here": "A wolf stands at the edge of sight, head low, watching you.",
+        "attack": "The wolf darts in and bites.",
+        "flee": "The wolf slinks away, limping.",
+        "dies": "The wolf falls with a last snarl."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "bear",
+      "word": "bear",
+      "genres": [
+        "wild",
+        "high-fantasy"
+      ],
+      "biomes": [
+        "forest",
+        "hills",
+        "crags"
+      ],
+      "chance": 0.01,
+      "danger": 3,
+      "behaviour": "territorial",
+      "hp": 22,
+      "attack": 6,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 1,
+      "yields": [
+        "raw meat",
+        "pelt"
+      ],
+      "tags": [
+        "animal",
+        "large"
+      ],
+      "lines": {
+        "here": "A bear rises on its hind legs, huge and close, and huffs at you.",
+        "attack": "The bear swipes with a paw like a club.",
+        "flee": "The bear turns and shambles off.",
+        "dies": "The bear sinks down and is still."
+      },
+      "recovers": 8
+    },
+    {
+      "id": "bog-lurker",
+      "word": "bog lurker",
+      "biomes": [
+        "marsh"
+      ],
+      "chance": 0.012,
+      "danger": 3,
+      "behaviour": "predator",
+      "hp": 16,
+      "attack": 5,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 1,
+      "yields": [
+        "hide"
+      ],
+      "tags": [
+        "animal",
+        "large"
+      ],
+      "lines": {
+        "here": "Something long and grey lies just under the black water, watching.",
+        "attack": "The lurker surges up and drags at you.",
+        "flee": "The lurker sinks back under the water.",
+        "dies": "The lurker rolls over and floats."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "cave-spider",
+      "word": "cave spider",
+      "biomes": [
+        "cave"
+      ],
+      "z": -1,
+      "chance": 0.06,
+      "danger": 2,
+      "behaviour": "predator",
+      "hp": 9,
+      "attack": 4,
+      "damage": "poison",
+      "defence": 3,
+      "range": 1,
+      "yields": [
+        "venom sac"
+      ],
+      "tags": [
+        "animal"
+      ],
+      "lines": {
+        "here": "A pale spider the size of a dog clings to the roof, legs folded.",
+        "attack": "The spider drops and bites.",
+        "flee": "The spider scuttles into a crack.",
+        "dies": "The spider curls up, twitching."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "bats",
+      "word": "bat swarm",
+      "plural": "bat swarms",
+      "biomes": [
+        "cave"
+      ],
+      "z": -1,
+      "chance": 0.06,
+      "danger": 1,
+      "behaviour": "territorial",
+      "hp": 5,
+      "attack": 2,
+      "damage": "pierce",
+      "defence": 5,
+      "range": 1,
+      "tags": [
+        "animal",
+        "small"
+      ],
+      "lines": {
+        "here": "Bats hang in a rustling mass overhead.",
+        "attack": "The bats swirl around you, biting.",
+        "flee": "The bats stream away into the dark.",
+        "dies": "The last of the bats drop."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "goblin",
+      "word": "goblin",
+      "genres": [
+        "high-fantasy"
+      ],
+      "biomes": [
+        "hills",
+        "scrub",
+        "woods",
+        "heath"
+      ],
+      "chance": 0.015,
+      "danger": 2,
+      "behaviour": "territorial",
+      "hp": 9,
+      "attack": 3,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 2,
+      "group": [
+        1,
+        3
+      ],
+      "yields": [
+        "crude blade",
+        "bottle of grog"
+      ],
+      "tags": [
+        "humanoid"
+      ],
+      "lines": {
+        "here": "A goblin crouches by a stolen fire, picking its teeth with a knife.",
+        "attack": "The goblin stabs at you.",
+        "flee": "The goblin flees, shrieking.",
+        "dies": "The goblin falls with a squeal."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "wisp",
+      "word": "will-o-wisp",
+      "genres": [
+        "high-fantasy"
+      ],
+      "biomes": [
+        "marsh",
+        "forest"
+      ],
+      "chance": 0.02,
+      "danger": 1,
+      "behaviour": "curious",
+      "hp": 6,
+      "attack": 3,
+      "damage": "arcane",
+      "defence": 6,
+      "resist": {
+        "kinetic": 3,
+        "pierce": 3
+      },
+      "range": 2,
+      "yields": [
+        "wisp dust"
+      ],
+      "tags": [
+        "magic"
+      ],
+      "lines": {
+        "here": "A pale light bobs between the trees, just out of reach.",
+        "attack": "The wisp flares and burns.",
+        "flee": "The wisp winks out and reappears further off.",
+        "dies": "The wisp gutters and goes dark."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "troll",
+      "word": "troll",
+      "genres": [
+        "high-fantasy"
+      ],
+      "biomes": [
+        "crags",
+        "hills"
+      ],
+      "chance": 0.008,
+      "danger": 4,
+      "behaviour": "territorial",
+      "hp": 30,
+      "attack": 7,
+      "damage": "kinetic",
+      "defence": 3,
+      "resist": {
+        "kinetic": 2,
+        "fire": -2
+      },
+      "range": 1,
+      "yields": [
+        "troll hide"
+      ],
+      "tags": [
+        "large"
+      ],
+      "lines": {
+        "here": "A troll sits among the rocks like a rock itself, until it moves.",
+        "attack": "The troll swings a fist like a boulder.",
+        "flee": "The troll lumbers off, grumbling.",
+        "dies": "The troll topples with a crash."
+      },
+      "recovers": 10
+    },
+    {
+      "id": "wyvern",
+      "word": "wyvern",
+      "genres": [
+        "high-fantasy"
+      ],
+      "biomes": [
+        "crags",
+        "snow"
+      ],
+      "chance": 0.004,
+      "danger": 5,
+      "behaviour": "predator",
+      "hp": 40,
+      "attack": 9,
+      "damage": "pierce",
+      "defence": 4,
+      "resist": {
+        "pierce": 1
+      },
+      "range": 3,
+      "yields": [
+        "wyvern scale"
+      ],
+      "tags": [
+        "large",
+        "magic"
+      ],
+      "lines": {
+        "here": "A wyvern circles above, then drops onto a crag, wings spread.",
+        "attack": "The wyvern strikes with its barbed tail.",
+        "flee": "The wyvern beats into the sky and is gone.",
+        "dies": "The wyvern crashes down and does not rise."
+      },
+      "recovers": 14
+    },
+    {
+      "id": "rad-rat",
+      "word": "rad rat",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "biomes": [
+        "scrub",
+        "heath",
+        "marsh",
+        "meadow"
+      ],
+      "chance": 0.03,
+      "danger": 1,
+      "behaviour": "territorial",
+      "hp": 5,
+      "attack": 2,
+      "damage": "poison",
+      "defence": 3,
+      "range": 1,
+      "group": [
+        2,
+        4
+      ],
+      "yields": [
+        "raw meat"
+      ],
+      "tags": [
+        "animal",
+        "small"
+      ],
+      "lines": {
+        "here": "Rats as big as cats, hairless and blotched, nose through the rubbish.",
+        "attack": "A rad rat bites.",
+        "flee": "The rats scatter into holes.",
+        "dies": "The rats lie twitching."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "raider",
+      "word": "raider",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "biomes": [
+        "scrub",
+        "heath",
+        "hills",
+        "meadow"
+      ],
+      "chance": 0.012,
+      "danger": 2,
+      "behaviour": "predator",
+      "hp": 12,
+      "attack": 4,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 3,
+      "group": [
+        1,
+        3
+      ],
+      "yields": [
+        "scrap",
+        "ration bar"
+      ],
+      "tags": [
+        "humanoid"
+      ],
+      "lines": {
+        "here": "A raider in patched leathers watches you, pipe-gun on their shoulder.",
+        "attack": "The raider swings a length of rebar.",
+        "flee": "The raider runs, swearing.",
+        "dies": "The raider goes down and stays down."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "ghoul",
+      "word": "feral ghoul",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "biomes": [
+        "scrub",
+        "heath",
+        "cave"
+      ],
+      "chance": 0.01,
+      "danger": 3,
+      "behaviour": "predator",
+      "hp": 16,
+      "attack": 5,
+      "damage": "kinetic",
+      "defence": 2,
+      "resist": {
+        "rad": 5,
+        "poison": 3
+      },
+      "range": 2,
+      "yields": [
+        "scrap"
+      ],
+      "tags": [
+        "humanoid"
+      ],
+      "lines": {
+        "here": "A feral ghoul shuffles in circles, skin hanging in strips, glowing faintly.",
+        "attack": "The ghoul claws at you.",
+        "flee": "The ghoul staggers off.",
+        "dies": "The ghoul collapses into a heap."
+      },
+      "recovers": 4
+    },
+    {
+      "id": "glass-scorpion",
+      "word": "glass scorpion",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "biomes": [
+        "scrub",
+        "crags"
+      ],
+      "chance": 0.008,
+      "danger": 3,
+      "behaviour": "territorial",
+      "hp": 18,
+      "attack": 5,
+      "damage": "poison",
+      "defence": 4,
+      "resist": {
+        "kinetic": 2,
+        "fire": 2
+      },
+      "range": 1,
+      "yields": [
+        "shards",
+        "venom sac"
+      ],
+      "tags": [
+        "large"
+      ],
+      "lines": {
+        "here": "A scorpion of cloudy glass, big as a dog, clicks its claws.",
+        "attack": "The glass scorpion stings.",
+        "flee": "The scorpion backs off into the rocks.",
+        "dies": "The scorpion shatters."
+      },
+      "recovers": 8
+    },
+    {
+      "id": "behemoth",
+      "word": "behemoth",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "biomes": [
+        "scrub",
+        "crags"
+      ],
+      "chance": 0.003,
+      "danger": 5,
+      "behaviour": "territorial",
+      "hp": 45,
+      "attack": 9,
+      "damage": "kinetic",
+      "defence": 4,
+      "resist": {
+        "kinetic": 3,
+        "pierce": 2,
+        "rad": 5
+      },
+      "range": 2,
+      "yields": [
+        "behemoth plate"
+      ],
+      "tags": [
+        "large"
+      ],
+      "lines": {
+        "here": "Something vast and scarred grazes on rubble, its hide crusted with old shrapnel.",
+        "attack": "The behemoth tramples.",
+        "flee": "The behemoth turns away, uninterested.",
+        "dies": "The behemoth falls like a building."
+      },
+      "recovers": 14
+    }
+  ]
+}

@@ -1,0 +1,1006 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 3,
+  "description": "Kinds of generator version 3: food, drink and medicine (nourish), weapons (weapon), armour and clothing (armour), locks and keys (lock), creature yields, graves and quest things. Worth comes from tags (packs/values) plus value.",
+  "entries": [
+    {
+      "id": "raw meat",
+      "adjectives": [
+        "bloody",
+        "fresh",
+        "stringy"
+      ],
+      "portable": true,
+      "examine": [
+        "A cut of raw meat. It would be better cooked."
+      ],
+      "tags": [
+        "meat",
+        "raw",
+        "food",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 15
+      },
+      "value": 1
+    },
+    {
+      "id": "cooked meat",
+      "adjectives": [
+        "charred",
+        "juicy",
+        "smoky"
+      ],
+      "portable": true,
+      "examine": [
+        "Meat cooked over a fire. It smells wonderful."
+      ],
+      "tags": [
+        "meat",
+        "cooked",
+        "food",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 40,
+        "heal": 2
+      },
+      "value": 2
+    },
+    {
+      "id": "hide",
+      "adjectives": [
+        "stiff",
+        "raw",
+        "rough"
+      ],
+      "portable": true,
+      "examine": [
+        "An animal hide, scraped but not yet cured."
+      ],
+      "tags": [
+        "hide",
+        "animal",
+        "small"
+      ],
+      "value": 2
+    },
+    {
+      "id": "pelt",
+      "adjectives": [
+        "thick",
+        "grey",
+        "matted"
+      ],
+      "portable": true,
+      "examine": [
+        "A thick fur pelt. It would make a warm cloak."
+      ],
+      "tags": [
+        "pelt",
+        "animal",
+        "small",
+        "warm"
+      ],
+      "value": 4
+    },
+    {
+      "id": "venom sac",
+      "adjectives": [
+        "glistening",
+        "swollen",
+        "pale"
+      ],
+      "portable": true,
+      "examine": [
+        "A sac of venom. Handle it carefully."
+      ],
+      "tags": [
+        "venom",
+        "animal",
+        "small"
+      ],
+      "value": 5
+    },
+    {
+      "id": "wisp dust",
+      "adjectives": [
+        "glittering",
+        "faint",
+        "cold"
+      ],
+      "portable": true,
+      "examine": [
+        "A pinch of dust that glows faintly in the dark."
+      ],
+      "tags": [
+        "magic",
+        "small",
+        "light-source"
+      ],
+      "value": 8
+    },
+    {
+      "id": "troll hide",
+      "adjectives": [
+        "grey",
+        "knobbled",
+        "rock-hard"
+      ],
+      "portable": true,
+      "examine": [
+        "A slab of troll hide, hard as bark."
+      ],
+      "tags": [
+        "hide",
+        "large"
+      ],
+      "value": 14
+    },
+    {
+      "id": "wyvern scale",
+      "adjectives": [
+        "iridescent",
+        "barbed",
+        "huge"
+      ],
+      "portable": true,
+      "examine": [
+        "A wyvern's scale as broad as your hand, harder than steel."
+      ],
+      "tags": [
+        "magic",
+        "small",
+        "sharp"
+      ],
+      "value": 30
+    },
+    {
+      "id": "behemoth plate",
+      "adjectives": [
+        "scarred",
+        "shrapnel-studded",
+        "massive"
+      ],
+      "portable": true,
+      "examine": [
+        "A plate of behemoth hide studded with old shrapnel."
+      ],
+      "tags": [
+        "hide",
+        "large",
+        "metal"
+      ],
+      "value": 30
+    },
+    {
+      "id": "bread",
+      "adjectives": [
+        "crusty",
+        "flat",
+        "day-old"
+      ],
+      "portable": true,
+      "examine": [
+        "A small loaf of bread."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "baked"
+      ],
+      "nourish": {
+        "hunger": 30
+      },
+      "value": 1
+    },
+    {
+      "id": "cheese",
+      "adjectives": [
+        "hard",
+        "pale",
+        "waxed"
+      ],
+      "portable": true,
+      "examine": [
+        "A wedge of hard cheese."
+      ],
+      "tags": [
+        "food",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 35
+      },
+      "value": 2
+    },
+    {
+      "id": "berries",
+      "adjectives": [
+        "red",
+        "sour",
+        "ripe"
+      ],
+      "portable": true,
+      "examine": [
+        "A handful of wild berries."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 10,
+        "thirst": 5
+      },
+      "spawn": {
+        "biomes": [
+          "woods",
+          "forest",
+          "heath"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "apple",
+      "adjectives": [
+        "red",
+        "bruised",
+        "small"
+      ],
+      "portable": true,
+      "examine": [
+        "An apple, a little bruised."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 12,
+        "thirst": 5
+      },
+      "value": 1
+    },
+    {
+      "id": "ration bar",
+      "adjectives": [
+        "foil-wrapped",
+        "dense",
+        "dusty"
+      ],
+      "portable": true,
+      "examine": [
+        "A pre-war ration bar. It tastes of nothing, and keeps forever."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "tech"
+      ],
+      "nourish": {
+        "hunger": 35
+      },
+      "value": 3
+    },
+    {
+      "id": "canned beans",
+      "adjectives": [
+        "dented",
+        "rusty",
+        "labelless"
+      ],
+      "portable": true,
+      "examine": [
+        "A dented can. Something sloshes inside."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "metal"
+      ],
+      "nourish": {
+        "hunger": 30,
+        "thirst": 5
+      },
+      "value": 3
+    },
+    {
+      "id": "water bottle",
+      "adjectives": [
+        "clear",
+        "scratched",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "A bottle of clean water."
+      ],
+      "tags": [
+        "drink",
+        "small"
+      ],
+      "nourish": {
+        "thirst": 50
+      },
+      "value": 2
+    },
+    {
+      "id": "bottle of grog",
+      "adjectives": [
+        "cloudy",
+        "stinking",
+        "half-full"
+      ],
+      "portable": true,
+      "examine": [
+        "Goblin grog. It might be drink. It might be poison."
+      ],
+      "tags": [
+        "drink",
+        "small"
+      ],
+      "nourish": {
+        "thirst": 20
+      },
+      "value": 1
+    },
+    {
+      "id": "bandage",
+      "adjectives": [
+        "clean",
+        "rolled",
+        "linen"
+      ],
+      "portable": true,
+      "examine": [
+        "A roll of clean bandage."
+      ],
+      "tags": [
+        "medicine",
+        "cloth",
+        "small"
+      ],
+      "nourish": {
+        "heal": 6
+      },
+      "value": 3
+    },
+    {
+      "id": "healing salve",
+      "adjectives": [
+        "green",
+        "pungent",
+        "waxy"
+      ],
+      "portable": true,
+      "examine": [
+        "A pot of herb salve that stings and heals."
+      ],
+      "tags": [
+        "medicine",
+        "small",
+        "herb"
+      ],
+      "nourish": {
+        "heal": 9
+      },
+      "value": 6
+    },
+    {
+      "id": "stimpak",
+      "adjectives": [
+        "pre-war",
+        "chrome",
+        "capped"
+      ],
+      "portable": true,
+      "examine": [
+        "A pre-war auto-injector. It still hisses when shaken."
+      ],
+      "tags": [
+        "medicine",
+        "small",
+        "tech"
+      ],
+      "nourish": {
+        "heal": 12
+      },
+      "value": 10
+    },
+    {
+      "id": "spear",
+      "adjectives": [
+        "ash-shafted",
+        "flint-tipped",
+        "long"
+      ],
+      "portable": true,
+      "examine": [
+        "A long spear with a sharp head."
+      ],
+      "tags": [
+        "weapon",
+        "wood",
+        "long",
+        "sharp"
+      ],
+      "weapon": {
+        "damage": 4,
+        "type": "pierce",
+        "stat": "body"
+      },
+      "value": 2
+    },
+    {
+      "id": "club",
+      "adjectives": [
+        "knotted",
+        "heavy",
+        "rough"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy club. Simple and honest."
+      ],
+      "tags": [
+        "weapon",
+        "wood"
+      ],
+      "weapon": {
+        "damage": 3,
+        "type": "kinetic",
+        "stat": "body"
+      }
+    },
+    {
+      "id": "short sword",
+      "adjectives": [
+        "notched",
+        "bright",
+        "plain"
+      ],
+      "portable": true,
+      "examine": [
+        "A short sword, well balanced."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp"
+      ],
+      "weapon": {
+        "damage": 5,
+        "type": "kinetic",
+        "stat": "body"
+      },
+      "value": 4
+    },
+    {
+      "id": "crude blade",
+      "adjectives": [
+        "rusty",
+        "jagged",
+        "goblin-made"
+      ],
+      "portable": true,
+      "examine": [
+        "A jagged blade, crudely beaten out."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "small"
+      ],
+      "weapon": {
+        "damage": 3,
+        "type": "kinetic",
+        "stat": "body"
+      }
+    },
+    {
+      "id": "hunting bow",
+      "adjectives": [
+        "yew",
+        "strung",
+        "plain"
+      ],
+      "portable": true,
+      "examine": [
+        "A hunting bow with a quiver of arrows."
+      ],
+      "tags": [
+        "weapon",
+        "wood",
+        "ranged"
+      ],
+      "weapon": {
+        "damage": 4,
+        "type": "pierce",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 4
+    },
+    {
+      "id": "pipe gun",
+      "adjectives": [
+        "taped",
+        "homemade",
+        "scorched"
+      ],
+      "portable": true,
+      "examine": [
+        "A pipe gun: a tube, a spring and hope."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "ranged",
+        "tech"
+      ],
+      "weapon": {
+        "damage": 5,
+        "type": "pierce",
+        "ranged": true,
+        "stat": "reflex"
+      },
+      "value": 4
+    },
+    {
+      "id": "rebar club",
+      "adjectives": [
+        "bent",
+        "rusted",
+        "concrete-crusted"
+      ],
+      "portable": true,
+      "examine": [
+        "A length of rebar with a lump of concrete on the end."
+      ],
+      "tags": [
+        "weapon",
+        "metal"
+      ],
+      "weapon": {
+        "damage": 4,
+        "type": "kinetic",
+        "stat": "body"
+      }
+    },
+    {
+      "id": "silver dagger",
+      "adjectives": [
+        "silver",
+        "slim",
+        "blessed"
+      ],
+      "portable": true,
+      "examine": [
+        "A slim silver dagger with a prayer on the blade."
+      ],
+      "tags": [
+        "weapon",
+        "metal",
+        "sharp",
+        "small",
+        "holy"
+      ],
+      "weapon": {
+        "damage": 3,
+        "type": "holy",
+        "stat": "reflex"
+      },
+      "value": 6
+    },
+    {
+      "id": "leather jerkin",
+      "adjectives": [
+        "scuffed",
+        "oiled",
+        "stitched"
+      ],
+      "portable": true,
+      "examine": [
+        "A jerkin of thick leather."
+      ],
+      "tags": [
+        "armour",
+        "leather"
+      ],
+      "armour": {
+        "kinetic": 1,
+        "pierce": 1
+      },
+      "value": 3
+    },
+    {
+      "id": "fur cloak",
+      "adjectives": [
+        "heavy",
+        "shaggy",
+        "hooded"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy fur cloak with a hood."
+      ],
+      "tags": [
+        "armour",
+        "warm",
+        "animal"
+      ],
+      "armour": {
+        "cold": 2
+      },
+      "value": 3
+    },
+    {
+      "id": "oilskin",
+      "adjectives": [
+        "waxed",
+        "dark",
+        "long"
+      ],
+      "portable": true,
+      "examine": [
+        "A long oilskin coat that sheds rain."
+      ],
+      "tags": [
+        "armour",
+        "waterproof",
+        "cloth"
+      ],
+      "value": 2
+    },
+    {
+      "id": "chain shirt",
+      "adjectives": [
+        "riveted",
+        "oiled",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A shirt of riveted rings."
+      ],
+      "tags": [
+        "armour",
+        "metal",
+        "heavy"
+      ],
+      "armour": {
+        "kinetic": 2,
+        "pierce": 2
+      },
+      "value": 5
+    },
+    {
+      "id": "scrap plate",
+      "adjectives": [
+        "bolted",
+        "dented",
+        "road-sign"
+      ],
+      "portable": true,
+      "examine": [
+        "Armour bolted together from road signs and car doors."
+      ],
+      "tags": [
+        "armour",
+        "metal",
+        "heavy"
+      ],
+      "armour": {
+        "kinetic": 2,
+        "pierce": 1
+      },
+      "value": 2
+    },
+    {
+      "id": "rad suit",
+      "adjectives": [
+        "yellow",
+        "patched",
+        "rubber"
+      ],
+      "portable": true,
+      "examine": [
+        "A yellow suit that keeps the worst of the radiation off."
+      ],
+      "tags": [
+        "armour",
+        "rubber",
+        "rad-proof"
+      ],
+      "armour": {
+        "rad": 3
+      },
+      "value": 8
+    },
+    {
+      "id": "filter mask",
+      "adjectives": [
+        "rubber",
+        "cracked",
+        "double-canister"
+      ],
+      "portable": true,
+      "examine": [
+        "A mask with two filter canisters. It keeps bad air out."
+      ],
+      "tags": [
+        "armour",
+        "rubber",
+        "masked"
+      ],
+      "armour": {
+        "poison": 2
+      },
+      "value": 4
+    },
+    {
+      "id": "warding charm",
+      "adjectives": [
+        "silver",
+        "knotted",
+        "humming"
+      ],
+      "portable": true,
+      "examine": [
+        "A charm of knotted silver wire that hums against wild magic."
+      ],
+      "tags": [
+        "armour",
+        "metal",
+        "warded",
+        "magic",
+        "small"
+      ],
+      "armour": {
+        "arcane": 2
+      },
+      "value": 6
+    },
+    {
+      "id": "iron key",
+      "adjectives": [
+        "iron",
+        "heavy",
+        "toothed"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy iron key."
+      ],
+      "tags": [
+        "key",
+        "iron-key",
+        "metal",
+        "small"
+      ],
+      "spawn": {
+        "biomes": [
+          "cave"
+        ],
+        "chance": 0.02,
+        "z": -1
+      },
+      "value": 1
+    },
+    {
+      "id": "keycard",
+      "adjectives": [
+        "plastic",
+        "cracked",
+        "faded"
+      ],
+      "portable": true,
+      "examine": [
+        "A plastic keycard with a faded photo."
+      ],
+      "tags": [
+        "key",
+        "keycard",
+        "tech",
+        "small"
+      ],
+      "value": 2
+    },
+    {
+      "id": "lockpick",
+      "adjectives": [
+        "bent",
+        "fine",
+        "steel"
+      ],
+      "portable": true,
+      "examine": [
+        "A set of fine picks in a roll of cloth."
+      ],
+      "tags": [
+        "lockpick",
+        "tool",
+        "metal",
+        "small"
+      ],
+      "value": 3
+    },
+    {
+      "id": "strongbox",
+      "adjectives": [
+        "iron-banded",
+        "heavy",
+        "old"
+      ],
+      "portable": false,
+      "examine": [
+        "An iron-banded box with a big lock."
+      ],
+      "tags": [
+        "container",
+        "wood",
+        "metal",
+        "lockable"
+      ],
+      "container": {
+        "holds": [
+          "coin",
+          "bread",
+          "bandage",
+          "silver dagger",
+          "healing salve",
+          "iron key",
+          "map scrap"
+        ],
+        "min": 1,
+        "max": 3
+      },
+      "lock": {
+        "key": "iron-key",
+        "difficulty": 7,
+        "chance": 0.8
+      },
+      "spawn": {
+        "biomes": [
+          "cave"
+        ],
+        "chance": 0.025,
+        "z": -1
+      }
+    },
+    {
+      "id": "locker",
+      "adjectives": [
+        "dented",
+        "grey",
+        "steel"
+      ],
+      "portable": false,
+      "examine": [
+        "A steel locker with a card reader."
+      ],
+      "tags": [
+        "container",
+        "metal",
+        "tech",
+        "lockable"
+      ],
+      "container": {
+        "holds": [
+          "ration bar",
+          "stimpak",
+          "canned beans",
+          "water bottle",
+          "rad suit",
+          "scrap"
+        ],
+        "min": 1,
+        "max": 3
+      },
+      "lock": {
+        "key": "keycard",
+        "difficulty": 8,
+        "chance": 0.8
+      },
+      "spawn": {
+        "biomes": [
+          "scrub",
+          "heath"
+        ],
+        "chance": 0.01
+      }
+    },
+    {
+      "id": "grave",
+      "adjectives": [
+        "fresh",
+        "low",
+        "rough"
+      ],
+      "portable": false,
+      "examine": [
+        "A low mound with a marker. Someone's belongings lie with them."
+      ],
+      "tags": [
+        "fixture",
+        "container",
+        "grave"
+      ],
+      "container": {
+        "holds": [],
+        "min": 0,
+        "max": 0,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "letter",
+      "adjectives": [
+        "sealed",
+        "folded",
+        "creased"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed letter with a name on it."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "quest"
+      ]
+    },
+    {
+      "id": "cord",
+      "adjectives": [
+        "twisted",
+        "plant-fibre",
+        "long"
+      ],
+      "portable": true,
+      "examine": [
+        "A length of twisted cord."
+      ],
+      "tags": [
+        "cord",
+        "plant",
+        "small"
+      ],
+      "spawn": {
+        "biomes": [
+          "marsh",
+          "shore"
+        ],
+        "chance": 0.02
+      },
+      "value": 1
+    },
+    {
+      "id": "torch",
+      "adjectives": [
+        "pitch-soaked",
+        "short",
+        "smoky"
+      ],
+      "portable": true,
+      "examine": [
+        "A stick wrapped in rag and pitch, ready to light."
+      ],
+      "tags": [
+        "wood",
+        "flammable",
+        "small",
+        "torch"
+      ],
+      "value": 1
+    }
+  ]
+}

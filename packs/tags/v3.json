@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 3,
+  "description": "Tags of generator version 3.",
+  "entries": [
+    {
+      "id": "food",
+      "description": "Can be eaten (see nourish)."
+    },
+    {
+      "id": "drink",
+      "description": "Can be drunk."
+    },
+    {
+      "id": "meat"
+    },
+    {
+      "id": "raw"
+    },
+    {
+      "id": "cooked"
+    },
+    {
+      "id": "baked"
+    },
+    {
+      "id": "hide"
+    },
+    {
+      "id": "pelt"
+    },
+    {
+      "id": "venom"
+    },
+    {
+      "id": "medicine"
+    },
+    {
+      "id": "weapon",
+      "description": "Can be wielded to fight (see weapon)."
+    },
+    {
+      "id": "long"
+    },
+    {
+      "id": "ranged"
+    },
+    {
+      "id": "armour",
+      "description": "Can be worn (see armour)."
+    },
+    {
+      "id": "warm",
+      "description": "Keeps cold off."
+    },
+    {
+      "id": "waterproof",
+      "description": "Keeps rain off."
+    },
+    {
+      "id": "cool",
+      "description": "Keeps heat off."
+    },
+    {
+      "id": "rad-proof",
+      "description": "Keeps radiation off."
+    },
+    {
+      "id": "masked",
+      "description": "Keeps bad air off."
+    },
+    {
+      "id": "warded",
+      "description": "Keeps wild magic off."
+    },
+    {
+      "id": "key",
+      "description": "Opens a lock whose key tag it also carries."
+    },
+    {
+      "id": "iron-key"
+    },
+    {
+      "id": "keycard"
+    },
+    {
+      "id": "lockpick",
+      "description": "Picks locks."
+    },
+    {
+      "id": "lockable",
+      "description": "Has a lock (see lock)."
+    },
+    {
+      "id": "grave",
+      "description": "Holds what someone left when they died."
+    },
+    {
+      "id": "quest"
+    },
+    {
+      "id": "cord"
+    },
+    {
+      "id": "torch"
+    },
+    {
+      "id": "livestock"
+    },
+    {
+      "id": "humanoid"
+    }
+  ]
+}

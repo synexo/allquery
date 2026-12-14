@@ -1,0 +1,259 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 3,
+  "description": "Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests.",
+  "entries": [
+    {
+      "id": "sleep",
+      "words": [
+        "sleep",
+        "nap",
+        "camp",
+        "bed down",
+        "lie down"
+      ],
+      "args": "none",
+      "help": "sleep"
+    },
+    {
+      "id": "status",
+      "words": [
+        "status",
+        "stats",
+        "health",
+        "condition",
+        "me",
+        "score"
+      ],
+      "args": "none",
+      "help": "status"
+    },
+    {
+      "id": "journal",
+      "words": [
+        "journal",
+        "story",
+        "diary",
+        "my story"
+      ],
+      "args": "text",
+      "help": "journal [all]"
+    },
+    {
+      "id": "attack",
+      "words": [
+        "attack",
+        "fight",
+        "hit",
+        "strike",
+        "kill",
+        "punch",
+        "kick",
+        "stab",
+        "slash"
+      ],
+      "args": "text",
+      "help": "attack <creature>"
+    },
+    {
+      "id": "shoot",
+      "words": [
+        "shoot",
+        "fire at",
+        "loose at",
+        "shoot at"
+      ],
+      "args": "text",
+      "help": "shoot <creature>"
+    },
+    {
+      "id": "flee",
+      "words": [
+        "flee",
+        "run away",
+        "escape",
+        "retreat"
+      ],
+      "args": "none",
+      "help": "flee"
+    },
+    {
+      "id": "use",
+      "words": [
+        "use",
+        "cast",
+        "invoke",
+        "apply"
+      ],
+      "args": "text",
+      "help": "use <ability or thing> [on <creature>]"
+    },
+    {
+      "id": "wear",
+      "words": [
+        "wear",
+        "put on",
+        "don"
+      ],
+      "args": "object",
+      "help": "wear <clothing or armour>"
+    },
+    {
+      "id": "wield",
+      "words": [
+        "wield",
+        "equip",
+        "hold",
+        "ready",
+        "arm"
+      ],
+      "args": "object",
+      "help": "wield <weapon>"
+    },
+    {
+      "id": "remove",
+      "words": [
+        "remove",
+        "take off",
+        "unwield",
+        "unequip",
+        "doff",
+        "stow"
+      ],
+      "args": "object",
+      "help": "remove <thing you wear or hold>"
+    },
+    {
+      "id": "unlock",
+      "words": [
+        "unlock",
+        "pick lock",
+        "pick the lock",
+        "force"
+      ],
+      "args": "text",
+      "help": "unlock <thing> [with <key>]"
+    },
+    {
+      "id": "lock",
+      "words": [
+        "lock"
+      ],
+      "args": "text",
+      "help": "lock <thing> [with <key>]"
+    },
+    {
+      "id": "make",
+      "words": [
+        "make",
+        "craft",
+        "build",
+        "cook",
+        "brew",
+        "forge",
+        "sew",
+        "combine",
+        "mix"
+      ],
+      "args": "text",
+      "help": "make <thing>"
+    },
+    {
+      "id": "recipes",
+      "words": [
+        "recipes",
+        "what can i make"
+      ],
+      "args": "none",
+      "help": "recipes"
+    },
+    {
+      "id": "buy",
+      "words": [
+        "buy",
+        "purchase"
+      ],
+      "args": "text",
+      "help": "buy <thing>"
+    },
+    {
+      "id": "sell",
+      "words": [
+        "sell"
+      ],
+      "args": "text",
+      "help": "sell <thing>"
+    },
+    {
+      "id": "wares",
+      "words": [
+        "wares",
+        "shop",
+        "browse",
+        "prices",
+        "what do you sell",
+        "what's for sale"
+      ],
+      "args": "none",
+      "help": "wares"
+    },
+    {
+      "id": "give",
+      "words": [
+        "give",
+        "hand",
+        "offer"
+      ],
+      "args": "text",
+      "help": "give <thing> to <person>"
+    },
+    {
+      "id": "train",
+      "words": [
+        "train",
+        "learn",
+        "practise",
+        "practice",
+        "teach me"
+      ],
+      "args": "text",
+      "help": "train [<skill or ability>]"
+    },
+    {
+      "id": "vow",
+      "words": [
+        "vow",
+        "swear",
+        "oath",
+        "take a vow"
+      ],
+      "args": "text",
+      "help": "vow <vow>"
+    },
+    {
+      "id": "quests",
+      "words": [
+        "quests",
+        "jobs",
+        "errands",
+        "tasks"
+      ],
+      "args": "none",
+      "help": "quests"
+    },
+    {
+      "id": "accept",
+      "words": [
+        "accept",
+        "agree",
+        "take the job",
+        "take job",
+        "i'll do it"
+      ],
+      "args": "text",
+      "help": "accept"
+    }
+  ]
+}

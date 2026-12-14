@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schemas/origins.schema.json",
+  "pack": "core",
+  "kind": "origins",
+  "since": 3,
+  "description": "Origins: where a character comes from, as a tag bundle (stat leanings, tags, abilities, a little skill). A new character draws one that fits the genre where they wake; any origin mixes with any role.",
+  "entries": [
+    {
+      "id": "wayfarer",
+      "word": "wayfarer",
+      "stats": {
+        "reflex": 1,
+        "presence": 1
+      },
+      "skills": {
+        "survival": 1
+      },
+      "abilities": [
+        "second-wind"
+      ],
+      "story": "You have walked a long way to get here, and remember most of it."
+    },
+    {
+      "id": "hill-born",
+      "word": "hill-born",
+      "genres": [
+        "wild"
+      ],
+      "stats": {
+        "body": 1,
+        "will": 1
+      },
+      "tags": [
+        "warm"
+      ],
+      "skills": {
+        "survival": 1
+      },
+      "abilities": [
+        "second-wind"
+      ],
+      "story": "You grew up on high, cold ground, where the wind never stops."
+    },
+    {
+      "id": "elf-kin",
+      "word": "elf-kin",
+      "genres": [
+        "high-fantasy"
+      ],
+      "stats": {
+        "reflex": 1,
+        "mind": 1
+      },
+      "tags": [
+        "warded"
+      ],
+      "skills": {
+        "lore": 1
+      },
+      "abilities": [
+        "mend"
+      ],
+      "story": "Old blood runs in you, and the wild magic knows your name."
+    },
+    {
+      "id": "oath-sworn",
+      "word": "oath-sworn",
+      "genres": [
+        "high-fantasy"
+      ],
+      "stats": {
+        "will": 1,
+        "body": 1
+      },
+      "tags": [
+        "holy"
+      ],
+      "abilities": [
+        "power-strike"
+      ],
+      "story": "You swore an oath once, to something bright; it has not let go of you."
+    },
+    {
+      "id": "vault-born",
+      "word": "vault-born",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "stats": {
+        "mind": 1,
+        "presence": 1
+      },
+      "skills": {
+        "craft": 1
+      },
+      "abilities": [
+        "patch-up"
+      ],
+      "story": "You were born under the ground, in a sealed place, and came up into the ruin."
+    },
+    {
+      "id": "mutant",
+      "word": "mutant",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "stats": {
+        "body": 2,
+        "presence": -1,
+        "will": 1
+      },
+      "tags": [
+        "rad-hardy"
+      ],
+      "abilities": [
+        "second-wind"
+      ],
+      "story": "The bad ground changed your parents, and you came out strange and hard to kill."
+    }
+  ]
+}

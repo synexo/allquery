@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/hazards.schema.json",
+  "pack": "core",
+  "kind": "hazards",
+  "since": 3,
+  "description": "Hazard zones: each a field of its own noise where its genre or biome allows. Protective tags carried or worn keep it off.",
+  "entries": [
+    {
+      "id": "radiation",
+      "word": "radiation",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "threshold": 0.66,
+      "damage": "rad",
+      "amount": 1,
+      "every": 2,
+      "protect": [
+        "rad-proof",
+        "rad-hardy"
+      ],
+      "line": "The ground here is scorched glassy in places, and your skin prickles.",
+      "warn": "Your skin crawls and your teeth ache: this ground is hot with radiation.",
+      "danger": 2
+    },
+    {
+      "id": "wild-magic",
+      "word": "wild magic",
+      "genres": [
+        "high-fantasy"
+      ],
+      "threshold": 0.7,
+      "damage": "arcane",
+      "amount": 1,
+      "every": 3,
+      "protect": [
+        "warded",
+        "holy"
+      ],
+      "line": "The air here tastes of copper, and your shadow moves a moment late.",
+      "warn": "Wild magic pulls at you; your fingers spark and burn.",
+      "danger": 2
+    },
+    {
+      "id": "bog-gas",
+      "word": "bog gas",
+      "biomes": [
+        "marsh"
+      ],
+      "threshold": 0.6,
+      "damage": "poison",
+      "amount": 1,
+      "every": 3,
+      "protect": [
+        "masked"
+      ],
+      "line": "Bubbles rise through the black water, and the air smells of rot.",
+      "warn": "The marsh gas makes your head swim and your chest tighten.",
+      "danger": 1
+    },
+    {
+      "id": "bitter-cold",
+      "word": "bitter cold",
+      "biomes": [
+        "snow",
+        "peak",
+        "crags"
+      ],
+      "threshold": 0.55,
+      "damage": "cold",
+      "amount": 1,
+      "every": 3,
+      "protect": [
+        "warm"
+      ],
+      "line": "A killing wind scours the bare ground.",
+      "warn": "The cold here bites to the bone.",
+      "danger": 1
+    }
+  ]
+}

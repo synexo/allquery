@@ -1,0 +1,196 @@
+{
+  "$schema": "../../schemas/weather.schema.json",
+  "pack": "core",
+  "kind": "weather",
+  "since": 3,
+  "description": "Weather: a function of region and world time (6-hour blocks), chosen by climate and genre. dim darkens the day; exposure is what it does to someone without clothing or shelter for it.",
+  "entries": [
+    {
+      "id": "clear",
+      "word": "clear",
+      "weight": 5,
+      "lines": [
+        "The sky is clear.",
+        "A clean, open sky stretches overhead."
+      ]
+    },
+    {
+      "id": "cloud",
+      "word": "overcast",
+      "weight": 4,
+      "dim": 0,
+      "lines": [
+        "Low cloud covers the sky.",
+        "A grey lid of cloud sits over everything."
+      ]
+    },
+    {
+      "id": "rain",
+      "word": "rain",
+      "weight": 3,
+      "temp": [
+        0.25,
+        1.2
+      ],
+      "moist": [
+        0.35,
+        1
+      ],
+      "dim": 1,
+      "exposure": [
+        "wet"
+      ],
+      "lines": [
+        "Rain falls steadily.",
+        "A cold rain is coming down."
+      ]
+    },
+    {
+      "id": "storm",
+      "word": "storm",
+      "weight": 1,
+      "temp": [
+        0.3,
+        1.2
+      ],
+      "moist": [
+        0.45,
+        1
+      ],
+      "dim": 2,
+      "exposure": [
+        "wet",
+        "cold"
+      ],
+      "lines": [
+        "A storm lashes the land; thunder rolls close.",
+        "Wind and rain hammer down in a raging storm."
+      ]
+    },
+    {
+      "id": "fog",
+      "word": "fog",
+      "weight": 2,
+      "moist": [
+        0.5,
+        1
+      ],
+      "dim": 1,
+      "lines": [
+        "Thick fog hides everything a few paces off.",
+        "Fog lies close and white over the ground."
+      ]
+    },
+    {
+      "id": "snow",
+      "word": "snow",
+      "weight": 3,
+      "temp": [
+        -1,
+        0.3
+      ],
+      "dim": 1,
+      "exposure": [
+        "cold"
+      ],
+      "lines": [
+        "Snow is falling, soft and steady.",
+        "Snow drifts down out of a white sky."
+      ]
+    },
+    {
+      "id": "frost",
+      "word": "hard frost",
+      "weight": 2,
+      "temp": [
+        -1,
+        0.25
+      ],
+      "exposure": [
+        "cold"
+      ],
+      "lines": [
+        "A hard frost grips everything; the air hurts to breathe."
+      ]
+    },
+    {
+      "id": "heat",
+      "word": "heat",
+      "weight": 2,
+      "temp": [
+        0.65,
+        2
+      ],
+      "moist": [
+        0,
+        0.45
+      ],
+      "exposure": [
+        "hot"
+      ],
+      "lines": [
+        "Heat beats down without mercy.",
+        "The air shimmers with heat."
+      ]
+    },
+    {
+      "id": "ashfall",
+      "word": "ash fall",
+      "weight": 2,
+      "genres": [
+        "post-apocalypse"
+      ],
+      "dim": 1,
+      "exposure": [
+        "wet"
+      ],
+      "lines": [
+        "Grey ash sifts down from a sick yellow sky.",
+        "Ash falls like dirty snow, and it stings."
+      ]
+    },
+    {
+      "id": "glowstorm",
+      "word": "glow storm",
+      "weight": 1,
+      "genres": [
+        "post-apocalypse"
+      ],
+      "dim": 0,
+      "exposure": [
+        "hot"
+      ],
+      "lines": [
+        "The horizon glows green; static crackles on every edge of metal."
+      ]
+    },
+    {
+      "id": "aurora",
+      "word": "wild lights",
+      "weight": 1,
+      "genres": [
+        "high-fantasy"
+      ],
+      "dim": 0,
+      "lines": [
+        "Ribbons of coloured light ripple across the sky, humming faintly.",
+        "The sky is alive with wild magic: lights that pulse like breathing."
+      ]
+    },
+    {
+      "id": "spell-wind",
+      "word": "spell wind",
+      "weight": 1,
+      "genres": [
+        "high-fantasy"
+      ],
+      "dim": 1,
+      "exposure": [
+        "cold"
+      ],
+      "lines": [
+        "A wind that smells of lightning carries whispers in no language you know."
+      ]
+    }
+  ]
+}

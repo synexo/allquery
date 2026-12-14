@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/schedules.schema.json",
+  "pack": "core",
+  "kind": "schedules",
+  "since": 3,
+  "description": "Daily routines by job (generator version 3): home (in, but not working), work (in and working), field or square (out, not at home).",
+  "entries": [
+    {
+      "id": "traders",
+      "jobs": [
+        "smith",
+        "weaver",
+        "innkeeper",
+        "tinker",
+        "grower",
+        "medic",
+        "cleric",
+        "pedlar",
+        "herbalist",
+        "scavenger"
+      ],
+      "night": "home",
+      "dawn": "work",
+      "day": "work",
+      "dusk": "work"
+    },
+    {
+      "id": "field-folk",
+      "jobs": [
+        "farmer",
+        "shepherd-v2",
+        "drover"
+      ],
+      "night": "home",
+      "dawn": "field",
+      "day": "field",
+      "dusk": "home"
+    },
+    {
+      "id": "keepers",
+      "jobs": [
+        "alderman",
+        "reeve",
+        "boss",
+        "guard"
+      ],
+      "night": "home",
+      "dawn": "work",
+      "day": "work",
+      "dusk": "work"
+    }
+  ]
+}
