@@ -6,6 +6,7 @@
 import type { Registry } from '../packs.js';
 import { hex, rampOf, type PartDef, type RGB } from './sprite.js';
 
+/** The first version with part-kit art. Each later version draws with the parts and palettes of its own version. */
 export const ART_V = 4;
 
 export interface PaletteDef {
@@ -17,6 +18,13 @@ export interface PaletteDef {
 }
 
 export interface ArtKit {
+  /** The version whose parts and palettes this kit holds. */
+  v: number;
+  /**
+   * The kit for another version. A place is drawn with the kit of the version
+   * that first drew it, so a part added later never changes how it looks.
+   */
+  at(v: number): ArtKit;
   part(id: string): PartDef | null;
   kit(kit: string): PartDef[];
   /** The part a kind of thing is drawn with: by kind id, else the best-ranked part whose tags it has. */
@@ -37,13 +45,17 @@ export interface ArtKit {
   covers(kind: string, tags: string[], fixture: boolean): boolean;
 }
 
-const kits = new WeakMap<Registry, ArtKit>();
+const kits = new WeakMap<Registry, Map<number, ArtKit>>();
 
-export function artKit(reg: Registry): ArtKit {
-  const had = kits.get(reg);
+/** The art kit of a version (default: the newest the packs reach). */
+export function artKit(reg: Registry, version?: number): ArtKit {
+  const V = Math.max(ART_V, version ?? reg.latest);
+  let byV = kits.get(reg);
+  if (!byV) kits.set(reg, (byV = new Map()));
+  const had = byV.get(V);
   if (had) return had;
-  const parts = reg.at<PartDef>('parts', ART_V);
-  const pals = reg.at<PaletteDef>('palettes', ART_V);
+  const parts = reg.at<PartDef>('parts', V);
+  const pals = reg.at<PaletteDef>('palettes', V);
   const byId = new Map(parts.map((p) => [p.id, p] as const));
   const byKit = new Map<string, PartDef[]>();
   for (const p of parts) byKit.set(p.kit, [...(byKit.get(p.kit) ?? []), p]);
@@ -68,6 +80,8 @@ export function artKit(reg: Registry): ArtKit {
   }
 
   const k: ArtKit = {
+    v: V,
+    at: (v) => (Math.max(ART_V, v) === V ? k : artKit(reg, v)),
     part: (id) => byId.get(id) ?? null,
     kit: (name) => byKit.get(name) ?? [],
     thingPart(kind, tags, fixture) {
@@ -108,6 +122,6 @@ export function artKit(reg: Registry): ArtKit {
       return out;
     },
   };
-  kits.set(reg, k);
+  byV.set(V, k);
   return k;
 }

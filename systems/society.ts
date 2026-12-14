@@ -254,10 +254,11 @@ interface TrapDef { id: string; word: string; genres: string[]; damage: number; 
 export function trapAt(c: GameContext, key: string): Resolved<TrapDef> | null {
   if (!v4(c) || !c.secrets) return null;
   const [x, y, z] = xyz(key);
-  if (z !== -1 || c.world.regionOf(x, y).v < 4) return null;
+  const v = c.world.regionOf(x, y).v;
+  if (z !== -1 || v < 4) return null;
   const rm = c.world.room(x, y, z);
   if (!rm.exists) return null;
-  for (const T of c.registry.at<TrapDef>('traps', 4)) {
+  for (const T of c.registry.at<TrapDef>('traps', v)) {
     if (rm.genre && !T.genres.includes(rm.genre)) continue;
     if (c.secrets.draw('trap:' + T.id, key, 'present') < T.chance) return T;
   }
@@ -479,14 +480,13 @@ export function pastOf(c: GameContext): Past | null {
   const [sx, sy] = c.world.start();
   const R = c.world.regionOf(sx, sy);
   const g = c.world.room(sx, sy, 0).genre ?? 'wild';
-  const all = c.registry.at<BackstoryDef>('backstories', 4);
+  const all = c.registry.at<BackstoryDef>('backstories', Math.max(4, R.v));
   const opts = all.filter((b) => b.genres.includes(g));
   const story = pick(c.secrets.stream('past', c.player.id, 'story'), opts.length ? opts : all);
   const homes = c.world.places.near(sx, sy, 3).filter((e) => e.type === 'settlement');
   if (!homes.length || !story) return null;
   const home = pick(c.secrets.stream('past', c.player.id, 'home'), homes.slice().sort((a, b) => (a.id < b.id ? -1 : 1)));
   const sq = c.world.room(home.x, home.y, 0);
-  void R;
   return { story, home: { id: home.id, name: home.name, x: home.x, y: home.y }, kin: sq.actor?.name ?? '' };
 }
 const knowsPast = (c: GameContext, f: string) => (c.player.past ?? []).includes(f);

@@ -24,6 +24,7 @@ import { createCreatures } from './creatures.js';
 import type { Life } from './body.js';
 import { isIn, whereabouts, awayWord } from './schedule.js';
 import { createChronicle } from './chronicle.js';
+import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
 import { bodyOf, type Art4 } from './art/scene.js';
@@ -125,9 +126,38 @@ export function createGame(save: Save, opts: GameOptions) {
     return version;
   }
 
+  /**
+   * The version a realm is drawn at (stage 5). A realm read in a version 5 game
+   * is pinned then, like a region. A realm that has no pin but lies within three
+   * realms of a region first seen at version 4 may have been read by version 4
+   * code (borders, wars and epidemics reach that far), so it stays at 4.
+   */
+  let legacyRealms: Set<string> | null = null;
+  function realmVersion(bx: number, by: number): number {
+    if (opts.fixedVersion !== undefined) return opts.fixedVersion;
+    if (version < 5) return version;
+    const id = 'realm:' + bx + ',' + by;
+    const v = store.pinned(id);
+    if (v !== undefined) return v;
+    if (!legacyRealms) {
+      legacyRealms = new Set();
+      for (const d of store.log) {
+        const p = d as { op: string; region?: string; v?: number };
+        if (p.op !== 'pin' || p.v !== 4 || String(p.region).startsWith('realm:')) continue;
+        const [rx, ry] = String(p.region).split(',').map(Number) as [number, number];
+        legacyRealms.add(Math.floor(rx / REALM_SIZE) + ',' + Math.floor(ry / REALM_SIZE));
+      }
+    }
+    let at = version;
+    if (legacyRealms.size) for (let dx = -3; dx <= 3 && at === version; dx++) for (let dy = -3; dy <= 3; dy++) if (legacyRealms.has(bx + dx + ',' + (by + dy))) { at = 4; break; }
+    store.record({ op: 'pin', region: id, v: at }, 'world', clock.now(), version);
+    return at;
+  }
+
   const W: World = createWorld(save.seed, {
     registry: reg,
     versionOf,
+    realmVersion,
     spawned: (id) => { const s = store.spawn(id); return s ? { kind: s.kind, at: s.at, v: s.v } : undefined; },
   });
   if (!player.pos) player.pos = W.start();

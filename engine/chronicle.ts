@@ -102,7 +102,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
   function outbreaksOf(R: Realm, season: number): Outbreak[] {
     return cached('ob' + R.id + ':' + season, () => {
       const out: Outbreak[] = [];
-      for (const D of reg.at<DiseaseDef>('diseases', SOCIETY_V)) {
+      for (const D of reg.at<DiseaseDef>('diseases', R.v)) {
         if (!D.genres.includes(R.genre)) continue;
         if (draw(S, 'epidemic:' + D.id, R.id, 'season:' + season) >= D.chance / 3) continue;
         const start = season * SEASON_DAYS + int(stream(S, 'epidemic:' + D.id, R.id, 'start:' + season), 0, SEASON_DAYS - 1);
@@ -188,7 +188,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     for (const d of store.log) if (d.op === 'history') { const h = d as unknown as HistoryEntry; done.add(h.realm + '|' + h.key); }
     const realms = new Map<string, Realm>();
     let first = Infinity;
-    for (const d of store.log) if (d.op === 'pin' && Number((d as { v?: number }).v) >= SOCIETY_V) {
+    for (const d of store.log) if (d.op === 'pin' && Number((d as { v?: number }).v) >= SOCIETY_V && !String((d as { region: string }).region).startsWith('realm:')) {
       const [rx, ry] = String((d as { region: string }).region).split(',').map(Number) as [number, number];
       const R = society.realmOf(rx, ry);
       for (const o of [R, ...neighbours(R)]) realms.set(o.id, o);

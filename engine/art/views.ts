@@ -21,11 +21,13 @@ export interface MapSpec {
   /** Region or realm borders: cells whose east or south edge is a border. */
   borders?: string[];
 }
-export interface CloseupSpec { view: 'closeup'; id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[]; genre: string | null }
+export interface CloseupSpec { view: 'closeup'; id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[]; genre: string | null; /** The version of the place it was seen in (stage 5); absent means 4. */ v?: number }
 export interface PortraitSpec {
   view: 'portrait'; id: string; body: string; cloak: number; ill: boolean;
   /** -1 cold, 0 even, 1 warm: how they feel about you. */
   mood: number; genre: string | null; tint: string | null;
+  /** The version of the place they were met in (stage 5); absent means 4. */
+  v?: number;
 }
 export type ArtSpec = MapSpec | CloseupSpec | PortraitSpec;
 
@@ -33,8 +35,8 @@ export const ART_SIZE = 48;
 
 export function renderArt(spec: ArtSpec, kit: ArtKit, frame = 0): { w: number; h: number; d: Uint8ClampedArray } {
   if (spec.view === 'map') return renderMap(spec, kit);
-  if (spec.view === 'closeup') return renderCloseup(spec, kit, frame);
-  return renderPortrait(spec, kit);
+  if (spec.view === 'closeup') return renderCloseup(spec, kit.at(spec.v ?? 4), frame);
+  return renderPortrait(spec, kit.at(spec.v ?? 4));
 }
 
 export function renderMap(m: MapSpec, kit: ArtKit): { w: number; h: number; d: Uint8ClampedArray } {

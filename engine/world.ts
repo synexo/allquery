@@ -36,6 +36,8 @@ export interface WorldOptions {
   registry: Registry;
   /** Generator version for a region. The game pins a region the first time this is asked. */
   versionOf: (rx: number, ry: number) => number;
+  /** Generator version for a realm (stage 5). The game pins a realm the first time this is asked. */
+  realmVersion?: (bx: number, by: number) => number;
   /** Things the deltas created (by events or actions): their kind and the version they were made at. */
   spawned?: (id: string) => { kind: string; at: string; v: number } | undefined;
 }
@@ -205,7 +207,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   // ---------- version 2: genre axes, settlements, roads, history, the landmark index ----------
   const genres = createGenres(S, reg);
   // version 4: realms, cultures and laws (read from the genre field; never pins)
-  const society = createSociety(S, reg, genres, REGION_SIZE);
+  const society = createSociety(S, reg, genres, REGION_SIZE, opts.realmVersion);
   const places = createPlaces({
     S, reg, genres, regionSize: REGION_SIZE, versionOfRegion: versionOf, rawBiome, biomeDef, regionName,
     landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached, society,
