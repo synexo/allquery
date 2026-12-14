@@ -201,6 +201,8 @@ export const coreSystem: System = {
       const out: Line[] = [];
       for (const s of chosen) {
         if (!s.o.portable) { out.push({ t: 'text', s: 'The ' + s.o.name + ' won\'t budge.' }); continue; }
+        const no = takeHooks.map((h) => h(c, s.o)).find((x) => x);
+        if (no) { out.push({ t: 'text', s: no }); continue; }
         if (!c.transfer(s.o.id, placeOf(c, s), c.invKey)) { out.push({ t: 'text', s: 'The ' + s.o.name + ' is gone.' }); continue; }
         c.player.last = s.o.id;
         c.q('delta.write(' + s.o.id + ' → inventory)');
@@ -333,6 +335,8 @@ export const coreSystem: System = {
 };
 
 /** Stage 7: a report about something a later system owns (a player's words). Null when it isn't theirs. */
+/** Stage 7: a system may refuse a take (claims, a party's turns at loot) with a reason. */
+export const takeHooks: ((c: GameContext, o: Thing) => string | null)[] = [];
 export const reportHooks: ((c: GameContext, text: string) => Line[] | null)[] = [];
 /** Stage 7: later systems that write on things (a player's letter) read them out here. Null when it isn't theirs. */
 export const readHooks: ((c: GameContext, o: Thing) => Line[] | null)[] = [];

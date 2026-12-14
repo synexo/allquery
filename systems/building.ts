@@ -201,11 +201,13 @@ makeHooks.push({
   },
   recipes: buildable,
 });
+/** Stage 7: who else a home shelters besides its owner (a guild house shelters its guild). */
+export const homeGuestHooks: ((c: GameContext, homeId: string) => boolean)[] = [];
 shelterHooks.push((c, o) => {
   if (!o.id.startsWith('build:')) return false;
   const own = c.store.prop(o.id, 'owner') as { pid: string; week: number } | undefined;
   if (!own) return false;
   if (weekOf(c) - own.week >= RUIN_WEEKS) return true;
-  return own.pid !== c.player.id && c.store.prop(o.id, 'rules') !== 'open';
+  return own.pid !== c.player.id && c.store.prop(o.id, 'rules') !== 'open' && !homeGuestHooks.some((h) => h(c, o.id));
 });
 homeHooks.push(homeHere);

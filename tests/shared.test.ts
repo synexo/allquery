@@ -7,12 +7,9 @@ import { createSharedWorld, newWorldSave, manualClock, createSecrets, realMsFor,
 import { coreRegistry, coreSystems, TEST_KEY } from './lib/helpers.js';
 import { LETTER_MINUTES } from '../systems/talk.js';
 
+import { sharedWorld } from './lib/shared.js';
+
 const reg = coreRegistry();
-export function sharedWorld(seed: string) {
-  const clock = manualClock();
-  const w = createSharedWorld(newWorldSave(seed), { registry: reg, systems: coreSystems, clock, secrets: createSecrets(TEST_KEY, seed) });
-  return { w, clock };
-}
 const text = (r: { lines: { s: string }[] }) => r.lines.map((l) => l.s).join('\n');
 function two(w: SharedWorld) {
   w.join('ana', 'Ana'); w.join('bo', 'Bo');
