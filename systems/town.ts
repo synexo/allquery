@@ -200,7 +200,8 @@ function train(c: GameContext, i: Intent): Line[] {
   }
   const R = roles.find((x) => x.id === w || x.word === w || x.word.startsWith(w));
   if (R) {
-    if (p.role === R.id || (p.unlocked?.abilities ?? []).some((x) => (R.abilities ?? []).includes(x)) && (R.abilities ?? []).every((x) => (p.unlocked?.abilities ?? []).includes(x))) return say('You already know the ways of a ' + R.word + '.');
+    const rs = (R as { spells?: string[] }).spells ?? [];
+    if (p.role === R.id || [...(R.abilities ?? []), ...rs].length > 0 && (R.abilities ?? []).every((x) => (p.unlocked?.abilities ?? []).includes(x)) && rs.every((x) => (p.unlocked?.spells ?? []).includes(x))) return say('You already know the ways of a ' + R.word + '.');
     const fee = tenderFor(c, TRAIN_FEE, cur);
     if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'train ' + R.id)) return say('That costs ' + money(TRAIN_FEE, cur) + ', and you haven\'t got it.');
     const out: Line[] = [];
@@ -211,7 +212,12 @@ function train(c: GameContext, i: Intent): Line[] {
       // wide growth: a second way's abilities, never its stats
       const u = (p.unlocked ??= {});
       u.abilities = [...new Set([...(u.abilities ?? []), ...(R.abilities ?? [])])];
-      out.push({ t: 'text', s: a.name + ' shows you what a ' + R.word + ' knows. You learn ' + list((R.abilities ?? []).map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('abilities', x)?.word ?? x)) + '.' });
+      // version 5: a way can teach spells as well as abilities
+      const sp = (R as { spells?: string[] }).spells ?? [];
+      if (sp.length) u.spells = [...new Set([...(u.spells ?? []), ...sp])];
+      const learnt = [...(R.abilities ?? []).map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('abilities', x)?.word ?? x),
+        ...sp.map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('spells', x)?.word ?? x)];
+      out.push({ t: 'text', s: a.name + ' shows you what a ' + R.word + ' knows. You learn ' + list(learnt) + '.' });
     }
     c.player.turn += 4;
     like(c, a.id, 3);

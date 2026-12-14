@@ -1,0 +1,323 @@
+{
+  "$schema": "../../schemas/spells.schema.json",
+  "pack": "core",
+  "kind": "spells",
+  "since": 5,
+  "description": "Spells (version 5): actions that cost a power source and apply a rule at range or over a room. A fireball is burn sent across a room; a hack, a prayer and a psionic push are the same kind of rule with a different source.",
+  "entries": [
+    {
+      "id": "flame-dart",
+      "word": "flame dart",
+      "words": [
+        "flame dart",
+        "firedart"
+      ],
+      "cost": 2,
+      "effect": {
+        "damage": 4,
+        "type": "fire"
+      },
+      "stat": "mind",
+      "text": "A dart of fire leaps from your fingertips.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "mana"
+    },
+    {
+      "id": "fireball",
+      "word": "fireball",
+      "words": [
+        "fireball",
+        "fire ball"
+      ],
+      "cost": 5,
+      "effect": {
+        "damage": 3,
+        "type": "fire",
+        "area": true,
+        "rule": "burn"
+      },
+      "stat": "mind",
+      "text": "You shape a ball of fire and throw it.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "mana"
+    },
+    {
+      "id": "frost-touch",
+      "word": "frost touch",
+      "words": [
+        "frost touch",
+        "frost",
+        "chill"
+      ],
+      "cost": 2,
+      "effect": {
+        "damage": 3,
+        "type": "cold"
+      },
+      "stat": "mind",
+      "text": "Rime spreads from your hand.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "mana"
+    },
+    {
+      "id": "knock",
+      "word": "knock",
+      "words": [
+        "knock",
+        "unlock spell",
+        "open lock"
+      ],
+      "cost": 3,
+      "effect": {
+        "unlock": true
+      },
+      "stat": "mind",
+      "text": "You speak a word of opening.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "mana"
+    },
+    {
+      "id": "witchlight",
+      "word": "witchlight",
+      "words": [
+        "witchlight",
+        "light spell",
+        "glow"
+      ],
+      "cost": 1,
+      "effect": {
+        "grants": "light",
+        "turns": 40
+      },
+      "stat": "mind",
+      "text": "A soft light gathers in your palm and stays there.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "mana"
+    },
+    {
+      "id": "mend-wounds",
+      "word": "mend wounds",
+      "words": [
+        "mend wounds",
+        "heal",
+        "healing prayer"
+      ],
+      "cost": 3,
+      "effect": {
+        "heal": 5
+      },
+      "stat": "will",
+      "text": "You pray, and warmth closes your wounds.",
+      "cooldown": 2,
+      "power": "faith"
+    },
+    {
+      "id": "bless",
+      "word": "bless",
+      "words": [
+        "bless",
+        "blessing",
+        "ward me"
+      ],
+      "cost": 2,
+      "effect": {
+        "grants": "warded",
+        "turns": 30
+      },
+      "stat": "will",
+      "text": "You ask for protection, and feel it settle on you.",
+      "cooldown": 2,
+      "power": "faith"
+    },
+    {
+      "id": "holy-fire",
+      "word": "holy fire",
+      "words": [
+        "holy fire",
+        "smite the wicked",
+        "sacred flame"
+      ],
+      "cost": 3,
+      "effect": {
+        "damage": 4,
+        "type": "holy"
+      },
+      "stat": "will",
+      "text": "Pale fire falls from above.",
+      "cooldown": 2,
+      "power": "faith"
+    },
+    {
+      "id": "banish",
+      "word": "banish",
+      "words": [
+        "banish",
+        "exorcise",
+        "drive out"
+      ],
+      "cost": 4,
+      "effect": {
+        "damage": 6,
+        "type": "holy",
+        "only": [
+          "spirit"
+        ]
+      },
+      "stat": "will",
+      "text": "You speak the words of banishing.",
+      "cooldown": 2,
+      "power": "faith"
+    },
+    {
+      "id": "mind-spike",
+      "word": "mind spike",
+      "words": [
+        "mind spike",
+        "psychic blast",
+        "psi blast"
+      ],
+      "cost": 2,
+      "effect": {
+        "damage": 4,
+        "type": "arcane"
+      },
+      "stat": "mind",
+      "text": "You push a sharp thought into it.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "psi"
+    },
+    {
+      "id": "calm-mind",
+      "word": "calm mind",
+      "words": [
+        "calm mind",
+        "soothe",
+        "pacify"
+      ],
+      "cost": 2,
+      "effect": {
+        "calm": true
+      },
+      "stat": "mind",
+      "text": "You reach out and smooth its anger flat.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "psi"
+    },
+    {
+      "id": "crush",
+      "word": "crush",
+      "words": [
+        "crush",
+        "telekinesis",
+        "psychic crush"
+      ],
+      "cost": 3,
+      "effect": {
+        "rule": "break"
+      },
+      "stat": "mind",
+      "text": "You squeeze with your mind.",
+      "cooldown": 2,
+      "deed": "use-magic",
+      "power": "psi"
+    },
+    {
+      "id": "overload",
+      "word": "overload",
+      "words": [
+        "overload",
+        "zap",
+        "shock"
+      ],
+      "cost": 2,
+      "effect": {
+        "damage": 4,
+        "type": "data"
+      },
+      "stat": "mind",
+      "text": "You dump a surge of charge into it.",
+      "cooldown": 2,
+      "power": "charge"
+    },
+    {
+      "id": "scan",
+      "word": "scan",
+      "words": [
+        "scan",
+        "sensor sweep",
+        "sweep"
+      ],
+      "cost": 1,
+      "effect": {
+        "reveal": true
+      },
+      "stat": "mind",
+      "text": "Your scanner sweeps the room.",
+      "cooldown": 2,
+      "power": "charge"
+    },
+    {
+      "id": "arc-cutter",
+      "word": "arc cutter",
+      "words": [
+        "arc cutter",
+        "cut with the arc",
+        "arc"
+      ],
+      "cost": 2,
+      "effect": {
+        "rule": "break",
+        "damage": 3,
+        "type": "fire"
+      },
+      "stat": "reflex",
+      "text": "A blue arc hisses out of the cutter.",
+      "cooldown": 2,
+      "power": "charge"
+    },
+    {
+      "id": "flare",
+      "word": "flare",
+      "words": [
+        "flare",
+        "fire a flare"
+      ],
+      "cost": 1,
+      "effect": {
+        "rule": "burn",
+        "grants": "light",
+        "turns": 20
+      },
+      "stat": "reflex",
+      "text": "A flare hisses and burns bright red.",
+      "cooldown": 2,
+      "power": "fuel"
+    },
+    {
+      "id": "flamer",
+      "word": "flamer",
+      "words": [
+        "flamer",
+        "flamethrower",
+        "torch them"
+      ],
+      "cost": 3,
+      "effect": {
+        "damage": 3,
+        "type": "fire",
+        "area": true
+      },
+      "stat": "reflex",
+      "text": "A tongue of burning fuel washes across the room.",
+      "cooldown": 2,
+      "power": "fuel"
+    }
+  ]
+}

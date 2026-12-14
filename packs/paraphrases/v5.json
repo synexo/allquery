@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 5,
+  "description": "Paraphrases for version 5 verbs, so the advisor understands everyday wording.",
+  "entries": [
+    {
+      "id": "cast",
+      "verb": "cast",
+      "phrases": [
+        "cast a spell",
+        "channel flame dart at the {creature}",
+        "use magic on the {creature}",
+        "channel my power",
+        "cast a spell on the {creature}",
+        "spellcast at the {thing}"
+      ]
+    },
+    {
+      "id": "spells",
+      "verb": "spells",
+      "phrases": [
+        "what spells do i know",
+        "list my spells",
+        "show my powers",
+        "what magic can i do",
+        "which spells have i learned"
+      ]
+    },
+    {
+      "id": "study",
+      "verb": "study",
+      "phrases": [
+        "learn a spell from the {thing}",
+        "memorise the {thing}",
+        "pore over the spellbook",
+        "learn from this book",
+        "learn spells from the {thing}"
+      ]
+    },
+    {
+      "id": "hack",
+      "verb": "hack",
+      "phrases": [
+        "hack into the {thing}",
+        "break into the {thing} with code",
+        "jack into the terminal",
+        "crack the machine's code",
+        "breach the {thing}"
+      ]
+    },
+    {
+      "id": "traverse",
+      "verb": "traverse",
+      "phrases": [
+        "step through the {thing}",
+        "go through the portal",
+        "walk into the ring",
+        "jump into the wormhole",
+        "use the gate"
+      ]
+    },
+    {
+      "id": "wish",
+      "verb": "wish",
+      "phrases": [
+        "i wish for a {thing}",
+        "make a wish",
+        "wish i had a {thing}",
+        "wish for gold",
+        "rub the lamp and wish"
+      ]
+    },
+    {
+      "id": "pray",
+      "verb": "pray",
+      "phrases": [
+        "pray to the gods",
+        "say a prayer",
+        "kneel and pray",
+        "pray at the shrine",
+        "ask the gods for help"
+      ]
+    },
+    {
+      "id": "offer",
+      "verb": "offer",
+      "phrases": [
+        "sacrifice the {thing}",
+        "make an offering of the {thing}",
+        "leave an offering of the {thing}",
+        "offer up the {thing} to the gods",
+        "make an offering at the shrine"
+      ]
+    },
+    {
+      "id": "insult",
+      "verb": "insult",
+      "phrases": [
+        "insult the gods",
+        "curse the gods",
+        "spit on the shrine",
+        "mock the god",
+        "blaspheme"
+      ]
+    },
+    {
+      "id": "gods",
+      "verb": "gods",
+      "phrases": [
+        "who are the gods",
+        "list the gods",
+        "what gods are there",
+        "tell me about the gods",
+        "which god do people worship here"
+      ]
+    },
+    {
+      "id": "convert",
+      "verb": "convert",
+      "phrases": [
+        "change my money",
+        "exchange coins",
+        "convert charge to mana",
+        "swap currency",
+        "trade my coins for local money"
+      ]
+    }
+  ]
+}

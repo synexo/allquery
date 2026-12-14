@@ -44,7 +44,12 @@ export interface Life {
   scars?: string[];
   milestones?: string[];
   /** What milestones unlocked. */
-  unlocked?: { abilities?: string[]; tags?: string[]; stats?: Record<string, number> };
+  unlocked?: { abilities?: string[]; tags?: string[]; stats?: Record<string, number>; spells?: string[] };
+  /** Version 5: pooled power (mana, faith, psi) and the turn each last regained a point. */
+  pools?: Record<string, number>;
+  poolsAt?: Record<string, number>;
+  /** Version 5: blessings and curses on them: id to the world clock when it ends. */
+  afflictions?: Record<string, number>;
   deaths?: number;
   /** Permadeath came: the character can only look. */
   ended?: boolean;
@@ -95,6 +100,7 @@ export function statsOf(reg: Registry, life: Life): Record<string, number> {
   if (life.origin) add(reg.get<BundleDef>('origins', life.origin)?.stats);
   if (life.role) add(reg.get<BundleDef>('roles', life.role)?.stats);
   add(life.unlocked?.stats);
+  for (const id of Object.keys(life.afflictions ?? {})) add(reg.get<{ stats?: Record<string, number> } & import('./packs.js').Entry>('curses', id)?.stats);
   for (const k of Object.keys(out)) out[k] = Math.max(1, Math.min(STAT_CAP, out[k]!));
   return out;
 }

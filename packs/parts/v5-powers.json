@@ -1,0 +1,330 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 5,
+  "description": "Pictures for the things of powers (version 5): wells, shrines, portals, books and charms.",
+  "entries": [
+    {
+      "id": "fixture:wishing-well",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..kkkkkkkk..",
+        ".k11111111k.",
+        "..k......k..",
+        "..k......k..",
+        "..k......k..",
+        ".1111111112.",
+        "1aaaaaaaaa23",
+        "1222222222k3",
+        "1k2222222223",
+        "122222k22223",
+        ".3333333333."
+      ],
+      "kinds": [
+        "wishing well"
+      ]
+    },
+    {
+      "id": "fixture:reality-engine",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "....w..w....",
+        "...kkkkkk...",
+        "..kaaaaaak..",
+        ".ka1aa1aaak.",
+        ".kaaaaaaaak.",
+        "..kaaaaaak..",
+        "...kkkkkk...",
+        "...k1111k...",
+        "..k1ww1w1k..",
+        "..k111111k..",
+        ".k22222222k.",
+        "kkkkkkkkkkkk"
+      ],
+      "kinds": [
+        "reality engine"
+      ]
+    },
+    {
+      "id": "fixture:god-shrine",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        ".....11.....",
+        "....1222....",
+        "...1a2a22...",
+        "..11111122..",
+        "...1k2k2....",
+        "...1222k....",
+        "...1g2f2....",
+        "..12f2g22...",
+        ".1222222223.",
+        ".3333333333."
+      ],
+      "kinds": [
+        "shrine"
+      ]
+    },
+    {
+      "id": "fixture:fairy-ring",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "...1....1...",
+        "..121..121..",
+        ".1.2....2.1.",
+        "..1..ww..1..",
+        ".121.ww.121.",
+        "..2......2..",
+        "...1.12.1..."
+      ],
+      "kinds": [
+        "fairy ring"
+      ]
+    },
+    {
+      "id": "fixture:rift-gate",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "..11....11..",
+        "..122..221..",
+        "...12ww21...",
+        "...1wawa2...",
+        "...1awaw2...",
+        "...1wawa2...",
+        "...1awaw2...",
+        "...1wawa2...",
+        "..112ww211..",
+        "..12222221..",
+        ".3333333333."
+      ],
+      "kinds": [
+        "rift gate"
+      ]
+    },
+    {
+      "id": "fixture:jump-pad",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....wwww....",
+        "...w....w...",
+        "..w..aa..w..",
+        "..k111111k..",
+        ".1wa1ww1aw2.",
+        "122222222223",
+        ".3333333333."
+      ],
+      "kinds": [
+        "jump pad"
+      ]
+    },
+    {
+      "id": "fixture:wormhole",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "....wwww....",
+        "...w.aa.w...",
+        "..w.a..a.w..",
+        ".w.a.ww.a.w.",
+        ".wa.w..w.aw.",
+        ".wa.w..w.aw.",
+        ".w.a.ww.a.w.",
+        "..w.a..a.w..",
+        "...w.aa.w...",
+        "....wwww....",
+        "............"
+      ],
+      "kinds": [
+        "wormhole"
+      ]
+    },
+    {
+      "id": "fixture:storm-drain",
+      "kit": "fixture",
+      "w": 12,
+      "h": 12,
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "......f.....",
+        "....g..f....",
+        ".....fg.....",
+        "..kkkkkkkk..",
+        ".k1k1k1k1kk.",
+        ".kk1k1k1k1k.",
+        ".k1k1k1k1kk.",
+        "..kkkkkkkk.."
+      ],
+      "kinds": [
+        "storm drain"
+      ]
+    },
+    {
+      "id": "thing:fuel-can",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kk....",
+        "..k11k..",
+        ".k1111k.",
+        ".k1a11k.",
+        ".k1111k.",
+        ".k2222k.",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "fuel can"
+      ]
+    },
+    {
+      "id": "thing:mana-crystal",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...w....",
+        "...ak...",
+        "..aaak..",
+        "..awak..",
+        "..aaak..",
+        "...ak...",
+        "...k....",
+        "........"
+      ],
+      "kinds": [
+        "mana crystal"
+      ]
+    },
+    {
+      "id": "thing:holy-water",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...ww...",
+        "..k..k..",
+        ".k.ww.k.",
+        ".k.ww.k.",
+        ".kwwwwk.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "holy water"
+      ]
+    },
+    {
+      "id": "thing:mesh-cloak",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..k11k..",
+        "..1111..",
+        ".1a111k.",
+        ".1a11a1.",
+        "1111a111",
+        "11a11111",
+        "1111111k"
+      ],
+      "kinds": [
+        "faraday cloak"
+      ]
+    },
+    {
+      "id": "thing:iron-charm",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...k....",
+        "...k....",
+        "..kkk...",
+        ".k...k..",
+        ".k.1.k..",
+        ".k...k..",
+        "..kkk...",
+        "........"
+      ],
+      "kinds": [
+        "cold iron charm"
+      ]
+    },
+    {
+      "id": "thing:power-book",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        ".kkkkkk.",
+        ".k1aa1kk",
+        ".k1111kk",
+        ".k1aa1kk",
+        ".kkkkkkk",
+        "..kkkkkk"
+      ],
+      "kinds": [
+        "grimoire",
+        "prayer book",
+        "psi primer",
+        "tech manual",
+        "fuel guide"
+      ]
+    },
+    {
+      "id": "thing:oil-lamp",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "....k...",
+        "...111..",
+        "k11a1111",
+        ".k11111.",
+        "..2222..",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "brass lamp"
+      ]
+    }
+  ]
+}

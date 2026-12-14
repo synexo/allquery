@@ -12,6 +12,7 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
+import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -237,6 +238,8 @@ export function give(c: GameContext, i: Intent): Line[] {
   const [what] = i.text.toLowerCase().split(/\s+to\s+/);
   const words = (what ?? '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const a = c.actorHere();
+  // version 5: an offering at a shrine (`offer` is a word of `give`)
+  if (c.version >= 5 && (!a || /^offer/i.test(i.raw))) { const off = powerHooks.offer?.(c, { ...i, object: words }); if (off) return off; }
   if (!a) return say('There is nobody here to give it to.');
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return say(words.length ? 'You aren\'t carrying ' + an(words.join(' ')) + '.' : 'Give what?');

@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schemas/conversions.schema.json",
+  "pack": "core",
+  "kind": "conversions",
+  "since": 5,
+  "description": "Conversion rules (version 5): currencies, power sources and skills can be traded or translated at a cost. A currency exchange needs a settlement; a source exchange needs one of the listed fixtures; a skill counts at a rate toward another.",
+  "entries": [
+    {
+      "id": "money",
+      "from": "currency",
+      "to": "currency",
+      "rate": 0.8,
+      "word": "a money changer's rate"
+    },
+    {
+      "id": "charge-to-mana",
+      "from": "charge",
+      "to": "mana",
+      "rate": 0.5,
+      "at": [
+        "aether engine",
+        "flickering rune stone"
+      ],
+      "word": "the engine's sparks"
+    },
+    {
+      "id": "mana-to-charge",
+      "from": "mana",
+      "to": "charge",
+      "rate": 0.5,
+      "at": [
+        "aether engine",
+        "humming pylon"
+      ],
+      "word": "the engine's sparks"
+    },
+    {
+      "id": "faith-to-charge",
+      "from": "faith",
+      "to": "charge",
+      "rate": 0.5,
+      "at": [
+        "engine altar"
+      ],
+      "word": "the machine-priests' rite"
+    },
+    {
+      "id": "psi-to-mana",
+      "from": "psi",
+      "to": "mana",
+      "rate": 0.5,
+      "at": [
+        "street shrine",
+        "flickering rune stone"
+      ],
+      "word": "the old marks"
+    },
+    {
+      "id": "power-as-hacking",
+      "from": "skill:power",
+      "to": "skill:hacking",
+      "rate": 0.5,
+      "word": "spellcraft turned to code"
+    },
+    {
+      "id": "locks-as-hacking",
+      "from": "skill:locks",
+      "to": "skill:hacking",
+      "rate": 0.5,
+      "word": "picking locks of another kind"
+    }
+  ]
+}

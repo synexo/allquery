@@ -25,6 +25,7 @@ import type { ActorDef, BiomeDef, KindDef, SetpieceDef, LatentDef, NameDef, Phra
 import { cap, compass, distWord, fill, list } from './text.js';
 import { createGenres } from './genre.js';
 import { createSociety } from './society.js';
+import { createPowers } from './powers.js';
 import { createPlaces, type Settlement } from './places.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
@@ -212,6 +213,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     S, reg, genres, regionSize: REGION_SIZE, versionOfRegion: versionOf, rawBiome, biomeDef, regionName,
     landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached, society,
   });
+  // version 5: the pantheon, power sources and portals (a fixed draw; never pins)
+  const powers = createPowers({ S, reg, genres, places, regionSize: REGION_SIZE, rawBiome, biomeDef, nameFrom });
 
   /** The site (landmark or minor feature) at a ground cell, if any. */
   function siteAt(x: number, y: number): Resolved<SiteDef> | null {
@@ -274,6 +277,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       // version 2: settlements, genre finds and forces, each on its own stream
       const v2 = v >= 2 && exists && z === 0 ? v2Room(x, y, key, site) : null;
       if (v2) extraIds.push(...v2.things);
+      // version 5: portals, shrines, the patron's finds and books of power
+      if (v >= 5 && exists && z === 0) extraIds.push(...powers.roomExtras(x, y, key, v, !!places.settlementAt(x, y)?.square));
       let actor: Actor | null = null;
       if (v2) actor = v2.actor;
       else if (exists && z === 0) {
@@ -477,6 +482,12 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       const marks = phrases('marks');
       return { text: 'The marks show ' + pick(r, marks) + ', then ' + pick(r, marks) + ', then ' + pick(r, marks) + '.', facts: [] };
     }
+    if (mode.startsWith('spells:')) {
+      // a book of power lists the spells of its source, as they are written in packs/spells
+      const src = mode.slice(7);
+      const ss = reg.at<{ id: string; word: string; power: string; text: string } & import('./packs.js').Entry>('spells', 5).filter((x) => x.power === src);
+      return { text: ss.length ? 'It teaches ' + list(ss.map((x) => x.word)) + '. Study it to learn one.' : 'The pages are blank.', facts: [] };
+    }
     if (mode !== 'note') return factWriting(id, mode, r);
     return { text: noteWriting(id, r), facts: [] };
   }
@@ -588,7 +599,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   return {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
-    genres, places, society,
+    genres, places, society, powers,
     findWater, findSite, start, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,

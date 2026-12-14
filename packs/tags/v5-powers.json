@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags read by power sources, spells, hacking, counters, wishes, shrines and portals (version 5).",
+  "entries": [
+    {
+      "id": "networked",
+      "description": "Wired to a network: hacking rules read it."
+    },
+    {
+      "id": "fey",
+      "description": "A fey creature: cold iron counters it."
+    },
+    {
+      "id": "faraday",
+      "description": "A faraday mesh: spirits can't touch whoever carries it."
+    },
+    {
+      "id": "cold-iron",
+      "description": "Cold iron: fey creatures shy from it."
+    },
+    {
+      "id": "wish-granting",
+      "description": "Grants wishes, while its power lasts."
+    },
+    {
+      "id": "portal",
+      "description": "A portal: steps through to the far address hashed from its id."
+    },
+    {
+      "id": "shrine",
+      "description": "A shrine to one of the world's deities."
+    },
+    {
+      "id": "spellbook",
+      "description": "A book that teaches a spell of its source to whoever studies it."
+    },
+    {
+      "id": "charged",
+      "description": "Holds electric charge for gadgets."
+    },
+    {
+      "id": "fuelled",
+      "description": "Holds fuel for burners and flares."
+    }
+  ]
+}

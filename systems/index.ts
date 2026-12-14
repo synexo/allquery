@@ -13,5 +13,6 @@ import { craftSystem } from './craft.js';
 import { townSystem } from './town.js';
 import { questsSystem } from './quests.js';
 import { societySystem } from './society.js';
+import { powersSystem } from './powers.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem];

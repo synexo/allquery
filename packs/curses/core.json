@@ -1,0 +1,631 @@
+{
+  "$schema": "../../schemas/curses.schema.json",
+  "pack": "core",
+  "kind": "curses",
+  "since": 5,
+  "description": "Curses and blessings (version 5): long-lasting marks a deity (or a wish gone wrong) leaves on someone, with what they change and how a curse can be lifted: prayer to a god who likes you, an offering of something holy, or a cure. Both fade after their days run out.",
+  "entries": [
+    {
+      "id": "sea-calm",
+      "word": "the sea's calm",
+      "kind": "blessing",
+      "stats": {
+        "will": 1
+      },
+      "resist": {
+        "cold": 1
+      },
+      "days": 10,
+      "text": "The sea goes quiet in you."
+    },
+    {
+      "id": "drowning-dread",
+      "word": "drowning dread",
+      "kind": "curse",
+      "stats": {
+        "will": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "You taste salt water that isn't there.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "battle-luck",
+      "word": "battle luck",
+      "kind": "blessing",
+      "stats": {
+        "reflex": 1
+      },
+      "resist": {},
+      "days": 10,
+      "text": "Your hands feel quick and sure."
+    },
+    {
+      "id": "cowards-mark",
+      "word": "a coward's mark",
+      "kind": "curse",
+      "stats": {
+        "body": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "Your knees go weak at the thought of a fight.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "plenty",
+      "word": "plenty",
+      "kind": "blessing",
+      "stats": {
+        "body": 1
+      },
+      "resist": {
+        "poison": 1
+      },
+      "days": 10,
+      "text": "You feel well fed, though you haven't eaten."
+    },
+    {
+      "id": "blight-touch",
+      "word": "blight touch",
+      "kind": "curse",
+      "stats": {
+        "presence": -1
+      },
+      "resist": {
+        "poison": -1
+      },
+      "days": 12,
+      "text": "Fruit spots and wilts in your hands.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "clear-signal",
+      "word": "a clear signal",
+      "kind": "blessing",
+      "stats": {
+        "mind": 1
+      },
+      "resist": {
+        "data": 2
+      },
+      "days": 10,
+      "text": "Every device near you hums in tune."
+    },
+    {
+      "id": "static-curse",
+      "word": "the static curse",
+      "kind": "curse",
+      "stats": {
+        "mind": -1
+      },
+      "resist": {
+        "data": -2
+      },
+      "days": 12,
+      "text": "Your devices crackle and spit when you touch them.",
+      "blocks": [
+        "charge"
+      ],
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "deathless-hour",
+      "word": "the deathless hour",
+      "kind": "blessing",
+      "stats": {},
+      "resist": {
+        "cold": 1,
+        "arcane": 1
+      },
+      "days": 7,
+      "text": "Something cold watches over you."
+    },
+    {
+      "id": "haunting",
+      "word": "a haunting",
+      "kind": "curse",
+      "stats": {
+        "will": -1
+      },
+      "resist": {
+        "arcane": -1
+      },
+      "days": 14,
+      "text": "Someone keeps whispering your name behind you.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "fair-wind",
+      "word": "a fair wind",
+      "kind": "blessing",
+      "stats": {
+        "reflex": 1
+      },
+      "resist": {
+        "cold": 1
+      },
+      "days": 10,
+      "text": "The wind is always at your back."
+    },
+    {
+      "id": "storm-mark",
+      "word": "the storm's mark",
+      "kind": "curse",
+      "stats": {
+        "reflex": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "Thunder grumbles whenever you speak.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "steady-hand",
+      "word": "a steady hand",
+      "kind": "blessing",
+      "stats": {
+        "body": 1
+      },
+      "resist": {
+        "fire": 1
+      },
+      "days": 10,
+      "text": "Your hands are steady as an anvil."
+    },
+    {
+      "id": "rust-curse",
+      "word": "the rust curse",
+      "kind": "curse",
+      "stats": {
+        "body": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "Metal you carry spots with rust.",
+      "blocks": [
+        "fuel"
+      ],
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "lucky-break",
+      "word": "a lucky break",
+      "kind": "blessing",
+      "stats": {
+        "presence": 1
+      },
+      "resist": {},
+      "days": 10,
+      "text": "Luck seems to follow you about."
+    },
+    {
+      "id": "ill-luck",
+      "word": "ill luck",
+      "kind": "curse",
+      "stats": {
+        "reflex": -1,
+        "presence": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "Everything you touch seems to go a little wrong.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "vigour",
+      "word": "vigour",
+      "kind": "blessing",
+      "stats": {
+        "body": 1
+      },
+      "resist": {
+        "poison": 2
+      },
+      "days": 10,
+      "text": "You feel strong and well."
+    },
+    {
+      "id": "wasting",
+      "word": "a wasting",
+      "kind": "curse",
+      "stats": {
+        "body": -1
+      },
+      "resist": {
+        "poison": -1
+      },
+      "days": 12,
+      "text": "You feel weaker every morning.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "keen-senses",
+      "word": "keen senses",
+      "kind": "blessing",
+      "stats": {
+        "reflex": 1
+      },
+      "resist": {},
+      "days": 10,
+      "text": "You can hear a mouse at forty paces."
+    },
+    {
+      "id": "hunted-mark",
+      "word": "the hunted mark",
+      "kind": "curse",
+      "stats": {
+        "reflex": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "You keep feeling eyes on your back.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "insight",
+      "word": "insight",
+      "kind": "blessing",
+      "stats": {
+        "mind": 1
+      },
+      "resist": {},
+      "days": 10,
+      "text": "Your thoughts run clear and quick."
+    },
+    {
+      "id": "forgetting",
+      "word": "forgetting",
+      "kind": "curse",
+      "stats": {
+        "mind": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "Words slip out of your head as soon as you learn them.",
+      "blocks": [
+        "mana",
+        "psi"
+      ],
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "golden-touch",
+      "word": "the golden touch",
+      "kind": "blessing",
+      "stats": {
+        "presence": 1
+      },
+      "resist": {},
+      "days": 10,
+      "text": "People smile when you walk in."
+    },
+    {
+      "id": "poverty",
+      "word": "poverty",
+      "kind": "curse",
+      "stats": {
+        "presence": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "Coins slip through holes in every pocket you have.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "night-eyes",
+      "word": "night eyes",
+      "kind": "blessing",
+      "stats": {
+        "mind": 1
+      },
+      "resist": {
+        "cold": 1
+      },
+      "days": 10,
+      "text": "The dark seems thinner to you."
+    },
+    {
+      "id": "sleeplessness",
+      "word": "sleeplessness",
+      "kind": "curse",
+      "stats": {
+        "will": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "You can't remember when you last slept well.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    },
+    {
+      "id": "clear-conscience",
+      "word": "a clear conscience",
+      "kind": "blessing",
+      "stats": {
+        "will": 1
+      },
+      "resist": {},
+      "days": 10,
+      "text": "You feel you could look anyone in the eye."
+    },
+    {
+      "id": "outlaw-mark",
+      "word": "an outlaw's mark",
+      "kind": "curse",
+      "stats": {
+        "presence": -1
+      },
+      "resist": {},
+      "days": 12,
+      "text": "People look away when you pass.",
+      "lift": [
+        {
+          "by": "pray",
+          "favour": 2
+        },
+        {
+          "by": "offer",
+          "tags": [
+            "holy"
+          ]
+        },
+        {
+          "by": "cure",
+          "tags": [
+            "holy",
+            "cure"
+          ]
+        }
+      ],
+      "lifted": "The curse lifts. You feel lighter."
+    }
+  ]
+}

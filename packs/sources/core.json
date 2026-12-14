@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/sources.schema.json",
+  "pack": "core",
+  "kind": "sources",
+  "since": 5,
+  "description": "Power sources (version 5): mana, faith and psi are pools the character carries, refilling where the local blend lets them; charge and fuel are held in things. Each works only where its axis is strong enough.",
+  "entries": [
+    {
+      "id": "mana",
+      "word": "mana",
+      "axis": "magic",
+      "min": -0.2,
+      "pool": {
+        "stat": "mind",
+        "base": 2,
+        "per": 2
+      },
+      "every": 3,
+      "works": "Magic runs in the ground here.",
+      "fails": "Magic is thin here: your mana has nothing to hold to.",
+      "skill": "power"
+    },
+    {
+      "id": "faith",
+      "word": "faith",
+      "axis": "divinity",
+      "min": -0.4,
+      "pool": {
+        "stat": "will",
+        "base": 2,
+        "per": 2
+      },
+      "every": 0,
+      "works": "The gods feel close here.",
+      "fails": "The gods feel very far away here, and your prayers fall flat.",
+      "skill": "power"
+    },
+    {
+      "id": "psi",
+      "word": "psi",
+      "axis": "strangeness",
+      "min": -0.1,
+      "pool": {
+        "stat": "mind",
+        "base": 1,
+        "per": 2
+      },
+      "every": 4,
+      "works": "Your thoughts ring a little louder here.",
+      "fails": "Your mind feels muffled here, as if wrapped in wool.",
+      "skill": "power"
+    },
+    {
+      "id": "charge",
+      "word": "charge",
+      "axis": "tech",
+      "min": -1.0,
+      "holder": "charged",
+      "works": "Your devices hum happily.",
+      "fails": "Your devices whine and die: something here drinks the charge.",
+      "skill": "craft"
+    },
+    {
+      "id": "fuel",
+      "word": "fuel",
+      "axis": "tech",
+      "min": -1.5,
+      "holder": "fuelled",
+      "works": "Fuel burns clean here.",
+      "fails": "The fuel won't catch here.",
+      "skill": "ranged"
+    }
+  ]
+}

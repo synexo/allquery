@@ -1061,9 +1061,13 @@
       ],
       "tags": [
         "metal",
-        "light-source"
+        "light-source",
+        "fuelled"
       ],
-      "value": 2
+      "value": 2,
+      "power": {
+        "fuel": 4
+      }
     },
     {
       "id": "saloon",
@@ -1622,7 +1626,8 @@
         "tech",
         "container",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ],
       "container": {
         "holds": [
@@ -1688,7 +1693,8 @@
         "light-source",
         "readable",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ],
       "writing": "map"
     },
@@ -1728,7 +1734,8 @@
         "trade",
         "tech",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ]
     },
     {
@@ -1748,7 +1755,8 @@
         "tech",
         "readable",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ],
       "writing": "terminal"
     },
@@ -1784,9 +1792,13 @@
         "metal",
         "small",
         "tech",
-        "unstable"
+        "unstable",
+        "charged"
       ],
-      "value": 6
+      "value": 6,
+      "power": {
+        "charge": 10
+      }
     },
     {
       "id": "arc welder",
@@ -1848,7 +1860,8 @@
       ],
       "tags": [
         "goods",
-        "tech"
+        "tech",
+        "networked"
       ],
       "genres": [
         "robots"
@@ -1900,7 +1913,8 @@
         "building",
         "tech",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ]
     },
     {
@@ -1937,7 +1951,8 @@
         "tech",
         "light-source",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ]
     },
     {
@@ -1997,7 +2012,8 @@
         "tech",
         "readable",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ],
       "writing": "terminal"
     },
@@ -2330,10 +2346,14 @@
       "tags": [
         "tech",
         "small",
-        "readable"
+        "readable",
+        "charged"
       ],
       "writing": "map",
-      "value": 4
+      "value": 4,
+      "power": {
+        "charge": 4
+      }
     },
     {
       "id": "merit token",
@@ -2470,7 +2490,8 @@
         "tech",
         "readable",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ],
       "writing": "map"
     },
@@ -2529,7 +2550,8 @@
         "tech",
         "food",
         "large",
-        "fixture"
+        "fixture",
+        "networked"
       ]
     },
     {

@@ -12,7 +12,7 @@ import { intentModel, classify, type ParaphraseDef } from '../engine/intent.js';
 import { modelPicks } from '../engine/advisor.js';
 
 const reg = coreRegistry();
-const parser = createParser(reg, 4);
+const parser = createParser(reg, reg.latest);
 const model = intentModel(reg, parser.verbs, parser.filler);
 const fillSlots = (p: string) => p.replace('{thing}', 'stone').replace('{creature}', 'wolf').replace('{ware}', 'spear').replace('{dir}', 'north').replace('{person}', 'the guard').replace('{topic}', 'the river');
 

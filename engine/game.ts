@@ -55,7 +55,7 @@ const LIVE_HEARD_FOR = 24 * 60;
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -255,7 +255,8 @@ export function createGame(save: Save, opts: GameOptions) {
     const [x, y, z] = pos();
     if (version < 3 || W.regionOf(x, y).v < 3) return 'bright';
     const lit = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire');
-    const here = inventory().some(lit) || roomThings(key()).some(lit);
+    // version 5: a light spell or a flare lights the way (a `light` buff on the player)
+    const here = inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && (player.buffs?.light ?? 0) > player.turn;
     return calendar.light(x, y, z, clock.now(), here);
   }
 

@@ -57,6 +57,14 @@ export interface KindDef extends Entry {
   value?: number;
   /** Version 3: shared (one for everyone, first come), personal (each player finds their own) or secret. */
   stock?: 'shared' | 'personal' | 'secret';
+  /** Version 5: power held in it (charge, fuel) when new; spent amounts are a `power` prop. */
+  power?: Record<string, number>;
+  /** Version 5: using it restores a pooled source (mana, faith, psi). */
+  refills?: Record<string, number>;
+  /** Version 5: a book that teaches spells of this source to whoever studies it. */
+  teaches?: string;
+  /** Version 5: grants wishes, with this much power when new. */
+  wishes?: number;
 }
 
 export interface NameDef extends Entry {
