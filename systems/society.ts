@@ -20,6 +20,7 @@ import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { Actor } from '../engine/world.js';
+import { tierHooks } from '../engine/tiers.js';
 import type { Resolved } from '../engine/packs.js';
 import type { DiseaseDef } from '../engine/chronicle.js';
 import type { LawDef } from '../engine/society.js';
@@ -808,3 +809,6 @@ export const societySystem: System = {
   },
   tick, describe, present, picture,
 };
+
+/** A sick person is caught up in the world's events (engine/tiers.ts). */
+tierHooks.push((c, a) => personIll(c, a) !== null);

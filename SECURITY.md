@@ -25,7 +25,7 @@ What each system keeps secret:
 | Shops, prices, trade, crafting (stage 3) | nothing | prices are posted; recipes are found by trying |
 | Needs and quests (stage 3) | nothing | a need is meant to be heard about; where a lost animal strayed could become secret if guides spoil it |
 | Strongboxes and lockers (stage 3) | nothing | their contents are ordinary finds; a lock is the obstacle, not the surprise |
-| Actor memory (stage 3, off) | nothing | memories are the player's own history |
+| Actor tiers and gossip (stage 3, rebuilt after stage 5) | nothing | tiers follow public world events; gossip is the region's public news |
 | Traps (stage 4) | where traps lie (`trap:<id>` drawn from the key) | sprung and disarmed traps are deltas; without the key (offline) there are no traps |
 | A character's forgotten past (stage 4) | who they were before they woke (`past`) | learned facts are kept on the player as they are revealed by dreams, clues and `remember` |
 | Realms, laws, cultures, history (stage 4) | nothing | the shape of the world is public knowledge, told by people, boards and `history` |

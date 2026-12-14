@@ -3,6 +3,21 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Unreleased engine
+
+Actor tiers rebuilt to stay well clear of the Nemesis patent (rules and reasons in CLAUDE.md, "Actors and the
+Nemesis patent"). Nothing generated changes.
+
+- People no longer keep a personal record of what a player did to them, and nobody rises because of a fight.
+  A person is near-player only while caught up in a world event (an open need, an illness), through `tierHooks`.
+- What people say they know of you is gossip: the newest news of your deeds that reached their region, the same
+  from everyone there, and nothing at all if you did it in disguise.
+- Only prey that never opposes players (wary, tame or curious) counts toward hunting an area out.
+- The simulation budget gives a little more to a settlement's near-player person.
+- Actor tiers are on by default on the server; `ALLQUERY_ACTOR_MEMORY=off` turns them off.
+- Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
+  everywhere, and the ways players will talk in stage 7.
+
 ## Generator v5
 
 Stage 5: powers and the full mesh. Regions pinned at v1 to v4 look exactly as before (their snapshots and golden

@@ -100,9 +100,9 @@ export interface GameOptions {
   /** Kill switch: verbs or effect types switched off by an operator (e.g. after an exploit). */
   disabled?: string[];
   /**
-   * Actor memory and promotion (stage 3): people who remember what you did and
-   * rise to near-player tier. Off unless an operator turns it on (the design
-   * doc asks for a patent check against the Nemesis patent before it ships).
+   * Actor tiers (engine/tiers.ts): people caught up in world events rise to the
+   * near-player tier, and people pass on what they have heard of you. Built well
+   * clear of the Nemesis patent (CLAUDE.md). On by default on the server.
    */
   actorMemory?: boolean;
 }

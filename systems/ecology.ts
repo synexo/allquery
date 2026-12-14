@@ -2,7 +2,7 @@
  * Ecology and disasters (stage 5, version 5 games): the world pushing back.
  *
  * Ecology: who eats whom is a pack (packs/foodweb), by creature id or tag.
- * Each kill of a prey creature is counted on its region (the 'hunted' prop,
+ * Each kill of a prey creature (one that never opposes players) is counted on its region (the 'hunted' prop,
  * the last HUNT_DAYS world days). When a predator's prey has been killed
  * OVERHUNT times in that time near a settlement, the predator comes to the
  * settlement's square for HUNGRY_DAYS: a large cull, saved as 'eco:<id>' on
@@ -32,7 +32,12 @@ export interface FoodwebDef extends Entry { eats: string[]; word: string }
 export const OVERHUNT = 3, HUNT_DAYS = 7, HUNGRY_DAYS = 7;
 
 const day = () => realMsFor(1440);
-const eats = (F: FoodwebDef, C: CreatureDef) => F.eats.some((e) => e === C.id || (e.startsWith('tag:') && (C.tags ?? []).includes(e.slice(4))));
+/**
+ * Only creatures that never oppose players count as prey that can be hunted out: a hostile creature's death must
+ * never change another hostile creature (CLAUDE.md, "Actors and the Nemesis patent", rule 1 and rule 5).
+ */
+export const PREY_BEHAVIOURS: ReadonlySet<CreatureDef['behaviour']> = new Set(['wary', 'tame', 'curious']);
+const eats = (F: FoodwebDef, C: CreatureDef) => PREY_BEHAVIOURS.has(C.behaviour) && F.eats.some((e) => e === C.id || (e.startsWith('tag:') && (C.tags ?? []).includes(e.slice(4))));
 
 /** Count a kill; bring a predator in when its prey is hunted out. */
 function counted(c: GameContext, k: Creature): Line[] {

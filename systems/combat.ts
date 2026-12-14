@@ -26,7 +26,6 @@ import { v3 } from './survival.js';
 import { creatureSwing, playerSwing } from '../engine/power.js';
 import { questKill } from './quests.js';
 import { like } from '../engine/opinion.js';
-import { remember } from '../engine/tiers.js';
 import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
@@ -153,7 +152,6 @@ function attackPerson(c: GameContext, a: { id: string; name: string }): Line[] {
   const [x, y] = c.pos();
   if (c.world.lawAt(x, y) === 'sanctuary') return say('This is sanctuary ground. You cannot bring yourself to raise a hand here.');
   like(c, a.id, -40);
-  remember(c, a, 'raised a hand to me', -3);
   reveal(c);
   recordDeed(c, 'attack-person', a.name);
   const rm = c.world.room(...c.pos());

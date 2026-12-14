@@ -28,6 +28,7 @@ import type { Settlement } from './places.js';
 import type { World } from './world.js';
 import type { DeltaStore } from './deltas.js';
 import { REGION_SIZE } from './world.js';
+import { tierOf } from './tiers.js';
 import { worldMinutes } from './clock.js';
 import { draw, int, pick, pickWeighted, stream } from './streams.js';
 
@@ -291,7 +292,13 @@ export function budget(c: GameContext, rx: number, ry: number): { id: string; sc
     rows.push({ id: t.id, score });
   }
   const st = c.world.places.settlement(rx, ry);
-  if (st) rows.push({ id: 'actor@' + st.x + ',' + st.y + ',0', score: 3 + (prx === rx && pry === ry ? 5 : 0) });
+  if (st) {
+    const here = prx === rx && pry === ry;
+    // A settlement person caught up in a world event (tier near-pc) gets more of the budget. Only read where the
+    // player stands, so the budget never draws (and pins) a region nobody has seen.
+    const a = here ? c.world.room(st.x, st.y, 0).actor : null;
+    rows.push({ id: 'actor@' + st.x + ',' + st.y + ',0', score: 3 + (here ? 5 : 0) + (a && tierOf(c, a) === 'near-pc' ? 2 : 0) });
+  }
   rows.sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
   return rows.map((r, i) => ({ ...r, tier: i < BUDGET_SLOTS ? 'full' : 'coarse' }));
 }
