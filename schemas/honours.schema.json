@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://allquery.dev/schemas/honours.schema.json",
+  "title": "Honours",
+  "description": "Open schema: unknown fields are allowed and kept, so packs can carry data a later system reads.",
+  "type": "object",
+  "required": [
+    "pack",
+    "kind",
+    "since",
+    "entries"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Pack name; files with the same name form one pack."
+    },
+    "kind": {
+      "const": "honours"
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Packs this one builds on; they load first."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "succession",
+          "word",
+          "vote",
+          "serves",
+          "grant",
+          "ranks"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9 _.:-]*$",
+            "description": "Unique within its kind, forever. No '/' or '#' (they mean something in thing ids)."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Generator version this entry joins at (defaults to the file's since)."
+          },
+          "deprecated": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "From this version, new generation stops using it; things made earlier keep it."
+          },
+          "succession": {
+            "type": "string",
+            "enum": [
+              "heredity",
+              "election",
+              "council",
+              "acclaim"
+            ],
+            "description": "How the throne passes: by heredity (a royal marriage leads to it), or chosen by election, a council or acclamation (a player of rank may stand)."
+          },
+          "word": {
+            "type": "string",
+            "description": "What the choosing (or the court, for heredity) is called, as in \"the conclave\"."
+          },
+          "term": {
+            "type": "number",
+            "description": "Years between choosings, for a chosen ruler."
+          },
+          "consort": {
+            "type": "string",
+            "description": "What the spouse of a hereditary ruler is called."
+          },
+          "vote": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "How a candidate is weighed: points per standing with the realm, per rank of honour and per rank in a trade."
+          },
+          "serves": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Deeds done in the realm that count as service toward a rank, by deed id, and what each is worth."
+          },
+          "grant": {
+            "type": "string",
+            "description": "Said when a rank is granted; {ruler}, {title} and {realm} are filled in."
+          },
+          "ranks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "standing",
+                "service",
+                "fee"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "The rank."
+                },
+                "standing": {
+                  "type": "number",
+                  "description": "Standing with the realm needed."
+                },
+                "service": {
+                  "type": "number",
+                  "description": "Service needed (see serves)."
+                },
+                "fee": {
+                  "type": "number",
+                  "description": "Paid to the realm when granted, in its money."
+                }
+              }
+            },
+            "description": "The ranks, lowest first."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

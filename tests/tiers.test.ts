@@ -162,4 +162,18 @@ describe('design around the Nemesis patent', () => {
     masked.clock.advance(realMsFor(LOCAL_MIN + 30));
     for (const { a } of town) expect(recall(m, a)).toBeNull();
   });
+  it('rule 3: rulers rise by succession, election or marriage, and no choosing or heir reads a fight', () => {
+    const { game, clock } = newGame('allquery-1');
+    const c = ctxOf(game);
+    play(game, ['look']);
+    const [sx, sy] = c.world.start(), R = c.world.society.realmOf(...c.world.regionCoords(sx, sy));
+    const day = Math.floor(realMsFor(24 * 60));
+    const read = () => [0, 1, 2, 3].map((k) => [c.chronicle.incumbentScore(R, k), c.chronicle.heirName(R, k), c.chronicle.rulerAt(R, 400 + k * 60, c.store).name]);
+    const before = JSON.stringify(read());
+    for (let i = 0; i < 20; i++) c.record({ op: 'deed', act: i % 2 ? 'kill-creature' : 'slay-boss', who: c.player.id, at: c.key(), what: 'a beast', place: 'the wilds' } as Parameters<Ctx['record']>[0]);
+    clock.advance(10 * day);
+    expect(JSON.stringify(read())).toBe(before);
+    // and no government counts a fight as service to the realm
+    for (const H of c.registry.all<{ id: string; serves: Record<string, number> }>('honours')) for (const f of ['kill-creature', 'slay-boss', 'win-duel', 'attack-player']) expect(H.serves[f] ?? 0).toBe(0);
+  });
 });

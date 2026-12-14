@@ -6,8 +6,8 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 - **The world is harsh for a careful player**: the adventurer bot, which drinks, eats and steps out of hazards, still
   dies 3 to 6 times per 1000 turns (thirst, cold, hazard zones, bog gas), and in 2500 turns usually reaches one goal.
-  Water is far for a newcomer who starts with no flask and knows no place. Ways to earn and peaceful roads to power
-  (Joseph's picks) are next; a flask or a known spring at the start is worth weighing.
+  Water is far for a newcomer who starts with no flask and knows no place. A flask or a known spring at the start is
+  worth weighing.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.
@@ -25,6 +25,18 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   an unrelated name shows plain text until it gets an entry there.
 - **GitHub Pages must be switched on once** in the repository's settings (Source: GitHub Actions); the workflow
   can't switch it on itself.
+
+## Found in generator v10 (peaceful roads to power)
+
+- **The sitting ruler's weight in a choosing and the heir's answer to a suit come from the public seed**, so someone
+  with the seed could foresee them (SECURITY.md). Drawing them from the key needs the chronicle to reach the secret
+  layer, which it can't yet (it runs on clients and shards from the seed alone).
+- **No bot seeks honours yet**: the adventurer bot never goes to court. A courtier goal (serve a realm, rise, stand)
+  would show how long a crown takes to earn.
+- **Ranks are per realm and never lost**: a knight who turns regicide keeps the title. Losing a rank for crimes
+  against the realm, or when a realm is ceded in a treaty, is not built.
+- **Only players stand and only players marry heirs**: no other candidate is drawn beyond the sitting ruler's weight.
+  Rival candidates from the world (not tied to any player, so the Nemesis rules hold) would make choosings livelier.
 
 ## Found in generator v9 (ways to earn)
 

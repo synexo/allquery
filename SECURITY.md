@@ -45,6 +45,7 @@ What each system keeps secret:
 | Breeding, summons, constructs (stage 6) | nothing | natures are found by keeping the animal; bindings follow posted rules |
 | Aging, generations, songs, prophecy (stage 6) | nothing | lives are public history; songs come from public deeds; a prophecy only tells what the public chronicle already holds, and keeps crowns vague because players can change them |
 | Disasters (stage 5) | nothing yet | a disaster is drawn from the public seed, so someone with the seed could foresee next season's flood. That is a forecast rather than a spoiler today; in a shared world, draw the season's disaster from the key (GAPS.md) |
+| Honours, trades, choosings, royal marriage (stage 11) | nothing yet | ranks and their needs are posted at court; a choosing is counted in public from the names that went forward. The sitting ruler's weight in a choosing and the heir's answer to a suit are drawn from the public seed, so someone with the seed could foresee them; take them from the key (GAPS.md) |
 
 ## Who holds the key
 

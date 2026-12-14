@@ -712,8 +712,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: An anvil scarred by years of hammering. The smiths here are busy.
 - **tags**: [metal](tags.md#metal), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade), [tool](tags.md#tool)
 
-**Named by**: [high-fantasy (genres)](genres.md#high-fantasy), [mythology (genres)](genres.md#mythology), [sword-sorcery (genres)](genres.md#sword-sorcery)
-
 <a id="apple"></a>
 
 ### apple
@@ -797,8 +795,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: An office with brass scales and a barred window. The prospectors here weigh their finds.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [weird-west (genres)](genres.md#weird-west)
 
 <a id="bacta-patch"></a>
 
@@ -1218,8 +1214,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
   - **max**: 1
   - **alwaysOpen**: true
 
-**Named by**: [high-fantasy (genres)](genres.md#high-fantasy), [sword-sorcery (genres)](genres.md#sword-sorcery)
-
 <a id="brick-terrace"></a>
 
 ### brick terrace
@@ -1522,8 +1516,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A smouldering mound of turf. Charcoal burners work here.
 - **tags**: [wood](tags.md#wood), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade), [fire](tags.md#fire)
 
-**Named by**: [wild (genres)](genres.md#wild)
-
 <a id="charging-dock"></a>
 
 ### charging dock
@@ -1591,8 +1583,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A back-room clinic of chrome arms and surgical lasers. The street docs here install cyberware.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [medicine](tags.md#medicine), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [cyberpunk (genres)](genres.md#cyberpunk)
-
 <a id="clarity-tonic"></a>
 
 ### clarity tonic
@@ -1642,8 +1632,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A bench covered with springs and tiny gears. The clockmakers here make wonders.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [tech](tags.md#tech), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [steampunk (genres)](genres.md#steampunk)
 
 <a id="club"></a>
 
@@ -2019,8 +2007,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [readable](tags.md#readable), [large](tags.md#large), [fixture](tags.md#fixture), [networked](tags.md#networked)
 - **writing**: terminal
 
-**Named by**: [robots (genres)](genres.md#robots)
-
 <a id="data-chip"></a>
 
 ### data chip
@@ -2086,8 +2072,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A booth of hoses and scanners. The rad doctors here flush out the glow.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [medicine](tags.md#medicine), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [nuclear-wastes (genres)](genres.md#nuclear-wastes)
-
 <a id="detox-shot"></a>
 
 ### detox shot
@@ -2123,8 +2107,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A long counter with stools. The cooks here feed the town.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [supernatural (genres)](genres.md#supernatural)
 
 <a id="disassembler-swarm"></a>
 
@@ -2287,8 +2269,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
   - **max**: 2
   - **alwaysOpen**: true
 
-**Named by**: [high-fantasy (genres)](genres.md#high-fantasy), [solarpunk (genres)](genres.md#solarpunk)
-
 <a id="dune-buggy"></a>
 
 ### dune buggy
@@ -2365,8 +2345,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A fabricator printing parts layer by layer. The fabricators here sell what they print.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [robots (genres)](genres.md#robots)
 
 <a id="fairy-ring"></a>
 
@@ -2496,8 +2474,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: Tables of silver fish and shouting. The fishers here feed the port.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [food](tags.md#food), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [pirates (genres)](genres.md#pirates)
-
 <a id="fish-weir"></a>
 
 ### fish weir
@@ -2509,8 +2485,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A woven weir for drying and catching fish. The fishers here know the water.
 - **tags**: [plant](tags.md#plant), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade)
 
-**Named by**: [wild (genres)](genres.md#wild)
-
 <a id="fixer-booth"></a>
 
 ### fixer booth
@@ -2521,8 +2495,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A booth behind a bead curtain, lit by screens. The fixers here sell jobs and gear.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture), [networked](tags.md#networked)
-
-**Named by**: [cyberpunk (genres)](genres.md#cyberpunk)
 
 <a id="flare-pod"></a>
 
@@ -3015,8 +2987,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: Racks of green shoots under humming lamps. The growers here feed the holdfast.
 - **tags**: [metal](tags.md#metal), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade), [tech](tags.md#tech), [plant](tags.md#plant)
 
-**Named by**: [post-apocalypse (genres)](genres.md#post-apocalypse)
-
 <a id="gun-cabinet"></a>
 
 ### gun cabinet
@@ -3028,8 +2998,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A cabinet of guns and silver. The ghost hunters here will sell you what works.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [weapon](tags.md#weapon), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [supernatural (genres)](genres.md#supernatural)
-
 <a id="gunsmith-bench"></a>
 
 ### gunsmith bench
@@ -3040,8 +3008,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A bench of springs and barrels. The gunsmiths here make guns.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [weapon](tags.md#weapon), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [weird-west (genres)](genres.md#weird-west)
 
 <a id="hand-mirror"></a>
 
@@ -3065,8 +3031,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A hangar where a ship hangs on cables. The mechanics here fix anything.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [space-opera (genres)](genres.md#space-opera)
 
 <a id="harbour-wall"></a>
 
@@ -3173,8 +3137,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A dim shop of jars and bundles. The hedge witches here sell charms.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [herb](tags.md#herb), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [supernatural (genres)](genres.md#supernatural)
 
 <a id="hide"></a>
 
@@ -3648,8 +3610,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A stable of patient horses. The liverymen here hire them out.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [building](tags.md#building), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [weird-west (genres)](genres.md#weird-west)
-
 <a id="locker"></a>
 
 ### locker
@@ -3710,8 +3670,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A tall loom with a half-woven cloth on it. Weavers work here.
 - **tags**: [wood](tags.md#wood), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade), [tool](tags.md#tool)
 
-**Named by**: [high-fantasy (genres)](genres.md#high-fantasy)
-
 <a id="lost-codex"></a>
 
 ### lost codex
@@ -3765,8 +3723,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A studio of printers and looms. The makers here create beautiful things.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tool](tags.md#tool), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [utopia (genres)](genres.md#utopia)
 
 <a id="mana-crystal"></a>
 
@@ -3875,8 +3831,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A white medbay with a humming droid. The medics here heal for a fee.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [medicine](tags.md#medicine), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [space-opera (genres)](genres.md#space-opera)
 
 <a id="meditation-garden"></a>
 
@@ -4051,8 +4005,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [readable](tags.md#readable), [large](tags.md#large), [fixture](tags.md#fixture), [networked](tags.md#networked)
 - **writing**: terminal
 
-**Named by**: [cyberpunk (genres)](genres.md#cyberpunk)
-
 <a id="noodle-bar"></a>
 
 ### noodle bar
@@ -4199,8 +4151,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A great stone press. The olive pressers here make oil for the whole polis.
 - **tags**: [stone](tags.md#stone), [trade](tags.md#trade), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [mythology (genres)](genres.md#mythology)
 
 <a id="overclock-swarm"></a>
 
@@ -4420,8 +4370,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A potter's wheel and a kiln. The potters here sell jars and cups.
 - **tags**: [stone](tags.md#stone), [trade](tags.md#trade), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [mythology (genres)](genres.md#mythology)
 
 <a id="poultice"></a>
 
@@ -4730,8 +4678,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A dispenser that hands out meals to good citizens.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [food](tags.md#food), [large](tags.md#large), [fixture](tags.md#fixture), [networked](tags.md#networked)
 
-**Named by**: [utopia (genres)](genres.md#utopia)
-
 <a id="ration-pack"></a>
 
 ### ration pack
@@ -4856,8 +4802,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A bay of arms and lifts. The repair units here fix machines and people alike.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [medicine](tags.md#medicine), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [robots (genres)](genres.md#robots)
-
 <a id="repair-cafe"></a>
 
 ### repair cafe
@@ -4868,8 +4812,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A cafe full of broken things being fixed. The menders here fix anything.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [tool](tags.md#tool), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [solarpunk (genres)](genres.md#solarpunk)
 
 <a id="repair-kit"></a>
 
@@ -5120,8 +5062,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
   - **max**: 2
   - **alwaysOpen**: true
 
-**Named by**: [nuclear-wastes (genres)](genres.md#nuclear-wastes), [post-apocalypse (genres)](genres.md#post-apocalypse)
-
 <a id="scrap-plate"></a>
 
 ### scrap plate
@@ -5299,8 +5239,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **portable**: false
 - **examine**: A drystone fold full of sheep. The shepherds here keep big flocks.
 - **tags**: [stone](tags.md#stone), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade)
-
-**Named by**: [wild (genres)](genres.md#wild)
 
 <a id="shell"></a>
 
@@ -5506,8 +5444,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A slipway with a half-built hull on it. The shipwrights here build ships.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [pirates (genres)](genres.md#pirates)
-
 <a id="sloop"></a>
 
 ### sloop
@@ -5553,8 +5489,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **holds**: cask of rum, doubloon
   - **min**: 0
   - **max**: 1
-
-**Named by**: [pirates (genres)](genres.md#pirates)
 
 <a id="snare"></a>
 
@@ -5626,8 +5560,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: Stalls of strange goods from a hundred worlds. The spice traders here sell anything.
 - **tags**: [cloth](tags.md#cloth), [trade](tags.md#trade), [goods](tags.md#goods), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [space-opera (genres)](genres.md#space-opera)
 
 <a id="splice"></a>
 
@@ -5741,8 +5673,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A forge driven by a steam hammer. The engineers here build and mend engines.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [tool](tags.md#tool), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [steampunk (genres)](genres.md#steampunk)
-
 <a id="steam-pipe"></a>
 
 ### steam pipe
@@ -5798,8 +5728,6 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **portable**: false
 - **examine**: A water still hissing over a small fire. They sell clean water here.
 - **tags**: [metal](tags.md#metal), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade), [water-source](tags.md#water-source)
-
-**Named by**: [post-apocalypse (genres)](genres.md#post-apocalypse)
 
 <a id="stim-injector"></a>
 
@@ -6031,8 +5959,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A surgery of brass tools and steam sterilisers. The surgeons here mend people.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [medicine](tags.md#medicine), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [steampunk (genres)](genres.md#steampunk)
-
 <a id="tarot-card"></a>
 
 ### tarot card
@@ -6221,8 +6147,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A tower of growing beds. The growers here feed the commons.
 - **tags**: [plant](tags.md#plant), [trade](tags.md#trade), [food](tags.md#food), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [solarpunk (genres)](genres.md#solarpunk)
-
 <a id="vibro-blade"></a>
 
 ### vibro-blade
@@ -6374,8 +6298,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A purifier stacked with filters. The water sellers here guard it with guns.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [tech](tags.md#tech), [water-source](tags.md#water-source), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [nuclear-wastes (genres)](genres.md#nuclear-wastes)
-
 <a id="water-tank"></a>
 
 ### water tank
@@ -6438,8 +6360,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A rack of swords and axes. The sellswords here hire out their arms.
 - **tags**: [wood](tags.md#wood), [trade](tags.md#trade), [weapon](tags.md#weapon), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery)
-
 <a id="well"></a>
 
 ### well
@@ -6463,8 +6383,6 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A white clinic. The wellness clinicians here heal body and mood.
 - **tags**: [metal](tags.md#metal), [trade](tags.md#trade), [medicine](tags.md#medicine), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
-
-**Named by**: [utopia (genres)](genres.md#utopia)
 
 <a id="wheat-seed"></a>
 
@@ -6575,7 +6493,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A workbench covered in wire and parts. The tinkers here can fix anything.
 - **tags**: [metal](tags.md#metal), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade), [tool](tags.md#tool), [tech](tags.md#tech)
 
-**Named by**: [post-apocalypse (genres)](genres.md#post-apocalypse), [workbench (structures)](structures.md#workbench)
+**Named by**: [workbench (structures)](structures.md#workbench)
 
 <a id="wormhole"></a>
 

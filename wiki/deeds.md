@@ -2,13 +2,14 @@
 
 # Deeds
 
-Kind `deeds`: 54 entries. [All kinds](README.md).
+Kind `deeds`: 58 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/deeds/core.json` | v4 | 16 | Deeds: what a character does that others hear about. Each is tagged with values, and has words that rumours distort (verbs and sizes, mild to wild). |
+| `packs/deeds/v10-power.json` | v10 | 4 | Deeds of peaceful roads to power (generator v10). |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -60,6 +61,7 @@ Kind `deeds`: 54 entries. [All kinds](README.md).
 | [default](deeds.md#default) |  | v6 |
 | [delve](deeds.md#delve) |  | v8 |
 | [discover](deeds.md#discover) |  | v5 |
+| [elected](deeds.md#elected) |  | v10 |
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
 | [fight-war](deeds.md#fight-war) |  | v6 |
 | [finish-need](deeds.md#finish-need) |  | v4 |
@@ -67,6 +69,7 @@ Kind `deeds`: 54 entries. [All kinds](README.md).
 | [give](deeds.md#give) |  | v4 |
 | [hack](deeds.md#hack) |  | v5 |
 | [harvest](deeds.md#harvest) |  | v5 |
+| [honoured](deeds.md#honoured) |  | v10 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
 | [mend](deeds.md#mend) |  | v6 |
@@ -81,6 +84,7 @@ Kind `deeds`: 54 entries. [All kinds](README.md).
 | [sabotage](deeds.md#sabotage) |  | v6 |
 | [slay-boss](deeds.md#slay-boss) |  | v4 |
 | [smuggle](deeds.md#smuggle) |  | v6 |
+| [stand](deeds.md#stand) |  | v10 |
 | [steal](deeds.md#steal) |  | v4 |
 | [summon](deeds.md#summon) |  | v6 |
 | [tame](deeds.md#tame) |  | v5 |
@@ -88,6 +92,7 @@ Kind `deeds`: 54 entries. [All kinds](README.md).
 | [traverse](deeds.md#traverse) |  | v5 |
 | [unearth](deeds.md#unearth) |  | v5 |
 | [use-magic](deeds.md#use-magic) |  | v4 |
+| [wed-heir](deeds.md#wed-heir) |  | v10 |
 | [win-duel](deeds.md#win-duel) |  | v7 |
 | [wish](deeds.md#wish) |  | v5 |
 | [work](deeds.md#work) |  | v4 |
@@ -349,6 +354,17 @@ Since v5. Pack **core** (`packs/deeds/v5-lore.json`).
 - **sizes**: {what}, {what}
 - **spreads**: true
 
+<a id="elected"></a>
+
+### elected
+
+Since v10. Pack **power** (`packs/deeds/v10-power.json`).
+
+- **values**: lawfulness 2, loyalty 1
+- **verbs**: was chosen, was elected, won the choosing as
+- **sizes**: {what}, {what}, by a wide margin
+- **spreads**: true
+
 <a id="evade-tax"></a>
 
 ### evade-tax
@@ -425,6 +441,17 @@ Since v5. Pack **core** (`packs/deeds/v5-making.json`).
 - **verbs**: harvested, brought in
 - **sizes**: {what}
 - **spreads**: false
+
+<a id="honoured"></a>
+
+### honoured
+
+Since v10. Pack **power** (`packs/deeds/v10-power.json`).
+
+- **values**: loyalty 1, lawfulness 1
+- **verbs**: was made, was raised to, was named
+- **sizes**: {what}, {what}, before the whole court
+- **spreads**: true
 
 <a id="kill-creature"></a>
 
@@ -584,6 +611,17 @@ Since v6. Pack **core** (`packs/deeds/v6-finance.json`).
 - **sizes**: {what}, {what} under the guards' noses
 - **spreads**: true
 
+<a id="stand"></a>
+
+### stand
+
+Since v10. Pack **power** (`packs/deeds/v10-power.json`).
+
+- **values**: courage 1
+- **verbs**: stood, put their name forward, went before the people
+- **sizes**: {what}, {what}, to much talk
+- **spreads**: true
+
 <a id="steal"></a>
 
 ### steal
@@ -662,6 +700,17 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **spreads**: true
 
 **Named by**: [calm-mind (spells)](spells.md#calm-mind), [crush (spells)](spells.md#crush), [fireball (spells)](spells.md#fireball), [flame-dart (spells)](spells.md#flame-dart), [frost-touch (spells)](spells.md#frost-touch), [knock (spells)](spells.md#knock), [mind-spike (spells)](spells.md#mind-spike), [witchlight (spells)](spells.md#witchlight)
+
+<a id="wed-heir"></a>
+
+### wed-heir
+
+Since v10. Pack **power** (`packs/deeds/v10-power.json`).
+
+- **values**: loyalty 2
+- **verbs**: was promised to, won the hand of, will wed
+- **sizes**: {what}, {what}, to the court's delight
+- **spreads**: true
 
 <a id="win-duel"></a>
 

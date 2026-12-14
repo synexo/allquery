@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "power",
+  "kind": "paraphrases",
+  "since": 10,
+  "description": "Paraphrases for peaceful roads to power (generator v10).",
+  "entries": [
+    {
+      "id": "honours",
+      "verb": "honours",
+      "phrases": ["what rank do i hold here", "what titles can i earn in this realm", "what rank could i earn", "how do people rise to a title here", "who will rule next and how are they chosen", "what is my standing at court"]
+    },
+    {
+      "id": "advance",
+      "verb": "advance",
+      "phrases": ["make me a knight", "i want a noble title", "raise me to a higher title", "grant me a title for my service", "i have served the realm reward me with rank", "make me a lord"]
+    },
+    {
+      "id": "stand",
+      "verb": "stand",
+      "phrases": ["i want to be elected", "vote for me as ruler", "i want to be elected ruler", "enter me in the vote", "i want to lead this realm by vote", "let the council choose me"]
+    },
+    {
+      "id": "propose",
+      "verb": "propose",
+      "phrases": ["will the prince marry me", "i want to wed the princess", "will the heir marry me", "i want to marry into the royal family", "ask the prince to wed me", "make the heir my spouse"]
+    }
+  ]
+}

@@ -36,7 +36,9 @@ export interface DiseaseDef {
 export interface Ruler {
   realm: string; n: number; name: string; title: string; from: number; to: number;
   /** Version 5 realms: how the reign began (an heir, a coup, a claim on an empty throne). */
-  how?: 'heir' | 'coup' | 'claim';
+  how?: 'heir' | 'coup' | 'claim' | 'elected';
+  /** Generator v10: a player wed to this ruler before they came to the throne, who rules beside them. */
+  consort?: string;
   /** A player who holds the throne (their name is read when shown, never stored). */
   player?: string;
   /** The throne stands empty: the fallen ruler, how they fell, and the heir who will be crowned if nobody claims it. */
@@ -49,6 +51,13 @@ export const COUP_CHANCE = 0.2;
 /** A throne event (props on `throne:<realm>`): a reign that fell, and a claim on the empty throne after it. */
 export interface ThroneFell { day: number; by: string; how: string }
 export interface ThroneClaim { day: number; by: string; title: string }
+/** Generator v10 (props on `throne:<realm>`): a player standing in the choosing numbered k (`stand:<k>:<pid>`), and a player wed to the heir of reign n (`wed:<n>`). */
+export interface ThroneStand { day: number; score: number; title: string }
+export interface ThroneWed { day: number; by: string }
+/** How a government chooses its ruler (the honours pack, generator v10). */
+export interface SuccessionDef { id: string; succession: 'heredity' | 'election' | 'council' | 'acclaim'; term?: number; [k: string]: unknown }
+/** What an incumbent brings to a choosing, before luck: 4 plus up to 8. */
+export const INCUMBENT_BASE = 4, INCUMBENT_SPREAD = 8, CANDIDATE_LUCK = 4;
 export interface Outbreak { id: string; disease: Resolved<DiseaseDef>; realm: string; origin: [number, number]; start: number }
 export interface HistoryEntry { realm: string; day: number; kind: 'crowned' | 'fell' | 'war' | 'peace' | 'outbreak'; text: string; key: string }
 
@@ -83,6 +92,53 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     return { realm: R.id, n, name, title: (alt ? R.government.rulerAlt : R.government.ruler), from, to: from + reignLength(R.id, n) };
   }
 
+  /** Generator v10: how this realm's government chooses its ruler, if the honours pack says. */
+  const successionOf = (R: Realm) => reg.get<SuccessionDef>('honours', R.government.id);
+  /** Days between choosings for a chosen ruler, or 0 for a hereditary throne. */
+  function termDays(R: Realm): number {
+    const H = successionOf(R);
+    return H && H.succession !== 'heredity' ? Math.max(1, H.term ?? 2) * YEAR_DAYS : 0;
+  }
+  /** The day of choosing number k (k may be negative: those before the world's first day). */
+  function electionDay(R: Realm, k: number): number {
+    const t = termDays(R);
+    return t ? int(stream(S, 'polity', R.id, 'offset'), 0, t - 1) + k * t : Infinity;
+  }
+  /** The next choosing on or after a day: its number and day (null for a hereditary throne). */
+  function nextElection(R: Realm, day: number): { k: number; day: number } | null {
+    const t = termDays(R);
+    if (!t) return null;
+    const k = Math.ceil((day - electionDay(R, 0)) / t);
+    return { k, day: electionDay(R, k) };
+  }
+  /** Who the sitting ruler's side brings to choosing k: closed form. */
+  const incumbentScore = (R: Realm, k: number) => INCUMBENT_BASE + int(stream(S, 'polity', R.id, 'incumbent:' + k), 0, INCUMBENT_SPREAD);
+  /** A candidate's luck on the day. */
+  const luck = (R: Realm, k: number, pid: string) => int(stream(S, 'polity', R.id, 'luck:' + k + ':' + pid), 0, CANDIDATE_LUCK);
+  /** The name of whoever is heir to reign n (they are crowned as reign n + 1 unless a coup or a claim gets there first). */
+  const heirName = (R: Realm, n: number) => ruler(R, n + 1, 0).name;
+  /** Choosings players won: each a player's term, from its day to the next choosing. A pure function of the stand props. */
+  function electionsWon(R: Realm, ev: Map<string, unknown>): { day: number; until: number; pid: string; title: string; k: number }[] {
+    if (!termDays(R)) return [];
+    const byK = new Map<number, [string, ThroneStand][]>();
+    for (const [key, v] of ev) {
+      const m = /^stand:(-?\d+):(.+)$/.exec(key);
+      if (m) (byK.get(Number(m[1])) ?? byK.set(Number(m[1]), []).get(Number(m[1]))!).push([m[2]!, v as ThroneStand]);
+    }
+    const out: { day: number; until: number; pid: string; title: string; k: number }[] = [];
+    for (const k of [...byK.keys()].sort((a, b) => a - b)) {
+      const E = electionDay(R, k);
+      let best: { pid: string; title: string; total: number } | null = null;
+      for (const [pid, st] of byK.get(k)!.sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+        if (st.day >= E) continue;
+        const total = st.score + luck(R, k, pid);
+        if (!best || total > best.total) best = { pid, title: st.title, total };
+      }
+      if (best && best.total > incumbentScore(R, k)) out.push({ day: E, until: electionDay(R, k + 1), pid: best.pid, title: best.title, k });
+    }
+    return out;
+  }
+
   /**
    * Who holds a realm's throne on a day, with what players did to it (version 5
    * realms). The closed-form reigns stand until a reign falls (`fell:<n>` on
@@ -98,11 +154,26 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     const named = (r: Ruler): Ruler => ({ ...r, how: coup(r.n) ? 'coup' : 'heir' });
     const ev = new Map(store ? store.propsOf('throne:' + R.id) : []);
     const falls = [...ev.entries()].filter(([k]) => k.startsWith('fell:')).map(([, v]) => v as ThroneFell).sort((a, b) => a.day - b.day);
-    if (!falls.length) return named(rulerOn(R, day));
-    let cur = named(rulerOn(R, Math.min(day, falls[0]!.day)));
+    // generator v10: choosings players won, and players wed to an heir
+    const wins = electionsWon(R, ev);
+    const weds = [...ev.entries()].filter(([k]) => k.startsWith('wed:')).map(([, v]) => (v as ThroneWed).day);
+    if (!falls.length && !wins.length && !weds.length) return named(rulerOn(R, day));
+    const elected = (n: number, w: (typeof wins)[number]): Ruler => ({ realm: R.id, n, name: '{player:' + w.pid + '}', title: w.title, from: w.day, to: w.until, how: 'elected', player: w.pid });
+    const consorted = (n: number, h: Ruler): Ruler => {
+      const w = ev.get('wed:' + n) as ThroneWed | undefined;
+      return w && h.how === 'heir' ? { ...h, consort: w.by } : h;
+    };
+    let cur = named(rulerOn(R, Math.min(day, ...falls.map((f) => f.day), ...wins.map((w) => w.day), ...weds)));
     for (let guard = 0; guard < 100000; guard++) {
       const f = ev.get('fell:' + cur.n) as ThroneFell | undefined;
-      if (f && f.day >= cur.from && f.day < cur.to) {
+      const fallsHere = !!f && f.day >= cur.from && f.day < cur.to;
+      const w = wins.find((x) => x.day > cur.from && x.day < cur.to);
+      if (w && !(fallsHere && f!.day < w.day)) {
+        if (day < w.day) return { ...cur, to: w.day };
+        cur = elected(cur.n + 1, w);
+        continue;
+      }
+      if (fallsHere && f) {
         if (day < f.day) return { ...cur, to: f.day };
         const cl = ev.get('claim:' + cur.n) as ThroneClaim | undefined;
         const end = cl && cl.day < f.day + VACANCY_DAYS ? cl.day : f.day + VACANCY_DAYS;
@@ -110,11 +181,12 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
         if (day < end) return { realm: R.id, n: cur.n, name: 'the regency council', title: 'regents for the empty throne', from: f.day, to: end, vacant: { fallen: cur.player ? '{player:' + cur.player + '}' : cur.name, how: f.how, heir: heir.name, by: f.by } };
         cur = cl && cl.day === end
           ? { realm: R.id, n: cur.n + 1, name: '{player:' + cl.by + '}', title: cl.title, from: end, to: Infinity, how: 'claim', player: cl.by }
-          : { ...heir, how: 'heir' };
+          : consorted(cur.n, { ...heir, how: 'heir' });
         continue;
       }
       if (day < cur.to) return cur;
-      cur = named(ruler(R, cur.n + 1, cur.to));
+      const at = wins.find((x) => x.day === cur.to);
+      cur = at ? elected(cur.n + 1, at) : consorted(cur.n, named(ruler(R, cur.n + 1, cur.to)));
     }
     return cur;
   }
@@ -211,6 +283,8 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
         if (rl.from >= from && rl.from <= to) {
           if (rl.vacant) out.push({ realm: R.id, day: rl.from, kind: 'fell', key: 'fell:' + rl.n, text: cap(rl.vacant.fallen) + ' ' + (rl.vacant.how === 'abdicated' ? 'gave up the throne' : rl.vacant.how === 'died' ? 'died' : 'was slain') + ', and the throne of ' + R.name + ' stood empty.' });
           else if (rl.how === 'claim') out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' claimed the empty throne and was crowned ' + rl.title + ' of ' + R.name + '.' });
+          else if (rl.how === 'elected') out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' was chosen ' + rl.title + ' of ' + R.name + '.' });
+          else if (rl.consort) out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' was crowned ' + rl.title + ' of ' + R.name + ', with {player:' + rl.consort + '} beside them.' });
           else if (rl.how === 'coup') out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' seized the throne of ' + R.name + ' in a coup and took the title of ' + rl.title + '.' });
           else out.push({ realm: R.id, day: rl.from, kind: 'crowned', key: 'crowned:' + rl.n, text: cap(rl.name) + ' was crowned ' + rl.title + ' of ' + R.name + '.' });
         }
@@ -277,7 +351,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     return store.log.filter((d) => d.op === 'history' && (d as { realm?: string }).realm === realm).map((d) => { const h = d as unknown as HistoryEntry; return { realm, day: Number(h.day), kind: h.kind, key: String(h.key), text: String(h.text) }; }).sort((a, b) => a.day - b.day);
   }
 
-  return { rulerOn, rulerAt, relation, warsOf, epidemicsAt, illness, fortune, events, worldTick, recorded, yearOf, outbreaksOf };
+  return { rulerOn, rulerAt, termDays, electionDay, nextElection, incumbentScore, heirName, successionOf, relation, warsOf, epidemicsAt, illness, fortune, events, worldTick, recorded, yearOf, outbreaksOf };
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

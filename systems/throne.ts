@@ -55,7 +55,7 @@ export function rulerNow(c: GameContext, R: Realm, day = today(c)): Ruler {
 export function ruleSentence(c: GameContext, R: Realm, r = rulerNow(c, R)): string {
   if (r.vacant) return 'The throne of ' + R.name + ' stands empty since ' + r.vacant.fallen + ' ' + fellWord(r.vacant.how) + '; the heir, ' + r.vacant.heir + ', waits to be crowned.';
   if (r.player === c.player.id) return 'You rule as ' + r.title + ', from the ' + R.government.seat + ' in ' + c.world.regionName(...R.seat) + '.';
-  return cap(r.name) + ' rules as ' + r.title + ', from the ' + R.government.seat + ' in ' + c.world.regionName(...R.seat) + '.';
+  return cap(r.name) + ' rules as ' + r.title + (r.consort === c.player.id ? ', with you beside them' : '') + ', from the ' + R.government.seat + ' in ' + c.world.regionName(...R.seat) + '.';
 }
 /** Whose order a notice is posted by. */
 export function byOrder(c: GameContext, R: Realm, r = rulerNow(c, R)): string {
@@ -175,6 +175,7 @@ function abdicate(c: GameContext): Line[] {
   if (!v5(c) || !c.player.rules) return say('You hold no throne to give up.');
   const [bx, by] = c.player.rules.split(',').map(Number) as [number, number];
   const R = c.world.society.realmAt(bx, by);
+  if (rulerNow(c, R).consort === c.player.id) return say('You rule beside ' + rulerNow(c, R).name + '; the throne is theirs, not yours to give up.');
   fall(c, 'abdicated');
   c.player.turn += 1;
   return [{ t: 'event', s: 'You set down the rule of ' + R.name + '. The throne stands empty; the heir will be crowned in ' + VACANCY_DAYS + ' days.' }, ...journalAdd(c, 'rule', 'Gave up the throne of ' + R.name + '.')];
