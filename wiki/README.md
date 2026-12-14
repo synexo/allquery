@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2538 entries in 97 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2585 entries in 100 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -69,6 +69,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Weather](weather.md) | 24 | Weather: a function of region and world time (6-hour blocks), chosen by climate and genre. |
 | [Seasons](seasons.md) | 4 | The world year: four seasons of 12 world days each (a real day each). |
 | [Disasters](disasters.md) | 8 | Disasters (version 5): rare events scheduled from the seed, at most one per realm per season, each with a reach in regions and a length in days. |
+| [Forage](forage.md) | 13 | Forage (generator v9): what a search outdoors may turn up once a day in each region, by biome and genre. |
 | [Diseases](diseases.md) | 15 | Diseases: conditions with transmission tags (air, touch, water, bite, data, belief) that spread along roads and trade routes as epidemics, then burn out. |
 | [Damage types](damage.md) | 9 | Damage types. |
 | [Counters](counters.md) | 5 | Counters (version 5): what carried things do against a force. |
@@ -89,10 +90,12 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Charters](charters.md) | 19 | Money rules of each kind of government (version 6, realms drawn at 6 or later): the toll on roads into the realm, whether it keeps a bank and at what weekly interest (percent), goods it outlaws (one i |
 | [Laws](laws.md) | 6 | Laws a government may make. |
 | [Factions](factions.md) | 18 | Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. |
-| [Deeds](deeds.md) | 53 | Deeds: what a character does that others hear about. |
+| [Deeds](deeds.md) | 54 | Deeds: what a character does that others hear about. |
 | [Rumour distortions](rumours.md) | 4 | How rumours distort as they are retold, one chance per town they pass through. |
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
+| [Dealers](dealers.md) | 14 | Dealers (generator v9): shopkeepers who also buy what nobody else in their town would, at a poorer price, so every find and every trophy has a buyer. |
+| [Bounties](bounties.md) | 15 | Bounties (generator v9): each week a settlement's elder or keeper of the peace pays for one hostile lair near it to be dealt with. |
 | [Petitions heard by a realm's court (version 7)](petitions.md) | 3 | What a realm's court hears from players at a town square (version 7): a pardon, a guild charter or a hearing. |
 | [Name grammars](names.md) | 12 | Name grammars: each part is a list to pick from, or an optional part with a chance. |
 
@@ -135,10 +138,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 168 | Verbs of generator version 2. |
+| [Verbs](verbs.md) | 170 | Verbs of generator version 2. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 167 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 169 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
 | [Phrases](phrases.md) | 28 | Reusable lines the text renderer picks from. |
 | [Guided first hour](guide.md) | 10 | The guided first hour: goals in order, each with a hint. |

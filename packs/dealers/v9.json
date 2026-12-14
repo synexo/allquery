@@ -1,0 +1,228 @@
+{
+  "$schema": "../../schemas/dealers.schema.json",
+  "pack": "earn",
+  "kind": "dealers",
+  "since": 9,
+  "description": "Dealers (generator v9): shopkeepers who also buy what nobody else in their town would, at a poorer price, so every find and every trophy has a buyer.",
+  "entries": [
+    {
+      "id": "hf-cleric",
+      "genres": [
+        "high-fantasy"
+      ],
+      "people": [
+        "cleric"
+      ],
+      "buys": [
+        "magic",
+        "holy"
+      ],
+      "margin": 0.8
+    },
+    {
+      "id": "wild-innkeeper",
+      "genres": [
+        "wild"
+      ],
+      "people": [
+        "innkeeper"
+      ],
+      "buys": [
+        "hoard",
+        "tool",
+        "vessel",
+        "glass",
+        "readable",
+        "weapon",
+        "armour",
+        "magic",
+        "mineral",
+        "holy"
+      ],
+      "margin": 0.6
+    },
+    {
+      "id": "sn-witch",
+      "genres": [
+        "supernatural"
+      ],
+      "people": [
+        "hedge-witch"
+      ],
+      "buys": [
+        "mineral",
+        "warded",
+        "holy"
+      ],
+      "margin": 0.8
+    },
+    {
+      "id": "pirate-quartermaster",
+      "genres": [
+        "pirates"
+      ],
+      "people": [
+        "quartermaster"
+      ],
+      "buys": [
+        "glass",
+        "readable"
+      ],
+      "margin": 0.7
+    },
+    {
+      "id": "pa-tinker",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "people": [
+        "tinker"
+      ],
+      "buys": [
+        "mineral",
+        "vessel",
+        "drink"
+      ],
+      "margin": 0.7
+    },
+    {
+      "id": "cy-fixer",
+      "genres": [
+        "cyberpunk"
+      ],
+      "people": [
+        "fixer"
+      ],
+      "buys": [
+        "metal",
+        "mineral",
+        "magic"
+      ],
+      "margin": 0.7
+    },
+    {
+      "id": "myth-oracle",
+      "genres": [
+        "mythology"
+      ],
+      "people": [
+        "oracle"
+      ],
+      "buys": [
+        "magic",
+        "mineral",
+        "hoard"
+      ],
+      "margin": 0.8
+    },
+    {
+      "id": "nw-salvager",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "people": [
+        "salvager"
+      ],
+      "buys": [
+        "armour",
+        "mineral",
+        "magic"
+      ],
+      "margin": 0.7
+    },
+    {
+      "id": "sp-mender",
+      "genres": [
+        "solarpunk"
+      ],
+      "people": [
+        "mender"
+      ],
+      "buys": [
+        "mineral",
+        "magic",
+        "hoard",
+        "stone"
+      ],
+      "margin": 0.7
+    },
+    {
+      "id": "so-spice-trader",
+      "genres": [
+        "space-opera"
+      ],
+      "people": [
+        "spice-trader"
+      ],
+      "buys": [
+        "mineral",
+        "magic"
+      ],
+      "margin": 0.8
+    },
+    {
+      "id": "st-engineer",
+      "genres": [
+        "steampunk"
+      ],
+      "people": [
+        "engineer"
+      ],
+      "buys": [
+        "mineral",
+        "fuel",
+        "magic"
+      ],
+      "margin": 0.8
+    },
+    {
+      "id": "ss-witch",
+      "genres": [
+        "sword-sorcery"
+      ],
+      "people": [
+        "witch-woman",
+        "bone-setter"
+      ],
+      "buys": [
+        "holy",
+        "magic",
+        "mineral",
+        "stone"
+      ],
+      "margin": 0.8
+    },
+    {
+      "id": "ut-maker",
+      "genres": [
+        "utopia"
+      ],
+      "people": [
+        "maker"
+      ],
+      "buys": [
+        "weapon",
+        "tool",
+        "mineral",
+        "magic",
+        "hoard",
+        "metal"
+      ],
+      "margin": 0.7
+    },
+    {
+      "id": "ww-assay",
+      "genres": [
+        "weird-west"
+      ],
+      "people": [
+        "prospector"
+      ],
+      "buys": [
+        "magic",
+        "fuel"
+      ],
+      "margin": 0.8
+    }
+  ]
+}

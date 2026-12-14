@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 167 entries. [All kinds](README.md).
+Kind `paraphrases`: 169 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,7 @@ Kind `paraphrases`: 167 entries. [All kinds](README.md).
 | `packs/paraphrases/v7-fellowship.json` | v7 | 16 | Paraphrases for parties, guilds, trade, claims and petitions (version 7). |
 | `packs/paraphrases/v7-pvp.json` | v7 | 3 | Paraphrases for opt-in fights between players (version 7). |
 | `packs/paraphrases/v7-talk.json` | v7 | 9 | Paraphrases for talk between players (version 7). |
+| `packs/paraphrases/v9-earn.json` | v9 | 2 | Paraphrases for earning a living (version 9). |
 
 ## Fields
 
@@ -51,6 +52,7 @@ Kind `paraphrases`: 167 entries. [All kinds](README.md).
 | [augment](paraphrases.md#augment) |  | v5 |
 | [body](paraphrases.md#body) |  | v5 |
 | [borrow](paraphrases.md#borrow) |  | v6 |
+| [bounties](paraphrases.md#bounties) |  | v9 |
 | [break](paraphrases.md#break) |  | v4 |
 | [breed](paraphrases.md#breed) |  | v6 |
 | [brews](paraphrases.md#brews) |  | v5 |
@@ -61,6 +63,7 @@ Kind `paraphrases`: 167 entries. [All kinds](README.md).
 | [claim](paraphrases.md#claim) |  | v5 |
 | [climb](paraphrases.md#climb) |  | v4 |
 | [close](paraphrases.md#close) |  | v4 |
+| [collect](paraphrases.md#collect) |  | v9 |
 | [companions](paraphrases.md#companions) |  | v5 |
 | [compose](paraphrases.md#compose) |  | v5 |
 | [connect](paraphrases.md#connect) |  | v6 |
@@ -315,6 +318,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-finance.json`).
 - **verb**: [borrow](verbs.md#borrow)
 - **phrases**: lend me some money, i need a loan of 30, ask the bank for a loan, can the bank lend me coin, get credit from the bank, i want to borrow money
 
+<a id="bounties"></a>
+
+### bounties
+
+Since v9. Pack **core** (`packs/paraphrases/v9-earn.json`).
+
+- **verb**: [bounties](verbs.md#bounties)
+- **phrases**: is there a bounty on anything, any work for a hunter, is there any bounty to hunt, read the bounty board, what will you pay me to kill, are there any monsters to hunt for money
+
 <a id="break"></a>
 
 ### break
@@ -404,6 +416,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [close](verbs.md#close)
 - **phrases**: shut the {thing}, close up the {thing}, seal the {thing}, put the lid back on the {thing}, close that {thing}, fasten the {thing}, slam the {thing} shut
+
+<a id="collect"></a>
+
+### collect
+
+Since v9. Pack **core** (`packs/paraphrases/v9-earn.json`).
+
+- **verb**: [collect](verbs.md#collect)
+- **phrases**: pay me for the kill, i killed it so give me the reward, give me the reward for the kill, i want my reward for the beast, i dealt with it now pay up, get paid for the hunt
 
 <a id="companions"></a>
 

@@ -545,6 +545,8 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
   - **biomes**: [scrub](biomes.md#scrub), [crags](biomes.md#crags), [heath](biomes.md#heath)
   - **chance**: 0.04
 
+**Named by**: [grassland (forage)](forage.md#grassland), [wetland (forage)](forage.md#wetland)
+
 <a id="aether-crystal"></a>
 
 ### aether crystal
@@ -724,6 +726,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [food](tags.md#food), [plant](tags.md#plant), [small](tags.md#small)
 - **nourish**: hunger 12, thirst 5
 - **value**: 1
+
+**Named by**: [grassland (forage)](forage.md#grassland)
 
 <a id="aqua-regia"></a>
 
@@ -951,7 +955,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **chance**: 0.03
 - **mass**: true
 
-**Named by**: [buried-garden (setpieces)](setpieces.md#buried-garden)
+**Named by**: [grassland (forage)](forage.md#grassland), [woodland (forage)](forage.md#woodland), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="bitter-tonic"></a>
 
@@ -1080,7 +1084,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A crimped bottle cap. Out here, people trade with these.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [bunker (dungeons)](dungeons.md#bunker), [post-apocalypse (genres)](genres.md#post-apocalypse)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [ruins (forage)](forage.md#ruins), [post-apocalypse (genres)](genres.md#post-apocalypse)
 
 <a id="bottle-of-grog"></a>
 
@@ -1149,7 +1153,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A brass cog from some engine.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [tech](tags.md#tech)
 
-**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [foundry (dungeons)](dungeons.md#foundry), [mine (dungeons)](dungeons.md#mine), [steampunk (genres)](genres.md#steampunk), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
+**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [foundry (dungeons)](dungeons.md#foundry), [mine (dungeons)](dungeons.md#mine), [works-litter (forage)](forage.md#works-litter), [steampunk (genres)](genres.md#steampunk), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="brass-goggles"></a>
 
@@ -1422,7 +1426,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 3
 - **mass**: true
 
-**Named by**: [bunker (dungeons)](dungeons.md#bunker), [overseers-office (setpieces)](setpieces.md#overseers-office)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [ruins (forage)](forage.md#ruins), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="carved-lintel"></a>
 
@@ -1465,7 +1469,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: thirst 20
 - **value**: 4
 
-**Named by**: [grotto (dungeons)](dungeons.md#grotto), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [wreck-coast (forage)](forage.md#wreck-coast), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
 <a id="cattle-skull"></a>
 
@@ -1969,6 +1973,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: It holds a faint light of its own., Its faces are flat and true.
 - **tags**: [mineral](tags.md#mineral), [small](tags.md#small)
 
+**Named by**: [cold (forage)](forage.md#cold), [highland (forage)](forage.md#highland), [underground (forage)](forage.md#underground), [waterside (forage)](forage.md#waterside)
+
 <a id="cure-all-chem"></a>
 
 ### cure-all chem
@@ -2028,7 +2034,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **writing**: terminal
 - **value**: 4
 
-**Named by**: [rogue-drone (creatures)](creatures.md#rogue-drone), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [cyberpunk (genres)](genres.md#cyberpunk), [server-hall (setpieces)](setpieces.md#server-hall), [squatters-den (setpieces)](setpieces.md#squatters-den)
+**Named by**: [rogue-drone (creatures)](creatures.md#rogue-drone), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [junk (forage)](forage.md#junk), [cyberpunk (genres)](genres.md#cyberpunk), [server-hall (setpieces)](setpieces.md#server-hall), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="dazzle-vial"></a>
 
@@ -2171,7 +2177,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A gold doubloon, worn smooth by many hands.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [drowned-sailor (creatures)](creatures.md#drowned-sailor), [grotto (dungeons)](dungeons.md#grotto), [pirates (genres)](genres.md#pirates), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
+**Named by**: [drowned-sailor (creatures)](creatures.md#drowned-sailor), [grotto (dungeons)](dungeons.md#grotto), [wreck-coast (forage)](forage.md#wreck-coast), [pirates (genres)](genres.md#pirates), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
 <a id="dragon-prow-wreck"></a>
 
@@ -2221,7 +2227,7 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
   - **biomes**: [meadow](biomes.md#meadow), [heath](biomes.md#heath), [woods](biomes.md#woods)
   - **chance**: 0.05
 
-**Named by**: [dreamleaf (crops)](crops.md#dreamleaf)
+**Named by**: [dreamleaf (crops)](crops.md#dreamleaf), [wetland (forage)](forage.md#wetland), [woodland (forage)](forage.md#woodland)
 
 <a id="dreamleaf-seed"></a>
 
@@ -2262,6 +2268,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **portable**: true
 - **examine**: The water has worn it smooth as bone., It is surprisingly light.
 - **tags**: [wood](tags.md#wood), [small](tags.md#small), [floats](tags.md#floats)
+
+**Named by**: [waterside (forage)](forage.md#waterside)
 
 <a id="drying-rack"></a>
 
@@ -2610,6 +2618,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: One edge has been worked to a sharp line., Struck against steel it would spark.
 - **tags**: [stone](tags.md#stone), [small](tags.md#small), [sharp](tags.md#sharp)
 
+**Named by**: [highland (forage)](forage.md#highland), [underground (forage)](forage.md#underground)
+
 <a id="flintlock"></a>
 
 ### flintlock
@@ -2815,7 +2825,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [mineral](tags.md#mineral), [small](tags.md#small), [magic](tags.md#magic), [unstable](tags.md#unstable)
 - **value**: 10
 
-**Named by**: [mine (dungeons)](dungeons.md#mine), [weird-west (genres)](genres.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
+**Named by**: [mine (dungeons)](dungeons.md#mine), [silver-hills (forage)](forage.md#silver-hills), [weird-west (genres)](genres.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
 
 <a id="glow-chem"></a>
 
@@ -2893,6 +2903,8 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **spawn**
   - **biomes**: [woods](biomes.md#woods), [marsh](biomes.md#marsh), [forest](biomes.md#forest)
   - **chance**: 0.05
+
+**Named by**: [wetland (forage)](forage.md#wetland), [woodland (forage)](forage.md#woodland)
 
 <a id="gold-cup"></a>
 
@@ -3116,7 +3128,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A sprig of a herb healers use. It smells clean and sharp.
 - **tags**: [plant](tags.md#plant), [small](tags.md#small), [herb](tags.md#herb)
 
-**Named by**: [herbs (crops)](crops.md#herbs), [crypt (dungeons)](dungeons.md#crypt), [high-fantasy (genres)](genres.md#high-fantasy)
+**Named by**: [herbs (crops)](crops.md#herbs), [crypt (dungeons)](dungeons.md#crypt), [grassland (forage)](forage.md#grassland), [wetland (forage)](forage.md#wetland), [woodland (forage)](forage.md#woodland), [high-fantasy (genres)](genres.md#high-fantasy)
 
 <a id="healing-salve"></a>
 
@@ -3397,7 +3409,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: hunger 20, heal 2
 - **value**: 3
 
-**Named by**: [undercity (dungeons)](dungeons.md#undercity), [buried-garden (setpieces)](setpieces.md#buried-garden)
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [woodland (forage)](forage.md#woodland), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="jet-chem"></a>
 
@@ -3773,7 +3785,7 @@ Since v5. Pack **core** (`packs/kinds/v5-powers.json`).
   - **chance**: 0.01
   - **z**: -1
 
-**Named by**: [crypt (dungeons)](dungeons.md#crypt), [undercity (dungeons)](dungeons.md#undercity)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [undercity (dungeons)](dungeons.md#undercity), [cold (forage)](forage.md#cold), [highland (forage)](forage.md#highland)
 
 <a id="map-scrap"></a>
 
@@ -4664,6 +4676,8 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **value**: 3
 - **mass**: false
 
+**Named by**: [fallout (forage)](forage.md#fallout)
+
 <a id="rag"></a>
 
 ### rag
@@ -5088,7 +5102,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A piece of scrap metal. Someone could use it.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small)
 
-**Named by**: [bronze-bull (creatures)](creatures.md#bronze-bull), [ghoul (creatures)](creatures.md#ghoul), [mutant-brute (creatures)](creatures.md#mutant-brute), [raider (creatures)](creatures.md#raider), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots)
+**Named by**: [bronze-bull (creatures)](creatures.md#bronze-bull), [ghoul (creatures)](creatures.md#ghoul), [mutant-brute (creatures)](creatures.md#mutant-brute), [raider (creatures)](creatures.md#raider), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [fallout (forage)](forage.md#fallout), [junk (forage)](forage.md#junk), [ruins (forage)](forage.md#ruins), [works-litter (forage)](forage.md#works-litter), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots)
 
 <a id="scrap-heap"></a>
 
@@ -5299,6 +5313,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: Something lived in it, long ago., Hold it close and you hear a far-off hush.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small)
 
+**Named by**: [waterside (forage)](forage.md#waterside)
+
 <a id="shelter-hatch"></a>
 
 ### shelter hatch
@@ -5430,7 +5446,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A silver dollar. Someone has bitten it to check.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [mine (dungeons)](dungeons.md#mine), [weird-west (genres)](genres.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
+**Named by**: [mine (dungeons)](dungeons.md#mine), [silver-hills (forage)](forage.md#silver-hills), [weird-west (genres)](genres.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
 
 <a id="six-shooter"></a>
 
@@ -5682,7 +5698,7 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 14
 
-**Named by**: [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry)
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [highland (forage)](forage.md#highland), [underground (forage)](forage.md#underground)
 
 <a id="star-sail-wreck"></a>
 

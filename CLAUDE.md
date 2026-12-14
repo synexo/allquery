@@ -296,6 +296,19 @@ Read it all before changing anything. When you learn something the next session 
   their own); `gifts` is a thing given with the coin (spawned once by key, `gift:<quest>:<pid>`). Things a need puts
   in the world (`lost:<quest>`, `parcel:<quest>:<pid>`) are spawned once by key.
 
+## How the world works (stage 10, generator v9: ways to earn)
+
+- **Version gates** as before: everything here checks the game's `version >= 9` (`EARN_V` in systems/earn.ts) and
+  draws on its own streams (`bounty`, `forage`), so places already seen are unchanged.
+- **Bounties** (`packs/bounties`, one entry per genre, keyed by genre id): `bountyOf(c, settlement, week)` picks a
+  hostile lair within `BOUNTY_RANGE` of the square, the same for everyone. Kills are remembered on the killer only
+  (`player.slew`, through `killHooks`); `collect` pays `faucet:bounty` once per player per settlement per week.
+- **Selling**: `wantHooks` (town.ts) lets a system offer a margin for things a shop doesn't deal in (dealers);
+  `cashHooks` turns found currency into coin (`faucet:found`, once per thing). When you add a kind worth 3 or more
+  that a player can find or loot, make sure someone in its genre buys it: `tests/earn.test.ts` checks.
+- **Finds**: `findHooks` (core.ts) run when a search turns up no cache; foraging is one, once per player per region
+  per day (`foraged:<pid>` on the region), spawned by key (`forage:<pid>:<region>:<day>`).
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -402,6 +415,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Phone apps and the installable page | `tests/app.test.ts` | you change the page's shell, manifest, service worker or the app wrapper |
 | Dungeons: levels, stairs, doors and keys, lairs, hoards | `tests/dungeons.test.ts` | you add a dungeon theme or change how levels are drawn or joined |
 | Version 8 needs, played through | `tests/needs8.test.ts` | you add a need type or change how one is made real or finished |
+| Bounties, dealers, found coin and foraging | `tests/earn.test.ts` | you add a bounty, a dealer, a forage entry or anything a player can find or loot that's worth money |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 

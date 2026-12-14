@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "earn",
+  "kind": "deeds",
+  "since": 9,
+  "description": "Deeds of earning a living (generator v9).",
+  "entries": [
+    {
+      "id": "bounty",
+      "values": {
+        "valour": 1,
+        "lawfulness": 1
+      },
+      "verbs": [
+        "hunted down",
+        "rid the land of",
+        "collected the price on"
+      ],
+      "sizes": [
+        "a {what}",
+        "a fearsome {what}"
+      ],
+      "spreads": true
+    }
+  ]
+}

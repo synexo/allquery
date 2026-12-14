@@ -1,0 +1,12 @@
+{
+  "name": "v9-earn",
+  "seed": "lantern",
+  "steps": [
+    { "send": "look" },
+    { "send": "bounties", "expectNot": ["undefined", "{"] },
+    { "send": "collect bounty", "expectNot": ["undefined", "{"] },
+    { "send": "search", "expectNot": ["undefined", "{"] },
+    { "send": "search", "expectNot": ["undefined", "{"] },
+    { "send": "sell coin", "expectNot": ["undefined", "{"] }
+  ]
+}

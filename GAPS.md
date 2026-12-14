@@ -17,8 +17,6 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **Bots seldom advance in free play**: in 44 runs of 6000 turns no bot took a role or finished a quest, kills were 22
   in all, most ended with 0 to 20 coin, and thirst and hunger were most deaths (most bots never look for food or
   water). Goal-driven bots and progression limits in CI are next.
-- **Wages are the only income** in practice: creatures and finds give little that sells. Bounties and loot worth money
-  are on the list offered to Joseph.
 - **Outbreaks are frequent**: about one per realm every two years around a start, each lasting days.
 - **The wiki shows pack data, not what a world does with it.** It lists every entry and field, with each schema's
   description of a field where the schema has one; many fields have none yet, so their meaning lives in the system
@@ -27,6 +25,15 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   an unrelated name shows plain text until it gets an entry there.
 - **GitHub Pages must be switched on once** in the repository's settings (Source: GitHub Actions); the workflow
   can't switch it on itself.
+
+## Found in generator v9 (ways to earn)
+
+- **Bounties need light and luck**: creatures can't be seen in the dark, and a quarry roams about its lair, so a
+  hunt at dusk often finds nothing. A notice that names the lair's landmark, or tracks a player can follow, would help.
+- **Some weeks a town posts no bounty** (no dangerous lair within ten rooms of its square). Towns in quiet country
+  never post one; a wider range for those would need its own stream.
+- **The adventurer bot still earns little**: it now keeps to a home town and dies about half as often (4 times per 2500
+  turns on average over five worlds, mostly thirst, against 9 before), but it seldom sees a quarry, so most coin is still wages.
 
 ## Found in stage 9 (generator v8)
 

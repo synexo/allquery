@@ -1,0 +1,295 @@
+{
+  "$schema": "../../schemas/forage.schema.json",
+  "pack": "earn",
+  "kind": "forage",
+  "since": 9,
+  "description": "Forage (generator v9): what a search outdoors may turn up once a day in each region, by biome and genre.",
+  "entries": [
+    {
+      "id": "woodland",
+      "biomes": [
+        "woods",
+        "forest",
+        "canopy"
+      ],
+      "finds": [
+        {
+          "kind": "healing herb",
+          "weight": 4
+        },
+        {
+          "kind": "berries",
+          "weight": 4
+        },
+        {
+          "kind": "dreamleaf",
+          "weight": 2
+        },
+        {
+          "kind": "glue-moss",
+          "weight": 2
+        },
+        {
+          "kind": "jar of honey",
+          "weight": 1
+        }
+      ],
+      "line": "Among the roots you find {thing}."
+    },
+    {
+      "id": "grassland",
+      "biomes": [
+        "meadow",
+        "heath",
+        "scrub"
+      ],
+      "finds": [
+        {
+          "kind": "healing herb",
+          "weight": 3
+        },
+        {
+          "kind": "berries",
+          "weight": 3
+        },
+        {
+          "kind": "apple",
+          "weight": 2
+        },
+        {
+          "kind": "acid-thistle",
+          "weight": 1
+        }
+      ],
+      "line": "In the long grass you find {thing}."
+    },
+    {
+      "id": "highland",
+      "biomes": [
+        "hills",
+        "crags",
+        "peak"
+      ],
+      "finds": [
+        {
+          "kind": "crystal",
+          "weight": 3
+        },
+        {
+          "kind": "flint",
+          "weight": 2
+        },
+        {
+          "kind": "star iron",
+          "weight": 1
+        },
+        {
+          "kind": "mana crystal",
+          "weight": 1
+        }
+      ],
+      "line": "Among the stones you find {thing}."
+    },
+    {
+      "id": "wetland",
+      "biomes": [
+        "marsh"
+      ],
+      "finds": [
+        {
+          "kind": "glue-moss",
+          "weight": 3
+        },
+        {
+          "kind": "dreamleaf",
+          "weight": 2
+        },
+        {
+          "kind": "acid-thistle",
+          "weight": 2
+        },
+        {
+          "kind": "healing herb",
+          "weight": 2
+        }
+      ],
+      "line": "In the reeds you find {thing}."
+    },
+    {
+      "id": "waterside",
+      "biomes": [
+        "shore",
+        "lake"
+      ],
+      "finds": [
+        {
+          "kind": "shell",
+          "weight": 2
+        },
+        {
+          "kind": "driftwood",
+          "weight": 2
+        },
+        {
+          "kind": "crystal",
+          "weight": 1
+        }
+      ],
+      "line": "At the water's edge you find {thing}."
+    },
+    {
+      "id": "cold",
+      "biomes": [
+        "snow"
+      ],
+      "finds": [
+        {
+          "kind": "crystal",
+          "weight": 2
+        },
+        {
+          "kind": "mana crystal",
+          "weight": 1
+        }
+      ],
+      "line": "Under the snow you find {thing}."
+    },
+    {
+      "id": "underground",
+      "biomes": [
+        "cave",
+        "barrow"
+      ],
+      "finds": [
+        {
+          "kind": "crystal",
+          "weight": 3
+        },
+        {
+          "kind": "flint",
+          "weight": 2
+        },
+        {
+          "kind": "star iron",
+          "weight": 1
+        }
+      ],
+      "line": "In a crack in the rock you find {thing}."
+    },
+    {
+      "id": "ruins",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "finds": [
+        {
+          "kind": "scrap",
+          "weight": 4
+        },
+        {
+          "kind": "canned beans",
+          "weight": 1
+        },
+        {
+          "kind": "bottle cap",
+          "weight": 2
+        }
+      ],
+      "line": "Under the rubble you find {thing}."
+    },
+    {
+      "id": "fallout",
+      "genres": [
+        "nuclear-wastes"
+      ],
+      "finds": [
+        {
+          "kind": "rad-salt",
+          "weight": 2
+        },
+        {
+          "kind": "scrap",
+          "weight": 3
+        }
+      ],
+      "line": "In the ash you find {thing}."
+    },
+    {
+      "id": "wreck-coast",
+      "biomes": [
+        "shore"
+      ],
+      "genres": [
+        "pirates"
+      ],
+      "finds": [
+        {
+          "kind": "doubloon",
+          "weight": 2
+        },
+        {
+          "kind": "cask of rum",
+          "weight": 1
+        }
+      ],
+      "line": "Washed up on the sand you find {thing}."
+    },
+    {
+      "id": "silver-hills",
+      "biomes": [
+        "hills",
+        "crags",
+        "scrub"
+      ],
+      "genres": [
+        "weird-west"
+      ],
+      "finds": [
+        {
+          "kind": "ghost rock",
+          "weight": 1
+        },
+        {
+          "kind": "silver dollar",
+          "weight": 1
+        }
+      ],
+      "line": "In a dry wash you find {thing}."
+    },
+    {
+      "id": "works-litter",
+      "genres": [
+        "steampunk"
+      ],
+      "finds": [
+        {
+          "kind": "brass cog",
+          "weight": 2
+        },
+        {
+          "kind": "scrap",
+          "weight": 1
+        }
+      ],
+      "line": "In the cinders you find {thing}."
+    },
+    {
+      "id": "junk",
+      "genres": [
+        "robots",
+        "cyberpunk"
+      ],
+      "finds": [
+        {
+          "kind": "scrap",
+          "weight": 3
+        },
+        {
+          "kind": "data chip",
+          "weight": 1
+        }
+      ],
+      "line": "In a heap of junk you find {thing}."
+    }
+  ]
+}

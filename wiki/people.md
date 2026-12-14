@@ -145,7 +145,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **knows**: 1
 - **lore**: true
 
-**Named by**: [guard-duty (jobs)](jobs.md#guard-duty)
+**Named by**: [high-fantasy (bounties)](bounties.md#high-fantasy), [steampunk (bounties)](bounties.md#steampunk), [guard-duty (jobs)](jobs.md#guard-duty)
 
 <a id="archivist-unit"></a>
 
@@ -167,6 +167,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the laws of the polis
 - **knows**: 1
 
+**Named by**: [mythology (bounties)](bounties.md#mythology)
+
 <a id="assembly-speaker"></a>
 
 ### assembly-speaker
@@ -177,7 +179,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: speak for the commons' assembly
 - **knows**: 2
 
-**Named by**: [garden-shift (jobs)](jobs.md#garden-shift)
+**Named by**: [solarpunk (bounties)](bounties.md#solarpunk), [garden-shift (jobs)](jobs.md#garden-shift)
 
 <a id="barkeep"></a>
 
@@ -213,6 +215,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: set bones and stitch wounds
 - **knows**: 1
 
+**Named by**: [ss-witch (dealers)](dealers.md#ss-witch)
+
 <a id="boss"></a>
 
 ### boss
@@ -224,7 +228,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **knows**: 1
 - **lore**: true
 
-**Named by**: [guard-duty (jobs)](jobs.md#guard-duty)
+**Named by**: [post-apocalypse (bounties)](bounties.md#post-apocalypse), [guard-duty (jobs)](jobs.md#guard-duty)
 
 <a id="bosun"></a>
 
@@ -248,7 +252,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: hunt people for a price
 - **knows**: 4
 
-**Named by**: [space-opera (genres)](genres.md#space-opera)
+**Named by**: [space-opera (bounties)](bounties.md#space-opera), [space-opera (genres)](genres.md#space-opera)
 
 <a id="bronze-smith"></a>
 
@@ -292,7 +296,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: hold the steading by strength
 - **knows**: 2
 
-**Named by**: [raid-guard (jobs)](jobs.md#raid-guard)
+**Named by**: [sword-sorcery (bounties)](bounties.md#sword-sorcery), [raid-guard (jobs)](jobs.md#raid-guard)
 
 <a id="citizen"></a>
 
@@ -317,7 +321,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **knows**: 1
 - **lore**: true
 
-**Named by**: [tending-sick (jobs)](jobs.md#tending-sick)
+**Named by**: [hf-cleric (dealers)](dealers.md#hf-cleric), [tending-sick (jobs)](jobs.md#tending-sick)
 
 <a id="clinician"></a>
 
@@ -351,7 +355,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep everyone in harmony
 - **knows**: 1
 
-**Named by**: [compliance-round (jobs)](jobs.md#compliance-round)
+**Named by**: [utopia (bounties)](bounties.md#utopia), [compliance-round (jobs)](jobs.md#compliance-round)
 
 <a id="constable"></a>
 
@@ -363,7 +367,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the Governor's peace
 - **knows**: 1
 
-**Named by**: [constable-round (jobs)](jobs.md#constable-round)
+**Named by**: [steampunk (bounties)](bounties.md#steampunk), [constable-round (jobs)](jobs.md#constable-round)
 
 <a id="corp-liaison"></a>
 
@@ -374,6 +378,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **role**: corp liaison
 - **job**: speak for the board in the sprawl
 - **knows**: 2
+
+**Named by**: [cyberpunk (bounties)](bounties.md#cyberpunk)
 
 <a id="courier"></a>
 
@@ -409,7 +415,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: back up the marshal
 - **knows**: 1
 
-**Named by**: [posse (jobs)](jobs.md#posse)
+**Named by**: [weird-west (bounties)](bounties.md#weird-west), [posse (jobs)](jobs.md#posse)
 
 <a id="dispenser"></a>
 
@@ -469,7 +475,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the board's order
 - **knows**: 1
 
-**Named by**: [corp-security (jobs)](jobs.md#corp-security)
+**Named by**: [cyberpunk (bounties)](bounties.md#cyberpunk), [corp-security (jobs)](jobs.md#corp-security)
 
 <a id="engineer"></a>
 
@@ -481,7 +487,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the engines running
 - **knows**: 1
 
-**Named by**: [engine-shift (jobs)](jobs.md#engine-shift)
+**Named by**: [st-engineer (dealers)](dealers.md#st-engineer), [engine-shift (jobs)](jobs.md#engine-shift)
 
 <a id="fabricator-unit"></a>
 
@@ -529,7 +535,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: arrange jobs and sell what's hot
 - **knows**: 3
 
-**Named by**: [courier-run (jobs)](jobs.md#courier-run)
+**Named by**: [cy-fixer (dealers)](dealers.md#cy-fixer), [courier-run (jobs)](jobs.md#courier-run)
 
 <a id="ghost-hunter"></a>
 
@@ -541,7 +547,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: hunt what walks at night
 - **knows**: 3
 
-**Named by**: [supernatural (genres)](genres.md#supernatural), [night-watch (jobs)](jobs.md#night-watch)
+**Named by**: [supernatural (bounties)](bounties.md#supernatural), [supernatural (genres)](genres.md#supernatural), [night-watch (jobs)](jobs.md#night-watch)
 
 <a id="glow-priest"></a>
 
@@ -577,7 +583,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **job**: watch the barricade
 - **knows**: 1
 
-**Named by**: [guard-duty (jobs)](jobs.md#guard-duty)
+**Named by**: [nuclear-wastes (bounties)](bounties.md#nuclear-wastes), [post-apocalypse (bounties)](bounties.md#post-apocalypse), [guard-duty (jobs)](jobs.md#guard-duty)
 
 <a id="gunsmith"></a>
 
@@ -599,6 +605,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: rule the harbour and collect the dues
 - **knows**: 2
 
+**Named by**: [pirates (bounties)](bounties.md#pirates)
+
 <a id="harmony-steward"></a>
 
 ### harmony-steward
@@ -609,7 +617,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the arcology content
 - **knows**: 2
 
-**Named by**: [civic-duty (jobs)](jobs.md#civic-duty)
+**Named by**: [utopia (bounties)](bounties.md#utopia), [civic-duty (jobs)](jobs.md#civic-duty)
 
 <a id="hedge-witch"></a>
 
@@ -620,6 +628,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **role**: hedge witch
 - **job**: sell charms, herbs and advice
 - **knows**: 2
+
+**Named by**: [sn-witch (dealers)](dealers.md#sn-witch)
 
 <a id="herbalist"></a>
 
@@ -643,7 +653,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: stand guard with spear and shield
 - **knows**: 1
 
-**Named by**: [watch-duty (jobs)](jobs.md#watch-duty)
+**Named by**: [mythology (bounties)](bounties.md#mythology), [watch-duty (jobs)](jobs.md#watch-duty)
 
 <a id="human-tinker"></a>
 
@@ -667,7 +677,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **job**: keep the inn, and travellers tell me everything
 - **knows**: 2
 
-**Named by**: [inn-work (jobs)](jobs.md#inn-work)
+**Named by**: [wild-innkeeper (dealers)](dealers.md#wild-innkeeper), [inn-work (jobs)](jobs.md#inn-work)
 
 <a id="knight-errant"></a>
 
@@ -680,7 +690,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **knows**: 3
 - **lore**: true
 
-**Named by**: [high-fantasy (genres)](genres.md#high-fantasy)
+**Named by**: [high-fantasy (bounties)](bounties.md#high-fantasy), [high-fantasy (genres)](genres.md#high-fantasy)
 
 <a id="maker"></a>
 
@@ -692,6 +702,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: make beautiful, useful things
 - **knows**: 1
 
+**Named by**: [ut-maker (dealers)](dealers.md#ut-maker)
+
 <a id="marshal"></a>
 
 ### marshal
@@ -702,7 +714,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the law in a lawless town
 - **knows**: 2
 
-**Named by**: [posse (jobs)](jobs.md#posse)
+**Named by**: [weird-west (bounties)](bounties.md#weird-west), [posse (jobs)](jobs.md#posse)
 
 <a id="mayor"></a>
 
@@ -713,6 +725,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **role**: mayor
 - **job**: keep the town running and its secrets kept
 - **knows**: 1
+
+**Named by**: [supernatural (bounties)](bounties.md#supernatural)
 
 <a id="medic"></a>
 
@@ -746,7 +760,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: fix anything and waste nothing
 - **knows**: 1
 
-**Named by**: [garden-shift (jobs)](jobs.md#garden-shift)
+**Named by**: [sp-mender (dealers)](dealers.md#sp-mender), [garden-shift (jobs)](jobs.md#garden-shift)
 
 <a id="netrunner"></a>
 
@@ -782,6 +796,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: read the will of the gods
 - **knows**: 2
 
+**Named by**: [myth-oracle (dealers)](dealers.md#myth-oracle)
+
 <a id="overseer-unit"></a>
 
 ### overseer-unit
@@ -791,6 +807,8 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **role**: overseer
 - **job**: run the depot's processes
 - **knows**: 2
+
+**Named by**: [robots (bounties)](bounties.md#robots)
 
 <a id="pedlar"></a>
 
@@ -826,7 +844,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the peace on the field
 - **knows**: 1
 
-**Named by**: [field-patrol (jobs)](jobs.md#field-patrol)
+**Named by**: [space-opera (bounties)](bounties.md#space-opera), [field-patrol (jobs)](jobs.md#field-patrol)
 
 <a id="port-master"></a>
 
@@ -838,7 +856,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: run the starport and its fees
 - **knows**: 3
 
-**Named by**: [field-patrol (jobs)](jobs.md#field-patrol)
+**Named by**: [space-opera (bounties)](bounties.md#space-opera), [field-patrol (jobs)](jobs.md#field-patrol)
 
 <a id="potter"></a>
 
@@ -874,7 +892,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: pan for silver and ghost rock
 - **knows**: 3
 
-**Named by**: [weird-west (genres)](genres.md#weird-west), [stable-work (jobs)](jobs.md#stable-work)
+**Named by**: [ww-assay (dealers)](dealers.md#ww-assay), [weird-west (genres)](genres.md#weird-west), [stable-work (jobs)](jobs.md#stable-work)
 
 <a id="quartermaster"></a>
 
@@ -886,7 +904,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: sell stores and share out the plunder
 - **knows**: 2
 
-**Named by**: [dock-work (jobs)](jobs.md#dock-work)
+**Named by**: [pirates (bounties)](bounties.md#pirates), [pirate-quartermaster (dealers)](dealers.md#pirate-quartermaster), [dock-work (jobs)](jobs.md#dock-work)
 
 <a id="rad-doctor"></a>
 
@@ -911,7 +929,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **knows**: 1
 - **lore**: true
 
-**Named by**: [guard-duty (jobs)](jobs.md#guard-duty)
+**Named by**: [wild (bounties)](bounties.md#wild), [guard-duty (jobs)](jobs.md#guard-duty)
 
 <a id="repair-unit"></a>
 
@@ -947,7 +965,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: dig the ruins for anything useful
 - **knows**: 3
 
-**Named by**: [nuclear-wastes (genres)](genres.md#nuclear-wastes), [salvage-run (jobs)](jobs.md#salvage-run)
+**Named by**: [nw-salvager (dealers)](dealers.md#nw-salvager), [nuclear-wastes (genres)](genres.md#nuclear-wastes), [salvage-run (jobs)](jobs.md#salvage-run)
 
 <a id="sawbones"></a>
 
@@ -1005,7 +1023,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: guard the depot
 - **knows**: 1
 
-**Named by**: [patrol-loop (jobs)](jobs.md#patrol-loop)
+**Named by**: [robots (bounties)](bounties.md#robots), [patrol-loop (jobs)](jobs.md#patrol-loop)
 
 <a id="shelter-warden"></a>
 
@@ -1017,7 +1035,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: rule the shelter and its air
 - **knows**: 1
 
-**Named by**: [salvage-run (jobs)](jobs.md#salvage-run)
+**Named by**: [nuclear-wastes (bounties)](bounties.md#nuclear-wastes), [salvage-run (jobs)](jobs.md#salvage-run)
 
 <a id="shepherd-v2"></a>
 
@@ -1041,7 +1059,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: keep the peace, mostly
 - **knows**: 1
 
-**Named by**: [night-watch (jobs)](jobs.md#night-watch)
+**Named by**: [supernatural (bounties)](bounties.md#supernatural), [night-watch (jobs)](jobs.md#night-watch)
 
 <a id="ship-mechanic"></a>
 
@@ -1135,7 +1153,7 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: buy and sell from a hundred worlds
 - **knows**: 4
 
-**Named by**: [cargo-loading (jobs)](jobs.md#cargo-loading)
+**Named by**: [so-spice-trader (dealers)](dealers.md#so-spice-trader), [cargo-loading (jobs)](jobs.md#cargo-loading)
 
 <a id="star-pilot"></a>
 
@@ -1179,7 +1197,7 @@ Since v2. Pack **core** (`packs/people/core.json`).
 - **job**: fix what the old world left broken
 - **knows**: 1
 
-**Named by**: [scrap-sorting (jobs)](jobs.md#scrap-sorting)
+**Named by**: [pa-tinker (dealers)](dealers.md#pa-tinker), [scrap-sorting (jobs)](jobs.md#scrap-sorting)
 
 <a id="wanderer-unit"></a>
 
@@ -1240,4 +1258,4 @@ Since v5. Pack **core** (`packs/people/v5.json`).
 - **job**: trade in charms and curses
 - **knows**: 3
 
-**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery)
+**Named by**: [ss-witch (dealers)](dealers.md#ss-witch), [sword-sorcery (genres)](genres.md#sword-sorcery)

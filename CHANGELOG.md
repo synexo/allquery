@@ -69,6 +69,30 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v9
+
+Ways to earn. Regions and realms pinned at v1 to v8 look exactly as before (their snapshots and golden hashes still
+pass); everything here is drawn on its own stream (`bounty`, `forage`) and only in games at v9. Before this, wages
+were the only income a newcomer could count on.
+
+- **Bounties** (systems/earn.ts, packs/bounties): in every settlement whoever keeps the peace (the elder, a sheriff,
+  a marshal, a port guard, a compliance officer, by genre) posts one bounty a week on a dangerous creature whose lair
+  is within ten rooms of the square, drawn the same for every player. `bounties` reads the notice, with the way and
+  distance; kill it, come back and `collect bounty` for 6 coin plus 8 per point of danger, once per player per
+  bounty (`faucet:bounty`). A kill last week still counts this week; a kill before the bounty doesn't. Collecting is a
+  deed (`bounty`) people talk about and a journal step. Killing writes only on the killer (Nemesis rules hold).
+- **Everything worth money has a buyer** (packs/dealers, `wantHooks` in systems/town.ts): in every genre some
+  shopkeepers also buy what their shop doesn't deal in, at a poorer price (a cleric takes holy and magic things, a
+  fixer metal and crystals, a salvager armour). A test checks that every trophy, find, dungeon loot and forage worth
+  3 or more has a buyer in its genre.
+- **Found coin is money** (`cashHooks`): coins and notes found in caches or dropped by creatures pay their worth when
+  sold, once per coin (`faucet:found`).
+- **Foraging** (packs/forage, `findHooks` in systems/core.ts): a search outdoors that turns up no cache may find
+  something of the land once a day per region: herbs and nuts in woods, salvage in ruins, wreckage on pirate shores,
+  ore in the silver hills. It trains survival.
+- **The adventurer bot** keeps to a home town it found, asks the way back when lost, hungry or thirsty, eats only
+  what it carries, hunts posted bounties, collects them and sells what it finds.
+
 ## Generator v8
 
 Stage 9: dungeons and many more needs. Regions and realms pinned at v1 to v7 look exactly as before (their snapshots

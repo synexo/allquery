@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 9,
+  "description": "Paraphrases for earning a living (version 9).",
+  "entries": [
+    {
+      "id": "bounties",
+      "verb": "bounties",
+      "phrases": [
+        "is there a bounty on anything",
+        "any work for a hunter",
+        "is there any bounty to hunt",
+        "read the bounty board",
+        "what will you pay me to kill",
+        "are there any monsters to hunt for money"
+      ]
+    },
+    {
+      "id": "collect",
+      "verb": "collect",
+      "phrases": [
+        "pay me for the kill",
+        "i killed it so give me the reward",
+        "give me the reward for the kill",
+        "i want my reward for the beast",
+        "i dealt with it now pay up",
+        "get paid for the hunt"
+      ]
+    }
+  ]
+}

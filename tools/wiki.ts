@@ -26,8 +26,8 @@ export const SUMMARY_ONLY = new Set(['parts', 'palettes']);
 const SECTIONS: [string, string[]][] = [
   ['Characters', ['origins', 'races', 'looks', 'roles', 'stats', 'skills', 'abilities', 'traits', 'backstories', 'vows', 'milestones', 'deaths', 'titles', 'virtues']],
   ['Things and making', ['kinds', 'materials', 'states', 'tags', 'actions', 'recipes', 'reagents', 'brews', 'brewstyles', 'brewsides', 'conversions', 'augments', 'structures', 'goods', 'producers', 'crops', 'soils', 'artworks', 'artifacts']],
-  ['Creatures and the land', ['creatures', 'natures', 'foodweb', 'biomes', 'genres', 'forces', 'sites', 'dungeons', 'setpieces', 'hazards', 'traps', 'weather', 'seasons', 'disasters', 'diseases', 'damage', 'counters']],
-  ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'petitions', 'names']],
+  ['Creatures and the land', ['creatures', 'natures', 'foodweb', 'biomes', 'genres', 'forces', 'sites', 'dungeons', 'setpieces', 'hazards', 'traps', 'weather', 'seasons', 'disasters', 'forage', 'diseases', 'damage', 'counters']],
+  ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'dealers', 'bounties', 'petitions', 'names']],
   ['Powers', ['sources', 'spells', 'hacks', 'domains', 'portals', 'curses', 'suppressions', 'bindings', 'latent']],
   ['Travel, trade and war', ['transports', 'hulls', 'raiders', 'regionals']],
   ['Story and lore', ['history', 'events', 'legends', 'myths', 'mysteries', 'songforms', 'drifts', 'seers', 'omens']],

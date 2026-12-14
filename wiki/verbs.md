@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 168 entries. [All kinds](README.md).
+Kind `verbs`: 170 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -29,6 +29,7 @@ Kind `verbs`: 168 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v7-fellowship.json` | v7 | 15 | Verbs of parties, guilds, trade between players, claims and petitions (version 7). |
 | `packs/grammar/verbs-v7-pvp.json` | v7 | 3 | Verbs of opt-in fights between players (version 7). |
 | `packs/grammar/verbs-v7-talk.json` | v7 | 9 | Verbs of talk between players in a shared world (version 7). |
+| `packs/grammar/verbs-v9-earn.json` | v9 | 2 | Verbs of earning a living (version 9). |
 | `packs/grammar/verbs.json` | v1 | 26 | The strict command grammar: every verb, the words that reach it, and what it takes. |
 
 ## Fields
@@ -56,6 +57,7 @@ Kind `verbs`: 168 entries. [All kinds](README.md).
 | [augment](verbs.md#augment) |  | v5 |
 | [body](verbs.md#body) |  | v5 |
 | [borrow](verbs.md#borrow) |  | v6 |
+| [bounties](verbs.md#bounties) |  | v9 |
 | [break](verbs.md#break) |  | v2 |
 | [breed](verbs.md#breed) |  | v6 |
 | [brews](verbs.md#brews) |  | v5 |
@@ -66,6 +68,7 @@ Kind `verbs`: 168 entries. [All kinds](README.md).
 | [claim](verbs.md#claim) |  | v5 |
 | [climb](verbs.md#climb) |  | v1 |
 | [close](verbs.md#close) |  | v1 |
+| [collect](verbs.md#collect) |  | v9 |
 | [companions](verbs.md#companions) |  | v5 |
 | [compose](verbs.md#compose) |  | v5 |
 | [connect](verbs.md#connect) |  | v6 |
@@ -357,6 +360,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
 
 **Named by**: [borrow (paraphrases)](paraphrases.md#borrow)
 
+<a id="bounties"></a>
+
+### bounties
+
+Since v9. Pack **core** (`packs/grammar/verbs-v9-earn.json`).
+
+- **words**: bounties, bounty, bounty board, wanted, wanted posters, contracts, rewards, any bounties
+- **args**: none
+- **help**: bounties (ask a settlement's elder or keeper of the peace what they will pay to have killed this week)
+
+**Named by**: [bounties (paraphrases)](paraphrases.md#bounties)
+
 <a id="break"></a>
 
 ### break
@@ -476,6 +491,18 @@ Since v1. Pack **core** (`packs/grammar/verbs.json`).
 - **help**: close \<thing\>
 
 **Named by**: [close (paraphrases)](paraphrases.md#close)
+
+<a id="collect"></a>
+
+### collect
+
+Since v9. Pack **core** (`packs/grammar/verbs-v9-earn.json`).
+
+- **words**: collect bounty, collect the bounty, collect reward, collect my reward, claim bounty, claim reward, claim the bounty, redeem
+- **args**: none
+- **help**: collect bounty (be paid a bounty for a creature you killed)
+
+**Named by**: [collect (paraphrases)](paraphrases.md#collect)
 
 <a id="companions"></a>
 

@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 9,
+  "description": "Verbs of earning a living (version 9).",
+  "entries": [
+    {
+      "id": "bounties",
+      "words": [
+        "bounties",
+        "bounty",
+        "bounty board",
+        "wanted",
+        "wanted posters",
+        "contracts",
+        "rewards",
+        "any bounties"
+      ],
+      "args": "none",
+      "help": "bounties (ask a settlement's elder or keeper of the peace what they will pay to have killed this week)"
+    },
+    {
+      "id": "collect",
+      "words": [
+        "collect bounty",
+        "collect the bounty",
+        "collect reward",
+        "collect my reward",
+        "claim bounty",
+        "claim reward",
+        "claim the bounty",
+        "redeem"
+      ],
+      "args": "none",
+      "help": "collect bounty (be paid a bounty for a creature you killed)"
+    }
+  ]
+}
