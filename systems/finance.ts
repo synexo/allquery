@@ -30,6 +30,7 @@ import type { Thing } from '../engine/world.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { recordDeed } from '../engine/rumours.js';
 import { worldDay } from '../engine/calendar.js';
+import { holderOf } from '../engine/war.js';
 import { draw } from '../engine/streams.js';
 import { journalAdd } from '../engine/life.js';
 import { sellHooks } from './town.js';
@@ -53,7 +54,8 @@ const today = (c: GameContext) => worldDay(c.clock.now());
 /** The realm at a cell, and its charter, when both are version 6. */
 export function charterAt(c: GameContext, x: number, y: number): { R: Realm; C: Resolved<CharterDef> } | null {
   if (c.version < FINANCE_V || c.world.regionOf(x, y).v < 4) return null;
-  const R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+  // a region given away by treaty keeps the money rules of the realm that holds it now
+  const R = holderOf(c, ...c.world.regionCoords(x, y), worldDay(c.clock.now()));
   if (R.v < FINANCE_V) return null;
   const C = c.registry.all<CharterDef>('charters').find((h) => h.government === R.government.id);
   return C ? { R, C } : null;
@@ -204,7 +206,7 @@ export function border(c: GameContext, from: [number, number, number]): Line[] {
   if (!to) return [];
   const [fx, fy] = c.world.regionCoords(from[0], from[1]), [tx, ty] = c.world.regionCoords(x, y);
   if (fx === tx && fy === ty) return [];
-  const was = c.world.society.realmOf(fx, fy);
+  const was = holderOf(c, fx, fy, today(c));
   if (was.id === to.R.id) return [];
   const rm = c.world.room(x, y, z);
   if (!rm.road && !rm.settlement) return [];

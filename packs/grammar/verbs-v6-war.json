@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of war (version 6): news of the wars and fighting for a side at the front.",
+  "entries": [
+    {
+      "id": "war",
+      "words": [
+        "war",
+        "wars",
+        "the war",
+        "front",
+        "the front",
+        "battles",
+        "treaties",
+        "diplomacy"
+      ],
+      "args": "none",
+      "help": "war (the wars of this realm, its battles and treaties)"
+    },
+    {
+      "id": "enlist",
+      "words": [
+        "enlist",
+        "fight for",
+        "join the war",
+        "join the army",
+        "take up arms",
+        "sign up to fight"
+      ],
+      "args": "text",
+      "help": "enlist (fight for this realm in the next battle at the front)"
+    }
+  ]
+}

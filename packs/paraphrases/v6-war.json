@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for the verbs of war (version 6).",
+  "entries": [
+    {
+      "id": "war",
+      "verb": "war",
+      "phrases": [
+        "who is this realm fighting",
+        "is there a war on",
+        "is there a war with the neighbours",
+        "how is the war going",
+        "who won the last battle",
+        "are we at peace",
+        "what treaties were made"
+      ]
+    },
+    {
+      "id": "enlist",
+      "verb": "enlist",
+      "phrases": [
+        "i want to fight in the war",
+        "join the soldiers",
+        "fight in the war for this realm",
+        "sign me up for the army",
+        "fight in the next battle",
+        "stand in the battle line",
+        "march with the army"
+      ]
+    }
+  ]
+}
