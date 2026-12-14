@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of trade and production (version 6): what a town makes, and wrecking a producer. Repair goes through the repair verb.",
+  "entries": [
+    {
+      "id": "goods",
+      "words": [
+        "goods",
+        "production",
+        "industry",
+        "what do they make",
+        "what does this town make",
+        "what is made here",
+        "trade goods"
+      ],
+      "args": "none",
+      "help": "goods (what this town makes and needs)"
+    },
+    {
+      "id": "sabotage",
+      "words": [
+        "sabotage",
+        "wreck",
+        "vandalise",
+        "vandalize",
+        "wreck the"
+      ],
+      "args": "text",
+      "help": "sabotage <producer> (wreck a farm, mill or smithy)"
+    }
+  ]
+}

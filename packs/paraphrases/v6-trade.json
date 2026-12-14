@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for the verbs of trade and production (version 6).",
+  "entries": [
+    {
+      "id": "goods",
+      "verb": "goods",
+      "phrases": [
+        "what does this place produce",
+        "what do people make here",
+        "what is this town short of",
+        "who makes the tools here",
+        "show me the town's trade"
+      ]
+    },
+    {
+      "id": "sabotage",
+      "verb": "sabotage",
+      "phrases": [
+        "smash up the mill",
+        "break the town's smithy",
+        "ruin their farm",
+        "put the mine out of action",
+        "stop the workshop working"
+      ]
+    }
+  ]
+}

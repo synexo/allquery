@@ -1,0 +1,343 @@
+{
+  "$schema": "../../schemas/producers.schema.json",
+  "pack": "core",
+  "kind": "producers",
+  "since": 6,
+  "description": "Producers in version 6 settlements: what each makes, what it needs (from its own settlement or one within two regions), and where it is found. A need can be met by an alternative good (alt). Fallbacks need nothing and are added only to keep every need with two sources.",
+  "entries": [
+    {
+      "id": "farm",
+      "word": "farm",
+      "makes": "food",
+      "needs": [
+        "water",
+        "tools"
+      ],
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "supernatural",
+        "wild",
+        "solarpunk",
+        "weird-west",
+        "pirates"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "fishery",
+      "word": "fishing fleet",
+      "makes": "food",
+      "needs": [
+        "timber"
+      ],
+      "genres": [
+        "pirates",
+        "wild",
+        "mythology"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hydroponics",
+      "word": "grow-vats",
+      "makes": "food",
+      "needs": [
+        "water",
+        "tech"
+      ],
+      "genres": [
+        "steampunk",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia",
+        "nuclear-wastes",
+        "solarpunk"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "well",
+      "word": "well",
+      "makes": "water",
+      "needs": [],
+      "weight": 3
+    },
+    {
+      "id": "purifier",
+      "word": "water purifier",
+      "makes": "water",
+      "needs": [
+        "fuel"
+      ],
+      "genres": [
+        "post-apocalypse",
+        "nuclear-wastes",
+        "steampunk",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "woodlot",
+      "word": "woodlot",
+      "makes": "timber",
+      "needs": [
+        "tools"
+      ],
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "supernatural",
+        "wild",
+        "solarpunk",
+        "weird-west",
+        "pirates",
+        "steampunk"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "mine",
+      "word": "mine",
+      "makes": "ore",
+      "needs": [
+        "tools",
+        "timber"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "smelter",
+      "word": "smelter",
+      "makes": "metal",
+      "needs": [
+        "ore",
+        "fuel"
+      ],
+      "weight": 2,
+      "alt": {
+        "fuel": "timber"
+      }
+    },
+    {
+      "id": "salvage-yard",
+      "word": "salvage yard",
+      "makes": "metal",
+      "needs": [],
+      "genres": [
+        "post-apocalypse",
+        "nuclear-wastes",
+        "robots",
+        "cyberpunk"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "smithy",
+      "word": "smithy",
+      "makes": "tools",
+      "needs": [
+        "metal",
+        "fuel"
+      ],
+      "weight": 3,
+      "alt": {
+        "fuel": "timber"
+      }
+    },
+    {
+      "id": "charcoal",
+      "word": "charcoal burners",
+      "makes": "fuel",
+      "needs": [
+        "timber"
+      ],
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "supernatural",
+        "wild",
+        "steampunk",
+        "weird-west",
+        "pirates"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "refinery",
+      "word": "refinery",
+      "makes": "fuel",
+      "needs": [
+        "ore"
+      ],
+      "genres": [
+        "steampunk",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia",
+        "post-apocalypse",
+        "nuclear-wastes",
+        "weird-west"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "weavers",
+      "word": "weavers",
+      "makes": "cloth",
+      "needs": [
+        "food"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "tannery",
+      "word": "tannery",
+      "makes": "cloth",
+      "needs": [
+        "water"
+      ],
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "supernatural",
+        "wild",
+        "weird-west",
+        "pirates"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "apothecary",
+      "word": "apothecary",
+      "makes": "medicine",
+      "needs": [
+        "water"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "workshop",
+      "word": "workshop",
+      "makes": "tech",
+      "needs": [
+        "metal",
+        "fuel"
+      ],
+      "genres": [
+        "steampunk",
+        "cyberpunk",
+        "robots",
+        "space-opera",
+        "utopia",
+        "weird-west"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "fab-plant",
+      "word": "fabrication plant",
+      "makes": "tech",
+      "needs": [
+        "metal"
+      ],
+      "genres": [
+        "robots",
+        "space-opera",
+        "utopia",
+        "cyberpunk"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "smallholding",
+      "word": "smallholdings",
+      "makes": "food",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "cistern",
+      "word": "rain cisterns",
+      "makes": "water",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "coppice",
+      "word": "coppice",
+      "makes": "timber",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "scrap-heap",
+      "word": "scrap heap",
+      "makes": "ore",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "scrap-heap-metal",
+      "word": "scrap pickers",
+      "makes": "metal",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "tinker-bench",
+      "word": "tinker's bench",
+      "makes": "tools",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "hand-loom",
+      "word": "hand looms",
+      "makes": "cloth",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "peat-cut",
+      "word": "peat cutting",
+      "makes": "fuel",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "herb-garden",
+      "word": "herb gardens",
+      "makes": "medicine",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    },
+    {
+      "id": "salvage-pile",
+      "word": "salvage pile",
+      "makes": "tech",
+      "needs": [],
+      "weight": 0,
+      "fallback": true
+    }
+  ]
+}

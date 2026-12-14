@@ -54,6 +54,12 @@ export function worth(reg: Registry, K: KindDef, tags: string[]): number {
  * How scarce a kind is at a shop: cheap where it is made or found, dear where
  * it is strange to the genre. Drift comes from the shop's own price stream.
  */
+/**
+ * Version 6 and later: systems that move prices where the player stands (production chains: a town short of
+ * metal pays more for it). Each returns a multiplier, 1 when it has nothing to say.
+ */
+export const priceHooks: ((c: GameContext, K: KindDef) => number)[] = [];
+
 export function scarcity(c: GameContext, shopId: string, K: KindDef, madeHere: string[]): number {
   let s = 1;
   if (madeHere.includes(K.id)) s = 0.7;
@@ -62,7 +68,8 @@ export function scarcity(c: GameContext, shopId: string, K: KindDef, madeHere: s
   if (g === 'high-fantasy' && (K.tags ?? []).includes('tech')) s = 1.5;
   if (g === 'post-apocalypse' && (K.tags ?? []).includes('magic')) s = 1.5;
   // version 5: a regional event (a crowning, uproar, a beast slain) moves prices for a while
-  return s * (0.9 + 0.2 * draw(c.world.S, 'price', shopId, K.id)) * (c.version >= 5 ? priceMultHere(c) : 1);
+  const later = c.version >= 6 ? priceHooks.reduce((m, h) => m * h(c, K), 1) : 1;
+  return s * (0.9 + 0.2 * draw(c.world.S, 'price', shopId, K.id)) * (c.version >= 5 ? priceMultHere(c) : 1) * later;
 }
 
 /** The price a shop sells at and the price it buys at. Buying is always below selling. */

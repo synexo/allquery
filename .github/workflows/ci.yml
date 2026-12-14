@@ -51,5 +51,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      # the browser download sometimes stalls: give each try a time limit and try up to three times
+      - name: Install browsers
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            timeout 360 npx playwright install --with-deps chromium firefox webkit && exit 0
+            echo "Browser install try $i stalled or failed; trying again."
+          done
+          exit 1
       - run: npm run golden:browsers
