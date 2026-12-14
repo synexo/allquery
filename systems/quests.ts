@@ -18,6 +18,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor } from '../engine/world.js';
+import { tierHooks } from '../engine/tiers.js';
 import type { QuestRecord } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
@@ -26,7 +27,6 @@ import { draw, int, stream } from '../engine/streams.js';
 import { cap, compass, distWord, list } from '../engine/text.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
-import { remember } from '../engine/tiers.js';
 import { v3 } from './survival.js';
 import { recordDeed } from '../engine/rumours.js';
 import { giveCure } from './society.js';
@@ -158,7 +158,6 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
   const cur = localCurrency(c, a?.genre, hx, hy);
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' });
   like(c, q.actor, 20);
-  remember(c, { id: q.actor }, 'helped with ' + N.word, 2);
   recordDeed(c, 'finish-need', q.actorName);
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
   return out;
@@ -349,3 +348,6 @@ export const questsSystem: System = {
   tick,
   present,
 };
+
+/** A person with an open need is caught up in the world's events (engine/tiers.ts). */
+tierHooks.push((c, a) => needOf(c, a) !== null);

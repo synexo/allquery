@@ -40,9 +40,6 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found in stage 3
 
-- **Decisions for Joseph before stage 3 ships to players**: the patent check on actor memory and promotion
-  (built, off by default: `ALLQUERY_ACTOR_MEMORY`), the business model, and the stance on real-money trade.
-  Nothing in the code sells anything or connects coin to real money. Still open after stage 4.
 - **People never move**: schedules decide whether a person is in, not where they walk. A lost-animal quest
   finishes only when its owner is home, so field-folk can't be paid by day.
 - **Needs are one at a time and one kind each** (lost animal, cull, deliver, fetch). Chains of needs, needs

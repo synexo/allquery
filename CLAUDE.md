@@ -101,8 +101,10 @@ Read it all before changing anything. When you learn something the next session 
 - **People** stay put; schedules (`engine/schedule.ts`) say whether they're in. Opinions are
   `opinion:<player>` on the person (`engine/opinion.ts`). Needs (`systems/quests.ts`) must be made real or
   the person has none.
-- **Actor tiers** (`engine/tiers.ts`): memory and promotion run only with `actorMemory` on
-  (`ALLQUERY_ACTOR_MEMORY=on` on the server). Keep it off until Joseph has had the patent check.
+- **Actor tiers** (`engine/tiers.ts`): a compute budget, nothing more. People caught up in a world event (an open
+  need, an illness; systems say so through `tierHooks`) are near-player; `recall` is gossip from the news that
+  reached the region. On by default on the server (`ALLQUERY_ACTOR_MEMORY=off` turns it off). Read the rules in
+  "Actors and the Nemesis patent" below before you touch people, creatures, ecology or anything that ranks them.
 - **Set pieces** in core start at v3 (`packs/setpieces/core-v3.json`).
 
 ## How the world works (stage 4, generator v4)
@@ -206,7 +208,7 @@ npm run sim -- --turns 2000     # bot players
 npm run golden:browsers         # cross-browser hashes (needs: npx playwright install chromium firefox webkit)
 npm run operator -- <session> <seed> inspect 0,0,0   # operator console (usage at the top of scripts/operator.ts)
 npm run reconcile                # nightly: conservation over every save in ./data (exit 1 on problems)
-ALLQUERY_ACTOR_MEMORY=on npm start   # actor memory and promotion (off by default; see stage 3)
+ALLQUERY_ACTOR_MEMORY=off npm start  # actor tiers and gossip off (on by default; see stage 3)
 npm run contact                  # contact sheets of every art kit, as PNG and text, in ./contact
 npm run intent -- "grab the rock"   # what the advisor's intent model makes of some words (--check: accuracy)
 ```
@@ -293,7 +295,47 @@ generation). 3. `npm run lock`. 4. `npm run check`. 5. After a version bump, `np
 | Safe newcomer starts | **Partly**: lawful sanctuary start, and the guide steers newcomers toward the nearest settlement; spreading newcomers over many starts needs shared worlds (stage 7) |
 | Rule for shared finite things | **Partly**: shop stock is shared or per player (`stock` on kinds) with contention tests; full enforcement when worlds are shared (stage 7) |
 
+## Actors and the Nemesis patent
+
+US 10,926,179 (the "Nemesis system", until about 2036, with continuations) claims a game in which an encounter
+between the player and one hostile NPC changes the parameters of a second hostile NPC, and the game shows that
+change. Joseph's decision: design widely around it, so that nothing here is believed to fall under its claims.
+There is no review step; these rules are the design, and every session keeps to them.
+
+1. **No knock-on from a fight.** An encounter between a player and a hostile creature or actor never changes
+   the stats, rank, title, name, abilities or tier of any *other* hostile creature or actor. Fighting changes only
+   in-fight state on the one fought (`hp`, `angry`, `held`, `dead`). A lair's next occupant is drawn fresh with
+   its kind's stats.
+2. **No personal memory of players.** No actor keeps a record of encounters with a player. People know players
+   only through public news (`engine/rumours.ts`: the same for everyone in a region, blurred by distance and
+   hidden by disguise), an opinion number (`engine/opinion.ts`) and needs met.
+3. **Promotion only from the world.** Anyone rises (a tier, a throne, a title) only from world needs and events:
+   vacancies, succession, needs, illness, disasters. Never because they fought, beat, killed or survived a player.
+4. **No rivals on screen.** No ranking, chart or hierarchy of enemies or rivals; no taunts, scars or rematch
+   hooks tied to a past fight.
+5. **Hostiles don't answer deeds.** Hostile creatures never react to what a player did to other creatures.
+   Ecology (`systems/ecology.ts`) counts only prey that is wary, tame or curious, never territorial or a predator.
+6. **Tier is a budget.** It decides how much simulation someone gets (`budget()`), never what they are.
+
+If a feature seems to need any of these (a nemesis, a grudge, a rival who grows), it is out. `tests/tiers.test.ts`
+holds a test for each rule; keep them passing and add one when you add anything that touches people or creatures.
+
 ## Decisions already made
+
+- Play is in English only for now. Languages are an in-world concept (real and invented) for flavour and
+  mechanics (`engine/lore.ts`, tongues); players aren't expected to learn them.
+- No business model yet (later perhaps a subscription or cosmetics). Nothing in the game is ever sold for real
+  money, and coin never connects to real money.
+- **Characters start generic (stage 6, games at v6 and later).** The game still picks an origin (background,
+  stat leanings, abilities). Race, gender and physical look start unknown and the class shows as none; the first
+  time the character sees themselves (a mirror, still water, any reflection) the player chooses them. Origins that
+  are really a kind of being (elf-kin, mutant, synthetic, god-born) become race choices there instead of being
+  picked at the start. Characters made before v6 keep what they have.
+- **PvP is opt-in, everywhere.** No player can attack another player who hasn't opted in, in any zone, lawless
+  ones included. Local law can still punish PvP between two players who have both opted in. Stage 7's gate tests it.
+- **Players talk (stage 7)**: say and shout nearby, private messages between players, party and guild channels,
+  and in-world letters that reach players who are offline. All of it goes through `engine/moderation.ts`, the
+  server's rate limits, and stores player ids, never names.
 
 - TypeScript 5, Node 20+, npm, vitest, esbuild, ajv, Playwright (CI only). No runtime dependencies.
 - Generator v1 is a clean start; the stage-0 prototype's worlds and saves were not carried over.

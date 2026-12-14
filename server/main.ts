@@ -43,8 +43,8 @@ const registry = registryFrom(packFiles);
 mkdirSync(join(DATA, 'sessions'), { recursive: true });
 const secretKey = loadSecretKey(DATA);
 const DISABLED = (process.env.ALLQUERY_DISABLE ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-/** Actor memory and promotion stay off until an operator sets ALLQUERY_ACTOR_MEMORY=on (after the patent check). */
-const ACTOR_MEMORY = process.env.ALLQUERY_ACTOR_MEMORY === 'on';
+/** Actor tiers and gossip (engine/tiers.ts) are on unless an operator sets ALLQUERY_ACTOR_MEMORY=off. */
+const ACTOR_MEMORY = process.env.ALLQUERY_ACTOR_MEMORY !== 'off';
 const HELLO: Hello = { name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash() };
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
