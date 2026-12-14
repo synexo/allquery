@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/materials.schema.json",
+  "pack": "core",
+  "kind": "materials",
+  "since": 2,
+  "description": "Materials: a material tag implies others, which action rules read (wood burns, glass breaks).",
+  "entries": [
+    {
+      "id": "wood",
+      "word": "wooden",
+      "implies": [
+        "flammable",
+        "cuttable"
+      ]
+    },
+    {
+      "id": "cloth",
+      "word": "cloth",
+      "implies": [
+        "flammable",
+        "cuttable"
+      ]
+    },
+    {
+      "id": "paper",
+      "word": "paper",
+      "implies": [
+        "flammable",
+        "cuttable"
+      ]
+    },
+    {
+      "id": "plant",
+      "word": "green",
+      "implies": [
+        "flammable",
+        "cuttable"
+      ]
+    },
+    {
+      "id": "leather",
+      "word": "leather",
+      "implies": [
+        "cuttable"
+      ]
+    },
+    {
+      "id": "tallow",
+      "word": "tallow",
+      "implies": [
+        "flammable"
+      ]
+    },
+    {
+      "id": "fungus",
+      "word": "soft",
+      "implies": [
+        "cuttable"
+      ]
+    },
+    {
+      "id": "glass",
+      "word": "glass",
+      "implies": [
+        "brittle"
+      ]
+    },
+    {
+      "id": "mineral",
+      "word": "crystalline",
+      "implies": [
+        "brittle"
+      ]
+    },
+    {
+      "id": "stone",
+      "word": "stone"
+    },
+    {
+      "id": "metal",
+      "word": "metal"
+    },
+    {
+      "id": "rubber",
+      "word": "rubber",
+      "implies": [
+        "flammable"
+      ]
+    }
+  ]
+}

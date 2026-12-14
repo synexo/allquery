@@ -9,6 +9,8 @@ import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.j
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
+import type { ActionDef } from '../engine/types.js';
+import { askPerson } from './people.js';
 
 /** Where a thing in scope is right now, for a transfer's `from`. */
 const placeOf = (c: GameContext, s: ScopeItem) => (s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key());
@@ -52,6 +54,7 @@ function ask(c: GameContext, topic: string[]): Line[] {
   const p = c.actorHere();
   if (!p) return say('text', 'There is nobody here to ask.');
   const [x, y] = c.pos(), W = c.world, R = W.regionOf(x, y);
+  if (p.person) return askPerson(c, p, topic);
   const reply = (s: string) => say('npc', p.name + ' says, "' + s + '"');
   c.q('knows(actor ' + p.name + ', ' + (topic.join(' ') || 'nothing') + ')');
   if (!topic.length) return reply('Ask me about something, then.');
@@ -94,13 +97,38 @@ function mapView(c: GameContext): Line[] {
   return [{ t: 'pre', s: rows.join('\n') }, { t: 'dim', s: '@ you  o a site  " meadow  t woods  T forest  n hills  ^ crags  ~ water' + (pz !== 0 ? '  (you are ' + (pz < 0 ? 'below' : 'above') + ' ground)' : '') }];
 }
 
-function help(c: GameContext): Line[] {
-  const verbs = c.registry.all<VerbDef>('verbs').filter((v) => v.help && !v.meta).map((v) => v.help!);
-  return [
+/** Words for a rule's tags in help ("flammable things", "needs fire"). */
+const tagWords = (tags: string[]) => list(tags.map((t) => t.replace(/-/g, ' ')));
+
+/** What a verb's rules do, in words, read from packs/actions. */
+function ruleHelp(c: GameContext, verb: string): string[] {
+  return c.registry.all<ActionDef>('actions').filter((r) => r.verb === verb).map((r) =>
+    cap(verb) + ' works on things that are ' + tagWords(r.needs) + (r.not?.length ? ' (not ' + tagWords(r.not).replace(' and ', ' or ') + ')' : '')
+    + (r.tool ? ', if you have something ' + tagWords(r.tool).replace(' and ', ' or ') + ' with you' : '')
+    + (r.place ? ', where there is ' + tagWords(r.place).replace(' and ', ' or ') : '')
+    + ': ' + (r.effect.becomes ? 'it becomes ' + r.effect.becomes : r.effect.state ? 'it becomes ' + c.registry.get<import('../engine/types.js').StateDef>('states', r.effect.state)?.word : 'it changes') + (r.effect.yields?.length ? ', and you get ' + list(r.effect.yields.map((k) => an(k))) : '') + '.');
+}
+
+/** Help is generated from the verbs and action rules in the packs, so new packs document themselves. */
+function help(c: GameContext, i: Intent): Line[] {
+  const verbs = c.registry.all<VerbDef>('verbs').filter((v) => v.help && !v.meta);
+  const want = i.object.join(' ');
+  if (want) {
+    const v = verbs.find((x) => x.id === want || x.words.includes(want));
+    if (!v) return say('text', 'There is no command called ' + want + '. Type help to see them all.');
+    const out: Line[] = [{ t: 'title', s: v.help! }, { t: 'text', s: 'You can also say: ' + list(v.words.map((w) => '"' + w + '"')).replace(' and ', ' or ') + '.' }];
+    for (const r of ruleHelp(c, v.id)) out.push({ t: 'text', s: r });
+    return out;
+  }
+  const rules = new Set(c.registry.all<ActionDef>('actions').map((r) => r.verb));
+  const plain = verbs.filter((v) => !rules.has(v.id)).map((v) => v.help!);
+  const out: Line[] = [
     { t: 'title', s: 'Things you can try' },
-    { t: 'text', s: list(verbs) + '. Directions: n, s, e, w, up, down.' },
-    { t: 'dim', s: 'seed <word> starts a different world. reset forgets your changes to this one.' },
+    { t: 'text', s: list(plain) + '. Directions: n, s, e, w, up, down.' },
   ];
+  if (c.version >= 2 && rules.size) out.push({ t: 'text', s: 'Things you can do to things: ' + list(verbs.filter((v) => rules.has(v.id)).map((v) => v.help!)) + '. Type help and a command, such as help burn, to see what it works on.' });
+  out.push({ t: 'dim', s: 'seed <word> starts a different world. reset forgets your changes to this one.' });
+  return out;
 }
 
 export const coreSystem: System = {
@@ -150,6 +178,7 @@ export const coreSystem: System = {
       const o = r.list[0]!.o;
       c.player.last = o.id;
       c.q('describe(object ' + o.id + ', writing)');
+      if (o.readable && o.facts) c.learn(o.facts);
       return say('text', o.readable && o.text ? o.text : 'There is nothing written on the ' + o.name + '.');
     },
     talk: (c) => {
@@ -157,6 +186,7 @@ export const coreSystem: System = {
       if (!p) return say('text', 'You say hello. Nobody answers.');
       c.q('greet(actor ' + p.name + ')');
       const t = c.registry.require<TraitDef>('traits', p.trait);
+      if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
       return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about water, or about this place.' }];
     },
     ask: (c, i) => ask(c, i.topic ?? []),
@@ -201,7 +231,7 @@ export const coreSystem: System = {
       c.record({ op: 'report', target, text });
       return say('text', 'Thank you. A moderator will look at it.');
     },
-    help: (c) => help(c),
+    help: (c, i) => help(c, i),
   },
   effects: {
     /** Put new things into rooms players have already seen. */

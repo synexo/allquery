@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 2,
+  "description": "High fantasy: wild magic, old kingdoms, gods and bells. Strong where magic runs high and machines are few.",
+  "entries": [
+    {
+      "id": "high-fantasy",
+      "name": "high fantasy",
+      "axes": {
+        "magic": 1.6,
+        "tech": -1.1
+      },
+      "costumes": {
+        "currency": "silver crowns",
+        "healer": "cleric",
+        "light": "witchlight",
+        "energy": "mana",
+        "vessel": "griffon",
+        "threat": "dragons",
+        "ruler": "the old king",
+        "faith": "the Bright Ones"
+      },
+      "air": [
+        "A faint chime hangs in the air, like a bell rung far away.",
+        "Wisps of pale blue light drift between the stalks and vanish.",
+        "The air tastes faintly of thunder, though the sky is clear.",
+        "High above, something with great wings turns on the wind."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "healing herb",
+          "chance": 0.03
+        },
+        {
+          "kind": "rune blade",
+          "chance": 0.004
+        },
+        {
+          "kind": "map scrap",
+          "chance": 0.008
+        },
+        {
+          "kind": "tinderbox",
+          "chance": 0.008
+        }
+      ],
+      "settlement": {
+        "chance": 0.55,
+        "names": "place",
+        "word": "village",
+        "square": "The market square",
+        "street": "A cobbled street",
+        "lines": [
+          "Timber houses lean together around a well, their eaves hung with charms.",
+          "Smoke rises from carved chimneys, and somewhere a smith is hammering.",
+          "Banners in faded colours hang from the gables."
+        ],
+        "buildings": [
+          "timber hall",
+          "well",
+          "market stall",
+          "shrine bell"
+        ],
+        "trades": [
+          {
+            "id": "smiths",
+            "word": "smiths",
+            "kind": "anvil"
+          },
+          {
+            "id": "weavers",
+            "word": "weavers",
+            "kind": "loom"
+          },
+          {
+            "id": "brewers",
+            "word": "brewers",
+            "kind": "brewing vat"
+          },
+          {
+            "id": "herbalists",
+            "word": "herbalists",
+            "kind": "drying rack"
+          }
+        ],
+        "elder": "alderman",
+        "residents": [
+          "smith",
+          "weaver",
+          "innkeeper",
+          "cleric",
+          "farmer"
+        ]
+      },
+      "road": {
+        "title": "The king's road",
+        "line": "A cobbled road runs {dirs}, its stones worn smooth by centuries of feet."
+      },
+      "people": [
+        "knight-errant",
+        "wandering-mage",
+        "herbalist",
+        "pedlar"
+      ]
+    }
+  ]
+}

@@ -19,3 +19,7 @@ export * from './coords.js';
 export * from './secrets.js';
 export * from './sha256.js';
 export * from './moderation.js';
+export * from './genre.js';
+export * from './places.js';
+export * from './guide.js';
+export * from './advisor.js';

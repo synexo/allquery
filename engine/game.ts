@@ -12,10 +12,12 @@ import type { Secrets } from './secrets.js';
 import { createParser, isError, type Intent, type Parser } from './grammar.js';
 import type { Registry } from './packs.js';
 import { CODE_GENERATOR_VERSION } from './version.js';
-import { combineSystems, type Line, type System } from './systems.js';
+import { combineSystems, handlerFor, type Line, type System } from './systems.js';
+import { guideAfter } from './guide.js';
+import { advise } from './advisor.js';
 import { an, cap, compass, list, things } from './text.js';
 import { h32, type Rng } from './hash.js';
-import type { BiomeDef, EventDef, LatentDef, TraitDef } from './types.js';
+import type { BiomeDef, EventDef, LatentDef, TraitDef, StateDef, GenreDef } from './types.js';
 import { pick } from './streams.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -30,13 +32,23 @@ export interface Player {
   seen: Record<string, 1>;
   last: string | null;
   woke: boolean;
+  /** Places this player has been told about or read of (index entry ids). Seen places count by themselves. */
+  known?: Record<string, 1>;
+  /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
+  guide?: { done: string[]; shown: number; last: number; off?: boolean };
 }
+
+/** A line the game could not answer well, for designers (the gap log). Never world state. */
+export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
+export const GAP_LIMIT = 200;
 
 export interface Save {
   format: typeof SAVE_FORMAT;
   seed: string;
   player: Player;
   deltas: Delta[];
+  /** The gap log: unmatched phrases and badly answered questions (capped, newest kept). */
+  gaps?: Gap[];
 }
 
 /** A new save for one character. `playerId` must be unique and permanent (a random UUID). */
@@ -73,7 +85,9 @@ export function createGame(save: Save, opts: GameOptions) {
   const secrets = opts.secrets ?? null;
   const disabled = new Set(opts.disabled ?? []);
   const invKey = 'inv:' + player.id;
-  const { actions, effects } = combineSystems(opts.systems);
+  const combined = combineSystems(opts.systems);
+  const { effects } = combined;
+  const gaps: Gap[] = structuredClone(save.gaps ?? []);
   const parser: Parser = createParser(reg);
   let Q: string[] = [];
   const q = (s: string) => { Q.push(s); };
@@ -110,6 +124,18 @@ export function createGame(save: Save, opts: GameOptions) {
   const nameOfPlayer = (id: string) => store.displayName(id) ?? (id === player.id ? 'you' : 'someone');
 
   // ---- read = generate, then apply deltas ----
+  /** A thing as it is now: generated, then its state (lit, cut, full...) applied from the deltas. */
+  function thing(id: string): Thing | null {
+    const o = W.object(id);
+    if (!o) return null;
+    const st = store.prop(id, 'state');
+    if (typeof st !== 'string') return o;
+    const S = reg.get<StateDef>('states', st);
+    if (!S) return o;
+    const tags = o.tags.filter((t) => !(S.removes ?? []).includes(t)).concat((S.adds ?? []).filter((t) => !o.tags.includes(t)));
+    return { ...o, tags: [...tags, st], name: S.word + ' ' + o.name, examine: o.examine + (S.examine ? ' ' + S.examine : '') };
+  }
+  const things2 = (ids: string[]) => ids.map(thing).filter((t): t is Thing => !!t);
   function roomThings(k: string): Thing[] {
     const [x, y, z] = k.split(',').map(Number) as [number, number, number];
     const rm = W.room(x, y, z);
@@ -117,15 +143,15 @@ export function createGame(save: Save, opts: GameOptions) {
     for (const id of store.spawnedAt(k)) if (!store.moved(id) && !ids.includes(id)) ids.push(id);
     for (const id of store.movedInto(k)) if (!ids.includes(id)) ids.push(id);
     q('generate room(' + k + ') + deltas');
-    return ids.map(W.object).filter((o): o is Thing => !!o);
+    return things2(ids);
   }
   function contentsOf(o: Thing): Thing[] {
     const ids = o.contents.filter((id) => !store.moved(id));
     for (const id of store.movedInto(o.id)) if (!ids.includes(id)) ids.push(id);
-    return ids.map(W.object).filter((t): t is Thing => !!t);
+    return things2(ids);
   }
   const isOpen = (o: Thing) => o.alwaysOpen || store.prop(o.id, 'open') === true;
-  const inventory = () => store.movedInto(invKey).map(W.object).filter((t): t is Thing => !!t);
+  const inventory = () => things2(store.movedInto(invKey));
 
   function scope(): ScopeItem[] {
     const out: ScopeItem[] = [];
@@ -167,10 +193,13 @@ export function createGame(save: Save, opts: GameOptions) {
     const L: Line[] = [];
     const B = W.biomeDef(rm.biome);
     const sp = rm.setpiece ? reg.get<import('./types.js').SetpieceDef>('setpieces', rm.setpiece) : undefined;
-    const title = store.nameOf(k)?.text ?? sp?.title ?? cap(B.label);
+    const v2title = rm.settlement ? (rm.settlement.square ? reg.require<GenreDef>('genres', rm.genre!).settlement.square + ' of ' + rm.settlement.name : reg.require<GenreDef>('genres', rm.genre!).settlement.street + ' in ' + rm.settlement.name)
+      : rm.road ? reg.require<GenreDef>('genres', rm.genre!).road.title : undefined;
+    const title = store.nameOf(k)?.text ?? sp?.title ?? v2title ?? cap(B.label);
     L.push({ t: 'title', s: title + ' · ' + (z < 0 ? 'beneath ' : '') + R.name });
     let text = rm.line + (rm.more ? ' ' + rm.more : '');
     if (rm.site && z === 0) text += ' ' + rm.site.desc;
+    if (rm.v >= 2 && z === 0) text += describeV2(rm);
     if (z === 0) { const ph = phase(); if (ph !== 'day') text += ' ' + W.phrases('phase.' + ph)[0]; }
     L.push({ t: 'text', s: text });
     if (z === 1) {
@@ -180,7 +209,7 @@ export function createGame(save: Save, opts: GameOptions) {
       L.push({ t: 'text', s: 'From up here you can see the lands around: ' + list(sights) + '.' + (lm && lm.d > 0 ? ' Far to the ' + compass(lm.x - x, lm.y - y) + ' you make out the ' + lm.name + ' of ' + lm.region + '.' : '') });
       q('vista(region ' + R.rx + ',' + R.ry + ' + 4 neighbours)');
     }
-    if (rm.actor) L.push({ t: 'npc', s: rm.actor.name + ', a ' + rm.actor.trait + ' ' + rm.actor.role + ', is here.' });
+    if (rm.actor) L.push({ t: 'npc', s: rm.actor.name + ', a ' + rm.actor.trait + ' ' + rm.actor.role + (rm.actor.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
     const objs = roomThings(k);
     if (objs.length) L.push({ t: 'text', s: 'You notice ' + things(objs) + '.' });
     for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: 'In the ' + o.name + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
@@ -194,6 +223,25 @@ export function createGame(save: Save, opts: GameOptions) {
     L.push({ t: 'exits', s: open.length ? 'You can go ' + list(open) + '.' : 'There is no obvious way on.' });
     if (full) blocked.forEach((d) => L.push({ t: 'dim', s: ex[d]!.blocked + ' lies ' + name(d) + '.' }));
     return L;
+  }
+
+  /** What version 2 adds to a room's description: settlement, road, force and air, all read from the room's facts. */
+  function describeV2(rm: ReturnType<World['room']>): string {
+    let t = '';
+    const G = rm.genre ? reg.require<GenreDef>('genres', rm.genre) : null;
+    if (!G) return t;
+    if (rm.settlement) {
+      const st = rm.settlement;
+      if (st.square) t += ' ' + pick(W.streamFor('describe', rm.key, 'settlement'), G.settlement.lines) + ' This is ' + st.name + ', a ' + st.word + ' known for its ' + st.trade + '.';
+      else t += ' The houses of ' + st.name + ' stand close around you.';
+    }
+    if (rm.road) {
+      const dirs = rm.road.links.map((c) => { const [x, y] = c.split(',').map(Number) as [number, number]; return compass(x - rm.x, y - rm.y); });
+      t += ' ' + G.road.line.replace('{dirs}', list([...new Set(dirs)]));
+    }
+    if (rm.force) t += ' ' + reg.require<import('./types.js').ForceDef>('forces', rm.force).line;
+    if (rm.air) t += ' ' + rm.air;
+    return t;
   }
 
   function move(d: string): Line[] {
@@ -230,22 +278,51 @@ export function createGame(save: Save, opts: GameOptions) {
     return Object.keys(player.seen).filter((k) => k.endsWith(',0')).sort();
   }
 
+  /** Write to the gap log: something a player typed or asked that the game could not answer well. */
+  function gap(kind: Gap['kind'], text: string): void {
+    gaps.push({ kind, text: text.slice(0, 120), at: key(), v: W.room(...pos()).v, turn: player.turn });
+    if (gaps.length > GAP_LIMIT) gaps.splice(0, gaps.length - GAP_LIMIT);
+  }
+  /** Remember that the player now knows of a place (told, or read). */
+  function learn(ids: string[]): void {
+    if (!ids.length) return;
+    player.known ??= {};
+    for (const id of ids) player.known[id] = 1;
+  }
+
+  // ---- player aliases: a phrase a player confirmed maps to a command, for them only ----
+  let aliasMemo: { n: number; map: Map<string, string> } | null = null;
+  function aliases(): Map<string, string> {
+    if (aliasMemo && aliasMemo.n === store.log.length) return aliasMemo.map;
+    const map = new Map<string, string>();
+    for (const d of store.log) {
+      if (d.op !== 'alias' || d.by !== player.id) continue;
+      const a = d as unknown as { phrase: string; command: string };
+      if (a.command) map.set(a.phrase, a.command); else map.delete(a.phrase);
+    }
+    aliasMemo = { n: store.log.length, map };
+    return map;
+  }
+  const aliasKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, '').replace(/\s+/g, ' ').trim();
+
   const ctx = {
     world: W, store, player, registry: reg, version, parser, clock, secrets, invKey,
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
-    regionSize: REGION_SIZE,
+    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey,
   };
 
   function act(intent: Intent): Line[] {
     if (disabled.has(intent.verb)) return [{ t: 'text', s: 'That is switched off for now.' }];
-    const h = actions.get(intent.verb);
+    const h = handlerFor(combined, opts.systems, intent.verb, reg);
     if (!h) return [{ t: 'text', s: 'You can\'t do that yet.' }];
-    return h.fn(ctx, intent);
+    return h(ctx, intent);
   }
 
   function command(input: string): { lines: Line[]; queries: string[] } {
     Q = [];
+    const alias = aliases().get(aliasKey(input));
+    if (alias) { q('alias(' + aliasKey(input) + ' → ' + alias + ')'); input = alias; }
     const parsed = parser.parse(input);
     let out: Line[] = [];
     if (!player.woke) {
@@ -254,17 +331,26 @@ export function createGame(save: Save, opts: GameOptions) {
       player.seen[key()] = 1;
       out.push({ t: 'dim', s: 'You open your eyes.' });
       const first = parsed[0];
-      if (!first || isError(first) || first.verb === 'look') { out = out.concat(describe(true)); player.turn++; return { lines: out, queries: Q }; }
+      if (!first || isError(first) || first.verb === 'look') {
+        out = out.concat(describe(true));
+        player.turn++;
+        if (version >= 2) out.push(...guideAfter(ctx, 'look', out));
+        return { lines: out, queries: Q };
+      }
     }
     for (const p of parsed.slice(0, 5)) {
       if (isError(p)) {
         out.push({ t: 'text', s: 'I don\'t know the word "' + p.word + '".' + (p.suggestions.length ? ' Did you mean ' + list(p.suggestions.map((s) => s.toUpperCase())).replace(' and ', ' or ') + '?' : ' Type help for ideas.') });
+        if (version >= 2) { gap('unmatched', p.raw); out.push(...advise(ctx, p.raw, null)); }
         continue;
       }
       if (p.meta) { out.push({ t: 'meta', s: p.verb, arg: p.text.trim().split(/\s+/).join('-') }); continue; }
-      out = out.concat(act(p));
+      const res = act(p);
+      out = out.concat(res);
+      if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
       out = out.concat(fireEvents());
+      if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }
     return { lines: out, queries: Q };
   }
@@ -291,7 +377,8 @@ export function createGame(save: Save, opts: GameOptions) {
     command, scene, world: W, store, player, version, parser, ctx,
     deltaCount: () => store.changeCount(),
     address: () => { const [x, y, z] = pos(), R = W.regionOf(x, y); return { region: R.name, rx: R.rx, ry: R.ry, x, y, z, v: R.v }; },
-    save: (): Save => ({ format: SAVE_FORMAT, seed: save.seed, player: structuredClone(player), deltas: store.toJSON() }),
+    save: (): Save => ({ format: SAVE_FORMAT, seed: save.seed, player: structuredClone(player), deltas: store.toJSON(), ...(gaps.length ? { gaps: structuredClone(gaps) } : {}) }),
+    gaps: () => gaps,
     act,
   };
 }

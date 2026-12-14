@@ -12,8 +12,12 @@ import type { Intent } from './grammar.js';
 import type { EventDef, EventEffect } from './types.js';
 import type { GameContext } from './game.js';
 
-export type LineType = 'title' | 'text' | 'dim' | 'npc' | 'exits' | 'pre' | 'meta' | 'event';
-export interface Line { t: LineType; s: string; arg?: string }
+export type LineType = 'title' | 'text' | 'dim' | 'npc' | 'exits' | 'pre' | 'meta' | 'event' | 'hint' | 'suggest';
+/**
+ * One line of output. `opts` (on 'suggest' lines) are real commands a client may
+ * offer as taps; the text always says the same thing for clients that can't.
+ */
+export interface Line { t: LineType; s: string; arg?: string; opts?: string[] }
 
 export type ActionHandler = (ctx: GameContext, intent: Intent) => Line[];
 export type EffectHandler = (ctx: GameContext, effect: EventEffect, event: EventDef) => Line[];
@@ -27,6 +31,22 @@ export interface System {
   actions?: Record<string, ActionHandler>;
   /** Event effect type (from packs/events) to handler. */
   effects?: Record<string, EffectHandler>;
+  /**
+   * Verbs this system handles by reading pack data rather than with a handler of
+   * their own (e.g. every verb that has a rule in packs/actions). Returns true
+   * for a verb it takes. Lets a pack add a verb with no code at all.
+   */
+  claims?: (verb: string, registry: import('./packs.js').Registry) => boolean;
+  /** The handler for claimed verbs. */
+  rules?: ActionHandler;
+}
+
+/** The handler for a verb: a system's own handler first, then a system that claims it from pack data. */
+export function handlerFor(combined: ReturnType<typeof combineSystems>, systems: System[], verb: string, registry: import('./packs.js').Registry): ActionHandler | undefined {
+  const own = combined.actions.get(verb);
+  if (own) return own.fn;
+  for (const s of systems) if (s.rules && s.claims?.(verb, registry)) return s.rules;
+  return undefined;
 }
 
 export function combineSystems(systems: System[]) {

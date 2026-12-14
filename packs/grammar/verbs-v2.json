@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 2,
+  "description": "Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules.",
+  "entries": [
+    {
+      "id": "burn",
+      "words": [
+        "burn",
+        "ignite",
+        "set fire to",
+        "torch"
+      ],
+      "args": "object",
+      "help": "burn <thing>"
+    },
+    {
+      "id": "cut",
+      "words": [
+        "cut",
+        "chop",
+        "slice",
+        "saw",
+        "hack"
+      ],
+      "args": "object",
+      "help": "cut <thing>"
+    },
+    {
+      "id": "break",
+      "words": [
+        "break",
+        "smash",
+        "shatter"
+      ],
+      "args": "object",
+      "help": "break <thing>"
+    },
+    {
+      "id": "light",
+      "words": [
+        "light",
+        "kindle"
+      ],
+      "args": "object",
+      "help": "light <thing>"
+    },
+    {
+      "id": "douse",
+      "words": [
+        "douse",
+        "extinguish",
+        "put out",
+        "snuff",
+        "blow out"
+      ],
+      "args": "object",
+      "help": "douse <thing>"
+    },
+    {
+      "id": "fill",
+      "words": [
+        "fill"
+      ],
+      "args": "object",
+      "help": "fill <thing>"
+    },
+    {
+      "id": "empty",
+      "words": [
+        "empty",
+        "pour out",
+        "tip out"
+      ],
+      "args": "object",
+      "help": "empty <thing>"
+    },
+    {
+      "id": "locate",
+      "words": [
+        "where is",
+        "where are",
+        "where's",
+        "which way to",
+        "locate",
+        "find"
+      ],
+      "args": "text",
+      "help": "where is <place>"
+    },
+    {
+      "id": "alias",
+      "words": [
+        "alias"
+      ],
+      "args": "text",
+      "help": "alias <phrase> = <command>"
+    },
+    {
+      "id": "unalias",
+      "words": [
+        "unalias"
+      ],
+      "args": "text"
+    },
+    {
+      "id": "hints",
+      "words": [
+        "hints",
+        "hint"
+      ],
+      "args": "text",
+      "help": "hints on|off"
+    }
+  ]
+}

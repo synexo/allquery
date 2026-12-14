@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/guide.schema.json",
+  "pack": "core",
+  "kind": "guide",
+  "since": 2,
+  "description": "The guided first hour: goals in order, each with a hint. Hints fade as the player learns.",
+  "entries": [
+    {
+      "id": "look",
+      "order": 1,
+      "verbs": [
+        "look"
+      ],
+      "hint": "Type look to see where you are, or just press Enter."
+    },
+    {
+      "id": "examine",
+      "order": 2,
+      "verbs": [
+        "examine",
+        "read"
+      ],
+      "hint": "Look closer at something you notice: examine and its name, for example examine the stone.",
+      "when": "things"
+    },
+    {
+      "id": "move",
+      "order": 3,
+      "verbs": [
+        "go",
+        "climb",
+        "enter"
+      ],
+      "hint": "Walk somewhere: north, south, east or west, or just n, s, e, w."
+    },
+    {
+      "id": "take",
+      "order": 4,
+      "verbs": [
+        "take"
+      ],
+      "hint": "Pick something up with take, for example take the stick.",
+      "when": "things"
+    },
+    {
+      "id": "read",
+      "order": 5,
+      "verbs": [
+        "read"
+      ],
+      "hint": "Something here has writing on it. Try read and its name.",
+      "when": "readable"
+    },
+    {
+      "id": "talk",
+      "order": 6,
+      "verbs": [
+        "talk",
+        "ask"
+      ],
+      "hint": "Someone is here. Say hello with talk.",
+      "when": "actor"
+    },
+    {
+      "id": "ask",
+      "order": 7,
+      "verbs": [
+        "ask"
+      ],
+      "hint": "People know things about their home. Try ask about this place, or ask about water.",
+      "when": "actor"
+    },
+    {
+      "id": "inventory",
+      "order": 8,
+      "verbs": [
+        "inventory"
+      ],
+      "hint": "See what you carry with inventory, or just i."
+    },
+    {
+      "id": "map",
+      "order": 9,
+      "verbs": [
+        "map"
+      ],
+      "hint": "Type map to see the land you have walked."
+    },
+    {
+      "id": "locate",
+      "order": 10,
+      "verbs": [
+        "locate"
+      ],
+      "hint": "You remember places you have seen or been told about. Try where is water, or where is a village."
+    }
+  ]
+}

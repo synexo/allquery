@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
-import { PROTOCOL_VERSION } from '../engine/index.js';
+import { PROTOCOL_VERSION, currentVersion } from '../engine/index.js';
+import { loadRegistry } from '../tools/packs.js';
 
 const data = mkdtempSync(join(tmpdir(), 'allquery-test-'));
 let base = '', server: Server;
@@ -28,7 +29,7 @@ const post = (path: string, body: unknown) => fetch(base + path, { method: 'POST
 describe('server', () => {
   it('answers the version handshake', async () => {
     const h = await (await fetch(base + '/api/hello')).json();
-    expect(h).toMatchObject({ name: 'allquery', protocol: PROTOCOL_VERSION, generator: 1 });
+    expect(h).toMatchObject({ name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(loadRegistry()) });
     expect(h.packs).toMatch(/^[0-9a-f]+$/);
   });
 

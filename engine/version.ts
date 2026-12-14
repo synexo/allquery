@@ -13,4 +13,4 @@
  *
  * Every version needs an entry in CHANGELOG.md (a test checks).
  */
-export const CODE_GENERATOR_VERSION = 1;
+export const CODE_GENERATOR_VERSION = 2;
