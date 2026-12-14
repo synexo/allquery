@@ -25,6 +25,7 @@ import { farmingSystem } from './farming.js';
 import { transportSystem } from './transport.js';
 import { ecologySystem } from './ecology.js';
 import { looksSystem } from './looks.js';
+import { machinesSystem } from './machines.js';
 import { productionSystem } from './production.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem, machinesSystem];

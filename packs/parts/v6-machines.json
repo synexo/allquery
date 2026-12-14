@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 6,
+  "description": "Pictures for machines (version 6), and the glow of a powered network.",
+  "entries": [
+    {
+      "id": "thing:water-wheel",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..kkkk..",
+        ".k1kk1k.",
+        "k1k11k1k",
+        "kk1aa1kk",
+        "kk1aa1kk",
+        "k1k11k1k",
+        ".k1kk1k.",
+        "22kkkk22"
+      ],
+      "kinds": [
+        "water wheel"
+      ]
+    },
+    {
+      "id": "thing:windmill",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "1..k..1.",
+        ".1.k.1..",
+        "..1k1...",
+        "kkkakkkk",
+        "..1k1...",
+        ".1kak1..",
+        "1.kak.1.",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "windmill"
+      ]
+    },
+    {
+      "id": "thing:sun-panel",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "kkkkkkkk",
+        "k1k1k1kk",
+        "kk1k1k1k",
+        "k1k1k1kk",
+        "kkkkkkkk",
+        "...aa...",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "sun panel"
+      ]
+    },
+    {
+      "id": "thing:ley-stone",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "..k11k..",
+        "..k1ak..",
+        "..ka1k..",
+        "..k11k..",
+        "..k1ak..",
+        ".kkkkkk.",
+        "22222222"
+      ],
+      "kinds": [
+        "ley stone"
+      ]
+    },
+    {
+      "id": "thing:lamp-post",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..kkkk..",
+        "..k11k..",
+        "..k11k..",
+        "...kk...",
+        "...aa...",
+        "...aa...",
+        "...aa...",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "lamp post"
+      ]
+    },
+    {
+      "id": "thing:pump",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "kkkk....",
+        "...ka...",
+        "..kkkk..",
+        "..kaak..",
+        "..kaak..",
+        "..kaak..",
+        "2kkkkkk2"
+      ],
+      "kinds": [
+        "pump"
+      ]
+    },
+    {
+      "id": "overlay:machine:powered",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "1......1",
+        ".1....1.",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".1....1.",
+        "1......1"
+      ],
+      "mark": "machine:powered"
+    }
+  ]
+}

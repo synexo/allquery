@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of machines (version 6): joining machines with a cord, and seeing what a network gives.",
+  "entries": [
+    {
+      "id": "connect",
+      "words": [
+        "connect",
+        "link up",
+        "hook up",
+        "wire up",
+        "lay a cord",
+        "run a cable",
+        "plug in",
+        "join up"
+      ],
+      "args": "direction",
+      "help": "connect <direction> (lay a cord to the machine next door)"
+    },
+    {
+      "id": "disconnect",
+      "words": [
+        "disconnect",
+        "unplug",
+        "unhook",
+        "cut the cord"
+      ],
+      "args": "direction",
+      "help": "disconnect [direction] (take the cord back)"
+    },
+    {
+      "id": "power",
+      "words": [
+        "power",
+        "network",
+        "power network",
+        "how much power",
+        "is it powered"
+      ],
+      "args": "none",
+      "help": "power (what the machines here give and need)"
+    }
+  ]
+}

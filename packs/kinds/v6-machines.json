@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 6,
+  "description": "Machines (version 6): generators that give power where the place allows (water, wind, sun, a ley line) and consumers that need it (a lamp post, a pump). They are built, and joined by cords.",
+  "entries": [
+    {
+      "id": "water wheel",
+      "adjectives": [
+        "creaking",
+        "wooden"
+      ],
+      "portable": false,
+      "examine": [
+        "A wooden wheel set in the stream, its paddles turned by the water. A shaft runs out of it to take the power on."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "machine",
+        "wood",
+        "metal"
+      ],
+      "value": 10,
+      "machine": {
+        "gives": 2,
+        "when": "water"
+      }
+    },
+    {
+      "id": "windmill",
+      "adjectives": [
+        "tall",
+        "canvas-sailed"
+      ],
+      "portable": false,
+      "examine": [
+        "A tall frame of timber with sails of cloth. It turns as hard as the wind blows, and stands still in a calm."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "machine",
+        "wood",
+        "cloth"
+      ],
+      "value": 10,
+      "machine": {
+        "gives": 2,
+        "when": "wind"
+      }
+    },
+    {
+      "id": "sun panel",
+      "adjectives": [
+        "dark",
+        "glassy"
+      ],
+      "portable": false,
+      "examine": [
+        "A tilted pane of dark glass in a metal frame. It drinks bright daylight and gives it back as power."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "machine",
+        "glass",
+        "metal"
+      ],
+      "value": 10,
+      "machine": {
+        "gives": 2,
+        "when": "sun"
+      }
+    },
+    {
+      "id": "ley stone",
+      "adjectives": [
+        "humming",
+        "standing"
+      ],
+      "portable": false,
+      "examine": [
+        "A stone stood upright over a line of old power. Where the land is full of magic it hums."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "machine",
+        "stone"
+      ],
+      "value": 10,
+      "machine": {
+        "gives": 2,
+        "when": "ley"
+      }
+    },
+    {
+      "id": "lamp post",
+      "adjectives": [
+        "iron",
+        "glass-topped"
+      ],
+      "portable": false,
+      "examine": [
+        "An iron post with a glass lamp on top. With power it lights the place around it, day or night."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "machine",
+        "metal",
+        "glass"
+      ],
+      "value": 10,
+      "machine": {
+        "needs": 1,
+        "does": "light"
+      }
+    },
+    {
+      "id": "pump",
+      "adjectives": [
+        "iron",
+        "long-handled"
+      ],
+      "portable": false,
+      "examine": [
+        "An iron pump over a bored hole. With power it draws clean water up from deep down."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "machine",
+        "metal",
+        "wood"
+      ],
+      "value": 10,
+      "machine": {
+        "needs": 2,
+        "does": "water"
+      }
+    }
+  ]
+}

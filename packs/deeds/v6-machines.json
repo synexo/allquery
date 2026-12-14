@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 6,
+  "description": "Deeds of machines (version 6).",
+  "entries": [
+    {
+      "id": "connect",
+      "values": {
+        "industry": 1
+      },
+      "verbs": [
+        "built",
+        "raised"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} that runs on its own"
+      ],
+      "spreads": false
+    }
+  ]
+}

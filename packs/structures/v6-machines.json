@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/structures.schema.json",
+  "pack": "core",
+  "kind": "structures",
+  "since": 6,
+  "description": "Machines to build (version 6): each is a structure whose kind carries a machine entry that systems/machines.ts reads.",
+  "entries": [
+    {
+      "id": "water-wheel",
+      "makes": "water wheel",
+      "needs": [
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 4
+        },
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 1
+        }
+      ],
+      "text": "You set the wheel in the water and pin the shaft. The current takes it.",
+      "machine": true,
+      "tool": [
+        "sharp"
+      ]
+    },
+    {
+      "id": "windmill",
+      "makes": "windmill",
+      "needs": [
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 6
+        },
+        {
+          "tags": [
+            "cloth"
+          ],
+          "count": 2
+        }
+      ],
+      "text": "You raise the frame, lash the sails and let the wind find them.",
+      "machine": true,
+      "tool": [
+        "sharp"
+      ]
+    },
+    {
+      "id": "sun-panel",
+      "makes": "sun panel",
+      "needs": [
+        {
+          "tags": [
+            "glass"
+          ],
+          "count": 2
+        },
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 2
+        }
+      ],
+      "text": "You set the glass in its frame and tilt it toward the sky.",
+      "machine": true
+    },
+    {
+      "id": "ley-stone",
+      "makes": "ley stone",
+      "needs": [
+        {
+          "tags": [
+            "stone"
+          ],
+          "count": 4
+        }
+      ],
+      "text": "You stand the stones one on another over the line of the land. They begin to hum.",
+      "machine": true
+    },
+    {
+      "id": "lamp-post",
+      "makes": "lamp post",
+      "needs": [
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 2
+        },
+        {
+          "tags": [
+            "glass"
+          ],
+          "count": 1
+        }
+      ],
+      "text": "You raise the post and set the lamp on it. It waits for power.",
+      "machine": true
+    },
+    {
+      "id": "pump",
+      "makes": "pump",
+      "needs": [
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 3
+        },
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 1
+        }
+      ],
+      "text": "You bore down, sink the pipe and bolt the pump over it. It waits for power.",
+      "machine": true,
+      "tool": [
+        "sharp"
+      ]
+    }
+  ]
+}

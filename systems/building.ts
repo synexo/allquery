@@ -39,7 +39,7 @@ export interface StructureDef extends Entry { makes: string; needs: { tags: stri
 export const REPAIR_WOOD = 2;
 
 const weekOf = (c: GameContext) => Math.floor(worldDay(c.clock.now()) / 7);
-const structures = (c: GameContext) => c.registry.all<StructureDef>('structures');
+const structures = (c: GameContext) => c.registry.all<StructureDef>('structures').filter((S) => (S as StructureDef & { since: number }).since <= c.version);
 
 /** Structures that suit this place: no genre limit, or the room's genre among them. */
 function suited(c: GameContext): StructureDef[] {

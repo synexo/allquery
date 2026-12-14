@@ -26,6 +26,8 @@ export const v3 = (c: GameContext) => c.version >= 3;
 const regionV = (c: GameContext) => { const [x, y] = c.pos(); return c.world.regionOf(x, y).v; };
 
 /** Version 5: a built thing that gives no shelter to this player (a ruin, a home closed to them). */
+/** Version 6: later systems that give water in a room (a working pump) say so here. */
+export const waterHooks: ((c: GameContext) => boolean)[] = [];
 export const shelterHooks: ((c: GameContext, o: Thing) => boolean)[] = [];
 
 /** Shelter: underground, inside a settlement, or beside a building. */
@@ -139,7 +141,7 @@ export function drink(c: GameContext, _i: Intent): Line[] {
   }
   const [x, y, z] = c.pos();
   const rm = c.world.room(x, y, z), B = c.world.biomeDef(rm.biome);
-  const fromRoom = B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source'));
+  const fromRoom = B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source')) || c.version >= 6 && waterHooks.some((h) => h(c));
   if (!v3(c)) {
     if (fromRoom) return say('You drink. The water is cold and clean.');
     return say('There is no water here.');
