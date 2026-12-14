@@ -51,6 +51,8 @@ What each system keeps secret:
 - The server makes a 256-bit key once, in `<data>/secret.key` (mode 0600 on POSIX), or takes
   `ALLQUERY_SECRET_KEY` (64+ hex digits). Back it up with the saves: losing it changes every unrevealed secret.
 - The key never goes to clients, never appears in saves, logs or deltas, and is never served over HTTP.
+- Region shards (stage 8) run in worker threads inside the server process; the key and every character's key are
+  passed to them in memory when they start and never written anywhere.
 - In offline play (the web client running the engine itself) the browser makes its own local key. Offline
   secrets protect nothing from the person at the keyboard; that is accepted for single-player.
 
@@ -73,6 +75,14 @@ The key itself is never revealed; rotating it changes only secrets nobody has fo
 - **Per-player secret facts (stage 7)**: in a shared world a hidden cache is found once per player (its id ends in
   the finder's id), so one player finding it spoils nothing for another. Stage 7 systems add no other secret
   facts: parties, guilds, trades, petitions, duels and litter are public by nature.
+
+## Phone apps and other origins
+
+- The API answers other origins only for the phone app shells (`capacitor://localhost`, `ionic://localhost`,
+  `https://localhost`, `http://localhost`) and those listed in `ALLQUERY_ORIGINS`. No cookies are used: an account
+  token travels in the request body, so another site can't act for a player through their browser.
+- New packs dropped into the packs folder load only if they add (engine/reload.ts); anyone who can write that
+  folder can add content to the world, so keep it as private as the data folder.
 
 ## Abuse and safety
 

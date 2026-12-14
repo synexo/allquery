@@ -5,13 +5,16 @@
 import { describe, it, expect } from 'vitest';
 import {
   createCluster, createShard, localTransport, newWorldSave, manualClock, createSecrets, conservation, clashes, writeKeys,
-  shardOf, REGION_SIZE, type ShardTransport, type Delta, type CmdReply,
+  shardOf, REGION_SIZE, regionBudget, placeOf, nearby, reloadProblems, registryFrom, currentVersion, LOAD_LIMIT, BUDGET_MIN, BUDGET_MAX,
+  type ShardTransport, type Delta, type CmdReply,
 } from '../engine/index.js';
+import { readPackDir } from '../tools/packs.js';
+import { fileURLToPath } from 'node:url';
 import { coreRegistry, coreSystems, TEST_KEY } from './lib/helpers.js';
 
 const reg = coreRegistry();
 const DIRS = ['north', 'south', 'east', 'west'];
-const text = (r: { messages: { text?: string; alt?: string }[] }) => r.messages.map((m) => m.text ?? m.alt ?? '').join('\n');
+const text = (r: { messages: readonly object[] }) => r.messages.map((m) => { const o = m as { text?: string; alt?: string }; return o.text ?? o.alt ?? ''; }).join('\n');
 
 function cluster(seed: string, n: number, wrap: (t: ShardTransport, i: number) => ShardTransport = (t) => t) {
   const clock = manualClock();
@@ -36,6 +39,35 @@ describe('region shards', () => {
     const seen = new Set<number>();
     for (let x = -40; x < 40; x++) seen.add(shardOf([x * REGION_SIZE * 8, 0, 0], 4));
     expect(seen.size).toBe(4);
+  });
+
+  it('sizes each region\'s budget to how fast this server runs commands and how many regions are busy', () => {
+    expect(regionBudget(0, 3)).toBe(LOAD_LIMIT); // not measured yet
+    expect(regionBudget(2, 1)).toBeGreaterThan(regionBudget(2, 10)); // more busy regions share the same server
+    expect(regionBudget(2, 4)).toBeGreaterThan(regionBudget(20, 4)); // a slower server slows regions sooner
+    expect(regionBudget(10_000, 50)).toBe(BUDGET_MIN);
+    expect(regionBudget(0.01, 1)).toBe(BUDGET_MAX);
+  });
+
+  it('places deltas for interest management, and keeps news of the whole world', () => {
+    const d = (o: Record<string, unknown>) => ({ did: 'x.' + Math.random(), by: 'x', t: 0, sv: 1, gv: 7, ...o }) as unknown as Delta;
+    expect(placeOf(d({ op: 'move', id: 'a', from: 'inv:p', to: '3,4,0' }))).toEqual([3, 4]);
+    expect(placeOf(d({ op: 'carve', at: '-7,2,0', text: 'hi' }))).toEqual([-7, 2]);
+    expect(placeOf(d({ op: 'pin', region: '1,0', v: 7 }))).toEqual([REGION_SIZE + REGION_SIZE / 2, REGION_SIZE / 2]);
+    expect(placeOf(d({ op: 'ident', player: 'p', name: 'P' }))).toBeNull();
+    const ds = [d({ op: 'carve', at: '0,0,0', text: 'a' }), d({ op: 'carve', at: '500,0,0', text: 'b' }), d({ op: 'ident', player: 'p', name: 'P' })];
+    expect(nearby(ds, 0, 0, 16).map((x) => x.op)).toEqual(['carve', 'ident']);
+  });
+
+  it('allows a reload that only adds content above the running version, and nothing else', () => {
+    const core = registryFrom(readPackDir());
+    const v = currentVersion(core);
+    const trial = readPackDir(fileURLToPath(new URL('./fixtures/trial-pack/packs/kinds', import.meta.url)), 'trial');
+    const added = registryFrom([...readPackDir(), ...trial.map((f) => ({ ...f, file: { ...f.file, since: v + 1 } }))]);
+    expect(reloadProblems(core, added)).toEqual([]);
+    const low = registryFrom([...readPackDir(), ...trial.map((f) => ({ ...f, file: { ...f.file, since: v } }))]);
+    expect(reloadProblems(core, low).join()).toMatch(/needs since/);
+    expect(reloadProblems(added, core).join()).toMatch(/would be removed/);
   });
 
   it('knows which writes clash', () => {
@@ -89,10 +121,10 @@ describe('region shards', () => {
     expect(text(await c.command('ana', 'who'))).toMatch(/Bo/);
     await c.command('ana', 'tell Bo meet me at the start');
     await c.stats();
-    expect((await c.poll('bo')).map((m) => m.text ?? '').join('\n')).toMatch(/Ana tells you: "meet me at the start"/);
+    expect(text({ messages: await c.poll('bo') })).toMatch(/Ana tells you: "meet me at the start"/);
     await c.command('bo', 'reply on my way');
     await c.stats();
-    expect((await c.poll('ana')).map((m) => m.text ?? '').join('\n')).toMatch(/Bo tells you: "on my way"/);
+    expect(text({ messages: await c.poll('ana') })).toMatch(/Bo tells you: "on my way"/);
   });
 
   it('refuses a batch that clashes with what was written meanwhile, and runs the command again', async () => {

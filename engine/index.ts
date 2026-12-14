@@ -39,3 +39,4 @@ export { artKit, ART_V, type ArtKit, type PaletteDef } from './art/kit.js';
 export type { PartDef } from './art/sprite.js';
 export * from './seal.js';
 export * from './cluster.js';
+export * from './reload.js';

@@ -1,0 +1,8 @@
+{
+  "appId": "net.allquery.app",
+  "appName": "Allquery",
+  "webDir": "../../dist/web",
+  "backgroundColor": "#13201a",
+  "server": { "androidScheme": "https" },
+  "ios": { "contentInset": "always" }
+}

@@ -371,6 +371,13 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
     if (over > 0) nextAt.set(id, now + Math.min(LOAD_MAX_MS, over * LOAD_STEP_MS));
     return 0;
   }
+  /** Regions that took a command in the last LOAD_WINDOW_MS (they share this server's compute). */
+  function activeRegions(): number {
+    const now = clock.now();
+    let n = 0;
+    for (const [k, ts] of load) { const recent = ts.filter((t) => now - t < LOAD_WINDOW_MS); if (recent.length) n++; else load.delete(k); }
+    return n;
+  }
   /** How busy a region is now: commands in the last LOAD_WINDOW_MS. */
   function loadAt(rx: number, ry: number): number {
     const now = clock.now();
@@ -492,7 +499,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
 
   return {
     seed: save.seed, parts, store: parts.store, world: W, version: parts.version,
-    join, leave, command, poll, tick, save: save_, isOnline, nameOf, revertPlayer, erase, since, decay, loadAt,
+    join, leave, command, poll, tick, save: save_, isOnline, nameOf, revertPlayer, erase, since, decay, loadAt, activeRegions,
     handOff, takeOver, ingest, deliverFrom, inboxes, remember, playerState, gaps: () => gaps,
     /** Characters this copy runs now (online or not yet timed out). */
     hosted: () => [...games.keys()],

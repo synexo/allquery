@@ -21,7 +21,8 @@
     "operator": "tsx scripts/operator.ts",
     "reconcile": "tsx scripts/reconcile.ts",
     "contact": "tsx scripts/contact.ts",
-    "intent": "tsx scripts/intent.ts"
+    "intent": "tsx scripts/intent.ts",
+    "load": "tsx scripts/load.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

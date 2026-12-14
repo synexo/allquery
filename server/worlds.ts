@@ -11,13 +11,16 @@
  *
  * A shared world is one seed with one log, kept in <data>/worlds/<seed>/world.json
  * and written atomically a moment after it changes and on every world tick.
+ * Stage 8: it runs in this thread or in region shards (server/hosts.ts), and new
+ * packs reach it without disconnecting anyone (`reload`).
  *
  * Plain Node, paths built with node:path, so it runs on Windows and Linux.
  */
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createSharedWorld, createSecrets, checkPlayerText, cleanSeed, messagesFor, statusOf, newWorldSave, DEFAULT_SEED, WORLD_FORMAT, type Clock, type KeyRing, type Message, type Registry, type SecretKey, type SharedWorld, type System, type TurnResult, type WorldSave } from '../engine/index.js';
+import { createSecrets, checkPlayerText, nearby, cleanSeed, newWorldSave, DEFAULT_SEED, WORLD_FORMAT, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
+import { createHost, type Host, type HostTurn } from './hosts.js';
 
 export const MAX_CHARACTERS = 8;
 /** A character's name: a letter first, then letters, spaces, hyphens or apostrophes; 2 to 24 long. */
@@ -28,7 +31,13 @@ export const MAX_BATCH = 10;
 interface Character { id: string; name: string; key: string }
 interface Account { created: number; characters: Character[] }
 
-export interface WorldsOptions { data: string; registry: Registry; systems: System[]; clock: Clock; secretKey: SecretKey; disabled?: string[]; actorMemory?: boolean }
+export interface WorldsOptions {
+  data: string; registry: Registry; systems: System[]; clock: Clock; secretKey: SecretKey; disabled?: string[]; actorMemory?: boolean;
+  /** Stage 8: region shards per world (0: the world runs in the server's own thread), and how they run. */
+  shards?: number; shardMode?: 'worker' | 'local'; block?: number;
+  /** The packs the registry was made from (shards in workers build their own registry from them). */
+  packs?: { source: string; file: PackFile }[];
+}
 
 export function createWorlds(o: WorldsOptions) {
   const ACC = join(o.data, 'accounts'), WORLDS = join(o.data, 'worlds');
@@ -79,6 +88,7 @@ export function createWorlds(o: WorldsOptions) {
     acc.a.characters.push(c);
     saveAccount(acc.h, acc.a);
     keys.set(c.id, Buffer.from(c.key, 'hex')); names.set(n.toLowerCase(), c.id); owner.set(c.id, acc.h);
+    for (const L of worlds.values()) L.host.addKey(c.id, c.key);
     return c;
   }
 
@@ -96,103 +106,156 @@ export function createWorlds(o: WorldsOptions) {
     names.delete(f.c.name.toLowerCase());
     f.c.name = n; names.set(n.toLowerCase(), f.c.id);
     saveAccount(f.acc.h, f.acc.a);
-    for (const w of worlds.values()) if (w.w.game(f.c.id)) w.w.join(f.c.id, n);
+    // the new name is written down in each world at the character's next command there
     return { name: n };
   }
 
   /** Erase a character: their key goes, so what they wrote reads as erased in every world; they leave every world. */
-  function erase(token: unknown, id: unknown): { erased: true } | { error: string } {
+  async function erase(token: unknown, id: unknown): Promise<{ erased: true } | { error: string }> {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
     f.acc.a.characters = f.acc.a.characters.filter((x) => x.id !== f.c.id);
     saveAccount(f.acc.h, f.acc.a);
     keys.delete(f.c.id); names.delete(f.c.name.toLowerCase()); owner.delete(f.c.id);
-    for (const w of worlds.values()) { w.w.erase(f.c.id); dirty(w); }
+    for (const L of worlds.values()) await use(L, async (h) => { await h.erase(f.c.id); dirty(L); });
     return { erased: true };
   }
 
   // ---- worlds ----
-  interface Loaded { seed: string; w: SharedWorld; timer: ReturnType<typeof setTimeout> | null }
+  /**
+   * A loaded world: its host (this thread, or shards in worker threads) and the calls running on it. A reload
+   * of the packs waits for those calls, swaps the host and lets the next calls through, so nobody is dropped.
+   */
+  interface Loaded { seed: string; host: Host; timer: ReturnType<typeof setTimeout> | null; running: number; paused: Promise<void> | null; idle: (() => void) | null }
   const worlds = new Map<string, Loaded>();
+  const loading = new Map<string, Promise<Loaded>>();
   const worldPath = (seed: string) => join(WORLDS, seed, 'world.json');
-  function world(seedIn: unknown): Loaded {
-    const seed = (typeof seedIn === 'string' && cleanSeed(seedIn)) || DEFAULT_SEED;
-    let L = worlds.get(seed);
+  const hostOptions = (seed: string) => ({
+    shared: { registry: o.registry, systems: o.systems, clock: o.clock, secrets: createSecrets(o.secretKey, seed), disabled: o.disabled, actorMemory: o.actorMemory, keys: ring },
+    shards: o.shards ?? 0, mode: o.shardMode ?? 'worker', packs: o.packs ?? [], secretHex: o.secretKey.hex,
+    keyHexes: () => Object.fromEntries([...keys].map(([id, k]) => [id, Buffer.from(k).toString('hex')])),
+    ...(o.block ? { block: o.block } : {}),
+  });
+  const seedOf = (seedIn: unknown) => (typeof seedIn === 'string' && cleanSeed(seedIn)) || DEFAULT_SEED;
+  async function world(seedIn: unknown): Promise<Loaded> {
+    const seed = seedOf(seedIn);
+    const L = worlds.get(seed);
     if (L) return L;
-    mkdirSync(join(WORLDS, seed), { recursive: true });
-    let save: WorldSave = newWorldSave(seed);
-    try { const s = JSON.parse(readFileSync(worldPath(seed), 'utf8')) as WorldSave; if (s.format === WORLD_FORMAT && s.seed === seed) save = s; } catch { /* a new world */ }
-    // characters erased while this world was not loaded
-    for (const id of Object.keys(save.players)) if (!keys.has(id)) delete save.players[id];
-    const w = createSharedWorld(save, { registry: o.registry, systems: o.systems, clock: o.clock, secrets: createSecrets(o.secretKey, seed), disabled: o.disabled, actorMemory: o.actorMemory, keys: ring });
-    L = { seed, w, timer: null };
-    worlds.set(seed, L);
-    return L;
+    let p = loading.get(seed);
+    if (!p) {
+      p = (async () => {
+        mkdirSync(join(WORLDS, seed), { recursive: true });
+        let save: WorldSave = newWorldSave(seed);
+        try { const s = JSON.parse(readFileSync(worldPath(seed), 'utf8')) as WorldSave; if (s.format === WORLD_FORMAT && s.seed === seed) save = s; } catch { /* a new world */ }
+        // characters erased while this world was not loaded
+        for (const id of Object.keys(save.players)) if (!keys.has(id)) delete save.players[id];
+        const host = await createHost(save, hostOptions(seed));
+        const L: Loaded = { seed, host, timer: null, running: 0, paused: null, idle: null };
+        worlds.set(seed, L);
+        loading.delete(seed);
+        return L;
+      })();
+      loading.set(seed, p);
+    }
+    return p;
   }
-  function flush(L: Loaded) { if (L.timer) { clearTimeout(L.timer); L.timer = null; } write(worldPath(L.seed), L.w.save()); }
+  /** Run a call on a world's host (after any reload in progress). */
+  async function use<T>(L: Loaded, f: (h: Host) => Promise<T> | T): Promise<T> {
+    while (L.paused) await L.paused;
+    L.running++;
+    try { return await f(L.host); } finally { if (--L.running === 0 && L.idle) L.idle(); }
+  }
+  function flush(L: Loaded) { if (L.timer) { clearTimeout(L.timer); L.timer = null; } write(worldPath(L.seed), L.host.save()); }
   function dirty(L: Loaded) { if (!L.timer) { L.timer = setTimeout(() => flush(L), 2000); L.timer.unref?.(); } }
 
-  function result(L: Loaded, id: string, lines: Parameters<typeof messagesFor>[1], queries: string[], extra: Partial<TurnResult> & { wait?: number } = {}): TurnResult & { wait?: number; online: number } {
-    const g = L.w.game(id)!;
-    const { messages, meta } = messagesFor(g, lines);
-    if (meta.some((m) => m.s === 'seed' || m.s === 'reset')) messages.push({ kind: 'text', style: 'dim', text: 'This world is shared with others: it can\'t be swapped or forgotten from inside it.' } as Message);
-    return { messages, queries, status: statusOf(g), online: L.w.online().length, ...extra };
+  function result(L: Loaded, r: HostTurn, extra: Partial<TurnResult> & { wait?: number } = {}): TurnResult & { wait?: number; online: number } {
+    const messages = r.messages.slice();
+    if (r.meta.some((m) => m.s === 'seed' || m.s === 'reset')) messages.push({ kind: 'text', style: 'dim', text: 'This world is shared with others: it can\'t be swapped or forgotten from inside it.' } as Message);
+    return { messages, queries: r.queries, status: r.status, online: L.host.online(), ...(r.wait ? { wait: r.wait } : {}), ...extra };
   }
 
-  function play(token: unknown, id: unknown, seed: unknown) {
+  async function play(token: unknown, id: unknown, seed: unknown) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
-    const L = world(seed);
-    const g = L.w.join(f.c.id, f.c.name);
-    const r = L.w.command(f.c.id, 'look');
-    dirty(L);
-    const lines = g.player.woke ? [{ t: 'dim' as const, s: 'You remember where you were.' }, ...r.lines] : r.lines;
-    return result(L, f.c.id, lines, r.queries);
+    const L = await world(seed);
+    return use(L, async (h) => {
+      const r = await h.join(f.c.id, f.c.name);
+      dirty(L);
+      if (r.back) r.messages.unshift({ kind: 'text', style: 'dim', text: 'You remember where you were.' } as Message);
+      return result(L, r);
+    });
   }
 
-  function act(token: unknown, id: unknown, seed: unknown, inputs: string[], allow: () => boolean) {
+  async function act(token: unknown, id: unknown, seed: unknown, inputs: string[], allow: () => boolean) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
-    const L = world(seed);
-    if (!L.w.game(f.c.id)) L.w.join(f.c.id, f.c.name);
-    const lines: Parameters<typeof messagesFor>[1] = [], queries: string[] = [];
-    let done = 0, wait: number | undefined;
-    for (const input of inputs.slice(0, MAX_BATCH)) {
-      if (done > 0 && !allow()) break;
-      const r = L.w.command(f.c.id, input.slice(0, 500).trim() || 'look');
-      lines.push(...r.lines); queries.push(...r.queries);
-      if (r.wait) { wait = r.wait; break; }
-      done++;
-    }
-    dirty(L);
-    return result(L, f.c.id, lines, queries, { done, ...(wait ? { wait } : {}) } as Partial<TurnResult>);
+    const L = await world(seed);
+    return use(L, async (h) => {
+      const all: HostTurn = { messages: [], meta: [], queries: [], status: undefined as unknown as Status };
+      let done = 0, wait: number | undefined;
+      for (const input of inputs.slice(0, MAX_BATCH)) {
+        if (done > 0 && !allow()) break;
+        const r = await h.command(f.c.id, input.slice(0, 500).trim() || 'look', f.c.name);
+        all.messages.push(...r.messages); all.meta.push(...r.meta); all.queries.push(...r.queries); all.status = r.status;
+        if (r.wait) { wait = r.wait; break; }
+        done++;
+      }
+      dirty(L);
+      return result(L, all, { done, ...(wait ? { wait } : {}) } as Partial<TurnResult>);
+    });
   }
 
-  function poll(token: unknown, id: unknown, seed: unknown) {
+  async function poll(token: unknown, id: unknown, seed: unknown) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
-    const L = world(seed);
-    if (!L.w.game(f.c.id)) return { messages: [] };
-    return { messages: messagesFor(L.w.game(f.c.id)!, L.w.poll(f.c.id)).messages, online: L.w.online().length };
+    const L = await world(seed);
+    return use(L, async (h) => (h.playing(f.c.id) ? { messages: await h.poll(f.c.id), online: h.online() } : { messages: [] }));
   }
 
-  function leave(token: unknown, id: unknown, seed: unknown) {
+  async function leave(token: unknown, id: unknown, seed: unknown) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
-    const L = world(seed);
-    L.w.leave(f.c.id);
-    dirty(L);
+    const L = await world(seed);
+    await use(L, async (h) => { await h.leave(f.c.id); dirty(L); });
     return { left: true };
   }
 
-  function tick() { for (const L of worlds.values()) { if (L.w.tick() > 0) dirty(L); } }
+  function tick() { for (const L of worlds.values()) { if (!L.paused && L.host.tick() > 0) dirty(L); } }
   function flushAll() { for (const L of worlds.values()) flush(L); }
 
+  /**
+   * New packs, without disconnecting anyone (a MUD's copyover): each loaded world waits for the calls running on
+   * it, keeps everyone's state and unread news, is rebuilt from its log with the new registry, and takes everyone
+   * back where they stood. Packs only add, so nothing anyone has seen changes (server/reload.ts checks first).
+   */
+  async function reload(registry: Registry, packs: { source: string; file: PackFile }[]) {
+    o.registry = registry; o.packs = packs;
+    await Promise.all([...worlds.values()].map(async (L) => {
+      let open!: () => void;
+      while (L.paused) await L.paused;
+      L.paused = new Promise<void>((r) => { open = r; });
+      try {
+        if (L.running > 0) await new Promise<void>((r) => { L.idle = r; });
+        L.idle = null;
+        const snap = await L.host.snapshot();
+        write(worldPath(L.seed), snap.save);
+        await L.host.close();
+        L.host = await createHost(snap.save, hostOptions(L.seed));
+        for (const h of snap.hosted) await L.host.adopt(h);
+      } finally { L.paused = null; open(); }
+    }));
+  }
+  async function closeAll() { flushAll(); await Promise.all([...worlds.values()].map((L) => L.host.close())); }
+
   return {
-    newAccount, newCharacter, rename, erase, play, act, poll, leave, tick, flushAll,
+    newAccount, newCharacter, rename, erase, play, act, poll, leave, tick, flushAll, reload, closeAll,
     characters: (token: unknown) => account(token)?.a.characters.map((c) => ({ id: c.id, name: c.name })) ?? null,
-    sync: (seed: unknown, since: number) => world(seed).w.since(since),
-    world: (seed: unknown) => world(seed).w,
+    /** The public log since `since`; with `near` (x, y) only what happened within `radius` rooms and news of the whole world. */
+    sync: async (seed: unknown, since: number, near?: { x: number; y: number; radius: number }) => {
+      const r = (await world(seed)).host.since(since);
+      return near ? { next: r.next, deltas: nearby(r.deltas, near.x, near.y, near.radius) } : r;
+    },
+    world: async (seed: unknown) => (await world(seed)).host,
   };
 }
 export type Worlds = ReturnType<typeof createWorlds>;

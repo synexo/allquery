@@ -1,0 +1,15 @@
+{
+  "name": "Allquery",
+  "short_name": "Allquery",
+  "description": "One endless world, told in words and small pictures.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#13201a",
+  "theme_color": "#13201a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

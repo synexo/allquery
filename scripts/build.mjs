@@ -2,7 +2,8 @@
 // --serve: rebuild the client on change and serve it (engine runs in the page).
 // --golden: build the browser bundle for the cross-browser golden test.
 import * as esbuild from 'esbuild';
-import { readFileSync, readdirSync, statSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,6 +34,11 @@ const out = join(ROOT, 'dist', 'web');
 mkdirSync(out, { recursive: true });
 copyFileSync(join(ROOT, 'clients/web/index.html'), join(out, 'index.html'));
 copyFileSync(join(ROOT, 'clients/web/app.css'), join(out, 'app.css'));
+// stage 8: the page installs as an app (manifest, icon, service worker) and an app wrapper (clients/app) can point
+// it at a server: ALLQUERY_SERVER=https://your.server npm run build
+for (const f of ['manifest.webmanifest', 'icon.svg']) copyFileSync(join(ROOT, 'clients/web', f), join(out, f));
+const config = (offline) => 'window.ALLQUERY = ' + JSON.stringify({ server: process.env.ALLQUERY_SERVER ?? '', offline }) + ';\n';
+writeFileSync(join(out, 'config.js'), config(!args.has('--serve')));
 const common = { bundle: true, format: 'iife', target: 'es2020', plugins: [packsPlugin], logLevel: 'info' };
 
 if (args.has('--golden')) {
@@ -44,5 +50,10 @@ if (args.has('--golden')) {
   console.log(`Allquery at http://localhost:${port}/`);
 } else {
   await esbuild.build({ ...common, entryPoints: [join(ROOT, 'clients/web/main.ts')], outfile: join(out, 'app.js'), minify: true, sourcemap: true });
+  // the service worker's cache is named for this build, so a new build replaces the old shell
+  const build = createHash('sha256').update(readFileSync(join(out, 'app.js'))).update(readFileSync(join(out, 'app.css'))).update(readFileSync(join(out, 'index.html'))).digest('hex').slice(0, 12);
+  writeFileSync(join(out, 'sw.js'), readFileSync(join(ROOT, 'clients/web/sw.js'), 'utf8').replace('__BUILD__', build));
   await esbuild.build({ ...common, format: 'esm', platform: 'node', target: 'node20', entryPoints: [join(ROOT, 'server/main.ts')], outfile: join(ROOT, 'dist/server/main.mjs'), sourcemap: true });
+  // stage 8: a region shard runs in a worker thread beside the server (server/shard-worker.ts)
+  await esbuild.build({ ...common, format: 'esm', platform: 'node', target: 'node20', entryPoints: [join(ROOT, 'server/shard-worker.ts')], outfile: join(ROOT, 'dist/server/shard-worker.mjs'), sourcemap: true });
 }

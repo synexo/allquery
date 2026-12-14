@@ -39,14 +39,15 @@
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packFiles from 'virtual:allquery-packs';
-import { createSessionCore, currentVersion, registryFrom, systemClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type Save, type SessionCore } from '../engine/index.js';
+import { createSessionCore, currentVersion, registryFrom, reloadProblems, systemClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type PackFile, type Registry, type Save, type SessionCore } from '../engine/index.js';
 import { systems } from '../systems/index.js';
 import { loadSecretKey } from './keys.js';
 import { createWorlds } from './worlds.js';
+import { shardCount } from './hosts.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(process.env.ALLQUERY_WEB ?? join(HERE, '..', 'web'));
@@ -54,14 +55,38 @@ const DATA = resolve(process.env.ALLQUERY_DATA ?? join(process.cwd(), 'data'));
 const PORT = Number(process.env.PORT ?? 8080);
 const HOST = process.env.HOST ?? '127.0.0.1';
 
-const registry = registryFrom(packFiles);
 mkdirSync(join(DATA, 'sessions'), { recursive: true });
+/**
+ * Packs: those built in, plus any dropped into the packs folder (<data>/packs, or ALLQUERY_PACKS) while the server
+ * runs. A change there is picked up within ALLQUERY_RELOAD_MS (30 s) and loaded without disconnecting anyone
+ * (`reloadPacks`), if it only adds (engine/reload.ts).
+ */
+const PACKS = resolve(process.env.ALLQUERY_PACKS ?? join(DATA, 'packs'));
+type PackSource = { source: string; file: PackFile };
+function dropIns(read = true): { files: PackSource[]; sig: string } {
+  const files: PackSource[] = [], sig: string[] = [];
+  const walk = (d: string, rel: string) => {
+    if (!existsSync(d)) return;
+    for (const n of readdirSync(d).sort()) {
+      const p = join(d, n), st = statSync(p);
+      if (st.isDirectory()) walk(p, rel + n + '/');
+      else if (n.endsWith('.json')) { sig.push(rel + n + ':' + st.size + ':' + st.mtimeMs); if (read) files.push({ source: 'drop-in/' + rel + n, file: JSON.parse(readFileSync(p, 'utf8')) as PackFile }); }
+    }
+  };
+  walk(PACKS, '');
+  return { files, sig: sig.join('|') };
+}
+let dropped = dropIns();
+let packs: PackSource[] = [...(packFiles as PackSource[]), ...dropped.files];
+let registry: Registry = registryFrom(packs);
 const secretKey = loadSecretKey(DATA);
 const DISABLED = (process.env.ALLQUERY_DISABLE ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 /** Actor tiers and gossip (engine/tiers.ts) are on unless an operator sets ALLQUERY_ACTOR_MEMORY=off. */
 const ACTOR_MEMORY = process.env.ALLQUERY_ACTOR_MEMORY !== 'off';
-const HELLO: Hello = { name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash(), shared: currentVersion(registry) >= 7 };
-const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY });
+const hello = (): Hello => ({ name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash(), shared: currentVersion(registry) >= 7 });
+/** Region shards per shared world (stage 8): ALLQUERY_SHARDS=n or auto; none by default. */
+const SHARDS = shardCount();
+const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs });
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
 interface SessionFile { player: string; saves: Record<string, Save>; last?: string }
@@ -128,7 +153,7 @@ function json(res: ServerResponse, code: number, value: unknown) {
   res.end(JSON.stringify(value));
 }
 
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.map': 'application/json', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TYPES: Record<string, string> = { '.webmanifest': 'application/manifest+json', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.map': 'application/json', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 function serveStatic(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? '/', 'http://x');
@@ -142,7 +167,7 @@ function serveStatic(req: IncomingMessage, res: ServerResponse) {
 }
 
 const SHARED_CALLS = new Set(['/api/account', '/api/characters', '/api/character', '/api/rename', '/api/erase', '/api/play', '/api/act', '/api/poll', '/api/leave']);
-function shared(path: string, b: Record<string, unknown>, who: string): unknown {
+async function shared(path: string, b: Record<string, unknown>, who: string): Promise<unknown> {
   switch (path) {
     case '/api/account': return worlds.newAccount();
     case '/api/characters': { const c = worlds.characters(b.token); return c ? { characters: c } : { error: 'no such account' }; }
@@ -160,10 +185,26 @@ function shared(path: string, b: Record<string, unknown>, who: string): unknown 
   return { error: 'no such call' };
 }
 
+/**
+ * Phone apps (clients/app) wrap the web client and call this server from their own origin. Those origins (and
+ * any in ALLQUERY_ORIGINS) may call /api; nothing else changes for them.
+ */
+const ORIGINS = new Set(['capacitor://localhost', 'ionic://localhost', 'https://localhost', 'http://localhost',
+  ...(process.env.ALLQUERY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean)]);
+
 export const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url ?? '/', 'http://x').pathname;
-    if (path === '/api/hello' && req.method === 'GET') return json(res, 200, HELLO);
+    const origin = req.headers.origin;
+    if (path.startsWith('/api/') && origin && ORIGINS.has(origin)) {
+      res.setHeader('access-control-allow-origin', origin);
+      res.setHeader('vary', 'Origin');
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600' }).end();
+        return;
+      }
+    }
+    if (path === '/api/hello' && req.method === 'GET') return json(res, 200, hello());
     if (path === '/api/open' && req.method === 'POST') {
       const b = await body(req);
       const id = typeof b.id === 'string' && ID.test(b.id) ? b.id : randomUUID();
@@ -179,13 +220,17 @@ export const server = createServer(async (req, res) => {
     }
     if (path === '/api/sync' && req.method === 'GET') {
       const q = new URL(req.url ?? '/', 'http://x').searchParams;
-      return json(res, 200, worlds.sync(q.get('seed'), Math.max(0, Number(q.get('since')) || 0)));
+      // interest management: a client may ask only for what happened near it (near=x,y&radius=rooms, at most 256)
+      const near = (q.get('near') ?? '').split(',').map(Number);
+      const radius = Math.min(256, Math.max(0, Number(q.get('radius')) || 48));
+      const at = near.length === 2 && near.every(Number.isInteger) ? { x: near[0]!, y: near[1]!, radius } : undefined;
+      return json(res, 200, await worlds.sync(q.get('seed'), Math.max(0, Number(q.get('since')) || 0), at));
     }
     if (req.method === 'POST' && SHARED_CALLS.has(path)) {
       const b = await body(req);
       const who = typeof b.token === 'string' ? b.token : 'anon:' + (req.socket.remoteAddress ?? '');
       if (!allowed(who)) return json(res, 429, { error: 'slow down' });
-      const r = shared(path, b, who);
+      const r = await shared(path, b, who);
       return json(res, r && typeof r === 'object' && 'error' in r ? (r.error === 'no such account' || r.error === 'no such character' ? 403 : 400) : 200, r);
     }
     if (path.startsWith('/api/')) return json(res, 404, { error: 'no such call' });
@@ -204,6 +249,44 @@ setInterval(() => {
 }, WORLD_TICK_MS).unref();
 /** Shared worlds are written a moment after they change; write them now when the server stops. */
 if (!process.env.ALLQUERY_NO_LISTEN) for (const sig of ['SIGINT', 'SIGTERM'] as const) process.once(sig, () => { try { worlds.flushAll(); } finally { process.exit(0); } });
+
+/**
+ * Load the packs folder again and, if it only adds, run every world on the new packs without disconnecting
+ * anyone: shared worlds swap in place (server/worlds.ts reload), single-player sessions reopen where they were.
+ * Refused (and nothing changes) if a pack would change or remove anything already loaded.
+ */
+let reloading: Promise<unknown> | null = null;
+export async function reloadPacks(): Promise<{ ok: boolean; generator: number; packs: string; problems?: string[] }> {
+  while (reloading) await reloading;
+  const job = (async () => {
+    const d = dropIns();
+    const files = [...(packFiles as PackSource[]), ...d.files];
+    let next: Registry;
+    try { next = registryFrom(files); } catch (e) { dropped = d; return { ok: false, generator: currentVersion(registry), packs: registry.hash(), problems: [(e as Error).message] }; }
+    const problems = reloadProblems(registry, next);
+    dropped = d;
+    if (problems.length) return { ok: false, generator: currentVersion(registry), packs: registry.hash(), problems };
+    if (next.hash() === registry.hash()) return { ok: true, generator: currentVersion(registry), packs: registry.hash() };
+    registry = next; packs = files;
+    await worlds.reload(next, files);
+    for (const id of [...sessions.keys()]) {
+      const seed = readFile(id).last;
+      sessions.delete(id);
+      if (seed) getSession(id).open(seed);
+    }
+    console.log('Allquery: packs reloaded, generator ' + currentVersion(registry) + ', ' + d.files.length + ' added from ' + PACKS);
+    return { ok: true, generator: currentVersion(registry), packs: registry.hash() };
+  })();
+  reloading = job;
+  try { return await job; } finally { reloading = null; }
+}
+const RELOAD_MS = Number(process.env.ALLQUERY_RELOAD_MS ?? 30_000);
+if (RELOAD_MS > 0) setInterval(() => {
+  try {
+    if (dropIns(false).sig === dropped.sig) return;
+  } catch (e) { console.error('packs folder unreadable:', (e as Error).message); return; }
+  reloadPacks().then((r) => { if (!r.ok) console.error('Allquery: new packs refused:\n  ' + (r.problems ?? []).join('\n  ')); }, (e) => console.error('pack reload failed:', (e as Error).message));
+}, RELOAD_MS).unref();
 export { worlds };
 
 if (!process.env.ALLQUERY_NO_LISTEN) {

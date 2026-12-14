@@ -185,11 +185,28 @@ input.addEventListener('keydown', (e) => {
 });
 $('pad').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b?.dataset.c) void send(b.dataset.c); });
 
+/**
+ * Where the server is: this page's own server, or one named by an app wrapper (config.js, written at build) or by
+ * ?server=https://... (kept for next time). Phone apps wrap this same page (clients/app), so they play the same.
+ */
+function serverBase(params: URLSearchParams): string {
+  const given = params.get('server');
+  try { if (given !== null) localStorage.setItem('allquery.server', given); } catch { /* private mode */ }
+  let b = given ?? (() => { try { return localStorage.getItem('allquery.server'); } catch { return null; } })() ?? (window as { ALLQUERY?: { server?: string } }).ALLQUERY?.server ?? '';
+  b = b.trim().replace(/\/+$/, '');
+  return /^https?:\/\/[^\s]+$/.test(b) ? b : '';
+}
+
 async function start() {
   const params = new URL(location.href).searchParams;
   const mode = params.get('mode');
-  const h = mode === 'local' ? null : await hello();
-  session = !h ? localSession() : h.shared && mode !== 'solo' ? sharedSession() : ((await remoteSession()) ?? localSession());
+  const base = serverBase(params);
+  const h = mode === 'local' ? null : await hello(base);
+  session = !h ? localSession() : h.shared && mode !== 'solo' ? sharedSession(base) : ((await remoteSession(base)) ?? localSession());
+  // installable and offline (production builds): the page and the engine are kept for when there's no network
+  if ((window as { ALLQUERY?: { offline?: boolean } }).ALLQUERY?.offline && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* plays without it */ });
+  }
   $('mode').textContent = session.where === 'shared' ? 'shared with others on the server' : session.where === 'server' ? 'on the server' : 'in this browser';
   showResult(await session.open(params.get('seed') || lastSeed()));
   input.focus({ preventScroll: true });

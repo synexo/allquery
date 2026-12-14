@@ -48,6 +48,16 @@ describe('server', () => {
     expect((await fetch(base + '/api/nothing')).status).toBe(404);
   });
 
+  it('lets phone apps (their own origin) call the API, and no other site', async () => {
+    const pre = await fetch(base + '/api/act', { method: 'OPTIONS', headers: { origin: 'capacitor://localhost', 'access-control-request-method': 'POST' } });
+    expect(pre.status).toBe(204);
+    expect(pre.headers.get('access-control-allow-origin')).toBe('capacitor://localhost');
+    const hello = await fetch(base + '/api/hello', { headers: { origin: 'capacitor://localhost' } });
+    expect(hello.headers.get('access-control-allow-origin')).toBe('capacitor://localhost');
+    const other = await fetch(base + '/api/hello', { headers: { origin: 'https://elsewhere.example' } });
+    expect(other.headers.get('access-control-allow-origin')).toBeNull();
+  });
+
   it('rate limits a burst of commands', async () => {
     const { id } = await (await post('/api/open', { seed: 'lantern' })).json();
     const codes: number[] = [];

@@ -30,7 +30,7 @@
  * on the server (server/shard-worker.ts) or in the same thread in tests, and the
  * world talks to it through a ShardTransport.
  */
-import { createSharedWorld, ONLINE_MS, type ClusterLink, type Peer, type SharedOptions, type SharedWorld, type WorldSave } from './shared.js';
+import { createSharedWorld, ONLINE_MS, LOAD_LIMIT, LOAD_WINDOW_MS, type ClusterLink, type Peer, type SharedOptions, type SharedWorld, type WorldSave } from './shared.js';
 import { messagesFor, statusOf } from './session.js';
 import { h32 } from './hash.js';
 import { REGION_SIZE } from './world.js';
@@ -76,6 +76,57 @@ export function clashes(since: readonly Delta[], batch: readonly Delta[]): strin
   return null;
 }
 
+// ---- interest: what a client near a place needs to hear of ----
+/** Where a delta happened, as a room (x, y), or null for news of the whole world (names, history, events, props). */
+export function placeOf(d: Delta): [number, number] | null {
+  const m = d as unknown as Record<string, unknown>;
+  const room = (k: unknown): [number, number] | null => {
+    if (typeof k !== 'string') return null;
+    const p = k.split(',');
+    if (p.length !== 3) return null;
+    const x = Number(p[0]), y = Number(p[1]);
+    return Number.isInteger(x) && Number.isInteger(y) ? [x, y] : null;
+  };
+  switch (d.op) {
+    case 'move': return room(m.to) ?? room(m.from);
+    case 'spawn': case 'carve': case 'name': case 'deed': case 'pay': return room(m.at);
+    case 'pin': {
+      const p = String(m.region).split(','), rx = Number(p[0]), ry = Number(p[1]);
+      return p.length === 2 && Number.isInteger(rx) && Number.isInteger(ry) ? [rx * REGION_SIZE + REGION_SIZE / 2, ry * REGION_SIZE + REGION_SIZE / 2] : null;
+    }
+    default: return null;
+  }
+}
+/** Deltas a client standing at (x, y) needs: those within `radius` rooms, and news of the whole world. */
+export function nearby(deltas: readonly Delta[], x: number, y: number, radius: number): Delta[] {
+  return deltas.filter((d) => { const p = placeOf(d); return !p || Math.max(Math.abs(p[0] - x), Math.abs(p[1] - y)) <= radius; });
+}
+
+// ---- each region's compute budget, sized to its server ----
+/** The share of a core a server gives to running commands (the rest: the network, saving, the world's own writes). */
+export const REGION_SHARE = 0.5;
+export const BUDGET_MIN = 12, BUDGET_MAX = 600;
+/**
+ * Commands one region may take in LOAD_WINDOW_MS before it slows: what this server can run in that time,
+ * measured (average ms a command takes here), shared among the regions busy now. A fast server with few busy
+ * regions lets each take more; a slow or crowded one slows its busiest regions sooner (engine/shared.ts slows
+ * only the players in a region over its budget, so a quiet region never waits for a busy one).
+ */
+export function regionBudget(avgMs: number, activeRegions: number): number {
+  if (!(avgMs > 0)) return LOAD_LIMIT;
+  const each = (LOAD_WINDOW_MS * REGION_SHARE) / avgMs / Math.max(1, activeRegions);
+  return Math.max(BUDGET_MIN, Math.min(BUDGET_MAX, Math.floor(each)));
+}
+/** Measures how long commands take on this server (a running average) and turns it into a region budget. */
+export function budgetMeter() {
+  let avg = 0;
+  return {
+    note(ms: number) { avg = avg ? avg * 0.95 + ms * 0.05 : ms; },
+    avg: () => avg,
+    limit: (activeRegions: number) => regionBudget(avg, activeRegions),
+  };
+}
+
 // ---- messages between the world and a shard ----
 export interface Presence { remote: Peer[]; online: { id: string; name: string }[] }
 export type ShardMsg =
@@ -88,13 +139,16 @@ export type ShardMsg =
   | { t: 'poll'; pid: string }
   | { t: 'leave'; pid: string }
   | { t: 'key'; pid: string; key: string | null }
-  | { t: 'stats' };
+  | { t: 'stats' }
+  | { t: 'snapshot' };
 export interface CmdReply {
   messages: Message[]; meta: Line[]; status: Status; queries: string[]; wait?: number;
   deltas: Delta[]; player: Player; outbox: { to: string; lines: Line[]; from: string; replyTo: boolean }[];
   ms: number;
 }
-export interface ShardStats { shard: number; hosted: number; log: number; commands: number; rebuilds: number; avgMs: number }
+export interface ShardStats { shard: number; hosted: number; log: number; digest: number; commands: number; rebuilds: number; avgMs: number; budget: number }
+/** A fingerprint of a log's delta ids, in any order: two copies with the same digest hold the same deltas. */
+export function logDigest(log: readonly Delta[]): number { return h32(log.map((d) => d.did).sort().join('\n'), 8); }
 
 /** How the world reaches a shard: `request` waits for the answer; `post` doesn't. Both keep their order. */
 export interface ShardTransport {
@@ -121,12 +175,13 @@ export function createShard(init: { save: WorldSave; shard: number; shards: numb
     remoteOnline: () => presence.online,
     send: (to, lines, from, replyTo) => { outbox.push({ to, lines, from, replyTo }); },
   };
-  const make = (save: WorldSave) => createSharedWorld(save, { ...opts, cluster: link, keys: { get: (id) => keys.get(id) } });
+  const meter = budgetMeter();
+  const make = (save: WorldSave) => createSharedWorld(save, { loadLimit: () => meter.limit(w.activeRegions()), ...opts, cluster: link, keys: { get: (id) => keys.get(id) } });
   let w: SharedWorld = make(init.save);
   /** The batch the world hasn't answered yet, and what arrived meanwhile. */
   let pending: { n0: number; pid: string; before: Player | null } | null = null;
   let held: Delta[][] = [];
-  let commands = 0, rebuilds = 0, ms = 0;
+  let commands = 0, rebuilds = 0;
 
   function rebuild(cut: number, pid: string | null, before: Player | null) {
     // a new copy from the log without the refused batch; everyone hosted here comes along as they were
@@ -167,7 +222,7 @@ export function createShard(init: { save: WorldSave; shard: number; shards: numb
         pending = { n0, pid: msg.pid, before };
         commands++;
         const took = Date.now() - t0;
-        ms = ms ? ms * 0.95 + took * 0.05 : took;
+        meter.note(took);
         return { ...view, status: statusOf(g), queries: r.queries, ...(r.wait ? { wait: r.wait } : {}), deltas, player: structuredClone(g.player), outbox, ms: took } satisfies CmdReply;
       }
       case 'ack': settle(true); return null;
@@ -196,7 +251,12 @@ export function createShard(init: { save: WorldSave; shard: number; shards: numb
         if (msg.key) keys.set(msg.pid, hex(msg.key));
         else { keys.delete(msg.pid); w.erase(msg.pid); }
         return null;
-      case 'stats': return { shard: init.shard, hosted: w.hosted().length, log: w.store.log.length, commands, rebuilds, avgMs: ms } satisfies ShardStats;
+      case 'snapshot': {
+        const ps: Record<string, Player> = {};
+        for (const id of w.hosted()) { const p = w.playerState(id); if (p) ps[id] = structuredClone(p); }
+        return { players: ps, inboxes: w.inboxes() };
+      }
+      case 'stats': return { shard: init.shard, hosted: w.hosted().length, log: w.store.log.length, digest: logDigest(w.store.log), commands, rebuilds, avgMs: meter.avg(), budget: meter.limit(w.activeRegions()) } satisfies ShardStats;
     }
   }
   return { handle, world: () => w };
@@ -241,7 +301,7 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
   const lockShard = Array.from({ length: n }, queue);
   const lockPlayer = new Map<string, ReturnType<typeof queue>>();
   const forPlayer = (pid: string) => { let q = lockPlayer.get(pid); if (!q) lockPlayer.set(pid, (q = queue())); return q; };
-  let refused = 0, accepted = 0;
+  let refused = 0, accepted = 0, handoffs = 0;
 
   const online = (id: string) => { const a = at.get(id); return !!a && clock.now() - a.seen < ONLINE_MS; };
   function presence(pid: string, shard: number): Presence {
@@ -297,6 +357,7 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
         await lockShard[next]!(() => shards[next]!.request({ t: 'take', pid, player: p, waiting: h.waiting }));
         world.remember(pid, p);
         at.get(pid)!.shard = next;
+        handoffs++;
       }
       return { messages: r.messages, meta: r.meta, status: r.status, queries: r.queries, ...(r.wait ? { wait: r.wait } : {}) };
     });
@@ -311,7 +372,31 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
     seed: save.seed, world, store: world.store, version: world.version, shards: n,
     /** A player comes into the world (or back): their first look. */
     join: (pid: string, name: string) => run(pid, 'look', name),
-    command: (pid: string, input: string) => run(pid, input),
+    /** One command. `name` (the character's current name) is written down if it changed. */
+    command: (pid: string, input: string, name?: string) => run(pid, input, name),
+    /** Whether a shard runs this player now. */
+    playing: (pid: string) => at.has(pid),
+    /**
+     * Everyone playing, as the shards have them now (with what waits for them), for a reload: the world is
+     * rebuilt from its save with new packs and everyone is adopted again where they stood.
+     */
+    async snapshot(): Promise<{ save: WorldSave; hosted: { id: string; player: Player; waiting: Line[] }[] }> {
+      const parts = await Promise.all(shards.map((s, i) => lockShard[i]!(() => s.request<{ players: Record<string, Player>; inboxes: Record<string, Line[]> }>({ t: 'snapshot' }))));
+      const hosted: { id: string; player: Player; waiting: Line[] }[] = [];
+      for (const p of parts) for (const [id, player] of Object.entries(p.players)) {
+        if (!at.has(id)) continue;
+        world.remember(id, player);
+        hosted.push({ id, player, waiting: p.inboxes[id] ?? [] });
+      }
+      return { save: world.save(), hosted };
+    },
+    /** Bring someone back after a reload, on the shard that runs where they stand. */
+    async adopt(pid: string, player: Player, waiting: Line[]) {
+      const shard = shardFor(player.pos);
+      world.remember(pid, player);
+      at.set(pid, { shard, name: world.nameOf(pid), pos: player.pos ? [...player.pos] as [number, number, number] : null, seen: clock.now() });
+      await lockShard[shard]!(() => shards[shard]!.request({ t: 'take', pid, player, waiting }));
+    },
     async poll(pid: string): Promise<Message[]> {
       const a = at.get(pid);
       if (!a) return [];
@@ -356,7 +441,7 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
     },
     /** Which shard runs a player now (or null). */
     shardOfPlayer: (pid: string) => at.get(pid)?.shard ?? null,
-    stats: async () => ({ accepted, refused, shards: await Promise.all(shards.map((s) => s.request<ShardStats>({ t: 'stats' }))) }),
+    stats: async () => ({ accepted, refused, handoffs, log: world.store.log.length, digest: logDigest(world.store.log), shards: await Promise.all(shards.map((s) => s.request<ShardStats>({ t: 'stats' }))) }),
   };
 }
 export type Cluster = ReturnType<typeof createCluster>;
