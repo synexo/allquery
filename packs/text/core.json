@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 1,
+  "description": "Reusable lines the text renderer picks from. {placeholders} are filled from real facts.",
+  "entries": [
+    {
+      "id": "phase.night",
+      "options": [
+        "It is night, and the stars are out."
+      ]
+    },
+    {
+      "id": "phase.dawn",
+      "options": [
+        "The sky pales towards dawn."
+      ]
+    },
+    {
+      "id": "phase.dusk",
+      "options": [
+        "The light is failing into dusk."
+      ]
+    },
+    {
+      "id": "marks",
+      "options": [
+        "a spiral",
+        "three short lines",
+        "an eye",
+        "a crescent",
+        "a branching tree",
+        "two linked rings",
+        "a hand",
+        "a wave"
+      ]
+    },
+    {
+      "id": "ask.waking",
+      "options": [
+        "You are not the first to wake out there with nothing. You will not be the last.",
+        "Everyone here woke up somewhere. Best not to dwell on it.",
+        "I do not know who you are. Does it matter?"
+      ]
+    },
+    {
+      "id": "ask.unknown",
+      "options": [
+        "I know nothing about {topic}.",
+        "Never heard of it.",
+        "Ask someone who cares about {topic}."
+      ]
+    },
+    {
+      "id": "note.lastwords",
+      "options": [
+        "{name}, I waited as long as I could."
+      ]
+    }
+  ]
+}

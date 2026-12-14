@@ -1,0 +1,574 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 1,
+  "description": "Templates for things: adjectives, examine lines, tags, containers and writing.",
+  "entries": [
+    {
+      "id": "stone",
+      "adjectives": [
+        "grey",
+        "mossy",
+        "smooth",
+        "speckled",
+        "flat",
+        "white"
+      ],
+      "portable": true,
+      "examine": [
+        "It fits neatly in your palm.",
+        "It is cold and heavier than it looks.",
+        "Faint lines run through it like old writing."
+      ],
+      "tags": [
+        "stone",
+        "small",
+        "loose"
+      ]
+    },
+    {
+      "id": "stick",
+      "adjectives": [
+        "crooked",
+        "dry",
+        "forked",
+        "ash",
+        "hazel"
+      ],
+      "portable": true,
+      "examine": [
+        "It would make a decent walking stick.",
+        "The bark peels away in strips.",
+        "It is light and still slightly green inside."
+      ],
+      "tags": [
+        "wood",
+        "small",
+        "flammable"
+      ]
+    },
+    {
+      "id": "pinecone",
+      "adjectives": [
+        "fat",
+        "closed",
+        "brown",
+        "small"
+      ],
+      "portable": true,
+      "examine": [
+        "Its scales are tight and sticky with resin.",
+        "Seeds rattle inside it."
+      ],
+      "tags": [
+        "plant",
+        "small",
+        "flammable"
+      ]
+    },
+    {
+      "id": "mushroom",
+      "adjectives": [
+        "red-capped",
+        "pale",
+        "speckled",
+        "brown"
+      ],
+      "portable": true,
+      "examine": [
+        "It smells of earth. You would not want to eat it.",
+        "Its gills are fine as paper."
+      ],
+      "tags": [
+        "fungus",
+        "small"
+      ]
+    },
+    {
+      "id": "feather",
+      "adjectives": [
+        "black",
+        "barred",
+        "white",
+        "blue"
+      ],
+      "portable": true,
+      "examine": [
+        "It is long and perfectly made.",
+        "It lifts in the slightest breath of air."
+      ],
+      "tags": [
+        "animal",
+        "small",
+        "light"
+      ]
+    },
+    {
+      "id": "reed",
+      "adjectives": [
+        "tall",
+        "hollow",
+        "green"
+      ],
+      "portable": true,
+      "examine": [
+        "It is hollow. You could whistle through it.",
+        "It bends without breaking."
+      ],
+      "tags": [
+        "plant",
+        "small"
+      ]
+    },
+    {
+      "id": "shell",
+      "adjectives": [
+        "spiral",
+        "pink",
+        "ridged"
+      ],
+      "portable": true,
+      "examine": [
+        "Something lived in it, long ago.",
+        "Hold it close and you hear a far-off hush."
+      ],
+      "tags": [
+        "animal",
+        "small"
+      ]
+    },
+    {
+      "id": "driftwood",
+      "adjectives": [
+        "silver",
+        "twisted",
+        "smooth"
+      ],
+      "portable": true,
+      "examine": [
+        "The water has worn it smooth as bone.",
+        "It is surprisingly light."
+      ],
+      "tags": [
+        "wood",
+        "small",
+        "floats"
+      ]
+    },
+    {
+      "id": "flower",
+      "adjectives": [
+        "yellow",
+        "blue",
+        "white",
+        "purple"
+      ],
+      "portable": true,
+      "examine": [
+        "Its petals are soft and smell faintly sweet.",
+        "A bee has been here before you."
+      ],
+      "tags": [
+        "plant",
+        "small"
+      ]
+    },
+    {
+      "id": "bone",
+      "adjectives": [
+        "bleached",
+        "small",
+        "cracked"
+      ],
+      "portable": true,
+      "examine": [
+        "From some animal, long dead.",
+        "Sun and rain have cleaned it white."
+      ],
+      "tags": [
+        "animal",
+        "small"
+      ]
+    },
+    {
+      "id": "flint",
+      "adjectives": [
+        "black",
+        "sharp",
+        "grey"
+      ],
+      "portable": true,
+      "examine": [
+        "One edge has been worked to a sharp line.",
+        "Struck against steel it would spark."
+      ],
+      "tags": [
+        "stone",
+        "small",
+        "sharp"
+      ]
+    },
+    {
+      "id": "crystal",
+      "adjectives": [
+        "pale",
+        "violet",
+        "clear"
+      ],
+      "portable": true,
+      "examine": [
+        "It holds a faint light of its own.",
+        "Its faces are flat and true."
+      ],
+      "tags": [
+        "mineral",
+        "small"
+      ]
+    },
+    {
+      "id": "coin",
+      "adjectives": [
+        "copper",
+        "silver",
+        "old"
+      ],
+      "portable": true,
+      "examine": [
+        "A face you do not recognise is stamped on it.",
+        "It is worn almost smooth."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "key",
+      "adjectives": [
+        "iron",
+        "brass",
+        "small"
+      ],
+      "portable": true,
+      "examine": [
+        "It must open something, somewhere.",
+        "Its teeth are intricate."
+      ],
+      "tags": [
+        "metal",
+        "small"
+      ]
+    },
+    {
+      "id": "note",
+      "adjectives": [
+        "folded",
+        "torn",
+        "damp"
+      ],
+      "portable": true,
+      "examine": [
+        "It has been folded and unfolded many times."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "readable"
+      ],
+      "writing": "note"
+    },
+    {
+      "id": "satchel",
+      "adjectives": [
+        "leather",
+        "worn"
+      ],
+      "portable": true,
+      "examine": [
+        "It has a buckle and a long strap."
+      ],
+      "tags": [
+        "leather",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "coin",
+          "note",
+          "candle",
+          "flint",
+          "ribbon"
+        ],
+        "min": 1,
+        "max": 3
+      }
+    },
+    {
+      "id": "lantern",
+      "adjectives": [
+        "tin",
+        "dented"
+      ],
+      "portable": true,
+      "examine": [
+        "There is still a little oil in it.",
+        "Its glass is cracked but whole."
+      ],
+      "tags": [
+        "metal",
+        "light-source"
+      ]
+    },
+    {
+      "id": "knife",
+      "adjectives": [
+        "bone-handled",
+        "rusty"
+      ],
+      "portable": true,
+      "examine": [
+        "The blade is short and well kept.",
+        "Someone carved notches in the handle."
+      ],
+      "tags": [
+        "metal",
+        "sharp",
+        "small"
+      ]
+    },
+    {
+      "id": "ribbon",
+      "adjectives": [
+        "red",
+        "faded",
+        "green"
+      ],
+      "portable": true,
+      "examine": [
+        "It has been tied and untied many times."
+      ],
+      "tags": [
+        "cloth",
+        "small"
+      ]
+    },
+    {
+      "id": "candle",
+      "adjectives": [
+        "tallow",
+        "half-burnt"
+      ],
+      "portable": true,
+      "examine": [
+        "It smells of animal fat."
+      ],
+      "tags": [
+        "tallow",
+        "small",
+        "flammable"
+      ]
+    },
+    {
+      "id": "boulder",
+      "adjectives": [
+        "huge",
+        "lichened",
+        "split"
+      ],
+      "portable": false,
+      "examine": [
+        "It is far too heavy to move.",
+        "It looks as if it has been here forever."
+      ],
+      "tags": [
+        "stone",
+        "large",
+        "heavy"
+      ]
+    },
+    {
+      "id": "stump",
+      "adjectives": [
+        "old",
+        "hollow",
+        "mossy"
+      ],
+      "portable": false,
+      "examine": [
+        "Its rings are too many to count.",
+        "Beetles have tunnelled through it."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "rooted"
+      ]
+    },
+    {
+      "id": "log",
+      "adjectives": [
+        "fallen",
+        "rotting",
+        "mossy"
+      ],
+      "portable": false,
+      "examine": [
+        "Fungus grows in shelves along it.",
+        "It is too heavy to shift."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "heavy"
+      ]
+    },
+    {
+      "id": "standing stone",
+      "adjectives": [
+        "tall",
+        "carved"
+      ],
+      "portable": false,
+      "examine": [
+        "Marks have been cut into its face."
+      ],
+      "tags": [
+        "stone",
+        "large",
+        "readable",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "offering bowl",
+      "adjectives": [
+        "stone",
+        "shallow"
+      ],
+      "portable": false,
+      "examine": [
+        "People have left things here."
+      ],
+      "tags": [
+        "stone",
+        "container",
+        "fixture"
+      ],
+      "container": {
+        "holds": [
+          "coin",
+          "flower",
+          "ribbon",
+          "feather"
+        ],
+        "min": 0,
+        "max": 3,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "cold hearth",
+      "adjectives": [
+        "blackened"
+      ],
+      "portable": false,
+      "examine": [
+        "The ashes are old and cold."
+      ],
+      "tags": [
+        "stone",
+        "fixture"
+      ]
+    },
+    {
+      "id": "chest",
+      "adjectives": [
+        "wooden",
+        "iron-bound"
+      ],
+      "portable": false,
+      "examine": [
+        "Its lid is heavy but there is no lock."
+      ],
+      "tags": [
+        "wood",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "coin",
+          "key",
+          "note",
+          "candle",
+          "ribbon",
+          "knife",
+          "lantern"
+        ],
+        "min": 1,
+        "max": 3
+      }
+    },
+    {
+      "id": "well",
+      "adjectives": [
+        "deep"
+      ],
+      "portable": false,
+      "examine": [
+        "You can hear water far below."
+      ],
+      "tags": [
+        "stone",
+        "water-source",
+        "fixture"
+      ]
+    },
+    {
+      "id": "campfire",
+      "adjectives": [
+        "smoking"
+      ],
+      "portable": false,
+      "examine": [
+        "Embers glow under the ash. Someone was here recently."
+      ],
+      "tags": [
+        "fire",
+        "fixture"
+      ]
+    },
+    {
+      "id": "carved lintel",
+      "adjectives": [
+        "stone"
+      ],
+      "portable": false,
+      "examine": [
+        "Signs are carved over the entrance."
+      ],
+      "tags": [
+        "stone",
+        "readable",
+        "fixture"
+      ],
+      "writing": "marks"
+    },
+    {
+      "id": "broken stair",
+      "adjectives": [
+        "spiral"
+      ],
+      "portable": false,
+      "examine": [
+        "It still climbs to the top, mostly."
+      ],
+      "tags": [
+        "stone",
+        "fixture"
+      ]
+    }
+  ]
+}

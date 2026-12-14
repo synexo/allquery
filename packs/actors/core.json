@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/actors.schema.json",
+  "pack": "core",
+  "kind": "actors",
+  "since": 1,
+  "description": "People who can be met. Open-country roles are picked when a lone traveller is generated.",
+  "entries": [
+    {
+      "id": "hermit",
+      "role": "hermit",
+      "where": "site"
+    },
+    {
+      "id": "pilgrim",
+      "role": "pilgrim",
+      "where": "site"
+    },
+    {
+      "id": "wanderer",
+      "role": "wanderer",
+      "where": "open",
+      "weight": 1
+    },
+    {
+      "id": "shepherd",
+      "role": "shepherd",
+      "where": "open",
+      "weight": 1
+    },
+    {
+      "id": "traveller",
+      "role": "traveller",
+      "where": "open",
+      "weight": 1
+    }
+  ]
+}

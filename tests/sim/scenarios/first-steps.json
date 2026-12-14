@@ -1,0 +1,20 @@
+{
+  "name": "first steps",
+  "seed": "allquery-1",
+  "steps": [
+    { "send": "look", "expect": ["You open your eyes.", "Ulton Crags", "torn note"] },
+    { "send": "read note", "expect": ["standing stones"] },
+    { "send": "take note", "expect": ["You take the torn note."] },
+    { "send": "take note", "expect": ["You see no note here."] },
+    { "send": "inventory", "expect": ["torn note"] },
+    { "send": "drop note", "expect": ["You put down the torn note."] },
+    { "send": "where", "expect": ["sanctuary"] },
+    { "send": "tak stone", "expect": ["Did you mean TAKE or TALK?"] },
+    { "send": "carve fuck this", "expect": ["Your hand will not carve that."] },
+    { "send": "name this place www.spam.com", "expect": ["That name will not stick here."] },
+    { "send": "name this place Joe's Rest", "expect": ["Joe's Rest"] },
+    { "send": "look", "expect": ["Joe's Rest"] },
+    { "send": "search", "expectNot": ["undefined"] },
+    { "send": "search", "expect": ["already searched"] }
+  ]
+}

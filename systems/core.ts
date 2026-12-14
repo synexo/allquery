@@ -1,0 +1,281 @@
+/**
+ * The core system: the verbs of stage 0, and the generic event effects
+ * (spawn, awaken) that let packs bring new things into visited places.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.js';
+import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
+import { checkPlayerText } from '../engine/moderation.js';
+import type { ScopeItem } from '../engine/game.js';
+
+/** Where a thing in scope is right now, for a transfer's `from`. */
+const placeOf = (c: GameContext, s: ScopeItem) => (s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key());
+
+const say = (t: Line['t'], s: string): Line[] => [{ t, s }];
+
+function examineThing(c: GameContext, words: string[]): Line[] {
+  const r = c.resolve(words, c.scope());
+  if ('err' in r) {
+    const [x, y, z] = c.pos(), s = c.world.siteAt(x, y);
+    const w = words[words.length - 1];
+    if (w && s && z === 0 && s.words.includes(w)) return say('text', s.desc);
+    const a = c.actorHere();
+    if (a && w === a.name.toLowerCase()) {
+      const rm = c.world.room(x, y, z);
+      const woke = c.awakeLatents(a.id, 'actor', rm.v).map((l) => l.awakenedText).filter(Boolean);
+      return say('text', a.name + ' is ' + an(a.trait) + ' ' + a.role + ' wrapped in a travel-stained cloak.' + (woke.length ? ' ' + woke.join(' ') : ''));
+    }
+    return say('text', r.err);
+  }
+  if (!r.list.length) return say('text', 'There is nothing here worth a closer look.');
+  const out: Line[] = [];
+  for (const s of r.list.slice(0, 6)) {
+    const o = s.o;
+    c.player.last = o.id;
+    c.q('describe(object ' + o.id + ', depth 1)');
+    let t = cap(an(o.name)) + '. ' + o.examine;
+    if (o.container) {
+      if (c.isOpen(o)) { const inner = c.contentsOf(o); t += ' Inside: ' + (inner.length ? things(inner) : 'nothing') + '.'; }
+      else t += ' It is closed.';
+    }
+    if (o.readable) t += ' There is writing on it.';
+    const woke = c.awakeLatents(o.id, 'thing', o.v).map((l) => l.awakenedText).filter(Boolean);
+    if (woke.length) t += ' ' + woke.join(' ');
+    out.push({ t: 'text', s: t });
+  }
+  return out;
+}
+
+function ask(c: GameContext, topic: string[]): Line[] {
+  const p = c.actorHere();
+  if (!p) return say('text', 'There is nobody here to ask.');
+  const [x, y] = c.pos(), W = c.world, R = W.regionOf(x, y);
+  const reply = (s: string) => say('npc', p.name + ' says, "' + s + '"');
+  c.q('knows(actor ' + p.name + ', ' + (topic.join(' ') || 'nothing') + ')');
+  if (!topic.length) return reply('Ask me about something, then.');
+  const w = topic[topic.length - 1]!;
+  const trait = c.registry.require<TraitDef>('traits', p.trait);
+  if (['you', 'yourself', 'self', p.name.toLowerCase()].includes(w)) return reply('I am ' + p.name + '. ' + trait.self);
+  if (['here', 'place', 'land', 'region', 'area', R.base.toLowerCase()].includes(w)) {
+    const L = R.landmark, d = L ? Math.max(Math.abs(L.x - x), Math.abs(L.y - y)) : 0;
+    return reply('This is ' + R.name + '. ' + (!L ? 'Not much to it.' : d === 0 ? 'You are standing at its ' + L.def.name + '.' : 'There is ' + an(L.def.name) + ' ' + distWord(d) + ' to the ' + compass(L.x - x, L.y - y) + '.'));
+  }
+  if (['water', 'drink', 'lake', 'river', 'spring'].includes(w)) {
+    const f = W.findWater(x, y, 20);
+    c.q('search(water near ' + x + ',' + y + ')');
+    return reply(f ? (f.d === 0 ? 'You are standing in it, near enough.' : 'There is ' + an(f.what) + ' ' + distWord(f.d) + ' to the ' + compass(f.x - x, f.y - y) + '.') : 'Water? Not around here.');
+  }
+  if (['waking', 'woke', 'eyes', 'me', 'myself', 'memory', 'who'].includes(w)) return reply(c.phrase('ask.waking', W.streamFor('dialogue', p.id, 'waking')));
+  const site = c.registry.all<SiteDef>('sites').find((L) => L.words.includes(w));
+  if (site) {
+    const f = W.findSite(x, y, site.words[0]!, 3);
+    c.q('search(' + site.words[0] + ' within 3 regions)');
+    if (f) return reply(f.d === 0 ? 'You are standing at it.' : 'The ' + f.name + ' at ' + f.region + '? ' + cap(distWord(f.d)) + ' to the ' + compass(f.x - x, f.y - y) + '.');
+    return reply('I have heard of such things, but not near here.');
+  }
+  return reply(fill(c.phrase('ask.unknown', W.streamFor('dialogue', p.id, 'unknown:' + w)), { topic: w }));
+}
+
+function mapView(c: GameContext): Line[] {
+  const [px, py, pz] = c.pos(), rows: string[] = [], W = c.world;
+  for (let y = py + 5; y >= py - 5; y--) {
+    let row = '';
+    for (let x = px - 9; x <= px + 9; x++) {
+      if (x === px && y === py) { row += '@'; continue; }
+      const near = Math.max(Math.abs(x - px), Math.abs(y - py)) <= 1;
+      if (!c.player.seen[x + ',' + y + ',0'] && !near) { row += ' '; continue; }
+      row += W.siteAt(x, y) ? 'o' : W.biomeDef(W.biomeAt(x, y)).glyph ?? '?';
+    }
+    rows.push(row);
+  }
+  c.q('map(visited rooms + terrain field)');
+  return [{ t: 'pre', s: rows.join('\n') }, { t: 'dim', s: '@ you  o a site  " meadow  t woods  T forest  n hills  ^ crags  ~ water' + (pz !== 0 ? '  (you are ' + (pz < 0 ? 'below' : 'above') + ' ground)' : '') }];
+}
+
+function help(c: GameContext): Line[] {
+  const verbs = c.registry.all<VerbDef>('verbs').filter((v) => v.help && !v.meta).map((v) => v.help!);
+  return [
+    { t: 'title', s: 'Things you can try' },
+    { t: 'text', s: list(verbs) + '. Directions: n, s, e, w, up, down.' },
+    { t: 'dim', s: 'seed <word> starts a different world. reset forgets your changes to this one.' },
+  ];
+}
+
+export const coreSystem: System = {
+  id: 'core',
+  description: 'Looking, moving, carrying, reading, talking and marking the world.',
+  actions: {
+    look: (c, i: Intent) => (i.object.length && !i.dir ? examineThing(c, i.object) : c.describe(true)),
+    examine: (c, i) => examineThing(c, i.object),
+    go: (c, i) => (i.dir ? c.move(i.dir) : say('text', 'Go which way?')),
+    climb: (c) => c.move('u'),
+    enter: (c) => c.move('d'),
+    take: (c, i) => {
+      const pool = c.scope().filter((s) => s.where !== 'inv');
+      const r = c.resolve(i.object, pool);
+      if ('err' in r) return say('text', r.all ? 'There is nothing to take.' : r.err);
+      const chosen = r.all ? r.list.filter((s) => s.o.portable) : r.list;
+      if (!chosen.length) return say('text', 'There is nothing here you can carry.');
+      const out: Line[] = [];
+      for (const s of chosen) {
+        if (!s.o.portable) { out.push({ t: 'text', s: 'The ' + s.o.name + ' won\'t budge.' }); continue; }
+        if (!c.transfer(s.o.id, placeOf(c, s), c.invKey)) { out.push({ t: 'text', s: 'The ' + s.o.name + ' is gone.' }); continue; }
+        c.player.last = s.o.id;
+        c.q('delta.write(' + s.o.id + ' → inventory)');
+        out.push({ t: 'text', s: 'You take the ' + s.o.name + (s.parent ? ' from the ' + s.parent.name : '') + '.' });
+      }
+      return out;
+    },
+    drop: (c, i) => {
+      const pool = c.inventory().map((o) => ({ o, where: 'inv' as const }));
+      const r = c.resolve(i.object, pool);
+      if ('err' in r) return say('text', r.all ? 'You carry nothing.' : r.err.replace('see no', 'have no').replace(' here', ''));
+      return r.list.map((s) => {
+        if (!c.transfer(s.o.id, c.invKey, c.key())) return { t: 'text', s: 'You no longer have the ' + s.o.name + '.' } as Line;
+        c.q('delta.write(' + s.o.id + ' → room ' + c.key() + ')');
+        return { t: 'text', s: 'You put down the ' + s.o.name + '.' } as Line;
+      });
+    },
+    inventory: (c) => {
+      const items = c.inventory();
+      return say('text', items.length ? 'You are carrying ' + things(items) + '.' : 'You are carrying nothing at all. Even your pockets are empty.');
+    },
+    open: (c, i) => openClose(c, i, true),
+    close: (c, i) => openClose(c, i, false),
+    read: (c, i) => {
+      const r = c.resolve(i.object, c.scope());
+      if ('err' in r) return say('text', r.err);
+      const o = r.list[0]!.o;
+      c.player.last = o.id;
+      c.q('describe(object ' + o.id + ', writing)');
+      return say('text', o.readable && o.text ? o.text : 'There is nothing written on the ' + o.name + '.');
+    },
+    talk: (c) => {
+      const p = c.actorHere();
+      if (!p) return say('text', 'You say hello. Nobody answers.');
+      c.q('greet(actor ' + p.name + ')');
+      const t = c.registry.require<TraitDef>('traits', p.trait);
+      return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about water, or about this place.' }];
+    },
+    ask: (c, i) => ask(c, i.topic ?? []),
+    drink: (c) => {
+      const [x, y, z] = c.pos(), f = z === 0 ? c.world.findWater(x, y, 0) : null;
+      return say('text', f ? 'You drink. The water is cold and tastes of stone.' : 'There is no water here.');
+    },
+    eat: () => say('text', 'You think better of it.'),
+    carve: (c, i) => {
+      const raw = i.text.replace(/^(on|into|in)\s+\S+\s*/i, '').trim();
+      if (!raw) return say('text', 'Carve what?');
+      const chk = checkPlayerText(raw, 'carve', c.registry);
+      if (!chk.ok) return say('text', chk.reason === 'too long' ? 'That is too much to carve. Keep it under 60 letters.' : 'Your hand will not carve that.');
+      const text = chk.text;
+      c.record({ op: 'carve', at: c.key(), text });
+      c.q('delta.write(room ' + c.key() + ' carving)');
+      return say('text', 'You scratch "' + text + '" into the ground. It will be here when you come back.');
+    },
+    name: (c, i) => {
+      const raw = i.text.replace(/^(this\s+)?(place\s+)?/i, '').trim();
+      if (!raw) return say('text', 'Name it what?');
+      const chk = checkPlayerText(raw, 'name', c.registry);
+      if (!chk.ok) return say('text', chk.reason === 'too long' ? 'That name is too long. Keep it under 40 letters.' : 'That name will not stick here.');
+      const text = chk.text;
+      c.record({ op: 'name', at: c.key(), text });
+      c.q('delta.write(room ' + c.key() + ' name)');
+      return say('text', 'From now on, this place is ' + text + '.');
+    },
+    wait: () => say('text', 'Time passes.'),
+    time: (c) => say('text', 'By the light, it is about ' + c.hour() + ':00, ' + c.phase() + '.'),
+    where: (c) => {
+      const [x, y, z] = c.pos(), R = c.world.regionOf(x, y);
+      const law = c.world.lawAt(x, y);
+      return [{ t: 'text', s: 'You are in ' + R.name + '.' + (law === 'sanctuary' ? ' This is sanctuary land: here no one may harm another.' : '') }, { t: 'dim', s: 'Address: world "' + c.world.seed + '" / region(' + R.rx + ',' + R.ry + ') / room(' + x + ',' + y + ',' + z + ') · generator v' + R.v }];
+    },
+    map: (c) => mapView(c),
+    search: (c) => search(c),
+    report: (c, i) => {
+      const text = i.text.trim().slice(0, 200);
+      if (!text) return say('text', 'Report what? Say what is wrong, for example: report the name of this place is rude');
+      const target = c.store.nameOf(c.key())?.did ?? c.store.carvings(c.key()).at(-1)?.did ?? 'room:' + c.key();
+      c.record({ op: 'report', target, text });
+      return say('text', 'Thank you. A moderator will look at it.');
+    },
+    help: (c) => help(c),
+  },
+  effects: {
+    /** Put new things into rooms players have already seen. */
+    spawn: (c, eff, ev) => {
+      const kind = String(eff.kind), count = Number(eff.count ?? 1);
+      const rooms = c.seenGroundRooms();
+      if (!rooms.length) return [];
+      const r = c.world.streamFor('event:' + ev.id, 'world', 'spawn:' + kind);
+      const out: Line[] = [];
+      for (let n = 0; n < count; n++) {
+        const at = rooms[Math.floor(r() * rooms.length)]!;
+        const id = 'ev:' + ev.id + '#' + kind + '.' + n;
+        c.record({ op: 'spawn', id, kind, at, v: c.version, source: 'event:' + ev.id }, 'event:' + ev.id);
+        c.q('delta.write(spawn ' + id + ' at ' + at + ')');
+        if (at === c.key()) out.push({ t: 'dim', s: 'Something lands nearby with a soft thud.' });
+      }
+      return out;
+    },
+    /** Wake a latent property on actors in rooms players have already seen. */
+    awaken: (c, eff) => {
+      const latent = String(eff.latent);
+      for (const k of c.seenGroundRooms()) {
+        const [x, y, z] = k.split(',').map(Number) as [number, number, number];
+        const rm = c.world.room(x, y, z);
+        if (!rm.actor) continue;
+        if (c.world.latents(rm.actor.id, 'actor', c.version).some((l) => l.id === latent)) {
+          c.record({ op: 'awaken', entity: rm.actor.id, latent }, 'event:' + eff.latent);
+          c.q('delta.write(awaken ' + latent + ' in ' + rm.actor.name + ')');
+        }
+      }
+      return [];
+    },
+  },
+};
+
+/** Kinds a hidden cache can hold, by chance. Secret: drawn from the server key, never the seed. */
+const CACHE_KINDS = ['coin', 'key', 'knife', 'ribbon', 'crystal', 'candle'];
+const CACHE_CHANCE = 1 / 12;
+
+/**
+ * SEARCH digs for what's hidden here. Whether a room hides a cache, and what's
+ * in it, comes from the secret layer, so no client can map caches from the seed.
+ * Each room can be searched out once per world.
+ */
+function search(c: GameContext): Line[] {
+  const [x, y, z] = c.pos(), k = c.key();
+  c.q('secret(room ' + k + ', cache)');
+  if (!c.secrets) return say('text', 'You search the ground but find nothing hidden here.');
+  if (c.store.prop('room:' + k, 'searched')) return say('text', 'Someone has already searched here thoroughly.');
+  c.record({ op: 'set', id: 'room:' + k, prop: 'searched', value: true });
+  if (z > 0 || c.secrets.draw('cache', k, 'present') >= CACHE_CHANCE) return say('text', 'You search the ground but find nothing hidden here.');
+  const r = c.secrets.stream('cache', k, 'kind');
+  const kind = CACHE_KINDS[Math.floor(r() * CACHE_KINDS.length)]!;
+  if (!c.registry.get('kinds', kind)) return say('text', 'You search the ground but find nothing hidden here.');
+  const id = 'cache:' + k + '#' + kind;
+  c.record({ op: 'spawn', id, kind, at: k, v: c.version, source: 'secret:cache' });
+  c.q('delta.write(spawn ' + id + ')');
+  void x; void y;
+  return say('text', 'You dig where the ground looks disturbed and turn up ' + an(c.world.object(id)?.name ?? kind) + '.');
+}
+
+function openClose(c: GameContext, i: Intent, open: boolean): Line[] {
+  const r = c.resolve(i.object, c.scope());
+  if ('err' in r) return say('text', r.err);
+  const o = r.list[0]!.o;
+  c.player.last = o.id;
+  const verb = open ? 'open' : 'close';
+  if (!o.container || o.alwaysOpen) return say('text', 'You can\'t ' + verb + ' the ' + o.name + '.');
+  c.record({ op: 'set', id: o.id, prop: 'open', value: open });
+  c.q('delta.write(' + o.id + (open ? ' open)' : ' closed)'));
+  if (!open) return say('text', 'You close the ' + o.name + '.');
+  c.q('describe(contents of ' + o.id + ')');
+  const inner = c.contentsOf(o);
+  return say('text', 'You open the ' + o.name + '. ' + (inner.length ? 'Inside you find ' + things(inner) + '.' : 'It is empty.'));
+}
+
+export type { DirectionDef };

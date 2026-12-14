@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/directions.schema.json",
+  "pack": "core",
+  "kind": "directions",
+  "since": 1,
+  "description": "Directions of movement.",
+  "entries": [
+    {
+      "id": "n",
+      "words": [
+        "n",
+        "north"
+      ],
+      "name": "north",
+      "dx": 0,
+      "dy": 1,
+      "dz": 0,
+      "opposite": "s"
+    },
+    {
+      "id": "s",
+      "words": [
+        "s",
+        "south"
+      ],
+      "name": "south",
+      "dx": 0,
+      "dy": -1,
+      "dz": 0,
+      "opposite": "n"
+    },
+    {
+      "id": "e",
+      "words": [
+        "e",
+        "east"
+      ],
+      "name": "east",
+      "dx": 1,
+      "dy": 0,
+      "dz": 0,
+      "opposite": "w"
+    },
+    {
+      "id": "w",
+      "words": [
+        "w",
+        "west"
+      ],
+      "name": "west",
+      "dx": -1,
+      "dy": 0,
+      "dz": 0,
+      "opposite": "e"
+    },
+    {
+      "id": "u",
+      "words": [
+        "u",
+        "up"
+      ],
+      "name": "up",
+      "dx": 0,
+      "dy": 0,
+      "dz": 1,
+      "opposite": "d"
+    },
+    {
+      "id": "d",
+      "words": [
+        "d",
+        "down"
+      ],
+      "name": "down",
+      "dx": 0,
+      "dy": 0,
+      "dz": -1,
+      "opposite": "u"
+    }
+  ]
+}

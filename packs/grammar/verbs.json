@@ -1,0 +1,272 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 1,
+  "description": "The strict command grammar: every verb, the words that reach it, and what it takes.",
+  "entries": [
+    {
+      "id": "look",
+      "words": [
+        "look",
+        "l"
+      ],
+      "args": "none",
+      "help": "look"
+    },
+    {
+      "id": "examine",
+      "words": [
+        "examine",
+        "x",
+        "inspect",
+        "check",
+        "study",
+        "look at",
+        "look in",
+        "look inside",
+        "look into"
+      ],
+      "args": "object",
+      "help": "examine <thing>"
+    },
+    {
+      "id": "go",
+      "words": [
+        "go",
+        "walk",
+        "move",
+        "run",
+        "head",
+        "travel"
+      ],
+      "args": "direction",
+      "help": "go <direction>"
+    },
+    {
+      "id": "take",
+      "words": [
+        "take",
+        "get",
+        "grab",
+        "pick up",
+        "pick",
+        "collect"
+      ],
+      "args": "object",
+      "help": "take <thing>"
+    },
+    {
+      "id": "drop",
+      "words": [
+        "drop",
+        "leave",
+        "discard",
+        "put down"
+      ],
+      "args": "object",
+      "help": "drop <thing>"
+    },
+    {
+      "id": "inventory",
+      "words": [
+        "inventory",
+        "i",
+        "inv",
+        "items"
+      ],
+      "args": "none",
+      "help": "inventory"
+    },
+    {
+      "id": "open",
+      "words": [
+        "open"
+      ],
+      "args": "object",
+      "help": "open <thing>"
+    },
+    {
+      "id": "close",
+      "words": [
+        "close",
+        "shut"
+      ],
+      "args": "object",
+      "help": "close <thing>"
+    },
+    {
+      "id": "read",
+      "words": [
+        "read"
+      ],
+      "args": "object",
+      "help": "read <thing>"
+    },
+    {
+      "id": "talk",
+      "words": [
+        "talk",
+        "speak",
+        "greet",
+        "hello",
+        "hi",
+        "talk to",
+        "speak to"
+      ],
+      "args": "none",
+      "help": "talk"
+    },
+    {
+      "id": "ask",
+      "words": [
+        "ask"
+      ],
+      "args": "topic",
+      "help": "ask <person> about <topic>"
+    },
+    {
+      "id": "map",
+      "words": [
+        "map",
+        "m"
+      ],
+      "args": "none",
+      "help": "map"
+    },
+    {
+      "id": "carve",
+      "words": [
+        "carve",
+        "write",
+        "scratch"
+      ],
+      "args": "text",
+      "help": "carve <words>"
+    },
+    {
+      "id": "name",
+      "words": [
+        "name",
+        "call",
+        "name this place",
+        "call this place",
+        "name this",
+        "call this"
+      ],
+      "args": "text",
+      "help": "name this place <words>"
+    },
+    {
+      "id": "wait",
+      "words": [
+        "wait",
+        "z",
+        "rest"
+      ],
+      "args": "none",
+      "help": "wait"
+    },
+    {
+      "id": "where",
+      "words": [
+        "where",
+        "where am i",
+        "whereami"
+      ],
+      "args": "none",
+      "help": "where"
+    },
+    {
+      "id": "help",
+      "words": [
+        "help",
+        "?"
+      ],
+      "args": "none",
+      "help": "help"
+    },
+    {
+      "id": "climb",
+      "words": [
+        "climb",
+        "climb up"
+      ],
+      "args": "none",
+      "help": "climb"
+    },
+    {
+      "id": "enter",
+      "words": [
+        "enter",
+        "descend",
+        "go in"
+      ],
+      "args": "none",
+      "help": "enter"
+    },
+    {
+      "id": "drink",
+      "words": [
+        "drink"
+      ],
+      "args": "none",
+      "help": "drink"
+    },
+    {
+      "id": "eat",
+      "words": [
+        "eat"
+      ],
+      "args": "object",
+      "help": "eat <thing>"
+    },
+    {
+      "id": "time",
+      "words": [
+        "time"
+      ],
+      "args": "none",
+      "help": "time"
+    },
+    {
+      "id": "seed",
+      "words": [
+        "seed"
+      ],
+      "args": "text",
+      "help": "seed <word>",
+      "meta": true
+    },
+    {
+      "id": "reset",
+      "words": [
+        "reset"
+      ],
+      "args": "none",
+      "help": "reset",
+      "meta": true
+    },
+    {
+      "id": "search",
+      "words": [
+        "search",
+        "dig",
+        "hunt",
+        "forage",
+        "search here",
+        "dig here"
+      ],
+      "args": "none",
+      "help": "search"
+    },
+    {
+      "id": "report",
+      "words": [
+        "report"
+      ],
+      "args": "text",
+      "help": "report <what is wrong>"
+    }
+  ]
+}

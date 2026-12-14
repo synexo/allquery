@@ -1,0 +1,242 @@
+{
+  "$schema": "../../schemas/sites.schema.json",
+  "pack": "core",
+  "kind": "sites",
+  "since": 1,
+  "description": "Places within a room: one landmark per region, and minor sites scattered by chance.",
+  "entries": [
+    {
+      "id": "tower",
+      "name": "ruined tower",
+      "words": [
+        "tower",
+        "ruin",
+        "ruins"
+      ],
+      "biomes": [
+        "hills",
+        "crags",
+        "heath",
+        "meadow",
+        "scrub"
+      ],
+      "up": true,
+      "upBiome": "towertop",
+      "desc": "A ruined tower of fitted stone rises here, its upper floors open to the sky.",
+      "fixtures": [
+        "broken stair",
+        "chest"
+      ],
+      "extras": [
+        {
+          "kind": "note",
+          "chance": 0.5
+        }
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "stones",
+      "name": "standing stones",
+      "words": [
+        "stones",
+        "circle",
+        "ring"
+      ],
+      "biomes": [
+        "heath",
+        "hills",
+        "meadow",
+        "crags",
+        "snow"
+      ],
+      "desc": "A ring of standing stones, each taller than a person, stands here.",
+      "fixtures": [
+        "standing stone"
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "shrine",
+      "name": "old shrine",
+      "words": [
+        "shrine"
+      ],
+      "biomes": [
+        "woods",
+        "forest",
+        "meadow",
+        "shore",
+        "hills"
+      ],
+      "actorChance": 0.5,
+      "actorRole": "pilgrim",
+      "desc": "A small stone shrine sits here, its roof green with moss.",
+      "fixtures": [
+        "offering bowl"
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "cabin",
+      "name": "abandoned cabin",
+      "words": [
+        "cabin",
+        "hut",
+        "house"
+      ],
+      "biomes": [
+        "woods",
+        "forest",
+        "shore",
+        "marsh",
+        "meadow"
+      ],
+      "desc": "An abandoned cabin leans here, its door hanging open.",
+      "fixtures": [
+        "cold hearth",
+        "chest"
+      ],
+      "extras": [
+        {
+          "kind": "satchel",
+          "chance": 0.6
+        }
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "well",
+      "name": "stone well",
+      "words": [
+        "well"
+      ],
+      "biomes": [
+        "meadow",
+        "heath",
+        "scrub",
+        "hills"
+      ],
+      "water": true,
+      "desc": "An old stone well stands here, ringed with worn steps.",
+      "fixtures": [
+        "well"
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "camp",
+      "name": "hermit's camp",
+      "words": [
+        "camp",
+        "hermit",
+        "fire"
+      ],
+      "biomes": [
+        "woods",
+        "forest",
+        "heath",
+        "shore",
+        "marsh",
+        "scrub"
+      ],
+      "actorChance": 1,
+      "actorRole": "hermit",
+      "desc": "A small camp has been made here around a smoking fire.",
+      "fixtures": [
+        "campfire"
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "barrow",
+      "name": "barrow mound",
+      "words": [
+        "barrow",
+        "mound",
+        "tomb"
+      ],
+      "biomes": [
+        "heath",
+        "hills",
+        "meadow",
+        "scrub"
+      ],
+      "down": true,
+      "downBiome": "barrow",
+      "desc": "A long grassy barrow mound rises here. A dark opening leads down into it.",
+      "fixtures": [
+        "carved lintel"
+      ],
+      "scale": "landmark"
+    },
+    {
+      "id": "cavemouth",
+      "name": "cave mouth",
+      "words": [
+        "cave"
+      ],
+      "biomes": [
+        "hills",
+        "crags",
+        "forest",
+        "snow"
+      ],
+      "down": true,
+      "chance": 0.05,
+      "desc": "A cave mouth opens in the rock, cold air breathing out of it.",
+      "scale": "minor"
+    },
+    {
+      "id": "bigtree",
+      "name": "great tree",
+      "words": [
+        "tree"
+      ],
+      "biomes": [
+        "forest",
+        "woods"
+      ],
+      "up": true,
+      "upBiome": "canopy",
+      "chance": 0.06,
+      "desc": "One tree here is far older and taller than the rest, with low branches you could climb.",
+      "scale": "minor"
+    },
+    {
+      "id": "cairn",
+      "name": "cairn",
+      "words": [
+        "cairn"
+      ],
+      "biomes": [
+        "heath",
+        "hills",
+        "crags",
+        "snow"
+      ],
+      "chance": 0.04,
+      "desc": "Someone has built a cairn of piled stones here.",
+      "scale": "minor"
+    },
+    {
+      "id": "spring",
+      "name": "spring",
+      "words": [
+        "spring",
+        "water"
+      ],
+      "biomes": [
+        "meadow",
+        "woods",
+        "hills",
+        "heath",
+        "forest"
+      ],
+      "water": true,
+      "chance": 0.03,
+      "desc": "A clear spring bubbles up between mossy stones.",
+      "scale": "minor"
+    }
+  ]
+}

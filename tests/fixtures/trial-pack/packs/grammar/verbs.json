@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../../schemas/verbs.schema.json",
+  "pack": "starfall",
+  "kind": "verbs",
+  "since": 2,
+  "requires": [
+    "core"
+  ],
+  "description": "A new verb, handled by the trial pack's own system.",
+  "entries": [
+    {
+      "id": "gaze",
+      "words": [
+        "gaze",
+        "stargaze",
+        "look up"
+      ],
+      "args": "none",
+      "help": "gaze"
+    }
+  ]
+}

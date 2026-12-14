@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/kinds.schema.json",
+  "pack": "starfall",
+  "kind": "kinds",
+  "since": 2,
+  "requires": [
+    "core"
+  ],
+  "description": "A shard of fallen star. Appears by itself in new regions; the starfall event drops some into visited places.",
+  "entries": [
+    {
+      "id": "starshard",
+      "adjectives": [
+        "glowing",
+        "pitted",
+        "warm"
+      ],
+      "portable": true,
+      "examine": [
+        "It is warm to the touch and hums very faintly.",
+        "Tiny bright flecks turn inside it."
+      ],
+      "tags": [
+        "starmetal",
+        "luminous",
+        "small",
+        "mineral"
+      ],
+      "spawn": {
+        "biomes": [
+          "heath",
+          "crags"
+        ],
+        "chance": 0.02
+      },
+      "art": {
+        "icon": "crystal",
+        "color": "#bfe6ff"
+      }
+    }
+  ]
+}

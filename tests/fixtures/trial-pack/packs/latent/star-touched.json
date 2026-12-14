@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../schemas/latent.schema.json",
+  "pack": "starfall",
+  "kind": "latent",
+  "since": 2,
+  "requires": [
+    "core"
+  ],
+  "description": "Some people carry a sensitivity to the stars that wakes when the stars fall.",
+  "entries": [
+    {
+      "id": "star_touched",
+      "appliesTo": [
+        "actor"
+      ],
+      "chance": 0.5,
+      "awakenedText": "Their eyes catch the light strangely, like starlight on water."
+    }
+  ]
+}

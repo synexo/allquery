@@ -1,0 +1,21 @@
+# Recipe: add a system
+
+A system is code that reads content: verb handlers and event-effect handlers (`engine/systems.ts`).
+Content (things, words, numbers) stays in packs.
+
+1. Write `systems/<id>.ts` exporting a `System` with `id`, `description`, `actions` and/or `effects`.
+   Copy `tests/fixtures/trial-pack/system.ts` for the smallest example, `systems/core.ts` for real ones.
+2. Register it in `systems/index.ts`. Two systems can't handle the same verb or effect; the engine refuses.
+3. Add its verbs to a new file in `packs/grammar/` (`since` = current version + 1 only if the system changes
+   generation; a verb alone doesn't).
+4. Randomness: new named streams only, `c.world.streamFor('<id>', entity, purpose)`.
+5. **Secrets (rule two)**: list which of its facts are secret in the system's doc comment and in SECURITY.md,
+   and draw those from `c.secrets` (it is `null` offline without a key: handle that).
+6. State changes: only through `c.record(...)` deltas. Moving a thing: `c.transfer(id, from, to)`, which
+   refuses if it isn't there. Making a thing: a `spawn` delta with a `source` naming the faucet. Never
+   mutate anything else.
+7. Player text: always through `checkPlayerText` (engine/moderation.ts).
+8. Kill switch: the system's verbs and effects can be turned off with `ALLQUERY_DISABLE`; say so in its help.
+9. Tests: unit tests for its rules, a scenario in `tests/sim/scenarios/`, and if it moves or makes things,
+   an invariant in `tools/sim.ts` plus a conservation test.
+10. Finish as in CLAUDE.md ("Every change").

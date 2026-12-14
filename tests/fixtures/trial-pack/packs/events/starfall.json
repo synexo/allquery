@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../schemas/events.schema.json",
+  "pack": "starfall",
+  "kind": "events",
+  "since": 2,
+  "requires": [
+    "core"
+  ],
+  "description": "The event that brings star shards into places players have already seen, and wakes the star-touched.",
+  "entries": [
+    {
+      "id": "starfall",
+      "trigger": {
+        "turn": 3
+      },
+      "message": "A streak of white fire crosses the sky and breaks apart. Somewhere, pieces come down.",
+      "effects": [
+        {
+          "type": "spawn",
+          "kind": "starshard",
+          "count": 2
+        },
+        {
+          "type": "awaken",
+          "latent": "star_touched"
+        }
+      ]
+    }
+  ]
+}
