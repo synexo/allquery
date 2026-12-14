@@ -8,7 +8,69 @@ Engine changes that do not change what the world generates go under **Unreleased
 Stage 3: core systems and actor tiers. Regions pinned at v1 or v2 look exactly as before (their snapshots and
 golden hashes still pass); everything below appears only in regions first seen at v3, and in games at v3.
 
-(Draft: filled in as stage 3 lands.)
+New streams (each system owns its names; none of the v1 or v2 names moved): `season`, `weather`, `danger`,
+`creature:*`, `roam`, `origin`, `check`, `flee`, `lock`, `price`, `shop`, `need:*`, `notice`, `dream`, and
+`setpiece:hunters-camp`, `setpiece:old-battlefield`, `setpiece:hidden-strongbox`.
+
+The world:
+
+- Seasons, weather by region and hour, light by the hour and season, and hazard zones (radiation, miasma, cold,
+  wild magic) that hurt until you carry what protects you. Settlements are never hazards.
+- Danger scaled by place: 0 in sanctuaries, rising with distance from the start and with decay and strangeness.
+- Creatures (`packs/creatures`) in lairs, with behaviours (grazer, skittish, predator, territorial, trickster),
+  damage types and resistances. Their positions are a pure function of the clock; a cleared lair stays cleared
+  for a while (`culled:<id>` on the region), then something moves back in. Hostile creatures never enter a
+  sanctuary.
+- Three core set pieces at v3: a hunters' camp, an old battlefield and a hidden strongbox.
+
+The character:
+
+- A small stat core (body, mind, will, reflex, presence), origins and roles as tag bundles, skills that grow
+  with practice (square root, capped at 8), stats capped at 6: wide growth, capped height.
+- A body: health, stamina, focus, hunger, thirst, fatigue and cold. Needs rise with effort (a few hundred
+  actions before thirst turns dangerous). `eat`, `drink`, `sleep` (and `rest`), `status`.
+- Equipment: `wield`, `wear`, `remove`; armour and protections (warm, waterproof, sealed, warded).
+- Locks and keys: `unlock`, `lock`, keys by tag, lockpicks against the lock's difficulty.
+- Melee and ranged combat with damage types (`attack`, `shoot`, `flee`, `use` for abilities and medicine).
+  Every roll is drawn from the seed and the turn, so a fight replays the same way.
+- Death models by genre (a healer brings you back for a fee, you wake at a shrine, or your story ends with a
+  mortal's vow). What you carried lies in a grave where you fell.
+- Milestones unlock abilities, tags and small stat gains. Vows (hermit, mortal, pilgrim, pacifist) bind a life.
+- The journal: what you did, saw and were told, as a story you can read (`journal`, `journal all`).
+- Crafting by tags (`make`, `recipes`): any things that fit a recipe make its result.
+
+People and trade:
+
+- Money is a ledger of `pay` deltas: coin comes only from named faucets (a starting purse, a shop's weekly
+  float, quest rewards) and leaves through sinks (healers' fees). No purse can go below zero.
+- Item value from tags (`packs/values`); shops as actors (`packs/shops`): `wares`, `buy`, `sell`, `train`.
+  Shops always buy below what they sell for. Foreign currency changes hands at a loss.
+- Schedules (`packs/schedules`): a person is home at night and out at work by day; shops open only at work.
+- Opinions of each player (`opinion:<player>` on the person), from what they did.
+- Quests from real needs (`packs/needs`): a lost animal really strayed somewhere, a lair really is near, a
+  letter really goes to a real person. `accept`, `quests`, `give`. Finishing one changes the world for
+  everyone (the animal is home, the lair is cleared).
+- Actor tiers: background (from the seed), detailed (the world has a record about them) and near-player
+  (remembers what a player did, fades back after 30 world days). Memory and promotion are built but off unless
+  `ALLQUERY_ACTOR_MEMORY=on`, until a patent lawyer has compared them with the Nemesis patent.
+
+Checks:
+
+- Power budget and simulated matchups in CI (`tests/power.test.ts`): bare hands, a spear, seasoned and at the
+  cap against creatures of each danger; counters work; abilities and armour stay inside the budget.
+- Stage 3 gate (`tests/gate-stage3.test.ts`): a quest from a real need is followed and finished and changes
+  the world, a fight replays the same, buy-then-sell always loses money, contention on spawn, move and payment,
+  a kill's yield is made once, and kill switches turn trade, crafting and fighting off.
+- Nightly reconciliation (`npm run reconcile`, `server/reconcile.ts`) re-runs conservation over every save.
+  Conservation now also knows where a spawned thing starts, so a move from the wrong place is caught.
+- New bots: fighter, trader, quester, survivor; the body stays in range as a world invariant.
+- Sweep: no hostile creature ever stands in a sanctuary, and no start lies in a hazard or in danger.
+
+Engine:
+
+- The parser knows the game's version, so a v2 game never offers v3 verbs.
+- Mass nouns (`mass: true` on kinds): "some bread", "some raw hide".
+- After `talk`, the next commands are tappable suggestions.
 
 ## Generator v2
 

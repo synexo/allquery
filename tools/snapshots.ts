@@ -4,7 +4,7 @@
  * generator version and must reproduce exactly forever after, with any new
  * pack loaded. Engine-only.
  */
-import { createWorld, type Registry } from '../engine/index.js';
+import { createWorld, createGame, newSave, manualClock, WORLD_EPOCH_MS, type Registry, type ShopDef } from '../engine/index.js';
 
 export const SNAPSHOT_SEEDS = ['allquery-1', 'lantern', 'moss', 'deep-winter', 'Ünïcode seed ✦'];
 export const ROOMS_PER_SEED = 40;
@@ -46,8 +46,17 @@ function featureKeys(registry: Registry, seed: string, v: number): string[] {
     person: (r) => !!r.actor?.person && !r.settlement,
     air: (r) => !!r.air,
   };
+  // version 3 adds set pieces, shopkeepers, lairs and hazards (only from v3, so the v2 list never changes)
+  if (v >= 3) {
+    const g = createGame(newSave(seed, 'observer'), { registry, systems: [], fixedVersion: v, clock: manualClock(WORLD_EPOCH_MS) });
+    const KEEPERS = new Set(registry.all<ShopDef>('shops').flatMap((s) => s.roles));
+    want.setpiece = (r) => !!r.setpiece;
+    want.keeper = (r) => !!r.actor?.person && KEEPERS.has(r.actor.person);
+    want.lair = (r) => g.ctx.creatures.lairsAt(r.x, r.y, 0).length > 0;
+    want.hazard = (r) => !!g.ctx.calendar.hazardAt(r.x, r.y, 0);
+  }
   const found = new Map<string, string>();
-  for (let d = 0; d <= 96 && found.size < Object.keys(want).length; d++) {
+  for (let d = 0; d <= (v >= 3 ? 160 : 96) && found.size < Object.keys(want).length; d++) {
     for (let x = sx - d; x <= sx + d; x++) for (const y of d ? [sy - d, sy + d] : [sy]) ring(x, y);
     for (let y = sy - d + 1; y <= sy + d - 1; y++) for (const x of [sx - d, sx + d]) ring(x, y);
   }

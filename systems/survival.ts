@@ -59,7 +59,8 @@ function tick(c: GameContext): Line[] {
   if (ex.includes('cold') && !prot.has('warm')) chill = 1;
   else if (ex.includes('wet') && !prot.has('waterproof')) chill = prot.has('warm') || t % 2 ? 0 : 1;
   if (ex.includes('hot') && !prot.has('cool') && t % 5 === 2) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
-  b.cold = Math.max(0, Math.min(NEED_MAX, b.cold + chill));
+  // a sanctuary is no shelter, but its cold never quite kills: newcomers start somewhere safe
+  b.cold = Math.max(0, Math.min(c.world.lawAt(x, y) === 'sanctuary' ? 55 : NEED_MAX, b.cold + chill));
   // recovery when the body is looked after
   b.stamina = Math.min(lim.stamina, b.stamina + 1);
   if (t % 2 === 0) b.focus = Math.min(lim.focus, b.focus + 1);

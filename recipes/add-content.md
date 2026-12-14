@@ -24,8 +24,19 @@ Small additions follow the same pattern as psionics, without a system.
   and must `not` have, an optional `tool` tag and `place` tag, and an `effect`: `becomes` a kind, takes a
   `state`, and/or `yields` kinds. Everything made comes from the faucet `action:<rule id>` and conservation
   checks it. Help for the verb is written from the rules. Durations arrive with the shared clock (stage 7).
-- **A creature body plan** (`packs/creatures/`, later stage): parts, materials and behaviours, drawn from its
-  own stream, with art under `packs/art/`.
+- **A creature** (`packs/creatures/`, since v3): biomes or genres, a danger band, a behaviour (grazer,
+  skittish, predator, territorial, trickster), hp, attack, a damage type, resistances and what it yields
+  (each yield is made once, from the faucet `kill:<id>`). Run `tests/power.test.ts`: a creature must be a fair
+  fight for its danger band, and a counter must work. Body plans and art under `packs/art/` come later.
+- **A shop** (`packs/shops/`, since v3): the roles that keep it, the tags it `sells` and `buys`, what it
+  makes, its weekly `float` and its open and closed lines. Prices come from `packs/values`; shops always buy
+  below what they sell for.
+- **A need** (`packs/needs/`, since v3): a kind of trouble a person can have. Its handler in
+  `systems/quests.ts` must make it real (a real animal somewhere, a real lair, a real person) or the person
+  has no need; give each new type a test that it can be finished.
+- **A recipe** (`packs/recipes/`): inputs by tags, an optional tool and place, and what it makes.
+- **A vow, milestone, origin, role, skill or ability** (since v3): each is data; an ability also needs a
+  cost and a cooldown inside the power budget (`tests/power.test.ts`).
 - **Dialogue lines** (`packs/text/dialogue.json` style, kind `phrases`): ids `dlg.*` with options and `{slots}`;
   add new options as new ids in a new file. Every line must be reachable from `ask` or `talk`, and the sim
   checks no `{slot}` is left unfilled.

@@ -165,4 +165,12 @@ describe('stage 3 gate: no item or coin can be duplicated', () => {
     expect(s.append(d)).toBe(false);
     expect(() => s.record({ op: 'spawn', id: 'kill:cr@1,1,0:wolf~0.0:0', kind: 'pelt', at: '1,1,0', v: 3, source: 'kill:wolf' }, 'q', 2, 3)).toThrow();
   });
+
+  it('kill switches turn off trade, crafting and fighting without touching the world', () => {
+    const { game } = newGame('allquery-1', { disabled: ['buy', 'sell', 'make', 'attack', 'shoot', 'give'] });
+    game.command('look');
+    const before = game.ctx.store.log.length;
+    for (const c of ['buy bread', 'sell flint', 'make spear', 'attack wolf', 'shoot wolf', 'give flint']) expect(game.command(c).lines.map((l) => l.s).join(' ')).toContain('switched off');
+    expect(game.ctx.store.log.slice(before).filter((d) => d.op === 'spawn' || d.op === 'move' || (d.op === 'pay' && (d as { from: string }).from !== 'faucet:start'))).toEqual([]);
+  });
 });

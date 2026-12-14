@@ -6,8 +6,9 @@ Content (things, words, numbers) stays in packs.
 1. Write `systems/<id>.ts` exporting a `System` with `id`, `description`, `actions` and/or `effects`.
    Copy `tests/fixtures/trial-pack/system.ts` for the smallest example, `systems/core.ts` for real ones.
 2. Register it in `systems/index.ts`. Two systems can't handle the same verb or effect; the engine refuses.
-3. Add its verbs to a new file in `packs/grammar/` (`since` = current version + 1 only if the system changes
-   generation; a verb alone doesn't).
+3. Add its verbs to a new file in `packs/grammar/`. From version 3 the parser is built for the game's version,
+   so a verb with `since` = N is only offered in games at N or later; give a verb that changes play the
+   version its system arrives with.
 4. Randomness: new named streams only, `c.world.streamFor('<id>', entity, purpose)`.
 5. **Secrets (rule two)**: list which of its facts are secret in the system's doc comment and in SECURITY.md,
    and draw those from `c.secrets` (it is `null` offline without a key: handle that).
@@ -16,6 +17,10 @@ Content (things, words, numbers) stays in packs.
    mutate anything else.
 7. Player text: always through `checkPlayerText` (engine/moderation.ts).
 8. Kill switch: the system's verbs and effects can be turned off with `ALLQUERY_DISABLE`; say so in its help.
-9. Tests: unit tests for its rules, a scenario in `tests/sim/scenarios/`, and if it moves or makes things,
+9. Money: only `pay` deltas, from a named `faucet:<name>` (with a `why`) or a player's purse, to a purse or a
+   `sink:<name>`. Never mint coin any other way, and test that buying then selling loses money.
+10. Time: if the system acts each turn, give it a `tick`; verbs that only read (like `status`) go in
+   `TIMELESS` in engine/game.ts so reading never costs a turn.
+11. Tests: unit tests for its rules, a scenario in `tests/sim/scenarios/`, and if it moves or makes things,
    an invariant in `tools/sim.ts` plus a conservation test.
-10. Finish as in CLAUDE.md ("Every change").
+12. Finish as in CLAUDE.md ("Every change").
