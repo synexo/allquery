@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "dungeons",
+  "kind": "deeds",
+  "since": 8,
+  "description": "Deeds of dungeons (generator v8).",
+  "entries": [
+    {
+      "id": "delve",
+      "values": {
+        "valour": 1
+      },
+      "verbs": [
+        "went down to the bottom of",
+        "came back up alive from the depths of",
+        "cleared the way through"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": true
+    }
+  ]
+}

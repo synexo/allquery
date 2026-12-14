@@ -363,7 +363,25 @@ export interface NeedDef extends Entry {
   /** Which jobs (people ids) can have it. */
   jobs?: string[];
   genres?: string[];
-  type: 'lost-animal' | 'fetch' | 'deliver' | 'cull';
+  type: 'lost-animal' | 'fetch' | 'deliver' | 'cull'
+    // generator version 8
+    | 'lost-person' | 'escort' | 'rescue' | 'recover' | 'retrieve' | 'investigate' | 'repair' | 'cure' | 'guard' | 'negotiate' | 'smuggle';
+  /** recover and retrieve: what was lost (kind ids, one drawn). smuggle: the goods (kind ids; one carrying the destination's banned tag). */
+  items?: string[];
+  /** Kinds the person may give besides coin when it is done (one drawn): what they have to give. */
+  gifts?: string[];
+  /** A chain: when this is met, the person's need becomes this one (a need marked `chained`). */
+  then?: string;
+  /** Only ever the next step of a chain, never drawn by itself. */
+  chained?: boolean;
+  /** guard: acting turns to stand watch. */
+  turns?: number;
+  /** investigate: what to look into ('landmark', 'dungeon' or 'any'). */
+  what?: string;
+  /** negotiate: how hard the talk is. */
+  difficulty?: number;
+  /** escort, lost-person, rescue: who it is about (a word: 'apprentice', 'daughter'). */
+  who?: string;
   /** fetch: tags the wanted thing must carry. lost-animal and cull: creature ids. */
   wants?: string[];
   creatures?: string[];

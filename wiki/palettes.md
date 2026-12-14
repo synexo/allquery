@@ -2,13 +2,14 @@
 
 # Art palettes
 
-Kind `palettes`: 84 entries. [All kinds](README.md).
+Kind `palettes`: 94 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/palettes/core.json` | v4 | 60 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people, and the map's own colours. Cultures add their tint and wall colour (packs/cultures, art). |
+| `packs/palettes/dungeons.json` | v8 | 10 | Map colours of dungeon rooms (generator v8). |
 | `packs/palettes/v5.json` | v5 | 24 | Colours of the stage 5 genres and their weather. |
 
 ## Fields
@@ -30,20 +31,30 @@ Kind `palettes`: 84 entries. [All kinds](README.md).
 | Id | Name | Since |
 | --- | --- | --- |
 | `biome:barrow` |  | v4 |
+| `biome:bunker` |  | v8 |
 | `biome:canopy` |  | v4 |
 | `biome:cave` |  | v4 |
 | `biome:crags` |  | v4 |
+| `biome:crypt` |  | v8 |
+| `biome:derelict` |  | v8 |
 | `biome:forest` |  | v4 |
+| `biome:foundry` |  | v8 |
+| `biome:grotto` |  | v8 |
 | `biome:heath` |  | v4 |
 | `biome:hills` |  | v4 |
 | `biome:lake` |  | v4 |
 | `biome:marsh` |  | v4 |
 | `biome:meadow` |  | v4 |
+| `biome:mine` |  | v8 |
 | `biome:peak` |  | v4 |
 | `biome:scrub` |  | v4 |
+| `biome:sewer` |  | v8 |
 | `biome:shore` |  | v4 |
 | `biome:snow` |  | v4 |
+| `biome:tomb` |  | v8 |
 | `biome:towertop` |  | v4 |
+| `biome:undercity` |  | v8 |
+| `biome:vault` |  | v8 |
 | `biome:woods` |  | v4 |
 | `genre:cyberpunk` |  | v5 |
 | `genre:high-fantasy` |  | v4 |

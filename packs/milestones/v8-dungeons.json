@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/milestones.schema.json",
+  "pack": "dungeons",
+  "kind": "milestones",
+  "since": 8,
+  "description": "Milestones of dungeons (generator v8).",
+  "entries": [
+    {
+      "id": "delver",
+      "word": "Delver",
+      "when": {
+        "kind": "delve"
+      },
+      "unlocks": {
+        "stat": "will"
+      },
+      "text": "You have gone down to the bottom of a dungeon and come out of it changed."
+    }
+  ]
+}

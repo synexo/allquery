@@ -274,12 +274,14 @@ export function trapAt(c: GameContext, key: string): Resolved<TrapDef> | null {
   if (!v4(c) || !c.secrets) return null;
   const [x, y, z] = xyz(key);
   const v = c.world.regionOf(x, y).v;
-  if (z !== -1 || v < 4) return null;
+  if (z >= 0 || v < 4) return null;
   const rm = c.world.room(x, y, z);
-  if (!rm.exists) return null;
+  if (!rm.exists || z < -1 && !rm.dungeon) return null;
+  // version 8: traps lie thicker the deeper into a dungeon you go
+  const deeper = rm.dungeon ? 1 + 0.5 * rm.dungeon.level : 1;
   for (const T of c.registry.at<TrapDef>('traps', v)) {
     if (rm.genre && !T.genres.includes(rm.genre)) continue;
-    if (c.secrets.draw('trap:' + T.id, key, 'present') < T.chance) return T;
+    if (c.secrets.draw('trap:' + T.id, key, 'present') < T.chance * deeper) return T;
   }
   return null;
 }

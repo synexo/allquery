@@ -2,13 +2,14 @@
 
 # Biomes
 
-Kind `biomes`: 16 entries. [All kinds](README.md).
+Kind `biomes`: 26 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/biomes/core.json` | v1 | 16 | The terrain kinds of the first wilderness. Room text lines, typical objects and map glyphs per biome. |
+| `packs/biomes/dungeons.json` | v8 | 10 | The look of dungeon rooms (generator v8), one biome per dungeon theme. |
 
 ## Fields
 
@@ -31,20 +32,30 @@ Kind `biomes`: 16 entries. [All kinds](README.md).
 | Id | Name | Since |
 | --- | --- | --- |
 | [barrow](biomes.md#barrow) |  | v1 |
+| [bunker](biomes.md#bunker) |  | v8 |
 | [canopy](biomes.md#canopy) |  | v1 |
 | [cave](biomes.md#cave) |  | v1 |
 | [crags](biomes.md#crags) |  | v1 |
+| [crypt](biomes.md#crypt) |  | v8 |
+| [derelict](biomes.md#derelict) |  | v8 |
 | [forest](biomes.md#forest) |  | v1 |
+| [foundry](biomes.md#foundry) |  | v8 |
+| [grotto](biomes.md#grotto) |  | v8 |
 | [heath](biomes.md#heath) |  | v1 |
 | [hills](biomes.md#hills) |  | v1 |
 | [lake](biomes.md#lake) |  | v1 |
 | [marsh](biomes.md#marsh) |  | v1 |
 | [meadow](biomes.md#meadow) |  | v1 |
+| [mine](biomes.md#mine) |  | v8 |
 | [peak](biomes.md#peak) |  | v1 |
 | [scrub](biomes.md#scrub) |  | v1 |
+| [sewer](biomes.md#sewer) |  | v8 |
 | [shore](biomes.md#shore) |  | v1 |
 | [snow](biomes.md#snow) |  | v1 |
+| [tomb](biomes.md#tomb) |  | v8 |
 | [towertop](biomes.md#towertop) |  | v1 |
+| [undercity](biomes.md#undercity) |  | v8 |
+| [vault](biomes.md#vault) |  | v8 |
 | [woods](biomes.md#woods) |  | v1 |
 
 <a id="barrow"></a>
@@ -63,6 +74,23 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 - **objects**: bone, coin, ribbon
 
 **Named by**: [barrow-king (creatures)](creatures.md#barrow-king)
+
+<a id="bunker"></a>
+
+### bunker
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: bunker
+- **passable**: true
+- **regionWord**: Shelters
+- **glyph**: b
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a concrete corridor under flickering strip lights., Bunk beds rust in rows in a dormitory., A mess hall, its tables overturned.
+- **more**: A geiger counter on the wall clicks slowly., Faded posters urge calm., Water stands in puddles on the floor.
+- **objects**: scrap, bottle cap, canned beans, scrap
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="canopy"></a>
 
@@ -115,6 +143,40 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 
 **Named by**: [bear (creatures)](creatures.md#bear), [behemoth (creatures)](creatures.md#behemoth), [glass-scorpion (creatures)](creatures.md#glass-scorpion), [goat (creatures)](creatures.md#goat), [harpy (creatures)](creatures.md#harpy), [mutant-brute (creatures)](creatures.md#mutant-brute), [rattler (creatures)](creatures.md#rattler), [sabre-cat (creatures)](creatures.md#sabre-cat), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [troll (creatures)](creatures.md#troll), [war-frame (creatures)](creatures.md#war-frame), [wendigo (creatures)](creatures.md#wendigo), [wyvern (creatures)](creatures.md#wyvern), [xeno-stalker (creatures)](creatures.md#xeno-stalker), [nuclear-wastes (genres)](genres.md#nuclear-wastes), [robots (genres)](genres.md#robots), [space-opera (genres)](genres.md#space-opera), [sword-sorcery (genres)](genres.md#sword-sorcery), [weird-west (genres)](genres.md#weird-west), [bitter-cold (hazards)](hazards.md#bitter-cold), [acid-thistle (kinds)](kinds.md#acid-thistle), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [cairn (sites)](sites.md#cairn), [cavemouth (sites)](sites.md#cavemouth), [stones (sites)](sites.md#stones), [tower (sites)](sites.md#tower)
 
+<a id="crypt"></a>
+
+### crypt
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: crypt
+- **passable**: true
+- **regionWord**: Crypts
+- **glyph**: †
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a vaulted crypt; niches of bones line the walls., Stone coffins stand in rows under a low ceiling., A narrow passage runs between walls of stacked skulls.
+- **more**: Dust lies thick and undisturbed., Something rattles in a niche, then is still., The air is dry and smells of old cloth.
+- **objects**: bone, candle, stone, bone
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine)
+
+<a id="derelict"></a>
+
+### derelict
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: derelict ship
+- **passable**: true
+- **regionWord**: Wreckage
+- **glyph**: d
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a tilted ship corridor; the deck slopes underfoot., A cargo hold opens out, its crates torn open., A dark bridge room, its consoles dead.
+- **more**: The hull groans as it settles., Loose cables sway in a draught., Frost rimes the bulkheads.
+- **objects**: scrap, shards, alien salvage, scrap
+
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
+
 <a id="forest"></a>
 
 ### forest
@@ -132,6 +194,40 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 - **thick**: true
 
 **Named by**: [bear (creatures)](creatures.md#bear), [boar (creatures)](creatures.md#boar), [deer (creatures)](creatures.md#deer), [great-elk (creatures)](creatures.md#great-elk), [rewilded-bear (creatures)](creatures.md#rewilded-bear), [sabre-cat (creatures)](creatures.md#sabre-cat), [serpent-man (creatures)](creatures.md#serpent-man), [wendigo (creatures)](creatures.md#wendigo), [wisp (creatures)](creatures.md#wisp), [wolf (creatures)](creatures.md#wolf), [xeno-stalker (creatures)](creatures.md#xeno-stalker), [sword-sorcery (genres)](genres.md#sword-sorcery), [berries (kinds)](kinds.md#berries), [glue-moss (kinds)](kinds.md#glue-moss), [puffball (kinds)](kinds.md#puffball), [wishing well (kinds)](kinds.md#wishing-well), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [bigtree (sites)](sites.md#bigtree), [cabin (sites)](sites.md#cabin), [camp (sites)](sites.md#camp), [cavemouth (sites)](sites.md#cavemouth), [shrine (sites)](sites.md#shrine), [spring (sites)](sites.md#spring)
+
+<a id="foundry"></a>
+
+### foundry
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: foundry
+- **passable**: true
+- **regionWord**: Works
+- **glyph**: f
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a foundry hall; cold crucibles hang on chains., A conveyor runs through a tunnel of machine parts., Robot arms hang still over an assembly line.
+- **more**: A machine ticks as it cools., Sparks jump from a broken cable., Oil pools on the metal floor.
+- **objects**: scrap, brass cog, servo, scrap
+
+**Named by**: [foundry (dungeons)](dungeons.md#foundry), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
+
+<a id="grotto"></a>
+
+### grotto
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: sea cave
+- **passable**: true
+- **regionWord**: Grottoes
+- **glyph**: ~
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a sea cave; green water sloshes in a pool., A tunnel of wet rock echoes with the sea., Old crates and barrels are stacked in a dry hollow.
+- **more**: The tide breathes in and out somewhere below., Weed hangs from the rocks., Salt crusts the walls.
+- **objects**: shell, driftwood, stone, shell
+
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
 <a id="heath"></a>
 
@@ -214,6 +310,23 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 
 **Named by**: [black-dog (creatures)](creatures.md#black-dog), [blight-beetle (creatures)](creatures.md#blight-beetle), [bronze-bull (creatures)](creatures.md#bronze-bull), [clockwork-hound (creatures)](creatures.md#clockwork-hound), [compliance-drone (creatures)](creatures.md#compliance-drone), [crow (creatures)](creatures.md#crow), [cyber-psycho (creatures)](creatures.md#cyber-psycho), [deer (creatures)](creatures.md#deer), [hare (creatures)](creatures.md#hare), [ox (creatures)](creatures.md#ox), [rad-rat (creatures)](creatures.md#rad-rat), [raider (creatures)](creatures.md#raider), [restless-ghost (creatures)](creatures.md#restless-ghost), [rogue-drone (creatures)](creatures.md#rogue-drone), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [void-raider (creatures)](creatures.md#void-raider), [cyberpunk (genres)](genres.md#cyberpunk), [mythology (genres)](genres.md#mythology), [nuclear-wastes (genres)](genres.md#nuclear-wastes), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots), [solarpunk (genres)](genres.md#solarpunk), [space-opera (genres)](genres.md#space-opera), [steampunk (genres)](genres.md#steampunk), [supernatural (genres)](genres.md#supernatural), [utopia (genres)](genres.md#utopia), [weird-west (genres)](genres.md#weird-west), [bean seed (kinds)](kinds.md#bean-seed), [dreamleaf (kinds)](kinds.md#dreamleaf), [dreamleaf seed (kinds)](kinds.md#dreamleaf-seed), [herb seedling (kinds)](kinds.md#herb-seedling), [seed potato (kinds)](kinds.md#seed-potato), [wheat seed (kinds)](kinds.md#wheat-seed), [wishing well (kinds)](kinds.md#wishing-well), [old-battlefield (setpieces)](setpieces.md#old-battlefield), [barrow (sites)](sites.md#barrow), [cabin (sites)](sites.md#cabin), [shrine (sites)](sites.md#shrine), [spring (sites)](sites.md#spring), [stones (sites)](sites.md#stones), [tower (sites)](sites.md#tower), [well (sites)](sites.md#well)
 
+<a id="mine"></a>
+
+### mine
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: mine
+- **passable**: true
+- **regionWord**: Diggings
+- **glyph**: m
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a mine gallery shored up with old timbers., Rails run along a tunnel cut through the rock., A wide chamber opens where a seam was worked out.
+- **more**: Timbers creak overhead., Somewhere water drips onto rail., A broken lamp hangs from a nail.
+- **objects**: stone, coal sack, scrap, stone
+
+**Named by**: [mine (dungeons)](dungeons.md#mine), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
+
 <a id="peak"></a>
 
 ### peak
@@ -244,6 +357,23 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 - **objects**: bone, stone, flint, stick, boulder
 
 **Named by**: [behemoth (creatures)](creatures.md#behemoth), [clockwork-hound (creatures)](creatures.md#clockwork-hound), [compliance-drone (creatures)](creatures.md#compliance-drone), [crow (creatures)](creatures.md#crow), [cyber-psycho (creatures)](creatures.md#cyber-psycho), [ghoul (creatures)](creatures.md#ghoul), [glass-scorpion (creatures)](creatures.md#glass-scorpion), [glow-roach (creatures)](creatures.md#glow-roach), [goat (creatures)](creatures.md#goat), [goblin (creatures)](creatures.md#goblin), [hare (creatures)](creatures.md#hare), [mutant-brute (creatures)](creatures.md#mutant-brute), [rad-rat (creatures)](creatures.md#rad-rat), [raider (creatures)](creatures.md#raider), [rattler (creatures)](creatures.md#rattler), [rogue-drone (creatures)](creatures.md#rogue-drone), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [sabre-cat (creatures)](creatures.md#sabre-cat), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [void-raider (creatures)](creatures.md#void-raider), [war-frame (creatures)](creatures.md#war-frame), [cyberpunk (genres)](genres.md#cyberpunk), [mythology (genres)](genres.md#mythology), [nuclear-wastes (genres)](genres.md#nuclear-wastes), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots), [space-opera (genres)](genres.md#space-opera), [steampunk (genres)](genres.md#steampunk), [sword-sorcery (genres)](genres.md#sword-sorcery), [weird-west (genres)](genres.md#weird-west), [acid-thistle (kinds)](kinds.md#acid-thistle), [emberroot (kinds)](kinds.md#emberroot), [locker (kinds)](kinds.md#locker), [seed potato (kinds)](kinds.md#seed-potato), [old-battlefield (setpieces)](setpieces.md#old-battlefield), [barrow (sites)](sites.md#barrow), [camp (sites)](sites.md#camp), [tower (sites)](sites.md#tower), [well (sites)](sites.md#well)
+
+<a id="sewer"></a>
+
+### sewer
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: sewer
+- **passable**: true
+- **regionWord**: Drains
+- **glyph**: s
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a sewer tunnel; dark water runs in a channel., Pipes and cables crowd a narrow service walkway., A junction chamber hums with old pumps.
+- **more**: Graffiti glows faintly on the wall., Something splashes in the dark., The smell is very bad.
+- **objects**: scrap, bottle cap, rag, scrap
+
+**Named by**: [sewer (dungeons)](dungeons.md#sewer), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="shore"></a>
 
@@ -280,6 +410,23 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 
 **Named by**: [crow (creatures)](creatures.md#crow), [wendigo (creatures)](creatures.md#wendigo), [wolf (creatures)](creatures.md#wolf), [wyvern (creatures)](creatures.md#wyvern), [space-opera (genres)](genres.md#space-opera), [bitter-cold (hazards)](hazards.md#bitter-cold), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [cairn (sites)](sites.md#cairn), [cavemouth (sites)](sites.md#cavemouth), [stones (sites)](sites.md#stones)
 
+<a id="tomb"></a>
+
+### tomb
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: tomb
+- **passable**: true
+- **regionWord**: Tombs
+- **glyph**: ‡
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a painted tomb chamber; faded figures march along the walls., A corridor of carved pillars leads into the dark., Broken urns lie before a sealed alcove.
+- **more**: Painted eyes seem to follow you., The floor is laid with worn tiles in a pattern., Old incense still hangs in the air.
+- **objects**: stone, bone, shards, stone
+
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
+
 <a id="towertop"></a>
 
 ### towertop
@@ -294,6 +441,40 @@ Since v1. Pack **core** (`packs/biomes/core.json`).
 - **lines**: You stand on the broken top of the tower, wind tugging at you.
 - **more**: none
 - **objects**: stone, feather
+
+<a id="undercity"></a>
+
+### undercity
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: undercity
+- **passable**: true
+- **regionWord**: Underways
+- **glyph**: u
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in an old underground street; roots hang through the ceiling., Shopfronts stand empty along a buried arcade., Green light falls through a shaft onto mossy stairs.
+- **more**: Moss softens every step., Water trickles along an old gutter., Bees drone somewhere above.
+- **objects**: stone, flower, mushroom, stone
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [buried-garden (setpieces)](setpieces.md#buried-garden)
+
+<a id="vault"></a>
+
+### vault
+
+Since v8. Pack **dungeons** (`packs/biomes/dungeons.json`).
+
+- **label**: vault
+- **passable**: true
+- **regionWord**: Sublevels
+- **glyph**: v
+- **tags**: [underground](tags.md#underground), [dark](tags.md#dark)
+- **lines**: You are in a sealed corridor of white panels, half of them dark., Rows of storage racks fill a cold archive room., A security station stands empty, its screens cracked.
+- **more**: A fan whirs somewhere in the walls., Emergency lights blink on and off., Your steps sound loud on the clean floor.
+- **objects**: scrap, data chip, shards, scrap
+
+**Named by**: [vault (dungeons)](dungeons.md#vault), [server-hall (setpieces)](setpieces.md#server-hall)
 
 <a id="woods"></a>
 

@@ -1,0 +1,279 @@
+{
+  "$schema": "../../schemas/biomes.schema.json",
+  "pack": "dungeons",
+  "kind": "biomes",
+  "since": 8,
+  "description": "The look of dungeon rooms (generator v8), one biome per dungeon theme.",
+  "entries": [
+    {
+      "id": "crypt",
+      "label": "crypt",
+      "passable": true,
+      "regionWord": "Crypts",
+      "glyph": "\u2020",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a vaulted crypt; niches of bones line the walls.",
+        "Stone coffins stand in rows under a low ceiling.",
+        "A narrow passage runs between walls of stacked skulls."
+      ],
+      "more": [
+        "Dust lies thick and undisturbed.",
+        "Something rattles in a niche, then is still.",
+        "The air is dry and smells of old cloth."
+      ],
+      "objects": [
+        "bone",
+        "candle",
+        "stone",
+        "bone"
+      ]
+    },
+    {
+      "id": "tomb",
+      "label": "tomb",
+      "passable": true,
+      "regionWord": "Tombs",
+      "glyph": "\u2021",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a painted tomb chamber; faded figures march along the walls.",
+        "A corridor of carved pillars leads into the dark.",
+        "Broken urns lie before a sealed alcove."
+      ],
+      "more": [
+        "Painted eyes seem to follow you.",
+        "The floor is laid with worn tiles in a pattern.",
+        "Old incense still hangs in the air."
+      ],
+      "objects": [
+        "stone",
+        "bone",
+        "shards",
+        "stone"
+      ]
+    },
+    {
+      "id": "mine",
+      "label": "mine",
+      "passable": true,
+      "regionWord": "Diggings",
+      "glyph": "m",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a mine gallery shored up with old timbers.",
+        "Rails run along a tunnel cut through the rock.",
+        "A wide chamber opens where a seam was worked out."
+      ],
+      "more": [
+        "Timbers creak overhead.",
+        "Somewhere water drips onto rail.",
+        "A broken lamp hangs from a nail."
+      ],
+      "objects": [
+        "stone",
+        "coal sack",
+        "scrap",
+        "stone"
+      ]
+    },
+    {
+      "id": "grotto",
+      "label": "sea cave",
+      "passable": true,
+      "regionWord": "Grottoes",
+      "glyph": "~",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a sea cave; green water sloshes in a pool.",
+        "A tunnel of wet rock echoes with the sea.",
+        "Old crates and barrels are stacked in a dry hollow."
+      ],
+      "more": [
+        "The tide breathes in and out somewhere below.",
+        "Weed hangs from the rocks.",
+        "Salt crusts the walls."
+      ],
+      "objects": [
+        "shell",
+        "driftwood",
+        "stone",
+        "shell"
+      ]
+    },
+    {
+      "id": "sewer",
+      "label": "sewer",
+      "passable": true,
+      "regionWord": "Drains",
+      "glyph": "s",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a sewer tunnel; dark water runs in a channel.",
+        "Pipes and cables crowd a narrow service walkway.",
+        "A junction chamber hums with old pumps."
+      ],
+      "more": [
+        "Graffiti glows faintly on the wall.",
+        "Something splashes in the dark.",
+        "The smell is very bad."
+      ],
+      "objects": [
+        "scrap",
+        "bottle cap",
+        "rag",
+        "scrap"
+      ]
+    },
+    {
+      "id": "vault",
+      "label": "vault",
+      "passable": true,
+      "regionWord": "Sublevels",
+      "glyph": "v",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a sealed corridor of white panels, half of them dark.",
+        "Rows of storage racks fill a cold archive room.",
+        "A security station stands empty, its screens cracked."
+      ],
+      "more": [
+        "A fan whirs somewhere in the walls.",
+        "Emergency lights blink on and off.",
+        "Your steps sound loud on the clean floor."
+      ],
+      "objects": [
+        "scrap",
+        "data chip",
+        "shards",
+        "scrap"
+      ]
+    },
+    {
+      "id": "foundry",
+      "label": "foundry",
+      "passable": true,
+      "regionWord": "Works",
+      "glyph": "f",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a foundry hall; cold crucibles hang on chains.",
+        "A conveyor runs through a tunnel of machine parts.",
+        "Robot arms hang still over an assembly line."
+      ],
+      "more": [
+        "A machine ticks as it cools.",
+        "Sparks jump from a broken cable.",
+        "Oil pools on the metal floor."
+      ],
+      "objects": [
+        "scrap",
+        "brass cog",
+        "servo",
+        "scrap"
+      ]
+    },
+    {
+      "id": "derelict",
+      "label": "derelict ship",
+      "passable": true,
+      "regionWord": "Wreckage",
+      "glyph": "d",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a tilted ship corridor; the deck slopes underfoot.",
+        "A cargo hold opens out, its crates torn open.",
+        "A dark bridge room, its consoles dead."
+      ],
+      "more": [
+        "The hull groans as it settles.",
+        "Loose cables sway in a draught.",
+        "Frost rimes the bulkheads."
+      ],
+      "objects": [
+        "scrap",
+        "shards",
+        "alien salvage",
+        "scrap"
+      ]
+    },
+    {
+      "id": "bunker",
+      "label": "bunker",
+      "passable": true,
+      "regionWord": "Shelters",
+      "glyph": "b",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a concrete corridor under flickering strip lights.",
+        "Bunk beds rust in rows in a dormitory.",
+        "A mess hall, its tables overturned."
+      ],
+      "more": [
+        "A geiger counter on the wall clicks slowly.",
+        "Faded posters urge calm.",
+        "Water stands in puddles on the floor."
+      ],
+      "objects": [
+        "scrap",
+        "bottle cap",
+        "canned beans",
+        "scrap"
+      ]
+    },
+    {
+      "id": "undercity",
+      "label": "undercity",
+      "passable": true,
+      "regionWord": "Underways",
+      "glyph": "u",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in an old underground street; roots hang through the ceiling.",
+        "Shopfronts stand empty along a buried arcade.",
+        "Green light falls through a shaft onto mossy stairs."
+      ],
+      "more": [
+        "Moss softens every step.",
+        "Water trickles along an old gutter.",
+        "Bees drone somewhere above."
+      ],
+      "objects": [
+        "stone",
+        "flower",
+        "mushroom",
+        "stone"
+      ]
+    }
+  ]
+}

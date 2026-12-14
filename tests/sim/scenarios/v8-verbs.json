@@ -1,0 +1,14 @@
+{
+  "name": "v8-verbs",
+  "seed": "lantern",
+  "steps": [
+    { "send": "look" },
+    { "send": "where is the dungeon", "expect": ["You don't know where to find any dungeon"] },
+    { "send": "quests", "expect": ["You have taken nothing on"] },
+    { "send": "accept", "expectNot": ["undefined", "{"] },
+    { "send": "unlock door", "expectNot": ["undefined"] },
+    { "send": "search", "expectNot": ["undefined"] },
+    { "send": "go down", "expectNot": ["undefined"] },
+    { "send": "give parcel", "expectNot": ["undefined"] }
+  ]
+}

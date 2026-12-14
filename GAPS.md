@@ -18,6 +18,18 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **GitHub Pages must be switched on once** in the repository's settings (Source: GitHub Actions); the workflow
   can't switch it on itself.
 
+## Found in stage 9 (generator v8)
+
+- **Dungeons are found by asking.** People and maps point the way (the entrance is in the landmark index), but a
+  dungeon's rooms are dark and bots carry no light, so the delver bot reaches level 2 at best in 3000 turns.
+  Lights that last, and bots that carry them, come with the goal-driven bots.
+- **A dungeon is the same for everyone**: its loot and hoard are spawned once (shared finite things); hidden caches
+  are per player as before. Dungeons don't restock; a world event could refill one later.
+- **Dungeon rooms have no pictures of their own yet** beyond their biome's: no marks for stairs, doors or hoards.
+- **Escorts and rescues don't fight back**: whoever follows you can't be hurt or lost on the way. A travelling
+  companion that can come to harm needs the companion rules (bonds) to cover people.
+- **Retrievals only point to a level**, not the room: the quester has to search the whole level.
+
 ## Found in stage 8
 
 - **Shards hold a full copy of the log.** Fine for a beta on one machine with several cores; a world bigger than
@@ -108,8 +120,8 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 - **People never move**: schedules decide whether a person is in, not where they walk. A lost-animal quest
   finishes only when its owner is home, so field-folk can't be paid by day.
-- **Needs are one at a time and one kind each** (lost animal, cull, deliver, fetch). Chains of needs, needs
-  that grow from world events, and factions' needs come with politics (stage 4).
+- **Needs are one at a time per person.** Version 8 adds many kinds and chains (`then`); needs that grow from world
+  events and factions' needs are still to come.
 - **Shops restock weekly from a float**, with no supply chain: what a smith sells doesn't depend on iron
   reaching the town. Trade routes come with the economy's second pass.
 - **Creatures don't breed, migrate or starve**; a lair's population comes back on a timer.

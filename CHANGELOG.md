@@ -55,6 +55,31 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v8
+
+Stage 9: dungeons and many more needs. Regions and realms pinned at v1 to v7 look exactly as before (their snapshots
+and golden hashes still pass); dungeons are drawn only in regions first seen at v8, and the new needs come only to
+people in v8 regions of games at v8. New streams: `dungeon`, and `needs` (the order a person weighs their needs in).
+
+- **Dungeons** (engine/dungeons.ts, packs/dungeons): about one region in six has a dungeon under it, themed by its
+  genre: crypts, tombs, mines, sea grottoes, sewers, corporate vaults, foundries, derelict ships, bunkers and
+  undercities. Each has two to eight levels of winding rooms reached by stairs (the world now reaches 8 rooms
+  down, `Z_MIN = -8`). Deeper levels are bigger, with more lairs of worse creatures and better loot; most levels have
+  a locked door with its key lying on the near side, and the deepest room holds a guarded hoard. Reaching it is a
+  deed (`delve`), goes in the journal and counts toward a milestone. Caves never open into a dungeon.
+- **Secrets below**: hidden caches are likelier and better in dungeons (`cacheHooks` in systems/core.ts), and traps
+  grow with depth. Both still come from the secret layer.
+- **Set pieces**: a rare authored room for each theme.
+- **21 new needs** (packs/needs/v8.json) across every genre: finding a lost child or apprentice, escorting a
+  traveller or a healer, rescuing someone held at a lair, recovering what was stolen to a lair, retrieving a relic
+  or data lost on a dungeon level, investigating strange lights, a signal or a way into the deep, mending a roof, a
+  machine or a circuit, curing someone who is really ill, standing watch by a home, carrying terms to a town
+  (presence and trade against the other side, one try a day), and smuggling a parcel past the guards into another
+  realm where it is contraband. Every one is real in the world, or the person has none: the lair, the dungeon
+  level, the town, the illness. Some needs lead to the next (`then`): once the way into the deep is looked into, the
+  person asks for proof from below. Some people give a thing as well as coin (`gifts`).
+- **Needs are weighed in a fresh order each week** in v8 regions, so the many new kinds don't crowd out the old ones.
+
 ## Generator v7
 
 Stage 7: a shared world. Regions and realms pinned at v1 to v6 look exactly as before (their snapshots and golden

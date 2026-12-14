@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "quests-v8",
+  "kind": "kinds",
+  "since": 8,
+  "description": "Goods for smuggling (generator v8): each carries a tag some realms outlaw, so the toll guards may seize it.",
+  "entries": [
+    {
+      "id": "bundle of blades",
+      "adjectives": [
+        "oilcloth",
+        "heavy",
+        "clinking"
+      ],
+      "portable": true,
+      "examine": [
+        "A dozen blades wrapped tight in oilcloth and tied with cord."
+      ],
+      "tags": [
+        "goods",
+        "weapon",
+        "metal"
+      ],
+      "value": 14
+    },
+    {
+      "id": "crate of charms",
+      "adjectives": [
+        "small",
+        "humming",
+        "nailed"
+      ],
+      "portable": true,
+      "examine": [
+        "A nailed crate; whatever is inside hums faintly and makes your fingers tingle."
+      ],
+      "tags": [
+        "goods",
+        "magic",
+        "wood"
+      ],
+      "value": 14
+    },
+    {
+      "id": "crate of circuits",
+      "adjectives": [
+        "sealed",
+        "grey",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed crate stencilled with part numbers, packed with boards and chips."
+      ],
+      "tags": [
+        "goods",
+        "tech"
+      ],
+      "value": 14
+    },
+    {
+      "id": "sealed cask",
+      "adjectives": [
+        "small",
+        "sealed",
+        "sloshing"
+      ],
+      "portable": true,
+      "examine": [
+        "A small cask sealed with wax, sloshing with something strong."
+      ],
+      "tags": [
+        "goods",
+        "drink",
+        "wood"
+      ],
+      "value": 12
+    },
+    {
+      "id": "crate of relics",
+      "adjectives": [
+        "small",
+        "padded",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A padded crate of little holy things: bones, icons and medals in straw."
+      ],
+      "tags": [
+        "goods",
+        "holy",
+        "wood"
+      ],
+      "value": 14
+    }
+  ]
+}

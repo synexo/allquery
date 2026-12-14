@@ -17,6 +17,7 @@ export * from './session.js';
 export * from './shared.js';
 export * from './clock.js';
 export * from './coords.js';
+export * from './dungeons.js';
 export * from './secrets.js';
 export * from './sha256.js';
 export * from './moderation.js';

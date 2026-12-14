@@ -1,0 +1,338 @@
+{
+  "$schema": "../../schemas/setpieces.schema.json",
+  "pack": "dungeons",
+  "kind": "setpieces",
+  "since": 8,
+  "description": "Set pieces in dungeons (generator v8): one theme each.",
+  "entries": [
+    {
+      "id": "ossuary-shrine",
+      "biomes": [
+        "crypt"
+      ],
+      "chance": 0.04,
+      "title": "An ossuary shrine",
+      "line": "Skulls are stacked into an arch around a small altar, and someone still leaves candles here.",
+      "fixtures": [
+        "offering bowl"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "candle"
+          ],
+          "chance": 0.8
+        },
+        {
+          "kinds": [
+            "holy water",
+            "warding charm"
+          ],
+          "chance": 0.4
+        },
+        {
+          "kinds": [
+            "coin",
+            "silver dagger"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "hall-of-the-dead-king",
+      "biomes": [
+        "tomb"
+      ],
+      "chance": 0.04,
+      "title": "The hall of a dead king",
+      "line": "A long hall of painted pillars ends at a fallen statue of a crowned figure.",
+      "fixtures": [
+        "toppled idol"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "bronze obol",
+            "votive figurine"
+          ],
+          "chance": 0.8
+        },
+        {
+          "kinds": [
+            "jade idol",
+            "gold ring"
+          ],
+          "chance": 0.3
+        },
+        {
+          "kinds": [
+            "bronze spear"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "collapsed-gallery",
+      "biomes": [
+        "mine"
+      ],
+      "chance": 0.04,
+      "title": "A collapsed gallery",
+      "line": "Half the gallery has come down; a miner's pack lies crushed under the fall.",
+      "fixtures": [],
+      "slots": [
+        {
+          "kinds": [
+            "kerosene lamp",
+            "rope"
+          ],
+          "chance": 0.7
+        },
+        {
+          "kinds": [
+            "ghost rock"
+          ],
+          "chance": 0.4
+        },
+        {
+          "kinds": [
+            "silver dollar",
+            "pocket watch"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "smugglers-cache-room",
+      "biomes": [
+        "grotto"
+      ],
+      "chance": 0.04,
+      "title": "A smugglers' store",
+      "line": "Barrels and crates are stacked high in a dry hollow above the tide line.",
+      "fixtures": [
+        "chest"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "cask of rum"
+          ],
+          "chance": 0.7
+        },
+        {
+          "kinds": [
+            "doubloon"
+          ],
+          "chance": 0.6
+        },
+        {
+          "kinds": [
+            "flintlock",
+            "cutlass"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "squatters-den",
+      "biomes": [
+        "sewer"
+      ],
+      "chance": 0.04,
+      "title": "A squatters' den",
+      "line": "Mattresses and a cold cookpot fill a dry side chamber; the people who lived here left fast.",
+      "fixtures": [],
+      "slots": [
+        {
+          "kinds": [
+            "bowl of noodles",
+            "ration bar"
+          ],
+          "chance": 0.7
+        },
+        {
+          "kinds": [
+            "stim injector"
+          ],
+          "chance": 0.4
+        },
+        {
+          "kinds": [
+            "credstick",
+            "data chip"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "server-hall",
+      "biomes": [
+        "vault"
+      ],
+      "chance": 0.04,
+      "title": "A dead server hall",
+      "line": "Rows of black cabinets fill the room, one rack still blinking green.",
+      "fixtures": [
+        "locker"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "data chip"
+          ],
+          "chance": 0.8
+        },
+        {
+          "kinds": [
+            "compute core"
+          ],
+          "chance": 0.3
+        },
+        {
+          "kinds": [
+            "merit token",
+            "time credit slip"
+          ],
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "assembly-cradle",
+      "biomes": [
+        "foundry"
+      ],
+      "chance": 0.04,
+      "title": "An assembly cradle",
+      "line": "A half-built machine hangs in a cradle of arms, waiting for parts that never came.",
+      "fixtures": [],
+      "slots": [
+        {
+          "kinds": [
+            "servo",
+            "brass cog"
+          ],
+          "chance": 0.8
+        },
+        {
+          "kinds": [
+            "power cell"
+          ],
+          "chance": 0.5
+        },
+        {
+          "kinds": [
+            "repair kit"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "escape-pod-bay",
+      "biomes": [
+        "derelict"
+      ],
+      "chance": 0.04,
+      "title": "An escape pod bay",
+      "line": "Empty launch cradles line the bay; only one pod is left, its hatch jammed open.",
+      "fixtures": [
+        "locker"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "ration pack",
+            "nutrient cube"
+          ],
+          "chance": 0.7
+        },
+        {
+          "kinds": [
+            "bacta patch"
+          ],
+          "chance": 0.5
+        },
+        {
+          "kinds": [
+            "blaster",
+            "star chart"
+          ],
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "overseers-office",
+      "biomes": [
+        "bunker"
+      ],
+      "chance": 0.04,
+      "title": "The overseer's office",
+      "line": "A desk sits behind armoured glass; a terminal on it still shows a list of names.",
+      "fixtures": [
+        "locker"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "purified water",
+            "canned beans"
+          ],
+          "chance": 0.7
+        },
+        {
+          "kinds": [
+            "stimpak",
+            "rad-away"
+          ],
+          "chance": 0.5
+        },
+        {
+          "kinds": [
+            "pre-war chip"
+          ],
+          "chance": 0.25
+        }
+      ]
+    },
+    {
+      "id": "buried-garden",
+      "biomes": [
+        "undercity"
+      ],
+      "chance": 0.04,
+      "title": "A buried garden",
+      "line": "Under a shaft of daylight, old planters have run wild into a small green room.",
+      "fixtures": [],
+      "slots": [
+        {
+          "kinds": [
+            "berries",
+            "flower"
+          ],
+          "chance": 0.8
+        },
+        {
+          "kinds": [
+            "seed packet",
+            "herb seedling"
+          ],
+          "chance": 0.5
+        },
+        {
+          "kinds": [
+            "jar of honey"
+          ],
+          "chance": 0.4
+        }
+      ]
+    }
+  ]
+}

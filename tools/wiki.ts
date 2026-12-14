@@ -26,7 +26,7 @@ export const SUMMARY_ONLY = new Set(['parts', 'palettes']);
 const SECTIONS: [string, string[]][] = [
   ['Characters', ['origins', 'races', 'looks', 'roles', 'stats', 'skills', 'abilities', 'traits', 'backstories', 'vows', 'milestones', 'deaths', 'titles', 'virtues']],
   ['Things and making', ['kinds', 'materials', 'states', 'tags', 'actions', 'recipes', 'reagents', 'brews', 'brewstyles', 'brewsides', 'conversions', 'augments', 'structures', 'goods', 'producers', 'crops', 'soils', 'artworks', 'artifacts']],
-  ['Creatures and the land', ['creatures', 'natures', 'foodweb', 'biomes', 'genres', 'forces', 'sites', 'setpieces', 'hazards', 'traps', 'weather', 'seasons', 'disasters', 'diseases', 'damage', 'counters']],
+  ['Creatures and the land', ['creatures', 'natures', 'foodweb', 'biomes', 'genres', 'forces', 'sites', 'dungeons', 'setpieces', 'hazards', 'traps', 'weather', 'seasons', 'disasters', 'diseases', 'damage', 'counters']],
   ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'petitions', 'names']],
   ['Powers', ['sources', 'spells', 'hacks', 'domains', 'portals', 'curses', 'suppressions', 'bindings', 'latent']],
   ['Travel, trade and war', ['transports', 'hulls', 'raiders', 'regionals']],
@@ -45,6 +45,7 @@ const FIELD_KINDS: Record<string, string[]> = {
   power: ['sources'], means: ['sources'], creature: ['creatures'], prey: ['creatures'], predator: ['creatures'],
   government: ['governments'], culture: ['cultures'], disease: ['diseases'], skill: ['skills'], stat: ['stats'],
   ability: ['abilities'], material: ['materials'], state: ['states'], deed: ['deeds'], good: ['goods'], hull: ['hulls'],
+  foes: ['creatures'], guardians: ['creatures'], loot: ['kinds'], key: ['kinds'], door: ['kinds'], hoard: ['kinds'],
 };
 
 /** A piece of text in a line, maybe a link to another page (`races#human`) or a word in bold or code. */

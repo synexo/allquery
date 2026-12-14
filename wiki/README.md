@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2466 entries in 96 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2537 entries in 97 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -22,7 +22,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Actor traits](traits.md) | 6 | Personality traits: how a person greets you and talks about themselves. |
 | [Backstories](backstories.md) | 17 | Backstories: who a character was before they opened their eyes, revealed by clues (a dream, a birthplace, a kinsman). |
 | [Vows](vows.md) | 4 | Vows: optional challenge rules a character takes on, shown in the journal and to people they meet. |
-| [Milestones](milestones.md) | 6 | Milestones: first deeds that unlock something new. |
+| [Milestones](milestones.md) | 7 | Milestones: first deeds that unlock something new. |
 | [Death models](deaths.md) | 15 | How dying works where each genre holds. |
 | [Titles](titles.md) | 10 | Titles people give a character when news of enough of their deeds has reached them (version 5). |
 | [Virtues](virtues.md) | 8 | The values deeds are tagged with. |
@@ -31,7 +31,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Kinds of thing](kinds.md) | 432 | Templates for things: adjectives, examine lines, tags, containers and writing. |
+| [Kinds of thing](kinds.md) | 439 | Templates for things: adjectives, examine lines, tags, containers and writing. |
 | [Materials](materials.md) | 12 | Materials: a material tag implies others, which action rules read (wood burns, glass breaks). |
 | [States](states.md) | 5 | States a thing can be put in by an action rule. |
 | [Tags](tags.md) | 136 | Genre-neutral concepts. |
@@ -58,11 +58,12 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Creatures](creatures.md) | 47 | Creatures: things with needs (food, safety) and a behaviour. |
 | [Natures of tamed and bred creatures (version 6)](natures.md) | 3 | Traits of tamed and bred creatures (version 6); read by systems/bonds.ts. |
 | [Food web](foodweb.md) | 11 | Who eats whom (version 5): a predator and its prey, by creature id or by a creature tag (tag:animal). |
-| [Biomes](biomes.md) | 16 | The terrain kinds of the first wilderness. |
+| [Biomes](biomes.md) | 26 | The terrain kinds of the first wilderness. |
 | [Genres](genres.md) | 15 | Cyberpunk: neon sprawls under corporate towers. |
 | [Forces meeting](forces.md) | 13 | What happens where two genre forces meet. |
 | [Sites](sites.md) | 11 | Places within a room: one landmark per region, and minor sites scattered by chance. |
-| [Set pieces](setpieces.md) | 3 | Stage 3 set pieces: rare rooms that put the new systems in reach (a lock to pick, gear to wield, hides to work). |
+| [Dungeons](dungeons.md) | 10 | Dungeons (generator v8): one may lie under a region, themed by the genre of the land above. |
+| [Set pieces](setpieces.md) | 13 | Stage 3 set pieces: rare rooms that put the new systems in reach (a lock to pick, gear to wield, hides to work). |
 | [Hazards](hazards.md) | 6 | Hazard zones: each a field of its own noise where its genre or biome allows. |
 | [Traps](traps.md) | 13 | Traps and defences: hidden things that trigger by rule when you walk in. |
 | [Weather](weather.md) | 24 | Weather: a function of region and world time (6-hour blocks), chosen by climate and genre. |
@@ -79,7 +80,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [People](people.md) | 96 | People of generator version 2: a role, what they do, and how far their knowledge reaches (regions around home). |
 | [Actor roles](actors.md) | 5 | People who can be met. |
 | [Jobs](jobs.md) | 31 | Work people will pay for: a shift for a local, paid in local money once a day, tiring you. |
-| [Actor needs (quests)](needs.md) | 9 | Needs: an actor's unmet goals, the seeds of quests. |
+| [Actor needs (quests)](needs.md) | 31 | Needs: an actor's unmet goals, the seeds of quests. |
 | [Schedules](schedules.md) | 6 | Daily routines by job (generator version 3): home (in, but not working), work (in and working), field or square (out, not at home). |
 | [Divine temperaments](temperaments.md) | 6 | How a deity takes what mortals do (version 5): how fast favour rises and falls, and how low it may fall before the deity curses someone. |
 | [Item values by tag](values.md) | 30 | What a tag adds to a thing's worth. |
@@ -88,7 +89,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Charters](charters.md) | 19 | Money rules of each kind of government (version 6, realms drawn at 6 or later): the toll on roads into the realm, whether it keeps a bank and at what weekly interest (percent), goods it outlaws (one i |
 | [Laws](laws.md) | 6 | Laws a government may make. |
 | [Factions](factions.md) | 18 | Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. |
-| [Deeds](deeds.md) | 52 | Deeds: what a character does that others hear about. |
+| [Deeds](deeds.md) | 53 | Deeds: what a character does that others hear about. |
 | [Rumour distortions](rumours.md) | 4 | How rumours distort as they are retold, one chance per town they pass through. |
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
@@ -147,4 +148,4 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | Kind | Entries | First pack says |
 | --- | --- | --- |
 | [Art parts](parts.md) | 352 | Part kits for procedural art (stage 4). |
-| [Art palettes](palettes.md) | 84 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |
+| [Art palettes](palettes.md) | 94 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

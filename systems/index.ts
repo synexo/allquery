@@ -39,5 +39,6 @@ import { breedingSystem } from './breeding.js';
 import { bindingsSystem } from './bindings.js';
 import { vesselsSystem } from './vessels.js';
 import { productionSystem } from './production.js';
+import { dungeonsSystem } from './dungeons.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem, machinesSystem, financeSystem, warSystem, vesselsSystem, breedingSystem, bindingsSystem, agingSystem, legendsSystem, prophecySystem, talkSystem, fellowshipSystem, pvpSystem, upkeepSystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem, machinesSystem, financeSystem, warSystem, vesselsSystem, breedingSystem, bindingsSystem, agingSystem, legendsSystem, prophecySystem, talkSystem, fellowshipSystem, pvpSystem, upkeepSystem, dungeonsSystem];

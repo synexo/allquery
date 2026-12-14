@@ -1,0 +1,649 @@
+{
+  "$schema": "../../schemas/dungeons.schema.json",
+  "pack": "dungeons",
+  "kind": "dungeons",
+  "since": 8,
+  "description": "Dungeons (generator v8): one may lie under a region, themed by the genre of the land above. Foes and loot are lists by depth, shallow to deep; guardians keep the hoard on the last level.",
+  "entries": [
+    {
+      "id": "crypt",
+      "word": "crypt",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "supernatural"
+      ],
+      "biome": "crypt",
+      "chance": 0.22,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "the Crypt of {name}",
+        "the Barrow of {name}",
+        "{name}'s Tomb"
+      ],
+      "foes": [
+        [
+          "bats",
+          "cave-spider",
+          "restless-ghost",
+          "goblin"
+        ],
+        [
+          "goblin",
+          "restless-ghost",
+          "wolf",
+          "cave-spider"
+        ],
+        [
+          "troll",
+          "black-dog",
+          "restless-ghost",
+          "bog-lurker"
+        ]
+      ],
+      "guardians": [
+        "barrow-king",
+        "troll",
+        "wendigo"
+      ],
+      "loot": [
+        [
+          "candle",
+          "bone",
+          "coin",
+          "silver dagger",
+          "healing herb"
+        ],
+        [
+          "rune blade",
+          "warding charm",
+          "gold ring",
+          "healing salve",
+          "chain shirt"
+        ],
+        [
+          "jewelled torc",
+          "gold cup",
+          "holy water",
+          "mana crystal"
+        ]
+      ],
+      "key": "iron key",
+      "door": "barred door",
+      "hoard": "strongbox",
+      "entrance": "Worn steps lead down into the dark here: the way into {name}.",
+      "stairs": "Worn stone steps"
+    },
+    {
+      "id": "tomb",
+      "word": "tomb",
+      "genres": [
+        "mythology",
+        "sword-sorcery"
+      ],
+      "biome": "tomb",
+      "chance": 0.22,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "the Tomb of {name}",
+        "the Labyrinth of {name}",
+        "the Hollow of {name}"
+      ],
+      "foes": [
+        [
+          "bats",
+          "cave-spider",
+          "serpent-man"
+        ],
+        [
+          "serpent-man",
+          "harpy",
+          "sabre-cat"
+        ],
+        [
+          "bronze-bull",
+          "sabre-cat",
+          "serpent-man"
+        ]
+      ],
+      "guardians": [
+        "bronze-bull",
+        "barrow-king"
+      ],
+      "loot": [
+        [
+          "bronze obol",
+          "votive figurine",
+          "bronze dagger",
+          "olive branch"
+        ],
+        [
+          "bronze spear",
+          "jade idol",
+          "gold ring",
+          "amphora of oil"
+        ],
+        [
+          "jade idol",
+          "gold cup",
+          "jewelled torc",
+          "great axe"
+        ]
+      ],
+      "key": "iron key",
+      "door": "barred door",
+      "hoard": "strongbox",
+      "entrance": "A stone doorway carved with faded figures opens on stairs down: the way into {name}.",
+      "stairs": "Steep carved stairs"
+    },
+    {
+      "id": "mine",
+      "word": "mine",
+      "genres": [
+        "steampunk",
+        "weird-west"
+      ],
+      "biome": "mine",
+      "chance": 0.2,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "the {name} Mine",
+        "the {name} Diggings",
+        "{name}'s Shaft"
+      ],
+      "foes": [
+        [
+          "bats",
+          "rattler",
+          "cave-spider"
+        ],
+        [
+          "clockwork-hound",
+          "rattler",
+          "cave-spider"
+        ],
+        [
+          "runaway-automaton",
+          "black-dog",
+          "bog-lurker"
+        ]
+      ],
+      "guardians": [
+        "runaway-automaton",
+        "wendigo"
+      ],
+      "loot": [
+        [
+          "coal sack",
+          "rope",
+          "kerosene lamp",
+          "brass cog"
+        ],
+        [
+          "ghost rock",
+          "pocket watch",
+          "silver dollar",
+          "six-shooter"
+        ],
+        [
+          "ghost rock",
+          "aether crystal",
+          "gold cup",
+          "steam pistol"
+        ]
+      ],
+      "key": "iron key",
+      "door": "barred door",
+      "hoard": "strongbox",
+      "entrance": "A timbered shaft with a rusted cage lift goes down here: the way into {name}.",
+      "stairs": "A ladder bolted to the rock"
+    },
+    {
+      "id": "grotto",
+      "word": "sea cave",
+      "genres": [
+        "pirates"
+      ],
+      "biome": "grotto",
+      "chance": 0.22,
+      "levels": [
+        2,
+        4
+      ],
+      "names": [
+        "{name}'s Grotto",
+        "the Smugglers' Cave of {name}",
+        "the Drowned Caves of {name}"
+      ],
+      "foes": [
+        [
+          "crab",
+          "bats",
+          "drowned-sailor"
+        ],
+        [
+          "drowned-sailor",
+          "cave-spider",
+          "crab"
+        ],
+        [
+          "drowned-sailor",
+          "bog-lurker"
+        ]
+      ],
+      "guardians": [
+        "sea-serpent",
+        "drowned-sailor"
+      ],
+      "loot": [
+        [
+          "doubloon",
+          "salted fish",
+          "rope",
+          "message in a bottle"
+        ],
+        [
+          "cutlass",
+          "flintlock",
+          "doubloon",
+          "cask of rum"
+        ],
+        [
+          "gold cup",
+          "jewelled torc",
+          "doubloon",
+          "star chart"
+        ]
+      ],
+      "key": "iron key",
+      "door": "barred door",
+      "hoard": "chest",
+      "entrance": "A cleft in the rocks drops down to the sound of the sea: the way into {name}.",
+      "stairs": "Slick rock steps"
+    },
+    {
+      "id": "sewer",
+      "word": "sewer",
+      "genres": [
+        "cyberpunk"
+      ],
+      "biome": "sewer",
+      "chance": 0.2,
+      "levels": [
+        2,
+        4
+      ],
+      "names": [
+        "the {name} Sewers",
+        "Undercity Drain {name}",
+        "the {name} Tunnels"
+      ],
+      "foes": [
+        [
+          "rad-rat",
+          "rogue-drone",
+          "bats"
+        ],
+        [
+          "rogue-drone",
+          "cyber-psycho",
+          "rad-rat"
+        ],
+        [
+          "cyber-psycho",
+          "rogue-drone"
+        ]
+      ],
+      "guardians": [
+        "cyber-psycho",
+        "war-frame"
+      ],
+      "loot": [
+        [
+          "credstick",
+          "bowl of noodles",
+          "stim injector",
+          "scrap"
+        ],
+        [
+          "mono-knife",
+          "data chip",
+          "power cell",
+          "smart pistol"
+        ],
+        [
+          "compute core",
+          "pre-war chip",
+          "data chip",
+          "credstick"
+        ]
+      ],
+      "key": "keycard",
+      "door": "blast door",
+      "hoard": "locker",
+      "entrance": "A grate stands open on a ladder into the dark: the way into {name}.",
+      "stairs": "A rusted service ladder"
+    },
+    {
+      "id": "vault",
+      "word": "vault",
+      "genres": [
+        "cyberpunk",
+        "utopia"
+      ],
+      "biome": "vault",
+      "chance": 0.16,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "the {name} Vault",
+        "the {name} Archive",
+        "Sublevel {name}"
+      ],
+      "foes": [
+        [
+          "compliance-drone",
+          "rogue-drone"
+        ],
+        [
+          "rogue-drone",
+          "compliance-drone",
+          "cyber-psycho"
+        ],
+        [
+          "cyber-psycho",
+          "rogue-drone"
+        ]
+      ],
+      "guardians": [
+        "war-frame",
+        "runaway-automaton"
+      ],
+      "loot": [
+        [
+          "merit token",
+          "calm patch",
+          "time credit slip",
+          "data chip"
+        ],
+        [
+          "stun baton",
+          "credstick",
+          "compute core",
+          "comm band"
+        ],
+        [
+          "pre-war chip",
+          "compute core",
+          "prototype core"
+        ]
+      ],
+      "key": "keycard",
+      "door": "blast door",
+      "hoard": "locker",
+      "entrance": "A sealed service hatch stands ajar over stairs going down: the way into {name}.",
+      "stairs": "A spiral of steel stairs"
+    },
+    {
+      "id": "foundry",
+      "word": "foundry",
+      "genres": [
+        "robots"
+      ],
+      "biome": "foundry",
+      "chance": 0.22,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "the {name} Foundry",
+        "Assembly Deep {name}",
+        "the {name} Works"
+      ],
+      "foes": [
+        [
+          "scrap-crawler",
+          "rogue-drone"
+        ],
+        [
+          "scrap-crawler",
+          "rogue-drone",
+          "runaway-automaton"
+        ],
+        [
+          "runaway-automaton",
+          "rogue-drone"
+        ]
+      ],
+      "guardians": [
+        "war-frame"
+      ],
+      "loot": [
+        [
+          "scrap",
+          "servo",
+          "brass cog",
+          "power cell"
+        ],
+        [
+          "repair kit",
+          "arc welder",
+          "power cell",
+          "servo"
+        ],
+        [
+          "compute core",
+          "pre-war chip",
+          "star iron"
+        ]
+      ],
+      "key": "keycard",
+      "door": "blast door",
+      "hoard": "locker",
+      "entrance": "A loading ramp runs down into a humming dark: the way into {name}.",
+      "stairs": "A cargo ramp"
+    },
+    {
+      "id": "derelict",
+      "word": "derelict",
+      "genres": [
+        "space-opera"
+      ],
+      "biome": "derelict",
+      "chance": 0.22,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "the Wreck of the {name}",
+        "the Derelict {name}",
+        "the Buried Ship {name}"
+      ],
+      "foes": [
+        [
+          "void-raider",
+          "rad-rat"
+        ],
+        [
+          "void-raider",
+          "xeno-stalker"
+        ],
+        [
+          "xeno-stalker",
+          "void-raider"
+        ]
+      ],
+      "guardians": [
+        "xeno-stalker",
+        "war-frame"
+      ],
+      "loot": [
+        [
+          "ration pack",
+          "bacta patch",
+          "galactic credit chit",
+          "nutrient cube"
+        ],
+        [
+          "blaster",
+          "vibro-blade",
+          "power cell",
+          "star chart"
+        ],
+        [
+          "alien salvage",
+          "compute core",
+          "star iron",
+          "pre-war chip"
+        ]
+      ],
+      "key": "keycard",
+      "door": "blast door",
+      "hoard": "locker",
+      "entrance": "The broken hull of a buried ship opens on a shaft going down: the way into {name}.",
+      "stairs": "A maintenance shaft"
+    },
+    {
+      "id": "bunker",
+      "word": "bunker",
+      "genres": [
+        "post-apocalypse",
+        "nuclear-wastes"
+      ],
+      "biome": "bunker",
+      "chance": 0.22,
+      "levels": [
+        2,
+        5
+      ],
+      "names": [
+        "Vault {name}",
+        "the {name} Bunker",
+        "Shelter {name}"
+      ],
+      "foes": [
+        [
+          "rad-rat",
+          "glow-roach",
+          "scrap-crawler"
+        ],
+        [
+          "raider",
+          "ghoul",
+          "glass-scorpion"
+        ],
+        [
+          "ghoul",
+          "mutant-brute",
+          "glass-scorpion"
+        ]
+      ],
+      "guardians": [
+        "vault-horror",
+        "behemoth",
+        "mutant-brute"
+      ],
+      "loot": [
+        [
+          "bottle cap",
+          "canned beans",
+          "rad pills",
+          "purified water"
+        ],
+        [
+          "pipe gun",
+          "stimpak",
+          "rad-away",
+          "scrap plate"
+        ],
+        [
+          "pre-war chip",
+          "rad suit",
+          "stimpak",
+          "geiger counter"
+        ]
+      ],
+      "key": "keycard",
+      "door": "blast door",
+      "hoard": "locker",
+      "entrance": "A rusted blast hatch stands open on stairs going down: the way into {name}.",
+      "stairs": "Concrete stairs"
+    },
+    {
+      "id": "undercity",
+      "word": "undercity",
+      "genres": [
+        "solarpunk",
+        "utopia"
+      ],
+      "biome": "undercity",
+      "chance": 0.18,
+      "levels": [
+        2,
+        4
+      ],
+      "names": [
+        "the Old Underways of {name}",
+        "the {name} Undercity",
+        "the Roots of {name}"
+      ],
+      "foes": [
+        [
+          "blight-beetle",
+          "bats",
+          "compliance-drone"
+        ],
+        [
+          "rewilded-bear",
+          "cave-spider",
+          "blight-beetle"
+        ],
+        [
+          "rewilded-bear",
+          "bog-lurker"
+        ]
+      ],
+      "guardians": [
+        "rewilded-bear",
+        "runaway-automaton"
+      ],
+      "loot": [
+        [
+          "seed packet",
+          "jar of honey",
+          "solar lantern",
+          "algae cake"
+        ],
+        [
+          "pruning hook",
+          "herb seedling",
+          "art print",
+          "seed packet"
+        ],
+        [
+          "mana crystal",
+          "gold ring",
+          "jade idol"
+        ]
+      ],
+      "key": "iron key",
+      "door": "barred door",
+      "hoard": "chest",
+      "entrance": "Overgrown steps lead down to the forgotten ways under the town: the way into {name}.",
+      "stairs": "Root-wrapped stairs"
+    }
+  ]
+}

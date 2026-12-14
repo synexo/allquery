@@ -2,7 +2,7 @@
 
 # Kinds of thing
 
-Kind `kinds`: 432 entries. [All kinds](README.md).
+Kind `kinds`: 439 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,6 +22,8 @@ Kind `kinds`: 432 entries. [All kinds](README.md).
 | `packs/kinds/v5-powers.json` | v5 | 19 | Things of powers (version 5): sources held in things, books that teach spells, counters, wish-granters, shrines and portals. |
 | `packs/kinds/v6-looks.json` | v6 | 2 | Things to see yourself in (version 6): a mirror shows you your face, and the first time you see it you may change what you are. |
 | `packs/kinds/v6-machines.json` | v6 | 6 | Machines (version 6): generators that give power where the place allows (water, wind, sun, a ley line) and consumers that need it (a lamp post, a pump). They are built, and joined by cords. |
+| `packs/kinds/v8-dungeons.json` | v8 | 2 | Dungeon doors (generator v8): each level's locked door, opened with its key, any key of that kind, or a lockpick. |
+| `packs/kinds/v8-quests.json` | v8 | 5 | Goods for smuggling (generator v8): each carries a tag some realms outlaw, so the toll guards may seize it. |
 
 ## Fields
 
@@ -65,6 +67,7 @@ Kind `kinds`: 432 entries. [All kinds](README.md).
 | [assay office](kinds.md#assay-office) |  | v5 |
 | [bacta patch](kinds.md#bacta-patch) |  | v5 |
 | [bandage](kinds.md#bandage) |  | v3 |
+| [barred door](kinds.md#barred-door) |  | v8 |
 | [barter table](kinds.md#barter-table) |  | v2 |
 | [basket of greens](kinds.md#basket-of-greens) |  | v5 |
 | [beached longboat](kinds.md#beached-longboat) |  | v5 |
@@ -74,6 +77,7 @@ Kind `kinds`: 432 entries. [All kinds](README.md).
 | [berries](kinds.md#berries) |  | v3 |
 | [bitter tonic](kinds.md#bitter-tonic) |  | v5 |
 | [bitterroot draught](kinds.md#bitterroot-draught) |  | v5 |
+| [blast door](kinds.md#blast-door) |  | v8 |
 | [blaster](kinds.md#blaster) |  | v5 |
 | [blessed draught](kinds.md#blessed-draught) |  | v5 |
 | [bolt of cloth](kinds.md#bolt-of-cloth) |  | v4 |
@@ -96,6 +100,7 @@ Kind `kinds`: 432 entries. [All kinds](README.md).
 | [bronze obol](kinds.md#bronze-obol) |  | v5 |
 | [bronze sentinel](kinds.md#bronze-sentinel) |  | v5 |
 | [bronze spear](kinds.md#bronze-spear) |  | v5 |
+| [bundle of blades](kinds.md#bundle-of-blades) |  | v8 |
 | [bundle of furs](kinds.md#bundle-of-furs) |  | v4 |
 | [calm mist](kinds.md#calm-mist) |  | v5 |
 | [calm patch](kinds.md#calm-patch) |  | v5 |
@@ -134,7 +139,10 @@ Kind `kinds`: 432 entries. [All kinds](README.md).
 | [cottage](kinds.md#cottage) |  | v2 |
 | [cracked harmony screen](kinds.md#cracked-harmony-screen) |  | v5 |
 | [crashed escape pod](kinds.md#crashed-escape-pod) |  | v5 |
+| [crate of charms](kinds.md#crate-of-charms) |  | v8 |
 | [crate of chips](kinds.md#crate-of-chips) |  | v5 |
+| [crate of circuits](kinds.md#crate-of-circuits) |  | v8 |
+| [crate of relics](kinds.md#crate-of-relics) |  | v8 |
 | [crate of scrap](kinds.md#crate-of-scrap) |  | v4 |
 | [crate of spice](kinds.md#crate-of-spice) |  | v5 |
 | [credstick](kinds.md#credstick) |  | v5 |
@@ -371,6 +379,7 @@ Kind `kinds`: 432 entries. [All kinds](README.md).
 | [scrap shack](kinds.md#scrap-shack) |  | v2 |
 | [scrapped robot](kinds.md#scrapped-robot) |  | v5 |
 | [seal of office](kinds.md#seal-of-office) |  | v5 |
+| [sealed cask](kinds.md#sealed-cask) |  | v8 |
 | [sedative swarm](kinds.md#sedative-swarm) |  | v5 |
 | [seed packet](kinds.md#seed-packet) |  | v5 |
 | [seed potato](kinds.md#seed-potato) |  | v5 |
@@ -548,6 +557,8 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **tags**: [fuel](tags.md#fuel), [magic](tags.md#magic), [small](tags.md#small)
 - **value**: 9
 
+**Named by**: [mine (dungeons)](dungeons.md#mine)
+
 <a id="aether-engine"></a>
 
 ### aether engine
@@ -597,7 +608,7 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **value**: 3
 - **nourish**: hunger 25
 
-**Named by**: [algae (crops)](crops.md#algae)
+**Named by**: [algae (crops)](crops.md#algae), [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="algae-culture"></a>
 
@@ -623,6 +634,8 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **tags**: [tech](tags.md#tech), [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 16
 
+**Named by**: [derelict (dungeons)](dungeons.md#derelict)
+
 <a id="amphora-of-oil"></a>
 
 ### amphora of oil
@@ -636,6 +649,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **genres**: [mythology](genres.md#mythology)
 - **nourish**: hunger 10
 - **value**: 4
+
+**Named by**: [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="ancient-blade"></a>
 
@@ -740,7 +755,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [mind](stats.md#mind)
 - **value**: 7
 
-**Named by**: [war-frame (creatures)](creatures.md#war-frame)
+**Named by**: [war-frame (creatures)](creatures.md#war-frame), [foundry (dungeons)](dungeons.md#foundry)
 
 <a id="art-print"></a>
 
@@ -754,6 +769,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [paper](tags.md#paper), [goods](tags.md#goods)
 - **genres**: [utopia](genres.md#utopia), [solarpunk](genres.md#solarpunk)
 - **value**: 5
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="ash"></a>
 
@@ -792,6 +809,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 10
 - **value**: 8
 
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
+
 <a id="bandage"></a>
 
 ### bandage
@@ -806,6 +825,23 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 3
 
 **Named by**: [bandage (recipes)](recipes.md#bandage)
+
+<a id="barred-door"></a>
+
+### barred door
+
+Since v8. Pack **dungeons** (`packs/kinds/v8-dungeons.json`).
+
+- **adjectives**: iron-barred, heavy, old
+- **portable**: false
+- **examine**: A heavy door of oak and iron bars, its lock as big as your hand., The door is scarred where something tried to break through.
+- **tags**: [fixture](tags.md#fixture), [wood](tags.md#wood), [metal](tags.md#metal), [lockable](tags.md#lockable)
+- **lock**
+  - **key**: iron-key
+  - **difficulty**: 9
+  - **chance**: 1
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb), [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="barter-table"></a>
 
@@ -915,6 +951,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **chance**: 0.03
 - **mass**: true
 
+**Named by**: [buried-garden (setpieces)](setpieces.md#buried-garden)
+
 <a id="bitter-tonic"></a>
 
 ### bitter tonic
@@ -943,6 +981,23 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **brew**: [purge](brews.md#purge)
 - **style**: herbal
 
+<a id="blast-door"></a>
+
+### blast door
+
+Since v8. Pack **dungeons** (`packs/kinds/v8-dungeons.json`).
+
+- **adjectives**: steel, massive, scarred
+- **portable**: false
+- **examine**: A massive steel door with a card reader beside it., Warning stripes run around its frame.
+- **tags**: [fixture](tags.md#fixture), [metal](tags.md#metal), [tech](tags.md#tech), [lockable](tags.md#lockable)
+- **lock**
+  - **key**: [keycard](kinds.md#keycard)
+  - **difficulty**: 11
+  - **chance**: 1
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault)
+
 <a id="blaster"></a>
 
 ### blaster
@@ -960,7 +1015,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 9
 
-**Named by**: [void-raider (creatures)](creatures.md#void-raider)
+**Named by**: [void-raider (creatures)](creatures.md#void-raider), [derelict (dungeons)](dungeons.md#derelict), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="blessed-draught"></a>
 
@@ -1000,7 +1055,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: From some animal, long dead., Sun and rain have cleaned it white.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small)
 
-**Named by**: [wendigo (creatures)](creatures.md#wendigo), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
+**Named by**: [wendigo (creatures)](creatures.md#wendigo), [crypt (dungeons)](dungeons.md#crypt), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
 
 <a id="book"></a>
 
@@ -1025,7 +1080,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A crimped bottle cap. Out here, people trade with these.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [post-apocalypse (genres)](genres.md#post-apocalypse)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [post-apocalypse (genres)](genres.md#post-apocalypse)
 
 <a id="bottle-of-grog"></a>
 
@@ -1081,6 +1136,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 2
 - **mass**: true
 
+**Named by**: [sewer (dungeons)](dungeons.md#sewer), [squatters-den (setpieces)](setpieces.md#squatters-den)
+
 <a id="brass-cog"></a>
 
 ### brass cog
@@ -1092,7 +1149,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A brass cog from some engine.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [tech](tags.md#tech)
 
-**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [steampunk (genres)](genres.md#steampunk)
+**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [foundry (dungeons)](dungeons.md#foundry), [mine (dungeons)](dungeons.md#mine), [steampunk (genres)](genres.md#steampunk), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="brass-goggles"></a>
 
@@ -1213,7 +1270,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 3
 
-**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery)
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [sword-sorcery (genres)](genres.md#sword-sorcery)
 
 <a id="bronze-obol"></a>
 
@@ -1226,7 +1283,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A small bronze coin stamped with an owl.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [mythology (genres)](genres.md#mythology)
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [mythology (genres)](genres.md#mythology), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
 
 <a id="bronze-sentinel"></a>
 
@@ -1256,6 +1313,20 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **type**: pierce
   - **stat**: [body](stats.md#body)
 - **value**: 5
+
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
+
+<a id="bundle-of-blades"></a>
+
+### bundle of blades
+
+Since v8. Pack **quests-v8** (`packs/kinds/v8-quests.json`).
+
+- **adjectives**: oilcloth, heavy, clinking
+- **portable**: true
+- **examine**: A dozen blades wrapped tight in oilcloth and tied with cord.
+- **tags**: [goods](tags.md#goods), [weapon](tags.md#weapon), [metal](tags.md#metal)
+- **value**: 14
 
 <a id="bundle-of-furs"></a>
 
@@ -1297,6 +1368,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 6
 - **value**: 4
 
+**Named by**: [vault (dungeons)](dungeons.md#vault)
+
 <a id="camel"></a>
 
 ### camel
@@ -1333,6 +1406,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: It smells of animal fat.
 - **tags**: [tallow](tags.md#tallow), [small](tags.md#small), [flammable](tags.md#flammable)
 
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine)
+
 <a id="canned-beans"></a>
 
 ### canned beans
@@ -1346,6 +1421,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: hunger 30, thirst 5
 - **value**: 3
 - **mass**: true
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="carved-lintel"></a>
 
@@ -1388,6 +1465,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: thirst 20
 - **value**: 4
 
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
+
 <a id="cattle-skull"></a>
 
 ### cattle skull
@@ -1415,7 +1494,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **armour**: kinetic 2, pierce 2
 - **value**: 5
 
-**Named by**: [old-battlefield (setpieces)](setpieces.md#old-battlefield)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
 
 <a id="chandlery"></a>
 
@@ -1481,7 +1560,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
   - **min**: 1
   - **max**: 3
 
-**Named by**: [cabin (sites)](sites.md#cabin), [tower (sites)](sites.md#tower)
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [undercity (dungeons)](dungeons.md#undercity), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room), [cabin (sites)](sites.md#cabin), [tower (sites)](sites.md#tower)
 
 <a id="chitin-shard"></a>
 
@@ -1591,6 +1670,8 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **tags**: [fuel](tags.md#fuel), [mineral](tags.md#mineral), [goods](tags.md#goods)
 - **value**: 5
 
+**Named by**: [mine (dungeons)](dungeons.md#mine)
+
 <a id="coin"></a>
 
 ### coin
@@ -1601,6 +1682,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **portable**: true
 - **examine**: A face you do not recognise is stamped on it., It is worn almost smooth.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine)
 
 <a id="cold-hearth"></a>
 
@@ -1641,7 +1724,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 4
 - **power**: [charge](sources.md#charge) 4
 
-**Named by**: [utopia (genres)](genres.md#utopia)
+**Named by**: [vault (dungeons)](dungeons.md#vault), [utopia (genres)](genres.md#utopia)
 
 <a id="community-hall"></a>
 
@@ -1666,6 +1749,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [goods](tags.md#goods), [tech](tags.md#tech), [networked](tags.md#networked)
 - **genres**: [robots](genres.md#robots)
 - **value**: 8
+
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [server-hall (setpieces)](setpieces.md#server-hall)
 
 <a id="container-stack"></a>
 
@@ -1768,6 +1853,18 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 
 **Named by**: [space-opera (genres)](genres.md#space-opera)
 
+<a id="crate-of-charms"></a>
+
+### crate of charms
+
+Since v8. Pack **quests-v8** (`packs/kinds/v8-quests.json`).
+
+- **adjectives**: small, humming, nailed
+- **portable**: true
+- **examine**: A nailed crate; whatever is inside hums faintly and makes your fingers tingle.
+- **tags**: [goods](tags.md#goods), [magic](tags.md#magic), [wood](tags.md#wood)
+- **value**: 14
+
 <a id="crate-of-chips"></a>
 
 ### crate of chips
@@ -1780,6 +1877,30 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [goods](tags.md#goods), [tech](tags.md#tech)
 - **genres**: [cyberpunk](genres.md#cyberpunk), [robots](genres.md#robots)
 - **value**: 8
+
+<a id="crate-of-circuits"></a>
+
+### crate of circuits
+
+Since v8. Pack **quests-v8** (`packs/kinds/v8-quests.json`).
+
+- **adjectives**: sealed, grey, stencilled
+- **portable**: true
+- **examine**: A sealed crate stencilled with part numbers, packed with boards and chips.
+- **tags**: [goods](tags.md#goods), [tech](tags.md#tech)
+- **value**: 14
+
+<a id="crate-of-relics"></a>
+
+### crate of relics
+
+Since v8. Pack **quests-v8** (`packs/kinds/v8-quests.json`).
+
+- **adjectives**: small, padded, heavy
+- **portable**: true
+- **examine**: A padded crate of little holy things: bones, icons and medals in straw.
+- **tags**: [goods](tags.md#goods), [holy](tags.md#holy), [wood](tags.md#wood)
+- **value**: 14
 
 <a id="crate-of-scrap"></a>
 
@@ -1818,7 +1939,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A credstick. Its little light says it still holds credits.
 - **tags**: [tech](tags.md#tech), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [cyberpunk (genres)](genres.md#cyberpunk)
+**Named by**: [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [cyberpunk (genres)](genres.md#cyberpunk), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="crude-blade"></a>
 
@@ -1878,7 +1999,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 5
 
-**Named by**: [pirates (genres)](genres.md#pirates)
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [pirates (genres)](genres.md#pirates), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
 <a id="data-archive"></a>
 
@@ -1907,7 +2028,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **writing**: terminal
 - **value**: 4
 
-**Named by**: [rogue-drone (creatures)](creatures.md#rogue-drone), [cyberpunk (genres)](genres.md#cyberpunk)
+**Named by**: [rogue-drone (creatures)](creatures.md#rogue-drone), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [cyberpunk (genres)](genres.md#cyberpunk), [server-hall (setpieces)](setpieces.md#server-hall), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="dazzle-vial"></a>
 
@@ -2050,7 +2171,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A gold doubloon, worn smooth by many hands.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [drowned-sailor (creatures)](creatures.md#drowned-sailor), [pirates (genres)](genres.md#pirates)
+**Named by**: [drowned-sailor (creatures)](creatures.md#drowned-sailor), [grotto (dungeons)](dungeons.md#grotto), [pirates (genres)](genres.md#pirates), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
 <a id="dragon-prow-wreck"></a>
 
@@ -2506,6 +2627,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 7
 
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
+
 <a id="flower"></a>
 
 ### flower
@@ -2516,6 +2639,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **portable**: true
 - **examine**: Its petals are soft and smell faintly sweet., A bee has been here before you.
 - **tags**: [plant](tags.md#plant), [small](tags.md#small)
+
+**Named by**: [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="flush-nanites"></a>
 
@@ -2596,7 +2721,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A galactic credit chit.
 - **tags**: [tech](tags.md#tech), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [space-opera (genres)](genres.md#space-opera)
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [space-opera (genres)](genres.md#space-opera)
 
 <a id="garden-plot"></a>
 
@@ -2648,7 +2773,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [tech](tags.md#tech), [tool](tags.md#tool), [small](tags.md#small)
 - **value**: 6
 
-**Named by**: [nuclear-wastes (genres)](genres.md#nuclear-wastes)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [nuclear-wastes (genres)](genres.md#nuclear-wastes)
 
 <a id="gene-cure"></a>
 
@@ -2690,7 +2815,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [mineral](tags.md#mineral), [small](tags.md#small), [magic](tags.md#magic), [unstable](tags.md#unstable)
 - **value**: 10
 
-**Named by**: [weird-west (genres)](genres.md#weird-west)
+**Named by**: [mine (dungeons)](dungeons.md#mine), [weird-west (genres)](genres.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
 
 <a id="glow-chem"></a>
 
@@ -2781,7 +2906,7 @@ Since v4. Pack **core** (`packs/kinds/v4.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 25
 
-**Named by**: [barrow-king (creatures)](creatures.md#barrow-king)
+**Named by**: [barrow-king (creatures)](creatures.md#barrow-king), [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="gold-ring"></a>
 
@@ -2794,7 +2919,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A heavy twisted ring of gold. Out here, gold rings are money.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [tomb (dungeons)](dungeons.md#tomb), [undercity (dungeons)](dungeons.md#undercity), [sword-sorcery (genres)](genres.md#sword-sorcery), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
 
 <a id="grave"></a>
 
@@ -2827,6 +2952,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **type**: kinetic
   - **stat**: [body](stats.md#body)
 - **value**: 6
+
+**Named by**: [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="green-house"></a>
 
@@ -2989,7 +3116,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A sprig of a herb healers use. It smells clean and sharp.
 - **tags**: [plant](tags.md#plant), [small](tags.md#small), [herb](tags.md#herb)
 
-**Named by**: [herbs (crops)](crops.md#herbs), [high-fantasy (genres)](genres.md#high-fantasy)
+**Named by**: [herbs (crops)](crops.md#herbs), [crypt (dungeons)](dungeons.md#crypt), [high-fantasy (genres)](genres.md#high-fantasy)
 
 <a id="healing-salve"></a>
 
@@ -3005,7 +3132,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 6
 - **mass**: true
 
-**Named by**: [salve (recipes)](recipes.md#salve)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [salve (recipes)](recipes.md#salve)
 
 <a id="herb-seedling"></a>
 
@@ -3021,6 +3148,8 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **spawn**
   - **biomes**: [woods](biomes.md#woods), [marsh](biomes.md#marsh), [meadow](biomes.md#meadow)
   - **chance**: 0.03
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="herb-shop"></a>
 
@@ -3086,6 +3215,8 @@ Since v5. Pack **core** (`packs/kinds/v5-powers.json`).
 - **tags**: [glass](tags.md#glass), [holy](tags.md#holy), [cure](tags.md#cure), [small](tags.md#small)
 - **refills**: faith 3
 - **value**: 6
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine)
 
 <a id="hooded-cowl"></a>
 
@@ -3226,6 +3357,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **z**: -1
 - **value**: 1
 
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb), [undercity (dungeons)](dungeons.md#undercity)
+
 <a id="jade-idol"></a>
 
 ### jade idol
@@ -3238,7 +3371,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [stone](tags.md#stone), [small](tags.md#small), [hoard](tags.md#hoard), [magic](tags.md#magic)
 - **value**: 12
 
-**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery)
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [undercity (dungeons)](dungeons.md#undercity), [sword-sorcery (genres)](genres.md#sword-sorcery), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
 
 <a id="jailhouse"></a>
 
@@ -3263,6 +3396,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [food](tags.md#food), [glass](tags.md#glass), [small](tags.md#small)
 - **nourish**: hunger 20, heal 2
 - **value**: 3
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="jet-chem"></a>
 
@@ -3290,7 +3425,7 @@ Since v4. Pack **core** (`packs/kinds/v4.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 30
 
-**Named by**: [barrow-king (creatures)](creatures.md#barrow-king)
+**Named by**: [barrow-king (creatures)](creatures.md#barrow-king), [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="jump-pad"></a>
 
@@ -3318,6 +3453,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 2
 - **power**: [fuel](sources.md#fuel) 4
 
+**Named by**: [mine (dungeons)](dungeons.md#mine), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
+
 <a id="key"></a>
 
 ### key
@@ -3340,6 +3477,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **examine**: A plastic keycard with a faded photo.
 - **tags**: [key](tags.md#key), [keycard](tags.md#keycard), [tech](tags.md#tech), [small](tags.md#small)
 - **value**: 2
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [blast door (kinds)](kinds.md#blast-door), [locker (kinds)](kinds.md#locker)
 
 <a id="knife"></a>
 
@@ -3514,12 +3653,14 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **min**: 1
   - **max**: 3
 - **lock**
-  - **key**: keycard
+  - **key**: [keycard](kinds.md#keycard)
   - **difficulty**: 8
   - **chance**: 0.8
 - **spawn**
   - **biomes**: [scrub](biomes.md#scrub), [heath](biomes.md#heath)
   - **chance**: 0.01
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay), [overseers-office (setpieces)](setpieces.md#overseers-office), [server-hall (setpieces)](setpieces.md#server-hall)
 
 <a id="lockpick"></a>
 
@@ -3631,6 +3772,8 @@ Since v5. Pack **core** (`packs/kinds/v5-powers.json`).
   - **biomes**: [cave](biomes.md#cave)
   - **chance**: 0.01
   - **z**: -1
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="map-scrap"></a>
 
@@ -3771,7 +3914,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A merit token. Good citizens earn them.
 - **tags**: [tech](tags.md#tech), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [utopia (genres)](genres.md#utopia)
+**Named by**: [vault (dungeons)](dungeons.md#vault), [utopia (genres)](genres.md#utopia), [server-hall (setpieces)](setpieces.md#server-hall)
 
 <a id="message-in-a-bottle"></a>
 
@@ -3785,7 +3928,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [glass](tags.md#glass), [small](tags.md#small), [readable](tags.md#readable), [paper](tags.md#paper)
 - **writing**: map
 
-**Named by**: [pirates (genres)](genres.md#pirates)
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [pirates (genres)](genres.md#pirates)
 
 <a id="mono-knife"></a>
 
@@ -3803,7 +3946,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 7
 
-**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho)
+**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [sewer (dungeons)](dungeons.md#sewer)
 
 <a id="moonmilk"></a>
 
@@ -3948,7 +4091,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 1
 - **mass**: true
 
-**Named by**: [utopia (genres)](genres.md#utopia)
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [utopia (genres)](genres.md#utopia), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="offering-bowl"></a>
 
@@ -3966,7 +4109,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
   - **max**: 3
   - **alwaysOpen**: true
 
-**Named by**: [shrine (sites)](sites.md#shrine)
+**Named by**: [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine), [shrine (sites)](sites.md#shrine)
 
 <a id="oil-drum"></a>
 
@@ -4032,7 +4175,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A branch of olive, a sign of peace.
 - **tags**: [wood](tags.md#wood), [plant](tags.md#plant), [small](tags.md#small)
 
-**Named by**: [mythology (genres)](genres.md#mythology)
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [mythology (genres)](genres.md#mythology)
 
 <a id="olive-press"></a>
 
@@ -4155,6 +4298,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 4
 
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
+
 <a id="pitch-bomb"></a>
 
 ### pitch bomb
@@ -4195,7 +4340,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [tech](tags.md#tech), [tool](tags.md#tool)
 - **value**: 8
 
-**Named by**: [steampunk (genres)](genres.md#steampunk)
+**Named by**: [mine (dungeons)](dungeons.md#mine), [steampunk (genres)](genres.md#steampunk), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
 
 <a id="polished-shield"></a>
 
@@ -4294,7 +4439,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 6
 - **power**: [charge](sources.md#charge) 10
 
-**Named by**: [runaway-automaton (creatures)](creatures.md#runaway-automaton), [war-frame (creatures)](creatures.md#war-frame), [robots (genres)](genres.md#robots)
+**Named by**: [runaway-automaton (creatures)](creatures.md#runaway-automaton), [war-frame (creatures)](creatures.md#war-frame), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [robots (genres)](genres.md#robots), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="prayer-book"></a>
 
@@ -4322,7 +4467,7 @@ Since v4. Pack **core** (`packs/kinds/v4.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small), [tech](tags.md#tech)
 - **value**: 28
 
-**Named by**: [vault-horror (creatures)](creatures.md#vault-horror)
+**Named by**: [vault-horror (creatures)](creatures.md#vault-horror), [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="prefab-dome"></a>
 
@@ -4350,7 +4495,7 @@ Since v5. Pack **core** (`packs/kinds/v5-lore.json`).
 - **power**: [charge](sources.md#charge) 20
 - **value**: 45
 
-**Named by**: [core (artifacts)](artifacts.md#core)
+**Named by**: [core (artifacts)](artifacts.md#core), [vault (dungeons)](dungeons.md#vault)
 
 <a id="pruning-hook"></a>
 
@@ -4367,6 +4512,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **type**: kinetic
   - **stat**: [body](stats.md#body)
 - **value**: 3
+
+**Named by**: [undercity (dungeons)](dungeons.md#undercity)
 
 <a id="psi-primer"></a>
 
@@ -4456,6 +4603,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: thirst 50
 - **value**: 4
 
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [overseers-office (setpieces)](setpieces.md#overseers-office)
+
 <a id="rad-pills"></a>
 
 ### rad pills
@@ -4469,7 +4618,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 4
 - **value**: 6
 
-**Named by**: [mutant-brute (creatures)](creatures.md#mutant-brute), [nuclear-wastes (genres)](genres.md#nuclear-wastes)
+**Named by**: [mutant-brute (creatures)](creatures.md#mutant-brute), [bunker (dungeons)](dungeons.md#bunker), [nuclear-wastes (genres)](genres.md#nuclear-wastes)
 
 <a id="rad-suit"></a>
 
@@ -4484,6 +4633,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **armour**: rad 3
 - **value**: 8
 
+**Named by**: [bunker (dungeons)](dungeons.md#bunker)
+
 <a id="rad-away"></a>
 
 ### rad-away
@@ -4497,6 +4648,8 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **value**: 8
 - **brew**: [purge](brews.md#purge)
 - **style**: chem
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="rad-salt"></a>
 
@@ -4550,7 +4703,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: hunger 35
 - **value**: 3
 
-**Named by**: [raider (creatures)](creatures.md#raider)
+**Named by**: [raider (creatures)](creatures.md#raider), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="ration-dispenser"></a>
 
@@ -4579,7 +4732,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 2
 - **mass**: true
 
-**Named by**: [void-raider (creatures)](creatures.md#void-raider), [space-opera (genres)](genres.md#space-opera)
+**Named by**: [void-raider (creatures)](creatures.md#void-raider), [derelict (dungeons)](dungeons.md#derelict), [space-opera (genres)](genres.md#space-opera), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="raw-meat"></a>
 
@@ -4717,6 +4870,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 8
 - **value**: 5
 
+**Named by**: [foundry (dungeons)](dungeons.md#foundry), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
+
 <a id="rewrite-swarm"></a>
 
 ### rewrite swarm
@@ -4767,6 +4922,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [cord](tags.md#cord), [small](tags.md#small)
 - **value**: 1
 
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
+
 <a id="rot-sap"></a>
 
 ### rot-sap
@@ -4815,7 +4972,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A short blade with runes along the fuller that catch the light.
 - **tags**: [metal](tags.md#metal), [sharp](tags.md#sharp), [magic](tags.md#magic), [small](tags.md#small)
 
-**Named by**: [high-fantasy (genres)](genres.md#high-fantasy)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [high-fantasy (genres)](genres.md#high-fantasy)
 
 <a id="rune-pistol"></a>
 
@@ -4901,6 +5058,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 1
 - **mass**: true
 
+**Named by**: [grotto (dungeons)](dungeons.md#grotto)
+
 <a id="satchel"></a>
 
 ### satchel
@@ -4929,7 +5088,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A piece of scrap metal. Someone could use it.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small)
 
-**Named by**: [bronze-bull (creatures)](creatures.md#bronze-bull), [ghoul (creatures)](creatures.md#ghoul), [mutant-brute (creatures)](creatures.md#mutant-brute), [raider (creatures)](creatures.md#raider), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots)
+**Named by**: [bronze-bull (creatures)](creatures.md#bronze-bull), [ghoul (creatures)](creatures.md#ghoul), [mutant-brute (creatures)](creatures.md#mutant-brute), [raider (creatures)](creatures.md#raider), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots)
 
 <a id="scrap-heap"></a>
 
@@ -4962,7 +5121,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **armour**: kinetic 2, pierce 1
 - **value**: 2
 
-**Named by**: [scrap-plate (recipes)](recipes.md#scrap-plate)
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [scrap-plate (recipes)](recipes.md#scrap-plate)
 
 <a id="scrap-shack"></a>
 
@@ -5007,6 +5166,18 @@ Since v5. Pack **core** (`packs/kinds/v5-people.json`).
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [regalia](tags.md#regalia)
 - **value**: 30
 
+<a id="sealed-cask"></a>
+
+### sealed cask
+
+Since v8. Pack **quests-v8** (`packs/kinds/v8-quests.json`).
+
+- **adjectives**: small, sealed, sloshing
+- **portable**: true
+- **examine**: A small cask sealed with wax, sloshing with something strong.
+- **tags**: [goods](tags.md#goods), [drink](tags.md#drink), [wood](tags.md#wood)
+- **value**: 12
+
 <a id="sedative-swarm"></a>
 
 ### sedative swarm
@@ -5032,7 +5203,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A paper packet of seeds, labelled by hand.
 - **tags**: [paper](tags.md#paper), [plant](tags.md#plant), [small](tags.md#small)
 
-**Named by**: [solarpunk (genres)](genres.md#solarpunk)
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [solarpunk (genres)](genres.md#solarpunk), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="seed-potato"></a>
 
@@ -5075,7 +5246,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A small servo motor, still in working order.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [tech](tags.md#tech)
 
-**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [compliance-drone (creatures)](creatures.md#compliance-drone), [rogue-drone (creatures)](creatures.md#rogue-drone), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [robots (genres)](genres.md#robots)
+**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [compliance-drone (creatures)](creatures.md#compliance-drone), [rogue-drone (creatures)](creatures.md#rogue-drone), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [foundry (dungeons)](dungeons.md#foundry), [robots (genres)](genres.md#robots), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="shards"></a>
 
@@ -5246,6 +5417,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 6
 
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine)
+
 <a id="silver-dollar"></a>
 
 ### silver dollar
@@ -5257,7 +5430,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A silver dollar. Someone has bitten it to check.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [weird-west (genres)](genres.md#weird-west)
+**Named by**: [mine (dungeons)](dungeons.md#mine), [weird-west (genres)](genres.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
 
 <a id="six-shooter"></a>
 
@@ -5275,6 +5448,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **ranged**: true
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 7
+
+**Named by**: [mine (dungeons)](dungeons.md#mine)
 
 <a id="sleep-chem"></a>
 
@@ -5346,6 +5521,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 8
 
+**Named by**: [sewer (dungeons)](dungeons.md#sewer)
+
 <a id="smuggler-cellar"></a>
 
 ### smuggler cellar
@@ -5389,7 +5566,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [tech](tags.md#tech), [light-source](tags.md#light-source), [small](tags.md#small)
 - **value**: 4
 
-**Named by**: [solarpunk (genres)](genres.md#solarpunk)
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [solarpunk (genres)](genres.md#solarpunk)
 
 <a id="spear"></a>
 
@@ -5477,7 +5654,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **writing**: map
 - **value**: 4
 
-**Named by**: [space-opera (genres)](genres.md#space-opera)
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [grotto (dungeons)](dungeons.md#grotto), [space-opera (genres)](genres.md#space-opera), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="star-compass"></a>
 
@@ -5504,6 +5681,8 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **examine**: A pitted lump of iron that fell from the sky. Smiths pay well for it.
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 14
+
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry)
 
 <a id="star-sail-wreck"></a>
 
@@ -5578,6 +5757,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 7
 
+**Named by**: [mine (dungeons)](dungeons.md#mine)
+
 <a id="stick"></a>
 
 ### stick
@@ -5617,7 +5798,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 10
 - **value**: 9
 
-**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [cyberpunk (genres)](genres.md#cyberpunk)
+**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [sewer (dungeons)](dungeons.md#sewer), [cyberpunk (genres)](genres.md#cyberpunk), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="stim-paste"></a>
 
@@ -5659,6 +5840,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [medicine](tags.md#medicine), [small](tags.md#small), [tech](tags.md#tech)
 - **nourish**: heal 12
 - **value**: 10
+
+**Named by**: [bunker (dungeons)](dungeons.md#bunker), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="stoa"></a>
 
@@ -5773,7 +5956,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **chance**: 0.025
   - **z**: -1
 
-**Named by**: [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox)
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox)
 
 <a id="stump"></a>
 
@@ -5801,6 +5984,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **type**: kinetic
   - **stat**: [body](stats.md#body)
 - **value**: 5
+
+**Named by**: [vault (dungeons)](dungeons.md#vault)
 
 <a id="sun-panel"></a>
 
@@ -5895,7 +6080,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A slip worth an hour of someone's work.
 - **tags**: [paper](tags.md#paper), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [solarpunk (genres)](genres.md#solarpunk)
+**Named by**: [vault (dungeons)](dungeons.md#vault), [solarpunk (genres)](genres.md#solarpunk), [server-hall (setpieces)](setpieces.md#server-hall)
 
 <a id="tin-of-tea"></a>
 
@@ -5935,7 +6120,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A huge stone idol lies on its face. Old blood has dried in the cracks.
 - **tags**: [stone](tags.md#stone), [magic](tags.md#magic), [large](tags.md#large), [fixture](tags.md#fixture)
 
-**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery)
+**Named by**: [sword-sorcery (genres)](genres.md#sword-sorcery), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
 
 <a id="torch"></a>
 
@@ -6038,6 +6223,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 8
 
+**Named by**: [derelict (dungeons)](dungeons.md#derelict)
+
 <a id="vigour-potion"></a>
 
 ### vigour potion
@@ -6090,7 +6277,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [stone](tags.md#stone), [small](tags.md#small), [holy](tags.md#holy)
 - **value**: 3
 
-**Named by**: [mythology (genres)](genres.md#mythology)
+**Named by**: [tomb (dungeons)](dungeons.md#tomb), [mythology (genres)](genres.md#mythology), [hall-of-the-dead-king (setpieces)](setpieces.md#hall-of-the-dead-king)
 
 <a id="warding-charm"></a>
 
@@ -6104,6 +6291,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [armour](tags.md#armour), [metal](tags.md#metal), [warded](tags.md#warded), [magic](tags.md#magic), [small](tags.md#small)
 - **armour**: arcane 2
 - **value**: 6
+
+**Named by**: [crypt (dungeons)](dungeons.md#crypt), [ossuary-shrine (setpieces)](setpieces.md#ossuary-shrine)
 
 <a id="warning-sign"></a>
 

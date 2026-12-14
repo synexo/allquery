@@ -146,6 +146,8 @@ export interface QuestRecord {
   creature?: string; count?: number; progress?: number;
   /** lost-animal: it follows you now. deliver: the letter's id. */
   following?: boolean; item?: string;
+  /** Version 8: the named person it is about (escort, rescue, lost-person), and turns needed (guard). */
+  who?: string; turns?: number;
   /** World clock when it fails if nobody finishes it. */
   until: number;
 }

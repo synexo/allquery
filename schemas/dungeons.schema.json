@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://allquery.dev/schemas/dungeons.schema.json",
+  "title": "Dungeons",
+  "description": "Open schema: unknown fields are allowed and kept, so packs can carry data a later system reads.",
+  "type": "object",
+  "required": [
+    "pack",
+    "kind",
+    "since",
+    "entries"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Pack name; files with the same name form one pack."
+    },
+    "kind": {
+      "const": "dungeons"
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Packs this one builds on; they load first."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "word",
+          "genres",
+          "biome",
+          "chance",
+          "levels",
+          "names",
+          "foes",
+          "guardians",
+          "loot",
+          "key",
+          "door",
+          "hoard",
+          "entrance",
+          "stairs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9 _.:-]*$",
+            "description": "Unique within its kind, forever. No '/' or '#' (they mean something in thing ids)."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Generator version this entry joins at (defaults to the file's since)."
+          },
+          "deprecated": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "From this version, new generation stops using it; things made earlier keep it."
+          },
+          "word": {
+            "type": "string",
+            "description": "What people call it (a crypt, a sea cave)."
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Genres of the land above where it may lie."
+          },
+          "biome": {
+            "type": "string",
+            "description": "The biome of its rooms: their look, lines and objects."
+          },
+          "chance": {
+            "type": "number",
+            "description": "Chance a version 8 region of one of its genres holds it."
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Fewest and most levels."
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names; {name} is drawn from the place grammar."
+          },
+          "foes": {
+            "type": "array",
+            "description": "Who lairs there, a list of creatures per depth band, shallow to deep."
+          },
+          "guardians": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Who keeps the hoard on the last level."
+          },
+          "loot": {
+            "type": "array",
+            "description": "What lies in dead ends and caches, a list of kinds per depth band, shallow to deep; the last band fills the hoard."
+          },
+          "key": {
+            "type": "string",
+            "description": "The kind of key that lies before each level's locked door."
+          },
+          "door": {
+            "type": "string",
+            "description": "The kind of each level's locked door (a thing with a lock)."
+          },
+          "hoard": {
+            "type": "string",
+            "description": "What holds the hoard on the last level."
+          },
+          "entrance": {
+            "type": "string",
+            "description": "Said at the entrance on the ground; {name} is the dungeon's name."
+          },
+          "stairs": {
+            "type": "string",
+            "description": "What the stairs down are, said on each level."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
