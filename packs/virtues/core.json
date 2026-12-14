@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/virtues.schema.json",
+  "pack": "core",
+  "kind": "virtues",
+  "since": 4,
+  "description": "The values deeds are tagged with. There is no single good-evil axis: each faction weighs these differently.",
+  "entries": [
+    {
+      "id": "mercy",
+      "good": "merciful",
+      "bad": "merciless"
+    },
+    {
+      "id": "cruelty",
+      "good": "cruel",
+      "bad": "gentle"
+    },
+    {
+      "id": "greed",
+      "good": "greedy",
+      "bad": "open-handed"
+    },
+    {
+      "id": "generosity",
+      "good": "generous",
+      "bad": "mean"
+    },
+    {
+      "id": "loyalty",
+      "good": "loyal",
+      "bad": "faithless"
+    },
+    {
+      "id": "honesty",
+      "good": "honest",
+      "bad": "a liar"
+    },
+    {
+      "id": "lawfulness",
+      "good": "law-abiding",
+      "bad": "lawless"
+    },
+    {
+      "id": "valour",
+      "good": "brave",
+      "bad": "cowardly"
+    }
+  ]
+}

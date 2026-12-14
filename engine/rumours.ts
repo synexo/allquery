@@ -1,0 +1,145 @@
+/**
+ * Deeds, rumours and reputation (stage 4).
+ *
+ * A deed is what a character did, tagged with values (packs/deeds,
+ * packs/virtues) and saved as a `deed` delta with its place and time. News of
+ * it travels: it is heard where it happened a couple of world hours later, and
+ * one region further every half a world day, up to RUMOUR_RANGE regions. Each
+ * town it passes through may retell it a little wrong (packs/rumours): the
+ * wolf grows into a monster, a shove becomes a beating, the place drifts, the
+ * name is lost. Each rumour keeps its source deed and a truth value.
+ *
+ * Reputation is how each faction sees you from what it has heard: a realm or
+ * an order weighs each deed it knows of by its own values (no single good-evil
+ * axis), and a little of what its friends and enemies think rubs off. People
+ * in a town read their realm's view of you, so a town that never heard of your
+ * crime doesn't care.
+ *
+ * Everything is a pure function of the deed log, the seed and the clock.
+ */
+import type { GameContext } from './game.js';
+import type { Delta } from './deltas.js';
+import type { Resolved } from './packs.js';
+import { realMsFor } from './clock.js';
+import { worldDay } from './calendar.js';
+import { draw, pickWeighted, stream } from './streams.js';
+import { REGION_SIZE } from './world.js';
+
+export const RUMOUR_RANGE = 6;
+/** World minutes before news is heard where it happened, then per region it travels. */
+export const LOCAL_MIN = 120, HOP_MIN = 12 * 60;
+export const DISTORT_CHANCE = 0.35;
+
+export interface DeedDef { id: string; values: Record<string, number>; verbs: string[]; sizes: string[]; spreads: boolean; [k: string]: unknown }
+export interface DistortionDef { id: string; weight: number; field: 'size' | 'verb' | 'where' | 'who'; line: string; [k: string]: unknown }
+
+export interface DeedDelta { did: string; by: string; t: number; act: string; who: string; at: string; what: string; place: string }
+export interface Rumour {
+  deed: DeedDelta; def: Resolved<DeedDef>;
+  /** When it reached the listener (clock ms) and how many regions it came. */
+  arrived: number; hops: number;
+  text: string; truth: number;
+  /** How much worse or bigger than the truth (0 = as it happened). */
+  swell: number;
+}
+
+/** Record a deed (version 4 games). `what` names the one it was done to; `place` where. */
+export function recordDeed(c: GameContext, act: string, what: string, place?: string): void {
+  if (c.version < 4) return;
+  const D = c.registry.get<DeedDef>('deeds', act);
+  if (!D) return;
+  const [x, y] = c.pos();
+  const rm = c.world.room(x, y, 0);
+  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name });
+}
+
+const regionOfKey = (k: string): [number, number] => { const [x, y] = k.split(',').map(Number) as [number, number]; return [Math.floor(x / REGION_SIZE), Math.floor(y / REGION_SIZE)]; };
+
+let memo: { log: Delta[]; n: number; deeds: DeedDelta[] } | null = null;
+export function deedsOf(c: GameContext): DeedDelta[] {
+  const log = c.store.log;
+  if (memo && memo.log === log && memo.n === log.length) return memo.deeds;
+  const deeds = log.filter((d) => d.op === 'deed' && d.did && typeof d.t === 'number') as unknown as DeedDelta[];
+  memo = { log, n: log.length, deeds };
+  return deeds;
+}
+
+/** One deed as heard in a region: null if the news hasn't got there (yet, or ever). */
+export function rumourAt(c: GameContext, d: DeedDelta, rx: number, ry: number, now = c.clock.now()): Rumour | null {
+  const def = c.registry.get<DeedDef>('deeds', d.act);
+  if (!def) return null;
+  const [dx, dy] = regionOfKey(d.at);
+  const hops = Math.max(Math.abs(rx - dx), Math.abs(ry - dy));
+  if (hops > (def.spreads ? RUMOUR_RANGE : 0)) return null;
+  const arrived = d.t + realMsFor(LOCAL_MIN + hops * HOP_MIN);
+  if (now < arrived) return null;
+  // each town on the way may tell it a little wrong
+  const dists = c.registry.all<DistortionDef>('rumours');
+  let size = 0, verb = 1, blur = false, drift: [number, number] | null = null, n = 0;
+  if (def.verbs.length < 2) verb = 0;
+  for (let i = 1; i <= hops; i++) {
+    if (draw(c.world.S, 'rumour', d.did, 'hop:' + i) >= DISTORT_CHANCE || !dists.length) continue;
+    const k = pickWeighted(stream(c.world.S, 'rumour', d.did, 'kind:' + i), dists);
+    n++;
+    if (k.field === 'size') size++;
+    else if (k.field === 'verb') verb++;
+    else if (k.field === 'who') blur = true;
+    else if (k.field === 'where') { const r = stream(c.world.S, 'rumour', d.did, 'drift:' + i); drift = [dx + (r() < 0.5 ? -1 : 1), dy + (r() < 0.5 ? -1 : 1)]; }
+  }
+  const who = blur ? 'a stranger' : c.nameOfPlayer(d.who) === 'you' ? 'you' : c.nameOfPlayer(d.who);
+  const where = drift ? c.world.regionName(drift[0], drift[1]) : d.place;
+  const v = def.verbs[Math.min(verb, def.verbs.length - 1)]!;
+  // a verb like 'broke the law in' takes the place itself as its object
+  const placeVerb = / (in|of|through)$/.test(v);
+  const what = def.sizes[Math.min(size, def.sizes.length - 1)]!.replace('{what}', placeVerb ? where : d.what);
+  const text = (who === 'you' ? 'They say a traveller who looks a lot like you' : 'They say ' + who) + ' ' + v + ' ' + what + (placeVerb ? '' : ' near ' + where) + '.';
+  const swell = size + Math.max(0, verb - 1);
+  return { deed: d, def, arrived, hops, text, truth: Math.max(0, Math.round((1 - 0.2 * n) * 100) / 100), swell };
+}
+
+/** Rumours heard in a region by now, newest first. */
+export function rumoursAt(c: GameContext, rx: number, ry: number, now = c.clock.now()): Rumour[] {
+  const out: Rumour[] = [];
+  for (const d of deedsOf(c)) { const r = rumourAt(c, d, rx, ry, now); if (r) out.push(r); }
+  return out.sort((a, b) => b.arrived - a.arrived || (a.deed.did < b.deed.did ? -1 : 1));
+}
+
+/** How one faction sees a player from the deeds it has heard of in a region: a number, about -10 to 10. */
+export function standingWith(c: GameContext, weights: Record<string, number>, rx: number, ry: number, pid = c.player.id, now = c.clock.now()): number {
+  let s = 0;
+  for (const r of rumoursAt(c, rx, ry, now)) {
+    if (r.deed.who !== pid) continue;
+    let v = 0;
+    for (const [k, n] of Object.entries(r.def.values)) v += (weights[k] ?? 0) * n;
+    s += v * (1 + 0.25 * r.swell);
+  }
+  return Math.max(-10, Math.min(10, Math.round(s * 10) / 10));
+}
+
+/** Standing with every faction a region cares about, with a little rubbing off from friends and enemies. */
+export function standings(c: GameContext, rx: number, ry: number, pid = c.player.id): { id: string; name: string; standing: number; line: string }[] {
+  const soc = c.world.society;
+  const fs = soc.factionsAt(rx, ry);
+  const direct = new Map(fs.map((f) => [f.id, standingWith(c, f.weights, rx, ry, pid)]));
+  const year = c.chronicle.yearOf(worldDay(c.clock.now()));
+  return fs.map((f) => {
+    let s = direct.get(f.id)!;
+    for (const g of fs) if (g.id !== f.id) s += 0.3 * (c.chronicle.relation(f.id, g.id, year) / 3) * direct.get(g.id)!;
+    return { id: f.id, name: f.name, standing: Math.max(-10, Math.min(10, Math.round(s * 10) / 10)), line: f.line };
+  });
+}
+
+/** What the people of a region think of a player from what they've heard: an opinion shift, -40 to 40. */
+export function reputationIn(c: GameContext, rx: number, ry: number, pid = c.player.id): number {
+  if (c.version < 4) return 0;
+  const R = c.world.society.realmOf(rx, ry);
+  let s = standingWith(c, R.government.weights, rx, ry, pid);
+  // a culture's taboo is a grave wrong in its own land
+  const C = c.world.society.regionSociety(rx, ry).culture;
+  for (const r of rumoursAt(c, rx, ry)) if (r.deed.who === pid && r.deed.act === C.taboo.act && r.hops <= 1) s -= 3;
+  return Math.max(-40, Math.min(40, Math.round(s * 4)));
+}
+
+export function standingWord(n: number): string {
+  return n >= 6 ? 'are honoured by' : n >= 2 ? 'are well thought of by' : n > -2 ? 'are unknown to' : n > -6 ? 'are distrusted by' : 'are hated by';
+}

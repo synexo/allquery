@@ -2,7 +2,7 @@
   "name": "version 3 verbs: body, journal, vows, crafting, fighting, trade and quests with nobody near",
   "seed": "allquery-1",
   "steps": [
-    { "send": "status", "expect": ["You are hill-born", "Health 19 of 19", "Fed, watered and fresh.", "Purse: 20 coin."] },
+    { "send": "status", "expect": ["You are hill-born", "Health 19 of 19", "Fed, watered and fresh.", "Purse: 20 "] },
     { "send": "journal", "expect": ["Your story so far", "You woke here, hill-born."] },
     { "send": "recipes", "expect": ["Nothing comes to mind"] },
     { "send": "take flint", "expect": ["You take the grey flint."] },

@@ -1,0 +1,325 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 4,
+  "description": "Deeds: what a character does that others hear about. Each is tagged with values, and has words that rumours distort (verbs and sizes, mild to wild).",
+  "entries": [
+    {
+      "id": "kill-creature",
+      "values": {
+        "valour": 1
+      },
+      "verbs": [
+        "drove off",
+        "killed",
+        "slew",
+        "slaughtered"
+      ],
+      "sizes": [
+        "a {what}",
+        "a great {what}",
+        "a monstrous {what}",
+        "a beast as big as a house"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "slay-boss",
+      "values": {
+        "valour": 3
+      },
+      "verbs": [
+        "fought",
+        "killed",
+        "slew",
+        "destroyed"
+      ],
+      "sizes": [
+        "{what}",
+        "the dreaded {what}",
+        "{what} and all its brood",
+        "{what}, the terror of the land"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "attack-person",
+      "values": {
+        "cruelty": 1,
+        "lawfulness": -1
+      },
+      "verbs": [
+        "shoved",
+        "struck",
+        "beat",
+        "nearly killed"
+      ],
+      "sizes": [
+        "{what}",
+        "poor {what}",
+        "{what} and their kin",
+        "half the town"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "kill-person",
+      "values": {
+        "cruelty": 2,
+        "lawfulness": -2
+      },
+      "verbs": [
+        "killed",
+        "murdered",
+        "butchered",
+        "massacred"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what} and their family",
+        "a whole household"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "steal",
+      "values": {
+        "greed": 1,
+        "honesty": -1,
+        "lawfulness": -1
+      },
+      "verbs": [
+        "picked the pocket of",
+        "stole from",
+        "robbed",
+        "plundered"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what} and half the market",
+        "the town treasury"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "give",
+      "values": {
+        "generosity": 1,
+        "mercy": 1
+      },
+      "verbs": [
+        "gave a gift to",
+        "was generous to",
+        "showered gifts on",
+        "gave everything to"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what} and all their kin",
+        "the whole town"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "finish-need",
+      "values": {
+        "loyalty": 1,
+        "generosity": 1
+      },
+      "verbs": [
+        "helped",
+        "saved",
+        "rescued",
+        "was the saviour of"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} in their hour of need",
+        "the whole village",
+        "the realm itself"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "break-law",
+      "values": {
+        "lawfulness": -1
+      },
+      "verbs": [
+        "broke the law in",
+        "defied the law in",
+        "flouted every law of",
+        "made a mockery of the law in"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "pay-fine",
+      "values": {
+        "lawfulness": 1,
+        "honesty": 1
+      },
+      "verbs": [
+        "paid a fine in",
+        "made amends in",
+        "made good in",
+        "humbly made amends in"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "work",
+      "values": {
+        "loyalty": 1
+      },
+      "verbs": [
+        "worked hard in",
+        "laboured in",
+        "toiled for weeks in",
+        "built half of"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "rob-traveller",
+      "values": {
+        "greed": 2,
+        "cruelty": 1,
+        "lawfulness": -2
+      },
+      "verbs": [
+        "robbed",
+        "waylaid",
+        "ambushed",
+        "slaughtered"
+      ],
+      "sizes": [
+        "{what}",
+        "a caravan led by {what}",
+        "a whole caravan",
+        "every caravan on the road"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "evade-tax",
+      "values": {
+        "honesty": -1,
+        "lawfulness": -1
+      },
+      "verbs": [
+        "cheated the tax in",
+        "dodged the tax in",
+        "swindled the treasury of",
+        "bled dry the treasury of"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "break-curfew",
+      "values": {
+        "lawfulness": -1
+      },
+      "verbs": [
+        "walked out after curfew in",
+        "prowled the night in",
+        "stalked the dark streets of",
+        "haunted the night in"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "use-magic",
+      "values": {
+        "lawfulness": -1
+      },
+      "verbs": [
+        "worked a spell in",
+        "worked dark magic in",
+        "called up spirits in",
+        "brought a curse on"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "bare-weapon",
+      "values": {
+        "lawfulness": -1,
+        "valour": 1
+      },
+      "verbs": [
+        "drew a weapon in",
+        "went armed through",
+        "swaggered armed through",
+        "threatened all of"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what}",
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "cure-sick",
+      "values": {
+        "mercy": 2,
+        "generosity": 1
+      },
+      "verbs": [
+        "tended",
+        "healed",
+        "cured",
+        "worked miracles for"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "the sick of {what}",
+        "a whole plague town"
+      ],
+      "spreads": true
+    }
+  ]
+}

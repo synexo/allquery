@@ -26,6 +26,18 @@ export function currencyOf(reg: Registry, genre: string | undefined | null): str
   return (genre ? reg.get<GenreDef>('genres', genre)?.costumes.currency : undefined) ?? 'coin';
 }
 
+/**
+ * The money of the place a player stands (stage 4): in version 4 games and
+ * regions each realm issues its own (named for the realm), elsewhere the
+ * genre's. `genre` is the fallback for older places.
+ */
+export function localCurrency(c: GameContext, genre?: string | null, x?: number, y?: number): string {
+  const [px, py, pz] = c.pos();
+  const ax = x ?? px, ay = y ?? py;
+  if (c.version >= 4 && c.world.regionOf(ax, ay).v >= 4) return c.world.society.realmOf(...c.world.regionCoords(ax, ay)).currency;
+  return currencyOf(c.registry, genre ?? c.world.room(ax, ay, x === undefined ? pz : 0).genre);
+}
+
 /** A thing's base worth, from its tags and what it does. */
 export function worth(reg: Registry, K: KindDef, tags: string[]): number {
   const vals = new Map(reg.all<ValueDef>('values').map((v) => [v.tag, v.value]));
@@ -62,8 +74,43 @@ export function prices(base: number, scarce: number, opinion: number): { sell: n
 /** Move money. Returns false (and changes nothing) if the payer hasn't got it. */
 export function pay(c: GameContext, from: string, to: string, amount: number, cur: string, why?: string, by?: string): boolean {
   if (amount <= 0) return true;
-  try { c.record({ op: 'pay', from, to, amount, cur, ...(why ? { why } : {}) }, by); return true; }
+  // version 4 notes the region each payment happened in, for the faucet and sink reports
+  const at = c.version >= 4 ? (() => { const [x, y] = c.pos(); const [rx, ry] = c.world.regionCoords(x, y); return rx + ',' + ry; })() : null;
+  try { c.record({ op: 'pay', from, to, amount, cur, ...(why ? { why } : {}), ...(at ? { at } : {}) }, by); return true; }
   catch (e) { if (e instanceof InsufficientFunds) return false; throw e; }
 }
 
 export const money = (n: number, cur: string) => n + ' ' + cur;
+
+export interface FlowReport {
+  /** Per currency and region ('rx,ry', or '?' before version 4): coin made by each faucet and destroyed by each sink. */
+  rows: { cur: string; region: string; faucets: Record<string, number>; sinks: Record<string, number>; made: number; sunk: number; net: number }[];
+  /** Coin in circulation per currency (made less sunk). */
+  supply: Record<string, number>;
+}
+
+/**
+ * Live faucet and sink reports (stage 4): where each currency is made and
+ * destroyed, region by region, straight from the ledger. An economy is
+ * healthy when sinks keep pace with faucets; the multi-year economy test and
+ * the operator's report read this.
+ */
+export function flowReport(log: readonly { op: string }[], sinceT = -Infinity): FlowReport {
+  const rows = new Map<string, FlowReport['rows'][number]>();
+  const supply: Record<string, number> = {};
+  for (const d of log) {
+    if (d.op !== 'pay') continue;
+    const m = d as unknown as { from: string; to: string; amount: number; cur: string; why?: string; at?: string; t?: number };
+    const faucet = m.from.startsWith('faucet:'), sink = m.to.startsWith('sink:');
+    if (!faucet && !sink) continue;
+    supply[m.cur] = (supply[m.cur] ?? 0) + (faucet ? m.amount : 0) - (sink ? m.amount : 0);
+    if ((m.t ?? 0) < sinceT) continue;
+    const key = m.cur + '|' + (m.at ?? '?');
+    let r = rows.get(key);
+    if (!r) rows.set(key, (r = { cur: m.cur, region: m.at ?? '?', faucets: {}, sinks: {}, made: 0, sunk: 0, net: 0 }));
+    if (faucet) { r.faucets[m.from] = (r.faucets[m.from] ?? 0) + m.amount; r.made += m.amount; }
+    if (sink) { r.sinks[m.to] = (r.sinks[m.to] ?? 0) + m.amount; r.sunk += m.amount; }
+    r.net = r.made - r.sunk;
+  }
+  return { rows: [...rows.values()].sort((a, b) => (a.cur + a.region < b.cur + b.region ? -1 : 1)), supply };
+}

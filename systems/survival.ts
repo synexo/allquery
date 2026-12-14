@@ -14,6 +14,7 @@ import type { SeasonDef, HistoryDef } from '../engine/types.js';
 import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { cap, list } from '../engine/text.js';
+import { ownsHere, pastDream, takeCure } from './society.js';
 import { currencyOf, playerAccount, money } from '../engine/economy.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
@@ -28,6 +29,7 @@ export function sheltered(c: GameContext): boolean {
   if (z < 0) return true;
   const rm = c.world.room(x, y, z);
   if (rm.settlement) return true;
+  if (ownsHere(c)) return true;
   return c.roomThings(c.key()).some((o) => o.tags.includes('building') || o.tags.includes('built'));
 }
 
@@ -109,14 +111,15 @@ export function eat(c: GameContext, i: Intent): Line[] {
   const r = c.resolve(i.object, c.scope());
   if ('err' in r) return say(r.err);
   const s = r.list[0]!, o = s.o, K = c.world.kindDef(o.kind);
-  if (!K.nourish?.hunger && !o.tags.includes('food')) return say('The ' + o.name + ' is not food.');
+  if (!K.nourish?.hunger && !o.tags.includes('food') && !(c.version >= 4 && o.tags.includes('cure'))) return say('The ' + o.name + ' is not food.');
   const from = s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key();
   if (!c.transfer(o.id, from, 'eaten')) return say('The ' + o.name + ' is gone.');
   b.hunger = Math.max(0, b.hunger - (K.nourish?.hunger ?? 20));
   if (K.nourish?.thirst) b.thirst = Math.max(0, b.thirst - K.nourish.thirst);
   const healed = K.nourish?.heal ? heal(c, K.nourish.heal) : 0;
   practise(c.registry, c.player, 'survival');
-  return say('You eat the ' + o.name + '.' + (healed ? ' You feel stronger for it.' : '') + (b.hunger < 20 ? ' You are full.' : ''));
+  const cured = c.version >= 4 ? takeCure(c, o.tags) : null;
+  return say('You eat the ' + o.name + '.' + (healed ? ' You feel stronger for it.' : '') + (b.hunger < 20 ? ' You are full.' : '') + (cured ? ' ' + cured : ''));
 }
 
 export function drink(c: GameContext, _i: Intent): Line[] {
@@ -154,7 +157,7 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
     b.thirst = Math.min(NEED_MAX, b.thirst + 10);
     c.player.turn += 8;
     const out: Line[] = [{ t: 'text', s: 'You sleep' + (outdoors ? ' rough, under the open sky' : '') + '.' }];
-    const dream = dreamOf(c);
+    const dream = (c.version >= 4 ? pastDream(c) : null) ?? dreamOf(c);
     if (dream) out.push({ t: 'dim', s: dream });
     out.push({ t: 'text', s: 'You wake rested.' });
     return out;

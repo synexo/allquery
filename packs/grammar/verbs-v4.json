@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 4,
+  "description": "Verbs of generator version 4: society, crime, work, property, stealth and traps.",
+  "entries": [
+    {
+      "id": "news",
+      "words": [
+        "news",
+        "rumours",
+        "rumors",
+        "gossip",
+        "what news",
+        "any news"
+      ],
+      "args": "none",
+      "help": "news"
+    },
+    {
+      "id": "laws",
+      "words": [
+        "laws",
+        "law",
+        "rules",
+        "the law"
+      ],
+      "args": "none",
+      "help": "laws"
+    },
+    {
+      "id": "standing",
+      "words": [
+        "standing",
+        "reputation",
+        "fame",
+        "renown",
+        "factions"
+      ],
+      "args": "none",
+      "help": "standing"
+    },
+    {
+      "id": "work",
+      "words": [
+        "work",
+        "labour",
+        "labor",
+        "do a shift",
+        "earn a wage"
+      ],
+      "args": "none",
+      "help": "work"
+    },
+    {
+      "id": "sneak",
+      "words": [
+        "sneak",
+        "creep",
+        "skulk",
+        "go quietly",
+        "hide"
+      ],
+      "args": "none",
+      "help": "sneak (again to stop)"
+    },
+    {
+      "id": "steal",
+      "words": [
+        "steal",
+        "pickpocket",
+        "pilfer",
+        "swipe",
+        "nick"
+      ],
+      "args": "text",
+      "help": "steal <thing>"
+    },
+    {
+      "id": "disarm",
+      "words": [
+        "disarm",
+        "defuse",
+        "disable"
+      ],
+      "args": "text",
+      "help": "disarm <trap>"
+    },
+    {
+      "id": "remember",
+      "words": [
+        "remember",
+        "recall",
+        "my past",
+        "who am i"
+      ],
+      "args": "none",
+      "help": "remember"
+    },
+    {
+      "id": "history",
+      "words": [
+        "history",
+        "chronicle",
+        "almanac",
+        "what happened"
+      ],
+      "args": "none",
+      "help": "history"
+    },
+    {
+      "id": "pay",
+      "words": [
+        "pay",
+        "pay fine",
+        "pay bounty",
+        "pay upkeep",
+        "settle"
+      ],
+      "args": "text",
+      "help": "pay [fine|upkeep]"
+    },
+    {
+      "id": "set",
+      "words": [
+        "set",
+        "lay",
+        "put down a"
+      ],
+      "args": "object",
+      "help": "set <snare>"
+    },
+    {
+      "id": "home",
+      "words": [
+        "home",
+        "my house",
+        "property"
+      ],
+      "args": "none",
+      "help": "home"
+    }
+  ]
+}

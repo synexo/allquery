@@ -7,7 +7,7 @@
  */
 import { createWorld, REGION_SIZE, type Thing, type World, type Room, type Actor } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
-import { systemClock, worldHour, phaseOf, realMsFor, type Clock } from './clock.js';
+import { systemClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
 import type { Secrets } from './secrets.js';
 import { createParser, isError, type Intent, type Parser } from './grammar.js';
 import type { Registry } from './packs.js';
@@ -23,6 +23,10 @@ import { createCalendar, type Light } from './calendar.js';
 import { createCreatures } from './creatures.js';
 import type { Life } from './body.js';
 import { isIn, whereabouts, awayWord } from './schedule.js';
+import { createChronicle } from './chronicle.js';
+import { createTravellers } from './travellers.js';
+import { rarityOf } from './rarity.js';
+import { bodyOf, type Art4 } from './art/scene.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
 
@@ -50,7 +54,7 @@ const LIVE_HEARD_FOR = 24 * 60;
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -129,6 +133,9 @@ export function createGame(save: Save, opts: GameOptions) {
   if (!player.pos) player.pos = W.start();
   const calendar = createCalendar(W, reg);
   const creatures = createCreatures(W, reg, store, calendar);
+  // version 4: the world's coarse history and its travellers
+  const chronicle = createChronicle(W.S, reg, W.society);
+  const travellers = createTravellers(W, reg, store);
 
   const pos = () => player.pos!;
   const key = () => pos().join(',');
@@ -372,7 +379,7 @@ export function createGame(save: Save, opts: GameOptions) {
     world: W, store, player, registry: reg, version, parser, clock, secrets, invKey,
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
-    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures,
+    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, travellers,
     actorMemory: opts.actorMemory === true,
   };
 
@@ -383,8 +390,24 @@ export function createGame(save: Save, opts: GameOptions) {
     return h(ctx, intent);
   }
 
+  /**
+   * The world clock (stage 4): write the chronicle of every realm in play up
+   * to now. It runs at most once per world day per game (the server also calls
+   * it on a timer for games nobody is playing); doing it more or less often
+   * writes the same history.
+   */
+  let tickedDay = -1;
+  function worldTick(force = false): number {
+    if (version < 4) return 0;
+    const day = Math.floor(worldMinutes(clock.now()) / 1440);
+    if (!force && day === tickedDay) return 0;
+    tickedDay = day;
+    return chronicle.worldTick(store, clock.now(), version);
+  }
+
   function command(input: string): { lines: Line[]; queries: string[] } {
     Q = [];
+    worldTick();
     const alias = aliases().get(aliasKey(input));
     if (alias) { q('alias(' + aliasKey(input) + ' → ' + alias + ')'); input = alias; }
     const parsed = parser.parse(input);
@@ -440,7 +463,35 @@ export function createGame(save: Save, opts: GameOptions) {
       roomSeed: h32('room:' + key(), W.S),
       exits: W.exits(x, y, z),
       carved: store.carvings(key()).length > 0,
+      art4: picture4(x, y, z, rm),
     };
+  }
+
+  /** What a version 4 picture shows beyond the stage 1 scene (null before version 4, so old pictures never change). */
+  function picture4(x: number, y: number, z: number, rm: ReturnType<typeof W.room>): Art4 | null {
+    if (version < 4 || rm.v < 4) return null;
+    const [rx, ry] = W.regionCoords(x, y);
+    const C = z === 0 && W.society ? W.society.regionSociety(rx, ry).culture : null;
+    const now = clock.now();
+    const dark = lightHere() === 'dark';
+    const a: Art4 = {
+      genre: rm.genre ?? null,
+      culture: C ? { roof: C.art.roof, pattern: C.art.pattern, tint: C.art.tint, wall: C.art.wall } : null,
+      town: rm.settlement && z === 0 ? { square: !!rm.settlement.square } : null,
+      weather: z >= 0 ? calendar.weather(rx, ry, now)?.id ?? null : null,
+      things: dark ? [] : roomThings(key()).map((o) => {
+        const K = W.kindDef(o.kind), st = store.prop(o.id, 'state');
+        return { id: o.id, kind: o.kind, tags: o.tags, fixture: !K.portable, state: typeof st === 'string' ? st : null, marks: [] as string[] };
+      }),
+      person: null, travellers: [], creatures: [], marks: [],
+      rarity: rarityOf(W, x, y, z, creatures),
+    };
+    const who = actorIn(rm);
+    if (who && !dark) a.person = { id: who.id, body: bodyOf(who.role, rm.genre), cloak: who.cloak, ill: false };
+    if (!dark) a.creatures = creatures.creaturesAt(x, y, z, now).map((k) => ({ id: k.id, kind: k.def.id, tags: k.def.tags ?? [], boss: !!k.def.boss }));
+    if (store.carvings(key()).length) a.marks.push('carved');
+    for (const sys of opts.systems) sys.picture?.(ctx, a);
+    return a;
   }
 
   /** The picture in words: the same facts the picture is drawn from, for screen readers and text-only clients. */
@@ -463,7 +514,7 @@ export function createGame(save: Save, opts: GameOptions) {
     address: () => { const [x, y, z] = pos(), R = W.regionOf(x, y); return { region: R.name, rx: R.rx, ry: R.ry, x, y, z, v: R.v }; },
     save: (): Save => ({ format: SAVE_FORMAT, seed: save.seed, player: structuredClone(player), deltas: store.toJSON(), ...(gaps.length ? { gaps: structuredClone(gaps) } : {}) }),
     gaps: () => gaps,
-    act,
+    act, worldTick,
   };
 }
 

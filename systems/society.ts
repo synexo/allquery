@@ -1,0 +1,767 @@
+/**
+ * Society (stage 4): realms and their laws, news and reputation, jobs,
+ * property, stealth and theft, traps, disease, travellers on the roads and the
+ * character's own forgotten past.
+ *
+ * Content lives in packs (cultures, governments, laws, deeds, rumours,
+ * factions, travellers, diseases, traps, jobs, backstories); the engine
+ * modules (society, chronicle, rumours, travellers) compute the world from the
+ * seed and the clock. This system holds only the rules that let a player read
+ * and touch it. Everything here runs only in version 4 games, and most of it
+ * only in version 4 regions.
+ *
+ * Secret facts (SECURITY.md): where traps lie and who the character was before
+ * they woke are drawn from the server's key. Without the key (an offline game)
+ * there are no traps and the past stays dark.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { Actor } from '../engine/world.js';
+import type { Resolved } from '../engine/packs.js';
+import type { DiseaseDef } from '../engine/chronicle.js';
+import type { LawDef } from '../engine/society.js';
+import type { TravellerDef, Traveller, Whereabouts, Journey } from '../engine/travellers.js';
+import { budget } from '../engine/travellers.js';
+import { ensureLife, hurt, journalAdd, stats } from '../engine/life.js';
+import { check, practise, skillLevel, NEED_MAX } from '../engine/body.js';
+import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
+import { realMsFor } from '../engine/clock.js';
+import { draw, pick, stream } from '../engine/streams.js';
+import { cap, compass, distWord, list } from '../engine/text.js';
+import { money, pay, playerAccount, actorAccount, worth } from '../engine/economy.js';
+import { like, opinion } from '../engine/opinion.js';
+import { whereabouts } from '../engine/schedule.js';
+import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '../engine/rumours.js';
+import { rarityOf, rarityLine } from '../engine/rarity.js';
+import { bodyOf, type Art4 } from '../engine/art/scene.js';
+import { h32 } from '../engine/hash.js';
+import { localCurrency } from '../engine/economy.js';
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+export const v4 = (c: GameContext) => c.version >= 4;
+const xyz = (k: string) => k.split(',').map(Number) as [number, number, number];
+
+/** Where the player is, with region coordinates and whether the region is version 4. */
+function here(c: GameContext) {
+  const [x, y, z] = c.pos();
+  const [rx, ry] = c.world.regionCoords(x, y);
+  const R = c.world.regionOf(x, y);
+  return { x, y, z, rx, ry, R, on: v4(c) && R.v >= 4, rm: c.world.room(x, y, z) };
+}
+const today = (c: GameContext) => worldDay(c.clock.now());
+const weekOf = (c: GameContext) => Math.floor(today(c) / 7);
+
+// ---------------------------------------------------------------- laws
+
+/** The laws in force where the player stands (settlement laws only inside a settlement). */
+export function lawsHere(c: GameContext): Resolved<LawDef>[] {
+  const h = here(c);
+  if (!h.on) return [];
+  const rs = c.world.society.regionSociety(h.rx, h.ry);
+  return rs.laws.filter((l) => l.where === 'realm' || !!h.rm.settlement);
+}
+
+const fineProp = (pid: string) => 'fine:' + pid;
+/** Fines a player owes a realm. */
+export function finesOwed(c: GameContext, realmFaction: string, pid = c.player.id): number {
+  return (c.store.prop(realmFaction, fineProp(pid)) as number | undefined) ?? 0;
+}
+
+/**
+ * The player did something a law here may forbid. Witnessed (in a settlement,
+ * or with someone in the room), it is a crime: a fine owed to the realm and a
+ * deed that travels as news. Returns the lines to show.
+ */
+export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] {
+  if (!v4(c)) return [];
+  const L = lawsHere(c).find((l) => l.act === act);
+  if (!L) return [];
+  const h = here(c);
+  const seen = !!h.rm.settlement || !!c.actorHere();
+  if (!seen) return [];
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + L.fine });
+  recordDeed(c, 'break-law', what);
+  const cur = localCurrency(c);
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(L.fine, cur) + '. Type pay fine to settle it.' }];
+}
+
+/** A tariff, where one is in force: the tax on a purchase, paid to the realm. Returns the tax charged (0 if none). */
+export function tariff(c: GameContext, price: number, cur: string): number {
+  const L = lawsHere(c).find((l) => l.rate);
+  if (!L || !L.rate) return 0;
+  const tax = Math.max(1, Math.ceil(price * L.rate));
+  if (pay(c, playerAccount(c.player.id), 'sink:tariff', tax, cur, 'tariff')) return tax;
+  recordDeed(c, 'evade-tax', 'the tariff');
+  return 0;
+}
+
+function laws(c: GameContext): Line[] {
+  const h = here(c);
+  if (!h.on) return say('Nobody here talks of laws you can make sense of.');
+  const rs = c.world.society.regionSociety(h.rx, h.ry), R = rs.realm;
+  const ruler = c.chronicle.rulerOn(R, today(c));
+  const out: Line[] = [{ t: 'title', s: cap(R.title) }];
+  out.push({ t: 'text', s: cap(ruler.name) + ' rules as ' + ruler.title + ', from the ' + R.government.seat + ' in ' + c.world.regionName(...R.seat) + '.' });
+  const ls = rs.laws;
+  if (!ls.length) out.push({ t: 'text', s: 'Out here the law is thin; nobody enforces much.' });
+  for (const l of ls) out.push({ t: 'text', s: l.line + (l.where === 'settlement' ? ' (in towns)' : '') });
+  const owed = finesOwed(c, R.faction);
+  if (owed) out.push({ t: 'dim', s: 'You owe ' + money(owed, localCurrency(c)) + ' in fines here.' });
+  const wars = c.chronicle.warsOf(R, today(c));
+  if (wars.length) out.push({ t: 'dim', s: R.name + ' is at war with ' + list(wars.map((w) => w.name)) + '.' });
+  return out;
+}
+
+// ---------------------------------------------------------------- news and standing
+
+function news(c: GameContext): Line[] {
+  const h = here(c);
+  if (!h.on) return say('Nobody here has news for you.');
+  const out: Line[] = [];
+  const board = c.roomThings(c.key()).some((o) => o.kind === 'notice board');
+  const someone = !!c.actorHere() || board || c.travellers.at(c.key(), c.clock.now()).length > 0;
+  if (!someone && !h.rm.settlement) return say('There is nobody out here to tell you news. Try a town, or someone on the road.');
+  out.push({ t: 'title', s: 'News in ' + (h.rm.settlement?.name ?? c.world.regionName(h.rx, h.ry)) });
+  // rumours of deeds, heard here by now; a courier in the room brings their home's news too
+  const heard = rumoursAt(c, h.rx, h.ry).slice(0, 4);
+  for (const t of c.travellers.at(c.key(), c.clock.now())) if (t.t.def.carries === 'news') {
+    for (const r of rumoursAt(c, t.t.home.rx, t.t.home.ry).slice(0, 2)) if (!heard.some((x) => x.deed.did === r.deed.did)) heard.push(r);
+  }
+  for (const r of heard) out.push({ t: 'text', s: r.text });
+  for (const t of travellersHere(c)) if (t.w.phase !== 'robbed') out.push({ t: 'npc', s: travellerLine(c, t, 'talk') });
+  // the realm's recent history, and plagues near
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  for (const e of c.chronicle.events(R, Math.max(0, today(c) - SEASON_DAYS), today(c)).slice(-3)) out.push({ t: 'text', s: e.text });
+  for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c))) out.push({ t: 'text', s: e.outbreak.disease.line });
+  const wars = c.chronicle.warsOf(R, today(c));
+  if (wars.length) out.push({ t: 'text', s: 'There is war with ' + list(wars.map((w) => w.name)) + '.' });
+  if (out.length === 1) out.push({ t: 'text', s: 'Nothing much has happened lately.' });
+  return out;
+}
+
+function standing(c: GameContext): Line[] {
+  const h = here(c);
+  if (!h.on) return say('Nobody here knows enough of you to have a view.');
+  const out: Line[] = [{ t: 'title', s: 'How you stand' }];
+  for (const s of standings(c, h.rx, h.ry)) out.push({ t: 'text', s: 'You ' + standingWord(s.standing) + ' ' + s.name + '.' });
+  const rep = reputationIn(c, h.rx, h.ry);
+  out.push({ t: 'dim', s: rep > 5 ? 'People here have heard good things of you.' : rep < -5 ? 'People here have heard bad things of you.' : 'Few here have heard of you.' });
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  const owed = finesOwed(c, R.faction);
+  if (owed) out.push({ t: 'dim', s: 'You owe ' + money(owed, localCurrency(c)) + ' in fines to ' + R.title + '.' });
+  return out;
+}
+
+// ---------------------------------------------------------------- jobs
+
+interface JobDef { id: string; people: string[]; word: string; line: string; wage: number; fatigue: number; skill: string; [k: string]: unknown }
+
+function work(c: GameContext): Line[] {
+  const h = here(c);
+  if (!h.on) return say('There is no work going here.');
+  const a = c.actorHere();
+  if (!a || !a.person) return say('There is nobody here to work for.');
+  const J = c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!));
+  if (!J) return say(a.name + ' has no work for you.');
+  if (whereabouts(c.registry, a.person, c.phase()) !== 'work') return say(a.name + ' isn\'t working now. Come back in working hours.');
+  if (opinion(c, a.id) <= -25) return say(a.name + ' won\'t have you working here.');
+  const b = ensureLife(c);
+  if (b.fatigue + J.fatigue > NEED_MAX) return say('You are too tired to work. Rest first.');
+  const acct = playerAccount(c.player.id), cur = localCurrency(c);
+  const why = 'wage ' + a.id + ' day ' + today(c);
+  if (c.store.paidOnce('faucet:wage', acct, why)) return say(a.name + ' shakes their head. "That\'s enough for one day. Come back tomorrow."');
+  b.fatigue = Math.min(NEED_MAX, b.fatigue + J.fatigue);
+  b.hunger = Math.min(NEED_MAX, b.hunger + 10);
+  practise(c.registry, c.player, J.skill, 2);
+  // a good year pays better
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  const wage = Math.max(1, Math.round(J.wage * c.chronicle.fortune(R, today(c))));
+  pay(c, 'faucet:wage', acct, wage, cur, why);
+  like(c, a.id, 3);
+  recordDeed(c, 'work', a.name);
+  c.player.turn += 6;
+  return [{ t: 'text', s: J.line.replace('{name}', a.name) }, { t: 'text', s: a.name + ' pays you ' + money(wage, cur) + '.' }];
+}
+
+// ---------------------------------------------------------------- stealth and theft
+
+/** How hard the player is to notice right now (higher is harder). */
+export function stealthOf(c: GameContext): number {
+  if (!c.player.sneaking) return 0;
+  const light = c.lightHere();
+  return skillLevel(c.registry, c.player, 'stealth') + (stats(c).reflex ?? 2) + (light === 'dark' ? 3 : light === 'dim' ? 1 : 0);
+}
+
+/** Does a hostile creature fail to notice a sneaking player this turn? (Called by combat.) */
+export function unnoticed(c: GameContext, creatureId: string): boolean {
+  if (!v4(c) || !c.player.sneaking) return false;
+  const r = check(c.world.S, c.player.id, 'hide:' + creatureId, c.player.turn, stealthOf(c), 9);
+  if (r.ok) practise(c.registry, c.player, 'stealth');
+  return r.ok;
+}
+
+function sneak(c: GameContext): Line[] {
+  if (!v4(c)) return say('You move as quietly as you can.');
+  ensureLife(c);
+  c.player.sneaking = !c.player.sneaking;
+  if (!c.player.sneaking) return say('You stop creeping and walk openly.');
+  return say('You keep low and move quietly.' + (c.lightHere() === 'bright' ? ' It is hard to hide in this light.' : ''));
+}
+
+/** Acting openly (fighting, buying, talking) ends sneaking. */
+export function reveal(c: GameContext): void { if (c.player.sneaking) c.player.sneaking = false; }
+
+function steal(c: GameContext, i: Intent): Line[] {
+  const h = here(c);
+  if (!h.on) return say('You think better of it.');
+  const a = c.actorHere();
+  const trav = c.travellers.at(c.key(), c.clock.now()).find((t) => t.w.phase !== 'robbed');
+  if (!a && !trav) return say('There is nobody here to steal from.');
+  ensureLife(c);
+  const victim = a ? { id: a.id, name: a.name, acct: actorAccount(a.id) } : { id: trav!.t.id, name: trav!.t.name, acct: actorAccount(trav!.t.id) };
+  const cur = localCurrency(c);
+  void i;
+  // witnesses: the victim, and the town around if it's day in a settlement
+  const watch = 5 + (h.rm.settlement && c.phase() === 'day' ? 2 : 0);
+  const r = check(c.world.S, c.player.id, 'steal:' + victim.id, c.player.turn, stealthOf(c) + skillLevel(c.registry, c.player, 'stealth'), watch + 4);
+  practise(c.registry, c.player, 'stealth');
+  if (r.ok) {
+    const purse = c.store.purse(victim.acct)[cur] ?? 0;
+    // people keep a little coin on them; it comes out of what they've earned (their till), never from nothing
+    const take = Math.min(purse, 2 + Math.max(0, r.margin));
+    if (take > 0 && pay(c, victim.acct, playerAccount(c.player.id), take, cur, 'stolen', c.player.id)) {
+      // nobody saw: the deed is real but secret, so no news of it travels
+      return [{ t: 'text', s: 'Your fingers find ' + victim.name + '\'s purse. You come away with ' + money(take, cur) + '. Nobody noticed.' }, ...journalAdd(c, 'theft', 'Stole from ' + victim.name + '.')];
+    }
+    return say('You get a hand into ' + victim.name + '\'s pocket, but there is nothing in it worth taking.');
+  }
+  c.player.sneaking = false;
+  if (a) like(c, a.id, -30);
+  const out: Line[] = [{ t: 'npc', s: victim.name + ' catches your wrist. "Thief!"' }];
+  recordDeed(c, 'steal', victim.name);
+  out.push(...breakLaw(c, 'steal', 'theft'));
+  return out;
+}
+
+// ---------------------------------------------------------------- traps (secret layer)
+
+interface TrapDef { id: string; word: string; genres: string[]; damage: number; type: string; notice: number; chance: number; hidden: string; sprung: string; disarmed: string; line: string; [k: string]: unknown }
+
+/** The trap in a room, if any: only underground in version 4 regions, and only with the server's key. */
+export function trapAt(c: GameContext, key: string): Resolved<TrapDef> | null {
+  if (!v4(c) || !c.secrets) return null;
+  const [x, y, z] = xyz(key);
+  if (z !== -1 || c.world.regionOf(x, y).v < 4) return null;
+  const rm = c.world.room(x, y, z);
+  if (!rm.exists) return null;
+  for (const T of c.registry.at<TrapDef>('traps', 4)) {
+    if (rm.genre && !T.genres.includes(rm.genre)) continue;
+    if (c.secrets.draw('trap:' + T.id, key, 'present') < T.chance) return T;
+  }
+  return null;
+}
+const trapState = (c: GameContext, key: string) => c.store.prop('trap@' + key, 'state') as 'sprung' | 'disarmed' | undefined;
+
+/** SEARCH finds a trap before anything else (called by the core search). */
+export function trapSearch(c: GameContext): Line[] {
+  const T = trapAt(c, c.key());
+  if (!T || trapState(c, c.key())) return [];
+  (c.player.traps ??= {})[c.key()] = 1;
+  return [{ t: 'text', s: 'You search carefully. ' + T.hidden + ' It is ' + an(T.word) + '.' }, { t: 'dim', s: 'Type disarm to deal with it.' }];
+}
+
+function trapTick(c: GameContext): Line[] {
+  const k = c.key();
+  const T = trapAt(c, k);
+  if (!T || trapState(c, k) || c.player.traps?.[k]) return [];
+  const r = check(c.world.S, c.player.id, 'notice:' + k, c.player.turn, skillLevel(c.registry, c.player, 'perception') + (stats(c).will ?? 2), T.notice + 5);
+  practise(c.registry, c.player, 'perception');
+  if (r.ok) { (c.player.traps ??= {})[k] = 1; return [{ t: 'hint', s: T.hidden + ' You stop short: ' + an(T.word) + '.' }]; }
+  c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' });
+  return [{ t: 'text', s: T.sprung }, ...hurt(c, T.damage, T.word)];
+}
+
+function disarm(c: GameContext): Line[] {
+  const k = c.key(), T = trapAt(c, k);
+  if (T && trapState(c, k)) return say('The ' + T.word + ' here is ' + (trapState(c, k) === 'sprung' ? 'already sprung' : 'already made safe') + '.');
+  if (!T || !c.player.traps?.[k]) return say('You find nothing here to disarm. Search first if you think there is something.');
+  ensureLife(c);
+  const r = check(c.world.S, c.player.id, 'disarm:' + k, c.player.turn, skillLevel(c.registry, c.player, 'craft') + (stats(c).reflex ?? 2), T.notice + 4);
+  practise(c.registry, c.player, 'craft');
+  if (r.ok) {
+    c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'disarmed' });
+    return [{ t: 'text', s: T.disarmed }, ...journalAdd(c, 'trap', 'Disarmed ' + an(T.word) + '.')];
+  }
+  if (r.margin <= -4) { c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' }); return [{ t: 'text', s: 'Your hand slips. ' + T.sprung }, ...hurt(c, T.damage, T.word)]; }
+  return say('You can\'t work out how to make it safe. Try again.');
+}
+
+// ---------------------------------------------------------------- snares
+
+function setThing(c: GameContext, i: Intent): Line[] {
+  if (!v4(c)) return say('You set it down.');
+  const r = c.resolve(i.object, c.inventory().map((o) => ({ o, where: 'inv' as const })));
+  if ('err' in r) return say(!i.object.length ? 'Set what?' : i.object.includes('snare') ? 'You are not carrying a snare. You can make one from cord and a stick of wood.' : 'You aren\'t carrying that.');
+  const o = r.list[0]!.o;
+  if (!o.tags.includes('trap')) return say('The ' + o.name + ' isn\'t something you can set.');
+  const [, , z] = c.pos();
+  if (z !== 0 || c.world.room(...c.pos()).settlement) return say('Nothing would wander into a snare here. Set it out in the wild.');
+  if (!c.transfer(o.id, c.invKey, c.key())) return say('It is gone.');
+  c.record({ op: 'set', id: o.id, prop: 'set', value: { by: c.player.id, t: c.clock.now() } });
+  return say('You set the ' + o.name + ' along a run in the grass. Come back in a day or so.');
+}
+
+/** A snare set a world day ago in the wild has caught something: once per setting. */
+function snareCatch(c: GameContext): Line[] {
+  const out: Line[] = [];
+  for (const o of c.roomThings(c.key())) {
+    const s = c.store.prop(o.id, 'set') as { by: string; t: number } | undefined;
+    if (!s || c.clock.now() - s.t < realMsFor(1440)) continue;
+    const id = 'snare:' + o.id + ':' + s.t;
+    if (c.store.spawn(id)) continue;
+    if (draw(c.world.S, 'snare', o.id, 'catch:' + s.t) < 0.3) { out.push({ t: 'dim', s: 'Your ' + o.name + ' is set, but empty.' }); continue; }
+    c.record({ op: 'spawn', id, kind: 'raw meat', at: c.key(), v: c.version, source: 'snare' });
+    out.push({ t: 'text', s: 'Your ' + o.name + ' has caught a hare. You clean it on the spot: some raw meat.' });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- disease
+
+/** Something the player carries cures their illness, or a sick person's (called by eat and give). */
+export function cures(c: GameContext, tags: string[], D: Resolved<DiseaseDef> | null): boolean {
+  if (!D) return false;
+  const cure = (D as unknown as { cure?: string[] }).cure ?? [];
+  return cure.some((t) => tags.includes(t));
+}
+export function playerIllness(c: GameContext): Resolved<DiseaseDef> | null {
+  const s = c.player.sick;
+  if (!s || c.clock.now() >= s.until) return null;
+  return c.registry.get<DiseaseDef>('diseases', s.disease) ?? null;
+}
+/** The player takes a cure (eat calls this). Returns a line if it cured them. */
+export function takeCure(c: GameContext, tags: string[]): string | null {
+  const D = playerIllness(c);
+  if (!D || !cures(c, tags, D)) return null;
+  c.player.sick = undefined;
+  return 'The ' + D.word + ' lifts.';
+}
+/** Is a person here ill today? */
+export function personIll(c: GameContext, a: Actor): Resolved<DiseaseDef> | null {
+  if (!v4(c)) return null;
+  const [x, y] = xyz(a.id.slice('actor@'.length));
+  if (c.world.regionOf(x, y).v < 4) return null;
+  if ((c.store.prop(a.id, 'cured') as number | undefined) === today(c)) return null;
+  const [rx, ry] = c.world.regionCoords(x, y);
+  return c.chronicle.illness(a.id, rx, ry, today(c));
+}
+/** A cure given to a sick person (give calls this). */
+export function giveCure(c: GameContext, a: Actor, tags: string[]): Line[] | null {
+  const D = personIll(c, a);
+  if (!D || !cures(c, tags, D)) return null;
+  c.record({ op: 'set', id: a.id, prop: 'cured', value: today(c) });
+  like(c, a.id, 25);
+  recordDeed(c, 'cure-sick', a.name);
+  return [{ t: 'npc', s: a.name + ' takes it gratefully. Within the hour the ' + D.word + ' begins to ease.' }];
+}
+
+function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
+  const out: Line[] = [];
+  const b = ensureLife(c);
+  const D = playerIllness(c);
+  if (c.player.sick && !D) { c.player.sick = undefined; out.push({ t: 'dim', s: 'You feel well again.' }); }
+  if (D) {
+    const sym = (D as unknown as { symptoms?: Record<string, number> }).symptoms ?? {};
+    const body = b as unknown as Record<string, number>;
+    for (const [k, n] of Object.entries(sym)) if (typeof body[k] === 'number') body[k] = Math.max(0, Math.min(NEED_MAX, body[k]! + n));
+    if (draw(c.world.S, 'symptom', c.player.id, 'turn:' + c.player.turn) < 0.1) out.push({ t: 'dim', s: 'The ' + D.word + ' drags at you.' });
+    return out;
+  }
+  if (!h.on || h.z !== 0) return out;
+  for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c))) {
+    const E = e.outbreak.disease;
+    // close quarters (air, touch, belief) spread in towns; water and bites in the wild
+    const town = !!h.rm.settlement;
+    const via = E.transmission.some((t) => (town ? ['air', 'touch', 'belief', 'data'] : ['water', 'bite']).includes(t));
+    if (!via) continue;
+    if (draw(c.world.S, 'catch:' + E.id, c.player.id, 'turn:' + c.player.turn) < 0.01 * E.severity + (town ? 0.01 : 0)) {
+      c.player.sick = { disease: E.id, since: c.clock.now(), until: c.clock.now() + realMsFor(E.days * 1440) };
+      out.push({ t: 'text', s: (E as unknown as { catch: string }).catch });
+      out.push(...journalAdd(c, 'sick', 'Fell ill with ' + E.word + '.'));
+      break;
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- property
+
+export const HOUSE_PRICE = 120, UPKEEP = 5, SQUAT_WEEKS = 3;
+const ownerOf = (c: GameContext, id: string) => c.store.prop(id, 'owner') as { pid: string; week: number } | null | undefined;
+/** The house in this room, if one stands here. */
+function houseHere(c: GameContext) { return c.roomThings(c.key()).find((o) => o.kind === 'empty house') ?? null; }
+/** Has a house been left so long unpaid that squatters moved in? */
+function lapsed(c: GameContext, own: { pid: string; week: number }): boolean { return weekOf(c) - own.week >= SQUAT_WEEKS; }
+/** The player owns the house in this room (and it hasn't lapsed). */
+export function ownsHere(c: GameContext): boolean {
+  if (!v4(c)) return false;
+  const H = houseHere(c);
+  const own = H ? ownerOf(c, H.id) : null;
+  return !!own && own.pid === c.player.id && !lapsed(c, own);
+}
+
+/** Buy the empty house here (town buy calls this for "buy house"). */
+export function buyHouse(c: GameContext): Line[] | null {
+  if (!v4(c)) return null;
+  const H = houseHere(c);
+  if (!H) return null;
+  const own = ownerOf(c, H.id);
+  if (own && !lapsed(c, own)) return say(own.pid === c.player.id ? 'It is already yours.' : 'Someone already owns this house.');
+  const cur = localCurrency(c);
+  if (!pay(c, playerAccount(c.player.id), 'sink:property', HOUSE_PRICE, cur, 'house ' + H.id)) return say('The house costs ' + money(HOUSE_PRICE, cur) + '. You don\'t have enough.');
+  c.record({ op: 'set', id: H.id, prop: 'owner', value: { pid: c.player.id, week: weekOf(c) } });
+  return [{ t: 'text', s: 'You pay ' + money(HOUSE_PRICE, cur) + ' and the key is yours. Upkeep is ' + money(UPKEEP, cur) + ' a week; type pay upkeep here to keep it.' }, ...journalAdd(c, 'property', 'Bought a house in ' + (c.world.room(...c.pos()).settlement?.name ?? 'town') + '.')];
+}
+
+function homeVerb(c: GameContext): Line[] {
+  if (!v4(c)) return say('You have no home but the road.');
+  const H = houseHere(c);
+  const cur = localCurrency(c);
+  if (H) {
+    const own = ownerOf(c, H.id);
+    if (!own || lapsed(c, own)) return say((own ? 'Squatters have taken this house over; its owner stopped paying. ' : 'This house stands empty. ') + 'It can be bought for ' + money(HOUSE_PRICE, cur) + ': type buy house.');
+    if (own.pid !== c.player.id) return say('This house belongs to ' + c.nameOfPlayer(own.pid) + '.');
+    const due = Math.max(0, weekOf(c) - own.week);
+    return say('This is your house. ' + (due ? 'Upkeep for ' + due + ' week' + (due > 1 ? 's' : '') + ' is due; after ' + SQUAT_WEEKS + ' unpaid weeks squatters move in.' : 'The upkeep is paid.') + ' You can sleep here safe and sound.');
+  }
+  const mine = c.store.log.filter((d) => d.op === 'set' && d.prop === 'owner' && (d.value as { pid?: string } | null)?.pid === c.player.id).map((d) => String((d as { id?: string }).id));
+  const live = [...new Set(mine)].filter((id) => { const o = ownerOf(c, id); return o && o.pid === c.player.id && !lapsed(c, o); });
+  if (!live.length) return say('You own no house. Empty houses can be bought in the bigger towns.');
+  return say('You own ' + (live.length === 1 ? 'a house' : live.length + ' houses') + '. Go there to see to ' + (live.length === 1 ? 'it' : 'them') + '.');
+}
+
+function payVerb(c: GameContext, i: Intent): Line[] {
+  const h = here(c);
+  if (!h.on) return say('There is nobody here to pay.');
+  const words = (i.raw + ' ' + i.text).toLowerCase();
+  const cur = localCurrency(c), acct = playerAccount(c.player.id);
+  if (/upkeep|house|rent/.test(words) || (!/fine|bounty/.test(words) && houseHere(c) && ownsHere(c))) {
+    const H = houseHere(c);
+    if (!H || !ownsHere(c)) return say('You have no house here to pay upkeep on.');
+    const own = ownerOf(c, H.id)!;
+    const due = Math.max(1, weekOf(c) - own.week);
+    if (weekOf(c) - own.week <= 0) return say('The upkeep is paid up already.');
+    if (!pay(c, acct, 'sink:upkeep', due * UPKEEP, cur, 'upkeep ' + H.id + ' week ' + weekOf(c))) return say('You need ' + money(due * UPKEEP, cur) + ' for the upkeep.');
+    c.record({ op: 'set', id: H.id, prop: 'owner', value: { pid: c.player.id, week: weekOf(c) } });
+    return say('You pay ' + money(due * UPKEEP, cur) + ' upkeep. The house is yours, clear.');
+  }
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  const owed = finesOwed(c, R.faction);
+  if (!owed) return say('You owe nothing to ' + R.title + '.');
+  if (!h.rm.settlement) return say('Fines are paid in town.');
+  if (!pay(c, acct, 'sink:fines', owed, cur, 'fine ' + R.faction)) return say('You owe ' + money(owed, cur) + ' and can\'t pay it all.');
+  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: 0 });
+  recordDeed(c, 'pay-fine', 'a fine');
+  return say('You pay your fine of ' + money(owed, cur) + '. The matter is closed.');
+}
+
+// ---------------------------------------------------------------- the past (secret layer)
+
+interface BackstoryDef { id: string; genres: string[]; line: string; dream: string; kin: string; greet: string; welcome: number; [k: string]: unknown }
+export interface Past { story: Resolved<BackstoryDef>; home: { id: string; name: string; x: number; y: number }; kin: string }
+
+/** Who the character was: a backstory and a birthplace drawn from the server's key. Null offline or before version 4. */
+export function pastOf(c: GameContext): Past | null {
+  if (!v4(c) || !c.secrets) return null;
+  const [sx, sy] = c.world.start();
+  const R = c.world.regionOf(sx, sy);
+  const g = c.world.room(sx, sy, 0).genre ?? 'wild';
+  const all = c.registry.at<BackstoryDef>('backstories', 4);
+  const opts = all.filter((b) => b.genres.includes(g));
+  const story = pick(c.secrets.stream('past', c.player.id, 'story'), opts.length ? opts : all);
+  const homes = c.world.places.near(sx, sy, 3).filter((e) => e.type === 'settlement');
+  if (!homes.length || !story) return null;
+  const home = pick(c.secrets.stream('past', c.player.id, 'home'), homes.slice().sort((a, b) => (a.id < b.id ? -1 : 1)));
+  const sq = c.world.room(home.x, home.y, 0);
+  void R;
+  return { story, home: { id: home.id, name: home.name, x: home.x, y: home.y }, kin: sq.actor?.name ?? '' };
+}
+const knowsPast = (c: GameContext, f: string) => (c.player.past ?? []).includes(f);
+function learnPast(c: GameContext, f: string): void { if (!knowsPast(c, f)) (c.player.past ??= []).push(f); }
+
+/** A dream of the past when sleeping deeply (sleep calls this). */
+export function pastDream(c: GameContext): string | null {
+  const P = pastOf(c);
+  if (!P || knowsPast(c, 'story')) return null;
+  learnPast(c, 'story');
+  (c.player.known ??= {})[P.home.id] = 1;
+  return P.story.dream.replace('{home}', P.home.name) + ' When you wake you remember: ' + P.story.line.charAt(0).toLowerCase() + P.story.line.slice(1);
+}
+
+function pastTick(c: GameContext): Line[] {
+  const P = pastOf(c);
+  if (!P) return [];
+  const out: Line[] = [];
+  const rm = c.world.room(...c.pos());
+  if (rm.settlement && rm.settlement.id === P.home.id && !knowsPast(c, 'home')) {
+    learnPast(c, 'home');
+    out.push({ t: 'hint', s: 'You know this place. The shape of the roofs, the smell of the hearths: you were born in ' + P.home.name + '.' });
+    out.push(...journalAdd(c, 'past', 'Came home to ' + P.home.name + '.'));
+  }
+  const a = c.actorHere();
+  if (knowsPast(c, 'home') && !knowsPast(c, 'kin') && a && c.key() === P.home.x + ',' + P.home.y + ',0') {
+    learnPast(c, 'kin');
+    out.push({ t: 'npc', s: P.story.greet.replace('{name}', a.name) });
+    out.push({ t: 'dim', s: a.name + ' is your ' + P.story.kin + '.' });
+    like(c, a.id, P.story.welcome);
+    out.push(...journalAdd(c, 'past', 'Found my ' + P.story.kin + ', ' + a.name + ', in ' + P.home.name + '.'));
+  }
+  return out;
+}
+
+function remember(c: GameContext): Line[] {
+  if (!v4(c)) return say('Before you opened your eyes there is only a blank.');
+  const P = pastOf(c);
+  if (!P) return say('You reach for what came before you woke, and find only fog.');
+  const out: Line[] = [{ t: 'title', s: 'What you remember' }];
+  if (knowsPast(c, 'story')) out.push({ t: 'text', s: P.story.line });
+  if (knowsPast(c, 'home') || knowsPast(c, 'story')) out.push({ t: 'text', s: 'You were born in ' + P.home.name + (knowsPast(c, 'home') ? ', and you have been back.' : ', ' + distWord(Math.max(Math.abs(P.home.x - c.pos()[0]), Math.abs(P.home.y - c.pos()[1]))) + ' to the ' + compass(P.home.x - c.pos()[0], P.home.y - c.pos()[1]) + '.') });
+  if (knowsPast(c, 'kin')) out.push({ t: 'text', s: 'Your ' + P.story.kin + ', ' + P.kin + ', still lives there.' });
+  const dark = 3 - (c.player.past ?? []).length;
+  if (dark > 0) out.push({ t: 'dim', s: dark === 3 ? 'Nothing yet. Dreams may bring something back.' : 'Some of it is still dark.' });
+  return out;
+}
+
+// ---------------------------------------------------------------- history
+
+function history(c: GameContext): Line[] {
+  const h = here(c);
+  if (!h.on) return say('Nobody here keeps a chronicle.');
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  const out: Line[] = [{ t: 'title', s: 'The chronicle of ' + R.name }];
+  const written = c.chronicle.recorded(c.store, R.id);
+  const rows = written.length ? written : c.chronicle.events(R, today(c) - 2 * 48, today(c));
+  const y0 = c.chronicle.yearOf(today(c));
+  const when = (day: number) => { const n = y0 - c.chronicle.yearOf(day); return n <= 0 ? 'This year' : n === 1 ? 'Last year' : n + ' years ago'; };
+  for (const e of rows.slice(-8)) out.push({ t: 'text', s: when(e.day) + ': ' + e.text });
+  if (!rows.length) out.push({ t: 'text', s: 'Nothing worth writing down has happened in living memory.' });
+  const ruler = c.chronicle.rulerOn(R, today(c));
+  out.push({ t: 'dim', s: 'Now ' + ruler.name + ' rules as ' + ruler.title + '.' });
+  return out;
+}
+
+// ---------------------------------------------------------------- travellers
+
+type Seen = { t: Traveller; w: Whereabouts & { journey: Journey } };
+/**
+ * Travellers in this room now. The compute budget decides how each is worked
+ * out (stepped in full, or in closed form); both give the same answer, and
+ * the first player to see a journey's outcome writes it down, so whoever
+ * arrives first, it resolves the same way.
+ */
+export function travellersHere(c: GameContext): Seen[] {
+  const h = here(c);
+  if (!h.on || h.z !== 0) return [];
+  const now = c.clock.now();
+  const list = c.travellers.at(c.key(), now);
+  if (!list.length) return list;
+  const tiers = new Map(budget(c, h.rx, h.ry).map((b) => [b.id, b.tier]));
+  return list.map((s) => {
+    if (tiers.get(s.t.id) !== 'full') return s;
+    const st = c.travellers.stepped(s.t, now);
+    return { t: s.t, w: { ...s.w, phase: st.phase, at: st.at, index: st.index } };
+  });
+}
+
+function resolveSeen(c: GameContext, s: Seen): void {
+  const j = s.w.journey;
+  if (!j.dest || (s.w.phase !== 'robbed' && s.w.phase !== 'trading' && s.w.phase !== 'back')) return;
+  if (c.store.log.some((d) => d.op === 'resolve' && d.actor === s.t.id && d.epoch === j.epoch)) return;
+  c.record({ op: 'resolve', actor: s.t.id, epoch: j.epoch, outcome: j.outcome === 'robbed' ? 'robbed' : 'sold', index: j.robbedAt });
+}
+
+/** "crate of scrap" to "crates of scrap", "water barrel" to "water barrels". */
+export function plural(goods: string, n: number): string {
+  if (n === 1) return goods;
+  const i = goods.indexOf(' of ');
+  const head = i > 0 ? goods.slice(0, i) : goods, rest = i > 0 ? goods.slice(i) : '';
+  return (/(s|x|ch|sh)$/.test(head) ? head + 'es' : head + 's') + rest;
+}
+
+function travellerLine(c: GameContext, s: Seen, line?: 'talk'): string {
+  const D = s.t.def as Resolved<TravellerDef>;
+  const j = s.w.journey, g = c.world.room(...c.pos()).genre ?? 'wild';
+  const beast = D.beast[g] ?? D.beast.wild ?? 'a pack';
+  const load = j.goods ? j.load + ' ' + plural(j.goods, j.load) : D.carries === 'faith' ? 'a staff and a shrine-token' : 'a satchel of letters';
+  const key = line ?? (s.w.phase === 'out' || s.w.phase === 'back' ? 'passing' : s.w.phase);
+  const tpl = (D.lines as Record<string, string>)[key] ?? D.lines.passing;
+  const target = s.w.phase === 'back' || !j.dest ? s.t.home : j.dest;
+  const [x, y] = c.pos();
+  const heading = compass(target.x - x, target.y - y) || 'on';
+  const robbedAt = j.path[j.robbedAt] ? xyz(j.path[j.robbedAt]!) : [s.t.home.x, s.t.home.y];
+  const place = c.world.regionName(...c.world.regionCoords(robbedAt[0]!, robbedAt[1]!));
+  return tpl.replace('{name}', s.t.name).replace('{word}', D.word).replace('{beast}', beast).replace('{load}', load)
+    .replace('{heading}', heading).replace('{dest}', target.name).replace('{from}', s.t.home.name).replace('{place}', place);
+}
+
+/** Buy goods from a merchant here (town buy calls this when the words match their goods). */
+export function merchantBuy(c: GameContext, words: string[]): Line[] | null {
+  if (!v4(c)) return null;
+  for (const s of travellersHere(c)) {
+    const j = s.w.journey;
+    if (!j.goods || s.w.phase === 'robbed' || s.w.phase === 'home') continue;
+    if (!words.every((w) => j.goods!.includes(w) || w === 'goods')) continue;
+    const left = c.travellers.goodsLeft(s.t, j.epoch);
+    if (!left.length) return say(s.t.name + ' has sold everything.');
+    const K = c.world.kindDef(j.goods);
+    const cur = localCurrency(c);
+    const price = Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2));
+    if (!pay(c, playerAccount(c.player.id), actorAccount(s.t.id), price, cur, 'goods ' + left[0])) return say(s.t.name + ' wants ' + money(price, cur) + ' for ' + an(j.goods) + '. You can\'t pay that.');
+    c.record({ op: 'spawn', id: left[0]!, kind: j.goods, at: c.invKey, v: c.version, source: 'trade:' + s.t.id });
+    const tax = tariff(c, price, cur);
+    return say('You buy ' + an(j.goods) + ' from ' + s.t.name + ' for ' + money(price, cur) + (tax ? ', and ' + money(tax, cur) + ' tariff' : '') + '.');
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- the boss's hoard
+
+/** A boss died: its hoard says where it came from, if a robbery near here is the likely source. */
+export function hoardProvenance(c: GameContext, thingIds: string[]): Line[] {
+  if (!v4(c)) return [];
+  const h = here(c);
+  const rob = c.travellers.robberiesNear(h.rx, h.ry, c.clock.now())[0];
+  const text = rob ? 'taken from ' + rob.t.name + ' the ' + rob.t.def.word + ' of ' + rob.t.home.name + ' on the road to ' + (rob.j.dest?.name ?? 'the market') : 'gathered over long years from travellers who never came home';
+  for (const id of thingIds) if (!c.store.prop(id, 'provenance')) c.record({ op: 'set', id, prop: 'provenance', value: text });
+  return [{ t: 'dim', s: 'Among the hoard: things ' + text + '.' }];
+}
+
+// ---------------------------------------------------------------- curfew and weapons
+
+function curfewTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
+  if (!h.rm.settlement || h.z !== 0) return [];
+  const out: Line[] = [];
+  const day = today(c);
+  const once = (what: string) => { const k = 'law:' + what + ':' + day + ':' + h.rm.settlement!.id; const b = c.player.body as unknown as { lawSeen?: string[] }; b.lawSeen ??= []; if (b.lawSeen.includes(k)) return false; b.lawSeen.push(k); if (b.lawSeen.length > 40) b.lawSeen.shift(); return true; };
+  if (c.phase() === 'night' && lawsHere(c).some((l) => l.act === 'break-curfew') && c.lightHere() === 'dark' && !c.player.sneaking && !ownsHere(c) && once('curfew')) out.push(...breakLaw(c, 'break-curfew', 'the curfew'));
+  if (c.player.equipped?.wield && c.world.kindDef(c.thing(c.player.equipped.wield)?.kind ?? '')?.weapon && lawsHere(c).some((l) => l.act === 'bare-weapon') && once('weapon')) out.push(...breakLaw(c, 'bare-weapon', 'the weapon law'));
+  return out;
+}
+
+// ---------------------------------------------------------------- boards
+
+/** What a town's notice board or market board says now (read calls this). Null for anything else. */
+export function boardText(c: GameContext, kind: string): Line[] | null {
+  if (!v4(c) || (kind !== 'notice board' && kind !== 'market board')) return null;
+  const h = here(c);
+  if (!h.on) return null;
+  if (kind === 'notice board') {
+    const ls = lawsHere(c);
+    const R = c.world.society.realmOf(h.rx, h.ry), ruler = c.chronicle.rulerOn(R, today(c));
+    return [{ t: 'title', s: 'By order of ' + ruler.name + ', ' + ruler.title + ' of ' + R.name },
+      ...(ls.length ? ls.map((l) => ({ t: 'text' as const, s: l.line })) : [{ t: 'text' as const, s: 'The board is bare of laws; only old nail holes.' }])];
+  }
+  // the market board: what merchants bring this week, and where the money went
+  const out: Line[] = [{ t: 'title', s: 'The market board' }];
+  const cur = localCurrency(c);
+  const seen = new Set<string>();
+  for (const { t, w } of c.travellers.near(h.x, h.y, c.clock.now())) {
+    const j = w.journey;
+    if (!j.goods || !j.dest || seen.has(t.id)) continue;
+    seen.add(t.id);
+    const K = c.world.kindDef(j.goods);
+    out.push({ t: 'text', s: cap(t.name) + ' brings ' + plural(j.goods, 2) + ' from ' + t.home.name + ' to ' + j.dest.name + ', about ' + money(Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2)), cur) + ' each.' });
+    if (out.length > 4) break;
+  }
+  if (out.length === 1) out.push({ t: 'text', s: 'No merchants are expected this week.' });
+  const robbed = c.travellers.robberiesNear(h.rx, h.ry, c.clock.now(), 4)[0];
+  if (robbed) out.push({ t: 'dim', s: 'Chalked in red: ' + robbed.t.name + ' was robbed on the road to ' + (robbed.j.dest?.name ?? 'market') + '. Travel in company.' });
+  return out;
+}
+
+// ---------------------------------------------------------------- the system
+
+function tick(c: GameContext): Line[] {
+  if (!v4(c) || c.player.ended) return [];
+  const h = here(c);
+  const out: Line[] = [];
+  const moved = c.player.lastTick !== c.key();
+  c.player.lastTick = c.key();
+  if (moved) out.push(...trapTick(c));
+  out.push(...diseaseTick(c, h));
+  if (h.on) {
+    out.push(...curfewTick(c, h));
+    if (moved) out.push(...pastTick(c));
+  }
+  return out;
+}
+
+function describe(c: GameContext): string[] {
+  const h = here(c);
+  if (!h.on) return [];
+  const out: string[] = [];
+  if (h.z === 0 && h.rm.settlement?.square) {
+    const rs = c.world.society.regionSociety(h.rx, h.ry);
+    out.push(rs.culture.custom);
+    if (c.phase() === 'dusk' || c.phase() === 'night') out.push(rs.culture.music);
+    for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c)).slice(0, 1)) out.push(e.outbreak.disease.line);
+  }
+  const line = rarityLine(rarityOf(c.world, h.x, h.y, h.z, c.creatures));
+  if (line) out.push(line);
+  return out;
+}
+
+function present(c: GameContext): Line[] {
+  if (!v4(c)) return [];
+  const out: Line[] = [];
+  for (const s of travellersHere(c)) { resolveSeen(c, s); out.push({ t: 'npc', s: travellerLine(c, s) }); }
+  const a = c.actorHere();
+  if (a) { const D = personIll(c, a); if (D) out.push({ t: 'dim', s: (D as unknown as { sick: string }).sick.replace('{name}', a.name) }); }
+  const k = c.key(), T = trapAt(c, k), st = trapState(c, k);
+  if (T && st === 'sprung') out.push({ t: 'dim', s: T.line });
+  else if (T && !st && c.player.traps?.[k]) out.push({ t: 'dim', s: cap(an(T.word)) + ' lies here; you step around it.' });
+  out.push(...snareCatch(c));
+  return out;
+}
+
+/** What the society system adds to a version 4 picture: travellers, a sick person, a trap you know of, your house, a plague. No deltas: a picture changes nothing. */
+function picture(c: GameContext, a: Art4): void {
+  const h = here(c);
+  if (!h.on || c.lightHere() === 'dark') return;
+  const genre = h.rm.genre ?? 'wild';
+  a.travellers = travellersHere(c).slice(0, 2).map((s) => ({
+    id: s.t.id, body: s.t.def.id === 'pilgrim' ? 'robe' : bodyOf('traveller', genre === 'high-fantasy' ? 'wild' : genre),
+    beast: s.w.phase === 'robbed' ? null : s.t.def.beast[genre] ?? null, cloak: h32(s.t.id) % 6,
+  }));
+  const p = c.actorHere();
+  if (a.person && p && personIll(c, p)) a.person.ill = true;
+  const k = c.key(), T = trapAt(c, k), st = trapState(c, k);
+  if (T && st) a.marks.push('trap:' + st);
+  else if (T && c.player.traps?.[k]) a.marks.push('trap:hidden');
+  if (ownsHere(c)) a.marks.push('house:owned');
+  if (h.z === 0 && c.chronicle.epidemicsAt(h.rx, h.ry, today(c)).length) a.marks.push('plague:mark');
+  for (const t of a.things) if (c.store.prop(t.id, 'set')) t.marks.push('snare:set');
+}
+
+export const societySystem: System = {
+  id: 'society',
+  description: 'Realms, laws, news, reputation, jobs, property, stealth, traps, disease, travellers and the past (stage 4).',
+  actions: {
+    news: (c) => news(c),
+    laws: (c) => laws(c),
+    standing: (c) => standing(c),
+    work: (c) => work(c),
+    sneak: (c) => sneak(c),
+    steal,
+    disarm: (c) => disarm(c),
+    remember: (c) => remember(c),
+    history: (c) => history(c),
+    pay: payVerb,
+    set: setThing,
+    home: (c) => homeVerb(c),
+  },
+  tick, describe, present, picture,
+};

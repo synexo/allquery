@@ -74,6 +74,7 @@ export function createSessionCore(opts: SessionOptions) {
     for (const l of lines) {
       if (l.t === 'meta') { meta.push(l); continue; }
       if (l.t === 'title' && !pictured) { messages.push(sceneMessage()); pictured = true; }
+      if (l.t === 'art' && l.art) { messages.push({ kind: 'art', art: l.art, alt: l.s }); continue; }
       messages.push(l.opts?.length ? { kind: 'text', style: l.t, text: l.s, options: l.opts } : { kind: 'text', style: l.t, text: l.s });
     }
     return { messages, meta };
@@ -112,6 +113,18 @@ export function createSessionCore(opts: SessionOptions) {
     return result(messages, r.queries);
   }
 
-  return { open, send, status, game: () => game };
+  /**
+   * The world clock between turns (stage 4): the server calls this on a timer
+   * so a world nobody is playing still keeps its chronicle. Saves only when it
+   * wrote something.
+   */
+  function tick(): number {
+    if (!game) return 0;
+    const n = game.worldTick();
+    if (n > 0) opts.storage.store(game.save());
+    return n;
+  }
+
+  return { open, send, status, tick, game: () => game };
 }
 export type SessionCore = ReturnType<typeof createSessionCore>;

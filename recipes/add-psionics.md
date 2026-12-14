@@ -70,7 +70,10 @@ generate with psionics from the start (they pin at N+1).
 { "id": "probe", "words": ["probe", "read mind"], "args": "one", "help": "probe <someone>" }
 ```
 
-Each verb needs a handler in the system, a help line, and a scenario in `tests/sim/scenarios/`.
+Each verb needs a handler in the system, a help line, a scenario in `tests/sim/scenarios/`, and paraphrases
+(`packs/paraphrases/psionics.json`, at least four each, like "look into their mind" for PROBE), so the advisor's
+intent model learns the new words when the pack loads. A psion's glow is a `picture` hook and an overlay part;
+reading a mind is a deed (`packs/deeds/`) that some factions frown on.
 
 ## 10. Tests
 

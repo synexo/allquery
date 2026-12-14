@@ -3,6 +3,57 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v4
+
+Stage 4: society, simulation and pixel art. Regions pinned at v1, v2 or v3 look exactly as before (their
+snapshots and golden hashes still pass); everything below appears only in regions first seen at v4, and in
+games at v4.
+
+New streams (none of the v1, v2 or v3 names moved): `realm`, `reign`, `epidemic:*`, `traveller`, `journey`,
+`rumour`, and the secret-layer draws `trap:*` and `past`.
+
+Society:
+
+- Realms are group actors over 4x4 regions, with a government (`packs/governments`) chosen from the genre blend
+  at their seat, a culture (`packs/cultures`), a currency and laws (`packs/laws`). A law holds in a region only
+  if its order axis is high enough, so frontiers have fewer laws. `laws`, fines, tariffs and curfews.
+- Cultures are tag bundles: they drive people's names, greetings, customs, taboos, food in shops, and the roof,
+  pattern and tint the art draws. Regions at a realm's edge can be borderlands that mix two cultures.
+- Deeds carry values (`packs/deeds`, `packs/virtues`); factions (`packs/factions` plus each realm) weigh them
+  their own way. `standing` shows how each one sees you.
+- News travels: a deed is heard in its own town after a couple of hours and one region further every half day,
+  and on the way it can distort (`packs/rumours`). `news` tells what the town has heard.
+- A world clock that runs with no players: rulers, wars, peace and epidemics are closed-form functions of the
+  seed and the day (`engine/chronicle.ts`), so a world left empty for years is the same as one ticked every day.
+  `history` tells it. Epidemics spread along roads and end.
+- Travellers (`packs/travellers`): merchants, pilgrims and messengers on journeys between settlements, resolved
+  lazily and identically whoever arrives first. A per-region compute budget decides which are simulated turn by
+  turn and which in coarse steps. Merchants carry finite stock; robbed caravans feed lair hoards, which remember
+  where their goods came from.
+- Jobs (`work`, `packs/jobs`) pay a daily wage from `faucet:wage`; houses (`home`, `pay`) cost money into
+  `sink:property` and `sink:upkeep`, and lapse to squatters if upkeep isn't paid. Fines go to `sink:fines`.
+- Stealth and theft (`sneak`, `steal`), traps (`packs/traps`, `disarm`, `set`), disease (`packs/diseases`) with
+  cures, and the character's forgotten origin (`packs/backstories`, `remember`), revealed by dreams and clues.
+- Rarity tiers for places (plain, notable, remarkable, wondrous) from what is actually there.
+- The operator console reports faucets and sinks per currency and region (`operator economy`).
+
+Pixel art:
+
+- Part kits (`packs/parts`) and palettes (`packs/palettes`) tinted by genre, material, biome, weather and culture.
+- Version 4 scenes draw weather, things, people dressed by role and genre, creatures, travellers, carvings, state
+  overlays from deltas (sprung traps, owned houses, plague marks, set snares) and rarity motes, with light
+  animation in the web client (off with reduced motion).
+- Every zoom level: the local map, `map region`, `map realm` and `map world`, close-ups when you examine one
+  thing and portraits when you examine a person. Maps show only places you have seen or been told of.
+- Contact sheets of every part kit (`npm run contact`), tested for coverage of every kind, creature and state.
+
+The advisor's intent model:
+
+- A small naive Bayes model, trained on paraphrases written for every verb (`packs/paraphrases`), runs in the
+  client and the server. Its output is forced into the grammar: the advisor only offers commands that parse and
+  that would work here. It retrains on its own when a pack adds verbs or phrases. `npm run intent` shows what it
+  makes of a sentence, and `npm run intent -- --check` how well it reads wording it was not trained on.
+
 ## Generator v3
 
 Stage 3: core systems and actor tiers. Regions pinned at v1 or v2 look exactly as before (their snapshots and

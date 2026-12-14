@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/rumours.schema.json",
+  "pack": "core",
+  "kind": "rumours",
+  "since": 4,
+  "description": "How rumours distort as they are retold, one chance per town they pass through.",
+  "entries": [
+    {
+      "id": "grow",
+      "weight": 3,
+      "field": "size",
+      "line": "Each telling makes it bigger."
+    },
+    {
+      "id": "worsen",
+      "weight": 3,
+      "field": "verb",
+      "line": "Each telling makes it worse."
+    },
+    {
+      "id": "drift",
+      "weight": 1,
+      "field": "where",
+      "line": "The place moves in the telling."
+    },
+    {
+      "id": "blur",
+      "weight": 1,
+      "field": "who",
+      "line": "The name gets lost in the telling."
+    }
+  ]
+}

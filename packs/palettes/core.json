@@ -1,0 +1,505 @@
+{
+ "$schema": "../../schemas/palettes.schema.json",
+ "pack": "core",
+ "kind": "palettes",
+ "since": 4,
+ "description": "Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people, and the map's own colours. Cultures add their tint and wall colour (packs/cultures, art).",
+ "entries": [
+  {
+   "id": "genre:wild",
+   "of": "genre",
+   "wash": "#7a8a5a",
+   "strength": 0.0,
+   "accent": "#b04a2a",
+   "map": "#6e9a48"
+  },
+  {
+   "id": "genre:high-fantasy",
+   "of": "genre",
+   "wash": "#6a5aa8",
+   "strength": 0.12,
+   "accent": "#c8a030",
+   "map": "#5a7ab0"
+  },
+  {
+   "id": "genre:post-apocalypse",
+   "of": "genre",
+   "wash": "#c08a4a",
+   "strength": 0.22,
+   "accent": "#8ac83a",
+   "map": "#b08a50"
+  },
+  {
+   "id": "material:stone",
+   "of": "material",
+   "ramp": [
+    "#a8a49a",
+    "#7c786e",
+    "#4e4b44"
+   ]
+  },
+  {
+   "id": "material:mineral",
+   "of": "material",
+   "ramp": [
+    "#d8f0ff",
+    "#8cc0e0",
+    "#4a7aa0"
+   ]
+  },
+  {
+   "id": "material:wood",
+   "of": "material",
+   "ramp": [
+    "#b0844e",
+    "#7a5430",
+    "#4a321c"
+   ]
+  },
+  {
+   "id": "material:plant",
+   "of": "material",
+   "ramp": [
+    "#8cc85a",
+    "#4e8a34",
+    "#2c5420"
+   ]
+  },
+  {
+   "id": "material:fungus",
+   "of": "material",
+   "ramp": [
+    "#e8d8c0",
+    "#b05a3a",
+    "#6a3020"
+   ]
+  },
+  {
+   "id": "material:animal",
+   "of": "material",
+   "ramp": [
+    "#e8dcc4",
+    "#b8a88a",
+    "#7a6a50"
+   ]
+  },
+  {
+   "id": "material:metal",
+   "of": "material",
+   "ramp": [
+    "#c8ccd0",
+    "#8a9098",
+    "#4c525a"
+   ]
+  },
+  {
+   "id": "material:paper",
+   "of": "material",
+   "ramp": [
+    "#f0e8d0",
+    "#c8b890",
+    "#8a7a58"
+   ]
+  },
+  {
+   "id": "material:cloth",
+   "of": "material",
+   "ramp": [
+    "#d8c8b0",
+    "#a08870",
+    "#605040"
+   ]
+  },
+  {
+   "id": "material:leather",
+   "of": "material",
+   "ramp": [
+    "#a8784a",
+    "#764c2c",
+    "#44281a"
+   ]
+  },
+  {
+   "id": "material:tallow",
+   "of": "material",
+   "ramp": [
+    "#f4ecd0",
+    "#d4c8a0",
+    "#9a8a60"
+   ]
+  },
+  {
+   "id": "material:glass",
+   "of": "material",
+   "ramp": [
+    "#e0f0f0",
+    "#9ac0c8",
+    "#5a8088"
+   ]
+  },
+  {
+   "id": "material:rubber",
+   "of": "material",
+   "ramp": [
+    "#5a5a50",
+    "#3a3a34",
+    "#20201c"
+   ]
+  },
+  {
+   "id": "material:remains",
+   "of": "material",
+   "ramp": [
+    "#a8a098",
+    "#6c6660",
+    "#3c3834"
+   ]
+  },
+  {
+   "id": "material:food",
+   "of": "material",
+   "ramp": [
+    "#e8c070",
+    "#b88a40",
+    "#7a5420"
+   ]
+  },
+  {
+   "id": "material:meat",
+   "of": "material",
+   "ramp": [
+    "#e09080",
+    "#b04a3a",
+    "#6a2a20"
+   ]
+  },
+  {
+   "id": "material:magic",
+   "of": "material",
+   "ramp": [
+    "#e0d0ff",
+    "#a080e0",
+    "#5a40a0"
+   ]
+  },
+  {
+   "id": "material:fire",
+   "of": "material",
+   "ramp": [
+    "#ffd070",
+    "#e07030",
+    "#8a3010"
+   ]
+  },
+  {
+   "id": "material:hide",
+   "of": "material",
+   "ramp": [
+    "#c09060",
+    "#8a6038",
+    "#503418"
+   ]
+  },
+  {
+   "id": "material:pelt",
+   "of": "material",
+   "ramp": [
+    "#b89870",
+    "#806040",
+    "#4a3420"
+   ]
+  },
+  {
+   "id": "material:water",
+   "of": "material",
+   "ramp": [
+    "#a0d0f0",
+    "#4a8ac0",
+    "#2a5080"
+   ]
+  },
+  {
+   "id": "material:venom",
+   "of": "material",
+   "ramp": [
+    "#c0e070",
+    "#6a9a30",
+    "#3a5a18"
+   ]
+  },
+  {
+   "id": "material:medicine",
+   "of": "material",
+   "ramp": [
+    "#ffffff",
+    "#d8e0e0",
+    "#a0b0b0"
+   ]
+  },
+  {
+   "id": "material:tech",
+   "of": "material",
+   "ramp": [
+    "#b0c0c8",
+    "#607880",
+    "#30404a"
+   ]
+  },
+  {
+   "id": "material:cord",
+   "of": "material",
+   "ramp": [
+    "#d8c088",
+    "#a08850",
+    "#6a5430"
+   ]
+  },
+  {
+   "id": "material:drink",
+   "of": "material",
+   "ramp": [
+    "#c8e0e8",
+    "#6a98b0",
+    "#3a5a70"
+   ]
+  },
+  {
+   "id": "material:plain",
+   "of": "material",
+   "ramp": [
+    "#c0b8a8",
+    "#888070",
+    "#504a40"
+   ]
+  },
+  {
+   "id": "biome:lake",
+   "of": "biome",
+   "map": "#3a6ab0"
+  },
+  {
+   "id": "biome:peak",
+   "of": "biome",
+   "map": "#d8d8e0"
+  },
+  {
+   "id": "biome:shore",
+   "of": "biome",
+   "map": "#d8c890"
+  },
+  {
+   "id": "biome:meadow",
+   "of": "biome",
+   "map": "#7ab84c"
+  },
+  {
+   "id": "biome:heath",
+   "of": "biome",
+   "map": "#8a7a50"
+  },
+  {
+   "id": "biome:scrub",
+   "of": "biome",
+   "map": "#c8b070"
+  },
+  {
+   "id": "biome:woods",
+   "of": "biome",
+   "map": "#5a9a40"
+  },
+  {
+   "id": "biome:forest",
+   "of": "biome",
+   "map": "#2e5e2a"
+  },
+  {
+   "id": "biome:marsh",
+   "of": "biome",
+   "map": "#5a7a4a"
+  },
+  {
+   "id": "biome:hills",
+   "of": "biome",
+   "map": "#8aae58"
+  },
+  {
+   "id": "biome:crags",
+   "of": "biome",
+   "map": "#8a8880"
+  },
+  {
+   "id": "biome:snow",
+   "of": "biome",
+   "map": "#eef4f8"
+  },
+  {
+   "id": "biome:cave",
+   "of": "biome",
+   "map": "#3a322a"
+  },
+  {
+   "id": "biome:barrow",
+   "of": "biome",
+   "map": "#4a4030"
+  },
+  {
+   "id": "biome:canopy",
+   "of": "biome",
+   "map": "#3e7a34"
+  },
+  {
+   "id": "biome:towertop",
+   "of": "biome",
+   "map": "#8a8478"
+  },
+  {
+   "id": "weather:clear",
+   "of": "weather",
+   "particles": "none"
+  },
+  {
+   "id": "weather:cloud",
+   "of": "weather",
+   "particles": "band",
+   "color": "#c8ccd4",
+   "density": 3,
+   "wash": "#8a90a0",
+   "strength": 0.08
+  },
+  {
+   "id": "weather:rain",
+   "of": "weather",
+   "particles": "streak",
+   "color": "#a8c0e0",
+   "density": 90,
+   "wash": "#5a6a80",
+   "strength": 0.12
+  },
+  {
+   "id": "weather:storm",
+   "of": "weather",
+   "particles": "streak",
+   "color": "#c8d8f0",
+   "density": 160,
+   "wash": "#30384a",
+   "strength": 0.3,
+   "flash": true
+  },
+  {
+   "id": "weather:fog",
+   "of": "weather",
+   "particles": "haze",
+   "color": "#e0e4e8",
+   "density": 0,
+   "wash": "#d0d4d8",
+   "strength": 0.4
+  },
+  {
+   "id": "weather:snow",
+   "of": "weather",
+   "particles": "flake",
+   "color": "#ffffff",
+   "density": 80,
+   "wash": "#d8e0ea",
+   "strength": 0.15
+  },
+  {
+   "id": "weather:frost",
+   "of": "weather",
+   "particles": "rime",
+   "color": "#f0f8ff",
+   "density": 120,
+   "wash": "#c8d8e8",
+   "strength": 0.1
+  },
+  {
+   "id": "weather:heat",
+   "of": "weather",
+   "particles": "shimmer",
+   "color": "#ffe0a0",
+   "density": 40,
+   "wash": "#f0b060",
+   "strength": 0.12
+  },
+  {
+   "id": "weather:ashfall",
+   "of": "weather",
+   "particles": "flake",
+   "color": "#8a8884",
+   "density": 110,
+   "wash": "#6a6660",
+   "strength": 0.25
+  },
+  {
+   "id": "weather:glowstorm",
+   "of": "weather",
+   "particles": "streak",
+   "color": "#a8ff60",
+   "density": 70,
+   "wash": "#4a7a30",
+   "strength": 0.25,
+   "flash": true
+  },
+  {
+   "id": "weather:aurora",
+   "of": "weather",
+   "particles": "band",
+   "color": "#70f0b0",
+   "density": 2,
+   "wash": "#304a60",
+   "strength": 0.05
+  },
+  {
+   "id": "weather:spell-wind",
+   "of": "weather",
+   "particles": "flake",
+   "color": "#d0a0ff",
+   "density": 50,
+   "wash": "#7050a0",
+   "strength": 0.1
+  },
+  {
+   "id": "people",
+   "of": "people",
+   "skin": [
+    "#f0c8a0",
+    "#e0b48a",
+    "#c8946a",
+    "#a87450",
+    "#8a5a3a",
+    "#6a4430"
+   ],
+   "hair": [
+    "#2a2018",
+    "#4a3020",
+    "#7a5030",
+    "#b08040",
+    "#d8c088",
+    "#8a8a8a",
+    "#e8e8e8",
+    "#a03a20"
+   ],
+   "cloak": [
+    "#8a3a2a",
+    "#3a5a8a",
+    "#5a6a3a",
+    "#6a4a7a",
+    "#8a7a3a",
+    "#4a4a4a"
+   ]
+  },
+  {
+   "id": "map",
+   "of": "map",
+   "border": "#2a2018",
+   "seat": "#f0e8d0",
+   "you": "#ff4030",
+   "road": "#c8a870",
+   "settlement": "#e8d8b0",
+   "site": "#f0f0f0",
+   "unknown": "#1a1a22",
+   "known": "#d0c090",
+   "rare": "#ffe070"
+  }
+ ]
+}

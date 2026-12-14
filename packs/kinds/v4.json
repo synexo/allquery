@@ -1,0 +1,311 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 4,
+  "description": "Things of generator version 4: boards, houses, trade goods, cures, hoards and snares.",
+  "entries": [
+    {
+      "id": "notice board",
+      "adjectives": [
+        "weathered",
+        "nail-studded",
+        "painted"
+      ],
+      "portable": false,
+      "examine": [
+        "A board of planks where the laws in force are posted."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "readable",
+        "notice"
+      ]
+    },
+    {
+      "id": "market board",
+      "adjectives": [
+        "chalked",
+        "busy",
+        "scrawled"
+      ],
+      "portable": false,
+      "examine": [
+        "A board chalked with this week's prices and news of the roads."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "readable",
+        "notice"
+      ]
+    },
+    {
+      "id": "empty house",
+      "adjectives": [
+        "shuttered",
+        "solid",
+        "narrow"
+      ],
+      "portable": false,
+      "examine": [
+        "A house standing empty. A sign on the door says it is for sale."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "building",
+        "built"
+      ]
+    },
+    {
+      "id": "bolt of cloth",
+      "adjectives": [
+        "dyed",
+        "fine",
+        "rough"
+      ],
+      "portable": true,
+      "examine": [
+        "A heavy bolt of woven cloth, wrapped against the weather."
+      ],
+      "tags": [
+        "cloth",
+        "goods"
+      ],
+      "value": 8,
+      "genres": [
+        "high-fantasy",
+        "wild"
+      ]
+    },
+    {
+      "id": "cask of ale",
+      "adjectives": [
+        "tarred",
+        "sloshing",
+        "oak"
+      ],
+      "portable": true,
+      "examine": [
+        "A small cask of ale, bunged tight."
+      ],
+      "tags": [
+        "wood",
+        "goods",
+        "drink"
+      ],
+      "value": 7,
+      "genres": [
+        "high-fantasy",
+        "wild"
+      ]
+    },
+    {
+      "id": "sack of grain",
+      "adjectives": [
+        "heavy",
+        "dusty",
+        "tied"
+      ],
+      "portable": true,
+      "examine": [
+        "A sack of threshed grain."
+      ],
+      "tags": [
+        "plant",
+        "goods"
+      ],
+      "value": 5,
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ]
+    },
+    {
+      "id": "bundle of furs",
+      "adjectives": [
+        "bound",
+        "thick",
+        "soft"
+      ],
+      "portable": true,
+      "examine": [
+        "Furs tied in a bundle, ready for the market."
+      ],
+      "tags": [
+        "pelt",
+        "goods",
+        "warm"
+      ],
+      "value": 9,
+      "genres": [
+        "wild",
+        "high-fantasy"
+      ]
+    },
+    {
+      "id": "crate of scrap",
+      "adjectives": [
+        "rusty",
+        "rattling",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of sorted scrap: wire, bolts and plate."
+      ],
+      "tags": [
+        "metal",
+        "goods"
+      ],
+      "value": 6,
+      "genres": [
+        "post-apocalypse"
+      ]
+    },
+    {
+      "id": "water barrel",
+      "adjectives": [
+        "blue",
+        "sealed",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed barrel of clean water."
+      ],
+      "tags": [
+        "water",
+        "goods",
+        "metal"
+      ],
+      "value": 8,
+      "genres": [
+        "post-apocalypse"
+      ]
+    },
+    {
+      "id": "fever draught",
+      "adjectives": [
+        "bitter",
+        "green",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "A corked bottle of bitter herbs steeped in spirit. It cures fevers and coughs."
+      ],
+      "tags": [
+        "medicine",
+        "cure",
+        "small",
+        "herb"
+      ],
+      "value": 6,
+      "nourish": {
+        "heal": 2
+      }
+    },
+    {
+      "id": "antibiotics",
+      "adjectives": [
+        "sealed",
+        "pre-war",
+        "precious"
+      ],
+      "portable": true,
+      "examine": [
+        "A strip of pre-war pills, still sealed. They cure most sickness."
+      ],
+      "tags": [
+        "medicine",
+        "cure",
+        "small",
+        "tech"
+      ],
+      "value": 9,
+      "nourish": {
+        "heal": 2
+      }
+    },
+    {
+      "id": "gold cup",
+      "adjectives": [
+        "dented",
+        "gem-set",
+        "ancient"
+      ],
+      "portable": true,
+      "examine": [
+        "A gold cup, dented and old."
+      ],
+      "tags": [
+        "metal",
+        "hoard",
+        "small"
+      ],
+      "value": 25
+    },
+    {
+      "id": "jewelled torc",
+      "adjectives": [
+        "twisted",
+        "gleaming",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A torc of twisted gold set with dull jewels."
+      ],
+      "tags": [
+        "metal",
+        "hoard",
+        "small"
+      ],
+      "value": 30
+    },
+    {
+      "id": "pre-war chip",
+      "adjectives": [
+        "glinting",
+        "gold-pinned",
+        "tiny"
+      ],
+      "portable": true,
+      "examine": [
+        "A tiny chip of the old world, gold pins and all. Somebody would pay well for it."
+      ],
+      "tags": [
+        "metal",
+        "hoard",
+        "small",
+        "tech"
+      ],
+      "value": 28
+    },
+    {
+      "id": "snare",
+      "adjectives": [
+        "looped",
+        "knotted",
+        "simple"
+      ],
+      "portable": true,
+      "examine": [
+        "A loop of cord on a peg, to catch small animals."
+      ],
+      "tags": [
+        "cord",
+        "trap",
+        "small"
+      ],
+      "value": 2
+    }
+  ]
+}

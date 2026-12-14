@@ -23,10 +23,12 @@ import { worldDay } from '../engine/calendar.js';
 import { realMsFor, WORLD_EPOCH_MS } from '../engine/clock.js';
 import { draw, int, stream } from '../engine/streams.js';
 import { cap, compass, distWord, list } from '../engine/text.js';
-import { currencyOf, money, pay, playerAccount, worth } from '../engine/economy.js';
+import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { remember } from '../engine/tiers.js';
 import { v3 } from './survival.js';
+import { recordDeed } from '../engine/rumours.js';
+import { giveCure } from './society.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
@@ -151,10 +153,12 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
   }
   const amount = (n ? reward(c, n, q) : 10) + extra;
   const a = c.world.room(...xyz(q.home)).actor;
-  const cur = currencyOf(c.registry, a?.genre);
+  const [hx, hy] = xyz(q.home);
+  const cur = localCurrency(c, a?.genre, hx, hy);
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' });
   like(c, q.actor, 20);
   remember(c, { id: q.actor }, 'helped with ' + N.word, 2);
+  recordDeed(c, 'finish-need', q.actorName);
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
   return out;
 }
@@ -249,6 +253,11 @@ export function give(c: GameContext, i: Intent): Line[] {
     like(c, a.id, 5);
     return out.concat(complete(c, del));
   }
+  if (c.version >= 4 && o.tags.includes('cure')) {
+    const tags = o.tags;
+    const cured = giveCure(c, a, tags);
+    if (cured) { if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.'); return cured; }
+  }
   const fetch = openWith(c, a.id).find((q) => q.type === 'fetch');
   if (fetch) {
     const N = c.registry.require<NeedDef>('needs', fetch.need);
@@ -260,6 +269,7 @@ export function give(c: GameContext, i: Intent): Line[] {
   if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
   if (c.player.equipped?.wield === o.id) delete c.player.equipped.wield;
   like(c, a.id, Math.min(10, worth(c.registry, c.world.kindDef(o.kind), o.tags)));
+  recordDeed(c, 'give', a.name);
   return say(a.name + ' takes the ' + o.name + '. "For me? Thank you."');
 }
 

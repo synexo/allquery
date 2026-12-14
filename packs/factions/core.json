@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/factions.schema.json",
+  "pack": "core",
+  "kind": "factions",
+  "since": 4,
+  "description": "Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. Realms are factions too.",
+  "entries": [
+    {
+      "id": "merchant-league",
+      "name": "the Merchant League",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "weights": {
+        "honesty": 2,
+        "greed": 1,
+        "lawfulness": 1,
+        "cruelty": -1
+      },
+      "line": "The Merchant League keeps the roads open and the scales honest, mostly."
+    },
+    {
+      "id": "harvest-circle",
+      "name": "the Harvest Circle",
+      "genres": [
+        "high-fantasy",
+        "wild"
+      ],
+      "weights": {
+        "mercy": 2,
+        "generosity": 2,
+        "cruelty": -2,
+        "greed": -1
+      },
+      "line": "The Harvest Circle tends the sick and feeds the hungry in the goddess's name."
+    },
+    {
+      "id": "iron-order",
+      "name": "the Iron Order",
+      "genres": [
+        "high-fantasy"
+      ],
+      "weights": {
+        "valour": 3,
+        "loyalty": 1,
+        "mercy": -1
+      },
+      "line": "The Iron Order hunts monsters and honours only courage."
+    },
+    {
+      "id": "night-hands",
+      "name": "the Night Hands",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "weights": {
+        "greed": 2,
+        "lawfulness": -2,
+        "loyalty": 1
+      },
+      "line": "The Night Hands deal in what others have lost, or had taken."
+    },
+    {
+      "id": "signal-keepers",
+      "name": "the Signal Keepers",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "weights": {
+        "honesty": 2,
+        "loyalty": 2,
+        "cruelty": -1
+      },
+      "line": "The Signal Keepers guard the old radio and the truth it carries."
+    },
+    {
+      "id": "road-wardens",
+      "name": "the Road Wardens",
+      "genres": [
+        "post-apocalypse",
+        "wild"
+      ],
+      "weights": {
+        "valour": 2,
+        "lawfulness": 1,
+        "greed": -1
+      },
+      "line": "The Road Wardens ride the routes and hang raiders."
+    }
+  ]
+}

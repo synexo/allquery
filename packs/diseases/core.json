@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schemas/diseases.schema.json",
+  "pack": "core",
+  "kind": "diseases",
+  "since": 4,
+  "description": "Diseases: conditions with transmission tags (air, touch, water, bite, data, belief) that spread along roads and trade routes as epidemics, then burn out.",
+  "entries": [
+    {
+      "id": "marsh-fever",
+      "word": "marsh fever",
+      "genres": [
+        "wild",
+        "high-fantasy"
+      ],
+      "transmission": [
+        "water",
+        "bite"
+      ],
+      "chance": 0.25,
+      "days": 5,
+      "reach": 3,
+      "severity": 2,
+      "symptoms": {
+        "thirst": 2,
+        "stamina": -1
+      },
+      "line": "Fever is going round; people shiver in doorways.",
+      "catch": "You feel hot and shivery. Marsh fever.",
+      "sick": "{name} is flushed with fever.",
+      "cure": [
+        "medicine"
+      ]
+    },
+    {
+      "id": "grey-cough",
+      "word": "the grey cough",
+      "genres": [
+        "wild",
+        "high-fantasy",
+        "post-apocalypse"
+      ],
+      "transmission": [
+        "air",
+        "touch"
+      ],
+      "chance": 0.3,
+      "days": 4,
+      "reach": 4,
+      "severity": 1,
+      "symptoms": {
+        "fatigue": 2
+      },
+      "line": "A dry cough echoes from the houses.",
+      "catch": "Your chest tightens and you start to cough.",
+      "sick": "{name} coughs into a sleeve.",
+      "cure": [
+        "medicine"
+      ]
+    },
+    {
+      "id": "rot-plague",
+      "word": "the rot",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "transmission": [
+        "touch",
+        "water"
+      ],
+      "chance": 0.2,
+      "days": 7,
+      "reach": 3,
+      "severity": 3,
+      "symptoms": {
+        "hp": -1,
+        "hunger": 1
+      },
+      "line": "Doors are marked with red paint: the rot is here.",
+      "catch": "A grey blotch spreads on your arm. The rot.",
+      "sick": "{name} hides grey blotches under a sleeve.",
+      "cure": [
+        "medicine"
+      ]
+    },
+    {
+      "id": "static-rot",
+      "word": "static rot",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "transmission": [
+        "data"
+      ],
+      "chance": 0.15,
+      "days": 3,
+      "reach": 5,
+      "severity": 1,
+      "symptoms": {
+        "focus": -2
+      },
+      "line": "Screens flicker with the same corrupt pattern everywhere; static rot is spreading.",
+      "catch": "Patterns crawl at the edge of your sight. Static rot.",
+      "sick": "{name} keeps blinking at nothing.",
+      "cure": [
+        "medicine",
+        "tech"
+      ]
+    },
+    {
+      "id": "dread-dreams",
+      "word": "the dread dreams",
+      "genres": [
+        "high-fantasy"
+      ],
+      "transmission": [
+        "belief"
+      ],
+      "chance": 0.15,
+      "days": 4,
+      "reach": 5,
+      "severity": 1,
+      "symptoms": {
+        "fatigue": 3
+      },
+      "line": "Nobody sleeps well; everyone speaks of the same nightmare.",
+      "catch": "Now you've heard of the dreams, you know you'll have them.",
+      "sick": "{name} has the hollow eyes of someone who dreams badly.",
+      "cure": [
+        "medicine",
+        "warded"
+      ]
+    }
+  ]
+}

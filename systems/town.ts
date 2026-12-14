@@ -22,10 +22,11 @@ import { ensureLife, journalAdd, vowed } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { worldDay } from '../engine/calendar.js';
 import { whereabouts } from '../engine/schedule.js';
-import { actorAccount, currencyOf, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
+import { actorAccount, localCurrency, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
 import { cap, list } from '../engine/text.js';
+import { buyHouse, finesOwed, merchantBuy, reveal, tariff } from './society.js';
 import { v3 } from './survival.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -95,8 +96,13 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
   if (!a || !S) return say('There is nobody here to trade with.');
   if (whereabouts(c.registry, a.person, c.phase()) !== 'work') return say(S.lines.closed.replace('{name}', a.name));
   if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
+  if (c.version >= 4) {
+    const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+    if (c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0) return say(a.name + ' won\'t deal with you until you have paid your fine. Type pay fine.');
+  }
   ensureLife(c);
-  return { a, S, cur: currencyOf(c.registry, a.genre) };
+  reveal(c);
+  return { a, S, cur: localCurrency(c, a.genre) };
 }
 
 function wares(c: GameContext): Line[] {
@@ -121,6 +127,11 @@ export function tenderFor(c: GameContext, price: number, cur: string): { amount:
 }
 
 function buy(c: GameContext, i: Intent): Line[] {
+  if (c.version >= 4) {
+    const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some' && w !== 'the');
+    if (words.length && words.every((w) => ['house', 'home', 'empty'].includes(w))) { const h = buyHouse(c); if (h) return h; }
+    if (words.length) { const m = merchantBuy(c, words); if (m) return m; }
+  }
   const at = atShop(c);
   if (Array.isArray(at)) return at;
   const v = vowed(c, 'buy');
@@ -140,7 +151,8 @@ function buy(c: GameContext, i: Intent): Line[] {
   c.player.last = id;
   practise(c.registry, c.player, 'trade');
   if (opinion(c, a.id) < 20) like(c, a.id, 1);
-  return say('You buy the ' + o.name + ' for ' + money(tender.amount, tender.cur) + '.' + (tender.cur !== cur ? ' ' + a.name + ' takes your ' + tender.cur + ' at a poor rate.' : ''));
+  const tax = c.version >= 4 ? tariff(c, o.price, tender.cur) : 0;
+  return say('You buy the ' + o.name + ' for ' + money(tender.amount, tender.cur) + '.' + (tender.cur !== cur ? ' ' + a.name + ' takes your ' + tender.cur + ' at a poor rate.' : '') + (tax ? ' The tariff takes another ' + money(tax, tender.cur) + '.' : ''));
 }
 
 function sell(c: GameContext, i: Intent): Line[] {
@@ -178,7 +190,7 @@ function train(c: GameContext, i: Intent): Line[] {
   const roles = a ? teaches(c, a) : [];
   if (!a || !roles.length) return say('There is nobody here who can teach you.');
   if (opinion(c, a.id) < -5) return say(a.name + ' won\'t teach you. "Earn some trust first."');
-  const cur = currencyOf(c.registry, a.genre);
+  const cur = localCurrency(c, a.genre);
   const w = i.text.toLowerCase().trim();
   const skills = [...new Set(roles.flatMap((R) => Object.keys(R.skills ?? {})))];
   if (!w) {

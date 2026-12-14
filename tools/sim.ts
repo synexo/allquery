@@ -17,7 +17,8 @@ import {
   createSessionCore, conservation, createGame, limits, NEED_MAX, inBounds, manualClock, secretKeyFromHex, rng, h32,
   type Registry, type Save, type System, type TurnResult, type Message, type VerbDef,
 } from '../engine/index.js';
-
+import { flowReport, type FlowReport } from '../engine/economy.js';
+import { realMsFor } from '../engine/clock.js';
 export const SIM_SECRET = secretKeyFromHex('5'.repeat(64));
 const CHECK_EVERY = 25;
 
@@ -217,7 +218,53 @@ const survivor: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'search';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor };
+/** Finds a town and works there day after day, sleeping, eating, buying a house and paying its upkeep. Tests jobs, wages, property and sinks. */
+const worker: Bot = (s) => {
+  const text = lastText(s).join(' ');
+  const inTown = /houses of|heart of|square|is here\./i.test(text) || s.memo.town === '1';
+  if (/is here\./.test(text)) s.memo.town = '1';
+  if (inTown) {
+    delete s.memo.heading;
+    if (/too tired|tired|exhausted/i.test(text)) return pick(s.r, ['sleep', 'rest']);
+    if (/hungry|starving/i.test(text)) return pick(s.r, ['eat', 'buy bread', 'buy meat', 'wares']);
+    const x = s.r();
+    if (x < 0.35) return 'work';
+    if (x < 0.45) return pick(s.r, ['home', 'buy house', 'pay upkeep', 'pay fine']);
+    if (x < 0.55) return pick(s.r, ['news', 'standing', 'laws', 'read market board', 'read notice board', 'history']);
+    if (x < 0.62) return pick(s.r, ['status', 'journal', 'wares']);
+    if (x < 0.7 && s.exits.length) { s.memo.town = ''; return 'go ' + pick(s.r, s.exits); }
+    return pick(s.r, ['work', 'sleep', 'talk', 'look']);
+  }
+  const go = headTo(s, 'where is the village');
+  if (go) return go;
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Sneaks about and steals, gets caught, pays fines (or doesn't). Tests stealth, theft, laws, fines and how news of crimes travels. */
+const thief: Bot = (s) => {
+  const text = lastText(s).join(' ');
+  if (/is here\.|passes with|is selling|is resting/.test(text) && s.r() < 0.7) return pick(s.r, ['sneak', 'steal purse', 'steal', 'pickpocket', 'standing', 'pay fine']);
+  const go = headTo(s, 'where is the village');
+  if (go && s.r() < 0.6) return go;
+  const x = s.r();
+  if (x < 0.1) return pick(s.r, ['sneak', 'laws', 'news', 'standing', 'pay fine', 'status']);
+  if (x < 0.15 && s.nouns.length) return pick(s.r, ['take ', 'examine ']) + pick(s.r, s.nouns);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Walks the roads and goes underground, talks to travellers, searches for traps and disarms them, sleeps to remember. Tests travellers, traps, the past, news and history. */
+const pilgrim: Bot = (s) => {
+  const text = lastText(s).join(' ');
+  if (/passes with|walks|hurries|is selling|is praying|is handing out/.test(text) && s.r() < 0.6) return pick(s.r, ['news', 'buy goods', 'buy cloth', 'buy grain', 'buy scrap', 'steal']);
+  if (/rune|pit|snare|tripwire|hollow|You stop short/i.test(text) && s.r() < 0.8) return pick(s.r, ['disarm', 'search', 'disarm trap']);
+  const x = s.r();
+  if (x < 0.06) return pick(s.r, ['remember', 'history', 'news', 'laws', 'standing', 'sleep']);
+  if (x < 0.12) return pick(s.r, ['search', 'down', 'd', 'up', 'set snare', 'map']);
+  if (/track|road|lane|path/i.test(text) && s.exits.length && s.r() < 0.5) { const along = s.exits.filter((e) => e === 'e' || e === 'w' || e === 'n' || e === 's'); if (along.length) return 'go ' + pick(s.r, along); }
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim };
 
 export interface SimOptions {
   registry: Registry;
@@ -229,6 +276,8 @@ export interface SimOptions {
   botSeed?: number;
   /** Run against a server instead of in-process. */
   http?: string;
+  /** Real milliseconds the clock moves per turn (default 5000). A long step lets a run cover world years. */
+  clockStep?: number;
 }
 
 export interface SimReport {
@@ -238,9 +287,16 @@ export interface SimReport {
   failures: string[];
   /** The guided first hour: which goals the player finished, and whether the guide is done. */
   guide: { done: string[]; off: boolean } | null;
+  /** What the run did to the world: counts of delta ops, deeds by act and payments by faucet or sink. */
+  ops: Record<string, number>;
+  /** Money in and out per currency and region, from the run's own log (the operator's economy report). */
+  flows: FlowReport;
+  /** World days the run covered. */
+  days: number;
 }
 
-function textOf(m: Message[]): string { return m.filter((x) => x.kind === 'text').map((x) => (x as { text: string }).text).join('\n'); }
+/** What a text-only player reads: text, and pictures of one thing in words (scenes are left out, as before). */
+function textOf(m: Message[]): string { return m.map((x) => (x.kind === 'text' ? x.text : x.kind === 'art' ? x.alt : null)).filter((t): t is string => t !== null).join('\n'); }
 
 function nounsFrom(text: string): string[] {
   const out = new Set<string>();
@@ -270,6 +326,14 @@ function checkTurn(r: TurnResult, input: string, fail: (m: string) => void): voi
     } else if (m.kind === 'scene') {
       if (!m.scene || typeof m.scene.biome !== 'string') fail('scene without a biome for "' + input + '"');
       if (typeof m.alt !== 'string' || m.alt.length < 10) fail('a picture with no words for screen readers after "' + input + '"');
+    } else if (m.kind === 'art') {
+      if (typeof m.alt !== 'string' || m.alt.length < 10 || /undefined|NaN|\[object /.test(m.alt)) fail('a picture with no words, or broken words, after "' + input + '": ' + m.alt);
+      if (m.art.view === 'map') {
+        const w = m.art.rows[0]?.length ?? 0;
+        if (!m.art.rows.length || m.art.rows.some((r) => r.length !== w)) fail('a map with uneven rows after "' + input + '"');
+        for (const r of m.art.rows) for (const ch of r) if (!(ch in m.art.legend)) fail('a map cell with no colour (' + ch + ') after "' + input + '"');
+        if (!m.art.marks.some((k) => k.mark === 'you')) fail('a map without you on it after "' + input + '"');
+      }
     } else fail('unknown message kind ' + (m as { kind: string }).kind);
   }
   const s = r.status;
@@ -300,8 +364,28 @@ function checkWorld(save: Save, registry: Registry, systems: System[], live: Ret
     }
   }
   // money: no purse goes below zero and coin in purses = minted less sunk (both checked by conservation above)
+  // stage 4: every deed is a known act, history is written once per realm and key, a journey resolves once
+  const once = new Set<string>();
+  for (const d of save.deltas) {
+    const m = d as unknown as Record<string, unknown>;
+    if (d.op === 'deed' && !registry.get('deeds', String(m.act))) fail('a deed of unknown kind ' + String(m.act));
+    if (d.op === 'history') { const k = 'h|' + String(m.realm) + '|' + String(m.key); if (once.has(k)) fail('history written twice: ' + k); once.add(k); }
+    if (d.op === 'resolve') { const k = 'r|' + String(m.actor) + '|' + String(m.epoch); if (once.has(k)) fail('a journey resolved twice: ' + k); once.add(k); }
+  }
   const ids = new Set<string>();
   for (const d of save.deltas) { if (!d.did) fail('delta without an id: ' + JSON.stringify(d)); else if (ids.has(d.did)) fail('duplicate delta id ' + d.did); else ids.add(d.did); }
+}
+
+function opsOf(save: Save | null): Record<string, number> {
+  const out: Record<string, number> = {};
+  const add = (k: string) => { out[k] = (out[k] ?? 0) + 1; };
+  for (const d of save?.deltas ?? []) {
+    const m = d as unknown as Record<string, unknown>;
+    add(d.op);
+    if (d.op === 'deed') add('deed:' + String(m.act));
+    if (d.op === 'pay') { if (String(m.from).startsWith('faucet:')) add(String(m.from)); if (String(m.to).startsWith('sink:')) add(String(m.to)); }
+  }
+  return out;
 }
 
 export async function simulate(o: SimOptions): Promise<SimReport> {
@@ -345,7 +429,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     let r: TurnResult;
     try { r = await send(input); }
     catch (e) { fail('crash on "' + input + '" at turn ' + t + ': ' + ((e as Error).stack ?? e)); break; }
-    clock.advance(5000);
+    clock.advance(o.clockStep ?? 5000);
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
     if (/I don't know the word/.test(text)) unknown++;
@@ -364,6 +448,9 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   const report: SimReport = {
     seed: o.seed, bot: o.bot, turns: o.turns, rooms: rooms.size,
     deltas: finalSave ? finalSave.deltas.length : 0, carried, unknownWords: unknown, created: c.created, failures,
+    ops: opsOf(finalSave),
+    flows: flowReport(finalSave ? finalSave.deltas : []),
+    days: Math.floor((o.turns * (o.clockStep ?? 5000)) / realMsFor(24 * 60)),
     guide: core?.game().player.guide ? { done: [...core.game().player.guide!.done], off: !!core.game().player.guide!.off } : null,
   };
   // world and economy stats must stay in sane ranges

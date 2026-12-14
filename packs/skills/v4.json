@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/skills.schema.json",
+  "pack": "core",
+  "kind": "skills",
+  "since": 4,
+  "description": "Skills of generator version 4.",
+  "entries": [
+    {
+      "id": "stealth",
+      "word": "stealth",
+      "stat": "reflex",
+      "verbs": [
+        "sneak",
+        "steal"
+      ]
+    },
+    {
+      "id": "perception",
+      "word": "perception",
+      "stat": "will",
+      "verbs": [
+        "search",
+        "disarm"
+      ]
+    }
+  ]
+}

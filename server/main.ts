@@ -150,6 +150,10 @@ export const server = createServer(async (req, res) => {
   }
 });
 
+/** The world clock keeps running with no players: every few minutes each loaded world writes its chronicle up to now. */
+const WORLD_TICK_MS = 10 * 60 * 1000;
+setInterval(() => { for (const s of sessions.values()) { try { s.tick(); } catch (e) { console.error('world tick failed:', (e as Error).message); } } }, WORLD_TICK_MS).unref();
+
 if (!process.env.ALLQUERY_NO_LISTEN) {
   server.listen(PORT, HOST, () => {
     console.log(`Allquery server on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}/  (saves in ${DATA})`);

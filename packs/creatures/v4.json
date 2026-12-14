@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schemas/creatures.schema.json",
+  "pack": "core",
+  "kind": "creatures",
+  "since": 4,
+  "description": "Lairs and bosses of generator version 4: rare strong creatures guarding treasure whose provenance comes from the world's own history.",
+  "entries": [
+    {
+      "id": "barrow-king",
+      "word": "barrow king",
+      "genres": [
+        "high-fantasy",
+        "wild"
+      ],
+      "biomes": [
+        "barrow"
+      ],
+      "z": -1,
+      "chance": 0.5,
+      "danger": 3,
+      "behaviour": "territorial",
+      "hp": 40,
+      "attack": 7,
+      "damage": "cold",
+      "defence": 4,
+      "resist": {
+        "cold": 2,
+        "fire": -2
+      },
+      "range": 0,
+      "yields": [
+        "gold cup",
+        "jewelled torc"
+      ],
+      "tags": [
+        "large",
+        "humanoid"
+      ],
+      "boss": true,
+      "lines": {
+        "here": "A crowned figure sits on a stone chair, its eyes two cold sparks. The barrow king.",
+        "attack": "The barrow king strikes with a blade of frost.",
+        "flee": "The barrow king does not pursue; it only watches.",
+        "dies": "The barrow king crumbles to dust, its crown rolling across the floor."
+      },
+      "recovers": 60
+    },
+    {
+      "id": "vault-horror",
+      "word": "vault horror",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "biomes": [
+        "cave"
+      ],
+      "z": -1,
+      "chance": 0.02,
+      "danger": 4,
+      "behaviour": "territorial",
+      "hp": 45,
+      "attack": 8,
+      "damage": "kinetic",
+      "defence": 4,
+      "resist": {
+        "kinetic": 1
+      },
+      "range": 0,
+      "yields": [
+        "pre-war chip",
+        "antibiotics"
+      ],
+      "tags": [
+        "large"
+      ],
+      "boss": true,
+      "lines": {
+        "here": "Something huge and many-limbed is curled in the dark among broken machines. A vault horror.",
+        "attack": "The vault horror lashes out with a dozen limbs.",
+        "flee": "The vault horror drags itself back into the dark.",
+        "dies": "The vault horror shudders and is still."
+      },
+      "recovers": 60
+    },
+    {
+      "id": "great-elk",
+      "word": "great elk",
+      "genres": [
+        "wild"
+      ],
+      "biomes": [
+        "forest",
+        "woods"
+      ],
+      "chance": 0.002,
+      "danger": 3,
+      "behaviour": "territorial",
+      "hp": 38,
+      "attack": 7,
+      "damage": "kinetic",
+      "defence": 3,
+      "range": 1,
+      "yields": [
+        "pelt",
+        "raw meat"
+      ],
+      "tags": [
+        "animal",
+        "large"
+      ],
+      "boss": true,
+      "lines": {
+        "here": "An elk as tall as a house stands among the trees, antlers like a crown of branches. The great elk.",
+        "attack": "The great elk lowers its antlers and charges.",
+        "flee": "The great elk melts into the forest.",
+        "dies": "The great elk falls with a sound like a tree coming down."
+      },
+      "recovers": 90
+    }
+  ]
+}

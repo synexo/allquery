@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/laws.schema.json",
+  "pack": "core",
+  "kind": "laws",
+  "since": 4,
+  "description": "Laws a government may make. A law is a rule over deeds: doing its act where it is in force is a crime, punished by a fine if anyone sees. A region keeps a law only if its order is at least the law's minOrder. (The field is not called order: the pack registry keeps load order under that name.)",
+  "entries": [
+    {
+      "id": "no-violence",
+      "line": "No one may raise a hand against another within the town.",
+      "act": "attack-person",
+      "fine": 10,
+      "minOrder": -9,
+      "where": "settlement"
+    },
+    {
+      "id": "no-theft",
+      "line": "Theft is punished by a fine or the stocks.",
+      "act": "steal",
+      "fine": 15,
+      "minOrder": -9,
+      "where": "realm"
+    },
+    {
+      "id": "tariff",
+      "line": "A tax of one part in ten is due on all trade.",
+      "act": "evade-tax",
+      "fine": 5,
+      "rate": 0.1,
+      "minOrder": -0.4,
+      "where": "settlement"
+    },
+    {
+      "id": "curfew",
+      "line": "After dark, keep to your house or carry a light.",
+      "act": "break-curfew",
+      "fine": 3,
+      "minOrder": 0.4,
+      "where": "settlement"
+    },
+    {
+      "id": "no-magic",
+      "line": "The working of spells is forbidden.",
+      "act": "use-magic",
+      "fine": 12,
+      "minOrder": 0.0,
+      "where": "realm"
+    },
+    {
+      "id": "no-weapons",
+      "line": "Blades and guns are to be kept sheathed and slung in town.",
+      "act": "bare-weapon",
+      "fine": 4,
+      "minOrder": 0.8,
+      "where": "settlement"
+    }
+  ]
+}

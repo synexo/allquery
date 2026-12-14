@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/recipes.schema.json",
+  "pack": "core",
+  "kind": "recipes",
+  "since": 4,
+  "description": "Crafting rules of generator version 4. The snare is read by the society system: set it in the wild and come back a day later.",
+  "entries": [
+    {
+      "id": "snare",
+      "makes": "snare",
+      "inputs": [{ "tags": ["cord"] }, { "tags": ["wood"] }],
+      "text": "You loop the cord and peg it to the stick. A snare, if you set it where small things run."
+    }
+  ]
+}

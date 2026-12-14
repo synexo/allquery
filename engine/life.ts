@@ -16,7 +16,7 @@ import type { BundleDef, DeathDef, KindDef, MilestoneDef, VowDef, GenreDef } fro
 import { freshBody, statsOf, maxHp, maxStamina, maxFocus, selfTags, type Body } from './body.js';
 import { pick } from './streams.js';
 import { fill } from './text.js';
-import { currencyOf, pay, playerAccount, START_PURSE, money } from './economy.js';
+import { currencyOf, localCurrency, pay, playerAccount, START_PURSE, money } from './economy.js';
 
 /** Journal entries kept in full; older ones fold into a count (the story still reads back). */
 export const JOURNAL_LIMIT = 400;
@@ -39,7 +39,7 @@ export function ensureLife(c: GameContext): Body {
     p.role = p.role ?? 'drifter';
     const O = c.registry.require<BundleDef>('origins', p.origin);
     journalAdd(c, 'born', 'You woke here, ' + O.word + '. ' + (O.story ?? ''));
-    const acct = playerAccount(p.id), cur = currencyOf(c.registry, g);
+    const acct = playerAccount(p.id), cur = localCurrency(c, g);
     if (!c.store.paidOnce('faucet:start', acct, 'starting purse')) pay(c, 'faucet:start', acct, START_PURSE, cur, 'starting purse', 'world');
   }
   p.role ??= 'drifter';
@@ -161,7 +161,7 @@ export function die(c: GameContext, cause: string): Line[] {
     return out;
   }
   if (D.cost.includes('debt') && D.debt) {
-    const cur = currencyOf(c.registry, genre), acct = playerAccount(p.id);
+    const cur = localCurrency(c, genre), acct = playerAccount(p.id);
     const owed = Math.min(D.debt, c.store.balance(acct, cur));
     if (owed > 0 && pay(c, acct, 'sink:healers', owed, cur, 'healing after death')) out.push({ t: 'dim', s: 'The ' + (c.registry.get<GenreDef>('genres', genre)?.costumes.healer ?? 'healer') + ' took ' + money(owed, cur) + ' for bringing you back.' });
   }

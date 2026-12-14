@@ -2,6 +2,7 @@
  * The core system: the verbs of stage 0, and the generic event effects
  * (spawn, awaken) that let packs bring new things into visited places.
  */
+import { boardText, trapSearch } from './society.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -15,6 +16,9 @@ import { isLocked } from './gear.js';
 import { questTalk } from './quests.js';
 import { shopOf } from './town.js';
 import { recall } from '../engine/tiers.js';
+import { artKit } from '../engine/art/kit.js';
+import { mapAt, localMap, type Zoom } from '../engine/art/maps.js';
+import { closeupOf, portraitOf } from './pictures.js';
 import { eat as survivalEat, drink as survivalDrink, sleep } from './survival.js';
 
 /** Where a thing in scope is right now, for a transfer's `from`. */
@@ -29,10 +33,13 @@ function examineThing(c: GameContext, words: string[]): Line[] {
     const w = words[words.length - 1];
     if (w && s && z === 0 && s.words.includes(w)) return say('text', s.desc);
     const a = c.actorHere();
-    if (a && w === a.name.toLowerCase()) {
+    const nm = a ? a.name.toLowerCase() : '';
+    if (a && w && (words.join(' ') === nm || nm.split(' ').includes(w) || a.role.toLowerCase().split(' ').includes(w))) {
       const rm = c.world.room(x, y, z);
       const woke = c.awakeLatents(a.id, 'actor', rm.v).map((l) => l.awakenedText).filter(Boolean);
-      return say('text', a.name + ' is ' + an(a.trait) + ' ' + a.role + ' wrapped in a travel-stained cloak.' + (woke.length ? ' ' + woke.join(' ') : ''));
+      const out = say('text', a.name + ' is ' + an(a.trait) + ' ' + a.role + ' wrapped in a travel-stained cloak.' + (woke.length ? ' ' + woke.join(' ') : ''));
+      if (c.version >= 4) out.unshift(portraitOf(c, a));
+      return out;
     }
     return say('text', r.err);
   }
@@ -50,6 +57,7 @@ function examineThing(c: GameContext, words: string[]): Line[] {
     if (o.readable) t += ' There is writing on it.';
     const woke = c.awakeLatents(o.id, 'thing', o.v).map((l) => l.awakenedText).filter(Boolean);
     if (woke.length) t += ' ' + woke.join(' ');
+    if (c.version >= 4 && r.list.length === 1) out.push(closeupOf(c, o));
     out.push({ t: 'text', s: t });
   }
   return out;
@@ -86,7 +94,18 @@ function ask(c: GameContext, topic: string[]): Line[] {
   return reply(fill(c.phrase('ask.unknown', W.streamFor('dialogue', p.id, 'unknown:' + w)), { topic: w }));
 }
 
-function mapView(c: GameContext): Line[] {
+const ZOOMS: Record<string, Zoom> = { region: 'region', realm: 'region', country: 'region', world: 'world', realms: 'world', everything: 'world', here: 'local', local: 'local', near: 'local' };
+
+function mapView(c: GameContext, i: Intent): Line[] {
+  // version 4: maps at every zoom, as pictures with their words
+  if (c.version >= 4) {
+    const zoom = i.object.map((w) => ZOOMS[w]).find(Boolean) ?? 'local';
+    if (zoom !== 'local') {
+      const m = mapAt(c, artKit(c.registry), zoom);
+      c.q('map(' + zoom + ', what you have seen and been told)');
+      return [{ t: 'art', s: m.alt, art: m.spec }, { t: 'dim', s: zoom === 'region' ? 'Type map for the rooms around you, or map world for every realm you have been in.' : 'Type map for the rooms around you, or map region for your own country.' }];
+    }
+  }
   const [px, py, pz] = c.pos(), rows: string[] = [], W = c.world;
   for (let y = py + 5; y >= py - 5; y--) {
     let row = '';
@@ -102,6 +121,11 @@ function mapView(c: GameContext): Line[] {
   c.q('map(visited rooms + terrain field)');
   const out: Line[] = [{ t: 'pre', s: rows.join('\n') }, { t: 'dim', s: '@ you  o a site' + (c.version >= 2 ? '  # a settlement  + a road' : '') + '  " meadow  t woods  T forest  n hills  ^ crags  ~ water' + (pz !== 0 ? '  (you are ' + (pz < 0 ? 'below' : 'above') + ' ground)' : '') }];
   if (c.version >= 2) out.push({ t: 'text', s: mapSummary(c) });
+  if (c.version >= 4 && pz === 0) {
+    const m = localMap(c, artKit(c.registry));
+    out.unshift({ t: 'art', s: m.alt, art: m.spec });
+    out.push({ t: 'dim', s: 'Type map region or map world to see further.' });
+  }
   return out;
 }
 
@@ -204,6 +228,8 @@ export const coreSystem: System = {
       const o = r.list[0]!.o;
       c.player.last = o.id;
       c.q('describe(object ' + o.id + ', writing)');
+      const board = boardText(c, o.kind);
+      if (board) return board;
       if (o.readable && o.facts) c.learn(o.facts);
       return say('text', o.readable && o.text ? o.text : 'There is nothing written on the ' + o.name + '.');
     },
@@ -257,7 +283,7 @@ export const coreSystem: System = {
       const law = c.world.lawAt(x, y);
       return [{ t: 'text', s: 'You are in ' + R.name + '.' + (law === 'sanctuary' ? ' This is sanctuary land: here no one may harm another.' : '') }, { t: 'dim', s: 'Address: world "' + c.world.seed + '" / region(' + R.rx + ',' + R.ry + ') / room(' + x + ',' + y + ',' + z + ') · generator v' + R.v }];
     },
-    map: (c) => mapView(c),
+    map: (c, i) => mapView(c, i),
     search: (c) => search(c),
     report: (c, i) => {
       const text = i.text.trim().slice(0, 200);
@@ -315,6 +341,8 @@ function search(c: GameContext): Line[] {
   const [x, y, z] = c.pos(), k = c.key();
   c.q('secret(room ' + k + ', cache)');
   if (!c.secrets) return say('text', 'You search the ground but find nothing hidden here.');
+  const trap = trapSearch(c);
+  if (trap.length) return trap;
   if (c.store.prop('room:' + k, 'searched')) return say('text', 'Someone has already searched here thoroughly.');
   c.record({ op: 'set', id: 'room:' + k, prop: 'searched', value: true });
   if (z > 0 || c.secrets.draw('cache', k, 'present') >= CACHE_CHANCE) return say('text', 'You search the ground but find nothing hidden here.');

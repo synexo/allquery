@@ -13,6 +13,7 @@
  *   npx tsx scripts/operator.ts <session-id> <seed> move <x,y,z> --as <name> --reason "..."
  *   npx tsx scripts/operator.ts <session-id> <seed> live "<voice>" "<words>" --as <name> --reason "..."
  *   npx tsx scripts/operator.ts <session-id> <seed> gaps
+ *   npx tsx scripts/operator.ts <session-id> <seed> economy [ISO time]   (faucets and sinks per currency and region)
  *
  * ALLQUERY_DATA picks the data folder (default ./data). Stop the server first,
  * or it may overwrite the file (a live console is stage 2).
@@ -21,7 +22,7 @@ import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
-import { audit, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
+import { audit, economyReport, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
 import { inBounds } from '../engine/index.js';
 
 const args = process.argv.slice(2);
@@ -70,5 +71,6 @@ switch (cmd) {
   }
   case 'live': write(liveEvent(save, a ?? '', b ?? '', operator ?? '', reason), 'live', (a ?? '') + ': ' + (b ?? '')); break;
   case 'gaps': console.log(JSON.stringify(gapsReport(save), null, 2)); break;
+  case 'economy': console.log(JSON.stringify(economyReport(save, a), null, 2)); break;
   default: console.error('Unknown command ' + cmd); process.exit(2);
 }

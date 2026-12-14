@@ -4,7 +4,17 @@ Small additions follow the same pattern as psionics, without a system.
 
 - **A thing** (`packs/kinds/`): a new file, `since` = current version + 1 if it should appear on its own
   (use `spawn` with biomes and a chance; it draws from its own stream). Give it examine lines and tags that
-  something reads. To reach visited places, add an event that spawns it.
+  something reads. To reach visited places, add an event that spawns it. From v4 it must be drawn: either its
+  tags or material match an existing `thing` part in `packs/parts/`, or add a part (run `npm run contact` and
+  look at the sheet).
+- **Art** (`packs/parts/`, `packs/palettes/`, since v4): a part is a small pixel grid (`rows`, where digits are
+  shades) in a `kit` (thing, fixture, roof, wall, body, beast, creature, overlay, portrait), with the `tags` or
+  `kinds` it draws; a palette (`of` genre, material, biome, weather, people or map) gives the colours that
+  shades are painted with. A new state that should show needs an overlay part.
+- **A culture, government, law, faction, deed, rumour distortion, traveller, trap, disease, job or backstory**
+  (since v4): each is data in its own folder. A deed needs `values` that factions weigh; a law names a deed
+  (`act`) and a `minOrder`; a traveller kind says what it `carries` (goods, faith or news) and its lines; a disease names how it spreads
+  (`transmission`), how far, its symptoms and the tags that `cure` it.
 - **A place** (`packs/sites/`, `packs/biomes/`): new entries in new files with `since` set. They appear only in
   regions first seen after the bump.
 - **A person** (`packs/people/`, since v2): a role, a job, `knows` (how many regions around their home they
@@ -20,6 +30,9 @@ Small additions follow the same pattern as psionics, without a system.
 - **A guide step** (`packs/guide/`): an order, the verbs that finish it, a hint, and `when` (only hint where the
   room has things, writing or a person). `away` points newcomers toward people when nobody is here.
 - **A verb** (`packs/grammar/`): words, args and a help line, plus a handler in a system and a scenario.
+  From v4, also a `packs/paraphrases/` entry with at least four everyday ways to say it (`{thing}`,
+  `{creature}`, `{person}`, `{dir}`, `{topic}` and `{ware}` are slots), so the advisor's intent model learns it.
+  Check with `npm run intent -- "<your words>"`.
 - **An action rule** (`packs/actions/`, since v2): a verb (from `packs/grammar/`), the tags the target `needs`
   and must `not` have, an optional `tool` tag and `place` tag, and an `effect`: `becomes` a kind, takes a
   `state`, and/or `yields` kinds. Everything made comes from the faucet `action:<rule id>` and conservation
@@ -27,7 +40,8 @@ Small additions follow the same pattern as psionics, without a system.
 - **A creature** (`packs/creatures/`, since v3): biomes or genres, a danger band, a behaviour (grazer,
   skittish, predator, territorial, trickster), hp, attack, a damage type, resistances and what it yields
   (each yield is made once, from the faucet `kill:<id>`). Run `tests/power.test.ts`: a creature must be a fair
-  fight for its danger band, and a counter must work. Body plans and art under `packs/art/` come later.
+  fight for its danger band, and a counter must work. From v4 it needs a picture: a `creature:*` part in
+  `packs/parts/` whose tags match it (`tests/art.test.ts` checks every creature is drawn).
 - **A shop** (`packs/shops/`, since v3): the roles that keep it, the tags it `sells` and `buys`, what it
   makes, its weekly `float` and its open and closed lines. Prices come from `packs/values`; shops always buy
   below what they sell for.

@@ -1,0 +1,991 @@
+{
+ "pack": "core",
+ "kind": "paraphrases",
+ "since": 4,
+ "description": "Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). Slots {thing}, {creature}, {ware}, {dir}, {person} and {topic} are filled from the packs when the model trains. A pack that adds a verb adds its paraphrases here or in its own paraphrases file.",
+ "entries": [
+  {
+   "id": "look",
+   "verb": "look",
+   "phrases": [
+    "look around",
+    "have a look around",
+    "what is here",
+    "what's around me",
+    "where am i now and what do i see",
+    "describe this place",
+    "show me the room",
+    "survey the area",
+    "what can i see",
+    "take a look",
+    "glance around",
+    "scan the surroundings",
+    "what's going on here",
+    "what is going on"
+   ]
+  },
+  {
+   "id": "examine",
+   "verb": "examine",
+   "phrases": [
+    "look closely at the {thing}",
+    "inspect that {thing}",
+    "study the {thing} carefully",
+    "have a closer look at the {thing}",
+    "what is this {thing}",
+    "describe the {thing}",
+    "check out the {thing}",
+    "peer at the {thing}",
+    "eyeball the {thing}",
+    "what does the {thing} look like",
+    "tell me about the {thing}",
+    "scrutinise the {thing}",
+    "look over the {thing}"
+   ]
+  },
+  {
+   "id": "go",
+   "verb": "go",
+   "phrases": [
+    "walk {dir}",
+    "head off {dir}",
+    "travel {dir} please",
+    "move {dir} now",
+    "let's go {dir}",
+    "run {dir}",
+    "wander {dir}",
+    "go to the {dir}",
+    "make my way {dir}",
+    "step {dir}",
+    "hike {dir}",
+    "journey {dir}",
+    "stroll {dir}",
+    "march {dir}"
+   ]
+  },
+  {
+   "id": "take",
+   "verb": "take",
+   "phrases": [
+    "pick up the {thing}",
+    "grab that {thing}",
+    "take the {thing} with me",
+    "get the {thing}",
+    "snatch the {thing}",
+    "collect the {thing}",
+    "pocket the {thing}",
+    "lift the {thing}",
+    "nab the {thing}",
+    "scoop up the {thing}",
+    "keep the {thing}",
+    "bag the {thing}",
+    "fetch the {thing}"
+   ]
+  },
+  {
+   "id": "drop",
+   "verb": "drop",
+   "phrases": [
+    "put the {thing} down",
+    "drop the {thing} here",
+    "get rid of the {thing}",
+    "leave the {thing} behind",
+    "discard the {thing}",
+    "throw away the {thing}",
+    "ditch the {thing}",
+    "set down the {thing}",
+    "let go of the {thing}",
+    "toss the {thing}",
+    "dump the {thing}"
+   ]
+  },
+  {
+   "id": "inventory",
+   "verb": "inventory",
+   "phrases": [
+    "what am i carrying",
+    "what do i have",
+    "check my bag",
+    "show my things",
+    "list my stuff",
+    "what's in my pack",
+    "what have i got on me",
+    "look in my pockets",
+    "my belongings",
+    "show inventory",
+    "what am i holding"
+   ]
+  },
+  {
+   "id": "open",
+   "verb": "open",
+   "phrases": [
+    "open up the {thing}",
+    "pry open the {thing}",
+    "unseal the {thing}",
+    "lift the lid of the {thing}",
+    "crack open the {thing}",
+    "open that {thing}",
+    "unfasten the {thing}",
+    "swing open the {thing}"
+   ]
+  },
+  {
+   "id": "close",
+   "verb": "close",
+   "phrases": [
+    "shut the {thing}",
+    "close up the {thing}",
+    "seal the {thing}",
+    "put the lid back on the {thing}",
+    "close that {thing}",
+    "fasten the {thing}",
+    "slam the {thing} shut"
+   ]
+  },
+  {
+   "id": "read",
+   "verb": "read",
+   "phrases": [
+    "read what is written on the {thing}",
+    "read the words on the {thing}",
+    "what does the {thing} say",
+    "look at the writing on the {thing}",
+    "read out the {thing}",
+    "peruse the {thing}",
+    "decipher the {thing}",
+    "skim the {thing}"
+   ]
+  },
+  {
+   "id": "talk",
+   "verb": "talk",
+   "phrases": [
+    "say hello",
+    "talk to the person here",
+    "have a chat",
+    "speak with them",
+    "greet the stranger",
+    "strike up a conversation",
+    "chat with the local",
+    "say hi to them",
+    "introduce myself",
+    "good morning",
+    "talk with {person}",
+    "speak with {person}",
+    "hail {person}"
+   ]
+  },
+  {
+   "id": "ask",
+   "verb": "ask",
+   "phrases": [
+    "ask {person} about {topic}",
+    "what does {person} know about {topic}",
+    "question {person} about the {topic}",
+    "enquire about {topic}",
+    "does anyone know about {topic}",
+    "tell me about {topic}",
+    "quiz {person} on {topic}",
+    "ask about the {topic}",
+    "inquire about {topic}",
+    "what do you know of {topic}"
+   ]
+  },
+  {
+   "id": "map",
+   "verb": "map",
+   "phrases": [
+    "show me the map",
+    "where have i been",
+    "draw a map",
+    "look at the map",
+    "show the area",
+    "show my surroundings on a map",
+    "open the map",
+    "map of the region",
+    "show the world map",
+    "chart the land"
+   ]
+  },
+  {
+   "id": "carve",
+   "verb": "carve",
+   "phrases": [
+    "carve my name here",
+    "scratch a message",
+    "write on the wall",
+    "etch a mark",
+    "leave a message here",
+    "inscribe words here",
+    "engrave a sign",
+    "write my initials"
+   ]
+  },
+  {
+   "id": "name",
+   "verb": "name",
+   "phrases": [
+    "name this place",
+    "call this place something",
+    "give this place a name",
+    "christen this spot",
+    "i'll call this place home",
+    "rename this place"
+   ]
+  },
+  {
+   "id": "wait",
+   "verb": "wait",
+   "phrases": [
+    "wait a while",
+    "pass some time",
+    "hang around",
+    "stay put",
+    "do nothing for a bit",
+    "bide my time",
+    "rest a moment",
+    "linger here",
+    "sit tight",
+    "idle",
+    "i want to rest",
+    "take a break",
+    "catch my breath",
+    "let time pass"
+   ]
+  },
+  {
+   "id": "where",
+   "verb": "where",
+   "phrases": [
+    "where am i",
+    "which region is this",
+    "what place is this",
+    "where is this",
+    "what are my coordinates",
+    "where on earth am i",
+    "tell me where i am",
+    "what's this area called"
+   ]
+  },
+  {
+   "id": "help",
+   "verb": "help",
+   "phrases": [
+    "what can i do",
+    "how do i play",
+    "what commands are there",
+    "list the commands",
+    "i need help",
+    "show the help",
+    "how does this work",
+    "what are my options",
+    "i'm stuck",
+    "instructions please"
+   ]
+  },
+  {
+   "id": "climb",
+   "verb": "climb",
+   "phrases": [
+    "climb up",
+    "scale the slope",
+    "clamber up",
+    "go up the cliff",
+    "ascend",
+    "climb the tree",
+    "scramble up",
+    "shin up"
+   ]
+  },
+  {
+   "id": "enter",
+   "verb": "enter",
+   "phrases": [
+    "go inside",
+    "go in there",
+    "step inside",
+    "descend into it",
+    "enter the cave",
+    "go down into the ruin",
+    "head inside",
+    "walk in",
+    "delve in",
+    "crawl inside"
+   ]
+  },
+  {
+   "id": "drink",
+   "verb": "drink",
+   "phrases": [
+    "have a drink",
+    "drink some water",
+    "quench my thirst",
+    "take a sip",
+    "gulp some water",
+    "drink from the stream",
+    "i'm thirsty",
+    "sip water",
+    "slake my thirst"
+   ]
+  },
+  {
+   "id": "eat",
+   "verb": "eat",
+   "phrases": [
+    "eat the {thing}",
+    "have a bite of the {thing}",
+    "munch on the {thing}",
+    "consume the {thing}",
+    "chew the {thing}",
+    "devour the {thing}",
+    "snack on the {thing}",
+    "gobble the {thing}",
+    "taste the {thing}"
+   ]
+  },
+  {
+   "id": "time",
+   "verb": "time",
+   "phrases": [
+    "what time is it",
+    "what's the hour",
+    "how late is it",
+    "is it day or night",
+    "tell me the time",
+    "what day is it",
+    "check the time",
+    "what season is it"
+   ]
+  },
+  {
+   "id": "search",
+   "verb": "search",
+   "phrases": [
+    "search the area",
+    "look for something hidden",
+    "dig around here",
+    "rummage about",
+    "hunt for secrets",
+    "forage for food",
+    "poke around",
+    "comb the area",
+    "scour the place",
+    "look for traps",
+    "sweep the ground for clues"
+   ]
+  },
+  {
+   "id": "report",
+   "verb": "report",
+   "phrases": [
+    "report this",
+    "report an offensive carving",
+    "flag this message",
+    "complain about this writing",
+    "report abuse"
+   ]
+  },
+  {
+   "id": "burn",
+   "verb": "burn",
+   "phrases": [
+    "set the {thing} on fire",
+    "burn the {thing}",
+    "torch that {thing}",
+    "ignite the {thing}",
+    "put a flame to the {thing}",
+    "light a fire with the {thing}",
+    "incinerate the {thing}",
+    "make the {thing} burn"
+   ]
+  },
+  {
+   "id": "cut",
+   "verb": "cut",
+   "phrases": [
+    "chop the {thing}",
+    "slice up the {thing}",
+    "hack at the {thing}",
+    "saw through the {thing}",
+    "cut the {thing} up",
+    "whittle the {thing}",
+    "carve up the {thing}",
+    "trim the {thing}",
+    "sever the {thing}"
+   ]
+  },
+  {
+   "id": "break",
+   "verb": "break",
+   "phrases": [
+    "smash the {thing}",
+    "break that {thing}",
+    "shatter the {thing}",
+    "crack the {thing}",
+    "bash the {thing} to bits",
+    "wreck the {thing}",
+    "crush the {thing}",
+    "destroy the {thing}"
+   ]
+  },
+  {
+   "id": "light",
+   "verb": "light",
+   "phrases": [
+    "light the {thing}",
+    "kindle the {thing}",
+    "get the {thing} going",
+    "spark the {thing}",
+    "make the {thing} glow",
+    "switch on the {thing}",
+    "turn on the {thing}",
+    "fire up the {thing}"
+   ]
+  },
+  {
+   "id": "douse",
+   "verb": "douse",
+   "phrases": [
+    "put out the {thing}",
+    "extinguish the {thing}",
+    "snuff the {thing}",
+    "blow out the {thing}",
+    "smother the {thing}",
+    "quench the {thing}",
+    "switch off the {thing}",
+    "turn off the {thing}"
+   ]
+  },
+  {
+   "id": "fill",
+   "verb": "fill",
+   "phrases": [
+    "fill the {thing} with water",
+    "top up the {thing}",
+    "fill up the {thing}",
+    "refill the {thing}",
+    "pour water into the {thing}",
+    "load the {thing}"
+   ]
+  },
+  {
+   "id": "empty",
+   "verb": "empty",
+   "phrases": [
+    "empty the {thing}",
+    "pour out the {thing}",
+    "tip out the {thing}",
+    "drain the {thing}",
+    "tip the {thing} over",
+    "spill the {thing}"
+   ]
+  },
+  {
+   "id": "locate",
+   "verb": "locate",
+   "phrases": [
+    "where is the nearest town",
+    "which way to water",
+    "how do i get to {topic}",
+    "find the way to {topic}",
+    "where can i find {topic}",
+    "is there a village nearby",
+    "point me to {topic}",
+    "directions to {topic}",
+    "which way is {topic}",
+    "where should i go"
+   ]
+  },
+  {
+   "id": "alias",
+   "verb": "alias",
+   "phrases": [
+    "make a shortcut",
+    "alias this command",
+    "define a shortcut word",
+    "create an alias"
+   ]
+  },
+  {
+   "id": "unalias",
+   "verb": "unalias",
+   "phrases": [
+    "remove my shortcut",
+    "forget that alias",
+    "delete the alias",
+    "stop using my shortcut"
+   ]
+  },
+  {
+   "id": "hints",
+   "verb": "hints",
+   "phrases": [
+    "turn hints off",
+    "stop the tips",
+    "show hints again",
+    "turn tips on",
+    "no more hints please"
+   ]
+  },
+  {
+   "id": "sleep",
+   "verb": "sleep",
+   "phrases": [
+    "go to sleep",
+    "get some rest",
+    "take a nap",
+    "bed down for the night",
+    "lie down and sleep",
+    "catch some sleep",
+    "make camp",
+    "doze off",
+    "sleep till morning",
+    "i'm tired",
+    "set up camp",
+    "pitch camp for the night",
+    "turn in for the night"
+   ]
+  },
+  {
+   "id": "status",
+   "verb": "status",
+   "phrases": [
+    "how am i doing",
+    "how healthy am i",
+    "check my health",
+    "show my stats",
+    "am i hurt",
+    "how hungry am i",
+    "my condition",
+    "what shape am i in",
+    "show my character"
+   ]
+  },
+  {
+   "id": "journal",
+   "verb": "journal",
+   "phrases": [
+    "read my journal",
+    "what have i done",
+    "show my story so far",
+    "open my diary",
+    "what happened to me",
+    "my adventures so far",
+    "recount my deeds"
+   ]
+  },
+  {
+   "id": "attack",
+   "verb": "attack",
+   "phrases": [
+    "fight the {creature}",
+    "hit the {creature}",
+    "attack that {creature}",
+    "kill the {creature}",
+    "strike the {creature}",
+    "punch the {creature}",
+    "stab the {creature}",
+    "go for the {creature}",
+    "charge the {creature}",
+    "slay the {creature}",
+    "beat up the {creature}",
+    "lunge at the {creature}"
+   ]
+  },
+  {
+   "id": "shoot",
+   "verb": "shoot",
+   "phrases": [
+    "shoot the {creature}",
+    "fire at the {creature}",
+    "loose an arrow at the {creature}",
+    "take a shot at the {creature}",
+    "snipe the {creature}",
+    "aim at the {creature}"
+   ]
+  },
+  {
+   "id": "flee",
+   "verb": "flee",
+   "phrases": [
+    "run away",
+    "get out of here",
+    "escape",
+    "retreat now",
+    "flee for my life",
+    "make a run for it",
+    "back off",
+    "bolt",
+    "get away from it",
+    "scarper"
+   ]
+  },
+  {
+   "id": "use",
+   "verb": "use",
+   "phrases": [
+    "use the {thing}",
+    "cast a spell",
+    "apply the {thing}",
+    "invoke the {thing}",
+    "make use of the {thing}",
+    "try the {thing}",
+    "operate the {thing}",
+    "activate the {thing}"
+   ]
+  },
+  {
+   "id": "wear",
+   "verb": "wear",
+   "phrases": [
+    "put on the {thing}",
+    "wear the {thing}",
+    "don the {thing}",
+    "dress in the {thing}",
+    "slip on the {thing}",
+    "try on the {thing}"
+   ]
+  },
+  {
+   "id": "wield",
+   "verb": "wield",
+   "phrases": [
+    "hold the {thing} ready",
+    "wield the {thing}",
+    "equip the {thing}",
+    "ready my {thing}",
+    "draw the {thing}",
+    "arm myself with the {thing}",
+    "brandish the {thing}"
+   ]
+  },
+  {
+   "id": "remove",
+   "verb": "remove",
+   "phrases": [
+    "take off the {thing}",
+    "unequip the {thing}",
+    "stow the {thing}",
+    "doff the {thing}",
+    "put away the {thing}",
+    "sheathe the {thing}"
+   ]
+  },
+  {
+   "id": "unlock",
+   "verb": "unlock",
+   "phrases": [
+    "unlock the {thing}",
+    "pick the lock",
+    "force the {thing} open",
+    "jimmy the {thing}",
+    "open the lock",
+    "use a key on the {thing}"
+   ]
+  },
+  {
+   "id": "lock",
+   "verb": "lock",
+   "phrases": [
+    "lock the {thing}",
+    "lock it up",
+    "secure the {thing}",
+    "bolt the {thing}"
+   ]
+  },
+  {
+   "id": "make",
+   "verb": "make",
+   "phrases": [
+    "craft something",
+    "make a {thing}",
+    "build a {thing}",
+    "cook some food",
+    "brew a potion",
+    "forge a {thing}",
+    "put together a {thing}",
+    "assemble a {thing}",
+    "create a {thing}",
+    "sew a {thing}"
+   ]
+  },
+  {
+   "id": "recipes",
+   "verb": "recipes",
+   "phrases": [
+    "what can i make",
+    "what can i craft",
+    "show the recipes",
+    "how do i make things",
+    "list what i can build",
+    "crafting recipes"
+   ]
+  },
+  {
+   "id": "buy",
+   "verb": "buy",
+   "phrases": [
+    "buy a {ware}",
+    "purchase the {ware}",
+    "i want to buy {ware}",
+    "get me a {ware}",
+    "pay for a {ware}",
+    "shop for a {ware}",
+    "acquire a {ware}",
+    "i'll take a {ware}"
+   ]
+  },
+  {
+   "id": "sell",
+   "verb": "sell",
+   "phrases": [
+    "sell the {thing}",
+    "trade away my {thing}",
+    "get money for the {thing}",
+    "flog the {thing}",
+    "pawn the {thing}",
+    "offload the {thing}",
+    "sell my {thing}"
+   ]
+  },
+  {
+   "id": "wares",
+   "verb": "wares",
+   "phrases": [
+    "what's for sale",
+    "what do you sell",
+    "show me your goods",
+    "what can i buy here",
+    "browse the shop",
+    "let me see the stock",
+    "price list",
+    "what have you got"
+   ]
+  },
+  {
+   "id": "give",
+   "verb": "give",
+   "phrases": [
+    "give the {thing} to {person}",
+    "hand {person} the {thing}",
+    "offer the {thing} to {person}",
+    "present the {thing}",
+    "donate the {thing}",
+    "pass the {thing} to {person}"
+   ]
+  },
+  {
+   "id": "train",
+   "verb": "train",
+   "phrases": [
+    "teach me",
+    "learn a skill",
+    "train with {person}",
+    "practise my skills",
+    "take lessons",
+    "get some training",
+    "improve my skill"
+   ]
+  },
+  {
+   "id": "vow",
+   "verb": "vow",
+   "phrases": [
+    "take a vow",
+    "swear an oath",
+    "make a promise",
+    "pledge myself",
+    "i swear",
+    "commit to a vow"
+   ]
+  },
+  {
+   "id": "quests",
+   "verb": "quests",
+   "phrases": [
+    "any jobs",
+    "is there work for me",
+    "what needs doing",
+    "any tasks",
+    "do you need help",
+    "show my quests",
+    "any errands",
+    "what quests are there"
+   ]
+  },
+  {
+   "id": "accept",
+   "verb": "accept",
+   "phrases": [
+    "i'll do it",
+    "accept the job",
+    "agree to help",
+    "take the job",
+    "yes i'll help",
+    "count me in",
+    "sign me up"
+   ]
+  },
+  {
+   "id": "news",
+   "verb": "news",
+   "phrases": [
+    "any news",
+    "what's the gossip",
+    "heard any rumours",
+    "what's new around here",
+    "what are people saying",
+    "tell me the news",
+    "what's the word in town",
+    "any tidings"
+   ]
+  },
+  {
+   "id": "laws",
+   "verb": "laws",
+   "phrases": [
+    "what are the laws",
+    "what is forbidden here",
+    "tell me the rules",
+    "what's the law here",
+    "what's illegal",
+    "is it legal to carry a weapon",
+    "what are the local laws"
+   ]
+  },
+  {
+   "id": "standing",
+   "verb": "standing",
+   "phrases": [
+    "what's my reputation",
+    "how do people see me",
+    "am i famous",
+    "what do the factions think of me",
+    "my renown",
+    "how well known am i",
+    "what is my standing"
+   ]
+  },
+  {
+   "id": "work",
+   "verb": "work",
+   "phrases": [
+    "get a job",
+    "earn some money",
+    "do some work",
+    "work a shift",
+    "find paid work",
+    "labour for coin",
+    "earn a wage",
+    "make some money"
+   ]
+  },
+  {
+   "id": "sneak",
+   "verb": "sneak",
+   "phrases": [
+    "move quietly",
+    "sneak around",
+    "creep along",
+    "hide in the shadows",
+    "go stealthily",
+    "stay out of sight",
+    "tiptoe",
+    "skulk about",
+    "be stealthy"
+   ]
+  },
+  {
+   "id": "steal",
+   "verb": "steal",
+   "phrases": [
+    "steal from them",
+    "pick their pocket",
+    "pilfer something",
+    "swipe their purse",
+    "rob {person}",
+    "nick something",
+    "lift their purse",
+    "thieve"
+   ]
+  },
+  {
+   "id": "disarm",
+   "verb": "disarm",
+   "phrases": [
+    "disarm the trap",
+    "defuse it",
+    "disable the trap",
+    "make the trap safe",
+    "dismantle the trap",
+    "neutralise the trap"
+   ]
+  },
+  {
+   "id": "remember",
+   "verb": "remember",
+   "phrases": [
+    "who am i",
+    "remember my past",
+    "recall where i came from",
+    "what is my history",
+    "try to remember",
+    "think back",
+    "my memories",
+    "where do i come from"
+   ]
+  },
+  {
+   "id": "history",
+   "verb": "history",
+   "phrases": [
+    "what happened here",
+    "tell me the history",
+    "read the chronicle",
+    "the history of this realm",
+    "what are the old stories",
+    "past events of the kingdom",
+    "recent history"
+   ]
+  },
+  {
+   "id": "pay",
+   "verb": "pay",
+   "phrases": [
+    "pay my fine",
+    "settle my debts",
+    "pay the bounty",
+    "pay what i owe",
+    "pay the upkeep",
+    "clear my fine",
+    "pay off my debt"
+   ]
+  },
+  {
+   "id": "set",
+   "verb": "set",
+   "phrases": [
+    "set a snare",
+    "lay a trap",
+    "set the {thing}",
+    "put down a snare",
+    "lay a snare here",
+    "rig a trap"
+   ]
+  },
+  {
+   "id": "home",
+   "verb": "home",
+   "phrases": [
+    "where is my house",
+    "show my property",
+    "my home",
+    "do i own a house",
+    "check on my house",
+    "go home",
+    "my place"
+   ]
+  }
+ ]
+}

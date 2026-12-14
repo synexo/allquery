@@ -1,0 +1,567 @@
+{
+  "$schema": "../../schemas/cultures.schema.json",
+  "pack": "core",
+  "kind": "cultures",
+  "since": 4,
+  "description": "Cultures: peoples with their own names, greetings, customs, taboos, food, dress, music and building style. A realm has one; borders blend.",
+  "entries": [
+    {
+      "id": "velish",
+      "name": "Velish",
+      "genres": {
+        "high-fantasy": 3,
+        "wild": 1
+      },
+      "sounds": {
+        "onset": [
+          "v",
+          "l",
+          "th",
+          "m",
+          "s",
+          "r",
+          "b",
+          "d",
+          "c"
+        ],
+        "vowel": [
+          "e",
+          "a",
+          "i",
+          "ae",
+          "o"
+        ],
+        "coda": [
+          "l",
+          "n",
+          "r",
+          "th",
+          "s",
+          "",
+          "",
+          ""
+        ],
+        "syllables": [
+          2,
+          2
+        ],
+        "place": [
+          "mark",
+          "ford",
+          "wick",
+          "dale",
+          "mere"
+        ],
+        "person": [
+          "",
+          "",
+          "a",
+          "en"
+        ]
+      },
+      "greeting": [
+        "Fair winds to you.",
+        "Be welcome by the river.",
+        "Peace on your road."
+      ],
+      "custom": "A ribbon is tied above every door for luck.",
+      "taboo": {
+        "act": "break-law",
+        "line": "Among the Velish, a broken law shames the whole house."
+      },
+      "food": [
+        "bread",
+        "cheese"
+      ],
+      "dress": "blue wool cloaks",
+      "music": "reed pipes",
+      "art": {
+        "roof": "peaked",
+        "pattern": "stripes",
+        "tint": "#5c6fa8",
+        "wall": "#c9b48c"
+      }
+    },
+    {
+      "id": "orrin",
+      "name": "Orrin",
+      "genres": {
+        "high-fantasy": 2,
+        "wild": 2
+      },
+      "sounds": {
+        "onset": [
+          "g",
+          "k",
+          "dr",
+          "br",
+          "h",
+          "t",
+          "gr"
+        ],
+        "vowel": [
+          "o",
+          "u",
+          "a",
+          "oa"
+        ],
+        "coda": [
+          "rn",
+          "k",
+          "g",
+          "m",
+          "ll",
+          ""
+        ],
+        "syllables": [
+          1,
+          2
+        ],
+        "place": [
+          "holm",
+          "crag",
+          "stead",
+          "tor"
+        ],
+        "person": [
+          "",
+          "ach",
+          "o"
+        ]
+      },
+      "greeting": [
+        "Hearth and hold.",
+        "Sit, there's room by the fire.",
+        "Well met on the hill."
+      ],
+      "custom": "Stones are piled by the door, one for each grandparent.",
+      "taboo": {
+        "act": "steal",
+        "line": "The Orrin say a thief steals from the dead as well as the living."
+      },
+      "food": [
+        "cheese",
+        "cooked meat"
+      ],
+      "dress": "plaid wraps",
+      "music": "drums",
+      "art": {
+        "roof": "round",
+        "pattern": "checks",
+        "tint": "#7a8a5a",
+        "wall": "#8f877a"
+      }
+    },
+    {
+      "id": "sunmarch",
+      "name": "Sunmarch",
+      "genres": {
+        "high-fantasy": 2
+      },
+      "sounds": {
+        "onset": [
+          "s",
+          "z",
+          "q",
+          "al",
+          "n",
+          "h",
+          "sh"
+        ],
+        "vowel": [
+          "a",
+          "i",
+          "aa",
+          "ei"
+        ],
+        "coda": [
+          "r",
+          "d",
+          "n",
+          "m",
+          "sh",
+          ""
+        ],
+        "syllables": [
+          2,
+          3
+        ],
+        "place": [
+          "abad",
+          "ira",
+          "esh",
+          "un"
+        ],
+        "person": [
+          "",
+          "a",
+          "ir"
+        ]
+      },
+      "greeting": [
+        "The sun keep you.",
+        "Shade and water to you.",
+        "May your well never run dry."
+      ],
+      "custom": "Every doorway is painted with a golden eye.",
+      "taboo": {
+        "act": "attack-person",
+        "line": "In the Sunmarch, raising a hand to another under the sun is a crime against the sky."
+      },
+      "food": [
+        "bread",
+        "apple"
+      ],
+      "dress": "white linen",
+      "music": "bells",
+      "art": {
+        "roof": "dome",
+        "pattern": "dots",
+        "tint": "#d4a64a",
+        "wall": "#e6d6b0"
+      }
+    },
+    {
+      "id": "rustborn",
+      "name": "Rustborn",
+      "genres": {
+        "post-apocalypse": 3
+      },
+      "sounds": {
+        "onset": [
+          "k",
+          "z",
+          "r",
+          "j",
+          "t",
+          "v",
+          "sk"
+        ],
+        "vowel": [
+          "a",
+          "o",
+          "i",
+          "e"
+        ],
+        "coda": [
+          "x",
+          "k",
+          "z",
+          "t",
+          "ck",
+          ""
+        ],
+        "syllables": [
+          1,
+          2
+        ],
+        "place": [
+          "yard",
+          "stack",
+          "pit",
+          "works"
+        ],
+        "person": [
+          "",
+          "o",
+          "y"
+        ]
+      },
+      "greeting": [
+        "Still breathing? Good.",
+        "Caps or trade, friend?",
+        "Mind the wire."
+      ],
+      "custom": "Hubcaps hang on the walls, each scratched with a name.",
+      "taboo": {
+        "act": "steal",
+        "line": "Rustborn hang water thieves from the gate."
+      },
+      "food": [
+        "canned beans",
+        "ration bar"
+      ],
+      "dress": "patched leathers",
+      "music": "oil-drum drumming",
+      "art": {
+        "roof": "flat",
+        "pattern": "zigzag",
+        "tint": "#a0522d",
+        "wall": "#7d6b5a"
+      }
+    },
+    {
+      "id": "dustwalker",
+      "name": "Dustwalker",
+      "genres": {
+        "post-apocalypse": 2,
+        "wild": 1
+      },
+      "sounds": {
+        "onset": [
+          "d",
+          "s",
+          "w",
+          "m",
+          "n",
+          "t",
+          "h"
+        ],
+        "vowel": [
+          "u",
+          "a",
+          "e",
+          "ai"
+        ],
+        "coda": [
+          "n",
+          "sh",
+          "l",
+          "s",
+          ""
+        ],
+        "syllables": [
+          2,
+          2
+        ],
+        "place": [
+          "camp",
+          "well",
+          "rest",
+          "drift"
+        ],
+        "person": [
+          "",
+          "u",
+          "an"
+        ]
+      },
+      "greeting": [
+        "Water before words.",
+        "The road was long; sit.",
+        "Dust off, traveller."
+      ],
+      "custom": "Tents face the way the wind will blow tomorrow.",
+      "taboo": {
+        "act": "kill-person",
+        "line": "A Dustwalker who spills blood in camp is sent out without water."
+      },
+      "food": [
+        "ration bar",
+        "berries"
+      ],
+      "dress": "sand-coloured robes and goggles",
+      "music": "throat singing",
+      "art": {
+        "roof": "tent",
+        "pattern": "stripes",
+        "tint": "#c2a070",
+        "wall": "#b89a72"
+      }
+    },
+    {
+      "id": "vaultkin",
+      "name": "Vaultkin",
+      "genres": {
+        "post-apocalypse": 2
+      },
+      "sounds": {
+        "onset": [
+          "b",
+          "p",
+          "n",
+          "m",
+          "l",
+          "c"
+        ],
+        "vowel": [
+          "e",
+          "i",
+          "y",
+          "o"
+        ],
+        "coda": [
+          "n",
+          "x",
+          "r",
+          "l",
+          "t"
+        ],
+        "syllables": [
+          2,
+          2
+        ],
+        "place": [
+          "vault",
+          "deep",
+          "core",
+          "shelter"
+        ],
+        "person": [
+          "",
+          "e",
+          "in"
+        ]
+      },
+      "greeting": [
+        "Clean air to you.",
+        "Scan clean? Come in.",
+        "Door's open, for now."
+      ],
+      "custom": "Everyone wears a numbered tag on a chain.",
+      "taboo": {
+        "act": "break-law",
+        "line": "Vaultkin keep their rules by the letter; breaking one is unforgivable."
+      },
+      "food": [
+        "ration bar",
+        "canned beans"
+      ],
+      "dress": "faded blue jumpsuits",
+      "music": "crackling radio songs",
+      "art": {
+        "roof": "dome",
+        "pattern": "checks",
+        "tint": "#4a7a8c",
+        "wall": "#8a9aa0"
+      }
+    },
+    {
+      "id": "fenfolk",
+      "name": "Fenfolk",
+      "genres": {
+        "wild": 2
+      },
+      "sounds": {
+        "onset": [
+          "f",
+          "w",
+          "h",
+          "n",
+          "l",
+          "r"
+        ],
+        "vowel": [
+          "e",
+          "i",
+          "ea",
+          "u"
+        ],
+        "coda": [
+          "n",
+          "l",
+          "th",
+          "sh",
+          ""
+        ],
+        "syllables": [
+          1,
+          2
+        ],
+        "place": [
+          "fen",
+          "mere",
+          "hithe",
+          "moss"
+        ],
+        "person": [
+          "",
+          "a",
+          "ie"
+        ]
+      },
+      "greeting": [
+        "The water knows you.",
+        "Mind the soft ground.",
+        "Come dry, go dry."
+      ],
+      "custom": "Eel traps and charms of reed hang from every eave.",
+      "taboo": {
+        "act": "kill-creature",
+        "line": "The Fenfolk hold that every beast has a spirit; killing one needlessly angers them."
+      },
+      "food": [
+        "berries",
+        "bread"
+      ],
+      "dress": "reed capes",
+      "music": "bone flutes",
+      "art": {
+        "roof": "thatch",
+        "pattern": "plain",
+        "tint": "#5a7a4a",
+        "wall": "#8a7a5a"
+      }
+    },
+    {
+      "id": "greenhollow",
+      "name": "Greenhollow",
+      "genres": {
+        "wild": 2,
+        "high-fantasy": 1
+      },
+      "sounds": {
+        "onset": [
+          "b",
+          "p",
+          "t",
+          "m",
+          "w",
+          "f"
+        ],
+        "vowel": [
+          "i",
+          "o",
+          "e",
+          "oo"
+        ],
+        "coda": [
+          "b",
+          "p",
+          "ll",
+          "m",
+          "n",
+          ""
+        ],
+        "syllables": [
+          2,
+          2
+        ],
+        "place": [
+          "bottom",
+          "hollow",
+          "combe",
+          "field"
+        ],
+        "person": [
+          "",
+          "in",
+          "o"
+        ]
+      },
+      "greeting": [
+        "Good morrow, and mind the hens.",
+        "Tea's on, if you want it.",
+        "Wipe your boots, friend."
+      ],
+      "custom": "Every cottage keeps a beehive by the gate.",
+      "taboo": {
+        "act": "steal",
+        "line": "In Greenhollow a thief is never asked to tea again."
+      },
+      "food": [
+        "apple",
+        "cheese",
+        "bread"
+      ],
+      "dress": "green waistcoats",
+      "music": "fiddles",
+      "art": {
+        "roof": "thatch",
+        "pattern": "dots",
+        "tint": "#6a9a4a",
+        "wall": "#d8c8a0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/traps.schema.json",
+  "pack": "core",
+  "kind": "traps",
+  "since": 4,
+  "description": "Traps and defences: hidden things that trigger by rule when you walk in. Where they lie is in the secret layer, so a seed cannot spoil them. SEARCH finds them; DISARM makes them safe.",
+  "entries": [
+    {
+      "id": "pit",
+      "word": "covered pit",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "damage": 4,
+      "type": "kinetic",
+      "notice": 3,
+      "chance": 0.1,
+      "hidden": "The floor here sounds hollow.",
+      "sprung": "The ground gives way and you fall into a pit!",
+      "disarmed": "You mark the pit's edges and lay a plank across.",
+      "line": "A pit lies open here."
+    },
+    {
+      "id": "snare",
+      "word": "snare",
+      "genres": [
+        "wild",
+        "high-fantasy"
+      ],
+      "damage": 2,
+      "type": "kinetic",
+      "notice": 2,
+      "chance": 0.08,
+      "hidden": "A loop of cord lies half buried in the leaves.",
+      "sprung": "A noose whips tight around your ankle!",
+      "disarmed": "You cut the snare's cord.",
+      "line": "A sprung snare dangles here."
+    },
+    {
+      "id": "rune-ward",
+      "word": "rune ward",
+      "genres": [
+        "high-fantasy"
+      ],
+      "damage": 5,
+      "type": "fire",
+      "notice": 4,
+      "chance": 0.08,
+      "hidden": "Faint scratches on the stone form a pattern.",
+      "sprung": "A rune flares under your foot and fire bursts up!",
+      "disarmed": "You scrape through the rune; its light dies.",
+      "line": "A burnt-out rune scars the floor."
+    },
+    {
+      "id": "tripwire-mine",
+      "word": "tripwire mine",
+      "genres": [
+        "post-apocalypse"
+      ],
+      "damage": 6,
+      "type": "fire",
+      "notice": 3,
+      "chance": 0.1,
+      "hidden": "A thin wire glints at ankle height.",
+      "sprung": "Click. The mine goes off with a roar!",
+      "disarmed": "You pinch the wire and unscrew the old mine's fuse.",
+      "line": "A blackened crater marks where a mine went off."
+    }
+  ]
+}

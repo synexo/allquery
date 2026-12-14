@@ -60,6 +60,17 @@ export interface Life {
   journalFolded?: number;
   /** Quests taken on, newest last. */
   quests?: QuestRecord[];
+  // ----- stage 4 -----
+  /** Moving quietly (the sneak verb), until they act openly. */
+  sneaking?: boolean;
+  /** An illness they carry: the disease, and the clock time it runs out. */
+  sick?: { disease: string; until: number; since: number };
+  /** Traps they have spotted (room keys), so they step around them. */
+  traps?: Record<string, 1>;
+  /** Facts of their own past they have discovered (backstory, home, kin). */
+  past?: string[];
+  /** The last room the tick looked at for traps and arrivals. */
+  lastTick?: string;
 }
 
 /** A quest a player took on: a real need of a real person (packs/needs). */

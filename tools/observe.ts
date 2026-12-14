@@ -3,7 +3,7 @@
  * one room at a given generator version, with no deltas. Snapshot and golden
  * tests record this; engine-only, so it also runs in browsers.
  */
-import { createGame, newSave, manualClock, hashValue, renderPixels, WORLD_EPOCH_MS, type Registry, type System } from '../engine/index.js';
+import { createGame, newSave, manualClock, hashValue, renderScene, artKit, WORLD_EPOCH_MS, type Registry, type System } from '../engine/index.js';
 
 /** Noon on day 0, so lighting is the same in every observation. */
 export const OBSERVE_CLOCK_MS = WORLD_EPOCH_MS + 30 * 60 * 1000;
@@ -27,7 +27,7 @@ export function observe(registry: Registry, systems: System[], seed: string, key
   const rm = g.world.room(x, y, z);
   const lines = g.ctx.describe(true).map((l) => l.t + ': ' + l.s);
   const sc = g.scene();
-  const buf = renderPixels(sc as never);
+  const buf = renderScene(sc, artKit(registry));
   let ph = 0x811c9dc5;
   for (let i = 0; i < buf.length; i++) ph = Math.imul(ph ^ (buf[i]! & 0xff), 0x01000193) >>> 0;
   const exits: Record<string, string> = {};

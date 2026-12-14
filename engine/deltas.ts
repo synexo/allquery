@@ -67,7 +67,13 @@ export type DeltaBody =
    * ('sink:<name>'); any other account can never go below zero, so a payment
    * can't be made twice or from nothing.
    */
-  | { op: 'pay'; from: string; to: string; amount: number; cur: string; why?: string };
+  | { op: 'pay'; from: string; to: string; amount: number; cur: string; why?: string; at?: string }
+  /** Version 4: something a character did that others may hear of (packs/deeds). `at` is the room. */
+  | { op: 'deed'; act: string; who: string; at: string; what: string; place: string }
+  /** Version 4: a notable event of a realm's coarse history (the world clock writes these, once each). */
+  | { op: 'history'; realm: string; day: number; kind: string; key: string; text: string }
+  /** Version 4: how an unwatched actor's journey turned out, fixed the first time anyone saw it. */
+  | { op: 'resolve'; actor: string; epoch: number; outcome: string; index?: number };
 
 export type Delta = (DeltaBody | { op: string; [k: string]: unknown }) & Partial<Envelope>;
 type Of<O extends DeltaBody['op']> = Extract<DeltaBody, { op: O }> & Partial<Envelope>;
