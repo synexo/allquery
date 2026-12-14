@@ -1,0 +1,188 @@
+{
+  "name": "version 6 verbs: production, machines, banks, black markets, war, vessels, breeding, bindings, aging, songs and prophecy with nobody near",
+  "seed": "allquery-1",
+  "version": 6,
+  "steps": [
+    {
+      "send": "goods",
+      "expect": [
+        "There is no town here to trade with."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "sabotage farm",
+      "expect": [
+        "There is nothing here to wreck."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "power",
+      "expect": [
+        "There is no machine here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "connect north",
+      "expect": [
+        "There is no machine here to connect."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "account",
+      "expect": [
+        "There is no bank here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "borrow 10",
+      "expect": [
+        "There is no bank here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "fence",
+      "expect": [
+        "Nobody here buys on the quiet."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "war",
+      "expect": [
+        "at peace with its neighbours"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "enlist",
+      "expect": [
+        "There is no battle to join here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "hull",
+      "expect": [
+        "You have no vehicle here."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "fire",
+      "expect": [
+        "You have no guns to fire."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "breed",
+      "expect": [
+        "You need two animals of the same kind"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "summon",
+      "expect": [
+        "Summon what?",
+        "spirit wolf"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "animate stone golem",
+      "expect": [
+        "3 pieces of stone"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "recharge",
+      "expect": [
+        "You have no construct to recharge."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "age",
+      "expect": [
+        "years old"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "songs",
+      "expect": [
+        "Songs are sung in towns."
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    },
+    {
+      "send": "prophecy",
+      "expect": [
+        "Find a seer"
+      ],
+      "expectNot": [
+        "undefined",
+        "NaN"
+      ]
+    }
+  ]
+}

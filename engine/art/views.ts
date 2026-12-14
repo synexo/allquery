@@ -28,6 +28,8 @@ export interface PortraitSpec {
   mood: number; genre: string | null; tint: string | null;
   /** The version of the place they were met in (stage 5); absent means 4. */
   v?: number;
+  /** Stage 6, your own reflection: skin, hair (null for none) and eye colours as #rrggbb. */
+  skin?: string; hair?: string | null; eyes?: string | null;
 }
 export type ArtSpec = MapSpec | CloseupSpec | PortraitSpec;
 
@@ -86,18 +88,21 @@ export function renderCloseup(c: CloseupSpec, kit: ArtKit, frame = 0): { w: numb
 export function portraitLayers(p: PortraitSpec, kit: ArtKit): string[] {
   const h = h32(p.id);
   const pick = (layer: string, n: number) => { const opts = kit.kit('portrait').filter((x) => x.layer === layer); return opts.length ? opts[(h >>> n) % opts.length]!.id : null; };
-  const hat = p.body === 'armour' ? 'portrait:hat:helm' : p.body === 'robe' ? 'portrait:hat:hood' : p.body === 'rags' ? ((h & 1) ? 'portrait:hat:mask' : 'portrait:hat:scarf') : ((h & 2) ? 'portrait:hat:cap' : 'portrait:hat:none');
+  let hat = p.body === 'armour' ? 'portrait:hat:helm' : p.body === 'robe' ? 'portrait:hat:hood' : p.body === 'rags' ? ((h & 1) ? 'portrait:hat:mask' : 'portrait:hat:scarf') : ((h & 2) ? 'portrait:hat:cap' : 'portrait:hat:none');
+  if (p.hair === null) hat = 'portrait:hat:none';
   const mouth = p.mood > 0 ? 'portrait:mouth:smile' : p.mood < 0 ? 'portrait:mouth:frown' : 'portrait:mouth:flat';
-  return ['portrait:collar', pick('face', 0), pick('eyes', 3), mouth, pick('hair', 6), hat].filter((x): x is string => !!x && !!kit.part(x));
+  const hair = p.hair === null ? 'portrait:hair:bald' : pick('hair', 6);
+  return ['portrait:collar', pick('face', 0), pick('eyes', 3), mouth, hair, hat].filter((x): x is string => !!x && !!kit.part(x));
 }
 
 export function renderPortrait(p: PortraitSpec, kit: ArtKit): { w: number; h: number; d: Uint8ClampedArray } {
   const cv = new Canvas(ART_SIZE, ART_SIZE), G = kit.genre(p.genre), P = kit.people(), h = h32(p.id);
   const tint: RGB = p.tint ? hex(p.tint) : G.accent;
   for (let y = 0; y < ART_SIZE; y++) for (let x = 0; x < ART_SIZE; x++) cv.set(x, y, mix(mix(tint, [20, 18, 24], 0.55), [0, 0, 0], y / (ART_SIZE * 2.5)));
-  const skin = P.skin[h % P.skin.length]!;
-  const pt = paint({ s: p.ill ? mix(skin, [120, 170, 90], 0.45) : skin, h: P.hair[(h >>> 4) % P.hair.length]!, c: P.cloak[p.cloak % P.cloak.length] ?? P.cloak[0]!, a: tint, ramp: kit.ramp(['metal']) });
-  for (const id of portraitLayers(p, kit)) stamp(cv, kit.part(id)!, 0, 0, pt, { scale: 3, anchor: 'topleft' });
+  const skin = p.skin ? hex(p.skin) : P.skin[h % P.skin.length]!;
+  const pt = paint({ s: p.ill ? mix(skin, [120, 170, 90], 0.45) : skin, h: p.hair ? hex(p.hair) : P.hair[(h >>> 4) % P.hair.length]!, c: P.cloak[p.cloak % P.cloak.length] ?? P.cloak[0]!, a: tint, ramp: kit.ramp(['metal']) });
+  const eyes = p.eyes ? paint({ ...pt, k: hex(p.eyes) }) : pt;
+  for (const id of portraitLayers(p, kit)) stamp(cv, kit.part(id)!, 0, 0, id.startsWith('portrait:eyes:') ? eyes : pt, { scale: 3, anchor: 'topleft' });
   if (p.ill) { const O = kit.part('overlay:sick'); if (O) stamp(cv, O, 30, 2, paint({ g: [150, 210, 90] }), { scale: 2, anchor: 'topleft' }); }
   return { w: cv.w, h: cv.h, d: cv.d };
 }

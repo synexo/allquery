@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 6,
+  "description": "Tags of looks (version 6).",
+  "entries": [
+    {
+      "id": "reflective",
+      "description": "You can see yourself in it: the first time you do, you may keep or change what you are."
+    }
+  ]
+}

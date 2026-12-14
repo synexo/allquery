@@ -39,7 +39,7 @@ export interface StructureDef extends Entry { makes: string; needs: { tags: stri
 export const REPAIR_WOOD = 2;
 
 const weekOf = (c: GameContext) => Math.floor(worldDay(c.clock.now()) / 7);
-const structures = (c: GameContext) => c.registry.all<StructureDef>('structures');
+const structures = (c: GameContext) => c.registry.all<StructureDef>('structures').filter((S) => (S as StructureDef & { since: number }).since <= c.version);
 
 /** Structures that suit this place: no genre limit, or the room's genre among them. */
 function suited(c: GameContext): StructureDef[] {
@@ -122,7 +122,14 @@ function demolish(c: GameContext, i: Intent): Line[] {
   return say('You take the ' + o.name + ' down. What it was made of lies here again.');
 }
 
+/**
+ * Later systems that mend other things (wrecked producers, a ship's hull) take the repair verb through here:
+ * each returns null when it isn't its business, and the first answer wins.
+ */
+export const repairHooks: ((c: GameContext, i: Intent) => Line[] | null)[] = [];
+
 function repair(c: GameContext, i: Intent): Line[] {
+  if (c.version >= 6) for (const h of repairHooks) { const r = h(c, i); if (r) return r; }
   if (!v5(c)) return say('There is nothing here to repair.');
   const H = builtHomeHere(c);
   if (!H) return say(i.text ? 'There is nothing here you could repair.' : 'Repair what?');

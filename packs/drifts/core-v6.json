@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/drifts.schema.json",
+  "pack": "core",
+  "kind": "drifts",
+  "since": 6,
+  "description": "How a song about a player changes each year in the telling (version 6), systems/legends.ts.",
+  "entries": [
+    {
+      "id": "grows",
+      "field": "what",
+      "weight": 3,
+      "line": ", and a dozen more besides"
+    },
+    {
+      "id": "stranger",
+      "field": "who",
+      "weight": 2,
+      "line": "a stranger from far away"
+    },
+    {
+      "id": "titled",
+      "field": "who",
+      "weight": 2,
+      "line": "the one they call by their title"
+    },
+    {
+      "id": "moved",
+      "field": "where",
+      "weight": 2,
+      "line": "the place moves to a neighbouring land"
+    },
+    {
+      "id": "long-ago",
+      "field": "when",
+      "weight": 2,
+      "line": "long ago"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "$schema": "../../schemas/charters.schema.json",
+  "pack": "core",
+  "kind": "charters",
+  "since": 6,
+  "description": "Money rules of each kind of government (version 6, realms drawn at 6 or later): the toll on roads into the realm, whether it keeps a bank and at what weekly interest (percent), goods it outlaws (one is drawn per realm), and how often its border guards search travellers.",
+  "entries": [
+    {
+      "id": "kingdom",
+      "government": "kingdom",
+      "toll": 2,
+      "bank": true,
+      "rate": 2,
+      "contraband": [
+        "magic",
+        "weapon"
+      ],
+      "search": 0.4
+    },
+    {
+      "id": "theocracy",
+      "government": "theocracy",
+      "toll": 1,
+      "bank": false,
+      "rate": 0,
+      "contraband": [
+        "magic",
+        "tech",
+        "drink"
+      ],
+      "search": 0.5
+    },
+    {
+      "id": "free-towns",
+      "government": "free-towns",
+      "toll": 1,
+      "bank": true,
+      "rate": 1,
+      "contraband": [],
+      "search": 0.1
+    },
+    {
+      "id": "warlord",
+      "government": "warlord",
+      "toll": 4,
+      "bank": false,
+      "rate": 0,
+      "contraband": [
+        "weapon"
+      ],
+      "search": 0.3
+    },
+    {
+      "id": "scrap-council",
+      "government": "scrap-council",
+      "toll": 1,
+      "bank": true,
+      "rate": 3,
+      "contraband": [
+        "holy"
+      ],
+      "search": 0.2
+    },
+    {
+      "id": "ai-council",
+      "government": "ai-council",
+      "toll": 2,
+      "bank": true,
+      "rate": 1,
+      "contraband": [
+        "magic",
+        "holy"
+      ],
+      "search": 0.6
+    },
+    {
+      "id": "moot",
+      "government": "moot",
+      "toll": 0,
+      "bank": false,
+      "rate": 0,
+      "contraband": [],
+      "search": 0
+    },
+    {
+      "id": "polis-league",
+      "government": "polis-league",
+      "toll": 1,
+      "bank": true,
+      "rate": 1,
+      "contraband": [
+        "weapon"
+      ],
+      "search": 0.3
+    },
+    {
+      "id": "jarldom",
+      "government": "jarldom",
+      "toll": 2,
+      "bank": false,
+      "rate": 0,
+      "contraband": [],
+      "search": 0.2
+    },
+    {
+      "id": "county",
+      "government": "county",
+      "toll": 1,
+      "bank": true,
+      "rate": 2,
+      "contraband": [
+        "magic"
+      ],
+      "search": 0.3
+    },
+    {
+      "id": "governorate",
+      "government": "governorate",
+      "toll": 2,
+      "bank": true,
+      "rate": 2,
+      "contraband": [
+        "drink",
+        "weapon"
+      ],
+      "search": 0.5
+    },
+    {
+      "id": "territory",
+      "government": "territory",
+      "toll": 1,
+      "bank": true,
+      "rate": 3,
+      "contraband": [],
+      "search": 0.1
+    },
+    {
+      "id": "brethren",
+      "government": "brethren",
+      "toll": 0,
+      "bank": false,
+      "rate": 0,
+      "contraband": [
+        "holy"
+      ],
+      "search": 0.1
+    },
+    {
+      "id": "corporate-zone",
+      "government": "corporate-zone",
+      "toll": 3,
+      "bank": true,
+      "rate": 4,
+      "contraband": [
+        "magic",
+        "weapon"
+      ],
+      "search": 0.6
+    },
+    {
+      "id": "process",
+      "government": "process",
+      "toll": 1,
+      "bank": true,
+      "rate": 1,
+      "contraband": [
+        "magic",
+        "holy"
+      ],
+      "search": 0.7
+    },
+    {
+      "id": "viceroyalty",
+      "government": "viceroyalty",
+      "toll": 2,
+      "bank": true,
+      "rate": 2,
+      "contraband": [
+        "tech"
+      ],
+      "search": 0.4
+    },
+    {
+      "id": "harmony",
+      "government": "harmony",
+      "toll": 0,
+      "bank": true,
+      "rate": 0,
+      "contraband": [
+        "weapon",
+        "drink"
+      ],
+      "search": 0.3
+    },
+    {
+      "id": "assembly",
+      "government": "assembly",
+      "toll": 1,
+      "bank": true,
+      "rate": 1,
+      "contraband": [],
+      "search": 0.2
+    },
+    {
+      "id": "shelter-command",
+      "government": "shelter-command",
+      "toll": 2,
+      "bank": false,
+      "rate": 0,
+      "contraband": [
+        "drink",
+        "magic"
+      ],
+      "search": 0.6
+    }
+  ]
+}

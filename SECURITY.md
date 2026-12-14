@@ -38,6 +38,12 @@ What each system keeps secret:
 | Legends, art, feast days, titles, first finders (stage 5) | nothing | they are meant to be told and shared |
 | Identity, tongues, companions, thrones (stage 5) | nothing | a disguise hides you from people in the world, not from the server; succession is public history |
 | Alchemy, building, farming, transports, ecology (stage 5) | nothing | brews are found by trying; crops, rides and hunted-out prey follow posted rules |
+| Looks, production, machines (stage 6) | nothing | a look is the player's own; what a town makes and a machine's power are plain to see |
+| Banks, tolls, black markets (stage 6) | nothing yet | charters are posted law; a border search is drawn from the public seed, so someone with the seed could foresee one. Take the key once worlds are shared (GAPS.md) |
+| Wars, battles, treaties (stage 6) | nothing | wars are public history; a battle's outcome turns on public fortune and players' help |
+| Vessels and raiders (stage 6) | nothing yet | like combat rolls, a raid is drawn from the seed and the player's turn (GAPS.md) |
+| Breeding, summons, constructs (stage 6) | nothing | natures are found by keeping the animal; bindings follow posted rules |
+| Aging, generations, songs, prophecy (stage 6) | nothing | lives are public history; songs come from public deeds; a prophecy only tells what the public chronicle already holds, and keeps crowns vague because players can change them |
 | Disasters (stage 5) | nothing yet | a disaster is drawn from the public seed, so someone with the seed could foresee next season's flood. That is a forecast rather than a spoiler today; in a shared world, draw the season's disaster from the key (GAPS.md) |
 
 ## Who holds the key

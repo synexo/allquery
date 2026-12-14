@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/natures.schema.json",
+  "pack": "core",
+  "kind": "natures",
+  "since": 6,
+  "description": "Traits of tamed and bred creatures (version 6); read by systems/bonds.ts.",
+  "entries": [
+    {
+      "id": "small",
+      "word": "small",
+      "chance": 0.25,
+      "line": "eats half as often"
+    },
+    {
+      "id": "large",
+      "word": "large",
+      "chance": 0.2,
+      "line": "fights harder beside you"
+    },
+    {
+      "id": "hardy",
+      "word": "hardy",
+      "chance": 0.25,
+      "line": "loses heart half as fast when its needs go unmet"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 6,
+  "description": "Pictures for war (version 6): the front.",
+  "entries": [
+    {
+      "id": "overlay:war:front",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "k.k..k.k",
+        ".k.kk.k.",
+        "kkkkkkkk",
+        "22222222"
+      ],
+      "mark": "war:front"
+    }
+  ]
+}

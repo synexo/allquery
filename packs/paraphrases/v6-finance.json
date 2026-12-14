@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for the verbs of banks and black markets (version 6).",
+  "entries": [
+    {
+      "id": "account",
+      "verb": "account",
+      "phrases": [
+        "what do i have in the bank",
+        "check my savings",
+        "what is in my bank account",
+        "how much is my debt",
+        "show me my bank balance",
+        "how much do i owe the bank"
+      ]
+    },
+    {
+      "id": "deposit",
+      "verb": "deposit",
+      "phrases": [
+        "put my coins in the bank",
+        "store 20 coins with the bank",
+        "put money in the bank",
+        "leave money with the clerk",
+        "keep my money safe in the bank",
+        "deposit my coins at the bank"
+      ]
+    },
+    {
+      "id": "withdraw",
+      "verb": "withdraw",
+      "phrases": [
+        "get my money out of the bank",
+        "take my savings",
+        "take money out of the bank",
+        "collect what the bank holds",
+        "i want my coins back from the bank",
+        "take out my savings from the bank"
+      ]
+    },
+    {
+      "id": "borrow",
+      "verb": "borrow",
+      "phrases": [
+        "lend me some money",
+        "i need a loan of 30",
+        "ask the bank for a loan",
+        "can the bank lend me coin",
+        "get credit from the bank",
+        "i want to borrow money"
+      ]
+    },
+    {
+      "id": "repay",
+      "verb": "repay",
+      "phrases": [
+        "clear my debt",
+        "settle the loan",
+        "pay back my loan",
+        "give the bank what i owe",
+        "pay back the bank",
+        "pay off the debt"
+      ]
+    },
+    {
+      "id": "fence",
+      "verb": "fence",
+      "phrases": [
+        "sell the {thing} on the black market",
+        "find someone who buys outlawed goods",
+        "sell outlawed goods on the black market",
+        "sell contraband",
+        "get rid of the {thing} quietly",
+        "sell the {thing} to a fence"
+      ]
+    }
+  ]
+}

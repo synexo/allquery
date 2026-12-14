@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/raiders.schema.json",
+  "pack": "core",
+  "kind": "raiders",
+  "since": 6,
+  "description": "Raiders that fall on vehicles out of town (version 6), by what they travel: water, land, air or the void. Each is drawn fresh; beaten, it leaves salvage once.",
+  "entries": [
+    {
+      "id": "pirate-cutter",
+      "word": "pirate cutter",
+      "ability": "water",
+      "hp": 6,
+      "damage": 3,
+      "chance": 0.12,
+      "salvage": 12,
+      "arrive": "A pirate cutter comes out of the haze and runs alongside your {vehicle}, guns run out."
+    },
+    {
+      "id": "raider-buggy",
+      "word": "raider buggy",
+      "ability": "land",
+      "hp": 5,
+      "damage": 3,
+      "chance": 0.06,
+      "salvage": 10,
+      "arrive": "A raider buggy roars out of cover and swings in behind your {vehicle}."
+    },
+    {
+      "id": "sky-raider",
+      "word": "sky raider",
+      "ability": "air",
+      "hp": 6,
+      "damage": 3,
+      "chance": 0.08,
+      "salvage": 14,
+      "arrive": "A sky raider drops out of the clouds onto your {vehicle}'s tail."
+    },
+    {
+      "id": "void-corsair",
+      "word": "void corsair",
+      "ability": "space",
+      "hp": 8,
+      "damage": 4,
+      "chance": 0.06,
+      "salvage": 20,
+      "arrive": "A void corsair lights its running lamps beside your {vehicle} and hails you to stop."
+    }
+  ]
+}

@@ -31,6 +31,7 @@ import { worldDay } from '../engine/calendar.js';
 import { draw } from '../engine/streams.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { list } from '../engine/text.js';
+import { faceOf, LOOKS_V } from '../engine/looks.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 /** Questions asked in a tongue before you have learnt it. */
@@ -48,8 +49,10 @@ export function disguiseWorn(c: GameContext): Thing | null {
   return gear(c).worn.find((o) => o.tags.includes('disguise')) ?? null;
 }
 /** What people see now: a disguise (its kind) and the name gone by. */
-export function lookOf(c: GameContext): { mask: string | null; as: string | null } {
-  return { mask: disguiseWorn(c)?.kind ?? null, as: c.player.alias ?? null };
+export function lookOf(c: GameContext): { mask: string | null; as: string | null; face: string | null } {
+  // version 6: the face people see, from the look (characters made before then have none)
+  const look = c.version >= LOOKS_V ? c.player.look : undefined;
+  return { mask: disguiseWorn(c)?.kind ?? null, as: c.player.alias ?? null, face: look ? faceOf(c, look) : null };
 }
 
 const regionOfKey = (k: string): [number, number] => { const [x, y] = k.split(',').map(Number) as [number, number]; return [Math.floor(x / REGION_SIZE), Math.floor(y / REGION_SIZE)]; };
@@ -75,7 +78,9 @@ export function recognised(c: GameContext, d: DeedDelta, rx: number, ry: number)
   const hops = Math.max(Math.abs(dx - rx), Math.abs(dy - ry));
   // far away, news carries only a name
   if (hops >= 2) return (d.as ?? null) === now.as;
-  // near, people saw your face: only a disguise hides it, and not always
+  // near, people saw your face: if it has changed since (version 6), it isn't yours any more
+  if (d.face && now.face && d.face !== now.face) return false;
+  // only a disguise hides it, and not always
   if (!now.mask) return true;
   return draw(c.world.S, 'recognise', c.player.id, rx + ',' + ry + ':' + worldDay(c.clock.now()) + ':' + now.mask) < recogniseChance(c, rx, ry);
 }

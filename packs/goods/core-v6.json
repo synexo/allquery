@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/goods.schema.json",
+  "pack": "core",
+  "kind": "goods",
+  "since": 6,
+  "description": "Goods that settlements make and need (version 6). Each good moves the prices of things with its tags where it is short or plentiful, and names the small fallback producer a settlement keeps when it would otherwise have only one source.",
+  "entries": [
+    {
+      "id": "food",
+      "word": "food",
+      "tags": [
+        "food"
+      ],
+      "fallback": "smallholding"
+    },
+    {
+      "id": "water",
+      "word": "clean water",
+      "tags": [
+        "drink"
+      ],
+      "fallback": "cistern"
+    },
+    {
+      "id": "timber",
+      "word": "timber",
+      "tags": [
+        "wood"
+      ],
+      "fallback": "coppice"
+    },
+    {
+      "id": "ore",
+      "word": "ore",
+      "tags": [
+        "mineral",
+        "stone"
+      ],
+      "fallback": "scrap-heap"
+    },
+    {
+      "id": "metal",
+      "word": "metal",
+      "tags": [
+        "metal"
+      ],
+      "fallback": "scrap-heap-metal"
+    },
+    {
+      "id": "tools",
+      "word": "tools",
+      "tags": [
+        "tool",
+        "weapon"
+      ],
+      "fallback": "tinker-bench"
+    },
+    {
+      "id": "cloth",
+      "word": "cloth",
+      "tags": [
+        "cloth",
+        "leather",
+        "warm"
+      ],
+      "fallback": "hand-loom"
+    },
+    {
+      "id": "fuel",
+      "word": "fuel",
+      "tags": [
+        "fuel",
+        "light-source"
+      ],
+      "fallback": "peat-cut"
+    },
+    {
+      "id": "medicine",
+      "word": "medicine",
+      "tags": [
+        "medicine",
+        "herb"
+      ],
+      "fallback": "herb-garden"
+    },
+    {
+      "id": "tech",
+      "word": "parts",
+      "tags": [
+        "tech"
+      ],
+      "fallback": "salvage-pile"
+    }
+  ]
+}

@@ -2,22 +2,35 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found in stage 6
+
+- **A household's heir shows a new name only where people are read through `actorIn`** (describing the room,
+  talking, asking, portraits) and in delivery needs. Older news and history that named the parent keep the
+  parent's name, which is right for history but means a rumour may name someone who has since died.
+- **Raiders, searches at borders and prophecies come from the public seed**: someone with the seed could foresee a
+  raid or a search. Like combat rolls, they should take the key once worlds are shared (SECURITY.md).
+- **Vessels carry no cargo**: hulls have a hull, a mover and guns; holds and caravans that carry goods between
+  producers would let players be a link in a production chain.
+- **Songs don't change standing**: a song makes a deed known further than news, but titles and faction standing
+  still read only news. A song could count toward a title where news never reached.
+- **Breeding is within one kind**: crossbreeds (a mule from a horse and a donkey) would need a pack of crosses.
+- **The heir is the same player**: a player can't choose among children, adopt, or leave things to another
+  player; that needs accounts (stage 7).
+
 ## Found in stage 5
 
 - **Built structures don't make new rooms yet**: a hut or cottage stands in the room it was built in and gives
   shelter and a home there. The design wants new rooms with addresses like generated ones (an inside, a cellar);
   that needs a room-address scheme for player-made places.
-- **Homes can't be inherited or shared**: an owner sets open or closed, and an abandoned home falls to ruin and can
-  be taken. Leaving a home to someone, or co-owning one, needs accounts (stage 7).
+- **Homes can't be shared or left to another player**: an owner sets open or closed, an abandoned home falls to
+  ruin and can be taken, and since stage 6 a player's child inherits it. Co-owning one needs accounts (stage 7).
 - **The food web is a short list**: predators name what they eat by id or tag (`packs/foodweb`), and over-hunting
   brings them to town for a week. Prey numbers don't recover or crash over seasons, and herbivores don't eat crops.
 - **Disasters come from the public seed**: anyone with the seed can foresee next season's flood. Draw it from the
   key once worlds are shared (SECURITY.md).
-- **Transports don't carry other people or cargo**: a mount carries its rider only; caravans and ships with holds
-  are stage 6 production chains.
+- **Transports don't carry other people**: a mount carries its rider only.
 - **Travel is a jump**: `travel` moves you to a known place within reach at once, burning fuel or stamina; the
   rooms between aren't visited, so nothing on the way can stop you.
-- **Production chains** (a smith depending on iron that really arrives) are stage 6.
 
 ## Found in stage 4
 

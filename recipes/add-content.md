@@ -37,6 +37,16 @@ Small additions follow the same pattern as psionics, without a system.
   and must `not` have, an optional `tool` tag and `place` tag, and an `effect`: `becomes` a kind, takes a
   `state`, and/or `yields` kinds. Everything made comes from the faucet `action:<rule id>` and conservation
   checks it. Help for the verb is written from the rules. Durations arrive with the shared clock (stage 7).
+- **Stage 6 data** (since v6), each in its own folder and read by one system:
+  a **producer** (`packs/producers/`: what it `makes`, what it `needs`, an `alt` for a need another good can stand
+  in for) and its **good** (`packs/goods/`, with a `fallback` producer so no chain has one source); a **machine**
+  (a `packs/structures/` entry with `machine: true` making a kind with a `machine` spec: `gives` and `when`, or
+  `needs` and `does`); a **charter** (`packs/charters/`, one per government); a **hull** and a **raider**
+  (`packs/hulls/`, `packs/raiders/`: every vehicle needs a hull, every way vehicles go needs a raider); a **nature**
+  (`packs/natures/`, plus the rule in bonds.ts that reads it); a **binding** (`packs/bindings/`: a summon with a
+  `power` source and `cost`, or a construct with `needs` materials); a **song form** or **drift**
+  (`packs/songforms/`, `packs/drifts/`); a **seer** (`packs/seers/`, keyed by a person id) and an **omen**
+  (`packs/omens/`, keyed by a kind of chronicle event). Each has a test that checks it reaches real things.
 - **A creature** (`packs/creatures/`, since v3): biomes or genres, a danger band, a behaviour (grazer,
   skittish, predator, territorial, trickster), hp, attack, a damage type, resistances and what it yields
   (each yield is made once, from the faucet `kill:<id>`). Run `tests/power.test.ts`: a creature must be a fair

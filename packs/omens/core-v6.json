@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/omens.schema.json",
+  "pack": "core",
+  "kind": "omens",
+  "since": 6,
+  "description": "What a seer can foretell of the next event in a realm, clearly or vaguely (version 6), systems/prophecy.ts. The id is a kind of event.",
+  "entries": [
+    {
+      "id": "war",
+      "clear": "War will come between {realm} and {other}, {when}.",
+      "vague": "I see banners, and smoke on a border. Blood will be spilled, {when}."
+    },
+    {
+      "id": "peace",
+      "clear": "{realm} will make peace with {other}, {when}.",
+      "vague": "Two old enemies will lay down their spears, {when}."
+    },
+    {
+      "id": "outbreak",
+      "clear": "{what} will break out in {realm}, {when}.",
+      "vague": "I see fever, and doors marked with chalk, {when}."
+    },
+    {
+      "id": "disaster",
+      "clear": "{what} will strike {realm}, near {where}, {when}.",
+      "vague": "The land itself will turn on its people, {when}."
+    },
+    {
+      "id": "crowned",
+      "clear": "A crown will change hands in {realm}, {when}.",
+      "vague": "A crown will change hands, {when}. Whose head it rests on is not yet decided."
+    },
+    {
+      "id": "fell",
+      "clear": "The throne of {realm} will stand empty, {when}.",
+      "vague": "A throne will stand empty, {when}."
+    }
+  ]
+}

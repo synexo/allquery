@@ -94,9 +94,16 @@ const guided: Bot = (s) => {
   if (tip.includes('map')) return 'map';
   if (tip.includes('where is')) return pick(s.r, ['where is the village', 'where is water', 'where is the market']);
   if (npc && /is here\./.test(npc)) { delete s.memo.heading; return s.r() < 0.5 ? 'talk' : 'ask about ' + pick(s.r, ['here', 'home', 'the road', 'water', 'the past', 'the market']); }
-  const told = lastText(s).join(' ').match(/to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
-  if (told) s.memo.heading = told[1]!.replace('-', '');
+  // the guide points back to writing passed by: remember what it was, and read it on arrival
+  const back = lastText(s).join(' ').match(/writing on the ([a-z' -]+?) you passed, (a short|a long|some|a)[a-z ]* walk/);
+  if (back) s.memo.want = back[1]!.split(' ').pop()!;
+  if (s.memo.want && s.nouns.includes(s.memo.want)) { const w = s.memo.want; delete s.memo.want; delete s.memo.heading; return 'read ' + w; }
+  const told = lastText(s).join(' ').match(/(short walk|long walk|walk)? ?to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
+  // follow a heading for a few steps only, then wait to be told again, so a long walk is not overshot
+  if (told) { s.memo.heading = told[2]!.replace('-', ''); s.memo.left = told[1] === 'long walk' ? '6' : '3'; }
+  if (s.memo.heading && Number(s.memo.left ?? 0) <= 0) delete s.memo.heading;
   if (s.memo.heading && s.exits.length && s.r() < 0.8) {
+    s.memo.left = String(Number(s.memo.left ?? 3) - 1);
     const want = s.exits.filter((d) => (s.memo.heading!.includes('north') && d === 'n') || (s.memo.heading!.includes('south') && d === 's') || (s.memo.heading!.includes('east') && d === 'e') || (s.memo.heading!.includes('west') && d === 'w'));
     if (want.length) return 'go ' + pick(s.r, want);
   }
@@ -353,7 +360,48 @@ const courtier: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier };
+/** Builds machines, cords them into networks and powers lamps and pumps; wrecks and mends a town's producers. Tests machines and production chains. */
+const engineer: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  if (/wood|log|plank|stone|scrap|metal|glass/i.test(text) && s.r() < 0.35 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  const x = s.r();
+  if (x < 0.4) return pick(s.r, ['build water wheel', 'build windmill', 'build sun panel', 'build ley stone', 'build lamp post', 'build pump', 'power', 'connect north', 'connect east', 'connect south', 'connect west', 'disconnect north', 'fill flask', 'goods', 'sabotage farm', 'repair smithy', 'demolish lamp post']);
+  if (x < 0.5) return pick(s.r, ['look', 'status', 'inventory', 'search']);
+  if (/is here\.|square|heart of/i.test(text) && x < 0.65) return pick(s.r, ['work', 'goods', 'wares', 'buy scrap']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'search';
+};
+
+/** Keeps money in banks, borrows and repays, fences and smuggles across borders, joins wars and asks seers. Tests banks, debt, tolls, black markets, war and prophecy. */
+const banker: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  if (/is here\.|square|heart of/i.test(text) && s.r() < 0.7) {
+    return pick(s.r, ['work', 'work', 'account', 'deposit 5', 'withdraw 3', 'borrow 20', 'repay 10', 'repay', 'fence', 'fence knife', 'war', 'enlist', 'prophecy', 'songs', 'laws', 'news', 'age']);
+  }
+  const go = headTo(s, pick(s.r, ['where is the village', 'where is the town', 'where is the city']));
+  if (go && s.r() < 0.6) return go;
+  const x = s.r();
+  if (x < 0.1) return pick(s.r, ['war', 'enlist', 'account', 'age', 'standing']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Tames, breeds, summons and makes constructs, sails and fights raiders, grows old and hears the songs of its deeds. Tests bonds, bindings, vessels, aging and legends. */
+const keeper: Bot = (s) => {
+  const need = cope(s);
+  if (need) return need;
+  const text = lastText(s).join(' ');
+  if (/stone|metal|scrap|wood|meat|apple|bread/i.test(text) && s.r() < 0.3 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (/raider|pirate|corsair/i.test(text) && s.r() < 0.7) return pick(s.r, ['fire', 'fire', 'hull', 'repair hull']);
+  const x = s.r();
+  if (x < 0.45) return pick(s.r, ['tame', 'feed', 'companions', 'breed', 'breed goats', 'summon spirit wolf', 'summon thought form', 'summon bright guardian', 'animate stone golem', 'animate clockwork hound', 'recharge', 'dismiss golem', 'age', 'songs', 'reflect', 'hull', 'fire', 'ride boat', 'buy boat']);
+  if (x < 0.55) return pick(s.r, ['look', 'status', 'inventory', 'wait', 'sleep']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper };
 
 export interface SimOptions {
   registry: Registry;

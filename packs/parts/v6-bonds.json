@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 6,
+  "description": "Pictures for bound creatures (version 6).",
+  "entries": [
+    {
+      "id": "overlay:bound",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "........",
+        "......a.",
+        ".....a1a",
+        "......a.",
+        ".....1.1",
+        ".....1.1"
+      ],
+      "mark": "bound"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of aging and generations (version 6).",
+  "entries": [
+    {
+      "id": "age",
+      "words": [
+        "age",
+        "my age",
+        "how old am i",
+        "years",
+        "lineage",
+        "my line",
+        "family line",
+        "ancestors"
+      ],
+      "args": "none",
+      "help": "age (your years, and those of your line before you)"
+    }
+  ]
+}

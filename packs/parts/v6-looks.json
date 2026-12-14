@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 6,
+  "description": "Pictures for looks (version 6): the mirror and the polished shield.",
+  "entries": [
+    {
+      "id": "thing:hand-mirror",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..kkkk..",
+        ".kwww1k.",
+        ".kww11k.",
+        ".kw111k.",
+        "..kkkk..",
+        "...aa...",
+        "...aa...",
+        "...aa..."
+      ],
+      "kinds": [
+        "hand mirror"
+      ]
+    },
+    {
+      "id": "thing:polished-shield",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..kkkk..",
+        ".kwww1k.",
+        "kww111ak",
+        "kw111aak",
+        "kw11aaak",
+        "k11aaa2k",
+        ".kaa22k.",
+        "..kkkk.."
+      ],
+      "kinds": [
+        "polished shield"
+      ]
+    }
+  ]
+}

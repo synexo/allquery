@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for breeding, summons and constructs (version 6).",
+  "entries": [
+    {
+      "id": "breed",
+      "verb": "breed",
+      "phrases": [
+        "breed my two goats",
+        "let the animals have young",
+        "mate the wolves together",
+        "get my pets to have babies",
+        "raise a litter",
+        "pair the two boars"
+      ]
+    },
+    {
+      "id": "summon",
+      "verb": "summon",
+      "phrases": [
+        "summon a spirit wolf",
+        "conjure up a guardian",
+        "call a spirit to fight for me",
+        "summon something to help me",
+        "bring forth a spirit beast",
+        "summon a thought form"
+      ]
+    },
+    {
+      "id": "animate",
+      "verb": "animate",
+      "phrases": [
+        "make a golem from these stones",
+        "animate a stone golem",
+        "build a clockwork dog",
+        "bring the golem to life",
+        "put together a clockwork hound",
+        "make a construct"
+      ]
+    },
+    {
+      "id": "recharge",
+      "verb": "recharge",
+      "phrases": [
+        "recharge the golem",
+        "wind up my clockwork hound",
+        "charge my construct at the machines",
+        "top up the hound's power",
+        "power my golem back up",
+        "give the construct more power"
+      ]
+    }
+  ]
+}

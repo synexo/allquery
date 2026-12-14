@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for the verbs of machines (version 6).",
+  "entries": [
+    {
+      "id": "connect",
+      "verb": "connect",
+      "phrases": [
+        "run a wire to the {dir}",
+        "join this machine to the one {dir}",
+        "lay a wire to the machine {dir}",
+        "link the windmill to the lamp",
+        "connect the wheel to the pump",
+        "string a rope between the machines",
+        "wire the machine to the one {dir}",
+        "join the machines with a wire"
+      ]
+    },
+    {
+      "id": "disconnect",
+      "verb": "disconnect",
+      "phrases": [
+        "take the wire back",
+        "pull out the cord",
+        "take the wire off the machines",
+        "unlink the machines",
+        "separate the pump from the wheel",
+        "pull the wire from the machine",
+        "unwire the machines"
+      ]
+    },
+    {
+      "id": "power",
+      "verb": "power",
+      "phrases": [
+        "is there any power",
+        "how much does the wheel make",
+        "how much power is there",
+        "does the lamp have power",
+        "check the machines",
+        "what does the network give",
+        "is the machine getting power"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 6,
+  "description": "Deeds of trade and production (version 6).",
+  "entries": [
+    {
+      "id": "sabotage",
+      "values": {
+        "lawfulness": -2,
+        "industry": -2,
+        "cruelty": 1
+      },
+      "verbs": [
+        "wrecked",
+        "smashed",
+        "ruined"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} beyond repair"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "mend",
+      "values": {
+        "industry": 1,
+        "generosity": 1
+      },
+      "verbs": [
+        "mended",
+        "set working again"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": true
+    }
+  ]
+}

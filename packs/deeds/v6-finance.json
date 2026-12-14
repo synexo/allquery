@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 6,
+  "description": "Deeds of banks and black markets (version 6).",
+  "entries": [
+    {
+      "id": "default",
+      "values": {
+        "lawfulness": -1,
+        "generosity": -1
+      },
+      "verbs": [
+        "walked away from",
+        "never paid",
+        "ran out on"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}, and owes it still"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "clear-debt",
+      "values": {
+        "lawfulness": 1
+      },
+      "verbs": [
+        "paid off",
+        "cleared",
+        "settled"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} in full"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "smuggle",
+      "values": {
+        "lawfulness": -2
+      },
+      "verbs": [
+        "smuggled",
+        "ran",
+        "slipped through"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} under the guards' noses"
+      ],
+      "spreads": true
+    }
+  ]
+}

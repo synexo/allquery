@@ -24,5 +24,16 @@ import { buildingSystem } from './building.js';
 import { farmingSystem } from './farming.js';
 import { transportSystem } from './transport.js';
 import { ecologySystem } from './ecology.js';
+import { looksSystem } from './looks.js';
+import { machinesSystem } from './machines.js';
+import { financeSystem } from './finance.js';
+import { warSystem } from './war.js';
+import { legendsSystem } from './legends.js';
+import { prophecySystem } from './prophecy.js';
+import { agingSystem } from './aging.js';
+import { breedingSystem } from './breeding.js';
+import { bindingsSystem } from './bindings.js';
+import { vesselsSystem } from './vessels.js';
+import { productionSystem } from './production.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem, machinesSystem, financeSystem, warSystem, vesselsSystem, breedingSystem, bindingsSystem, agingSystem, legendsSystem, prophecySystem];

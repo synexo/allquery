@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schemas/bindings.schema.json",
+  "pack": "core",
+  "kind": "bindings",
+  "since": 6,
+  "description": "Summoned and made creatures bound to a player (version 6), systems/bindings.ts.",
+  "entries": [
+    {
+      "id": "spirit-wolf",
+      "word": "spirit wolf",
+      "how": "summon",
+      "power": "mana",
+      "cost": 6,
+      "attack": 3,
+      "days": 1,
+      "line": "A spirit wolf pads out of the air and paces at your side, shimmering.",
+      "fade": "Your spirit wolf thins to mist and is gone."
+    },
+    {
+      "id": "bright-guardian",
+      "word": "bright guardian",
+      "how": "summon",
+      "power": "faith",
+      "cost": 6,
+      "attack": 4,
+      "days": 1,
+      "line": "A bright guardian stands at your shoulder, more light than shape.",
+      "fade": "Your bright guardian folds into the light and is gone."
+    },
+    {
+      "id": "thought-form",
+      "word": "thought form",
+      "how": "summon",
+      "power": "psi",
+      "cost": 5,
+      "attack": 2,
+      "days": 2,
+      "line": "A thought form hangs beside you, a shape held by your will.",
+      "fade": "Your thought form unravels, and your head is quiet again."
+    },
+    {
+      "id": "stone-golem",
+      "word": "stone golem",
+      "how": "animate",
+      "needs": [
+        {
+          "tag": "stone",
+          "n": 3
+        }
+      ],
+      "attack": 4,
+      "days": 4,
+      "line": "The stones grind together and stand up: a stone golem, waiting on your word.",
+      "fade": "Your stone golem slows, stops, and falls apart into a heap of stone."
+    },
+    {
+      "id": "clockwork-hound",
+      "word": "clockwork hound",
+      "how": "animate",
+      "needs": [
+        {
+          "tag": "metal",
+          "n": 2
+        },
+        {
+          "tag": "wood",
+          "n": 1
+        }
+      ],
+      "attack": 3,
+      "days": 3,
+      "line": "The clockwork hound ticks, shakes itself, and trots to your heel.",
+      "fade": "Your clockwork hound winds down with a sigh of springs and falls to pieces."
+    }
+  ]
+}

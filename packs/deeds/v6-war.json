@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 6,
+  "description": "Deeds of war (version 6).",
+  "entries": [
+    {
+      "id": "fight-war",
+      "values": {
+        "courage": 1
+      },
+      "verbs": [
+        "fought",
+        "stood in the line",
+        "marched"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} at the front"
+      ],
+      "spreads": true
+    }
+  ]
+}

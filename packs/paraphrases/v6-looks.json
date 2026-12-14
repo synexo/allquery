@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for the verbs of looks (version 6).",
+  "entries": [
+    {
+      "id": "reflect",
+      "verb": "reflect",
+      "phrases": [
+        "check my reflection",
+        "look at my face in the water",
+        "see what i look like",
+        "peer at myself in the mirror",
+        "look at my own face",
+        "examine my appearance"
+      ]
+    },
+    {
+      "id": "reshape",
+      "verb": "reshape",
+      "phrases": [
+        "i want to be an elf",
+        "make my hair black",
+        "change my hair to copper",
+        "change how i look",
+        "i'd rather be tall",
+        "give me green eyes",
+        "change my race",
+        "turn me into a dwarf",
+        "i want blue eyes",
+        "make me shorter"
+      ]
+    },
+    {
+      "id": "keep",
+      "verb": "keep",
+      "phrases": [
+        "i'm happy with how i look",
+        "keep my appearance",
+        "leave my face as it is",
+        "i'll stay like this",
+        "no changes thanks"
+      ]
+    }
+  ]
+}

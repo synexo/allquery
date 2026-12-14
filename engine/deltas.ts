@@ -69,7 +69,7 @@ export type DeltaBody =
    */
   | { op: 'pay'; from: string; to: string; amount: number; cur: string; why?: string; at?: string }
   /** Version 4: something a character did that others may hear of (packs/deeds). `at` is the room. */
-  | { op: 'deed'; act: string; who: string; at: string; what: string; place: string }
+  | { op: 'deed'; act: string; who: string; at: string; what: string; place: string; mask?: string; as?: string; face?: string }
   /** Version 4: a notable event of a realm's coarse history (the world clock writes these, once each). */
   | { op: 'history'; realm: string; day: number; kind: string; key: string; text: string }
   /** Version 4: how an unwatched actor's journey turned out, fixed the first time anyone saw it. */

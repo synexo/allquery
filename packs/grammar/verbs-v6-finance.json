@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of banks and black markets (version 6).",
+  "entries": [
+    {
+      "id": "account",
+      "words": [
+        "account",
+        "bank",
+        "bank account",
+        "my account",
+        "balance",
+        "savings",
+        "how much do i owe"
+      ],
+      "args": "none",
+      "help": "account (what the bank holds of yours and what you owe)"
+    },
+    {
+      "id": "deposit",
+      "words": [
+        "deposit",
+        "bank my",
+        "save money",
+        "put in the bank"
+      ],
+      "args": "text",
+      "help": "deposit <amount> (keep coin safe at the bank)"
+    },
+    {
+      "id": "withdraw",
+      "words": [
+        "withdraw",
+        "take out money",
+        "draw out"
+      ],
+      "args": "text",
+      "help": "withdraw [amount] (take your savings out)"
+    },
+    {
+      "id": "borrow",
+      "words": [
+        "borrow",
+        "take a loan",
+        "take out a loan",
+        "loan me",
+        "ask for a loan"
+      ],
+      "args": "text",
+      "help": "borrow <amount> (a loan from the bank, with interest)"
+    },
+    {
+      "id": "repay",
+      "words": [
+        "repay",
+        "pay back",
+        "pay off",
+        "pay the loan",
+        "pay my debt",
+        "pay off my loan"
+      ],
+      "args": "text",
+      "help": "repay [amount] (pay back what you owe the bank)"
+    },
+    {
+      "id": "fence",
+      "words": [
+        "fence",
+        "sell on the quiet",
+        "black market",
+        "smuggle"
+      ],
+      "args": "text",
+      "help": "fence <thing> (sell outlawed goods on the quiet)"
+    }
+  ]
+}

@@ -82,6 +82,12 @@ function burn(c: GameContext, o: Thing, T: TransportDef, k: number): boolean {
 
 const outOf = (o: Thing) => o.tags.includes('mount') ? 'The ' + o.name + ' is too tired to go on. Let it rest, or feed it.' : 'The ' + o.name + ' is out of fuel. Type refuel with fuel in your pack.';
 const pending = new WeakMap<GameContext, string>();
+/**
+ * Version 6: later systems that can keep a transport from going (a holed hull, broken sails) say why here,
+ * or return null. Checked before a crossing and before travel.
+ */
+export const fitHooks: ((c: GameContext, o: Thing) => string | null)[] = [];
+const unfit = (c: GameContext, o: Thing) => { if (c.version < 6) return null; for (const h of fitHooks) { const w = h(c, o); if (w) return w; } return null; };
 
 /** Open a blocked way (water, rock, thorns) for what you ride, or for gills. */
 function crossing(c: GameContext, dir: string, e: Exit | undefined): Exit | null {
@@ -94,6 +100,8 @@ function crossing(c: GameContext, dir: string, e: Exit | undefined): Exit | null
   const can = (r && (r.T.ability.includes('air') || r.T.ability.includes('space') || (water && r.T.ability.includes('water'))));
   const gills = !r && water && selfTags(c.registry, c.player, c.player.turn).includes('gills');
   if (!can && !gills) return null;
+  const why = r ? unfit(c, r.o) : null;
+  if (why) return { blocked: e.blocked + ', and ' + why + ', which' };
   // the far side: the first room that exists in that direction
   for (let k = 1; k <= CROSS_MAX; k++) {
     const nx = x + D.dx * k, ny = y + D.dy * k;
@@ -187,6 +195,8 @@ function travel(c: GameContext, i: Intent): Line[] {
   const r = riding(c);
   if (!r) return say('On foot, you go one way at a time. Ride something to travel far.');
   if (c.pos()[2] !== 0) return say('Not from under the ground.');
+  const why = unfit(c, r.o);
+  if (why) return say('You can\'t: ' + why + '.');
   const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const all = destinations(c, r.T);
   if (!all.length) return say(r.T.ability.some((a) => a !== 'water') ? 'You know of nowhere near enough to travel to. Find places, or ask people about them.' : 'A boat only takes you across water.');
