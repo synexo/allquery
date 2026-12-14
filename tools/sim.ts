@@ -15,7 +15,7 @@
  * Add a scenario: a JSON file in tests/sim/scenarios/ (see README there).
  */
 import {
-  createSessionCore, conservation, createGame, limits, NEED_MAX, inBounds, manualClock, secretKeyFromHex, rng, h32,
+  createSessionCore, conservation, skillLevel, createGame, limits, NEED_MAX, inBounds, manualClock, secretKeyFromHex, rng, h32,
   createSharedWorld, newWorldSave, createSecrets, messagesFor, statusOf,
   type Registry, type Save, type System, type TurnResult, type Message, type VerbDef,
 } from '../engine/index.js';
@@ -458,6 +458,8 @@ export interface SimOptions {
   http?: string;
   /** Real milliseconds the clock moves per turn (default 5000). A long step lets a run cover world years. */
   clockStep?: number;
+  /** Called once at the end with the finished game, to read how far the player got. */
+  onEnd?: (game: ReturnType<typeof createGame>) => void;
 }
 
 export interface SimReport {
@@ -473,6 +475,54 @@ export interface SimReport {
   flows: FlowReport;
   /** World days the run covered. */
   days: number;
+  /** How far the player got (in-process runs only): deaths and their causes, skills, money, role, quests, kills. */
+  progress: Progress | null;
+}
+
+/** What a run did for its character: the numbers balance reports and progression limits read. */
+export interface Progress {
+  deaths: number;
+  causes: Record<string, number>;
+  role: string;
+  /** Skill id to level. */
+  skills: Record<string, number>;
+  milestones: number;
+  /** Coin held at the end (every currency added), and what came in by source and went out by sink. */
+  coin: number;
+  earned: Record<string, number>;
+  spent: Record<string, number>;
+  quests: number;
+  kills: number;
+}
+
+/** Reads a finished game's progress (deaths by cause, skills, money, quests and kills). */
+export function progressOf(game: ReturnType<typeof createGame>): Progress {
+  const p = game.player, c = game.ctx, reg = c.registry;
+  const causes: Record<string, number> = {};
+  for (const j of p.journal ?? []) if (j.kind === 'death') {
+    const k = j.text.replace(/^Died /, '').replace(/\.$/, '');
+    causes[k] = (causes[k] ?? 0) + 1;
+  }
+  const skills: Record<string, number> = {};
+  for (const k of Object.keys(p.skills ?? {})) skills[k] = skillLevel(reg, p, k);
+  let coin = 0, quests = 0, kills = 0;
+  const earned: Record<string, number> = {}, spent: Record<string, number> = {};
+  const mine = (acct: string) => acct.endsWith(':' + p.id) || acct === 'player:' + p.id;
+  for (const d of c.store.log) {
+    if (d.op === 'pay') {
+      const m = d as unknown as { from: string; to: string; amount: number };
+      if (mine(m.to)) coin += m.amount;
+      if (mine(m.from)) coin -= m.amount;
+      if (mine(m.to) && !mine(m.from)) earned[m.from.split(':')[0] === 'faucet' ? m.from : m.from.split(':')[0]!] = (earned[m.from.split(':')[0] === 'faucet' ? m.from : m.from.split(':')[0]!] ?? 0) + m.amount;
+      if (mine(m.from) && !mine(m.to)) spent[m.to.split(':')[0] === 'sink' ? m.to : m.to.split(':')[0]!] = (spent[m.to.split(':')[0] === 'sink' ? m.to : m.to.split(':')[0]!] ?? 0) + m.amount;
+    }
+    if (d.op === 'set') {
+      const v = (d as { value?: unknown }).value as { done?: string } | null;
+      if (String((d as { prop?: string }).prop ?? '').startsWith('need:') && v && v.done === p.id) quests++;
+      if (d.by === p.id && (d as { prop?: string }).prop === 'dead' && (d as { value?: unknown }).value) kills++;
+    }
+  }
+  return { deaths: p.deaths ?? 0, causes, role: p.role ?? 'none', skills, milestones: (p.milestones ?? []).length, coin, earned, spent, quests, kills };
 }
 
 /** What a text-only player reads: text, and pictures of one thing in words (scenes are left out, as before). */
@@ -623,6 +673,8 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     }
     if (failures.length >= 50) break;
   }
+  if (core && o.onEnd) o.onEnd(core.game());
+  const progress = core ? progressOf(core.game()) : null;
   const finalSave = saved as Save | null;
   const c = finalSave ? conservation(finalSave.deltas) : { created: {}, moves: 0, problems: [] };
   const carried = core ? core.game().ctx.inventory().length : 0;
@@ -630,6 +682,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     seed: o.seed, bot: o.bot, turns: o.turns, rooms: rooms.size,
     deltas: finalSave ? finalSave.deltas.length : 0, carried, unknownWords: unknown, created: c.created, failures,
     ops: opsOf(finalSave),
+    progress,
     flows: flowReport(finalSave ? finalSave.deltas : []),
     days: Math.floor((o.turns * (o.clockStep ?? 5000)) / realMsFor(24 * 60)),
     guide: core?.game().player.guide ? { done: [...core.game().player.guide!.done], off: !!core.game().player.guide!.off } : null,

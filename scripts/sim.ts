@@ -31,6 +31,11 @@ for (const seed of seeds) for (const bot of bots) {
   const r = await simulate({ registry, systems, seed, bot, turns, ...(http ? { http } : {}) });
   reports.push(r);
   console.log((r.failures.length ? 'FAIL ' : 'ok   ') + bot.padEnd(9) + ' ' + seed.padEnd(12) + ` ${r.turns} turns, ${r.rooms} rooms, ${r.deltas} deltas, carrying ${r.carried}, made ${JSON.stringify(r.created)}, ${Date.now() - t} ms`);
+  if (r.progress) {
+    const P = r.progress, top = Object.entries(P.skills).sort((a, b) => b[1] - a[1])[0];
+    const causes = Object.entries(P.causes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => n + ' ' + k).join(', ');
+    console.log('     ' + `${P.deaths} deaths${causes ? ' (' + causes + ')' : ''}, role ${P.role}, best skill ${top ? top[0] + ' ' + top[1] : 'none'}, ${P.milestones} milestones, ${P.coin} coin, ${P.quests} quests, ${P.kills} kills`);
+  }
   for (const m of r.failures) console.log('     ' + m);
   failed += r.failures.length ? 1 : 0;
 }

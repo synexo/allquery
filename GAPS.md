@@ -4,6 +4,12 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found before beta
 
+- **Bots seldom advance in free play**: in 44 runs of 6000 turns no bot took a role or finished a quest, kills were 22
+  in all, most ended with 0 to 20 coin, and thirst and hunger were most deaths (most bots never look for food or
+  water). Goal-driven bots and progression limits in CI are next.
+- **Wages are the only income** in practice: creatures and finds give little that sells. Bounties and loot worth money
+  are on the list offered to Joseph.
+- **Outbreaks are frequent**: about one per realm every two years around a start, each lasting days.
 - **The wiki shows pack data, not what a world does with it.** It lists every entry and field, with each schema's
   description of a field where the schema has one; many fields have none yet, so their meaning lives in the system
   that reads them. Adding descriptions to schemas improves the wiki at once.

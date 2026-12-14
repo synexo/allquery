@@ -7,7 +7,8 @@ import { worldDay } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { BUDGET_SLOTS, budget } from '../engine/travellers.js';
 import { rumourAt, recordDeed, deedsOf, standingWord } from '../engine/rumours.js';
-import { breakLaw, finesOwed, lawsHere, pastOf, trapAt } from '../systems/society.js';
+import { breakLaw, finesOwed, lawsHere, pastOf, trapAt, SYMPTOM_TURNS } from '../systems/society.js';
+import { ensureLife } from '../engine/life.js';
 import { coreRegistry, coreSystems, newGame, play } from './lib/helpers.js';
 
 const reg = coreRegistry();
@@ -183,5 +184,23 @@ describe('traveller lines', () => {
         expect(filled.has(m[1]!), T.id + '.' + k + ' uses {' + m[1] + '}').toBe(true);
       }
     }
+  });
+});
+
+describe('illness', () => {
+  it('symptoms come every few turns, so an illness of days is no death every few minutes', () => {
+    const g = newGame('moss');
+    g.game.command('look');
+    const p = g.game.player, b = ensureLife(g.game.ctx);
+    // scurvy: hunger +2 a time; it lasts world days, thousands of turns
+    p.sick = { disease: 'scurvy', until: g.clock.now() + 10 ** 9 } as typeof p.sick;
+    b.hunger = 0; b.thirst = 0;
+    const start = p.turn;
+    for (let i = 0; i < 200; i++) { g.game.command('wait'); b.thirst = 0; b.fatigue = 0; }
+    const turns = p.turn - start;
+    // the body's own hunger (1 every 8 turns) plus the illness (2 every SYMPTOM_TURNS)
+    expect(b.hunger).toBeLessThanOrEqual(Math.ceil(turns / 8) + 2 * Math.ceil(turns / SYMPTOM_TURNS) + 2);
+    expect(b.hunger).toBeGreaterThan(Math.floor(turns / 8));
+    expect(p.deaths ?? 0).toBe(0);
   });
 });

@@ -16,6 +16,12 @@ Before beta: the content wiki, a quickstart and the full simulated play run.
 - **Fixed, from the full simulated play run** (22 bots x 6 seeds x 6000 turns, 6 crowds of 16, 300 players on 4
   shards): a curse that weakens (`wasting`) lowered the most hp without lowering hp, so a body could hold more than
   its most. Now a curse clamps the body at once, and every acting turn keeps hp and focus within their most.
+- **Fixed, from a progress run** (22 bots x 2 seeds x 6000 turns, logging how far each got): an illness lasts world
+  days, thousands of turns, but its symptoms landed on every acting turn, so scurvy starved a body every few dozen
+  moves and bots that started in an outbreak died 50 to 116 times a run. Symptoms now land every `SYMPTOM_TURNS` (20)
+  acting turns; on that seed deaths fell from about 85 a run to 22.
+- **Progress in simulated play**: every in-process run reports deaths by cause, role, skill levels, milestones, coin
+  earned and spent by source, quests and kills (`progressOf` in tools/sim.ts), and `npm run sim` prints it.
 
 Stage 8: phones and scale. Nothing generated changes (no new generator version).
 
