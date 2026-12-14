@@ -27,6 +27,8 @@ import { creatureSwing, playerSwing } from '../engine/power.js';
 import { questKill } from './quests.js';
 import { like } from '../engine/opinion.js';
 import { remember } from '../engine/tiers.js';
+import { recordDeed } from '../engine/rumours.js';
+import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -62,6 +64,7 @@ function kill(c: GameContext, k: Creature): Line[] {
     const id = 'kill:' + k.id + ':' + n;
     if (!c.store.spawn(id)) c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'kill:' + k.def.id });
   });
+  recordDeed(c, k.def.boss ? 'slay-boss' : 'kill-creature', k.def.word);
   if (k.def.yields?.length) out.push({ t: 'dim', s: 'It leaves ' + list(k.def.yields.map((y) => (c.world.kindDef(y).mass ? 'some ' + y : an(y)))) + '.' });
   const rest = c.creatures.individuals(k.lair, k.def, c.clock.now());
   if (!rest.length) {
@@ -69,6 +72,7 @@ function kill(c: GameContext, k: Creature): Line[] {
     c.record({ op: 'set', id: k.lair, prop: 'gen', value: gen });
     c.record({ op: 'set', id: k.lair, prop: 'cleared', value: c.clock.now() });
   }
+  if (k.def.boss && k.def.yields?.length) out.push(...hoardProvenance(c, k.def.yields.map((_, n) => 'kill:' + k.id + ':' + n)));
   out.push(...journalAdd(c, 'kill', 'Killed ' + an(k.def.word) + '.', k.def.danger));
   out.push(...questKill(c, k.lair));
   return out;
@@ -131,6 +135,7 @@ function attack(c: GameContext, i: Intent, ranged: boolean): Line[] {
   }
   const wpn = weaponFor(c, ranged);
   if (!wpn) return say('You have nothing to shoot with.');
+  reveal(c);
   if (c.lightHere() === 'dark' && !ranged) return [{ t: 'text', s: 'You lash out blindly in the dark.' }, ...strike(c, k, wpn.w.damage, wpn.w.type, wpn.w.stat ?? 'body', 'melee', 'hit', -3)];
   return strike(c, k, wpn.w.damage, wpn.w.type, wpn.w.stat ?? (ranged ? 'reflex' : 'body'), ranged ? 'ranged' : 'melee', ranged ? 'shoot' : 'hit', ranged ? 1 : 0);
 }
@@ -141,7 +146,11 @@ function attackPerson(c: GameContext, a: { id: string; name: string }): Line[] {
   if (c.world.lawAt(x, y) === 'sanctuary') return say('This is sanctuary ground. You cannot bring yourself to raise a hand here.');
   like(c, a.id, -40);
   remember(c, a, 'raised a hand to me', -3);
+  reveal(c);
+  recordDeed(c, 'attack-person', a.name);
   const rm = c.world.room(...c.pos());
+  const law = breakLaw(c, 'attack-person', 'the peace');
+  if (law.length) return say(a.name + ' steps back and calls for help.').concat(law);
   if (rm.settlement) return say(a.name + ' steps back and calls out, and faces turn your way. Not here, not among their own people.');
   return say(a.name + ' backs away from you, hands up. "Whatever you want, it isn\'t worth it."');
 }
@@ -185,6 +194,8 @@ function useAbility(c: GameContext, i: Intent): Line[] {
   b[pool] -= A.cost.amount;
   (c.player.cool ??= {})[A.id] = c.player.turn + A.cooldown;
   const out: Line[] = [{ t: 'text', s: A.text }];
+  // spells (focus) are what a realm's no-magic law forbids
+  if (pool === 'focus') { recordDeed(c, 'use-magic', A.word); out.push(...breakLaw(c, 'use-magic', 'the law against spells')); }
   if (e.heal) { const n = heal(c, e.heal + Math.floor((stats(c)[A.stat] ?? 2) / 2)); out.push({ t: 'text', s: n ? 'You feel better.' : 'You were not hurt.' }); practise(c.registry, c.player, pool === 'focus' ? 'power' : 'healing'); }
   if (e.grants) { (c.player.buffs ??= {})[e.grants] = c.player.turn + (e.turns ?? 10); practise(c.registry, c.player, 'power'); }
   if (k && e.damage) out.push(...strike(c, k, e.damage, e.type ?? 'kinetic', A.stat, pool === 'focus' ? 'power' : e.ranged ? 'ranged' : 'melee', 'ability:' + A.id, 1));
@@ -234,6 +245,7 @@ function tick(c: GameContext): Line[] {
     const angry = c.store.prop(k.id, 'angry') === c.player.id;
     const beh = k.def.behaviour;
     let fights = false;
+    if (unnoticed(c, k.id)) continue;
     if (angry && beh !== 'wary' && beh !== 'tame') fights = true;
     else if (beh === 'predator') fights = draw(c.world.S, 'notice', k.id, 'turn:' + c.player.turn) < (c.lightHere() === 'bright' ? 0.5 : 0.7);
     else if (beh === 'territorial') fights = linger >= 1;

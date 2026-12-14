@@ -9,6 +9,7 @@
  * player, run a live event in character, and read the gap log. The console is
  * scripts/operator.ts; a live console in the server comes with accounts.
  */
+import { flowReport, type FlowReport } from '../engine/economy.js';
 import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createGame, systemClock, type Clock, type Delta, type Registry, type Save, type System } from '../engine/index.js';
@@ -104,4 +105,9 @@ export function gapsReport(save: Save): { kind: string; text: string; count: num
     by.set(k, e);
   }
   return [...by.values()].sort((a, b) => b.count - a.count || (a.text < b.text ? -1 : 1));
+}
+
+/** Live faucet and sink report per currency and region (stage 4): where money is made and destroyed. */
+export function economyReport(save: Save, sinceIso?: string): FlowReport {
+  return flowReport(save.deltas, sinceIso ? Date.parse(sinceIso) : -Infinity);
 }

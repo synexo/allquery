@@ -1,0 +1,174 @@
+{
+  "$schema": "../../schemas/governments.schema.json",
+  "pack": "core",
+  "kind": "governments",
+  "since": 4,
+  "description": "Group actors that rule realms: shape by genre blend, with a ruler, a currency, a seat, the values they weigh and the laws they may make.",
+  "entries": [
+    {
+      "id": "kingdom",
+      "word": "kingdom",
+      "genres": {
+        "high-fantasy": 3,
+        "wild": 1
+      },
+      "title": "the Kingdom of {name}",
+      "ruler": "king",
+      "rulerAlt": "queen",
+      "currency": "crowns",
+      "seat": "castle",
+      "weights": {
+        "lawfulness": 2,
+        "loyalty": 2,
+        "valour": 1,
+        "cruelty": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff",
+        "curfew",
+        "no-weapons"
+      ]
+    },
+    {
+      "id": "theocracy",
+      "word": "holy see",
+      "genres": {
+        "high-fantasy": 2
+      },
+      "title": "the Holy See of {name}",
+      "ruler": "high priest",
+      "rulerAlt": "high priestess",
+      "currency": "blessings",
+      "seat": "temple",
+      "weights": {
+        "mercy": 2,
+        "honesty": 2,
+        "cruelty": -2,
+        "greed": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "no-magic",
+        "curfew"
+      ]
+    },
+    {
+      "id": "free-towns",
+      "word": "league of free towns",
+      "genres": {
+        "high-fantasy": 1,
+        "wild": 2,
+        "post-apocalypse": 1
+      },
+      "title": "the Free Towns of {name}",
+      "ruler": "speaker",
+      "rulerAlt": "speaker",
+      "currency": "marks",
+      "seat": "moot hall",
+      "weights": {
+        "generosity": 1,
+        "honesty": 2,
+        "greed": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff"
+      ]
+    },
+    {
+      "id": "warlord",
+      "word": "warlord's domain",
+      "genres": {
+        "post-apocalypse": 3
+      },
+      "title": "the Domain of {name}",
+      "ruler": "warlord",
+      "rulerAlt": "warlord",
+      "currency": "caps",
+      "seat": "fortress",
+      "weights": {
+        "valour": 2,
+        "cruelty": 1,
+        "mercy": -1,
+        "loyalty": 1
+      },
+      "laws": [
+        "no-theft",
+        "tariff"
+      ]
+    },
+    {
+      "id": "scrap-council",
+      "word": "scrap council",
+      "genres": {
+        "post-apocalypse": 2
+      },
+      "title": "the Council of {name}",
+      "ruler": "chair",
+      "rulerAlt": "chair",
+      "currency": "scrip",
+      "seat": "council yard",
+      "weights": {
+        "honesty": 1,
+        "generosity": 1,
+        "lawfulness": 1,
+        "greed": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "tariff",
+        "curfew"
+      ]
+    },
+    {
+      "id": "ai-council",
+      "word": "machine council",
+      "genres": {
+        "post-apocalypse": 1
+      },
+      "title": "the Machine Council of {name}",
+      "ruler": "overseer",
+      "rulerAlt": "overseer",
+      "currency": "credits",
+      "seat": "server hall",
+      "weights": {
+        "lawfulness": 3,
+        "honesty": 1,
+        "valour": -1
+      },
+      "laws": [
+        "no-violence",
+        "no-theft",
+        "curfew",
+        "no-weapons",
+        "tariff"
+      ]
+    },
+    {
+      "id": "moot",
+      "word": "tribal moot",
+      "genres": {
+        "wild": 3
+      },
+      "title": "the Moot of {name}",
+      "ruler": "chieftain",
+      "rulerAlt": "chieftain",
+      "currency": "shells",
+      "seat": "moot stone",
+      "weights": {
+        "loyalty": 2,
+        "generosity": 2,
+        "greed": -2
+      },
+      "laws": [
+        "no-violence",
+        "no-theft"
+      ]
+    }
+  ]
+}

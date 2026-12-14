@@ -48,6 +48,8 @@ export interface PlacesDeps {
   landmarkOf: (rx: number, ry: number) => { x: number; y: number; def: Resolved<SiteDef> } | null;
   nameFrom: (grammar: string, r: Rng) => string;
   cached: <T>(k: string, fn: () => T) => T;
+  /** Version 4: cultures name places in their own sounds. */
+  society: import('./society.js').Society;
 }
 
 export function createPlaces(d: PlacesDeps) {
@@ -96,7 +98,7 @@ export function createPlaces(d: PlacesDeps) {
       }
       return {
         id: 'set:' + id, rx, ry, x, y,
-        name: d.nameFrom(L.names, stream(S, 'settlement', id, 'name')),
+        name: v >= 4 ? d.society.placeName(d.society.cultureFor(rx, ry, stream(S, 'settlement', id, 'culture')), stream(S, 'settlement', id, 'name')) : d.nameFrom(L.names, stream(S, 'settlement', id, 'name')),
         genre: local.top, word: L.word,
         trade: pick(stream(S, 'settlement', id, 'trade'), L.trades),
         cells,
@@ -245,6 +247,6 @@ export function createPlaces(d: PlacesDeps) {
     return out.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
   }
 
-  return { blendAt, genreDef, settlement, settlementAt, roadAt, forceAt, history, index, near };
+  return { blendAt, genreDef, settlement, settlementAt, roadAt, roadBetween, forceAt, history, index, near };
 }
 export type Places = ReturnType<typeof createPlaces>;

@@ -2,6 +2,7 @@
  * The core system: the verbs of stage 0, and the generic event effects
  * (spawn, awaken) that let packs bring new things into visited places.
  */
+import { boardText, trapSearch } from './society.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -204,6 +205,8 @@ export const coreSystem: System = {
       const o = r.list[0]!.o;
       c.player.last = o.id;
       c.q('describe(object ' + o.id + ', writing)');
+      const board = boardText(c, o.kind);
+      if (board) return board;
       if (o.readable && o.facts) c.learn(o.facts);
       return say('text', o.readable && o.text ? o.text : 'There is nothing written on the ' + o.name + '.');
     },
@@ -315,6 +318,8 @@ function search(c: GameContext): Line[] {
   const [x, y, z] = c.pos(), k = c.key();
   c.q('secret(room ' + k + ', cache)');
   if (!c.secrets) return say('text', 'You search the ground but find nothing hidden here.');
+  const trap = trapSearch(c);
+  if (trap.length) return trap;
   if (c.store.prop('room:' + k, 'searched')) return say('text', 'Someone has already searched here thoroughly.');
   c.record({ op: 'set', id: 'room:' + k, prop: 'searched', value: true });
   if (z > 0 || c.secrets.draw('cache', k, 'present') >= CACHE_CHANCE) return say('text', 'You search the ground but find nothing hidden here.');

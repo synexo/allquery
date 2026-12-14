@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/jobs.schema.json",
+  "pack": "core",
+  "kind": "jobs",
+  "since": 4,
+  "description": "Work people will pay for: a shift for a local, paid in local money once a day, tiring you.",
+  "entries": [
+    {
+      "id": "field-work",
+      "people": [
+        "farmer",
+        "grower",
+        "shepherd-v2",
+        "drover"
+      ],
+      "word": "field work",
+      "line": "You spend hours in the fields beside {name}, hoeing and carrying.",
+      "wage": 4,
+      "fatigue": 25,
+      "skill": "survival"
+    },
+    {
+      "id": "forge-work",
+      "people": [
+        "smith"
+      ],
+      "word": "work at the forge",
+      "line": "You work the bellows and carry iron for {name} until your arms ache.",
+      "wage": 6,
+      "fatigue": 30,
+      "skill": "craft"
+    },
+    {
+      "id": "inn-work",
+      "people": [
+        "innkeeper"
+      ],
+      "word": "work at the inn",
+      "line": "You haul casks and wash cups for {name}.",
+      "wage": 4,
+      "fatigue": 20,
+      "skill": "trade"
+    },
+    {
+      "id": "loom-work",
+      "people": [
+        "weaver"
+      ],
+      "word": "work at the loom",
+      "line": "You card wool and wind thread for {name}.",
+      "wage": 4,
+      "fatigue": 15,
+      "skill": "craft"
+    },
+    {
+      "id": "guard-duty",
+      "people": [
+        "guard",
+        "reeve",
+        "alderman",
+        "boss"
+      ],
+      "word": "guard duty",
+      "line": "You stand a watch on the wall with {name}'s people.",
+      "wage": 5,
+      "fatigue": 25,
+      "skill": "melee"
+    },
+    {
+      "id": "scrap-sorting",
+      "people": [
+        "tinker",
+        "scavenger"
+      ],
+      "word": "scrap sorting",
+      "line": "You sort wire from rust in {name}'s yard.",
+      "wage": 5,
+      "fatigue": 20,
+      "skill": "craft"
+    },
+    {
+      "id": "tending-sick",
+      "people": [
+        "cleric",
+        "medic",
+        "herbalist"
+      ],
+      "word": "tending the sick",
+      "line": "You help {name} tend the sick, boiling water and changing dressings.",
+      "wage": 5,
+      "fatigue": 20,
+      "skill": "healing"
+    }
+  ]
+}

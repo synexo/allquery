@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/travellers.schema.json",
+  "pack": "core",
+  "kind": "travellers",
+  "since": 4,
+  "description": "Near-player travellers who live in settlements and make journeys between them. Coarse when nobody watches, resolved the same way whoever arrives first.",
+  "entries": [
+    {
+      "id": "merchant",
+      "word": "merchant",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "weight": 3,
+      "carries": "goods",
+      "beast": {
+        "high-fantasy": "a mule",
+        "wild": "a handcart",
+        "post-apocalypse": "a rattling cart"
+      },
+      "lines": {
+        "passing": "{name}, a {word}, passes with {beast} laden with {load}, heading {heading} to {dest}.",
+        "home": "{name}, a {word}, is resting between journeys.",
+        "trading": "{name}, a {word} from {from}, is selling {load} here.",
+        "robbed": "{name}, a {word}, sits by the road, empty-handed. \"Robbed,\" they say. \"Near {place}.\"",
+        "talk": "\"Prices are better in {dest} this week,\" {name} says."
+      }
+    },
+    {
+      "id": "pilgrim",
+      "word": "pilgrim",
+      "genres": [
+        "high-fantasy",
+        "wild"
+      ],
+      "weight": 1,
+      "carries": "faith",
+      "beast": {
+        "high-fantasy": "a staff",
+        "wild": "a staff",
+        "post-apocalypse": "a staff"
+      },
+      "lines": {
+        "passing": "{name}, a {word} with {beast}, walks {heading} toward {dest}, humming.",
+        "home": "{name}, a {word}, is resting before the next walk.",
+        "trading": "{name}, a {word} from {from}, is praying at the well.",
+        "robbed": "{name}, a {word}, limps along, robbed of everything but faith.",
+        "talk": "\"Every road is a prayer,\" {name} says."
+      }
+    },
+    {
+      "id": "courier",
+      "word": "courier",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "weight": 2,
+      "carries": "news",
+      "beast": {
+        "high-fantasy": "a satchel of letters",
+        "wild": "a satchel of letters",
+        "post-apocalypse": "a dented message tube"
+      },
+      "lines": {
+        "passing": "{name}, a {word} with {beast}, hurries {heading} toward {dest}.",
+        "home": "{name}, a {word}, is waiting for letters to carry.",
+        "trading": "{name}, a {word} from {from}, is handing out letters.",
+        "robbed": "{name}, a {word}, has lost every letter. \"Bandits, near {place}.\"",
+        "talk": "\"News from {from}, if you want it,\" {name} says."
+      }
+    }
+  ]
+}

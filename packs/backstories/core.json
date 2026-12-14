@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schemas/backstories.schema.json",
+  "pack": "core",
+  "kind": "backstories",
+  "since": 4,
+  "description": "Backstories: who a character was before they opened their eyes, revealed by clues (a dream, a birthplace, a kinsman). Drawn from the secret layer.",
+  "entries": [
+    {
+      "id": "fire",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "line": "Your home burned, and you walked away from the ashes without looking back.",
+      "dream": "You dream of smoke over {home}, and a door that would not open.",
+      "kin": "sister",
+      "greet": "{name} stares at you, then grips your arms. \"They said you burned with the house. Where have you been?\"",
+      "welcome": 20
+    },
+    {
+      "id": "debt",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse",
+        "sci-fi"
+      ],
+      "line": "You left owing more than you could ever pay.",
+      "dream": "You dream of a ledger in {home}, and your name written in red.",
+      "kin": "old partner",
+      "greet": "{name} narrows their eyes. \"You owe half this town, you know. Still, it's good to see you breathing.\"",
+      "welcome": -10
+    },
+    {
+      "id": "exile",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "sci-fi"
+      ],
+      "line": "You were sent away from home for a crime you swear you did not commit.",
+      "dream": "You dream of a gate in {home} closing behind you, and faces turned away.",
+      "kin": "cousin",
+      "greet": "{name} pulls you into a doorway. \"You came back? Keep your hood up. Not everyone has forgotten.\"",
+      "welcome": -5
+    },
+    {
+      "id": "war",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse",
+        "sci-fi"
+      ],
+      "line": "You marched off to a war and never came home.",
+      "dream": "You dream of drums, and of {home} getting smaller behind you on the road.",
+      "kin": "mother",
+      "greet": "{name} drops what they are carrying. \"I kept your bed made. Every night I kept it made.\"",
+      "welcome": 25
+    },
+    {
+      "id": "plague",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse"
+      ],
+      "line": "Sickness took your household, and you were the only one to walk out.",
+      "dream": "You dream of chalk marks on the doors of {home}.",
+      "kin": "neighbour",
+      "greet": "{name} steps back, then laughs. \"The plague house child! You lived!\"",
+      "welcome": 10
+    },
+    {
+      "id": "oath",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "sci-fi"
+      ],
+      "line": "You swore an oath at home that you have not kept.",
+      "dream": "You dream of a hand on yours in {home}, and words you promised.",
+      "kin": "old friend",
+      "greet": "{name} looks at you a long time. \"You remember what you swore. I can see it on you.\"",
+      "welcome": 5
+    },
+    {
+      "id": "vault",
+      "genres": [
+        "post-apocalypse",
+        "sci-fi"
+      ],
+      "line": "You went into a sealed vault as a child and came out grown, with no memory of the years.",
+      "dream": "You dream of the hiss of a door near {home}, and cold air.",
+      "kin": "crèche-mate",
+      "greet": "{name} checks a mark behind your ear and gasps. \"Number twelve. We thought the vault took you.\"",
+      "welcome": 15
+    },
+    {
+      "id": "wander",
+      "genres": [
+        "high-fantasy",
+        "wild",
+        "post-apocalypse",
+        "sci-fi"
+      ],
+      "line": "You simply walked away one morning, and never knew why.",
+      "dream": "You dream of the road out of {home} at sunrise.",
+      "kin": "brother",
+      "greet": "{name} grins. \"Look who finally walked back in.\"",
+      "welcome": 15
+    }
+  ]
+}

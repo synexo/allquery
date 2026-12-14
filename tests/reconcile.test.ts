@@ -20,7 +20,8 @@ describe('nightly reconciliation', () => {
     const r = reconcile(dataWith({ 'allquery-1': game.save() }));
     expect(r.worlds).toBe(1);
     expect(r.problems).toEqual([]);
-    expect(r.minted['faucet:start/coin']).toBe(20);
+    // the starting purse is in the local money (a realm's, from version 4)
+    expect(Object.entries(r.minted).filter(([k]) => k.startsWith('faucet:start/')).reduce((n, [, v]) => n + v, 0)).toBe(20);
   });
 
   it('finds a thing made twice, a move from the wrong place and coin from nowhere', () => {

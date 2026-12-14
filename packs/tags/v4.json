@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 4,
+  "description": "Tags of generator version 4.",
+  "entries": [
+    {
+      "id": "goods",
+      "description": "Trade goods carried by merchants between towns."
+    },
+    {
+      "id": "cure",
+      "description": "Cures a disease (read by the disease rules)."
+    },
+    {
+      "id": "hoard",
+      "description": "Treasure from a lair, with a provenance."
+    },
+    {
+      "id": "trap",
+      "description": "Can be set to catch something (read by the trap rules)."
+    },
+    {
+      "id": "notice",
+      "description": "A board people read: laws, prices, news."
+    },
+    {
+      "id": "owned",
+      "description": "Belongs to someone (property)."
+    }
+  ]
+}

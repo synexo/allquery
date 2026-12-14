@@ -24,6 +24,7 @@ import type { Rng } from './hash.js';
 import type { ActorDef, BiomeDef, KindDef, SetpieceDef, LatentDef, NameDef, PhraseDef, SiteDef, TraitDef } from './types.js';
 import { cap, compass, distWord, fill, list } from './text.js';
 import { createGenres } from './genre.js';
+import { createSociety } from './society.js';
 import { createPlaces, type Settlement } from './places.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
@@ -49,6 +50,8 @@ export interface Actor {
   id: string; name: string; role: string; trait: string; cloak: number;
   /** Version 2: which kind of person (packs/people), their home settlement and how far their knowing reaches. */
   person?: string; home?: string | null; homeRegion?: [number, number]; knows?: number; genre?: string;
+  /** Version 4: the culture they belong to (their dress, greeting and portrait read it). */
+  culture?: string;
 }
 
 export interface Room {
@@ -193,9 +196,11 @@ export function createWorld(seedText: string, opts: WorldOptions) {
 
   // ---------- version 2: genre axes, settlements, roads, history, the landmark index ----------
   const genres = createGenres(S, reg);
+  // version 4: realms, cultures and laws (read from the genre field; never pins)
+  const society = createSociety(S, reg, genres, REGION_SIZE);
   const places = createPlaces({
     S, reg, genres, regionSize: REGION_SIZE, versionOfRegion: versionOf, rawBiome, biomeDef, regionName,
-    landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached,
+    landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached, society,
   });
 
   /** The site (landmark or minor feature) at a ground cell, if any. */
@@ -309,6 +314,11 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       fields.settlement = { id: st.id, name: st.name, word: st.word, square: S2.square, trade: st.trade.word };
       if (S2.square) { add(SG.buildings[0]!); add(st.trade.kind); }
       else add(pick(stream(S, 'settlement', key, 'building'), SG.buildings.slice(1).length ? SG.buildings.slice(1) : SG.buildings));
+      // version 4: the realm's notices and the market board in the square; one house for sale in a street
+      if (v >= 4) {
+        if (S2.square) { add('notice board'); add('market board'); }
+        else if (st.cells[1] === x + ',' + y) add('empty house');
+      }
       const role = S2.square ? SG.elder : chance(stream(S, 'settlement', key, 'resident'), 0.6) ? pick(stream(S, 'settlement', key, 'resident-role'), SG.residents) : null;
       if (role) actor = person(key, role, st, bl.top);
     } else {
@@ -338,9 +348,13 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   function person(key: string, personId: string, home: Settlement | null, genre: string): Actor {
     const P = reg.require<PersonDef>('people', personId);
     const [x, y] = key.split(',').map(Number) as [number, number];
+    const v = versionAt(x, y);
+    const nr = stream(S, 'actor', key, 'name');
+    const culture = v >= 4 ? society.cultureFor(...regionCoords(x, y), stream(S, 'actor', key, 'culture')) : null;
     return {
       id: 'actor@' + key,
-      name: nameFrom('person', stream(S, 'actor', key, 'name')),
+      name: culture ? society.personName(culture, nr) : nameFrom('person', nr),
+      ...(culture ? { culture: culture.id } : {}),
       role: P.role,
       trait: pick(stream(S, 'actor', key, 'trait'), reg.at<TraitDef>('traits', versionAt(x, y))).id,
       cloak: int(stream(S, 'actor', key, 'look'), 0, 5),
@@ -566,7 +580,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   return {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
-    genres, places,
+    genres, places, society,
     findWater, findSite, start, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,

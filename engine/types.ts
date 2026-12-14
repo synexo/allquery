@@ -303,6 +303,8 @@ export interface CreatureDef extends Entry {
   range: number;
   group?: [number, number];
   /** What it leaves when killed (kinds). */
+  /** A lair boss (stage 4): rare, strong, and guards a hoard whose provenance is real. */
+  boss?: boolean;
   yields?: string[];
   tags?: string[];
   lines: { here: string; attack: string; flee: string; dies: string };
