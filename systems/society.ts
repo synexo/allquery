@@ -26,7 +26,7 @@ import type { LawDef } from '../engine/society.js';
 import type { TravellerDef, Traveller, Whereabouts, Journey } from '../engine/travellers.js';
 import { budget } from '../engine/travellers.js';
 import { ensureLife, hurt, journalAdd, stats } from '../engine/life.js';
-import { check, practise, skillLevel, NEED_MAX } from '../engine/body.js';
+import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.js';
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick, stream } from '../engine/streams.js';
@@ -92,6 +92,19 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
   return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(L.fine, cur) + '. Type pay fine to settle it.' }];
 }
 
+/** Version 5: a fine for a law that isn't in the realm's code but in force for a while (quarantine). Seen only in town or by someone. */
+export function levyFine(c: GameContext, amount: number, deed: string, what: string, line: string): Line[] {
+  if (c.version >= 5 && (lawlessHere(c) || rulesHere(c))) return [];
+  const h = here(c);
+  if (!h.on || (!h.rm.settlement && !c.actorHere())) return [];
+  const R = c.world.society.realmOf(h.rx, h.ry);
+  c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + amount });
+  recordDeed(c, deed, what);
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: line + ' You owe a fine of ' + money(amount, localCurrency(c)) + '. Type pay fine to settle it.' }];
+}
+/** Version 5: laws in force for a while (a quarantine), added to the laws a realm keeps. */
+export const lawHooks: ((c: GameContext) => Line[])[] = [];
+
 /** A tariff, where one is in force: the tax on a purchase, paid to the realm. Returns the tax charged (0 if none). */
 export function tariff(c: GameContext, price: number, cur: string): number {
   const L = lawsHere(c).find((l) => l.rate);
@@ -111,6 +124,7 @@ function laws(c: GameContext): Line[] {
   const ls = rs.laws;
   if (!ls.length) out.push({ t: 'text', s: 'Out here the law is thin; nobody enforces much.' });
   for (const l of ls) out.push({ t: 'text', s: l.line + (l.where === 'settlement' ? ' (in towns)' : '') });
+  if (c.version >= 5) for (const hk of lawHooks) out.push(...hk(c));
   const owed = finesOwed(c, R.faction);
   if (owed) out.push({ t: 'dim', s: 'You owe ' + money(owed, localCurrency(c)) + ' in fines here.' });
   const wars = c.chronicle.warsOf(R, today(c));
@@ -209,6 +223,7 @@ export function unnoticed(c: GameContext, creatureId: string): boolean {
 function sneak(c: GameContext): Line[] {
   if (!v4(c)) return say('You move as quietly as you can.');
   ensureLife(c);
+  if (c.version >= 5 && !c.player.sneaking && (c.player.buffs?.glowing ?? 0) > c.player.turn) return say('You are glowing too brightly to sneak anywhere.');
   c.player.sneaking = !c.player.sneaking;
   if (!c.player.sneaking) return say('You stop creeping and walk openly.');
   return say('You keep low and move quietly.' + (c.lightHere() === 'bright' ? ' It is hard to hide in this light.' : ''));
@@ -387,6 +402,8 @@ function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
   if (!h.on || h.z !== 0) return out;
   for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c))) {
     const E = e.outbreak.disease;
+    // version 5: a body changed against it (a rad-proof mutation, a blessing) doesn't catch it
+    if (c.version >= 5 && E.cure.some((t) => t !== 'medicine' && selfTags(c.registry, c.player, c.player.turn).includes(t))) continue;
     // close quarters (air, touch, belief) spread in towns; water and bites in the wild
     const town = !!h.rm.settlement;
     const via = E.transmission.some((t) => (town ? ['air', 'touch', 'belief', 'data'] : ['water', 'bite']).includes(t));

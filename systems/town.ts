@@ -106,15 +106,16 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
 }
 
 function wares(c: GameContext): Line[] {
+  const extra = c.version >= 5 ? buyHooks.flatMap((h) => h.wares?.(c) ?? []) : [];
   const at = atShop(c);
-  if (Array.isArray(at)) return at;
+  if (Array.isArray(at)) return extra.length ? extra : at;
   const { a, S, cur } = at;
   const offers = stock(c, a, S);
   const out: Line[] = [{ t: 'npc', s: S.lines.open.replace('{name}', a.name) }];
   if (!offers.length) out.push({ t: 'text', s: 'The shelves are bare this week.' });
   for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
-  return out;
+  return out.concat(extra);
 }
 
 /** Foreign money is taken at a loss: a quarter more of it than the local price. */
@@ -126,9 +127,13 @@ export function tenderFor(c: GameContext, price: number, cur: string): { amount:
   return null;
 }
 
+/** Version 5: buying what no shop keeps on a shelf (a horse at the stables, a part at a clinic). Null when not its business. */
+export const buyHooks: { buy: (c: GameContext, words: string[]) => Line[] | null; wares?: (c: GameContext) => Line[] }[] = [];
+
 function buy(c: GameContext, i: Intent): Line[] {
   if (c.version >= 4) {
     const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some' && w !== 'the');
+    if (c.version >= 5 && words.length) for (const h of buyHooks) { const r = h.buy(c, words); if (r) return r; }
     if (words.length && words.every((w) => ['house', 'home', 'empty'].includes(w))) { const h = buyHouse(c); if (h) return h; }
     if (words.length) { const m = merchantBuy(c, words); if (m) return m; }
   }

@@ -68,6 +68,7 @@ export function resistOf(c: GameContext): Record<string, number> {
   if (c.version >= 5) {
     const add = (m?: Record<string, number>) => { for (const [k, v] of Object.entries(m ?? {})) out[k] = (out[k] ?? 0) + v; };
     for (const id of Object.keys(c.player.afflictions ?? {})) add(c.registry.get<CurseDef>('curses', id)?.resist);
+    for (const id of Object.values(c.player.parts ?? {})) add(c.registry.get<CurseDef>('augments', id)?.resist);
     const carried = protections(c);
     for (const C of c.registry.all<CounterDef>('counters')) if (C.resist && C.carried.some((t) => carried.has(t))) add(C.resist);
   }

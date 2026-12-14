@@ -65,7 +65,8 @@
       "sells": [
         "holy",
         "medicine",
-        "herb"
+        "herb",
+        "reagent"
       ],
       "buys": [
         "holy",
@@ -118,7 +119,8 @@
       "sells": [
         "medicine",
         "herb",
-        "magic"
+        "magic",
+        "reagent"
       ],
       "buys": [
         "herb",
@@ -170,7 +172,8 @@
         "herb",
         "warded",
         "magic",
-        "medicine"
+        "medicine",
+        "reagent"
       ],
       "buys": [
         "herb",
@@ -289,7 +292,8 @@
       "lines": {
         "open": "{name} looks up through a loupe. \"Precision, my friend, costs a little more.\"",
         "closed": "{name} has stopped every clock in the shop for the night."
-      }
+      },
+      "fits": true
     },
     {
       "id": "surgery",
@@ -313,7 +317,8 @@
       "lines": {
         "open": "{name} snaps on a glove. \"Sit down. This will sting.\"",
         "closed": "{name} has gone home. A sign reads: EMERGENCIES, RING TWICE."
-      }
+      },
+      "fits": true
     },
     {
       "id": "gunsmith",
@@ -375,7 +380,8 @@
       "sells": [
         "mineral",
         "tool",
-        "light-source"
+        "light-source",
+        "reagent"
       ],
       "buys": [
         "mineral",
@@ -531,7 +537,8 @@
       ],
       "sells": [
         "medicine",
-        "tech"
+        "tech",
+        "reagent"
       ],
       "buys": [
         "tech",
@@ -546,7 +553,8 @@
       "lines": {
         "open": "{name} snaps a glove. \"New eyes? New arm? Patching up? Cash up front.\"",
         "closed": "{name} has pulled the shutter. A sign flickers: BACK SOON."
-      }
+      },
+      "fits": true
     },
     {
       "id": "fixer",
@@ -626,7 +634,8 @@
       "lines": {
         "open": "{name} turns its lens on you. \"DIAGNOSTIC: DAMAGED. REPAIR AVAILABLE.\"",
         "closed": "{name} is in low-power mode."
-      }
+      },
+      "fits": true
     },
     {
       "id": "fabricator",
@@ -760,7 +769,8 @@
       "lines": {
         "open": "{name} whirs. \"PLEASE DESCRIBE YOUR INJURY ON A SCALE OF ONE TO TEN.\"",
         "closed": "{name} is recharging."
-      }
+      },
+      "fits": true
     },
     {
       "id": "cantina",
@@ -809,7 +819,8 @@
       "lines": {
         "open": "{name} smiles warmly. \"How are we feeling today? Let's make it better.\"",
         "closed": "{name} is resting. Rest is important."
-      }
+      },
+      "fits": true
     },
     {
       "id": "dispensary",

@@ -167,6 +167,8 @@ function study(c: GameContext, i: Intent): Line[] {
   const r = c.resolve(i.object, c.scope());
   if ('err' in r) return say(r.err);
   const o = r.list[0]!.o, K = c.world.kindDef(o.kind);
+  const other = powerHooks.study?.(c, o);
+  if (other) return other;
   if (!K.teaches) return say('There is nothing to learn from the ' + o.name + '.');
   if (c.store.prop(o.id, 'studied:' + c.player.id)) return say('You have learned all you can from the ' + o.name + '.');
   const known = new Set(spellsOf(c).map((s) => s.id));
@@ -242,6 +244,7 @@ function hackIt(c: GameContext, i: Intent, quiet: boolean): Line[] | null {
     c.record({ op: 'set', id: kOk.id, prop: 'held', value: { at: c.key(), until: c.clock.now() + realMsFor(6 * 60) } });
     c.record({ op: 'set', id: kOk.id, prop: 'off', value: c.clock.now() + realMsFor(6 * 60) });
   }
+  out.push(...(powerHooks.hacked?.(c, H.effect, o?.id ?? null) ?? []));
   return out.concat(law);
 }
 
@@ -452,6 +455,7 @@ function pray(c: GameContext, i: Intent): Line[] {
     const feast = loreHooks.feast?.(c, g) ?? false;
     if (feast) out.push({ t: 'dim', s: 'It is ' + g.name + "'s feast day, and your prayer is heard twice over." });
     out.push(...shift(c, g, feast ? 2 : 1));
+    out.push(...(powerHooks.prayed?.(c, g, favourOf(c, g)) ?? []));
   } else out.push({ t: 'dim', s: 'You have prayed to ' + g.name + ' today already.' });
   for (const C of liftable(c, 'pray', [], favourOf(c, g))) out.push(...liftCurse(c, C));
   c.player.turn += 1;

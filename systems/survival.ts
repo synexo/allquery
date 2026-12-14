@@ -11,6 +11,7 @@ import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { SeasonDef, HistoryDef } from '../engine/types.js';
+import type { Thing } from '../engine/world.js';
 import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { cap, list } from '../engine/text.js';
@@ -104,6 +105,9 @@ function describe(c: GameContext): string[] {
 
 // ---------- verbs ----------
 
+/** Version 5: drinking a brew (alchemy): null when the thing isn't one. */
+export const brewHooks: { quaff?: (c: GameContext, o: Thing, from: string) => Line[] | null; find?: (c: GameContext, words: string[]) => Thing | null } = {};
+
 export function eat(c: GameContext, i: Intent): Line[] {
   if (!v3(c)) return say('You think better of it.');
   const b = ensureLife(c);
@@ -111,6 +115,7 @@ export function eat(c: GameContext, i: Intent): Line[] {
   const r = c.resolve(i.object, c.scope());
   if ('err' in r) return say(r.err);
   const s = r.list[0]!, o = s.o, K = c.world.kindDef(o.kind);
+  if (c.version >= 5 && o.tags.includes('brew')) { const q = brewHooks.quaff?.(c, o, s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key()); if (q) return q; }
   if (!K.nourish?.hunger && !o.tags.includes('food') && !(c.version >= 4 && o.tags.includes('cure'))) return say('The ' + o.name + ' is not food.');
   const from = s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key();
   if (!c.transfer(o.id, from, 'eaten')) return say('The ' + o.name + ' is gone.');
@@ -123,6 +128,11 @@ export function eat(c: GameContext, i: Intent): Line[] {
 }
 
 export function drink(c: GameContext, _i: Intent): Line[] {
+  if (c.version >= 5 && _i.text) {
+    const words = _i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+    const o = brewHooks.find?.(c, words);
+    if (o) return eat(c, { verb: 'eat', object: words, text: _i.text, raw: 'drink ' + _i.text });
+  }
   const [x, y, z] = c.pos();
   const rm = c.world.room(x, y, z), B = c.world.biomeDef(rm.biome);
   const fromRoom = B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source'));

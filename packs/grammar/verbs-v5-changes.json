@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 5,
+  "description": "Verbs of changed bodies (version 5).",
+  "entries": [
+    {
+      "id": "augment",
+      "words": [
+        "augment",
+        "implant",
+        "get implant",
+        "fit implant",
+        "install implant",
+        "get augmented",
+        "get a cyber"
+      ],
+      "args": "text",
+      "help": "augment <part> (at a clinic that fits parts)"
+    },
+    {
+      "id": "body",
+      "words": [
+        "body",
+        "my body",
+        "implants",
+        "mutations",
+        "augments",
+        "parts"
+      ],
+      "args": "none",
+      "help": "body (your changed parts)"
+    }
+  ]
+}

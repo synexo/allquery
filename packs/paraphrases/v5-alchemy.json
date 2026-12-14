@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 5,
+  "description": "Paraphrases for the verbs of alchemy (version 5).",
+  "entries": [
+    {
+      "id": "throw",
+      "verb": "throw",
+      "phrases": [
+        "throw the flask at the {creature}",
+        "hurl a firebomb at it",
+        "lob the potion at the {creature}",
+        "toss the bottle at the beast",
+        "chuck the acid on the lock"
+      ]
+    },
+    {
+      "id": "scribe",
+      "verb": "scribe",
+      "phrases": [
+        "write the recipe down",
+        "write out how to make the salve",
+        "put the brew on paper so i can sell it",
+        "copy the recipe onto a card",
+        "note down the remedy"
+      ]
+    },
+    {
+      "id": "brews",
+      "verb": "brews",
+      "phrases": [
+        "what brews do i know",
+        "which potions can i make",
+        "show my alchemy",
+        "what have i learned to brew",
+        "list the potions i know"
+      ]
+    }
+  ]
+}

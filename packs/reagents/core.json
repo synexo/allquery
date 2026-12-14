@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schemas/reagents.schema.json",
+  "pack": "core",
+  "kind": "reagents",
+  "since": 5,
+  "description": "What things are good for in a brew (version 5): any thing with the tag carries the properties, so old things in old places are ingredients too, read when they are used and never written into them.",
+  "entries": [
+    {
+      "id": "warm",
+      "props": [
+        "warming"
+      ]
+    },
+    {
+      "id": "fire-starter",
+      "props": [
+        "warming"
+      ]
+    },
+    {
+      "id": "tallow",
+      "props": [
+        "binding"
+      ]
+    },
+    {
+      "id": "plant",
+      "props": [
+        "binding"
+      ]
+    },
+    {
+      "id": "herb",
+      "props": [
+        "calming"
+      ]
+    },
+    {
+      "id": "fungus",
+      "props": [
+        "volatile"
+      ]
+    },
+    {
+      "id": "unstable",
+      "props": [
+        "volatile"
+      ]
+    },
+    {
+      "id": "venom",
+      "props": [
+        "corrosive"
+      ]
+    },
+    {
+      "id": "mineral",
+      "props": [
+        "corrosive"
+      ]
+    },
+    {
+      "id": "light-source",
+      "props": [
+        "luminous"
+      ]
+    },
+    {
+      "id": "charged",
+      "props": [
+        "luminous"
+      ]
+    },
+    {
+      "id": "holy",
+      "props": [
+        "luminous",
+        "calming"
+      ]
+    },
+    {
+      "id": "magic",
+      "props": [
+        "luminous"
+      ]
+    },
+    {
+      "id": "hide",
+      "props": [
+        "binding"
+      ]
+    },
+    {
+      "id": "water",
+      "props": [
+        "calming"
+      ]
+    }
+  ]
+}

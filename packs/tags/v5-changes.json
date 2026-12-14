@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 5,
+  "description": "Tags of changed bodies (version 5).",
+  "entries": [
+    {
+      "id": "darkvision",
+      "description": "Sees in the dark as if it were lit."
+    },
+    {
+      "id": "gills",
+      "description": "Breathes water: can swim across deep water to the next shore."
+    }
+  ]
+}

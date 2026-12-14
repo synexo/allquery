@@ -1,0 +1,210 @@
+{
+  "$schema": "../../schemas/brews.schema.json",
+  "pack": "core",
+  "kind": "brews",
+  "since": 5,
+  "description": "Alchemy (version 5): a brew is a rule over properties, not ingredients. Any ingredients whose properties together cover a brew's needs make it, so recipes are found by trying; properties left over become side effects. Each brew is named by the world it is made in.",
+  "entries": [
+    {
+      "id": "salve",
+      "needs": [
+        "warming",
+        "binding"
+      ],
+      "makes": {
+        "potion": "mending salve",
+        "herbal": "poultice",
+        "drug": "patch-up spray",
+        "chem": "stim paste",
+        "nanite": "med-nanites",
+        "gene": "regen tonic"
+      },
+      "effect": {
+        "heal": 8
+      },
+      "text": "It knits cuts and bruises: drink or eat it when hurt.",
+      "feel": "You feel your hurts close."
+    },
+    {
+      "id": "remedy",
+      "needs": [
+        "calming",
+        "binding"
+      ],
+      "makes": {
+        "potion": "potion of health",
+        "herbal": "fever tea",
+        "drug": "antiviral shot",
+        "chem": "cure-all chem",
+        "nanite": "immune nanites",
+        "gene": "gene cure"
+      },
+      "effect": {
+        "cure": true
+      },
+      "text": "It drives out most sickness.",
+      "feel": "Warmth spreads through you."
+    },
+    {
+      "id": "flash",
+      "needs": [
+        "volatile",
+        "luminous"
+      ],
+      "makes": {
+        "potion": "flash potion",
+        "herbal": "flare pod",
+        "drug": "flashbang",
+        "chem": "flash chem",
+        "nanite": "strobe swarm",
+        "gene": "dazzle vial"
+      },
+      "effect": {
+        "throw": "flee"
+      },
+      "text": "Thrown, it bursts in a blinding flash that drives a creature off."
+    },
+    {
+      "id": "fire",
+      "needs": [
+        "volatile",
+        "warming"
+      ],
+      "makes": {
+        "potion": "dragonfire flask",
+        "herbal": "pitch bomb",
+        "drug": "firebomb",
+        "chem": "napalm jar",
+        "nanite": "thermite swarm",
+        "gene": "plasma vial"
+      },
+      "effect": {
+        "throw": "burn",
+        "damage": 7
+      },
+      "text": "Thrown, it bursts into flame."
+    },
+    {
+      "id": "acid",
+      "needs": [
+        "corrosive",
+        "volatile"
+      ],
+      "makes": {
+        "potion": "aqua regia",
+        "herbal": "rot-sap",
+        "drug": "acid shot",
+        "chem": "acid jar",
+        "nanite": "disassembler swarm",
+        "gene": "dissolving gel"
+      },
+      "effect": {
+        "throw": "melt"
+      },
+      "text": "Poured on a lock, it eats the lock away. Thrown, it burns."
+    },
+    {
+      "id": "sleep",
+      "needs": [
+        "calming",
+        "volatile"
+      ],
+      "makes": {
+        "potion": "sleeping draught",
+        "herbal": "dreamsmoke",
+        "drug": "knockout gas",
+        "chem": "sleep chem",
+        "nanite": "sedative swarm",
+        "gene": "calm mist"
+      },
+      "effect": {
+        "throw": "sleep"
+      },
+      "text": "Thrown, its fumes put a creature to sleep."
+    },
+    {
+      "id": "glow",
+      "needs": [
+        "luminous",
+        "calming"
+      ],
+      "makes": {
+        "potion": "blessed draught",
+        "herbal": "moonmilk",
+        "drug": "glow shot",
+        "chem": "glow chem",
+        "nanite": "lumen nanites",
+        "gene": "clarity tonic"
+      },
+      "effect": {
+        "light": 60,
+        "cure": true
+      },
+      "text": "Drunk, it lets you see in the dark and wards off dreads and curses of the mind.",
+      "feel": "Your eyes fill with a soft light."
+    },
+    {
+      "id": "tonic",
+      "needs": [
+        "warming",
+        "luminous"
+      ],
+      "makes": {
+        "potion": "vigour potion",
+        "herbal": "bitter tonic",
+        "drug": "speed",
+        "chem": "jet chem",
+        "nanite": "overclock swarm",
+        "gene": "vigour tonic"
+      },
+      "effect": {
+        "stamina": true,
+        "focus": 4
+      },
+      "text": "Drunk, it brings back your strength at once. People come to need it.",
+      "addictive": true,
+      "feel": "Your tiredness drops away."
+    },
+    {
+      "id": "purge",
+      "needs": [
+        "corrosive",
+        "calming"
+      ],
+      "makes": {
+        "potion": "purging potion",
+        "herbal": "bitterroot draught",
+        "drug": "detox shot",
+        "chem": "rad-away",
+        "nanite": "flush nanites",
+        "gene": "cleanse tonic"
+      },
+      "effect": {
+        "cure": true,
+        "purge": true
+      },
+      "text": "Drunk, it flushes out poisons, radiation sickness and any craving.",
+      "feel": "You retch, and feel clean."
+    },
+    {
+      "id": "mutagen",
+      "needs": [
+        "corrosive",
+        "luminous"
+      ],
+      "makes": {
+        "potion": "potion of change",
+        "herbal": "wildroot brew",
+        "drug": "splice",
+        "chem": "mutagen chem",
+        "nanite": "rewrite swarm",
+        "gene": "gene splice"
+      },
+      "effect": {
+        "mutate": true
+      },
+      "text": "Drunk, it changes the body. Nobody knows quite how.",
+      "feel": "Your body twists."
+    }
+  ]
+}

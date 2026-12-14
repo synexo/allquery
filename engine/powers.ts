@@ -38,6 +38,12 @@ export const powerHooks: {
   cast?: (c: import('./game.js').GameContext, i: import('./grammar.js').Intent) => import('./systems.js').Line[] | null;
   hack?: (c: import('./game.js').GameContext, i: import('./grammar.js').Intent) => import('./systems.js').Line[] | null;
   offer?: (c: import('./game.js').GameContext, i: import('./grammar.js').Intent) => import('./systems.js').Line[] | null;
+  /** After a prayer is heard (not on cooldown): the god and the player's favour with them. */
+  prayed?: (c: import('./game.js').GameContext, god: { id: string; name: string; domains: string[] }, favour: number) => import('./systems.js').Line[];
+  /** After a hack succeeds: the effect and the thing hacked. */
+  /** Studying a thing that teaches something other than spells (a recipe card): null when not its business. */
+  study?: (c: import('./game.js').GameContext, thing: import('./world.js').Thing) => import('./systems.js').Line[] | null;
+  hacked?: (c: import('./game.js').GameContext, effect: string, thing: string | null) => import('./systems.js').Line[];
 } = {};
 
 export interface SourceDef extends Entry {

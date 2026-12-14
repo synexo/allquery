@@ -25,7 +25,7 @@ import type { Actor, Thing } from '../engine/world.js';
 import { identityHooks, deedsOf, rumoursAt, type DeedDelta } from '../engine/rumours.js';
 import { tongueHooks } from '../engine/lore.js';
 import { v5 } from '../engine/powerplay.js';
-import { gear, journalAdd } from '../engine/life.js';
+import { gear, journalAdd, protections } from '../engine/life.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import { worldDay } from '../engine/calendar.js';
 import { draw } from '../engine/streams.js';
@@ -95,7 +95,7 @@ export function tonguesAt(c: GameContext, rx: number, ry: number): string[] {
   const rs = c.world.society.regionSociety(rx, ry);
   return [rs.culture.name, ...(rs.border ? [rs.border.name] : [])];
 }
-export const hasTranslator = (c: GameContext) => c.inventory().some((o) => o.tags.includes('translator'));
+export const hasTranslator = (c: GameContext) => protections(c).has('translator');
 /** Whether you follow what is said in a tongue (yours, or any with a translator). */
 export function understands(c: GameContext, tongue: string): boolean {
   return hasTranslator(c) || tongues(c).includes(tongue);

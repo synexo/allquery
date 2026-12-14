@@ -52,6 +52,17 @@ export interface Player extends Life {
 /** A line the game could not answer well, for designers (the gap log). Never world state. */
 /** A live event is heard by players who come within one world day of it (world minutes). */
 const LIVE_HEARD_FOR = 24 * 60;
+
+/**
+ * Version 5 movement hooks (transports, quarantine): `exit` may open a blocked
+ * way (a boat over deep water) or close an open one (a town shut by quarantine);
+ * `after` adds lines once the player has moved. Each returns null when it
+ * isn't its business. Set by systems at load, read only in version 5 games.
+ */
+export const moveHooks: {
+  exit: ((c: GameContext, dir: string, e: import('./world.js').Exit | undefined) => import('./world.js').Exit | null)[];
+  after: ((c: GameContext, dir: string, from: [number, number, number]) => Line[])[];
+} = { exit: [], after: [] };
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
@@ -258,7 +269,7 @@ export function createGame(save: Save, opts: GameOptions) {
     if (version < 3 || W.regionOf(x, y).v < 3) return 'bright';
     const lit = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire');
     // version 5: a light spell or a flare lights the way (a `light` buff on the player)
-    const here = inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && (player.buffs?.light ?? 0) > player.turn;
+    const here = inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && ((player.buffs?.light ?? 0) > player.turn || Object.values(player.parts ?? {}).some((p) => reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', p)?.tags?.includes('darkvision')));
     return calendar.light(x, y, z, clock.now(), here);
   }
 
@@ -330,14 +341,17 @@ export function createGame(save: Save, opts: GameOptions) {
   function move(d: string): Line[] {
     const ex = W.exits(...pos());
     q('exits(room ' + key() + ')');
-    const e = ex[d];
+    let e = ex[d];
+    if (version >= 5) for (const h of moveHooks.exit) e = h(ctx, d, e) ?? e;
+    const from = [...pos()] as [number, number, number];
     const dname = reg.require<import('./types.js').DirectionDef>('directions', d).name;
     if (!e) return [{ t: 'text', s: d === 'u' ? 'There is nothing to climb here.' : d === 'd' ? 'There is no way down here.' : 'You can\'t go that way.' }];
     if (e.blocked) return [{ t: 'text', s: e.blocked + ' blocks the way ' + dname + '.' }];
     player.pos = [...e.to!] as [number, number, number];
     const k = key(), again = !!player.seen[k];
     player.seen[k] = 1;
-    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(describe(false));
+    const extra = version >= 5 ? moveHooks.after.flatMap((h) => h(ctx, d, from)) : [];
+    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, describe(false));
   }
 
   // ---- world events: the only way new content reaches places already seen ----

@@ -87,6 +87,12 @@ export interface Life {
   companions?: Companion[];
   /** The realm whose throne they hold, if any. */
   rules?: string;
+  /** Changed parts of the body (packs/augments): slot to augment id (a cyber arm, a mutation, a blessing). */
+  parts?: Record<string, string>;
+  /** Brews they have come to need: brew id to doses taken and the clock time of the last. */
+  habits?: Record<string, { n: number; last: number }>;
+  /** Brews found by trying (ids in packs/brews). */
+  brews?: string[];
 }
 
 /** A companion (version 5): a bonded creature or a hired person, with loyalty, needs and memories. */
@@ -130,6 +136,7 @@ export function statsOf(reg: Registry, life: Life): Record<string, number> {
   if (life.role) add(reg.get<BundleDef>('roles', life.role)?.stats);
   add(life.unlocked?.stats);
   for (const id of Object.keys(life.afflictions ?? {})) add(reg.get<{ stats?: Record<string, number> } & import('./packs.js').Entry>('curses', id)?.stats);
+  for (const id of Object.values(life.parts ?? {})) add(reg.get<{ stats?: Record<string, number> } & import('./packs.js').Entry>('augments', id)?.stats);
   for (const k of Object.keys(out)) out[k] = Math.max(1, Math.min(STAT_CAP, out[k]!));
   return out;
 }
@@ -164,6 +171,7 @@ export function selfTags(reg: Registry, life: Life, turn: number): string[] {
   for (const b of [life.origin ? reg.get<BundleDef>('origins', life.origin) : undefined, life.role ? reg.get<BundleDef>('roles', life.role) : undefined]) for (const x of b?.tags ?? []) t.add(x);
   for (const x of life.unlocked?.tags ?? []) t.add(x);
   for (const x of life.scars ?? []) t.add(x);
+  for (const id of Object.values(life.parts ?? {})) for (const x of reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', id)?.tags ?? []) t.add(x);
   for (const [x, until] of Object.entries(life.buffs ?? {})) if (until > turn) t.add(x);
   return [...t];
 }

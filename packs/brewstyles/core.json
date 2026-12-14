@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/brewstyles.schema.json",
+  "pack": "core",
+  "kind": "brewstyles",
+  "since": 5,
+  "description": "How a brew is made and named in each world (version 5): potions where there is magic, herbal remedies in the green places, street drugs in the cities, chems in the wastes, nanite cocktails among the machines and gene tonics in the perfect cities.",
+  "entries": [
+    {
+      "id": "potion",
+      "genres": [
+        "high-fantasy",
+        "sword-sorcery",
+        "mythology",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "herbal",
+      "genres": [
+        "wild",
+        "solarpunk",
+        "pirates"
+      ]
+    },
+    {
+      "id": "drug",
+      "genres": [
+        "cyberpunk",
+        "weird-west",
+        "steampunk"
+      ]
+    },
+    {
+      "id": "chem",
+      "genres": [
+        "post-apocalypse",
+        "nuclear-wastes"
+      ]
+    },
+    {
+      "id": "nanite",
+      "genres": [
+        "robots",
+        "space-opera"
+      ]
+    },
+    {
+      "id": "gene",
+      "genres": [
+        "utopia"
+      ]
+    }
+  ]
+}

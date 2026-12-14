@@ -1,0 +1,1548 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Ingredients, brews and recipe cards (version 5). Ingredients grow wild where their biome allows; each brew has a name for every style of world.",
+  "entries": [
+    {
+      "id": "emberroot",
+      "adjectives": [
+        "red",
+        "knotted"
+      ],
+      "portable": true,
+      "examine": [
+        "A knotted red root that warms the hand that holds it."
+      ],
+      "tags": [
+        "warm",
+        "reagent",
+        "small"
+      ],
+      "value": 3,
+      "mass": false,
+      "spawn": {
+        "biomes": [
+          "heath",
+          "scrub",
+          "hills"
+        ],
+        "chance": 0.05
+      }
+    },
+    {
+      "id": "glue-moss",
+      "adjectives": [
+        "sticky",
+        "grey"
+      ],
+      "portable": true,
+      "examine": [
+        "A clump of grey moss that clings to everything it touches."
+      ],
+      "tags": [
+        "plant",
+        "reagent",
+        "small"
+      ],
+      "value": 3,
+      "mass": false,
+      "spawn": {
+        "biomes": [
+          "woods",
+          "marsh",
+          "forest"
+        ],
+        "chance": 0.05
+      }
+    },
+    {
+      "id": "puffball",
+      "adjectives": [
+        "pale",
+        "round"
+      ],
+      "portable": true,
+      "examine": [
+        "A pale round fungus. Squeeze it and it bursts in a cloud of spores."
+      ],
+      "tags": [
+        "fungus",
+        "reagent",
+        "small",
+        "flammable"
+      ],
+      "value": 3,
+      "mass": false,
+      "spawn": {
+        "biomes": [
+          "forest",
+          "woods",
+          "cave"
+        ],
+        "chance": 0.05
+      }
+    },
+    {
+      "id": "dreamleaf",
+      "adjectives": [
+        "silver",
+        "soft"
+      ],
+      "portable": true,
+      "examine": [
+        "A soft silver leaf with a sleepy smell."
+      ],
+      "tags": [
+        "herb",
+        "reagent",
+        "small"
+      ],
+      "value": 3,
+      "mass": false,
+      "spawn": {
+        "biomes": [
+          "meadow",
+          "heath",
+          "woods"
+        ],
+        "chance": 0.05
+      }
+    },
+    {
+      "id": "acid-thistle",
+      "adjectives": [
+        "spiny",
+        "yellow"
+      ],
+      "portable": true,
+      "examine": [
+        "A spiny yellow thistle. The sap stings and eats into wood."
+      ],
+      "tags": [
+        "plant",
+        "venom",
+        "reagent",
+        "small"
+      ],
+      "value": 3,
+      "mass": false,
+      "spawn": {
+        "biomes": [
+          "scrub",
+          "crags",
+          "heath"
+        ],
+        "chance": 0.04
+      }
+    },
+    {
+      "id": "glowcap",
+      "adjectives": [
+        "blue",
+        "glowing"
+      ],
+      "portable": true,
+      "examine": [
+        "A blue mushroom that gives off a faint light."
+      ],
+      "tags": [
+        "light-source",
+        "reagent",
+        "small"
+      ],
+      "value": 3,
+      "mass": false,
+      "spawn": {
+        "biomes": [
+          "cave",
+          "marsh"
+        ],
+        "chance": 0.06
+      }
+    },
+    {
+      "id": "nano-gel",
+      "adjectives": [
+        "clear",
+        "sticky"
+      ],
+      "portable": true,
+      "examine": [
+        "A tube of clear gel full of tiny machines that knit things together."
+      ],
+      "tags": [
+        "tech",
+        "reagent",
+        "small",
+        "plant"
+      ],
+      "value": 3,
+      "mass": false
+    },
+    {
+      "id": "stim-powder",
+      "adjectives": [
+        "white",
+        "fine"
+      ],
+      "portable": true,
+      "examine": [
+        "A twist of white powder that fizzes on the tongue."
+      ],
+      "tags": [
+        "reagent",
+        "small",
+        "unstable"
+      ],
+      "value": 3,
+      "mass": false
+    },
+    {
+      "id": "rad-salt",
+      "adjectives": [
+        "green",
+        "crumbly"
+      ],
+      "portable": true,
+      "examine": [
+        "Green salt that crumbles and glows a little in the dark."
+      ],
+      "tags": [
+        "mineral",
+        "light-source",
+        "reagent",
+        "small"
+      ],
+      "value": 3,
+      "mass": false
+    },
+    {
+      "id": "mending salve",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "It knits cuts and bruises: drink or eat it when hurt."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew"
+      ],
+      "value": 8,
+      "brew": "salve",
+      "style": "potion",
+      "nourish": {
+        "heal": 8
+      }
+    },
+    {
+      "id": "poultice",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "It knits cuts and bruises: drink or eat it when hurt."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew"
+      ],
+      "value": 8,
+      "brew": "salve",
+      "style": "herbal",
+      "nourish": {
+        "heal": 8
+      }
+    },
+    {
+      "id": "patch-up spray",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "It knits cuts and bruises: drink or eat it when hurt."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew"
+      ],
+      "value": 8,
+      "brew": "salve",
+      "style": "drug",
+      "nourish": {
+        "heal": 8
+      }
+    },
+    {
+      "id": "stim paste",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "It knits cuts and bruises: drink or eat it when hurt."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew"
+      ],
+      "value": 8,
+      "brew": "salve",
+      "style": "chem",
+      "nourish": {
+        "heal": 8
+      }
+    },
+    {
+      "id": "med-nanites",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "It knits cuts and bruises: drink or eat it when hurt."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew"
+      ],
+      "value": 8,
+      "brew": "salve",
+      "style": "nanite",
+      "nourish": {
+        "heal": 8
+      }
+    },
+    {
+      "id": "regen tonic",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "It knits cuts and bruises: drink or eat it when hurt."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew"
+      ],
+      "value": 8,
+      "brew": "salve",
+      "style": "gene",
+      "nourish": {
+        "heal": 8
+      }
+    },
+    {
+      "id": "potion of health",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "It drives out most sickness."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "remedy",
+      "style": "potion"
+    },
+    {
+      "id": "fever tea",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "It drives out most sickness."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "remedy",
+      "style": "herbal"
+    },
+    {
+      "id": "antiviral shot",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "It drives out most sickness."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "remedy",
+      "style": "drug"
+    },
+    {
+      "id": "cure-all chem",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "It drives out most sickness."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "remedy",
+      "style": "chem"
+    },
+    {
+      "id": "immune nanites",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "It drives out most sickness."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "remedy",
+      "style": "nanite"
+    },
+    {
+      "id": "gene cure",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "It drives out most sickness."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "remedy",
+      "style": "gene"
+    },
+    {
+      "id": "flash potion",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts in a blinding flash that drives a creature off."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "flash",
+      "style": "potion"
+    },
+    {
+      "id": "flare pod",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts in a blinding flash that drives a creature off."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "flash",
+      "style": "herbal"
+    },
+    {
+      "id": "flashbang",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts in a blinding flash that drives a creature off."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "flash",
+      "style": "drug"
+    },
+    {
+      "id": "flash chem",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts in a blinding flash that drives a creature off."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "flash",
+      "style": "chem"
+    },
+    {
+      "id": "strobe swarm",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts in a blinding flash that drives a creature off."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "flash",
+      "style": "nanite"
+    },
+    {
+      "id": "dazzle vial",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts in a blinding flash that drives a creature off."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "flash",
+      "style": "gene"
+    },
+    {
+      "id": "dragonfire flask",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts into flame."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "fire",
+      "style": "potion"
+    },
+    {
+      "id": "pitch bomb",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts into flame."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "fire",
+      "style": "herbal"
+    },
+    {
+      "id": "firebomb",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts into flame."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "fire",
+      "style": "drug"
+    },
+    {
+      "id": "napalm jar",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts into flame."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "fire",
+      "style": "chem"
+    },
+    {
+      "id": "thermite swarm",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts into flame."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "fire",
+      "style": "nanite"
+    },
+    {
+      "id": "plasma vial",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, it bursts into flame."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "fire",
+      "style": "gene"
+    },
+    {
+      "id": "aqua regia",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Poured on a lock, it eats the lock away. Thrown, it burns."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "acid",
+      "style": "potion"
+    },
+    {
+      "id": "rot-sap",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Poured on a lock, it eats the lock away. Thrown, it burns."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "acid",
+      "style": "herbal"
+    },
+    {
+      "id": "acid shot",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Poured on a lock, it eats the lock away. Thrown, it burns."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "acid",
+      "style": "drug"
+    },
+    {
+      "id": "acid jar",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Poured on a lock, it eats the lock away. Thrown, it burns."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "acid",
+      "style": "chem"
+    },
+    {
+      "id": "disassembler swarm",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Poured on a lock, it eats the lock away. Thrown, it burns."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "acid",
+      "style": "nanite"
+    },
+    {
+      "id": "dissolving gel",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Poured on a lock, it eats the lock away. Thrown, it burns."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "acid",
+      "style": "gene"
+    },
+    {
+      "id": "sleeping draught",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, its fumes put a creature to sleep."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "sleep",
+      "style": "potion"
+    },
+    {
+      "id": "dreamsmoke",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, its fumes put a creature to sleep."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "sleep",
+      "style": "herbal"
+    },
+    {
+      "id": "knockout gas",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, its fumes put a creature to sleep."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "sleep",
+      "style": "drug"
+    },
+    {
+      "id": "sleep chem",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, its fumes put a creature to sleep."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "sleep",
+      "style": "chem"
+    },
+    {
+      "id": "sedative swarm",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, its fumes put a creature to sleep."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "sleep",
+      "style": "nanite"
+    },
+    {
+      "id": "calm mist",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Thrown, its fumes put a creature to sleep."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "thrown"
+      ],
+      "value": 8,
+      "brew": "sleep",
+      "style": "gene"
+    },
+    {
+      "id": "blessed draught",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it lets you see in the dark and wards off dreads and curses of the mind."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "warded",
+        "holy",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "glow",
+      "style": "potion"
+    },
+    {
+      "id": "moonmilk",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it lets you see in the dark and wards off dreads and curses of the mind."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "warded",
+        "holy",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "glow",
+      "style": "herbal"
+    },
+    {
+      "id": "glow shot",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it lets you see in the dark and wards off dreads and curses of the mind."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "warded",
+        "holy",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "glow",
+      "style": "drug"
+    },
+    {
+      "id": "glow chem",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it lets you see in the dark and wards off dreads and curses of the mind."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "warded",
+        "holy",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "glow",
+      "style": "chem"
+    },
+    {
+      "id": "lumen nanites",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it lets you see in the dark and wards off dreads and curses of the mind."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "warded",
+        "holy",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "glow",
+      "style": "nanite"
+    },
+    {
+      "id": "clarity tonic",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it lets you see in the dark and wards off dreads and curses of the mind."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "warded",
+        "holy",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "glow",
+      "style": "gene"
+    },
+    {
+      "id": "vigour potion",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it brings back your strength at once. People come to need it."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "stimulant"
+      ],
+      "value": 8,
+      "brew": "tonic",
+      "style": "potion"
+    },
+    {
+      "id": "bitter tonic",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it brings back your strength at once. People come to need it."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "stimulant"
+      ],
+      "value": 8,
+      "brew": "tonic",
+      "style": "herbal"
+    },
+    {
+      "id": "speed",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it brings back your strength at once. People come to need it."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "stimulant"
+      ],
+      "value": 8,
+      "brew": "tonic",
+      "style": "drug"
+    },
+    {
+      "id": "jet chem",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it brings back your strength at once. People come to need it."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "stimulant"
+      ],
+      "value": 8,
+      "brew": "tonic",
+      "style": "chem"
+    },
+    {
+      "id": "overclock swarm",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it brings back your strength at once. People come to need it."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "stimulant"
+      ],
+      "value": 8,
+      "brew": "tonic",
+      "style": "nanite"
+    },
+    {
+      "id": "vigour tonic",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it brings back your strength at once. People come to need it."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "stimulant"
+      ],
+      "value": 8,
+      "brew": "tonic",
+      "style": "gene"
+    },
+    {
+      "id": "purging potion",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it flushes out poisons, radiation sickness and any craving."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "rad-proof",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "purge",
+      "style": "potion"
+    },
+    {
+      "id": "bitterroot draught",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it flushes out poisons, radiation sickness and any craving."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "rad-proof",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "purge",
+      "style": "herbal"
+    },
+    {
+      "id": "detox shot",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it flushes out poisons, radiation sickness and any craving."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "rad-proof",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "purge",
+      "style": "drug"
+    },
+    {
+      "id": "rad-away",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it flushes out poisons, radiation sickness and any craving."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "rad-proof",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "purge",
+      "style": "chem"
+    },
+    {
+      "id": "flush nanites",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it flushes out poisons, radiation sickness and any craving."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "rad-proof",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "purge",
+      "style": "nanite"
+    },
+    {
+      "id": "cleanse tonic",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it flushes out poisons, radiation sickness and any craving."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "medicine",
+        "rad-proof",
+        "cure"
+      ],
+      "value": 8,
+      "brew": "purge",
+      "style": "gene"
+    },
+    {
+      "id": "potion of change",
+      "adjectives": [
+        "small",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it changes the body. Nobody knows quite how."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "mutagen"
+      ],
+      "value": 8,
+      "brew": "mutagen",
+      "style": "potion"
+    },
+    {
+      "id": "wildroot brew",
+      "adjectives": [
+        "little",
+        "corked"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it changes the body. Nobody knows quite how."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "mutagen"
+      ],
+      "value": 8,
+      "brew": "mutagen",
+      "style": "herbal"
+    },
+    {
+      "id": "splice",
+      "adjectives": [
+        "cheap",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it changes the body. Nobody knows quite how."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "mutagen"
+      ],
+      "value": 8,
+      "brew": "mutagen",
+      "style": "drug"
+    },
+    {
+      "id": "mutagen chem",
+      "adjectives": [
+        "dented",
+        "scavenged"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it changes the body. Nobody knows quite how."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "mutagen"
+      ],
+      "value": 8,
+      "brew": "mutagen",
+      "style": "chem"
+    },
+    {
+      "id": "rewrite swarm",
+      "adjectives": [
+        "humming",
+        "sealed"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it changes the body. Nobody knows quite how."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "mutagen"
+      ],
+      "value": 8,
+      "brew": "mutagen",
+      "style": "nanite"
+    },
+    {
+      "id": "gene splice",
+      "adjectives": [
+        "clean",
+        "labelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Drunk, it changes the body. Nobody knows quite how."
+      ],
+      "tags": [
+        "brew",
+        "drink",
+        "small",
+        "vessel-brew",
+        "mutagen"
+      ],
+      "value": 8,
+      "brew": "mutagen",
+      "style": "gene"
+    },
+    {
+      "id": "recipe card",
+      "adjectives": [
+        "inked",
+        "folded"
+      ],
+      "portable": true,
+      "examine": [
+        "A card with a brew written out on it: what goes in and what comes out. Learn from it and you can brew it too."
+      ],
+      "tags": [
+        "paper",
+        "goods",
+        "small",
+        "recipe"
+      ],
+      "value": 6
+    }
+  ]
+}
