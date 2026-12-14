@@ -276,6 +276,16 @@ Read it all before changing anything. When you learn something the next session 
   at build with `ALLQUERY_SERVER`); `clients/app` wraps it with Capacitor (its own package.json; the game never
   depends on it). The server allows the app shells' origins on `/api` (`ALLQUERY_ORIGINS` adds more).
 
+## The content wiki
+
+- `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
+  fail when it is stale. It is public (GitHub Pages, `.github/workflows/wiki.yml`, and `/wiki/` on the server), so it
+  must never show the secret layer: entries and tags with `secret: true` are dropped, and so is anything drawn from
+  the key. Kinds in `EXCLUDED` (moderation) never appear; `SUMMARY_ONLY` kinds (art) are listed by id.
+- Links come from field names: a field named for a kind (or its singular) links to it, and `FIELD_KINDS` names the
+  rest (`yields` -> kinds). Give a new field that names another kind's ids an entry there.
+- Sections on the front page come from `SECTIONS`; a new kind lands under "Everything else" until you place it.
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -312,6 +322,7 @@ npm run contact                  # contact sheets of every art kit, as PNG and t
 npm run intent -- "grab the rock"   # what the advisor's intent model makes of some words (--check: accuracy)
 ALLQUERY_SHARDS=4 npm start      # each shared world on 4 region shards in worker threads (auto: one per core but one)
 npm run build && npm run load -- --players 200 --turns 40 --shards 4   # load test against the built server
+npm run wiki                     # rewrite the content wiki in wiki/ from the packs (--check: is it current?)
 ```
 
 ## Tests: what they are and how to add them
@@ -367,6 +378,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Region shards, clashes, budgets, interest, reload rules | `tests/cluster.test.ts` | you change how shards split, check or share work, or add a delta op (give it `writeKeys`) |
 | Stage 8 gate: load test on shards, hot reload, nearby sync | `tests/gate-stage8.test.ts`, `tools/load.ts` | you change the server's hosts, reloads or anything many players do at once |
 | Phone apps and the installable page | `tests/app.test.ts` | you change the page's shell, manifest, service worker or the app wrapper |
+| Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -398,7 +410,7 @@ improve them when you find a gap.
 ## Every change
 
 1. Follow the recipe. 2. New content in a new pack file with `since` = current version + 1 (only if it changes
-generation). 3. `npm run lock`. 4. `npm run check`. 5. After a version bump, `npm run snapshots:add`.
+generation). 3. `npm run lock` and `npm run wiki`. 4. `npm run check`. 5. After a version bump, `npm run snapshots:add`.
 6. CHANGELOG.md entry. 7. Remove what you finished from GAPS.md; add what you found.
 
 ## Research must-haves (from the research doc): where they stand

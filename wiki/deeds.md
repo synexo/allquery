@@ -1,0 +1,673 @@
+<!-- Written by npm run wiki from the packs. Do not edit by hand. -->
+
+# Deeds
+
+Kind `deeds`: 52 entries. [All kinds](README.md).
+
+## Packs
+
+| File | Since | Entries | What it adds |
+| --- | --- | --- | --- |
+| `packs/deeds/core.json` | v4 | 16 | Deeds: what a character does that others hear about. Each is tagged with values, and has words that rumours distort (verbs and sizes, mild to wild). |
+| `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
+| `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
+| `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
+| `packs/deeds/v5-people.json` | v5 | 3 | Deeds of people (version 5): killing a ruler, claiming a throne, and taming an animal. |
+| `packs/deeds/v5.json` | v5 | 6 | Deeds of version 5: prayer, offerings, blasphemy, hacking, wishing and crossing portals. Gods weigh these as factions do. |
+| `packs/deeds/v6-bonds.json` | v6 | 3 | Deeds of breeding, summons and constructs (version 6). |
+| `packs/deeds/v6-finance.json` | v6 | 3 | Deeds of banks and black markets (version 6). |
+| `packs/deeds/v6-machines.json` | v6 | 1 | Deeds of machines (version 6). |
+| `packs/deeds/v6-trade.json` | v6 | 2 | Deeds of trade and production (version 6). |
+| `packs/deeds/v6-vessels.json` | v6 | 1 | Deeds of vehicle combat (version 6). |
+| `packs/deeds/v6-war.json` | v6 | 1 | Deeds of war (version 6). |
+| `packs/deeds/v7-players.json` | v7 | 3 | Deeds between players in a shared world (version 7). |
+
+## Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `values` | object |  |
+| `verbs` | list of strings |  |
+| `sizes` | list of strings |  |
+| `spreads` | boolean |  |
+
+## Entries
+
+| Id | Name | Since |
+| --- | --- | --- |
+| [animate](deeds.md#animate) |  | v6 |
+| [attack-person](deeds.md#attack-person) |  | v4 |
+| [attack-player](deeds.md#attack-player) |  | v7 |
+| [bare-weapon](deeds.md#bare-weapon) |  | v4 |
+| [beat-raiders](deeds.md#beat-raiders) |  | v6 |
+| [blaspheme](deeds.md#blaspheme) |  | v5 |
+| [break-curfew](deeds.md#break-curfew) |  | v4 |
+| [break-law](deeds.md#break-law) |  | v4 |
+| [break-quarantine](deeds.md#break-quarantine) |  | v5 |
+| [breed](deeds.md#breed) |  | v6 |
+| [brew](deeds.md#brew) |  | v5 |
+| [build](deeds.md#build) |  | v5 |
+| [claim-ruin](deeds.md#claim-ruin) |  | v5 |
+| [claim-throne](deeds.md#claim-throne) |  | v5 |
+| [clear-debt](deeds.md#clear-debt) |  | v6 |
+| [compose](deeds.md#compose) |  | v5 |
+| [connect](deeds.md#connect) |  | v6 |
+| [cure-sick](deeds.md#cure-sick) |  | v4 |
+| [deface](deeds.md#deface) |  | v5 |
+| [default](deeds.md#default) |  | v6 |
+| [discover](deeds.md#discover) |  | v5 |
+| [evade-tax](deeds.md#evade-tax) |  | v4 |
+| [fight-war](deeds.md#fight-war) |  | v6 |
+| [finish-need](deeds.md#finish-need) |  | v4 |
+| [found-guild](deeds.md#found-guild) |  | v7 |
+| [give](deeds.md#give) |  | v4 |
+| [hack](deeds.md#hack) |  | v5 |
+| [harvest](deeds.md#harvest) |  | v5 |
+| [kill-creature](deeds.md#kill-creature) |  | v4 |
+| [kill-person](deeds.md#kill-person) |  | v4 |
+| [mend](deeds.md#mend) |  | v6 |
+| [offer](deeds.md#offer) |  | v5 |
+| [open-home](deeds.md#open-home) |  | v5 |
+| [over-hunt](deeds.md#over-hunt) |  | v5 |
+| [pay-fine](deeds.md#pay-fine) |  | v4 |
+| [plant](deeds.md#plant) |  | v5 |
+| [pray](deeds.md#pray) |  | v5 |
+| [regicide](deeds.md#regicide) |  | v5 |
+| [rob-traveller](deeds.md#rob-traveller) |  | v4 |
+| [sabotage](deeds.md#sabotage) |  | v6 |
+| [slay-boss](deeds.md#slay-boss) |  | v4 |
+| [smuggle](deeds.md#smuggle) |  | v6 |
+| [steal](deeds.md#steal) |  | v4 |
+| [summon](deeds.md#summon) |  | v6 |
+| [tame](deeds.md#tame) |  | v5 |
+| [throw-brew](deeds.md#throw-brew) |  | v5 |
+| [traverse](deeds.md#traverse) |  | v5 |
+| [unearth](deeds.md#unearth) |  | v5 |
+| [use-magic](deeds.md#use-magic) |  | v4 |
+| [win-duel](deeds.md#win-duel) |  | v7 |
+| [wish](deeds.md#wish) |  | v5 |
+| [work](deeds.md#work) |  | v4 |
+
+<a id="animate"></a>
+
+### animate
+
+Since v6. Pack **core** (`packs/deeds/v6-bonds.json`).
+
+- **values**: industry 1
+- **verbs**: made, brought to life
+- **sizes**: {what}, {what} with their own hands
+- **spreads**: true
+
+<a id="attack-person"></a>
+
+### attack-person
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: cruelty 1, lawfulness -1
+- **verbs**: shoved, struck, beat, nearly killed
+- **sizes**: {what}, poor {what}, {what} and their kin, half the town
+- **spreads**: true
+
+<a id="attack-player"></a>
+
+### attack-player
+
+Since v7. Pack **core** (`packs/deeds/v7-players.json`).
+
+- **values**: cruelty 1, lawfulness -1
+- **verbs**: attacked, waylaid, beat
+- **sizes**: {what}, {what} on the road
+- **spreads**: true
+
+<a id="bare-weapon"></a>
+
+### bare-weapon
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: lawfulness -1, valour 1
+- **verbs**: drew a weapon in, went armed through, swaggered armed through, threatened all of
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: false
+
+<a id="beat-raiders"></a>
+
+### beat-raiders
+
+Since v6. Pack **core** (`packs/deeds/v6-vessels.json`).
+
+- **values**: valour 1
+- **verbs**: drove off, sank, beat off
+- **sizes**: {what}, {what} single-handed
+- **spreads**: true
+
+<a id="blaspheme"></a>
+
+### blaspheme
+
+Since v5. Pack **core** (`packs/deeds/v5.json`).
+
+- **values**: honesty 1, loyalty -2
+- **verbs**: mocked, cursed, spat on
+- **sizes**: {what}, the great {what}, {what} and all their priests
+- **spreads**: true
+
+**Named by**: [outrage (regionals)](regionals.md#outrage)
+
+<a id="break-curfew"></a>
+
+### break-curfew
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: lawfulness -1
+- **verbs**: walked out after curfew in, prowled the night in, stalked the dark streets of, haunted the night in
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: false
+
+<a id="break-law"></a>
+
+### break-law
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: lawfulness -1
+- **verbs**: broke the law in, defied the law in, flouted every law of, made a mockery of the law in
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: true
+
+<a id="break-quarantine"></a>
+
+### break-quarantine
+
+Since v5. Pack **core** (`packs/deeds/v5-alchemy.json`).
+
+- **values**: lawfulness -2, cruelty 1
+- **verbs**: broke, slipped through
+- **sizes**: {what}, {what} while sick
+- **spreads**: true
+
+<a id="breed"></a>
+
+### breed
+
+Since v6. Pack **core** (`packs/deeds/v6-bonds.json`).
+
+- **values**: industry 1
+- **verbs**: bred, raised
+- **sizes**: {what}, {what} of their own
+- **spreads**: false
+
+<a id="brew"></a>
+
+### brew
+
+Since v5. Pack **core** (`packs/deeds/v5-alchemy.json`).
+
+- **values**: none
+- **verbs**: brewed, mixed
+- **sizes**: {what}
+- **spreads**: false
+
+<a id="build"></a>
+
+### build
+
+Since v5. Pack **core** (`packs/deeds/v5-making.json`).
+
+- **values**: industry 1
+- **verbs**: built, raised
+- **sizes**: {what}
+- **spreads**: false
+
+<a id="claim-ruin"></a>
+
+### claim-ruin
+
+Since v5. Pack **core** (`packs/deeds/v5-making.json`).
+
+- **values**: none
+- **verbs**: took over, repaired
+- **sizes**: {what}
+- **spreads**: false
+
+<a id="claim-throne"></a>
+
+### claim-throne
+
+Since v5. Pack **core** (`packs/deeds/v5-people.json`).
+
+- **values**: valour 1, lawfulness 1
+- **verbs**: claimed, seized, took
+- **sizes**: {what}, {what} with the court on its knees
+- **spreads**: true
+
+**Named by**: [coronation (regionals)](regionals.md#coronation)
+
+<a id="clear-debt"></a>
+
+### clear-debt
+
+Since v6. Pack **core** (`packs/deeds/v6-finance.json`).
+
+- **values**: lawfulness 1
+- **verbs**: paid off, cleared, settled
+- **sizes**: {what}, {what} in full
+- **spreads**: false
+
+<a id="compose"></a>
+
+### compose
+
+Since v5. Pack **core** (`packs/deeds/v5-lore.json`).
+
+- **values**: generosity 1
+- **verbs**: made, wrote
+- **sizes**: {what}, {what}, and everyone sings it
+- **spreads**: true
+
+<a id="connect"></a>
+
+### connect
+
+Since v6. Pack **core** (`packs/deeds/v6-machines.json`).
+
+- **values**: industry 1
+- **verbs**: built, raised
+- **sizes**: {what}, {what} that runs on its own
+- **spreads**: false
+
+<a id="cure-sick"></a>
+
+### cure-sick
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: mercy 2, generosity 1
+- **verbs**: tended, healed, cured, worked miracles for
+- **sizes**: {what}, {what}, the sick of {what}, a whole plague town
+- **spreads**: true
+
+<a id="deface"></a>
+
+### deface
+
+Since v5. Pack **core** (`packs/deeds/v5-lore.json`).
+
+- **values**: loyalty -1, lawfulness -1
+- **verbs**: defaced, spoiled
+- **sizes**: {what}, {what} for no reason at all
+- **spreads**: true
+
+<a id="default"></a>
+
+### default
+
+Since v6. Pack **core** (`packs/deeds/v6-finance.json`).
+
+- **values**: lawfulness -1, generosity -1
+- **verbs**: walked away from, never paid, ran out on
+- **sizes**: {what}, {what}, and owes it still
+- **spreads**: true
+
+<a id="discover"></a>
+
+### discover
+
+Since v5. Pack **core** (`packs/deeds/v5-lore.json`).
+
+- **values**: valour 1
+- **verbs**: found the old place of, walked into the legend of
+- **sizes**: {what}, {what}
+- **spreads**: true
+
+<a id="evade-tax"></a>
+
+### evade-tax
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: honesty -1, lawfulness -1
+- **verbs**: cheated the tax in, dodged the tax in, swindled the treasury of, bled dry the treasury of
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: false
+
+<a id="fight-war"></a>
+
+### fight-war
+
+Since v6. Pack **core** (`packs/deeds/v6-war.json`).
+
+- **values**: courage 1
+- **verbs**: fought, stood in the line, marched
+- **sizes**: {what}, {what} at the front
+- **spreads**: true
+
+<a id="finish-need"></a>
+
+### finish-need
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: loyalty 1, generosity 1
+- **verbs**: helped, saved, rescued, was the saviour of
+- **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
+- **spreads**: true
+
+<a id="found-guild"></a>
+
+### found-guild
+
+Since v7. Pack **core** (`packs/deeds/v7-players.json`).
+
+- **values**: industry 1, loyalty 1
+- **verbs**: founded, chartered, raised the banner of
+- **sizes**: {what}, the guild {what}
+- **spreads**: true
+
+<a id="give"></a>
+
+### give
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: generosity 1, mercy 1
+- **verbs**: gave a gift to, was generous to, showered gifts on, gave everything to
+- **sizes**: {what}, {what}, {what} and all their kin, the whole town
+- **spreads**: true
+
+<a id="hack"></a>
+
+### hack
+
+Since v5. Pack **core** (`packs/deeds/v5.json`).
+
+- **values**: honesty -1, lawfulness -1
+- **verbs**: broke into, cracked, gutted
+- **sizes**: {what}, {what}, every machine in {what}
+- **spreads**: true
+
+<a id="harvest"></a>
+
+### harvest
+
+Since v5. Pack **core** (`packs/deeds/v5-making.json`).
+
+- **values**: industry 1
+- **verbs**: harvested, brought in
+- **sizes**: {what}
+- **spreads**: false
+
+<a id="kill-creature"></a>
+
+### kill-creature
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: valour 1
+- **verbs**: drove off, killed, slew, slaughtered
+- **sizes**: a {what}, a great {what}, a monstrous {what}, a beast as big as a house
+- **spreads**: true
+
+<a id="kill-person"></a>
+
+### kill-person
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: cruelty 2, lawfulness -2
+- **verbs**: killed, murdered, butchered, massacred
+- **sizes**: {what}, {what}, {what} and their family, a whole household
+- **spreads**: true
+
+<a id="mend"></a>
+
+### mend
+
+Since v6. Pack **core** (`packs/deeds/v6-trade.json`).
+
+- **values**: industry 1, generosity 1
+- **verbs**: mended, set working again
+- **sizes**: {what}
+- **spreads**: true
+
+<a id="offer"></a>
+
+### offer
+
+Since v5. Pack **core** (`packs/deeds/v5.json`).
+
+- **values**: generosity 1
+- **verbs**: left an offering at, made a rich offering at, emptied their pockets at
+- **sizes**: {what}, {what}, {what}
+- **spreads**: true
+
+<a id="open-home"></a>
+
+### open-home
+
+Since v5. Pack **core** (`packs/deeds/v5-making.json`).
+
+- **values**: generosity 2
+- **verbs**: opened their home to, took in
+- **sizes**: {what}
+- **spreads**: true
+
+<a id="over-hunt"></a>
+
+### over-hunt
+
+Since v5. Pack **core** (`packs/deeds/v5-making.json`).
+
+- **values**: cruelty 1
+- **verbs**: hunted out, emptied the hills of
+- **sizes**: {what}
+- **spreads**: true
+
+<a id="pay-fine"></a>
+
+### pay-fine
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: lawfulness 1, honesty 1
+- **verbs**: paid a fine in, made amends in, made good in, humbly made amends in
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: false
+
+<a id="plant"></a>
+
+### plant
+
+Since v5. Pack **core** (`packs/deeds/v5-lore.json`).
+
+- **values**: none
+- **verbs**: [say](verbs.md#say)
+- **sizes**: {what}
+- **spreads**: true
+
+<a id="pray"></a>
+
+### pray
+
+Since v5. Pack **core** (`packs/deeds/v5.json`).
+
+- **values**: loyalty 1
+- **verbs**: prayed at, prayed long at
+- **sizes**: {what}, {what}
+- **spreads**: false
+
+<a id="regicide"></a>
+
+### regicide
+
+Since v5. Pack **core** (`packs/deeds/v5-people.json`).
+
+- **values**: cruelty 2, lawfulness -3, loyalty -2, valour 1
+- **verbs**: slew, murdered, cut down
+- **sizes**: {what}, {what} in their own hall
+- **spreads**: true
+
+**Named by**: [unrest (regionals)](regionals.md#unrest)
+
+<a id="rob-traveller"></a>
+
+### rob-traveller
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: greed 2, cruelty 1, lawfulness -2
+- **verbs**: robbed, waylaid, ambushed, slaughtered
+- **sizes**: {what}, a caravan led by {what}, a whole caravan, every caravan on the road
+- **spreads**: true
+
+<a id="sabotage"></a>
+
+### sabotage
+
+Since v6. Pack **core** (`packs/deeds/v6-trade.json`).
+
+- **values**: lawfulness -2, industry -2, cruelty 1
+- **verbs**: wrecked, smashed, ruined
+- **sizes**: {what}, {what} beyond repair
+- **spreads**: true
+
+<a id="slay-boss"></a>
+
+### slay-boss
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: valour 3
+- **verbs**: fought, killed, slew, destroyed
+- **sizes**: {what}, the dreaded {what}, {what} and all its brood, {what}, the terror of the land
+- **spreads**: true
+
+**Named by**: [beast-slain (regionals)](regionals.md#beast-slain)
+
+<a id="smuggle"></a>
+
+### smuggle
+
+Since v6. Pack **core** (`packs/deeds/v6-finance.json`).
+
+- **values**: lawfulness -2
+- **verbs**: smuggled, ran, slipped through
+- **sizes**: {what}, {what} under the guards' noses
+- **spreads**: true
+
+<a id="steal"></a>
+
+### steal
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: greed 1, honesty -1, lawfulness -1
+- **verbs**: picked the pocket of, stole from, robbed, plundered
+- **sizes**: {what}, {what}, {what} and half the market, the town treasury
+- **spreads**: true
+
+<a id="summon"></a>
+
+### summon
+
+Since v6. Pack **core** (`packs/deeds/v6-bonds.json`).
+
+- **values**: courage 1
+- **verbs**: summoned, called up
+- **sizes**: {what}, {what} out of thin air
+- **spreads**: true
+
+<a id="tame"></a>
+
+### tame
+
+Since v5. Pack **core** (`packs/deeds/v5-people.json`).
+
+- **values**: mercy 1
+- **verbs**: tamed, won over
+- **sizes**: {what}, {what} that would kill a grown man
+- **spreads**: false
+
+<a id="throw-brew"></a>
+
+### throw-brew
+
+Since v5. Pack **core** (`packs/deeds/v5-alchemy.json`).
+
+- **values**: valour 1
+- **verbs**: threw, hurled
+- **sizes**: {what}
+- **spreads**: false
+
+<a id="traverse"></a>
+
+### traverse
+
+Since v5. Pack **core** (`packs/deeds/v5.json`).
+
+- **values**: valour 1
+- **verbs**: stepped through, vanished into, walked out of the world through
+- **sizes**: {what}, {what}, {what}
+- **spreads**: true
+
+<a id="unearth"></a>
+
+### unearth
+
+Since v5. Pack **core** (`packs/deeds/v5-lore.json`).
+
+- **values**: valour 1, honesty 1
+- **verbs**: unearthed, dug up
+- **sizes**: {what}, {what}, which had been lost for an age
+- **spreads**: true
+
+<a id="use-magic"></a>
+
+### use-magic
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: lawfulness -1
+- **verbs**: worked a spell in, worked dark magic in, called up spirits in, brought a curse on
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: true
+
+**Named by**: [calm-mind (spells)](spells.md#calm-mind), [crush (spells)](spells.md#crush), [fireball (spells)](spells.md#fireball), [flame-dart (spells)](spells.md#flame-dart), [frost-touch (spells)](spells.md#frost-touch), [knock (spells)](spells.md#knock), [mind-spike (spells)](spells.md#mind-spike), [witchlight (spells)](spells.md#witchlight)
+
+<a id="win-duel"></a>
+
+### win-duel
+
+Since v7. Pack **core** (`packs/deeds/v7-players.json`).
+
+- **values**: valour 1, courage 1
+- **verbs**: bested, beat in a fair duel, humbled
+- **sizes**: {what}, {what} before a crowd
+- **spreads**: true
+
+<a id="wish"></a>
+
+### wish
+
+Since v5. Pack **core** (`packs/deeds/v5.json`).
+
+- **values**: greed 1
+- **verbs**: wished on, made a wish on, bent the world with
+- **sizes**: {what}, {what}, {what}
+- **spreads**: true
+
+**Named by**: [wish-wake (regionals)](regionals.md#wish-wake)
+
+<a id="work"></a>
+
+### work
+
+Since v4. Pack **core** (`packs/deeds/core.json`).
+
+- **values**: loyalty 1
+- **verbs**: worked hard in, laboured in, toiled for weeks in, built half of
+- **sizes**: {what}, {what}, {what}, {what}
+- **spreads**: false

@@ -2,6 +2,16 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found before beta
+
+- **The wiki shows pack data, not what a world does with it.** It lists every entry and field, with each schema's
+  description of a field where the schema has one; many fields have none yet, so their meaning lives in the system
+  that reads them. Adding descriptions to schemas improves the wiki at once.
+- **Wiki links follow field names** (`FIELD_KINDS` in tools/wiki.ts). A field that names ids of another kind under
+  an unrelated name shows plain text until it gets an entry there.
+- **GitHub Pages must be switched on once** in the repository's settings (Source: GitHub Actions); the workflow
+  can't switch it on itself.
+
 ## Found in stage 8
 
 - **Shards hold a full copy of the log.** Fine for a beta on one machine with several cores; a world bigger than

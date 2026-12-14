@@ -1,0 +1,115 @@
+<!-- Written by npm run wiki from the packs. Do not edit by hand. -->
+
+# Art palettes
+
+Kind `palettes`: 84 entries. [All kinds](README.md).
+
+## Packs
+
+| File | Since | Entries | What it adds |
+| --- | --- | --- | --- |
+| `packs/palettes/core.json` | v4 | 60 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people, and the map's own colours. Cultures add their tint and wall colour (packs/cultures, art). |
+| `packs/palettes/v5.json` | v5 | 24 | Colours of the stage 5 genres and their weather. |
+
+## Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `of` | string |  |
+| `ramp` | list of strings |  |
+| `wash` | string |  |
+| `strength` | number |  |
+| `accent` | string |  |
+| `map` | string |  |
+| `particles` | string |  |
+| `color` | string |  |
+| `density` | number |  |
+
+## Entries
+
+| Id | Name | Since |
+| --- | --- | --- |
+| `biome:barrow` |  | v4 |
+| `biome:canopy` |  | v4 |
+| `biome:cave` |  | v4 |
+| `biome:crags` |  | v4 |
+| `biome:forest` |  | v4 |
+| `biome:heath` |  | v4 |
+| `biome:hills` |  | v4 |
+| `biome:lake` |  | v4 |
+| `biome:marsh` |  | v4 |
+| `biome:meadow` |  | v4 |
+| `biome:peak` |  | v4 |
+| `biome:scrub` |  | v4 |
+| `biome:shore` |  | v4 |
+| `biome:snow` |  | v4 |
+| `biome:towertop` |  | v4 |
+| `biome:woods` |  | v4 |
+| `genre:cyberpunk` |  | v5 |
+| `genre:high-fantasy` |  | v4 |
+| `genre:mythology` |  | v5 |
+| `genre:nuclear-wastes` |  | v5 |
+| `genre:pirates` |  | v5 |
+| `genre:post-apocalypse` |  | v4 |
+| `genre:robots` |  | v5 |
+| `genre:solarpunk` |  | v5 |
+| `genre:space-opera` |  | v5 |
+| `genre:steampunk` |  | v5 |
+| `genre:supernatural` |  | v5 |
+| `genre:sword-sorcery` |  | v5 |
+| `genre:utopia` |  | v5 |
+| `genre:weird-west` |  | v5 |
+| `genre:wild` |  | v4 |
+| `map` |  | v4 |
+| `material:animal` |  | v4 |
+| `material:cloth` |  | v4 |
+| `material:cord` |  | v4 |
+| `material:drink` |  | v4 |
+| `material:fire` |  | v4 |
+| `material:food` |  | v4 |
+| `material:fungus` |  | v4 |
+| `material:glass` |  | v4 |
+| `material:hide` |  | v4 |
+| `material:leather` |  | v4 |
+| `material:magic` |  | v4 |
+| `material:meat` |  | v4 |
+| `material:medicine` |  | v4 |
+| `material:metal` |  | v4 |
+| `material:mineral` |  | v4 |
+| `material:paper` |  | v4 |
+| `material:pelt` |  | v4 |
+| `material:plain` |  | v4 |
+| `material:plant` |  | v4 |
+| `material:remains` |  | v4 |
+| `material:rubber` |  | v4 |
+| `material:stone` |  | v4 |
+| `material:tallow` |  | v4 |
+| `material:tech` |  | v4 |
+| `material:venom` |  | v4 |
+| `material:water` |  | v4 |
+| `material:wood` |  | v4 |
+| `people` |  | v4 |
+| `weather:acid-drizzle` |  | v5 |
+| `weather:ashfall` |  | v4 |
+| `weather:aurora` |  | v4 |
+| `weather:calm-mist` |  | v5 |
+| `weather:clear` |  | v4 |
+| `weather:cloud` |  | v4 |
+| `weather:dust-storm` |  | v5 |
+| `weather:fog` |  | v4 |
+| `weather:frost` |  | v4 |
+| `weather:glowstorm` |  | v4 |
+| `weather:heat` |  | v4 |
+| `weather:meteor-shower` |  | v5 |
+| `weather:neon-rain` |  | v5 |
+| `weather:omen-storm` |  | v5 |
+| `weather:pollen-drift` |  | v5 |
+| `weather:rain` |  | v4 |
+| `weather:smog` |  | v5 |
+| `weather:snow` |  | v4 |
+| `weather:sorcerous-gale` |  | v5 |
+| `weather:spell-wind` |  | v4 |
+| `weather:squall` |  | v5 |
+| `weather:static-storm` |  | v5 |
+| `weather:storm` |  | v4 |
+| `weather:witching-fog` |  | v5 |

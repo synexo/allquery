@@ -22,7 +22,8 @@
     "reconcile": "tsx scripts/reconcile.ts",
     "contact": "tsx scripts/contact.ts",
     "intent": "tsx scripts/intent.ts",
-    "load": "tsx scripts/load.ts"
+    "load": "tsx scripts/load.ts",
+    "wiki": "tsx scripts/wiki.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

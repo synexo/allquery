@@ -7,7 +7,8 @@ import { newGame, play, coreRegistry, trialRegistry } from './lib/helpers.js';
 import { conservation } from '../engine/deltas.js';
 import { POWERS_V, type PortalDef, type CurseDef } from '../engine/powers.js';
 import { wishCost, favourOf, spellsOf } from '../systems/powers.js';
-import { available, countersAgainst } from '../engine/powerplay.js';
+import { afflict, available, countersAgainst } from '../engine/powerplay.js';
+import { ensureLife, limits } from '../engine/life.js';
 import { realMsFor } from '../engine/clock.js';
 import type { KindDef, CreatureDef } from '../engine/types.js';
 
@@ -197,6 +198,21 @@ describe('the gods', () => {
     for (let i = 0; i < 12 && !Object.keys(game.player.afflictions ?? {}).length; i++) play(game, ['insult ' + g.name.toLowerCase()]);
     const curses = Object.keys(game.player.afflictions ?? {}).map((id) => c.registry.get<CurseDef>('curses', id)!);
     expect(curses.some((C) => C.kind === 'curse')).toBe(true);
+  });
+});
+
+describe('curses that weaken', () => {
+  it('lower the most hp at once, so the body never holds more than its most (found in the full simulated run)', () => {
+    const { game } = woke('wasting-1');
+    const c = ctxOf(game);
+    const b = ensureLife(c);
+    const before = limits(c).hp;
+    b.hp = before;
+    afflict(c, 'wasting');
+    expect(limits(c).hp).toBeLessThan(before);
+    expect(b.hp).toBe(limits(c).hp);
+    play(game, ['look', 'wait']);
+    expect(game.player.body!.hp).toBeLessThanOrEqual(limits(c).hp);
   });
 });
 

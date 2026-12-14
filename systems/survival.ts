@@ -54,6 +54,9 @@ function warn(c: GameContext, need: string, n: number, lines: [string, string]):
 function tick(c: GameContext): Line[] {
   if (!v3(c) || c.player.ended) return [];
   const b = ensureLife(c), t = c.player.turn, lim = limits(c), out: Line[] = [];
+  // whatever lowered the most (a curse, a change of body) the body never holds more than it
+  b.hp = Math.min(b.hp, lim.hp);
+  b.focus = Math.min(b.focus, lim.focus);
   const [x, y, z] = c.pos();
   // needs rise with effort: a few hundred actions before thirst turns dangerous, longer for hunger
   if (t % 8 === 0) b.hunger = Math.min(NEED_MAX, b.hunger + 1);

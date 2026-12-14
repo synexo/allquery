@@ -4,6 +4,7 @@
 import * as esbuild from 'esbuild';
 import { readFileSync, readdirSync, statSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -54,6 +55,8 @@ if (args.has('--golden')) {
   const build = createHash('sha256').update(readFileSync(join(out, 'app.js'))).update(readFileSync(join(out, 'app.css'))).update(readFileSync(join(out, 'index.html'))).digest('hex').slice(0, 12);
   writeFileSync(join(out, 'sw.js'), readFileSync(join(ROOT, 'clients/web/sw.js'), 'utf8').replace('__BUILD__', build));
   await esbuild.build({ ...common, format: 'esm', platform: 'node', target: 'node20', entryPoints: [join(ROOT, 'server/main.ts')], outfile: join(ROOT, 'dist/server/main.mjs'), sourcemap: true });
+  // the content wiki (tools/wiki.ts) as a static site beside the game: the server shows it at /wiki/
+  execFileSync(process.execPath, ['--import', 'tsx', join(ROOT, 'scripts/wiki.ts'), '--html', join(out, 'wiki')], { stdio: 'inherit', cwd: ROOT });
   // stage 8: a region shard runs in a worker thread beside the server (server/shard-worker.ts)
   await esbuild.build({ ...common, format: 'esm', platform: 'node', target: 'node20', entryPoints: [join(ROOT, 'server/shard-worker.ts')], outfile: join(ROOT, 'dist/server/shard-worker.mjs'), sourcemap: true });
 }
