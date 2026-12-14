@@ -12,7 +12,7 @@
  * name gone by.
  *
  * All of this is a pure function of the deed (a delta), the place and the day,
- * on the `legend` stream: the song a town sings is the same whoever hears it,
+ * on the `song` stream: the song a town sings is the same whoever hears it,
  * and it changes only as the years go by. The deeds are the saved legends.
  */
 import type { System, Line } from '../engine/systems.js';
@@ -52,17 +52,17 @@ export function songAt(c: GameContext, d: DeedDelta, rx: number, ry: number, now
   const forms = c.registry.all<SongFormDef>('songforms').filter((f) => (f.since ?? 0) <= c.version);
   const drifts = c.registry.all<DriftDef>('drifts').filter((f) => (f.since ?? 0) <= c.version);
   if (!forms.length) return null;
-  const form = pickWeighted(stream(c.world.S, 'legend', key, 'form'), forms);
+  const form = pickWeighted(stream(c.world.S, 'song', key, 'form'), forms);
   // the parts as it happened, then a year's drift at a time
   let who = d.mask ? 'someone in ' + (/^[aeiou]/.test(d.mask) ? 'an ' : 'a ') + d.mask : d.as ? d.as : c.nameOfPlayer(d.who);
   let size = 0, where = d.place, when = '';
   for (let y = 1; y <= Math.min(years, 8) && drifts.length; y++) {
-    const D = pickWeighted(stream(c.world.S, 'legend', key, 'year:' + y), drifts);
+    const D = pickWeighted(stream(c.world.S, 'song', key, 'year:' + y), drifts);
     if (D.field === 'what') size++;
     else if (D.field === 'who') {
       const t = !d.mask && !d.as ? titlesIn(c, rx, ry, d.who)[0] : undefined;
       who = D.id === 'titled' && t ? 'the one they call ' + t.title : D.id === 'titled' ? who : fill(D.line, { who });
-    } else if (D.field === 'where') where = c.world.regionName(dx + (draw(c.world.S, 'legend', key, 'wx:' + y) < 0.5 ? -1 : 1), dy + (draw(c.world.S, 'legend', key, 'wy:' + y) < 0.5 ? -1 : 1));
+    } else if (D.field === 'where') where = c.world.regionName(dx + (draw(c.world.S, 'song', key, 'wx:' + y) < 0.5 ? -1 : 1), dy + (draw(c.world.S, 'song', key, 'wy:' + y) < 0.5 ? -1 : 1));
     else if (D.field === 'when') when = D.line;
   }
   const v = def.verbs[Math.min(size, def.verbs.length - 1)]!;

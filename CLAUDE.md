@@ -155,7 +155,9 @@ Read it all before changing anything. When you learn something the next session 
   it. `moveHooks` (exit, after) in `engine/game.ts`; `powerHooks` (cast, hack, offer, prayed, hacked, study) in `engine/powers.ts`;
   `loreHooks` and `tongueHooks` in `engine/lore.ts`; `identityHooks` in `engine/rumours.ts`; `makeHooks`
   (`systems/craft.ts`), `buyHooks` (`town.ts`), `lawHooks` and `homeHooks` (`society.ts`), `shelterHooks` and
-  `brewHooks` (`survival.ts`), `killHooks` (`combat.ts`). Words that older verbs already own are taken by hooks:
+  `brewHooks` (`survival.ts`), `killHooks` (`combat.ts`). Stage 6 adds `lightHooks` (game.ts), `waterHooks`
+  (survival.ts), `priceHooks` (economy.ts), `repairHooks` (building.ts), `sellHooks` (town.ts), `fitHooks`
+  (transport.ts), `tameHooks` and `partHooks` (bonds.ts). Words that older verbs already own are taken by hooks:
   `cast` is a word of `use`, `study` of `examine`, `hack` of `cut`, `offer` of `give`.
 - **The pack only lists what was moved into it**: `inventory()` reads `store.movedInto(invKey)`. Spawn a new thing
   where the player stands (`at: c.key()`) and then `c.transfer(id, c.key(), c.invKey)`; a thing spawned straight
@@ -178,6 +180,51 @@ Read it all before changing anything. When you learn something the next session 
   town until then.
 - **Disasters** (`engine/disasters.ts`, `packs/disasters`) are closed form like the chronicle: at most one per realm
   per season, from the seed; what they leave behind is spawned once, by key (`disaster:<id>:<k>`).
+
+## How the world works (stage 6, generator v6)
+
+- **Version gates** as before: v6 draws only in regions (and realms) pinned at v6 or later, and play that changes
+  checks the game's `version >= 6`. Every stage 6 system has its own `*_V = 6` constant.
+- **Looks** (`engine/looks.ts`, `packs/races`, `packs/looks`): a v6 character gets an origin, and with it a race and
+  a look on the `look` stream. The first reflection shows it, and the player may keep or change any of it there
+  (`reflect`). Race gives resistances; the look goes on portraits and on news of deeds done barefaced (`face`).
+- **Production chains** (`engine/production.ts`, `packs/producers`, `packs/goods`): settlements keep producers that
+  make goods and need goods from themselves or towns within `TRADE_RANGE`. Every need has a second source (a
+  fallback producer is added when drawn), so breaking one link never stops a chain: the stage 6 gate
+  (`tests/gate-stage6.test.ts`). Pure function of the seed, the day and `broke:`/`mended:` props; prices read
+  scarcity through `priceHooks`.
+- **Machines** (`systems/machines.ts`): built structures with a `machine` entry give power (water, wind, sun, ley)
+  or use it (a lamp lights the room, a pump gives water, constructs recharge). Cords are mutual `links` props;
+  `network()` is a pure walk. Lamps and pumps reach other systems through `lightHooks` (engine/game.ts) and
+  `waterHooks` (survival.ts).
+- **Banks, debt, black markets, taxes** (`systems/finance.ts`, `packs/charters`): each government's charter sets its
+  toll, bank, interest, contraband and search chance. Banks have capital from `faucet:bank` (paid once); deposits
+  and loans are accounts and props under the player's id, so heirs inherit them. Crossing into another realm on a
+  road pays a toll once a day (`sink:toll`); contraband can be seized; fences buy it at a markup.
+  `sellHooks` (town.ts) lets a system refuse a sale.
+- **Wars** (`engine/war.ts`, `systems/war.ts`): wars are the chronicle's relations; a front is where two warring
+  realms meet, battles every `BATTLE_DAYS` are won by fortune and players' help (`help:<battle>:<pid>` props), and a
+  year's battles decide a treaty that may cede a front region (`holderOf`). Closed form; `treaty:` props only record.
+- **Vessels** (`systems/vessels.ts`, `packs/hulls`, `packs/raiders`): vehicles have parts with damage in a `hull`
+  prop; raiders are drawn fresh on the player's stream and are in-fight state on the player (`raid`). A broken hull
+  or mover stops crossings through `fitHooks` (transport.ts); `repairHooks` mend parts.
+- **Breeding** (`systems/breeding.ts`, `packs/natures`): creatures tamed in v6 get natures (small, large, hardy) from
+  their own stream; bonds.ts reads them. Two loyal, settled companions of a kind breed; the young one is one `set`
+  delta on `born:<pid>:<n>` and mixes its parents' natures. `tameHooks`/`partHooks` in bonds.ts.
+- **Bindings** (`systems/bindings.ts`, `packs/bindings`): summons (paid in a power source, fade after `days`) and
+  constructs (made of materials that move into `construct:<id>` and come back when it falls apart; recharged where a
+  machine network has power). Companions of kind `bound`.
+- **Aging and generations** (`engine/generations.ts`, `systems/aging.ts`): a year is `YEAR_DAYS` world days. People
+  in v6 regions have closed-form lives; when one ends, their child takes the household (same actor id, so home,
+  needs and opinions pass down) under a new name; elders know a region further. `actorIn` applies `personNow`.
+  Players age, tire from `ELDER`, and at the end of their span their child takes up the same player: purse, home,
+  deposits, debts, companions and standing stay; skills halve; a grave is left.
+- **Legends** (`systems/legends.ts`, `packs/songforms`, `packs/drifts`): deeds that spread become songs after
+  `SONG_DAYS`, travel further than news, and drift once a year. Pure function of the deed delta and the day.
+- **Prophecy** (`systems/prophecy.ts`, `packs/seers`, `packs/omens`): seers tell the next event of their realm from
+  the chronicle and the disasters, always truly; clearly only if `clarity` allows and nobody can change it (crowns
+  are always vague). Saves nothing but the fee.
+- **Secret layer**: stage 6 adds no secret facts (SECURITY.md says why for each system).
 
 ## Clients, server and protocol
 
@@ -249,6 +296,15 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | People: identity, tongues, companions, thrones | `tests/people5.test.ts` | you change who recognises whom, bonds or succession |
 | Making: alchemy, cures, augments, mutation | `tests/making5.test.ts` | you add a reagent, brew, cure or body change |
 | World: building, farming, transports, ecology, disasters | `tests/world5.test.ts` | you add a structure, crop, transport, food web entry or disaster |
+| Looks and the first reflection | `tests/looks.test.ts` | you add a race, a look or anything that reads them |
+| Production chains (the stage 6 gate) | `tests/gate-stage6.test.ts` | you add a producer or a good |
+| Machines and power networks | `tests/machines.test.ts` | you add a machine or something that uses power |
+| Banks, loans, tolls, black markets | `tests/finance.test.ts` | you add a charter, a money rule or contraband |
+| Wars, battles, treaties | `tests/war.test.ts` | you change how wars, fronts or treaties work |
+| Vehicle and ship combat | `tests/vessels.test.ts` | you add a hull, a raider or a vehicle |
+| Breeding, natures, summons, constructs | `tests/bonds6.test.ts` | you add a nature, a binding or anything about young ones |
+| Aging and generations | `tests/aging.test.ts` | you change ages, lifespans or what passes to an heir |
+| Legends and prophecy | `tests/legends.test.ts` | you add a song form, a drift, a seer or an omen |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -261,7 +317,8 @@ unique, and world stats in sane ranges.
   hoarder, chaos, guided (text only, follows tips and taps suggestions), talker (asks people everything),
   crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs),
   survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals), pilgrim (follows roads), mage (powers, gods, wishes, portals), settler (builds and
-  farms), rider (buys a mount and travels) and courtier (identity, companions, lore and the throne). `state.memo` keeps a bot's notes between turns.
+  farms), rider (buys a mount and travels), courtier (identity, companions, lore and the throne), engineer (machines and
+  producers), banker (banks, debt, fences, war and seers) and keeper (breeding, bindings, vessels, age and songs). `state.memo` keeps a bot's notes between turns.
 - **Add an invariant**: a check in `checkTurn` (every turn) or `checkWorld` (periodic), with a message that
   says what broke. Economy and politics invariants go here as those systems arrive.
 - CI runs scenarios and every bot on two seeds; `ALLQUERY_SIM_TURNS` and `ALLQUERY_SWEEP` raise the counts.

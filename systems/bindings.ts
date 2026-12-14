@@ -95,7 +95,7 @@ function animate(c: GameContext, i: Intent): Line[] {
   const inv = c.inventory(), used = new Set<string>(), parts: Thing[] = [];
   for (const need of B.needs ?? []) {
     const got = inv.filter((o) => !used.has(o.id) && fits(o, need.tag)).slice(0, need.n);
-    if (got.length < need.n) return say('A ' + B.word + ' takes ' + list((B.needs ?? []).map((n) => n.n + ' of ' + n.tag)) + '. You haven\'t enough ' + need.tag + '.');
+    if (got.length < need.n) return say('A ' + B.word + ' takes ' + list((B.needs ?? []).map((n) => n.n + (n.n > 1 ? ' pieces' : ' piece') + ' of ' + n.tag)) + '. You haven\'t enough ' + need.tag + '.');
     for (const o of got) { used.add(o.id); parts.push(o); }
   }
   const m = bind(c, B);

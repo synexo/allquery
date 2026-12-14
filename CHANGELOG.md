@@ -18,6 +18,43 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v6
+
+Stage 6: deep systems. Regions and realms pinned at v1 to v5 look exactly as before (their snapshots and golden
+hashes still pass); everything below appears only in regions and realms first seen at v6, and in games at v6.
+
+New streams (none of the older names moved): `look`, `production`, `finance`, `war`, `raid`, `breed`, `age`,
+`song` and `prophecy`.
+
+- **Looks**: characters start generic. The game still picks an origin, which brings a race and a look; at the first
+  reflection the player sees it and may keep or change any of it, told as magic. The class starts as none.
+- **Production chains**: towns keep producers that make goods and need goods from nearby towns; every need has a
+  second source, so breaking one link (`sabotage`) never stops a chain (the stage 6 gate). Scarcity moves prices;
+  locals mend a wrecked producer in a few days, or players `repair` it sooner. `goods` shows a town's trade.
+- **Machines and power networks**: water wheels, windmills, sun panels and ley stones make power by place, weather
+  and daylight; lamp posts light a room and pumps give water when their network has power. `connect`,
+  `disconnect`, `power`.
+- **Banks, debt, taxes and black markets**: each government's charter sets a toll at its borders, a bank with
+  interest, contraband and how often guards search. `account`, `deposit`, `withdraw`, `borrow`, `repay`, `fence`.
+- **Wars and diplomacy**: wars rage at the front where two realms meet; battles every few days, decided by fortune
+  and by players who `enlist`; a year of battles ends in a treaty that may move the border. `war`.
+- **Vehicle and ship combat**: vehicles have parts (hull, mover, guns) that take lasting damage; raiders of the
+  vehicle's own kind (pirates, land raiders, sky raiders, void corsairs) attack out of town. `fire`, `hull`,
+  `repair hull`.
+- **Taming and breeding**: tamed creatures have natures (small, large, hardy) that change how often they eat, how
+  hard they fight and how fast they lose heart. Two loyal companions of a kind `breed`; the young one mixes their
+  natures.
+- **Summons and constructs**: `summon` a spirit wolf, a bright guardian or a thought form with power; `animate` a
+  stone golem or a clockwork hound from materials, and `recharge` it where machines have power.
+- **Aging and generations**: everyone ages (a year is 48 world days). Households pass to a child when a life runs
+  out, keeping home, needs and opinions; elders know more of the world. A player who dies of old age is followed
+  by their child, who keeps the purse, home, deposits, debts and companions. `age`.
+- **Player legends**: deeds become songs that travel further than news and change in the telling each year. `songs`.
+- **Prophecy**: seers tell, for a small fee, the next event the chronicle holds for their realm, always truly,
+  clearly or vaguely. `prophecy`.
+- New hooks: `lightHooks`, `waterHooks`, `priceHooks`, `repairHooks`, `sellHooks`, `fitHooks`, `tameHooks`,
+  `partHooks`. New bots: engineer, banker, keeper. New scenario: `v6-verbs.json`.
+
 ## Generator v5
 
 Stage 5: powers and the full mesh. Regions pinned at v1 to v4 look exactly as before (their snapshots and golden
