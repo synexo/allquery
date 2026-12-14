@@ -56,6 +56,8 @@ export interface Actor {
   person?: string; home?: string | null; homeRegion?: [number, number]; knows?: number; genre?: string;
   /** Version 4: the culture they belong to (their dress, greeting and portrait read it). */
   culture?: string;
+  /** Version 6: how old they are now and which generation of the household (engine/generations.ts), set when read. */
+  age?: number; gen?: number;
 }
 
 /** A kind's tags with those its material implies (what rules and pictures read), and its material. */

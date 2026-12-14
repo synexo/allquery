@@ -79,6 +79,10 @@ export interface Life {
   /** Version 6: how many young have been bred, and how many things bound. */
   bred?: number;
   bound?: number;
+  /** Version 6: the world year this character was born, which generation of their line they are, and the years the line's dead lived. */
+  bornYear?: number;
+  gen?: number;
+  line?: { gen: number; died: number; age: number }[];
   /** An illness they carry: the disease, and the clock time it runs out. */
   sick?: { disease: string; until: number; since: number };
   /** Traps they have spotted (room keys), so they step around them. */

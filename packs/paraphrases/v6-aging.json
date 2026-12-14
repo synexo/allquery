@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for aging (version 6).",
+  "entries": [
+    {
+      "id": "age",
+      "verb": "age",
+      "phrases": [
+        "how old is my character",
+        "what age am i now",
+        "how many years do i have left",
+        "tell me about my ancestors",
+        "how long did my parents live",
+        "am i getting old"
+      ]
+    }
+  ]
+}

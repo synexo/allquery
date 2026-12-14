@@ -5,6 +5,7 @@
  * then patched by the delta store. A Game is pure: no DOM, no storage. The
  * client saves `game.save()` wherever it likes and passes it back in.
  */
+import { personNow, ELDER } from './generations.js';
 import { createWorld, REGION_SIZE, type Thing, type World, type Room, type Actor } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
 import { systemClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
@@ -70,7 +71,7 @@ export const moveHooks: {
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull', 'age']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -259,7 +260,9 @@ export function createGame(save: Save, opts: GameOptions) {
     const a = rm.actor;
     // version 5: someone hired travels with whoever hired them, not at home
     if (a && version >= 5 && store.prop(a.id, 'hiredBy')) return null;
-    return a && isIn(reg, a, phase(), rm.v, version) ? a : null;
+    const out = a && isIn(reg, a, phase(), rm.v, version) ? a : null;
+    // version 6: households age, and a child takes the house when a life runs out (engine/generations.ts)
+    return out && version >= 6 ? personNow(ctx, out) : out;
   }
   function actorHere() { return actorIn(W.room(...pos())); }
 
@@ -303,8 +306,9 @@ export function createGame(save: Save, opts: GameOptions) {
       q('vista(region ' + R.rx + ',' + R.ry + ' + 4 neighbours)');
     }
     const who = actorIn(rm);
-    if (who) L.push({ t: 'npc', s: who.name + ', a ' + who.trait + ' ' + who.role + (who.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
-    else if (rm.actor) L.push({ t: 'dim', s: 'Nobody is home. ' + rm.actor.name + ', the ' + rm.actor.role + ', is ' + awayWord(whereabouts(reg, rm.actor.person, phase())) + '.' });
+    const aged = who?.age === undefined ? 'a ' : who.age >= ELDER ? 'an old ' : who.age < 25 ? 'a young ' : 'a ';
+    if (who) L.push({ t: 'npc', s: who.name + ', ' + aged + who.trait + ' ' + who.role + (who.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
+    else if (rm.actor) L.push({ t: 'dim', s: 'Nobody is home. ' + (version >= 6 ? personNow(ctx, rm.actor).name : rm.actor.name) + ', the ' + rm.actor.role + ', is ' + awayWord(whereabouts(reg, rm.actor.person, phase())) + '.' });
     const objs = roomThings(k);
     if (dark) L.push({ t: 'dim', s: 'It is too dark to make anything out. A light would help.' });
     else {
@@ -511,7 +515,7 @@ export function createGame(save: Save, opts: GameOptions) {
       law: W.lawAt(x, y),
       site: rm.site && z === 0 ? rm.site.id : z === 0 ? null : here ? here.id : null,
       objs: roomThings(key()).map((o) => ({ id: o.id, kind: o.kind, adj: o.adj, art: W.kindDef(o.kind).art ?? null })),
-      actor: actorIn(rm) ? { name: rm.actor!.name, cloak: rm.actor!.cloak } : null,
+      actor: actorIn(rm) ? { name: actorIn(rm)!.name, cloak: rm.actor!.cloak } : null,
       hour: hour(), phase: phase(),
       regionSeed: h32('region:' + rx + ',' + ry, W.S),
       roomSeed: h32('room:' + key(), W.S),
@@ -558,7 +562,7 @@ export function createGame(save: Save, opts: GameOptions) {
     s += '.';
     const objs = roomThings(key());
     if (objs.length) s += ' In it: ' + things(objs) + '.';
-    if (actorIn(rm)) s += ' ' + rm.actor!.name + ' stands there.';
+    if (actorIn(rm)) s += ' ' + actorIn(rm)!.name + ' stands there.';
     return s;
   }
 

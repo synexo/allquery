@@ -12,6 +12,7 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
+import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
@@ -105,7 +106,7 @@ export function needOf(c: GameContext, a: Actor | null, now = c.clock.now(), onl
       const sq = c.world.room(S.x, S.y, 0);
       if (!sq.actor) return null;
       need.target = S.x + ',' + S.y + ',0';
-      need.targetName = sq.actor.name + ' the ' + sq.actor.role + '|' + S.name;
+      need.targetName = (c.version >= 6 ? personNow(c, sq.actor).name : sq.actor.name) + ' the ' + sq.actor.role + '|' + S.name;
     }
     return need;
   }
