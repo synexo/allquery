@@ -68,6 +68,8 @@ export interface Life {
   // ----- stage 4 -----
   /** Moving quietly (the sneak verb), until they act openly. */
   sneaking?: boolean;
+  /** The transport they ride (a thing id; it is kept at 'riding:<player id>'). Version 5. */
+  riding?: string;
   /** An illness they carry: the disease, and the clock time it runs out. */
   sick?: { disease: string; until: number; since: number };
   /** Traps they have spotted (room keys), so they step around them. */

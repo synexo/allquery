@@ -24,6 +24,9 @@ const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 export const v3 = (c: GameContext) => c.version >= 3;
 const regionV = (c: GameContext) => { const [x, y] = c.pos(); return c.world.regionOf(x, y).v; };
 
+/** Version 5: a built thing that gives no shelter to this player (a ruin, a home closed to them). */
+export const shelterHooks: ((c: GameContext, o: Thing) => boolean)[] = [];
+
 /** Shelter: underground, inside a settlement, or beside a building. */
 export function sheltered(c: GameContext): boolean {
   const [x, y, z] = c.pos();
@@ -31,7 +34,7 @@ export function sheltered(c: GameContext): boolean {
   const rm = c.world.room(x, y, z);
   if (rm.settlement) return true;
   if (ownsHere(c)) return true;
-  return c.roomThings(c.key()).some((o) => o.tags.includes('building') || o.tags.includes('built'));
+  return c.roomThings(c.key()).some((o) => (o.tags.includes('building') || o.tags.includes('built')) && !(c.version >= 5 && shelterHooks.some((h) => h(c, o))));
 }
 
 /** Warn once when a need crosses a line, and again only after it eases. */

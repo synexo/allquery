@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schemas/structures.schema.json",
+  "pack": "core",
+  "kind": "structures",
+  "since": 5,
+  "description": "Building (version 5): a structure is a rule over tags and counts, built from what you carry and what lies here. The build is one spawn that names its materials, which go into the structure. Homes belong to their builder.",
+  "entries": [
+    {
+      "id": "lean-to",
+      "makes": "lean-to",
+      "needs": [
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 4
+        }
+      ],
+      "text": "You prop the wood up into a rough lean-to. It will keep the rain off."
+    },
+    {
+      "id": "hut",
+      "makes": "hut",
+      "needs": [
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 6
+        },
+        {
+          "tags": [
+            "hide"
+          ],
+          "count": 2
+        }
+      ],
+      "text": "You raise poles, lash them and stretch hides over them. The hut is yours.",
+      "tool": [
+        "sharp"
+      ],
+      "home": true
+    },
+    {
+      "id": "cottage",
+      "makes": "cottage",
+      "needs": [
+        {
+          "tags": [
+            "stone"
+          ],
+          "count": 6
+        },
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 2
+        }
+      ],
+      "text": "Stone by stone you raise four walls and lay a roof across them. The cottage is yours.",
+      "home": true
+    },
+    {
+      "id": "scrap shack",
+      "makes": "scrap shack",
+      "needs": [
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 6
+        }
+      ],
+      "text": "You bend and wire the scrap into walls and a roof. The shack is yours.",
+      "tool": [
+        "sharp"
+      ],
+      "home": true
+    },
+    {
+      "id": "prefab dome",
+      "makes": "prefab dome",
+      "needs": [
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 4
+        },
+        {
+          "tags": [
+            "tech"
+          ],
+          "count": 2
+        }
+      ],
+      "text": "The panels click together and the dome seals with a hiss. It is yours.",
+      "home": true,
+      "genres": [
+        "cyberpunk",
+        "space-opera",
+        "robots",
+        "utopia",
+        "solarpunk"
+      ]
+    },
+    {
+      "id": "workbench",
+      "makes": "workbench",
+      "needs": [
+        {
+          "tags": [
+            "metal"
+          ],
+          "count": 3
+        },
+        {
+          "tags": [
+            "wood"
+          ],
+          "count": 2
+        }
+      ],
+      "text": "You knock together a workbench. Things that need a bench can be made here now."
+    }
+  ]
+}

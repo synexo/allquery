@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schemas/disasters.schema.json",
+  "pack": "core",
+  "kind": "disasters",
+  "since": 5,
+  "description": "Disasters (version 5): rare events scheduled from the seed, at most one per realm per season, each with a reach in regions and a length in days. What it leaves at the place it struck is saved; prices rise while it lasts, and ash and swarms ruin crops while floods water them.",
+  "entries": [
+    {
+      "id": "eruption",
+      "word": "eruption",
+      "radius": 2,
+      "days": 4,
+      "line": "Ash drifts down out of a grey sky: a mountain to the {dir} has erupted.",
+      "impact": "The ground here is grey with ash and the air stinks of sulphur. The eruption was close.",
+      "aftermath": [
+        "volcanic glass",
+        "volcanic glass",
+        "volcanic glass"
+      ],
+      "mark": "disaster:ash",
+      "priceMult": 1.3,
+      "genres": [
+        "wild",
+        "high-fantasy",
+        "mythology",
+        "sword-sorcery",
+        "nuclear-wastes",
+        "pirates"
+      ],
+      "crops": "ruin"
+    },
+    {
+      "id": "meteor-fall",
+      "word": "meteor fall",
+      "radius": 1,
+      "days": 3,
+      "line": "People keep looking up: a star fell to the {dir} not long ago.",
+      "impact": "A smoking crater has been punched into the ground here where a star fell.",
+      "aftermath": [
+        "star iron",
+        "star iron"
+      ],
+      "mark": "disaster:crater",
+      "priceMult": 1.1
+    },
+    {
+      "id": "flood",
+      "word": "flood",
+      "radius": 1,
+      "days": 3,
+      "line": "The streams have burst their banks: there is flooding to the {dir}.",
+      "impact": "Brown floodwater has swept through here and left silt and driftwood behind.",
+      "aftermath": [
+        "driftwood",
+        "driftwood"
+      ],
+      "mark": "disaster:flood",
+      "priceMult": 1.2,
+      "genres": [
+        "wild",
+        "pirates",
+        "solarpunk",
+        "supernatural",
+        "weird-west",
+        "high-fantasy",
+        "steampunk"
+      ],
+      "crops": "water"
+    },
+    {
+      "id": "great-storm",
+      "word": "great storm",
+      "radius": 2,
+      "days": 2,
+      "line": "A great storm is blowing itself out to the {dir}.",
+      "impact": "Wreckage from the storm lies everywhere here.",
+      "aftermath": [
+        "storm wreckage",
+        "storm wreckage"
+      ],
+      "mark": "disaster:storm",
+      "priceMult": 1.15,
+      "genres": [
+        "pirates",
+        "steampunk",
+        "weird-west",
+        "cyberpunk",
+        "wild"
+      ]
+    },
+    {
+      "id": "quake",
+      "word": "earthquake",
+      "radius": 2,
+      "days": 2,
+      "line": "The ground shook not long ago, worst to the {dir}.",
+      "impact": "The ground here is split and stones have tumbled down.",
+      "aftermath": [
+        "stone",
+        "stone",
+        "flint"
+      ],
+      "mark": "disaster:quake",
+      "priceMult": 1.2
+    },
+    {
+      "id": "fleet-arrival",
+      "word": "fleet arrival",
+      "radius": 2,
+      "days": 5,
+      "line": "Lights hang in the sky to the {dir}: a fleet has arrived from somewhere else.",
+      "impact": "Landing scorches mark the ground here, and strange salvage lies about.",
+      "aftermath": [
+        "alien salvage",
+        "alien salvage"
+      ],
+      "mark": "disaster:fleet",
+      "priceMult": 1.4,
+      "genres": [
+        "space-opera",
+        "robots",
+        "cyberpunk",
+        "utopia"
+      ]
+    },
+    {
+      "id": "blight-swarm",
+      "word": "blight swarm",
+      "radius": 2,
+      "days": 4,
+      "line": "A swarm is stripping the fields bare to the {dir}.",
+      "impact": "Every leaf here has been eaten to lace by the swarm.",
+      "aftermath": [],
+      "mark": "disaster:swarm",
+      "priceMult": 1.35,
+      "genres": [
+        "post-apocalypse",
+        "nuclear-wastes",
+        "solarpunk"
+      ],
+      "crops": "ruin"
+    },
+    {
+      "id": "wild-surge",
+      "word": "wild surge",
+      "radius": 1,
+      "days": 2,
+      "line": "The air crackles: wild magic has surged to the {dir}.",
+      "impact": "Violet crystals have grown out of the ground where the magic surged.",
+      "aftermath": [
+        "aether crystal",
+        "aether crystal"
+      ],
+      "mark": "disaster:surge",
+      "priceMult": 1.1,
+      "genres": [
+        "high-fantasy",
+        "supernatural",
+        "mythology",
+        "sword-sorcery"
+      ]
+    }
+  ]
+}

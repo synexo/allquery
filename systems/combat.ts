@@ -58,6 +58,9 @@ export function engage(c: GameContext, k: Creature): void {
   if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
 }
 
+/** Version 5: what else follows a kill (ecology counts the prey). */
+export const killHooks: ((c: GameContext, k: Creature) => Line[])[] = [];
+
 /** A creature dies: it leaves what it yields, and if its lair is empty the lair rests until it recovers. */
 export function kill(c: GameContext, k: Creature): Line[] {
   const out: Line[] = [{ t: 'text', s: k.def.lines.dies }];
@@ -77,6 +80,7 @@ export function kill(c: GameContext, k: Creature): Line[] {
   if (k.def.boss && k.def.yields?.length) out.push(...hoardProvenance(c, k.def.yields.map((_, n) => 'kill:' + k.id + ':' + n)));
   out.push(...journalAdd(c, 'kill', 'Killed ' + an(k.def.word) + '.', k.def.danger));
   out.push(...questKill(c, k.lair));
+  if (c.version >= 5) for (const h of killHooks) out.push(...h(c, k));
   return out;
 }
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;

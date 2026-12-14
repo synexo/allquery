@@ -421,6 +421,19 @@ function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
 // ---------------------------------------------------------------- property
 
 export const HOUSE_PRICE = 120, UPKEEP = 5, SQUAT_WEEKS = 3;
+/** A home someone built (version 5) falls to ruin when its owner stays away this many weeks. */
+export const RUIN_WEEKS = 4;
+export interface HomeOwner { pid: string; week: number; built?: boolean }
+/** The built home in this room, if any (version 5): who owns it, and whether it is yours, in ruins or closed to others. */
+export function builtHomeHere(c: GameContext): { id: string; name: string; own: HomeOwner | null; mine: boolean; ruined: boolean; closed: boolean } | null {
+  const H = c.roomThings(c.key()).find((o) => o.id.startsWith('build:') && c.store.prop(o.id, 'owner'));
+  if (!H) return null;
+  const own = c.store.prop(H.id, 'owner') as HomeOwner;
+  const ruined = weekOf(c) - own.week >= RUIN_WEEKS;
+  return { id: H.id, name: H.name, own, mine: own.pid === c.player.id && !ruined, ruined, closed: c.store.prop(H.id, 'rules') === 'closed' };
+}
+/** Version 5: the home verb in a room with a built home (building answers it). */
+export const homeHooks: ((c: GameContext) => Line[] | null)[] = [];
 const ownerOf = (c: GameContext, id: string) => c.store.prop(id, 'owner') as { pid: string; week: number } | null | undefined;
 /** The house in this room, if one stands here. */
 function houseHere(c: GameContext) { return c.roomThings(c.key()).find((o) => o.kind === 'empty house') ?? null; }
@@ -429,6 +442,7 @@ function lapsed(c: GameContext, own: { pid: string; week: number }): boolean { r
 /** The player owns the house in this room (and it hasn't lapsed). */
 export function ownsHere(c: GameContext): boolean {
   if (!v4(c)) return false;
+  if (c.version >= 5 && builtHomeHere(c)?.mine) return true;
   const H = houseHere(c);
   const own = H ? ownerOf(c, H.id) : null;
   return !!own && own.pid === c.player.id && !lapsed(c, own);
@@ -449,6 +463,7 @@ export function buyHouse(c: GameContext): Line[] | null {
 
 function homeVerb(c: GameContext): Line[] {
   if (!v4(c)) return say('You have no home but the road.');
+  if (c.version >= 5) for (const h of homeHooks) { const r = h(c); if (r) return r; }
   const H = houseHere(c);
   const cur = localCurrency(c);
   if (H) {
@@ -640,7 +655,9 @@ export function merchantBuy(c: GameContext, words: string[]): Line[] | null {
     const cur = localCurrency(c);
     const price = Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2));
     if (!pay(c, playerAccount(c.player.id), actorAccount(s.t.id), price, cur, 'goods ' + left[0])) return say(s.t.name + ' wants ' + money(price, cur) + ' for ' + an(j.goods) + '. You can\'t pay that.');
-    c.record({ op: 'spawn', id: left[0]!, kind: j.goods, at: c.invKey, v: c.version, source: 'trade:' + s.t.id });
+    // spawned where you stand and handed over (a spawn straight into a pack is never listed in it)
+    c.record({ op: 'spawn', id: left[0]!, kind: j.goods, at: c.key(), v: c.version, source: 'trade:' + s.t.id });
+    c.transfer(left[0]!, c.key(), c.invKey);
     const tax = tariff(c, price, cur);
     return say('You buy ' + an(j.goods) + ' from ' + s.t.name + ' for ' + money(price, cur) + (tax ? ', and ' + money(tax, cur) + ' tariff' : '') + '.');
   }

@@ -24,6 +24,7 @@ import { createCreatures } from './creatures.js';
 import type { Life } from './body.js';
 import { isIn, whereabouts, awayWord } from './schedule.js';
 import { createChronicle } from './chronicle.js';
+import { createDisasters } from './disasters.js';
 import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
@@ -176,6 +177,7 @@ export function createGame(save: Save, opts: GameOptions) {
   const creatures = createCreatures(W, reg, store, calendar);
   // version 4: the world's coarse history and its travellers
   const chronicle = createChronicle(W.S, reg, W.society);
+  const disasters = createDisasters(W, reg);
   const travellers = createTravellers(W, reg, store);
 
   const pos = () => player.pos!;
@@ -426,7 +428,7 @@ export function createGame(save: Save, opts: GameOptions) {
     world: W, store, player, registry: reg, version, parser, clock, secrets, invKey,
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
-    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, travellers,
+    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, disasters, travellers,
     actorMemory: opts.actorMemory === true,
   };
 

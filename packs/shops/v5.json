@@ -66,7 +66,8 @@
         "holy",
         "medicine",
         "herb",
-        "reagent"
+        "reagent",
+        "seed"
       ],
       "buys": [
         "holy",
@@ -173,7 +174,8 @@
         "warded",
         "magic",
         "medicine",
-        "reagent"
+        "reagent",
+        "seed"
       ],
       "buys": [
         "herb",
@@ -250,7 +252,8 @@
         "tool",
         "tech",
         "metal",
-        "weapon"
+        "weapon",
+        "fuel"
       ],
       "buys": [
         "metal",
@@ -277,7 +280,8 @@
       "sells": [
         "tech",
         "tool",
-        "metal"
+        "metal",
+        "fuel"
       ],
       "buys": [
         "tech",
@@ -381,7 +385,8 @@
         "mineral",
         "tool",
         "light-source",
-        "reagent"
+        "reagent",
+        "fuel"
       ],
       "buys": [
         "mineral",
@@ -435,7 +440,8 @@
         "weapon",
         "cord",
         "tool",
-        "light-source"
+        "light-source",
+        "fuel"
       ],
       "buys": [
         "weapon",
@@ -462,7 +468,8 @@
       ],
       "sells": [
         "food",
-        "drink"
+        "drink",
+        "seed"
       ],
       "buys": [
         "food",
@@ -619,7 +626,8 @@
       "sells": [
         "medicine",
         "tool",
-        "tech"
+        "tech",
+        "fuel"
       ],
       "buys": [
         "tech",
@@ -648,7 +656,8 @@
         "tool",
         "weapon",
         "tech",
-        "metal"
+        "metal",
+        "fuel"
       ],
       "buys": [
         "metal",
@@ -702,7 +711,8 @@
         "tool",
         "tech",
         "metal",
-        "weapon"
+        "weapon",
+        "fuel"
       ],
       "buys": [
         "tech",
@@ -729,7 +739,8 @@
       "sells": [
         "goods",
         "food",
-        "drink"
+        "drink",
+        "seed"
       ],
       "buys": [
         "goods",
@@ -831,7 +842,8 @@
       ],
       "sells": [
         "food",
-        "drink"
+        "drink",
+        "seed"
       ],
       "buys": [
         "food"
@@ -857,7 +869,8 @@
         "tool",
         "goods",
         "cloth",
-        "tech"
+        "tech",
+        "seed"
       ],
       "buys": [
         "cloth",
@@ -886,7 +899,8 @@
         "tool",
         "tech",
         "light-source",
-        "weapon"
+        "weapon",
+        "fuel"
       ],
       "buys": [
         "metal",
@@ -912,7 +926,8 @@
       ],
       "sells": [
         "food",
-        "plant"
+        "plant",
+        "seed"
       ],
       "buys": [
         "plant",
@@ -992,7 +1007,8 @@
         "tool",
         "weapon",
         "metal",
-        "tech"
+        "tech",
+        "fuel"
       ],
       "buys": [
         "metal",

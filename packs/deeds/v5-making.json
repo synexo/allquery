@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 5,
+  "description": "Deeds of building, farming and travel (version 5).",
+  "entries": [
+    {
+      "id": "build",
+      "values": {
+        "industry": 1
+      },
+      "verbs": [
+        "built",
+        "raised"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "harvest",
+      "values": {
+        "industry": 1
+      },
+      "verbs": [
+        "harvested",
+        "brought in"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": false
+    },
+    {
+      "id": "open-home",
+      "values": {
+        "generosity": 2
+      },
+      "verbs": [
+        "opened their home to",
+        "took in"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "over-hunt",
+      "values": {
+        "cruelty": 1
+      },
+      "verbs": [
+        "hunted out",
+        "emptied the hills of"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "claim-ruin",
+      "values": {},
+      "verbs": [
+        "took over",
+        "repaired"
+      ],
+      "sizes": [
+        "{what}"
+      ],
+      "spreads": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/recipes.schema.json",
+  "pack": "core",
+  "kind": "recipes",
+  "since": 5,
+  "description": "Bread from grown wheat (version 5).",
+  "entries": [
+    {
+      "id": "bake-bread",
+      "makes": "bread",
+      "inputs": [
+        {
+          "tags": [
+            "grain"
+          ]
+        }
+      ],
+      "place": [
+        "fire"
+      ],
+      "text": "You thresh the wheat, pound it and bake flat bread on the fire."
+    }
+  ]
+}

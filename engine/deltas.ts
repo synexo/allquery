@@ -44,7 +44,7 @@ export type DeltaBody =
    */
   | { op: 'move'; id: string; from: string; to: string }
   /** A new thing exists that generation didn't make. `source` names its faucet: every thing comes from a named faucet. */
-  | { op: 'spawn'; id: string; kind: string; at: string; v: number; source: string }
+  | { op: 'spawn'; id: string; kind: string; at: string; v: number; source: string; /** What it was built from (stage 5): those things move into it. */ materials?: string[] }
   /** A property of a thing or place changed, e.g. open = true. */
   | { op: 'set'; id: string; prop: string; value: unknown }
   | { op: 'carve'; at: string; text: string }

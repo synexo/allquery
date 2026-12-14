@@ -1,0 +1,605 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 5,
+  "description": "Structures, seeds and crops, fuel, transports and what disasters leave behind (version 5).",
+  "entries": [
+    {
+      "id": "lean-to",
+      "adjectives": [
+        "rough",
+        "slanting"
+      ],
+      "portable": false,
+      "examine": [
+        "A rough lean-to of branches propped against each other. It keeps off the worst of the weather."
+      ],
+      "tags": [
+        "built",
+        "fixture",
+        "large",
+        "wood"
+      ],
+      "value": 4
+    },
+    {
+      "id": "hut",
+      "adjectives": [
+        "low",
+        "thatched"
+      ],
+      "portable": false,
+      "examine": [
+        "A low hut of poles and hides, with a smoke hole in the roof."
+      ],
+      "tags": [
+        "building",
+        "built",
+        "fixture",
+        "large",
+        "wood"
+      ],
+      "value": 20
+    },
+    {
+      "id": "wheat seed",
+      "adjectives": [
+        "golden",
+        "dry"
+      ],
+      "portable": true,
+      "examine": [
+        "A twist of seed wheat. Plant it in open ground."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2,
+      "spawn": {
+        "biomes": [
+          "meadow",
+          "heath",
+          "hills"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "seed potato",
+      "adjectives": [
+        "knobbly",
+        "sprouting"
+      ],
+      "portable": true,
+      "examine": [
+        "A potato with pale sprouts. Plant it and it makes more."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2,
+      "spawn": {
+        "biomes": [
+          "hills",
+          "scrub",
+          "meadow"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "bean seed",
+      "adjectives": [
+        "speckled",
+        "hard"
+      ],
+      "portable": true,
+      "examine": [
+        "A handful of speckled beans for sowing."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2,
+      "spawn": {
+        "biomes": [
+          "meadow",
+          "woods"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "herb seedling",
+      "adjectives": [
+        "green",
+        "tender"
+      ],
+      "portable": true,
+      "examine": [
+        "A tender seedling in a pinch of earth. It grows into a healing herb."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2,
+      "spawn": {
+        "biomes": [
+          "woods",
+          "marsh",
+          "meadow"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "dreamleaf seed",
+      "adjectives": [
+        "silver",
+        "tiny"
+      ],
+      "portable": true,
+      "examine": [
+        "Tiny silver seeds with a sleepy smell."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2,
+      "spawn": {
+        "biomes": [
+          "heath",
+          "meadow"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "glowcap spawn",
+      "adjectives": [
+        "blue",
+        "threadlike"
+      ],
+      "portable": true,
+      "examine": [
+        "Blue threads of mushroom spawn. It grows in the dark, below ground."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2,
+      "spawn": {
+        "biomes": [
+          "cave"
+        ],
+        "chance": 0.03
+      }
+    },
+    {
+      "id": "algae culture",
+      "adjectives": [
+        "green",
+        "bubbling"
+      ],
+      "portable": true,
+      "examine": [
+        "A sealed tube of green culture. Grown in a vat or tank, it makes food."
+      ],
+      "tags": [
+        "seed",
+        "small",
+        "plant"
+      ],
+      "value": 2
+    },
+    {
+      "id": "sheaf of wheat",
+      "adjectives": [
+        "bound",
+        "golden"
+      ],
+      "portable": true,
+      "examine": [
+        "A sheaf of ripe wheat. Over a fire it can be baked into bread."
+      ],
+      "tags": [
+        "plant",
+        "goods",
+        "grain"
+      ],
+      "value": 4
+    },
+    {
+      "id": "potato",
+      "adjectives": [
+        "earthy",
+        "lumpy"
+      ],
+      "portable": true,
+      "examine": [
+        "A lumpy potato, still with earth on it."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "value": 2,
+      "nourish": {
+        "hunger": 20
+      }
+    },
+    {
+      "id": "bean pod",
+      "adjectives": [
+        "long",
+        "green"
+      ],
+      "portable": true,
+      "examine": [
+        "A long green pod full of beans."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "value": 2,
+      "nourish": {
+        "hunger": 12
+      }
+    },
+    {
+      "id": "algae cake",
+      "adjectives": [
+        "green",
+        "pressed"
+      ],
+      "portable": true,
+      "examine": [
+        "A pressed green cake of algae. It tastes of the sea and keeps you going."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small",
+        "tech"
+      ],
+      "value": 3,
+      "nourish": {
+        "hunger": 25
+      }
+    },
+    {
+      "id": "garden plot",
+      "adjectives": [
+        "dug",
+        "tended"
+      ],
+      "portable": false,
+      "examine": [
+        "A patch of turned earth where something has been planted."
+      ],
+      "tags": [
+        "fixture",
+        "plant",
+        "plot"
+      ],
+      "value": 0
+    },
+    {
+      "id": "coal sack",
+      "adjectives": [
+        "sooty",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A sack of coal for a firebox."
+      ],
+      "tags": [
+        "fuel",
+        "mineral",
+        "goods"
+      ],
+      "value": 5
+    },
+    {
+      "id": "aether crystal",
+      "adjectives": [
+        "violet",
+        "floating"
+      ],
+      "portable": true,
+      "examine": [
+        "A violet crystal that tries to float out of your hand. Airships and carpets drink its lift."
+      ],
+      "tags": [
+        "fuel",
+        "magic",
+        "small"
+      ],
+      "value": 9
+    },
+    {
+      "id": "horse",
+      "adjectives": [
+        "sturdy",
+        "brown"
+      ],
+      "portable": false,
+      "examine": [
+        "A sturdy horse with a patient eye."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "animal",
+        "mount"
+      ],
+      "value": 60
+    },
+    {
+      "id": "camel",
+      "adjectives": [
+        "shaggy",
+        "proud"
+      ],
+      "portable": false,
+      "examine": [
+        "A shaggy camel that looks down its nose at you."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "animal",
+        "mount"
+      ],
+      "value": 55
+    },
+    {
+      "id": "rowboat",
+      "adjectives": [
+        "tarred",
+        "small"
+      ],
+      "portable": false,
+      "examine": [
+        "A small tarred rowboat. You row it yourself, and drag it overland."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "wood"
+      ],
+      "value": 25
+    },
+    {
+      "id": "sloop",
+      "adjectives": [
+        "swift",
+        "single-masted"
+      ],
+      "portable": false,
+      "examine": [
+        "A swift sloop with one mast. The wind does the work."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "wood"
+      ],
+      "value": 90
+    },
+    {
+      "id": "dune buggy",
+      "adjectives": [
+        "rattling",
+        "rusty"
+      ],
+      "portable": false,
+      "examine": [
+        "A rattling buggy welded from three dead cars."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "metal"
+      ],
+      "value": 80
+    },
+    {
+      "id": "steam carriage",
+      "adjectives": [
+        "brass",
+        "puffing"
+      ],
+      "portable": false,
+      "examine": [
+        "A brass carriage with a firebox and a tall chimney."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "metal"
+      ],
+      "value": 120
+    },
+    {
+      "id": "hoverbike",
+      "adjectives": [
+        "sleek",
+        "humming"
+      ],
+      "portable": false,
+      "examine": [
+        "A sleek hoverbike. It skims land and water alike."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "metal"
+      ],
+      "value": 150
+    },
+    {
+      "id": "griffin",
+      "adjectives": [
+        "golden",
+        "fierce"
+      ],
+      "portable": false,
+      "examine": [
+        "A golden griffin, tame to your hand. It flies wherever you point."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "animal",
+        "mount"
+      ],
+      "value": 250
+    },
+    {
+      "id": "flying carpet",
+      "adjectives": [
+        "patterned",
+        "rippling"
+      ],
+      "portable": false,
+      "examine": [
+        "A patterned carpet that ripples and rises when you sit on it."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "cloth"
+      ],
+      "value": 220
+    },
+    {
+      "id": "airship",
+      "adjectives": [
+        "great",
+        "bulbous"
+      ],
+      "portable": false,
+      "examine": [
+        "A small airship with a gas bag and a wicker gondola."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "cloth"
+      ],
+      "value": 300
+    },
+    {
+      "id": "shuttle",
+      "adjectives": [
+        "stubby",
+        "scorched"
+      ],
+      "portable": false,
+      "examine": [
+        "A stubby shuttle with scorched wings. It can reach anywhere you know."
+      ],
+      "tags": [
+        "transport",
+        "large",
+        "vehicle",
+        "metal"
+      ],
+      "value": 500
+    },
+    {
+      "id": "volcanic glass",
+      "adjectives": [
+        "black",
+        "sharp-edged"
+      ],
+      "portable": true,
+      "examine": [
+        "A shard of black volcanic glass, still faintly warm."
+      ],
+      "tags": [
+        "glass",
+        "sharp",
+        "small"
+      ],
+      "value": 6
+    },
+    {
+      "id": "star iron",
+      "adjectives": [
+        "pitted",
+        "heavy"
+      ],
+      "portable": true,
+      "examine": [
+        "A pitted lump of iron that fell from the sky. Smiths pay well for it."
+      ],
+      "tags": [
+        "metal",
+        "hoard",
+        "small"
+      ],
+      "value": 14
+    },
+    {
+      "id": "storm wreckage",
+      "adjectives": [
+        "splintered",
+        "tangled"
+      ],
+      "portable": true,
+      "examine": [
+        "Splintered planks and tangled rope the storm threw here."
+      ],
+      "tags": [
+        "wood",
+        "cord",
+        "goods"
+      ],
+      "value": 3
+    },
+    {
+      "id": "alien salvage",
+      "adjectives": [
+        "strange",
+        "iridescent"
+      ],
+      "portable": true,
+      "examine": [
+        "A piece of something no one here made, iridescent and light."
+      ],
+      "tags": [
+        "tech",
+        "metal",
+        "hoard",
+        "small"
+      ],
+      "value": 16
+    }
+  ]
+}

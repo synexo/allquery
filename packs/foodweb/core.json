@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/foodweb.schema.json",
+  "pack": "core",
+  "kind": "foodweb",
+  "since": 5,
+  "description": "Who eats whom (version 5): a predator and its prey, by creature id or by a creature tag (tag:animal). Hunt out a predator's prey near a settlement and the predator comes to the settlement hungry.",
+  "entries": [
+    {
+      "id": "wolf",
+      "eats": [
+        "hare",
+        "deer",
+        "goat",
+        "great-elk"
+      ],
+      "word": "wolves"
+    },
+    {
+      "id": "bear",
+      "eats": [
+        "deer",
+        "boar",
+        "hare"
+      ],
+      "word": "bears"
+    },
+    {
+      "id": "sabre-cat",
+      "eats": [
+        "deer",
+        "boar",
+        "great-elk",
+        "goat"
+      ],
+      "word": "sabre-cats"
+    },
+    {
+      "id": "wyvern",
+      "eats": [
+        "ox",
+        "goat",
+        "deer"
+      ],
+      "word": "wyverns"
+    },
+    {
+      "id": "harpy",
+      "eats": [
+        "goat",
+        "crow",
+        "hare"
+      ],
+      "word": "harpies"
+    },
+    {
+      "id": "black-dog",
+      "eats": [
+        "hare",
+        "crow"
+      ],
+      "word": "black dogs"
+    },
+    {
+      "id": "wendigo",
+      "eats": [
+        "deer",
+        "great-elk"
+      ],
+      "word": "wendigos"
+    },
+    {
+      "id": "rewilded-bear",
+      "eats": [
+        "deer",
+        "boar"
+      ],
+      "word": "bears"
+    },
+    {
+      "id": "mutant-brute",
+      "eats": [
+        "rad-rat",
+        "glow-roach",
+        "blight-beetle"
+      ],
+      "word": "brutes"
+    },
+    {
+      "id": "ghoul",
+      "eats": [
+        "rad-rat"
+      ],
+      "word": "ghouls"
+    },
+    {
+      "id": "xeno-stalker",
+      "eats": [
+        "scrap-crawler",
+        "tag:animal"
+      ],
+      "word": "stalkers"
+    }
+  ]
+}

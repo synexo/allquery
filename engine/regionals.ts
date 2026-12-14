@@ -14,6 +14,7 @@ import type { Entry, Resolved } from './packs.js';
 import { deedsOf, LOCAL_MIN, HOP_MIN, type DeedDelta } from './rumours.js';
 import { realMsFor } from './clock.js';
 import { REGION_SIZE } from './world.js';
+import { worldDay } from './calendar.js';
 
 export interface RegionalDef extends Entry {
   id: string;
@@ -59,5 +60,7 @@ export const lawlessHere = (c: GameContext): boolean => regionalsAt(c, ...hereRe
 export function priceMultHere(c: GameContext): number {
   let m = 1;
   for (const r of regionalsAt(c, ...hereRegion(c))) m *= r.def.priceMult ?? 1;
+  // a disaster under way (engine/disasters.ts) makes everything dearer
+  if (c.version >= 5 && c.pos()[2] === 0) for (const D of c.disasters.at(...hereRegion(c), worldDay(c.clock.now()))) m *= D.def.priceMult ?? 1;
   return m;
 }

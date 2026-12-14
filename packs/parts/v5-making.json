@@ -1,0 +1,551 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 5,
+  "description": "Pictures for building, farming, travel and disasters (version 5).",
+  "entries": [
+    {
+      "id": "thing:lean-to",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......a.",
+        ".....a1.",
+        "....a11.",
+        "...a111.",
+        "..a1111.",
+        ".a11111.",
+        "kkkkkkkk"
+      ],
+      "kinds": [
+        "lean-to"
+      ]
+    },
+    {
+      "id": "thing:hut",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...aa...",
+        "..a11a..",
+        ".a1111a.",
+        "a111111a",
+        ".1k11k1.",
+        ".1k11k1.",
+        ".1kkkk1.",
+        "kkkkkkkk"
+      ],
+      "kinds": [
+        "hut"
+      ]
+    },
+    {
+      "id": "thing:seed",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..a.....",
+        "....a...",
+        "..a..a..",
+        ".a.a....",
+        "..a.a...",
+        "........"
+      ],
+      "kinds": [
+        "wheat seed",
+        "seed potato",
+        "bean seed",
+        "herb seedling",
+        "dreamleaf seed",
+        "glowcap spawn",
+        "algae culture"
+      ]
+    },
+    {
+      "id": "thing:sheaf",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..a.a...",
+        ".a1a1a..",
+        "..111...",
+        "...1....",
+        "..k1k...",
+        "...1....",
+        "..1.1...",
+        "........"
+      ],
+      "kinds": [
+        "sheaf of wheat"
+      ]
+    },
+    {
+      "id": "thing:tuber",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..aaa...",
+        ".a1a1a..",
+        ".a111a..",
+        "..aaa...",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "potato"
+      ]
+    },
+    {
+      "id": "thing:pod",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......a.",
+        ".....a1.",
+        "....a1..",
+        "...a1...",
+        "..a1....",
+        ".a1.....",
+        "........"
+      ],
+      "kinds": [
+        "bean pod"
+      ]
+    },
+    {
+      "id": "thing:algae cake",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..aaaa..",
+        ".a1111a.",
+        ".a1w11a.",
+        "..aaaa..",
+        "........",
+        "........"
+      ],
+      "kinds": [
+        "algae cake"
+      ]
+    },
+    {
+      "id": "thing:plot",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "..a.a.a.",
+        ".a1a1a1.",
+        "kkkkkkkk",
+        "k1k1k1k1",
+        "kkkkkkkk",
+        "........"
+      ],
+      "kinds": [
+        "garden plot"
+      ]
+    },
+    {
+      "id": "thing:fuel",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...kk...",
+        "..k11k..",
+        "..k11k..",
+        "..k1ak..",
+        "..k11k..",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": [
+        "coal sack",
+        "aether crystal"
+      ]
+    },
+    {
+      "id": "thing:horse",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "......aa",
+        ".....a1a",
+        "aaaaa1..",
+        "a11111..",
+        "a1111...",
+        ".a..a...",
+        ".a..a..."
+      ],
+      "kinds": [
+        "horse",
+        "camel"
+      ]
+    },
+    {
+      "id": "thing:boat",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...k....",
+        "...k....",
+        "..kk1...",
+        ".kkk11..",
+        "........",
+        "aaaaaaaa",
+        "waaaaaaw"
+      ],
+      "kinds": [
+        "rowboat",
+        "sloop"
+      ]
+    },
+    {
+      "id": "thing:cart",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kk....",
+        ".k11kkk.",
+        "k1111111",
+        "k1111111",
+        ".aa...aa",
+        "a11a.a11",
+        ".aa...aa"
+      ],
+      "kinds": [
+        "dune buggy",
+        "steam carriage"
+      ]
+    },
+    {
+      "id": "thing:hoverbike",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "....kk..",
+        "kkk1111.",
+        "k111111k",
+        ".kkkkkk.",
+        "..w..w..",
+        "........"
+      ],
+      "kinds": [
+        "hoverbike"
+      ]
+    },
+    {
+      "id": "thing:griffin",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "a......a",
+        "aa.11.aa",
+        ".aa11aa.",
+        "..a11a..",
+        "..1111..",
+        ".1....1.",
+        "1......1",
+        "........"
+      ],
+      "kinds": [
+        "griffin"
+      ]
+    },
+    {
+      "id": "thing:flyer",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...ww...",
+        "..w11w..",
+        ".w1111w.",
+        ".w1111w.",
+        "..k..k..",
+        "..kkkk..",
+        "..k11k..",
+        "...kk..."
+      ],
+      "kinds": [
+        "flying carpet",
+        "airship"
+      ]
+    },
+    {
+      "id": "thing:shuttle",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...k....",
+        "..k1k...",
+        ".k111k..",
+        ".k111k..",
+        "k11111k.",
+        "kk1a1kk.",
+        "k..a..k.",
+        "...w...."
+      ],
+      "kinds": [
+        "shuttle"
+      ]
+    },
+    {
+      "id": "thing:shard",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...a....",
+        "..a1a...",
+        "..a11a..",
+        ".a111a..",
+        ".a1111a.",
+        "aaaaaaa.",
+        "........"
+      ],
+      "kinds": [
+        "volcanic glass",
+        "star iron",
+        "alien salvage"
+      ]
+    },
+    {
+      "id": "thing:wreckage",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "a.....a.",
+        ".a...a..",
+        "..aaa...",
+        "kkkk1kk.",
+        "..a..a..",
+        ".a....a.",
+        "........"
+      ],
+      "kinds": [
+        "storm wreckage"
+      ]
+    },
+    {
+      "id": "overlay:disaster:ash",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "..1.1..1",
+        "1..1..1.",
+        "..1..1..",
+        ".1..1..1",
+        "1..1..1.",
+        "..1..1..",
+        ".1..1...",
+        "kkkkkkkk"
+      ],
+      "mark": "disaster:ash"
+    },
+    {
+      "id": "overlay:disaster:crater",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "...a....",
+        "..a1a...",
+        "........",
+        ".kk..kk.",
+        "k1kkkk1k",
+        "kkkkkkkk"
+      ],
+      "mark": "disaster:crater"
+    },
+    {
+      "id": "overlay:disaster:flood",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "........",
+        "w.w.w.w.",
+        ".w.w.w.w",
+        "wwwwwwww",
+        "w1w1w1w1",
+        "wwwwwwww"
+      ],
+      "mark": "disaster:flood"
+    },
+    {
+      "id": "overlay:disaster:storm",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "kkkk....",
+        ".k..k...",
+        "....k...",
+        "...k....",
+        "..k.....",
+        "...k....",
+        "....k...",
+        "...k...."
+      ],
+      "mark": "disaster:storm"
+    },
+    {
+      "id": "overlay:disaster:quake",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "........",
+        "....k...",
+        "...k....",
+        "....k...",
+        ".kkk.kk.",
+        "k...k..k",
+        "kkkkkkkk"
+      ],
+      "mark": "disaster:quake"
+    },
+    {
+      "id": "overlay:disaster:fleet",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "a......a",
+        ".a.ww.a.",
+        "..w11w..",
+        "..w11w..",
+        ".a.ww.a.",
+        "a......a",
+        "........",
+        "........"
+      ],
+      "mark": "disaster:fleet"
+    },
+    {
+      "id": "overlay:disaster:swarm",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "1.1..1..",
+        ".1..1.1.",
+        "1..1....",
+        "..1..1.1",
+        ".1.1..1.",
+        "1....1..",
+        "..1.1...",
+        "........"
+      ],
+      "mark": "disaster:swarm"
+    },
+    {
+      "id": "overlay:disaster:surge",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...a....",
+        "..a1a...",
+        "...a....",
+        ".a...a..",
+        "a1a.a1a.",
+        ".a...a..",
+        "........",
+        "kkkkkkkk"
+      ],
+      "mark": "disaster:surge"
+    },
+    {
+      "id": "overlay:home:closed",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        ".k....k.",
+        ".k....k.",
+        "kkkkkkkk",
+        "k1kk1kkk",
+        "k1111kkk",
+        "kkkkkkkk"
+      ],
+      "mark": "home:closed"
+    },
+    {
+      "id": "overlay:home:ruined",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...k....",
+        "..k..k..",
+        ".k...kk.",
+        "k.k.k..k",
+        "k..k...k",
+        "kk.kk.kk",
+        "kkkkkkkk"
+      ],
+      "mark": "home:ruined"
+    },
+    {
+      "id": "overlay:riding",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "...a....",
+        "..a1a...",
+        ".a111a..",
+        "...1....",
+        "..1.1...",
+        ".1...1..",
+        "kkkkkkkk"
+      ],
+      "mark": "riding"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schemas/transports.schema.json",
+  "pack": "core",
+  "kind": "transports",
+  "since": 5,
+  "description": "Transports (version 5): a horse, a boat, a hoverbike or a shuttle is a thing with a movement ability (land, water, air or space) and a fuel or stamina cost, sold where the genre suits it. Max 0 means the rider powers it (rowing) or the wind does (cost 0).",
+  "entries": [
+    {
+      "id": "horse",
+      "ability": [
+        "land"
+      ],
+      "feeds": [
+        "food",
+        "plant"
+      ],
+      "max": 40,
+      "cost": 1,
+      "genres": [
+        "wild",
+        "high-fantasy",
+        "sword-sorcery",
+        "weird-west",
+        "mythology",
+        "supernatural",
+        "pirates"
+      ],
+      "price": 60
+    },
+    {
+      "id": "camel",
+      "ability": [
+        "land"
+      ],
+      "feeds": [
+        "food",
+        "plant"
+      ],
+      "max": 60,
+      "cost": 1,
+      "genres": [
+        "sword-sorcery",
+        "mythology",
+        "post-apocalypse"
+      ],
+      "price": 55
+    },
+    {
+      "id": "rowboat",
+      "ability": [
+        "water"
+      ],
+      "feeds": [],
+      "max": 0,
+      "cost": 2,
+      "genres": [
+        "wild",
+        "pirates",
+        "solarpunk",
+        "high-fantasy",
+        "supernatural",
+        "weird-west",
+        "mythology",
+        "steampunk"
+      ],
+      "price": 25
+    },
+    {
+      "id": "sloop",
+      "ability": [
+        "water"
+      ],
+      "feeds": [],
+      "max": 0,
+      "cost": 0,
+      "genres": [
+        "pirates",
+        "steampunk",
+        "high-fantasy"
+      ],
+      "price": 90
+    },
+    {
+      "id": "dune buggy",
+      "ability": [
+        "land"
+      ],
+      "feeds": [
+        "fuel",
+        "fuelled"
+      ],
+      "max": 30,
+      "cost": 1,
+      "genres": [
+        "post-apocalypse",
+        "nuclear-wastes",
+        "weird-west"
+      ],
+      "price": 80
+    },
+    {
+      "id": "steam carriage",
+      "ability": [
+        "land"
+      ],
+      "feeds": [
+        "fuel",
+        "fuelled"
+      ],
+      "max": 30,
+      "cost": 1,
+      "genres": [
+        "steampunk"
+      ],
+      "price": 120
+    },
+    {
+      "id": "hoverbike",
+      "ability": [
+        "land",
+        "water"
+      ],
+      "feeds": [
+        "charged",
+        "fuel",
+        "fuelled"
+      ],
+      "max": 30,
+      "cost": 1,
+      "genres": [
+        "cyberpunk",
+        "space-opera",
+        "robots",
+        "utopia",
+        "solarpunk"
+      ],
+      "price": 150
+    },
+    {
+      "id": "griffin",
+      "ability": [
+        "air"
+      ],
+      "feeds": [
+        "meat",
+        "food"
+      ],
+      "max": 30,
+      "cost": 2,
+      "genres": [
+        "high-fantasy",
+        "mythology"
+      ],
+      "price": 250
+    },
+    {
+      "id": "flying carpet",
+      "ability": [
+        "air"
+      ],
+      "feeds": [
+        "magic"
+      ],
+      "max": 20,
+      "cost": 2,
+      "genres": [
+        "sword-sorcery",
+        "mythology",
+        "supernatural"
+      ],
+      "price": 220
+    },
+    {
+      "id": "airship",
+      "ability": [
+        "air"
+      ],
+      "feeds": [
+        "fuel",
+        "fuelled",
+        "magic"
+      ],
+      "max": 40,
+      "cost": 2,
+      "genres": [
+        "steampunk",
+        "high-fantasy",
+        "pirates"
+      ],
+      "price": 300
+    },
+    {
+      "id": "shuttle",
+      "ability": [
+        "space",
+        "air"
+      ],
+      "feeds": [
+        "charged",
+        "fuel",
+        "fuelled"
+      ],
+      "max": 40,
+      "cost": 3,
+      "genres": [
+        "space-opera",
+        "robots",
+        "cyberpunk",
+        "utopia"
+      ],
+      "price": 500
+    }
+  ]
+}
