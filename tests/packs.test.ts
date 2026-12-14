@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { readPackDir, ROOT } from '../tools/packs.js';
 import { checkLock, readLock } from '../tools/lock.js';
 import { registryFrom, PackError, currentVersion, type Registry, type KindDef, type BiomeDef, type SiteDef, type VerbDef, type EventDef, type SetpieceDef } from '../engine/index.js';
-import { combineSystems } from '../engine/systems.js';
+import { combineSystems, handlerFor } from '../engine/systems.js';
+import type { GenreDef, ForceDef, ActionDef, HistoryDef, GuideDef, MaterialDef, StateDef, PersonDef } from '../engine/types.js';
 import { coreRegistry, coreSystems, trialRegistry, trialSystems, TRIAL_DIR } from './lib/helpers.js';
 
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -57,8 +58,40 @@ function checkReferences(reg: Registry, systems: typeof coreSystems) {
     for (const f of s.fixtures ?? []) needKind(f, 'set piece ' + s.id);
     for (const sl of s.slots ?? []) for (const k of sl.kinds) needKind(k, 'set piece ' + s.id);
   }
-  const { actions, effects } = combineSystems(systems);
-  for (const v of reg.all<VerbDef>('verbs')) if (!v.meta && !actions.has(v.id)) problems.push('verb ' + v.id + ' has no system action (add one in systems/)');
+  const combined = combineSystems(systems);
+  const { effects } = combined;
+  for (const v of reg.all<VerbDef>('verbs')) if (!v.meta && !handlerFor(combined, systems, v.id, reg)) problems.push('verb ' + v.id + ' has no system action or action rule (add one in systems/ or packs/actions)');
+  // version 2 kinds of pack
+  const needTag = (t: string, where: string) => { if (!tags.has(t)) problems.push(where + ' uses undeclared tag "' + t + '"'); };
+  const needPerson = (id: string, where: string) => { if (!reg.get('people', id)) problems.push(where + ' names person "' + id + '", which packs/people does not define'); };
+  const needNames = (id: string, where: string) => { if (!reg.get('names', id)) problems.push(where + ' uses name grammar "' + id + '", which no pack defines'); };
+  const verbs = new Set(reg.all<VerbDef>('verbs').map((v) => v.id));
+  for (const g of reg.all<GenreDef>('genres')) {
+    const w = 'genre ' + g.id;
+    g.settlement.buildings.forEach((k) => needKind(k, w));
+    g.settlement.trades.forEach((t) => needKind(t.kind, w));
+    (g.finds ?? []).forEach((f) => needKind(f.kind, w));
+    [g.settlement.elder, ...g.settlement.residents, ...g.people].forEach((p) => needPerson(p, w));
+    needNames(g.settlement.names, w);
+    for (const c of ['currency', 'healer', 'threat', 'ruler', 'faith']) if (!g.costumes[c]) problems.push(w + ' has no costume for ' + c + ' (dialogue reads it)');
+  }
+  for (const f of reg.all<ForceDef>('forces')) {
+    f.genres.forEach((g) => { if (!reg.get('genres', g)) problems.push('force ' + f.id + ' names unknown genre ' + g); });
+    (f.kinds ?? []).forEach((k) => needKind(k, 'force ' + f.id));
+  }
+  for (const a of reg.all<ActionDef>('actions')) {
+    const w = 'action ' + a.id;
+    if (!verbs.has(a.verb)) problems.push(w + ' is for verb "' + a.verb + '", which no grammar pack defines');
+    [...a.needs, ...(a.not ?? []), ...(a.tool ?? []), ...(a.place ?? [])].forEach((t) => needTag(t, w));
+    if (a.effect.becomes) needKind(a.effect.becomes, w);
+    (a.effect.yields ?? []).forEach((k) => needKind(k, w));
+    if (a.effect.state && !reg.get('states', a.effect.state)) problems.push(w + ' sets unknown state ' + a.effect.state);
+  }
+  for (const m of reg.all<MaterialDef>('materials')) { needTag(m.id, 'material ' + m.id); (m.implies ?? []).forEach((t) => needTag(t, 'material ' + m.id)); }
+  for (const st of reg.all<StateDef>('states')) [...(st.adds ?? []), ...(st.removes ?? [])].forEach((t) => needTag(t, 'state ' + st.id));
+  for (const h of reg.all<HistoryDef>('history')) { if (!reg.get('genres', h.genre)) problems.push('history ' + h.id + ' names unknown genre ' + h.genre); needNames(h.names, 'history ' + h.id); }
+  for (const g of reg.all<GuideDef>('guide')) g.verbs.forEach((v) => { if (!verbs.has(v)) problems.push('guide step ' + g.id + ' waits for unknown verb ' + v); });
+  void ({} as PersonDef);
   for (const e of reg.all<EventDef>('events')) for (const eff of e.effects) {
     if (!effects.has(eff.type)) problems.push('event ' + e.id + ' uses effect "' + eff.type + '", which no system handles');
     if (eff.type === 'spawn') needKind(String(eff.kind), 'event ' + e.id);

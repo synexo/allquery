@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 2,
+  "description": "Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts.",
+  "entries": [
+    {
+      "id": "dlg.self",
+      "options": [
+        "I am {name}. I {job}.",
+        "Name's {name}. I {job}."
+      ]
+    },
+    {
+      "id": "dlg.home",
+      "options": [
+        "I live in {home}.",
+        "Home is {home}, for my sins."
+      ]
+    },
+    {
+      "id": "dlg.home.none",
+      "options": [
+        "I have no home but the road.",
+        "Home? Wherever I sleep tonight."
+      ]
+    },
+    {
+      "id": "dlg.here.settlement",
+      "options": [
+        "This is {place}, a {word}. We are known for our {trade}.",
+        "You are in {place}. Folk come here for the {trade}."
+      ]
+    },
+    {
+      "id": "dlg.here.region",
+      "options": [
+        "This is {region}.",
+        "These are the lands of {region}."
+      ]
+    },
+    {
+      "id": "dlg.place.near",
+      "options": [
+        "{name}? It lies {dist} to the {dir}.",
+        "Go {dir}, {dist}, and you will find {name}.",
+        "{name} is {dist} to the {dir}. You can't miss it."
+      ]
+    },
+    {
+      "id": "dlg.place.trade",
+      "options": [
+        "They are known for their {trade} there.",
+        "Good {trade} there, if you are buying."
+      ]
+    },
+    {
+      "id": "dlg.place.far",
+      "options": [
+        "I have heard that name, but it is further than I have ever walked.",
+        "Somewhere past where my knowing ends."
+      ]
+    },
+    {
+      "id": "dlg.place.unknown",
+      "options": [
+        "I do not know of any {topic} near here.",
+        "No {topic} that I know of. Not around here."
+      ]
+    },
+    {
+      "id": "dlg.road",
+      "options": [
+        "The road runs {dirs} from here. Follow it and you will reach {name}.",
+        "Take the road {dirs}. It goes to {name}."
+      ]
+    },
+    {
+      "id": "dlg.history",
+      "options": [
+        "They say that {years} years ago {event}.",
+        "My grandmother told me that {years} years ago {event}.",
+        "It is written that {years} years ago {event}."
+      ]
+    },
+    {
+      "id": "dlg.history.none",
+      "options": [
+        "Old stories? I {job}. I leave stories to others.",
+        "Ask someone with more time for the past."
+      ]
+    },
+    {
+      "id": "dlg.costume.healer",
+      "options": [
+        "If you are hurt, find a {healer}.",
+        "A {healer} could see to that."
+      ]
+    },
+    {
+      "id": "dlg.costume.threat",
+      "options": [
+        "Watch out for {threat}.",
+        "Mind the {threat} on the roads."
+      ]
+    },
+    {
+      "id": "dlg.costume.currency",
+      "options": [
+        "Folk here trade in {currency}.",
+        "Bring {currency} if you want anything."
+      ]
+    },
+    {
+      "id": "dlg.costume.ruler",
+      "options": [
+        "We answer to {ruler}, more or less.",
+        "{ruler}? Better not to say."
+      ]
+    },
+    {
+      "id": "dlg.costume.faith",
+      "options": [
+        "We keep faith with {faith}.",
+        "Some here pray to {faith}."
+      ]
+    },
+    {
+      "id": "dlg.unknown",
+      "options": [
+        "{topic}? I would not know about that.",
+        "I know nothing about {topic}.",
+        "You will have to ask someone else about {topic}."
+      ]
+    },
+    {
+      "id": "dlg.water.here",
+      "options": [
+        "You are standing at the {water}. Help yourself.",
+        "Water? You're at the {water}. Drink."
+      ]
+    },
+    {
+      "id": "dlg.water.near",
+      "options": [
+        "Water? The {water} is just to the {dir}.",
+        "There is the {water}, just to the {dir}. Drink your fill."
+      ]
+    }
+  ]
+}

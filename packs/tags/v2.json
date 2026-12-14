@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 2,
+  "description": "Concepts of generator version 2: materials, forces, settlements and the things action rules read.",
+  "entries": [
+    {
+      "id": "magic",
+      "description": "Touched by magic; reads as wonder or danger depending on the genre."
+    },
+    {
+      "id": "tech",
+      "description": "Made by machine industry."
+    },
+    {
+      "id": "unstable",
+      "description": "Where two forces meet in one thing; it may misbehave."
+    },
+    {
+      "id": "brittle",
+      "description": "Breaks into pieces when struck."
+    },
+    {
+      "id": "cuttable",
+      "description": "A blade goes through it."
+    },
+    {
+      "id": "vessel",
+      "description": "Can hold water."
+    },
+    {
+      "id": "fire-starter",
+      "description": "Makes a flame on purpose."
+    },
+    {
+      "id": "glass",
+      "description": "Glass."
+    },
+    {
+      "id": "rubber",
+      "description": "Rubber."
+    },
+    {
+      "id": "tool",
+      "description": "Made to be used for work."
+    },
+    {
+      "id": "building",
+      "description": "A building in a settlement."
+    },
+    {
+      "id": "trade",
+      "description": "Marks what a settlement is known for."
+    },
+    {
+      "id": "road",
+      "description": "A road runs through the place."
+    },
+    {
+      "id": "settlement",
+      "description": "People live here."
+    },
+    {
+      "id": "remains",
+      "description": "What is left after something was destroyed."
+    },
+    {
+      "id": "herb",
+      "description": "A useful plant."
+    },
+    {
+      "id": "holy",
+      "description": "Sacred to someone."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schemas/people.schema.json",
+  "pack": "core",
+  "kind": "people",
+  "since": 2,
+  "description": "People of generator version 2: a role, what they do, and how far their knowledge reaches (regions around home).",
+  "entries": [
+    {
+      "id": "shepherd-v2",
+      "role": "shepherd",
+      "job": "keep sheep on the high grass",
+      "knows": 1
+    },
+    {
+      "id": "farmer",
+      "role": "farmer",
+      "job": "work the fields",
+      "knows": 0
+    },
+    {
+      "id": "innkeeper",
+      "role": "innkeeper",
+      "job": "keep the inn, and travellers tell me everything",
+      "knows": 2
+    },
+    {
+      "id": "reeve",
+      "role": "reeve",
+      "job": "keep the peace and settle quarrels",
+      "knows": 1,
+      "lore": true
+    },
+    {
+      "id": "alderman",
+      "role": "alderman",
+      "job": "keep the village rolls and its old stories",
+      "knows": 1,
+      "lore": true
+    },
+    {
+      "id": "boss",
+      "role": "boss",
+      "job": "run this holdfast and remember how it began",
+      "knows": 1,
+      "lore": true
+    },
+    {
+      "id": "smith",
+      "role": "smith",
+      "job": "work iron at the forge",
+      "knows": 0
+    },
+    {
+      "id": "weaver",
+      "role": "weaver",
+      "job": "weave cloth for half the valley",
+      "knows": 0
+    },
+    {
+      "id": "cleric",
+      "role": "cleric",
+      "job": "tend the sick and ring the bell",
+      "knows": 1,
+      "lore": true
+    },
+    {
+      "id": "tinker",
+      "role": "tinker",
+      "job": "fix what the old world left broken",
+      "knows": 1
+    },
+    {
+      "id": "medic",
+      "role": "medic",
+      "job": "patch people up",
+      "knows": 1
+    },
+    {
+      "id": "grower",
+      "role": "grower",
+      "job": "grow food under the lamps",
+      "knows": 0
+    },
+    {
+      "id": "guard",
+      "role": "guard",
+      "job": "watch the barricade",
+      "knows": 1
+    },
+    {
+      "id": "pedlar",
+      "role": "pedlar",
+      "job": "carry goods from place to place",
+      "knows": 3
+    },
+    {
+      "id": "drover",
+      "role": "drover",
+      "job": "drive cattle to market",
+      "knows": 2
+    },
+    {
+      "id": "knight-errant",
+      "role": "knight-errant",
+      "job": "ride the roads righting wrongs",
+      "knows": 3,
+      "lore": true
+    },
+    {
+      "id": "wandering-mage",
+      "role": "wandering mage",
+      "job": "follow the threads of magic wherever they go",
+      "knows": 2,
+      "lore": true
+    },
+    {
+      "id": "herbalist",
+      "role": "herbalist",
+      "job": "gather herbs in the wild places",
+      "knows": 1
+    },
+    {
+      "id": "scavenger",
+      "role": "scavenger",
+      "job": "pick through the ruins for anything worth trading",
+      "knows": 2
+    },
+    {
+      "id": "courier",
+      "role": "courier",
+      "job": "run messages between the holdfasts",
+      "knows": 3
+    }
+  ]
+}

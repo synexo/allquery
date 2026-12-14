@@ -20,7 +20,7 @@ const v = currentVersion(registry);
 const path = join(ROOT, 'tests', 'snapshots', `v${v}.json`);
 const file: { version: number; rooms: Record<string, Observation> } = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { version: v, rooms: {} };
 let added = 0;
-for (const seed of SNAPSHOT_SEEDS) for (const key of snapshotKeys(registry, seed)) {
+for (const seed of SNAPSHOT_SEEDS) for (const key of snapshotKeys(registry, seed, undefined, v)) {
   const id = seed + ' @ ' + key;
   const o = observe(registry, systems, seed, key, v);
   if (file.rooms[id]) {

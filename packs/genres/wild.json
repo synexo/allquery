@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 2,
+  "description": "The wild: quiet, half-empty country of shepherds and hamlets. The background genre wherever no other force is strong.",
+  "entries": [
+    {
+      "id": "wild",
+      "name": "the wild",
+      "base": 0.3,
+      "costumes": {
+        "currency": "coin",
+        "healer": "herb-woman",
+        "light": "lantern",
+        "energy": "firewood",
+        "vessel": "boat",
+        "threat": "wolves",
+        "ruler": "reeve",
+        "faith": "the old stones"
+      },
+      "air": [
+        "Somewhere a sheep bleats and is answered.",
+        "A curlew calls, long and lonely.",
+        "The smell of peat smoke drifts from somewhere far off.",
+        "The wind moves through the grass in long waves."
+      ],
+      "airChance": 0.25,
+      "finds": [
+        {
+          "kind": "tinderbox",
+          "chance": 0.01
+        },
+        {
+          "kind": "flask",
+          "chance": 0.01
+        }
+      ],
+      "settlement": {
+        "chance": 0.3,
+        "names": "place",
+        "word": "hamlet",
+        "square": "The green",
+        "street": "A lane",
+        "lines": [
+          "A few low cottages stand around a patch of common grass.",
+          "Cottages huddle together here, their chimneys smoking."
+        ],
+        "buildings": [
+          "cottage",
+          "well"
+        ],
+        "trades": [
+          {
+            "id": "sheep",
+            "word": "sheep",
+            "kind": "sheepfold"
+          },
+          {
+            "id": "charcoal",
+            "word": "charcoal",
+            "kind": "charcoal clamp"
+          },
+          {
+            "id": "fish",
+            "word": "fish",
+            "kind": "fish weir"
+          }
+        ],
+        "elder": "reeve",
+        "residents": [
+          "shepherd-v2",
+          "farmer",
+          "innkeeper"
+        ]
+      },
+      "road": {
+        "title": "A cart track",
+        "line": "A rutted cart track runs {dirs}."
+      },
+      "people": [
+        "shepherd-v2",
+        "pedlar",
+        "drover"
+      ]
+    }
+  ]
+}

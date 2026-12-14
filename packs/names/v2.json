@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schemas/names.schema.json",
+  "pack": "core",
+  "kind": "names",
+  "since": 2,
+  "description": "Name grammars of generator version 2.",
+  "entries": [
+    {
+      "id": "holdfast",
+      "parts": [
+        [
+          "Rust",
+          "Ash",
+          "Iron",
+          "Glass",
+          "Tin",
+          "Copper",
+          "Ember",
+          "Dust",
+          "Wire",
+          "Cinder",
+          "Salt",
+          "Signal"
+        ],
+        [
+          "gate",
+          "hold",
+          "yard",
+          "town",
+          "works",
+          "end",
+          "stop",
+          "field",
+          " Junction",
+          " Depot",
+          " Camp",
+          " Station"
+        ]
+      ]
+    },
+    {
+      "id": "ship",
+      "parts": [
+        [
+          "Long ",
+          "Far ",
+          "Bright ",
+          "Silent ",
+          "Last ",
+          "Iron "
+        ],
+        [
+          "Promise",
+          "Dawn",
+          "Voyager",
+          "Harvest",
+          "Mercy",
+          "Horizon"
+        ]
+      ]
+    }
+  ]
+}

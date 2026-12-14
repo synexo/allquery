@@ -22,7 +22,10 @@ import type { Registry, Resolved } from './packs.js';
 import { stream, streamSeed, draw, pick, chance, int, pickWeighted, worldSeedOf } from './streams.js';
 import type { Rng } from './hash.js';
 import type { ActorDef, BiomeDef, KindDef, SetpieceDef, LatentDef, NameDef, PhraseDef, SiteDef, TraitDef } from './types.js';
-import { cap, compass, distWord, fill } from './text.js';
+import { cap, compass, distWord, fill, list } from './text.js';
+import { createGenres } from './genre.js';
+import { createPlaces, type Settlement } from './places.js';
+import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
 export const REGION_SIZE = 16;
 /** Regions around the start region that are always sanctuary. */
@@ -44,6 +47,8 @@ export interface Region {
 
 export interface Actor {
   id: string; name: string; role: string; trait: string; cloak: number;
+  /** Version 2: which kind of person (packs/people), their home settlement and how far their knowing reaches. */
+  person?: string; home?: string | null; homeRegion?: [number, number]; knows?: number; genre?: string;
 }
 
 export interface Room {
@@ -54,6 +59,11 @@ export interface Room {
   /** The set piece placed here, if any. */
   setpiece: string | null;
   line: string; more: string;
+  /** Version 2 only (absent in version 1 rooms). */
+  genre?: string; border?: string | null;
+  settlement?: { id: string; name: string; word: string; square: boolean; trade: string };
+  road?: { links: string[]; ends: string[] };
+  force?: string; air?: string;
 }
 
 export interface Thing {
@@ -62,6 +72,8 @@ export interface Thing {
   examine: string; tags: string[];
   contentKinds: string[]; contents: string[];
   text?: string;
+  /** Version 2: the material it is made of, and index entries its writing cites (reading teaches them). */
+  material?: string; facts?: string[];
 }
 
 export interface Exit { to?: [number, number, number]; blocked?: string }
@@ -124,6 +136,12 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   function biomeAt(x: number, y: number): string {
     return cached('b' + x + ',' + y, () => {
       versionAt(x, y); // observing terrain observes its region
+      return rawBiome(x, y);
+    });
+  }
+  /** The same terrain without observing the region (history and roads read the field itself). */
+  function rawBiome(x: number, y: number): string {
+    return cached('rb' + x + ',' + y, () => {
       const { elev: e, moist: m, temp: t } = fields(x, y);
       if (e < 0.22) return 'lake';
       if (e < 0.27) return 'shore';
@@ -162,6 +180,21 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     });
   }
   const regionOf = (x: number, y: number) => region(...regionCoords(x, y));
+  /** A region's name without observing it (the same name region() gives). */
+  function regionName(rx: number, ry: number): string {
+    return cached('rn' + rx + ',' + ry, () => {
+      const base = nameFrom('place', stream(S, 'region', rx + ',' + ry, 'name'));
+      const word = biomeDef(rawBiome(rx * REGION_SIZE + 8, ry * REGION_SIZE + 8)).regionWord;
+      return base + (word ? ' ' + word : '');
+    });
+  }
+
+  // ---------- version 2: genre axes, settlements, roads, history, the landmark index ----------
+  const genres = createGenres(S, reg);
+  const places = createPlaces({
+    S, reg, genres, regionSize: REGION_SIZE, versionOfRegion: versionOf, rawBiome, biomeDef, regionName,
+    landmarkOf: (rx, ry) => region(rx, ry).landmark, nameFrom, cached,
+  });
 
   /** The site (landmark or minor feature) at a ground cell, if any. */
   function siteAt(x: number, y: number): Resolved<SiteDef> | null {
@@ -169,6 +202,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       const R = regionOf(x, y);
       if (R.landmark && R.landmark.x === x && R.landmark.y === y) return R.landmark.def;
       const b = biomeAt(x, y), key = x + ',' + y;
+      if (R.v >= 2 && places.settlementAt(x, y)) return null;
       for (const m of reg.at<SiteDef>('sites', R.v)) {
         if (m.scale !== 'minor' || !m.biomes.includes(b)) continue;
         if (draw(S, 'site', key, m.id) < (m.chance ?? 0)) return m;
@@ -211,7 +245,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
           if (draw(S, 'spawn', key, k.id) < sp.chance) extraIds.push({ id: key + '#' + k.id, kind: k.id });
         }
         // set pieces: rare authored rooms, each on its own stream, never on a site or the start
-        if (!site && key !== start().join(',')) for (const sp of reg.at<SetpieceDef>('setpieces', v)) {
+        if (!site && key !== start().join(',') && !(v >= 2 && z === 0 && places.settlementAt(x, y))) for (const sp of reg.at<SetpieceDef>('setpieces', v)) {
           if (!sp.biomes.includes(biome) || draw(S, 'setpiece:' + sp.id, key, 'place') >= sp.chance) continue;
           setpiece = sp;
           const r = stream(S, 'setpiece:' + sp.id, key, 'slots');
@@ -220,8 +254,12 @@ export function createWorld(seedText: string, opts: WorldOptions) {
           break;
         }
       }
+      // version 2: settlements, genre finds and forces, each on its own stream
+      const v2 = v >= 2 && exists && z === 0 ? v2Room(x, y, key, site) : null;
+      if (v2) extraIds.push(...v2.things);
       let actor: Actor | null = null;
-      if (exists && z === 0) {
+      if (v2) actor = v2.actor;
+      else if (exists && z === 0) {
         const p = draw(S, 'actor', key, 'present');
         const here = site ? p < (site.actorChance ?? 0) : p < 0.015;
         if (here) {
@@ -237,13 +275,85 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         }
       }
       const rm = stream(S, 'room', key, 'more');
-      return {
+      const out: Room = {
         key, x, y, z, v, exists, biome, site, actor, setpiece: setpiece ? setpiece.id : null,
         objs: kinds.map((k, i) => ({ id: key + '#' + i, kind: k })).concat(extraIds),
         line: setpiece ? setpiece.line : B.lines?.length ? pick(stream(S, 'room', key, 'line'), B.lines) : '',
         more: B.more?.length && chance(rm, 0.7) ? pick(rm, B.more) : '',
       };
+      if (v2) Object.assign(out, v2.fields);
+      return out;
     });
+  }
+
+  /**
+   * What generator version 2 adds to a ground room: its genre, settlement
+   * buildings and people, roads, genre finds and forces. Every draw is on a
+   * stream version 1 never used.
+   */
+  function v2Room(x: number, y: number, key: string, site: Resolved<SiteDef> | null) {
+    const v = versionAt(x, y);
+    const bl = genres.blend(x, y, v);
+    if (!bl) return null;
+    const G = reg.require<GenreDef>('genres', bl.top);
+    const things: { id: string; kind: string }[] = [];
+    const add = (kind: string) => { if (reg.get('kinds', kind)) things.push({ id: key + '#g.' + things.length, kind }); };
+    const fields: Partial<Room> = { genre: bl.top, border: bl.border ? bl.second : null };
+    const biome = biomeAt(x, y);
+    let actor: Actor | null = null;
+    const S2 = places.settlementAt(x, y);
+    if (S2) {
+      const st = S2.s, SG = reg.require<GenreDef>('genres', st.genre).settlement;
+      fields.settlement = { id: st.id, name: st.name, word: st.word, square: S2.square, trade: st.trade.word };
+      if (S2.square) { add(SG.buildings[0]!); add(st.trade.kind); }
+      else add(pick(stream(S, 'settlement', key, 'building'), SG.buildings.slice(1).length ? SG.buildings.slice(1) : SG.buildings));
+      const role = S2.square ? SG.elder : chance(stream(S, 'settlement', key, 'resident'), 0.6) ? pick(stream(S, 'settlement', key, 'resident-role'), SG.residents) : null;
+      if (role) actor = person(key, role, st, bl.top);
+    } else {
+      for (const f of G.finds ?? []) {
+        if (f.biomes && !f.biomes.includes(biome)) continue;
+        if (draw(S, 'find:' + bl.top, key, f.kind) < f.chance) add(f.kind);
+      }
+      const road = places.roadAt(x, y);
+      if (road) fields.road = { links: road.links, ends: road.ends.map((e) => e.id) };
+      const f = places.forceAt(x, y);
+      if (f) { fields.force = f.id; for (const k of f.kinds ?? []) if (draw(S, 'force:' + f.id, key, 'kind:' + k) < 0.5) add(k); }
+      const p = draw(S, 'actor', key, 'present');
+      if (site) {
+        if (p < (site.actorChance ?? 0)) actor = oldActor(key, site.actorRole ?? 'hermit', v);
+      } else if (p < (road ? 0.05 : 0.015)) {
+        const people = G.people.map((id) => reg.require<PersonDef>('people', id));
+        actor = person(key, pickWeighted(stream(S, 'actor', key, 'person'), people).id, null, bl.top);
+      }
+    }
+    // in borderlands the air can carry the neighbouring genre: the first hint of what lies ahead
+    const AG = bl.border && bl.second && draw(S, 'genre', key, 'air-border') < 0.5 ? reg.require<GenreDef>('genres', bl.second) : G;
+    if (draw(S, 'genre', key, 'air') < AG.airChance) fields.air = pick(stream(S, 'genre', key, 'air-line'), AG.air);
+    return { things, actor, fields };
+  }
+
+  /** A version 2 person: a role from packs/people with a home and a range of knowing. */
+  function person(key: string, personId: string, home: Settlement | null, genre: string): Actor {
+    const P = reg.require<PersonDef>('people', personId);
+    const [x, y] = key.split(',').map(Number) as [number, number];
+    return {
+      id: 'actor@' + key,
+      name: nameFrom('person', stream(S, 'actor', key, 'name')),
+      role: P.role,
+      trait: pick(stream(S, 'actor', key, 'trait'), reg.at<TraitDef>('traits', versionAt(x, y))).id,
+      cloak: int(stream(S, 'actor', key, 'look'), 0, 5),
+      person: P.id, home: home ? home.id : null, homeRegion: home ? [home.rx, home.ry] : regionCoords(x, y), knows: P.knows, genre,
+    };
+  }
+  /** A version 1 style person at a site (hermits and pilgrims keep their old ways). */
+  function oldActor(key: string, role: string, v: number): Actor {
+    return {
+      id: 'actor@' + key,
+      name: nameFrom('person', stream(S, 'actor', key, 'name')),
+      role,
+      trait: pick(stream(S, 'actor', key, 'trait'), reg.at<TraitDef>('traits', v)).id,
+      cloak: int(stream(S, 'actor', key, 'look'), 0, 5),
+    };
   }
 
   /** Edges own their own seed, so both rooms always agree about a path. */
@@ -268,7 +378,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       if (z === 0) {
         if (!t.exists) { out[d.id] = { blocked: biomeDef(t.biome).id === 'lake' ? 'Deep water' : 'A sheer rock face' }; continue; }
         const hb = biomeDef(here.biome), tb = biomeDef(t.biome);
-        if (hb.thick && tb.thick && edge(here.key, t.key) < 12) {
+        const onRoad = here.road && here.road.links.includes(t.x + ',' + t.y) || here.settlement && t.settlement && here.settlement.id === t.settlement.id;
+        if (hb.thick && tb.thick && edge(here.key, t.key) < 12 && !onRoad) {
           out[d.id] = { blocked: hb.blockedText ?? 'A wall of thorns' };
           continue;
         }
@@ -311,28 +422,40 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       if (!kind) return null;
       const K = kindDef(kind);
       const adj = pick(stream(S, 'object', id, 'adjective'), K.adjectives);
+      const mats = reg.all<MaterialDef>('materials');
+      const material = (K.tags ?? []).find((t) => mats.some((m) => m.id === t));
+      const implied = material ? mats.find((m) => m.id === material)!.implies ?? [] : [];
       const t: Thing = {
         id, kind, noun: kind, adj, name: adj + ' ' + kind, v,
         portable: !!K.portable, container: !!K.container, alwaysOpen: !!K.container?.alwaysOpen, readable: !!K.writing,
-        examine: pick(stream(S, 'object', id, 'examine'), K.examine), tags: K.tags ?? [],
+        examine: pick(stream(S, 'object', id, 'examine'), K.examine), tags: [...new Set([...(K.tags ?? []), ...implied])],
         contentKinds: [], contents: [],
       };
+      if (material) t.material = material;
       if (K.container) {
         const r = stream(S, 'object', id, 'contents');
         const n = int(r, K.container.min, K.container.max);
         for (let j = 0; j < n; j++) { t.contentKinds.push(pick(r, K.container.holds)); t.contents.push(id + '/' + j); }
       }
-      if (K.writing) t.text = writing(id, K.writing, stream(S, 'object', id, 'writing'));
+      if (K.writing) {
+        const w = writing(id, K.writing, stream(S, 'object', id, 'writing'));
+        t.text = w.text;
+        if (w.facts.length) t.facts = w.facts;
+      }
       return t;
     });
   }
 
   /** Writing refers to real places, so notes and carvings point somewhere true. */
-  function writing(id: string, mode: string, r: Rng): string {
+  function writing(id: string, mode: string, r: Rng): { text: string; facts: string[] } {
     if (mode === 'marks') {
       const marks = phrases('marks');
-      return 'The marks show ' + pick(r, marks) + ', then ' + pick(r, marks) + ', then ' + pick(r, marks) + '.';
+      return { text: 'The marks show ' + pick(r, marks) + ', then ' + pick(r, marks) + ', then ' + pick(r, marks) + '.', facts: [] };
     }
+    if (mode !== 'note') return factWriting(id, mode, r);
+    return { text: noteWriting(id, r), facts: [] };
+  }
+  function noteWriting(id: string, r: Rng): string {
     const { x, y, key } = originOf(id);
     const isStart = key === start().join(',');
     const R = regionOf(x, y), near: Region[] = [];
@@ -351,6 +474,36 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     tpl.push('"' + fill(pick(r, phrases('note.lastwords')), { name: nameFrom('person', r) }) + '"');
     if (isStart && near.length > 1) return 'It reads: ' + tpl[1];
     return 'It reads: ' + pick(r, tpl);
+  }
+
+  /**
+   * Version 2 writing, built only from real facts: a chronicle cites the deep
+   * history, a map scrap and a waystone cite the landmark index, a terminal's
+   * last log cites what ended the old world. Reading one teaches its places.
+   */
+  function factWriting(id: string, mode: string, r: Rng): { text: string; facts: string[] } {
+    const { x, y } = originOf(id);
+    const v = versionAt(x, y);
+    const where = (e: { x: number; y: number }) => distWord(Math.max(Math.abs(e.x - x), Math.abs(e.y - y))) + ' to the ' + compass(e.x - x, e.y - y);
+    if (mode === 'chronicle' || mode === 'terminal') {
+      const hs = places.history(v).filter((h) => mode === 'chronicle' || h.genre === 'post-apocalypse');
+      if (!hs.length) return { text: mode === 'terminal' ? 'The screen shows only static.' : 'The pages are too faded to read.', facts: [] };
+      const R = regionOf(x, y);
+      const byNear = [...hs].sort((a, b) => Math.max(Math.abs(a.rx - R.rx), Math.abs(a.ry - R.ry)) - Math.max(Math.abs(b.rx - R.rx), Math.abs(b.ry - R.ry)) || (a.id < b.id ? -1 : 1));
+      const h = byNear[0]!, h2 = byNear[1];
+      if (mode === 'terminal') return { text: 'The screen reads: "LAST ENTRY. ' + cap(h.text).toUpperCase() + '. ' + h.years + ' YEARS SINCE."', facts: ['hist:' + h.id] };
+      return { text: 'The chronicle says that ' + h.years + ' years ago ' + h.text + '.' + (h2 ? ' Later pages tell how, ' + h2.years + ' years ago, ' + h2.text + '.' : ''), facts: ['hist:' + h.id, ...(h2 ? ['hist:' + h2.id] : [])] };
+    }
+    if (mode === 'waystone') {
+      const s = places.near(x, y, 2).filter((e) => e.type === 'settlement' && e.d > 0).slice(0, 2);
+      if (!s.length) return { text: 'The carving is worn away.', facts: [] };
+      return { text: 'Arrows are carved into it: ' + list(s.map((e) => e.name + ', ' + where(e))) + '.', facts: s.map((e) => e.id) };
+    }
+    // a map scrap
+    const es = places.near(x, y, 2).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0);
+    if (!es.length) return { text: 'The map shows only blank country.', facts: [] };
+    const chosen = [...es.slice(0, 2), ...(es.length > 2 ? [pick(r, es.slice(2))] : [])];
+    return { text: 'It shows ' + list(chosen.map((e) => cap(e.name) + ', ' + where(e))) + '.', facts: chosen.map((e) => e.id) };
   }
 
   // ---------- bounded searches ----------
@@ -382,7 +535,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   function findStart(): [number, number, number] {
     for (let rad = 0; rad < 80; rad++) for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== rad) continue;
-      if (V1_START_BIOMES.includes(biomeAt(dx, dy)) && !siteAt(dx, dy)) return [dx, dy, 0];
+      if (V1_START_BIOMES.includes(biomeAt(dx, dy)) && !siteAt(dx, dy) && !places.settlementAt(dx, dy)) return [dx, dy, 0];
     }
     return [0, 0, 0];
   }
@@ -409,7 +562,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
 
   return {
     seed: String(seedText), S, registry: reg,
-    fields, biomeAt, biomeDef, kindDef, region, regionOf, regionCoords, siteAt, room, exits, object, originOf,
+    fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
+    genres, places,
     findWater, findSite, start, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,

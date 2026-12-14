@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schemas/actions.schema.json",
+  "pack": "core",
+  "kind": "actions",
+  "since": 2,
+  "description": "Verbs written as rules over tags. The first rule whose tags match the target applies; packs add rules freely.",
+  "entries": [
+    {
+      "id": "burn",
+      "verb": "burn",
+      "needs": [
+        "flammable"
+      ],
+      "not": [
+        "fixture",
+        "wet",
+        "fire"
+      ],
+      "tool": [
+        "fire"
+      ],
+      "effect": {
+        "becomes": "ash"
+      },
+      "text": "You hold the {name} to the {tool}. It catches and burns down to ash.",
+      "noTool": "You have nothing burning to set it alight with. A lit lantern or a campfire would do."
+    },
+    {
+      "id": "light-lamp",
+      "verb": "light",
+      "needs": [
+        "light-source"
+      ],
+      "not": [
+        "fire"
+      ],
+      "tool": [
+        "fire",
+        "fire-starter"
+      ],
+      "effect": {
+        "state": "lit"
+      },
+      "text": "You light the {name} with the {tool}. It throws a warm glow.",
+      "noTool": "You need a flame or a tinderbox to light it."
+    },
+    {
+      "id": "light-candle",
+      "verb": "light",
+      "needs": [
+        "tallow"
+      ],
+      "not": [
+        "fire"
+      ],
+      "tool": [
+        "fire",
+        "fire-starter"
+      ],
+      "effect": {
+        "state": "lit"
+      },
+      "text": "The {name} takes the flame from the {tool} and burns with a small steady light.",
+      "noTool": "You need a flame or a tinderbox to light it."
+    },
+    {
+      "id": "douse",
+      "verb": "douse",
+      "needs": [
+        "fire"
+      ],
+      "not": [
+        "fixture"
+      ],
+      "effect": {
+        "state": "out"
+      },
+      "text": "You put out the {name}."
+    },
+    {
+      "id": "cut-timber",
+      "verb": "cut",
+      "needs": [
+        "wood",
+        "large",
+        "cuttable"
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "effect": {
+        "state": "cut",
+        "yields": [
+          "stick"
+        ]
+      },
+      "text": "You hack at the {name} with the {tool} and cut a stick from it.",
+      "noTool": "You need something sharp, like a knife or a flint."
+    },
+    {
+      "id": "cut-cloth",
+      "verb": "cut",
+      "needs": [
+        "cloth",
+        "cuttable"
+      ],
+      "not": [
+        "fixture"
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "effect": {
+        "becomes": "rag"
+      },
+      "text": "You cut the {name} into a rag with the {tool}.",
+      "noTool": "You need something sharp, like a knife or a flint."
+    },
+    {
+      "id": "cut-plant",
+      "verb": "cut",
+      "needs": [
+        "plant",
+        "cuttable"
+      ],
+      "not": [
+        "fixture"
+      ],
+      "tool": [
+        "sharp"
+      ],
+      "effect": {
+        "state": "cut"
+      },
+      "text": "You trim the {name} with the {tool}.",
+      "noTool": "You need something sharp, like a knife or a flint."
+    },
+    {
+      "id": "break",
+      "verb": "break",
+      "needs": [
+        "brittle"
+      ],
+      "not": [
+        "fixture",
+        "large"
+      ],
+      "effect": {
+        "becomes": "shards"
+      },
+      "text": "You strike the {name} against a stone. It shatters into shards."
+    },
+    {
+      "id": "fill",
+      "verb": "fill",
+      "needs": [
+        "vessel"
+      ],
+      "not": [
+        "water-source"
+      ],
+      "place": [
+        "water",
+        "water-source"
+      ],
+      "effect": {
+        "state": "full"
+      },
+      "text": "You fill the {name} with water.",
+      "noPlace": "There is no water here to fill it from."
+    },
+    {
+      "id": "empty",
+      "verb": "empty",
+      "needs": [
+        "vessel",
+        "water-source"
+      ],
+      "effect": {
+        "state": "empty"
+      },
+      "text": "You pour the water out of the {name}."
+    }
+  ]
+}

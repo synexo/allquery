@@ -1,13 +1,23 @@
 import { join } from 'node:path';
-import { createGame, newSave, manualClock, createSecrets, secretKeyFromHex, type Registry, type System, type Save } from '../../engine/index.js';
-import { loadRegistry, ROOT } from '../../tools/packs.js';
+import { createGame, newSave, manualClock, createSecrets, secretKeyFromHex, registryFrom, currentVersion, type Registry, type System, type Save } from '../../engine/index.js';
+import { loadRegistry, readPackDir, ROOT } from '../../tools/packs.js';
 import { systems } from '../../systems/index.js';
 import { starfallSystem } from '../fixtures/trial-pack/system.js';
 
 export const TEST_KEY = secretKeyFromHex('a1'.repeat(32));
 export const coreRegistry = (): Registry => loadRegistry();
 export const TRIAL_DIR = join(ROOT, 'tests', 'fixtures', 'trial-pack', 'packs');
-export const trialRegistry = (): Registry => loadRegistry([{ dir: TRIAL_DIR, prefix: 'trial' }]);
+/** The version the trial pack lands at: always one above the core packs, however far they have grown. */
+export const TRIAL_V = currentVersion(loadRegistry()) + 1;
+/**
+ * The trial pack, re-dated to land at TRIAL_V. Its files say since 2 (written
+ * when core was at 1); the gate it proves is the same at every version: a new
+ * pack one version up changes nothing already seen.
+ */
+export const trialRegistry = (): Registry => registryFrom([
+  ...readPackDir(),
+  ...readPackDir(TRIAL_DIR, 'trial').map((f) => ({ ...f, file: { ...f.file, since: TRIAL_V } })),
+]);
 export const coreSystems: System[] = systems;
 export const trialSystems: System[] = [...systems, starfallSystem];
 

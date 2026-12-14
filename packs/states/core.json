@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/states.schema.json",
+  "pack": "core",
+  "kind": "states",
+  "since": 2,
+  "description": "States a thing can be put in by an action rule. A state adds or removes tags, so later rules see it.",
+  "entries": [
+    {
+      "id": "lit",
+      "word": "lit",
+      "adds": [
+        "fire"
+      ],
+      "examine": "A small flame burns in it."
+    },
+    {
+      "id": "out",
+      "word": "unlit",
+      "removes": [
+        "fire"
+      ],
+      "examine": "It is cold and dark."
+    },
+    {
+      "id": "cut",
+      "word": "cut",
+      "removes": [
+        "cuttable"
+      ],
+      "examine": "Someone has cut into it."
+    },
+    {
+      "id": "full",
+      "word": "full",
+      "adds": [
+        "water-source"
+      ],
+      "examine": "It sloshes with water."
+    },
+    {
+      "id": "empty",
+      "word": "empty",
+      "removes": [
+        "water-source"
+      ],
+      "examine": "It is empty."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/genres.schema.json",
+  "pack": "core",
+  "kind": "genres",
+  "since": 2,
+  "description": "Post-apocalypse: the ruins of a machine age, scavengers and walled holdfasts. Strong where tech and decay both run high.",
+  "entries": [
+    {
+      "id": "post-apocalypse",
+      "name": "post-apocalypse",
+      "axes": {
+        "tech": 1.4,
+        "decay": 1.4
+      },
+      "costumes": {
+        "currency": "bottle caps",
+        "healer": "medic",
+        "light": "glowstick",
+        "energy": "scavenged batteries",
+        "vessel": "rusted truck",
+        "threat": "raiders",
+        "ruler": "the boss",
+        "faith": "the Signal"
+      },
+      "air": [
+        "The wind carries the smell of rust and old smoke.",
+        "A dead power line sags overhead between leaning poles.",
+        "Somewhere a loose sheet of metal bangs in the wind.",
+        "The ground is gritty with broken glass and grey dust."
+      ],
+      "airChance": 0.4,
+      "finds": [
+        {
+          "kind": "scrap",
+          "chance": 0.04
+        },
+        {
+          "kind": "bottle cap",
+          "chance": 0.02
+        },
+        {
+          "kind": "gas mask",
+          "chance": 0.006
+        },
+        {
+          "kind": "tinderbox",
+          "chance": 0.01
+        },
+        {
+          "kind": "rusted car",
+          "chance": 0.02,
+          "biomes": [
+            "meadow",
+            "heath",
+            "scrub",
+            "hills"
+          ]
+        },
+        {
+          "kind": "oil drum",
+          "chance": 0.012
+        },
+        {
+          "kind": "dead terminal",
+          "chance": 0.006,
+          "biomes": [
+            "meadow",
+            "heath",
+            "scrub",
+            "hills",
+            "shore"
+          ]
+        }
+      ],
+      "settlement": {
+        "chance": 0.45,
+        "names": "holdfast",
+        "word": "holdfast",
+        "square": "The yard inside the barricade",
+        "street": "A lane between scrap walls",
+        "lines": [
+          "A barricade of car doors and corrugated iron rings a cluster of shacks.",
+          "Shacks of sheet metal crowd together behind a wall of old tyres.",
+          "A watchtower of scaffolding looks out over the shacks."
+        ],
+        "buildings": [
+          "scrap shack",
+          "water tank",
+          "barter table"
+        ],
+        "trades": [
+          {
+            "id": "tinkers",
+            "word": "tinkers",
+            "kind": "workbench"
+          },
+          {
+            "id": "water",
+            "word": "clean water",
+            "kind": "still"
+          },
+          {
+            "id": "scavengers",
+            "word": "scavengers",
+            "kind": "scrap heap"
+          },
+          {
+            "id": "growers",
+            "word": "growers",
+            "kind": "grow rack"
+          }
+        ],
+        "elder": "boss",
+        "residents": [
+          "tinker",
+          "medic",
+          "grower",
+          "guard"
+        ]
+      },
+      "road": {
+        "title": "An old highway",
+        "line": "A cracked highway runs {dirs}, weeds pushing up through the asphalt."
+      },
+      "people": [
+        "scavenger",
+        "courier",
+        "pedlar"
+      ]
+    }
+  ]
+}

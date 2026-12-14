@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/forces.schema.json",
+  "pack": "core",
+  "kind": "forces",
+  "since": 2,
+  "description": "What happens where two genre forces meet. Ordinary data: a line, a chance per border cell and the things it leaves.",
+  "entries": [
+    {
+      "id": "technomancy",
+      "genres": [
+        "high-fantasy",
+        "post-apocalypse"
+      ],
+      "min": 0.22,
+      "name": "technomancy",
+      "chance": 0.3,
+      "line": "Here the old machines and the new magic have grown into each other: runes glow faintly on rusted metal, and the air crackles.",
+      "kinds": [
+        "humming pylon",
+        "rune pistol"
+      ]
+    }
+  ]
+}

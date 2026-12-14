@@ -5,11 +5,14 @@
  */
 import { renderPixels, PIXEL_W, PIXEL_H, type Message, type Session, type TurnResult } from '../../engine/index.js';
 import { localSession, remoteSession, lastSeed } from './sessions.js';
+import { loadSettings, saveSettings, applySettings, cue, CHOICES, type Settings } from './settings.js';
 
 const $ = (id: string) => document.getElementById(id)!;
 const log = $('log'), scroller = $('scroll'), input = $('cmd') as HTMLInputElement;
 const hist: string[] = [];
 let hi = 0, busy = false;
+let settings: Settings = loadSettings();
+applySettings(settings);
 
 function add(el: HTMLElement) { log.appendChild(el); }
 
@@ -17,24 +20,82 @@ function showMessage(m: Message) {
   if (m.kind === 'scene') {
     const fig = document.createElement('figure');
     fig.className = 'scene';
-    const cv = document.createElement('canvas');
-    cv.width = PIXEL_W; cv.height = PIXEL_H;
-    cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', 'Picture of ' + m.caption);
-    const buf = renderPixels(m.scene);
-    cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(buf), PIXEL_W, PIXEL_H), 0, 0);
+    const alt = m.alt || 'Picture of ' + m.caption;
+    if (settings.pictures === 'words') {
+      const p = document.createElement('p');
+      p.className = 'alt';
+      p.textContent = alt;
+      fig.append(p);
+    } else {
+      const cv = document.createElement('canvas');
+      cv.width = PIXEL_W; cv.height = PIXEL_H;
+      cv.setAttribute('role', 'img');
+      cv.setAttribute('aria-label', alt);
+      const buf = renderPixels(m.scene);
+      cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(buf), PIXEL_W, PIXEL_H), 0, 0);
+      fig.append(cv);
+    }
     const cap = document.createElement('figcaption');
     cap.textContent = m.caption;
-    fig.append(cv, cap);
+    fig.append(cap);
     add(fig);
     return;
   }
+  if (m.style === 'title') cue('place', settings);
+  else if (m.style === 'npc') cue('speech', settings);
+  else if (m.style === 'event') cue('event', settings);
   const el = document.createElement(m.style === 'pre' ? 'pre' : 'p');
   const isOpening = m.style === 'title' && m.text.startsWith('You open your eyes, what next');
   el.className = 'msg ' + (isOpening ? 'open' : m.style);
   el.textContent = m.text;
+  if (m.style === 'pre') el.setAttribute('aria-hidden', 'true');
   add(el);
+  if (m.options?.length) {
+    const row = document.createElement('div');
+    row.className = 'opts';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Suggestions');
+    for (const o of m.options) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = o;
+      b.addEventListener('click', () => void send(o));
+      row.appendChild(b);
+    }
+    add(row);
+  }
 }
+
+/** The settings dialog: built from CHOICES so a new setting needs no new markup. */
+function buildSettings() {
+  const dlg = $('settings') as HTMLDialogElement, body = $('settings-body');
+  body.textContent = '';
+  for (const ch of CHOICES) {
+    const fs = document.createElement('fieldset');
+    const lg = document.createElement('legend');
+    lg.textContent = ch.label;
+    fs.appendChild(lg);
+    for (const [value, label] of ch.options) {
+      const id = 'set-' + ch.key + '-' + value;
+      const inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = ch.key; inp.value = value; inp.id = id;
+      inp.checked = String(settings[ch.key]) === value;
+      inp.addEventListener('change', () => {
+        settings = { ...settings, [ch.key]: value === 'true' ? true : value === 'false' ? false : value } as Settings;
+        saveSettings(settings);
+        applySettings(settings);
+      });
+      const lab = document.createElement('label');
+      lab.htmlFor = id;
+      lab.textContent = label;
+      fs.append(inp, lab);
+    }
+    body.appendChild(fs);
+  }
+  $('open-settings').addEventListener('click', () => dlg.showModal());
+  $('close-settings').addEventListener('click', () => dlg.close());
+}
+buildSettings();
 
 function showQueries(qs: string[]) {
   if (!qs.length) return;
@@ -60,6 +121,7 @@ function showResult(r: TurnResult) {
   const url = new URL(location.href);
   if (url.searchParams.get('seed') !== st.seed) { url.searchParams.set('seed', st.seed); history.replaceState(null, '', url); }
   scroller.scrollTop = scroller.scrollHeight;
+  $('cmd').focus({ preventScroll: true });
 }
 
 let session: Session;

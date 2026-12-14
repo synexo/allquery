@@ -1,0 +1,734 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core",
+  "kind": "kinds",
+  "since": 2,
+  "description": "Things of generator version 2: what actions leave behind, tools, books that cite real facts, settlement buildings and the trades they show.",
+  "entries": [
+    {
+      "id": "ash",
+      "adjectives": [
+        "powdery",
+        "grey",
+        "fine"
+      ],
+      "portable": true,
+      "examine": [
+        "A little heap of ash. Whatever it was, it is gone."
+      ],
+      "tags": [
+        "remains",
+        "small",
+        "dry"
+      ]
+    },
+    {
+      "id": "shards",
+      "adjectives": [
+        "sharp",
+        "glittering",
+        "jagged"
+      ],
+      "portable": true,
+      "examine": [
+        "Broken pieces, sharp along every edge."
+      ],
+      "tags": [
+        "remains",
+        "small",
+        "sharp"
+      ]
+    },
+    {
+      "id": "rag",
+      "adjectives": [
+        "ragged",
+        "frayed",
+        "grubby"
+      ],
+      "portable": true,
+      "examine": [
+        "A strip of cloth, good for binding or wiping."
+      ],
+      "tags": [
+        "cloth",
+        "small"
+      ]
+    },
+    {
+      "id": "tinderbox",
+      "adjectives": [
+        "battered",
+        "tin",
+        "little"
+      ],
+      "portable": true,
+      "examine": [
+        "A tin box with flint, steel and dry tinder. It makes a flame on purpose."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "fire-starter",
+        "tool"
+      ]
+    },
+    {
+      "id": "flask",
+      "adjectives": [
+        "stoppered",
+        "green",
+        "clouded"
+      ],
+      "portable": true,
+      "examine": [
+        "A glass flask with a cork stopper. It would hold water."
+      ],
+      "tags": [
+        "glass",
+        "small",
+        "vessel"
+      ]
+    },
+    {
+      "id": "book",
+      "adjectives": [
+        "leather-bound",
+        "water-stained",
+        "thick",
+        "slim"
+      ],
+      "portable": true,
+      "examine": [
+        "A book of handwritten pages. Someone kept a record here."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "readable"
+      ],
+      "writing": "chronicle"
+    },
+    {
+      "id": "map scrap",
+      "adjectives": [
+        "torn",
+        "faded",
+        "inked"
+      ],
+      "portable": true,
+      "examine": [
+        "A torn piece of a hand-drawn map, with names written on it."
+      ],
+      "tags": [
+        "paper",
+        "small",
+        "readable"
+      ],
+      "writing": "map"
+    },
+    {
+      "id": "waystone",
+      "adjectives": [
+        "carved",
+        "lichened",
+        "tall"
+      ],
+      "portable": false,
+      "examine": [
+        "A carved stone set by the roadside to guide travellers."
+      ],
+      "tags": [
+        "stone",
+        "large",
+        "fixture",
+        "readable",
+        "magic"
+      ],
+      "writing": "waystone"
+    },
+    {
+      "id": "healing herb",
+      "adjectives": [
+        "silver-leaved",
+        "fragrant",
+        "bitter"
+      ],
+      "portable": true,
+      "examine": [
+        "A sprig of a herb healers use. It smells clean and sharp."
+      ],
+      "tags": [
+        "plant",
+        "small",
+        "herb"
+      ]
+    },
+    {
+      "id": "rune blade",
+      "adjectives": [
+        "rune-etched",
+        "slender",
+        "old"
+      ],
+      "portable": true,
+      "examine": [
+        "A short blade with runes along the fuller that catch the light."
+      ],
+      "tags": [
+        "metal",
+        "sharp",
+        "magic",
+        "small"
+      ]
+    },
+    {
+      "id": "timber hall",
+      "adjectives": [
+        "long",
+        "carved",
+        "smoke-dark"
+      ],
+      "portable": false,
+      "examine": [
+        "A long hall of timber, its doorposts carved with knots and beasts."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "building",
+        "built"
+      ]
+    },
+    {
+      "id": "market stall",
+      "adjectives": [
+        "striped",
+        "crowded",
+        "creaking"
+      ],
+      "portable": false,
+      "examine": [
+        "A stall under a striped awning, its boards laid with goods."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "building",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "healing herb",
+          "candle",
+          "flask",
+          "ribbon",
+          "coin"
+        ],
+        "min": 1,
+        "max": 3,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "shrine bell",
+      "adjectives": [
+        "bronze",
+        "green",
+        "hanging"
+      ],
+      "portable": false,
+      "examine": [
+        "A bronze bell hung under a little roof. People ring it for luck."
+      ],
+      "tags": [
+        "metal",
+        "fixture",
+        "holy",
+        "magic"
+      ]
+    },
+    {
+      "id": "anvil",
+      "adjectives": [
+        "black",
+        "scarred",
+        "heavy"
+      ],
+      "portable": false,
+      "examine": [
+        "An anvil scarred by years of hammering. The smiths here are busy."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "trade",
+        "tool"
+      ]
+    },
+    {
+      "id": "loom",
+      "adjectives": [
+        "tall",
+        "half-strung",
+        "oak"
+      ],
+      "portable": false,
+      "examine": [
+        "A tall loom with a half-woven cloth on it. Weavers work here."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "trade",
+        "tool"
+      ]
+    },
+    {
+      "id": "brewing vat",
+      "adjectives": [
+        "great",
+        "hooped",
+        "sour-smelling"
+      ],
+      "portable": false,
+      "examine": [
+        "A great vat of something fermenting. The brewers here are proud of it."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "trade",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "flask"
+        ],
+        "min": 0,
+        "max": 1,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "drying rack",
+      "adjectives": [
+        "laden",
+        "wooden",
+        "sweet-smelling"
+      ],
+      "portable": false,
+      "examine": [
+        "Racks of herbs hang drying. The herbalists here know their plants."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "trade",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "healing herb"
+        ],
+        "min": 1,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "rusted car",
+      "adjectives": [
+        "burnt-out",
+        "tyreless",
+        "rust-red"
+      ],
+      "portable": false,
+      "examine": [
+        "The shell of an old car, rusted through. The doors hang open."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "tech",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "scrap",
+          "bottle cap",
+          "gas mask",
+          "tinderbox"
+        ],
+        "min": 0,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "oil drum",
+      "adjectives": [
+        "dented",
+        "blue",
+        "rusty"
+      ],
+      "portable": false,
+      "examine": [
+        "A dented oil drum. Something sloshes inside, and it smells of fuel."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "flammable",
+        "fixture",
+        "tech"
+      ]
+    },
+    {
+      "id": "dead terminal",
+      "adjectives": [
+        "cracked",
+        "dusty",
+        "blinking"
+      ],
+      "portable": false,
+      "examine": [
+        "A terminal with a cracked screen. A single line of text still glows on it."
+      ],
+      "tags": [
+        "metal",
+        "fixture",
+        "tech",
+        "readable"
+      ],
+      "writing": "terminal"
+    },
+    {
+      "id": "scrap",
+      "adjectives": [
+        "twisted",
+        "bright",
+        "useful"
+      ],
+      "portable": true,
+      "examine": [
+        "A piece of scrap metal. Someone could use it."
+      ],
+      "tags": [
+        "metal",
+        "small"
+      ]
+    },
+    {
+      "id": "bottle cap",
+      "adjectives": [
+        "crimped",
+        "shiny",
+        "bent"
+      ],
+      "portable": true,
+      "examine": [
+        "A crimped bottle cap. Out here, people trade with these."
+      ],
+      "tags": [
+        "metal",
+        "small",
+        "currency"
+      ]
+    },
+    {
+      "id": "gas mask",
+      "adjectives": [
+        "cracked",
+        "rubber",
+        "old"
+      ],
+      "portable": true,
+      "examine": [
+        "A rubber gas mask with one cracked lens."
+      ],
+      "tags": [
+        "rubber",
+        "small"
+      ]
+    },
+    {
+      "id": "scrap shack",
+      "adjectives": [
+        "patched",
+        "leaning",
+        "tin-roofed"
+      ],
+      "portable": false,
+      "examine": [
+        "A shack patched together from sheet metal and old doors."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "building",
+        "built"
+      ]
+    },
+    {
+      "id": "water tank",
+      "adjectives": [
+        "tall",
+        "riveted",
+        "dripping"
+      ],
+      "portable": false,
+      "examine": [
+        "A riveted water tank on stilts. A tap at the bottom drips clean water."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "building",
+        "water-source"
+      ]
+    },
+    {
+      "id": "barter table",
+      "adjectives": [
+        "crowded",
+        "wobbling",
+        "scrap-built"
+      ],
+      "portable": false,
+      "examine": [
+        "A table where people lay out things to trade."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "building",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "scrap",
+          "bottle cap",
+          "gas mask",
+          "flask",
+          "tinderbox"
+        ],
+        "min": 1,
+        "max": 3,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "workbench",
+      "adjectives": [
+        "cluttered",
+        "oily",
+        "sturdy"
+      ],
+      "portable": false,
+      "examine": [
+        "A workbench covered in wire and parts. The tinkers here can fix anything."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "trade",
+        "tool",
+        "tech"
+      ]
+    },
+    {
+      "id": "still",
+      "adjectives": [
+        "copper",
+        "hissing",
+        "patched"
+      ],
+      "portable": false,
+      "examine": [
+        "A water still hissing over a small fire. They sell clean water here."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "trade",
+        "water-source"
+      ]
+    },
+    {
+      "id": "scrap heap",
+      "adjectives": [
+        "towering",
+        "sorted",
+        "glinting"
+      ],
+      "portable": false,
+      "examine": [
+        "A heap of sorted scrap. The scavengers here bring back the best finds."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "trade",
+        "container"
+      ],
+      "container": {
+        "holds": [
+          "scrap"
+        ],
+        "min": 1,
+        "max": 2,
+        "alwaysOpen": true
+      }
+    },
+    {
+      "id": "grow rack",
+      "adjectives": [
+        "humming",
+        "green",
+        "lamp-lit"
+      ],
+      "portable": false,
+      "examine": [
+        "Racks of green shoots under humming lamps. The growers here feed the holdfast."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "trade",
+        "tech",
+        "plant"
+      ]
+    },
+    {
+      "id": "cottage",
+      "adjectives": [
+        "low",
+        "whitewashed",
+        "thatched"
+      ],
+      "portable": false,
+      "examine": [
+        "A low cottage with a thatched roof and a smoking chimney."
+      ],
+      "tags": [
+        "stone",
+        "large",
+        "fixture",
+        "building",
+        "built"
+      ]
+    },
+    {
+      "id": "sheepfold",
+      "adjectives": [
+        "drystone",
+        "muddy",
+        "crowded"
+      ],
+      "portable": false,
+      "examine": [
+        "A drystone fold full of sheep. The shepherds here keep big flocks."
+      ],
+      "tags": [
+        "stone",
+        "large",
+        "fixture",
+        "trade"
+      ]
+    },
+    {
+      "id": "charcoal clamp",
+      "adjectives": [
+        "smouldering",
+        "turf-covered",
+        "low"
+      ],
+      "portable": false,
+      "examine": [
+        "A smouldering mound of turf. Charcoal burners work here."
+      ],
+      "tags": [
+        "wood",
+        "large",
+        "fixture",
+        "trade",
+        "fire"
+      ]
+    },
+    {
+      "id": "fish weir",
+      "adjectives": [
+        "woven",
+        "dripping",
+        "reed"
+      ],
+      "portable": false,
+      "examine": [
+        "A woven weir for drying and catching fish. The fishers here know the water."
+      ],
+      "tags": [
+        "plant",
+        "large",
+        "fixture",
+        "trade"
+      ]
+    },
+    {
+      "id": "rune pistol",
+      "adjectives": [
+        "sparking",
+        "heavy",
+        "brass-cased"
+      ],
+      "portable": true,
+      "examine": [
+        "A pistol etched with runes. Now and then it spits a tiny spark of fire."
+      ],
+      "tags": [
+        "metal",
+        "tech",
+        "magic",
+        "unstable",
+        "small",
+        "fire"
+      ]
+    },
+    {
+      "id": "humming pylon",
+      "adjectives": [
+        "rune-carved",
+        "rusted",
+        "leaning"
+      ],
+      "portable": false,
+      "examine": [
+        "A rusted pylon carved with runes that glow when the wind blows."
+      ],
+      "tags": [
+        "metal",
+        "large",
+        "fixture",
+        "tech",
+        "magic",
+        "unstable",
+        "readable"
+      ],
+      "writing": "marks"
+    }
+  ]
+}

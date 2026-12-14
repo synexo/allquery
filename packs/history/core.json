@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schemas/history.schema.json",
+  "pack": "core",
+  "kind": "history",
+  "since": 2,
+  "description": "Kinds of deep-history event. Once per world, a canon list is drawn from these and placed in real regions.",
+  "entries": [
+    {
+      "id": "gate-opened",
+      "genre": "high-fantasy",
+      "text": "the Gate of {name} opened at {place}, and magic came into the land",
+      "names": "person",
+      "years": [
+        300,
+        900
+      ],
+      "words": [
+        "gate",
+        "magic"
+      ]
+    },
+    {
+      "id": "dragon-burned",
+      "genre": "high-fantasy",
+      "text": "the dragon {name} burned {place} and slept beneath it",
+      "names": "person",
+      "years": [
+        80,
+        400
+      ],
+      "words": [
+        "dragon",
+        "fire"
+      ]
+    },
+    {
+      "id": "king-crowned",
+      "genre": "high-fantasy",
+      "text": "the first king, {name}, was crowned at {place}",
+      "names": "person",
+      "years": [
+        500,
+        1500
+      ],
+      "words": [
+        "king",
+        "kingdom",
+        "crown"
+      ]
+    },
+    {
+      "id": "mages-war",
+      "genre": "high-fantasy",
+      "text": "the mages fought their war over {place}, and the sky burned for a year",
+      "names": "person",
+      "years": [
+        150,
+        600
+      ],
+      "words": [
+        "war",
+        "mages"
+      ]
+    },
+    {
+      "id": "bombs-fell",
+      "genre": "post-apocalypse",
+      "text": "the bombs fell on {place}, and the old world ended",
+      "names": "person",
+      "years": [
+        60,
+        200
+      ],
+      "words": [
+        "bombs",
+        "war",
+        "end"
+      ]
+    },
+    {
+      "id": "ship-landed",
+      "genre": "post-apocalypse",
+      "text": "the colony ship {name} came down at {place}",
+      "names": "ship",
+      "years": [
+        90,
+        300
+      ],
+      "words": [
+        "ship",
+        "colony",
+        "sky"
+      ]
+    },
+    {
+      "id": "machines-quiet",
+      "genre": "post-apocalypse",
+      "text": "the machines went quiet all at once, and the lights went out at {place} last of all",
+      "names": "person",
+      "years": [
+        40,
+        150
+      ],
+      "words": [
+        "machines",
+        "lights"
+      ]
+    },
+    {
+      "id": "long-winter",
+      "genre": "wild",
+      "text": "the long winter came and froze {place} for seven years",
+      "names": "person",
+      "years": [
+        200,
+        700
+      ],
+      "words": [
+        "winter",
+        "cold"
+      ]
+    },
+    {
+      "id": "great-flood",
+      "genre": "wild",
+      "text": "the great flood drowned {place} and the people moved to higher ground",
+      "names": "person",
+      "years": [
+        300,
+        1000
+      ],
+      "words": [
+        "flood",
+        "water"
+      ]
+    }
+  ]
+}

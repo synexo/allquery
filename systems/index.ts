@@ -4,5 +4,7 @@
  */
 import type { System } from '../engine/systems.js';
 import { coreSystem } from './core.js';
+import { actionsSystem } from './actions.js';
+import { guideSystem } from './guide.js';
 
-export const systems: System[] = [coreSystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem];
