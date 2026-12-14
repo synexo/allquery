@@ -1,0 +1,17 @@
+{
+  "name": "allquery-app",
+  "private": true,
+  "description": "Phone apps for Allquery: the web client in a native shell (Capacitor). Not part of the main build; see README.md.",
+  "scripts": {
+    "web": "cd ../.. && npm run build",
+    "sync": "npm run web && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

@@ -8,7 +8,6 @@
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { hashValue } from '../engine/hash.js';
 import type { Registry } from '../engine/packs.js';
 import { ROOT } from './packs.js';
 
@@ -16,14 +15,8 @@ export const LOCK_PATH = join(ROOT, 'packs.lock.json');
 
 export interface Lock { version: number; entries: Record<string, string> }
 
-export function fingerprint(reg: Registry): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const kind of reg.kinds()) for (const e of reg.all(kind)) {
-    const { source: _s, order: _o, deprecated: _d, ...rest } = e;
-    out[kind + '/' + e.id] = hashValue(rest);
-  }
-  return out;
-}
+export { fingerprint } from '../engine/reload.js';
+import { fingerprint } from '../engine/reload.js';
 
 export function readLock(): Lock {
   if (!existsSync(LOCK_PATH)) return { version: 0, entries: {} };

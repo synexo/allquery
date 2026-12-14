@@ -40,6 +40,8 @@ jobs:
           curl -sf http://127.0.0.1:8090/ > /dev/null
           npm run sim -- --http http://127.0.0.1:8090 --turns 40 --seeds allquery-1 --bots explorer
           cat server.log
+      - name: Load test, many players across many regions on region shards (stage 8 gate)
+        run: npm run load -- --players 120 --turns 30 --shards 2 --p95 4000
 
   golden-browsers:
     name: Same hashes in Chromium, Firefox and WebKit

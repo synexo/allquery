@@ -104,6 +104,8 @@ export interface ScopeItem { o: Thing; where: 'room' | 'inv' | 'in'; parent?: Th
 export interface GameOptions {
   registry: Registry;
   systems: System[];
+  /** Stage 8: write the chronicle's daily history from this game's turns (on by default; a shard leaves it to one). */
+  worldTicks?: boolean;
   /** Force one generator version for every region (tests). Normally regions pin themselves. */
   fixedVersion?: number;
   /** The authoritative clock (the server's). World time comes only from here. */
@@ -503,7 +505,7 @@ export function createGame(save: Save, opts: GameOptions) {
    */
   let tickedDay = -1;
   function worldTick(force = false): number {
-    if (version < 4) return 0;
+    if (version < 4 || (opts.worldTicks === false && !force)) return 0;
     const day = Math.floor(worldMinutes(clock.now()) / 1440);
     if (!force && day === tickedDay) return 0;
     tickedDay = day;

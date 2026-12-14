@@ -95,7 +95,9 @@ export async function remoteSession(base = ''): Promise<Session | null> {
  * from others arrives through poll().
  */
 export function sharedSession(base = ''): Session {
-  let token = ls.get('allquery:account'), character = ls.get('allquery:character'), seed = lastSeed();
+  // an app may play on another server: keep its account apart
+  const at = base ? '@' + base : '';
+  let token = ls.get('allquery:account' + at), character = ls.get('allquery:character' + at), seed = lastSeed();
   let naming = false, until = 0;
   const post = async <T>(path: string, body: unknown): Promise<T & { error?: string }> => {
     const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -109,7 +111,7 @@ export function sharedSession(base = ''): Session {
   });
   async function play(): Promise<TurnResult> {
     const r = await post<TurnResult>('/api/play', { token, character, seed });
-    if (r.error) { ls.set('allquery:character', ''); character = null; naming = true; return say('Your character is gone from this server. What will you be called?', 'hint'); }
+    if (r.error) { ls.set('allquery:character' + at, ''); character = null; naming = true; return say('Your character is gone from this server. What will you be called?', 'hint'); }
     ls.set('allquery:last', r.status.seed);
     return r;
   }
@@ -120,7 +122,7 @@ export function sharedSession(base = ''): Session {
       if (!token) {
         const a = await post<{ token: string }>('/api/account', {});
         if (a.error || !a.token) return say('The server would not make an account just now (' + (a.error ?? 'no answer') + ').');
-        token = a.token; ls.set('allquery:account', token);
+        token = a.token; ls.set('allquery:account' + at, token);
       }
       if (!character) { naming = true; return say('You share this world with others. What will you be called?', 'hint'); }
       return play();
@@ -129,7 +131,7 @@ export function sharedSession(base = ''): Session {
       if (naming) {
         const c = await post<{ id: string }>('/api/character', { token, name: input });
         if (c.error) return say(c.error, 'hint');
-        character = c.id; ls.set('allquery:character', character); naming = false;
+        character = c.id; ls.set('allquery:character' + at, character); naming = false;
         return play();
       }
       if (Date.now() < until) await sleep(until - Date.now());

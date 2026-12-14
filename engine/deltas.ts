@@ -97,6 +97,11 @@ export const isSink = (acct: string) => acct.startsWith('sink:');
 
 export interface PlayerText { text: string; by: string; did: string }
 
+/** Deltas written once per key (stage 8 checks it when shards write at the same time): op -> key fields. */
+export const ONCE_KEYS: Partial<Record<string, string[]>> = { history: ['realm', 'key'], resolve: ['actor', 'epoch'] };
+/** Accounts whose payments are one-off by (from, to, why), as `paidOnce` guards them. Add any new one here. */
+export const ONCE_PAYS = new Set(['faucet:start', 'faucet:wage', 'faucet:bank', 'faucet:float', 'faucet:salvage', 'sink:toll']);
+
 export class DeltaStore {
   readonly log: Delta[] = [];
   private dids = new Set<string>();
@@ -124,9 +129,21 @@ export class DeltaStore {
     this.rebuild();
   }
 
+  /**
+   * Stage 8, shards: several servers write to one world, each through its own copy of the log. Each numbers
+   * the deltas it writes in its own stripe (n % of === at), so two shards writing for the same author (the
+   * world, an event) never make the same id.
+   */
+  stripe: { of: number; at: number } | null = null;
+  private nextN(by: string): number {
+    let n = (this.authored.get(by) ?? 0) + 1;
+    if (this.stripe && this.stripe.of > 1) while (n % this.stripe.of !== this.stripe.at) n++;
+    return n;
+  }
+
   /** Write a new delta with a fresh envelope. Throws TransferConflict for an invalid move. */
   record(body: DeltaBody, by: string, at: number, gv: number): Delta {
-    const n = (this.authored.get(by) ?? 0) + 1;
+    const n = this.nextN(by);
     const did = by + '.' + n;
     const d = { ...this.sealed(body, by, did), did, by, t: at, sv: DELTA_SCHEMA, gv } as Delta;
     this.append(d);
@@ -152,7 +169,7 @@ export class DeltaStore {
     const out: string[] = [];
     for (const target of targets) {
       if (done.has(target) || pins.has(target) || !this.dids.has(target)) continue;
-      const n = (this.authored.get(by) ?? 0) + 1;
+      const n = this.nextN(by);
       this.push({ op: 'revert', target, ...(reason ? { reason } : {}), did: by + '.' + n, by, t: at, sv: DELTA_SCHEMA, gv } as Delta);
       done.add(target); out.push(target);
     }
@@ -201,6 +218,74 @@ export class DeltaStore {
     if (d.op === 'revert' || d.op === 'moderate') this.rebuild();
     else this.index(d, this.log.length);
     return true;
+  }
+
+  /**
+   * Stage 8: append a batch written elsewhere (a shard) all at once or not at all. Every delta is checked
+   * against the log and the batch before any is added: a stale move, a second spawn of an id, an overdraft, a
+   * second write of a key that is written once (`ONCE_KEYS`) or a second one-off payment (`ONCE_PAYS`) refuses
+   * the whole batch, so the shard can catch up and try again. Deltas already in the log are skipped.
+   */
+  appendAll(batch: readonly Delta[]): { ok: true; added: number } | { ok: false; reason: string } {
+    const at = new Map<string, string>(), spawned = new Set<string>(), bal = new Map<string, number>(), keys = new Set<string>(), dids = new Set<string>();
+    const fresh = batch.filter((d) => !(d.did && this.dids.has(d.did)));
+    const onceKey = (d: Delta): string | null => {
+      const k = ONCE_KEYS[d.op];
+      if (k) return d.op + '|' + k.map((f) => String((d as unknown as Record<string, unknown>)[f])).join('|');
+      if (d.op === 'pay') {
+        const m = d as Of<'pay'>;
+        if (ONCE_PAYS.has(m.from) || ONCE_PAYS.has(m.to)) return 'pay|' + m.from + '|' + m.to + '|' + (m.why ?? '');
+      }
+      return null;
+    };
+    const known = new Set<string>();
+    if (fresh.some((d) => onceKey(d))) for (const d of this.log) { const k = onceKey(d); if (k) known.add(k); }
+    for (const d of fresh) {
+      if (d.did) { if (dids.has(d.did)) return { ok: false, reason: 'the same id twice in one batch: ' + d.did }; dids.add(d.did); }
+      const k = onceKey(d);
+      if (k) { if (known.has(k) || keys.has(k)) return { ok: false, reason: 'written once already: ' + k }; keys.add(k); }
+      if (d.op === 'move') {
+        const m = d as Of<'move'>;
+        const cur = at.get(m.id) ?? this.loc.get(m.id)?.to;
+        if (cur !== undefined && m.from !== undefined && cur !== m.from) return { ok: false, reason: 'stale move of ' + m.id + ': it is in ' + cur + ', not ' + m.from };
+        at.set(m.id, m.to);
+      } else if (d.op === 'spawn') {
+        const id = (d as Of<'spawn'>).id;
+        if (this.spawns.has(id) || spawned.has(id)) return { ok: false, reason: 'spawned twice: ' + id };
+        spawned.add(id);
+      } else if (d.op === 'pay') {
+        const m = d as Of<'pay'>;
+        if (!(Number.isInteger(m.amount) && m.amount > 0) || isSink(m.from) || isFaucet(m.to)) return { ok: false, reason: 'a payment that can never be made' };
+        const key = (a: string) => a + '\u0000' + m.cur;
+        if (!isFaucet(m.from)) {
+          const has = bal.get(key(m.from)) ?? this.balance(m.from, m.cur);
+          if (has < m.amount) return { ok: false, reason: 'overdraft of ' + m.from };
+          bal.set(key(m.from), has - m.amount);
+        }
+        bal.set(key(m.to), (bal.get(key(m.to)) ?? this.balance(m.to, m.cur)) + m.amount);
+      } else if (d.op === 'revert') {
+        const t = this.log.find((x) => x.did === (d as Of<'revert'>).target);
+        if (t && t.op === 'pin') return { ok: false, reason: 'a pin can never be reverted' };
+      }
+    }
+    let rebuild = false;
+    for (const d of fresh) {
+      this.push(d);
+      if (d.op === 'revert' || d.op === 'moderate') rebuild = true;
+      else if (!rebuild) this.index(d, this.log.length);
+    }
+    if (rebuild) this.rebuild();
+    return { ok: true, added: fresh.length };
+  }
+
+  /** Stage 8: forget the deltas after the first n (a shard's batch that the world refused) and rebuild. */
+  truncate(n: number): void {
+    if (n >= this.log.length) return;
+    this.log.length = n;
+    this.dids.clear(); this.authored.clear();
+    const all = this.log.splice(0);
+    for (const d of all) this.push(d);
+    this.rebuild();
   }
 
   private push(d: Delta): void {

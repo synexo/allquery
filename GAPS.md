@@ -2,10 +2,31 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found in stage 8
+
+- **Shards hold a full copy of the log.** Fine for a beta on one machine with several cores; a world bigger than
+  one machine's memory needs each shard to hold only its regions' deltas plus the world's (log partitioning),
+  and shards on other machines need a network transport (the transport is one small interface, ShardTransport).
+- **Only write-write clashes are checked.** A batch is refused if something written meanwhile touched the same
+  prop, room text or event, or broke a move, spawn or balance. A command that only read something another shard
+  changed a moment before still commits (a stale read). Regions belong to one shard each, so this needs two
+  players on two shards acting on one shared thing (a realm's throne, a guild) in the same instant.
+- **The world's main thread checks every batch.** It does no game work, but every command still passes through
+  it; past a few hundred commands a second it is the limit.
+- **A refused command rebuilds its shard's copy** from the log (cheap now, slow for a huge world). Rare in play.
+- **Party members on other shards don't show in `fellows`' recent lines**, and `who here` sees players on other
+  shards only within INTEREST_ROOMS (enough for every shout).
+- **Hot reload brings packs only.** New code (a new system or verb handler) still needs a restart; packs that only
+  add content need none. The web page keeps its own packs until it is reloaded (it says so in the console), so a
+  new art kit shows only after a page reload.
+- **The apps aren't in stores**: `clients/app` builds them with Capacitor, but signing and store listings are
+  Joseph's to do, and the app icon is a small SVG (stores want PNGs).
+- **Busy regions still slow by pacing** (now sized to the server), not by slowing world time there.
+
 ## Found in stage 7
 
 - **A shared world is one JSON file**, rewritten whole (debounced, atomic). Fine for a beta; a big world needs a
-  delta log per region, appended, with region snapshots (stage 8, with log compaction).
+  delta log per region, appended, with region snapshots (with log partitioning, after stage 8).
 - **Decay and the litter limit scan the whole log** each tick or drop. An index of dropped things by owner and
   region would make them cheap.
 - **Duel challenges and trade windows live in memory**: a server restart forgets an open challenge or trade (nothing

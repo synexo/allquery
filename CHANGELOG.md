@@ -5,6 +5,25 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Stage 8: phones and scale. Nothing generated changes (no new generator version).
+
+- **Region shards**: `ALLQUERY_SHARDS=n` (or `auto`) runs each shared world in n worker threads. Regions go to
+  shards in blocks; a shard runs the commands of the players standing in its regions on its copy of the log, and
+  the world's main thread accepts a shard's writes only if they still fit what was written meanwhile, then sends
+  them to every other shard (engine/cluster.ts). Players walking into another shard's regions are handed over with
+  their unread news; talk crosses shards.
+- **Interest management**: a shard hears only of players on other shards near the player acting; `/api/sync`
+  takes `near=x,y&radius=n` to give a client only what happened near it.
+- **Each region's compute budget is sized to its server**: how many commands a region takes before it slows comes
+  from how fast this server runs commands and how many regions are busy (`regionBudget`).
+- **New packs without disconnecting anyone**: packs dropped into `<data>/packs` (or `ALLQUERY_PACKS`) load within
+  30 s if they only add content above the running version; every world swaps to them in place, and every player
+  keeps their place and unread news (`reloadPacks`). A pack that would change anything loaded is refused.
+- **Phones**: the page installs as an app (manifest, icon, service worker, offline shell), and `clients/app` wraps
+  the same page in native shells with Capacitor (`ALLQUERY_SERVER` at build points it at a server).
+- **Load test**: `npm run load` runs many players across many regions against the built server on shards, and
+  checks the saved world; it is the stage 8 gate (`tests/gate-stage8.test.ts`) and a CI step.
+
 Actor tiers rebuilt to stay well clear of the Nemesis patent (rules and reasons in CLAUDE.md, "Actors and the
 Nemesis patent"). Nothing generated changes.
 

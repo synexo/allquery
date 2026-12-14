@@ -251,6 +251,31 @@ Read it all before changing anything. When you learn something the next session 
 - **Erasure** (`engine/seal.ts`, `store.useSeals`): player text naming a character is sealed under their key; with
   the key gone it opens as `ERASED`. Never store a token or a key in a world file.
 
+## How the world works (stage 8: phones and scale, no new generator version)
+
+- **Region shards** (`engine/cluster.ts`, `server/hosts.ts`, `server/shard-worker.ts`): `ALLQUERY_SHARDS=n|auto`
+  runs a shared world as n shards in worker threads (0, the default, runs it in the server's thread). The world
+  (`createCluster`) holds the authoritative log and runs no commands; each shard (`createShard`) holds a full copy
+  and runs the players standing in its regions (`shardOf`, blocks of `SHARD_BLOCK` regions). A shard sends back
+  the deltas a command wrote; the world accepts them only if nothing written meanwhile clashes (`writeKeys`:
+  props, room text, events; `DeltaStore.appendAll`: moves, spawns, money, once-only keys), then sends them to the
+  other shards. A refused batch is dropped (the shard rebuilds its copy) and the command runs again. Delta ids
+  are striped per shard (`store.stripe`), so two shards writing for `world` never collide.
+- **What this means for systems**: a command must write everything it changes as deltas (it already must); player
+  state travels with the player. Reach other players only through `c.peers` (it covers other shards: talk,
+  `who`, presence within `INTEREST_ROOMS`). The world's own writes (the chronicle's day, decay) happen on the
+  world's main thread only (`worldTicks: false` on shards). Anything written once by key must be in `ONCE_KEYS`
+  or `ONCE_PAYS` (engine/deltas.ts) if two shards could both write it.
+- **Budgets**: `regionBudget` sizes each region's commands per `LOAD_WINDOW_MS` to this server's measured speed and
+  the regions busy now (`SharedOptions.loadLimit`).
+- **Hot reload** (`engine/reload.ts`, `reloadPacks` in server/main.ts, `worlds.reload`): packs in `<data>/packs`
+  are checked every `ALLQUERY_RELOAD_MS` (30 s) and loaded if they only add entries with `since` above the running
+  version; worlds wait for running calls, snapshot everyone (state and unread news), rebuild on the new registry
+  and adopt them back. New code still needs a restart.
+- **Apps**: the web page is an installable app (`clients/web/manifest.webmanifest`, `sw.js`, `config.js` written
+  at build with `ALLQUERY_SERVER`); `clients/app` wraps it with Capacitor (its own package.json; the game never
+  depends on it). The server allows the app shells' origins on `/api` (`ALLQUERY_ORIGINS` adds more).
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -285,6 +310,8 @@ npm run operator -- world <seed> revert-player <id> --as <you> --reason "..."   
 npm run sim -- --crowd 12        # twelve bots in one shared world per seed
 npm run contact                  # contact sheets of every art kit, as PNG and text, in ./contact
 npm run intent -- "grab the rock"   # what the advisor's intent model makes of some words (--check: accuracy)
+ALLQUERY_SHARDS=4 npm start      # each shared world on 4 region shards in worker threads (auto: one per core but one)
+npm run build && npm run load -- --players 200 --turns 40 --shards 4   # load test against the built server
 ```
 
 ## Tests: what they are and how to add them
@@ -337,6 +364,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | PvP and duels | `tests/pvp.test.ts` | you change who may fight whom, or law over fights |
 | Scale: caches, load, litter, decay, revert, erasure | `tests/world7.test.ts` | you add anything per player, anything that decays or anything a revert must undo |
 | Stage 7 gate over HTTP | `tests/gate-stage7.test.ts` | you add a shared-world API call or anything two clients must agree on |
+| Region shards, clashes, budgets, interest, reload rules | `tests/cluster.test.ts` | you change how shards split, check or share work, or add a delta op (give it `writeKeys`) |
+| Stage 8 gate: load test on shards, hot reload, nearby sync | `tests/gate-stage8.test.ts`, `tools/load.ts` | you change the server's hosts, reloads or anything many players do at once |
+| Phone apps and the installable page | `tests/app.test.ts` | you change the page's shell, manifest, service worker or the app wrapper |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -379,7 +409,7 @@ generation). 3. `npm run lock`. 4. `npm run check`. 5. After a version bump, `np
 | Integer addresses with stated bounds | **Done**: `engine/coords.ts`, edge exits, golden corners |
 | People by id, names at read time | **Done**: `ident` deltas, ids in history |
 | A key per person for erasure | **Done**: a key per character, sealed player text (`engine/seal.ts`), `/api/erase` |
-| Shared-world time: server clock, durations, time dilation | **Partly**: server clock done, busy regions pace commands; durations and true time dilation not built |
+| Shared-world time: server clock, durations, time dilation | **Partly**: server clock done, busy regions pace commands with a budget sized to the server; durations and true time dilation not built |
 | Conservation and anti-duplication | **Done**: atomic transfers, unique delta ids, faucet registry, a money ledger with faucets and sinks, nightly reconciliation (`npm run reconcile`) |
 | Kill switches | **Done**: `ALLQUERY_DISABLE` turns verbs or effects off |
 | Moderation of player text | **Done** for carvings and names, plus REPORT; chat moderation comes with chat |
