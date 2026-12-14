@@ -128,6 +128,8 @@ export function tenderFor(c: GameContext, price: number, cur: string): { amount:
 }
 
 /** Version 5: buying what no shop keeps on a shelf (a horse at the stables, a part at a clinic). Null when not its business. */
+/** Version 6: later systems that stop a shop buying something (outlawed goods) answer here, or return null. */
+export const sellHooks: ((c: GameContext, o: Thing) => Line[] | null)[] = [];
 export const buyHooks: { buy: (c: GameContext, words: string[]) => Line[] | null; wares?: (c: GameContext) => Line[] }[] = [];
 
 function buy(c: GameContext, i: Intent): Line[] {
@@ -170,6 +172,7 @@ function sell(c: GameContext, i: Intent): Line[] {
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return say(words.length ? 'You aren\'t carrying that.' : 'Sell what?');
   const o = r.list[0]!.o, K = c.world.kindDef(o.kind);
+  if (c.version >= 6) for (const h of sellHooks) { const no = h(c, o); if (no) return no; }
   if (!o.tags.some((t) => S.buys.includes(t)) || o.tags.some((t) => NEVER_SOLD.has(t))) return say(a.name + ' has no use for the ' + o.name + '.');
   const bonus = skillLevel(c.registry, c.player, 'trade');
   const { buy: price } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
