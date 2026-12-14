@@ -1,0 +1,70 @@
+/**
+ * The client protocol: what any front end (web page, mobile app, desktop app,
+ * terminal) sends and receives. A client is a thin layer that shows messages
+ * in a chat-like scroll; it never needs to know how the world works.
+ *
+ * Messages are plain JSON, so the same shapes travel over HTTP from the server
+ * or come straight from an in-process engine.
+ */
+import type { LineType } from './systems.js';
+import type { Scene } from './game.js';
+
+export type Message =
+  /** A line of text. `style` says how to show it (title, npc speech, dim aside...). */
+  | { kind: 'text'; style: LineType; text: string }
+  /**
+   * A picture of where the player stands. The scene is structured data; the
+   * client draws it with the shared renderer (engine/render/pixel.ts), so no
+   * image bytes are ever sent or stored.
+   */
+  | { kind: 'scene'; scene: Scene; caption: string };
+
+/** Bump when a message shape changes in a way old clients can't read. Add fields freely (clients ignore unknown ones). */
+export const PROTOCOL_VERSION = 1;
+
+/**
+ * The version handshake: GET /api/hello. A client compares `packs` with the
+ * packs it was built with; if they differ it lets the server run the world
+ * (server mode) instead of generating locally, so client and server never
+ * disagree about what exists.
+ */
+export interface Hello {
+  name: 'allquery';
+  protocol: number;
+  /** Highest generator version the server can produce. */
+  generator: number;
+  /** Hash of every loaded pack entry (Registry.hash()). */
+  packs: string;
+}
+
+export interface Status {
+  seed: string;
+  region: string;
+  x: number; y: number; z: number;
+  /** Generator version of the region the player is in. */
+  v: number;
+  /** Number of saved changes in this world. */
+  changes: number;
+  woke: boolean;
+  /** The law of the place: 'sanctuary' near the start, where no one may harm another. */
+  law: string;
+  /** World hour (0-23) from the authoritative clock. */
+  hour: number;
+}
+
+export interface TurnResult {
+  messages: Message[];
+  /** The generator queries this turn made (shown to curious players). */
+  queries: string[];
+  status: Status;
+}
+
+/** What a front end talks to. Local (engine in the client) and remote (server) both implement it. */
+export interface Session {
+  /** Open (or resume) a world by its seed. */
+  open(seed: string): Promise<TurnResult>;
+  /** Send one line the player typed. */
+  send(input: string): Promise<TurnResult>;
+  /** Where this session runs, for display. */
+  readonly where: 'local' | 'server';
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../../schemas/setpieces.schema.json",
+  "pack": "starfall",
+  "kind": "setpieces",
+  "since": 2,
+  "requires": [
+    "core"
+  ],
+  "description": "A rare authored room: where a star came down long ago.",
+  "entries": [
+    {
+      "id": "crater",
+      "biomes": [
+        "hills",
+        "meadow",
+        "heath"
+      ],
+      "chance": 0.03,
+      "title": "A small crater",
+      "line": "A shallow crater, scorched black at its heart, breaks the ground here.",
+      "fixtures": [
+        "starshard"
+      ],
+      "slots": [
+        {
+          "kinds": [
+            "stone",
+            "flint"
+          ],
+          "chance": 0.5
+        }
+      ]
+    }
+  ]
+}

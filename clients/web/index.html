@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Allquery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Allquery</h1>
+  <p class="where"><span id="where">Eyes closed</span> · world <b id="seedname">allquery-1</b> · gen <b id="gen">1</b> · <span id="mode">local</span></p>
+</header>
+<main id="scroll" aria-live="polite">
+  <div id="log"></div>
+</main>
+<footer>
+  <div class="pad" id="pad">
+    <button data-c="look">look</button><button data-c="n">north</button><button data-c="s">south</button><button data-c="e">east</button><button data-c="w">west</button>
+    <button data-c="u">up</button><button data-c="d">down</button><button data-c="i">items</button><button data-c="map">map</button><button data-c="help">help</button>
+  </div>
+  <form id="f" autocomplete="off">
+    <input id="cmd" type="text" placeholder="look around, go north, take the stone…" aria-label="Command" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+    <button type="submit" class="send">Send</button>
+  </form>
+  <p class="note"><span id="dc">No changes yet.</span> Type <code>seed</code> and a word for another world, or share one with <code>?seed=word</code>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

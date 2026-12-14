@@ -1,0 +1,32 @@
+{
+  "name": "allquery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An everything procedural generator: one world computed from a seed, grown by data packs, never restarted.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node dist/server/main.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run sim -- --turns 300",
+    "lock": "tsx scripts/lock-packs.ts",
+    "snapshots:add": "tsx scripts/add-snapshots.ts",
+    "golden:browsers": "node scripts/build.mjs --golden && node scripts/golden-browsers.mjs",
+    "sim": "tsx scripts/sim.ts",
+    "operator": "tsx scripts/operator.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

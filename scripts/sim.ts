@@ -1,0 +1,38 @@
+/** Simulated play from the command line. See tools/sim.ts for options. */
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadRegistry, ROOT } from '../tools/packs.js';
+import { systems } from '../systems/index.js';
+import { BOTS, runScenario, simulate, type Scenario } from '../tools/sim.js';
+
+const args = process.argv.slice(2);
+const opt = (n: string, d: string) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1]! : d; };
+const turns = Number(opt('turns', '1500'));
+const seeds = opt('seeds', 'allquery-1,lantern,moss').split(',');
+const bots = opt('bots', Object.keys(BOTS).join(',')).split(',');
+const http = opt('http', '');
+const out = opt('report', '');
+
+const registry = loadRegistry();
+let failed = 0;
+const reports = [];
+if (!http) {
+  const dir = join(ROOT, 'tests', 'sim', 'scenarios');
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    const sc = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Scenario;
+    const fails = runScenario(sc, registry, systems);
+    console.log((fails.length ? 'FAIL ' : 'ok   ') + 'scenario ' + sc.name);
+    for (const m of fails) console.log('     ' + m);
+    failed += fails.length ? 1 : 0;
+  }
+}
+for (const seed of seeds) for (const bot of bots) {
+  const t = Date.now();
+  const r = await simulate({ registry, systems, seed, bot, turns, ...(http ? { http } : {}) });
+  reports.push(r);
+  console.log((r.failures.length ? 'FAIL ' : 'ok   ') + bot.padEnd(9) + ' ' + seed.padEnd(12) + ` ${r.turns} turns, ${r.rooms} rooms, ${r.deltas} deltas, carrying ${r.carried}, made ${JSON.stringify(r.created)}, ${Date.now() - t} ms`);
+  for (const m of r.failures) console.log('     ' + m);
+  failed += r.failures.length ? 1 : 0;
+}
+if (out) writeFileSync(out, JSON.stringify(reports, null, 2));
+process.exit(failed ? 1 : 0);

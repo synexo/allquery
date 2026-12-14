@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/filler.schema.json",
+  "pack": "core",
+  "kind": "filler",
+  "since": 1,
+  "description": "Words the parser drops.",
+  "entries": [
+    {
+      "id": "core",
+      "words": [
+        "the",
+        "a",
+        "an",
+        "at",
+        "to",
+        "on",
+        "some",
+        "my",
+        "into",
+        "in",
+        "with",
+        "for"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      ALLQUERY_SWEEP: '150'
+      ALLQUERY_SIM_TURNS: '800'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Bot players (in-process)
+        run: npm run sim -- --turns 2000
+      - run: npm run build
+      - name: Server smoke test and bots over HTTP
+        shell: bash
+        run: |
+          export ALLQUERY_DATA="$RUNNER_TEMP/allquery-data" PORT=8090
+          node dist/server/main.mjs > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8090/api/hello && break; sleep 1; done
+          curl -sf http://127.0.0.1:8090/ > /dev/null
+          npm run sim -- --http http://127.0.0.1:8090 --turns 40 --seeds allquery-1 --bots explorer
+          cat server.log
+
+  golden-browsers:
+    name: Same hashes in Chromium, Firefox and WebKit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run golden:browsers

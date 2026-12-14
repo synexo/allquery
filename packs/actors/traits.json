@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/traits.schema.json",
+  "pack": "core",
+  "kind": "traits",
+  "since": 1,
+  "description": "Personality traits: how a person greets you and talks about themselves.",
+  "entries": [
+    {
+      "id": "gruff",
+      "greet": "What do you want?",
+      "self": "That is all you need."
+    },
+    {
+      "id": "kind",
+      "greet": "Well met, stranger. You look lost.",
+      "self": "Sit, if you like. Rest a while."
+    },
+    {
+      "id": "nervous",
+      "greet": "Oh! You startled me.",
+      "self": "I do not stay anywhere long."
+    },
+    {
+      "id": "sleepy",
+      "greet": "Mm? Is it morning already?",
+      "self": "I was dozing, if you must know."
+    },
+    {
+      "id": "cheerful",
+      "greet": "Hello there! Come, sit by the fire.",
+      "self": "Lovely to see a new face!"
+    },
+    {
+      "id": "watchful",
+      "greet": "I saw you coming. Ask what you came to ask.",
+      "self": "I have been watching you since you came over the rise."
+    }
+  ]
+}

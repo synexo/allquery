@@ -1,0 +1,115 @@
+/**
+ * SessionCore: one player's view of worlds, independent of where it runs.
+ * Used in-process by the web client's local mode and by the server, so both
+ * behave identically. Storage is injected, so it works with localStorage, a
+ * file, a database or nothing.
+ */
+import { createGame, newSave, SAVE_FORMAT, type Game, type Save } from './game.js';
+import type { Registry } from './packs.js';
+import type { System, Line } from './systems.js';
+import type { Message, Status, TurnResult } from './protocol.js';
+import type { Clock } from './clock.js';
+import { createSecrets, type SecretKey } from './secrets.js';
+
+export interface SaveStorage {
+  load(seed: string): Save | null;
+  store(save: Save): void;
+  clear(seed: string): void;
+  /** Remember the last world opened (optional). */
+  setLast?(seed: string): void;
+}
+
+export const DEFAULT_SEED = 'allquery-1';
+const OPEN_LINE = 'You open your eyes, what next?';
+
+export function cleanSeed(s: string): string {
+  return s.trim().replace(/\s+/g, '-').slice(0, 40);
+}
+
+export interface SessionOptions {
+  registry: Registry;
+  systems: System[];
+  storage: SaveStorage;
+  /** This character's permanent id (a random UUID made once, when the account or browser first plays). */
+  playerId: string;
+  /** Display name, if the player has chosen one. */
+  playerName?: string;
+  /** The authoritative clock. The server passes its own; local mode uses the browser's. */
+  clock?: Clock;
+  /** Server-held key for the secret layer. Never sent to clients. */
+  secretKey?: SecretKey | null;
+  /** Kill switch: verbs or effects switched off by an operator. */
+  disabled?: string[];
+}
+
+export function createSessionCore(opts: SessionOptions) {
+  let game: Game;
+
+  function openGame(seed: string): void {
+    let save = opts.storage.load(seed);
+    if (!save || save.format !== SAVE_FORMAT || save.seed !== seed || !save.player?.id) save = newSave(seed, opts.playerId, opts.playerName);
+    game = createGame(save, {
+      registry: opts.registry, systems: opts.systems, clock: opts.clock, disabled: opts.disabled,
+      secrets: opts.secretKey ? createSecrets(opts.secretKey, seed) : null,
+    });
+    opts.storage.setLast?.(seed);
+  }
+
+  function status(): Status {
+    const a = game.address();
+    return { seed: game.save().seed, region: a.region, x: a.x, y: a.y, z: a.z, v: a.v, changes: game.deltaCount(), woke: game.player.woke, law: game.world.lawAt(a.x, a.y), hour: game.ctx.hour() };
+  }
+
+  function sceneMessage(): Message {
+    const a = game.address();
+    return { kind: 'scene', scene: game.scene(), caption: a.region + ' · ' + a.x + ', ' + a.y + (a.z ? ', ' + a.z : '') };
+  }
+
+  /** Turn engine lines into messages, putting a picture just before each room description. */
+  function toMessages(lines: Line[]): { messages: Message[]; meta: Line[] } {
+    const messages: Message[] = [], meta: Line[] = [];
+    let pictured = false;
+    for (const l of lines) {
+      if (l.t === 'meta') { meta.push(l); continue; }
+      if (l.t === 'title' && !pictured) { messages.push(sceneMessage()); pictured = true; }
+      messages.push({ kind: 'text', style: l.t, text: l.s });
+    }
+    return { messages, meta };
+  }
+
+  function result(messages: Message[], queries: string[]): TurnResult {
+    opts.storage.store(game.save());
+    return { messages, queries, status: status() };
+  }
+
+  function open(seed: string): TurnResult {
+    openGame(cleanSeed(seed) || DEFAULT_SEED);
+    if (!game.player.woke) return result([{ kind: 'text', style: 'title', text: OPEN_LINE }], []);
+    const r = game.command('look');
+    const { messages } = toMessages(r.lines);
+    return result([{ kind: 'text', style: 'dim', text: 'You remember where you were.' } as Message].concat(messages), r.queries);
+  }
+
+  function send(input: string): TurnResult {
+    const r = game.command(input.trim() || 'look');
+    const { messages, meta } = toMessages(r.lines);
+    for (const m of meta) {
+      if (m.s === 'seed') {
+        const s = cleanSeed(m.arg ?? '');
+        if (!s) { messages.push({ kind: 'text', style: 'dim', text: 'Seed what? For example: seed lantern' }); continue; }
+        opts.storage.store(game.save());
+        openGame(s);
+        messages.push({ kind: 'text', style: 'dim', text: 'The world folds away. You are somewhere else entirely.' }, { kind: 'text', style: 'title', text: OPEN_LINE });
+      } else if (m.s === 'reset') {
+        const seed = game.save().seed;
+        opts.storage.clear(seed);
+        openGame(seed);
+        messages.push({ kind: 'text', style: 'dim', text: 'Everything you changed in this world is forgotten.' }, { kind: 'text', style: 'title', text: OPEN_LINE });
+      }
+    }
+    return result(messages, r.queries);
+  }
+
+  return { open, send, status, game: () => game };
+}
+export type SessionCore = ReturnType<typeof createSessionCore>;

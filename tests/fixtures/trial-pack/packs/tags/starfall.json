@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../schemas/tags.schema.json",
+  "pack": "starfall",
+  "kind": "tags",
+  "since": 2,
+  "requires": [
+    "core"
+  ],
+  "description": "Concepts the starfall brings.",
+  "entries": [
+    {
+      "id": "starmetal",
+      "description": "Metal that fell from the sky."
+    },
+    {
+      "id": "luminous",
+      "description": "Gives off its own faint light."
+    }
+  ]
+}

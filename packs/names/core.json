@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/names.schema.json",
+  "pack": "core",
+  "kind": "names",
+  "since": 1,
+  "description": "Name grammars: each part is a list to pick from, or an optional part with a chance.",
+  "entries": [
+    {
+      "id": "place",
+      "parts": [
+        [
+          "var",
+          "hol",
+          "mer",
+          "ast",
+          "bel",
+          "cor",
+          "dun",
+          "eld",
+          "fen",
+          "gar",
+          "hal",
+          "ith",
+          "kel",
+          "lor",
+          "mor",
+          "nar",
+          "oss",
+          "pel",
+          "quen",
+          "ros",
+          "sal",
+          "tam",
+          "ul",
+          "ven",
+          "wyr",
+          "yar",
+          "zel",
+          "bri",
+          "cal",
+          "dra",
+          "thal",
+          "orm"
+        ],
+        {
+          "chance": 0.35,
+          "options": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "an"
+          ]
+        },
+        [
+          "row",
+          "lin",
+          "wick",
+          "mere",
+          "ford",
+          "dell",
+          "holm",
+          "brook",
+          "stead",
+          "wyn",
+          "ton",
+          "by",
+          "ash",
+          "more",
+          "den",
+          "combe",
+          "ley",
+          "garth"
+        ]
+      ]
+    },
+    {
+      "id": "person",
+      "parts": [
+        [
+          "var",
+          "hol",
+          "mer",
+          "ast",
+          "bel",
+          "cor",
+          "dun",
+          "eld",
+          "fen",
+          "gar",
+          "hal",
+          "ith",
+          "kel",
+          "lor",
+          "mor",
+          "nar",
+          "oss",
+          "pel",
+          "quen",
+          "ros",
+          "sal",
+          "tam",
+          "ul",
+          "ven",
+          "wyr",
+          "yar",
+          "zel",
+          "bri",
+          "cal",
+          "dra",
+          "thal",
+          "orm"
+        ],
+        [
+          "a",
+          "o",
+          "is",
+          "en",
+          "ric",
+          "wen",
+          "eth",
+          "ra",
+          "el",
+          "un"
+        ]
+      ]
+    }
+  ]
+}

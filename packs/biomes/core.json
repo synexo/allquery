@@ -1,0 +1,409 @@
+{
+  "$schema": "../../schemas/biomes.schema.json",
+  "pack": "core",
+  "kind": "biomes",
+  "since": 1,
+  "description": "The terrain kinds of the first wilderness. Room text lines, typical objects and map glyphs per biome.",
+  "entries": [
+    {
+      "id": "lake",
+      "label": "deep water",
+      "passable": false,
+      "regionWord": "Mere",
+      "glyph": "~",
+      "tags": [
+        "water",
+        "impassable"
+      ]
+    },
+    {
+      "id": "peak",
+      "label": "sheer peak",
+      "passable": false,
+      "regionWord": "Peaks",
+      "glyph": "A",
+      "tags": [
+        "rock",
+        "impassable"
+      ]
+    },
+    {
+      "id": "shore",
+      "label": "lakeshore",
+      "passable": true,
+      "regionWord": "Mere",
+      "water": true,
+      "glyph": ",",
+      "tags": [
+        "water",
+        "open"
+      ],
+      "lines": [
+        "Small waves lap at a pebbled shore.",
+        "You stand at the edge of a wide, still lake.",
+        "Reeds and driftwood line the water's edge."
+      ],
+      "more": [
+        "Gulls cry far out over the water.",
+        "The water is clear and very cold.",
+        "Wet stones shine along the tideline."
+      ],
+      "objects": [
+        "shell",
+        "driftwood",
+        "stone",
+        "reed",
+        "feather"
+      ]
+    },
+    {
+      "id": "meadow",
+      "label": "meadow",
+      "passable": true,
+      "regionWord": "Downs",
+      "glyph": "\"",
+      "tags": [
+        "grass",
+        "open"
+      ],
+      "lines": [
+        "Long grass moves around you in slow waves.",
+        "You stand in an open meadow, the grass knee-high and full of seed heads.",
+        "A wide meadow rolls away on every side."
+      ],
+      "more": [
+        "Crickets tick somewhere close.",
+        "Small flowers dot the ground.",
+        "A faint path has been pressed into the grass.",
+        "The wind smells of hay."
+      ],
+      "objects": [
+        "flower",
+        "stone",
+        "feather",
+        "flower",
+        "bone",
+        "boulder"
+      ]
+    },
+    {
+      "id": "heath",
+      "label": "heath",
+      "passable": true,
+      "regionWord": "Heath",
+      "glyph": ";",
+      "tags": [
+        "scrub",
+        "open"
+      ],
+      "lines": [
+        "Low heather and gorse cover the ground.",
+        "You are on an open heath, the soil thin and stony.",
+        "Brown heather stretches away under a wide sky."
+      ],
+      "more": [
+        "A lone bird circles high above.",
+        "The ground crunches underfoot.",
+        "Wind hums through the gorse."
+      ],
+      "objects": [
+        "stone",
+        "bone",
+        "feather",
+        "flint",
+        "boulder"
+      ]
+    },
+    {
+      "id": "scrub",
+      "label": "dry scrubland",
+      "passable": true,
+      "regionWord": "Barrens",
+      "glyph": ":",
+      "tags": [
+        "dry",
+        "open"
+      ],
+      "lines": [
+        "Dry scrub and pale grass cling to cracked earth.",
+        "Thorny bushes grow in clumps across dusty ground.",
+        "The land here is dry and the sun feels close."
+      ],
+      "more": [
+        "Lizards flick away from your feet.",
+        "Dust rises with every step.",
+        "Bleached roots twist out of the soil."
+      ],
+      "objects": [
+        "bone",
+        "stone",
+        "flint",
+        "stick",
+        "boulder"
+      ]
+    },
+    {
+      "id": "woods",
+      "label": "open woodland",
+      "passable": true,
+      "regionWord": "Wood",
+      "glyph": "t",
+      "tags": [
+        "trees"
+      ],
+      "lines": [
+        "Birch and hazel grow in a loose, bright wood.",
+        "You are among scattered trees, light falling in patches.",
+        "Slender trees stand apart here, the ground soft with leaves."
+      ],
+      "more": [
+        "A woodpecker knocks somewhere above.",
+        "Leaves turn slowly as they fall.",
+        "Bracken brushes your knees."
+      ],
+      "objects": [
+        "stick",
+        "pinecone",
+        "mushroom",
+        "feather",
+        "stump",
+        "log"
+      ],
+      "thick": true
+    },
+    {
+      "id": "forest",
+      "label": "deep forest",
+      "passable": true,
+      "regionWord": "Forest",
+      "glyph": "T",
+      "tags": [
+        "trees",
+        "dense"
+      ],
+      "lines": [
+        "Old trees crowd close, their trunks dark with moss.",
+        "The forest is dense here and the air is cool and still.",
+        "Roots knot the ground between towering pines."
+      ],
+      "more": [
+        "Something moves quietly in the undergrowth.",
+        "Very little light reaches the ground.",
+        "The smell of resin is heavy in the air."
+      ],
+      "objects": [
+        "pinecone",
+        "mushroom",
+        "stick",
+        "mushroom",
+        "stump",
+        "log"
+      ],
+      "thick": true
+    },
+    {
+      "id": "marsh",
+      "label": "marsh",
+      "passable": true,
+      "regionWord": "Fen",
+      "water": true,
+      "glyph": "%",
+      "tags": [
+        "water",
+        "wet"
+      ],
+      "lines": [
+        "Reeds rise around pools of black water.",
+        "The ground is soft and sucks at your feet.",
+        "Mist hangs over a marshy hollow."
+      ],
+      "more": [
+        "Frogs fall silent as you pass.",
+        "Bubbles rise lazily from the mud.",
+        "A heron watches you without moving."
+      ],
+      "objects": [
+        "reed",
+        "mushroom",
+        "feather",
+        "reed",
+        "stick"
+      ]
+    },
+    {
+      "id": "hills",
+      "label": "grassy hills",
+      "passable": true,
+      "regionWord": "Hills",
+      "glyph": "n",
+      "tags": [
+        "grass",
+        "high"
+      ],
+      "lines": [
+        "You stand on a grassy hillside with a long view.",
+        "Rounded hills fold away into the distance.",
+        "Sheep tracks wind across the slope."
+      ],
+      "more": [
+        "Cloud shadows race over the slopes.",
+        "A skylark sings overhead.",
+        "The turf is short and springy."
+      ],
+      "objects": [
+        "stone",
+        "flint",
+        "flower",
+        "bone",
+        "boulder"
+      ]
+    },
+    {
+      "id": "crags",
+      "label": "rocky crags",
+      "passable": true,
+      "regionWord": "Crags",
+      "glyph": "^",
+      "tags": [
+        "rock",
+        "high"
+      ],
+      "lines": [
+        "Grey rock breaks through thin turf.",
+        "You pick your way over broken crags.",
+        "Wind-bent shrubs cling to rocky ledges."
+      ],
+      "more": [
+        "Loose scree clatters below you.",
+        "A hawk hangs on the wind.",
+        "Lichen paints the rocks orange and grey."
+      ],
+      "objects": [
+        "stone",
+        "flint",
+        "boulder",
+        "feather",
+        "bone"
+      ],
+      "thick": true,
+      "blockedText": "A tumble of rock"
+    },
+    {
+      "id": "snow",
+      "label": "snowfield",
+      "passable": true,
+      "regionWord": "Snows",
+      "glyph": "*",
+      "tags": [
+        "cold",
+        "high"
+      ],
+      "lines": [
+        "Old snow lies in drifts between the rocks.",
+        "Everything here is white and quiet.",
+        "A cold wind drives powder across the snow."
+      ],
+      "more": [
+        "Your breath clouds in the air.",
+        "Tracks of some small animal cross the snow.",
+        "The snow creaks under your weight."
+      ],
+      "objects": [
+        "stone",
+        "bone",
+        "boulder",
+        "feather"
+      ]
+    },
+    {
+      "id": "cave",
+      "label": "cave",
+      "passable": true,
+      "regionWord": "Deeps",
+      "glyph": "c",
+      "tags": [
+        "underground",
+        "dark"
+      ],
+      "lines": [
+        "You are in a low cave that smells of wet stone.",
+        "Water drips somewhere in the dark.",
+        "The passage narrows, its walls glittering faintly."
+      ],
+      "more": [
+        "Your steps echo back from far away.",
+        "The air is still and cold.",
+        "Pale roots hang from the ceiling."
+      ],
+      "objects": [
+        "crystal",
+        "stone",
+        "bone",
+        "crystal"
+      ]
+    },
+    {
+      "id": "barrow",
+      "label": "barrow passage",
+      "passable": true,
+      "regionWord": "Barrow",
+      "glyph": "b",
+      "tags": [
+        "underground",
+        "dark",
+        "old"
+      ],
+      "lines": [
+        "A passage lined with flat stones runs into the dark.",
+        "You are inside the barrow. The air is dry and old."
+      ],
+      "more": [
+        "Faded marks cover the wall stones.",
+        "Dust lies thick and undisturbed."
+      ],
+      "objects": [
+        "bone",
+        "coin",
+        "ribbon"
+      ]
+    },
+    {
+      "id": "canopy",
+      "label": "treetop",
+      "passable": true,
+      "regionWord": "",
+      "glyph": "t",
+      "tags": [
+        "high",
+        "trees"
+      ],
+      "lines": [
+        "You cling to the upper branches of a great tree, high above the ground."
+      ],
+      "more": [],
+      "objects": [
+        "feather",
+        "pinecone"
+      ]
+    },
+    {
+      "id": "towertop",
+      "label": "tower top",
+      "passable": true,
+      "regionWord": "",
+      "glyph": "^",
+      "tags": [
+        "high",
+        "built"
+      ],
+      "lines": [
+        "You stand on the broken top of the tower, wind tugging at you."
+      ],
+      "more": [],
+      "objects": [
+        "stone",
+        "feather"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/moderation.schema.json",
+  "pack": "core",
+  "kind": "moderation",
+  "since": 1,
+  "description": "Words that can't appear in player-written names and carvings. A word matches a whole word or the start of one, ignoring case, accents and common letter swaps; words of 5 letters or more also match with the spaces taken out. Operators add lists here; never remove a word to make old text visible again, use a moderate delta instead.",
+  "entries": [
+    {
+      "id": "core-blocklist",
+      "words": [
+        "fuck",
+        "cunt",
+        "nigger",
+        "faggot",
+        "retard",
+        "kike",
+        "spic",
+        "chink",
+        "tranny"
+      ]
+    }
+  ]
+}

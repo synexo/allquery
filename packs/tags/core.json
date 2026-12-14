@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 1,
+  "description": "Genre-neutral concepts. Things and places carry open sets of these; code ignores tags it does not know.",
+  "entries": [
+    {
+      "id": "animal"
+    },
+    {
+      "id": "built"
+    },
+    {
+      "id": "cloth"
+    },
+    {
+      "id": "cold"
+    },
+    {
+      "id": "container"
+    },
+    {
+      "id": "currency"
+    },
+    {
+      "id": "dark"
+    },
+    {
+      "id": "dense"
+    },
+    {
+      "id": "dry"
+    },
+    {
+      "id": "fire"
+    },
+    {
+      "id": "fixture"
+    },
+    {
+      "id": "flammable"
+    },
+    {
+      "id": "floats"
+    },
+    {
+      "id": "fungus"
+    },
+    {
+      "id": "grass"
+    },
+    {
+      "id": "heavy"
+    },
+    {
+      "id": "high"
+    },
+    {
+      "id": "impassable"
+    },
+    {
+      "id": "large"
+    },
+    {
+      "id": "leather"
+    },
+    {
+      "id": "light"
+    },
+    {
+      "id": "light-source"
+    },
+    {
+      "id": "loose"
+    },
+    {
+      "id": "metal"
+    },
+    {
+      "id": "mineral"
+    },
+    {
+      "id": "old"
+    },
+    {
+      "id": "open"
+    },
+    {
+      "id": "paper"
+    },
+    {
+      "id": "plant"
+    },
+    {
+      "id": "readable"
+    },
+    {
+      "id": "rock"
+    },
+    {
+      "id": "rooted"
+    },
+    {
+      "id": "scrub"
+    },
+    {
+      "id": "sharp"
+    },
+    {
+      "id": "small"
+    },
+    {
+      "id": "stone"
+    },
+    {
+      "id": "tallow"
+    },
+    {
+      "id": "trees"
+    },
+    {
+      "id": "underground"
+    },
+    {
+      "id": "water"
+    },
+    {
+      "id": "water-source"
+    },
+    {
+      "id": "wet"
+    },
+    {
+      "id": "wood"
+    }
+  ]
+}
