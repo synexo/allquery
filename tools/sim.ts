@@ -29,6 +29,8 @@ export interface BotState {
   exits: string[];
   r: () => number;
   verbs: VerbDef[];
+  /** A bot's own notes between turns (a heading to follow, a plan). */
+  memo: Record<string, string>;
 }
 
 export type Bot = (s: BotState) => string;
@@ -69,7 +71,56 @@ const chaos: Bot = (s) => {
   return word + ' ' + (s.nouns.length && x < 0.8 ? pick(s.r, s.nouns) : pick(s.r, ['stone', 'it', 'all', 'everything', 'nothing', 'you', 'water']));
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos };
+const lastText = (s: BotState, style?: string) => (s.last?.messages ?? []).filter((m) => m.kind === 'text' && (!style || m.style === style)).map((m) => (m as { text: string }).text);
+
+/**
+ * The guided newcomer: reads only the text a screen reader would read, follows
+ * the guide's tips and taps suggestions. If this bot cannot finish the guided
+ * first hour, a text-only player cannot either.
+ */
+const guided: Bot = (s) => {
+  const opts = (s.last?.messages ?? []).flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : []));
+  if (opts.length && s.r() < 0.5) return pick(s.r, opts);
+  const tip = lastText(s, 'hint').join(' ').toLowerCase();
+  const npc = lastText(s, 'npc').join(' ');
+  if (tip.includes('examine') && s.nouns.length) return 'examine ' + pick(s.r, s.nouns);
+  if (tip.includes('take') && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (tip.includes('read')) return 'read ' + (s.nouns.length ? pick(s.r, s.nouns) : 'note');
+  if (tip.includes('inventory')) return 'inventory';
+  if (tip.includes('map')) return 'map';
+  if (tip.includes('where is')) return pick(s.r, ['where is the village', 'where is water', 'where is the market']);
+  if (npc && /is here\./.test(npc)) { delete s.memo.heading; return s.r() < 0.5 ? 'talk' : 'ask about ' + pick(s.r, ['here', 'home', 'the road', 'water', 'the past', 'the market']); }
+  const told = lastText(s).join(' ').match(/to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
+  if (told) s.memo.heading = told[1]!.replace('-', '');
+  if (s.memo.heading && s.exits.length && s.r() < 0.8) {
+    const want = s.exits.filter((d) => (s.memo.heading!.includes('north') && d === 'n') || (s.memo.heading!.includes('south') && d === 's') || (s.memo.heading!.includes('east') && d === 'e') || (s.memo.heading!.includes('west') && d === 'w'));
+    if (want.length) return 'go ' + pick(s.r, want);
+  }
+  if ((tip.includes('walk') || tip.includes('north')) && s.exits.length) return 'go ' + pick(s.r, s.exits);
+  if (tip.includes('talk') || tip.includes('ask')) return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+  if (s.exits.length && s.r() < 0.6) return 'go ' + pick(s.r, s.exits);
+  return pick(s.r, ['look', 'help', 'inventory', 'map']);
+};
+
+/** Seeks people and asks them everything: tests what people know, and that they never know too much. */
+const talker: Bot = (s) => {
+  const npc = lastText(s).some((t) => /is here\.$/.test(t));
+  if (npc || s.r() < 0.15) return pick(s.r, ['talk', 'ask about here', 'ask about home', 'ask about the road', 'ask about water', 'ask about the past',
+    'ask about the war', 'ask about healers', 'ask about money', 'ask about danger', 'ask about who rules', 'ask about gods', 'ask about ' + (s.nouns[0] ?? 'stones'),
+    'ask about the moon', 'ask about yourself', 'ask about the market', 'ask about the village', 'where is the village', 'where is water']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Picks things up and does things to them: burn, cut, break, light, douse, fill, empty. Tests action rules and conservation. */
+const crafter: Bot = (s) => {
+  const x = s.r();
+  if (x < 0.25 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (x < 0.7) return pick(s.r, ['burn ', 'cut ', 'break ', 'light ', 'douse ', 'fill ', 'empty ', 'examine ']) + (s.nouns.length && s.r() < 0.6 ? pick(s.r, s.nouns) : pick(s.r, ['stick', 'flask', 'note', 'cloth', 'lamp', 'herb', 'bottle', 'rag']));
+  if (x < 0.8) return pick(s.r, ['inventory', 'look', 'drop all', 'help burn']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'search';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter };
 
 export interface SimOptions {
   registry: Registry;
@@ -88,6 +139,8 @@ export interface SimReport {
   rooms: number; deltas: number; carried: number; unknownWords: number;
   created: Record<string, number>;
   failures: string[];
+  /** The guided first hour: which goals the player finished, and whether the guide is done. */
+  guide: { done: string[]; off: boolean } | null;
 }
 
 function textOf(m: Message[]): string { return m.filter((x) => x.kind === 'text').map((x) => (x as { text: string }).text).join('\n'); }
@@ -114,8 +167,12 @@ function checkTurn(r: TurnResult, input: string, fail: (m: string) => void): voi
     if (m.kind === 'text') {
       if (typeof m.text !== 'string' || !m.text.trim()) fail('empty text message for "' + input + '"');
       if (/undefined|NaN|\[object /.test(m.text)) fail('broken text for "' + input + '": ' + m.text);
+      if (/\{\w*\}/.test(m.text)) fail('unfilled slot in text for "' + input + '": ' + m.text);
+      if (m.style === 'suggest' && !m.options?.length) fail('a suggestion with nothing to tap for "' + input + '"');
+      for (const o of m.options ?? []) if (!o.trim() || o.length > 80) fail('a broken suggestion for "' + input + '": ' + JSON.stringify(o));
     } else if (m.kind === 'scene') {
       if (!m.scene || typeof m.scene.biome !== 'string') fail('scene without a biome for "' + input + '"');
+      if (typeof m.alt !== 'string' || m.alt.length < 10) fail('a picture with no words for screen readers after "' + input + '"');
     } else fail('unknown message kind ' + (m as { kind: string }).kind);
   }
   const s = r.status;
@@ -143,7 +200,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   const fail = (m: string) => { if (failures.length < 50) failures.push(m); };
   const bot = BOTS[o.bot];
   if (!bot) throw new Error('No bot "' + o.bot + '". Bots: ' + Object.keys(BOTS).join(', '));
-  const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs') };
+  const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs'), memo: {} };
   const clock = manualClock();
   let saved: Save | null = null;
   let send: (s: string) => Promise<TurnResult>;
@@ -198,6 +255,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   const report: SimReport = {
     seed: o.seed, bot: o.bot, turns: o.turns, rooms: rooms.size,
     deltas: finalSave ? finalSave.deltas.length : 0, carried, unknownWords: unknown, created: c.created, failures,
+    guide: core?.game().player.guide ? { done: [...core.game().player.guide!.done], off: !!core.game().player.guide!.off } : null,
   };
   // world and economy stats must stay in sane ranges
   const createdTotal = Object.values(c.created).reduce((a, b) => a + b, 0);

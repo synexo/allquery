@@ -8,6 +8,11 @@
  *   npx tsx scripts/operator.ts <session-id> <seed> hide <delta-id> --as <name> --reason "..."
  *   npx tsx scripts/operator.ts <session-id> <seed> replace <delta-id> <text> --as <name> --reason "..."
  *   npx tsx scripts/operator.ts <session-id> <seed> revert-player <player-id> --as <name> --reason "..."
+ *   npx tsx scripts/operator.ts <session-id> <seed> revert-since <ISO time> --as <name> --reason "..."
+ *   npx tsx scripts/operator.ts <session-id> <seed> freeze|unfreeze <player-id> --as <name> --reason "..."
+ *   npx tsx scripts/operator.ts <session-id> <seed> move <x,y,z> --as <name> --reason "..."
+ *   npx tsx scripts/operator.ts <session-id> <seed> live "<voice>" "<words>" --as <name> --reason "..."
+ *   npx tsx scripts/operator.ts <session-id> <seed> gaps
  *
  * ALLQUERY_DATA picks the data folder (default ./data). Stop the server first,
  * or it may overwrite the file (a live console is stage 2).
@@ -16,7 +21,8 @@ import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
-import { audit, inspect, moderate, reports, revert, revertPlayer } from '../server/operator.js';
+import { audit, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
+import { inBounds } from '../engine/index.js';
 
 const args = process.argv.slice(2);
 const flag = (n: string) => { const i = args.indexOf('--' + n); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -48,5 +54,21 @@ switch (cmd) {
   case 'hide': write(moderate(save, a!, 'hide', operator ?? '', reason), 'hide', a!); break;
   case 'replace': write(moderate(save, a!, 'replace', operator ?? '', reason, b), 'replace', a!); break;
   case 'revert-player': write(revertPlayer(save, a!, operator ?? '', reason), 'revert-player', a!); break;
+  case 'revert-since': {
+    const t = Date.parse(a ?? '');
+    if (!Number.isFinite(t)) { console.error('Give a time like 2026-12-14T06:00:00Z.'); process.exit(2); }
+    write(revertSince(save, t, operator ?? '', reason), 'revert-since', a!);
+    break;
+  }
+  case 'freeze': write(freeze(save, a!, true, operator ?? '', reason), 'freeze', a!); break;
+  case 'unfreeze': write(freeze(save, a!, false, operator ?? '', reason), 'unfreeze', a!); break;
+  case 'move': {
+    const to = (a ?? '').split(',').map(Number) as [number, number, number];
+    if (to.length !== 3 || to.some((n) => !Number.isInteger(n)) || !inBounds(to[0], to[1], to[2])) { console.error('Give an address inside the world, like 3,-4,0.'); process.exit(2); }
+    write(movePlayer(save, to, operator ?? '', reason), 'move', a!);
+    break;
+  }
+  case 'live': write(liveEvent(save, a ?? '', b ?? '', operator ?? '', reason), 'live', (a ?? '') + ': ' + (b ?? '')); break;
+  case 'gaps': console.log(JSON.stringify(gapsReport(save), null, 2)); break;
   default: console.error('Unknown command ' + cmd); process.exit(2);
 }

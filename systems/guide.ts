@@ -43,7 +43,9 @@ function locate(c: GameContext, i: Intent): Line[] {
 
 /** alias <phrase> = <command>: a phrase this player chose maps to a real command, for them only. */
 function alias(c: GameContext, i: Intent): Line[] {
-  const m = /^\s*(.+?)\s*(?:=|\bmeans\b|\bas\b)\s*(.+?)\s*$/i.exec(i.text);
+  // the raw line keeps the "=" that the parser drops; the first word is "alias" itself
+  const body = i.raw.trim().replace(/^\S+\s*/, '');
+  const m = /^\s*(.+?)\s*(?:=|\bmeans\b|\bas\b)\s*(.+?)\s*$/i.exec(body);
   const list = [...c.aliases()];
   if (!m) return say(list.length ? 'Your aliases: ' + list.map(([p, cmd]) => '"' + p + '" means "' + cmd + '"').join('; ') + '.' : 'Make your own words for commands, for example: alias peek = look');
   const phrase = c.aliasKey(m[1]!), command = m[2]!.trim();

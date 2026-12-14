@@ -133,6 +133,20 @@
         "I know nothing about {topic}.",
         "You will have to ask someone else about {topic}."
       ]
+    },
+    {
+      "id": "dlg.water.here",
+      "options": [
+        "You are standing at the {water}. Help yourself.",
+        "Water? You're at the {water}. Drink."
+      ]
+    },
+    {
+      "id": "dlg.water.near",
+      "options": [
+        "Water? The {water} is just to the {dir}.",
+        "There is the {water}, just to the {dir}. Drink your fill."
+      ]
     }
   ]
 }

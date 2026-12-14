@@ -82,6 +82,10 @@
               "things",
               "readable"
             ]
+          },
+          "away": {
+            "type": "string",
+            "description": "When this step needs a person and none is here: a hint that points toward the nearest settlement. {dir} and {dist} are filled in; the settlement becomes known."
           }
         },
         "additionalProperties": true

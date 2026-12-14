@@ -4,9 +4,10 @@
  * distrust admin power whatever admins do (Koster's laws), so nothing an
  * operator does is silent.
  *
- * Stage 1 has the building blocks (inspect an address, revert a delta, hide or
- * replace player text, list reports) and a command-line console
- * (scripts/operator.ts). Freeze, move player and live events come in stage 2.
+ * Inspect an address, revert a delta (or everything a player did, or everything
+ * since a time), hide or replace player text, list reports, freeze or move a
+ * player, run a live event in character, and read the gap log. The console is
+ * scripts/operator.ts; a live console in the server comes with accounts.
  */
 import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -62,4 +63,45 @@ export function revertPlayer(save: Save, player: string, operator: string, reaso
 
 export function reports(save: Save): Delta[] {
   return save.deltas.filter((d) => d.op === 'report');
+}
+
+/** Undo every player change made at or after a world-clock time (rollback after an exploit). Pins and operator deltas stay. */
+export function revertSince(save: Save, since: number, operator: string, reason: string, clock: Clock = systemClock): Save {
+  let out = save;
+  const done = new Set(save.deltas.filter((d) => d.op === 'revert').map((d) => (d as { target?: string }).target));
+  for (const d of save.deltas) {
+    if (!d.did || d.op === 'pin' || d.op === 'revert' || String(d.by).startsWith('op:') || done.has(d.did)) continue;
+    if (typeof d.t === 'number' && d.t >= since) out = revert(out, d.did, operator, reason, clock);
+  }
+  return out;
+}
+
+/** Hold a player still (on) or let them go (off). A frozen player can look but not act. */
+export function freeze(save: Save, player: string, on: boolean, operator: string, reason: string, clock: Clock = systemClock): Save {
+  return { ...save, deltas: [...save.deltas, opDelta(save, { op: 'freeze', player, on, reason }, operator, clock)] };
+}
+
+/** Move the player to an address (a stuck or trapped player). The delta records where from. */
+export function movePlayer(save: Save, to: [number, number, number], operator: string, reason: string, clock: Clock = systemClock): Save {
+  const from = save.player.pos;
+  const next = { ...save, player: { ...save.player, pos: to }, deltas: [...save.deltas, opDelta(save, { op: 'relocate', player: save.player.id, from, to, reason }, operator, clock)] };
+  return next;
+}
+
+/** A live event, spoken in character (a deity, a faction), recorded as canon. Players hear it within a world day. */
+export function liveEvent(save: Save, voice: string, text: string, operator: string, reason: string, clock: Clock = systemClock): Save {
+  if (!voice.trim() || !text.trim()) throw new Error('A live event needs a voice and words.');
+  return { ...save, deltas: [...save.deltas, opDelta(save, { op: 'live', voice: voice.trim(), text: text.trim(), reason }, operator, clock)] };
+}
+
+/** The gap log, grouped: what players typed or asked that the game answered badly, most common first. */
+export function gapsReport(save: Save): { kind: string; text: string; count: number; last: string }[] {
+  const by = new Map<string, { kind: string; text: string; count: number; last: string }>();
+  for (const g of save.gaps ?? []) {
+    const k = g.kind + '|' + g.text.toLowerCase();
+    const e = by.get(k) ?? { kind: g.kind, text: g.text.toLowerCase(), count: 0, last: g.at };
+    e.count++; e.last = g.at;
+    by.set(k, e);
+  }
+  return [...by.values()].sort((a, b) => b.count - a.count || (a.text < b.text ? -1 : 1));
 }

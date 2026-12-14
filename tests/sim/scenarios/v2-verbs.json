@@ -1,0 +1,25 @@
+{
+  "name": "version 2 verbs: rules, advisor, aliases, hints, map in words",
+  "seed": "allquery-1",
+  "steps": [
+    { "send": "look", "expect": ["Ulton Crags", "torn note"] },
+    { "send": "help burn", "expect": ["Burn works on things that are flammable"] },
+    { "send": "burn note", "expect": ["You have nothing burning to set it alight with."] },
+    { "send": "break boulder", "expect": ["You can't break the lichened boulder."] },
+    { "send": "fill note", "expect": ["You can't fill the torn note."] },
+    { "send": "douse note", "expect": ["You can't douse the torn note."] },
+    { "send": "where is water", "expect": ["You don't know where to find water."] },
+    { "send": "alias peek = look", "expect": ["From now on, \"peek\" means \"look\" for you."] },
+    { "send": "peek", "expect": ["Ulton Crags"] },
+    { "send": "alias look = take", "expect": ["already means something"] },
+    { "send": "alias zz = frobnicate", "expect": ["isn't a command I know"] },
+    { "send": "unalias peek", "expect": ["means nothing special any more"] },
+    { "send": "peek", "expect": ["I don't know the word \"peek\"."] },
+    { "send": "nroth", "expect": ["Did you mean NORTH?", "You could try: go north."] },
+    { "send": "tkae flint", "expect": ["You could try: take the flint"] },
+    { "send": "take dragon", "expect": ["You see no dragon here."], "expectNot": ["You could try"] },
+    { "send": "hints off", "expect": ["Hints are off."] },
+    { "send": "map", "expect": ["Around you:", "# a settlement"] },
+    { "send": "hints on", "expect": ["Hints are on."] }
+  ]
+}

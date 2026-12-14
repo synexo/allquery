@@ -59,7 +59,8 @@
         "ask"
       ],
       "hint": "Someone is here. Say hello with talk.",
-      "when": "actor"
+      "when": "actor",
+      "away": "Smoke rises {dist} to the {dir}: people live that way. Walk toward it, and type where is the village to keep your bearings."
     },
     {
       "id": "ask",

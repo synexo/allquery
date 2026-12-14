@@ -7,7 +7,7 @@
  */
 import { createWorld, REGION_SIZE, type Thing, type World } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
-import { systemClock, worldHour, phaseOf, type Clock } from './clock.js';
+import { systemClock, worldHour, phaseOf, realMsFor, type Clock } from './clock.js';
 import type { Secrets } from './secrets.js';
 import { createParser, isError, type Intent, type Parser } from './grammar.js';
 import type { Registry } from './packs.js';
@@ -34,11 +34,18 @@ export interface Player {
   woke: boolean;
   /** Places this player has been told about or read of (index entry ids). Seen places count by themselves. */
   known?: Record<string, 1>;
+  /** Live events (operator deltas) this player has already been shown. */
+  heard?: Record<string, 1>;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
-  guide?: { done: string[]; shown: number; last: number; off?: boolean };
+  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[] };
 }
 
 /** A line the game could not answer well, for designers (the gap log). Never world state. */
+/** A live event is heard by players who come within one world day of it (world minutes). */
+const LIVE_HEARD_FOR = 24 * 60;
+/** What a frozen player may still do: only verbs that change nothing. */
+const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
+
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
 
@@ -273,6 +280,26 @@ export function createGame(save: Save, opts: GameOptions) {
     return out;
   }
 
+  /** Is this player held still by an operator? The latest freeze delta for them decides. */
+  function frozen(): boolean {
+    let on = false;
+    for (const d of store.log) if (d.op === 'freeze' && (d as { player?: string }).player === player.id) on = !!(d as { on?: boolean }).on;
+    return on;
+  }
+
+  /** Live events an operator ran in character (as a deity or a faction). Canon: recorded in the log; each player hears each once. */
+  function liveEvents(): Line[] {
+    const out: Line[] = [];
+    for (const d of store.log) {
+      if (d.op !== 'live' || !d.did || player.heard?.[d.did]) continue;
+      if (typeof d.t === 'number' && clock.now() - d.t > realMsFor(LIVE_HEARD_FOR)) continue;
+      const e = d as unknown as { voice: string; text: string };
+      (player.heard ??= {})[d.did] = 1;
+      out.push({ t: 'event', s: e.voice + ': "' + e.text + '"' });
+    }
+    return out;
+  }
+
   /** Rooms the player has seen at ground level, in a fixed order (oldest regions first). */
   function seenGroundRooms(): string[] {
     return Object.keys(player.seen).filter((k) => k.endsWith(',0')).sort();
@@ -338,7 +365,12 @@ export function createGame(save: Save, opts: GameOptions) {
         return { lines: out, queries: Q };
       }
     }
+    out.push(...liveEvents());
     for (const p of parsed.slice(0, 5)) {
+      if (!isError(p) && !p.meta && frozen() && !FROZEN_VERBS.has(p.verb)) {
+        out.push({ t: 'dim', s: 'The world holds you still for a moment while its keepers look into something. You can look around, but not act.' });
+        continue;
+      }
       if (isError(p)) {
         out.push({ t: 'text', s: 'I don\'t know the word "' + p.word + '".' + (p.suggestions.length ? ' Did you mean ' + list(p.suggestions.map((s) => s.toUpperCase())).replace(' and ', ' or ') + '?' : ' Type help for ideas.') });
         if (version >= 2) { gap('unmatched', p.raw); out.push(...advise(ctx, p.raw, null)); }
@@ -373,8 +405,22 @@ export function createGame(save: Save, opts: GameOptions) {
     };
   }
 
+  /** The picture in words: the same facts the picture is drawn from, for screen readers and text-only clients. */
+  function sceneAlt(): string {
+    const [x, y, z] = pos(), rm = W.room(x, y, z), B = W.biomeDef(rm.biome), ph = phase();
+    let s = 'A picture of ' + (z < 0 ? 'a dark place underground' : B.label.toLowerCase()) + (z === 0 && ph !== 'day' ? ' at ' + ph : '');
+    if (rm.site && z === 0) s += ', with ' + an(rm.site.name);
+    if (rm.settlement) s += rm.settlement.square ? ', at the heart of ' + rm.settlement.name : ', among the houses of ' + rm.settlement.name;
+    else if (rm.road) s += ', with a road running through';
+    s += '.';
+    const objs = roomThings(key());
+    if (objs.length) s += ' In it: ' + things(objs) + '.';
+    if (rm.actor) s += ' ' + rm.actor.name + ' stands there.';
+    return s;
+  }
+
   return {
-    command, scene, world: W, store, player, version, parser, ctx,
+    command, scene, sceneAlt, world: W, store, player, version, parser, ctx,
     deltaCount: () => store.changeCount(),
     address: () => { const [x, y, z] = pos(), R = W.regionOf(x, y); return { region: R.name, rx: R.rx, ry: R.ry, x, y, z, v: R.v }; },
     save: (): Save => ({ format: SAVE_FORMAT, seed: save.seed, player: structuredClone(player), deltas: store.toJSON(), ...(gaps.length ? { gaps: structuredClone(gaps) } : {}) }),

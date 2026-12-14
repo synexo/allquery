@@ -89,12 +89,33 @@ function mapView(c: GameContext): Line[] {
       if (x === px && y === py) { row += '@'; continue; }
       const near = Math.max(Math.abs(x - px), Math.abs(y - py)) <= 1;
       if (!c.player.seen[x + ',' + y + ',0'] && !near) { row += ' '; continue; }
-      row += W.siteAt(x, y) ? 'o' : W.biomeDef(W.biomeAt(x, y)).glyph ?? '?';
+      const v2 = c.version >= 2 && W.regionOf(x, y).v >= 2;
+      row += v2 && W.places.settlementAt(x, y) ? '#' : v2 && W.places.roadAt(x, y) ? '+' : W.siteAt(x, y) ? 'o' : W.biomeDef(W.biomeAt(x, y)).glyph ?? '?';
     }
     rows.push(row);
   }
   c.q('map(visited rooms + terrain field)');
-  return [{ t: 'pre', s: rows.join('\n') }, { t: 'dim', s: '@ you  o a site  " meadow  t woods  T forest  n hills  ^ crags  ~ water' + (pz !== 0 ? '  (you are ' + (pz < 0 ? 'below' : 'above') + ' ground)' : '') }];
+  const out: Line[] = [{ t: 'pre', s: rows.join('\n') }, { t: 'dim', s: '@ you  o a site' + (c.version >= 2 ? '  # a settlement  + a road' : '') + '  " meadow  t woods  T forest  n hills  ^ crags  ~ water' + (pz !== 0 ? '  (you are ' + (pz < 0 ? 'below' : 'above') + ' ground)' : '') }];
+  if (c.version >= 2) out.push({ t: 'text', s: mapSummary(c) });
+  return out;
+}
+
+const AROUND: [number, number, string][] = [[0, 1, 'north'], [1, 0, 'east'], [0, -1, 'south'], [-1, 0, 'west']];
+
+/** The map in words, for players who listen rather than look: what lies each way, and the places they know of nearby. */
+function mapSummary(c: GameContext): string {
+  const [px, py] = c.pos(), W = c.world, parts: string[] = [];
+  const by = new Map<string, string[]>();
+  for (const [dx, dy, word] of AROUND) {
+    const label = W.biomeDef(W.biomeAt(px + dx, py + dy)).label.toLowerCase();
+    by.set(label, [...(by.get(label) ?? []), word]);
+  }
+  for (const [label, ways] of by) parts.push(ways.length === 4 ? label + ' all round' : label + ' to the ' + list(ways));
+  let s = 'Around you: ' + list(parts) + '.';
+  const seen = c.player.seen, known = c.player.known ?? {};
+  const places = W.places.near(px, py, 1).filter((e) => e.type !== 'history' && e.d > 0 && (known[e.id] || seen[e.x + ',' + e.y + ',0'])).slice(0, 3);
+  if (places.length) s += ' ' + list(places.map((e) => e.name + ', ' + distWord(e.d) + ' to the ' + compass(e.x - px, e.y - py))) + '.';
+  return s;
 }
 
 /** Words for a rule's tags in help ("flammable things", "needs fire"). */

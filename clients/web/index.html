@@ -12,8 +12,15 @@
 <header>
   <h1>Allquery</h1>
   <p class="where"><span id="where">Eyes closed</span> · world <b id="seedname">allquery-1</b> · gen <b id="gen">1</b> · <span id="mode">local</span></p>
+  <button type="button" id="open-settings" class="gear" aria-haspopup="dialog">Settings</button>
 </header>
-<main id="scroll" aria-live="polite">
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Settings</h2>
+  <div id="settings-body"></div>
+  <p class="note">These change only this page, never the world.</p>
+  <button type="button" id="close-settings" class="send">Done</button>
+</dialog>
+<main id="scroll" aria-live="polite" aria-label="What happens">
   <div id="log"></div>
 </main>
 <footer>

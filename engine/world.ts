@@ -326,7 +326,9 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         actor = person(key, pickWeighted(stream(S, 'actor', key, 'person'), people).id, null, bl.top);
       }
     }
-    if (draw(S, 'genre', key, 'air') < G.airChance) fields.air = pick(stream(S, 'genre', key, 'air-line'), G.air);
+    // in borderlands the air can carry the neighbouring genre: the first hint of what lies ahead
+    const AG = bl.border && bl.second && draw(S, 'genre', key, 'air-border') < 0.5 ? reg.require<GenreDef>('genres', bl.second) : G;
+    if (draw(S, 'genre', key, 'air') < AG.airChance) fields.air = pick(stream(S, 'genre', key, 'air-line'), AG.air);
     return { things, actor, fields };
   }
 

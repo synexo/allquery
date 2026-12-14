@@ -28,6 +28,8 @@ const COSTUME: Record<string, string[]> = {
   faith: ['god', 'gods', 'faith', 'pray', 'prayer', 'religion', 'temple'],
 };
 
+const WATER = ['water', 'drink', 'thirsty', 'lake', 'river', 'spring', 'well'];
+
 /** The index entries a person knows: everything within their range of their home region. */
 export function knownEntries(c: GameContext, a: Actor): IndexEntry[] {
   const [hx, hy] = a.homeRegion ?? c.world.regionCoords(...(c.pos().slice(0, 2) as [number, number]));
@@ -77,13 +79,24 @@ export function askPerson(c: GameContext, a: Actor, topic: string[]): Line[] {
   };
   if (HISTORY.includes(w)) return history(undefined);
   // places: what this person could know
-  const known = knownEntries(c, a).filter((e) => e.type !== 'history' && (e.words.includes(w) || e.name.toLowerCase() === all || e.name.toLowerCase().includes(all)));
+  // water close enough to see: point at it rather than at a far lake
+  if (WATER.includes(w)) {
+    for (const [dx, dy] of [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0]] as const) {
+      const B = W.biomeDef(W.biomeAt(x + dx, y + dy));
+      if (B.water) return reply(cap(say(dx || dy ? 'dlg.water.near' : 'dlg.water.here', { water: B.label.toLowerCase(), dir: compass(dx, dy) }, w)));
+    }
+  }
+  const mine = knownEntries(c, a).filter((e) => e.type !== 'history');
+  // a place asked for by its full name: they know it, or it is beyond them (never a different place that shares a word)
+  const exact = mine.filter((e) => e.name.toLowerCase() === all);
+  if (!exact.length && words.length > 1 && W.places.near(x, y, 8).some((e) => e.type !== 'history' && e.name.toLowerCase() === all)) return reply(say('dlg.place.far', {}, w));
+  const known = exact.length ? exact : mine.filter((e) => e.words.includes(w) || e.name.toLowerCase().includes(all));
   if (known.length) {
     const e = known.sort((p, q) => Math.max(Math.abs(p.x - x), Math.abs(p.y - y)) - Math.max(Math.abs(q.x - x), Math.abs(q.y - y)) || (p.id < q.id ? -1 : 1))[0]!;
     const d = Math.max(Math.abs(e.x - x), Math.abs(e.y - y));
     c.learn([e.id]);
     if (d === 0) return reply('You are standing in it.');
-    let s = say('dlg.place.near', { name: cap(e.name), dist: distWord(d), dir: compass(e.x - x, e.y - y) }, w);
+    let s = cap(say('dlg.place.near', { name: e.name, dist: distWord(d), dir: compass(e.x - x, e.y - y) }, w));
     if (e.trade) s += ' ' + say('dlg.place.trade', { trade: e.trade }, w);
     return reply(s);
   }

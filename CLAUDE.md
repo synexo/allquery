@@ -55,11 +55,43 @@ Read it all before changing anything. When you learn something the next session 
 - **Systems** (`systems/`, API in `engine/systems.ts`): verb and effect handlers. Content stays in packs;
   a system holds only the rules that read it. Two systems may not handle the same verb or effect.
 
+## How the world works (stage 2, generator v2)
+
+- **Version gates**: every v2 draw happens only in regions pinned at v2 or later (`R.v >= 2`), and game
+  features that change play (advisor, guide, people) check the game's `version >= 2`. v1 regions stay
+  byte-identical; `tests/snapshots/v1.json` and `tests/golden/v1.json` prove it.
+- **Genres** (`engine/genre.ts`, `packs/genres/`): eight axes from noise, blended into genres; the strongest
+  wins a place, a close second makes a borderland. `reg.at('genres', v)` keeps old regions' genres fixed.
+- **Places** (`engine/places.ts`): settlements (one chance per region), roads between neighbouring
+  settlements, forces where genres meet, deep history once per world, and a landmark index per region that
+  `where is`, people and books read. Reading a neighbouring region (roads, the index, what people know) pins
+  it, so what a player has been told or walked toward never changes.
+- **Things as tags**: materials imply tags (`packs/materials/`), states add and remove them
+  (`packs/states/`, the `state` prop), and verbs are rules over tags (`packs/actions/`, `systems/actions.ts`).
+  Help for rule verbs is generated from the rules. Writing on books, maps, waystones and terminals is made
+  from real facts, and reading teaches the player those places (`player.known`).
+- **People** (`packs/people/`, `systems/people.ts`): a v2 person has a home and `knows` (regions of knowing).
+  They answer only from the index within that range, never more; the gate test checks it.
+- **Advisor** (`engine/advisor.ts`): after an unknown word or a missing thing, up to three real commands that
+  would work here, as a `suggest` line with `opts` (clients show taps). It never acts by itself.
+- **Guide** (`engine/guide.ts`, `packs/guide/`): first-hour hints that fade, then stop; `hints off|on`.
+  When the next step needs a person, it points toward the nearest settlement.
+- **Gap log** (`save.gaps`): unmatched words, unanswered questions and missing things, for designers
+  (`operator gaps`). Player aliases are `alias` deltas, for that player only.
+- **Operators**: freeze a player (they can look, not act), move a player, live events spoken in character
+  (heard within a world day), revert since a time. All are `op:<name>` deltas plus the audit log.
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
 - `engine/protocol.ts` is the shared protocol: structured scene messages beside the text. Clients render
   messages; they never invent facts. A new client (an app) is a thin renderer over this protocol.
+  Every scene carries `alt` (the picture in words, from the same facts) and suggestions carry `options`
+  (commands to send on a tap). A text-only client needs nothing else.
+- Accessibility is part of every client: the web client has settings for text size, colours (high contrast,
+  blue and orange, light), pictures as words, sound cues, reduced motion and tips (`clients/web/settings.ts`).
+  The map has a spoken summary line. A bot that reads only text must finish the guided first hour
+  (`tests/gate-stage2.test.ts`).
 - Version handshake: `GET /api/hello` gives `{ protocol, generator, packs }`; clients refuse to play a
   mismatched server and say so.
 - `server/` is plain Node with no native modules and paths built with `node:path`, so it runs on Windows and
@@ -97,6 +129,10 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Moderation | `tests/moderation.test.ts` | you add a kind of player text |
 | Server | `tests/server.test.ts` | you add an API call |
 | Simulated play | `tests/sim.test.ts`, `tools/sim.ts` | see below |
+| Action rules | `tests/actions.test.ts` | you add an action rule, material or state |
+| Salience and perceptual difference | `tests/salience.test.ts` | you add anything that makes places remarkable or alike |
+| Stage gates | `tests/gate-stage2.test.ts` | each stage adds its own gate file |
+| Operator tools | `tests/operator.test.ts` | you add an operator action |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -105,7 +141,9 @@ unique, and world stats in sane ranges.
 
 - **Add a scenario**: a JSON file in `tests/sim/scenarios/` (see the README there). Add one for every new verb
   and every bug fixed.
-- **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS`.
+- **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS`. Bots now: explorer,
+  hoarder, chaos, guided (text only, follows tips and taps suggestions), talker (asks people everything),
+  crafter (tries every action rule). `state.memo` keeps a bot's notes between turns.
 - **Add an invariant**: a check in `checkTurn` (every turn) or `checkWorld` (periodic), with a message that
   says what broke. Economy and politics invariants go here as those systems arrive.
 - CI runs scenarios and every bot on two seeds; `ALLQUERY_SIM_TURNS` and `ALLQUERY_SWEEP` raise the counts.
@@ -134,9 +172,9 @@ generation). 3. `npm run lock`. 4. `npm run check`. 5. After a version bump, `np
 | Conservation and anti-duplication | **Done**: atomic transfers, unique delta ids, faucet registry; nightly reconciliation designed (stage 3) |
 | Kill switches | **Done**: `ALLQUERY_DISABLE` turns verbs or effects off |
 | Moderation of player text | **Done** for carvings and names, plus REPORT; chat moderation comes with chat |
-| Operator tools with an audit log | **Done** as a CLI (`server/operator.ts`); live console stage 2 |
-| Structured scene messages | **Done**: `engine/protocol.ts` |
-| Safe newcomer starts | **Partly**: lawful sanctuary start; spreading newcomers over many starts needs shared worlds (stage 7) |
+| Operator tools with an audit log | **Done** as a CLI (`server/operator.ts`): inspect, revert (delta, player, since a time), moderate, freeze, move, live events, gaps; a live web console comes with accounts (stage 7) |
+| Structured scene messages | **Done**: `engine/protocol.ts`, with `alt` text and tappable `options` |
+| Safe newcomer starts | **Partly**: lawful sanctuary start, and the guide steers newcomers toward the nearest settlement; spreading newcomers over many starts needs shared worlds (stage 7) |
 | Rule for shared finite things | **Designed**: `stock: shared|personal` on kinds; enforced when worlds are shared (stage 7) |
 
 ## Decisions already made

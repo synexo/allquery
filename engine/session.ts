@@ -62,7 +62,7 @@ export function createSessionCore(opts: SessionOptions) {
 
   function sceneMessage(): Message {
     const a = game.address();
-    return { kind: 'scene', scene: game.scene(), caption: a.region + ' · ' + a.x + ', ' + a.y + (a.z ? ', ' + a.z : '') };
+    return { kind: 'scene', scene: game.scene(), caption: a.region + ' · ' + a.x + ', ' + a.y + (a.z ? ', ' + a.z : ''), alt: game.sceneAlt() };
   }
 
   /** Turn engine lines into messages, putting a picture just before each room description. */
@@ -72,7 +72,7 @@ export function createSessionCore(opts: SessionOptions) {
     for (const l of lines) {
       if (l.t === 'meta') { meta.push(l); continue; }
       if (l.t === 'title' && !pictured) { messages.push(sceneMessage()); pictured = true; }
-      messages.push({ kind: 'text', style: l.t, text: l.s });
+      messages.push(l.opts?.length ? { kind: 'text', style: l.t, text: l.s, options: l.opts } : { kind: 'text', style: l.t, text: l.s });
     }
     return { messages, meta };
   }

@@ -9,9 +9,10 @@
 import type { GameContext } from './game.js';
 import type { Line } from './systems.js';
 import type { GuideDef } from './types.js';
+import { compass, distWord, fill } from './text.js';
 
 /** Turns to wait between hints, by how many hints have been shown: they fade. */
-export const HINT_GAPS = [0, 1, 1, 2, 3, 4, 6, 8];
+export const HINT_GAPS = [0, 2, 2, 3, 4, 6, 8, 12];
 
 export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const g = (c.player.guide ??= { done: [], shown: 0, last: 0 });
@@ -32,8 +33,27 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
     || (s.when === 'readable' && c.scope().some((x) => x.o.readable))
     || (s.when === 'actor' && !!c.actorHere());
   const next = left.find(fits);
-  if (!next) return [];
+  if (!next) return steer(c, left, g);
   g.shown++;
   g.last = c.player.turn;
   return [{ t: 'hint', s: next.hint }];
+}
+
+/**
+ * Nothing left to learn here: point the newcomer toward people. The nearest
+ * settlement within three regions becomes known (so "where is" finds it), once
+ * per step. This is how the guide steers newcomers into the shared, lived-in band.
+ */
+function steer(c: GameContext, left: GuideDef[], g: NonNullable<GameContext['player']['guide']>): Line[] {
+  const step = left.find((s) => s.away && s.when === 'actor' && !(g.steered ?? []).includes(s.id));
+  if (!step) return [];
+  const [x, y] = c.pos();
+  const town = c.world.places.near(x, y, 3).find((e) => e.type === 'settlement' && e.d > 0);
+  if (!town) return [];
+  (g.steered ??= []).push(step.id);
+  c.learn([town.id]);
+  g.shown++;
+  g.last = c.player.turn;
+  c.q('guide.steer(' + town.id + ')');
+  return [{ t: 'hint', s: fill(step.away!, { dir: compass(town.x - x, town.y - y), dist: distWord(town.d) }) }];
 }

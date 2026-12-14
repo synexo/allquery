@@ -11,13 +11,21 @@ import type { Scene } from './game.js';
 
 export type Message =
   /** A line of text. `style` says how to show it (title, npc speech, dim aside...). */
-  | { kind: 'text'; style: LineType; text: string }
+  | {
+      kind: 'text'; style: LineType; text: string;
+      /** Commands the player can send with one tap (style 'suggest'). Each is a full command, sent as typed. */
+      options?: string[];
+    }
   /**
    * A picture of where the player stands. The scene is structured data; the
    * client draws it with the shared renderer (engine/render/pixel.ts), so no
    * image bytes are ever sent or stored.
    */
-  | { kind: 'scene'; scene: Scene; caption: string };
+  | {
+      kind: 'scene'; scene: Scene; caption: string;
+      /** The picture in words, built from the same facts the picture is drawn from. Screen readers read this; a text-only client shows it instead of the picture. */
+      alt: string;
+    };
 
 /** Bump when a message shape changes in a way old clients can't read. Add fields freely (clients ignore unknown ones). */
 export const PROTOCOL_VERSION = 1;

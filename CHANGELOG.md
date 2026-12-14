@@ -18,7 +18,25 @@ Stage 2: world depth, the first genre blend and play for everyone. Regions pinne
 - Things as tags and properties: materials imply tags, states change them; verbs as rules over tags
   (`packs/actions`: burn, cut, break, light, douse, fill, empty). Books, map scraps, waystones and terminals
   are written from real facts and teach the places they name.
-- Golden hashes in `tests/golden/v2.json`, snapshots in `tests/snapshots/v2.json`.
+- In borderlands the air can carry the neighbouring genre (`genre/<room>/air-border`).
+- Golden hashes in `tests/golden/v2.json`, snapshots in `tests/snapshots/v2.json` (the walk from each start plus
+  the nearest settlement square and street, road, force, borderland, wandering person and air line).
+
+Play for everyone (engine, v2 worlds):
+
+- The did-you-mean advisor: up to three real commands that would work here, as tappable suggestions.
+- A guided first hour (`packs/guide`) whose hints fade, then stop, and that points newcomers toward people.
+- `where is`, player aliases (`alias peek = look`, `unalias`), `hints on|off`, help written from the rules.
+- A gap log of unmatched words, unanswered questions and missing things, for designers.
+- Protocol: scenes carry `alt` (the picture in words), suggestions carry `options`. The map has a summary in words.
+- Web client: settings for text size, colours (high contrast, blue and orange, light), pictures as words,
+  sound cues, reduced motion and tips; suggestion buttons.
+- Operators: freeze and unfreeze a player, move a player, live events in character, revert since a time, the
+  gap report.
+- Tests: action rules, salience and perceptual difference, the stage 2 gate (a 50-room border walk, people
+  answer only what they could know, a text-only player finishes the first hour), operator tools, new bots
+  (guided, talker, crafter) and invariants (no unfilled slots, every picture has words, every suggestion can
+  be tapped).
 
 ## Generator v1
 

@@ -182,4 +182,6 @@ export interface GuideDef extends Entry {
   hint: string;
   /** Only hint this step when the room has this: 'actor', 'things' or 'readable'. */
   when?: string;
+  /** For an 'actor' step when nobody is here: a hint toward the nearest settlement, with {dir} and {dist}. */
+  away?: string;
 }

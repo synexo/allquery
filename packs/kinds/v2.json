@@ -8,9 +8,9 @@
     {
       "id": "ash",
       "adjectives": [
+        "powdery",
         "grey",
-        "soft",
-        "warm"
+        "fine"
       ],
       "portable": true,
       "examine": [
@@ -691,9 +691,9 @@
     {
       "id": "rune pistol",
       "adjectives": [
-        "rune-etched",
         "sparking",
-        "heavy"
+        "heavy",
+        "brass-cased"
       ],
       "portable": true,
       "examine": [
@@ -713,7 +713,7 @@
       "adjectives": [
         "rune-carved",
         "rusted",
-        "singing"
+        "leaning"
       ],
       "portable": false,
       "examine": [
