@@ -23,4 +23,8 @@ Content (things, words, numbers) stays in packs.
    `TIMELESS` in engine/game.ts so reading never costs a turn.
 11. Tests: unit tests for its rules, a scenario in `tests/sim/scenarios/`, and if it moves or makes things,
    an invariant in `tools/sim.ts` plus a conservation test.
-12. Finish as in CLAUDE.md ("Every change").
+12. From v4: if it shows anything in a place, add it to the picture with a `picture(ctx, art)` hook and give it a
+   part; if players can do something people would talk about, call `recordDeed` and add a deed; if anything
+   happens while nobody watches, compute it in closed form from the seed and the clock (see
+   `engine/travellers.ts`) and add an empty-world check; new verbs need paraphrases (`packs/paraphrases/`).
+13. Finish as in CLAUDE.md ("Every change").

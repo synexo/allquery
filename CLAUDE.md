@@ -105,6 +105,42 @@ Read it all before changing anything. When you learn something the next session 
   (`ALLQUERY_ACTOR_MEMORY=on` on the server). Keep it off until Joseph has had the patent check.
 - **Set pieces** in core start at v3 (`packs/setpieces/core-v3.json`).
 
+## How the world works (stage 4, generator v4)
+
+- **Version gates** as before: v4 draws only in regions pinned at v4 or later (`R.v >= 4`), and play that changes
+  checks the game's `version >= 4`. Society is drawn at a fixed version (`SOCIETY_V = 4`), so a realm never
+  changes when later packs land; a later version adds content in its own streams.
+- **Registry gotcha**: `Resolved<T>` overwrites any entry field named `order` with load order. Never name a pack
+  field `order` (laws use `minOrder`).
+- **Society** (`engine/society.ts`): realms are group actors over `REALM_SIZE` x `REALM_SIZE` regions, with a
+  government, a culture, a currency and laws (rules over deeds that hold only where the order axis is high
+  enough). Cultures are tag bundles that drive names, greetings, taboos, food and the art's roof, pattern and tint.
+  Nothing here pins a region: it reads the genre field directly.
+- **The unwatched world**: rulers, wars and epidemics are closed-form functions of the seed and the day
+  (`engine/chronicle.ts`), and so are travellers' journeys (`engine/travellers.ts`): an empty world ticked daily
+  for years equals one tick at the end, and a journey resolves the same whoever arrives first. Anything that
+  happens with nobody watching must be computable this way, or be a delta written idempotently by key.
+  `budget()` ranks who gets full or coarse simulation per region.
+- **Deeds and news** (`engine/rumours.ts`): systems call `recordDeed(c, act, what)`; a deed's values
+  (`packs/deeds`) feed faction standing, and its rumour reaches each region later by distance, maybe distorted
+  (`packs/rumours`). Add a deed for any new act that people would talk about.
+- **Money** as in stage 3, with new faucets and sinks (`faucet:wage`, `sink:property`, `sink:upkeep`,
+  `sink:fines`, `sink:tariff`) and a live report per currency and region (`operator economy`).
+- **Secret layer**: traps (`trap:<id>`) and the character's past (`past`) are drawn from the key; offline they
+  don't exist.
+- **Art** (`engine/art/`): scenes in v4 regions carry `art4` (an `Art4` of genre, culture, weather, things,
+  person, creatures, travellers, marks and rarity), drawn from part kits (`packs/parts`) and palettes
+  (`packs/palettes`). A system adds what it owns to the picture through its `picture(ctx, art)` hook, and every
+  scene feature must have a visual (`tests/art.test.ts` checks every kind, creature, state, genre, weather and
+  biome has a part). New lines of type `art` become protocol `art` messages (maps, close-ups, portraits), each
+  with `alt`. Maps show only regions the player has seen or been told of, so they never pin anything.
+  `npm run contact` writes contact sheets of every kit to `./contact` for review.
+- **Intent model** (`engine/intent.ts`, `packs/paraphrases`): naive Bayes over paraphrases of every verb,
+  trained when the registry loads, forced into the grammar by the advisor (`modelPicks`): it offers only commands
+  that parse and work here. **Every new verb needs a paraphrases entry** (at least four phrases; the test checks).
+  Things, creatures and people are slots (`{thing}`, `{creature}`, `{person}`, `{dir}`, `{topic}`, `{ware}`).
+  `npm run intent -- "<words>"` shows its guess; `npm run intent -- --check` its accuracy on held-out wording.
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -135,6 +171,8 @@ npm run golden:browsers         # cross-browser hashes (needs: npx playwright in
 npm run operator -- <session> <seed> inspect 0,0,0   # operator console (usage at the top of scripts/operator.ts)
 npm run reconcile                # nightly: conservation over every save in ./data (exit 1 on problems)
 ALLQUERY_ACTOR_MEMORY=on npm start   # actor memory and promotion (off by default; see stage 3)
+npm run contact                  # contact sheets of every art kit, as PNG and text, in ./contact
+npm run intent -- "grab the rock"   # what the advisor's intent model makes of some words (--check: accuracy)
 ```
 
 ## Tests: what they are and how to add them
@@ -162,6 +200,12 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Power budget and matchups | `tests/power.test.ts` | you add a creature, weapon, armour or ability |
 | Actor tiers | `tests/tiers.test.ts` | you change what people remember or how they're promoted |
 | Nightly reconciliation | `tests/reconcile.test.ts` | you add a kind of thing or money that reconcile must check |
+| Society, laws, rumours, travellers, traps, disease | `tests/society.test.ts` | you add a law, deed, culture, traveller, trap or disease rule |
+| Empty-world years | `tests/emptyworld.test.ts` | you add anything that happens with no players (`ALLQUERY_EMPTY_YEARS`) |
+| Multi-year economy | `tests/economy.test.ts` | you add a faucet, sink or trade (`ALLQUERY_ECON_TURNS`) |
+| Rarity tiers | `tests/rarity.test.ts` | you add something that makes a place rare |
+| Art, maps, portraits, contact sheets | `tests/art.test.ts` | you add a kind, creature, state, genre, weather, biome or picture feature |
+| Intent model | `tests/intent.test.ts` | automatic for every verb; add a case when the advisor misreads common wording |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -172,8 +216,8 @@ unique, and world stats in sane ranges.
   and every bug fixed.
 - **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS`. Bots now: explorer,
   hoarder, chaos, guided (text only, follows tips and taps suggestions), talker (asks people everything),
-  crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs) and
-  survivor (eats, drinks, sleeps, makes). `state.memo` keeps a bot's notes between turns.
+  crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs),
+  survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals) and pilgrim (follows roads). `state.memo` keeps a bot's notes between turns.
 - **Add an invariant**: a check in `checkTurn` (every turn) or `checkWorld` (periodic), with a message that
   says what broke. Economy and politics invariants go here as those systems arrive.
 - CI runs scenarios and every bot on two seeds; `ALLQUERY_SIM_TURNS` and `ALLQUERY_SWEEP` raise the counts.

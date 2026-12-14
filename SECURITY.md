@@ -26,6 +26,13 @@ What each system keeps secret:
 | Needs and quests (stage 3) | nothing | a need is meant to be heard about; where a lost animal strayed could become secret if guides spoil it |
 | Strongboxes and lockers (stage 3) | nothing | their contents are ordinary finds; a lock is the obstacle, not the surprise |
 | Actor memory (stage 3, off) | nothing | memories are the player's own history |
+| Traps (stage 4) | where traps lie (`trap:<id>` drawn from the key) | sprung and disarmed traps are deltas; without the key (offline) there are no traps |
+| A character's forgotten past (stage 4) | who they were before they woke (`past`) | learned facts are kept on the player as they are revealed by dreams, clues and `remember` |
+| Realms, laws, cultures, history (stage 4) | nothing | the shape of the world is public knowledge, told by people, boards and `history` |
+| News, rumours and standing (stage 4) | nothing | built from the player's own deeds, which other players will see happen |
+| Travellers and merchants (stage 4) | nothing | journeys are a closed form of the seed and the clock, so anyone can arrive first and see the same; what a caravan carries is posted when you meet it |
+| Disease and epidemics (stage 4) | nothing | outbreaks are news; who is ill is visible |
+| Art and the intent model (stage 4) | nothing | they draw and read only what is already public in the scene |
 
 ## Who holds the key
 

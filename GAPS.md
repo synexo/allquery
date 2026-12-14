@@ -2,11 +2,30 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found in stage 4
+
+- **The intent model is modest**: on paraphrases it was not trained on, its first guess is right about half the
+  time and the right verb is in its first three about 60% of the time (`npm run intent -- --check`). It is a
+  helper behind the advisor, never the parser. More paraphrases per verb (look, inventory, wait, drop and help
+  are missed most) raise it; "please" and other politeness are not filler yet.
+- **The registry overwrites any field called `order`** with load order (`engine/packs.ts`), so `guide` steps and
+  `seasons` sort by where they sit in the file, and a pack can't put a step between two existing ones. Laws use
+  `minOrder` for this reason. Rename those fields with a new version gate, or keep the load order field elsewhere.
+- **Epidemics spread along roads only**: travellers carry them between settlements; migrations and armies don't
+  exist yet, so they can't carry disease.
+- **Shop stock is still a weekly float**: merchants on the roads carry finite stock and sell it once, but a
+  town's smith doesn't depend on iron arriving.
+- **Wars are lines in the chronicle**: they change fortune and relations, but no army moves and no border shifts.
+- **Close-ups and portraits are 48x48 and built from parts**: no hand-drawn art packs yet; contact sheets are the
+  way to review a new art pack.
+- **Older scenes keep the old renderer**: v1 to v3 regions draw with `engine/render/pixel.ts` so their pictures
+  don't change; only v4 regions use the part kits.
+
 ## Found in stage 3
 
 - **Decisions for Joseph before stage 3 ships to players**: the patent check on actor memory and promotion
   (built, off by default: `ALLQUERY_ACTOR_MEMORY`), the business model, and the stance on real-money trade.
-  Nothing in the code sells anything or connects coin to real money.
+  Nothing in the code sells anything or connects coin to real money. Still open after stage 4.
 - **People never move**: schedules decide whether a person is in, not where they walk. A lost-animal quest
   finishes only when its owner is home, so field-folk can't be paid by day.
 - **Needs are one at a time and one kind each** (lost animal, cull, deliver, fetch). Chains of needs, needs
@@ -32,8 +51,6 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   per language. Nothing is built for it yet.
 - **Web client accessibility is untested in a real browser in CI**: settings, alt text and suggestion taps
   are covered through the protocol and the text-only bot, not with a screen reader or axe checks.
-- **The picture does not show genre, settlements or roads yet**: `alt` text does; the pixel renderer still
-  draws only biome, site, things and actor (move its tables to `packs/art/` first).
 - **History events are one line each**: no causes, no named people who live on, no places renamed by them.
   Deep history grows with cultures (stage 4).
 - **Forces show, but do nothing**: technomancy is a line and two kinds; rules that read the force come with
@@ -59,9 +76,9 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   `packs/art/`.
 - **Prose tables in code**: some description phrases and the v1 finds list live in TypeScript; move them to packs
   with the same stream names.
-- **Pack folders from the design doc not yet created**: cultures, conditions, alchemy, mythos, works,
-  economy, systems, art (abilities, origins, roles, values, milestones and vows arrived in stage 3).
+- **Pack folders from the design doc not yet created**: conditions, alchemy, mythos, works, economy, systems
+  (cultures arrived in stage 4, and art as `parts` and `palettes`).
   Create each with its schema when its stage needs it.
-- **Test folders from the design doc not yet created**: politics, empty-world, coverage, contact-sheets. Each
-  arrives with the system it tests. (Contention, budget, balance and economy tests live in
+- **Test folders from the design doc not yet created**: politics and coverage. Each arrives with the system it
+  tests (empty-world and contact sheets arrived in stage 4 as `tests/emptyworld.test.ts` and `tests/art.test.ts`). (Contention, budget, balance and economy tests live in
   `tests/gate-stage3.test.ts` and `tests/power.test.ts`.)
