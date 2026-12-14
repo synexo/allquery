@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "group",
+  "kind": "paraphrases",
+  "since": 11,
+  "description": "Paraphrases for fighting together (generator v11).",
+  "entries": [
+    {
+      "id": "guard",
+      "verb": "guard",
+      "phrases": ["keep {person} safe from the beast", "take the hits for {person}", "keep {person} safe in the fight", "stand in front of {person}", "i will take the blows meant for {person}", "keep them off {person}"]
+    }
+  ]
+}

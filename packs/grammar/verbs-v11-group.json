@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "group",
+  "kind": "verbs",
+  "since": 11,
+  "description": "Verbs of fighting together (generator v11).",
+  "entries": [
+    {
+      "id": "guard",
+      "words": ["guard", "protect", "defend", "shield", "stand guard over", "watch over", "cover"],
+      "args": "text",
+      "help": "guard <name> (step in front of someone of your party here: attacks on them come to you for a few turns; guard nobody to stop)"
+    }
+  ]
+}

@@ -26,6 +26,13 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **GitHub Pages must be switched on once** in the repository's settings (Source: GitHub Actions); the workflow
   can't switch it on itself.
 
+## Found in generator v11 (group fights)
+
+- **Companions fight only for their owner**: a companion strikes creatures angry at its owner, not at the rest of the
+  party. Letting them join the party's fight is a small change in systems/bonds.ts.
+- **No bot plays as a party**: the crowd bots never invite each other, so group fights are checked by tests only.
+- **Ranged allies guard as if they stood in front**: a guard doesn't care what weapon you carry.
+
 ## Found in generator v10 (peaceful roads to power)
 
 - **The sitting ruler's weight in a choosing and the heir's answer to a suit come from the public seed**, so someone

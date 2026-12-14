@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 173 entries. [All kinds](README.md).
+Kind `paraphrases`: 174 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `paraphrases`: 173 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/paraphrases/core.json` | v4 | 69 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). Slots {thing}, {creature}, {ware}, {dir}, {person} and {topic} are filled from the packs when the model trains. A pack that adds a verb adds its paraphrases here or in its own paraphrases file. |
 | `packs/paraphrases/v10-power.json` | v10 | 4 | Paraphrases for peaceful roads to power (generator v10). |
+| `packs/paraphrases/v11-group.json` | v11 | 1 | Paraphrases for fighting together (generator v11). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -107,6 +108,7 @@ Kind `paraphrases`: 173 entries. [All kinds](README.md).
 | [gods](paraphrases.md#gods) |  | v5 |
 | [goods](paraphrases.md#goods) |  | v6 |
 | [gsay](paraphrases.md#gsay) |  | v7 |
+| [guard](paraphrases.md#guard) |  | v11 |
 | [hack](paraphrases.md#hack) |  | v5 |
 | [harvest](paraphrases.md#harvest) |  | v5 |
 | [help](paraphrases.md#help) |  | v4 |
@@ -808,6 +810,15 @@ Since v7. Pack **core** (`packs/paraphrases/v7-fellowship.json`).
 
 - **verb**: [gsay](verbs.md#gsay)
 - **phrases**: tell my guild about the dragon, message the whole guild, let the guild know I am back, chat with my guildmates
+
+<a id="guard"></a>
+
+### guard
+
+Since v11. Pack **group** (`packs/paraphrases/v11-group.json`).
+
+- **verb**: [guard](verbs.md#guard)
+- **phrases**: keep {person} safe from the beast, take the hits for {person}, keep {person} safe in the fight, stand in front of {person}, i will take the blows meant for {person}, keep them off {person}
 
 <a id="hack"></a>
 
