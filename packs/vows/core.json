@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/vows.schema.json",
+  "pack": "core",
+  "kind": "vows",
+  "since": 3,
+  "description": "Vows: optional challenge rules a character takes on, shown in the journal and to people they meet.",
+  "entries": [
+    {
+      "id": "hermit",
+      "word": "hermit",
+      "forbids": [
+        "buy",
+        "sell"
+      ],
+      "text": "You will live by what you find and make, and trade with no one."
+    },
+    {
+      "id": "mortal",
+      "word": "mortal",
+      "forbids": [],
+      "permadeath": true,
+      "text": "You will live one life. If you die, your story ends."
+    },
+    {
+      "id": "pilgrim",
+      "word": "pilgrim",
+      "forbids": [
+        "sleep-out",
+        "ride"
+      ],
+      "text": "You will sleep only under a roof and walk every step."
+    },
+    {
+      "id": "pacifist",
+      "word": "pacifist",
+      "forbids": [
+        "attack",
+        "shoot"
+      ],
+      "text": "You will harm no living thing."
+    }
+  ]
+}

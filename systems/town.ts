@@ -1,0 +1,222 @@
+/**
+ * Shops, teachers and what people think of you (stage 3).
+ *
+ * Shops are people (packs/shops): a smith keeps a forge, an innkeeper an inn.
+ * What they stock is drawn each world week from their own stream, by the tags
+ * the shop sells; what they buy back sits in their shop (a place,
+ * 'shop:<actor>') for anyone to buy. Each shop has a till (an account) that a
+ * weekly float tops up from the 'float' faucet, so a shop can run out of money
+ * and turn you away. A shop always buys below the price it sells at, so no
+ * loop of buying and selling makes money from nothing.
+ *
+ * Teachers are people whose job can teach a role (packs/roles `teachers`).
+ * Wide growth, capped height: a second role's abilities can be learned, but
+ * stats never rise past their cap.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { BundleDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
+import type { Actor, Thing } from '../engine/world.js';
+import { ensureLife, journalAdd, vowed } from '../engine/life.js';
+import { practise, skillLevel } from '../engine/body.js';
+import { worldDay } from '../engine/calendar.js';
+import { whereabouts } from '../engine/schedule.js';
+import { actorAccount, currencyOf, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
+import { like, opinion, opinionWord } from '../engine/opinion.js';
+import { int, pick, stream } from '../engine/streams.js';
+import { cap, list } from '../engine/text.js';
+import { v3 } from './survival.js';
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
+const STOCK_KINDS = 6;
+export const TRAIN_FEE = 12;
+export const SKILL_FEE = 5;
+
+export function shopOf(c: GameContext, a: Actor | null): ShopDef | null {
+  if (!a?.person || !v3(c)) return null;
+  const [x, y] = a.id.slice(6).split(',').map(Number) as [number, number];
+  if (c.world.regionOf(x, y).v < 3) return null;
+  return c.registry.all<ShopDef>('shops').find((s) => s.jobs.includes(a.person!)) ?? null;
+}
+
+const weekOf = (c: GameContext) => Math.floor(worldDay(c.clock.now()) / 7);
+
+/** The till gets its weekly float the first time anyone deals with the shop that week. */
+function till(c: GameContext, a: Actor, S: ShopDef, cur: string): number {
+  const acct = actorAccount(a.id), why = 'float week ' + weekOf(c);
+  if (!c.store.paidOnce('faucet:float', acct, why)) pay(c, 'faucet:float', acct, S.float, cur, why, 'world');
+  return c.store.balance(acct, cur);
+}
+
+interface Offer { kind: string; K: KindDef; tags: string[]; price: number; take: () => string | null; name: string }
+
+/** What the shop has for sale this week: its own stock, then what people sold it. */
+export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
+  const [x, y] = a.id.slice(6).split(',').map(Number) as [number, number];
+  const v = c.world.regionOf(x, y).v, week = weekOf(c), op = opinion(c, a.id);
+  // a shop keeps what belongs in its world: no gadgets in a fantasy town, no spells in the wasteland
+  const strange = a.genre === 'high-fantasy' ? 'tech' : a.genre === 'post-apocalypse' ? 'magic' : null;
+  const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || t === strange);
+  const pool = c.registry.at<KindDef>('kinds', v).filter(sells).map((K) => K.id).sort();
+  const made = (S.made ?? []).filter((k) => pool.includes(k));
+  const r = stream(c.world.S, 'shop', a.id, 'stock:' + week);
+  const kinds = [...made];
+  for (let i = 0; i < 12 && kinds.length < STOCK_KINDS && kinds.length < pool.length; i++) { const k = pick(r, pool); if (!kinds.includes(k)) kinds.push(k); }
+  const out: Offer[] = [];
+  const priceOf = (K: KindDef, tags: string[]) => prices(worth(c.registry, K, tags), scarcity(c, a.id, K, S.made ?? []), op).sell;
+  for (const kind of kinds) {
+    const K = c.world.kindDef(kind);
+    const n = int(stream(c.world.S, 'shop', a.id, 'count:' + week + ':' + kind), 1, 3);
+    const personal = K.stock === 'personal';
+    const idOf = (k: number) => 'buy:' + a.id + ':' + week + ':' + kind + ':' + k + (personal ? ':' + c.player.id : '');
+    let k = 0;
+    while (k < n && c.store.spawn(idOf(k))) k++;
+    if (k >= n) continue;
+    out.push({ kind, K, tags: K.tags ?? [], name: kind, price: priceOf(K, K.tags ?? []), take: () => {
+      const id = idOf(k);
+      if (c.store.spawn(id)) return null;
+      c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'shop:' + S.id });
+      return c.transfer(id, c.key(), c.invKey) ? id : null;
+    } });
+  }
+  for (const o of c.store.movedInto('shop:' + a.id).map((id) => c.thing(id)).filter((t): t is Thing => !!t)) {
+    const K = c.world.kindDef(o.kind);
+    out.push({ kind: o.kind, K, tags: o.tags, name: o.name, price: priceOf(K, o.tags), take: () => (c.transfer(o.id, 'shop:' + a.id, c.invKey) ? o.id : null) });
+  }
+  return out;
+}
+
+function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] {
+  if (!v3(c)) return say('There is nobody here to trade with.');
+  const a = c.actorHere();
+  const S = shopOf(c, a);
+  if (!a || !S) return say('There is nobody here to trade with.');
+  if (whereabouts(c.registry, a.person, c.phase()) !== 'work') return say(S.lines.closed.replace('{name}', a.name));
+  if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
+  ensureLife(c);
+  return { a, S, cur: currencyOf(c.registry, a.genre) };
+}
+
+function wares(c: GameContext): Line[] {
+  const at = atShop(c);
+  if (Array.isArray(at)) return at;
+  const { a, S, cur } = at;
+  const offers = stock(c, a, S);
+  const out: Line[] = [{ t: 'npc', s: S.lines.open.replace('{name}', a.name) }];
+  if (!offers.length) out.push({ t: 'text', s: 'The shelves are bare this week.' });
+  for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
+  out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
+  return out;
+}
+
+/** Foreign money is taken at a loss: a quarter more of it than the local price. */
+export const EXCHANGE = 1.25;
+export function tenderFor(c: GameContext, price: number, cur: string): { amount: number; cur: string } | null {
+  const purse = c.store.purse(playerAccount(c.player.id));
+  if ((purse[cur] ?? 0) >= price) return { amount: price, cur };
+  for (const [k, n] of Object.entries(purse).sort()) { const need = Math.ceil(price * EXCHANGE); if (k !== cur && n >= need) return { amount: need, cur: k }; }
+  return null;
+}
+
+function buy(c: GameContext, i: Intent): Line[] {
+  const at = atShop(c);
+  if (Array.isArray(at)) return at;
+  const v = vowed(c, 'buy');
+  if (v) return say('You swore a ' + v.word + '\'s vow: ' + v.text);
+  const { a, S, cur } = at;
+  const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some');
+  if (!words.length) return wares(c);
+  const offers = stock(c, a, S);
+  const o = offers.find((x) => x.name === words.join(' ')) ?? offers.find((x) => words.every((w) => x.name.split(/[\s-]+/).some((p) => p.startsWith(w))));
+  if (!o) return say(a.name + ' shakes their head. "None of that here."');
+  till(c, a, S, cur);
+  const tender = tenderFor(c, o.price, cur);
+  if (!tender) return say('That is ' + money(o.price, cur) + ', and you haven\'t got it.');
+  if (!pay(c, playerAccount(c.player.id), actorAccount(a.id), tender.amount, tender.cur, 'buy ' + o.kind)) return say('You can\'t pay for that.');
+  const id = o.take();
+  if (!id) { pay(c, actorAccount(a.id), playerAccount(c.player.id), tender.amount, tender.cur, 'refund ' + o.kind); return say('Someone else got there first.'); }
+  c.player.last = id;
+  practise(c.registry, c.player, 'trade');
+  if (opinion(c, a.id) < 20) like(c, a.id, 1);
+  return say('You buy the ' + o.name + ' for ' + money(tender.amount, tender.cur) + '.' + (tender.cur !== cur ? ' ' + a.name + ' takes your ' + tender.cur + ' at a poor rate.' : ''));
+}
+
+function sell(c: GameContext, i: Intent): Line[] {
+  const at = atShop(c);
+  if (Array.isArray(at)) return at;
+  const v = vowed(c, 'sell');
+  if (v) return say('You swore a ' + v.word + '\'s vow: ' + v.text);
+  const { a, S, cur } = at;
+  const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
+  if ('err' in r) return say(words.length ? 'You aren\'t carrying that.' : 'Sell what?');
+  const o = r.list[0]!.o, K = c.world.kindDef(o.kind);
+  if (!o.tags.some((t) => S.buys.includes(t)) || o.tags.some((t) => NEVER_SOLD.has(t))) return say(a.name + ' has no use for the ' + o.name + '.');
+  const bonus = skillLevel(c.registry, c.player, 'trade');
+  const { buy: price } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  if (price <= 0) return say(a.name + ' turns the ' + o.name + ' over. "Not worth anything to me."');
+  if (till(c, a, S, cur) < price) return say(a.name + ' would buy it, but hasn\'t the money this week.');
+  if (!c.transfer(o.id, c.invKey, 'shop:' + a.id)) return say('It is gone.');
+  if (!pay(c, actorAccount(a.id), playerAccount(c.player.id), price, cur, 'sell ' + o.kind)) { c.transfer(o.id, 'shop:' + a.id, c.invKey); return say(a.name + ' can\'t pay.'); }
+  const e = c.player.equipped;
+  if (e?.wield === o.id) delete e.wield;
+  if (e?.worn) e.worn = e.worn.filter((x) => x !== o.id);
+  practise(c.registry, c.player, 'trade');
+  return say('You sell the ' + o.name + ' for ' + money(price, cur) + '.');
+}
+
+/** Roles this person can teach. */
+const teaches = (c: GameContext, a: Actor) => c.registry.all<BundleDef>('roles').filter((R) => a.person && (R.teachers ?? []).includes(a.person));
+
+function train(c: GameContext, i: Intent): Line[] {
+  if (!v3(c)) return say('There is nobody here to learn from.');
+  const p = c.player;
+  ensureLife(c);
+  const a = c.actorHere();
+  const roles = a ? teaches(c, a) : [];
+  if (!a || !roles.length) return say('There is nobody here who can teach you.');
+  if (opinion(c, a.id) < -5) return say(a.name + ' won\'t teach you. "Earn some trust first."');
+  const cur = currencyOf(c.registry, a.genre);
+  const w = i.text.toLowerCase().trim();
+  const skills = [...new Set(roles.flatMap((R) => Object.keys(R.skills ?? {})))];
+  if (!w) {
+    const op = opinion(c, a.id);
+    return [{ t: 'npc', s: (op <= -5 || op >= 5 ? a.name + ' ' + opinionWord(op) + '. ' : '') + a.name + ' says, "I can teach the ways of a ' + list(roles.map((R) => R.word)) + (skills.length ? ', or practice at ' + list(skills.map((s) => c.registry.require<SkillDef>('skills', s).word)) : '') + '."' },
+      { t: 'dim', s: 'A way costs ' + money(TRAIN_FEE, cur) + ', a lesson ' + money(SKILL_FEE, cur) + '. Type train and the name.' }];
+  }
+  const R = roles.find((x) => x.id === w || x.word === w || x.word.startsWith(w));
+  if (R) {
+    if (p.role === R.id || (p.unlocked?.abilities ?? []).some((x) => (R.abilities ?? []).includes(x)) && (R.abilities ?? []).every((x) => (p.unlocked?.abilities ?? []).includes(x))) return say('You already know the ways of a ' + R.word + '.');
+    const fee = tenderFor(c, TRAIN_FEE, cur);
+    if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'train ' + R.id)) return say('That costs ' + money(TRAIN_FEE, cur) + ', and you haven\'t got it.');
+    const out: Line[] = [];
+    if (!p.role || p.role === 'drifter') {
+      p.role = R.id;
+      out.push({ t: 'text', s: a.name + ' spends the afternoon with you. You are a ' + R.word + ' now.' });
+    } else {
+      // wide growth: a second way's abilities, never its stats
+      const u = (p.unlocked ??= {});
+      u.abilities = [...new Set([...(u.abilities ?? []), ...(R.abilities ?? [])])];
+      out.push({ t: 'text', s: a.name + ' shows you what a ' + R.word + ' knows. You learn ' + list((R.abilities ?? []).map((x) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('abilities', x)?.word ?? x)) + '.' });
+    }
+    c.player.turn += 4;
+    like(c, a.id, 3);
+    out.push(...journalAdd(c, 'train', 'Learned the ways of a ' + R.word + ' from ' + a.name + '.'));
+    return out;
+  }
+  const sk = skills.find((s) => s === w || c.registry.require<SkillDef>('skills', s).word.startsWith(w));
+  if (!sk) return say(a.name + ' can\'t teach you that.');
+  const fee = tenderFor(c, SKILL_FEE, cur);
+  if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'lesson ' + sk)) return say('A lesson costs ' + money(SKILL_FEE, cur) + ', and you haven\'t got it.');
+  const rose = practise(c.registry, p, sk, 4);
+  c.player.turn += 2;
+  return say('You practise ' + c.registry.require<SkillDef>('skills', sk).word + ' with ' + a.name + '.' + (rose ? ' You feel the difference.' : ''));
+}
+
+export const townSystem: System = {
+  id: 'town',
+  description: 'Shops as people with tills and weekly stock, teachers, and opinions (stage 3).',
+  actions: { wares: (c) => wares(c), buy, sell, train },
+};

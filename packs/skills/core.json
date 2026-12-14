@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/skills.schema.json",
+  "pack": "core",
+  "kind": "skills",
+  "since": 3,
+  "description": "Skills rise with use. Each leans on one stat; verbs that use it practise it.",
+  "entries": [
+    {
+      "id": "melee",
+      "word": "close fighting",
+      "stat": "body",
+      "verbs": [
+        "attack"
+      ]
+    },
+    {
+      "id": "ranged",
+      "word": "shooting",
+      "stat": "reflex",
+      "verbs": [
+        "shoot"
+      ]
+    },
+    {
+      "id": "survival",
+      "word": "survival",
+      "stat": "will",
+      "verbs": [
+        "eat",
+        "drink",
+        "sleep",
+        "search"
+      ]
+    },
+    {
+      "id": "craft",
+      "word": "making",
+      "stat": "mind",
+      "verbs": [
+        "make",
+        "combine"
+      ]
+    },
+    {
+      "id": "locks",
+      "word": "locks",
+      "stat": "reflex",
+      "verbs": [
+        "pick",
+        "unlock"
+      ]
+    },
+    {
+      "id": "trade",
+      "word": "trading",
+      "stat": "presence",
+      "verbs": [
+        "buy",
+        "sell"
+      ]
+    },
+    {
+      "id": "lore",
+      "word": "lore",
+      "stat": "mind",
+      "verbs": [
+        "read",
+        "ask"
+      ]
+    },
+    {
+      "id": "healing",
+      "word": "healing",
+      "stat": "mind",
+      "verbs": [
+        "heal",
+        "use"
+      ]
+    },
+    {
+      "id": "power",
+      "word": "powers",
+      "stat": "will",
+      "verbs": [
+        "use"
+      ]
+    }
+  ]
+}

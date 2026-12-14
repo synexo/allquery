@@ -1,0 +1,151 @@
+/**
+ * Bodies, the stat core and checks (stage 3).
+ *
+ * One small stat core every genre maps onto: body, mind, will, reflex and
+ * presence (packs/stats). Origins and roles are tag bundles that lean those
+ * stats, grant tags and abilities (packs/origins, packs/roles); mixing them is
+ * just adding bundles, so any pairing works. Height is capped (no stat above
+ * STAT_CAP, no skill above SKILL_CAP), so growth is mostly breadth.
+ *
+ * A check is deterministic: its roll comes from a named stream keyed by who,
+ * what and the turn, so replaying the same commands from the same save gives
+ * the same result every time.
+ */
+import type { Registry } from './packs.js';
+import type { BundleDef, SkillDef, StatDef, AbilityDef } from './types.js';
+import { stream, int } from './streams.js';
+
+export const STAT_CAP = 6;
+export const SKILL_CAP = 8;
+export const NEED_MAX = 100;
+
+export interface Body {
+  hp: number;
+  stamina: number;
+  focus: number;
+  hunger: number;
+  thirst: number;
+  fatigue: number;
+  cold: number;
+}
+
+/** What stage 3 adds to a player (all optional, so older saves load). */
+export interface Life {
+  body?: Body;
+  origin?: string;
+  role?: string;
+  /** Skill id to practice points (level grows with the square root). */
+  skills?: Record<string, number>;
+  /** Ability id to the turn it is ready again. */
+  cool?: Record<string, number>;
+  /** Tags someone has for a while (ability effects): tag to the turn it ends. */
+  buffs?: Record<string, number>;
+  vows?: string[];
+  scars?: string[];
+  milestones?: string[];
+  /** What milestones unlocked. */
+  unlocked?: { abilities?: string[]; tags?: string[]; stats?: Record<string, number> };
+  deaths?: number;
+  /** Permadeath came: the character can only look. */
+  ended?: boolean;
+  /** What they hold ready and wear (thing ids; only counts while carried). */
+  equipped?: { wield?: string; worn?: string[] };
+  /** Recipes found (ids), for the journal and the make verb. */
+  recipes?: string[];
+  /** Counts of journal kinds, for milestones (kills, crafts, quests...). */
+  tally?: Record<string, number>;
+  /** The journal: what they did, saw and were told, each entry with its address. */
+  journal?: import('./life.js').JournalEntry[];
+  /** How many old entries were folded away to keep the journal bounded. */
+  journalFolded?: number;
+  /** Quests taken on, newest last. */
+  quests?: QuestRecord[];
+}
+
+/** A quest a player took on: a real need of a real person (packs/needs). */
+export interface QuestRecord {
+  /** need@actor#epoch: one need of one person in one stretch of days. */
+  id: string; need: string; actor: string; actorName: string; home: string;
+  epoch: number; type: string; state: 'open' | 'done' | 'failed';
+  /** lost-animal: where the animal is; deliver: the room of the person to take it to. */
+  target?: string; targetName?: string;
+  /** cull: which creatures and how many; how many so far. */
+  creature?: string; count?: number; progress?: number;
+  /** lost-animal: it follows you now. deliver: the letter's id. */
+  following?: boolean; item?: string;
+  /** World clock when it fails if nobody finishes it. */
+  until: number;
+}
+
+export function statsOf(reg: Registry, life: Life): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const s of reg.all<StatDef>('stats')) out[s.id] = 2;
+  const add = (m?: Record<string, number>) => { for (const [k, v] of Object.entries(m ?? {})) if (k in out) out[k] = out[k]! + v; };
+  if (life.origin) add(reg.get<BundleDef>('origins', life.origin)?.stats);
+  if (life.role) add(reg.get<BundleDef>('roles', life.role)?.stats);
+  add(life.unlocked?.stats);
+  for (const k of Object.keys(out)) out[k] = Math.max(1, Math.min(STAT_CAP, out[k]!));
+  return out;
+}
+
+export const maxHp = (stats: Record<string, number>) => 10 + 3 * (stats.body ?? 2);
+export const maxStamina = (stats: Record<string, number>) => 6 + 2 * (stats.body ?? 2) + (stats.reflex ?? 2);
+export const maxFocus = (stats: Record<string, number>) => 6 + 2 * (stats.mind ?? 2) + (stats.will ?? 2);
+
+export function freshBody(stats: Record<string, number>): Body {
+  return { hp: maxHp(stats), stamina: maxStamina(stats), focus: maxFocus(stats), hunger: 10, thirst: 10, fatigue: 0, cold: 0 };
+}
+
+export function skillLevel(reg: Registry, life: Life, skill: string): number {
+  const base = (life.origin ? reg.get<BundleDef>('origins', life.origin)?.skills?.[skill] : 0) ?? 0;
+  const role = (life.role ? reg.get<BundleDef>('roles', life.role)?.skills?.[skill] : 0) ?? 0;
+  const pts = life.skills?.[skill] ?? 0;
+  return Math.min(SKILL_CAP, base + role + Math.floor(Math.sqrt(pts / 4)));
+}
+
+/** Practice a skill. Returns the new level if it rose. */
+export function practise(reg: Registry, life: Life, skill: string, pts = 1): number | null {
+  if (!reg.get<SkillDef>('skills', skill)) return null;
+  const before = skillLevel(reg, life, skill);
+  (life.skills ??= {})[skill] = (life.skills[skill] ?? 0) + pts;
+  const after = skillLevel(reg, life, skill);
+  return after > before ? after : null;
+}
+
+/** Tags someone carries in themselves: origin, role, unlocks, scars and live ability effects. */
+export function selfTags(reg: Registry, life: Life, turn: number): string[] {
+  const t = new Set<string>();
+  for (const b of [life.origin ? reg.get<BundleDef>('origins', life.origin) : undefined, life.role ? reg.get<BundleDef>('roles', life.role) : undefined]) for (const x of b?.tags ?? []) t.add(x);
+  for (const x of life.unlocked?.tags ?? []) t.add(x);
+  for (const x of life.scars ?? []) t.add(x);
+  for (const [x, until] of Object.entries(life.buffs ?? {})) if (until > turn) t.add(x);
+  return [...t];
+}
+
+/** Abilities someone can use: from origin, role and milestones. */
+export function abilitiesOf(reg: Registry, life: Life): AbilityDef[] {
+  const ids = new Set<string>();
+  for (const b of [life.origin ? reg.get<BundleDef>('origins', life.origin) : undefined, life.role ? reg.get<BundleDef>('roles', life.role) : undefined]) for (const x of b?.abilities ?? []) ids.add(x);
+  for (const x of life.unlocked?.abilities ?? []) ids.add(x);
+  return [...ids].map((id) => reg.get<AbilityDef>('abilities', id)).filter((a): a is NonNullable<typeof a> => !!a);
+}
+
+/**
+ * A deterministic check: a d10 from the stream (who, purpose, turn) plus a stat
+ * and a skill, against a difficulty. Same save + same commands = same result.
+ */
+export function check(S: number, who: string, purpose: string, turn: number, bonus: number, difficulty: number): { ok: boolean; roll: number; margin: number } {
+  const roll = int(stream(S, 'check', who, purpose + ':' + turn), 1, 10);
+  const margin = roll + bonus - difficulty;
+  return { ok: margin >= 0, roll, margin };
+}
+
+/** Damage after resistance: never below zero. */
+export function afterResist(amount: number, type: string, resist: Record<string, number>): number {
+  return Math.max(0, amount - (resist[type] ?? 0));
+}
+
+/** A need's word for the status line. */
+export function needWord(n: number, words: [string, string, string, string]): string {
+  return n < 40 ? words[0] : n < 70 ? words[1] : n < 90 ? words[2] : words[3];
+}

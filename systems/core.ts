@@ -11,6 +11,11 @@ import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
+import { isLocked } from './gear.js';
+import { questTalk } from './quests.js';
+import { shopOf } from './town.js';
+import { recall } from '../engine/tiers.js';
+import { eat as survivalEat, drink as survivalDrink, sleep } from './survival.js';
 
 /** Where a thing in scope is right now, for a transfer's `from`. */
 const placeOf = (c: GameContext, s: ScopeItem) => (s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key());
@@ -132,7 +137,7 @@ function ruleHelp(c: GameContext, verb: string): string[] {
 
 /** Help is generated from the verbs and action rules in the packs, so new packs document themselves. */
 function help(c: GameContext, i: Intent): Line[] {
-  const verbs = c.registry.all<VerbDef>('verbs').filter((v) => v.help && !v.meta);
+  const verbs = c.parser.verbs.filter((v) => v.help && !v.meta);
   const want = i.object.join(' ');
   if (want) {
     const v = verbs.find((x) => x.id === want || x.words.includes(want));
@@ -207,15 +212,24 @@ export const coreSystem: System = {
       if (!p) return say('text', 'You say hello. Nobody answers.');
       c.q('greet(actor ' + p.name + ')');
       const t = c.registry.require<TraitDef>('traits', p.trait);
+      if (p.person && c.version >= 3) {
+        const need = questTalk(c, p);
+        const shop = shopOf(c, p);
+        const known = recall(c, p);
+        const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
+        return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...need,
+          { t: 'suggest', s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }];
+      }
       if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
       return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about water, or about this place.' }];
     },
     ask: (c, i) => ask(c, i.topic ?? []),
-    drink: (c) => {
+    drink: (c, i) => {
+      if (c.version >= 3) return survivalDrink(c, i);
       const [x, y, z] = c.pos(), f = z === 0 ? c.world.findWater(x, y, 0) : null;
       return say('text', f ? 'You drink. The water is cold and tastes of stone.' : 'There is no water here.');
     },
-    eat: () => say('text', 'You think better of it.'),
+    eat: (c, i) => (c.version >= 3 ? survivalEat(c, i) : say('text', 'You think better of it.')),
     carve: (c, i) => {
       const raw = i.text.replace(/^(on|into|in)\s+\S+\s*/i, '').trim();
       if (!raw) return say('text', 'Carve what?');
@@ -236,7 +250,7 @@ export const coreSystem: System = {
       c.q('delta.write(room ' + c.key() + ' name)');
       return say('text', 'From now on, this place is ' + text + '.');
     },
-    wait: () => say('text', 'Time passes.'),
+    wait: (c, i) => (c.version >= 3 && /^rest\b/i.test(i.raw.trim()) ? sleep(c, false) : say('text', 'Time passes.')),
     time: (c) => say('text', 'By the light, it is about ' + c.hour() + ':00, ' + c.phase() + '.'),
     where: (c) => {
       const [x, y, z] = c.pos(), R = c.world.regionOf(x, y);
@@ -321,6 +335,7 @@ function openClose(c: GameContext, i: Intent, open: boolean): Line[] {
   c.player.last = o.id;
   const verb = open ? 'open' : 'close';
   if (!o.container || o.alwaysOpen) return say('text', 'You can\'t ' + verb + ' the ' + o.name + '.');
+  if (open && c.version >= 3 && isLocked(c, o)) return say('text', 'The ' + o.name + ' is locked.');
   c.record({ op: 'set', id: o.id, prop: 'open', value: open });
   c.q('delta.write(' + o.id + (open ? ' open)' : ' closed)'));
   if (!open) return say('text', 'You close the ' + o.name + '.');

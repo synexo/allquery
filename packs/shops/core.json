@@ -1,0 +1,198 @@
+{
+  "$schema": "../../schemas/shops.schema.json",
+  "pack": "core",
+  "kind": "shops",
+  "since": 3,
+  "description": "Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money.",
+  "entries": [
+    {
+      "id": "forge",
+      "word": "smithy",
+      "jobs": [
+        "smith"
+      ],
+      "sells": [
+        "weapon",
+        "armour",
+        "key",
+        "lockpick",
+        "tool",
+        "metal"
+      ],
+      "buys": [
+        "weapon",
+        "armour",
+        "metal",
+        "key"
+      ],
+      "made": [
+        "short sword",
+        "spear",
+        "chain shirt",
+        "iron key",
+        "lockpick"
+      ],
+      "float": 60,
+      "lines": {
+        "open": "{name} wipes their hands. \"Iron and edge. What do you need?\"",
+        "closed": "{name} has banked the forge for the night. \"Come back in the morning.\""
+      }
+    },
+    {
+      "id": "loom",
+      "word": "weaver's",
+      "jobs": [
+        "weaver"
+      ],
+      "sells": [
+        "cloth",
+        "warm",
+        "waterproof",
+        "leather",
+        "cord"
+      ],
+      "buys": [
+        "cloth",
+        "hide",
+        "pelt",
+        "leather",
+        "cord"
+      ],
+      "made": [
+        "fur cloak",
+        "oilskin",
+        "leather jerkin",
+        "cord"
+      ],
+      "float": 40,
+      "lines": {
+        "open": "{name} looks up from the loom. \"Cloth, hides, cloaks. Have a look.\"",
+        "closed": "{name} has covered the loom for the night."
+      }
+    },
+    {
+      "id": "inn",
+      "word": "inn",
+      "jobs": [
+        "innkeeper"
+      ],
+      "sells": [
+        "food",
+        "drink"
+      ],
+      "buys": [
+        "food",
+        "drink",
+        "meat"
+      ],
+      "made": [
+        "bread",
+        "cheese",
+        "bottle of grog",
+        "cooked meat"
+      ],
+      "float": 40,
+      "lines": {
+        "open": "{name} nods at the board. \"Food and drink, fair prices.\"",
+        "closed": "{name} is wiping down tables. \"Kitchen's shut. Morning.\""
+      }
+    },
+    {
+      "id": "tinkery",
+      "word": "workbench",
+      "jobs": [
+        "tinker",
+        "scavenger"
+      ],
+      "sells": [
+        "tech",
+        "tool",
+        "lockpick",
+        "keycard",
+        "light-source"
+      ],
+      "buys": [
+        "tech",
+        "metal",
+        "tool",
+        "rubber",
+        "glass"
+      ],
+      "made": [
+        "keycard",
+        "lockpick",
+        "water bottle",
+        "torch"
+      ],
+      "float": 50,
+      "lines": {
+        "open": "{name} doesn't look up from the wires. \"Buying or selling?\"",
+        "closed": "{name} has packed the tools away for the night."
+      }
+    },
+    {
+      "id": "stall",
+      "word": "stall",
+      "jobs": [
+        "grower",
+        "pedlar"
+      ],
+      "sells": [
+        "food",
+        "plant",
+        "cord",
+        "torch",
+        "small"
+      ],
+      "buys": [
+        "food",
+        "plant",
+        "herb",
+        "animal"
+      ],
+      "made": [
+        "apple",
+        "berries",
+        "bread",
+        "torch",
+        "cord"
+      ],
+      "float": 30,
+      "lines": {
+        "open": "{name} waves at the baskets. \"Fresh today.\"",
+        "closed": "{name} has covered the baskets for the night."
+      }
+    },
+    {
+      "id": "infirmary",
+      "word": "infirmary",
+      "jobs": [
+        "medic",
+        "cleric",
+        "herbalist"
+      ],
+      "sells": [
+        "medicine",
+        "herb",
+        "holy",
+        "warded"
+      ],
+      "buys": [
+        "medicine",
+        "herb",
+        "venom"
+      ],
+      "made": [
+        "bandage",
+        "healing salve",
+        "stimpak",
+        "warding charm"
+      ],
+      "float": 50,
+      "lines": {
+        "open": "{name} looks you over. \"Hurt, or buying?\"",
+        "closed": "{name} is asleep. Only an emergency would wake them."
+      }
+    }
+  ]
+}

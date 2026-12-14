@@ -74,6 +74,8 @@ export interface Thing {
   text?: string;
   /** Version 2: the material it is made of, and index entries its writing cites (reading teaches them). */
   material?: string; facts?: string[];
+  /** A mass noun ("some bread", "some raw hide"), from its kind. */
+  mass?: boolean;
 }
 
 export interface Exit { to?: [number, number, number]; blocked?: string }
@@ -432,6 +434,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         contentKinds: [], contents: [],
       };
       if (material) t.material = material;
+      if (K.mass) t.mass = true;
       if (K.container) {
         const r = stream(S, 'object', id, 'contents');
         const n = int(r, K.container.min, K.container.max);

@@ -52,8 +52,12 @@ export function editDistance(a: string, b: string): number {
   return dp[a.length]![b.length]!;
 }
 
-export function createParser(reg: Registry) {
-  const verbs = reg.all<VerbDef>('verbs');
+/**
+ * A parser for a game at `version`. Verbs of version 3 and later only exist in
+ * games that have reached them; older verbs keep the reach they always had.
+ */
+export function createParser(reg: Registry, version = Number.MAX_SAFE_INTEGER) {
+  const verbs = reg.all<VerbDef>('verbs').filter((v) => v.since < 3 || v.since <= version);
   const dirs = reg.all<DirectionDef>('directions');
   const filler = new Set(reg.all<FillerDef>('filler').flatMap((f) => f.words));
   const dirOf = new Map<string, string>();

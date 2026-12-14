@@ -43,6 +43,8 @@ const registry = registryFrom(packFiles);
 mkdirSync(join(DATA, 'sessions'), { recursive: true });
 const secretKey = loadSecretKey(DATA);
 const DISABLED = (process.env.ALLQUERY_DISABLE ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+/** Actor memory and promotion stay off until an operator sets ALLQUERY_ACTOR_MEMORY=on (after the patent check). */
+const ACTOR_MEMORY = process.env.ALLQUERY_ACTOR_MEMORY === 'on';
 const HELLO: Hello = { name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash() };
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
@@ -69,7 +71,7 @@ function getSession(id: string): SessionCore {
   if (s) return s;
   const file = readFile(id);
   s = createSessionCore({
-    registry, systems, playerId: file.player, clock: systemClock, secretKey, disabled: DISABLED,
+    registry, systems, playerId: file.player, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY,
     storage: {
       load: (seed) => file.saves[seed] ?? null,
       store: (save) => { file.saves[save.seed] = save; writeFile(id, file); },

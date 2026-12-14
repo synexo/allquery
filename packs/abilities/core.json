@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schemas/abilities.schema.json",
+  "pack": "core",
+  "kind": "abilities",
+  "since": 3,
+  "description": "Abilities: actions with costs. A fireball and a railgun are the same kind of rule: an effect paid for with stamina or focus and a cooldown in turns.",
+  "entries": [
+    {
+      "id": "power-strike",
+      "word": "power strike",
+      "words": [
+        "power strike",
+        "strike",
+        "smite"
+      ],
+      "effect": {
+        "damage": 4,
+        "type": "kinetic"
+      },
+      "cost": {
+        "resource": "stamina",
+        "amount": 4
+      },
+      "cooldown": 3,
+      "stat": "body",
+      "text": "You put your whole weight behind a blow."
+    },
+    {
+      "id": "aimed-shot",
+      "word": "aimed shot",
+      "words": [
+        "aimed shot",
+        "aim"
+      ],
+      "effect": {
+        "damage": 4,
+        "type": "pierce",
+        "ranged": true
+      },
+      "cost": {
+        "resource": "stamina",
+        "amount": 3
+      },
+      "cooldown": 3,
+      "stat": "reflex",
+      "text": "You breathe out, take your time, and loose."
+    },
+    {
+      "id": "fire-bolt",
+      "word": "fire bolt",
+      "words": [
+        "fire bolt",
+        "firebolt",
+        "fireball"
+      ],
+      "effect": {
+        "damage": 5,
+        "type": "fire",
+        "ranged": true
+      },
+      "cost": {
+        "resource": "focus",
+        "amount": 5
+      },
+      "cooldown": 3,
+      "stat": "mind",
+      "text": "Fire gathers in your hand and leaps away."
+    },
+    {
+      "id": "static-pulse",
+      "word": "static pulse",
+      "words": [
+        "static pulse",
+        "pulse",
+        "zap"
+      ],
+      "effect": {
+        "damage": 4,
+        "type": "data",
+        "ranged": true
+      },
+      "cost": {
+        "resource": "focus",
+        "amount": 4
+      },
+      "cooldown": 3,
+      "stat": "mind",
+      "text": "You short a cell across your fingers and throw the crackle."
+    },
+    {
+      "id": "mend",
+      "word": "mend",
+      "words": [
+        "mend",
+        "heal myself",
+        "lay on hands"
+      ],
+      "effect": {
+        "heal": 5
+      },
+      "cost": {
+        "resource": "focus",
+        "amount": 4
+      },
+      "cooldown": 4,
+      "stat": "mind",
+      "text": "Warmth runs through your hurts and knits them."
+    },
+    {
+      "id": "patch-up",
+      "word": "patch up",
+      "words": [
+        "patch up",
+        "patch"
+      ],
+      "effect": {
+        "heal": 4
+      },
+      "cost": {
+        "resource": "stamina",
+        "amount": 3
+      },
+      "cooldown": 4,
+      "stat": "mind",
+      "text": "You strap up your worst cuts with what you have."
+    },
+    {
+      "id": "second-wind",
+      "word": "second wind",
+      "words": [
+        "second wind",
+        "catch breath"
+      ],
+      "effect": {
+        "heal": 3
+      },
+      "cost": {
+        "resource": "stamina",
+        "amount": 2
+      },
+      "cooldown": 6,
+      "stat": "will",
+      "text": "You dig in and find a little more."
+    },
+    {
+      "id": "ward",
+      "word": "ward",
+      "words": [
+        "ward",
+        "shield"
+      ],
+      "effect": {
+        "grants": "warded",
+        "turns": 12
+      },
+      "cost": {
+        "resource": "focus",
+        "amount": 3
+      },
+      "cooldown": 8,
+      "stat": "will",
+      "text": "You draw a circle of light around yourself; the air goes still."
+    }
+  ]
+}

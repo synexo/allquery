@@ -6,5 +6,11 @@ import type { System } from '../engine/systems.js';
 import { coreSystem } from './core.js';
 import { actionsSystem } from './actions.js';
 import { guideSystem } from './guide.js';
+import { survivalSystem } from './survival.js';
+import { combatSystem } from './combat.js';
+import { gearSystem } from './gear.js';
+import { craftSystem } from './craft.js';
+import { townSystem } from './town.js';
+import { questsSystem } from './quests.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem];

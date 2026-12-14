@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/damage.schema.json",
+  "pack": "core",
+  "kind": "damage",
+  "since": 3,
+  "description": "Damage types. Damage is a tag; armour, creatures and hazards resist by type.",
+  "entries": [
+    {
+      "id": "kinetic",
+      "word": "blunt and cutting",
+      "verb": "strikes"
+    },
+    {
+      "id": "pierce",
+      "word": "piercing",
+      "verb": "pierces"
+    },
+    {
+      "id": "fire",
+      "word": "fire",
+      "verb": "burns"
+    },
+    {
+      "id": "cold",
+      "word": "cold",
+      "verb": "freezes"
+    },
+    {
+      "id": "rad",
+      "word": "radiation",
+      "verb": "sears"
+    },
+    {
+      "id": "arcane",
+      "word": "arcane",
+      "verb": "blasts"
+    },
+    {
+      "id": "holy",
+      "word": "holy",
+      "verb": "smites"
+    },
+    {
+      "id": "poison",
+      "word": "poison",
+      "verb": "poisons"
+    },
+    {
+      "id": "data",
+      "word": "data",
+      "verb": "scrambles"
+    }
+  ]
+}

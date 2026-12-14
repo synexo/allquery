@@ -22,10 +22,10 @@ export const coreSystems: System[] = systems;
 export const trialSystems: System[] = [...systems, starfallSystem];
 
 /** A game with a manual clock and the test secret key. */
-export function newGame(seed: string, opts: { registry?: Registry; systems?: System[]; save?: Save; player?: string } = {}) {
+export function newGame(seed: string, opts: { registry?: Registry; systems?: System[]; save?: Save; player?: string; fixedVersion?: number; actorMemory?: boolean; disabled?: string[] } = {}) {
   const clock = manualClock();
   const save = opts.save ?? newSave(seed, opts.player ?? 'tester');
-  const game = createGame(save, { registry: opts.registry ?? coreRegistry(), systems: opts.systems ?? coreSystems, clock, secrets: createSecrets(TEST_KEY, save.seed) });
+  const game = createGame(save, { registry: opts.registry ?? coreRegistry(), systems: opts.systems ?? coreSystems, clock, ...(opts.fixedVersion !== undefined ? { fixedVersion: opts.fixedVersion } : {}), actorMemory: opts.actorMemory === true, ...(opts.disabled ? { disabled: opts.disabled } : {}), secrets: createSecrets(TEST_KEY, save.seed) });
   return { game, clock };
 }
 

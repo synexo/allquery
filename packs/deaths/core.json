@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/deaths.schema.json",
+  "pack": "core",
+  "kind": "deaths",
+  "since": 3,
+  "description": "How dying works where each genre holds. Every model leaves a mark: a grave with your belongings where you fell, a scar, or a debt.",
+  "entries": [
+    {
+      "id": "wild-death",
+      "genre": "wild",
+      "wake": "shrine",
+      "cost": [
+        "grave"
+      ],
+      "text": "You wake cold and stiff beside an old shrine, with nothing in your hands. Whatever you carried lies where you fell."
+    },
+    {
+      "id": "fantasy-death",
+      "genre": "high-fantasy",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "debt"
+      ],
+      "debt": 10,
+      "text": "A {healer} bends over you, murmuring. Light floods back. You live, but what you carried lies in a grave where you fell.",
+      "scar": "touched-by-death"
+    },
+    {
+      "id": "wasteland-death",
+      "genre": "post-apocalypse",
+      "wake": "settlement",
+      "cost": [
+        "grave",
+        "scar",
+        "debt"
+      ],
+      "debt": 8,
+      "scar": "scarred",
+      "text": "You come to on a filthy cot. The {healer} says you were dead for a minute there. Your gear is wherever you dropped it."
+    }
+  ]
+}

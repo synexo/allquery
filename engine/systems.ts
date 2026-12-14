@@ -39,6 +39,16 @@ export interface System {
   claims?: (verb: string, registry: import('./packs.js').Registry) => boolean;
   /** The handler for claimed verbs. */
   rules?: ActionHandler;
+  /**
+   * Called after every turn that acted (games at version 3 and later), in
+   * system order: needs, weather, creatures and anything else that moves with
+   * time. Returns lines to show after the action's own.
+   */
+  tick?: (ctx: GameContext) => Line[];
+  /** Extra sentences for a room's description (games at version 3 and later). */
+  describe?: (ctx: GameContext) => string[];
+  /** Extra lines after a room's description (creatures, people on their rounds). */
+  present?: (ctx: GameContext) => Line[];
 }
 
 /** The handler for a verb: a system's own handler first, then a system that claims it from pack data. */

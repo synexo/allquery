@@ -3,7 +3,7 @@
  * seeds (CI runs more than the default).
  */
 import { describe, expect, it } from 'vitest';
-import { createWorld, rng, h32, type DirectionDef } from '../engine/index.js';
+import { createWorld, rng, h32, HOSTILE, type DirectionDef } from '../engine/index.js';
 import { coreRegistry, newGame, play } from './lib/helpers.js';
 
 const N = Number(process.env.ALLQUERY_SWEEP ?? 40);
@@ -59,5 +59,23 @@ describe('seed sweep (' + N + ' seeds)', () => {
       const text = out.join('\n');
       expect(text, seed).not.toMatch(/undefined|NaN|\[object Object\]/);
     }
+  });
+
+  it('no hostile creature ever stands in a sanctuary, and no start lies in a hazard (v3)', () => {
+    const bad: string[] = [];
+    for (const seed of seeds.slice(0, Math.max(10, Math.floor(N / 4)))) {
+      const { game } = newGame(seed);
+      const c = game.ctx, [sx, sy, sz] = c.pos(), now = c.clock.now();
+      if (c.calendar.hazardAt(sx, sy, sz)) bad.push(seed + ' starts in a hazard');
+      if (c.creatures.dangerAt(sx, sy, sz) !== 0) bad.push(seed + ' starts in danger');
+      for (let i = -10; i <= 10; i++) for (let j = -10; j <= 10; j++) {
+        const x = sx + i, y = sy + j;
+        if (c.world.lawAt(x, y) !== 'sanctuary') continue;
+        for (let hour = 0; hour < 48; hour += 5) {
+          for (const k of c.creatures.creaturesAt(x, y, 0, now + hour * 3_600_000)) if (HOSTILE.has(k.def.behaviour)) bad.push(seed + ' ' + k.def.id + ' at ' + x + ',' + y + ' hour ' + hour);
+        }
+      }
+    }
+    expect(bad.slice(0, 10)).toEqual([]);
   });
 });

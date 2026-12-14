@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/milestones.schema.json",
+  "pack": "core",
+  "kind": "milestones",
+  "since": 3,
+  "description": "Milestones: first deeds that unlock something new. Growth is wide (abilities, tags), with height capped (a stat rises by at most 2 from milestones).",
+  "entries": [
+    {
+      "id": "first-blood",
+      "word": "First blood",
+      "when": {
+        "kind": "kill"
+      },
+      "unlocks": {
+        "stat": "body"
+      },
+      "text": "You have fought for your life and won."
+    },
+    {
+      "id": "monster-slayer",
+      "word": "Monster slayer",
+      "when": {
+        "kind": "kill",
+        "danger": 3
+      },
+      "unlocks": {
+        "ability": "power-strike"
+      },
+      "text": "You have killed something that should have killed you."
+    },
+    {
+      "id": "maker",
+      "word": "Maker",
+      "when": {
+        "kind": "craft",
+        "min": 3
+      },
+      "unlocks": {
+        "stat": "mind"
+      },
+      "text": "Your hands have learned to make things."
+    },
+    {
+      "id": "good-neighbour",
+      "word": "Good neighbour",
+      "when": {
+        "kind": "quest",
+        "min": 1
+      },
+      "unlocks": {
+        "stat": "presence"
+      },
+      "text": "Someone's life is better because you came by."
+    },
+    {
+      "id": "far-walker",
+      "word": "Far walker",
+      "when": {
+        "kind": "settlement",
+        "min": 3
+      },
+      "unlocks": {
+        "tag": "warm"
+      },
+      "text": "You have walked far enough to know how to keep warm on the road."
+    },
+    {
+      "id": "survivor",
+      "word": "Survivor",
+      "when": {
+        "kind": "death"
+      },
+      "unlocks": {
+        "ability": "second-wind"
+      },
+      "text": "You came back. You know now how to keep going."
+    }
+  ]
+}

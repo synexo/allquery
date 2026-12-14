@@ -81,6 +81,30 @@ Read it all before changing anything. When you learn something the next session 
 - **Operators**: freeze a player (they can look, not act), move a player, live events spoken in character
   (heard within a world day), revert since a time. All are `op:<name>` deltas plus the audit log.
 
+## How the world works (stage 3, generator v3)
+
+- **Version gates** as in stage 2: v3 draws only in regions pinned at v3 or later (`R.v >= 3`), and play that
+  changes (body, combat, shops, quests) checks the game's `version >= 3`. The parser is built for the game's
+  version (`createParser(reg, version)`), so older games never see newer verbs.
+- **Time**: seasons, weather and light come from the clock (`engine/calendar.ts`); a tick runs once per acting
+  turn (`TIMELESS` verbs like `status` and `journal` don't tick). Creature positions are a pure function of the
+  clock (`engine/creatures.ts`); only deaths and culls are deltas.
+- **The character** (`engine/body.ts`, `engine/life.ts`): a stat core, origins and roles as tag bundles,
+  skills by practice, a body with needs, the journal, milestones, vows and death models by genre.
+  `engine/power.ts` is the one place that turns stats and gear into hits; balance it with `tests/power.test.ts`.
+- **Money is a ledger** (`pay` deltas in `engine/deltas.ts`): coin comes only from `faucet:<name>` and leaves
+  only to `sink:<name>`; any other account can't go below zero. Shops buy below what they sell for.
+  New money needs a named faucet and a reason (`why`), and one-off payouts use `paidOnce`.
+- **Ids that can't collide**: things made in play have ids built from who, where and when (`made:<pid>:<n>`,
+  `buy:<actor>:<week>:<kind>:<k>`, `kill:<creature>:<n>`, `letter:...`), so a replay or a double click can't
+  make two.
+- **People** stay put; schedules (`engine/schedule.ts`) say whether they're in. Opinions are
+  `opinion:<player>` on the person (`engine/opinion.ts`). Needs (`systems/quests.ts`) must be made real or
+  the person has none.
+- **Actor tiers** (`engine/tiers.ts`): memory and promotion run only with `actorMemory` on
+  (`ALLQUERY_ACTOR_MEMORY=on` on the server). Keep it off until Joseph has had the patent check.
+- **Set pieces** in core start at v3 (`packs/setpieces/core-v3.json`).
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -109,6 +133,8 @@ npm run dev          # web client only, engine in the page, http://localhost:800
 npm run sim -- --turns 2000     # bot players
 npm run golden:browsers         # cross-browser hashes (needs: npx playwright install chromium firefox webkit)
 npm run operator -- <session> <seed> inspect 0,0,0   # operator console (usage at the top of scripts/operator.ts)
+npm run reconcile                # nightly: conservation over every save in ./data (exit 1 on problems)
+ALLQUERY_ACTOR_MEMORY=on npm start   # actor memory and promotion (off by default; see stage 3)
 ```
 
 ## Tests: what they are and how to add them
@@ -133,6 +159,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Salience and perceptual difference | `tests/salience.test.ts` | you add anything that makes places remarkable or alike |
 | Stage gates | `tests/gate-stage2.test.ts` | each stage adds its own gate file |
 | Operator tools | `tests/operator.test.ts` | you add an operator action |
+| Power budget and matchups | `tests/power.test.ts` | you add a creature, weapon, armour or ability |
+| Actor tiers | `tests/tiers.test.ts` | you change what people remember or how they're promoted |
+| Nightly reconciliation | `tests/reconcile.test.ts` | you add a kind of thing or money that reconcile must check |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -143,7 +172,8 @@ unique, and world stats in sane ranges.
   and every bug fixed.
 - **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS`. Bots now: explorer,
   hoarder, chaos, guided (text only, follows tips and taps suggestions), talker (asks people everything),
-  crafter (tries every action rule). `state.memo` keeps a bot's notes between turns.
+  crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs) and
+  survivor (eats, drinks, sleeps, makes). `state.memo` keeps a bot's notes between turns.
 - **Add an invariant**: a check in `checkTurn` (every turn) or `checkWorld` (periodic), with a message that
   says what broke. Economy and politics invariants go here as those systems arrive.
 - CI runs scenarios and every bot on two seeds; `ALLQUERY_SIM_TURNS` and `ALLQUERY_SWEEP` raise the counts.
@@ -169,13 +199,13 @@ generation). 3. `npm run lock`. 4. `npm run check`. 5. After a version bump, `np
 | People by id, names at read time | **Done**: `ident` deltas, ids in history |
 | A key per person for erasure | **Designed**, not built: SECURITY.md; needs accounts (stage 7) |
 | Shared-world time: server clock, durations, time dilation | **Partly**: server clock done; durations and dilation designed (stage 7) |
-| Conservation and anti-duplication | **Done**: atomic transfers, unique delta ids, faucet registry; nightly reconciliation designed (stage 3) |
+| Conservation and anti-duplication | **Done**: atomic transfers, unique delta ids, faucet registry, a money ledger with faucets and sinks, nightly reconciliation (`npm run reconcile`) |
 | Kill switches | **Done**: `ALLQUERY_DISABLE` turns verbs or effects off |
 | Moderation of player text | **Done** for carvings and names, plus REPORT; chat moderation comes with chat |
 | Operator tools with an audit log | **Done** as a CLI (`server/operator.ts`): inspect, revert (delta, player, since a time), moderate, freeze, move, live events, gaps; a live web console comes with accounts (stage 7) |
 | Structured scene messages | **Done**: `engine/protocol.ts`, with `alt` text and tappable `options` |
 | Safe newcomer starts | **Partly**: lawful sanctuary start, and the guide steers newcomers toward the nearest settlement; spreading newcomers over many starts needs shared worlds (stage 7) |
-| Rule for shared finite things | **Designed**: `stock: shared|personal` on kinds; enforced when worlds are shared (stage 7) |
+| Rule for shared finite things | **Partly**: shop stock is shared or per player (`stock` on kinds) with contention tests; full enforcement when worlds are shared (stage 7) |
 
 ## Decisions already made
 

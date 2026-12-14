@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schemas/values.schema.json",
+  "pack": "core",
+  "kind": "values",
+  "since": 3,
+  "description": "What a tag adds to a thing's worth. Worth = the kind's own value + its tags + what it does (weapon, armour, food). A new pack's things get prices with no price list.",
+  "entries": [
+    {
+      "id": "value:metal",
+      "tag": "metal",
+      "value": 3
+    },
+    {
+      "id": "value:glass",
+      "tag": "glass",
+      "value": 2
+    },
+    {
+      "id": "value:leather",
+      "tag": "leather",
+      "value": 2
+    },
+    {
+      "id": "value:cloth",
+      "tag": "cloth",
+      "value": 1
+    },
+    {
+      "id": "value:wood",
+      "tag": "wood",
+      "value": 1
+    },
+    {
+      "id": "value:paper",
+      "tag": "paper",
+      "value": 1
+    },
+    {
+      "id": "value:stone",
+      "tag": "stone",
+      "value": 0
+    },
+    {
+      "id": "value:magic",
+      "tag": "magic",
+      "value": 8
+    },
+    {
+      "id": "value:tech",
+      "tag": "tech",
+      "value": 5
+    },
+    {
+      "id": "value:holy",
+      "tag": "holy",
+      "value": 4
+    },
+    {
+      "id": "value:sharp",
+      "tag": "sharp",
+      "value": 1
+    },
+    {
+      "id": "value:currency",
+      "tag": "currency",
+      "value": 1
+    },
+    {
+      "id": "value:herb",
+      "tag": "herb",
+      "value": 2
+    },
+    {
+      "id": "value:medicine",
+      "tag": "medicine",
+      "value": 2
+    },
+    {
+      "id": "value:food",
+      "tag": "food",
+      "value": 1
+    },
+    {
+      "id": "value:crystal",
+      "tag": "crystal",
+      "value": 0
+    },
+    {
+      "id": "value:mineral",
+      "tag": "mineral",
+      "value": 2
+    },
+    {
+      "id": "value:tool",
+      "tag": "tool",
+      "value": 3
+    },
+    {
+      "id": "value:vessel",
+      "tag": "vessel",
+      "value": 2
+    },
+    {
+      "id": "value:readable",
+      "tag": "readable",
+      "value": 1
+    },
+    {
+      "id": "value:rubber",
+      "tag": "rubber",
+      "value": 2
+    },
+    {
+      "id": "value:fire-starter",
+      "tag": "fire-starter",
+      "value": 2
+    },
+    {
+      "id": "value:light-source",
+      "tag": "light-source",
+      "value": 3
+    },
+    {
+      "id": "value:animal",
+      "tag": "animal",
+      "value": 1
+    },
+    {
+      "id": "value:plant",
+      "tag": "plant",
+      "value": 0
+    },
+    {
+      "id": "value:small",
+      "tag": "small",
+      "value": 0
+    },
+    {
+      "id": "value:large",
+      "tag": "large",
+      "value": 2
+    },
+    {
+      "id": "value:remains",
+      "tag": "remains",
+      "value": 0
+    },
+    {
+      "id": "value:pelt",
+      "tag": "pelt",
+      "value": 2
+    },
+    {
+      "id": "value:venom",
+      "tag": "venom",
+      "value": 3
+    }
+  ]
+}

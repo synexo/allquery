@@ -74,7 +74,8 @@ describe.each(SEEDS)('stage 2 gate, seed %s', (seed) => {
       save.player.pos = [x, y, 0];
       save.player.woke = true;
       save.player.guide = { done: [], shown: 0, last: 0, off: true };
-      const { game } = newGame(seed, { save });
+      // the stage 2 promise, in a stage 2 world (stage 3 people keep hours and may be out)
+      const { game } = newGame(seed, { save, fixedVersion: 2 });
       game.command('look');
       const a = game.world.room(x, y, 0).actor!;
       const known = knownEntries(game.ctx, a).filter((e) => e.type === 'settlement');

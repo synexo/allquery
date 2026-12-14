@@ -14,7 +14,7 @@
  * Add a scenario: a JSON file in tests/sim/scenarios/ (see README there).
  */
 import {
-  createSessionCore, conservation, createGame, inBounds, manualClock, secretKeyFromHex, rng, h32,
+  createSessionCore, conservation, createGame, limits, NEED_MAX, inBounds, manualClock, secretKeyFromHex, rng, h32,
   type Registry, type Save, type System, type TurnResult, type Message, type VerbDef,
 } from '../engine/index.js';
 
@@ -120,7 +120,104 @@ const crafter: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'search';
 };
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter };
+/** Follows a heading someone gave ("to the north-east"), or asks for the village now and then. */
+function headTo(s: BotState, ask: string): string | null {
+  // the map: head for the nearest settlement (#) or road (+) it shows
+  const grid = (s.last?.messages ?? []).filter((m) => m.kind === 'text' && m.style === 'pre').map((m) => (m as { text: string }).text).join('\n').split('\n');
+  const at = grid.findIndex((l) => l.includes('@'));
+  if (at >= 0) {
+    const ax = grid[at]!.indexOf('@');
+    let best: [number, number, number] | null = null;
+    for (const [y, l] of grid.entries()) for (let x = 0; x < l.length; x++) if ((l[x] === '#' || l[x] === '+') && !/^@ you/.test(l)) {
+      const d = Math.abs(x - ax) + Math.abs(y - at) + (l[x] === '+' ? 3 : 0);
+      if (!best || d < best[0]) best = [d, x - ax, y - at];
+    }
+    if (best) s.memo.heading = (best[2] < 0 ? 'north' : best[2] > 0 ? 'south' : '') + (best[1] > 0 ? 'east' : best[1] < 0 ? 'west' : '');
+  }
+  const told = lastText(s).join(' ').match(/to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
+  if (told) s.memo.heading = told[1]!.replace('-', '');
+  if (!s.memo.heading && s.r() < 0.08) return pick(s.r, [ask, 'map', 'map', 'read ' + (s.nouns.find((n) => /note|map|book|sign|stone|letter/.test(n)) ?? 'note')]);
+  const h = s.memo.heading;
+  if (h && s.exits.length && s.r() < 0.75) {
+    const want = s.exits.filter((d) => (h.includes('north') && d === 'n') || (h.includes('south') && d === 's') || (h.includes('east') && d === 'e') || (h.includes('west') && d === 'w'));
+    if (want.length) return 'go ' + pick(s.r, want);
+  }
+  return null;
+}
+
+/** Looks for trouble and fights it, flees when hurt, checks itself: tests combat, death and danger by place. */
+const fighter: Bot = (s) => {
+  const text = lastText(s).join(' ').toLowerCase();
+  const foe = text.match(/\b(?:a|an|the) ([a-z-]+(?: [a-z-]+)?) (?:is here|watches you|lunges|growls|circles|hisses|attacks|bares|stalks|drifts)/);
+  if (/you are badly hurt|you can barely stand|bleeding/.test(text) && s.r() < 0.6) return pick(s.r, ['flee', 'status', 'use salve', 'eat', 'rest']);
+  if (foe && s.r() < 0.7) return pick(s.r, ['attack ', 'attack ', 'shoot ']) + foe[1]!.split(' ').pop();
+  const x = s.r();
+  if (x < 0.08) return pick(s.r, ['status', 'journal', 'wield blade', 'wield spear', 'wear coat', 'inventory']);
+  if (x < 0.15 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (x < 0.2) return 'attack ' + pick(s.r, ['wolf', 'it', 'me', 'nothing', ...s.nouns.slice(0, 3)]);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Seeks shops and trades: buys, sells and reads wares. Tests money conservation and buy-below-sell. */
+const trader: Bot = (s) => {
+  const text = lastText(s).join('\n');
+  const items = [...text.matchAll(/^\s*[-•]?\s*(?:a |an |some )?([a-z][a-z -]+?)(?: for|:| \()/gim)].map((m) => m[1]!.trim().split(' ').pop()!).filter(Boolean);
+  if (/is here\./.test(text) || /^wares|^buy|^sell|^talk/.test(s.memo.did ?? '')) {
+    delete s.memo.heading;
+    const stay = Number(s.memo.stay ?? 0);
+    if (stay < 8) {
+      s.memo.stay = String(stay + 1);
+      const cmd = stay === 0 ? 'wares' : items.length && s.r() < 0.5 ? 'buy ' + pick(s.r, items) : pick(s.r, ['wares', 'sell ' + (s.memo.got ?? 'flint'), 'talk', 'train']);
+      s.memo.did = cmd;
+      return cmd;
+    }
+  }
+  s.memo.stay = '0'; s.memo.did = '';
+  const got = text.match(/You buy (?:a |an |some )?([a-z -]+?) for/);
+  if (got) s.memo.got = got[1]!.split(' ').pop()!;
+  const go = headTo(s, pick(s.r, ['where is the market', 'where is the village']));
+  if (go && s.r() < 0.6) return go;
+  const x = s.r();
+  if (x < 0.2 && items.length) return 'buy ' + pick(s.r, items);
+  if (x < 0.3) return 'sell ' + (s.nouns.length && s.r() < 0.5 ? pick(s.r, s.nouns) : pick(s.r, ['flint', 'stick', 'meat', 'hide', 'all', 'it']));
+  if (x < 0.36) return pick(s.r, ['inventory', 'status', 'wares', 'buy everything', 'sell nothing']);
+  if (x < 0.42 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (x < 0.5) return pick(s.r, ['where is the market', 'where is the village']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Asks people what they need, takes on quests and tries to finish them. Tests quests from real needs. */
+const quester: Bot = (s) => {
+  const text = lastText(s).join(' ');
+  const stay = Number(s.memo.stay ?? 0);
+  if ((/is here\./.test(text) || stay > 0) && stay < 4) {
+    delete s.memo.heading;
+    s.memo.stay = String(stay + 1);
+    return ['talk', /accept/i.test(text) ? 'accept' : 'quests', 'give letter', 'give ' + (s.nouns[0] ?? 'it')][stay]!;
+  }
+  s.memo.stay = '0';
+  const go = headTo(s, 'where is the village');
+  if (go) return go;
+  const x = s.r();
+  if (x < 0.1) return pick(s.r, ['quests', 'journal', 'accept', 'status']);
+  if (x < 0.18 && s.nouns.length) return pick(s.r, ['take ', 'examine ', 'attack ']) + pick(s.r, s.nouns);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+};
+
+/** Lives off the land: eats, drinks, sleeps, makes things from what it finds. Tests needs, weather and crafting. */
+const survivor: Bot = (s) => {
+  const text = lastText(s).join(' ').toLowerCase();
+  if (/hungry|starving/.test(text) && s.r() < 0.6) return pick(s.r, ['eat', 'eat meat', 'eat berries', 'make cooked meat']);
+  if (/thirsty|parched/.test(text) && s.r() < 0.6) return pick(s.r, ['drink', 'drink water', 'fill flask']);
+  if (/tired|exhausted/.test(text) && s.r() < 0.6) return pick(s.r, ['sleep', 'rest']);
+  const x = s.r();
+  if (x < 0.15 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (x < 0.25) return pick(s.r, ['recipes', 'make ' + pick(s.r, ['torch', 'cord', 'spear', 'salve', 'cooked meat', 'bandage', 'nothing']), 'status', 'journal', 'vow']);
+  if (x < 0.3) return pick(s.r, ['sleep', 'rest', 'eat', 'drink', 'wear coat', 'remove coat']);
+  return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'search';
+};
+
+export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor };
 
 export interface SimOptions {
   registry: Registry;
@@ -191,6 +288,18 @@ function checkWorld(save: Save, registry: Registry, systems: System[], live: Ret
   const again = createGame(structuredClone(save), { registry, systems, clock: live.ctx.clock, secrets: live.ctx.secrets });
   const a = JSON.stringify(live.ctx.describe(true)), b = JSON.stringify(again.ctx.describe(true));
   if (a !== b) fail('reloaded world differs from the live one at ' + live.ctx.key());
+  // the body stays in range: hp within 0 and the most it can hold, needs within 0 and 100
+  const p = live.ctx.player as { body?: Record<string, number> };
+  if (p.body) {
+    const lim = limits(live.ctx);
+    for (const k of ['hp', 'stamina', 'focus', 'hunger', 'thirst', 'fatigue', 'cold']) {
+      const v = p.body[k]!;
+      if (!Number.isFinite(v) || v < 0) fail('body ' + k + ' is ' + v);
+      if (k in lim && v > lim[k as keyof typeof lim]) fail('body ' + k + ' is ' + v + ', above its most ' + lim[k as keyof typeof lim]);
+      if (!(k in lim) && v > NEED_MAX) fail('need ' + k + ' is ' + v + ', above ' + NEED_MAX);
+    }
+  }
+  // money: no purse goes below zero and coin in purses = minted less sunk (both checked by conservation above)
   const ids = new Set<string>();
   for (const d of save.deltas) { if (!d.did) fail('delta without an id: ' + JSON.stringify(d)); else if (ids.has(d.did)) fail('duplicate delta id ' + d.did); else ids.add(d.did); }
 }

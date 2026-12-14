@@ -5,7 +5,7 @@
  * then patched by the delta store. A Game is pure: no DOM, no storage. The
  * client saves `game.save()` wherever it likes and passes it back in.
  */
-import { createWorld, REGION_SIZE, type Thing, type World } from './world.js';
+import { createWorld, REGION_SIZE, type Thing, type World, type Room, type Actor } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
 import { systemClock, worldHour, phaseOf, realMsFor, type Clock } from './clock.js';
 import type { Secrets } from './secrets.js';
@@ -19,10 +19,14 @@ import { an, cap, compass, list, things } from './text.js';
 import { h32, type Rng } from './hash.js';
 import type { BiomeDef, EventDef, LatentDef, TraitDef, StateDef, GenreDef } from './types.js';
 import { pick } from './streams.js';
+import { createCalendar, type Light } from './calendar.js';
+import { createCreatures } from './creatures.js';
+import type { Life } from './body.js';
+import { isIn, whereabouts, awayWord } from './schedule.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
 
-export interface Player {
+export interface Player extends Life {
   /** Permanent character id. History refers to this, never to the name. */
   id: string;
   /** Display name (changeable; written as an `ident` delta when set). */
@@ -45,6 +49,8 @@ export interface Player {
 const LIVE_HEARD_FOR = 24 * 60;
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
+/** Verbs that take no time (version 3): nothing ticks after them. */
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;
@@ -76,6 +82,12 @@ export interface GameOptions {
   secrets?: Secrets | null;
   /** Kill switch: verbs or effect types switched off by an operator (e.g. after an exploit). */
   disabled?: string[];
+  /**
+   * Actor memory and promotion (stage 3): people who remember what you did and
+   * rise to near-player tier. Off unless an operator turns it on (the design
+   * doc asks for a patent check against the Nemesis patent before it ships).
+   */
+  actorMemory?: boolean;
 }
 
 export function currentVersion(registry: Registry): number {
@@ -95,7 +107,7 @@ export function createGame(save: Save, opts: GameOptions) {
   const combined = combineSystems(opts.systems);
   const { effects } = combined;
   const gaps: Gap[] = structuredClone(save.gaps ?? []);
-  const parser: Parser = createParser(reg);
+  const parser: Parser = createParser(reg, version);
   let Q: string[] = [];
   const q = (s: string) => { Q.push(s); };
 
@@ -115,6 +127,8 @@ export function createGame(save: Save, opts: GameOptions) {
     spawned: (id) => { const s = store.spawn(id); return s ? { kind: s.kind, at: s.at, v: s.v } : undefined; },
   });
   if (!player.pos) player.pos = W.start();
+  const calendar = createCalendar(W, reg);
+  const creatures = createCreatures(W, reg, store, calendar);
 
   const pos = () => player.pos!;
   const key = () => pos().join(',');
@@ -187,11 +201,25 @@ export function createGame(save: Save, opts: GameOptions) {
 
   function phrase(id: string, r: Rng): string { return pick(r, W.phrases(id)); }
 
-  function actorHere() { return W.room(...pos()).actor; }
+  /** The person here now (version 3 people keep hours: someone out in the fields isn't here at noon). */
+  function actorIn(rm: Room): Actor | null {
+    const a = rm.actor;
+    return a && isIn(reg, a, phase(), rm.v, version) ? a : null;
+  }
+  function actorHere() { return actorIn(W.room(...pos())); }
 
   /** Latent properties of an entity that have woken. */
   function awakeLatents(entity: string, carrier: 'actor' | 'thing', v: number) {
     return W.latents(entity, carrier, v).filter((l) => store.isAwake(entity, l.id));
+  }
+
+  /** How bright it is here (version 3 regions; older regions are always light enough). */
+  function lightHere(): Light {
+    const [x, y, z] = pos();
+    if (version < 3 || W.regionOf(x, y).v < 3) return 'bright';
+    const lit = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire');
+    const here = inventory().some(lit) || roomThings(key()).some(lit);
+    return calendar.light(x, y, z, clock.now(), here);
   }
 
   function describe(full: boolean): Line[] {
@@ -208,7 +236,9 @@ export function createGame(save: Save, opts: GameOptions) {
     if (rm.site && z === 0) text += ' ' + rm.site.desc;
     if (rm.v >= 2 && z === 0) text += describeV2(rm);
     if (z === 0) { const ph = phase(); if (ph !== 'day') text += ' ' + W.phrases('phase.' + ph)[0]; }
+    if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) text += ' ' + s;
     L.push({ t: 'text', s: text });
+    const dark = lightHere() === 'dark';
     if (z === 1) {
       const sights: string[] = [];
       for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]] as const) sights.push(W.region(R.rx + dx, R.ry + dy).name + ' to the ' + compass(dx, dy));
@@ -216,10 +246,16 @@ export function createGame(save: Save, opts: GameOptions) {
       L.push({ t: 'text', s: 'From up here you can see the lands around: ' + list(sights) + '.' + (lm && lm.d > 0 ? ' Far to the ' + compass(lm.x - x, lm.y - y) + ' you make out the ' + lm.name + ' of ' + lm.region + '.' : '') });
       q('vista(region ' + R.rx + ',' + R.ry + ' + 4 neighbours)');
     }
-    if (rm.actor) L.push({ t: 'npc', s: rm.actor.name + ', a ' + rm.actor.trait + ' ' + rm.actor.role + (rm.actor.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
+    const who = actorIn(rm);
+    if (who) L.push({ t: 'npc', s: who.name + ', a ' + who.trait + ' ' + who.role + (who.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
+    else if (rm.actor) L.push({ t: 'dim', s: 'Nobody is home. ' + rm.actor.name + ', the ' + rm.actor.role + ', is ' + awayWord(whereabouts(reg, rm.actor.person, phase())) + '.' });
     const objs = roomThings(k);
-    if (objs.length) L.push({ t: 'text', s: 'You notice ' + things(objs) + '.' });
-    for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: 'In the ' + o.name + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
+    if (dark) L.push({ t: 'dim', s: 'It is too dark to make anything out. A light would help.' });
+    else {
+      if (objs.length) L.push({ t: 'text', s: 'You notice ' + things(objs) + '.' });
+      for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: 'In the ' + o.name + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
+    }
+    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []));
     for (const c of store.carvings(k)) L.push({ t: 'dim', s: 'Carved here: "' + c.text + '"' + (c.by === player.id ? ' (your carving)' : '') });
     const ex = W.exits(x, y, z);
     q('exits(room ' + k + ')');
@@ -336,7 +372,8 @@ export function createGame(save: Save, opts: GameOptions) {
     world: W, store, player, registry: reg, version, parser, clock, secrets, invKey,
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
-    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey,
+    regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures,
+    actorMemory: opts.actorMemory === true,
   };
 
   function act(intent: Intent): Line[] {
@@ -381,6 +418,7 @@ export function createGame(save: Save, opts: GameOptions) {
       out = out.concat(res);
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
+      if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
       out = out.concat(fireEvents());
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }
@@ -396,7 +434,7 @@ export function createGame(save: Save, opts: GameOptions) {
       law: W.lawAt(x, y),
       site: rm.site && z === 0 ? rm.site.id : z === 0 ? null : here ? here.id : null,
       objs: roomThings(key()).map((o) => ({ id: o.id, kind: o.kind, adj: o.adj, art: W.kindDef(o.kind).art ?? null })),
-      actor: rm.actor ? { name: rm.actor.name, cloak: rm.actor.cloak } : null,
+      actor: actorIn(rm) ? { name: rm.actor!.name, cloak: rm.actor!.cloak } : null,
       hour: hour(), phase: phase(),
       regionSeed: h32('region:' + rx + ',' + ry, W.S),
       roomSeed: h32('room:' + key(), W.S),
@@ -415,7 +453,7 @@ export function createGame(save: Save, opts: GameOptions) {
     s += '.';
     const objs = roomThings(key());
     if (objs.length) s += ' In it: ' + things(objs) + '.';
-    if (rm.actor) s += ' ' + rm.actor.name + ' stands there.';
+    if (actorIn(rm)) s += ' ' + rm.actor!.name + ' stands there.';
     return s;
   }
 

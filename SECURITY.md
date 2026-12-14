@@ -14,6 +14,19 @@ Without the key they cannot be computed. Two servers hosting one seed have diffe
 Every new system must say which of its facts are secret (CLAUDE.md, rule two). Tags marked `secret: true`
 must never be drawn from a public stream. `tests/secrets.test.ts` shows the pattern for proving it.
 
+What each system keeps secret:
+
+| System | Secret | Public, and why |
+|---|---|---|
+| Search (stage 1) | hidden caches | everything else in a room |
+| Survival, weather, seasons, hazards (stage 3) | nothing | players see the sky and feel the cold; knowing tomorrow's weather is a forecast, not a spoiler |
+| Creatures and danger (stage 3) | nothing | lairs and danger are meant to be scouted and talked about |
+| Combat, locks, flight (stage 3) | nothing yet | rolls come from the seed and the turn so a fight replays the same. Someone with the seed could foresee a roll; in a shared world the server referees every roll, and rolls should then also take the key (GAPS.md) |
+| Shops, prices, trade, crafting (stage 3) | nothing | prices are posted; recipes are found by trying |
+| Needs and quests (stage 3) | nothing | a need is meant to be heard about; where a lost animal strayed could become secret if guides spoil it |
+| Strongboxes and lockers (stage 3) | nothing | their contents are ordinary finds; a lock is the obstacle, not the surprise |
+| Actor memory (stage 3, off) | nothing | memories are the player's own history |
+
 ## Who holds the key
 
 - The server makes a 256-bit key once, in `<data>/secret.key` (mode 0600 on POSIX), or takes

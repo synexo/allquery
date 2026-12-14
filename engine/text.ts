@@ -11,10 +11,10 @@ export function list(words: string[]): string {
 
 const NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
 /** "a grey stone, two feathers and an old coin" */
-export function things(objs: { name: string }[]): string {
-  const seen = new Map<string, number>();
-  for (const o of objs) seen.set(o.name, (seen.get(o.name) ?? 0) + 1);
-  return list([...seen].map(([n, c]) => (c > 1 ? (NUM[c] ?? String(c)) + ' ' + plural(n) : an(n))));
+export function things(objs: { name: string; mass?: boolean }[]): string {
+  const seen = new Map<string, number>(), mass = new Set<string>();
+  for (const o of objs) { seen.set(o.name, (seen.get(o.name) ?? 0) + 1); if (o.mass) mass.add(o.name); }
+  return list([...seen].map(([n, c]) => (mass.has(n) ? 'some ' + n : c > 1 ? (NUM[c] ?? String(c)) + ' ' + plural(n) : an(n))));
 }
 
 const TAN_22_5 = 0.4142135623730951;
