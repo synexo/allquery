@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 7,
+  "description": "Paraphrases for talk between players (version 7).",
+  "entries": [
+    {
+      "id": "say",
+      "verb": "say",
+      "phrases": [
+        "say hello to everyone here",
+        "speak to the people in this room",
+        "tell everyone here good morning",
+        "greet the room",
+        "announce that I am here"
+      ]
+    },
+    {
+      "id": "shout",
+      "verb": "shout",
+      "phrases": [
+        "shout for help",
+        "yell so everyone nearby hears",
+        "call out loudly to the others",
+        "raise my voice so they hear me far away",
+        "scream across the valley"
+      ]
+    },
+    {
+      "id": "emote",
+      "verb": "emote",
+      "phrases": [
+        "wave at everyone",
+        "bow to the others",
+        "do a little dance",
+        "nod to the room",
+        "smile and shrug"
+      ]
+    },
+    {
+      "id": "tell",
+      "verb": "tell",
+      "phrases": [
+        "send a private message to my friend",
+        "whisper something to another player",
+        "message someone privately",
+        "talk privately to a player",
+        "send a note to a friend online"
+      ]
+    },
+    {
+      "id": "reply",
+      "verb": "reply",
+      "phrases": [
+        "answer the person who messaged me",
+        "reply to that message",
+        "write back to them",
+        "respond to the last whisper"
+      ]
+    },
+    {
+      "id": "who",
+      "verb": "who",
+      "phrases": [
+        "who else is playing",
+        "are there other players around",
+        "list the players online",
+        "is anyone else here",
+        "who is in the world right now"
+      ]
+    },
+    {
+      "id": "ignore",
+      "verb": "ignore",
+      "phrases": [
+        "stop hearing that player",
+        "block someone who is rude",
+        "mute that annoying person",
+        "I don't want messages from them"
+      ]
+    },
+    {
+      "id": "unignore",
+      "verb": "unignore",
+      "phrases": [
+        "listen to that player again",
+        "unblock my friend",
+        "let them talk to me again",
+        "stop muting them"
+      ]
+    },
+    {
+      "id": "post",
+      "verb": "post",
+      "phrases": [
+        "send a letter to a friend who is offline",
+        "mail a note to another player",
+        "write a letter to someone far away",
+        "send post to a player"
+      ]
+    }
+  ]
+}

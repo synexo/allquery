@@ -14,6 +14,7 @@ export type * from './types.js';
 export { render as renderPixels, W as PIXEL_W, H as PIXEL_H } from './render/pixel.js';
 export * from './protocol.js';
 export * from './session.js';
+export * from './shared.js';
 export * from './clock.js';
 export * from './coords.js';
 export * from './secrets.js';

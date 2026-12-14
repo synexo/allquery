@@ -11,6 +11,7 @@ import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.j
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
+import type { Thing } from '../engine/world.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
@@ -231,6 +232,7 @@ export const coreSystem: System = {
       c.q('describe(object ' + o.id + ', writing)');
       const board = boardText(c, o.kind);
       if (board) return board;
+      for (const h of readHooks) { const r = h(c, o); if (r) return r; }
       if (o.readable && o.facts) c.learn(o.facts);
       return say('text', o.readable && o.text ? o.text : 'There is nothing written on the ' + o.name + '.');
     },
@@ -289,6 +291,7 @@ export const coreSystem: System = {
     report: (c, i) => {
       const text = i.text.trim().slice(0, 200);
       if (!text) return say('text', 'Report what? Say what is wrong, for example: report the name of this place is rude');
+      for (const h of reportHooks) { const r = h(c, text); if (r) return r; }
       const target = c.store.nameOf(c.key())?.did ?? c.store.carvings(c.key()).at(-1)?.did ?? 'room:' + c.key();
       c.record({ op: 'report', target, text });
       return say('text', 'Thank you. A moderator will look at it.');
@@ -328,6 +331,11 @@ export const coreSystem: System = {
     },
   },
 };
+
+/** Stage 7: a report about something a later system owns (a player's words). Null when it isn't theirs. */
+export const reportHooks: ((c: GameContext, text: string) => Line[] | null)[] = [];
+/** Stage 7: later systems that write on things (a player's letter) read them out here. Null when it isn't theirs. */
+export const readHooks: ((c: GameContext, o: Thing) => Line[] | null)[] = [];
 
 /** Kinds a hidden cache can hold, by chance. Secret: drawn from the server key, never the seed. */
 const CACHE_KINDS = ['coin', 'key', 'knife', 'ribbon', 'crystal', 'candle'];

@@ -77,7 +77,8 @@ export interface PhraseDef extends Entry { options: string[] }
 
 export interface VerbDef extends Entry {
   words: string[];
-  args: 'none' | 'object' | 'direction' | 'topic' | 'text';
+  /** 'line' (stage 7): everything typed after the verb is one text, chained commands and all (talk, letters). */
+  args: 'none' | 'object' | 'direction' | 'topic' | 'text' | 'line';
   help?: string;
   meta?: boolean;
 }

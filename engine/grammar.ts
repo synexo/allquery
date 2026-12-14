@@ -104,6 +104,9 @@ export function createParser(reg: Registry, version = Number.MAX_SAFE_INTEGER) {
 
   return {
     parse(input: string): Parsed[] {
+      // stage 7: a verb that takes the whole line (say, tell, letters) keeps its full stops and its "then"s
+      const whole = input.includes('.') || input.includes(';') || /\bthen\b/i.test(input) ? parseOne(input) : null;
+      if (whole && !isError(whole) && verbs.find((v) => v.id === whole.verb)?.args === 'line') return [whole];
       return splitChain(input).map(parseOne).filter((p): p is Parsed => p !== null);
     },
     parseOne,
