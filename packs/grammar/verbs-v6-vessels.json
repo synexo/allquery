@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 6,
+  "description": "Verbs of vehicle combat (version 6).",
+  "entries": [
+    {
+      "id": "fire",
+      "words": [
+        "fire",
+        "fire the guns",
+        "open fire",
+        "broadside",
+        "fire cannons",
+        "fire back",
+        "shoot back"
+      ],
+      "args": "none",
+      "help": "fire (your vehicle's guns, at raiders)"
+    },
+    {
+      "id": "hull",
+      "words": [
+        "hull",
+        "damage report",
+        "check the hull",
+        "vehicle",
+        "ship"
+      ],
+      "args": "none",
+      "help": "hull (how your vehicle's parts stand)"
+    }
+  ]
+}

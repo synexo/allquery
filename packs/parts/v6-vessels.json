@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 6,
+  "description": "Pictures for vehicle combat (version 6): raiders closing in.",
+  "entries": [
+    {
+      "id": "overlay:raiders",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "......k.",
+        ".....kak",
+        "..kkkkkk",
+        "..k1k1k.",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "mark": "raiders"
+    }
+  ]
+}

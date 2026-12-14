@@ -72,6 +72,8 @@ export interface Life {
   sneaking?: boolean;
   /** The transport they ride (a thing id; it is kept at 'riding:<player id>'). Version 5. */
   riding?: string;
+  /** Version 6: raiders closing on the vehicle you ride (in-fight state only: what they have taken). */
+  raid?: { raider: string; hurt: number; n: number };
   /** An illness they carry: the disease, and the clock time it runs out. */
   sick?: { disease: string; until: number; since: number };
   /** Traps they have spotted (room keys), so they step around them. */

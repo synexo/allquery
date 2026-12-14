@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 6,
+  "description": "Paraphrases for the verbs of vehicle combat (version 6).",
+  "entries": [
+    {
+      "id": "fire",
+      "verb": "fire",
+      "phrases": [
+        "shoot at the pirates",
+        "fire on the raiders",
+        "fire the cannons at them",
+        "blast the raiders",
+        "use the ship's guns",
+        "return fire"
+      ]
+    },
+    {
+      "id": "hull",
+      "verb": "hull",
+      "phrases": [
+        "how badly is the ship damaged",
+        "is my boat holed",
+        "check the damage to my ship",
+        "what shape is the vehicle in",
+        "is the engine broken"
+      ]
+    }
+  ]
+}

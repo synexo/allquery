@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 6,
+  "description": "Deeds of vehicle combat (version 6).",
+  "entries": [
+    {
+      "id": "beat-raiders",
+      "values": {
+        "valour": 1
+      },
+      "verbs": [
+        "drove off",
+        "sank",
+        "beat off"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} single-handed"
+      ],
+      "spreads": true
+    }
+  ]
+}
