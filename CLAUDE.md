@@ -141,6 +141,42 @@ Read it all before changing anything. When you learn something the next session 
   Things, creatures and people are slots (`{thing}`, `{creature}`, `{person}`, `{dir}`, `{topic}`, `{ware}`).
   `npm run intent -- "<words>"` shows its guess; `npm run intent -- --check` its accuracy on held-out wording.
 
+## How the world works (stage 5, generator v5)
+
+- **Version gates** as before: v5 draws only in regions pinned at v5 or later, and play that changes checks the
+  game's version (`v5(c)` in `engine/powerplay.ts`). **Realms are pinned too** (`realm:<bx>,<by>` pin deltas, made
+  by `realmVersion` in `engine/game.ts`): a realm is drawn at the version it was first read at, and realms near a
+  region first seen at v4 stay at 4. Everything that read `SOCIETY_V` now reads `realm.v`.
+- **Registry gotcha, again**: `Resolved<T>` overwrites fields named `order` **and `source`**. Spells name their
+  power `power`, augments their means `means`, laws `minOrder`.
+- **Hooks, not edits**: a later system reaches into an earlier one through an exported hook list, never by editing
+  it. `moveHooks` (exit, after) in `engine/game.ts`; `powerHooks` (cast, hack, offer, prayed, hacked, study) in `engine/powers.ts`;
+  `loreHooks` and `tongueHooks` in `engine/lore.ts`; `identityHooks` in `engine/rumours.ts`; `makeHooks`
+  (`systems/craft.ts`), `buyHooks` (`town.ts`), `lawHooks` and `homeHooks` (`society.ts`), `shelterHooks` and
+  `brewHooks` (`survival.ts`), `killHooks` (`combat.ts`). Words that older verbs already own are taken by hooks:
+  `cast` is a word of `use`, `study` of `examine`, `hack` of `cut`, `offer` of `give`.
+- **The pack only lists what was moved into it**: `inventory()` reads `store.movedInto(invKey)`. Spawn a new thing
+  where the player stands (`at: c.key()`) and then `c.transfer(id, c.key(), c.invKey)`; a thing spawned straight
+  into the pack is never listed.
+- **Powers** (`engine/powers.ts`, `engine/powerplay.ts`, `systems/powers.ts`): sources (`packs/sources`) work where
+  their axis is strong and fail under suppressions; pools live on the player, charge lives in things. The pantheon
+  is drawn once per world at `POWERS_V`. A portal's far end is `farEnd(hash of its id)`; the first step through
+  writes it down with a twin portal home (`faucet:portal`). Wishes follow `wishCost` and refuse money, more wishes,
+  big things and unknown things.
+- **Lore and people** (`systems/lore.ts`, `identity.ts`, `bonds.ts`, `throne.ts`, `engine/regionals.ts`): artifacts
+  are lost at a place drawn from the key; thrones read `chronicle.rulerAt(R, day, store)`, which walks the
+  `throne:<realm>` props (`fell:<n>`, `claim:<n>`): the throne stands empty `VACANCY_DAYS`, then the claimant or the
+  heir takes it. Big deeds start regional events (`packs/regionals`) that change prices and law for a while.
+- **Making** (`systems/alchemy.ts`, `changes.ts`, `building.ts`, `farming.ts`, `transport.ts`, `ecology.ts`):
+  a built thing is one `spawn` delta that names its `materials`, and the materials move into it (demolish gives
+  them back). Homes keep an `owner` prop and fall to ruin after `RUIN_WEEKS` away. Crops are a pure function of
+  the day (`growth()`): soil, season, rain, watering and disasters, with no tick. Transports are kinds with a
+  `packs/transports` entry: abilities decide which blocked exits they cross, fuel or stamina pays for moves.
+  Over-hunting writes `eco:<predator>` on the region, and `hungryAt` in `engine/creatures.ts` puts the predator in
+  town until then.
+- **Disasters** (`engine/disasters.ts`, `packs/disasters`) are closed form like the chronicle: at most one per realm
+  per season, from the seed; what they leave behind is spawned once, by key (`disaster:<id>:<k>`).
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -206,6 +242,11 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Rarity tiers | `tests/rarity.test.ts` | you add something that makes a place rare |
 | Art, maps, portraits, contact sheets | `tests/art.test.ts` | you add a kind, creature, state, genre, weather, biome or picture feature |
 | Intent model | `tests/intent.test.ts` | automatic for every verb; add a case when the advisor misreads common wording |
+| Powers, portals, wishes, gods | `tests/powers.test.ts` | you add a power source, spell, hack, portal, god rule or curse |
+| Lore: artifacts, legends, art, feasts | `tests/lore.test.ts` | you add a kind of lore or a secret about it |
+| People: identity, tongues, companions, thrones | `tests/people5.test.ts` | you change who recognises whom, bonds or succession |
+| Making: alchemy, cures, augments, mutation | `tests/making5.test.ts` | you add a reagent, brew, cure or body change |
+| World: building, farming, transports, ecology, disasters | `tests/world5.test.ts` | you add a structure, crop, transport, food web entry or disaster |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
@@ -217,7 +258,8 @@ unique, and world stats in sane ranges.
 - **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS`. Bots now: explorer,
   hoarder, chaos, guided (text only, follows tips and taps suggestions), talker (asks people everything),
   crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs),
-  survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals) and pilgrim (follows roads). `state.memo` keeps a bot's notes between turns.
+  survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals), pilgrim (follows roads), mage (powers, gods, wishes, portals), settler (builds and
+  farms), rider (buys a mount and travels) and courtier (identity, companions, lore and the throne). `state.memo` keeps a bot's notes between turns.
 - **Add an invariant**: a check in `checkTurn` (every turn) or `checkWorld` (periodic), with a message that
   says what broke. Economy and politics invariants go here as those systems arrive.
 - CI runs scenarios and every bot on two seeds; `ALLQUERY_SIM_TURNS` and `ALLQUERY_SWEEP` raise the counts.

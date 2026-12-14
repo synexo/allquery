@@ -33,6 +33,12 @@ What each system keeps secret:
 | Travellers and merchants (stage 4) | nothing | journeys are a closed form of the seed and the clock, so anyone can arrive first and see the same; what a caravan carries is posted when you meet it |
 | Disease and epidemics (stage 4) | nothing | outbreaks are news; who is ill is visible |
 | Art and the intent model (stage 4) | nothing | they draw and read only what is already public in the scene |
+| Powers, gods, portals, wishes (stage 5) | nothing | a portal's far end is a hash of its id so every player lands in the same place; the pantheon and wish costs are rules to be learned, not surprises |
+| Named artifacts and their mysteries (stage 5) | where each artifact was lost, which is the mystery's answer (`artifact`, drawn from the key) | the three clues are told in towns and books; without the key (offline) the artifact can't be found by searching |
+| Legends, art, feast days, titles, first finders (stage 5) | nothing | they are meant to be told and shared |
+| Identity, tongues, companions, thrones (stage 5) | nothing | a disguise hides you from people in the world, not from the server; succession is public history |
+| Alchemy, building, farming, transports, ecology (stage 5) | nothing | brews are found by trying; crops, rides and hunted-out prey follow posted rules |
+| Disasters (stage 5) | nothing yet | a disaster is drawn from the public seed, so someone with the seed could foresee next season's flood. That is a forecast rather than a spoiler today; in a shared world, draw the season's disaster from the key (GAPS.md) |
 
 ## Who holds the key
 

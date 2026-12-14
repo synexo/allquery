@@ -27,4 +27,9 @@ Content (things, words, numbers) stays in packs.
    part; if players can do something people would talk about, call `recordDeed` and add a deed; if anything
    happens while nobody watches, compute it in closed form from the seed and the clock (see
    `engine/travellers.ts`) and add an empty-world check; new verbs need paraphrases (`packs/paraphrases/`).
-13. Finish as in CLAUDE.md ("Every change").
+13. From v5: to change what an older system does, add to its hook list (CLAUDE.md, stage 5) rather than editing
+   it, and add a hook list of your own where a later system will want to reach in. If a verb word is already
+   taken by an older verb (`cast` by `use`, `hack` by `cut`), take it through that verb's hook. A thing you
+   make for the player is spawned where they stand and then transferred into the pack. Things that grow or wear
+   over time (crops, ruin, fuel) are pure functions of the clock read when someone looks, not ticks.
+14. Finish as in CLAUDE.md ("Every change").

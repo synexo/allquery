@@ -2,6 +2,23 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found in stage 5
+
+- **Built structures don't make new rooms yet**: a hut or cottage stands in the room it was built in and gives
+  shelter and a home there. The design wants new rooms with addresses like generated ones (an inside, a cellar);
+  that needs a room-address scheme for player-made places.
+- **Homes can't be inherited or shared**: an owner sets open or closed, and an abandoned home falls to ruin and can
+  be taken. Leaving a home to someone, or co-owning one, needs accounts (stage 7).
+- **The food web is a short list**: predators name what they eat by id or tag (`packs/foodweb`), and over-hunting
+  brings them to town for a week. Prey numbers don't recover or crash over seasons, and herbivores don't eat crops.
+- **Disasters come from the public seed**: anyone with the seed can foresee next season's flood. Draw it from the
+  key once worlds are shared (SECURITY.md).
+- **Transports don't carry other people or cargo**: a mount carries its rider only; caravans and ships with holds
+  are stage 6 production chains.
+- **Travel is a jump**: `travel` moves you to a known place within reach at once, burning fuel or stamina; the
+  rooms between aren't visited, so nothing on the way can stop you.
+- **Production chains** (a smith depending on iron that really arrives) are stage 6.
+
 ## Found in stage 4
 
 - **The intent model is modest**: on paraphrases it was not trained on, its first guess is right about half the

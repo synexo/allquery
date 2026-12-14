@@ -287,7 +287,11 @@ function traverse(c: GameContext, i: Intent): Line[] {
   c.player.pos = [...to];
   c.player.seen[c.key()] = 1;
   c.q('portal(' + o.id + ' → ' + c.key() + ')');
-  const out: Line[] = [{ t: 'text', s: P.arrive }, ...journalAdd(c, 'portal', 'Stepped through ' + an(o.noun) + ' to ' + c.world.regionOf(to[0], to[1]).name + '.')];
+  // the first breath of the far place is its genre's own, so you know at once where the portal set you down
+  const far = c.world.room(to[0], to[1], 0);
+  const G = far.genre ? c.registry.get<GenreDef>('genres', far.genre) : null;
+  const first = G && G.air.length && !far.air ? G.air[Math.floor(draw(c.world.S, 'portal', o.id, 'first-air') * G.air.length)]! : null;
+  const out: Line[] = [{ t: 'text', s: P.arrive + (first ? ' ' + first : '') }, ...journalAdd(c, 'portal', 'Stepped through ' + an(o.noun) + ' to ' + c.world.regionOf(to[0], to[1]).name + '.')];
   return out.concat(c.describe(true));
 }
 
@@ -490,6 +494,10 @@ function offerIt(c: GameContext, i: Intent, quiet: boolean): Line[] | null {
 function insult(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You curse the sky. Nothing happens.');
   const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'gods' && w !== 'god');
+  // a name nobody in this world worships is no god to curse: say so rather than curse the patron by mistake
+  if (words.length && !c.world.powers.pantheon().some((d) => words.some((w) => d.name.toLowerCase() === w || d.name.toLowerCase().startsWith(w) && w.length > 2) || d.domains.some((x) => words.includes(x)))) {
+    return say('Nobody in this world worships a god called ' + cap(words.join(' ')) + '. "gods" lists the ones they do.');
+  }
   const g = godFor(c, words);
   if (!g) return say('You curse, but no god is listening here.');
   recordDeed(c, 'blaspheme', g.name);

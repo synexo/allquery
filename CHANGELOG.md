@@ -5,11 +5,64 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Generator v5
 
-Stage 5: powers and the full mesh (in progress; the full entry lands with the stage).
+Stage 5: powers and the full mesh. Regions pinned at v1 to v4 look exactly as before (their snapshots and golden
+hashes still pass), and realms keep the version they were first seen at; everything below appears only in regions
+and realms first seen at v5, and in games at v5.
 
-- Twelve new genres, each with towns, people, shops, things, a culture, a government, a faction, creatures, a death,
-  weather, history and colours. Older regions keep their three genres.
-- Realms and pictures keep the version they were first seen at.
+New streams (none of the older names moved): `pantheon`, `powers`, `shrine`, `domain:*`, `portal`, `portal:*`,
+`hack`, `bend`, `lore`, `legend`, `myth`, `artwork`, `feast`, `history`, `coup`, `companion`, `recognise`, `crave`,
+`mutate`, `rad-mutate`, `harvest`, `disaster`, `which`, `price`, and the secret-layer draw `artifact`.
+
+The full mesh:
+
+- Twelve new genres (mythology, sword and sorcery, supernatural, steampunk, weird west, pirates, cyberpunk, robots,
+  space opera, utopia, solarpunk, nuclear wastes), each with towns, people, shops, things, a culture, a government,
+  a faction, creatures, a death, weather, history and colours. Older regions keep their three genres.
+- Forces where genres meet, with counters (iron against the fey, a faraday cage against spirits, lead against
+  radiation), suppression zones and conversions between powers.
+
+Powers:
+
+- Power sources (mana, faith, charge, psi and more) that work where their axis is strong and fail where a
+  suppression holds. Spells by role and from books, hacking terminals and machines, portals whose far end is a hash
+  of their id (the same for everyone, with a way home written down when someone first steps through), wishes that
+  follow fixed rules (no money, no more wishes, only what you could carry, costs from how far the thing strays from
+  the place), a pantheon per world with patrons, favour, rivals and wrath, and curses that prayer, offerings or
+  counters lift.
+
+Lore:
+
+- Named artifacts lost at a place drawn from the server key, with three clues; legends and myths told in towns;
+  the first finder of a place recorded for good; rumours players plant; art players make and others can deface;
+  feast days; titles from renown.
+
+People:
+
+- Disguises and names you go by, tongues people speak and learn, companions and pets with upkeep, loyalty and decay,
+  thrones and succession (a ruler's death leaves the throne empty for three days, then the heir or a claimant takes
+  it; coups change how history tells a reign), and regional events started by big deeds.
+
+Making:
+
+- Alchemy: brews from two reagents over a fire, found by trying and written down on recipe cards. Cures by prayer
+  and by patching, quarantine of the sick, cyber limbs, mutations and blessings.
+- Building: shelters and homes built from named materials, stored as one delta that names them. Homes have rules
+  (open or closed), fall to ruin when the owner stays away four weeks, and can be repaired and taken.
+- Farming: crops grow as a pure function of the day, soil, season, rain, watering and disasters.
+- Transports: mounts and vehicles that suit the genre blend, sold in towns, with fuel or stamina, crossing water,
+  rock or thorns by what they can do, and travel to known places within reach.
+- Ecology: hunt out a region's prey and its predators come down to the town for a week.
+- Disasters: rare seasonal events per realm from the seed (eruptions, star falls, floods, storms, quakes and more),
+  with a struck place, prices that rise, crops ruined or watered, and finds left behind once.
+
+Fixes:
+
+- Goods bought from a travelling merchant now reach the pack (they were made straight into it, where the pack never
+  lists them).
+- Speaking ill of a god nobody in this world worships says so, rather than cursing the local patron by mistake.
+
+Tests: `tests/gate-stage5.test.ts` (the stage gate on three seeds), `powers`, `lore`, `people5`, `making5` and
+`world5` tests, the `v5-verbs` scenario, and four new bots (mage, settler, rider, courtier).
 
 ## Generator v4
 
