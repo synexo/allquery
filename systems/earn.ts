@@ -206,7 +206,7 @@ findHooks.push((c, again) => {
   if (!pool.length) return null;
   const [x, y] = c.pos(), [rx, ry] = c.world.regionCoords(x, y), region = rx + ',' + ry, day = today(c);
   const rid = 'region:' + region, flag = 'foraged:' + c.player.id;
-  if (c.store.prop(rid, flag) === day) return again ? null : say('You have already picked this country over today. Try again tomorrow, or somewhere else.');
+  if (c.store.prop(rid, flag) === day) return again ? null : say('You find nothing hidden here. You have already foraged in this country today, so try again tomorrow, or somewhere else.');
   c.record({ op: 'set', id: rid, prop: flag, value: day });
   ensureLife(c);
   practise(c.registry, c.player, 'survival');

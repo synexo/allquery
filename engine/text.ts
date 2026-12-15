@@ -1,6 +1,8 @@
 /** Small English helpers shared by every text renderer. */
 
 export const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+/** A name with 'the' in front, unless it already has one ('the grey cough'). */
+export const theWord = (w: string): string => (/^the /i.test(w) ? w : 'the ' + w);
 export const an = (w: string): string => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 export const plural = (w: string): string =>
   w.endsWith('knife') ? w.slice(0, -2) + 'ves' : /(s|sh|ch|x)$/.test(w) ? w + 'es' : w + 's';

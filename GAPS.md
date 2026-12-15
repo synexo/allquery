@@ -2,6 +2,19 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found reviewing the sample pages
+
+- **Room text contradicts itself**: crickets and flowers in snow, wet-earth smells in dry scrub, a deer "between the
+  trees" in a meadow, a tideline on a still lake, and a town square that still says "a grassy hillside". Weather,
+  season and biome should filter the sound and smell lines, and town text replace the biome's. These are room
+  descriptions that snapshots hold, so the fix must be gated on a new generator version.
+- **Genres bleed**: drones over "the street" in a deep forest, solar panels and data slates in a steampunk country.
+  Urban lines belong to settlements and roads; a neighbour's lines to real borderlands. Also room text, so gated.
+- **Death reads like a glitch**: the old room is printed again, then the death, then the new room.
+- **Cold kills without a warning that says what to do** (the other thread's v15 work on the pace of the cold may
+  cover this).
+- **No sense of where to go**: three of seven sample players never see a town; the starting note talks only of water.
+
 ## Found with adventurers and watch mode
 
 - **The adventurer's brain dithers**: with two errands pulling different ways (hungry with nothing to eat, and a need
