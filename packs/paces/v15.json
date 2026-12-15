@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paces.schema.json",
+  "pack": "core-paces-cold",
+  "kind": "paces",
+  "since": 15,
+  "description": "Paces (generator v15): out in snow or rain without shelter or warm things, the body cools no faster than about three hours to the cold that hurts, however quickly you act. Warming up under a roof is never paced.",
+  "entries": [
+    { "id": "cold", "minutes": 3 }
+  ]
+}

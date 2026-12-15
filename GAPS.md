@@ -23,9 +23,11 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found before beta
 
-- **Cold is now the commonest death**: with paces (v14) the adventurer dies about once per 1250 turns, mostly of cold
-  in snow and bitter wind (it doesn't look for shelter or warm clothes yet), then of hazards and creatures. A flask or
-  a known spring at the start is still worth weighing.
+- **Hazard zones are now the commonest death**: with paces of the body (v14) and of the cold (v15) the adventurer
+  dies about once per 2000 turns, mostly in hazard zones (a hot zone, radiation, bitter cold, wild magic) that it walks
+  into before it knows them, then of a creature or hunger. Warm things to wear are few outside the old fantasy genres
+  (furs, a fur cloak, a hooded cowl), so in other genres shelter is the only answer to cold. A flask or a known spring
+  at the start is still worth weighing.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.

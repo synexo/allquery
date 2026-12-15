@@ -364,12 +364,15 @@ Read it all before changing anything. When you learn something the next session 
   as one working source. A hook there must stay pure: every reader and shard must get the same supply.
   A new transport needs a `packs/holds` entry (the test checks).
 
-## How the world works (stage 15, generator v14: paces of the body)
+## How the world works (stage 15, generators v14 and v15: paces of the body)
 
 - **Version gates** as before: games at `version >= 14` (`PACE_V` in systems/survival.ts) read `packs/paces`, keyed by
   need. A need still rises with effort (actions), but no faster than one point per its `minutes` of world time; the
   last rise's world minute is kept on the body (`paced`). Anything new that wears the body down per action should get
   a pace too, so fast play (and the server's adventurers) isn't punished for speed.
+- **Generator v15** adds a `cold` pace (`CHILL_V`): cooling is paced, warming never is, and cold warns at 30 and 50
+  before it hurts at 60. A pace entry counts only in games at its `since` or later, so a later pace never changes an
+  older game.
 
 ## Adventurers and watch mode (no new generator version)
 

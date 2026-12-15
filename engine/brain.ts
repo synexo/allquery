@@ -167,6 +167,19 @@ const climb = (s: BotState): string => {
     if (f.length && n % 2 === 0) { const it = f.pop()!; m.food = f.join('|'); return 'eat ' + it; }
     if (!f.length && !inTown && n % 2 === 1) { const g = goHome(); if (g) return g; }
   }
+  // cold: wrap up in anything warm it carries or can pick up, and get under a roof (a town, below ground) until warm
+  const WARM = /\b(fur cloak|hooded cowl|bundle of furs|pelt|cloak|cowl|blanket|coat|jacket|parka|poncho)\b/;
+  if (/you (?:buy|take) the [a-z -]*(?:fur|cowl|pelt|cloak|blanket|coat|jacket|parka|poncho)/.test(low)) m.warm = '1';
+  if (/you are cold|cold to the bone|you are freezing/.test(low)) { m.cold = String(n); m.thaw = '0'; }
+  if (m.cold && !m.warm && /you notice [^.]*\b(pelt|fur|furs)\b/.test(low) && !/can't take|you see no/.test(low)) return 'take ' + /\b(pelt|furs|fur)\b/.exec(low)![1];
+  if (m.cold) {
+    if (inTown) { m.thaw = String(Number(m.thaw ?? 0) + 1); if (Number(m.thaw) > 16) { delete m.cold; delete m.thaw; } }
+    else if (!/level \d+ of|beneath /i.test(text)) {
+      if (s.exits.includes('d') && (m.light || /cave|cellar|burrow|hollow/.test(low))) return 'go down';
+      const g = goHome(); if (g) return g;
+      const go = headTo(s, 'where is the village'); if (go) return go;
+    }
+  }
   if (/tired|exhausted/.test(low) && s.r() < 0.5) return 'sleep';
   // goals, in order: a town, coin, a way, needs, a light, the deep
   const ways = /teach the ways of an? ([a-z -]+?)(?:,| or|\.|")/i.exec(text);
@@ -220,6 +233,8 @@ const climb = (s: BotState): string => {
     const wantDrink = drinkN < 2 || !!m.thirst, wantFood = foodN < 2 || !!m.hunger;
     const fits = offers.filter((o) => (wantDrink && DRINKS.test(o.name)) || (wantFood && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|pie)\b/.test(o.name)));
     if (fits.length) { fits.sort((a, b) => a.price - b.price); m.waresN = String(n); return 'buy ' + fits[0]!.name; }
+    const warm = !m.warm && m.cold ? offers.find((o) => WARM.test(o.name)) : undefined;
+    if (warm) { m.waresN = String(n); return 'buy ' + warm.name; }
     // a light that shines by itself first; a torch or a candle only with something to light it
     if (wantLight) {
       const lights = offers.filter((o) => LIGHTS.test(o.name) && !(m.unlit && o.name.includes(m.unlit)));
@@ -238,7 +253,7 @@ const climb = (s: BotState): string => {
   const seekLight = wantLight && inTown && (!who || asked.includes(who));
   if (inTown) {
     if (m.collect && person && n % 2 === 0) { if (/counts|pays you|transfers|credits you|throws you|tosses you|slides|weighs out/.test(low)) delete m.collect; else return 'collect bounty'; }
-    if (m.loot && person && n % 4 === 2) { const l = m.loot.split('|'); const it = l.pop()!; m.loot = l.join('|'); return 'sell ' + it; }
+    if (m.loot && person && n % 4 === 2) { const l = m.loot.split('|'); const it = l.pop()!; m.loot = l.join('|'); if (!WARM.test(it)) return 'sell ' + it; }
     if (/doesn't pay bounties/.test(text)) m.toSquare = '1';
     if (m.bountyAt && person) { delete m.bountyAt; if (!m.hunt) return 'bounties'; }
     if (person && n % 9 === 4 && !m.hunt && !m.collect) return 'bounties';
@@ -248,7 +263,7 @@ const climb = (s: BotState): string => {
     if (!m.trained && m.way && coin >= 12 && n % 3 === 0) return 'train ' + m.way;
     if (!m.trained && person && n % 7 === 0) return 'train';
     if (n % 11 === 0) return 'quests';
-    if (s.r() < (seekLight ? 0.5 : 0.15) && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
+    if (!m.cold && s.r() < (seekLight ? 0.5 : 0.15) && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
     if (person && s.r() < 0.3) return pick(s.r, ['talk', 'ask about the dungeon', 'ask about danger', 'ask about work']);
     return pick(s.r, ['look', 'work', 'talk', 'wait']);
   }
