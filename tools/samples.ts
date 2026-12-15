@@ -99,7 +99,7 @@ a{color:var(--moss)}
 .msg.hint::before{content:"Tip: ";font-weight:600}
 .msg.suggest{color:var(--dim)}
 .msg.open{font:600 20px/1.3 system-ui,sans-serif;margin:8px 0}
-pre.msg{color:var(--moss);font-size:13px;line-height:1.1;overflow-x:auto}
+pre.msg{color:var(--moss);font:14px/1.15 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow-x:auto}
 .me{align-self:flex-end;background:var(--me);color:var(--accent);border-radius:14px 14px 4px 14px;padding:6px 12px;margin:14px 0 2px;max-width:85%;overflow-wrap:anywhere}
 .me small{color:var(--dim);margin-right:8px}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
@@ -146,7 +146,8 @@ function messageHtml(m: Message, pics: Pictures): string {
   }
   if (m.kind === 'art') {
     const p = pics.art(m.art);
-    return `<figure class="${esc(m.art.view)}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
+    const wide = m.art.view === 'map' ? ` style="width:min(100%,${Math.min(384, p.w * 4)}px)"` : '';
+    return `<figure class="${esc(m.art.view)}"${wide}><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
   }
   const isOpening = m.style === 'title' && m.text.startsWith('You open your eyes, what next');
   const tag = m.style === 'pre' ? 'pre' : 'p';

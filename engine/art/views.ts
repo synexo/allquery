@@ -59,12 +59,37 @@ export function renderMap(m: MapSpec, kit: ArtKit): { w: number; h: number; d: U
   });
   for (const mk of m.marks) {
     const c = C[mk.mark] ?? [255, 255, 255], x = mk.x * s, y = mk.y * s;
-    if (mk.mark === 'you') { for (let k = -1; k <= s; k++) { cv.set(x + k, y + Math.floor(s / 2), c); cv.set(x + Math.floor(s / 2), y + k, c); } }
+    if (mk.mark === 'you') youMark(cv, x, y, s, c);
     else if (mk.mark === 'seat') { cv.rect(x + 1, y + 1, Math.max(1, s - 2), Math.max(1, s - 2), c); cv.set(x + Math.floor(s / 2), y, c); }
     else if (mk.mark === 'rare') cv.set(x + Math.floor(s / 2), y + Math.floor(s / 2), c);
+    else if (s >= 8 && mk.mark === 'settlement') houseMark(cv, x, y, s, c);
+    else if (s >= 8 && mk.mark === 'site') { const m = s / 2 - 0.5; for (let v = 0; v < s; v++) for (let u = 0; u < s; u++) { const d = Math.abs(u - m) + Math.abs(v - m); if (d <= s / 2 - 1) cv.set(x + u, y + v, d <= s / 2 - 2.5 ? c : [20, 16, 14]); } }
     else cv.rect(x + Math.floor(s / 4), y + Math.floor(s / 4), Math.max(1, Math.ceil(s / 2)), Math.max(1, Math.ceil(s / 2)), c);
   }
   return { w: cv.w, h: cv.h, d: cv.d };
+}
+
+/**
+ * You are here: a round pin, light with a dark rim so it stands out on any
+ * land, with the palette's colour at its heart. Small maps get a smaller pin.
+ */
+function youMark(cv: Canvas, x: number, y: number, s: number, heart: RGB): void {
+  const r = Math.max(2, Math.floor(s / 2) + 1), cx = x + s / 2 - 0.5, cy = y + s / 2 - 0.5;
+  for (let v = -r - 1; v <= s + r; v++) for (let u = -r - 1; u <= s + r; u++) {
+    // squared distances only, so every engine draws the same pin
+    const px = x + u, py = y + v, d2 = (px - cx) * (px - cx) + (py - cy) * (py - cy);
+    if (d2 <= (r - 1.2) * (r - 1.2)) cv.set(px, py, d2 <= (r / 2.5) * (r / 2.5) ? heart : [250, 246, 232]);
+    else if (d2 <= (r + 0.3) * (r + 0.3)) cv.set(px, py, [20, 16, 14]);
+  }
+}
+
+/** A settlement on a big enough map: a little house, a pointed roof over a wall with a door. */
+function houseMark(cv: Canvas, x: number, y: number, s: number, wall: RGB): void {
+  const roof: RGB = [150, 60, 40], dark: RGB = [20, 16, 14], mid = (s - 1) / 2, eave = Math.floor(s * 0.45);
+  for (let v = 1; v < s; v++) for (let u = 1; u < s - 1; u++) {
+    if (v <= eave) { const w = v * (mid / eave); if (Math.abs(u - mid) <= w) cv.set(x + u, y + v, Math.abs(u - mid) > w - 1 ? dark : roof); }
+    else cv.set(x + u, y + v, u === 1 || u === s - 2 || v === s - 1 ? dark : Math.abs(u - mid) < 1 && v > s - 4 ? dark : wall);
+  }
 }
 
 export function renderCloseup(c: CloseupSpec, kit: ArtKit, frame = 0): { w: number; h: number; d: Uint8ClampedArray } {

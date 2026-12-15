@@ -8,6 +8,15 @@ Engine changes that do not change what the world generates go under **Unreleased
 - **Adventurers step back out of a hazard**: the step back out of a hot zone or a grave chill was overruled by the
   brain's wandering, so an adventurer could walk on through a whole zone. Stepping out now always wins.
 
+Clearer maps.
+
+- **The text map is easier to read**: two characters a room so squares look square, a frame with north marked,
+  cropped to what you have seen instead of a mostly empty grid, and a key that names only the symbols drawn, by
+  their land's own name (it used to list some symbols that weren't there and leave others out). Below ground it
+  shows the rooms of your level you have walked and the ways up and down, not the land above.
+- **The map picture** is cropped the same way and drawn larger; you are a round pin instead of a red cross,
+  settlements are little houses and sites are diamonds.
+- Sample pages size each map picture to its cells.
 
 Adventurers and watch mode.
 

@@ -108,21 +108,11 @@ function mapView(c: GameContext, i: Intent): Line[] {
       return [{ t: 'art', s: m.alt, art: m.spec }, { t: 'dim', s: zoom === 'region' ? 'Type map for the rooms around you, or map world for every realm you have been in.' : 'Type map for the rooms around you, or map region for your own country.' }];
     }
   }
-  const [px, py, pz] = c.pos(), rows: string[] = [], W = c.world;
-  for (let y = py + 5; y >= py - 5; y--) {
-    let row = '';
-    for (let x = px - 9; x <= px + 9; x++) {
-      if (x === px && y === py) { row += '@'; continue; }
-      const near = Math.max(Math.abs(x - px), Math.abs(y - py)) <= 1;
-      if (!c.player.seen[x + ',' + y + ',0'] && !near) { row += ' '; continue; }
-      const v2 = c.version >= 2 && W.regionOf(x, y).v >= 2;
-      row += v2 && W.places.settlementAt(x, y) ? '#' : v2 && W.places.roadAt(x, y) ? '+' : W.siteAt(x, y) ? 'o' : W.biomeDef(W.biomeAt(x, y)).glyph ?? '?';
-    }
-    rows.push(row);
-  }
+  const pz = c.pos()[2], tm = textMap(c);
   c.q('map(visited rooms + terrain field)');
-  const out: Line[] = [{ t: 'pre', s: rows.join('\n') }, { t: 'dim', s: '@ you  o a site' + (c.version >= 2 ? '  # a settlement  + a road' : '') + '  " meadow  t woods  T forest  n hills  ^ crags  ~ water' + (pz !== 0 ? '  (you are ' + (pz < 0 ? 'below' : 'above') + ' ground)' : '') }];
-  if (c.version >= 2) out.push({ t: 'text', s: mapSummary(c) });
+  const out: Line[] = [{ t: 'pre', s: tm.rows.join('\n') }, { t: 'dim', s: 'Key: ' + tm.key.join(', ') + '.' }];
+  if (c.version >= 2 && pz === 0) out.push({ t: 'text', s: mapSummary(c) });
+  if (pz !== 0) out.push({ t: 'text', s: pz < 0 ? 'You are ' + (pz === -1 ? 'one level' : -pz + ' levels') + ' below ground. The map shows the rooms of this level you have been in.' : 'You are above the ground.' });
   if (c.version >= 4 && pz === 0) {
     const m = localMap(c, artKit(c.registry));
     out.unshift({ t: 'art', s: m.alt, art: m.spec });
@@ -134,6 +124,53 @@ function mapView(c: GameContext, i: Intent): Line[] {
 const AROUND: [number, number, string][] = [[0, 1, 'north'], [1, 0, 'east'], [0, -1, 'south'], [-1, 0, 'west']];
 
 /** The map in words, for players who listen rather than look: what lies each way, and the places they know of nearby. */
+/**
+ * The rooms around you as text: two characters a room so the squares look
+ * square, a frame and a north mark, cropped to what you have seen, with a key
+ * that names only what is drawn. Above ground, the land; below, the rooms of
+ * this level you have walked, and the ways up and down.
+ */
+function textMap(c: GameContext): { rows: string[]; key: string[] } {
+  const [px, py, pz] = c.pos(), W = c.world;
+  const labels = new Map<string, string>([['@', 'you']]);
+  const name = (g: string, label: string) => {
+    const l = labels.get(g);
+    if (!l) labels.set(g, label);
+    else if (!l.split(' or ').includes(label)) labels.set(g, l + ' or ' + label);
+  };
+  const grid: (string | null)[][] = [];
+  for (let y = py + 5; y >= py - 5; y--) {
+    const row: (string | null)[] = [];
+    for (let x = px - 9; x <= px + 9; x++) {
+      if (x === px && y === py) { row.push('@'); continue; }
+      if (pz !== 0) {
+        if (!c.player.seen[x + ',' + y + ',' + pz]) { row.push(null); continue; }
+        const ex = W.exits(x, y, pz);
+        if (ex.d) { row.push('>'); name('>', 'a way down'); }
+        else if (ex.u) { row.push('<'); name('<', 'a way up'); }
+        else { row.push('.'); name('.', 'a room you have been in'); }
+        continue;
+      }
+      const near = Math.max(Math.abs(x - px), Math.abs(y - py)) <= 1;
+      if (!c.player.seen[x + ',' + y + ',0'] && !near) { row.push(null); continue; }
+      const v2 = c.version >= 2 && W.regionOf(x, y).v >= 2;
+      if (v2 && W.places.settlementAt(x, y)) { row.push('#'); name('#', 'a settlement'); }
+      else if (v2 && W.places.roadAt(x, y)) { row.push('+'); name('+', 'a road'); }
+      else if (W.siteAt(x, y)) { row.push('o'); name('o', 'a site'); }
+      else { const B = W.biomeDef(W.biomeAt(x, y)), g = B.glyph ?? '?'; row.push(g); name(g, B.label.toLowerCase()); }
+    }
+    grid.push(row);
+  }
+  // crop to the rooms drawn, so the map is not mostly empty
+  let top = grid.length, bottom = -1, left = grid[0]!.length, right = -1;
+  grid.forEach((row, j) => row.forEach((g, i) => { if (g !== null) { top = Math.min(top, j); bottom = Math.max(bottom, j); left = Math.min(left, i); right = Math.max(right, i); } }));
+  const body = grid.slice(top, bottom + 1).map((row) => row.slice(left, right + 1).map((g) => g ?? ' ').join(' '));
+  const w = body[0]!.length;
+  const rows = [' '.repeat(Math.floor(w / 2) + 2) + 'N', '\u250c' + '\u2500'.repeat(w + 2) + '\u2510', ...body.map((r) => '\u2502 ' + r + ' \u2502'), '\u2514' + '\u2500'.repeat(w + 2) + '\u2518'];
+  const key = [...labels].map(([g, l]) => g + ' ' + l);
+  return { rows, key };
+}
+
 function mapSummary(c: GameContext): string {
   const [px, py] = c.pos(), W = c.world, parts: string[] = [];
   const by = new Map<string, string[]>();
