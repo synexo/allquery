@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/holds.schema.json",
+  "pack": "freight",
+  "kind": "holds",
+  "since": 13,
+  "description": "Holds (generator v13): crates of freight each transport carries. On foot you carry one.",
+  "entries": [
+    {
+      "id": "horse",
+      "crates": 2
+    },
+    {
+      "id": "camel",
+      "crates": 3
+    },
+    {
+      "id": "rowboat",
+      "crates": 3
+    },
+    {
+      "id": "sloop",
+      "crates": 8
+    },
+    {
+      "id": "dune buggy",
+      "crates": 4
+    },
+    {
+      "id": "steam carriage",
+      "crates": 6
+    },
+    {
+      "id": "hoverbike",
+      "crates": 2
+    },
+    {
+      "id": "griffin",
+      "crates": 2
+    },
+    {
+      "id": "flying carpet",
+      "crates": 2
+    },
+    {
+      "id": "airship",
+      "crates": 10
+    },
+    {
+      "id": "shuttle",
+      "crates": 8
+    }
+  ]
+}

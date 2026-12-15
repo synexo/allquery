@@ -1,0 +1,14 @@
+{
+  "name": "v13-holdings",
+  "seed": "lantern",
+  "steps": [
+    { "send": "look" },
+    { "send": "freight", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "load food", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "unload", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "keys", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "key Bo", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "take back key from Bo", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "give home to Bo", "expectNot": ["undefined", "{", "NaN"] }
+  ]
+}

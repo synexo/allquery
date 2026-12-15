@@ -63,6 +63,13 @@ export interface ProductionApi {
 
 const cache = new WeakMap<object, Map<string, Producer[]>>();
 
+/**
+ * Generator v13: supply that comes from outside the chain (freight a player hauled in). Each hook says whether a
+ * good reached a settlement within the stores' buffer before a day; a delivery counts as one working source. Hooks
+ * read only props, so the chain stays a pure function of the seed, the day and the deltas.
+ */
+export const supplyHooks: ((c: GameContext, rx: number, ry: number, good: string, day: number) => number)[] = [];
+
 export function production(c: GameContext): ProductionApi {
   const W = c.world, reg = c.registry, S = W.S;
   let base = cache.get(W);
@@ -153,6 +160,7 @@ export function production(c: GameContext): ProductionApi {
     if (hit !== undefined) return hit;
     // nothing wrecked anywhere within the window: everyone works (the common case, and cheap)
     if (!anyBreak(day)) return true;
+    const outside = (g: string, t: number) => supplyHooks.reduce((n, h) => n + h(c, p.rx, p.ry, g, t), 0) > 0;
     // shortages carry two links down the chain; past that the stores and other trade carry it
     if (depth >= 2) return true;
     memo.set(k, true);
@@ -160,7 +168,7 @@ export function production(c: GameContext): ProductionApi {
     for (const g of p.def.needs) {
       const srcs = [...sourcesOf(p.rx, p.ry, g), ...(p.def.alt?.[g] ? sourcesOf(p.rx, p.ry, p.def.alt[g]!) : [])].filter((q) => q.id !== p.id);
       let fed = false;
-      for (let t = day - BUFFER_DAYS; t < day && !fed; t++) fed = srcs.some((q) => (c.store.changed(q.id) || q.def.needs.length ? working(q, t, depth + 1) : true));
+      for (let t = day - BUFFER_DAYS; t < day && !fed; t++) fed = outside(g, t) || srcs.some((q) => (c.store.changed(q.id) || q.def.needs.length ? working(q, t, depth + 1) : true));
       if (!fed) { ok = false; break; }
     }
     memo.set(k, ok);
@@ -168,7 +176,7 @@ export function production(c: GameContext): ProductionApi {
   }
 
   function supply(rx: number, ry: number, good: string, day: number): number {
-    return sourcesOf(rx, ry, good).filter((q) => working(q, day)).length;
+    return sourcesOf(rx, ry, good).filter((q) => working(q, day)).length + supplyHooks.reduce((n, h) => n + h(c, rx, ry, good, day), 0);
   }
 
   return { producersOf, sourcesOf, broken, working: (p, d) => working(p, d), supply };

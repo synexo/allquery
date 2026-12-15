@@ -2,13 +2,14 @@
 
 # Tags
 
-Kind `tags`: 136 entries. [All kinds](README.md).
+Kind `tags`: 137 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/tags/core.json` | v1 | 43 | Genre-neutral concepts. Things and places carry open sets of these; code ignores tags it does not know. |
+| `packs/tags/v13-freight.json` | v13 | 1 | Tags of freight (version 13). |
 | `packs/tags/v2.json` | v2 | 17 | Concepts of generator version 2: materials, forces, settlements and the things action rules read. |
 | `packs/tags/v3.json` | v3 | 31 | Tags of generator version 3. |
 | `packs/tags/v4.json` | v4 | 6 | Tags of generator version 4. |
@@ -67,6 +68,7 @@ Kind `tags`: 136 entries. [All kinds](README.md).
 | [floats](tags.md#floats) |  | v1 |
 | [flying](tags.md#flying) |  | v5 |
 | [food](tags.md#food) |  | v3 |
+| [freight](tags.md#freight) |  | v13 |
 | [fuel](tags.md#fuel) |  | v5 |
 | [fuelled](tags.md#fuelled) |  | v5 |
 | [fungus](tags.md#fungus) |  | v1 |
@@ -498,6 +500,16 @@ Since v3. Pack **core** (`packs/tags/v3.json`).
 - **description**: Can be eaten (see nourish).
 
 **Named by**: [food (goods)](goods.md#food), [algae cake (kinds)](kinds.md#algae-cake), [amphora of oil (kinds)](kinds.md#amphora-of-oil), [apple (kinds)](kinds.md#apple), [basket of greens (kinds)](kinds.md#basket-of-greens), [bean pod (kinds)](kinds.md#bean-pod), [berries (kinds)](kinds.md#berries), [bowl of noodles (kinds)](kinds.md#bowl-of-noodles), [bread (kinds)](kinds.md#bread), [canned beans (kinds)](kinds.md#canned-beans), [cheese (kinds)](kinds.md#cheese), [cooked meat (kinds)](kinds.md#cooked-meat), [fish market (kinds)](kinds.md#fish-market), [jar of honey (kinds)](kinds.md#jar-of-honey), [nutrient cube (kinds)](kinds.md#nutrient-cube), [pie slice (kinds)](kinds.md#pie-slice), [potato (kinds)](kinds.md#potato), [ration bar (kinds)](kinds.md#ration-bar), [ration dispenser (kinds)](kinds.md#ration-dispenser), [ration pack (kinds)](kinds.md#ration-pack), [raw meat (kinds)](kinds.md#raw-meat), [salted fish (kinds)](kinds.md#salted-fish), [strip of jerky (kinds)](kinds.md#strip-of-jerky), [vertical garden (kinds)](kinds.md#vertical-garden), [weavers (producers)](producers.md#weavers), [value:food (values)](values.md#value-food)
+
+<a id="freight"></a>
+
+### freight
+
+Since v13. Pack **core** (`packs/tags/v13-freight.json`).
+
+- **description**: A crate of goods bought where they are made, to be unloaded where a town needs them.
+
+**Named by**: [crate of clean water (kinds)](kinds.md#crate-of-clean-water), [crate of cloth (kinds)](kinds.md#crate-of-cloth), [crate of food (kinds)](kinds.md#crate-of-food), [crate of fuel (kinds)](kinds.md#crate-of-fuel), [crate of medicine (kinds)](kinds.md#crate-of-medicine), [crate of metal (kinds)](kinds.md#crate-of-metal), [crate of ore (kinds)](kinds.md#crate-of-ore), [crate of parts (kinds)](kinds.md#crate-of-parts), [crate of timber (kinds)](kinds.md#crate-of-timber), [crate of tools (kinds)](kinds.md#crate-of-tools)
 
 <a id="fuel"></a>
 

@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "freight-v13",
+  "kind": "kinds",
+  "since": 13,
+  "description": "Crates of freight (generator v13): one per good, loaded where it is made and unloaded where it is needed.",
+  "entries": [
+    {
+      "id": "crate of food",
+      "adjectives": [
+        "sacking",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of sacks of grain and smoked meat, marked for the road. A town that needs food will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 4
+    },
+    {
+      "id": "crate of clean water",
+      "adjectives": [
+        "cask",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of sealed casks of clean water, marked for the road. A town that needs clean water will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 3
+    },
+    {
+      "id": "crate of timber",
+      "adjectives": [
+        "planking",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of sawn planks bound with rope, marked for the road. A town that needs timber will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 5
+    },
+    {
+      "id": "crate of ore",
+      "adjectives": [
+        "iron-bound",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of rough lumps of ore, marked for the road. A town that needs ore will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 6
+    },
+    {
+      "id": "crate of metal",
+      "adjectives": [
+        "straw-packed",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of ingots packed in straw, marked for the road. A town that needs metal will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 12
+    },
+    {
+      "id": "crate of tools",
+      "adjectives": [
+        "oiled",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of hammers, saws and chisels in oiled cloth, marked for the road. A town that needs tools will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 15
+    },
+    {
+      "id": "crate of cloth",
+      "adjectives": [
+        "bundled",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of bolts of cloth, marked for the road. A town that needs cloth will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 8
+    },
+    {
+      "id": "crate of fuel",
+      "adjectives": [
+        "sealed",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of charcoal and pitch, sealed against sparks, marked for the road. A town that needs fuel will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 6
+    },
+    {
+      "id": "crate of medicine",
+      "adjectives": [
+        "padded",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of stoppered jars of salves and tinctures, marked for the road. A town that needs medicine will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 14
+    },
+    {
+      "id": "crate of parts",
+      "adjectives": [
+        "labelled",
+        "heavy",
+        "stencilled"
+      ],
+      "portable": true,
+      "examine": [
+        "A crate of gears, wire and fittings in labelled trays, marked for the road. A town that needs parts will pay for it (unload)."
+      ],
+      "tags": [
+        "freight"
+      ],
+      "value": 18
+    }
+  ]
+}

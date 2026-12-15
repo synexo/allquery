@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 13,
+  "description": "Pictures for freight (version 13): a stencilled crate, shared on purpose by every crate of freight.",
+  "entries": [
+    {
+      "id": "thing:freight-crate",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        ".kkkkkk.",
+        ".1a22a1.",
+        ".12aa21.",
+        ".1a22a1.",
+        ".kkkkkk.",
+        ".k....k.",
+        "........"
+      ],
+      "kinds": [
+        "crate of food",
+        "crate of clean water",
+        "crate of timber",
+        "crate of ore",
+        "crate of metal",
+        "crate of tools",
+        "crate of cloth",
+        "crate of fuel",
+        "crate of medicine",
+        "crate of parts"
+      ]
+    }
+  ]
+}

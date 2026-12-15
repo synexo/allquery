@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 58 entries. [All kinds](README.md).
+Kind `deeds`: 59 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `deeds`: 58 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/deeds/core.json` | v4 | 16 | Deeds: what a character does that others hear about. Each is tagged with values, and has words that rumours distort (verbs and sizes, mild to wild). |
 | `packs/deeds/v10-power.json` | v10 | 4 | Deeds of peaceful roads to power (generator v10). |
+| `packs/deeds/v13-freight.json` | v13 | 1 | Deeds of hauling freight (generator v13): bringing a town a good it had none of. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -69,6 +70,7 @@ Kind `deeds`: 58 entries. [All kinds](README.md).
 | [give](deeds.md#give) |  | v4 |
 | [hack](deeds.md#hack) |  | v5 |
 | [harvest](deeds.md#harvest) |  | v5 |
+| [haul](deeds.md#haul) |  | v13 |
 | [honoured](deeds.md#honoured) |  | v10 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
@@ -441,6 +443,17 @@ Since v5. Pack **core** (`packs/deeds/v5-making.json`).
 - **verbs**: harvested, brought in
 - **sizes**: {what}
 - **spreads**: false
+
+<a id="haul"></a>
+
+### haul
+
+Since v13. Pack **freight** (`packs/deeds/v13-freight.json`).
+
+- **values**: industry 1, generosity 1
+- **verbs**: hauled, brought in, carried
+- **sizes**: {what}, {what} when there was none to be had
+- **spreads**: true
 
 <a id="honoured"></a>
 

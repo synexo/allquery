@@ -29,7 +29,7 @@ const SECTIONS: [string, string[]][] = [
   ['Creatures and the land', ['creatures', 'natures', 'foodweb', 'biomes', 'genres', 'forces', 'sites', 'dungeons', 'setpieces', 'hazards', 'traps', 'weather', 'seasons', 'disasters', 'forage', 'diseases', 'damage', 'counters', 'tactics']],
   ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'armies', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'dealers', 'bounties', 'honours', 'trades', 'petitions', 'names']],
   ['Powers', ['sources', 'spells', 'hacks', 'domains', 'portals', 'curses', 'suppressions', 'bindings', 'latent']],
-  ['Travel, trade and war', ['transports', 'hulls', 'raiders', 'regionals']],
+  ['Travel, trade and war', ['transports', 'holds', 'freight', 'hulls', 'raiders', 'regionals']],
   ['Story and lore', ['history', 'events', 'legends', 'myths', 'mysteries', 'songforms', 'drifts', 'seers', 'omens']],
   ['Words and play', ['verbs', 'directions', 'filler', 'paraphrases', 'paraphrase-slots', 'phrases', 'text', 'guide']],
   ['Art', ['parts', 'palettes']],
@@ -45,7 +45,7 @@ const FIELD_KINDS: Record<string, string[]> = {
   power: ['sources'], means: ['sources'], creature: ['creatures'], prey: ['creatures'], predator: ['creatures'],
   government: ['governments'], culture: ['cultures'], disease: ['diseases'], skill: ['skills'], stat: ['stats'],
   ability: ['abilities'], material: ['materials'], state: ['states'], deed: ['deeds'], good: ['goods'], hull: ['hulls'],
-  foes: ['creatures'], guardians: ['creatures'], loot: ['kinds'], key: ['kinds'], door: ['kinds'], hoard: ['kinds'],
+  foes: ['creatures'], guardians: ['creatures'], loot: ['kinds'], key: ['kinds'], door: ['kinds'], hoard: ['kinds'], crate: ['kinds'],
 };
 
 /** A piece of text in a line, maybe a link to another page (`races#human`) or a word in bold or code. */

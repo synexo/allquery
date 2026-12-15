@@ -108,6 +108,27 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v13
+
+Houses and caravans. Nothing in the world's generation changes (v1 to v12 snapshots and golden hashes still pass); play
+changes only in games at v13, and shared homes need a shared world.
+
+- **Keys to a home** (systems/homes.ts): the owner of a built home can `key <name>` another player (six keys at most)
+  and `take back key from <name>`; `keys` lists who holds one. A keyholder shelters there whatever the door rules say,
+  and their visits keep the home up as the owner's do, so a shared home doesn't fall to ruin while one of them keeps
+  coming back. A town house is let in one name, so it takes no keys.
+- **Handing a home over**: `give home to <name>`, with them standing there, makes the home theirs; the giver keeps a
+  key to a built home, both journals say so, and a town house keeps the week its upkeep is paid to.
+- **Freight** (systems/freight.ts, packs/freight, packs/holds): in a town whose producer is working, `load <good>`
+  buys a crate of it at a little under its worth (`sink:freight`); `unload` sells it in a town that needs the good and
+  doesn't make it, paid by how short the town is (most when it has none, `faucet:freight`). A town takes two crates
+  of a good a day. On foot a player carries one crate; a mount or a vehicle carries its hold. `freight` shows what a
+  town makes and what it would pay for.
+- **A player is a link in the chain**: a delivery counts as a working source of its good in that town for the stores'
+  buffer (`supplyHooks` in engine/production.ts), so prices fall and makers who were idle for want of it start again.
+  Hauling to a town that had none is the `haul` deed, and the first haul goes in the journal.
+- Shops don't buy crates (the `freight` tag); a crate goes to a town that needs what is in it.
+
 ## Generator v12
 
 Armies that march. Nothing in the world's generation changes (v1 to v11 snapshots and golden hashes still pass); armies

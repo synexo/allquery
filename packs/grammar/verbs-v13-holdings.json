@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "holdings",
+  "kind": "verbs",
+  "since": 13,
+  "description": "Verbs of shared homes and freight (generator v13).",
+  "entries": [
+    {
+      "id": "key",
+      "words": ["key", "keys", "give a key", "give key", "share home", "share my home", "share the home", "share house", "share my house", "home keys"],
+      "args": "text",
+      "help": "key <name> (in your home: give another player a key, so they may shelter there and keep it up; keys lists who holds one)"
+    },
+    {
+      "id": "unkey",
+      "words": ["take back key", "take back the key", "take key back", "take the key back", "unshare home", "change the locks", "change locks"],
+      "args": "text",
+      "help": "take back key <name> (in your home: they may no longer shelter there)"
+    },
+    {
+      "id": "handover",
+      "words": ["hand over home", "hand over house", "give home", "give my home", "give house", "give my house", "leave home to", "pass on home"],
+      "args": "text",
+      "help": "give home <name> (in your home, with them beside you: it becomes theirs)"
+    },
+    {
+      "id": "freight",
+      "words": ["freight", "cargo", "crates", "haulage", "what can i haul"],
+      "args": "none",
+      "help": "freight (in a town: what you can load here, what it would pay for, and what you carry)"
+    },
+    {
+      "id": "load",
+      "words": ["load", "load up", "buy crate", "buy a crate", "take on cargo"],
+      "args": "text",
+      "help": "load <good> (in a town that makes it: buy a crate to haul; on foot you carry one, a mount or vehicle more)"
+    },
+    {
+      "id": "unload",
+      "words": ["unload",  "deliver crate", "sell crate", "sell cargo", "unload cargo"],
+      "args": "text",
+      "help": "unload <good> (in a town that needs it: it pays more where the good is short, and your crate keeps its makers working)"
+    }
+  ]
+}

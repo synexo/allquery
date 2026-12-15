@@ -121,8 +121,9 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   parent's name, which is right for history but means a rumour may name someone who has since died.
 - **Raiders, searches at borders and prophecies come from the public seed**: someone with the seed could foresee a
   raid or a search. Like combat rolls, they should take the key once worlds are shared (SECURITY.md).
-- **Vessels carry no cargo**: hulls have a hull, a mover and guns; holds and caravans that carry goods between
-  producers would let players be a link in a production chain.
+- **Freight is one crate per good**: a crate counts as one working source for the stores' buffer whatever is in it,
+  and no caravan of people's own (hired drivers, a wagon train) carries freight while the player is away. Raiders
+  don't know a hold is full, and a sunk vessel doesn't lose its crates.
 - **Songs don't change standing**: a song makes a deed known further than news, but titles and faction standing
   still read only news. A song could count toward a title where news never reached.
 - **Breeding is within one kind**: crossbreeds (a mule from a horse and a donkey) would need a pack of crosses.
@@ -134,8 +135,12 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **Built structures don't make new rooms yet**: a hut or cottage stands in the room it was built in and gives
   shelter and a home there. The design wants new rooms with addresses like generated ones (an inside, a cellar);
   that needs a room-address scheme for player-made places.
-- **Homes can't be shared or left to another player**: an owner sets open or closed, an abandoned home falls to
-  ruin and can be taken, and since stage 6 a player's child inherits it. A guild can now hold a house together (stage 7), but two players can't co-own one.
+- **A home has one owner**: keys (stage 14) let others shelter and keep it up, and an owner can hand it over, but
+  two players can't own it together, a keyholder can't store things there safe from others, and a town house takes no
+  keys.
+- **The intent model is near its floor**: held-out accuracy is about 41% first guess against a 40% test floor.
+  New verbs whose wording overlaps old ones (take, give, sell) can tip it; more paraphrases for the most missed verbs
+  (`npm run intent -- --check`) would give room.
 - **The food web is a short list**: predators name what they eat by id or tag (`packs/foodweb`), and over-hunting
   brings them to town for a week. Prey numbers don't recover or crash over seasons, and herbivores don't eat crops.
 - **Disasters come from the public seed**: anyone with the seed can foresee next season's flood. Draw it from the
