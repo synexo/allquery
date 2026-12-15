@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "core-provisions",
+  "kind": "kinds",
+  "since": 20,
+  "description": "Provisions (generator v20): plain food and drink that every shop in old-world towns keeps for travellers (packs/provisions).",
+  "entries": [
+    {
+      "id": "waterskin",
+      "adjectives": [
+        "leather",
+        "full",
+        "stoppered"
+      ],
+      "portable": true,
+      "examine": [
+        "A leather skin of water, tied off with a wooden stopper. It sloshes when you move."
+      ],
+      "tags": [
+        "drink",
+        "small"
+      ],
+      "nourish": {
+        "thirst": 45
+      },
+      "value": 2
+    },
+    {
+      "id": "barley cake",
+      "adjectives": [
+        "flat",
+        "brown",
+        "honeyed"
+      ],
+      "portable": true,
+      "examine": [
+        "A flat cake of barley baked on a hot stone and brushed with honey, the kind left at shrines and carried on journeys."
+      ],
+      "tags": [
+        "food",
+        "small",
+        "baked"
+      ],
+      "nourish": {
+        "hunger": 25
+      },
+      "value": 1
+    }
+  ]
+}

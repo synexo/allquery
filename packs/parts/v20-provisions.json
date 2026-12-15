@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 20,
+  "description": "Pictures for provisions (version 20): a leather waterskin, round with a stopper.",
+  "entries": [
+    {
+      "id": "thing:waterskin",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...kk...",
+        "...12...",
+        "..1112..",
+        ".111122.",
+        ".112222.",
+        ".122223.",
+        "..2233..",
+        "........"
+      ],
+      "kinds": ["waterskin"]
+    }
+  ]
+}

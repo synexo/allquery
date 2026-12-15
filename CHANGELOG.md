@@ -3,6 +3,24 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v20
+
+Food in every town.
+
+- **Every shop sells something to eat and drink** (`packs/provisions`, `PROVISION_V` in systems/town.ts): in towns drawn
+  at v20 or later, every shop that a genre's townsfolk keep (the forge, the tinkery, the archive, the oracle's shrine)
+  always has that genre's plain food and drink for sale besides its usual stock: bread and a waterskin in the old
+  kingdoms, jerky and a water bottle in the wastes, barley cakes at the shrines. A town used to sell food only
+  if one of its rooms happened to draw a cook, a grower or an innkeeper, so a traveller with coin could leave a town
+  hungry. They sell at the price of things made in town, and each player finds their own few each week, so one
+  buyer never empties the shelf for the next. Towns drawn earlier keep the stock they had.
+- **New kinds**: waterskin and barley cake (`packs/kinds/v20-provisions.json`).
+- **Adventurers ask any shopkeeper for food**: the brain used to read the wares only of keepers it knew sold food; now
+  it asks each shopkeeper in town once and remembers who had none, ignores a list of wares when picking up food from
+  the ground, believes "you haven't got it" over the purse it saw last, and walks out of town to gather when it is
+  hungry with no coin. Now that newcomers start in town (v19), the adventurer's deaths over twenty seeds are about the
+  same as before (it starves out in the wild, not in town).
+
 ## Unreleased engine
 
 - **Symptom lines read right**: "The the dread dreams drags at you" is now "The dread dreams drag at you" (a disease's

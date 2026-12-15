@@ -2,7 +2,7 @@
 
 # Kinds of thing
 
-Kind `kinds`: 468 entries. [All kinds](README.md).
+Kind `kinds`: 470 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `kinds`: 468 entries. [All kinds](README.md).
 | `packs/kinds/v16-outfits.json` | v16 | 12 | Outfitting (generator v16): a light and something warm in every world's own style, so a newcomer in any genre's town can buy their way out of the dark and the cold (packs/outfits says who sells them). |
 | `packs/kinds/v18-wild.json` | v18 | 7 | Wild food (generator v18): what can be gathered to eat in the wild (packs/gather). Plain food, worth little in town. |
 | `packs/kinds/v2.json` | v2 | 36 | Things of generator version 2: what actions leave behind, tools, books that cite real facts, settlement buildings and the trades they show. |
+| `packs/kinds/v20-provisions.json` | v20 | 2 | Provisions (generator v20): plain food and drink that every shop in old-world towns keeps for travellers (packs/provisions). |
 | `packs/kinds/v3.json` | v3 | 45 | Kinds of generator version 3: food, drink and medicine (nourish), weapons (weapon), armour and clothing (armour), locks and keys (lock), creature yields, graves and quest things. Worth comes from tags (packs/values) plus value. |
 | `packs/kinds/v4.json` | v4 | 15 | Things of generator version 4: boards, houses, trade goods, cures, hoards and snares. |
 | `packs/kinds/v5-alchemy.json` | v5 | 70 | Ingredients, brews and recipe cards (version 5). Ingredients grow wild where their biome allows; each brew has a name for every style of world. |
@@ -70,6 +71,7 @@ Kind `kinds`: 468 entries. [All kinds](README.md).
 | [assay office](kinds.md#assay-office) |  | v5 |
 | [bacta patch](kinds.md#bacta-patch) |  | v5 |
 | [bandage](kinds.md#bandage) |  | v3 |
+| [barley cake](kinds.md#barley-cake) |  | v20 |
 | [barn coat](kinds.md#barn-coat) |  | v16 |
 | [barred door](kinds.md#barred-door) |  | v8 |
 | [barter table](kinds.md#barter-table) |  | v2 |
@@ -495,6 +497,7 @@ Kind `kinds`: 468 entries. [All kinds](README.md).
 | [water tank](kinds.md#water-tank) |  | v2 |
 | [water trough](kinds.md#water-trough) |  | v5 |
 | [water wheel](kinds.md#water-wheel) |  | v6 |
+| [waterskin](kinds.md#waterskin) |  | v20 |
 | [waystone](kinds.md#waystone) |  | v2 |
 | [weapon rack](kinds.md#weapon-rack) |  | v5 |
 | [well](kinds.md#well) |  | v1 |
@@ -858,6 +861,21 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 
 **Named by**: [bandage (recipes)](recipes.md#bandage)
 
+<a id="barley-cake"></a>
+
+### barley cake
+
+Since v20. Pack **core-provisions** (`packs/kinds/v20-provisions.json`).
+
+- **adjectives**: flat, brown, honeyed
+- **portable**: true
+- **examine**: A flat cake of barley baked on a hot stone and brushed with honey, the kind left at shrines and carried on journeys.
+- **tags**: [food](tags.md#food), [small](tags.md#small), [baked](tags.md#baked)
+- **nourish**: hunger 25
+- **value**: 1
+
+**Named by**: [mythology (provisions)](provisions.md#mythology)
+
 <a id="barn-coat"></a>
 
 ### barn coat
@@ -1141,7 +1159,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: thirst 20
 - **value**: 1
 
-**Named by**: [goblin (creatures)](creatures.md#goblin)
+**Named by**: [goblin (creatures)](creatures.md#goblin), [pirates (provisions)](provisions.md#pirates)
 
 <a id="bottle-of-whiskey"></a>
 
@@ -1242,7 +1260,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 1
 - **mass**: true
 
-**Named by**: [bake-bread (recipes)](recipes.md#bake-bread)
+**Named by**: [high-fantasy (provisions)](provisions.md#high-fantasy), [solarpunk (provisions)](provisions.md#solarpunk), [steampunk (provisions)](provisions.md#steampunk), [wild (provisions)](provisions.md#wild), [bake-bread (recipes)](recipes.md#bake-bread)
 
 <a id="brewing-vat"></a>
 
@@ -4389,7 +4407,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 1
 - **mass**: true
 
-**Named by**: [derelict (dungeons)](dungeons.md#derelict), [utopia (genres)](genres.md#utopia), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
+**Named by**: [derelict (dungeons)](dungeons.md#derelict), [utopia (genres)](genres.md#utopia), [cyberpunk (provisions)](provisions.md#cyberpunk), [robots (provisions)](provisions.md#robots), [space-opera (provisions)](provisions.md#space-opera), [utopia (provisions)](provisions.md#utopia), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="offering-bowl"></a>
 
@@ -4593,6 +4611,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: hunger 25
 - **value**: 2
 - **mass**: true
+
+**Named by**: [supernatural (provisions)](provisions.md#supernatural)
 
 <a id="pinecone"></a>
 
@@ -5376,7 +5396,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 1
 - **mass**: true
 
-**Named by**: [grotto (dungeons)](dungeons.md#grotto)
+**Named by**: [grotto (dungeons)](dungeons.md#grotto), [pirates (provisions)](provisions.md#pirates)
 
 <a id="satchel"></a>
 
@@ -6239,6 +6259,8 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 1
 - **mass**: true
 
+**Named by**: [nuclear-wastes (provisions)](provisions.md#nuclear-wastes), [post-apocalypse (provisions)](provisions.md#post-apocalypse), [sword-sorcery (provisions)](provisions.md#sword-sorcery), [weird-west (provisions)](provisions.md#weird-west)
+
 <a id="strobe-swarm"></a>
 
 ### strobe swarm
@@ -6664,6 +6686,8 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: thirst 50
 - **value**: 2
 
+**Named by**: [cyberpunk (provisions)](provisions.md#cyberpunk), [nuclear-wastes (provisions)](provisions.md#nuclear-wastes), [post-apocalypse (provisions)](provisions.md#post-apocalypse), [robots (provisions)](provisions.md#robots), [solarpunk (provisions)](provisions.md#solarpunk), [space-opera (provisions)](provisions.md#space-opera), [steampunk (provisions)](provisions.md#steampunk), [supernatural (provisions)](provisions.md#supernatural), [utopia (provisions)](provisions.md#utopia)
+
 <a id="water-chit"></a>
 
 ### water chit
@@ -6726,6 +6750,21 @@ Since v6. Pack **core** (`packs/kinds/v6-machines.json`).
   - **when**: water
 
 **Named by**: [water-wheel (structures)](structures.md#water-wheel)
+
+<a id="waterskin"></a>
+
+### waterskin
+
+Since v20. Pack **core-provisions** (`packs/kinds/v20-provisions.json`).
+
+- **adjectives**: leather, full, stoppered
+- **portable**: true
+- **examine**: A leather skin of water, tied off with a wooden stopper. It sloshes when you move.
+- **tags**: [drink](tags.md#drink), [small](tags.md#small)
+- **nourish**: thirst 45
+- **value**: 2
+
+**Named by**: [high-fantasy (provisions)](provisions.md#high-fantasy), [mythology (provisions)](provisions.md#mythology), [sword-sorcery (provisions)](provisions.md#sword-sorcery), [weird-west (provisions)](provisions.md#weird-west), [wild (provisions)](provisions.md#wild)
 
 <a id="waystone"></a>
 

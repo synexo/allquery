@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2764 entries in 111 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2782 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -33,7 +33,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Kinds of thing](kinds.md) | 468 | Templates for things: adjectives, examine lines, tags, containers and writing. |
+| [Kinds of thing](kinds.md) | 470 | Templates for things: adjectives, examine lines, tags, containers and writing. |
 | [Materials](materials.md) | 12 | Materials: a material tag implies others, which action rules read (wood burns, glass breaks). |
 | [States](states.md) | 5 | States a thing can be put in by an action rule. |
 | [Tags](tags.md) | 137 | Genre-neutral concepts. |
@@ -101,6 +101,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
 | [Outfits](outfits.md) | 15 | Outfitting (generator v16), one entry per genre: in towns drawn at v16 or later, each of these shops always has these things for sale (a light and something warm), besides its usual stock. |
+| [Provisions](provisions.md) | 15 | Provisions (generator v20), one entry per genre: in towns drawn at v20 or later, every shop the genre's townsfolk keep always has something to eat and something to drink for sale, besides its usual st |
 | [Dealers](dealers.md) | 14 | Dealers (generator v9): shopkeepers who also buy what nobody else in their town would, at a poorer price, so every find and every trophy has a buyer. |
 | [Bounties](bounties.md) | 15 | Bounties (generator v9): each week a settlement's elder or keeper of the peace pays for one hostile lair near it to be dealt with. |
 | [Honours](honours.md) | 19 | Honours and how each government chooses its ruler (generator v10): four ranks a player rises through at court by standing, service and a fee, and whether the throne passes by heredity (so a royal marr |
@@ -161,5 +162,5 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Art parts](parts.md) | 357 | Part kits for procedural art (stage 4). |
+| [Art parts](parts.md) | 358 | Part kits for procedural art (stage 4). |
 | [Art palettes](palettes.md) | 95 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

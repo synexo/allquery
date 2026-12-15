@@ -61,11 +61,12 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   lairing a few rooms away bites whoever walks past. The adventurer ignores bites; teaching it to step back or flee
   made it worse (one seed went from 6 deaths to 25 in 4000 turns), because it then walks to and fro beside the lair.
   It needs to read its own health and leave the area, not just the room.
-- **Hunger is still a common death, mostly near towns at night**: with wild food (generator v18) the adventurer over
-  ten seeds of 4000 turns (s0 to s9) died 82 times against 118 before, with as many goals reached, and fewer of hunger. What
-  starves it now is the brain more than the world: it waits around a town at night with coin in its purse while
-  nobody sells, then walks out hungry. Buying food by day ahead of need, or cooking the raw meat a kill leaves, would
-  help. Cooking needs a fire and a recipe the brain doesn't yet look for.
+- **Hunger is still the adventurer's most common death**: with town starts (v19) and food in every town (v20), the
+  adventurer over twenty seeds of 4000 turns (s0 to s19) died about 110 times, half of them of hunger, much as on v19
+  alone. It now starves out in the wild: it gathers in one region until that is picked over for the day, wanders
+  within it, and asks the way to a town it doesn't reach in time. Carrying more food out of town, crossing into a
+  fresh region to gather, or cooking the raw meat a kill leaves (it needs a fire and a recipe the brain doesn't yet
+  look for) would help. It also buys water in towns that have a free tank.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.
