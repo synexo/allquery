@@ -14,6 +14,16 @@ Sample play sessions.
 - **Fixed, from the samples**: a dungeon room's picture crashed the renderer (no ground colours for the dungeon
   biomes, so the web client could not draw any room below ground in a dungeon). They now fall back to cave colours.
 
+Bots and the court.
+
+- **The adventurer bot keeps itself alive**: it buys food and drink only from people who sell them (reading their wares
+  and taking the cheapest that feeds or waters it), keeps two of each, fills a flask and drinks at springs before it is
+  thirsty. Deaths fell from about 3.6 to 1.8 per 1000 turns over six worlds, and thirst is no longer the main cause.
+  Once it has met a need it goes to court and seeks a rank. The progress limit in `tests/balance.test.ts` is now one
+  death in 300 turns (was 120), and thirst may kill it at most once in 1000.
+- **The way to court** (games at version 10 and later): asked away from court, `court` now says which way the seat
+  lies and how far, to the heart of the seat where the court sits.
+
 Play and balance testing.
 
 - **A goal-driven bot** (`adventurer` in tools/sim.ts) plays the way a player climbs: it drinks and eats, steps back

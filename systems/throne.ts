@@ -36,7 +36,7 @@ import { ensureLife, hurt, journalAdd, stats } from '../engine/life.js';
 import { breakLaw } from './society.js';
 import { disguiseWorn } from './identity.js';
 import { heartOf } from './lore.js';
-import { cap } from '../engine/text.js';
+import { cap, compass, distWord } from '../engine/text.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const today = (c: GameContext) => worldDay(c.clock.now());
@@ -187,7 +187,11 @@ function court(c: GameContext): Line[] {
   if (!R) {
     const [x, y] = c.pos();
     const H = c.world.society.realmOf(...c.world.regionCoords(x, y));
-    return say(H.v >= 5 ? 'The court of ' + H.name + ' sits in ' + c.world.regionName(...H.seat) + '.' : 'Nobody here talks of the court.');
+    if (H.v < 5) return say('Nobody here talks of the court.');
+    // from version 10 (honours) the way there too: to the heart of the seat, where the court sits (being told of it pins it, as with any place)
+    const [sx, sy] = c.version >= 10 ? heartOf(c, H.seat[0], H.seat[1]) : [x, y];
+    const way = c.version >= 10 && (sx !== x || sy !== y) ? ', ' + distWord(Math.max(Math.abs(sx - x), Math.abs(sy - y))) + ' to the ' + compass(sx - x, sy - y) : '';
+    return say('The court of ' + H.name + ' sits in ' + c.world.regionName(...H.seat) + way + '.');
   }
   return [{ t: 'title', s: 'The court of ' + R.name }, { t: 'text', s: ruleSentence(c, R) }];
 }
