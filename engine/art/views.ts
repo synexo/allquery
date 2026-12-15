@@ -76,9 +76,10 @@ export function renderMap(m: MapSpec, kit: ArtKit): { w: number; h: number; d: U
 function youMark(cv: Canvas, x: number, y: number, s: number, heart: RGB): void {
   const r = Math.max(2, Math.floor(s / 2) + 1), cx = x + s / 2 - 0.5, cy = y + s / 2 - 0.5;
   for (let v = -r - 1; v <= s + r; v++) for (let u = -r - 1; u <= s + r; u++) {
-    const px = x + u, py = y + v, d = Math.hypot(px - cx, py - cy);
-    if (d <= r - 1.2) cv.set(px, py, d <= r / 2.5 ? heart : [250, 246, 232]);
-    else if (d <= r + 0.3) cv.set(px, py, [20, 16, 14]);
+    // squared distances only, so every engine draws the same pin
+    const px = x + u, py = y + v, d2 = (px - cx) * (px - cx) + (py - cy) * (py - cy);
+    if (d2 <= (r - 1.2) * (r - 1.2)) cv.set(px, py, d2 <= (r / 2.5) * (r / 2.5) ? heart : [250, 246, 232]);
+    else if (d2 <= (r + 0.3) * (r + 0.3)) cv.set(px, py, [20, 16, 14]);
   }
 }
 
