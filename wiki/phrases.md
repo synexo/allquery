@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 28 entries. [All kinds](README.md).
+Kind `phrases`: 34 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `phrases`: 28 entries. [All kinds](README.md).
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
+| `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 
 ## Fields
 
@@ -45,6 +46,12 @@ Kind `phrases`: 28 entries. [All kinds](README.md).
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
+| [looks.left](phrases.md#looks-left) |  | v23 |
+| [looks.mirror](phrases.md#looks-mirror) |  | v23 |
+| [looks.near](phrases.md#looks-near) |  | v23 |
+| [looks.open](phrases.md#looks-open) |  | v23 |
+| [looks.remind](phrases.md#looks-remind) |  | v23 |
+| [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
@@ -234,6 +241,54 @@ Since v2. Pack **core** (`packs/text/dialogue.json`).
 Since v5. Pack **core** (`packs/text/guide-v5.json`).
 
 - **options**: There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it.
+
+<a id="looks-left"></a>
+
+### looks.left
+
+Since v23. Pack **core** (`packs/text/looks-v23.json`).
+
+- **options**: You step away from your reflection. Nothing is settled yet: at the next mirror or still water you can still choose how you look.
+
+<a id="looks-mirror"></a>
+
+### looks.mirror
+
+Since v23. Pack **core** (`packs/text/looks-v23.json`).
+
+- **options**: A small hand mirror lies here, dropped by someone long ago.
+
+<a id="looks-near"></a>
+
+### looks.near
+
+Since v23. Pack **core** (`packs/text/looks-v23.json`).
+
+- **options**: A face looks back at you from {where}. You have never seen it, and while you look you may still choose how you look.
+
+<a id="looks-open"></a>
+
+### looks.open
+
+Since v23. Pack **core** (`packs/text/looks-v23.json`).
+
+- **options**: Nothing is settled until you keep it, and you may walk away and come back to any mirror or still water.
+
+<a id="looks-remind"></a>
+
+### looks.remind
+
+Since v23. Pack **core** (`packs/text/looks-v23.json`).
+
+- **options**: You have not yet seen your own face. At a mirror or still water you could still choose how you look.
+
+<a id="looks-warn"></a>
+
+### looks.warn
+
+Since v23. Pack **core** (`packs/text/looks-v23.json`).
+
+- **options**: Once you keep this face it is yours for good: no mirror will change it again. Say keep my look again to settle it, or change something first.
 
 <a id="marks"></a>
 

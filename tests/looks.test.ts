@@ -10,7 +10,7 @@ import { recordDeed, rumoursAt, LOCAL_MIN } from '../engine/rumours.js';
 import { realMsFor } from '../engine/clock.js';
 import { applyChange, faceOf, readChange, LOOKS_V, type LookDef, type RaceDef } from '../engine/looks.js';
 import { recognised } from '../systems/identity.js';
-import { NUDGES } from '../systems/looks.js';
+import { MIRROR_V, NUDGES, NUDGE_TURNS } from '../systems/looks.js';
 import { renderPortrait } from '../engine/art/views.js';
 import { artKit } from '../engine/art/kit.js';
 
@@ -33,7 +33,7 @@ function toWater(g: Game): void {
   g.player.pos = [w.x, w.y, 0];
   g.player.seen[w.x + ',' + w.y + ',0'] = 1;
 }
-function fresh(seed = 'looks-1', player = 'tester') { const r = newGame(seed, { player }); play(r.game, ['look']); ensureLife(ctxOf(r.game)); return r; }
+function fresh(seed = 'looks-1', player = 'tester', v?: number) { const r = newGame(seed, { player, ...(v ? { fixedVersion: v } : {}) }); play(r.game, ['look']); ensureLife(ctxOf(r.game)); return r; }
 
 describe('races and looks in the packs', () => {
   it('every race trades one resistance for one weakness of the same size', () => {
@@ -95,21 +95,22 @@ describe('a new character', () => {
 });
 
 describe('the first reflection', () => {
+  // these four are the rules from version 6 to 22; version 23 below
   it('needs still water or a mirror', () => {
-    const { game } = fresh();
+    const { game } = fresh('looks-1', 'tester', 22);
     expect(play(game, ['look at my reflection']).join(' ')).toContain('nothing here to see yourself in');
     give(game, 'hand mirror');
     expect(play(game, ['look in the mirror']).join(' ')).toContain('first time you have seen your own face');
   });
   it('is pointed out at still water a few times, then left for the player to find', () => {
-    const { game } = fresh();
+    const { game } = fresh('looks-1', 'tester', 22);
     toWater(game);
     let seen = 0;
     for (let i = 0; i < NUDGES + 3; i++) if (play(game, ['look']).join(' ').includes('A face looks back at you')) seen++;
     expect(seen).toBe(NUDGES);
   });
   it('lets the player change anything while they look, and keeps it once they keep it', () => {
-    const { game } = fresh();
+    const { game } = fresh('looks-1', 'tester', 22);
     toWater(game);
     const c = ctxOf(game);
     play(game, ['look at my reflection']);
@@ -127,7 +128,7 @@ describe('the first reflection', () => {
     expect((game.player.journal ?? []).some((j) => j.kind === 'looks')).toBe(true);
   });
   it('walking away keeps the look as it is', () => {
-    const { game } = fresh();
+    const { game } = fresh('looks-1', 'tester', 22);
     toWater(game);
     play(game, ['look at my reflection']);
     const g = game.player.look!;
@@ -202,5 +203,48 @@ describe('characters made before version 6', () => {
     give(g2, 'hand mirror');
     expect(play(g2, ['look in the mirror']).join(' ')).toContain('as you have always been');
     expect(play(g2, ['status']).join(' ')).not.toContain('own face');
+  });
+});
+
+describe('the first reflection from version 23', () => {
+  it('a hand mirror lies where a newcomer wakes, and the choice is offered at once', () => {
+    const { game } = newGame('looks-1');
+    expect(game.version).toBeGreaterThanOrEqual(MIRROR_V);
+    const out = play(game, ['look']).join(' ');
+    expect(out).toContain('A small hand mirror lies here');
+    expect(out).toContain('A face looks back at you from the hand mirror');
+    expect(out).not.toContain('hand hand');
+    expect(play(game, ['look at my reflection']).join(' ')).toContain('first time you have seen your own face');
+  });
+  it('walking away settles nothing, and the next reflection offers the choice again', () => {
+    const { game } = newGame('looks-1');
+    play(game, ['look', 'look at my reflection', 'change my hair to black']);
+    const L = game.player.look!;
+    const [x, y, z] = game.player.pos!;
+    const dir = Object.entries(game.world.exits(x, y, z)).find(([, e]) => !e.blocked)![0];
+    const back = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' }[dir]!;
+    expect(play(game, ['go ' + dir]).join(' ')).toContain('Nothing is settled yet');
+    expect(L.seen).toBeFalsy();
+    play(game, ['go ' + back]);
+    const again = play(game, ['look at my reflection']).join(' ');
+    expect(again).not.toContain('first time you have seen');
+    expect(play(game, ['change my hair to brown']).join(' ')).toContain('brown-haired');
+  });
+  it('keeping asks once more with a plain warning, then settles it for good', () => {
+    const { game } = newGame('looks-1');
+    play(game, ['look', 'look at my reflection']);
+    const L = game.player.look!;
+    expect(play(game, ['keep my look']).join(' ')).toContain('yours for good');
+    expect(L.seen).toBeFalsy();
+    expect(play(game, ['keep my look']).join(' ')).toContain('It is yours now');
+    expect(L.seen).toBe(true);
+  });
+  it('reminds a player who has not looked, now and then, not every step', () => {
+    const { game } = newGame('looks-1');
+    play(game, ['look']);
+    let said = 0;
+    for (let i = 0; i < 60; i++) if (play(game, [i % 2 ? 'n' : 's', 'wait']).join(' ').match(/not yet seen your own face|A face looks back/)) said++;
+    expect(said).toBeGreaterThan(0);
+    expect(said).toBeLessThan(120 / NUDGE_TURNS + 2); // two turns a step
   });
 });

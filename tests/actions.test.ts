@@ -54,7 +54,8 @@ describe('action rules', () => {
     const out = play(game, ['look', 'break boulder', 'burn dragon']).join('\n');
     expect(out).toMatch(/can't break the lichened boulder|You can't break/);
     expect(out).toMatch(/no dragon/i);
-    expect(game.save().deltas.filter((d) => d.op === 'spawn')).toEqual([]);
+    // (from v23 a hand mirror waits where a newcomer wakes; it is no rule's doing)
+    expect(game.save().deltas.filter((d) => d.op === 'spawn' && !String(d.id).startsWith('mirror:'))).toEqual([]);
   });
 
   it('a torch lights with a tinderbox and lights the dark, in games at version 13 (a rule a later pack adds)', () => {

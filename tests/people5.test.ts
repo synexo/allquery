@@ -271,7 +271,8 @@ describe('companions and pets', () => {
   });
 
   it('a hire is paid weekly from your purse, and leaves when the money runs out', () => {
-    const { game, clock } = woke('hire-1');
+    // at v22: from v23 the first look starts the character's life (and purse) where they wake, and this test moves first
+    const { game, clock } = woke('hire-1', { fixedVersion: 22 });
     const c = ctxOf(game);
     const W = game.world, [sx, sy] = W.start(), [rx, ry] = W.regionCoords(sx, sy);
     let a = null as ReturnType<Ctx['actorHere']>;

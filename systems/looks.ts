@@ -26,6 +26,13 @@ const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 export const NUDGES = 3;
 
 const v6 = (c: GameContext) => c.version >= LOOKS_V;
+/** Version 23: a mirror where you wake, the choice offered until you make it, and a warning before it is settled. */
+export const MIRROR_V = 23;
+const v23 = (c: GameContext) => c.version >= MIRROR_V;
+/** Version 23: turns between reminders while a reflection is near, and while none is. */
+export const NUDGE_TURNS = 8, REMIND_TURNS = 30;
+/** A line from packs/text/looks-v23.json, with {where} filled. */
+const phrase = (c: GameContext, id: string, where = '') => (c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '').replace('{where}', where);
 
 /** What shows you your face here: still water in the room, or a reflective thing you carry or that stands here. */
 export function mirrorHere(c: GameContext): string | null {
@@ -71,11 +78,13 @@ function reflect(c: GameContext): Line[] {
   const out: Line[] = [selfPortrait(c, look), { t: 'text', s: 'In ' + where + ' ' + describeLook(c, look).replace(/^You see/, 'you see') }];
   const R = raceOf(c.registry, look);
   if (look.seen) return out.concat({ t: 'dim', s: R.story ?? '' }).filter((l) => l.s);
-  const first = look.open === undefined;
+  const first = look.open === undefined && !look.glimpsed;
   look.open = c.key();
+  // version 23: walking away no longer settles it, so the first time is the first time only once
+  if (v23(c)) look.glimpsed = true;
   if (first) out.push({ t: 'event', s: 'It is the first time you have seen your own face. The air here is thick with old magic, and while you look, what you see is not fixed yet.' });
   if (R.story) out.push({ t: 'dim', s: R.story });
-  out.push({ t: 'text', s: 'You can change your ' + attrsOf(c.registry).join(', ') + ', or keep what you see. Once you keep it or walk away, it stays.' });
+  out.push({ t: 'text', s: 'You can change your ' + attrsOf(c.registry).join(', ') + ', or keep what you see.' + (v23(c) ? ' ' + phrase(c, 'looks.open') : ' Once you keep it or walk away, it stays.') });
   out.push({ t: 'suggest', s: 'You could try: keep my look, or ' + examples(c, look).join(', ') + '.', opts: ['keep my look', ...examples(c, look)] });
   return out;
 }
@@ -108,6 +117,11 @@ function keep(c: GameContext): Line[] {
   const look = c.player.look;
   if (!look || look.seen) return say('Keep what? Try keep my look at your first reflection.');
   if (!isOpen(c, look)) return say('Look at your reflection first.');
+  // version 23: once kept it is kept for good, so say so plainly and ask again
+  if (v23(c) && !look.warned) {
+    look.warned = true;
+    return [{ t: 'event', s: phrase(c, 'looks.warn') }, { t: 'suggest', s: 'Keep it for good, or change something first.', opts: ['keep my look', ...examples(c, look).slice(0, 2)] }];
+  }
   return close(c, look, 'You keep the face in the reflection. It is yours now.');
 }
 
@@ -118,22 +132,49 @@ function close(c: GameContext, look: Look, s: string): Line[] {
   return [{ t: 'text', s }, ...journalAdd(c, 'looks', 'Saw my own face for the first time: ' + faceOf(c, look) + '.')];
 }
 
-/** Walking away from the first reflection keeps the look as it is. */
+/** Walking away from the first reflection keeps the look as it is; from version 23 the choice waits for the next one. */
 moveHooks.after.push((c) => {
   const look = c.player.look;
   if (!v6(c) || !look || look.seen || look.open === undefined) return [];
+  if (v23(c)) { delete look.open; look.lastNudge = c.player.turn; return [{ t: 'dim', s: phrase(c, 'looks.left') }]; }
   return close(c, look, 'You leave your reflection behind, and the face you saw is yours now.');
 });
 
+/** Version 23: a hand mirror lies where a newcomer wakes, made once by key, so the first reflection is never far. */
+function mirrorAtStart(c: GameContext): Line[] {
+  const id = 'mirror:' + c.player.id;
+  // only in the first turns, where the character woke; a character made before version 23 gets the reminders alone
+  if (c.player.turn > 2 || c.store.spawn(id) || !c.registry.get('kinds', 'hand mirror')) return [];
+  c.record({ op: 'spawn', id, kind: 'hand mirror', at: c.key(), v: c.version, source: 'faucet:start' });
+  return [{ t: 'text', s: phrase(c, 'looks.mirror') }];
+}
+
 /** Before the first reflection: point out still water or a mirror, a few times. */
 function present(c: GameContext): Line[] {
-  if (!v6(c) || !c.player.origin) return [];
+  if (!v6(c)) return [];
+  // version 23: a newcomer's life starts at the first look, so the mirror is there before they walk off
+  if (v23(c)) ensureLife(c);
+  if (!c.player.origin) return [];
   const look = c.player.look;
-  if (!look || look.seen || look.open !== undefined || (look.nudged ?? 0) >= NUDGES) return [];
+  if (!look || look.seen || look.open !== undefined) return [];
+  if (v23(c)) return presentV23(c, look);
+  if ((look.nudged ?? 0) >= NUDGES) return [];
   const where = mirrorHere(c);
   if (!where) return [];
   look.nudged = (look.nudged ?? 0) + 1;
   return [{ t: 'dim', s: 'A face looks back at you from ' + where + '. You have never seen it before.' }, { t: 'suggest', s: 'You could try: look at my reflection.', opts: ['look at my reflection'] }];
+}
+
+/** Version 23: the choice is offered until it is made, now and then, and the mirror where you woke is always there. */
+function presentV23(c: GameContext, look: Look): Line[] {
+  const out = mirrorAtStart(c);
+  const where = mirrorHere(c), turn = c.player.turn, last = look.lastNudge;
+  const due = last === undefined || turn - last >= (where ? NUDGE_TURNS : REMIND_TURNS);
+  if (!due && !out.length) return [];
+  look.lastNudge = turn;
+  look.nudged = (look.nudged ?? 0) + 1;
+  if (where) return [...out, { t: 'dim', s: phrase(c, 'looks.near', where) }, { t: 'suggest', s: 'You could try: look at my reflection.', opts: ['look at my reflection'] }];
+  return [...out, { t: 'dim', s: phrase(c, 'looks.remind') }];
 }
 
 export const looksSystem: System = {

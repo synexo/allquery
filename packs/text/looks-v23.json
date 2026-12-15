@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 23,
+  "description": "The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good.",
+  "entries": [
+    {
+      "id": "looks.mirror",
+      "options": [
+        "A small hand mirror lies here, dropped by someone long ago."
+      ]
+    },
+    {
+      "id": "looks.near",
+      "options": [
+        "A face looks back at you from {where}. You have never seen it, and while you look you may still choose how you look."
+      ]
+    },
+    {
+      "id": "looks.remind",
+      "options": [
+        "You have not yet seen your own face. At a mirror or still water you could still choose how you look."
+      ]
+    },
+    {
+      "id": "looks.warn",
+      "options": [
+        "Once you keep this face it is yours for good: no mirror will change it again. Say keep my look again to settle it, or change something first."
+      ]
+    },
+    {
+      "id": "looks.open",
+      "options": [
+        "Nothing is settled until you keep it, and you may walk away and come back to any mirror or still water."
+      ]
+    },
+    {
+      "id": "looks.left",
+      "options": [
+        "You step away from your reflection. Nothing is settled yet: at the next mirror or still water you can still choose how you look."
+      ]
+    }
+  ]
+}

@@ -438,6 +438,13 @@ Read it all before changing anything. When you learn something the next session 
   both lines. Guide steps can name the step they come `after` (the registry overwrites `order`), and count only in
   games at their pack's `since` or later.
 
+## How the world works (stage 23, generator v23: the first reflection, offered until used)
+
+- **Version gates** as before: games at `version >= 23` (`MIRROR_V` in systems/looks.ts) put a hand mirror where a
+  newcomer wakes, keep offering the choice of looks until it is kept, and warn before keeping. Walking away no longer
+  settles it (`look.glimpsed`, `look.warned`, `look.lastNudge`). Its wording is in `packs/text/looks-v23.json`.
+- Things drawn or made at v23 or later drop an adjective that is already a word of the kind's name (`NAME_V`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

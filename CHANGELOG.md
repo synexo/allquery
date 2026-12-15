@@ -3,6 +3,20 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v23
+
+The first reflection, offered until it is used.
+
+- **A hand mirror where you wake** (`MIRROR_V` in systems/looks.ts, `packs/text/looks-v23.json`): a newcomer finds a
+  small hand mirror in the room they wake in (made once, by key, `mirror:<pid>`), and the game points it out at once,
+  so the choice of how they look is there from the first turn.
+- **Offered until it is used**: walking away from a reflection no longer settles the look. The next mirror or still
+  water opens the choice again, and a player who hasn't looked is reminded now and then (every `NUDGE_TURNS` turns near
+  a reflection, every `REMIND_TURNS` elsewhere), not just three times.
+- **A warning before it is settled**: the first "keep my look" says plainly that it is for good and asks again.
+- **No more "hand hand mirror"** (`NAME_V` in engine/world.ts): a thing's adjective is left out when the kind's name
+  already has that word, for things drawn or made at v23 or later.
+
 ## Generator v22
 
 Things to carry, apart from what stands here.
