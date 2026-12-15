@@ -10,6 +10,7 @@
  */
 import { h32, rng } from '../hash.js';
 import { vnoise } from '../noise.js';
+import { daylight } from '../art/daylight.js';
 
 type RGB = [number, number, number] | number[];
 export interface PixelScene {
@@ -17,6 +18,8 @@ export interface PixelScene {
   objs: { id: string; kind: string; adj: string; art?: { icon?: string; color?: string } | null }[];
   actor: { cloak: number } | null;
   regionSeed: number; roomSeed: number; carved: boolean;
+  /** Minute of the world day: version 19 skies follow it (engine/art/daylight.ts). */
+  minute?: number;
 }
 
 /** round(sin(j / 4) * 2) for j = 0..25, precomputed so no engine's sin is ever called. */
@@ -55,8 +58,27 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
   };
   const sky = [], skyline = new Array(W).fill(0);
   const ph = sc.phase, z = sc.z;
+  // version 19: the sky, the sun and the moon follow the minute of the day
+  const DL = sc.v >= 19 && typeof sc.minute === 'number' ? daylight(sc.minute) : null;
+  const haze0 = () => DL ? DL.bottom : hex(SKY[ph][1]);
 
   function drawSky(hor) {
+    if (DL) {
+      const t = DL.top, b = DL.bottom;
+      for (let y = 0; y < hor; y++) for (let x = 0; x < W; x++) { const k = y / hor; set(x, y, dith(x, y, k) ? b : t); }
+      sky.push(t, b);
+      if (DL.sun) {
+        const sx = 6 + Math.round(DL.sun.across * 116), sy = Math.round(hor - 3 - DL.sun.high * (hor - 14)), low = Math.min(1, DL.sun.high / 0.35);
+        const c = mixc(hex('#ff9a5a'), hex('#fffbe0'), low);
+        ell(sx, sy, low < 1 ? 6 : 5, low < 1 ? 6 : 5, c, mixc(c, hex('#ffb070'), 0.3), mixc(c, hex('#ff9060'), 0.5));
+      }
+      if (DL.light[0] > 0.6) {
+        const nc = 2 + Math.floor(rr() * 3), cc = mixc(b, [255, 255, 255], 0.6);
+        for (let i = 0; i < nc; i++) { const cx = rr() * W, cy = 6 + rr() * (hor * 0.45);
+          for (let k = 0; k < 4; k++) ell(cx + k * 5 - 8, cy - (k % 2) * 2, 5, 2, cc, cc, mixc(cc, b, 0.4)); }
+      }
+      return;
+    }
     const [t, b] = SKY[ph].map(hex);
     for (let y = 0; y < hor; y++) for (let x = 0; x < W; x++) { const k = y / hor; set(x, y, dith(x, y, k) ? b : t); }
     sky.push(t, b);
@@ -183,7 +205,7 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
     const b = sc.biome;
     const hor = b === 'snow' || b === 'crags' ? 44 : 52;
     drawSky(hor);
-    const haze = hex(SKY[ph][1]);
+    const haze = haze0();
     ridge(hor - 2, b === 'crags' || b === 'snow' || b === 'hills' ? 20 : 11, 22, 0x1234, mixc(hex('#4a5a6a'), haze, 0.45), b === 'snow' || b === 'crags');
     ridge(hor + 4, 6, 12, 0x4321, mixc(hex(GROUND[b] ? GROUND[b][1] : '#555'), haze, 0.35), false);
     const g0 = hor + 6;
@@ -212,8 +234,8 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
   } else {
     const tower = sc.biome === 'towertop';
     drawSky(60);
-    ridge(62, 10, 26, 0x1234, mixc(hex('#4a5a6a'), hex(SKY[ph][1]), 0.5), false);
-    ridge(68, 5, 14, 0x777, mixc(hex('#3a6a3a'), hex(SKY[ph][1]), 0.3), false);
+    ridge(62, 10, 26, 0x1234, mixc(hex('#4a5a6a'), haze0(), 0.5), false);
+    ridge(68, 5, 14, 0x777, mixc(hex('#3a6a3a'), haze0(), 0.3), false);
     for (let i = 0; i < 70; i++) { const x = r() * W, y = 70 + r() * 30; bush(x, y, 6 + (y - 70) * 0.35, hex(['#3e7a34', '#4f8a3a', '#2e6a2a'][i % 3])); }
     if (tower) { for (let x = 0; x < W; x++) { const cren = Math.floor(x / 12) % 2 === 0; for (let y = cren ? 76 : 82; y < H; y++) set(x, y, (y % 5 === 0 || x % 12 === 0) ? hex('#5e594f') : hex('#8f897c')); } }
     else { for (let x = 0; x < W; x++) { const y0 = 84 - Math.round(x * 0.12); for (let y = y0; y < y0 + 6; y++) set(x, y, y === y0 ? hex('#7a5a3a') : hex('#4a3424')); }
@@ -238,7 +260,17 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
   }
 
   // light: tint by time of day, then stars and firelight on top
-  if (z >= 0 && ph !== 'day') {
+  if (z >= 0 && DL) {
+    const t = DL.light;
+    if (t[0] < 1 || t[1] < 1 || t[2] < 1) for (let i = 0; i < d.length; i += 4) { d[i] *= t[0]; d[i + 1] *= t[1]; d[i + 2] *= t[2]; }
+    for (let i = 0; i < DL.stars; i++) { const x = Math.floor(rr() * W), y = Math.floor(rr() * 40); if (y < skyline[x] - 1) set(x, y, i % 7 ? [200, 210, 240] : [255, 255, 255]); }
+    if (DL.moon) { const hor = skyline[64] || 50, mx = 6 + Math.round(DL.moon.across * 116), my = Math.round(Math.max(6, hor - 4 - DL.moon.high * (hor - 14)));
+      ell(mx, my, 4, 4, hex('#f4f0dc'), hex('#dcd8c4'), hex('#b8b4a0')); }
+    if (sc.site === 'camp' && z === 0 && t[0] < 0.95) for (let y = 40; y < H; y++) for (let x = 0; x < W; x++) {
+      const dx = (x - 64) / 50, dy = (y - 76) / 30, k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy)) * (t[0] < 0.6 ? 0.9 : 0.4);
+      if (k > 0) { const c = get(x, y); set(x, y, [c[0] + 120 * k, c[1] + 60 * k, c[2] + 10 * k]); }
+    }
+  } else if (z >= 0 && ph !== 'day') {
     const t = TINT[ph];
     for (let i = 0; i < d.length; i += 4) { d[i] *= t[0]; d[i + 1] *= t[1]; d[i + 2] *= t[2]; }
     if (ph === 'night') {

@@ -472,6 +472,8 @@ export interface SimOptions {
   botSeed?: number;
   /** Run against a server instead of in-process. */
   http?: string;
+  /** Version 19 starts newcomers in a town; false keeps the open-country start (tests that measure from it). */
+  startInTown?: boolean;
   /** Clock milliseconds per turn (default TURN_MS, ten world minutes). A long step lets a run cover world years. */
   clockStep?: number;
   /** Called once at the end with the finished game, to read how far the player got. */
@@ -660,6 +662,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   } else {
     core = createSessionCore({
       registry: o.registry, systems: o.systems, playerId: 'bot-' + o.bot, clock, secretKey: SIM_SECRET,
+      ...(o.startInTown === false ? { startInTown: false } : {}),
       storage: { load: () => saved, store: (s) => { saved = structuredClone(s); }, clear: () => { saved = null; } },
     });
     state.last = core.open(o.seed);
@@ -717,6 +720,8 @@ export interface Scenario {
   seed: string;
   /** The generator version the scenario was written for (default: the newest). */
   version?: number;
+  /** Version 19 starts newcomers in a town; scenarios are scripted from the open-country start unless this is true. */
+  startInTown?: boolean;
   steps: { send: string; expect?: string[]; expectNot?: string[] }[];
 }
 
@@ -725,7 +730,7 @@ export function runScenario(sc: Scenario, registry: Registry, systems: System[])
   let saved: Save | null = null;
   const clock = manualClock();
   const core = createSessionCore({
-    registry, systems, playerId: 'scenario', clock, secretKey: SIM_SECRET, fixedVersion: sc.version,
+    registry, systems, playerId: 'scenario', clock, secretKey: SIM_SECRET, fixedVersion: sc.version, startInTown: sc.startInTown === true,
     storage: { load: () => saved, store: (s) => { saved = structuredClone(s); }, clear: () => { saved = null; } },
   });
   const failures: string[] = [];

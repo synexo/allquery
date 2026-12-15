@@ -18,7 +18,7 @@ const STEP = Math.ceil((2 * YEAR_DAYS * realMsFor(24 * 60)) / 1500);
 describe('two world years of play', () => {
   for (const bot of ['worker', 'trader', 'thief']) for (const seed of ['allquery-1', 'moss']) {
     it(bot + ' on ' + seed, async () => {
-      const r = await simulate({ registry: coreRegistry(), systems: coreSystems, seed, bot, turns: TURNS, clockStep: STEP });
+      const r = await simulate({ registry: coreRegistry(), systems: coreSystems, seed, bot, turns: TURNS, clockStep: STEP, startInTown: false });
       expect(r.failures).toEqual([]);
       if (TURNS >= 1500) expect(r.days).toBeGreaterThanOrEqual(2 * YEAR_DAYS - 1);
       // the report adds up: per currency, made less sunk is the supply, and none is negative

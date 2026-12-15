@@ -12,7 +12,7 @@ import { systems } from '../systems/index.js';
 
 export interface ShardInit {
   save: WorldSave; shard: number; shards: number; keys: Record<string, string>;
-  packs: { source: string; file: PackFile }[]; secretHex: string; disabled?: string[]; actorMemory?: boolean;
+  packs: { source: string; file: PackFile }[]; secretHex: string; disabled?: string[]; actorMemory?: boolean; startInTown?: boolean;
 }
 
 const port = parentPort!;
@@ -23,6 +23,7 @@ port.on('message', (m: { init?: ShardInit; id?: number; msg?: ShardMsg }) => {
     shard = createShard({ save: i.save, shard: i.shard, shards: i.shards, keys: i.keys }, {
       registry: registryFrom(i.packs), systems, clock: worldClock, realClock: systemClock, secrets: createSecrets(secretKeyFromHex(i.secretHex), i.save.seed),
       ...(i.disabled ? { disabled: i.disabled } : {}), ...(i.actorMemory !== undefined ? { actorMemory: i.actorMemory } : {}),
+      ...(i.startInTown !== undefined ? { startInTown: i.startInTown } : {}),
     });
     port.postMessage({ ready: true });
     return;

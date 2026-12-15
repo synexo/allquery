@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { coreRegistry, coreSystems, newGame, TEST_KEY } from './lib/helpers.js';
 import { artKit, ART_V } from '../engine/art/kit.js';
-import { renderScene, animates, bodyOf, PATTERN_NAMES, RARITY_MOTES, type Art4, type Scene4 } from '../engine/art/scene.js';
+import { renderScene, animates, bodyOf, PATTERN_NAMES, RARITY_MOTES, STAGE_V, type Art4, type Scene4 } from '../engine/art/scene.js';
 import { renderArt, portraitLayers } from '../engine/art/views.js';
 import { contactSheets } from '../engine/art/contact.js';
 import { kindTags } from '../engine/world.js';
@@ -86,7 +86,9 @@ describe('gate: every scene feature has a visual', () => {
     const town = land({ town: { square: false }, culture: C });
     expect(differs(base, town)).toBe(true);
     expect(differs(town, land({ town: { square: true }, culture: C }))).toBe(true);
-    for (const roof of reg.at<PartDef>('parts', AV).filter((p) => p.kit === 'roof').map((p) => p.roof!)) if (roof !== C.roof) expect(differs(town, land({ town: { square: false }, culture: { ...C, roof } })), roof).toBe(true);
+    // a roof's shape is the culture's in houses drawn before version 19; a street's roofs are its genre's, coloured by the culture
+    const old = (c: typeof C) => ({ ...land({ town: { square: false }, culture: c }), v: STAGE_V - 1 });
+    for (const roof of reg.at<PartDef>('parts', AV).filter((p) => p.kit === 'roof').map((p) => p.roof!)) if (roof !== C.roof) expect(differs(old(C), old({ ...C, roof })), roof).toBe(true);
     for (const pattern of PATTERN_NAMES) if (pattern !== C.pattern) expect(differs(town, land({ town: { square: false }, culture: { ...C, pattern } })), pattern).toBe(true);
     expect(differs(town, land({ town: { square: false }, culture: { ...C, tint: '#d4a64a' } }))).toBe(true);
     expect(differs(town, land({ town: { square: false }, culture: { ...C, wall: '#6a5a4a' } }))).toBe(true);
@@ -117,7 +119,11 @@ describe('gate: every scene feature has a visual', () => {
     expect(differs(c, land({ creatures: [{ id: 'c', kind: 'wolf', tags: ['beast'], boss: true }] }))).toBe(true);
   });
   it('marks on the scene', () => {
-    for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'house:owned', 'plague:mark', 'carved', 'lore:stone', 'lore:earth', 'art:work', 'festival', 'unrest', 'army:march', 'army:camp']) expect(differs(base, land({ marks: [m] })), m).toBe(true);
+    for (const m of ['trap:hidden', 'trap:sprung', 'trap:disarmed', 'house:owned', 'plague:mark', 'carved', 'lore:stone', 'lore:earth', 'art:work', 'festival', 'unrest', 'army:march', 'army:camp']) {
+      // sickness is marked on a door in town (version 19), so it is tested on a street
+      const on: Partial<Art4> = m === 'plague:mark' ? { town: { square: false } } : {};
+      expect(differs(land(on), land({ ...on, marks: [m] })), m).toBe(true);
+    }
   });
   it('rarity: every tier above plain', () => {
     for (const t of TIERS) if (t !== 'plain') expect(differs(base, land({ rarity: t })), t).toBe(true);
@@ -158,6 +164,83 @@ describe('scenes', () => {
     expect(bodyOf('farmer', 'high-fantasy')).toBe('robe');
     expect(bodyOf('farmer', 'post-apocalypse')).toBe('rags');
     expect(bodyOf('farmer', 'wild')).toBe('coat');
+  });
+});
+
+describe('staged scenes (version 19)', () => {
+  const at = (v: number, over: Partial<Art4> = {}): Scene4 => ({ ...land(over), v });
+  /** How many pixels a scene's contents change over the bare land: how much of the picture they take up. */
+  const footprint = (v: number, over: Partial<Art4>) => { const bare = renderScene(at(v), kit), full = renderScene(at(v, over), kit); let n = 0; for (let i = 0; i < bare.length; i += 4) if (bare[i] !== full[i] || bare[i + 1] !== full[i + 1] || bare[i + 2] !== full[i + 2]) n++; return n; };
+  const stone = { id: 'k#1', kind: 'stone', tags: ['rock'], fixture: false, state: null, marks: [] };
+  const someone = { id: 'p:1', body: 'plain', cloak: 1, ill: false };
+  it('only kits at version 19 or later stage a scene', () => {
+    expect(kit.at(STAGE_V - 1).stage()).toBeNull();
+    expect(kit.at(STAGE_V).stage()).not.toBeNull();
+  });
+  it('things, people and creatures take far more of a staged picture than before', () => {
+    for (const over of [{ things: [stone] }, { person: someone }, { creatures: [{ id: 'c:1', kind: 'hare', tags: [], boss: false }] }] as Partial<Art4>[]) {
+      expect(footprint(STAGE_V, over), JSON.stringify(over)).toBeGreaterThan(2.5 * footprint(STAGE_V - 1, over));
+    }
+  });
+  it('a thing in the front row is not drawn over the person standing there', () => {
+    const many = Array.from({ length: 6 }, (_, i) => ({ ...stone, id: 'k#' + i }));
+    expect(differs(at(STAGE_V, { person: someone, things: many }), at(STAGE_V, { person: someone, things: many.slice(0, 5) }))).toBe(true);
+  });
+  it('a room too dark to see is drawn dark', () => {
+    const lum = (d: Uint8ClampedArray) => { let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i]! + d[i + 1]! + d[i + 2]!; return t / (d.length / 4) / 3; };
+    expect(lum(renderScene(at(STAGE_V, { dark: true }), kit))).toBeLessThan(0.3 * lum(renderScene(at(STAGE_V), kit)));
+    expect(same(renderScene(at(STAGE_V - 1, { dark: true }), kit), renderScene(at(STAGE_V - 1), kit))).toBe(true);
+  });
+});
+
+describe('towns and the time of day (version 19)', () => {
+  const at = (v: number, over: Partial<Art4> = {}, minute?: number): Scene4 => ({ ...land(over), v, ...(minute === undefined ? {} : { minute }) });
+  it('every genre has a townscape, and only kits at version 19 or later have them', () => {
+    for (const G of reg.at<{ id: string }>('genres', STAGE_V)) expect(kit.at(STAGE_V).townscape(G.id), G.id).not.toBeNull();
+    expect(kit.at(STAGE_V - 1).townscape('steampunk')).toBeNull();
+  });
+  it('a town is drawn as a street of its genre, not as the field around it', () => {
+    const street = at(STAGE_V, { town: { square: false }, genre: 'steampunk' });
+    expect(differs(street, at(STAGE_V))).toBe(true);
+    expect(differs(street, at(STAGE_V, { town: { square: false }, genre: 'pirates' }))).toBe(true);
+    expect(differs(street, at(STAGE_V, { town: { square: true }, genre: 'steampunk' }))).toBe(true);
+  });
+  it('a plague mark hangs on a door in town, never over open country', () => {
+    expect(differs(at(STAGE_V, { marks: ['plague:mark'] }), at(STAGE_V))).toBe(false);
+    const town = { town: { square: false }, genre: 'steampunk' };
+    expect(differs(at(STAGE_V, { ...town, marks: ['plague:mark'] }), at(STAGE_V, town))).toBe(true);
+    expect(differs(at(STAGE_V - 1, { marks: ['plague:mark'] }), at(STAGE_V - 1))).toBe(true);
+  });
+  it('the sky follows the minute of the day, from version 19 only', () => {
+    expect(differs(at(STAGE_V, {}, 9 * 60), at(STAGE_V, {}, 15 * 60))).toBe(true);
+    expect(differs(at(STAGE_V, {}, 6 * 60), at(STAGE_V, {}, 6 * 60 + 40))).toBe(true);
+    expect(differs(at(STAGE_V, {}, 23 * 60), at(STAGE_V, {}, 2 * 60))).toBe(true);
+    expect(differs(at(STAGE_V - 1, {}, 9 * 60), at(STAGE_V - 1, {}, 15 * 60))).toBe(false);
+  });
+  it('a newcomer starts in a town square in the sanctuary, and the town is one genre', () => {
+    for (const seed of ['allquery-1', 'river', 'lantern']) {
+      const { game } = newGame(seed, { startInTown: true });
+      const [x, y] = game.player.pos!, W = game.world, rm = W.room(x, y, 0);
+      expect(rm.settlement?.square, seed).toBe(true);
+      expect(W.lawAt(x, y)).toBe('sanctuary');
+      const S = W.places.settlementAt(x, y)!.s;
+      for (const c of S.cells) { const [cx, cy] = c.split(',').map(Number); expect(W.room(cx!, cy!, 0).genre, seed + ' ' + c).toBe(S.genre); }
+      const look = game.command('look').lines.map((l) => l.s ?? '').join(' ');
+      expect(look).not.toMatch(/hillside|meadow|Sheep tracks/);
+    }
+  });
+  it('a town street is described as a street', () => {
+    const { game } = newGame('allquery-1', { startInTown: true });
+    const [x, y] = game.player.pos!, S = game.world.places.settlementAt(x, y)!.s;
+    const lines = reg.get<{ streets: string[] } & { id: string }>('townscapes', S.genre)!.streets;
+    const [cx, cy] = S.cells[1]!.split(',').map(Number);
+    game.player.pos = [cx!, cy!, 0];
+    const look = game.command('look').lines.map((l) => l.s ?? '').join(' ');
+    expect(lines.some((t) => look.includes(t)), look).toBe(true);
+  });
+  it('older games start where they always did', () => {
+    const { game } = newGame('allquery-1', { fixedVersion: STAGE_V - 1 });
+    expect(game.player.pos).toEqual(game.world.start());
   });
 });
 
@@ -234,7 +317,7 @@ describe('pictures in play (version 4 only)', () => {
   });
   it('examining a thing shows it close up, with its state', () => {
     const { game } = newGame('allquery-1');
-    game.command('look'); game.command('n');
+    game.command('look');
     const art = game.command('examine flint').lines.find((l) => l.t === 'art');
     expect(art?.art?.view).toBe('closeup');
     expect(art!.s).toContain('flint');

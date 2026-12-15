@@ -6,7 +6,7 @@
  * client saves `game.save()` wherever it likes and passes it back in.
  */
 import { personNow, ELDER } from './generations.js';
-import { createWorld, REGION_SIZE, type Thing, type World, type Room, type Actor } from './world.js';
+import { createWorld, REGION_SIZE, TOWN_V, type Thing, type World, type Room, type Actor } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
 import { worldClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
 import type { Secrets } from './secrets.js';
@@ -29,8 +29,8 @@ import { createDisasters } from './disasters.js';
 import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
-import { bodyOf, type Art4 } from './art/scene.js';
-import { limits } from './life.js';
+import { bodyOf, STAGE_V, type Art4 } from './art/scene.js';
+import { clampBody, limits } from './life.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -127,6 +127,8 @@ export interface GameOptions {
   parser?: Parser;
   /** Stage 7: where a new character first wakes (a shared world spreads newcomers over many lawful starts). */
   startFor?: (player: string) => [number, number, number];
+  /** Version 19: start a newcomer in the nearest town square in the sanctuary (on by default; tests built around the old start turn it off). */
+  startInTown?: boolean;
   /** Stage 7: the other players of a shared world, for presence, talk, trade and fights. Absent when playing alone. */
   peers?: Peers;
   /** Stage 7: one gap log for every player of a shared world. */
@@ -230,7 +232,11 @@ export function createGame(save: Save, opts: GameOptions) {
   let Q: string[] = [];
   const q = (s: string) => { Q.push(s); };
 
-  if (!player.pos) player.pos = opts.startFor?.(player.id) ?? W.start();
+  if (!player.pos) {
+    const st = opts.startFor?.(player.id) ?? W.start();
+    // version 19: a newcomer starts in the square of the nearest town in the sanctuary, among people
+    player.pos = (version >= TOWN_V && opts.startInTown !== false ? W.townStart(st) : null) ?? st;
+  }
   const pos = () => player.pos!;
   const key = () => pos().join(',');
   const hour = () => worldHour(clock.now());
@@ -338,9 +344,12 @@ export function createGame(save: Save, opts: GameOptions) {
       : rm.road ? reg.require<GenreDef>('genres', rm.genre!).road.title : undefined;
     const title = store.nameOf(k)?.text ?? sp?.title ?? v2title ?? cap(B.label);
     L.push({ t: 'title', s: title + ' · ' + (z < 0 ? 'beneath ' : '') + R.name });
-    let text = rm.line + (rm.more ? ' ' + rm.more : '');
+    // version 19: a town's rooms are its streets, not the open country under them
+    const TS = rm.v >= TOWN_V && rm.settlement && z === 0 ? reg.get<{ streets: string[] } & import('./packs.js').Entry>('townscapes', rm.genre!) : undefined;
+    let text = TS ? (rm.settlement!.square ? '' : pick(W.streamFor('describe', rm.key, 'street'), TS.streets)) : rm.line + (rm.more ? ' ' + rm.more : '');
     if (rm.site && z === 0) text += ' ' + rm.site.desc;
     if (rm.v >= 2 && z === 0) text += describeV2(rm);
+    text = text.trim();
     if (z === 0) { const ph = phase(); if (ph !== 'day') text += ' ' + W.phrases('phase.' + ph)[0]; }
     if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) text += ' ' + s;
     L.push({ t: 'text', s: text });
@@ -551,6 +560,8 @@ export function createGame(save: Save, opts: GameOptions) {
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
       if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
+      // a tick can lower the most the body holds (a curse, thirst, a fading power): keep hp, stamina and focus within it
+      if (version >= 3 && !TIMELESS.has(p.verb)) clampBody(ctx);
       out = out.concat(fireEvents());
       // harm is always followed by where it leaves you, so a trap or a bite is never only a sentence
       const hp1 = player.body?.hp;
@@ -572,7 +583,7 @@ export function createGame(save: Save, opts: GameOptions) {
       site: rm.site && z === 0 ? rm.site.id : z === 0 ? null : here ? here.id : null,
       objs: roomThings(key()).map((o) => ({ id: o.id, kind: o.kind, adj: o.adj, art: W.kindDef(o.kind).art ?? null })),
       actor: actorIn(rm) ? { name: actorIn(rm)!.name, cloak: rm.actor!.cloak } : null,
-      hour: hour(), phase: phase(),
+      hour: hour(), minute: worldMinutes(clock.now()) % 1440, phase: phase(),
       regionSeed: h32('region:' + rx + ',' + ry, W.S),
       roomSeed: h32('room:' + key(), W.S),
       exits: W.exits(x, y, z),
@@ -605,6 +616,7 @@ export function createGame(save: Save, opts: GameOptions) {
     const who = actorIn(rm);
     if (who && !dark) a.person = { id: who.id, body: bodyOf(who.role, rm.genre), cloak: who.cloak, ill: false };
     if (!dark) a.creatures = creatures.creaturesAt(x, y, z, now).map((k) => ({ id: k.id, kind: k.def.id, tags: k.def.tags ?? [], boss: !!k.def.boss }));
+    if (dark && rm.v >= STAGE_V) a.dark = true;
     if (store.carvings(key()).length) a.marks.push('carved');
     // version 7: the other players here, as figures
     if (version >= 7 && opts.peers && !dark) a.players = opts.peers.here().map((p) => ({ id: p.id, body: bodyOf('traveller', rm.genre), cloak: h32('cloak:' + p.id, 0) % 8 }));

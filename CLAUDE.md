@@ -403,6 +403,19 @@ Read it all before changing anything. When you learn something the next session 
 - Every find must feed (`nourish.hunger`) and be worth less than 3, so gathering is a way to live, not to earn
   (`tests/wild.test.ts` checks). A new biome a player can walk in the open should get a gather entry, in its own style.
 
+## How the world works (stage 19, generator v19: towns, staged scenes and the time of day)
+
+- **Version gates** as before: the street look, staged scenes and the hour's sky draw only for places pinned at v19 or
+  later (`STAGE_V` in engine/art/scene.ts, `TOWN_V` in engine/world.ts); a town start needs the game at v19.
+- **Town starts**: `W.townStart(start)` is the nearest settlement square in the sanctuary among the regions around the
+  start; it pins those regions (as walking there would). `startInTown: false` (GameOptions, sessions, worlds, sims)
+  keeps the old start for tests scripted from it. Never move `W.start()`: the sanctuary is drawn around it.
+- **Townscapes** (`packs/townscapes`, one entry per genre id): `streets` (lines that describe a street) and `art` (the
+  buildings). **Every genre needs a townscape** (`tests/art.test.ts` checks). A v19 town room takes its settlement's
+  genre, never a border's.
+- **Daylight** (`engine/art/daylight.ts`): keyframes by minute of the day; arithmetic only, no trig. Scenes carry
+  `minute`. The four phases still decide the words.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -563,6 +576,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The world clock: its speed, the switch, real time beside it | `tests/clock.test.ts` | you change the clock, or add anything that must count real time |
 | Outfitting: a light and something warm in every genre's towns | `tests/outfits.test.ts` | you add a genre with towns, or change what outfitters sell |
 | Wild food: gathering by biome, once a day a region | `tests/wild.test.ts` | you add a gather entry, a wild food or a biome a player can walk in the open |
+| Towns, streets, staged scenes and the hour's sky | `tests/art.test.ts` | you add a genre (give it a townscape), change how towns are drawn or described, or what the sky does with the hour |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |

@@ -126,8 +126,10 @@ const climb = (s: BotState): string => {
   // danger first: step back out of a hazard zone the way you came
   const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
   if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; m.flee = '1'; return 'go ' + back[m.prev]; }
+  // something moving close by in a dark cave, with no light to see it: climb back out before it strikes
+  if (/too dark to make anything out/.test(low) && /something moves in the dark/.test(low) && s.exits.includes('up')) { m.flee = '1'; return 'go up'; }
   if (/badly hurt|can barely stand|bleeding/.test(low)) return pick(s.r, ['flee', 'rest', 'use salve', 'go up']);
-  if (/attacks you|bites you|claws you|strikes you|lunges at you/.test(low)) return s.r() < 0.5 ? 'attack' : 'flee';
+  if (/attacks you|bites you|claws you|strikes you|lunges at you|drops and bites/.test(low)) return s.r() < 0.5 ? 'attack' : 'flee';
   // water: drink where there is some, else ask and walk the way you are told
   if (/water is|you drink|drink deep/.test(low)) { delete m.thirst; delete m.water; m.drank = String(n); }
   // carry water: count the drinks bought, take a flask, and top up wherever there is water

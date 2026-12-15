@@ -175,6 +175,31 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v19
+
+Towns, staged scenes and the time of day. Places first drawn at v19 change; v1 to v18 snapshots and golden hashes
+still pass, so every place a player has seen looks as it did.
+
+- **The adventurer climbs out of a dark cave when something moves close by** (engine/brain.ts): starting in town it
+  finds caves sooner, and it kept walking into a spider's dark without a light and dying there.
+- **The body stays within its most after every turn** (engine/game.ts): a tick that lowers the most focus, stamina or
+  health (a fading power, thirst, a curse) used to leave the body above it until the next turn's tick; it is now kept
+  within it at once. A bot that started in town showed it (focus 13 of 12 for one turn).
+- **Newcomers start in a town** (`townStart` in engine/world.ts): a new character in a game at v19 starts on the square
+  of the nearest town in the sanctuary, among people, instead of out in the hills. The sanctuary itself doesn't move.
+  `startInTown: false` keeps the old start (tests and scenarios scripted from it).
+- **One town, one genre**: every street of a settlement in a v19 region takes the town's genre, so a steampunk town has
+  no screens with static rot and a cyberpunk plaza no sheep tracks. Its streets are described as streets
+  (packs/townscapes/v19.json, three lines a genre), not as the hillside under them.
+- **Towns are drawn as streets** (packs/townscapes, `street()` in engine/art/scene.ts): a row of the genre's buildings
+  (roof, height, windows, walls, paving and features such as chimneys, gas lamps, neon or masts), lit windows at night,
+  the square left open in the middle. The culture leans the walls, roofs and pattern.
+- **Staged scenes** (packs/palettes/v19-stage.json): things, people and creatures drawn larger, in rows, with a dark
+  rim and a shadow; a room too dark to see is drawn dark. A plague mark is a yellow cloth on a door in town, never a
+  cross in the sky over open country.
+- **The sky follows the hour** (engine/art/daylight.ts): the sky's colours, the light on the land, the sun and the moon
+  move with the minute of the day, instead of four fixed looks. Scenes carry `minute` for it.
+
 ## Generator v18
 
 Food in the wild.

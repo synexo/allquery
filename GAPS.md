@@ -15,6 +15,20 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   cover this).
 - **No sense of where to go**: three of seven sample players never see a town; the starting note talks only of water.
 
+## Found in generator v19 (towns and the time of day)
+
+- **Genre still bleeds outside towns**: open country next to a steampunk town can be solarpunk or utopia a step away,
+  because each room reads the genre field. Towns are one genre now; the country around them is not.
+- **A street's roofs are the genre's**: a culture's roof shape (`roof`) is read only by houses drawn before v19; v19
+  streets take the culture's colours and pattern but the genre's roof.
+- **Sinks don't keep pace with a worker who starts in town**: over two world years from a town start the worker bot
+  earns about 134 coin in wages and sinks 12 (healers), so the economy test still runs from the old start. Upkeep,
+  rent or food that a settled worker pays would close it.
+- **The sky's hour is drawn, not said**: words still use the four phases; "late afternoon" or "the sun is low" would
+  match the picture.
+- **Only places first drawn at v19 get streets and the hour's sky**: worlds started earlier keep fields with houses and
+  four skies near their start, by design.
+
 ## Found with adventurers and watch mode
 
 - **The adventurer's brain dithers**: with two errands pulling different ways (hungry with nothing to eat, and a need
