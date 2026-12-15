@@ -57,7 +57,29 @@ export function localMap(c: GameContext, kit: ArtKit): { spec: MapSpec; alt: str
   }
   const towns = marks.filter((m) => m.mark === 'settlement').length, sites = marks.filter((m) => m.mark === 'site').length;
   const parts = [towns ? towns + ' settlement ' + (towns === 1 ? 'square' : 'squares') : '', sites ? sites + (sites === 1 ? ' site' : ' sites') : '', roads ? 'roads' : ''].filter(Boolean);
-  return { spec: { view: 'map', zoom: 'local', rows, legend, cell: 4, marks }, alt: 'A map of the rooms around you, with you at the centre' + (parts.length ? ': ' + list(parts) + ' in sight' : '') + '.' };
+  const cut = crop(rows, marks, 9, 5);
+  return { spec: { view: 'map', zoom: 'local', rows: cut.rows, legend, cell: 8, marks: cut.marks }, alt: 'A map of the rooms around you' + (parts.length ? ': ' + list(parts) + ' in sight' : '') + '.' };
+}
+
+/**
+ * Cut a map down to the cells drawn, so it is not mostly empty, but never
+ * smaller than minW by minH cells (grown evenly around what is drawn).
+ */
+export function crop(rows: string[], marks: MapSpec['marks'], minW: number, minH: number): { rows: string[]; marks: MapSpec['marks'] } {
+  const H = rows.length, W = rows[0]?.length ?? 0;
+  let top = H, bottom = -1, left = W, right = -1;
+  rows.forEach((row, j) => { for (let i = 0; i < W; i++) if (row[i] !== ' ') { top = Math.min(top, j); bottom = Math.max(bottom, j); left = Math.min(left, i); right = Math.max(right, i); } });
+  if (bottom < 0) return { rows, marks };
+  const grow = (a: number, b: number, min: number, max: number): [number, number] => {
+    while (b - a + 1 < Math.min(min, max)) { if (a > 0) a--; if (b - a + 1 < min && b < max - 1) b++; }
+    return [a, b];
+  };
+  [left, right] = grow(left, right, minW, W);
+  [top, bottom] = grow(top, bottom, minH, H);
+  return {
+    rows: rows.slice(top, bottom + 1).map((r) => r.slice(left, right + 1)),
+    marks: marks.filter((m) => m.x >= left && m.x <= right && m.y >= top && m.y <= bottom).map((m) => ({ ...m, x: m.x - left, y: m.y - top })),
+  };
 }
 
 /** The regions of your realm and those around it: realm borders, seats and the settlements you know. */
