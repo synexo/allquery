@@ -81,7 +81,7 @@ export class Sample {
 const MOVE = /^(?:go\s+)?(?:n|s|e|w|u|d|north|south|east|west|up|down)$/i;
 /** A walk of several steps in one command (version 28): not counted as a step, but a run of steps and walks with nothing between is still only walking. */
 const WALK = /^travel\b/i;
-const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|You can't |There's nothing here to |You have no )/;
+const FUMBLE = /^(?!You can't work out how)(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|You can't |There's nothing here to |You have no )/;
 /** The game asks which of two things was meant: fair, but the bot could have named it in full. */
 const WHICH = /^Which [a-z -]+, the /;
 const FIGHT = /\b(?:you (?:strike|hit|miss|attack|swing)|attacks you|bites you|claws you|lunges at you|you kill|dies\.|falls dead|flees)\b/i;

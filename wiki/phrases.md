@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 59 entries. [All kinds](README.md).
+Kind `phrases`: 60 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `phrases`: 59 entries. [All kinds](README.md).
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 
 ## Fields
@@ -82,6 +83,7 @@ Kind `phrases`: 59 entries. [All kinds](README.md).
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
+| [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
@@ -519,6 +521,14 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v25. Pack **core** (`packs/text/aim-v25.json`).
 
 - **options**: Careful: the floor the way {dir} looks disturbed, as if something were set there., Careful: there are scuff marks and a glint of wire the way {dir}., Careful: something about the way {dir} is wrong. Searching there first would be wise.
+
+<a id="trap-sign2"></a>
+
+### trap.sign2
+
+Since v29. Pack **core** (`packs/text/signs-v29.json`).
+
+- **options**: Careful: the floor {dir} looks disturbed, as if something were set there., Careful: there are scuff marks and a glint of wire {dir}., Careful: something {dir} looks wrong. Go in slowly, or go another way.
 
 <a id="walk-ahead"></a>
 
