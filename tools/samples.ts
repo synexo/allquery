@@ -104,6 +104,9 @@ pre.msg{color:var(--moss);font:14px/1.15 ui-monospace,Menlo,Consolas,"DejaVu San
 .me small{color:var(--dim);margin-right:8px}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .opts span{font-size:13px;border:1px solid var(--moss);border-radius:999px;padding:4px 10px}
+.same{align-self:flex-start;color:var(--dim);font-size:12px;margin:2px 0 6px}
+.same a{color:inherit}
+.me small a{color:inherit;text-decoration:none}
 .gap{align-self:center;color:var(--dim);font-size:13px;margin:16px 0 4px;border-top:1px dashed var(--line);padding-top:8px;width:100%;text-align:center}
 figure{margin:6px 0;align-self:flex-start}
 figure img{display:block;image-rendering:pixelated;border-radius:10px;background:#000;box-shadow:0 0 0 1px var(--line);height:auto}
@@ -156,6 +159,13 @@ function messageHtml(m: Message, pics: Pictures): string {
   return out;
 }
 
+/** How much a view shows besides the land: people and creatures most, then a town, then things. */
+function sightsOf(sc: Scene4): number {
+  const a = sc.art4;
+  if (!a || (a as { dark?: boolean }).dark) return 0;
+  return (a.person ? 4 : 0) + a.creatures.length * 4 + (a.town ? 3 : 0) + a.travellers.length * 2 + Math.min(4, a.things.length);
+}
+
 export interface BuiltSample { def: SampleDef; html: string; thumb: string | null; from: number; to: number; genre: string | null; places: number }
 
 /** Plays one sample and writes its page. */
@@ -168,20 +178,25 @@ async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>,
   let thumb: string | null = null, genre: string | null = null;
   const places = new Set<string>();
   const parts: string[] = [];
+  // the same view twice in a row is shown once, and the index shows the busiest view, not the first
+  let lastView = null as { src: string; turn: number } | null, best = -1;
   for (const t of shown) {
     if (t.n === start && start > 1) parts.push(`<p class="gap">${start - 1} turns later</p>`);
     const s = t.result.status;
     places.add(s.x + ',' + s.y + ',' + s.z);
-    parts.push(`<p class="me"><small>${t.n + 1}</small>${esc(t.input)}</p>`);
+    parts.push(`<p class="me" id="t${t.n + 1}"><small><a href="#t${t.n + 1}">${t.n + 1}</a></small>${esc(t.input)}</p>`);
     for (const m of t.result.messages) {
       if (m.kind === 'scene') {
-        genre ??= (m.scene as Scene4).art4?.genre ?? null;
-        if (!thumb && t.n >= start) thumb = pics.scene(m.scene as Scene4).src;
+        const sc = m.scene as Scene4, src = pics.scene(sc).src;
+        genre ??= sc.art4?.genre ?? null;
+        const busy = sightsOf(sc);
+        if (busy > best && (t.n >= start || !thumb)) { best = busy; thumb = src; }
+        if (lastView?.src === src) { parts.push(`<p class="same"><a href="#t${lastView.turn}">The same view as turn ${lastView.turn}</a>: ${esc(m.caption)}</p>`); continue; }
+        lastView = { src, turn: t.n + 1 };
       }
       parts.push(messageHtml(m, pics));
     }
   }
-  thumb ??= shown.flatMap((t) => t.result.messages).filter((m) => m.kind === 'scene').map((m) => pics.scene((m as { scene: Scene4 }).scene).src)[0] ?? null;
   const genreName = genre ? (reg.get<{ name?: string } & import('../engine/packs.js').Entry>('genres', genre)?.name ?? genre) : null;
   const last = shown[shown.length - 1]!.n;
   const span = start > 1 ? `the opening turn and turns ${start + 1} to ${last + 1} of ${def.played}` : `turns 1 to ${last + 1}` + (def.played > last + 1 ? ` of ${def.played}` : '');

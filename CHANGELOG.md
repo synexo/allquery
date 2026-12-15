@@ -20,6 +20,12 @@ Clearer replies.
   examples name a thing that is really there ("examine the feather").
 - **Wording**: "the the grey cough" and a lower-case "the" opening a sentence in the map's summary are fixed.
 
+Tidier sample pages.
+
+- **Sample pages** (tools/samples.ts): the same view twice in a row is shown once, with a line back to it; every turn
+  has an anchor (`#t27`) and its number links to it; the index shows each session's busiest view (people, creatures,
+  a town) instead of its first.
+
 - **Adventurers step back out of a hazard**: the step back out of a hot zone or a grave chill was overruled by the
   brain's wandering, so an adventurer could walk on through a whole zone. Stepping out now always wins.
 

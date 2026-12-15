@@ -39,7 +39,10 @@ describe('sample sessions', () => {
     const files = await buildSamples({ ref: 'test', only: ['first-hour'] });
     const page = files.get('first-hour.html') as string;
     expect(page).toContain('<meta name="viewport"');
-    expect((page.match(/<p class="me">/g) ?? []).length).toBe(SAMPLES.find((s) => s.slug === 'first-hour')!.shown);
+    expect((page.match(/<p class="me" id="t\d+">/g) ?? []).length).toBe(SAMPLES.find((s) => s.slug === 'first-hour')!.shown);
+    // every turn can be linked to, and a view seen twice in a row points back instead of repeating
+    expect(page).toContain('<a href="#t1">1</a>');
+    for (const m of page.matchAll(/class="same"><a href="#t(\d+)"/g)) expect(page).toContain('id="t' + m[1] + '"');
     const imgs = page.match(/<img [^>]*>/g) ?? [];
     expect(imgs.length).toBeGreaterThan(10);
     for (const img of imgs) {
