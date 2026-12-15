@@ -2,7 +2,7 @@
 
 # Art parts
 
-Kind `parts`: 355 entries. [All kinds](README.md).
+Kind `parts`: 357 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `parts`: 355 entries. [All kinds](README.md).
 | `packs/parts/core.json` | v4 | 143 | Part kits for procedural art (stage 4). Each part is a small sprite whose letters name colour slots, not colours: . clear, 1 2 3 the light, middle and dark of the material or palette it is painted with, k outline, w highlight, a accent (genre or culture tint), f flame and g glow (both flicker in light animation), s skin, h hair, c cloth. A thing or creature picks its part by kind id first, then the best-ranked part whose tags it has; roofs match a culture's roof, overlays mark states from deltas. tests/art.test.ts and the contact sheets (npm run contact) check every part. |
 | `packs/parts/v12-armies.json` | v12 | 2 | Pictures for armies (version 12): a column on the march and a camp before battle. |
 | `packs/parts/v13-freight.json` | v13 | 1 | Pictures for freight (version 13): a stencilled crate, shared on purpose by every crate of freight. |
+| `packs/parts/v16-outfits.json` | v16 | 2 | Pictures for outfitting (version 16): a small hand lamp shared on purpose by the new lights, and a folded wrap shared on purpose by the new warm things. |
 | `packs/parts/v5-alchemy.json` | v5 | 20 | Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card. |
 | `packs/parts/v5-lore.json` | v5 | 10 | Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting. |
 | `packs/parts/v5-making.json` | v5 | 29 | Pictures for building, farming, travel and disasters (version 5). |
@@ -289,6 +290,7 @@ Kind `parts`: 355 entries. [All kinds](README.md).
 | `thing:flask` |  | v4 |
 | `thing:flower` |  | v4 |
 | `thing:flyer` |  | v5 |
+| `thing:folded-wrap` |  | v16 |
 | `thing:freight-crate` |  | v13 |
 | `thing:fruit` |  | v4 |
 | `thing:fuel` |  | v5 |
@@ -302,6 +304,7 @@ Kind `parts`: 355 entries. [All kinds](README.md).
 | `thing:greens` |  | v5 |
 | `thing:griffin` |  | v5 |
 | `thing:gun` |  | v4 |
+| `thing:hand-lamp` |  | v16 |
 | `thing:hand-mirror` |  | v6 |
 | `thing:hard-scale` |  | v5 |
 | `thing:holo-mask` |  | v5 |

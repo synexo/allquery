@@ -27,7 +27,7 @@ const SECTIONS: [string, string[]][] = [
   ['Characters', ['origins', 'races', 'looks', 'roles', 'stats', 'skills', 'abilities', 'traits', 'backstories', 'vows', 'milestones', 'deaths', 'paces', 'titles', 'virtues']],
   ['Things and making', ['kinds', 'materials', 'states', 'tags', 'actions', 'recipes', 'reagents', 'brews', 'brewstyles', 'brewsides', 'conversions', 'augments', 'structures', 'goods', 'producers', 'crops', 'soils', 'artworks', 'artifacts']],
   ['Creatures and the land', ['creatures', 'natures', 'foodweb', 'biomes', 'genres', 'forces', 'sites', 'dungeons', 'setpieces', 'hazards', 'traps', 'weather', 'seasons', 'disasters', 'forage', 'diseases', 'damage', 'counters', 'tactics']],
-  ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'armies', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'dealers', 'bounties', 'honours', 'trades', 'petitions', 'names']],
+  ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'armies', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'outfits', 'dealers', 'bounties', 'honours', 'trades', 'petitions', 'names']],
   ['Powers', ['sources', 'spells', 'hacks', 'domains', 'portals', 'curses', 'suppressions', 'bindings', 'latent']],
   ['Travel, trade and war', ['transports', 'holds', 'freight', 'hulls', 'raiders', 'regionals']],
   ['Story and lore', ['history', 'events', 'legends', 'myths', 'mysteries', 'songforms', 'drifts', 'seers', 'omens']],

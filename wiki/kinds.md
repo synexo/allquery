@@ -2,7 +2,7 @@
 
 # Kinds of thing
 
-Kind `kinds`: 449 entries. [All kinds](README.md).
+Kind `kinds`: 461 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/kinds/core.json` | v1 | 31 | Templates for things: adjectives, examine lines, tags, containers and writing. |
 | `packs/kinds/v13-freight.json` | v13 | 10 | Crates of freight (generator v13): one per good, loaded where it is made and unloaded where it is needed. |
+| `packs/kinds/v16-outfits.json` | v16 | 12 | Outfitting (generator v16): a light and something warm in every world's own style, so a newcomer in any genre's town can buy their way out of the dark and the cold (packs/outfits says who sells them). |
 | `packs/kinds/v2.json` | v2 | 36 | Things of generator version 2: what actions leave behind, tools, books that cite real facts, settlement buildings and the trades they show. |
 | `packs/kinds/v3.json` | v3 | 45 | Kinds of generator version 3: food, drink and medicine (nourish), weapons (weapon), armour and clothing (armour), locks and keys (lock), creature yields, graves and quest things. Worth comes from tags (packs/values) plus value. |
 | `packs/kinds/v4.json` | v4 | 15 | Things of generator version 4: boards, houses, trade goods, cures, hoards and snares. |
@@ -68,6 +69,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [assay office](kinds.md#assay-office) |  | v5 |
 | [bacta patch](kinds.md#bacta-patch) |  | v5 |
 | [bandage](kinds.md#bandage) |  | v3 |
+| [barn coat](kinds.md#barn-coat) |  | v16 |
 | [barred door](kinds.md#barred-door) |  | v8 |
 | [barter table](kinds.md#barter-table) |  | v2 |
 | [basket of greens](kinds.md#basket-of-greens) |  | v5 |
@@ -122,6 +124,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [chitin shard](kinds.md#chitin-shard) |  | v5 |
 | [chop shop](kinds.md#chop-shop) |  | v5 |
 | [clarity tonic](kinds.md#clarity-tonic) |  | v5 |
+| [clay lamp](kinds.md#clay-lamp) |  | v16 |
 | [cleanse tonic](kinds.md#cleanse-tonic) |  | v5 |
 | [clock tower](kinds.md#clock-tower) |  | v5 |
 | [clockwork bench](kinds.md#clockwork-bench) |  | v5 |
@@ -203,6 +206,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [flash chem](kinds.md#flash-chem) |  | v5 |
 | [flash potion](kinds.md#flash-potion) |  | v5 |
 | [flashbang](kinds.md#flashbang) |  | v5 |
+| [flashlight](kinds.md#flashlight) |  | v16 |
 | [flask](kinds.md#flask) |  | v2 |
 | [flickering rune stone](kinds.md#flickering-rune-stone) |  | v5 |
 | [flint](kinds.md#flint) |  | v1 |
@@ -225,11 +229,13 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [glow shot](kinds.md#glow-shot) |  | v5 |
 | [glowcap](kinds.md#glowcap) |  | v5 |
 | [glowcap spawn](kinds.md#glowcap-spawn) |  | v5 |
+| [glowstick](kinds.md#glowstick) |  | v16 |
 | [glue-moss](kinds.md#glue-moss) |  | v5 |
 | [gold cup](kinds.md#gold-cup) |  | v4 |
 | [gold ring](kinds.md#gold-ring) |  | v5 |
 | [grave](kinds.md#grave) |  | v3 |
 | [great axe](kinds.md#great-axe) |  | v5 |
+| [greatcoat](kinds.md#greatcoat) |  | v16 |
 | [green house](kinds.md#green-house) |  | v5 |
 | [griffin](kinds.md#griffin) |  | v5 |
 | [grimoire](kinds.md#grimoire) |  | v5 |
@@ -317,6 +323,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [offering bowl](kinds.md#offering-bowl) |  | v1 |
 | [oil drum](kinds.md#oil-drum) |  | v2 |
 | [oilskin](kinds.md#oilskin) |  | v3 |
+| [oilskin coat](kinds.md#oilskin-coat) |  | v16 |
 | [old crown](kinds.md#old-crown) |  | v5 |
 | [old photograph](kinds.md#old-photograph) |  | v5 |
 | [olive branch](kinds.md#olive-branch) |  | v5 |
@@ -324,6 +331,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [overclock swarm](kinds.md#overclock-swarm) |  | v5 |
 | [palisade gate](kinds.md#palisade-gate) |  | v5 |
 | [patch-up spray](kinds.md#patch-up-spray) |  | v5 |
+| [patchwork blanket](kinds.md#patchwork-blanket) |  | v16 |
 | [pelt](kinds.md#pelt) |  | v3 |
 | [phrasebook](kinds.md#phrasebook) |  | v5 |
 | [pie slice](kinds.md#pie-slice) |  | v5 |
@@ -399,6 +407,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [shards](kinds.md#shards) |  | v2 |
 | [sheaf of wheat](kinds.md#sheaf-of-wheat) |  | v5 |
 | [sheepfold](kinds.md#sheepfold) |  | v2 |
+| [sheepskin coat](kinds.md#sheepskin-coat) |  | v16 |
 | [shell](kinds.md#shell) |  | v1 |
 | [shelter hatch](kinds.md#shelter-hatch) |  | v5 |
 | [sheriff station](kinds.md#sheriff-station) |  | v5 |
@@ -452,6 +461,7 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [surgery](kinds.md#surgery) |  | v5 |
 | [tarot card](kinds.md#tarot-card) |  | v5 |
 | [tech manual](kinds.md#tech-manual) |  | v5 |
+| [thermal jacket](kinds.md#thermal-jacket) |  | v16 |
 | [thermite swarm](kinds.md#thermite-swarm) |  | v5 |
 | [timber hall](kinds.md#timber-hall) |  | v2 |
 | [time credit slip](kinds.md#time-credit-slip) |  | v5 |
@@ -486,9 +496,12 @@ Kind `kinds`: 449 entries. [All kinds](README.md).
 | [white church](kinds.md#white-church) |  | v5 |
 | [wildroot brew](kinds.md#wildroot-brew) |  | v5 |
 | [wind turbine](kinds.md#wind-turbine) |  | v5 |
+| [wind-up lamp](kinds.md#wind-up-lamp) |  | v16 |
 | [windmill](kinds.md#windmill) |  | v6 |
 | [wishing well](kinds.md#wishing-well) |  | v5 |
 | [wisp dust](kinds.md#wisp-dust) |  | v3 |
+| [wool mantle](kinds.md#wool-mantle) |  | v16 |
+| [wool wrap](kinds.md#wool-wrap) |  | v16 |
 | [workbench](kinds.md#workbench) |  | v2 |
 | [wormhole](kinds.md#wormhole) |  | v5 |
 | [wyvern scale](kinds.md#wyvern-scale) |  | v3 |
@@ -836,6 +849,20 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 3
 
 **Named by**: [bandage (recipes)](recipes.md#bandage)
+
+<a id="barn-coat"></a>
+
+### barn coat
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: canvas, corduroy-collared, worn
+- **portable**: true
+- **examine**: A canvas work coat with a corduroy collar and a flannel lining. Somebody's initials are inked inside.
+- **tags**: [cloth](tags.md#cloth), [warm](tags.md#warm)
+- **value**: 4
+
+**Named by**: [supernatural (outfits)](outfits.md#supernatural)
 
 <a id="barred-door"></a>
 
@@ -1607,6 +1634,20 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **value**: 8
 - **brew**: [glow](brews.md#glow)
 - **style**: gene
+
+<a id="clay-lamp"></a>
+
+### clay lamp
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: red, small, oiled
+- **portable**: true
+- **examine**: A little red clay lamp with a wick in its spout. It burns olive oil and gives a steady flame.
+- **tags**: [stone](tags.md#stone), [light-source](tags.md#light-source), [small](tags.md#small)
+- **value**: 2
+
+**Named by**: [mythology (outfits)](outfits.md#mythology)
 
 <a id="cleanse-tonic"></a>
 
@@ -2703,6 +2744,20 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **brew**: [flash](brews.md#flash)
 - **style**: drug
 
+<a id="flashlight"></a>
+
+### flashlight
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: heavy, rubber, long
+- **portable**: true
+- **examine**: A long rubber flashlight, heavy enough to be a club in a pinch. Its beam reaches the back of a cellar.
+- **tags**: [tech](tags.md#tech), [light-source](tags.md#light-source)
+- **value**: 4
+
+**Named by**: [supernatural (outfits)](outfits.md#supernatural)
+
 <a id="flask"></a>
 
 ### flask
@@ -2841,7 +2896,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **armour**: cold 2
 - **value**: 3
 
-**Named by**: [fur-cloak (recipes)](recipes.md#fur-cloak)
+**Named by**: [high-fantasy (outfits)](outfits.md#high-fantasy), [sword-sorcery (outfits)](outfits.md#sword-sorcery), [wild (outfits)](outfits.md#wild), [fur-cloak (recipes)](recipes.md#fur-cloak)
 
 <a id="galactic-credit-chit"></a>
 
@@ -3011,6 +3066,20 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
   - **biomes**: [cave](biomes.md#cave)
   - **chance**: 0.03
 
+<a id="glowstick"></a>
+
+### glowstick
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: snapped, green, plastic
+- **portable**: true
+- **examine**: A plastic tube that glows green once it is bent. It lights a few paces around you.
+- **tags**: [tech](tags.md#tech), [light-source](tags.md#light-source), [small](tags.md#small)
+- **value**: 2
+
+**Named by**: [cyberpunk (outfits)](outfits.md#cyberpunk), [robots (outfits)](outfits.md#robots), [space-opera (outfits)](outfits.md#space-opera)
+
 <a id="glue-moss"></a>
 
 ### glue-moss
@@ -3089,6 +3158,20 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 6
 
 **Named by**: [tomb (dungeons)](dungeons.md#tomb)
+
+<a id="greatcoat"></a>
+
+### greatcoat
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: double-breasted, brass-buttoned, heavy
+- **portable**: true
+- **examine**: A heavy greatcoat with brass buttons and a collar you can turn up against the soot and the cold.
+- **tags**: [cloth](tags.md#cloth), [warm](tags.md#warm)
+- **value**: 5
+
+**Named by**: [steampunk (outfits)](outfits.md#steampunk)
 
 <a id="green-house"></a>
 
@@ -3578,7 +3661,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 2
 - **power**: [fuel](sources.md#fuel) 4
 
-**Named by**: [mine (dungeons)](dungeons.md#mine), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
+**Named by**: [mine (dungeons)](dungeons.md#mine), [steampunk (outfits)](outfits.md#steampunk), [weird-west (outfits)](outfits.md#weird-west), [collapsed-gallery (setpieces)](setpieces.md#collapsed-gallery)
 
 <a id="key"></a>
 
@@ -3668,6 +3751,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **portable**: true
 - **examine**: There is still a little oil in it., Its glass is cracked but whole.
 - **tags**: [metal](tags.md#metal), [light-source](tags.md#light-source)
+
+**Named by**: [high-fantasy (outfits)](outfits.md#high-fantasy), [pirates (outfits)](outfits.md#pirates), [sword-sorcery (outfits)](outfits.md#sword-sorcery), [wild (outfits)](outfits.md#wild)
 
 <a id="lead-apron"></a>
 
@@ -4251,6 +4336,20 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [armour](tags.md#armour), [waterproof](tags.md#waterproof), [cloth](tags.md#cloth)
 - **value**: 2
 
+<a id="oilskin-coat"></a>
+
+### oilskin coat
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: stiff, tarred, long
+- **portable**: true
+- **examine**: A long coat of tarred canvas that turns rain and spray and keeps a sailor warm on watch.
+- **tags**: [cloth](tags.md#cloth), [warm](tags.md#warm), [waterproof](tags.md#waterproof)
+- **value**: 5
+
+**Named by**: [pirates (outfits)](outfits.md#pirates)
+
 <a id="old-crown"></a>
 
 ### old crown
@@ -4342,6 +4441,20 @@ Since v5. Pack **core** (`packs/kinds/v5-alchemy.json`).
 - **brew**: [salve](brews.md#salve)
 - **style**: drug
 - **nourish**: heal 8
+
+<a id="patchwork-blanket"></a>
+
+### patchwork blanket
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: patched, heavy, faded
+- **portable**: true
+- **examine**: A blanket sewn from a dozen others. Wrapped around your shoulders it keeps out the worst of the cold.
+- **tags**: [cloth](tags.md#cloth), [warm](tags.md#warm)
+- **value**: 3
+
+**Named by**: [nuclear-wastes (outfits)](outfits.md#nuclear-wastes), [post-apocalypse (outfits)](outfits.md#post-apocalypse)
 
 <a id="pelt"></a>
 
@@ -5391,6 +5504,20 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A drystone fold full of sheep. The shepherds here keep big flocks.
 - **tags**: [stone](tags.md#stone), [large](tags.md#large), [fixture](tags.md#fixture), [trade](tags.md#trade)
 
+<a id="sheepskin-coat"></a>
+
+### sheepskin coat
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: shearling, dusty, long
+- **portable**: true
+- **examine**: A long coat of sheepskin, the wool turned inward. It smells of trail dust and woodsmoke.
+- **tags**: [leather](tags.md#leather), [warm](tags.md#warm), [animal](tags.md#animal)
+- **value**: 5
+
+**Named by**: [weird-west (outfits)](outfits.md#weird-west)
+
 <a id="shell"></a>
 
 ### shell
@@ -5667,7 +5794,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [tech](tags.md#tech), [light-source](tags.md#light-source), [small](tags.md#small)
 - **value**: 4
 
-**Named by**: [undercity (dungeons)](dungeons.md#undercity), [solarpunk (genres)](genres.md#solarpunk)
+**Named by**: [undercity (dungeons)](dungeons.md#undercity), [solarpunk (genres)](genres.md#solarpunk), [solarpunk (outfits)](outfits.md#solarpunk), [utopia (outfits)](outfits.md#utopia)
 
 <a id="spear"></a>
 
@@ -6137,6 +6264,20 @@ Since v5. Pack **core** (`packs/kinds/v5-powers.json`).
 - **writing**: spells:charge
 - **value**: 12
 
+<a id="thermal-jacket"></a>
+
+### thermal jacket
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: quilted, silver-lined, zipped
+- **portable**: true
+- **examine**: A quilted jacket lined with something silver that holds your warmth in.
+- **tags**: [tech](tags.md#tech), [cloth](tags.md#cloth), [warm](tags.md#warm)
+- **value**: 5
+
+**Named by**: [cyberpunk (outfits)](outfits.md#cyberpunk), [robots (outfits)](outfits.md#robots), [space-opera (outfits)](outfits.md#space-opera)
+
 <a id="thermite-swarm"></a>
 
 ### thermite swarm
@@ -6586,6 +6727,20 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A white wind turbine, turning slowly.
 - **tags**: [metal](tags.md#metal), [tech](tags.md#tech), [large](tags.md#large), [fixture](tags.md#fixture)
 
+<a id="wind-up-lamp"></a>
+
+### wind-up lamp
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: cranked, scratched, yellow
+- **portable**: true
+- **examine**: A hand-cranked lamp. A minute's winding buys an hour of thin yellow light.
+- **tags**: [tech](tags.md#tech), [light-source](tags.md#light-source), [small](tags.md#small)
+- **value**: 3
+
+**Named by**: [nuclear-wastes (outfits)](outfits.md#nuclear-wastes), [post-apocalypse (outfits)](outfits.md#post-apocalypse)
+
 <a id="windmill"></a>
 
 ### windmill
@@ -6632,6 +6787,34 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **mass**: true
 
 **Named by**: [wisp (creatures)](creatures.md#wisp)
+
+<a id="wool-mantle"></a>
+
+### wool mantle
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: undyed, thick, pinned
+- **portable**: true
+- **examine**: A thick mantle of undyed wool, pinned at the shoulder with a bronze brooch.
+- **tags**: [cloth](tags.md#cloth), [warm](tags.md#warm)
+- **value**: 3
+
+**Named by**: [mythology (outfits)](outfits.md#mythology)
+
+<a id="wool-wrap"></a>
+
+### wool wrap
+
+Since v16. Pack **outfits-v16** (`packs/kinds/v16-outfits.json`).
+
+- **adjectives**: knitted, soft, striped
+- **portable**: true
+- **examine**: A long striped wrap, knitted by hand from the town's own wool.
+- **tags**: [cloth](tags.md#cloth), [warm](tags.md#warm)
+- **value**: 3
+
+**Named by**: [solarpunk (outfits)](outfits.md#solarpunk), [utopia (outfits)](outfits.md#utopia)
 
 <a id="workbench"></a>
 

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/outfits.schema.json",
+  "pack": "core-outfits",
+  "kind": "outfits",
+  "since": 16,
+  "description": "Outfitting (generator v16), one entry per genre: in towns drawn at v16 or later, each of these shops always has these things for sale (a light and something warm), besides its usual stock.",
+  "entries": [
+    { "id": "high-fantasy", "kinds": ["lantern", "fur cloak"], "shops": ["loom", "forge"] },
+    { "id": "sword-sorcery", "kinds": ["lantern", "fur cloak"], "shops": ["forge", "war-hall"] },
+    { "id": "wild", "kinds": ["lantern", "fur cloak"], "shops": ["inn"] },
+    { "id": "mythology", "kinds": ["clay lamp", "wool mantle"], "shops": ["pottery", "bronze-forge"] },
+    { "id": "pirates", "kinds": ["lantern", "oilskin coat"], "shops": ["chandlery"] },
+    { "id": "weird-west", "kinds": ["kerosene lamp", "sheepskin coat"], "shops": ["assay", "saloon"] },
+    { "id": "steampunk", "kinds": ["kerosene lamp", "greatcoat"], "shops": ["clockworks", "stall"] },
+    { "id": "supernatural", "kinds": ["flashlight", "barn coat"], "shops": ["diner", "herb-shop"] },
+    { "id": "cyberpunk", "kinds": ["glowstick", "thermal jacket"], "shops": ["fixer", "noodle-bar"] },
+    { "id": "post-apocalypse", "kinds": ["wind-up lamp", "patchwork blanket"], "shops": ["tinkery", "stall"] },
+    { "id": "nuclear-wastes", "kinds": ["wind-up lamp", "patchwork blanket"], "shops": ["salvage", "water-seller"] },
+    { "id": "robots", "kinds": ["glowstick", "thermal jacket"], "shops": ["fabricator", "repair-bay"] },
+    { "id": "solarpunk", "kinds": ["solar lantern", "wool wrap"], "shops": ["repair-cafe", "stall"] },
+    { "id": "space-opera", "kinds": ["glowstick", "thermal jacket"], "shops": ["hangar", "spice-market"] },
+    { "id": "utopia", "kinds": ["solar lantern", "wool wrap"], "shops": ["maker-studio", "dispensary"] }
+  ]
+}

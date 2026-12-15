@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "outfits-v16",
+  "kind": "kinds",
+  "since": 16,
+  "description": "Outfitting (generator v16): a light and something warm in every world's own style, so a newcomer in any genre's town can buy their way out of the dark and the cold (packs/outfits says who sells them).",
+  "entries": [
+    { "id": "wind-up lamp", "adjectives": ["cranked", "scratched", "yellow"], "portable": true, "examine": ["A hand-cranked lamp. A minute's winding buys an hour of thin yellow light."], "tags": ["tech", "light-source", "small"], "value": 3 },
+    { "id": "glowstick", "adjectives": ["snapped", "green", "plastic"], "portable": true, "examine": ["A plastic tube that glows green once it is bent. It lights a few paces around you."], "tags": ["tech", "light-source", "small"], "value": 2 },
+    { "id": "flashlight", "adjectives": ["heavy", "rubber", "long"], "portable": true, "examine": ["A long rubber flashlight, heavy enough to be a club in a pinch. Its beam reaches the back of a cellar."], "tags": ["tech", "light-source"], "value": 4 },
+    { "id": "clay lamp", "adjectives": ["red", "small", "oiled"], "portable": true, "examine": ["A little red clay lamp with a wick in its spout. It burns olive oil and gives a steady flame."], "tags": ["stone", "light-source", "small"], "value": 2 },
+    { "id": "patchwork blanket", "adjectives": ["patched", "heavy", "faded"], "portable": true, "examine": ["A blanket sewn from a dozen others. Wrapped around your shoulders it keeps out the worst of the cold."], "tags": ["cloth", "warm"], "value": 3 },
+    { "id": "thermal jacket", "adjectives": ["quilted", "silver-lined", "zipped"], "portable": true, "examine": ["A quilted jacket lined with something silver that holds your warmth in."], "tags": ["tech", "cloth", "warm"], "value": 5 },
+    { "id": "wool mantle", "adjectives": ["undyed", "thick", "pinned"], "portable": true, "examine": ["A thick mantle of undyed wool, pinned at the shoulder with a bronze brooch."], "tags": ["cloth", "warm"], "value": 3 },
+    { "id": "oilskin coat", "adjectives": ["stiff", "tarred", "long"], "portable": true, "examine": ["A long coat of tarred canvas that turns rain and spray and keeps a sailor warm on watch."], "tags": ["cloth", "warm", "waterproof"], "value": 5 },
+    { "id": "wool wrap", "adjectives": ["knitted", "soft", "striped"], "portable": true, "examine": ["A long striped wrap, knitted by hand from the town's own wool."], "tags": ["cloth", "warm"], "value": 3 },
+    { "id": "greatcoat", "adjectives": ["double-breasted", "brass-buttoned", "heavy"], "portable": true, "examine": ["A heavy greatcoat with brass buttons and a collar you can turn up against the soot and the cold."], "tags": ["cloth", "warm"], "value": 5 },
+    { "id": "barn coat", "adjectives": ["canvas", "corduroy-collared", "worn"], "portable": true, "examine": ["A canvas work coat with a corduroy collar and a flannel lining. Somebody's initials are inked inside."], "tags": ["cloth", "warm"], "value": 4 },
+    { "id": "sheepskin coat", "adjectives": ["shearling", "dusty", "long"], "portable": true, "examine": ["A long coat of sheepskin, the wool turned inward. It smells of trail dust and woodsmoke."], "tags": ["leather", "warm", "animal"], "value": 5 }
+  ]
+}

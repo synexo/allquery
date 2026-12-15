@@ -168,10 +168,12 @@ const climb = (s: BotState): string => {
     if (!f.length && !inTown && n % 2 === 1) { const g = goHome(); if (g) return g; }
   }
   // cold: wrap up in anything warm it carries or can pick up, and get under a roof (a town, below ground) until warm
-  const WARM = /\b(fur cloak|hooded cowl|bundle of furs|pelt|cloak|cowl|blanket|coat|jacket|parka|poncho)\b/;
-  if (/you (?:buy|take) the [a-z -]*(?:fur|cowl|pelt|cloak|blanket|coat|jacket|parka|poncho)/.test(low)) m.warm = '1';
+  const WARM = /\b(fur cloak|hooded cowl|bundle of furs|pelt|cloak|cowl|blanket|coat|greatcoat|jacket|parka|poncho|mantle|wrap)\b/;
+  if (/you (?:buy|take) the [a-z -]*(?:fur|cowl|pelt|cloak|blanket|coat|jacket|parka|poncho|mantle|wrap)/.test(low)) m.warm = '1';
   if (/you are cold|cold to the bone|you are freezing/.test(low)) { m.cold = String(n); m.thaw = '0'; }
   if (m.cold && !m.warm && /you notice [^.]*\b(pelt|fur|furs)\b/.test(low) && !/can't take|you see no/.test(low)) return 'take ' + /\b(pelt|furs|fur)\b/.exec(low)![1];
+  // the warning long past (warm again, or it never found a roof): stop seeking shelter
+  if (m.cold && n - Number(m.cold) > 150) { delete m.cold; delete m.thaw; }
   if (m.cold) {
     if (inTown) { m.thaw = String(Number(m.thaw ?? 0) + 1); if (Number(m.thaw) > 16) { delete m.cold; delete m.thaw; } }
     else if (!/level \d+ of|beneath /i.test(text)) {
@@ -233,7 +235,7 @@ const climb = (s: BotState): string => {
     const wantDrink = drinkN < 2 || !!m.thirst, wantFood = foodN < 2 || !!m.hunger;
     const fits = offers.filter((o) => (wantDrink && DRINKS.test(o.name)) || (wantFood && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|pie)\b/.test(o.name)));
     if (fits.length) { fits.sort((a, b) => a.price - b.price); m.waresN = String(n); return 'buy ' + fits[0]!.name; }
-    const warm = !m.warm && m.cold ? offers.find((o) => WARM.test(o.name)) : undefined;
+    const warm = !m.warm && (m.cold || coin >= 15) ? offers.find((o) => WARM.test(o.name) && (m.cold || coin - o.price >= 8)) : undefined;
     if (warm) { m.waresN = String(n); return 'buy ' + warm.name; }
     // a light that shines by itself first; a torch or a candle only with something to light it
     if (wantLight) {

@@ -32,6 +32,15 @@ import { v3 } from './survival.js';
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
 const STOCK_KINDS = 6;
+/** Version 16: in towns drawn at v16 or later, a genre's outfitters always sell a light and something warm. */
+export const OUTFIT_V = 16;
+export interface OutfitDef { id: string; kinds: string[]; shops: string[]; [k: string]: unknown }
+/** What this shop always has for sale in a region drawn at version `v` (nothing before v16, or if it isn't an outfitter). */
+export function outfitOf(c: GameContext, genre: string | undefined, shop: string, v: number): string[] {
+  if (v < OUTFIT_V || !genre) return [];
+  const O = c.registry.get<OutfitDef>('outfits', genre);
+  return O && O.shops.includes(shop) ? O.kinds.filter((k) => c.registry.at<KindDef>('kinds', v).some((K) => K.id === k && K.portable)) : [];
+}
 export const TRAIN_FEE = 12;
 export const SKILL_FEE = 5;
 
@@ -63,7 +72,7 @@ export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   const pool = c.registry.at<KindDef>('kinds', v).filter(sells).map((K) => K.id).sort();
   const made = (S.made ?? []).filter((k) => pool.includes(k));
   const r = stream(c.world.S, 'shop', a.id, 'stock:' + week);
-  const kinds = [...made];
+  const kinds = [...outfitOf(c, a.genre, S.id, v), ...made.filter((k) => !outfitOf(c, a.genre, S.id, v).includes(k))];
   for (let i = 0; i < 12 && kinds.length < STOCK_KINDS && kinds.length < pool.length; i++) { const k = pick(r, pool); if (!kinds.includes(k)) kinds.push(k); }
   const out: Offer[] = [];
   const priceOf = (K: KindDef, tags: string[]) => prices(worth(c.registry, K, tags), scarcity(c, a.id, K, S.made ?? []), op).sell;

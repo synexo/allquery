@@ -25,9 +25,11 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 - **Hazard zones are now the commonest death**: with paces of the body (v14) and of the cold (v15) the adventurer
   dies about once per 2000 turns, mostly in hazard zones (a hot zone, radiation, bitter cold, wild magic) that it walks
-  into before it knows them, then of a creature or hunger. Warm things to wear are few outside the old fantasy genres
-  (furs, a fur cloak, a hooded cowl), so in other genres shelter is the only answer to cold. A flask or a known spring
+  into before it knows them, then of a creature or hunger. A flask or a known spring
   at the start is still worth weighing.
+- **The adventurer seldom finds the outfitters**: since v16 a light and a warm thing are always for sale in every
+  genre's towns, but the adventurer is usually poor and visits few shops, so over ten seeds and 4000 turns its deaths
+  hardly changed (34 against 36). Hazard zones with a protection (bitter cold wants something warm) still kill it.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.
@@ -77,10 +79,8 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 ## Found in stage 9 (generator v8)
 
 - **Dungeons are found by asking.** People and maps point the way (the entrance is in the landmark index), but a
-  dungeon's rooms are dark, so the delver bot reaches level 2 at best in 3000 turns. The adventurer now asks each
-  shopkeeper for a light and lights a torch, but few shops stock one (a tinkery, a stall, a chandlery, an assay, a
-  repair cafe) and a torch needs a tinderbox, so in many towns it still finds none. A lantern-maker in every genre's
-  towns, or a light that people give as thanks, would help.
+  dungeon's rooms are dark, so the delver bot reaches level 2 at best in 3000 turns. Since v16 every genre's towns have
+  outfitters that always sell a light (packs/outfits), but towns drawn earlier still stock one only by chance.
 - **A dungeon is the same for everyone**: its loot and hoard are spawned once (shared finite things); hidden caches
   are per player as before. Dungeons don't restock; a world event could refill one later.
 - **Dungeon rooms have no pictures of their own yet** beyond their biome's: no marks for stairs, doors or hoards.
