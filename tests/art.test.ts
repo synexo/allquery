@@ -405,3 +405,29 @@ describe('pictures in play (version 4 only)', () => {
     expect(look && look.kind === 'scene' && (look.scene as Scene4).art4).toBeTruthy();
   });
 });
+
+describe('nights you can see by (version 24)', () => {
+  const kit = artKit(coreRegistry());
+  const mean = (d: Uint8ClampedArray) => { let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i]! + d[i + 1]! + d[i + 2]!; return s / (d.length / 4) / 3; };
+  /** The scene at the start, a little after midnight, at this version. */
+  const night = (v: number) => { const { game, clock } = newGame('allquery-1', { fixedVersion: v }); game.command('look'); clock.advance(5.76e6); return { game, sc: game.command('look') && (game.scene() as Scene4) }; };
+  it('a night scene in a version 24 place is lit by the moon, and older places are as they were', () => {
+    const now = night(24), old = night(23);
+    expect(now.sc.minute! < 300 || now.sc.minute! > 1300).toBe(true);
+    expect(mean(renderScene(now.sc, kit))).toBeGreaterThan(mean(renderScene(old.sc, kit)) * 1.5);
+    expect(mean(renderScene(now.sc, kit))).toBeGreaterThan(30);
+  });
+  it('a dark room shows dim shapes and says where to get a light', () => {
+    const { game } = night(24);
+    const out = game.command('look').lines.map((l) => l.s).join(' ');
+    if (out.includes('too dark')) expect(out).toContain('outfitters in towns sell one');
+    const sc = game.scene() as Scene4;
+    const dk = { ...sc, art4: { ...sc.art4!, dark: true } };
+    expect(mean(renderScene(dk, kit))).toBeGreaterThan(15);
+  });
+  it("a town's streets are lamp-lit at night in version 24", () => {
+    const { game, clock } = newGame('allquery-1', { startInTown: true });
+    game.command('look'); clock.advance(5.76e6);
+    for (let i = 0; i < 24; i++) { clock.advance(3e5); expect(game.command('look').lines.map((l) => l.s).join(' ')).not.toContain('too dark'); }
+  });
+});

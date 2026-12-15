@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 24,
+  "description": "Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had.",
+  "entries": [
+    {
+      "id": "dark.shapes",
+      "options": [
+        "It is too dark to see much, only dim shapes. A light would help: outfitters in towns sell one."
+      ]
+    }
+  ]
+}

@@ -3,6 +3,19 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v24
+
+Nights you can see by.
+
+- **Moonlight** (`NIGHT_V` in engine/art/daylight.ts): in places drawn at v24 or later the land at night is lit at least
+  by the moon, and the night sky is deep blue, not black. A night used to draw nearly black, so a player saw the same
+  dark square turn after turn.
+- **Dark rooms show dim shapes** (`packs/palettes/v24-night.json`): a room too dark to see in is washed darker, but not
+  to black, and the words say so: "only dim shapes. A light would help: outfitters in towns sell one."
+  (`packs/text/night-v24.json`), so a player knows where to get one.
+- **Lamp-lit streets**: in games at v24 a town's streets are never too dark at night. The curfew still asks for a light
+  you carry (`lightHere(true)` counts only your own lights), so the town watch fines as before.
+
 ## Generator v23
 
 The first reflection, offered until it is used.

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 34 entries. [All kinds](README.md).
+Kind `phrases`: 35 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `phrases`: 34 entries. [All kinds](README.md).
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 
 ## Fields
 
@@ -25,6 +26,7 @@ Kind `phrases`: 34 entries. [All kinds](README.md).
 | --- | --- | --- |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
+| [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
 | [dlg.costume.healer](phrases.md#dlg-costume-healer) |  | v2 |
@@ -73,6 +75,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: You are not the first to wake out there with nothing. You will not be the last., Everyone here woke up somewhere. Best not to dwell on it., I do not know who you are. Does it matter?
+
+<a id="dark-shapes"></a>
+
+### dark.shapes
+
+Since v24. Pack **core** (`packs/text/night-v24.json`).
+
+- **options**: It is too dark to see much, only dim shapes. A light would help: outfitters in towns sell one.
 
 <a id="dlg-costume-currency"></a>
 

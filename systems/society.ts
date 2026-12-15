@@ -714,7 +714,7 @@ function curfewTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
   const out: Line[] = [];
   const day = today(c);
   const once = (what: string) => { const k = 'law:' + what + ':' + day + ':' + h.rm.settlement!.id; const b = c.player.body as unknown as { lawSeen?: string[] }; b.lawSeen ??= []; if (b.lawSeen.includes(k)) return false; b.lawSeen.push(k); if (b.lawSeen.length > 40) b.lawSeen.shift(); return true; };
-  if (c.phase() === 'night' && lawsHere(c).some((l) => l.act === 'break-curfew') && c.lightHere() === 'dark' && !c.player.sneaking && !ownsHere(c) && once('curfew')) out.push(...breakLaw(c, 'break-curfew', 'the curfew'));
+  if (c.phase() === 'night' && lawsHere(c).some((l) => l.act === 'break-curfew') && c.lightHere(true) === 'dark' && !c.player.sneaking && !ownsHere(c) && once('curfew')) out.push(...breakLaw(c, 'break-curfew', 'the curfew'));
   if (c.player.equipped?.wield && c.world.kindDef(c.thing(c.player.equipped.wield)?.kind ?? '')?.weapon && lawsHere(c).some((l) => l.act === 'bare-weapon') && once('weapon')) out.push(...breakLaw(c, 'bare-weapon', 'the weapon law'));
   return out;
 }

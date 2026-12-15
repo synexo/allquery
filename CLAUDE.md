@@ -445,6 +445,12 @@ Read it all before changing anything. When you learn something the next session 
   settles it (`look.glimpsed`, `look.warned`, `look.lastNudge`). Its wording is in `packs/text/looks-v23.json`.
 - Things drawn or made at v23 or later drop an adjective that is already a word of the kind's name (`NAME_V`).
 
+## How the world works (stage 24, generator v24: nights you can see by)
+
+- **Version gates**: drawing checks the scene's region version (`daylight(minute, v)`, `NIGHT_V`); the moonlit floor and
+  the lighter dark wash (a `night` palette entry that `kit.stage()` reads) apply only to places drawn at v24 or later.
+  Play that changes (the dark room's words, lamp-lit streets in `lightHere`) checks the game's `version >= 24`.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
