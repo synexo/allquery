@@ -107,8 +107,10 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **Busy places slow by pacing commands**, not by slowing world time there; time dilation (SECURITY.md, the research
   doc) still applies to the whole world.
 - **Hostile creatures' fights still roll from the public seed**, like raiders and disasters (stage 6 note).
-- **An account is a bearer token in the browser**: no password, email or recovery. Losing the browser's storage
-  loses the characters.
+- **An account is a bearer token in the browser, with a recovery code** (shown once when it is made; `recovery code`
+  shows a new one, `recover <code>` takes the account up on another device). There is no password or email: a player
+  who loses both the browser's storage and the code loses the characters, and nothing lets an operator restore them.
+  A device list (see which devices hold the account, sign one out) would need more than one token per account.
 - **Erasure covers names, carvings, place names and letters**: guild names and petitions stay as written, and an
   operator should moderate them on request.
 

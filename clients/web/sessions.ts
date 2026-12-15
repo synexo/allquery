@@ -93,22 +93,44 @@ export async function remoteSession(base = ''): Promise<Session | null> {
  * account token and character; the first time, the player's next line becomes
  * their character's name. The server paces busy places (\`wait\`), and talk
  * from others arrives through poll().
+ *
+ * Accounts can be brought back: a new account shows its recovery code once;
+ * \`recovery code\` shows a new one (the old one stops working), and
+ * \`recover <code>\` on another device, or after this browser forgot, takes the
+ * account up here (its old token stops working).
  */
 export function sharedSession(base = ''): Session {
   // an app may play on another server: keep its account apart
   const at = base ? '@' + base : '';
   let token = ls.get('allquery:account' + at), character = ls.get('allquery:character' + at), seed = lastSeed();
   let naming = false, until = 0;
+  /** After a recovery that found several characters: their names and ids, until the player picks one. */
+  let choosing: { id: string; name: string }[] | null = null;
+  /** A new account's recovery code, shown with the first answer. */
+  let fresh: string | null = null;
   const post = async <T>(path: string, body: unknown): Promise<T & { error?: string }> => {
     const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     if (r.status === 429) return { error: 'Too many at once. Wait a moment.' } as T & { error?: string };
     return r.json();
   };
   const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
-  const say = (text: string, style: 'dim' | 'hint' | 'text' = 'dim'): TurnResult => ({
-    messages: [{ kind: 'text', style, text } as Message], queries: [],
+  const say = (text: string, style: 'dim' | 'hint' | 'text' = 'dim', options?: string[]): TurnResult => ({
+    messages: [{ kind: 'text', style, text, ...(options ? { options } : {}) } as Message], queries: [],
     status: { seed, region: '', x: 0, y: 0, z: 0, v: 0, changes: 0, woke: false, law: 'sanctuary', hour: 0 },
   });
+  const keep = (code: string) => 'Your recovery code is ' + code + '. Keep it somewhere safe: on another device, or if this browser forgets you, type "recover" and the code to bring your characters back. Type "recovery code" any time for a new one.';
+  /** Put a recovery code in front of an answer. */
+  const withCode = (r: TurnResult, code: string): TurnResult => ({ ...r, messages: [{ kind: 'text', style: 'hint', text: keep(code) } as Message, ...r.messages] });
+  async function recover(code: string): Promise<TurnResult> {
+    const r = await post<{ token: string; recovery: string; characters: { id: string; name: string }[] }>('/api/recover', { code });
+    if (r.error || !r.token) return say(r.error ?? 'The server didn\'t answer.', 'hint');
+    token = r.token; ls.set('allquery:account' + at, token);
+    character = null; ls.set('allquery:character' + at, ''); naming = false; choosing = null;
+    if (r.characters.length === 0) { naming = true; return withCode(say('Your account is back, with no characters yet. What will you be called?', 'hint'), r.recovery); }
+    if (r.characters.length === 1) { character = r.characters[0]!.id; ls.set('allquery:character' + at, character); return withCode(await play(), r.recovery); }
+    choosing = r.characters;
+    return withCode(say('Your account is back. Which of your characters will you play?', 'hint', r.characters.map((c) => c.name)), r.recovery);
+  }
   async function play(): Promise<TurnResult> {
     const r = await post<TurnResult>('/api/play', { token, character, seed });
     if (r.error) { ls.set('allquery:character' + at, ''); character = null; naming = true; return say('Your character is gone from this server. What will you be called?', 'hint'); }
@@ -120,18 +142,36 @@ export function sharedSession(base = ''): Session {
     async open(s) {
       seed = s;
       if (!token) {
-        const a = await post<{ token: string }>('/api/account', {});
+        const a = await post<{ token: string; recovery?: string }>('/api/account', {});
         if (a.error || !a.token) return say('The server would not make an account just now (' + (a.error ?? 'no answer') + ').');
         token = a.token; ls.set('allquery:account' + at, token);
+        fresh = a.recovery ?? null;
       }
-      if (!character) { naming = true; return say('You share this world with others. What will you be called?', 'hint'); }
+      if (!character) {
+        naming = true;
+        const ask = say('You share this world with others. What will you be called? (Played here before? Type "recover" and your recovery code.)', 'hint');
+        return fresh ? withCode(ask, fresh) : ask;
+      }
       return play();
     },
     async send(input) {
+      const rec = /^\s*recover\s+(.+)$/i.exec(input);
+      if (rec) return recover(rec[1]!);
+      if (/^\s*recovery( code)?\s*$/i.test(input) && token) {
+        const r = await post<{ recovery: string }>('/api/recovery', { token });
+        if (r.error || !r.recovery) return say(r.error ?? 'The server didn\'t answer.', 'hint');
+        return say(keep(r.recovery) + ' The code you had before no longer works.', 'hint');
+      }
+      if (choosing) {
+        const c = choosing.find((x) => x.name.toLowerCase() === input.trim().toLowerCase());
+        if (!c) return say('Which of them? ' + choosing.map((x) => x.name).join(' or ') + '.', 'hint', choosing.map((x) => x.name));
+        character = c.id; ls.set('allquery:character' + at, character); choosing = null;
+        return play();
+      }
       if (naming) {
         const c = await post<{ id: string }>('/api/character', { token, name: input });
         if (c.error) return say(c.error, 'hint');
-        character = c.id; ls.set('allquery:character' + at, character); naming = false;
+        character = c.id; ls.set('allquery:character' + at, character); naming = false; fresh = null;
         return play();
       }
       if (Date.now() < until) await sleep(until - Date.now());

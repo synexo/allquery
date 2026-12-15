@@ -24,7 +24,9 @@
  *   POST /api/send { id, input }       -> TurnResult
  *
  * Shared worlds (stage 7, server/worlds.ts). `token` is an account's private token:
- *   POST /api/account {}                          -> { token }
+ *   POST /api/account {}                          -> { token, recovery }  (keep the recovery code: it brings the account back)
+ *   POST /api/recovery { token }                  -> { recovery }  (a new recovery code; the old one stops working)
+ *   POST /api/recover { code }                    -> { token, recovery, characters }  (a new token and code; the old ones stop working)
  *   POST /api/characters { token }                -> { characters: [{ id, name }] }
  *   POST /api/character { token, name }           -> { id, name }
  *   POST /api/rename { token, character, name }   -> { name }
@@ -167,10 +169,12 @@ function serveStatic(req: IncomingMessage, res: ServerResponse) {
   res.end(readFileSync(p));
 }
 
-const SHARED_CALLS = new Set(['/api/account', '/api/characters', '/api/character', '/api/rename', '/api/erase', '/api/play', '/api/act', '/api/poll', '/api/leave']);
+const SHARED_CALLS = new Set(['/api/account', '/api/recovery', '/api/recover', '/api/characters', '/api/character', '/api/rename', '/api/erase', '/api/play', '/api/act', '/api/poll', '/api/leave']);
 async function shared(path: string, b: Record<string, unknown>, who: string): Promise<unknown> {
   switch (path) {
     case '/api/account': return worlds.newAccount();
+    case '/api/recovery': return worlds.recovery(b.token);
+    case '/api/recover': return worlds.recover(b.code);
     case '/api/characters': { const c = worlds.characters(b.token); return c ? { characters: c } : { error: 'no such account' }; }
     case '/api/character': { const c = worlds.newCharacter(b.token, b.name); return 'error' in c ? c : { id: c.id, name: c.name }; }
     case '/api/rename': return worlds.rename(b.token, b.character, b.name);

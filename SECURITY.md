@@ -74,6 +74,11 @@ The key itself is never revealed; rotating it changes only secrets nobody has fo
   without rewriting the log. The operator can still hide or replace any player text (`moderate`).
 - A session id or account token is a private bearer token; account files are named by a hash of the token and
   never hold it. The character id in history is a different, public id.
+- **Recovery codes** bring an account back without the token: 25 characters of Crockford base 32 (125 random bits),
+  shown to the player once. The account file keeps only a hash of the code. Using a code gives the account a new token
+  and a new code, and both old ones stop working, so a code found later opens nothing; asking for a new code retires
+  the old one. `/api/recover` is rate limited by address like other calls without a token; guessing 125 bits is
+  hopeless at any rate.
 - `GET /api/sync` publishes only public deltas: reports, aliases, letters and secret spawns stay on the server.
 - **Per-player secret facts (stage 7)**: in a shared world a hidden cache is found once per player (its id ends in
   the finder's id), so one player finding it spoils nothing for another. Stage 7 systems add no other secret

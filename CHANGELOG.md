@@ -5,6 +5,13 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Account recovery.
+
+- **Account recovery**: a new account comes with a recovery code, shown once. On another device, or after a browser
+  forgot its account, `recover <code>` takes the account up with every character in it; the account gets a new token
+  and a new code, and the old ones stop working. `recovery code` shows a new code at any time (and gives accounts made
+  before this their first). The server keeps only a hash of each code. New calls `/api/recover` and `/api/recovery`.
+
 Storage for big worlds.
 
 - **Storage for big worlds** (server/worldstore.ts): a shared world is no longer one JSON file rewritten whole. It is a
