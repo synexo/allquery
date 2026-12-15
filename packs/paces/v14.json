@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/paces.schema.json",
+  "pack": "core-paces",
+  "kind": "paces",
+  "since": 14,
+  "description": "Paces (generator v14): however busy you are, you grow no hungrier than about three meals a day, no thirstier than five drinks, and no wearier than one night's sleep makes good.",
+  "entries": [
+    { "id": "hunger", "minutes": 18 },
+    { "id": "thirst", "minutes": 12 },
+    { "id": "fatigue", "minutes": 15 }
+  ]
+}

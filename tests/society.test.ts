@@ -196,7 +196,8 @@ describe('illness', () => {
     p.sick = { disease: 'scurvy', until: g.clock.now() + 10 ** 9 } as typeof p.sick;
     b.hunger = 0; b.thirst = 0;
     const start = p.turn;
-    for (let i = 0; i < 200; i++) { g.game.command('wait'); b.thirst = 0; b.fatigue = 0; }
+    // a few world minutes a turn, so the body's pace (v14) never holds its own hunger back
+    for (let i = 0; i < 200; i++) { g.clock.advance(realMsFor(3)); g.game.command('wait'); b.thirst = 0; b.fatigue = 0; }
     const turns = p.turn - start;
     // the body's own hunger (1 every 8 turns) plus the illness (2 every SYMPTOM_TURNS)
     expect(b.hunger).toBeLessThanOrEqual(Math.ceil(turns / 8) + 2 * Math.ceil(turns / SYMPTOM_TURNS) + 2);

@@ -23,10 +23,9 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found before beta
 
-- **The world is still harsh for a careful player, now mostly from hunger and cold**: the adventurer bot carries water,
-  buys food and drink from people who sell it and tops up a flask at springs, and dies about 1.8 times per 1000 turns
-  (was 3.6, then mostly thirst). Hunger is now the commonest cause: food sellers are few in small towns, and the bot
-  can't afford them until it has worked. A flask or a known spring at the start is still worth weighing.
+- **Cold is now the commonest death**: with paces (v14) the adventurer dies about once per 1250 turns, mostly of cold
+  in snow and bitter wind (it doesn't look for shelter or warm clothes yet), then of hazards and creatures. A flask or
+  a known spring at the start is still worth weighing.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.
