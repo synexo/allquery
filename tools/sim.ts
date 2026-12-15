@@ -475,7 +475,7 @@ const delver: Bot = (s) => {
 
 
 /** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
-const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here )|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want /m;
+const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here )|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
 /** Commands a heeding bot never takes from a cue or a suggestion: they leave the world or turn the tips off. */
 const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
 
@@ -494,7 +494,14 @@ export function heeding(bot: Bot): Bot {
     const done = new Set(list('heeded'));
     if (memo.sent && REFUSED.test(all)) memo.refused = [...list('refused').slice(-15), memo.sent].join('|');
     const no = new Set(list('refused'));
-    const send = (c: string, heeded = false) => { if (heeded) { done.add(c); memo.heeded = [...done].slice(-40).join('|'); } memo.sent = c; return c; };
+    const send = (c: string, heeded = false) => {
+      if (heeded) { done.add(c); memo.heeded = [...done].slice(-40).join('|'); }
+      // a person names a thing in full where two things here share a word ("the blue flower", not "flower")
+      const one = /^([a-z]+) ([a-z]+)$/.exec(c);
+      const fulls = one ? [...new Set([...list('fulls'), ...list('held')])].filter((f) => f.split(' ').pop() === one[2]) : [];
+      if (one && fulls.length > 1) c = one[1] + ' ' + pick(s.r, fulls);
+      memo.sent = c; return c;
+    };
     // only words for what it was shown: the things it notices and the people here
     if (msgs.some((m) => m.kind === 'scene')) {
       // a person is named by their name (before the first comma), not by the words that describe them
@@ -503,12 +510,15 @@ export function heeding(bot: Bot): Bot {
       // what it could carry: the last word of each thing on the "You notice" line (not what is fixed in place)
       const carry = msgs.flatMap((m) => (m.kind === 'text' && m.text.startsWith('You notice ') ? [m.text.slice(11).replace(/\.$/, '')] : [])).join(', ').split(/, | and /).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
       memo.carry = carry.join('|');
+      // the full names of what it notices, so two things that share a word can be told apart
+      memo.fulls = msgs.flatMap((m) => (m.kind === 'text' && /^(?:You notice |Fixed in place here: )/.test(m.text) ? [m.text.replace(/^(?:You notice |Fixed in place here: )/, '').replace(/\.$/, '')] : [])).join(', ').split(/, | and /).map((x) => x.trim().toLowerCase().replace(/^(?:an?|the|some|\d+) /, '')).filter((x) => /^[a-z -]+$/.test(x)).join('|');
     }
     if (msgs.some((m) => m.kind === 'scene')) {
       const t = msgs.find((m) => m.kind === 'text' && m.style === 'title');
       if (t?.kind === 'text') memo.room = t.text;
       if (msgs.some((m) => m.kind === 'text' && m.style === 'npc' && /is here\./.test(m.text))) memo.npcRoom = memo.room; else delete memo.npcRoom;
     }
+    for (const m of all.matchAll(/^You (?:take|pick up) (?:an? |the |some )?([a-z -]+?)(?: from [^.]*)?\./gm)) memo.held = [...list('held').filter((h) => h !== m[1]), m[1]!].slice(-20).join('|');
     if (/^You take /m.test(all)) memo.carrying = ((memo.carrying ?? '') + ' ' + all.match(/^You take ([^.]+)/m)![1]).slice(-300);
     const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
     // the first reflection: keep the look, or change one thing about it
@@ -522,10 +532,30 @@ export function heeding(bot: Bot): Bot {
     if (which && memo.sent && !done.has('which:' + memo.sent)) { done.add('which:' + memo.sent); return send(memo.sent.split(' ')[0] + ' ' + pick(s.r, [which[2]!, which[3]!])); }
     // too dark to see, or badly hurt: a person turns back the way they came, or rests
     const back0 = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u', north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' } as Record<string, string>;
+    // (underground, the way out is up: a person in the dark climbs out rather than pace between two dark rooms)
+    const up = s.exits.find((x) => x === 'u' || x === 'up');
+    if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && up && !/light/.test(memo.carrying ?? '') && s.r() < 0.85) { memo.went = up; return send('go ' + up); }
     if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && memo.went && s.exits.includes(back0[memo.went]!) && !/light/.test(memo.carrying ?? '') && s.r() < 0.8) {
       const b = back0[memo.went]!; memo.went = b; return send('go ' + b);
     }
     if (/badly hurt|barely stand/.test(all) && memo.sent !== 'rest' && s.r() < 0.7) return send(memo.went && s.exits.includes(back0[memo.went]!) && s.r() < 0.5 ? 'go ' + back0[memo.went]! : 'rest');
+    // version 27: a creature that bolted one way: a hunter often follows it, and goes for it again there
+    const fled = /It is gone to the (north|south|east|west)\./.exec(all);
+    const quarry = /^attack (.+)$/.exec(memo.sent ?? '');
+    if (fled && quarry && s.r() < 0.7) { memo.chase = quarry[1]!; return send('go ' + fled[1]!); }
+    if (memo.chase) { const q = memo.chase; delete memo.chase; if (new RegExp('\\b' + q + '\\b', 'i').test(all) && s.r() < 0.9) return send('attack ' + q); }
+    // a fight under way: a person keeps at it while the creature stands and they aren't badly hurt
+    const swung = /^attack (.+)$/.exec(memo.sent ?? '');
+    if (swung && /^You (?:hit|miss) the /m.test(all) && !/^It leaves |is gone to the|^Milestone|badly hurt and|close to finished|barely stand/m.test(all) && s.r() < 0.9) return send(memo.sent!);
+    // what a kill leaves: a person often picks it up
+    const left = /^It leaves (?:an? |some )([a-z -]+?)(?:,| and |\.)/m.exec(all);
+    if (left && !done.has('take:' + memo.room + ':' + left[1]) && s.r() < 0.7) { done.add('take:' + memo.room + ':' + left[1]); memo.heeded = [...done].slice(-40).join('|'); return send('take ' + left[1]!.split(' ').pop()!); }
+    // version 26: a creature the game says looks easy or a fair match: a person who is well often goes for it
+    const prey = /^The ([a-z -]+?) (?:looks easy prey|would be no match|looks a fair match|could be beaten)/m.exec(all);
+    if (prey && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.75) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
+    // someone pointed the way to a person with a trouble (version 26): most players take the step
+    const step = /^You could try: go (\w+), toward /m.exec(all);
+    if (step && s.r() < 0.6) return send('go ' + step[1]!);
     // now and then a look at how it is doing, as a person glances at a health bar
     const turnNo = Number(memo.turns ?? 0) + 1; memo.turns = String(turnNo);
     if (turnNo % 23 === 0) return send('status');
@@ -540,8 +570,12 @@ export function heeding(bot: Bot): Bot {
     // a suggestion, now and then
     const fresh = opts.filter((o) => !done.has(o) && !no.has(o) && !/^(?:keep my look|change my )/.test(o));
     if (fresh.length && s.r() < 0.5) return send(pick(s.r, fresh), true);
+    // a person only reads, takes, eats or examines what they have seen here or carry
+    const known = new Set([...list('fulls'), ...list('held')].map((f) => f.split(' ').pop()!));
+    const unseen = (x: string) => { const m = /^(?:read|take|examine|eat|fill|memorise|drink from|open) (?:the )?([a-z -]+)$/.exec(x); return !!m && msgs.length > 0 && !known.has(m[1]!.split(' ').pop()!) && !known.has(m[1]!.split(' ').pop()!.replace(/s$/, '')); };
     let c = bot(s);
-    for (let i = 0; i < 4 && no.has(c); i++) c = bot(s);
+    for (let i = 0; i < 8 && (no.has(c) || unseen(c)); i++) c = bot(s);
+    if (unseen(c)) { const f = list('fulls').filter((x) => !no.has('examine ' + x)); c = f.length && s.r() < 0.6 ? 'examine ' + pick(s.r, f) : s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look'; }
     if (no.has(c)) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
     // a question it asked a moment ago gets the same answer: ask it again only now and then
     const recent = list('recent');

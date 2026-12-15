@@ -8,6 +8,8 @@ import { hex, rampOf, type PartDef, type RGB } from './sprite.js';
 
 /** The first version with part-kit art. Each later version draws with the parts and palettes of its own version. */
 export const ART_V = 4;
+/** From version 27, a creature named by a newer part is drawn by it (hares, rats and deer get shapes of their own). */
+export const CREATURE_ART_V = 27;
 
 export interface PaletteDef {
   id: string; of: string;
@@ -87,7 +89,9 @@ export function artKit(reg: Registry, version?: number): ArtKit {
   const fallback = (kit: string) => byKit.get(kit)?.[0] ?? parts[0]!;
   function choose(kit: string, kind: string, tags: string[]): PartDef | null {
     const list = byKit.get(kit) ?? [];
-    const named = list.find((p) => p.kinds?.includes(kind));
+    // version 27: a creature drawn by a later part made for it (its own shape) wins over an older shared one
+    const names = list.filter((p) => p.kinds?.includes(kind));
+    const named = V >= CREATURE_ART_V && kit === 'creature' ? names.reduce<PartDef | undefined>((a, p) => (!a || (p as { since?: number }).since! > (a as { since?: number }).since! ? p : a), undefined) : names[0];
     if (named) return named;
     let best: PartDef | null = null;
     for (const p of list) {

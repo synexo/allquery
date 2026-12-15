@@ -128,13 +128,16 @@ const AROUND: [number, number, string][] = [[0, 1, 'north'], [1, 0, 'east'], [0,
  * What one place on the ground is, for the map: its glyph, its label in the key, and the words the line under the
  * map uses for it. The map and that line both read it, so they never disagree (a town drawn north is a town said north).
  */
+/** From version 27, the map's key names each site drawn (a cairn, a cave mouth). */
+export const KEY_V = 27;
 function cellAt(c: GameContext, x: number, y: number): { glyph: string; label: string; words: string } {
   const W = c.world, v2 = c.version >= 2 && W.regionOf(x, y).v >= 2;
   const set = v2 ? W.places.settlementAt(x, y) : null;
   if (set) return { glyph: '#', label: 'a settlement', words: set.s.name };
   if (v2 && W.places.roadAt(x, y)) return { glyph: '+', label: 'a road', words: 'a road' };
   const site = W.siteAt(x, y);
-  if (site) return { glyph: 'o', label: 'a site', words: site.name.toLowerCase() };
+  // version 27: the key names the site itself (a cairn), as the line under the map does, not just 'a site'
+  if (site) return { glyph: 'o', label: c.version >= KEY_V ? an(site.name.toLowerCase()) : 'a site', words: site.name.toLowerCase() };
   const B = W.biomeDef(W.biomeAt(x, y));
   return { glyph: B.glyph ?? '?', label: B.label.toLowerCase(), words: B.label.toLowerCase() };
 }

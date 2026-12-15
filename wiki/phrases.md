@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 46 entries. [All kinds](README.md).
+Kind `phrases`: 51 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `phrases`: 46 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
+| `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -26,6 +27,7 @@ Kind `phrases`: 46 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [aim.escort](phrases.md#aim-escort) |  | v27 |
 | [aim.home](phrases.md#aim-home) |  | v26 |
 | [aim.point](phrases.md#aim-point) |  | v25 |
 | [aim.quest](phrases.md#aim-quest) |  | v26 |
@@ -72,6 +74,18 @@ Kind `phrases`: 46 entries. [All kinds](README.md).
 | [size.hard](phrases.md#size-hard) |  | v26 |
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
+| [wound.bad](phrases.md#wound-bad) |  | v27 |
+| [wound.bolt](phrases.md#wound-bolt) |  | v27 |
+| [wound.little](phrases.md#wound-little) |  | v27 |
+| [wound.some](phrases.md#wound-some) |  | v27 |
+
+<a id="aim-escort"></a>
+
+### aim.escort
+
+Since v27. Pack **core** (`packs/text/fight-v27.json`).
+
+- **options**: On your way: {who} is going to {place}, {where}.
 
 <a id="aim-home"></a>
 
@@ -440,3 +454,35 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 Since v25. Pack **core** (`packs/text/aim-v25.json`).
 
 - **options**: Careful: the floor the way {dir} looks disturbed, as if something were set there., Careful: there are scuff marks and a glint of wire the way {dir}., Careful: something about the way {dir} is wrong. Searching there first would be wise.
+
+<a id="wound-bad"></a>
+
+### wound.bad
+
+Since v27. Pack **core** (`packs/text/fight-v27.json`).
+
+- **options**: {it} is badly hurt and slowing., {it} is close to finished.
+
+<a id="wound-bolt"></a>
+
+### wound.bolt
+
+Since v27. Pack **core** (`packs/text/fight-v27.json`).
+
+- **options**: It is gone to the {dir}.
+
+<a id="wound-little"></a>
+
+### wound.little
+
+Since v27. Pack **core** (`packs/text/fight-v27.json`).
+
+- **options**: {it} hardly seems to feel it., {it} shakes it off.
+
+<a id="wound-some"></a>
+
+### wound.some
+
+Since v27. Pack **core** (`packs/text/fight-v27.json`).
+
+- **options**: {it} is hurt., {it} is bleeding now.

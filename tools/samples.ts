@@ -186,9 +186,9 @@ function sightsOf(sc: Scene4): number {
 export interface BuiltSample { def: SampleDef; html: string; thumb: string | null; from: number; to: number; genre: string | null; places: number; turns: Turn[]; shown: Turn[] }
 
 /** Plays one sample and writes its page. */
-async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string): Promise<BuiltSample> {
+async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string, botSeed?: number): Promise<BuiltSample> {
   const turns: Turn[] = [];
-  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, heed: true, startHour: def.hour, record: (n, input, result) => { turns.push({ n, input, result }); } });
+  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, heed: true, startHour: def.hour, ...(botSeed !== undefined ? { botSeed } : {}), record: (n, input, result) => { turns.push({ n, input, result }); } });
   if (report.failures.length) throw new Error('Sample "' + def.slug + '" broke the game: ' + report.failures.join('; '));
   const start = liveliest(turns, def.shown);
   const shown = start === 1 ? turns.slice(0, def.shown) : [turns[0]!, ...turns.slice(start, start + def.shown)];
@@ -240,14 +240,14 @@ ${parts.join('\n')}
 }
 
 /** Plays every sample and returns the site's files (pages, the index and the pictures) by path. */
-export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[] } = {}): Promise<Map<string, string | Buffer>> {
+export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[]; botSeed?: number } = {}): Promise<Map<string, string | Buffer>> {
   const reg = loadRegistry();
   const pics = new Pictures(artKit(reg));
   const ref = opts.ref ?? 'dev';
   const out = new Map<string, string | Buffer>();
   const built: BuiltSample[] = [];
   for (const def of SAMPLES.filter((d) => !opts.only?.length || opts.only.includes(d.slug))) {
-    const b = await buildSample(def, reg, pics, ref);
+    const b = await buildSample(def, reg, pics, ref, opts.botSeed);
     built.push(b);
     opts.runs?.push(b);
     out.set(def.slug + '.html', b.html);

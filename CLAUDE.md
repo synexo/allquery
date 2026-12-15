@@ -468,6 +468,16 @@ Read it all before changing anything. When you learn something the next session 
   that way: Nemesis rule 2 means it may never read anything about a creature's past.
 - Guide steps may use `when: creature` (a creature in view, not tame, not in the dark).
 
+## How the world works (stage 27, generator v27: something to hunt)
+
+- **Version gates** as before: regions at `R.v >= 27` draw extra gentle game (`COMMONS_V` in engine/creatures.ts) on the
+  `commons` stream, only wary and curious creatures, so a sanctuary stays safe; games at `version >= 27` say how a
+  creature is after each blow and make a wary creature that is struck at run to a neighbouring room, saying which way
+  (`FIGHT_V`, `bolt` in systems/combat.ts: a `held` prop, like any flight). The map key names sites (`KEY_V`), and
+  escorts show the way to where they are going (`ESCORT_V`); a step shown on the way is never into a wall.
+- **Creature art**: from `CREATURE_ART_V = 27` the art kit picks the newest part that names a creature
+  (engine/art/kit.ts), so a later pack can give a creature its own shape without changing older pictures.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -645,6 +655,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |
+| Gentle game near towns, fights you can follow, creature shapes, map key (version 27) | `tests/hunt.test.ts` | you change how common creatures are, what a blow says, how a creature runs, or which part draws a creature |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 

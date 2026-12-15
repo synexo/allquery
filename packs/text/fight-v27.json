@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 27,
+  "description": "Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}).",
+  "entries": [
+    {
+      "id": "wound.little",
+      "options": [
+        "{it} hardly seems to feel it.",
+        "{it} shakes it off."
+      ]
+    },
+    {
+      "id": "wound.some",
+      "options": [
+        "{it} is hurt.",
+        "{it} is bleeding now."
+      ]
+    },
+    {
+      "id": "wound.bad",
+      "options": [
+        "{it} is badly hurt and slowing.",
+        "{it} is close to finished."
+      ]
+    },
+    {
+      "id": "wound.bolt",
+      "options": [
+        "It is gone to the {dir}."
+      ]
+    },
+    {
+      "id": "aim.escort",
+      "options": [
+        "On your way: {who} is going to {place}, {where}."
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Art parts
 
-Kind `parts`: 358 entries. [All kinds](README.md).
+Kind `parts`: 362 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `parts`: 358 entries. [All kinds](README.md).
 | `packs/parts/v13-freight.json` | v13 | 1 | Pictures for freight (version 13): a stencilled crate, shared on purpose by every crate of freight. |
 | `packs/parts/v16-outfits.json` | v16 | 2 | Pictures for outfitting (version 16): a small hand lamp shared on purpose by the new lights, and a folded wrap shared on purpose by the new warm things. |
 | `packs/parts/v20-provisions.json` | v20 | 1 | Pictures for provisions (version 20): a leather waterskin, round with a stopper. |
+| `packs/parts/v27-creatures.json` | v27 | 4 | Version 27: small animals and deer drawn as themselves, not as one shared shape: a hare with long ears, a rat with its tail, a deer with antlers, a beetle with its legs. |
 | `packs/parts/v5-alchemy.json` | v5 | 20 | Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card. |
 | `packs/parts/v5-lore.json` | v5 | 10 | Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting. |
 | `packs/parts/v5-making.json` | v5 | 29 | Pictures for building, farming, travel and disasters (version 5). |
@@ -67,18 +68,22 @@ Kind `parts`: 358 entries. [All kinds](README.md).
 | `creature:automaton` |  | v5 |
 | `creature:bats` |  | v4 |
 | `creature:bear` |  | v4 |
+| `creature:beetle` |  | v27 |
 | `creature:behemoth` |  | v4 |
 | `creature:bird` |  | v4 |
 | `creature:boar` |  | v4 |
 | `creature:bull` |  | v5 |
 | `creature:crab` |  | v4 |
 | `creature:crawler` |  | v5 |
+| `creature:deer` |  | v27 |
 | `creature:drone` |  | v5 |
 | `creature:ghost` |  | v5 |
 | `creature:giant` |  | v4 |
+| `creature:hare` |  | v27 |
 | `creature:hound` |  | v5 |
 | `creature:humanoid` |  | v4 |
 | `creature:quadruped` |  | v4 |
+| `creature:rat` |  | v27 |
 | `creature:serpent` |  | v5 |
 | `creature:small` |  | v4 |
 | `creature:spider` |  | v4 |

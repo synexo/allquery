@@ -81,9 +81,12 @@ const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What 
 /** The game asks which of two things was meant: fair, but the bot could have named it in full. */
 const WHICH = /^Which [a-z -]+, the /;
 const FIGHT = /\b(?:you (?:strike|hit|miss|attack|swing)|attacks you|bites you|claws you|lunges at you|you kill|dies\.|falls dead|flees)\b/i;
+/** Words that say a fight is over: the creature died (it leaves something, a milestone) or got away. */
+const ENDED = /^It leaves |^Milestone|dies|falls dead|goes still|drops|lies still|flees|bolts|darts|scurries|is gone to the|away|escapes|You kill/im;
 const HOSTILE = /\b(?:growls|bares its teeth|watches you hungrily|stalks|lunges|hisses|circles you)\b/i;
 const STATUS = /^(?:status|stats|me|score|body|health|hp)$/i;
-const DARK = /too dark to make anything out/i;
+/** Rooms too dark to see in (round 3: the cave line "too dark to see much" too, which round 2 missed). */
+const DARK = /too dark to (?:make anything out|see)/i;
 
 const first = <T>(xs: T[]): T | undefined => xs[0];
 const plural = (n: number, w: string) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -313,6 +316,44 @@ export const CHECKS: Check[] = [
     },
   },
   {
+    id: 'creature-picture', since: 3, about: 'A creature in the picture is drawn by a shape made for it, not by one it shares with other animals or a stand-in.',
+    run(s) {
+      const out: Finding[] = [], seen = new Set<string>();
+      for (const t of s.turns) {
+        const sc = s.scene(t);
+        for (const c of sc?.art4?.creatures ?? []) {
+          if (seen.has(c.kind)) continue;
+          seen.add(c.kind);
+          const p = s.kit.at(sc!.v).creaturePart(c.kind, c.tags);
+          const others = (p.kinds ?? []).filter((k) => k !== c.kind);
+          if (!p.kinds?.includes(c.kind)) out.push({ check: 'creature-picture', owner: 'game', turn: s.no(t), count: 1, say: `The ${c.kind} has no picture of its own: it is drawn as "${p.id}".` });
+          else if (others.length) out.push({ check: 'creature-picture', owner: 'game', turn: s.no(t), count: 1, say: `The ${c.kind} is drawn with the same shape as ${others.join(', ')}.` });
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'fight-end', since: 3, about: 'When a fight stops, the words say how: the creature died, ran, or the player stopped or fled.',
+    run(s) {
+      const out: Finding[] = [];
+      s.turns.forEach((t, i) => {
+        if (!/^(?:attack|hit|fight|kill|shoot)\b/i.test(t.input) || !/^You (?:hit|miss) the /m.test(s.all(t))) return;
+        const next = s.turns[i + 1];
+        if (!next || /^(?:attack|hit|fight|kill|shoot)\b/i.test(next.input)) return;
+        if (ENDED.test(s.all(t))) return;
+        out.push({ check: 'fight-end', owner: 'bot', turn: s.no(t), count: 1, say: `The fight stops after "${t.input}" with the creature still standing, and nothing says why: the player just turns to "${next.input}".` });
+      });
+      // the creature is gone the next time it is struck at, with no word of it leaving
+      s.turns.forEach((t, i) => {
+        const prev = s.turns[i - 1];
+        if (!prev || !/^(?:attack|hit|fight|kill|shoot)\b/i.test(t.input) || !/^You (?:hit|miss) the /m.test(s.all(prev))) return;
+        if (/^There is no .* here to fight/m.test(s.all(t)) && !ENDED.test(s.all(prev))) out.push({ check: 'fight-end', owner: 'game', turn: s.no(t), count: 1, say: `"${t.input}": the creature is gone mid-fight, with no word of it leaving.` });
+      });
+      return out.length > 2 ? merge(out) : out;
+    },
+  },
+  {
     id: 'cues-ignored', since: 1, about: 'When the game says what to type, or offers a suggestion, the bot does it before long.',
     run(s) {
       let cues = 0, heeded = 0;
@@ -370,7 +411,8 @@ export const CHECKS: Check[] = [
     run(s) {
       const out: Finding[] = [];
       s.turns.forEach((t, i) => {
-        if (MOVE.test(t.input.trim()) || t.input === 'look') return;
+        // (blows in a fight may miss twice running: that is the fight, not a repeat)
+        if (MOVE.test(t.input.trim()) || t.input === 'look' || /^(?:attack|shoot|hit) /.test(t.input)) return;
         const prev = s.turns.slice(Math.max(0, i - 6), i).find((x) => x.input === t.input && s.all(x) === s.all(t));
         if (prev) out.push({ check: 'same-again', owner: 'bot', turn: s.no(t), count: 1, say: `"${t.input}" again, with the same answer as on turn ${s.no(prev)}.` });
       });
@@ -505,6 +547,16 @@ export function review(runs: BuiltSample[]): Reviewed[] {
 const PAGE = 'https://synexo.github.io/allquery/samples/';
 
 /** The findings as markdown, for the round's log and for a person to read. */
+/** Round 3: each sample played again with other bot seeds, so a check is judged over many runs, not one. */
+export function steadiness(sets: Reviewed[][]): string {
+  const runs = sets.flat();
+  const L = ['## Over more runs', '', `Each sample played ${sets.length} times with different bot seeds (${runs.length} runs): how many runs each check flags. One run moves a lot when the bot changes; this is the steadier measure.`, '', '| Check | Runs flagged |', '|---|---|'];
+  for (const c of CHECKS) L.push(`| ${c.id} | ${runs.filter((r) => r.findings.some((f) => f.check === c.id)).length} of ${runs.length} |`);
+  const sum = (k: keyof Measures) => runs.reduce((a, r) => a + r.measures[k], 0);
+  L.push('', `On average a run shows ${(sum('fights') / runs.length).toFixed(1)} fight turns, ${(sum('spoke') / runs.length).toFixed(1)} spoken lines, ${(sum('took') / runs.length).toFixed(1)} things taken, ${(sum('fumbles') / runs.length).toFixed(1)} fumbles and ${Math.round((100 * sum('steps')) / Math.max(1, sum('turns')))}% steps.`);
+  return L.join('\n') + '\n';
+}
+
 export function report(rs: Reviewed[], round: number | string): string {
   const L: string[] = [`# Sample review, round ${round}: automatic checks`, '',
     'What the checks in tools/review.ts found in the turns each page shows. Owner says who should fix it: game, bot (the sample player) or page. Read with review/GUIDE.md.', '',

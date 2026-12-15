@@ -37,6 +37,11 @@ export interface Creature {
   at: string;
 }
 
+/** From version 27, regions draw more gentle game (wary and curious creatures) on the `commons` stream. */
+export const COMMONS_V = 27;
+/** How many times a gentle creature's own chance the commons draw adds. */
+export const COMMONS = 1.5;
+
 export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal: Calendar) {
   const S = W.S;
 
@@ -97,6 +102,14 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
       if (C.danger > danger) continue;
       if (safe && HOSTILE.has(C.behaviour)) continue;
       if (draw(S, 'creature:' + C.id, key, 'lair') < C.chance) return [{ id: 'cr@' + key + ':' + C.id, def: C }];
+    }
+    // version 27: gentle game (things that run or watch, never fight) is commoner, so there is something to hunt
+    // within a walk of any town; drawn on a stream of its own, so the lairs above are untouched
+    if (R.v >= COMMONS_V) for (const C of reg.at<CreatureDef>('creatures', R.v)) {
+      if (C.behaviour !== 'wary' && C.behaviour !== 'curious') continue;
+      if ((C.z ?? 0) !== z || !C.biomes.includes(rm.biome) || C.danger > danger) continue;
+      if (C.genres && !(rm.genre && C.genres.includes(rm.genre))) continue;
+      if (draw(S, 'commons:' + C.id, key, 'lair') < C.chance * COMMONS) return [{ id: 'cr@' + key + ':' + C.id, def: C }];
     }
     return [];
   }
