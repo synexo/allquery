@@ -9,8 +9,9 @@
  * character writes about themselves is sealed under it, and erasing the
  * character deletes the key, so their words read as erased everywhere.
  *
- * A shared world is one seed with one log, kept in <data>/worlds/<seed>/world.json
- * and written atomically a moment after it changes and on every world tick.
+ * A shared world is one seed with one log, kept in <data>/worlds/<seed>/ (server/worldstore.ts: a snapshot, a
+ * log that only grows and the players' state); a moment after it changes and on every world tick, what is new
+ * is appended.
  * Stage 8: it runs in this thread or in region shards (server/hosts.ts), and new
  * packs reach it without disconnecting anyone (`reload`).
  *
@@ -19,8 +20,9 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createSecrets, checkPlayerText, nearby, cleanSeed, newWorldSave, DEFAULT_SEED, WORLD_FORMAT, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
+import { createSecrets, checkPlayerText, nearby, cleanSeed, DEFAULT_SEED, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
 import { createHost, type Host, type HostTurn } from './hosts.js';
+import { createWorldStore, type WorldStore } from './worldstore.js';
 
 export const MAX_CHARACTERS = 8;
 /** A character's name: a letter first, then letters, spaces, hyphens or apostrophes; 2 to 24 long. */
@@ -35,6 +37,8 @@ export interface WorldsOptions {
   data: string; registry: Registry; systems: System[]; clock: Clock; secretKey: SecretKey; disabled?: string[]; actorMemory?: boolean;
   /** Stage 8: region shards per world (0: the world runs in the server's own thread), and how they run. */
   shards?: number; shardMode?: 'worker' | 'local'; block?: number;
+  /** Fold a world's log into a new snapshot once it holds this many deltas (server/worldstore.ts). */
+  compactAt?: number;
   /** The packs the registry was made from (shards in workers build their own registry from them). */
   packs?: { source: string; file: PackFile }[];
 }
@@ -126,10 +130,9 @@ export function createWorlds(o: WorldsOptions) {
    * A loaded world: its host (this thread, or shards in worker threads) and the calls running on it. A reload
    * of the packs waits for those calls, swaps the host and lets the next calls through, so nobody is dropped.
    */
-  interface Loaded { seed: string; host: Host; timer: ReturnType<typeof setTimeout> | null; running: number; paused: Promise<void> | null; idle: (() => void) | null }
+  interface Loaded { seed: string; store: WorldStore; host: Host; timer: ReturnType<typeof setTimeout> | null; running: number; paused: Promise<void> | null; idle: (() => void) | null }
   const worlds = new Map<string, Loaded>();
   const loading = new Map<string, Promise<Loaded>>();
-  const worldPath = (seed: string) => join(WORLDS, seed, 'world.json');
   const hostOptions = (seed: string) => ({
     shared: { registry: o.registry, systems: o.systems, clock: o.clock, secrets: createSecrets(o.secretKey, seed), disabled: o.disabled, actorMemory: o.actorMemory, keys: ring },
     shards: o.shards ?? 0, mode: o.shardMode ?? 'worker', packs: o.packs ?? [], secretHex: o.secretKey.hex,
@@ -144,17 +147,18 @@ export function createWorlds(o: WorldsOptions) {
     let p = loading.get(seed);
     if (!p) {
       p = (async () => {
-        mkdirSync(join(WORLDS, seed), { recursive: true });
-        let save: WorldSave = newWorldSave(seed);
-        try { const s = JSON.parse(readFileSync(worldPath(seed), 'utf8')) as WorldSave; if (s.format === WORLD_FORMAT && s.seed === seed) save = s; } catch { /* a new world */ }
+        const store = createWorldStore(join(WORLDS, seed), seed, o.compactAt ? { compactAt: o.compactAt } : {});
+        // a world that is there but can't be read stops here: starting it afresh would write over it
+        const save: WorldSave = store.load();
         // characters erased while this world was not loaded
         for (const id of Object.keys(save.players)) if (!keys.has(id)) delete save.players[id];
         const host = await createHost(save, hostOptions(seed));
-        const L: Loaded = { seed, host, timer: null, running: 0, paused: null, idle: null };
+        const L: Loaded = { seed, store, host, timer: null, running: 0, paused: null, idle: null };
         worlds.set(seed, L);
         loading.delete(seed);
         return L;
       })();
+      p.catch(() => loading.delete(seed));
       loading.set(seed, p);
     }
     return p;
@@ -165,7 +169,7 @@ export function createWorlds(o: WorldsOptions) {
     L.running++;
     try { return await f(L.host); } finally { if (--L.running === 0 && L.idle) L.idle(); }
   }
-  function flush(L: Loaded) { if (L.timer) { clearTimeout(L.timer); L.timer = null; } write(worldPath(L.seed), L.host.save()); }
+  function flush(L: Loaded) { if (L.timer) { clearTimeout(L.timer); L.timer = null; } L.store.save(L.host.save()); }
   function dirty(L: Loaded) { if (!L.timer) { L.timer = setTimeout(() => flush(L), 2000); L.timer.unref?.(); } }
 
   function result(L: Loaded, r: HostTurn, extra: Partial<TurnResult> & { wait?: number } = {}): TurnResult & { wait?: number; online: number } {
@@ -238,7 +242,7 @@ export function createWorlds(o: WorldsOptions) {
         if (L.running > 0) await new Promise<void>((r) => { L.idle = r; });
         L.idle = null;
         const snap = await L.host.snapshot();
-        write(worldPath(L.seed), snap.save);
+        L.store.save(snap.save);
         await L.host.close();
         L.host = await createHost(snap.save, hostOptions(L.seed));
         for (const h of snap.hosted) await L.host.adopt(h);

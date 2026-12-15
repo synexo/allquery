@@ -47,6 +47,7 @@ import { createSessionCore, currentVersion, registryFrom, reloadProblems, system
 import { systems } from '../systems/index.js';
 import { loadSecretKey } from './keys.js';
 import { createWorlds } from './worlds.js';
+import { WorldUnreadable } from './worldstore.js';
 import { shardCount } from './hosts.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -237,6 +238,8 @@ export const server = createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
     serveStatic(req, res);
   } catch (e) {
+    // a world whose files can't be read stays closed (never started afresh over them); the keeper is told here
+    if (e instanceof WorldUnreadable) { console.error(e.message); return json(res, 503, { error: 'This world can\'t be opened just now.' }); }
     json(res, 400, { error: (e as Error).message });
   }
 });

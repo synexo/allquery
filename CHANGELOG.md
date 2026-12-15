@@ -5,6 +5,19 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Storage for big worlds.
+
+- **Storage for big worlds** (server/worldstore.ts): a shared world is no longer one JSON file rewritten whole. It is a
+  snapshot, a log that new deltas are appended to on every flush, and a small state file for the players, so a save
+  costs what changed rather than the size of the world. When the log grows as long as the snapshot (or 20,000
+  deltas), the two are folded into a new snapshot (written aside, synced, then renamed). Files are read and written a
+  line at a time, so no world is ever one string. A crash at any point loads to the same world: a torn last line is
+  ignored and the next save rewrites it whole, and a log that outlived its compaction loads without repeats. Worlds
+  saved as `world.json` still load and move to the new files on their first save (the old file is kept as
+  `world.json.old`). A world file that is there but can't be read is now an error, never a fresh world written over it.
+  The operator console, the load test and nightly reconciliation read the new files, and reconciliation now checks
+  shared worlds as well as each session's own.
+
 Sample play sessions.
 
 - **Sample play sessions** (`npm run samples`, `tools/samples.ts`): seven test bots play seven worlds in seven genres

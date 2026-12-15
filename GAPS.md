@@ -97,8 +97,9 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found in stage 7
 
-- **A shared world is one JSON file**, rewritten whole (debounced, atomic). Fine for a beta; a big world needs a
-  delta log per region, appended, with region snapshots (with log partitioning, after stage 8).
+- **A shared world's whole log is held in memory** while it is loaded (saves are appended and compacted, see
+  server/worldstore.ts). A very big world would want the log split by region and regions loaded as players reach
+  them; the store's files are the place to start.
 - **Decay and the litter limit scan the whole log** each tick or drop. An index of dropped things by owner and
   region would make them cheap.
 - **Duel challenges and trade windows live in memory**: a server restart forgets an open challenge or trade (nothing
@@ -201,7 +202,6 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **Operator console**: CLI only, and it edits files, so the server must be stopped first. A live console and a
   web view that act on a running world are still to come.
 - **Moderation word list** is short and English-only; matching is whole words with common endings.
-- **Log compaction / region snapshots**: saves grow with every delta. Fine for now; needed before big worlds.
 - **Carrying capacity** is unlimited.
 - **Cross-browser golden** runs only in CI (Playwright browsers are not installed in every dev setup).
 - **`engine/render/pixel.ts`** is ported prototype code under `@ts-nocheck`; type it and move its tables to
