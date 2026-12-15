@@ -51,7 +51,8 @@ function examineThing(c: GameContext, words: string[]): Line[] {
     const o = s.o;
     c.player.last = o.id;
     c.q('describe(object ' + o.id + ', depth 1)');
-    let t = cap(an(o.name)) + '. ' + o.examine;
+    // version 30: "Some ripe berries", never "A ripe berries"
+    let t = (c.version >= 30 && o.mass ? 'Some ' + o.name : cap(an(o.name))) + '. ' + o.examine;
     if (o.container) {
       if (c.isOpen(o)) { const inner = c.contentsOf(o); t += ' Inside: ' + (inner.length ? things(inner) : 'nothing') + '.'; }
       else t += ' It is closed.';

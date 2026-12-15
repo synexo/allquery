@@ -15,6 +15,8 @@ import { compass, distWord, fill } from './text.js';
 export const HINT_GAPS = [0, 2, 2, 3, 4, 6, 8, 12];
 /** Hints the guide gives at most; then it says it is done, whether or not every step was taken. */
 export const MAX_HINTS = 20;
+/** Version 30: the most times one step's hint is given. */
+export const TOLD_MAX = 3;
 
 export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const g = (c.player.guide ??= { done: [], shown: 0, last: 0 });
@@ -33,7 +35,7 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
     const [x, y, z] = c.pos();
     g.readAt = { x, y, z, name: readable.o.name };
     // the guide sent the player back here: the hint comes at once, so they don't walk past it again
-    if (g.back === c.key()) { delete g.back; g.shown++; g.last = c.player.turn; return [{ t: 'hint', s: readStep.hint }]; }
+    if (g.back === c.key()) { delete g.back; g.shown++; g.last = c.player.turn; return [{ t: 'hint', s: readHint(c, readStep) }]; }
   }
   const wait = HINT_GAPS[Math.min(g.shown, HINT_GAPS.length - 1)]!;
   if (c.player.turn - g.last < wait) return [];
@@ -44,11 +46,23 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
     || (s.when === 'readable' && c.scope().some((x) => x.o.readable))
     || (s.when === 'actor' && !!c.actorHere())
     || (s.when === 'creature' && !!creatureHere(c));
-  const next = left.find(fits);
+  // version 30: a step's hint comes at most TOLD_MAX times; then the guide lets it be (one tip six times is nagging)
+  const fresh = (s: GuideDef) => c.version < 30 || (g.told?.[s.id] ?? 0) < TOLD_MAX;
+  const next = left.find((s) => fits(s) && fresh(s));
   if (!next) return steer(c, left, g);
   g.shown++;
   g.last = c.player.turn;
-  return [{ t: 'hint', s: next.when === 'creature' ? next.hint.replace(/for example attack the [a-z -]+\./, 'for example attack the ' + creatureHere(c)!.def.word + '.') : example(next, here, c.version) }];
+  if (c.version >= 30) (g.told ??= {})[next.id] = (g.told[next.id] ?? 0) + 1;
+  return [{ t: 'hint', s: next.when === 'creature' ? next.hint.replace(/for example attack the [a-z -]+\./, 'for example attack the ' + creatureHere(c)!.def.word + '.') : next.when === 'readable' ? readHint(c, next) : example(next, here, c.version) }];
+}
+
+/** Version 30: the reading hint names the thing with writing on it, and says whether you carry it. */
+function readHint(c: GameContext, step: GuideDef): string {
+  if (c.version < 30) return step.hint;
+  const r = c.scope().find((x) => x.o.readable);
+  if (!r) return step.hint;
+  const mine = c.store.locationOf(r.o.id) === c.invKey;
+  return 'The ' + r.o.name + (mine ? ' you carry' : ' here') + ' has writing on it. Try read ' + r.o.noun + '.';
 }
 
 /** A creature in view that a newcomer could hunt or fight (not a tame one), in daylight or a lit room. */

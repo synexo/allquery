@@ -39,9 +39,16 @@ export function seasonOfDay(reg: Registry, day: number, v = 3): Resolved<SeasonD
 
 export type Light = 'bright' | 'dim' | 'dark';
 
+/** Version 30: weather fronts (see wkey in createCalendar). */
+export const FRONT_V = 30, FRONT = 3;
+
 export function createCalendar(W: World, reg: Registry) {
   const S = W.S;
   const N = 16;
+
+  /** Version 30: weather comes in fronts of FRONT x FRONT regions, so one step doesn't take you from a storm to a clear sky.
+   * Neighbouring regions share the draw; each still picks only the weather its own climate allows. */
+  const wkey = (rx: number, ry: number, v: number): string => v >= FRONT_V ? 'front:' + Math.floor(rx / FRONT) + ',' + Math.floor(ry / FRONT) : rx + ',' + ry;
 
   /** The raw weather draw for a region and block (before persistence). */
   function rawWeather(rx: number, ry: number, block: number, v: number): Resolved<WeatherDef> | null {
@@ -55,7 +62,7 @@ export function createCalendar(W: World, reg: Registry) {
       (!w.temp || (t >= w.temp[0] && t <= w.temp[1])) &&
       (!w.moist || (f.moist >= w.moist[0] && f.moist <= w.moist[1])));
     if (!opts.length) return null;
-    return pickWeighted(W.streamFor('weather', rx + ',' + ry, 'block:' + block), opts);
+    return pickWeighted(W.streamFor('weather', wkey(rx, ry, v), 'block:' + block), opts);
   }
 
   /** The weather over a region now. Weather often holds from one block to the next. */
@@ -63,7 +70,7 @@ export function createCalendar(W: World, reg: Registry) {
     const v = W.region(rx, ry).v;
     if (v < 3) return null;
     const block = Math.floor(worldMinutes(clockMs) / WEATHER_BLOCK_MIN);
-    const keep = draw(S, 'weather', rx + ',' + ry, 'keep:' + block) < 0.45;
+    const keep = draw(S, 'weather', wkey(rx, ry, v), 'keep:' + block) < 0.45;
     return rawWeather(rx, ry, keep ? block - 1 : block, v);
   }
 

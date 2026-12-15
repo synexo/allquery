@@ -203,7 +203,8 @@ const defaced = (c: GameContext, key: string, id: string) => !!c.store.prop('wor
 export function feastsAt(c: GameContext, rx: number, ry: number): { day: number; name: string; rite: string; god?: string }[] {
   const L = c.world.lore, out: { day: number; name: string; rite: string; god?: string }[] = [];
   const C = c.world.society.regionSociety(rx, ry).culture as CultureDef & { food: string[]; music: string };
-  const rite = 'There is ' + (C.food?.[0] ?? 'bread') + ' for everyone, and ' + (C.music ?? 'music') + '.';
+  const food = C.food?.[0] ?? 'bread', many = c.version >= 30 && /[^s]s$/.test(food);
+  const rite = 'There ' + (many ? 'are ' : 'is ') + food + ' for everyone, and ' + (C.music ?? 'music') + '.';
   for (const l of L.legendsAt(rx, ry, c.version).slice(0, 3)) out.push({ day: L.feastDay(l.event.id), name: 'the Remembrance of ' + l.place, rite });
   const g = c.world.powers.patronAt(rx, ry);
   if (g) out.push({ day: L.feastDay(g.id), name: g.name + "'s Day", rite: 'People leave gifts at the shrine of ' + g.name + '.', god: g.id });

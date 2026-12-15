@@ -2,7 +2,7 @@
 
 # Art parts
 
-Kind `parts`: 362 entries. [All kinds](README.md).
+Kind `parts`: 389 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `parts`: 362 entries. [All kinds](README.md).
 | `packs/parts/v16-outfits.json` | v16 | 2 | Pictures for outfitting (version 16): a small hand lamp shared on purpose by the new lights, and a folded wrap shared on purpose by the new warm things. |
 | `packs/parts/v20-provisions.json` | v20 | 1 | Pictures for provisions (version 20): a leather waterskin, round with a stopper. |
 | `packs/parts/v27-creatures.json` | v27 | 4 | Version 27: small animals and deer drawn as themselves, not as one shared shape: a hare with long ears, a rat with its tail, a deer with antlers, a beetle with its legs. |
+| `packs/parts/v30-motifs.json` | v30 | 27 | Version 30: what the room's own words name (gulls, gorse, a heron, a faint path, mist), drawn into the picture so the picture shows what the words say. |
 | `packs/parts/v5-alchemy.json` | v5 | 20 | Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card. |
 | `packs/parts/v5-lore.json` | v5 | 10 | Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting. |
 | `packs/parts/v5-making.json` | v5 | 29 | Pictures for building, farming, travel and disasters (version 5). |
@@ -169,6 +170,33 @@ Kind `parts`: 362 entries. [All kinds](README.md).
 | `fixture:workshop` |  | v5 |
 | `fixture:wormhole` |  | v5 |
 | `fixture:wreck` |  | v5 |
+| `motif:bird` |  | v30 |
+| `motif:bracken` |  | v30 |
+| `motif:breath` |  | v30 |
+| `motif:driftwood` |  | v30 |
+| `motif:dust` |  | v30 |
+| `motif:flowers` |  | v30 |
+| `motif:frog` |  | v30 |
+| `motif:gorse` |  | v30 |
+| `motif:gulls` |  | v30 |
+| `motif:hawk` |  | v30 |
+| `motif:heather` |  | v30 |
+| `motif:heron` |  | v30 |
+| `motif:leaf` |  | v30 |
+| `motif:lichen` |  | v30 |
+| `motif:lizard` |  | v30 |
+| `motif:mist` |  | v30 |
+| `motif:path` |  | v30 |
+| `motif:pools` |  | v30 |
+| `motif:redflowers` |  | v30 |
+| `motif:reeds` |  | v30 |
+| `motif:roots` |  | v30 |
+| `motif:shadows` |  | v30 |
+| `motif:sheep` |  | v30 |
+| `motif:stones` |  | v30 |
+| `motif:thorn` |  | v30 |
+| `motif:tracks` |  | v30 |
+| `motif:waves` |  | v30 |
 | `overlay:army:camp` |  | v12 |
 | `overlay:army:march` |  | v12 |
 | `overlay:art:work` |  | v5 |

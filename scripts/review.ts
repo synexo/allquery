@@ -10,7 +10,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { buildSamples, type BuiltSample } from '../tools/samples.js';
-import { review, report, steadiness, viewSheet } from '../tools/review.js';
+import { review, report, steadiness, viewSheet, coverageReport } from '../tools/review.js';
 import { loadRegistry } from '../tools/packs.js';
 import { artKit } from '../engine/index.js';
 
@@ -25,7 +25,7 @@ for (const [name, body] of files) { const p = join(out, 'pages', name); mkdirSyn
 const rs = review(runs);
 const sets = [rs];
 for (let k = 2; k <= Number(opt('seeds', '3')); k++) { const more: BuiltSample[] = []; await buildSamples({ ref: 'review', only, runs: more, botSeed: k }); sets.push(review(more)); }
-writeFileSync(join(out, 'findings.md'), report(rs, opt('round', 'next')) + (sets.length > 1 ? '\n' + steadiness(sets) : ''));
+writeFileSync(join(out, 'findings.md'), report(rs, opt('round', 'next')) + '\n' + coverageReport(runs.map((b) => ({ title: b.def.title, turns: b.turns }))) + (sets.length > 1 ? '\n' + steadiness(sets) : ''));
 writeFileSync(join(out, 'findings.json'), JSON.stringify(rs, null, 1));
 if (sets.length > 1) writeFileSync(join(out, 'findings-more.json'), JSON.stringify(sets.slice(1), null, 1));
 const kit = artKit(loadRegistry());

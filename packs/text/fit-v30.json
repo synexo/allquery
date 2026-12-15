@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 30,
+  "description": "Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky.",
+  "entries": [
+    { "id": "fit.day", "options": ["cloud shadows", "skylark", "birds are loud", "sun feels close", "light falling in patches", "lizards flick", "bees drone", "insects drone in the long light", "in the day sky", "cicadas sing", "its shadow sliding", "solar panels glitter", "white against the sky", "vulture glides", "heat shimmers", "show white against the sky"] },
+    { "id": "fit.sun", "options": ["cloud shadows", "sun feels close", "light falling in patches", "though the sky is clear", "though there are no clouds", "in the day sky", "solar panels glitter", "the heat shimmers"] },
+    { "id": "fit.town", "options": ["even on the roofs", "sweeping the street", "a billboard flickers", "pod cars glide", "a calm voice reminds everyone"] },
+    { "id": "fit.road", "options": ["streetlights"] },
+    { "id": "fit.trees", "options": ["between the trees", "among the trees", "the trees here", "in the olive trees"] },
+    { "id": "phase.night.covered", "options": ["It is night, and no stars show through the cloud."] },
+    { "id": "sky.covered", "options": ["cloud", "rain", "storm", "fog", "snow", "ashfall", "spell-wind", "neon-rain", "acid-drizzle", "dust-storm", "squall", "smog", "omen-storm", "witching-fog", "sorcerous-gale", "static-storm"] },
+    { "id": "way.down.words", "options": ["cave", "stair", "steps", "hole", "shaft", "hatch", "descend", "ladder", "pit", "mouth", "opening", "crack", "tunnel", "entrance", "cellar", "hollow", "sinkhole"] },
+    { "id": "way.down", "options": ["A dark gap between the rocks leads down.", "The ground gives way to a hollow, and a way leads down into the dark.", "A crack in the earth opens wide enough to climb down.", "Cold air breathes up from a hole that leads down."] },
+    { "id": "front.out", "options": ["You walk out from under the cloud, into open sky."] },
+    { "id": "front.in", "options": ["You walk in under a sky of cloud."] }
+  ]
+}

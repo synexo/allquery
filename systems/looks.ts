@@ -169,7 +169,10 @@ function present(c: GameContext): Line[] {
 function presentV23(c: GameContext, look: Look): Line[] {
   const out = mirrorAtStart(c);
   const where = mirrorHere(c), turn = c.player.turn, last = look.lastNudge;
-  const due = last === undefined || turn - last >= (where ? NUDGE_TURNS : REMIND_TURNS);
+  // version 30: after three reminders the choice still waits, but it is pointed out only at a reflection, and seldom
+  const quiet = c.version >= 30 && (look.nudged ?? 0) >= 3;
+  if (quiet && !where && !out.length) return [];
+  const due = last === undefined || turn - last >= (quiet ? REMIND_TURNS * 2 : where ? NUDGE_TURNS : REMIND_TURNS);
   if (!due && !out.length) return [];
   look.lastNudge = turn;
   look.nudged = (look.nudged ?? 0) + 1;

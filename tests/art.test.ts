@@ -36,6 +36,8 @@ describe('part kits and palettes', () => {
   it('every part is well formed: its rows match its size and use only paint slots', () => {
     expect(parts.length).toBeGreaterThan(100);
     for (const p of parts) {
+      // version 30: a motif drawn by code (mist, a path, cloud shadows) has no rows of its own
+      if ((p as { effect?: string }).effect) continue;
       expect(p.rows.length, p.id).toBe(p.h);
       for (const r of p.rows) { expect(r.length, p.id).toBe(p.w); expect(r, p.id).toMatch(SLOTS); }
       if (!ABSENT.has(p.id)) expect(p.rows.join('').replace(/\./g, '').length, p.id + ' is not empty').toBeGreaterThan(0);
@@ -44,7 +46,7 @@ describe('part kits and palettes', () => {
   it('no two parts in a kit look the same', () => {
     const seen = new Map<string, string>();
     for (const p of parts) {
-      if (ABSENT.has(p.id)) continue;
+      if (ABSENT.has(p.id) || (p as { effect?: string }).effect) continue;
       const k = p.kit + ':' + p.rows.join('/');
       expect(seen.get(k), p.id + ' repeats ' + seen.get(k)).toBeUndefined();
       seen.set(k, p.id);

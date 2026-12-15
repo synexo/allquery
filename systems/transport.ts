@@ -23,6 +23,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
+import type { Creature } from '../engine/creatures.js';
 import { moveHooks, WALK_V, wayToward, walkHooks } from '../engine/game.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
@@ -217,6 +218,9 @@ function travel(c: GameContext, i: Intent): Line[] {
 /** Version 29: a walk stops short of any creature ahead that would fight, not only a strong one, so the player chooses. */
 export const WARY_WALK_V = 29;
 export const WALK_REACH = 24, WALK_STEPS = 6;
+/** Version 30: a walk goes past creatures that would be easy for you (it stops for a fair match or worse), keeps out of
+ * hazards when there is another way, and when it can't move at all it offers the way to face what is ahead or go around it. */
+export const CLEAR_WALK_V = 30;
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
  * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
@@ -241,16 +245,26 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (x === tx && y === ty) break;
     const ex = c.world.exits(x, y, z);
     // the way around a coast or a thicket, never a step that only leads back (version 28)
-    const dir = wayToward(c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    const hot = c.version >= CLEAR_WALK_V && !c.calendar.hazardAt(x, y, z) ? (to: [number, number, number]) => !!c.calendar.hazardAt(...to) : undefined;
+    const dir = (hot && wayToward(c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayToward(c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
     const next = ex[dir]!.to!;
-    const foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour) && (c.version >= WARY_WALK_V || (odds(c, k) ?? 1) < 0.6));
+    const foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => worthStopping(c, k));
     if (foe) {
       const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'walk.ahead')?.options[0];
       const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;
       if (ph) { happened.push({ t: 'text', s: ph.replace('{it}', an(foe.def.word)).replace('{dir}', dname) }); const sz = sizeUp(c, foe); if (sz) happened.push({ t: 'text', s: sz }); }
-      if (!went.length) return happened;
+      if (!went.length) {
+        // version 30: nothing moved, so say what can be done: step up to it, or a way round it
+        if (c.version >= CLEAR_WALK_V) {
+          const around = wayToward(c.world, x, y, z, tx, ty, (d, to) => d === dir || been.has(to.join(',')));
+          const name = (d: string) => c.registry.require<{ name: string } & Entry>('directions', d).name;
+          const opts = ['go ' + dir, ...(around ? ['go ' + around] : [])];
+          happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
+        }
+        return happened;
+      }
       break;
     }
     const before = c.key();
@@ -265,7 +279,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     happened.push(...extra);
     if (halts.length) break;
     const [nx, ny, nz] = c.pos(), rm = c.world.room(nx, ny, nz);
-    if (c.actorHere() || c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).length || rm.settlement && !c.world.room(x, y, z).settlement || !darkAtStart && c.lightHere() === 'dark') break;
+    if (c.actorHere() || c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).some((k) => c.version < CLEAR_WALK_V || worthStopping(c, k)) || rm.settlement && !c.world.room(x, y, z).settlement || !darkAtStart && c.lightHere() === 'dark') break;
   }
   if (!went.length) return happened.length ? happened : say(why || 'You are already there.');
   const there = c.pos()[0] === tx && c.pos()[1] === ty;
@@ -275,6 +289,15 @@ function walk(c: GameContext, i: Intent): Line[] {
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   const head = 'You walk ' + path + (there ? ' and come to ' + t.name + '.' : ', on your way to ' + t.name + '.');
   return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...c.describe(false)];
+}
+
+/** Whether a creature ahead stops a walk: one that would fight you; from version 29 any such, from version 30 only
+ * a fair match or worse (easy prey is walked past). */
+function worthStopping(c: GameContext, k: Creature): boolean {
+  if (['wary', 'curious', 'tame'].includes(k.def.behaviour)) return false;
+  const w = odds(c, k) ?? 1;
+  if (c.version >= CLEAR_WALK_V) return w < 0.9;
+  return c.version >= WARY_WALK_V || w < 0.6;
 }
 
 /** The nearest town you know within a walk, as a place travel to takes. Reads only. */
@@ -288,8 +311,17 @@ function knownTown(c: GameContext): { name: string; d: number } | null {
 function darkWay(c: GameContext): Line[] {
   if (c.version < WALK_V || c.pos()[2] !== 0 || c.world.room(...c.pos()).settlement || c.lightHere() !== 'dark') return [];
   const t = knownTown(c), ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'dark.town')?.options[0];
-  return t && ph ? [{ t: 'suggest', s: ph.replace('{town}', t.name), opts: ['travel to ' + t.name.toLowerCase()] }] : [];
+  if (!t || !ph) return [];
+  // version 30: said once, and again only after a while (every step in the dark was too many)
+  if (c.version >= CLEAR_WALK_V) {
+    const tally = (c.player.tally ??= {}), last = tally.darkWay ?? -Infinity;
+    if (c.player.turn - last < DARK_AGAIN) return [];
+    tally.darkWay = c.player.turn;
+  }
+  return [{ t: 'suggest', s: ph.replace('{town}', t.name), opts: ['travel to ' + t.name.toLowerCase()] }];
 }
+/** Version 30: turns before the way to a lit town is suggested again in the dark. */
+export const DARK_AGAIN = 20;
 
 /** Transports a town sells: those whose genres include the town's. */
 function forSale(c: GameContext): TransportDef[] {

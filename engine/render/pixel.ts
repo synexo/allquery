@@ -20,6 +20,8 @@ export interface PixelScene {
   regionSeed: number; roomSeed: number; carved: boolean;
   /** Minute of the world day: version 19 skies follow it (engine/art/daylight.ts). */
   minute?: number;
+  /** Version 30: cloud covers the sky: drawn grey, with no sun, moon or stars. */
+  overcast?: boolean;
 }
 
 /** round(sin(j / 4) * 2) for j = 0..25, precomputed so no engine's sin is ever called. */
@@ -67,6 +69,14 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
       const t = DL.top, b = DL.bottom;
       for (let y = 0; y < hor; y++) for (let x = 0; x < W; x++) { const k = y / hor; set(x, y, dith(x, y, k) ? b : t); }
       sky.push(t, b);
+      if (sc.overcast) {
+        // a lid of cloud: the day's colours pulled toward grey, and soft bands of heavier cloud
+        const g = mixc(t, hex('#9aa2aa'), 0.7), g2 = mixc(b, hex('#b4b8bc'), 0.7), band = mixc(g, hex('#7c848c'), 0.5);
+        for (let y = 0; y < hor; y++) for (let x = 0; x < W; x++) { const k = y / hor; set(x, y, dith(x, y, k) ? g2 : g); }
+        for (let i = 0; i < 4; i++) { const y0 = 4 + i * Math.floor(hor / 5) + Math.floor(rr() * 4);
+          for (let x = 0; x < W; x++) { const dy = ((x + i * 17) % 28) < 14 ? 0 : 1; set(x, y0 + dy, band); if ((x + i) % 3) set(x, y0 + dy + 1, band); } }
+        return;
+      }
       if (DL.sun) {
         const sx = 6 + Math.round(DL.sun.across * 116), sy = Math.round(hor - 3 - DL.sun.high * (hor - 14)), low = Math.min(1, DL.sun.high / 0.35);
         const c = mixc(hex('#ff9a5a'), hex('#fffbe0'), low);
@@ -263,8 +273,8 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
   if (z >= 0 && DL) {
     const t = DL.light;
     if (t[0] < 1 || t[1] < 1 || t[2] < 1) for (let i = 0; i < d.length; i += 4) { d[i] *= t[0]; d[i + 1] *= t[1]; d[i + 2] *= t[2]; }
-    for (let i = 0; i < DL.stars; i++) { const x = Math.floor(rr() * W), y = Math.floor(rr() * 40); if (y < skyline[x] - 1) set(x, y, i % 7 ? [200, 210, 240] : [255, 255, 255]); }
-    if (DL.moon) { const hor = skyline[64] || 50, mx = 6 + Math.round(DL.moon.across * 116), my = Math.round(Math.max(6, hor - 4 - DL.moon.high * (hor - 14)));
+    for (let i = 0; i < (sc.overcast ? 0 : DL.stars); i++) { const x = Math.floor(rr() * W), y = Math.floor(rr() * 40); if (y < skyline[x] - 1) set(x, y, i % 7 ? [200, 210, 240] : [255, 255, 255]); }
+    if (DL.moon && !sc.overcast) { const hor = skyline[64] || 50, mx = 6 + Math.round(DL.moon.across * 116), my = Math.round(Math.max(6, hor - 4 - DL.moon.high * (hor - 14)));
       ell(mx, my, 4, 4, hex('#f4f0dc'), hex('#dcd8c4'), hex('#b8b4a0')); }
     if (sc.site === 'camp' && z === 0 && t[0] < 0.95) for (let y = 40; y < H; y++) for (let x = 0; x < W; x++) {
       const dx = (x - 64) / 50, dy = (y - 76) / 30, k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy)) * (t[0] < 0.6 ? 0.9 : 0.4);

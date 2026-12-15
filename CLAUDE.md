@@ -497,6 +497,24 @@ Read it all before changing anything. When you learn something the next session 
   names the way in words); a walk stops short of any creature that would fight (`WARY_WALK_V`); "offer coin" at a shrine
   pays one coin to `sink:offering` (`COIN_OFFER_V`). Anything new that can hurt on arrival needs a sign one room before.
 
+## How the world works (stage 30, generator v30: words that hold, pictures that match)
+
+- **Version gates** as before: games at `version >= 30` (`FIT_V` in engine/game.ts) and regions drawn at v30 or later.
+- **Words that hold here and now**: `fitted()` drops a room sentence holding a phrase from `fit.day` at night, `fit.sun`
+  under a covered sky (`sky.covered` lists the weathers), `fit.town`/`fit.road` away from houses or a road and `fit.trees`
+  outside woods (packs/text/fit-v30.json); a failing sentence keeps what comes before its last comma. A new room line
+  that holds only some of the time needs its phrase in one of those lists. A way down from the open country is said in
+  words (`way.down`), and a step out from under a weather front is said (`front.out`, `front.in`).
+- **Weather fronts** (`FRONT_V`, `FRONT` in engine/calendar.ts): regions at v30 draw weather per block of `FRONT` x `FRONT`
+  regions, each still within its own climate.
+- **Motifs** (`engine/art/motifs.ts`, `packs/parts/v30-motifs.json`, kit `motif`): the picture draws what the room's words
+  name (gulls, gorse, a heron, mist, a faint path, sheep), from `Art4.said`. A new room line that names something you
+  could draw should get a motif. `Art4.overcast` greys the sky and hides sun, moon and stars.
+- **Play**: a stat or the most health that changes is said (`selfChanged`); a creature seen as you strike is still there
+  to strike for `CAUGHT_MIN` (systems/combat.ts) and one that moved off says where; walks pass easy prey and go round
+  hazards (`CLEAR_WALK_V`); a guide step's hint comes at most `TOLD_MAX` times; the way to a lit town in the dark comes
+  once per `DARK_AGAIN` turns; prose lines start with a capital and "the the" is mended.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -671,6 +689,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Towns, streets, staged scenes and the hour's sky | `tests/art.test.ts` | you add a genre (give it a townscape), change how towns are drawn or described, or what the sky does with the hour |
 | Provisions: food and drink in every shop of a new town | `tests/provisions.test.ts` | you add a genre with towns, a shop its townsfolk keep, or change what every shop sells |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
+| Words that hold, weather fronts, motifs, creatures seen as you strike, tips at most three times (version 30) | `tests/round30.test.ts` | you add a room line that holds only some of the time, anything drawn from the room's words, or a tip the game repeats |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
