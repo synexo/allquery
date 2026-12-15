@@ -38,7 +38,7 @@ import { like } from '../engine/opinion.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
-import { an, compass, distWord, fill } from '../engine/text.js';
+import { an, compass, distWord, fill, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks } from './town.js';
@@ -216,9 +216,9 @@ findHooks.push((c, again) => {
   const id = 'forage:' + c.player.id + ':' + region + ':' + day;
   if (!c.store.spawn(id)) c.record({ op: 'spawn', id, kind: f.kind, at: c.key(), v: c.version, source: 'forage' });
   const thing = c.world.object(id) as Thing | null;
-  const name = thing?.name ?? f.kind;
-  if (thing && c.transfer(id, c.key(), c.invKey)) return say(fill(f.E.line, { thing: an(name) }) + ' You put it in your pack.');
-  return say(fill(f.E.line, { thing: an(name) }));
+  const name = thing ? things([thing]) : an(f.kind);
+  if (thing && c.transfer(id, c.key(), c.invKey)) return say(fill(f.E.line, { thing: name }) + ' You put it in your pack.');
+  return say(fill(f.E.line, { thing: name }));
 });
 
 export const earnSystem: System = {

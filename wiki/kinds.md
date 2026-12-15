@@ -2,7 +2,7 @@
 
 # Kinds of thing
 
-Kind `kinds`: 461 entries. [All kinds](README.md).
+Kind `kinds`: 468 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `kinds`: 461 entries. [All kinds](README.md).
 | `packs/kinds/core.json` | v1 | 31 | Templates for things: adjectives, examine lines, tags, containers and writing. |
 | `packs/kinds/v13-freight.json` | v13 | 10 | Crates of freight (generator v13): one per good, loaded where it is made and unloaded where it is needed. |
 | `packs/kinds/v16-outfits.json` | v16 | 12 | Outfitting (generator v16): a light and something warm in every world's own style, so a newcomer in any genre's town can buy their way out of the dark and the cold (packs/outfits says who sells them). |
+| `packs/kinds/v18-wild.json` | v18 | 7 | Wild food (generator v18): what can be gathered to eat in the wild (packs/gather). Plain food, worth little in town. |
 | `packs/kinds/v2.json` | v2 | 36 | Things of generator version 2: what actions leave behind, tools, books that cite real facts, settlement buildings and the trades they show. |
 | `packs/kinds/v3.json` | v3 | 45 | Kinds of generator version 3: food, drink and medicine (nourish), weapons (weapon), armour and clothing (armour), locks and keys (lock), creature yields, graves and quest things. Worth comes from tags (packs/values) plus value. |
 | `packs/kinds/v4.json` | v4 | 15 | Things of generator version 4: boards, houses, trade goods, cures, hoards and snares. |
@@ -114,9 +115,11 @@ Kind `kinds`: 461 entries. [All kinds](README.md).
 | [carved lintel](kinds.md#carved-lintel) |  | v1 |
 | [cask of ale](kinds.md#cask-of-ale) |  | v4 |
 | [cask of rum](kinds.md#cask-of-rum) |  | v5 |
+| [cattail root](kinds.md#cattail-root) |  | v18 |
 | [cattle skull](kinds.md#cattle-skull) |  | v5 |
 | [chain shirt](kinds.md#chain-shirt) |  | v3 |
 | [chandlery](kinds.md#chandlery) |  | v5 |
+| [chanterelle](kinds.md#chanterelle) |  | v18 |
 | [charcoal clamp](kinds.md#charcoal-clamp) |  | v2 |
 | [charging dock](kinds.md#charging-dock) |  | v5 |
 | [cheese](kinds.md#cheese) |  | v3 |
@@ -184,6 +187,7 @@ Kind `kinds`: 461 entries. [All kinds](README.md).
 | [dreamsmoke](kinds.md#dreamsmoke) |  | v5 |
 | [driftwood](kinds.md#driftwood) |  | v1 |
 | [drying rack](kinds.md#drying-rack) |  | v2 |
+| [duck egg](kinds.md#duck-egg) |  | v18 |
 | [dune buggy](kinds.md#dune-buggy) |  | v5 |
 | [ectoplasm](kinds.md#ectoplasm) |  | v5 |
 | [emberroot](kinds.md#emberroot) |  | v5 |
@@ -214,6 +218,7 @@ Kind `kinds`: 461 entries. [All kinds](README.md).
 | [flower](kinds.md#flower) |  | v1 |
 | [flush nanites](kinds.md#flush-nanites) |  | v5 |
 | [flying carpet](kinds.md#flying-carpet) |  | v5 |
+| [frost lichen](kinds.md#frost-lichen) |  | v18 |
 | [fuel can](kinds.md#fuel-can) |  | v5 |
 | [fuel guide](kinds.md#fuel-guide) |  | v5 |
 | [fur cloak](kinds.md#fur-cloak) |  | v3 |
@@ -243,6 +248,8 @@ Kind `kinds`: 461 entries. [All kinds](README.md).
 | [gun cabinet](kinds.md#gun-cabinet) |  | v5 |
 | [gunsmith bench](kinds.md#gunsmith-bench) |  | v5 |
 | [hand mirror](kinds.md#hand-mirror) |  | v6 |
+| [handful of mussels](kinds.md#handful-of-mussels) |  | v18 |
+| [handful of nuts](kinds.md#handful-of-nuts) |  | v18 |
 | [hangar](kinds.md#hangar) |  | v5 |
 | [harbour wall](kinds.md#harbour-wall) |  | v5 |
 | [harmony tower](kinds.md#harmony-tower) |  | v5 |
@@ -494,6 +501,7 @@ Kind `kinds`: 461 entries. [All kinds](README.md).
 | [wellness clinic](kinds.md#wellness-clinic) |  | v5 |
 | [wheat seed](kinds.md#wheat-seed) |  | v5 |
 | [white church](kinds.md#white-church) |  | v5 |
+| [wild onion](kinds.md#wild-onion) |  | v18 |
 | [wildroot brew](kinds.md#wildroot-brew) |  | v5 |
 | [wind turbine](kinds.md#wind-turbine) |  | v5 |
 | [wind-up lamp](kinds.md#wind-up-lamp) |  | v16 |
@@ -749,7 +757,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: hunger 12, thirst 5
 - **value**: 1
 
-**Named by**: [grassland (forage)](forage.md#grassland)
+**Named by**: [grassland (forage)](forage.md#grassland), [grassland (gather)](gather.md#grassland)
 
 <a id="aqua-regia"></a>
 
@@ -989,7 +997,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **chance**: 0.03
 - **mass**: true
 
-**Named by**: [grassland (forage)](forage.md#grassland), [woodland (forage)](forage.md#woodland), [buried-garden (setpieces)](setpieces.md#buried-garden)
+**Named by**: [grassland (forage)](forage.md#grassland), [woodland (forage)](forage.md#woodland), [cold (gather)](gather.md#cold), [grassland (gather)](gather.md#grassland), [highland (gather)](gather.md#highland), [wetland (gather)](gather.md#wetland), [woodland (gather)](gather.md#woodland), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="bitter-tonic"></a>
 
@@ -1503,6 +1511,21 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 
 **Named by**: [grotto (dungeons)](dungeons.md#grotto), [wreck-coast (forage)](forage.md#wreck-coast), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
+<a id="cattail-root"></a>
+
+### cattail root
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: muddy, white, fibrous
+- **portable**: true
+- **examine**: The starchy root of a reed, washed of most of its mud.
+- **tags**: [food](tags.md#food), [plant](tags.md#plant), [small](tags.md#small)
+- **nourish**: hunger 15
+- **value**: 1
+
+**Named by**: [waterside (gather)](gather.md#waterside), [wetland (gather)](gather.md#wetland)
+
 <a id="cattle-skull"></a>
 
 ### cattle skull
@@ -1542,6 +1565,21 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A chandlery of rope, tar and sailcloth.
 - **tags**: [wood](tags.md#wood), [building](tags.md#building), [large](tags.md#large), [fixture](tags.md#fixture)
+
+<a id="chanterelle"></a>
+
+### chanterelle
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: golden, frilled, damp
+- **portable**: true
+- **examine**: A golden, frilled mushroom that smells faintly of apricots: one of the few that is safe to eat.
+- **tags**: [food](tags.md#food), [fungus](tags.md#fungus), [small](tags.md#small)
+- **nourish**: hunger 12
+- **value**: 1
+
+**Named by**: [underground (gather)](gather.md#underground), [woodland (gather)](gather.md#woodland)
 
 <a id="charcoal-clamp"></a>
 
@@ -2461,6 +2499,21 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
   - **max**: 2
   - **alwaysOpen**: true
 
+<a id="duck-egg"></a>
+
+### duck egg
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: pale, speckled, blue-green
+- **portable**: true
+- **examine**: An egg from a nest in the reeds. You could eat it raw, if you had to.
+- **tags**: [food](tags.md#food), [small](tags.md#small)
+- **nourish**: hunger 12
+- **value**: 1
+
+**Named by**: [waterside (gather)](gather.md#waterside), [wetland (gather)](gather.md#wetland)
+
 <a id="dune-buggy"></a>
 
 ### dune buggy
@@ -2855,6 +2908,21 @@ Since v5. Pack **core** (`packs/kinds/v5-making.json`).
 - **examine**: A patterned carpet that ripples and rises when you sit on it.
 - **tags**: [transport](tags.md#transport), [large](tags.md#large), [vehicle](tags.md#vehicle), [cloth](tags.md#cloth)
 - **value**: 220
+
+<a id="frost-lichen"></a>
+
+### frost lichen
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: grey, brittle, crusted
+- **portable**: true
+- **examine**: Lichen scraped from rock under the snow. It tastes of nothing, but it is something.
+- **tags**: [food](tags.md#food), [plant](tags.md#plant), [small](tags.md#small)
+- **nourish**: hunger 8
+- **value**: 1
+
+**Named by**: [cold (gather)](gather.md#cold)
 
 <a id="fuel-can"></a>
 
@@ -3254,6 +3322,36 @@ Since v6. Pack **core** (`packs/kinds/v6-looks.json`).
 - **examine**: A small round mirror of polished glass in a wooden frame. You could look at your reflection in it.
 - **tags**: [reflective](tags.md#reflective), [small](tags.md#small), [goods](tags.md#goods)
 - **value**: 4
+
+<a id="handful-of-mussels"></a>
+
+### handful of mussels
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: black, wet, barnacled
+- **portable**: true
+- **examine**: Mussels prised off the rocks, still closed tight.
+- **tags**: [food](tags.md#food), [small](tags.md#small)
+- **nourish**: hunger 15
+- **value**: 1
+
+**Named by**: [waterside (gather)](gather.md#waterside)
+
+<a id="handful-of-nuts"></a>
+
+### handful of nuts
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: brown, small, hard-shelled
+- **portable**: true
+- **examine**: Nuts from the woods, cracked easily between two stones.
+- **tags**: [food](tags.md#food), [plant](tags.md#plant), [small](tags.md#small)
+- **nourish**: hunger 15
+- **value**: 1
+
+**Named by**: [highland (gather)](gather.md#highland), [woodland (gather)](gather.md#woodland)
 
 <a id="hangar"></a>
 
@@ -6701,6 +6799,21 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **portable**: false
 - **examine**: A small white church with a steeple. The doors are shut and salted.
 - **tags**: [wood](tags.md#wood), [building](tags.md#building), [holy](tags.md#holy), [large](tags.md#large), [fixture](tags.md#fixture)
+
+<a id="wild-onion"></a>
+
+### wild onion
+
+Since v18. Pack **wild-food** (`packs/kinds/v18-wild.json`).
+
+- **adjectives**: thin, sharp-smelling, green
+- **portable**: true
+- **examine**: A wild onion pulled from the turf. It bites, but it fills you.
+- **tags**: [food](tags.md#food), [plant](tags.md#plant), [small](tags.md#small)
+- **nourish**: hunger 10
+- **value**: 1
+
+**Named by**: [grassland (gather)](gather.md#grassland), [highland (gather)](gather.md#highland)
 
 <a id="wildroot-brew"></a>
 

@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schemas/gather.schema.json",
+  "pack": "wild-food",
+  "kind": "gather",
+  "since": 18,
+  "description": "Wild food (generator v18): what gathering turns up to eat out in the wild, by biome, once a day per player in each region. Nothing that keeps or sells well: food to live on away from town.",
+  "entries": [
+    {
+      "id": "woodland",
+      "biomes": [
+        "woods",
+        "forest",
+        "canopy"
+      ],
+      "finds": [
+        {
+          "kind": "berries",
+          "weight": 4
+        },
+        {
+          "kind": "handful of nuts",
+          "weight": 4
+        },
+        {
+          "kind": "chanterelle",
+          "weight": 2
+        }
+      ],
+      "line": "Under the trees you gather {thing}.",
+      "none": "You hunt about under the trees, but the birds have been there first."
+    },
+    {
+      "id": "grassland",
+      "biomes": [
+        "meadow",
+        "heath",
+        "scrub"
+      ],
+      "finds": [
+        {
+          "kind": "berries",
+          "weight": 3
+        },
+        {
+          "kind": "wild onion",
+          "weight": 3
+        },
+        {
+          "kind": "apple",
+          "weight": 2
+        }
+      ],
+      "line": "In the long grass you gather {thing}.",
+      "none": "You walk the long grass looking for something to eat, and find nothing ripe."
+    },
+    {
+      "id": "highland",
+      "biomes": [
+        "hills",
+        "crags",
+        "peak"
+      ],
+      "finds": [
+        {
+          "kind": "berries",
+          "weight": 2
+        },
+        {
+          "kind": "wild onion",
+          "weight": 2
+        },
+        {
+          "kind": "handful of nuts",
+          "weight": 1
+        }
+      ],
+      "line": "Among the stones you gather {thing}.",
+      "none": "You search the thin turf between the stones and find nothing to eat."
+    },
+    {
+      "id": "wetland",
+      "biomes": [
+        "marsh"
+      ],
+      "finds": [
+        {
+          "kind": "cattail root",
+          "weight": 4
+        },
+        {
+          "kind": "duck egg",
+          "weight": 2
+        },
+        {
+          "kind": "berries",
+          "weight": 1
+        }
+      ],
+      "line": "Wading the reeds, you gather {thing}.",
+      "none": "You wade the reeds until your legs are cold, and find nothing to eat."
+    },
+    {
+      "id": "waterside",
+      "biomes": [
+        "shore",
+        "lake"
+      ],
+      "finds": [
+        {
+          "kind": "handful of mussels",
+          "weight": 4
+        },
+        {
+          "kind": "duck egg",
+          "weight": 2
+        },
+        {
+          "kind": "cattail root",
+          "weight": 1
+        }
+      ],
+      "line": "At the water's edge you gather {thing}.",
+      "none": "You comb the water's edge, but nothing there is fit to eat."
+    },
+    {
+      "id": "cold",
+      "biomes": [
+        "snow"
+      ],
+      "finds": [
+        {
+          "kind": "frost lichen",
+          "weight": 4
+        },
+        {
+          "kind": "berries",
+          "weight": 1
+        }
+      ],
+      "line": "Scraping at the snow, you gather {thing}.",
+      "none": "You scrape at the snow until your fingers ache, and find nothing to eat."
+    },
+    {
+      "id": "underground",
+      "biomes": [
+        "cave",
+        "barrow"
+      ],
+      "finds": [
+        {
+          "kind": "chanterelle",
+          "weight": 3
+        }
+      ],
+      "line": "In the damp dark you gather {thing}.",
+      "none": "You feel along the damp stone and find nothing to eat."
+    }
+  ]
+}

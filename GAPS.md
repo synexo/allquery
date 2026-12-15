@@ -47,12 +47,11 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   lairing a few rooms away bites whoever walks past. The adventurer ignores bites; teaching it to step back or flee
   made it worse (one seed went from 6 deaths to 25 in 4000 turns), because it then walks to and fro beside the lair.
   It needs to read its own health and leave the area, not just the room.
-- **Hunger is the commonest death at ten minutes a turn**: with the faster clock (generator v17) the adventurer over
-  ten seeds of 4000 turns dies about once in 400 turns, mostly of hunger, then hazard zones and thirst (with the clock
-  change alone, before rhythms, it was about once in 500). Foraging turns up food only now and then (berries, an
-  apple, honey); most finds are things to sell. A food find in each biome's forage list, or hunting creatures for
-  meat to cook, would feed a player in the wild. A slower hunger rhythm (110 minutes) made no difference: the deaths
-  moved to hazards.
+- **Hunger is still a common death, mostly near towns at night**: with wild food (generator v18) the adventurer over
+  ten seeds of 4000 turns (s0 to s9) died 82 times against 118 before, with as many goals reached, and fewer of hunger. What
+  starves it now is the brain more than the world: it waits around a town at night with coin in its purse while
+  nobody sells, then walks out hungry. Buying food by day ahead of need, or cooking the raw meat a kill leaves, would
+  help. Cooking needs a fire and a recipe the brain doesn't yet look for.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.

@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2732 entries in 109 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2748 entries in 110 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -33,7 +33,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Kinds of thing](kinds.md) | 461 | Templates for things: adjectives, examine lines, tags, containers and writing. |
+| [Kinds of thing](kinds.md) | 468 | Templates for things: adjectives, examine lines, tags, containers and writing. |
 | [Materials](materials.md) | 12 | Materials: a material tag implies others, which action rules read (wood burns, glass breaks). |
 | [States](states.md) | 5 | States a thing can be put in by an action rule. |
 | [Tags](tags.md) | 137 | Genre-neutral concepts. |
@@ -72,6 +72,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Seasons](seasons.md) | 4 | The world year: four seasons of 12 world days each (a real day each). |
 | [Disasters](disasters.md) | 8 | Disasters (version 5): rare events scheduled from the seed, at most one per realm per season, each with a reach in regions and a length in days. |
 | [Forage](forage.md) | 13 | Forage (generator v9): what a search outdoors may turn up once a day in each region, by biome and genre. |
+| [Gather](gather.md) | 7 | Wild food (generator v18): what gathering turns up to eat out in the wild, by biome, once a day per player in each region. |
 | [Diseases](diseases.md) | 15 | Diseases: conditions with transmission tags (air, touch, water, bite, data, belief) that spread along roads and trade routes as epidemics, then burn out. |
 | [Damage types](damage.md) | 9 | Damage types. |
 | [Counters](counters.md) | 5 | Counters (version 5): what carried things do against a force. |
@@ -147,10 +148,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 183 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
+| [Verbs](verbs.md) | 184 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 182 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 183 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
 | [Phrases](phrases.md) | 28 | Reusable lines the text renderer picks from. |
 | [Guided first hour](guide.md) | 10 | The guided first hour: goals in order, each with a hint. |

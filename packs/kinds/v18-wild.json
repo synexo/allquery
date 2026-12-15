@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schemas/kinds.schema.json",
+  "pack": "wild-food",
+  "kind": "kinds",
+  "since": 18,
+  "description": "Wild food (generator v18): what can be gathered to eat in the wild (packs/gather). Plain food, worth little in town.",
+  "entries": [
+    {
+      "id": "handful of nuts",
+      "adjectives": [
+        "brown",
+        "small",
+        "hard-shelled"
+      ],
+      "portable": true,
+      "examine": [
+        "Nuts from the woods, cracked easily between two stones."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 15
+      },
+      "value": 1
+    },
+    {
+      "id": "wild onion",
+      "adjectives": [
+        "thin",
+        "sharp-smelling",
+        "green"
+      ],
+      "portable": true,
+      "examine": [
+        "A wild onion pulled from the turf. It bites, but it fills you."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 10
+      },
+      "value": 1
+    },
+    {
+      "id": "cattail root",
+      "adjectives": [
+        "muddy",
+        "white",
+        "fibrous"
+      ],
+      "portable": true,
+      "examine": [
+        "The starchy root of a reed, washed of most of its mud."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 15
+      },
+      "value": 1
+    },
+    {
+      "id": "duck egg",
+      "adjectives": [
+        "pale",
+        "speckled",
+        "blue-green"
+      ],
+      "portable": true,
+      "examine": [
+        "An egg from a nest in the reeds. You could eat it raw, if you had to."
+      ],
+      "tags": [
+        "food",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 12
+      },
+      "value": 1
+    },
+    {
+      "id": "handful of mussels",
+      "adjectives": [
+        "black",
+        "wet",
+        "barnacled"
+      ],
+      "portable": true,
+      "examine": [
+        "Mussels prised off the rocks, still closed tight."
+      ],
+      "tags": [
+        "food",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 15
+      },
+      "value": 1
+    },
+    {
+      "id": "frost lichen",
+      "adjectives": [
+        "grey",
+        "brittle",
+        "crusted"
+      ],
+      "portable": true,
+      "examine": [
+        "Lichen scraped from rock under the snow. It tastes of nothing, but it is something."
+      ],
+      "tags": [
+        "food",
+        "plant",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 8
+      },
+      "value": 1
+    },
+    {
+      "id": "chanterelle",
+      "adjectives": [
+        "golden",
+        "frilled",
+        "damp"
+      ],
+      "portable": true,
+      "examine": [
+        "A golden, frilled mushroom that smells faintly of apricots: one of the few that is safe to eat."
+      ],
+      "tags": [
+        "food",
+        "fungus",
+        "small"
+      ],
+      "nourish": {
+        "hunger": 12
+      },
+      "value": 1
+    }
+  ]
+}

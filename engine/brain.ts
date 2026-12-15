@@ -117,6 +117,8 @@ const climb = (s: BotState): string => {
     if (!m.homeDir || n % 6 === 0) return 'where is ' + m.home;
     return stepToward(s, m.homeDir);
   };
+  // told it is in a settlement (where food is bought, not gathered): it is in town
+  if (/You are in a settlement: food here is/.test(text)) m.town = String(n);
   const inTown = m.town !== undefined && n - Number(m.town) < 3;
   const person = /is here\./.test(text);
   const coin = Number(/Purse: (\d+)/.exec(text)?.[1] ?? m.coin ?? 20);
@@ -159,16 +161,24 @@ const climb = (s: BotState): string => {
   if (food && !/you take|you eat|not food/.test(low) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
   const taken = /you (?:take|buy) (?:the |an? |some )?([a-z -]+?)(?:\.| for)/i.exec(text);
   // a find from foraging goes straight into the pack
-  const found = /you find (?:an? |some )([a-z -]+)\. You put it in your pack/.exec(text);
-  if (found && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|nuts|mushrooms?|roots?|eggs?|fruit)\b/.test(found[1]!)) { const f = (m.food ?? '').split('|').filter(Boolean); f.push(found[1]!.trim().split(' ').pop()!); m.food = f.slice(-8).join('|'); }
+  const found = /you (?:find|gather) (?:an? |some )([a-z -]+)\. You put it in your pack/.exec(text);
+  if (found && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|nuts|mushrooms?|roots?|eggs?|fruit|onion|mussels|lichen|chanterelle)\b/.test(found[1]!)) { const f = (m.food ?? '').split('|').filter(Boolean); f.push(found[1]!.trim().split(' ').pop()!); m.food = f.slice(-8).join('|'); }
   if (taken && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|food)\b/.test(taken[1]!)) { const f = (m.food ?? '').split('|').filter(Boolean); f.push(taken[1]!.trim().split(' ').pop()!); m.food = f.slice(-8).join('|'); }
+  if (/don't know the word "gather"|look about for something to eat, but find nothing/.test(text)) m.noGather = '1';
+  // living off the land (version 18): out in the wild with little food, gather some while passing through
+  if (!inTown && !m.noGather && (m.food ?? '').split('|').filter(Boolean).length < 2 && n - Number(m.gatherN ?? -99) >= 30) { m.gatherN = String(n); return 'gather'; }
   if (/hungry|starving/.test(low)) m.hunger = '1';
   if (/you eat/.test(low)) delete m.hunger;
   if (/you aren't carrying|you have no|eat what/.test(low)) m.food = '';
   if (m.hunger) {
     const f = (m.food ?? '').split('|').filter(Boolean);
+    const which = /^Which [a-z' -]+?, the ([a-z' -]+?) or the /m.exec(text);
+    if (which) return 'eat ' + which[1];
     if (f.length && n % 2 === 0) { const it = f.pop()!; m.food = f.join('|'); return 'eat ' + it; }
-    // nothing to eat out here: search the ground for something (once a region a day pays), then make for town
+    // nothing to eat out here: gather something (version 18), search the ground (once a region a day pays), then make for town
+    if (!f.length && !inTown && !m.noGather && n - Number(m.gatherN ?? -99) >= 6) { m.gatherN = String(n); return 'gather'; }
+    // this country is picked over today: strike out across the next one, gathering there
+    if (!f.length && !inTown && /already picked this country over/.test(text) && s.exits.length) { m.wander = '16'; m.wdir = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'u' && d !== 'd').concat(s.exits).slice(0, 4)); }
     if (!f.length && !inTown && n - Number(m.forageN ?? -99) >= 12) { m.forageN = String(n); return 'search'; }
     if (!f.length && !inTown && n % 2 === 1) { const g = goHome(); if (g) return g; }
   }

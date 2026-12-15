@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 182 entries. [All kinds](README.md).
+Kind `paraphrases`: 183 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `paraphrases`: 182 entries. [All kinds](README.md).
 | `packs/paraphrases/v11-group.json` | v11 | 1 | Paraphrases for fighting together (generator v11). |
 | `packs/paraphrases/v12-armies.json` | v12 | 2 | Paraphrases for armies that march (generator v12). |
 | `packs/paraphrases/v13-holdings.json` | v13 | 6 | Paraphrases for shared homes and freight (generator v13). |
+| `packs/paraphrases/v18-wild.json` | v18 | 1 | Paraphrases for living off the land (version 18). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -104,6 +105,7 @@ Kind `paraphrases`: 182 entries. [All kinds](README.md).
 | [fire](paraphrases.md#fire) |  | v6 |
 | [flee](paraphrases.md#flee) |  | v4 |
 | [freight](paraphrases.md#freight) |  | v13 |
+| [gather](paraphrases.md#gather) |  | v18 |
 | [gclaim](paraphrases.md#gclaim) |  | v7 |
 | [ginvite](paraphrases.md#ginvite) |  | v7 |
 | [give](paraphrases.md#give) |  | v4 |
@@ -766,6 +768,15 @@ Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
 
 - **verb**: [freight](verbs.md#freight)
 - **phrases**: what can i carry for trade here, is there cargo to haul, what does this town need brought in, what cargo is there for sale, what goods can i take on the road, what does this town need brought here
+
+<a id="gather"></a>
+
+### gather
+
+Since v18. Pack **wild-food** (`packs/paraphrases/v18-wild.json`).
+
+- **verb**: [gather](verbs.md#gather)
+- **phrases**: is there anything to eat out here, look around for something to eat, find me something to eat in the wild, pick some wild food, i need food and there is no town, gather nuts and berries, scrounge for food
 
 <a id="gclaim"></a>
 

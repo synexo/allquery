@@ -1,0 +1,15 @@
+{
+  "name": "v18-wild",
+  "seed": "moss",
+  "steps": [
+    { "send": "look" },
+    { "send": "gather", "expectNot": ["undefined", "{", "a berries"] },
+    { "send": "n" },
+    { "send": "n" },
+    { "send": "n" },
+    { "send": "gather", "expectNot": ["undefined", "{", "a berries"] },
+    { "send": "gather", "expectNot": ["undefined", "{"] },
+    { "send": "look for food", "expectNot": ["undefined", "{", "don't know"] },
+    { "send": "inventory" }
+  ]
+}
