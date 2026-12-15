@@ -458,6 +458,16 @@ Read it all before changing anything. When you learn something the next session 
   layer: computed from the key like the trap itself, and the rooms are kept on the player as `signs`); a whole word of
   a name resolves before a prefix (`WHOLE_WORD_V`).
 
+## How the world works (stage 26, generator v26: the way stays shown)
+
+- **Version gates** as before: games at `version >= 26` (`STEP_V` in systems/quests.ts, `SIZE_V` in systems/combat.ts).
+  `player.aim` holds the person someone sent the player to (name and room); `wayOn` shows the way in each place and
+  clears it on arrival, when a trouble is taken on, or when the player wanders far off. A taken trouble with a `target`
+  (or `home`, once it follows you) shows its way the same way. Nothing here pins a region.
+- **Sizing up** (`sizeUp`) runs `winRate` from engine/power.ts on the player as they are and the creature's kind. Keep it
+  that way: Nemesis rule 2 means it may never read anything about a creature's past.
+- Guide steps may use `when: creature` (a creature in view, not tame, not in the dark).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -634,6 +644,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
+| The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 

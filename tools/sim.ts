@@ -81,6 +81,13 @@ const guided: Bot = (s) => {
   // a suggestion in words ("You could try: ask gruko about this place") is followed as written
   const could = lastText(s).join(' ').match(/You could try: (ask [a-z' -]+? about [a-z' -]+?)(?:,| or |\.|$)/);
   if (could && s.r() < 0.7) return could[1]!;
+  // a tip's own example names something really here: do just that
+  const eg = tip.match(/for example ((?:examine|take|attack) the [a-z -]+?)\./);
+  const fierce = /too strong for you|surely kill you|hard fight for you|hurt you badly/i.test(lastText(s).join(' '));
+  if (eg && !(eg[1]!.startsWith('attack') && fierce)) return eg[1]!;
+  // someone sent us to a person with a trouble: the game shows the way at each place, so take it
+  const toward = lastText(s).join(' ').match(/You could try: (go [nsew]), toward/);
+  if (toward && s.r() < 0.85) return toward[1]!;
   if (tip.includes('examine') && s.nouns.length) return 'examine ' + pick(s.r, s.nouns);
   if (tip.includes('take') && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
   if (tip.includes('read')) return 'read ' + (s.nouns.length ? pick(s.r, s.nouns) : 'note');
@@ -88,7 +95,16 @@ const guided: Bot = (s) => {
   if (tip.includes('inventory')) return 'inventory';
   if (tip.includes('map')) return 'map';
   if (tip.includes('where is')) return pick(s.r, ['where is the village', 'where is water', 'where is the market']);
-  if (npc && /is here\./.test(npc)) { delete s.memo.heading; return s.r() < 0.5 ? 'talk' : 'ask about ' + pick(s.r, ['here', 'home', 'the road', 'water', 'the past', 'the market']); }
+  // someone sends us on: remember the way before anything else, so a chat about the place doesn't make us forget it
+  const sent = npc.match(/(short walk|long walk|walk)? ?to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
+  if (sent) { s.memo.heading = sent[2]!.replace('-', ''); s.memo.left = sent[1] === 'long walk' ? '6' : '3'; }
+  const who = npc.match(/^([A-Z][a-z]+), [^.]*is here\./m)?.[1];
+  // a person already talked to says the same again: once is enough, unless they are new
+  if (npc && /is here\./.test(npc) && who && !(s.memo.talked ?? '').split(',').includes(who)) {
+    s.memo.talked = [...(s.memo.talked ?? '').split(',').filter(Boolean).slice(-8), who].join(',');
+    delete s.memo.heading;
+    return s.r() < 0.6 ? 'talk' : 'ask about ' + pick(s.r, ['here', 'home', 'the road', 'water', 'the past', 'the market']);
+  }
   // the guide points back to writing passed by: remember what it was, and read it on arrival
   const back = lastText(s).join(' ').match(/writing on the ([a-z' -]+?) you passed, (a short|a long|some|a)[a-z ]* walk/);
   if (back) s.memo.want = back[1]!.split(' ').pop()!;

@@ -23,7 +23,7 @@ import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
 import { cap, list } from '../engine/text.js';
 import { v3 } from './survival.js';
-import { creatureSwing, playerSwing } from '../engine/power.js';
+import { creatureSwing, playerSwing, winRate, type Fighter } from '../engine/power.js';
 import { questKill } from './quests.js';
 import { like } from '../engine/opinion.js';
 import { recordDeed } from '../engine/rumours.js';
@@ -290,6 +290,23 @@ function tick(c: GameContext): Line[] {
   return out;
 }
 
+/** From version 26, each kind of creature in view gets a line on how a fight with it would go. */
+export const SIZE_V = 26;
+
+/** How a fight with this creature would likely go for the player as they are now: the same duel arithmetic every
+ * fight uses (engine/power.ts), run a few times. It reads only the player and the creature's kind, never its past. */
+export function sizeUp(c: GameContext, k: Creature): string | null {
+  const b = c.player.body;
+  if (!b || k.def.behaviour === 'tame') return null;
+  const st = stats(c), wpn = weaponFor(c, false)!;
+  const f: Fighter = { body: st.body ?? 2, reflex: st.reflex ?? 2, hp: b.hp, melee: skillLevel(c.registry, c.player, 'melee'), weapon: wpn.w, armour: resistOf(c) };
+  const w = winRate(c.world.S, f, k.def, 40);
+  const ph = c.registry.get<PhraseDef>('phrases', w >= 0.9 ? 'size.easy' : w >= 0.6 ? 'size.fair' : w >= 0.3 ? 'size.hard' : 'size.deadly');
+  if (!ph) return null;
+  const line = pick(c.world.streamFor('size', k.def.id, 'line'), ph.options).replace('{it}', 'The ' + k.def.word);
+  return line + (k.def.behaviour === 'wary' ? ' ' + (c.registry.get<PhraseDef>('phrases', 'size.wary')?.options[0] ?? '') : '');
+}
+
 /** Creatures here, after the room's description. */
 function present(c: GameContext): Line[] {
   const here = creaturesHere(c);
@@ -299,7 +316,12 @@ function present(c: GameContext): Line[] {
     else {
       const byDef = new Map<string, Creature[]>();
       for (const k of here) byDef.set(k.def.id, [...(byDef.get(k.def.id) ?? []), k]);
-      for (const ks of byDef.values()) out.push({ t: 'npc', s: ks[0]!.def.lines.here + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
+      for (const ks of byDef.values()) {
+        out.push({ t: 'npc', s: ks[0]!.def.lines.here + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
+        // version 26: the player can tell at a glance whether a fight is one they could win
+        const size = c.version >= SIZE_V ? sizeUp(c, ks[0]!) : null;
+        if (size) out.push({ t: 'dim', s: size });
+      }
     }
   }
   const d = v3(c) ? c.creatures.dangerAt(...c.pos()) : 0;

@@ -2,7 +2,7 @@
 
 # Guided first hour
 
-Kind `guide`: 11 entries. [All kinds](README.md).
+Kind `guide`: 12 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `guide`: 11 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/guide/core.json` | v2 | 10 | The guided first hour: goals in order, each with a hint. Hints fade as the player learns. |
 | `packs/guide/v22.json` | v22 | 1 | The first hour, version 22: once a newcomer has picked something up, show them how to see how they are (health, hunger, thirst, what they carry), so they know the numbers before they matter. |
+| `packs/guide/v26.json` | v26 | 1 | The first hour, version 26: the first time a creature is in view, show a newcomer that they can hunt or fight it, and that the line under it says how the fight would go. |
 
 ## Fields
 
@@ -27,6 +28,7 @@ Kind `guide`: 11 entries. [All kinds](README.md).
 | --- | --- | --- |
 | [ask](guide.md#ask) |  | v2 |
 | [examine](guide.md#examine) |  | v2 |
+| [hunt](guide.md#hunt) |  | v26 |
 | [inventory](guide.md#inventory) |  | v2 |
 | [locate](guide.md#locate) |  | v2 |
 | [look](guide.md#look) |  | v2 |
@@ -58,6 +60,18 @@ Since v2. Pack **core** (`packs/guide/core.json`).
 - **verbs**: [examine](verbs.md#examine), [read](verbs.md#read)
 - **hint**: Look closer at something you notice: examine and its name, for example examine the stone.
 - **when**: things
+
+<a id="hunt"></a>
+
+### hunt
+
+Since v26. Pack **core** (`packs/guide/v26.json`).
+
+- **order**: 9
+- **after**: status
+- **verbs**: [attack](verbs.md#attack), [shoot](verbs.md#shoot), [flee](verbs.md#flee)
+- **hint**: You can hunt or fight a creature with attack, for example attack the deer. The line under it says how the fight would go; walk away if it looks too strong.
+- **when**: creature
 
 <a id="inventory"></a>
 

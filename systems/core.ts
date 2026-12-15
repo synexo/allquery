@@ -369,8 +369,10 @@ export const coreSystem: System = {
         const shop = shopOf(c, p);
         const known = recall(c, p);
         const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
+        // version 26: when the need lines already suggest a step (toward someone with a trouble), that is the suggestion
+        const stepped = c.version >= 26 && need.some((l) => l.t === 'suggest');
         return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
-          { t: 'suggest', s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }];
+          ...(stepped ? [] : [{ t: 'suggest' as const, s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }])];
       }
       if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
       return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about water, or about this place.' }];

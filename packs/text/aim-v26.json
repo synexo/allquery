@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 26,
+  "description": "Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home.",
+  "entries": [
+    { "id": "size.easy", "options": ["{it} looks easy prey for you.", "{it} would be no match for you."] },
+    { "id": "size.fair", "options": ["{it} looks a fair match for you.", "{it} could be beaten, with care."] },
+    { "id": "size.hard", "options": ["{it} looks like a hard fight for you.", "{it} would likely hurt you badly."] },
+    { "id": "size.deadly", "options": ["{it} looks far too strong for you. Better to walk away.", "{it} would surely kill you. Leave it be."] },
+    { "id": "size.wary", "options": ["It will run if you go for it."] },
+    { "id": "aim.step", "options": ["You could try: go {dir}, toward {who}."] },
+    { "id": "aim.way", "options": ["On your way: {who} is {where}."] },
+    { "id": "aim.quest", "options": ["On your way: {for}'s trouble lies {where}."] },
+    { "id": "aim.home", "options": ["On your way: {for}'s home is {where}."] }
+  ]
+}

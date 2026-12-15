@@ -77,7 +77,9 @@ export class Sample {
 }
 
 const MOVE = /^(?:go\s+)?(?:n|s|e|w|u|d|north|south|east|west|up|down)$/i;
-const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|You can't |There's nothing here to |You have no |Which )/;
+const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|You can't |There's nothing here to |You have no )/;
+/** The game asks which of two things was meant: fair, but the bot could have named it in full. */
+const WHICH = /^Which [a-z -]+, the /;
 const FIGHT = /\b(?:you (?:strike|hit|miss|attack|swing)|attacks you|bites you|claws you|lunges at you|you kill|dies\.|falls dead|flees)\b/i;
 const HOSTILE = /\b(?:growls|bares its teeth|watches you hungrily|stalks|lunges|hisses|circles you)\b/i;
 const STATUS = /^(?:status|stats|me|score|body|health|hp)$/i;
@@ -287,6 +289,30 @@ export const CHECKS: Check[] = [
     },
   },
   {
+    id: 'which', since: 2, about: 'The bot names a thing by one word where two things here share it, and the game has to ask which.',
+    run(s) {
+      const out = s.turns.filter((t) => s.texts(t).some((x) => WHICH.test(x))).map((t) => ({ check: 'which', owner: 'bot' as const, turn: s.no(t), count: 1, say: `"${t.input}": ${s.texts(t).find((x) => WHICH.test(x))}` }));
+      return out.length > 2 ? merge(out) : out;
+    },
+  },
+  {
+    id: 'sent-on', since: 2, about: 'When someone sends the player to a person with a trouble, the player gets there.',
+    run(s) {
+      const sent = new Map<string, number>();
+      const met = new Set<string>();
+      s.turns.forEach((t, i) => {
+        for (const m of s.all(t).matchAll(/(?:Go and see|If it's work you want,|I've nothing for you, but|On your way:) ([A-Z][a-z]+) the /g)) if (!sent.has(m[1]!)) sent.set(m[1]!, i);
+        for (const m of s.all(t).matchAll(/^([A-Z][a-z]+), [^\n]*?is here\./gm)) met.add(m[1]! + '@' + i);
+      });
+      const out: Finding[] = [];
+      for (const [who, i] of sent) {
+        const there = [...met].some((k) => k.startsWith(who + '@') && Number(k.split('@')[1]) > i);
+        if (!there) out.push({ check: 'sent-on', owner: 'bot', turn: s.no(s.turns[i]!), count: 1, say: `Sent to ${who} on turn ${s.no(s.turns[i]!)}, the player never gets there.` });
+      }
+      return out.length > 2 ? merge(out) : out;
+    },
+  },
+  {
     id: 'cues-ignored', since: 1, about: 'When the game says what to type, or offers a suggestion, the bot does it before long.',
     run(s) {
       let cues = 0, heeded = 0;
@@ -357,6 +383,9 @@ export const CHECKS: Check[] = [
       if ((s.turns[1]?.n ?? 1) > 2) return []; // the page shows a later stretch, not the start
       const early = s.turns.slice(0, 30);
       const aim = early.findIndex((t) => /Type accept to take it on|^You (?:take it on|agree)|You (?:start|begin) work|You earn \d+|wants you to|bounty/im.test(s.all(t)) || /^(?:accept|work|collect)\b/i.test(t.input));
+      // round 2: being sent to someone with a trouble is an aim the game gives; the bot owns it if nothing comes of it
+      const sent = early.findIndex((t) => /Go and see [A-Z]|has a trouble|could use a hand|On your way: /.test(s.all(t)));
+      if (aim < 0 && sent >= 0) return [{ check: 'no-purpose', owner: 'bot', turn: s.no(early[sent]!), count: 1, say: `Someone sends the player to a person with a trouble on turn ${s.no(early[sent]!)}, but in the first ${early.length} turns no need is taken on.` }];
       return aim >= 0 ? [] : [{ check: 'no-purpose', owner: 'game+bot', turn: early[0] ? s.no(early[0]) : undefined, count: 1, say: `In the first ${early.length} turns nobody offers a need or work, and the bot takes none on: the player has no aim yet.` }];
     },
   },

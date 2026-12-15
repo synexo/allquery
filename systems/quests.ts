@@ -398,8 +398,52 @@ function pointTo(c: GameContext, a: Actor): Line[] {
   const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.point')?.options;
   if (!ph) return [];
   const line = pick(stream(c.world.S, 'aim', a.id, 'point'), ph).replace('{who}', o.name + ' the ' + o.a.role).replace('{where}', where(c, keyOf(a), keyOf(o.a)));
-  return [{ t: 'npc', s: a.name + ': "' + line + '"' }];
+  const out: Line[] = [{ t: 'npc', s: a.name + ': "' + line + '"' }];
+  // version 26: the first step toward them, as a suggestion a player can tap, and the way stays shown until they arrive
+  if (c.version >= STEP_V) {
+    c.player.aim = { name: o.name + ' the ' + o.a.role, at: keyOf(o.a) };
+    out.push(...stepTo(c, o.name, keyOf(o.a)));
+  }
+  return out;
 }
+
+/** Version 26: with a trouble taken on, each place says which way it lies (or, once they follow you, which way home). */
+function questWay(c: GameContext): Line[] {
+  if (c.pos()[2] !== 0) return [];
+  const q = [...mine(c)].reverse().find((r) => r.state === 'open' && (r.following ? r.home : r.target));
+  if (!q) return [];
+  const at = q.following ? q.home : q.target!;
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', q.following ? 'aim.home' : 'aim.quest')?.options[0];
+  const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
+  if (!ph || c.key() === at || Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) return [];
+  return [{ t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{where}', where(c, c.key(), at)) }, ...stepTo(c, q.actorName.split(' ')[0]! + (q.following ? '\'s home' : '\'s trouble'), at)];
+}
+
+/** The first step from here toward a room, as a suggestion a player can tap (version 26). */
+function stepTo(c: GameContext, who: string, at: string): Line[] {
+  const step = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0];
+  const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
+  if (!step || (tx === x && ty === y)) return [];
+  const dir = Math.abs(tx - x) >= Math.abs(ty - y) ? (tx > x ? 'e' : 'w') : (ty > y ? 'n' : 's');
+  return [{ t: 'suggest', s: step.replace('{dir}', dir).replace('{who}', who), opts: ['go ' + dir] }];
+}
+
+/** Version 26: on the way to someone a person sent you to, each place says which way they are, until you get there. */
+function wayOn(c: GameContext): Line[] {
+  const aim = c.player.aim;
+  if (c.version < STEP_V) return [];
+  if (!aim) return questWay(c);
+  if (mine(c).some((q) => q.state === 'open') || c.key() === aim.at) { delete c.player.aim; return []; }
+  if (c.pos()[2] !== 0) return [];
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.way')?.options[0];
+  const [x, y] = xyz(c.key()), [tx, ty] = xyz(aim.at);
+  // too far off now (they wandered away): let it go rather than nag
+  if (!ph || Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) { delete c.player.aim; return []; }
+  return [{ t: 'dim', s: ph.replace('{who}', aim.name).replace('{where}', where(c, c.key(), aim.at)) }, ...stepTo(c, aim.name.split(' ')[0]!, aim.at)];
+}
+
+/** From version 26, a person who points you to someone also offers the first step toward them. */
+export const STEP_V = 26;
 
 function accept(c: GameContext): Line[] {
   if (!v3(c)) return say('There is nothing to accept.');
@@ -646,6 +690,7 @@ function present(c: GameContext): Line[] {
     const C = c.registry.get<CreatureDef>('creatures', q.creature ?? '');
     out.push({ t: 'npc', s: 'The ' + (C?.word ?? 'animal') + ' plods behind you on its rope.' });
   }
+  out.push(...wayOn(c));
   // a lost animal is out here for anyone to find, until someone brings it home
   const [x, y, z] = c.pos();
   if (z !== 0) return out;
