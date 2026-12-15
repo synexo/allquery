@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -1228,6 +1228,7 @@
     "origins/synthetic": "bdbc2c304c220fd7",
     "origins/vault-born": "1bd0be47702bf34c",
     "origins/wayfarer": "37f0446cee76bc8e",
+    "paces/cold": "524539b1132ba780",
     "paces/fatigue": "c53281733d6fa317",
     "paces/hunger": "01e61c6e3478061f",
     "paces/thirst": "61cf1f49f88e908c",

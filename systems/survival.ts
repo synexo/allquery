@@ -26,6 +26,8 @@ const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 export const v3 = (c: GameContext) => c.version >= 3;
 /** Version 14: a need rises no faster than its pace (packs/paces), however many actions a player takes. */
 export const PACE_V = 14;
+/** Version 15: cold creeps in by the clock too, and a warning comes before it hurts. */
+export const CHILL_V = 15;
 export interface PaceDef { id: string; minutes: number; [k: string]: unknown }
 const regionV = (c: GameContext) => { const [x, y] = c.pos(); return c.world.regionOf(x, y).v; };
 
@@ -45,10 +47,10 @@ export function sheltered(c: GameContext): boolean {
 }
 
 /** Warn once when a need crosses a line, and again only after it eases. */
-function warn(c: GameContext, need: string, n: number, lines: [string, string]): Line[] {
+function warn(c: GameContext, need: string, n: number, lines: [string, string], at: [number, number] = [70, 90]): Line[] {
   const b = c.player.body as unknown as { warned?: Record<string, number> };
   const w = (b.warned ??= {});
-  const level = n >= 90 ? 2 : n >= 70 ? 1 : 0;
+  const level = n >= at[1] ? 2 : n >= at[0] ? 1 : 0;
   const prev = w[need] ?? 0;
   w[need] = level;
   if (level > prev) return [{ t: 'dim', s: lines[level - 1]! }];
@@ -64,14 +66,17 @@ function tick(c: GameContext): Line[] {
   const [x, y, z] = c.pos();
   // needs rise with effort: a few hundred actions before thirst turns dangerous, longer for hunger
   // version 14: no faster than a body tires in a day, so a quick player isn't starved by the clock (packs/paces)
-  const rise = (need: 'hunger' | 'thirst' | 'fatigue', every: number) => {
-    if (t % every) return;
+  /** May this need rise now? Not if its pace (an entry no newer than the game) says it rose too lately. */
+  const due = (need: string): boolean => {
     const P = c.version >= PACE_V ? c.registry.get<PaceDef>('paces', need) : undefined;
-    if (P) {
-      const now = worldMinutes(c.clock.now()), paced = ((b as unknown as { paced?: Record<string, number> }).paced ??= {});
-      if (paced[need] !== undefined && now - paced[need]! < P.minutes) return;
-      paced[need] = now;
-    }
+    if (!P || (P as unknown as { since: number }).since > c.version) return true;
+    const now = worldMinutes(c.clock.now()), paced = ((b as unknown as { paced?: Record<string, number> }).paced ??= {});
+    if (paced[need] !== undefined && now - paced[need]! < P.minutes) return false;
+    paced[need] = now;
+    return true;
+  };
+  const rise = (need: 'hunger' | 'thirst' | 'fatigue', every: number) => {
+    if (t % every || !due(need)) return;
     b[need] = Math.min(NEED_MAX, b[need] + 1);
   };
   rise('hunger', 8);
@@ -86,6 +91,8 @@ function tick(c: GameContext): Line[] {
   if (ex.includes('cold') && !prot.has('warm')) chill = 1;
   else if (ex.includes('wet') && !prot.has('waterproof')) chill = prot.has('warm') || t % 2 ? 0 : 1;
   if (ex.includes('hot') && !prot.has('cool') && t % 5 === 2) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
+  // version 15: the body cools no faster than the clock allows (warming up is never paced)
+  if (chill > 0 && !due('cold')) chill = 0;
   // a sanctuary is no shelter, but its cold never quite kills: newcomers start somewhere safe
   b.cold = Math.max(0, Math.min(c.world.lawAt(x, y) === 'sanctuary' ? 55 : NEED_MAX, b.cold + chill));
   // recovery when the body is looked after
@@ -96,7 +103,9 @@ function tick(c: GameContext): Line[] {
   out.push(...warn(c, 'hunger', b.hunger, ['You are getting hungry.', 'You are starving. You need to eat soon.']));
   out.push(...warn(c, 'thirst', b.thirst, ['Your mouth is dry. You need water.', 'Your thirst is desperate. Find water.']));
   out.push(...warn(c, 'fatigue', b.fatigue, ['You are tired. Rest or sleep would help.', 'You are exhausted and stumbling.']));
-  out.push(...warn(c, 'cold', b.cold, ['You are cold to the bone. Find shelter or something warm.', 'You are freezing.']));
+  // version 15: the cold warns before it hurts (it hurts from 60), and says where warmth is
+  if (c.version >= CHILL_V) out.push(...warn(c, 'cold', b.cold, ['You are cold. Shelter, a town or something warm would help.', 'You are cold to the bone and soon it will hurt. Get under a roof or below ground, or wrap up in something warm.'], [30, 50]));
+  else out.push(...warn(c, 'cold', b.cold, ['You are cold to the bone. Find shelter or something warm.', 'You are freezing.']));
   // what hurts
   if (b.hunger >= NEED_MAX && t % 3 === 0) out.push(...hurt(c, 1, 'of hunger'));
   if (b.thirst >= NEED_MAX && t % 3 === 0) out.push(...hurt(c, 1, 'of thirst'));

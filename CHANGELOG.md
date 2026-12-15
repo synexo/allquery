@@ -144,6 +144,20 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v15
+
+The pace of the cold. Nothing in the world's generation changes (v1 to v14 snapshots and golden hashes still pass); play
+changes only in games at v15.
+
+- **The body cools no faster than the clock allows** (packs/paces/v15.json, systems/survival.ts): out in snow or rain
+  without shelter or something warm, cold still rises with each action, but no more than a point every 3 world
+  minutes, so it takes about three world hours to reach the cold that hurts. Warming up under a roof is never paced.
+- **The cold warns before it hurts**: cold hurts from 60, but its first warning came at 70. Now it warns at 30 ("Shelter,
+  a town or something warm would help") and at 50, saying where warmth is: under a roof, below ground or wrapped up.
+- **The adventurer looks for warmth**: when it's cold it picks up a pelt it sees, buys a cloak or furs if a seller in
+  town has them, stays in town until warm, and otherwise walks back to town, asks the way to a village, or goes down
+  where it can. Over six seeds and 2500 turns its deaths fell from 12 to 7, and from cold weather from 5 to none.
+
 ## Generator v14
 
 Paces of the body. Nothing in the world's generation changes (v1 to v13 snapshots and golden hashes still pass); play
