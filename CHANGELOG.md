@@ -23,6 +23,12 @@ Food in every town.
 
 ## Unreleased engine
 
+- **The sample review** (`npm run review`, `tools/review.ts`, `review/GUIDE.md`): plays the sample sessions and runs
+  18 checks over them (the map and its line agree, colours in words are drawn, the bot takes what it looks at, stats
+  are seen, there is danger and an aim, a reflection in the first room, no long runs of black or the same picture...),
+  each finding naming whether the game, the bot or the page should change. Then Claude reads the pages as a player and
+  a reviewer and writes the round in `review/rounds/` (round 1 is there), adding checks for what the machine missed.
+
 - **Symptom lines read right**: "The the dread dreams drags at you" is now "The dread dreams drag at you" (a disease's
   word may start with "the", and a plural takes "drag").
 
