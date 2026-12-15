@@ -187,9 +187,9 @@ export const CHECKS: Check[] = [
       // from the kind ("flower"), so read the colour from the words and the picture from the scene.
       const said = new Set<string>();
       for (const t of s.turns) {
-        const sc = s.scene(t), notice = s.texts(t).find((x) => x.startsWith('You notice '));
+        const sc = s.scene(t), notice = s.texts(t).filter((x) => /^(?:You notice |Fixed in place here: )/.test(x)).map((x) => x.replace(/^(?:You notice |Fixed in place here: )/, '').replace(/\.$/, '')).join(', ');
         if (!sc?.art4 || !notice) continue;
-        for (const item of notice.replace(/^You notice /, '').replace(/\.$/, '').split(/, | and /)) {
+        for (const item of notice.split(/, | and /)) {
           const words = item.replace(/^(?:an?|some|the|two|three|\d+)\s+/, '').toLowerCase().split(/\s+/);
           const word = words.find((w) => COLOUR_WORDS[w]);
           const noun = words[words.length - 1]!;
@@ -230,8 +230,13 @@ export const CHECKS: Check[] = [
     id: 'scenery-or-thing', since: 1, about: 'The bot tries to take something the game listed beside the things it can take, and it turns out to be scenery.',
     run(s) {
       const out: Finding[] = [];
-      for (const t of s.turns) if (/^(?:take|get|pick up)\b/i.test(t.input) && /won't budge|too heavy|can't take|is fixed|part of the/i.test(s.all(t)))
-        out.push({ check: 'scenery-or-thing', owner: 'game+bot', turn: s.no(t), count: 1, say: `"${t.input}": ${first(s.texts(t))} Nothing said it was scenery.` });
+      s.turns.forEach((t, i) => {
+        if (!/^(?:take|get|pick up)\b/i.test(t.input) || !/won't budge|too heavy|can't take|is fixed|part of the/i.test(s.all(t))) return;
+        // the game said so if the room's last description listed it as fixed in place: then it's the bot's mistake
+        const told = s.turns.slice(0, i).reverse().find((x) => /^(?:You notice |Fixed in place here: )/m.test(s.all(x)));
+        const said = !!told && /^Fixed in place here: /m.test(s.all(told));
+        out.push({ check: 'scenery-or-thing', owner: said ? 'bot' : 'game+bot', turn: s.no(t), count: 1, say: `"${t.input}": ${first(s.texts(t))} ${said ? 'The game had listed it as fixed in place.' : 'Nothing said it was scenery.'}` });
+      });
       return merge(out);
     },
   },

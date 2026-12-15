@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/guide.schema.json",
+  "pack": "core",
+  "kind": "guide",
+  "since": 22,
+  "description": "The first hour, version 22: once a newcomer has picked something up, show them how to see how they are (health, hunger, thirst, what they carry), so they know the numbers before they matter.",
+  "entries": [
+    {
+      "id": "status",
+      "order": 5,
+      "after": "take",
+      "verbs": [
+        "status"
+      ],
+      "hint": "See how you are, your health, hunger and thirst, with status."
+    }
+  ]
+}

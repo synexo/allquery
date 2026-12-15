@@ -2,13 +2,14 @@
 
 # Guided first hour
 
-Kind `guide`: 10 entries. [All kinds](README.md).
+Kind `guide`: 11 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/guide/core.json` | v2 | 10 | The guided first hour: goals in order, each with a hint. Hints fade as the player learns. |
+| `packs/guide/v22.json` | v22 | 1 | The first hour, version 22: once a newcomer has picked something up, show them how to see how they are (health, hunger, thirst, what they carry), so they know the numbers before they matter. |
 
 ## Fields
 
@@ -18,6 +19,7 @@ Kind `guide`: 10 entries. [All kinds](README.md).
 | `verbs` | list of strings |  |
 | `hint` | string |  |
 | `away` | string | When this step needs a person and none is here: a hint that points toward the nearest settlement. {dir} and {dist} are filled in; the settlement becomes known. |
+| `after` | string | The id of the step this one comes right after. Needed because the registry overwrites order with load order. |
 
 ## Entries
 
@@ -31,6 +33,7 @@ Kind `guide`: 10 entries. [All kinds](README.md).
 | [map](guide.md#map) |  | v2 |
 | [move](guide.md#move) |  | v2 |
 | [read](guide.md#read) |  | v2 |
+| [status](guide.md#status) |  | v22 |
 | [take](guide.md#take) |  | v2 |
 | [talk](guide.md#talk) |  | v2 |
 
@@ -116,6 +119,17 @@ Since v2. Pack **core** (`packs/guide/core.json`).
 - **verbs**: [read](verbs.md#read)
 - **hint**: Something here has writing on it. Try read and its name.
 - **when**: readable
+
+<a id="status"></a>
+
+### status
+
+Since v22. Pack **core** (`packs/guide/v22.json`).
+
+- **order**: 5
+- **after**: take
+- **verbs**: [status](verbs.md#status)
+- **hint**: See how you are, your health, hunger and thirst, with status.
 
 <a id="take"></a>
 

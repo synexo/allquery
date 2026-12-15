@@ -72,3 +72,39 @@ describe('action rules', () => {
     expect(play(old.game, ['light torch']).join(' ')).toMatch(/can't light/);
   });
 });
+
+describe('things to carry and things fixed in place (version 22)', () => {
+  const walk = ['look', 'n', 'n', 'e', 'e', 's', 's', 'w', 'w', 'w', 'n', 'n', 'n'];
+  it('a look lists what you can carry apart from what stands here, and older games keep one line', () => {
+    const now = play(newGame('allquery-1').game, walk), old = play(newGame('allquery-1', { fixedVersion: 21 }).game, walk);
+    expect(now.some((s) => s.startsWith('Fixed in place here: '))).toBe(true);
+    expect(old.some((s) => s.startsWith('Fixed in place here: '))).toBe(false);
+  });
+  it('what the fixed line names really cannot be taken', () => {
+    const { game } = newGame('allquery-1');
+    for (const d of walk) {
+      const fixed = game.command(d).lines.map((l) => l.s).find((s) => s.startsWith('Fixed in place here: '));
+      if (!fixed) continue;
+      const noun = fixed.replace(/\.$/, '').split(/,| and /).pop()!.trim().split(' ').pop()!;
+      expect(play(game, ['take ' + noun]).join(' '), noun).not.toMatch(/^You take|^Taken/);
+      return;
+    }
+  });
+  it('the guide teaches status only in version 22 games', () => {
+    // a newcomer who does what the hints say, and walks otherwise
+    const hints = (v?: number) => {
+      const { game } = newGame('allquery-1', v ? { fixedVersion: v } : {});
+      const out: string[] = [];
+      let next = 'look';
+      for (let i = 0; i < 80; i++) {
+        const h = game.command(next).lines.filter((l) => l.t === 'hint').map((l) => l.s);
+        out.push(...h);
+        const m = h.join(' ').match(/for example (\w+ the [a-z]+)|with (\w+)|Say hello with (talk)|Type (map)/);
+        next = m ? (m[1] ?? m[3] ?? m[4] ?? m[2])! : walk[i % walk.length]!;
+      }
+      return out.join(' ');
+    };
+    expect(hints()).toMatch(/with status/);
+    expect(hints(21)).not.toMatch(/with status/);
+  });
+});

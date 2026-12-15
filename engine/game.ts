@@ -135,6 +135,9 @@ export interface GameOptions {
   gaps?: Gap[];
 }
 
+/** Version 22: things to carry are listed apart from what is fixed in place. */
+export const SCENERY_V = 22;
+
 export function currentVersion(registry: Registry): number {
   return Math.max(CODE_GENERATOR_VERSION, registry.latest);
 }
@@ -371,7 +374,10 @@ export function createGame(save: Save, opts: GameOptions) {
     const objs = roomThings(k);
     if (dark) L.push({ t: 'dim', s: 'It is too dark to make anything out. A light would help.' });
     else {
-      if (objs.length) L.push({ t: 'text', s: 'You notice ' + things(objs) + '.' });
+      // version 22: what you can carry, then what stands here, so nobody tries to take a brick terrace
+      const loose = version >= SCENERY_V ? objs.filter((o) => o.portable) : objs, fixed = version >= SCENERY_V ? objs.filter((o) => !o.portable) : [];
+      if (loose.length) L.push({ t: 'text', s: 'You notice ' + things(loose) + '.' });
+      if (fixed.length) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
       for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: 'In the ' + o.name + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
     }
     if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []));

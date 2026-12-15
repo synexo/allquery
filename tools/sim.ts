@@ -481,7 +481,7 @@ export function heeding(bot: Bot): Bot {
     // only words for what it was shown: the things it notices and the people here
     if (msgs.some((m) => m.kind === 'scene')) {
       // a person is named by their name (before the first comma), not by the words that describe them
-      const shown = msgs.flatMap((m) => (m.kind !== 'text' ? [] : /^You notice /.test(m.text) ? [m.text] : m.style === 'npc' ? [m.text.split(',')[0]!] : [])).join(' ').toLowerCase();
+      const shown = msgs.flatMap((m) => (m.kind !== 'text' ? [] : /^(?:You notice |Fixed in place here: )/.test(m.text) ? [m.text] : m.style === 'npc' ? [m.text.split(',')[0]!] : [])).join(' ').toLowerCase();
       s.nouns = s.nouns.filter((n) => new RegExp('\\b' + n.replace(/[^a-z0-9 -]/g, '') + '\\b').test(shown));
     }
     const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
@@ -513,8 +513,8 @@ export function heeding(bot: Bot): Bot {
       const here = (memo.room ?? '') + ':';
       const npc = msgs.some((m) => m.kind === 'text' && m.style === 'npc' && /is here\./.test(m.text));
       // the things named in the "You notice" line: the last word of each
-      const notice = msgs.flatMap((m) => (m.kind === 'text' && /^You notice /.test(m.text) ? [m.text] : []))[0] ?? '';
-      const named = notice.replace(/^You notice /, '').replace(/\.$/, '').split(/, | and /).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
+      const notice = msgs.flatMap((m) => (m.kind === 'text' && /^(?:You notice |Fixed in place here: )/.test(m.text) ? [m.text] : [])).join(', ');
+      const named = notice.replace(/(?:^|, )(?:You notice |Fixed in place here: )/g, ', ').replace(/^, /, '').replace(/\.(?:, |$)/g, ', ').split(/, | and /).filter(Boolean).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
       const fresh = [...new Set(named)].filter((n) => !seen.has(here + n) && !no.has('examine ' + n));
       const curious = npc && !seen.has(here + '@talk') ? '@talk' : fresh.length ? pick(s.r, fresh) : '';
       if (curious && s.r() < 0.6) {
