@@ -2,7 +2,7 @@
 
 # Art palettes
 
-Kind `palettes`: 95 entries. [All kinds](README.md).
+Kind `palettes`: 113 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `palettes`: 95 entries. [All kinds](README.md).
 | `packs/palettes/core.json` | v4 | 60 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people, and the map's own colours. Cultures add their tint and wall colour (packs/cultures, art). |
 | `packs/palettes/dungeons.json` | v8 | 10 | Map colours of dungeon rooms (generator v8). |
 | `packs/palettes/v19-stage.json` | v19 | 1 | How a version 19 scene stages what is in it: things, people and creatures drawn larger in front, each with a dark rim and a shadow so it stands out from the land, and how a dark room and a plague mark look. |
+| `packs/palettes/v21-hues.json` | v21 | 18 | Colours named in words: a thing whose name gives it a colour (a blue flower, a white feather, a rusty knife) is drawn in that colour in scenes and close-ups of places drawn at version 21 or later. The petals, gem or trim of a part (its accent) take the colour where the part has one; otherwise the whole thing does. |
 | `packs/palettes/v5.json` | v5 | 24 | Colours of the stage 5 genres and their weather. |
 
 ## Fields
@@ -72,6 +73,24 @@ Kind `palettes`: 95 entries. [All kinds](README.md).
 | `genre:utopia` |  | v5 |
 | `genre:weird-west` |  | v5 |
 | `genre:wild` |  | v4 |
+| `hue:amber` |  | v21 |
+| `hue:black` |  | v21 |
+| `hue:blue` |  | v21 |
+| `hue:bronze` |  | v21 |
+| `hue:brown` |  | v21 |
+| `hue:copper` |  | v21 |
+| `hue:gold` |  | v21 |
+| `hue:green` |  | v21 |
+| `hue:grey` |  | v21 |
+| `hue:orange` |  | v21 |
+| `hue:pink` |  | v21 |
+| `hue:purple` |  | v21 |
+| `hue:red` |  | v21 |
+| `hue:rust` |  | v21 |
+| `hue:silver` |  | v21 |
+| `hue:violet` |  | v21 |
+| `hue:white` |  | v21 |
+| `hue:yellow` |  | v21 |
 | `map` |  | v4 |
 | `material:animal` |  | v4 |
 | `material:cloth` |  | v4 |

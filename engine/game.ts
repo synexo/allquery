@@ -29,7 +29,7 @@ import { createDisasters } from './disasters.js';
 import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
-import { bodyOf, STAGE_V, type Art4 } from './art/scene.js';
+import { bodyOf, hueOf, HUE_V, STAGE_V, type Art4 } from './art/scene.js';
 import { clampBody, limits } from './life.js';
 import type { Peers } from './shared.js';
 
@@ -608,7 +608,8 @@ export function createGame(save: Save, opts: GameOptions) {
       weather: z >= 0 ? calendar.weather(rx, ry, now)?.id ?? null : null,
       things: dark ? [] : roomThings(key()).map((o) => {
         const K = W.kindDef(o.kind), st = store.prop(o.id, 'state');
-        return { id: o.id, kind: o.kind, tags: o.tags, fixture: !K.portable, state: typeof st === 'string' ? st : null, marks: [] as string[] };
+        const hue = rm.v >= HUE_V ? hueOf(o.name + ' ' + (K.name ?? '')) : undefined;
+        return { id: o.id, kind: o.kind, tags: o.tags, fixture: !K.portable, state: typeof st === 'string' ? st : null, marks: [] as string[], ...(hue ? { hue } : {}) };
       }),
       person: null, travellers: [], creatures: [], marks: [],
       rarity: rarityOf(W, x, y, z, creatures),

@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schemas/palettes.schema.json",
+  "pack": "core",
+  "kind": "palettes",
+  "since": 21,
+  "description": "Colours named in words: a thing whose name gives it a colour (a blue flower, a white feather, a rusty knife) is drawn in that colour in scenes and close-ups of places drawn at version 21 or later. The petals, gem or trim of a part (its accent) take the colour where the part has one; otherwise the whole thing does.",
+  "entries": [
+    {
+      "id": "hue:white",
+      "of": "hue",
+      "ramp": [
+        "#f4f2ea",
+        "#d6d2c6",
+        "#a8a498"
+      ]
+    },
+    {
+      "id": "hue:grey",
+      "of": "hue",
+      "ramp": [
+        "#b8b8b4",
+        "#8a8a86",
+        "#5c5c5a"
+      ]
+    },
+    {
+      "id": "hue:black",
+      "of": "hue",
+      "ramp": [
+        "#5a5660",
+        "#34303a",
+        "#1a181e"
+      ]
+    },
+    {
+      "id": "hue:silver",
+      "of": "hue",
+      "ramp": [
+        "#e4e8ee",
+        "#b4bcc6",
+        "#7c8490"
+      ]
+    },
+    {
+      "id": "hue:red",
+      "of": "hue",
+      "ramp": [
+        "#e8584a",
+        "#b8302a",
+        "#781c18"
+      ]
+    },
+    {
+      "id": "hue:orange",
+      "of": "hue",
+      "ramp": [
+        "#f4a048",
+        "#d4762a",
+        "#92461a"
+      ]
+    },
+    {
+      "id": "hue:yellow",
+      "of": "hue",
+      "ramp": [
+        "#f8e070",
+        "#e0b830",
+        "#a07c18"
+      ]
+    },
+    {
+      "id": "hue:gold",
+      "of": "hue",
+      "ramp": [
+        "#f8d860",
+        "#d4a828",
+        "#8c6a14"
+      ]
+    },
+    {
+      "id": "hue:amber",
+      "of": "hue",
+      "ramp": [
+        "#f4c060",
+        "#d89028",
+        "#8c5418"
+      ]
+    },
+    {
+      "id": "hue:brown",
+      "of": "hue",
+      "ramp": [
+        "#b88a5a",
+        "#8a5e36",
+        "#5a3a20"
+      ]
+    },
+    {
+      "id": "hue:rust",
+      "of": "hue",
+      "ramp": [
+        "#c8703a",
+        "#96461e",
+        "#5e2a12"
+      ]
+    },
+    {
+      "id": "hue:copper",
+      "of": "hue",
+      "ramp": [
+        "#e09060",
+        "#b4643a",
+        "#7a3e20"
+      ]
+    },
+    {
+      "id": "hue:bronze",
+      "of": "hue",
+      "ramp": [
+        "#d4a060",
+        "#a87838",
+        "#6e4a1e"
+      ]
+    },
+    {
+      "id": "hue:green",
+      "of": "hue",
+      "ramp": [
+        "#8cd060",
+        "#4e9a38",
+        "#2c6020"
+      ]
+    },
+    {
+      "id": "hue:blue",
+      "of": "hue",
+      "ramp": [
+        "#7ab0f0",
+        "#3c74c8",
+        "#1e4486"
+      ]
+    },
+    {
+      "id": "hue:purple",
+      "of": "hue",
+      "ramp": [
+        "#b888e0",
+        "#8650b8",
+        "#542c7e"
+      ]
+    },
+    {
+      "id": "hue:violet",
+      "of": "hue",
+      "ramp": [
+        "#c49cf0",
+        "#9064d0",
+        "#5c3a90"
+      ]
+    },
+    {
+      "id": "hue:pink",
+      "of": "hue",
+      "ramp": [
+        "#f8b8cc",
+        "#e08aa6",
+        "#a85a76"
+      ]
+    }
+  ]
+}

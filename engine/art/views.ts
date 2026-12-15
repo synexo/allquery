@@ -7,6 +7,7 @@
 import { h32 } from '../hash.js';
 import { Canvas, hex, mix, paint, stamp, type RGB } from './sprite.js';
 import type { ArtKit } from './kit.js';
+import { thingPaint } from './scene.js';
 
 export interface MapSpec {
   view: 'map'; zoom: 'world' | 'region' | 'local';
@@ -21,7 +22,7 @@ export interface MapSpec {
   /** Region or realm borders: cells whose east or south edge is a border. */
   borders?: string[];
 }
-export interface CloseupSpec { view: 'closeup'; id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[]; genre: string | null; /** The version of the place it was seen in (stage 5); absent means 4. */ v?: number }
+export interface CloseupSpec { view: 'closeup'; id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[]; genre: string | null; /** The version of the place it was seen in (stage 5); absent means 4. */ v?: number; /** Version 21: the colour its name gives it. */ hue?: string }
 export interface PortraitSpec {
   view: 'portrait'; id: string; body: string; cloak: number; ill: boolean;
   /** -1 cold, 0 even, 1 warm: how they feel about you. */
@@ -103,7 +104,7 @@ export function renderCloseup(c: CloseupSpec, kit: ArtKit, frame = 0): { w: numb
   cv.wash(G.wash, G.strength);
   const P = kit.thingPart(c.kind, c.tags, c.fixture);
   const s = Math.max(1, Math.floor((ART_SIZE - 6) / Math.max(P.w, P.h)));
-  stamp(cv, P, ART_SIZE / 2, ART_SIZE - Math.floor((ART_SIZE - P.h * s) / 2), paint({ ramp: kit.ramp(c.tags), a: G.accent }), { scale: s, frame, texture: h32(c.id) });
+  stamp(cv, P, ART_SIZE / 2, ART_SIZE - Math.floor((ART_SIZE - P.h * s) / 2), thingPaint(kit, P, c, G.accent), { scale: s, frame, texture: h32(c.id) });
   const marks = [...(c.state ? ['state:' + c.state] : []), ...c.marks];
   marks.forEach((m, i) => { const O = kit.part('overlay:' + m); if (O) stamp(cv, O, 4 + i * 18, 4, paint({ ramp: kit.ramp(['remains']), a: G.accent }), { scale: 2, frame, anchor: 'topleft' }); });
   return { w: cv.w, h: cv.h, d: cv.d };

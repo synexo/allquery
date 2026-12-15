@@ -7,13 +7,20 @@ import type { GameContext } from '../engine/game.js';
 import type { Line } from '../engine/systems.js';
 import type { Actor, Thing } from '../engine/world.js';
 import type { CultureDef } from '../engine/society.js';
-import { bodyOf } from '../engine/art/scene.js';
+import { bodyOf, hueOf, HUE_V } from '../engine/art/scene.js';
 import { opinion } from '../engine/opinion.js';
 import { personIll } from './society.js';
 
 const genreHere = (c: GameContext) => { const [x, y, z] = c.pos(); return c.world.room(x, y, z).genre ?? null; };
 /** The version of the place: pictures from version 5 places say so, so they draw with that version's parts. */
 const vHere = (c: GameContext): { v?: number } => { const [x, y] = c.pos(); const v = c.world.regionOf(x, y).v; return v > 4 ? { v } : {}; };
+
+/** Version 21: the colour a thing's name gives it, for its picture. */
+function hueHere(c: GameContext, o: Thing): { hue?: string } {
+  if ((vHere(c).v ?? 4) < HUE_V) return {};
+  const hue = hueOf(o.name + ' ' + (c.world.kindDef(o.kind).name ?? ''));
+  return hue ? { hue } : {};
+}
 
 export function closeupOf(c: GameContext, o: Thing): Line {
   const st = c.store.prop(o.id, 'state');
@@ -23,7 +30,7 @@ export function closeupOf(c: GameContext, o: Thing): Line {
   const word = state ? c.registry.get<{ id: string; word: string }>('states', state)?.word : null;
   return {
     t: 'art', s: 'A close look at ' + (o.adj ? 'the ' + o.name : 'the ' + o.kind) + (word ? ', ' + word : '') + (marks.includes('snare:set') ? ', set as a snare' : '') + '.',
-    art: { view: 'closeup', id: o.id, kind: o.kind, tags: o.tags, fixture: !o.portable, state, marks, genre: genreHere(c), ...vHere(c) },
+    art: { view: 'closeup', id: o.id, kind: o.kind, tags: o.tags, fixture: !o.portable, state, marks, genre: genreHere(c), ...vHere(c), ...hueHere(c, o) },
   };
 }
 

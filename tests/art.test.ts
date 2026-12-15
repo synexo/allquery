@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { coreRegistry, coreSystems, newGame, TEST_KEY } from './lib/helpers.js';
 import { artKit, ART_V } from '../engine/art/kit.js';
-import { renderScene, animates, bodyOf, PATTERN_NAMES, RARITY_MOTES, STAGE_V, type Art4, type Scene4 } from '../engine/art/scene.js';
+import { renderScene, animates, hueOf, thingPaint, bodyOf, PATTERN_NAMES, RARITY_MOTES, STAGE_V, type Art4, type Scene4 } from '../engine/art/scene.js';
 import { renderArt, portraitLayers } from '../engine/art/views.js';
 import { contactSheets } from '../engine/art/contact.js';
 import { kindTags } from '../engine/world.js';
@@ -290,6 +290,34 @@ describe('contact sheets', () => {
     const things = reg.at<KindDef>('kinds', AV).filter((K) => !K.deprecated);
     const parts = new Set(things.map((K) => kit.thingPart(K.id, kindTags(reg, K).tags, !K.portable).id));
     expect(parts.size / things.length).toBeGreaterThan(0.45);
+  });
+});
+
+describe('colours named in words (version 21)', () => {
+  it('a thing whose name gives it a colour is drawn in that colour, petals or all of it', () => {
+    const k21 = kit.at(21), k20 = kit.at(20);
+    expect(k21.hue('blue')).not.toBeNull();
+    expect(k20.hue('blue')).toBeNull();
+    const flower = k21.thingPart('flower', [], false), feather = k21.thingPart('feather', ['animal'], false);
+    const accent: [number, number, number] = [176, 74, 42];
+    expect(thingPaint(k21, flower, { tags: [], hue: 'blue' }, accent).a).toEqual(k21.hue('blue')![1]);
+    expect(thingPaint(k21, feather, { tags: ['animal'], hue: 'white' }, accent)['2']).toEqual(k21.hue('white')![1]);
+    expect(thingPaint(k20, flower, { tags: [], hue: 'blue' }, accent).a).toEqual(accent);
+    expect(hueOf('rusty iron knife')).toBe('rust');
+    expect(hueOf('bright stone')).toBeUndefined();
+  });
+  it('scenes in version 21 places say the colour, and older places do not', () => {
+    for (const [v, want] of [[undefined, true], [20, false]] as const) {
+      const { game } = newGame('allquery-1', v ? { fixedVersion: v } : {});
+      game.command('look');
+      let hued = 0;
+      for (const d of ['n', 'n', 'e', 'e', 's', 's', 'w', 'w', 'n', 'w', 'w']) {
+        game.command(d);
+        const sc = game.scene() as Scene4;
+        hued += sc.art4?.things.filter((t) => t.hue).length ?? 0;
+      }
+      expect(hued > 0, 'version ' + (v ?? 'latest')).toBe(want);
+    }
   });
 });
 
