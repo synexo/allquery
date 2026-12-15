@@ -38,7 +38,7 @@ import { join, resolve } from 'node:path';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
 import { audit, economyReport, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
-import { inBounds, revertCascade, type Delta, type WorldSave } from '../engine/index.js';
+import { hasten, inBounds, revertCascade, type Delta, type WorldSave } from '../engine/index.js';
 import { readWorld, worldDir, writeWorld } from '../server/worldstore.js';
 
 const args = process.argv.slice(2);
@@ -96,7 +96,7 @@ switch (cmd) {
   case 'revert-since': {
     const t = Date.parse(a ?? '');
     if (!Number.isFinite(t)) { console.error('Give a time like 2026-12-14T06:00:00Z.'); process.exit(2); }
-    write(revertSince(save, t, operator ?? '', reason), 'revert-since', a!);
+    write(revertSince(save, hasten(t), operator ?? '', reason), 'revert-since', a!);
     break;
   }
   case 'freeze': write(freeze(save, a!, true, operator ?? '', reason), 'freeze', a!); break;

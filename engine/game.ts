@@ -8,7 +8,7 @@
 import { personNow, ELDER } from './generations.js';
 import { createWorld, REGION_SIZE, type Thing, type World, type Room, type Actor } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
-import { systemClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
+import { worldClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
 import type { Secrets } from './secrets.js';
 import { createParser, isError, type Intent, type Parser } from './grammar.js';
 import type { Registry } from './packs.js';
@@ -156,7 +156,7 @@ export function createWorldParts(seed: string, deltas: Delta[], opts: Pick<GameO
   const reg = opts.registry;
   const version = opts.fixedVersion ?? currentVersion(reg);
   const store = new DeltaStore(deltas);
-  const clock = opts.clock ?? systemClock;
+  const clock = opts.clock ?? worldClock;
 
   /** The version a region was first observed at; pins it now if this is the first look. */
   function versionOf(rx: number, ry: number): number {
@@ -218,7 +218,7 @@ export function createGame(save: Save, opts: GameOptions) {
   const { store, version, W, calendar, creatures, chronicle, disasters, travellers } = parts;
   const player: Player = structuredClone(save.player);
   if (!player.id) throw new Error('A save needs a player id');
-  const clock = opts.clock ?? systemClock;
+  const clock = opts.clock ?? worldClock;
   const secrets = opts.secrets ?? null;
   const disabled = new Set(opts.disabled ?? []);
   const invKey = 'inv:' + player.id;

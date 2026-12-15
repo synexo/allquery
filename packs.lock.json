@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2103,6 +2103,9 @@
     "regionals/outrage": "5dabe553580f1829",
     "regionals/unrest": "c0ee09c96520f294",
     "regionals/wish-wake": "3b52d8411c15abd9",
+    "rhythms/fatigue": "a5b50641c53f1c2f",
+    "rhythms/hunger": "5a2bb294d06d6137",
+    "rhythms/thirst": "52ce14ec2aa01d67",
     "roles/drifter": "9625f9e6fed2dc72",
     "roles/exorcist": "11efa67b0d19acbf",
     "roles/fighter": "239ef46faa090106",

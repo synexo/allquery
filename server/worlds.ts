@@ -50,7 +50,10 @@ export function cleanRecoveryCode(code: unknown): string | null {
 }
 
 export interface WorldsOptions {
-  data: string; registry: Registry; systems: System[]; clock: Clock; secretKey: SecretKey; disabled?: string[]; actorMemory?: boolean;
+  data: string; registry: Registry; systems: System[]; clock: Clock;
+  /** The world clock games read (engine/clock.ts); by default `clock`. `clock` itself is real time. */
+  worldClock?: Clock;
+  secretKey: SecretKey; disabled?: string[]; actorMemory?: boolean;
   /** Stage 8: region shards per world (0: the world runs in the server's own thread), and how they run. */
   shards?: number; shardMode?: 'worker' | 'local'; block?: number;
   /** Fold a world's log into a new snapshot once it holds this many deltas (server/worldstore.ts). */
@@ -197,7 +200,7 @@ export function createWorlds(o: WorldsOptions) {
   const worlds = new Map<string, Loaded>();
   const loading = new Map<string, Promise<Loaded>>();
   const hostOptions = (seed: string) => ({
-    shared: { registry: o.registry, systems: o.systems, clock: o.clock, secrets: createSecrets(o.secretKey, seed), disabled: o.disabled, actorMemory: o.actorMemory, keys: ring },
+    shared: { registry: o.registry, systems: o.systems, clock: o.worldClock ?? o.clock, realClock: o.clock, secrets: createSecrets(o.secretKey, seed), disabled: o.disabled, actorMemory: o.actorMemory, keys: ring },
     shards: o.shards ?? 0, mode: o.shardMode ?? 'worker', packs: o.packs ?? [], secretHex: o.secretKey.hex,
     keyHexes: () => Object.fromEntries([...keys].map(([id, k]) => [id, Buffer.from(k).toString('hex')])),
     ...(o.block ? { block: o.block } : {}),
