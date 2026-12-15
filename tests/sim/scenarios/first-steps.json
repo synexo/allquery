@@ -5,7 +5,7 @@
     { "send": "look", "expect": ["You open your eyes.", "Ulton Crags", "torn note"] },
     { "send": "read note", "expect": ["standing stones"] },
     { "send": "take note", "expect": ["You take the torn note."] },
-    { "send": "take note", "expect": ["You see no note here."] },
+    { "send": "take note", "expect": ["You already have the torn note."] },
     { "send": "inventory", "expect": ["torn note"] },
     { "send": "drop note", "expect": ["You put down the torn note."] },
     { "send": "where", "expect": ["sanctuary"] },

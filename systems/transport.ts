@@ -23,7 +23,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
-import { moveHooks } from '../engine/game.js';
+import { moveHooks, WALK_V, wayToward, walkHooks } from '../engine/game.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
@@ -31,6 +31,7 @@ import { realMsFor } from '../engine/clock.js';
 import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
+import { odds, sizeUp } from './combat.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
@@ -193,6 +194,7 @@ function destinations(c: GameContext, T: TransportDef) {
 function travel(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You go on foot.');
   const r = riding(c);
+  if (!r && c.version >= WALK_V) return walk(c, i);
   if (!r) return say('On foot, you go one way at a time. Ride something to travel far.');
   if (c.pos()[2] !== 0) return say('Not from under the ground.');
   const why = unfit(c, r.o);
@@ -209,6 +211,82 @@ function travel(c: GameContext, i: Intent): Line[] {
   c.player.turn += Math.max(1, Math.ceil(e.d / 8));
   const how = r.T.ability.includes('space') ? 'The ' + r.o.name + ' lifts, arcs over the world and sets you down at ' : r.T.ability.includes('air') ? 'You fly high over the land and come down at ' : 'You ride hard and come to ';
   return [{ t: 'text', s: how + e.name + '.' }, ...journalAdd(c, 'travel', 'Travelled to ' + e.name + ' by ' + r.o.name + '.'), ...c.describe(true)];
+}
+
+/** Version 28: how far a walk looks for places you know (cells), and the most steps one travel on foot takes. */
+export const WALK_REACH = 24, WALK_STEPS = 6;
+
+/** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
+ * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
+ * or the dark. Each step is an ordinary move (its hooks and dangers all apply); only the description is kept for the end. */
+function walk(c: GameContext, i: Intent): Line[] {
+  if (c.pos()[2] !== 0) return say('Not from under the ground. Go one way at a time here.');
+  const [x0, y0] = c.pos();
+  const words = i.text.toLowerCase().replace(/^to\s+/, '').replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  const places = c.world.places.near(x0, y0, 1).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && e.d <= WALK_REACH && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists)
+    .map((e) => ({ name: e.name, at: e.x + ',' + e.y + ',0' }));
+  const ways = walkHooks.flatMap((h) => h(c)).filter((w) => w.at !== c.key());
+  const all = [...ways, ...places];
+  const fits = (n: string) => { const ws = n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean); return words.every((w) => ws.includes(w) || ws.some((v) => v.startsWith(w) && w.length >= 3)) || ws.every((w) => words.includes(w)); };
+  const t = words.length ? all.find((e) => fits(e.name)) : ways[0];
+  if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
+  const [tx, ty] = t.at.split(',').map(Number) as [number, number];
+  const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [];
+  const darkAtStart = c.lightHere() === 'dark';
+  let why = '';
+  for (let n = 0; n < WALK_STEPS; n++) {
+    const [x, y, z] = c.pos();
+    if (x === tx && y === ty) break;
+    const ex = c.world.exits(x, y, z);
+    // the way around a coast or a thicket, never a step that only leads back (version 28)
+    const dir = wayToward(c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
+    // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
+    const next = ex[dir]!.to!;
+    const foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour) && (odds(c, k) ?? 1) < 0.6);
+    if (foe) {
+      const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'walk.ahead')?.options[0];
+      const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;
+      if (ph) { happened.push({ t: 'text', s: ph.replace('{it}', an(foe.def.word)).replace('{dir}', dname) }); const sz = sizeUp(c, foe); if (sz) happened.push({ t: 'text', s: sz }); }
+      if (!went.length) return happened;
+      break;
+    }
+    const before = c.key();
+    const res = c.move(dir, true);
+    if (c.key() === before) { happened.push(...res); break; }
+    been.add(c.key());
+    went.push(c.registry.require<{ name: string } & Entry>('directions', dir).name);
+    const extra = res.slice(1);
+    // leaving an old fight behind is said, but it doesn't stop the walk
+    const leave = (c.registry.get<{ id: string; options: string[] }>('phrases', 'fight.leave')?.options ?? []).map((o) => new RegExp('^' + o.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{it}', '.+') + '$'));
+    const halts = extra.filter((l) => !('s' in l && leave.some((r) => r.test(String(l.s)))));
+    happened.push(...extra);
+    if (halts.length) break;
+    const [nx, ny, nz] = c.pos(), rm = c.world.room(nx, ny, nz);
+    if (c.actorHere() || c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).length || rm.settlement && !c.world.room(x, y, z).settlement || !darkAtStart && c.lightHere() === 'dark') break;
+  }
+  if (!went.length) return happened.length ? happened : say(why || 'You are already there.');
+  const there = c.pos()[0] === tx && c.pos()[1] === ty;
+  // runs of one way read as a count: "west three times and north twice"
+  const runs: string[] = [], times = ['', '', ' twice', ' three times', ' four times', ' five times', ' six times'];
+  for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
+  const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
+  const head = 'You walk ' + path + (there ? ' and come to ' + t.name + '.' : ', on your way to ' + t.name + '.');
+  return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...c.describe(false)];
+}
+
+/** The nearest town you know within a walk, as a place travel to takes. Reads only. */
+function knownTown(c: GameContext): { name: string; d: number } | null {
+  const [x, y] = c.pos();
+  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= WALK_REACH && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  return e ? { name: e.name, d: e.d } : null;
+}
+
+/** Version 28: in the dark outdoors with no light, the way to the nearest town you know, whose streets are lit. */
+function darkWay(c: GameContext): Line[] {
+  if (c.version < WALK_V || c.pos()[2] !== 0 || c.world.room(...c.pos()).settlement || c.lightHere() !== 'dark') return [];
+  const t = knownTown(c), ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'dark.town')?.options[0];
+  return t && ph ? [{ t: 'suggest', s: ph.replace('{town}', t.name), opts: ['travel to ' + t.name.toLowerCase()] }] : [];
 }
 
 /** Transports a town sells: those whose genres include the town's. */
@@ -250,7 +328,7 @@ export const transportSystem: System = {
   actions: { ride, dismount: (c) => dismount(c), refuel: (c) => refuel(c), travel },
   present(c) {
     const r = v5(c) ? riding(c) : null;
-    if (!r) return [];
+    if (!r) return darkWay(c);
     const n = fuelOf(c, r.o, r.T);
     return [{ t: 'dim', s: 'You are riding your ' + r.o.name + (r.T.max ? (r.o.tags.includes('mount') ? ' (strength ' : ' (fuel ') + n + ' of ' + r.T.max + ').' : '.') }];
   },

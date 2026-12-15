@@ -478,6 +478,19 @@ Read it all before changing anything. When you learn something the next session 
 - **Creature art**: from `CREATURE_ART_V = 27` the art kit picks the newest part that names a creature
   (engine/art/kit.ts), so a later pack can give a creature its own shape without changing older pictures.
 
+## How the world works (stage 28, generator v28: walking and company)
+
+- **Version gates** as before: games at `version >= 28` walk on foot with `travel to` (`WALK_V`; `walk` in
+  systems/transport.ts). A walk is a loop of ordinary `c.move(d, true)` steps (quiet: no description until the end), so
+  every move hook still applies; anything a hook says stops the walk (except leaving an old fight). The way is
+  `wayToward` (engine/game.ts), a search over the region's rooms that never steps further away; the step shown on the way
+  uses it too, so the cue and the walk agree. Don't widen the search past the next region's edge: it would pin regions. Places the game is showing the way to come from
+  `walkHooks` (engine/game.ts), which must only read. A walk stops short of a creature ahead that would fight and is more
+  than a fair match (`odds` in systems/combat.ts, the same arithmetic as the sizing-up line).
+- **Followers**: `followHooks` (engine/game.ts) name who walks with the player; the picture draws them in `players`, the
+  picture's words name them, and they light the way (`lightHere`, never for `own`). A hook must only read.
+- **Descriptions**: from `PARA_V` what systems' `describe` adds is a second text line, not part of the first.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -656,6 +669,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |
 | Gentle game near towns, fights you can follow, creature shapes, map key (version 27) | `tests/hunt.test.ts` | you change how common creatures are, what a blow says, how a creature runs, or which part draws a creature |
+| Walking in one go, followers drawn and lighting the way, plurals (version 28) | `tests/walk.test.ts` | you change how a walk chooses its way or where it stops, who walks with the player, or how names are matched |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 

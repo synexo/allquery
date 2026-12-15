@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 51 entries. [All kinds](README.md).
+Kind `phrases`: 59 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `phrases`: 51 entries. [All kinds](README.md).
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 
 ## Fields
 
@@ -32,10 +33,14 @@ Kind `phrases`: 51 entries. [All kinds](README.md).
 | [aim.point](phrases.md#aim-point) |  | v25 |
 | [aim.quest](phrases.md#aim-quest) |  | v26 |
 | [aim.step](phrases.md#aim-step) |  | v26 |
+| [aim.walk](phrases.md#aim-walk) |  | v28 |
 | [aim.way](phrases.md#aim-way) |  | v26 |
+| [arrive.give](phrases.md#arrive-give) |  | v28 |
+| [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
+| [dark.town](phrases.md#dark-town) |  | v28 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
 | [dlg.costume.healer](phrases.md#dlg-costume-healer) |  | v2 |
@@ -56,6 +61,8 @@ Kind `phrases`: 51 entries. [All kinds](README.md).
 | [dlg.unknown](phrases.md#dlg-unknown) |  | v2 |
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
+| [fight.leave](phrases.md#fight-leave) |  | v28 |
+| [follow.light](phrases.md#follow-light) |  | v28 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
@@ -73,7 +80,9 @@ Kind `phrases`: 51 entries. [All kinds](README.md).
 | [size.fair](phrases.md#size-fair) |  | v26 |
 | [size.hard](phrases.md#size-hard) |  | v26 |
 | [size.wary](phrases.md#size-wary) |  | v26 |
+| [town.music](phrases.md#town-music) |  | v28 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
+| [walk.ahead](phrases.md#walk-ahead) |  | v28 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
@@ -119,6 +128,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 - **options**: You could try: go {dir}, toward {who}.
 
+<a id="aim-walk"></a>
+
+### aim.walk
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: You could try: go {dir}, toward {who}, or travel to {who} in one go.
+
 <a id="aim-way"></a>
 
 ### aim.way
@@ -126,6 +143,22 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 - **options**: On your way: {who} is {where}.
+
+<a id="arrive-give"></a>
+
+### arrive.give
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: {who} is here. You could try: {cmd}.
+
+<a id="arrive-talk"></a>
+
+### arrive.talk
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: {who} is here. You could try: {cmd}, to talk terms.
 
 <a id="ask-unknown"></a>
 
@@ -150,6 +183,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v24. Pack **core** (`packs/text/night-v24.json`).
 
 - **options**: It is too dark to see much, only dim shapes. A light would help: outfitters in towns sell one.
+
+<a id="dark-town"></a>
+
+### dark.town
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: You could try: travel to {town}, where the streets are lit.
 
 <a id="dlg-costume-currency"></a>
 
@@ -311,6 +352,22 @@ Since v2. Pack **core** (`packs/text/dialogue.json`).
 
 - **options**: Water? The {water} is just to the {dir}., There is the {water}, just to the {dir}. Drink your fill.
 
+<a id="fight-leave"></a>
+
+### fight.leave
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: You break off the fight and leave {it} behind., You back away from {it} and get clear.
+
+<a id="follow-light"></a>
+
+### follow.light
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: {who} is with you, holding up a lantern against the dark.
+
 <a id="guide-back"></a>
 
 ### guide.back
@@ -447,6 +504,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 - **options**: It will run if you go for it.
 
+<a id="town-music"></a>
+
+### town.music
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: As the light goes, you hear {music}.
+
 <a id="trap-sign"></a>
 
 ### trap.sign
@@ -454,6 +519,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 Since v25. Pack **core** (`packs/text/aim-v25.json`).
 
 - **options**: Careful: the floor the way {dir} looks disturbed, as if something were set there., Careful: there are scuff marks and a glint of wire the way {dir}., Careful: something about the way {dir} is wrong. Searching there first would be wise.
+
+<a id="walk-ahead"></a>
+
+### walk.ahead
+
+Since v28. Pack **core** (`packs/text/walk-v28.json`).
+
+- **options**: You stop: {it} is just ahead to the {dir}.
 
 <a id="wound-bad"></a>
 
