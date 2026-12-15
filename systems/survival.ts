@@ -15,8 +15,10 @@ import type { SeasonDef, HistoryDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
 import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
-import { cap, list } from '../engine/text.js';
-import { ownsHere, pastDream, takeCure } from './society.js';
+import { cap, list, theWord } from '../engine/text.js';
+import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
+/** Version 31: status names an illness the player has, and what would ease it. */
+export const ILL_SHOWN_V = 31;
 import { currencyOf, playerAccount, money } from '../engine/economy.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
@@ -135,7 +137,9 @@ function describe(c: GameContext): string[] {
   if (z === 0) {
     const [rx, ry] = c.world.regionCoords(x, y);
     const w = c.calendar.weather(rx, ry, c.clock.now());
-    if (w) out.push(pick(c.world.streamFor('weather', c.key(), 'line:' + w.id), w.lines));
+    // version 31: rain and storms over a snowfield fall as sleet and blizzard
+    const coldHere = c.version >= ILL_SHOWN_V && w && ['rain', 'storm'].includes(w.id) && c.world.biomeDef(c.world.room(x, y, z).biome).tags?.includes('cold');
+    if (w) out.push(pick(c.world.streamFor('weather', c.key(), 'line:' + w.id), coldHere ? c.world.phrases('weather.cold.' + w.id) : w.lines));
     const s = c.calendar.season(c.clock.now());
     if (s && w?.id === 'clear') out.push(pick(c.world.streamFor('season', c.key(), s.id), (s as SeasonDef).lines));
   }
@@ -251,6 +255,9 @@ export function status(c: GameContext): Line[] {
   const needs = [needWord(b.hunger, ['fed', 'peckish', 'hungry', 'starving']), needWord(b.thirst, ['watered', 'thirsty', 'parched', 'desperate for water']), needWord(b.fatigue, ['fresh', 'weary', 'tired', 'exhausted'])];
   if (b.cold >= 30) needs.push(b.cold >= 60 ? 'freezing' : 'cold');
   out.push({ t: 'text', s: cap(list(needs)) + '.' });
+  // version 31: an illness shows here, with what would ease it
+  const ill = c.version >= ILL_SHOWN_V ? playerIllness(c) : null;
+  if (ill) out.push({ t: 'text', s: 'You are sick with ' + theWord(ill.word) + '. ' + (ill.cure.includes('medicine') ? 'Medicine would ease it: a healer or a herbalist may have some.' : 'Something ' + list(ill.cure) + ' would ease it.') });
   out.push({ t: 'dim', s: 'Body ' + st.body + ', mind ' + st.mind + ', will ' + st.will + ', reflex ' + st.reflex + ', presence ' + st.presence + '.' });
   const sk = reg.all('skills').map((s) => ({ s, l: skillLevel(reg, p, s.id) })).filter((x) => x.l > 0);
   if (sk.length) out.push({ t: 'dim', s: 'Skills: ' + list(sk.map((x) => (x.s as { word?: string }).word + ' ' + x.l)) + '.' });

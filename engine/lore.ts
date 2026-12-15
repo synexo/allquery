@@ -23,6 +23,8 @@ import { stream, draw, pick, pickWeighted, int } from './streams.js';
 export const LORE_V = 5;
 /** Version 28: a legend that forgot a name still reads whole ("the pirate fleet under someone"). */
 export const NAMELESS_V = 28;
+/** Version 31: a forgotten name says it was forgotten ("under someone whose name is lost"), so it never reads as a blank. */
+export const LOST_NAME_V = 31;
 /**
  * Hooks the lore system sets, so older systems can hand over in version 5
  * games without importing it: core SEARCH tries `search` first, people try
@@ -139,9 +141,10 @@ export function createLore(d: LoreDeps) {
       const name = H ? d.nameFrom(H.names, stream(S, 'history', h.id, 'name')) : '';
       if (name) {
         const re = (p: string, f = 'g') => new RegExp(p.replace('NAME', name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), f);
-        text = text.replace(re(', NAME,'), '').replace(re('(^|\\band |\\bby |\\bof |, )NAME\\b'), '$1someone');
+        const who = v >= LOST_NAME_V ? 'someone whose name is lost' : 'someone';
+        text = text.replace(re(', NAME,'), '').replace(re('(^|\\band |\\bby |\\bof |, )NAME\\b'), '$1' + who);
         // version 28: after any other word that needs a name ("the fleet under NAME"), someone, not a gap
-        if (v >= NAMELESS_V) text = text.replace(re('(\\b(?:under|with|against|for|to|from|beside|after|before|led) )NAME\\b'), '$1someone');
+        if (v >= NAMELESS_V) text = text.replace(re('(\\b(?:under|with|against|for|to|from|beside|after|before|led) )NAME\\b'), '$1' + who);
         text = text.replace(re(' NAME\\b'), '');
       }
     }

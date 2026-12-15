@@ -221,6 +221,9 @@ export const WALK_REACH = 24, WALK_STEPS = 6;
 /** Version 30: a walk goes past creatures that would be easy for you (it stops for a fair match or worse), keeps out of
  * hazards when there is another way, and when it can't move at all it offers the way to face what is ahead or go around it. */
 export const CLEAR_WALK_V = 30;
+/** Version 31: a walk goes on until it gets there or something stops it, and says what stopped it: the people of a
+ * town you walk through, the weather and a passing ache don't. */
+export const FAR_WALK_V = 31;
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
  * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
@@ -240,7 +243,11 @@ function walk(c: GameContext, i: Intent): Line[] {
   const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [];
   const darkAtStart = c.lightHere() === 'dark';
   let why = '';
-  for (let n = 0; n < WALK_STEPS; n++) {
+  const far = c.version >= FAR_WALK_V;
+  const told = (id: string, fill: Record<string, string> = {}) => { const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0]; return o ? Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), o) : ''; };
+  const startTown = c.world.room(x0, y0, 0).settlement?.id;
+  const passing = far ? ['front.in', 'front.out'].flatMap((id) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options ?? []) : [];
+  for (let n = 0; n < (far ? WALK_REACH : WALK_STEPS); n++) {
     const [x, y, z] = c.pos();
     if (x === tx && y === ty) break;
     const ex = c.world.exits(x, y, z);
@@ -275,11 +282,19 @@ function walk(c: GameContext, i: Intent): Line[] {
     const extra = res.slice(1);
     // leaving an old fight behind is said, but it doesn't stop the walk
     const leave = (c.registry.get<{ id: string; options: string[] }>('phrases', 'fight.leave')?.options ?? []).map((o) => new RegExp('^' + o.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{it}', '.+') + '$'));
-    const halts = extra.filter((l) => !('s' in l && leave.some((r) => r.test(String(l.s)))));
+    // version 31: the weather changing and a passing ache are told, and the walk goes on
+    const halts = extra.filter((l) => !('s' in l && leave.some((r) => r.test(String(l.s)))) && !(far && (l.t === 'dim' || passing.includes(String(l.s)))));
     happened.push(...extra);
     if (halts.length) break;
     const [nx, ny, nz] = c.pos(), rm = c.world.room(nx, ny, nz);
-    if (c.actorHere() || c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).some((k) => c.version < CLEAR_WALK_V || worthStopping(c, k)) || rm.settlement && !c.world.room(x, y, z).settlement || !darkAtStart && c.lightHere() === 'dark') break;
+    const who = c.actorHere(), beast = c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).find((k) => c.version < CLEAR_WALK_V || worthStopping(c, k));
+    const intoTown = rm.settlement && !c.world.room(x, y, z).settlement && !(far && rm.settlement.name === t.name), darkNow = !darkAtStart && c.lightHere() === 'dark';
+    // version 31: the people of the town you set out from, or walk through, don't stop you; someone met in the wild does
+    const person = who && (!far || !rm.settlement || rm.settlement.id !== startTown && !c.world.room(x, y, z).settlement);
+    if (person || beast || intoTown || darkNow) {
+      if (far && !(nx === tx && ny === ty)) why = beast ? told('walk.stop.beast', { it: an(beast.def.word) }) : intoTown ? told('walk.stop.town', { town: rm.settlement!.name }) : darkNow ? told('walk.stop.dark') : told('walk.stop.person', { who: who!.name });
+      break;
+    }
   }
   if (!went.length) return happened.length ? happened : say(why || 'You are already there.');
   const there = c.pos()[0] === tx && c.pos()[1] === ty;
@@ -288,6 +303,8 @@ function walk(c: GameContext, i: Intent): Line[] {
   for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   const head = 'You walk ' + path + (there ? ' and come to ' + t.name + '.' : ', on your way to ' + t.name + '.');
+  // version 31: a walk cut short says why
+  if (far && !there && !why) why = told('walk.stop.far');
   return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...c.describe(false)];
 }
 

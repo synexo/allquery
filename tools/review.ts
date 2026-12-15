@@ -16,6 +16,7 @@
 import { loadRegistry } from './packs.js';
 import { encodePng } from './png.js';
 import type { BuiltSample, Turn } from './samples.js';
+import { PROMISES } from './samples.js';
 import { artKit, renderScene, PIXEL_W, PIXEL_H, type Message } from '../engine/index.js';
 import { Canvas, stamp, type RGB } from '../engine/art/sprite.js';
 import { HUE_WORDS, thingPaint, type Scene4 } from '../engine/art/scene.js';
@@ -93,6 +94,7 @@ const STATUS = /^(?:status|stats|me|score|body|health|hp)$/i;
 const DARK = /too dark to (?:make anything out|see)/i;
 
 const first = <T>(xs: T[]): T | undefined => xs[0];
+/** Round 7: what each sample's blurb promises, as the commands its shown window should hold. */
 /** Round 6: weather that covers the sky, its words, and lines that hold only by day. */
 const COVER_IDS = new Set(['cloud', 'rain', 'storm', 'fog', 'snow', 'ashfall', 'spell-wind', 'neon-rain', 'acid-drizzle', 'dust-storm', 'squall', 'smog', 'omen-storm', 'witching-fog', 'sorcerous-gale', 'static-storm']);
 const COVERED = /low cloud|grey lid|rain (?:falls|is coming)|storm lashes|thick fog|snow is falling|drizzle|smog hangs|squall/i;
@@ -524,7 +526,7 @@ export const CHECKS: Check[] = [
     run(s) {
       const bad: { t: Turn; x: string }[] = [];
       for (const t of s.turns) for (const x of t.result.messages.flatMap((m) => (m.kind === 'text' && m.style !== 'pre' && m.style !== 'art' ? [m.text] : []))) {
-        if (/\b(the|a|an|to|of) \1\b/i.test(x) || /\b[Aa]n? (?:[a-z]+ )?(?:berries|leaves|coins|seeds|scraps)\b/.test(x) || /\bThere is [a-z]+(?:ies|es)\b for/.test(x) || /^[a-z]/.test(x)) bad.push({ t, x });
+        if (/\b(the|a|an|to|of) \1\b/i.test(x) || /\b[Aa] (?![Oo]ne\b|[Uu](?:ni|s[eu]|r)|[Ee]u)[aeiouAEIOU][a-z]/.test(x) || /\b[Aa]n? (?:[a-z]+ )?(?:berries|leaves|coins|seeds|scraps)\b/.test(x) || /\bThere is [a-z]+(?:ies|es)\b for/.test(x) || /^[a-z]/.test(x)) bad.push({ t, x });
       }
       return bad.length ? [{ check: 'grammar', owner: 'game', turn: s.no(bad[0]!.t), count: bad.length, say: `${plural(bad.length, 'line')} with a slip, like "${bad[0]!.x.slice(0, 70)}".` }] : [];
     },
@@ -582,6 +584,91 @@ export const CHECKS: Check[] = [
         n++; at ||= s.no(t);
       }
       return n >= 3 ? [{ check: 'hidden-exit', owner: 'game', turn: at, count: n, say: `${plural(n, 'room')} list a way down the words never mention.` }] : [];
+    },
+  },
+  {
+    id: 'placeholder', since: 7, about: 'No line reads like a blank left unfilled: "the fleet under someone", "and someone was never found", braces or a missing value.',
+    run(s) {
+      const bad: { t: Turn; x: string }[] = [];
+      for (const t of s.turns) for (const m of t.result.messages) {
+        if (m.kind !== 'text' || m.style === 'pre') continue;
+        if (/\b(?:under|by|of|against|led by|and) someone\b(?!'s| (?:who|whose|else|long ago))|\bsomeone was never\b|\{[a-z]+\}|\bundefined\b|\bNaN\b|\bnull\b/.test(m.text)) bad.push({ t, x: m.text });
+      }
+      return bad.length ? [{ check: 'placeholder', owner: 'game', turn: s.no(bad[0]!.t), count: bad.length, say: `${plural(bad.length, 'line')} read like a blank left unfilled, like "${bad[0]!.x.slice(0, 80)}".` }] : [];
+    },
+  },
+  {
+    id: 'event-as-tip', since: 7, about: 'A tip tells the player what they could do. Something that happens (a trap you stop short of, coming home) is told as an event, not dressed as a tip.',
+    run(s) {
+      const bad: { t: Turn; x: string }[] = [];
+      for (const t of s.turns) for (const x of s.texts(t, 'hint')) {
+        if (/\b(?:type|try|go|ask|tell|find|take|use|look|walk|head|you could|press|tap|follow|buy|sell|help|reflect|examine|talk|say|keep|carry|come|sleep|eat|drink|rest|wait|search|read|light|get|show|return|see|check)\b/i.test(x)) continue;
+        bad.push({ t, x });
+      }
+      return bad.length ? [{ check: 'event-as-tip', owner: 'game', turn: s.no(bad[0]!.t), count: bad.length, say: `${plural(bad.length, 'happening')} shown as a tip, like "${bad[0]!.x.slice(0, 80)}".` }] : [];
+    },
+  },
+  {
+    id: 'dark-alt', since: 7, about: 'Where it is too dark to see, the picture in words (for screen readers) is just as dark: it lists no things, people or creatures.',
+    run(s) {
+      let n = 0, at = 0;
+      for (const t of s.turns) {
+        if (!DARK.test(s.all(t))) continue;
+        const m = t.result.messages.find((x) => x.kind === 'scene');
+        if (m && m.kind === 'scene' && /In it:| stands there| there too/.test(m.alt)) { n++; at ||= s.no(t); }
+      }
+      return n ? [{ check: 'dark-alt', owner: 'game', turn: at, count: n, say: `${plural(n, 'dark room')} whose words for screen readers still list what is there.` }] : [];
+    },
+  },
+  {
+    id: 'unseen-illness', since: 7, about: 'An illness the player is told about ("the marsh fever drags at you") shows when they ask how they are.',
+    run(s) {
+      let ill: string | null = null, n = 0, at = 0;
+      for (const t of s.turns) {
+        const a = s.all(t), m = /The ([a-z ]+?) drags? at you\./.exec(a);
+        if (m) ill = m[1]!;
+        if (/\b(?:you are|you feel) (?:well again|better)|recover|cured\b/i.test(a)) ill = null;
+        if (ill && STATUS.test(t.input.trim()) && !a.toLowerCase().includes(ill.split(' ').pop()!)) { n++; at ||= s.no(t); }
+      }
+      return n ? [{ check: 'unseen-illness', owner: 'game', turn: at, count: n, say: `${plural(n, 'status')} left out an illness the player had been told about.` }] : [];
+    },
+  },
+  {
+    id: 'junk-word', since: 7, about: 'The bot doesn\'t build commands out of stray words ("buy here", "sell in", "buy try"), or sell what it isn\'t carrying.',
+    run(s) {
+      const bad: Turn[] = [];
+      for (const t of s.turns) {
+        const i = t.input.trim().toLowerCase();
+        if (/^(?:buy|sell|take|examine|load|give|train|learn|ask about|talk to) (?:here|there|somewhere|a|an|the|in|on|try|it|to|of|and|you|this|that|what|now|out|up)$/.test(i)) bad.push(t);
+        else if (/^sell /.test(i) && /^You aren't carrying|^You have no /m.test(s.all(t))) bad.push(t);
+      }
+      return bad.length >= 2 ? [{ check: 'junk-word', owner: 'bot', turn: s.no(bad[0]!), count: bad.length, say: `${plural(bad.length, 'command')} made of stray words or selling what isn't carried, like "${bad[0]!.input}".` }] : [];
+    },
+  },
+  {
+    id: 'bare-again', since: 7, about: 'Told "Load what? Here you can load food…", the bot answers with one of the options, not the bare word again.',
+    run(s) {
+      let n = 0, at = 0;
+      const asked = new Map<string, number>();
+      for (let i = 0; i < s.turns.length; i++) {
+        const t = s.turns[i]!, w = t.input.trim().toLowerCase();
+        if (/^[a-z]+$/.test(w) && new RegExp('^' + w + ' (?:what|whom|which|where)\\b', 'im').test(s.all(t))) {
+          const last = asked.get(w);
+          if (last !== undefined && i - last <= 20) { n++; at ||= s.no(t); }
+          asked.set(w, i);
+        }
+      }
+      return n ? [{ check: 'bare-again', owner: 'bot', turn: at, count: n, say: `${plural(n, 'time')} the bot typed a bare word again after the game had named what could follow it.` }] : [];
+    },
+  },
+  {
+    id: 'promise', since: 7, about: 'The page shows what its blurb promises: a trader trades, a courtier goes to court. Each sample names the commands its window should hold.',
+    run(s) {
+      const def = PROMISES[s.slug];
+      if (!def) return [];
+      const done = (t: Turn) => !s.texts(t).some((x) => FUMBLE.test(x) || /^There is nobody here|^Nobody here|^You can't|^You have nothing/.test(x));
+      const missing = def.filter(([, re]) => !s.turns.some((t) => re.test(t.input.trim()) && done(t)));
+      return missing.length ? [{ check: 'promise', owner: 'bot', turn: 1, count: missing.length, say: `The blurb promises ${missing.map(([w]) => w).join(', ')}, and the turns shown have none of it.` }] : [];
     },
   },
 ];

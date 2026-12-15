@@ -515,6 +515,19 @@ Read it all before changing anything. When you learn something the next session 
   hazards (`CLEAR_WALK_V`); a guide step's hint comes at most `TOLD_MAX` times; the way to a lit town in the dark comes
   once per `DARK_AGAIN` turns; prose lines start with a capital and "the the" is mended.
 
+## How the world works (stage 31, generator v31: merchants, walks that say why, words that hold in the cold)
+
+- **Version gates** as before: games at `version >= 31` (`MERCHANT_V`, `TOLD_V` in systems/society.ts, `FAR_WALK_V` in
+  systems/transport.ts, `ILL_SHOWN_V` in systems/survival.ts, `DARK_ALT_V` and `TIDY_V` in engine/game.ts, `LOST_NAME_V`
+  in engine/lore.ts).
+- **Merchants and shops**: `merchantWares(c)` lists what merchants here sell with taps; `town.buy` asks `merchantBuy`
+  first, and freight's `load` hands "buy ..." to a merchant who sells it. A street with no shop says who keeps one
+  (`shopWay` in town.ts). A list the player picks from should come with taps (`suggest` with `opts`).
+- **Walks** stop only for a reason and say it (`walk.stop.*` phrases). A new reason to stop a walk needs a phrase.
+- **Cold**: `fit.warm` phrases fail on a biome tagged `cold` or under frost or snow; rain and storm over a cold biome read
+  `weather.cold.<id>`. A new weather line that can't hold in the cold needs a cold variant.
+- **Things that happen are events** (`t: 'event'`), not hints: a hint tells the player what they could do.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -542,7 +555,8 @@ Read it all before changing anything. When you learn something the next session 
 - `npm run samples` (`tools/samples.ts`, `scripts/samples.ts`) has bots from `tools/sim.ts` play the worlds in
   `SAMPLES` and writes each run as a mobile-friendly page (the command, then exactly what the game sent back, pictures
   drawn with `renderScene`/`renderArt`), plus an index, into `./samples` (git-ignored). Each page shows the liveliest
-  `shown` turns of `played` (most different commands, fewest fumbles), after the opening turn.
+  `shown` turns of `played` (most different commands, fewest fumbles, and what its blurb promises: `PROMISES`), after
+  the opening turn. A new sample names its promised commands in `PROMISES`; the review's `promise` check reads them.
 - The runs use the sim's manual clock and its public test key (`SIM_SECRET`), so they are deterministic and show no
   live server's secret layer. They change only when the game does.
 - They are published, not checked in: the site build (`.github/workflows/wiki.yml`) runs
@@ -690,6 +704,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Provisions: food and drink in every shop of a new town | `tests/provisions.test.ts` | you add a genre with towns, a shop its townsfolk keep, or change what every shop sells |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Words that hold, weather fronts, motifs, creatures seen as you strike, tips at most three times (version 30) | `tests/round30.test.ts` | you add a room line that holds only some of the time, anything drawn from the room's words, or a tip the game repeats |
+| Merchants' wares, a shop's way, taps to buy and load, dark pictures in words, no blanks (version 31) | `tests/round31.test.ts` | you add a list the player picks from, a merchant or shop rule, or a line that names a person who may be unknown |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |

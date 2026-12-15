@@ -36,14 +36,24 @@ export interface SampleDef {
   hour: number;
 }
 
+/** What each page's blurb promises, as commands its window should hold (round 7). The window is chosen to hold them, and the review checks it does. */
+export const PROMISES: Record<string, [string, RegExp][]> = {
+  'market-day': [['selling', /^sell\b/i], ['buying', /^buy\b/i], ['loading freight', /^load\b/i]],
+  'court-and-companions': [['tongues', /^(?:learn|study|tongues)\b/i], ['brews', /^(?:brews?|drink|mix)\b/i], ['the court', /^(?:court|petition|stand|honours)\b/i]],
+  'a-working-life': [['work', /^(?:work|job)\b/i], ['talk', /^(?:talk|ask)\b/i], ['sleep', /^(?:sleep|rest)\b/i]],
+  'gods-and-spells': [['spells', /^(?:learn|cast|spells)\b/i], ['prayer', /^pray\b/i]],
+  'going-down': [['the way to a dungeon', /^where is\b/i], ['going down', /^(?:go )?d(?:own)?$/i], ['a fight', /^(?:attack|fight|hit)\b/i]],
+  'making-a-start': [['searching', /^search\b/i], ['asking the way', /^where is\b/i], ['work', /^(?:work|job)\b/i]],
+};
+
 /** The sessions on the site. Change a seed or a bot here to get a fresh adventure. */
 export const SAMPLES: SampleDef[] = [
   { slug: 'first-hour', title: 'A first hour', seed: 'allquery-1', bot: 'guided', played: 100, shown: 100, hour: 8,
     blurb: 'A newcomer who reads only the text, follows the tips and taps the suggestions, starting out in a steam-age town.' },
   { slug: 'making-a-start', title: 'Making a start', seed: 'river', bot: 'adventurer', played: 400, shown: 100, hour: 10,
     blurb: 'A goal-driven player on the edge of a cyberpunk country: searching for supplies, asking the way to town and looking for work.' },
-  { slug: 'market-day', title: 'Market day', seed: 'hollow', bot: 'trader', played: 400, shown: 100, hour: 12,
-    blurb: 'A trader in a green, sun-powered country who gathers what they find, sells it in town, buys and loads freight.' },
+  { slug: 'market-day', title: 'Market day', seed: 'spice', bot: 'trader', played: 400, shown: 100, hour: 12,
+    blurb: 'A trader in a rain-soaked neon sprawl who gathers what they find, sells it in town, buys from passing merchants and loads freight.' },
   { slug: 'a-working-life', title: 'A working life', seed: 'violet', bot: 'worker', played: 400, shown: 100, hour: 7,
     blurb: 'A worker in a walled scrap town of the wastes who takes jobs, talks to the locals, sleeps it off and saves for a house.' },
   { slug: 'gods-and-spells', title: 'Gods and spells', seed: 'lantern', bot: 'mage', played: 400, shown: 100, hour: 19,
@@ -71,7 +81,7 @@ const dark = (t: Turn) => t.result.messages.some((m) => m.kind === 'text' && /to
  * The window of `shown` turns (after the opening) that shows the most of the game: the most kinds of command,
  * people talking, things happening and new places, with few fumbles, dark views or walks back and forth.
  */
-export function liveliest(turns: Turn[], shown: number): number {
+export function liveliest(turns: Turn[], shown: number, promised: RegExp[] = []): number {
   const rest = turns.length - 1;
   if (rest <= shown) return 1;
   let best = 1, bestScore = -Infinity;
@@ -83,7 +93,9 @@ export function liveliest(turns: Turn[], shown: number): number {
     const places = new Set(win.map((t) => t.result.status.x + ',' + t.result.status.y + ',' + t.result.status.z));
     const steps = win.filter((t) => MOVE.test(t.input.trim())).length;
     const score = acts.size + 2 * verbs.size - 3 * win.filter(fumbled).length + 2 * win.filter(talked).length
-      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - steps - Math.max(0, steps - 2 * places.size);
+      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - steps - Math.max(0, steps - 2 * places.size)
+      // round 7: a window that shows what the blurb promises (a trader selling, a delver going down) wins over one that doesn't
+      + 25 * promised.filter((re) => win.some((t) => re.test(t.input.trim()) && !fumbled(t))).length;
     if (score > bestScore) { best = s; bestScore = score; }
   }
   return best;
@@ -190,7 +202,7 @@ async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>,
   const turns: Turn[] = [];
   const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, heed: true, startHour: def.hour, ...(botSeed !== undefined ? { botSeed } : {}), record: (n, input, result) => { turns.push({ n, input, result }); } });
   if (report.failures.length) throw new Error('Sample "' + def.slug + '" broke the game: ' + report.failures.join('; '));
-  const start = liveliest(turns, def.shown);
+  const start = liveliest(turns, def.shown, (PROMISES[def.slug] ?? []).map(([, re]) => re));
   const shown = start === 1 ? turns.slice(0, def.shown) : [turns[0]!, ...turns.slice(start, start + def.shown)];
   let thumb: string | null = null, genre: string | null = null;
   const places = new Set<string>();

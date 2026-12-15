@@ -34,6 +34,10 @@ import { MOTIF_V } from './art/motifs.js';
 
 /** Version 30: room words that can't hold here now are left out; a covered sky shows no stars (packs/text/fit-v30.json). */
 export const FIT_V = 30;
+/** Version 31: in the dark the picture in words names nothing the eyes can't see. */
+export const DARK_ALT_V = 31;
+/** Version 31: small slips in the words, fixed ("an arcology"). */
+export const TIDY_V = 31;
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
 import { clampBody, limits, stats as lifeStats } from './life.js';
@@ -413,9 +417,12 @@ export function createGame(save: Save, opts: GameOptions) {
     const [x, y, z] = [rm.x, rm.y, rm.z], ph = phase(), lit = ph !== 'night', open = z === 0 && lit && ph !== 'dusk' && !covered(x, y);
     const fails = (id: string, holds: boolean) => !holds && W.phrases(id).some((p) => sentence.toLowerCase().includes(p));
     let sentence = '';
+    // version 31: "warm air" can't hold on a snowfield or in a frost
+    const chilly = () => W.biomeDef(rm.biome).tags?.includes('cold') || (z >= 0 && ['frost', 'snow'].includes(calendar.weather(...W.regionCoords(x, y), clock.now())?.id ?? ''));
     const bad = (sn: string) => {
       sentence = sn;
-      return fails('fit.day', lit) || fails('fit.sun', open) || fails('fit.town', !!rm.settlement) || fails('fit.road', !!rm.settlement || !!rm.road) || fails('fit.trees', TREES.has(rm.biome));
+      return fails('fit.day', lit) || fails('fit.sun', open) || fails('fit.town', !!rm.settlement) || fails('fit.road', !!rm.settlement || !!rm.road) || fails('fit.trees', TREES.has(rm.biome))
+        || version >= DARK_ALT_V && fails('fit.warm', !chilly());
     };
     // a sentence that fails keeps what comes before its last comma, if that holds alone ("You are among trees, light falling in patches.")
     const fit = (sn: string): string => {
@@ -499,7 +506,7 @@ export function createGame(save: Save, opts: GameOptions) {
     if (!G) return t;
     if (rm.settlement) {
       const st = rm.settlement;
-      if (st.square) t += ' ' + pick(W.streamFor('describe', rm.key, 'settlement'), G.settlement.lines) + ' This is ' + st.name + ', a ' + st.word + ' known for its ' + st.trade + '.';
+      if (st.square) t += ' ' + pick(W.streamFor('describe', rm.key, 'settlement'), G.settlement.lines) + ' This is ' + st.name + ', ' + (version >= TIDY_V ? an(st.word) : 'a ' + st.word) + ' known for its ' + st.trade + '.';
       else t += ' The houses of ' + st.name + ' stand close around you.';
     }
     if (rm.road) {
@@ -775,6 +782,8 @@ export function createGame(save: Save, opts: GameOptions) {
     if (rm.settlement) s += rm.settlement.square ? ', at the heart of ' + rm.settlement.name : ', among the houses of ' + rm.settlement.name;
     else if (rm.road) s += ', with a road running through';
     s += '.';
+    // version 31: where it is too dark to see, the words for the picture are dark too
+    if (version >= DARK_ALT_V && lightHere() === 'dark') return s + ' It is too dark to make out anything in it.';
     const objs = roomThings(key());
     if (objs.length) s += ' In it: ' + things(objs) + '.';
     if (actorIn(rm)) s += ' ' + actorIn(rm)!.name + ' stands there.';

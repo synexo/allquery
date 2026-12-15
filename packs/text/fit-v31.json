@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 31,
+  "description": "Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow.",
+  "entries": [
+    { "id": "walk.stop.beast", "options": ["You stop: {it} is just ahead."] },
+    { "id": "walk.stop.town", "options": ["You stop as you come into {town}."] },
+    { "id": "walk.stop.dark", "options": ["You stop: it is too dark to see the way on."] },
+    { "id": "walk.stop.person", "options": ["You stop: {who} is here."] },
+    { "id": "walk.stop.far", "options": ["You stop to get your bearings. The rest of the way is still ahead."] },
+    { "id": "fit.warm", "options": ["warm air", "warm breeze", "warm wind", "heat shimmers", "the heat", "sun-warmed", "baking", "sweltering"] },
+    { "id": "weather.cold.rain", "options": ["Sleet drives in sideways, half rain and half ice.", "A thin, freezing sleet is coming down."] },
+    { "id": "weather.cold.storm", "options": ["A blizzard howls across the snow; you can barely see.", "Wind drives the snow in blinding sheets."] }
+  ]
+}

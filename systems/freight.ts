@@ -29,6 +29,7 @@ import { list } from '../engine/text.js';
 import { riding } from './transport.js';
 import { townHere } from './production.js';
 import { sellHooks } from './town.js';
+import { merchantBuy, MERCHANT_V } from './society.js';
 
 export const FREIGHT_V = 13;
 /** Crates of one good a town takes in a day. */
@@ -98,10 +99,20 @@ function freight(c: GameContext): Line[] {
   const open = T.needs.filter((F) => taken(c, T.set, F.id, T.d) < TAKES);
   out.push({ t: 'text', s: open.length ? 'The town would pay for ' + list(open.map((F) => goodWord(c, F.id) + ' (' + money(T.offer(F), T.cur) + ')')) + '.' : T.needs.length ? 'The town has had all the freight it wants today.' : 'The town needs nothing it doesn\'t make.' });
   out.push({ t: 'dim', s: carrying });
+  // version 31: with room in the hold, the loads as taps (the cheapest first)
+  if (c.version >= 31 && T.makes.length && mine.length < holdOf(c)) {
+    const opts = [...T.makes].sort((a, b) => T.cost(a) - T.cost(b)).slice(0, 3).map((G) => 'load ' + goodWord(c, G.id));
+    out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });
+  }
   return out;
 }
 
 function load(c: GameContext, i: Intent): Line[] {
+  // version 31: "buy crate of charms" from a merchant standing here is buying, not loading freight
+  if (c.version >= MERCHANT_V && /^buy\b/i.test(i.raw)) {
+    const m = merchantBuy(c, i.raw.toLowerCase().split(/\s+/).slice(1).filter((w) => w && !['a', 'an', 'some', 'the'].includes(w)));
+    if (m) return m;
+  }
   if (!on(c)) return say('There is no cargo to load here.');
   const T = trade(c);
   if (!T) return say('Freight is loaded in towns, where it is made.');
@@ -109,7 +120,10 @@ function load(c: GameContext, i: Intent): Line[] {
   const F = named(c, i.text, T.makes) ?? (T.makes.length === 1 && !i.text.trim() ? T.makes[0]! : null);
   if (!F) {
     const other = named(c, i.text, freightDefs(c));
-    return say((other ? T.t.name + ' doesn\'t make ' + goodWord(c, other.id) + '. ' : 'Load what? ') + 'Here you can load ' + list(T.makes.map((G) => goodWord(c, G.id))) + '.');
+    const out = say((other ? T.t.name + ' doesn\'t make ' + goodWord(c, other.id) + '. ' : 'Load what? ') + 'Here you can load ' + list(T.makes.map((G) => goodWord(c, G.id))) + '.');
+    // version 31: the choices as taps
+    if (c.version >= 31) out.push({ t: 'suggest', s: 'You could try: ' + list(T.makes.map((G) => 'load ' + goodWord(c, G.id))).replace(/ and ([^,]*)$/, ' or $1') + '.', opts: T.makes.map((G) => 'load ' + goodWord(c, G.id)) });
+    return out;
   }
   if (crates(c).length >= holdOf(c)) return say(riding(c) ? 'Your ' + riding(c)!.o.name + ' is loaded as full as it goes.' : 'You can carry one crate on foot. A mount or a vehicle carries more.');
   const cost = T.cost(F), acct = playerAccount(c.player.id);

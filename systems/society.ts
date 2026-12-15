@@ -61,6 +61,8 @@ export const weekOf = (c: GameContext) => Math.floor(today(c) / 7);
 
 /** The laws in force where the player stands (settlement laws only inside a settlement). */
 /** "The marsh fever drags at you." / "The dread dreams drag at you." (a word may already start with "the"). */
+/** Version 31: what happens (a trap you stop short of, coming home) is told as an event, never as a tip. */
+export const TOLD_V = 31;
 export const symptomLine = (word: string): string => { const w = word.replace(/^the /, ''); return 'The ' + w + (/[^s]s$/.test(w) ? ' drag' : ' drags') + ' at you.'; };
 
 export function lawsHere(c: GameContext): Resolved<LawDef>[] {
@@ -321,7 +323,7 @@ function trapTick(c: GameContext): Line[] {
   const guard = c.version >= SIGN_V && c.player.signs?.[k] ? 4 : 0;
   const r = check(c.world.S, c.player.id, 'notice:' + k, c.player.turn, skillLevel(c.registry, c.player, 'perception') + (stats(c).will ?? 2) + guard, T.notice + 5);
   practise(c.registry, c.player, 'perception');
-  if (r.ok) { (c.player.traps ??= {})[k] = 1; return [{ t: 'hint', s: T.hidden + ' You stop short: ' + an(T.word) + '.' }]; }
+  if (r.ok) { (c.player.traps ??= {})[k] = 1; return [{ t: c.version >= TOLD_V ? 'event' : 'hint', s: T.hidden + ' You stop short: ' + an(T.word) + '.' }]; }
   c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' });
   return [{ t: 'text', s: T.sprung }, ...hurt(c, T.damage, T.word)];
 }
@@ -570,7 +572,7 @@ function pastTick(c: GameContext): Line[] {
   const rm = c.world.room(...c.pos());
   if (rm.settlement && rm.settlement.id === P.home.id && !knowsPast(c, 'home')) {
     learnPast(c, 'home');
-    out.push({ t: 'hint', s: 'You know this place. The shape of the roofs, the smell of the hearths: you were born in ' + P.home.name + '.' });
+    out.push({ t: c.version >= TOLD_V ? 'event' : 'hint', s: 'You know this place. The shape of the roofs, the smell of the hearths: you were born in ' + P.home.name + '.' });
     out.push(...journalAdd(c, 'past', 'Came home to ' + P.home.name + '.'));
   }
   const a = c.actorHere();
@@ -657,8 +659,10 @@ function travellerLine(c: GameContext, s: Seen, line?: 'talk'): string {
   const D = s.t.def as Resolved<TravellerDef>;
   const j = s.w.journey, g = c.world.room(...c.pos()).genre ?? 'wild';
   const beast = D.beast[g] ?? D.beast.wild ?? 'a pack';
-  const load = j.goods ? j.load + ' ' + plural(j.goods, j.load) : D.carries === 'faith' ? 'a staff and a shrine-token' : 'a satchel of letters';
-  const key = line ?? (s.w.phase === 'out' || s.w.phase === 'back' ? 'passing' : s.w.phase);
+  // version 31: a merchant's load is what they have left, not what they set out with
+  const n = j.goods && c.version >= MERCHANT_V ? c.travellers.goodsLeft(s.t, j.epoch).length : j.load;
+  const load = j.goods ? (n || 1) + ' ' + plural(j.goods, n || 1) : D.carries === 'faith' ? 'a staff and a shrine-token' : 'a satchel of letters';
+  const key = line ?? (s.w.phase === 'out' || s.w.phase === 'back' || (s.w.phase === 'trading' && j.goods && n === 0) ? 'passing' : s.w.phase);
   const tpl = (D.lines as Record<string, string>)[key] ?? D.lines.passing;
   const target = s.w.phase === 'back' || !j.dest ? s.t.home : j.dest;
   const [x, y] = c.pos();
@@ -675,18 +679,37 @@ function faithOf(c: GameContext, home: { x: number; y: number }): string {
   return g ? g.name : 'the old gods';
 }
 
+/** Version 31: a merchant who is selling here says what and for how much when you ask to buy or for wares. */
+export const MERCHANT_V = 31;
+const merchantPrice = (c: GameContext, goods: string): number => { const K = c.world.kindDef(goods); return Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2)); };
+/** What the merchants here have left to sell, with the command to buy it (empty before version 31). */
+export function merchantWares(c: GameContext): Line[] {
+  if (c.version < MERCHANT_V) return [];
+  const out: Line[] = [], opts: string[] = [];
+  for (const s of travellersHere(c)) {
+    const j = s.w.journey;
+    if (!j.goods || s.w.phase === 'robbed' || s.w.phase === 'home') continue;
+    const left = c.travellers.goodsLeft(s.t, j.epoch);
+    if (!left.length) continue;
+    out.push({ t: 'npc', s: s.t.name + ' has ' + left.length + ' ' + plural(j.goods, left.length) + ' to sell, at ' + money(merchantPrice(c, j.goods), localCurrency(c)) + ' each.' });
+    opts.push('buy ' + j.goods);
+  }
+  if (opts.length) out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });
+  return out;
+}
+
 /** Buy goods from a merchant here (town buy calls this when the words match their goods). */
 export function merchantBuy(c: GameContext, words: string[]): Line[] | null {
   if (!v4(c)) return null;
   for (const s of travellersHere(c)) {
     const j = s.w.journey;
     if (!j.goods || s.w.phase === 'robbed' || s.w.phase === 'home') continue;
-    if (!words.every((w) => j.goods!.includes(w) || w === 'goods')) continue;
+    // version 31: a plural names them too ("buy recipe cards")
+    if (!words.every((w) => j.goods!.includes(w) || w === 'goods' || (c.version >= MERCHANT_V && w.length > 3 && j.goods!.includes(w.replace(/e?s$/, ''))))) continue;
     const left = c.travellers.goodsLeft(s.t, j.epoch);
     if (!left.length) return say(s.t.name + ' has sold everything.');
-    const K = c.world.kindDef(j.goods);
     const cur = localCurrency(c);
-    const price = Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2));
+    const price = merchantPrice(c, j.goods);
     if (!pay(c, playerAccount(c.player.id), actorAccount(s.t.id), price, cur, 'goods ' + left[0])) return say(s.t.name + ' wants ' + money(price, cur) + ' for ' + an(j.goods) + '. You can\'t pay that.');
     // spawned where you stand and handed over (a spawn straight into a pack is never listed in it)
     c.record({ op: 'spawn', id: left[0]!, kind: j.goods, at: c.key(), v: c.version, source: 'trade:' + s.t.id });

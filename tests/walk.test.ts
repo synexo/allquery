@@ -22,7 +22,8 @@ describe('walking in one go (version 28)', () => {
   it('travel to a place you know walks toward it and stops by the limit', () => {
     let walked = false;
     for (let s = 0; s < 20 && !walked; s++) {
-      const { game } = newGame('walk-' + s);
+      // version 31 walks further (tests/round31.test.ts); this is the version 28 to 30 limit
+      const { game } = newGame('walk-' + s, { fixedVersion: 30 });
       play(game, ['look']);
       const c = ctxOf(game), [x, y] = c.pos();
       const town = c.world.places.near(x, y, 1).find((e) => e.type === 'settlement' && e.d > WALK_STEPS && e.d <= 20 && c.world.room(e.x, e.y, 0).exists);
