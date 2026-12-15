@@ -30,6 +30,10 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **The adventurer seldom finds the outfitters**: since v16 a light and a warm thing are always for sale in every
   genre's towns, but the adventurer is usually poor and visits few shops, so over ten seeds and 4000 turns its deaths
   hardly changed (34 against 36). Hazard zones with a protection (bitter cold wants something warm) still kill it.
+- **A wolf by the town keeps killing a careless player**: a player who dies wakes in the nearest town, and a creature
+  lairing a few rooms away bites whoever walks past. The adventurer ignores bites; teaching it to step back or flee
+  made it worse (one seed went from 6 deaths to 25 in 4000 turns), because it then walks to and fro beside the lair.
+  It needs to read its own health and leave the area, not just the room.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.

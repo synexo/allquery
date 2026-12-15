@@ -7,7 +7,7 @@ import { worldDay } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { BUDGET_SLOTS, budget } from '../engine/travellers.js';
 import { rumourAt, recordDeed, deedsOf, standingWord } from '../engine/rumours.js';
-import { breakLaw, finesOwed, lawsHere, pastOf, trapAt, SYMPTOM_TURNS } from '../systems/society.js';
+import { breakLaw, finesOwed, lawsHere, pastOf, trapAt, SYMPTOM_TURNS, symptomLine } from '../systems/society.js';
 import { ensureLife } from '../engine/life.js';
 import { coreRegistry, coreSystems, newGame, play } from './lib/helpers.js';
 
@@ -203,5 +203,15 @@ describe('illness', () => {
     expect(b.hunger).toBeLessThanOrEqual(Math.ceil(turns / 8) + 2 * Math.ceil(turns / SYMPTOM_TURNS) + 2);
     expect(b.hunger).toBeGreaterThan(Math.floor(turns / 8));
     expect(p.deaths ?? 0).toBe(0);
+  });
+});
+
+describe('symptom lines', () => {
+  it('read well whether or not a disease word starts with "the", and agree in number', () => {
+    expect(symptomLine('marsh fever')).toBe('The marsh fever drags at you.');
+    expect(symptomLine('the dread dreams')).toBe('The dread dreams drag at you.');
+    expect(symptomLine('the sweats')).toBe('The sweats drag at you.');
+    expect(symptomLine('grey cough')).toBe('The grey cough drags at you.');
+    for (const D of coreRegistry().all<{ id: string; word: string }>('diseases')) expect(symptomLine(D.word), D.id).not.toMatch(/The the/);
   });
 });
