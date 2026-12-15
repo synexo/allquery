@@ -48,6 +48,12 @@ export interface Look {
   open?: string;
   /** Times the game has pointed out a reflection before the first one. */
   nudged?: number;
+  /** Version 23: the turn of the last reminder, so they come now and then and not every step. */
+  lastNudge?: number;
+  /** Version 23: the player has seen the reflection once (walking away no longer settles it). */
+  glimpsed?: boolean;
+  /** Version 23: the player has been warned that keeping the look settles it for good. */
+  warned?: boolean;
 }
 
 const an = (w: string) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;

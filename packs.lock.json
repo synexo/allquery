@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2055,6 +2055,12 @@
     "phrases/dlg.water.here": "15284449a040bacf",
     "phrases/dlg.water.near": "ebb6061e03f6f4fb",
     "phrases/guide.back": "8e3ff5d2103d3fab",
+    "phrases/looks.left": "cac783bffca1abda",
+    "phrases/looks.mirror": "2bf0a9db68ed8c99",
+    "phrases/looks.near": "514719606faff8bb",
+    "phrases/looks.open": "6f8b346d34044e8f",
+    "phrases/looks.remind": "c4730264164e0d85",
+    "phrases/looks.warn": "96cdc8ce24ba0227",
     "phrases/marks": "172200e3cfb29a11",
     "phrases/note.lastwords": "2f244023e8954b9c",
     "phrases/phase.dawn": "c6624bf08bb876a0",

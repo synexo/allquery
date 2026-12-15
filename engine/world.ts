@@ -31,6 +31,9 @@ import { createPlaces, type Settlement } from './places.js';
 import { createDungeons, linkKey } from './dungeons.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
+/** Version 23: a thing's adjective is left out when the kind's name already has that word. */
+export const NAME_V = 23;
+
 export const REGION_SIZE = 16;
 /** Regions around the start region that are always sanctuary. */
 export const SANCTUARY_RADIUS = 1;
@@ -507,6 +510,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       };
       if (material) t.material = material;
       if (K.mass) t.mass = true;
+      // version 23: no "hand hand mirror"; an adjective that is already a word of the kind's name is left out
+      if (v >= NAME_V && kind.split(' ').includes(adj)) { t.adj = ''; t.name = kind; }
       // a named artifact goes by its own name, and its examine tells its story
       const A = lore.artifactByThing(id);
       if (A) { t.adj = ''; t.name = A.name; t.examine = K.examine[0] + ' ' + lore.provenance(A); }
