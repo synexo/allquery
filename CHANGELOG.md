@@ -5,6 +5,20 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Live operator console.
+
+- **A live operator console** (`/operator.html`, server/console.ts): operators sign in with a token made by
+  `npm run operator -- add-operator <name>` (shown once; the server keeps only its hash) and work on running shared
+  worlds without stopping the server: see who plays and where, inspect a room (from a copy, so nothing is pinned),
+  read recent deltas by player or kind, reports, the gap log, the economy and the audit log; freeze, unfreeze or move
+  a player while they play, run a live event in character, hide or replace player text, revert a delta, everything
+  a player did or everything since a time. A change waits for the calls running on the world, appends its
+  `op:<name>` deltas and brings everyone back where they stood, on one thread or on shards; each needs a reason and
+  goes in the audit log.
+- **Fixed: a seed could name a path.** Shared worlds were kept in a folder named by their seed as typed, so a seed
+  with `..` or a slash in it could reach outside the worlds folder. A seed that isn't a plain name is now kept
+  under a hash of it (`worldDir`); plain names keep their folders, so no world moves.
+
 Account recovery.
 
 - **Account recovery**: a new account comes with a recovery code, shown once. On another device, or after a browser

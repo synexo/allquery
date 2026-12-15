@@ -405,6 +405,12 @@ Read it all before changing anything. When you learn something the next session 
   mismatched server and say so.
 - `server/` is plain Node with no native modules and paths built with `node:path`, so it runs on Windows and
   Linux (CI runs both). Rate limit per session, saves written atomically, secret key in `data/secret.key`.
+- **Operator console** (`server/console.ts`, `clients/web/operator.html`): `POST /api/op` with an operator's token.
+  A change to a running world goes through `worlds.console.operate`, which stops the world between calls, appends
+  the `op:<name>` deltas, and rebuilds it with everyone where they stood (as a pack reload does); every change is
+  audited and needs a reason. Reads go through a snapshot, and `inspect` uses a throwaway copy so it never pins.
+- **World folders**: never `join(worlds, seed)`; use `worldDir(seed)` (and `worldsIn` to list), because seeds are typed
+  by players.
 - **Storage** (`server/worldstore.ts`): a shared world is `snapshot.jsonl` (a header line, then a delta per line),
   `log.jsonl` (deltas appended on each flush) and `state.json` (players and gaps, rewritten atomically). Read and write
   worlds only through `readWorld`/`writeWorld`/`createWorldStore`, never by hand: they stream line by line, skip a torn
@@ -423,6 +429,7 @@ npm run dev          # web client only, engine in the page, http://localhost:800
 npm run sim -- --turns 2000     # bot players
 npm run golden:browsers         # cross-browser hashes (needs: npx playwright install chromium firefox webkit)
 npm run operator -- <session> <seed> inspect 0,0,0   # operator console (usage at the top of scripts/operator.ts)
+npm run operator -- add-operator <name>              # a token for the live console at /operator.html (shown once)
 npm run reconcile                # nightly: conservation over every save in ./data (exit 1 on problems)
 ALLQUERY_ACTOR_MEMORY=off npm start  # actor tiers and gossip off (on by default; see stage 3)
 npm run operator -- world <seed> revert-player <id> --as <you> --reason "..."   # a shared world (stage 7)
@@ -497,6 +504,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Honours, trades, choosings and royal marriage | `tests/honours.test.ts` | you add a rank, a trade, a government or anything that changes who rules |
 | Group fights: flanking, shared anger, guarding, shared kills | `tests/group.test.ts` | you add a tactic, or anything a kill counts for (`shareHooks`) |
 | Armies: musters, marches, fields, size in battle, marching, quartering | `tests/armies.test.ts` | you add an army entry, change how armies move, or add anything an army leans |
+| Live operator console, operator tokens, world folders | `tests/console.test.ts` | you add a console action or change how a running world is changed or named on disk |
 | Shared homes and freight | `tests/holdings.test.ts` | you change who may use a home, add a good, a crate or a transport, or anything that feeds a production chain |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
@@ -550,7 +558,7 @@ generation). 3. `npm run lock` and `npm run wiki`. 4. `npm run check`. 5. After 
 | Conservation and anti-duplication | **Done**: atomic transfers, unique delta ids, faucet registry, a money ledger with faucets and sinks, nightly reconciliation (`npm run reconcile`) |
 | Kill switches | **Done**: `ALLQUERY_DISABLE` turns verbs or effects off |
 | Moderation of player text | **Done** for carvings and names, plus REPORT; chat moderation comes with chat |
-| Operator tools with an audit log | **Done** as a CLI (`server/operator.ts`): inspect, revert (delta, player, since a time), moderate, freeze, move, live events, gaps; a live web console is still to come |
+| Operator tools with an audit log | **Done**: a CLI (`server/operator.ts`) and a live web console on running shared worlds (`server/console.ts`, `/operator.html`): inspect, players, recent deltas, revert (delta, player, since a time), moderate, freeze, move, live events, gaps, economy, audit |
 | Structured scene messages | **Done**: `engine/protocol.ts`, with `alt` text and tappable `options` |
 | Safe newcomer starts | **Done**: lawful sanctuary starts that spread out when crowded, PvP opt-in, newcomer home claims, and the guide steers newcomers toward the nearest settlement |
 | Rule for shared finite things | **Done**: one store per shared world referees shop stock (`stock` on kinds), caches are per player, loot turns per party |

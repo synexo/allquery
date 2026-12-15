@@ -37,6 +37,8 @@ copyFileSync(join(ROOT, 'clients/web/index.html'), join(out, 'index.html'));
 copyFileSync(join(ROOT, 'clients/web/app.css'), join(out, 'app.css'));
 // stage 8: the page installs as an app (manifest, icon, service worker) and an app wrapper (clients/app) can point
 // it at a server: ALLQUERY_SERVER=https://your.server npm run build
+// stage 15: the live operator console page (server/console.ts)
+copyFileSync(join(ROOT, 'clients/web/operator.html'), join(out, 'operator.html'));
 for (const f of ['manifest.webmanifest', 'icon.svg']) copyFileSync(join(ROOT, 'clients/web', f), join(out, f));
 const config = (offline) => 'window.ALLQUERY = ' + JSON.stringify({ server: process.env.ALLQUERY_SERVER ?? '', offline }) + ';\n';
 writeFileSync(join(out, 'config.js'), config(!args.has('--serve')));
@@ -51,6 +53,7 @@ if (args.has('--golden')) {
   console.log(`Allquery at http://localhost:${port}/`);
 } else {
   await esbuild.build({ ...common, entryPoints: [join(ROOT, 'clients/web/main.ts')], outfile: join(out, 'app.js'), minify: true, sourcemap: true });
+  await esbuild.build({ ...common, entryPoints: [join(ROOT, 'clients/web/operator.ts')], outfile: join(out, 'operator.js'), minify: true, sourcemap: true });
   // the service worker's cache is named for this build, so a new build replaces the old shell
   const build = createHash('sha256').update(readFileSync(join(out, 'app.js'))).update(readFileSync(join(out, 'app.css'))).update(readFileSync(join(out, 'index.html'))).digest('hex').slice(0, 12);
   writeFileSync(join(out, 'sw.js'), readFileSync(join(ROOT, 'clients/web/sw.js'), 'utf8').replace('__BUILD__', build));

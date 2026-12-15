@@ -24,9 +24,10 @@
  *
  * Plain Node with paths from node:path, so it runs on Windows and Linux.
  */
-import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readSync, renameSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
+import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, renameSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import { join } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
+import { createHash } from 'node:crypto';
 import { newWorldSave, WORLD_FORMAT, type Delta, type WorldSave } from '../engine/index.js';
 
 export const SNAPSHOT = 'snapshot.jsonl', LOG = 'log.jsonl', STATE = 'state.json', LEGACY = 'world.json';
@@ -84,6 +85,37 @@ function atomic(path: string, text: string) {
 
 export class WorldUnreadable extends Error {
   constructor(public readonly dir: string, why: string) { super('The world in ' + dir + ' can\'t be read: ' + why); }
+}
+
+/**
+ * The folder a world's seed is kept in, under <data>/worlds. Players type seeds, so a seed never names a path: a
+ * plain name is its own folder; anything with a separator, a leading dot, a trailing dot, a name Windows keeps
+ * for itself or a character a file name can't hold goes in a folder named by a hash of the seed.
+ */
+export function worldDir(seed: string): string {
+  const plain = seed.length > 0 && seed.length <= 64 && !/[\\/:*?"<>|\u0000-\u001f]/.test(seed) && !seed.startsWith('.') && !seed.endsWith('.')
+    && !/^(con|prn|aux|nul|com\d|lpt\d)(\..*)?$/i.test(seed) && seed === seed.trim() && !/^seed-[0-9a-f]{32}$/.test(seed);
+  return plain ? seed : 'seed-' + createHash('sha256').update(seed).digest('hex').slice(0, 32);
+}
+
+/** Every world kept under a worlds folder, with its seed (read from its files when the folder is a hash). */
+export function worldsIn(root: string): { seed: string; dir: string }[] {
+  if (!existsSync(root)) return [];
+  const out: { seed: string; dir: string }[] = [];
+  for (const name of readdirSync(root).sort()) {
+    const dir = join(root, name);
+    if (!statSync(dir).isDirectory()) continue;
+    let seed: string | null = worldDir(name) === name ? name : null;
+    if (seed === null) {
+      try {
+        if (existsSync(join(dir, SNAPSHOT))) eachLine(join(dir, SNAPSHOT), (l) => { seed = (JSON.parse(l) as Header).seed; return false; });
+        else if (existsSync(join(dir, LEGACY))) seed = (JSON.parse(readFileSync(join(dir, LEGACY), 'utf8')) as WorldSave).seed;
+      } catch { seed = null; }
+      if (typeof seed !== 'string' || worldDir(seed) !== name) continue;
+    }
+    out.push({ seed, dir });
+  }
+  return out;
 }
 
 /** Read a world from its folder: the snapshot and the log, or a world saved before them. Null if there is none. */

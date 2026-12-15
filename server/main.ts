@@ -38,6 +38,11 @@
  *   POST /api/poll { token, character, seed? }    -> { messages }  (talk and news since the last turn)
  *   POST /api/leave { token, character, seed? }   -> { left }
  *   GET  /api/sync?seed=&since=n                  -> { next, deltas }  (the public log, for clients and mirrors)
+ *
+ * The live operator console (stage 15, server/console.ts; the page is /operator.html):
+ *   POST /api/op { action, seed?, ... }  with  Authorization: Bearer <operator token>
+ *        actions: worlds, players, inspect, log, reports, gaps, economy, audit (read), and revert, hide, replace,
+ *        revert-player, revert-since, freeze, unfreeze, move, live (changes: each needs a reason and is audited)
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { randomUUID } from 'node:crypto';
@@ -51,6 +56,7 @@ import { loadSecretKey } from './keys.js';
 import { createWorlds } from './worlds.js';
 import { WorldUnreadable } from './worldstore.js';
 import { shardCount } from './hosts.js';
+import { consoleCall, operatorChecker } from './console.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(process.env.ALLQUERY_WEB ?? join(HERE, '..', 'web'));
@@ -169,6 +175,9 @@ function serveStatic(req: IncomingMessage, res: ServerResponse) {
   res.end(readFileSync(p));
 }
 
+/** The live operator console (server/console.ts, the page /operator.html): operators named in <data>/operators.json. */
+const operatorOf = operatorChecker(DATA);
+
 const SHARED_CALLS = new Set(['/api/account', '/api/recovery', '/api/recover', '/api/characters', '/api/character', '/api/rename', '/api/erase', '/api/play', '/api/act', '/api/poll', '/api/leave']);
 async function shared(path: string, b: Record<string, unknown>, who: string): Promise<unknown> {
   switch (path) {
@@ -237,6 +246,14 @@ export const server = createServer(async (req, res) => {
       if (!allowed(who)) return json(res, 429, { error: 'slow down' });
       const r = await shared(path, b, who);
       return json(res, r && typeof r === 'object' && 'error' in r ? (r.error === 'no such account' || r.error === 'no such character' ? 403 : 400) : 200, r);
+    }
+    if (path === '/api/op' && req.method === 'POST') {
+      if (!allowed('op:' + (req.socket.remoteAddress ?? ''))) return json(res, 429, { error: 'slow down' });
+      const auth = req.headers.authorization ?? '';
+      const name = operatorOf(auth.startsWith('Bearer ') ? auth.slice(7).trim() : '');
+      if (!name) return json(res, 401, { error: 'That is not an operator\'s token.' });
+      const r = await consoleCall({ data: DATA, clock: systemClock, worlds: worlds.console }, name, await body(req));
+      return json(res, r && typeof r === 'object' && 'error' in r ? 400 : 200, { operator: name, ...(r as object) });
     }
     if (path.startsWith('/api/')) return json(res, 404, { error: 'no such call' });
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }

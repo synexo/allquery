@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Allquery operator console</title>
+<style>
+:root{color-scheme:dark;--bg:#13201a;--panel:#0d1612;--ink:#ece6d2;--dim:#9fb3a2;--moss:#8fc46a;--accent:#ff8a5c;--line:#2a3a31;--bad:#ff7a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+header,main{max-width:1100px;margin:0 auto;padding:12px 16px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}
+h2{font-size:16px;color:var(--moss);margin:18px 0 6px}
+section{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+label{display:inline-flex;flex-direction:column;gap:2px;margin:4px 10px 4px 0;color:var(--dim);font-size:13px}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+button{cursor:pointer;color:var(--moss)}
+button.change{color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--moss);outline-offset:1px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:3px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:60vh;overflow:auto;margin:6px 0 0}
+#status{color:var(--dim)} #status.bad{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Operator console</h1>
+  <span id="who">Not signed in</span>
+  <span id="status" role="status" aria-live="polite"></span>
+</header>
+<main>
+  <section id="signin" aria-labelledby="signin-h">
+    <h2 id="signin-h">Sign in</h2>
+    <p>Paste your operator token (made with <code>npm run operator -- add-operator &lt;name&gt;</code>). It is kept in this tab only.</p>
+    <form id="signin-form" class="row">
+      <label>Token <input id="token" type="password" autocomplete="off" size="48" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+  <div id="console" class="hide">
+    <section aria-labelledby="world-h">
+      <h2 id="world-h">World</h2>
+      <div class="row">
+        <label>Seed <select id="seed"></select></label>
+        <button type="button" id="refresh">Refresh worlds</button>
+        <button type="button" id="signout">Sign out</button>
+      </div>
+    </section>
+    <section aria-labelledby="look-h">
+      <h2 id="look-h">Look (changes nothing)</h2>
+      <div class="row">
+        <button type="button" data-read="players">Players</button>
+        <button type="button" data-read="reports">Reports</button>
+        <button type="button" data-read="gaps">Gap log</button>
+        <button type="button" data-read="economy">Economy</button>
+        <button type="button" data-read="audit">Audit log</button>
+      </div>
+      <form id="inspect-form" class="row">
+        <label>Address <input id="inspect-at" placeholder="3,-4,0" size="14" required></label>
+        <button type="submit">Inspect</button>
+      </form>
+      <form id="log-form" class="row">
+        <label>Player id <input id="log-player" size="24"></label>
+        <label>Op <input id="log-op" placeholder="move, pay, carve…" size="12"></label>
+        <label>How many <input id="log-limit" type="number" min="1" max="500" value="50" size="5"></label>
+        <button type="submit">Recent deltas</button>
+      </form>
+      <div id="players"></div>
+      <pre id="out" aria-label="Result"></pre>
+    </section>
+    <section aria-labelledby="change-h">
+      <h2 id="change-h">Change (every change is a delta and a line in the audit log)</h2>
+      <form id="change-form">
+        <div class="row">
+          <label>Action
+            <select id="action">
+              <option value="freeze">freeze a player</option>
+              <option value="unfreeze">unfreeze a player</option>
+              <option value="move">move a player</option>
+              <option value="revert-player">revert everything a player did</option>
+              <option value="revert">revert one delta</option>
+              <option value="hide">hide player text</option>
+              <option value="replace">replace player text</option>
+              <option value="revert-since">revert everything since a time</option>
+              <option value="live">live event, in character</option>
+            </select>
+          </label>
+          <label id="target-l">Player id, delta id or time <input id="target" size="30"></label>
+          <label id="to-l">To address <input id="to" placeholder="3,-4,0" size="14"></label>
+          <label id="voice-l">Voice <input id="voice" placeholder="the river god" size="20"></label>
+        </div>
+        <label id="text-l" style="display:flex">Words <textarea id="text" rows="2" cols="70"></textarea></label>
+        <label style="display:flex">Reason (required, goes in the audit log) <input id="reason" size="70" required></label>
+        <button type="submit" class="change">Do it</button>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="operator.js"></script>
+</body>
+</html>

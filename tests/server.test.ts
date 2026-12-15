@@ -73,4 +73,17 @@ describe('server', () => {
     expect((await fetch(base + '/../data/secret.key')).status).not.toBe(200);
     for (const f of readdirSync(join(data, 'sessions'))) expect(readFileSync(join(data, 'sessions', f), 'utf8')).not.toContain(readFileSync(keyFile, 'utf8').trim());
   });
+
+  it('opens the operator console only to an operator\'s token, and a change needs a reason', async () => {
+    const { addOperator } = await import('../server/console.js');
+    const op = (token: string, b: unknown) => fetch(base + '/api/op', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify(b) });
+    expect((await op('', { action: 'worlds' })).status).toBe(401);
+    expect((await op('x'.repeat(43), { action: 'worlds' })).status).toBe(401);
+    const token = addOperator(data, 'kim');
+    const r = await op(token, { action: 'worlds' });
+    expect(r.status).toBe(200);
+    expect(await r.json()).toMatchObject({ operator: 'kim', worlds: expect.any(Array) });
+    expect((await op(token, { action: 'live', seed: 'nowhere', voice: 'a god', text: 'hello' })).status).toBe(400);
+    expect((await fetch(base + '/operator.html')).status).not.toBe(500);
+  });
 });
