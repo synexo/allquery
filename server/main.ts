@@ -12,6 +12,8 @@
  *   ALLQUERY_DATA  folder for saves, the secret key and the audit log, default ./data
  *   ALLQUERY_SECRET_KEY  secret-layer key (64+ hex); otherwise made once in <data>/secret.key
  *   ALLQUERY_DISABLE     kill switch: comma-separated verbs or effects to switch off
+ *   ALLQUERY_ADVENTURERS  characters the server plays in each shared world (default 3, 0 for none, at most 12)
+ *   ALLQUERY_ADVENTURER_MS  how often each adventurer acts (default 6000)
  *
  * The server is the authority: its clock is the world clock, it alone holds
  * the secret key, and every command goes through it. A session id is a private
@@ -38,6 +40,9 @@
  *   POST /api/poll { token, character, seed? }    -> { messages }  (talk and news since the last turn)
  *   POST /api/leave { token, character, seed? }   -> { left }
  *   GET  /api/sync?seed=&since=n                  -> { next, deltas }  (the public log, for clients and mirrors)
+ *   GET  /api/watch?seed=                         -> { seed, adventurers: [{ name, region, turns, resting }] }
+ *   GET  /api/watch?seed=&who=name&since=n        -> { name, turns: [{ n, input, messages }], next }
+ *        (server/adventurers.ts: follow a character the server plays; watching keeps them playing)
  *
  * The live operator console (stage 15, server/console.ts; the page is /operator.html):
  *   POST /api/op { action, seed?, ... }  with  Authorization: Bearer <operator token>
@@ -56,6 +61,7 @@ import { loadSecretKey } from './keys.js';
 import { createWorlds } from './worlds.js';
 import { WorldUnreadable } from './worldstore.js';
 import { shardCount } from './hosts.js';
+import { adventurerSettings } from './adventurers.js';
 import { consoleCall, operatorChecker } from './console.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -95,7 +101,9 @@ const ACTOR_MEMORY = process.env.ALLQUERY_ACTOR_MEMORY !== 'off';
 const hello = (): Hello => ({ name: 'allquery', protocol: PROTOCOL_VERSION, generator: currentVersion(registry), packs: registry.hash(), shared: currentVersion(registry) >= 7 });
 /** Region shards per shared world (stage 8): ALLQUERY_SHARDS=n or auto; none by default. */
 const SHARDS = shardCount();
-const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs });
+/** Characters the server plays in each shared world (server/adventurers.ts). */
+const ADVENTURERS = adventurerSettings();
+const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs, adventurers: ADVENTURERS.count });
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
 interface SessionFile { player: string; saves: Record<string, Save>; last?: string }
@@ -240,6 +248,13 @@ export const server = createServer(async (req, res) => {
       const at = near.length === 2 && near.every(Number.isInteger) ? { x: near[0]!, y: near[1]!, radius } : undefined;
       return json(res, 200, await worlds.sync(q.get('seed'), Math.max(0, Number(q.get('since')) || 0), at));
     }
+    if (path === '/api/watch' && req.method === 'GET') {
+      if (!allowed('watch:' + (req.socket.remoteAddress ?? ''))) return json(res, 429, { error: 'slow down' });
+      const q = new URL(req.url ?? '/', 'http://x').searchParams;
+      const who = q.get('who');
+      const r = who ? await worlds.watch(q.get('seed'), who, Math.max(0, Number(q.get('since')) || 0)) : await worlds.watching(q.get('seed'));
+      return json(res, 'error' in r ? 404 : 200, r);
+    }
     if (req.method === 'POST' && SHARED_CALLS.has(path)) {
       const b = await body(req);
       const who = typeof b.token === 'string' ? b.token : 'anon:' + (req.socket.remoteAddress ?? '');
@@ -271,6 +286,8 @@ setInterval(() => {
   for (const s of sessions.values()) { try { s.tick(); } catch (e) { console.error('world tick failed:', (e as Error).message); } }
   try { worlds.tick(); } catch (e) { console.error('shared world tick failed:', (e as Error).message); }
 }, WORLD_TICK_MS).unref();
+/** The adventurers play a round in every loaded world (they rest while nobody is there or watching). */
+if (ADVENTURERS.count > 0) setInterval(() => { worlds.adventure().catch((e) => console.error('adventurers failed:', (e as Error).message)); }, ADVENTURERS.pace).unref();
 /** Shared worlds are written a moment after they change; write them now when the server stops. */
 if (!process.env.ALLQUERY_NO_LISTEN) for (const sig of ['SIGINT', 'SIGTERM'] as const) process.once(sig, () => { try { worlds.flushAll(); } finally { process.exit(0); } });
 

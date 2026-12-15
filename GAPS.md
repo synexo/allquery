@@ -2,6 +2,17 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found with adventurers and watch mode
+
+- **The adventurer's brain dithers**: with two errands pulling different ways (hungry with nothing to eat, and a need
+  to the south) it steps one way and back on alternate turns until its loop breaker sends it wandering. Watching one
+  shows it. A brain that commits to one errand at a time is the next step; changing it moves the balance test's
+  numbers, so measure deaths over several seeds before and after.
+- **No watching offline**: the page's own engine (no server) has no adventurers; `watch` needs a server.
+- **Adventurers can't be talked to**: what players say to them is dropped unread (the Nemesis rules), so `tell` gets
+  no answer. A line saying they don't answer would be kinder.
+- **Every adventurer starts in the culture of the region at the world's origin**, so their names sound alike.
+
 ## Found in generator v12 (armies)
 
 - **Only wars between v12 realms raise armies**: realms first read at an older version keep coarse battles with no
@@ -65,8 +76,10 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 ## Found in stage 9 (generator v8)
 
 - **Dungeons are found by asking.** People and maps point the way (the entrance is in the landmark index), but a
-  dungeon's rooms are dark and bots carry no light, so the delver bot reaches level 2 at best in 3000 turns.
-  Lights that last, and bots that carry them, come with the goal-driven bots.
+  dungeon's rooms are dark, so the delver bot reaches level 2 at best in 3000 turns. The adventurer now asks each
+  shopkeeper for a light and lights a torch, but few shops stock one (a tinkery, a stall, a chandlery, an assay, a
+  repair cafe) and a torch needs a tinderbox, so in many towns it still finds none. A lantern-maker in every genre's
+  towns, or a light that people give as thanks, would help.
 - **A dungeon is the same for everyone**: its loot and hoard are spawned once (shared finite things); hidden caches
   are per player as before. Dungeons don't restock; a world event could refill one later.
 - **Dungeon rooms have no pictures of their own yet** beyond their biome's: no marks for stairs, doors or hoards.

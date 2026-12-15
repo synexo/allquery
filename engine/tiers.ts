@@ -11,6 +11,9 @@
  *   illness, a disaster or regional event at home). Systems say so through
  *   `tierHooks`; when the event ends they settle back. The compute budget
  *   (`budget()` in engine/travellers.ts) ranks them higher while it lasts.
+ * - Tier 4, adventurers: characters the server plays like players
+ *   (server/adventurers.ts, engine/brain.ts). Few, capped per world and paced
+ *   one a region a round; they are players, not people, and never foes.
  *
  * This is designed well clear of the Nemesis patent (CLAUDE.md, "Actors and the
  * Nemesis patent"): no person keeps a record of an encounter with a player, no

@@ -20,6 +20,7 @@
  * Nemesis rules (CLAUDE.md) are untouched: a fight between players changes only
  * those two players' health.
  */
+import { isAdventurer } from '../engine/brain.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { DeltaStore } from '../engine/deltas.js';
@@ -121,6 +122,8 @@ function pvp(c: GameContext, text: string): Line[] {
   const now = c.clock.now();
   if (/^(on|yes|agree|enable|true)$/.test(t)) {
     if (c.player.pvp) return say('You have already agreed to fight other players who agree.');
+    // an adventurer the server plays never fights a player (CLAUDE.md, the Nemesis rules)
+    if (isAdventurer(c.player.id)) return say('You go your own way and fight no other player.');
     c.player.pvp = true;
     return say('You agree to fight other players who have agreed too, outside sanctuaries. Local law still holds. Type pvp off to stop.');
   }
@@ -141,6 +144,7 @@ function duel(c: GameContext, text: string): Line[] {
   if (!m) return say(text.trim() ? 'There is nobody called that in this world.' : 'Duel whom? duel <name>.');
   const me = c.player.id, them = m.id, peers = c.peers, theirName = peers.nameOf(them);
   if (them === me) return say('You can\'t duel yourself.');
+  if (isAdventurer(them) || isAdventurer(me)) return say((isAdventurer(me) ? 'You go your own way' : theirName + ' goes their own way') + ' and duels nobody.');
   const tc = peers.ctx(them);
   if (!tc || tc.key() !== c.key()) return say('Challenge someone standing with you. ' + theirName + ' isn\'t here.');
   const v = vowed(c, 'attack');

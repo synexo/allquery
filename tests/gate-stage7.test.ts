@@ -17,6 +17,7 @@ let base = '', server: Server;
 beforeAll(async () => {
   process.env.ALLQUERY_NO_LISTEN = '1';
   process.env.ALLQUERY_DATA = data;
+  process.env.ALLQUERY_ADVENTURERS = '0';
   delete process.env.ALLQUERY_SECRET_KEY;
   server = (await import('../server/main.js')).server;
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));

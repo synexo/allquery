@@ -29,6 +29,7 @@
  * settled for less, if the realm thinks well enough of you), a guild charter,
  * or a plain hearing the court answers in its own words.
  */
+import { isAdventurer } from '../engine/brain.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
@@ -106,6 +107,7 @@ function invite(c: GameContext, text: string, kind: 'party' | 'guild'): Line[] {
   if (!m) return say(text.trim() ? 'There is nobody called that in this world.' : 'Invite whom?');
   const them = c.peers.ctx(m.id), name = c.peers.nameOf(m.id);
   if (m.id === c.player.id) return say('You are already in your own company.');
+  if (isAdventurer(m.id)) return say(name + ' goes their own way and joins no party or guild.');
   if (!them || them.key() !== c.key()) return say('Invite someone standing with you. ' + name + ' isn\'t here.');
   let group = memberOf(c, c.player.id, kind);
   if (kind === 'guild') {
@@ -355,6 +357,7 @@ function trade(c: GameContext, text: string): Line[] {
     const m = nameAndRest(c, words.replace(/^with\s+/i, ''));
     if (!m) return say(words ? 'There is nobody called that in this world.' : 'Trade with whom? Stand with another player and type trade with <name>.');
     if (m.id === me) return say('You can\'t trade with yourself.');
+    if (isAdventurer(m.id)) return say(c.peers.nameOf(m.id) + ' goes their own way and trades only in shops.');
     const them = c.peers.ctx(m.id);
     if (!them || them.key() !== c.key()) return say('You can trade only with someone standing with you.');
     if (map.get(m.id) && other(map.get(m.id)!, m.id) !== me) return say(c.peers.nameOf(m.id) + ' is trading with someone else just now.');

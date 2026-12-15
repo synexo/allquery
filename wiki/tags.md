@@ -1266,7 +1266,7 @@ Since v2. Pack **core** (`packs/tags/v2.json`).
 Since v3. Pack **core** (`packs/tags/v3.json`).
 
 
-**Named by**: [torch (kinds)](kinds.md#torch)
+**Named by**: [light-torch (actions)](actions.md#light-torch), [torch (kinds)](kinds.md#torch)
 
 <a id="trade"></a>
 

@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2695 entries in 106 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2696 entries in 106 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -35,7 +35,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Materials](materials.md) | 12 | Materials: a material tag implies others, which action rules read (wood burns, glass breaks). |
 | [States](states.md) | 5 | States a thing can be put in by an action rule. |
 | [Tags](tags.md) | 137 | Genre-neutral concepts. |
-| [Action rules](actions.md) | 10 | Verbs written as rules over tags. |
+| [Action rules](actions.md) | 11 | Verbs written as rules over tags. |
 | [Recipes](recipes.md) | 13 | Crafting rules: inputs by tags, a tool and a place. |
 | [Reagents](reagents.md) | 15 | What things are good for in a brew (version 5): any thing with the tag carries the properties, so old things in old places are ingredients too, read when they are used and never written into them. |
 | [Brews](brews.md) | 10 | Alchemy (version 5): a brew is a rule over properties, not ingredients. |

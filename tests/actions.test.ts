@@ -56,4 +56,19 @@ describe('action rules', () => {
     expect(out).toMatch(/no dragon/i);
     expect(game.save().deltas.filter((d) => d.op === 'spawn')).toEqual([]);
   });
+
+  it('a torch lights with a tinderbox and lights the dark, in games at version 13 (a rule a later pack adds)', () => {
+    const give = (game: ReturnType<typeof newGame>['game']) => {
+      const c = game.ctx;
+      for (const [id, kind] of [['t1', 'torch'], ['f1', 'tinderbox']] as const) { c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'test' }); c.transfer(id, c.key(), c.invKey); }
+    };
+    const now = newGame('light-torch');
+    play(now.game, ['look']); give(now.game);
+    expect(play(now.game, ['light torch']).join(' ')).toMatch(/burns with a smoky light/);
+    expect(now.game.ctx.lightHere()).not.toBe('dark');
+    expect(conservation(now.game.save().deltas).problems).toEqual([]);
+    const old = newGame('light-torch', { fixedVersion: 12 });
+    play(old.game, ['look']); give(old.game);
+    expect(play(old.game, ['light torch']).join(' ')).toMatch(/can't light/);
+  });
 });

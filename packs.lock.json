@@ -19,6 +19,7 @@
     "actions/fill": "568a660b37a89048",
     "actions/light-candle": "c21f643c338d2ecd",
     "actions/light-lamp": "baafdc7b414842db",
+    "actions/light-torch": "ec28f38d9acbf55a",
     "actors/hermit": "2f3af54cd76c5b3f",
     "actors/pilgrim": "1106d01155d47f7e",
     "actors/shepherd": "6d73ce78942a7dc2",

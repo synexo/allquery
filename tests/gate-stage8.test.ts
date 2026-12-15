@@ -23,6 +23,7 @@ let main: Main;
 beforeAll(async () => {
   process.env.ALLQUERY_NO_LISTEN = '1';
   process.env.ALLQUERY_DATA = data;
+  process.env.ALLQUERY_ADVENTURERS = '0';
   process.env.ALLQUERY_SHARDS = '3';
   process.env.ALLQUERY_RELOAD_MS = '0';
   delete process.env.ALLQUERY_SECRET_KEY;

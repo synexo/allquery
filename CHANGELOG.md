@@ -5,6 +5,24 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Adventurers and watch mode.
+
+- **Torches can be lit** (packs/actions/v13-light.json, games at v13): `light torch` with a tinderbox or a flame you
+  carry. A torch from a stall used to be no light at all. Action rules from a pack now apply only in games at their
+  `since` or later.
+- **The adventurer looks for a light**: in town it asks each shopkeeper once what they sell and buys a lamp or a
+  lantern, or a torch and a tinderbox, and lights the torch in the dark.
+- **Adventurers**: a few characters the server plays in each shared world (`ALLQUERY_ADVENTURERS`, 3 by default, at
+  most 12; `ALLQUERY_ADVENTURER_MS` sets their pace), with the goal-driven bot's brain, which moved to
+  `engine/brain.ts` so the sims and the server share it. They play through the same calls a player's client makes,
+  so they can do only what a player can; in any one region only one of them acts a round, and they rest while nobody
+  has played in or watched the world for ten minutes. They keep to the Nemesis rules: they never fight a player
+  (`pvp on`, duels, party invitations and trades refuse them), they read nothing other players say to them, and
+  `who` names them as adventurers. Players can't take an adventurer's name.
+- **Watch mode**: `GET /api/watch` lists a world's adventurers (in a fixed order, never by strength) and gives one's
+  recent turns: what they typed and what the world answered. In the web client `watch` lists them, `watch <name>`
+  follows one (their turns arrive every few seconds, before you have a character too) and `stop` ends it.
+
 Live operator console.
 
 - **A live operator console** (`/operator.html`, server/console.ts): operators sign in with a token made by

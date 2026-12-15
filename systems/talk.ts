@@ -17,6 +17,7 @@
  * private to the two players and never leaves the server (engine/shared.ts).
  * Reporting a player sends their last words to the moderators.
  */
+import { isAdventurer } from '../engine/brain.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Thing } from '../engine/world.js';
@@ -124,9 +125,11 @@ function who(c: GameContext): Line[] {
   if (!all.length) return say('Nobody else is in the world just now.');
   const here = all.filter((p) => p.pos.join(',') === c.key());
   const near = all.filter((p) => !here.includes(p) && p.pos[2] === c.pos()[2] && Math.max(Math.abs(p.pos[0] - c.pos()[0]), Math.abs(p.pos[1] - c.pos()[1])) <= SHOUT_ROOMS);
-  const out = [{ t: 'text', s: all.length + (all.length === 1 ? ' other is' : ' others are') + ' in the world: ' + list(all.map((p) => p.name)) + '.' } as Line];
-  if (here.length) out.push({ t: 'dim', s: 'Here with you: ' + list(here.map((p) => p.name)) + '.' });
-  if (near.length) out.push({ t: 'dim', s: 'Within shouting distance: ' + list(near.map((p) => p.name)) + '.' });
+  // adventurers (characters the server plays) are named as such, in no order but the world's own
+  const named = (p: { id: string; name: string }) => p.name + (isAdventurer(p.id) ? ' (an adventurer)' : '');
+  const out = [{ t: 'text', s: all.length + (all.length === 1 ? ' other is' : ' others are') + ' in the world: ' + list(all.map(named)) + '.' } as Line];
+  if (here.length) out.push({ t: 'dim', s: 'Here with you: ' + list(here.map(named)) + '.' });
+  if (near.length) out.push({ t: 'dim', s: 'Within shouting distance: ' + list(near.map(named)) + '.' });
   return out;
 }
 
