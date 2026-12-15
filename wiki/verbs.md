@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 183 entries. [All kinds](README.md).
+Kind `verbs`: 184 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `verbs`: 183 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v11-group.json` | v11 | 1 | Verbs of fighting together (generator v11). |
 | `packs/grammar/verbs-v12-armies.json` | v12 | 2 | Verbs of armies that march (generator v12). |
 | `packs/grammar/verbs-v13-holdings.json` | v13 | 6 | Verbs of shared homes and freight (generator v13). |
+| `packs/grammar/verbs-v18-wild.json` | v18 | 1 | Verbs of living off the land (version 18). |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
@@ -109,6 +110,7 @@ Kind `verbs`: 183 entries. [All kinds](README.md).
 | [fire](verbs.md#fire) |  | v6 |
 | [flee](verbs.md#flee) |  | v3 |
 | [freight](verbs.md#freight) |  | v13 |
+| [gather](verbs.md#gather) |  | v18 |
 | [gclaim](verbs.md#gclaim) |  | v7 |
 | [ginvite](verbs.md#ginvite) |  | v7 |
 | [give](verbs.md#give) |  | v3 |
@@ -952,6 +954,18 @@ Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
 - **help**: freight (in a town: what you can load here, what it would pay for, and what you carry)
 
 **Named by**: [freight (paraphrases)](paraphrases.md#freight)
+
+<a id="gather"></a>
+
+### gather
+
+Since v18. Pack **wild-food** (`packs/grammar/verbs-v18-wild.json`).
+
+- **words**: gather, gather food, find food, look for food, forage for food, live off the land
+- **args**: none
+- **help**: gather (look for something to eat out in the wild, once a day in each country)
+
+**Named by**: [gather (paraphrases)](paraphrases.md#gather)
 
 <a id="gclaim"></a>
 

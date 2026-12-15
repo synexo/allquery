@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "wild-food",
+  "kind": "paraphrases",
+  "since": 18,
+  "description": "Paraphrases for living off the land (version 18).",
+  "entries": [
+    {
+      "id": "gather",
+      "verb": "gather",
+      "phrases": [
+        "is there anything to eat out here",
+        "look around for something to eat",
+        "find me something to eat in the wild",
+        "pick some wild food",
+        "i need food and there is no town",
+        "gather nuts and berries",
+        "scrounge for food"
+      ]
+    }
+  ]
+}

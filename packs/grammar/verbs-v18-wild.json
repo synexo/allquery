@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "wild-food",
+  "kind": "verbs",
+  "since": 18,
+  "description": "Verbs of living off the land (version 18).",
+  "entries": [
+    {
+      "id": "gather",
+      "words": [
+        "gather",
+        "gather food",
+        "find food",
+        "look for food",
+        "forage for food",
+        "live off the land"
+      ],
+      "args": "none",
+      "help": "gather (look for something to eat out in the wild, once a day in each country)"
+    }
+  ]
+}

@@ -175,6 +175,20 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v18
+
+Food in the wild.
+
+- **Gathering** (`gather`, also "find food", "look for food"): out in the wild a player can look for something to eat
+  once a day in each country, by biome: nuts, berries and chanterelles under trees, wild onions and apples in the
+  grass, cattail roots and duck eggs in the marsh, mussels at the water's edge, lichen under snow. Most days it feeds
+  you (more often with survival skill). Seven new kinds of wild food (`packs/kinds/v18-wild.json`), worth little in
+  town, so gathering keeps a traveller alive without being a way to earn. Not in towns or below ground, and not in
+  games before v18.
+- **A find reads right**: a search or a day's gathering that turns up berries says "some berries", not "a berries".
+- **Adventurers live off the land**: they gather when their food runs low away from town, gather again before giving
+  up and heading home hungry, and answer "Which handful of nuts?" when they have two.
+
 ## Generator v17
 
 A faster world clock, and needs that follow it.

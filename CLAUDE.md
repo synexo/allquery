@@ -394,6 +394,15 @@ Read it all before changing anything. When you learn something the next session 
   rises a point per its `minutes` of world time, at most once a turn, instead of by effort. Paces still hold for
   needs without one. Tune a rhythm with the sims at ten minutes a turn (`TURN_MINUTES` in tools/sim.ts).
 
+## How the world works (stage 18, generator v18: food in the wild)
+
+- **Version gates** as before: `gather` (systems/wild.ts) works only in games at `version >= 18` (`WILD_V`) and reads
+  `packs/gather` (by biome, and genre if given) through `registry.at('gather', version)`, so a later entry never changes
+  an older game. Once a day per player per region (`gathered:<pid>` on the region), on the `gather` stream, spawned once
+  by key (`gather:<pid>:<region>:<day>`, source `gather`). Not in settlements, dungeons or above ground.
+- Every find must feed (`nourish.hunger`) and be worth less than 3, so gathering is a way to live, not to earn
+  (`tests/wild.test.ts` checks). A new biome a player can walk in the open should get a gather entry, in its own style.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -553,6 +562,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Paces and rhythms of the body | `tests/paces.test.ts` | you add a need, change how fast one rises, or add anything that wears the body per action |
 | The world clock: its speed, the switch, real time beside it | `tests/clock.test.ts` | you change the clock, or add anything that must count real time |
 | Outfitting: a light and something warm in every genre's towns | `tests/outfits.test.ts` | you add a genre with towns, or change what outfitters sell |
+| Wild food: gathering by biome, once a day a region | `tests/wild.test.ts` | you add a gather entry, a wild food or a biome a player can walk in the open |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
