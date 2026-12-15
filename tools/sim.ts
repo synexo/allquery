@@ -661,6 +661,8 @@ export interface SimOptions {
   seed: string;
   /** Called after every turn with the command and the text it got back (for debugging a bot). */
   trace?: (turn: number, input: string, text: string, memo?: Record<string, string>) => void;
+  /** Called after every turn with the command and everything the player was shown (sample sessions record these). */
+  record?: (turn: number, input: string, result: TurnResult) => void;
   bot: string;
   turns: number;
   /** Random seed for the bot's choices. */
@@ -889,6 +891,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
     if (o.trace) o.trace(t, input, text, state.memo);
+    if (o.record) o.record(t, input, r);
     if (/I don't know the word/.test(text)) unknown++;
     if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { state.nouns = nounsFrom(text); state.exits = exitsFrom(text); }
     rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);

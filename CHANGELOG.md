@@ -5,6 +5,15 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Sample play sessions.
+
+- **Sample play sessions** (`npm run samples`, `tools/samples.ts`): seven test bots play seven worlds in seven genres
+  and every turn is written out as a page that reads like the web client, pictures included, so people can see what
+  playing looks like before they install. Each page shows the liveliest 100 turns of its run. The site build
+  publishes them beside the wiki at `/samples/` on every merge to main.
+- **Fixed, from the samples**: a dungeon room's picture crashed the renderer (no ground colours for the dungeon
+  biomes, so the web client could not draw any room below ground in a dungeon). They now fall back to cave colours.
+
 Play and balance testing.
 
 - **A goal-driven bot** (`adventurer` in tools/sim.ts) plays the way a player climbs: it drinks and eats, steps back

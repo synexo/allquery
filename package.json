@@ -24,7 +24,8 @@
     "intent": "tsx scripts/intent.ts",
     "load": "tsx scripts/load.ts",
     "wiki": "tsx scripts/wiki.ts",
-    "balance": "tsx scripts/balance.ts"
+    "balance": "tsx scripts/balance.ts",
+    "samples": "tsx scripts/samples.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

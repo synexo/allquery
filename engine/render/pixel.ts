@@ -198,7 +198,7 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
     for (const [k, n] of plan) scatter(k, n, g0 + 2, b === 'forest' || b === 'woods' ? 86 : 92);
     if (sc.site) site(sc.site, 64 + Math.round((r() - 0.5) * 24), 78);
   } else if (z < 0) {
-    const barrow = sc.biome === 'barrow', [b0, dk, lt] = GROUND[sc.biome].map(hex);
+    const barrow = sc.biome === 'barrow', [b0, dk, lt] = (GROUND[sc.biome] || GROUND.cave).map(hex);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const n = vnoise(sc.roomSeed, x / (barrow ? 8 : 4), y / (barrow ? 4 : 5));
       const brick = barrow && (y % 6 === 0 || (x + (Math.floor(y / 6) % 2) * 5) % 10 === 0);

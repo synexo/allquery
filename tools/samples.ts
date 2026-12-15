@@ -1,0 +1,224 @@
+/**
+ * Sample play sessions: bots from tools/sim.ts play real worlds, and every turn is written out as a page that reads
+ * like the web client (the command, then the text and pictures the game sent back), so people can see what playing
+ * looks like before they install anything.
+ *
+ * The runs are deterministic (fixed seeds, the sim's manual clock, bots seeded from the seed), so the pages change
+ * only when the game does. Each sample plays `played` turns and shows the liveliest `shown` of them (the most
+ * different commands, not counting steps, and the fewest fumbles), always after the opening turn, so a page isn't a hundred steps through a meadow.
+ *
+ *   npm run samples                     # into ./samples
+ *   npm run samples -- --out _site/samples
+ *
+ * The site build (.github/workflows/wiki.yml) runs this on every merge to main and publishes the pages beside the
+ * wiki. To change what is shown, edit SAMPLES below.
+ */
+import { createHash } from 'node:crypto';
+import { loadRegistry } from './packs.js';
+import { systems } from '../systems/index.js';
+import { simulate } from './sim.js';
+import { encodePng } from './png.js';
+import { renderScene, renderArt, artKit, PIXEL_W, PIXEL_H, type Message, type TurnResult, type Scene4 } from '../engine/index.js';
+
+export interface SampleDef {
+  /** File name of the page (no extension). */
+  slug: string;
+  title: string;
+  /** One or two sentences on who is playing and what to look for. */
+  blurb: string;
+  seed: string;
+  /** A bot from BOTS in tools/sim.ts. */
+  bot: string;
+  /** Turns played, and how many of them the page shows. */
+  played: number;
+  shown: number;
+}
+
+/** The sessions on the site. Change a seed or a bot here to get a fresh adventure. */
+export const SAMPLES: SampleDef[] = [
+  { slug: 'first-hour', title: 'A first hour', seed: 'allquery-1', bot: 'guided', played: 100, shown: 100,
+    blurb: 'A newcomer who reads only the text, follows the tips and taps the suggestions, waking in a steam-age country.' },
+  { slug: 'making-a-start', title: 'Making a start', seed: 'river', bot: 'adventurer', played: 400, shown: 100,
+    blurb: 'A goal-driven player in a cyberpunk country: keeping fed, finding work, taking on bounties and what people need.' },
+  { slug: 'market-day', title: 'Market day', seed: 'hollow', bot: 'trader', played: 400, shown: 100,
+    blurb: 'A trader in a green, sun-powered country who picks things up, finds the shops, buys, sells and learns a trade.' },
+  { slug: 'a-working-life', title: 'A working life', seed: 'violet', bot: 'worker', played: 400, shown: 100,
+    blurb: 'A worker in a wild country town who takes jobs, pays their way, reads the news and learns the local laws.' },
+  { slug: 'gods-and-spells', title: 'Gods and spells', seed: 'lantern', bot: 'mage', played: 400, shown: 100,
+    blurb: 'A would-be mage in the nuclear wastes who learns spells, prays to the gods, casts and walks strange ways.' },
+  { slug: 'going-down', title: 'Going down', seed: 'copper', bot: 'delver', played: 400, shown: 100,
+    blurb: 'A delver in a land of myth who asks the way to a dungeon, lights a lamp, unlocks doors and fights what lives below.' },
+  { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 400, shown: 100,
+    blurb: 'A would-be courtier on a pirate coast who tames a companion, composes songs, spreads word of their deeds and courts favour.' },
+];
+
+export interface Turn { n: number; input: string; result: TurnResult }
+
+const MOVE = /^(?:go\s+)?(?:n|s|e|w|u|d|north|south|east|west|up|down)$/i;
+/** Answers that mean the bot fumbled (a word picked out of the scenery, a command half typed): a page with many is no fun. */
+const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|Convert how much|You have no home here)/;
+const fumbled = (t: Turn) => t.result.messages.some((m) => m.kind === 'text' && FUMBLE.test(m.text));
+
+/** The window of `shown` turns (after the opening) with the fewest plain steps and the most kinds of command. */
+export function liveliest(turns: Turn[], shown: number): number {
+  const rest = turns.length - 1;
+  if (rest <= shown) return 1;
+  let best = 1, bestScore = -Infinity;
+  for (let s = 1; s + shown <= turns.length; s++) {
+    const win = turns.slice(s, s + shown);
+    const verbs = new Set(win.map((t) => t.input.split(/\s+/)[0]!.toLowerCase()));
+    // distinct commands, so a bot repeating the same few things in a loop doesn't look lively
+    const acts = new Set(win.map((t) => t.input.trim().toLowerCase()).filter((i) => !MOVE.test(i)));
+    const score = acts.size + 2 * verbs.size - 3 * win.filter(fumbled).length;
+    if (score > bestScore) { best = s; bestScore = score; }
+  }
+  return best;
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** The client's colours and type, cut down to what a read-only page needs; narrow screens first. */
+const CSS = `:root{color-scheme:dark;--bg:#13201a;--panel:#0d1612;--ink:#ece6d2;--dim:#9fb3a2;--moss:#8fc46a;--accent:#ff8a5c;--line:#2a3a31;--npc:#f2c98a;--me:#2c3a2f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;-webkit-text-size-adjust:100%}
+header,main,footer{max-width:760px;margin:0 auto;padding:12px max(14px,3vw)}
+header{border-bottom:1px solid var(--line);padding-top:calc(12px + env(safe-area-inset-top))}
+h1{font:700 24px/1.15 system-ui,sans-serif;margin:4px 0 6px}
+h2{font:700 18px/1.2 system-ui,sans-serif;margin:0 0 4px}
+a{color:var(--moss)}
+.crumb{font-size:13px}
+.meta,.blurb{color:var(--dim);font-size:13px;margin:4px 0}
+.blurb{color:var(--ink);font-size:14px}
+#log{display:flex;flex-direction:column;gap:6px}
+.msg{margin:0;max-width:68ch;overflow-wrap:anywhere}
+.msg.title{color:var(--moss);font-weight:600;margin-top:6px}
+.msg.dim,.msg.exits{color:var(--dim)}
+.msg.npc,.msg.event{color:var(--npc)}
+.msg.event{font-style:italic}
+.msg.hint{color:var(--moss);font-size:14px}
+.msg.hint::before{content:"Tip: ";font-weight:600}
+.msg.suggest{color:var(--dim)}
+.msg.open{font:600 20px/1.3 system-ui,sans-serif;margin:8px 0}
+pre.msg{color:var(--moss);font-size:13px;line-height:1.1;overflow-x:auto}
+.me{align-self:flex-end;background:var(--me);color:var(--accent);border-radius:14px 14px 4px 14px;padding:6px 12px;margin:14px 0 2px;max-width:85%;overflow-wrap:anywhere}
+.me small{color:var(--dim);margin-right:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.opts span{font-size:13px;border:1px solid var(--moss);border-radius:999px;padding:4px 10px}
+.gap{align-self:center;color:var(--dim);font-size:13px;margin:16px 0 4px;border-top:1px dashed var(--line);padding-top:8px;width:100%;text-align:center}
+figure{margin:6px 0;align-self:flex-start}
+figure img{display:block;image-rendering:pixelated;border-radius:10px;background:#000;box-shadow:0 0 0 1px var(--line);height:auto}
+figure.scene{width:min(100%,384px)}
+figure.scene img,figure.map img{width:100%}
+figure.map{width:min(100%,384px)}
+figure.closeup img,figure.portrait img{width:144px}
+figcaption{font-size:12px;color:var(--dim);margin-top:4px}
+details{font-size:13px;color:var(--dim);margin-top:4px}
+summary{cursor:pointer}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.cards li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:flex-start}
+.cards img{width:128px;flex:0 0 auto;image-rendering:pixelated;border-radius:8px}
+@media(max-width:480px){.cards li{flex-direction:column}.cards img{width:100%}}
+footer{color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-bottom:calc(16px + env(safe-area-inset-bottom))}`;
+
+function page(title: string, body: string): string {
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<meta name="theme-color" content="#13201a"><title>' + esc(title) + '</title><style>' + CSS + '</style></head><body>\n' + body + '\n</body></html>\n';
+}
+
+/** Draws pictures once each, named by their bytes, so a scene seen twice is one file. */
+class Pictures {
+  readonly files = new Map<string, Buffer>();
+  constructor(private kit: ReturnType<typeof artKit>) {}
+  private put(w: number, h: number, d: Uint8ClampedArray | number[]): { src: string; w: number; h: number } {
+    const png = encodePng(w, h, d instanceof Uint8ClampedArray ? d : new Uint8ClampedArray(d));
+    const name = 'img/' + createHash('sha1').update(png).digest('hex').slice(0, 16) + '.png';
+    this.files.set(name, png);
+    return { src: name, w, h };
+  }
+  scene(sc: Scene4) { return this.put(PIXEL_W, PIXEL_H, renderScene(sc, this.kit)); }
+  art(spec: Parameters<typeof renderArt>[0]) { const p = renderArt(spec, this.kit); return this.put(p.w, p.h, p.d); }
+}
+
+function messageHtml(m: Message, pics: Pictures): string {
+  if (m.kind === 'scene') {
+    const p = pics.scene(m.scene as Scene4);
+    return `<figure class="scene"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(m.alt || 'Picture of ' + m.caption)}" loading="lazy"><figcaption>${esc(m.caption)}</figcaption></figure>`;
+  }
+  if (m.kind === 'art') {
+    const p = pics.art(m.art);
+    return `<figure class="${esc(m.art.view)}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
+  }
+  const isOpening = m.style === 'title' && m.text.startsWith('You open your eyes, what next');
+  const tag = m.style === 'pre' ? 'pre' : 'p';
+  let out = `<${tag} class="msg ${isOpening ? 'open' : esc(m.style)}"${m.style === 'pre' ? ' aria-hidden="true"' : ''}>${esc(m.text)}</${tag}>`;
+  if (m.options?.length) out += '<div class="opts" aria-label="Suggestions">' + m.options.map((o) => '<span>' + esc(o) + '</span>').join('') + '</div>';
+  return out;
+}
+
+export interface BuiltSample { def: SampleDef; html: string; thumb: string | null; from: number; to: number; genre: string | null; places: number }
+
+/** Plays one sample and writes its page. */
+async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string): Promise<BuiltSample> {
+  const turns: Turn[] = [];
+  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, record: (n, input, result) => { turns.push({ n, input, result }); } });
+  if (report.failures.length) throw new Error('Sample "' + def.slug + '" broke the game: ' + report.failures.join('; '));
+  const start = liveliest(turns, def.shown);
+  const shown = start === 1 ? turns.slice(0, def.shown) : [turns[0]!, ...turns.slice(start, start + def.shown)];
+  let thumb: string | null = null, genre: string | null = null;
+  const places = new Set<string>();
+  const parts: string[] = [];
+  for (const t of shown) {
+    if (t.n === start && start > 1) parts.push(`<p class="gap">${start - 1} turns later</p>`);
+    const s = t.result.status;
+    places.add(s.x + ',' + s.y + ',' + s.z);
+    parts.push(`<p class="me"><small>${t.n + 1}</small>${esc(t.input)}</p>`);
+    for (const m of t.result.messages) {
+      if (m.kind === 'scene') {
+        genre ??= (m.scene as Scene4).art4?.genre ?? null;
+        if (!thumb && t.n >= start) thumb = pics.scene(m.scene as Scene4).src;
+      }
+      parts.push(messageHtml(m, pics));
+    }
+  }
+  thumb ??= shown.flatMap((t) => t.result.messages).filter((m) => m.kind === 'scene').map((m) => pics.scene((m as { scene: Scene4 }).scene).src)[0] ?? null;
+  const genreName = genre ? (reg.get<{ name?: string } & import('../engine/packs.js').Entry>('genres', genre)?.name ?? genre) : null;
+  const last = shown[shown.length - 1]!.n;
+  const span = start > 1 ? `the opening turn and turns ${start + 1} to ${last + 1} of ${def.played}` : `turns 1 to ${last + 1}` + (def.played > last + 1 ? ` of ${def.played}` : '');
+  const html = page(def.title + ' - Allquery sample session', `<header><p class="crumb"><a href="index.html">All sample sessions</a></p>
+<h1>${esc(def.title)}</h1>
+<p class="blurb">${esc(def.blurb)}</p>
+<p class="meta">World seed <b>${esc(def.seed)}</b>${genreName ? ' · ' + esc(genreName) : ''} · ${esc(span)} · played by the <b>${esc(def.bot)}</b> test bot</p>
+<details><summary>About this page</summary><p>A test bot played this through the same commands a player types, and this is exactly what the game sent back: the text, the tips, the suggestions (shown as chips, which a player can tap) and the pictures. The bot's commands are on the right, numbered by turn. To visit this world yourself, type <b>seed ${esc(def.seed)}</b> in the game.</p></details>
+</header>
+<main id="log">
+${parts.join('\n')}
+</main>
+<footer>Made by <code>npm run samples</code> from Allquery ${esc(ref)}. <a href="index.html">More sample sessions</a></footer>`);
+  return { def, html, thumb, from: start, to: last, genre: genreName, places: places.size };
+}
+
+/** Plays every sample and returns the site's files (pages, the index and the pictures) by path. */
+export async function buildSamples(opts: { ref?: string; only?: string[] } = {}): Promise<Map<string, string | Buffer>> {
+  const reg = loadRegistry();
+  const pics = new Pictures(artKit(reg));
+  const ref = opts.ref ?? 'dev';
+  const out = new Map<string, string | Buffer>();
+  const built: BuiltSample[] = [];
+  for (const def of SAMPLES.filter((d) => !opts.only?.length || opts.only.includes(d.slug))) {
+    const b = await buildSample(def, reg, pics, ref);
+    built.push(b);
+    out.set(def.slug + '.html', b.html);
+  }
+  const cards = built.map((b) => `<li>${b.thumb ? `<img src="${b.thumb}" alt="" width="${PIXEL_W}" height="${PIXEL_H}" loading="lazy">` : ''}<div><h2><a href="${esc(b.def.slug)}.html">${esc(b.def.title)}</a></h2>
+<p class="blurb">${esc(b.def.blurb)}</p><p class="meta">${b.genre ? esc(b.genre) + ' · ' : ''}${b.def.shown} turns · ${b.places} places</p></div></li>`).join('\n');
+  out.set('index.html', page('Allquery: sample play sessions', `<header><p class="crumb"><a href="../index.html">Allquery content wiki</a></p>
+<h1>What playing Allquery looks like</h1>
+<p class="blurb">Allquery is one endless world computed from a seed: you type what you want to do, and the world answers in words and small pictures. Each page below is a real session, played by one of the game's test bots and shown exactly as the game answered it.</p>
+</header>
+<main><ul class="cards">
+${cards}
+</ul></main>
+<footer>Made by <code>npm run samples</code> from Allquery ${esc(ref)}. The sessions are replayed from fixed seeds, so they change only when the game does.</footer>`));
+  for (const [k, v] of pics.files) out.set(k, v);
+  return out;
+}
