@@ -23,7 +23,8 @@ export interface Art4 {
   /** A settlement here: its square or its houses. */
   town: { square: boolean } | null;
   weather: string | null;
-  things: { id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[] }[];
+  /** `hue` (version 21): the colour its name gives it ("blue" for a blue flower), drawn from `hue:<word>` palettes. */
+  things: { id: string; kind: string; tags: string[]; fixture: boolean; state: string | null; marks: string[]; hue?: string }[];
   person: { id: string; body: string; cloak: number; ill: boolean } | null;
   travellers: { id: string; body: string; beast: string | null; cloak: number }[];
   /** Stage 7: other players standing here (shared worlds), drawn as figures in the foreground. */
@@ -40,6 +41,29 @@ export type Scene4 = PixelScene & { art4?: Art4 | null };
 
 /** Scenes in places first drawn at this version or later are staged (packs/palettes/v19-stage.json). */
 export const STAGE_V = 19;
+
+/** Version 21: things are drawn in the colour their name gives them (packs/palettes/v21-hues.json). */
+export const HUE_V = 21;
+/** Colour words in names, and the palette each is drawn from. */
+export const HUE_WORDS: Record<string, string> = {
+  white: 'white', grey: 'grey', gray: 'grey', black: 'black', jet: 'black', silver: 'silver', silvery: 'silver',
+  red: 'red', crimson: 'red', scarlet: 'red', orange: 'orange', yellow: 'yellow', gold: 'gold', golden: 'gold', amber: 'amber',
+  brown: 'brown', rust: 'rust', rusty: 'rust', copper: 'copper', bronze: 'bronze', green: 'green', blue: 'blue',
+  purple: 'purple', violet: 'violet', pink: 'pink',
+};
+/** The colour a thing's words give it ("a rusty knife": rust), or undefined. */
+export function hueOf(words: string): string | undefined {
+  for (const w of words.toLowerCase().split(/[\s-]+/)) if (HUE_WORDS[w]) return HUE_WORDS[w];
+  return undefined;
+}
+/** How a thing is painted: in its material's colours, or (version 21) in the colour its name gives it. */
+export function thingPaint(kit: ArtKit, P: PartDef, t: { tags: string[]; hue?: string }, accent: RGB): Paint {
+  const hue = t.hue ? kit.hue(t.hue) : null;
+  if (!hue) return paint({ ramp: kit.ramp(t.tags), a: accent });
+  // petals or a gem take the colour where they are much of the thing; otherwise the whole thing does
+  const all = P.rows.join('').replace(/\./g, ''), a = all.split('a').length - 1;
+  return a >= all.length / 5 ? paint({ ramp: kit.ramp(t.tags), a: hue[1] }) : paint({ ramp: hue, a: accent });
+}
 
 const TINT: Record<string, RGB> = { day: [1, 1, 1], dawn: [0.92, 0.82, 0.86], dusk: [0.9, 0.72, 0.74], night: [0.5, 0.55, 0.72] };
 /** How many motes of light each rarity tier shows (plain shows none). */
@@ -234,7 +258,7 @@ function rimmed(cv: Canvas, P: PartDef, x: number, y: number, p: Paint, o: Stamp
 
 function drawStaged(cv: Canvas, kit: ArtKit, t: Art4['things'][number], x: number, y: number, s: number, light: RGB, frame: number, accent: RGB, ST: Stage): void {
   const P = kit.thingPart(t.kind, t.tags, t.fixture);
-  rimmed(cv, P, x, y, paint({ ramp: kit.ramp(t.tags), a: accent }), { scale: s, light, frame }, ST);
+  rimmed(cv, P, x, y, thingPaint(kit, P, t, accent), { scale: s, light, frame }, ST);
   const marks = [...(t.state ? ['state:' + t.state] : []), ...t.marks];
   marks.forEach((m, i) => {
     const O = kit.part('overlay:' + m);
@@ -244,7 +268,7 @@ function drawStaged(cv: Canvas, kit: ArtKit, t: Art4['things'][number], x: numbe
 
 function drawThing(cv: Canvas, kit: ArtKit, t: Art4['things'][number], x: number, y: number, s: number, light: RGB, frame: number, accent: RGB): void {
   const P = kit.thingPart(t.kind, t.tags, t.fixture);
-  stamp(cv, P, x, y, paint({ ramp: kit.ramp(t.tags), a: accent }), { scale: s, light, frame });
+  stamp(cv, P, x, y, thingPaint(kit, P, t, accent), { scale: s, light, frame });
   const marks = [...(t.state ? ['state:' + t.state] : []), ...t.marks];
   marks.forEach((m, i) => {
     const O = kit.part('overlay:' + m);

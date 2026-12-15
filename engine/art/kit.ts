@@ -51,6 +51,8 @@ export interface ArtKit {
   beast(words: string): PartDef | null;
   /** Light, middle and dark for a thing's material: the first of its tags with a ramp. */
   ramp(tags: string[]): [RGB, RGB, RGB];
+  /** The ramp for a colour named in words (`hue:<word>`, version 21), or null where this version has none. */
+  hue(word: string): [RGB, RGB, RGB] | null;
   genre(id: string | null | undefined): { wash: RGB; strength: number; accent: RGB; map: RGB };
   weather(id: string | null | undefined): PaletteDef | null;
   biome(id: string): RGB;
@@ -120,6 +122,7 @@ export function artKit(reg: Registry, version?: number): ArtKit {
     coversCreature: (id, tags) => choose('creature', id, tags) !== null,
     roof: (style) => (byKit.get('roof') ?? []).find((p) => p.roof === style) ?? fallback('roof'),
     beast: (words) => (byKit.get('beast') ?? []).find((p) => p.words?.includes(words)) ?? null,
+    hue(word) { const r = pal.get('hue:' + word)?.ramp; return r ? [hex(r[0]!), hex(r[1]!), hex(r[2]!)] : null; },
     ramp(tags) {
       for (const t of tags) { const r = pal.get('material:' + t)?.ramp; if (r) return [hex(r[0]!), hex(r[1]!), hex(r[2]!)]; }
       const r = pal.get('material:plain')?.ramp;

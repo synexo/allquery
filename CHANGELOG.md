@@ -3,6 +3,17 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v21
+
+Colours you read are colours you see.
+
+- **Things are drawn in the colour their name gives them** (`packs/palettes/v21-hues.json`, `HUE_V` and `hueOf` in
+  engine/art/scene.ts): in places drawn at v21 or later, a blue flower has blue petals, a white feather is white, red
+  berries are red, a rusty knife is rust. Scenes and close-ups carry the thing's `hue`; `thingPaint` colours the
+  petals or gem where they are much of the part, otherwise the whole thing. Older places look as they did.
+- The sample review's colour check reads the colour from the picture's own paint, and tells two feathers in one room
+  apart by their colour.
+
 ## Generator v20
 
 Food in every town.

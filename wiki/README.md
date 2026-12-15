@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2782 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2800 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -163,4 +163,4 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | Kind | Entries | First pack says |
 | --- | --- | --- |
 | [Art parts](parts.md) | 358 | Part kits for procedural art (stage 4). |
-| [Art palettes](palettes.md) | 95 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |
+| [Art palettes](palettes.md) | 113 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

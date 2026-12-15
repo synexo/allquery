@@ -17,8 +17,8 @@ import { loadRegistry } from './packs.js';
 import { encodePng } from './png.js';
 import type { BuiltSample, Turn } from './samples.js';
 import { artKit, renderScene, PIXEL_W, PIXEL_H, type Message } from '../engine/index.js';
-import { Canvas, paint, stamp, type RGB } from '../engine/art/sprite.js';
-import type { Scene4 } from '../engine/art/scene.js';
+import { Canvas, stamp, type RGB } from '../engine/art/sprite.js';
+import { HUE_WORDS, thingPaint, type Scene4 } from '../engine/art/scene.js';
 
 export type Owner = 'game' | 'bot' | 'page';
 export interface Finding {
@@ -112,10 +112,10 @@ export function family([r, g, b]: RGB): string {
 }
 
 /** The share of a thing's drawn pixels in each colour family, as it is drawn on its own. */
-export function drawnColours(kit: ReturnType<typeof artKit>, kind: string, tags: string[], fixture: boolean, accent: RGB): Map<string, number> {
+export function drawnColours(kit: ReturnType<typeof artKit>, kind: string, tags: string[], fixture: boolean, accent: RGB, hue?: string): Map<string, number> {
   const P = kit.thingPart(kind, tags, fixture);
   const cv = new Canvas(P.w + 2, P.h + 2);
-  stamp(cv, P, Math.floor((P.w + 2) / 2), P.h + 1, paint({ ramp: kit.ramp(tags), a: accent }));
+  stamp(cv, P, Math.floor((P.w + 2) / 2), P.h + 1, thingPaint(kit, P, { tags, hue }, accent));
   const out = new Map<string, number>();
   let n = 0;
   for (let i = 0; i < cv.d.length; i += 4) if (cv.d[i + 3]) { n++; const f = family([cv.d[i]!, cv.d[i + 1]!, cv.d[i + 2]!]); out.set(f, (out.get(f) ?? 0) + 1); }
@@ -194,10 +194,12 @@ export const CHECKS: Check[] = [
           const word = words.find((w) => COLOUR_WORDS[w]);
           const noun = words[words.length - 1]!;
           if (!word || said.has(word + ' ' + noun)) continue;
-          const th = sc.art4.things.find((x) => lastWord(s.names.get(x.kind) ?? x.kind) === noun.replace(/s$/, '') || lastWord(s.names.get(x.kind) ?? x.kind) === noun);
+          const named = (x: { kind: string }) => [noun, noun.replace(/s$/, '')].includes(lastWord(s.names.get(x.kind) ?? x.kind));
+          // two feathers in one room: the blue one is the one whose picture carries blue, if any does
+          const th = sc.art4.things.find((x) => named(x) && x.hue === HUE_WORDS[word]) ?? sc.art4.things.find(named);
           if (!th || (s.names.get(th.kind) ?? '').includes(word)) continue;
           said.add(word + ' ' + noun);
-          const drawn = drawnColours(s.kit, th.kind, th.tags, th.fixture, s.kit.genre(sc.art4.genre ?? null).accent);
+          const drawn = drawnColours(s.kit.at(sc.v), th.kind, th.tags, th.fixture, s.kit.genre(sc.art4.genre ?? null).accent, th.hue);
           const share = COLOUR_WORDS[word]!.reduce((a, f) => a + (drawn.get(f) ?? 0), 0);
           if (share < 0.12) {
             const top = [...drawn].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f]) => f).join(' and ');
@@ -212,7 +214,7 @@ export const CHECKS: Check[] = [
         const sc = s.turns.map((t) => s.scene(t)).find((x) => x?.art4?.things.some((th) => th.kind === kind));
         const th = sc?.art4?.things.find((x) => x.kind === kind);
         const tags = th?.tags ?? [];
-        const drawn = drawnColours(s.kit, kind, tags, th?.fixture ?? false, s.kit.genre(sc?.art4?.genre ?? null).accent);
+        const drawn = drawnColours(sc ? s.kit.at(sc.v) : s.kit, kind, tags, th?.fixture ?? false, s.kit.genre(sc?.art4?.genre ?? null).accent, th?.hue);
         const share = COLOUR_WORDS[word]!.reduce((a, f) => a + (drawn.get(f) ?? 0), 0);
         if (share < 0.12) {
           const top = [...drawn].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f]) => f).join(' and ');
