@@ -317,7 +317,9 @@ function trapTick(c: GameContext): Line[] {
   const k = c.key();
   const T = trapAt(c, k);
   if (!T || trapState(c, k) || c.player.traps?.[k]) return [];
-  const r = check(c.world.S, c.player.id, 'notice:' + k, c.player.turn, skillLevel(c.registry, c.player, 'perception') + (stats(c).will ?? 2), T.notice + 5);
+  // version 25: a player who saw the sign and walks in anyway is on their guard
+  const guard = c.version >= SIGN_V && c.player.signs?.[k] ? 4 : 0;
+  const r = check(c.world.S, c.player.id, 'notice:' + k, c.player.turn, skillLevel(c.registry, c.player, 'perception') + (stats(c).will ?? 2) + guard, T.notice + 5);
   practise(c.registry, c.player, 'perception');
   if (r.ok) { (c.player.traps ??= {})[k] = 1; return [{ t: 'hint', s: T.hidden + ' You stop short: ' + an(T.word) + '.' }]; }
   c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' });
@@ -791,8 +793,26 @@ function present(c: GameContext): Line[] {
   const k = c.key(), T = trapAt(c, k), st = trapState(c, k);
   if (T && st === 'sprung') out.push({ t: 'dim', s: T.line });
   else if (T && !st && c.player.traps?.[k]) out.push({ t: 'dim', s: cap(an(T.word)) + ' lies here; you step around it.' });
+  out.push(...trapSigns(c));
   out.push(...snareCatch(c));
   return out;
+}
+
+/** Version 25: a trap shows a sign one room before it, so harm never comes out of nowhere (packs/text/aim-v25.json). */
+export const SIGN_V = 25;
+function trapSigns(c: GameContext): Line[] {
+  if (c.version < SIGN_V) return [];
+  const [x, y, z] = c.pos();
+  if (z >= 0) return [];
+  const ways: string[] = [];
+  for (const [d, e] of Object.entries(c.world.exits(x, y, z))) {
+    if (!e.to || e.blocked) continue;
+    const to = e.to.join(',');
+    if (trapAt(c, to) && !trapState(c, to) && !c.player.traps?.[to]) { ways.push(d); (c.player.signs ??= {})[to] = 1; }
+  }
+  if (!ways.length) return [];
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'trap.sign')?.options;
+  return ph ? [{ t: 'dim', s: pick(c.world.streamFor('trap', c.key(), 'sign'), ph).replace('{dir}', list(ways)) }] : [];
 }
 
 /** What the society system adds to a version 4 picture: travellers, a sick person, a trap you know of, your house, a plague. No deltas: a picture changes nothing. */

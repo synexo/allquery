@@ -360,14 +360,46 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
     return out;
   }
   const n = needOf(c, a);
-  if (!n) return [];
-  if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : [];
+  if (!n) return pointTo(c, a);
+  if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : pointTo(c, a);
   if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + fillNeed(c, n.N.fail, n) + '"' }];
   if (mine(c).some((q) => q.id === questId(n))) return [];
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
 }
 
 const questId = (n: Need) => n.N.id + '@' + keyOf(n.actor) + '@' + n.epoch;
+
+/** Version 25: someone with nothing to ask of a newcomer points them to someone nearby who has, so the first hour has an aim. */
+export const AIM_V = 25;
+/** How far (in rooms) people know of their neighbours' troubles. */
+export const POINT_RANGE = 8;
+
+/** The nearest person within POINT_RANGE of a place with a need the player can still take on. */
+export function needNear(c: GameContext, from: string, skip?: string): { a: Actor; n: Need; name: string } | null {
+  const [x, y, z] = xyz(from);
+  if (z !== 0) return null;
+  const now = c.clock.now(), taken = new Set(mine(c).map((q) => q.id));
+  for (let d = 0; d <= POINT_RANGE; d++) for (let dx = -d; dx <= d; dx++) for (let dy = -d; dy <= d; dy++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
+    const rm = c.world.room(x + dx, y + dy, 0);
+    const a = rm.actor;
+    if (!a?.person || a.id === skip) continue;
+    const n = needOf(c, a, now);
+    if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n))) continue;
+    return { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
+  }
+  return null;
+}
+
+function pointTo(c: GameContext, a: Actor): Line[] {
+  if (c.version < AIM_V || mine(c).some((q) => q.state === 'open')) return [];
+  const o = needNear(c, keyOf(a), a.id);
+  if (!o) return [];
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.point')?.options;
+  if (!ph) return [];
+  const line = pick(stream(c.world.S, 'aim', a.id, 'point'), ph).replace('{who}', o.name + ' the ' + o.a.role).replace('{where}', where(c, keyOf(a), keyOf(o.a)));
+  return [{ t: 'npc', s: a.name + ': "' + line + '"' }];
+}
 
 function accept(c: GameContext): Line[] {
   if (!v3(c)) return say('There is nothing to accept.');
@@ -413,7 +445,12 @@ function accept(c: GameContext): Line[] {
 
 function quests(c: GameContext): Line[] {
   const open = mine(c).filter((q) => q.state === 'open');
-  if (!open.length) return say('You have taken nothing on. People with troubles will tell you when you talk to them.');
+  if (!open.length) {
+    // version 25: and the nearest person who has a trouble, so "quests" always gives a newcomer somewhere to go
+    const o = c.version >= AIM_V ? needNear(c, c.key()) : null;
+    if (o) return say('You have taken nothing on. ' + o.name + ' the ' + o.a.role + ', ' + where(c, c.key(), keyOf(o.a)) + ', has a trouble; talk to them.');
+    return say('You have taken nothing on. People with troubles will tell you when you talk to them.');
+  }
   const out: Line[] = [{ t: 'title', s: 'What you have taken on' }];
   for (const q of open) {
     const N = c.registry.require<NeedDef>('needs', q.need);

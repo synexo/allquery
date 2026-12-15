@@ -451,6 +451,13 @@ Read it all before changing anything. When you learn something the next session 
   the lighter dark wash (a `night` palette entry that `kit.stage()` reads) apply only to places drawn at v24 or later.
   Play that changes (the dark room's words, lamp-lit streets in `lightHere`) checks the game's `version >= 24`.
 
+## How the world works (stage 25, generator v25: an aim and fair warning)
+
+- **Version gates**: games at `version >= 25`. People point newcomers to a neighbour's need (`needNear`, read only from
+  `needOf`, so it never names a need that isn't real); traps show a sign one room before them (`trapSigns`, secret
+  layer: computed from the key like the trap itself, and the rooms are kept on the player as `signs`); a whole word of
+  a name resolves before a prefix (`WHOLE_WORD_V`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -626,6 +633,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Provisions: food and drink in every shop of a new town | `tests/provisions.test.ts` | you add a genre with towns, a shop its townsfolk keep, or change what every shop sells |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
+| An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 
