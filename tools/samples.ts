@@ -39,19 +39,19 @@ export interface SampleDef {
 /** The sessions on the site. Change a seed or a bot here to get a fresh adventure. */
 export const SAMPLES: SampleDef[] = [
   { slug: 'first-hour', title: 'A first hour', seed: 'allquery-1', bot: 'guided', played: 100, shown: 100, hour: 8,
-    blurb: 'A newcomer who reads only the text, follows the tips and taps the suggestions, waking in a steam-age country.' },
+    blurb: 'A newcomer who reads only the text, follows the tips and taps the suggestions, starting out in a steam-age town.' },
   { slug: 'making-a-start', title: 'Making a start', seed: 'river', bot: 'adventurer', played: 400, shown: 100, hour: 10,
-    blurb: 'A goal-driven player in a cyberpunk country: keeping fed, finding work, taking on bounties and what people need.' },
+    blurb: 'A goal-driven player on the edge of a cyberpunk country: searching for supplies, asking the way to town and looking for work.' },
   { slug: 'market-day', title: 'Market day', seed: 'hollow', bot: 'trader', played: 400, shown: 100, hour: 12,
-    blurb: 'A trader in a green, sun-powered country who picks things up, finds the shops, buys, sells and learns a trade.' },
+    blurb: 'A trader in a green, sun-powered country who gathers what they find, sells it in town, buys and loads freight.' },
   { slug: 'a-working-life', title: 'A working life', seed: 'violet', bot: 'worker', played: 400, shown: 100, hour: 7,
-    blurb: 'A worker in a wild country town who takes jobs, pays their way, reads the news and learns the local laws.' },
+    blurb: 'A worker in a walled scrap town of the wastes who takes jobs, talks to the locals, sleeps it off and saves for a house.' },
   { slug: 'gods-and-spells', title: 'Gods and spells', seed: 'lantern', bot: 'mage', played: 400, shown: 100, hour: 19,
-    blurb: 'A would-be mage in the nuclear wastes who learns spells, prays to the gods, casts and walks strange ways.' },
+    blurb: 'A would-be mage in the nuclear wastes, at nightfall, who learns spells, prays to the gods and casts.' },
   { slug: 'going-down', title: 'Going down', seed: 'copper', bot: 'delver', played: 400, shown: 100, hour: 15,
-    blurb: 'A delver in a land of myth who asks the way to a dungeon, lights a lamp, unlocks doors and fights what lives below.' },
+    blurb: 'A delver in a sword-and-sorcery land who asks the way to a dungeon, loots what they find and fights what they meet.' },
   { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 400, shown: 100, hour: 17,
-    blurb: 'A would-be courtier on a pirate coast who tames a companion, composes songs, spreads word of their deeds and courts favour.' },
+    blurb: 'A would-be courtier on a pirate coast who roams the harbour town and its wilds, learns the tongues there and tries brews.' },
 ];
 
 export interface Turn { n: number; input: string; result: TurnResult }
@@ -83,7 +83,7 @@ export function liveliest(turns: Turn[], shown: number): number {
     const places = new Set(win.map((t) => t.result.status.x + ',' + t.result.status.y + ',' + t.result.status.z));
     const steps = win.filter((t) => MOVE.test(t.input.trim())).length;
     const score = acts.size + 2 * verbs.size - 3 * win.filter(fumbled).length + 2 * win.filter(talked).length
-      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - Math.max(0, steps - 2 * places.size);
+      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - steps / 2 - Math.max(0, steps - 2 * places.size);
     if (score > bestScore) { best = s; bestScore = score; }
   }
   return best;

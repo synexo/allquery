@@ -20,6 +20,16 @@ Clearer replies.
   examples name a thing that is really there ("examine the feather").
 - **Wording**: "the the grey cough" and a lower-case "the" opening a sentence in the map's summary are fixed.
 
+Sample players that pay attention.
+
+- **Sample sessions heed the game** (tools/sim.ts `heeding()`, `SimOptions.heed`): the bots in the sample pages answer
+  the first reflection, type what a line tells them to type, tap a suggestion now and then, look at what they notice
+  and talk to who is there before they walk on, don't turn straight back the way they came, don't ask the same thing
+  over and over, and stop repeating a command the game refused. Other sims are unchanged.
+- **Different times of day** (`SimOptions.startHour`, `hour` on each sample): each sample starts at its own hour, so
+  the pages show morning, noon, evening and night skies. The sample window also counts walking against itself, and
+  favours turns with people, news and light over turns spent walking in the dark. The blurbs say what each page shows.
+
 Tidier sample pages.
 
 - **Sample pages** (tools/samples.ts): the same view twice in a row is shown once, with a line back to it; every turn

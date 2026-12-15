@@ -486,17 +486,45 @@ export function heeding(bot: Bot): Bot {
     // the first reflection: keep the look, or change one thing about it
     const look = opts.filter((o) => /^(?:keep my look|change my )/.test(o));
     if (look.length && !done.has('reflection')) { done.add('reflection'); return send(pick(s.r, look), true); }
+    if (look.length && look.includes('keep my look') && !done.has('keep my look')) return send('keep my look', true);
     // a line that says what to type
     for (const m of all.matchAll(/\b[Tt]ype ([a-z][a-z' ]{1,30}?)(?= to | and |,|\.|$)/g)) {
       const c = m[1]!.trim();
-      if (!done.has(c) && !no.has(c) && !NOT_HEEDED.test(c)) return send(c, true);
+      if (!done.has(c) && !no.has(c) && !NOT_HEEDED.test(c) && !/ or | for /.test(c)) return send(c, true);
     }
     // a suggestion, now and then
-    const fresh = opts.filter((o) => !done.has(o) && !no.has(o));
+    const fresh = opts.filter((o) => !done.has(o) && !no.has(o) && !/^(?:keep my look|change my )/.test(o));
     if (fresh.length && s.r() < 0.5) return send(pick(s.r, fresh), true);
     let c = bot(s);
     for (let i = 0; i < 4 && no.has(c); i++) c = bot(s);
     if (no.has(c)) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+    // a question it asked a moment ago gets the same answer: ask it again only now and then
+    const recent = list('recent');
+    if (!c.startsWith('go ') && recent.includes(c) && s.r() < 0.8) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+    memo.recent = [...recent, c].slice(-8).join('|');
+    const move = /^go (\w+)$/.exec(c);
+    if (move) {
+      // curious before it leaves: a look at something new here, or a word with someone it hasn't met
+      const title = msgs.find((m) => m.kind === 'text' && m.style === 'title');
+      if (title && title.kind === 'text') memo.room = title.text;
+      const seen = new Set(list('looked'));
+      const here = (memo.room ?? '') + ':';
+      const npc = msgs.some((m) => m.kind === 'text' && m.style === 'npc' && /is here\./.test(m.text));
+      // the things named in the "You notice" line: the last word of each
+      const notice = msgs.flatMap((m) => (m.kind === 'text' && /^You notice /.test(m.text) ? [m.text] : []))[0] ?? '';
+      const named = notice.replace(/^You notice /, '').replace(/\.$/, '').split(/, | and /).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
+      const fresh = [...new Set(named)].filter((n) => !seen.has(here + n) && !no.has('examine ' + n));
+      const curious = npc && !seen.has(here + '@talk') ? '@talk' : fresh.length ? pick(s.r, fresh) : '';
+      if (curious && s.r() < 0.6) {
+        memo.looked = [...seen, here + curious].slice(-80).join('|');
+        return send(curious === '@talk' ? 'talk' : 'examine ' + curious);
+      }
+      // and it doesn't turn straight back the way it came, unless there is no other way
+      const back = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u', north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' } as Record<string, string>;
+      const others = s.exits.filter((x) => x !== back[memo.went ?? '']);
+      if (move[1] === back[memo.went ?? ''] && others.length && s.r() < 0.8) c = 'go ' + pick(s.r, others);
+      memo.went = /^go (\w+)$/.exec(c)![1]!;
+    }
     return send(c);
   };
 }
