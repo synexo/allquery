@@ -41,6 +41,15 @@ export function outfitOf(c: GameContext, genre: string | undefined, shop: string
   const O = c.registry.get<OutfitDef>('outfits', genre);
   return O && O.shops.includes(shop) ? O.kinds.filter((k) => c.registry.at<KindDef>('kinds', v).some((K) => K.id === k && K.portable)) : [];
 }
+/** Version 20: in towns drawn at v20 or later, every shop a genre's townsfolk keep sells something to eat and to drink. */
+export const PROVISION_V = 20;
+export interface ProvisionDef { id: string; kinds: string[]; shops: string[]; [k: string]: unknown }
+/** The food and drink this shop always has for sale in a region drawn at version `v` (nothing before v20). */
+export function provisionsOf(c: GameContext, genre: string | undefined, shop: string, v: number): string[] {
+  if (v < PROVISION_V || !genre) return [];
+  const P = c.registry.get<ProvisionDef>('provisions', genre);
+  return P && P.shops.includes(shop) ? P.kinds.filter((k) => c.registry.at<KindDef>('kinds', v).some((K) => K.id === k && K.portable)) : [];
+}
 export const TRAIN_FEE = 12;
 export const SKILL_FEE = 5;
 
@@ -72,14 +81,19 @@ export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   const pool = c.registry.at<KindDef>('kinds', v).filter(sells).map((K) => K.id).sort();
   const made = (S.made ?? []).filter((k) => pool.includes(k));
   const r = stream(c.world.S, 'shop', a.id, 'stock:' + week);
-  const kinds = [...outfitOf(c, a.genre, S.id, v), ...made.filter((k) => !outfitOf(c, a.genre, S.id, v).includes(k))];
+  const kinds: string[] = [];
+  for (const k of [...outfitOf(c, a.genre, S.id, v), ...provisionsOf(c, a.genre, S.id, v), ...made]) if (!kinds.includes(k)) kinds.push(k);
   for (let i = 0; i < 12 && kinds.length < STOCK_KINDS && kinds.length < pool.length; i++) { const k = pick(r, pool); if (!kinds.includes(k)) kinds.push(k); }
   const out: Offer[] = [];
-  const priceOf = (K: KindDef, tags: string[]) => prices(worth(c.registry, K, tags), scarcity(c, a.id, K, S.made ?? []), op).sell;
+  // provisions are kept in plenty, so they sell at the price of things made here
+  const prov = provisionsOf(c, a.genre, S.id, v), plenty = [...(S.made ?? []), ...prov];
+  const priceOf = (K: KindDef, tags: string[]) => prices(worth(c.registry, K, tags), scarcity(c, a.id, K, plenty), op).sell;
   for (const kind of kinds) {
     const K = c.world.kindDef(kind);
-    const n = int(stream(c.world.S, 'shop', a.id, 'count:' + week + ':' + kind), 1, 3);
-    const personal = K.stock === 'personal';
+    // provisions (version 20) are kept for every traveller: each player finds their own few each week
+    const kept = prov.includes(kind);
+    const n = kept ? int(stream(c.world.S, 'shop', a.id, 'provisions:' + week + ':' + kind), 4, 6) : int(stream(c.world.S, 'shop', a.id, 'count:' + week + ':' + kind), 1, 3);
+    const personal = kept || K.stock === 'personal';
     const idOf = (k: number) => 'buy:' + a.id + ':' + week + ':' + kind + ':' + k + (personal ? ':' + c.player.id : '');
     let k = 0;
     while (k < n && c.store.spawn(idOf(k))) k++;

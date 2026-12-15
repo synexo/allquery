@@ -2,7 +2,7 @@
 
 # Art parts
 
-Kind `parts`: 357 entries. [All kinds](README.md).
+Kind `parts`: 358 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `parts`: 357 entries. [All kinds](README.md).
 | `packs/parts/v12-armies.json` | v12 | 2 | Pictures for armies (version 12): a column on the march and a camp before battle. |
 | `packs/parts/v13-freight.json` | v13 | 1 | Pictures for freight (version 13): a stencilled crate, shared on purpose by every crate of freight. |
 | `packs/parts/v16-outfits.json` | v16 | 2 | Pictures for outfitting (version 16): a small hand lamp shared on purpose by the new lights, and a folded wrap shared on purpose by the new warm things. |
+| `packs/parts/v20-provisions.json` | v20 | 1 | Pictures for provisions (version 20): a leather waterskin, round with a stopper. |
 | `packs/parts/v5-alchemy.json` | v5 | 20 | Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card. |
 | `packs/parts/v5-lore.json` | v5 | 10 | Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting. |
 | `packs/parts/v5-making.json` | v5 | 29 | Pictures for building, farming, travel and disasters (version 5). |
@@ -394,6 +395,7 @@ Kind `parts`: 357 entries. [All kinds](README.md).
 | `thing:vial` |  | v4 |
 | `thing:watch` |  | v5 |
 | `thing:water-wheel` |  | v6 |
+| `thing:waterskin` |  | v20 |
 | `thing:windmill` |  | v6 |
 | `thing:wreckage` |  | v5 |
 | `wall:house` |  | v4 |

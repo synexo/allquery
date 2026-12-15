@@ -416,6 +416,15 @@ Read it all before changing anything. When you learn something the next session 
 - **Daylight** (`engine/art/daylight.ts`): keyframes by minute of the day; arithmetic only, no trig. Scenes carry
   `minute`. The four phases still decide the words.
 
+## How the world works (stage 20, generator v20: food in every town)
+
+- **Version gates** as before: towns in regions drawn at v20 or later (`PROVISION_V` in systems/town.ts).
+  `packs/provisions`, keyed by genre id, names a food and a drink that every shop kept by that genre's residents always
+  sells; `stock()` puts them after the outfit, prices them as made in town and keeps 4 to 6 a week for each player
+  (personal stock, `buy:<actor>:<week>:<kind>:<k>:<pid>`). A new genre with towns, or a new shop its residents keep, needs its
+  provisions entry to list it (`tests/provisions.test.ts` checks), with food and drink worth 7 or less and nothing the
+  genre shuns.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -577,6 +586,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Outfitting: a light and something warm in every genre's towns | `tests/outfits.test.ts` | you add a genre with towns, or change what outfitters sell |
 | Wild food: gathering by biome, once a day a region | `tests/wild.test.ts` | you add a gather entry, a wild food or a biome a player can walk in the open |
 | Towns, streets, staged scenes and the hour's sky | `tests/art.test.ts` | you add a genre (give it a townscape), change how towns are drawn or described, or what the sky does with the hour |
+| Provisions: food and drink in every shop of a new town | `tests/provisions.test.ts` | you add a genre with towns, a shop its townsfolk keep, or change what every shop sells |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |

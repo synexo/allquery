@@ -1,0 +1,11 @@
+{
+  "name": "v20-provisions",
+  "seed": "larder",
+  "steps": [
+    { "send": "look" },
+    { "send": "where is the nearest town", "expectNot": ["undefined", "{"] },
+    { "send": "wares", "expectNot": ["undefined", "{"] },
+    { "send": "buy bread", "expectNot": ["undefined", "{"] },
+    { "send": "inventory" }
+  ]
+}

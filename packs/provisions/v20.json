@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/provisions.schema.json",
+  "pack": "core-provisions",
+  "kind": "provisions",
+  "since": 20,
+  "description": "Provisions (generator v20), one entry per genre: in towns drawn at v20 or later, every shop the genre's townsfolk keep always has something to eat and something to drink for sale, besides its usual stock, so nobody with coin goes hungry in town.",
+  "entries": [
+    { "id": "high-fantasy", "kinds": ["bread", "waterskin"], "shops": ["forge", "loom", "inn", "infirmary"] },
+    { "id": "sword-sorcery", "kinds": ["strip of jerky", "waterskin"], "shops": ["mead-hall", "war-hall", "bone-house", "forge"] },
+    { "id": "wild", "kinds": ["bread", "waterskin"], "shops": ["inn"] },
+    { "id": "mythology", "kinds": ["barley cake", "waterskin"], "shops": ["oracle-shrine", "pottery", "bronze-forge"] },
+    { "id": "pirates", "kinds": ["salted fish", "bottle of grog"], "shops": ["chandlery", "sickbay", "fish-stall"] },
+    { "id": "weird-west", "kinds": ["strip of jerky", "waterskin"], "shops": ["saloon", "gunsmith", "sawbones", "assay"] },
+    { "id": "steampunk", "kinds": ["bread", "water bottle"], "shops": ["engine-works", "clockworks", "surgery", "stall"] },
+    { "id": "supernatural", "kinds": ["pie slice", "water bottle"], "shops": ["herb-shop", "gun-shop", "diner"] },
+    { "id": "cyberpunk", "kinds": ["nutrient cube", "water bottle"], "shops": ["chop-shop", "fixer", "noodle-bar"] },
+    { "id": "post-apocalypse", "kinds": ["strip of jerky", "water bottle"], "shops": ["tinkery", "infirmary", "stall"] },
+    { "id": "nuclear-wastes", "kinds": ["strip of jerky", "water bottle"], "shops": ["decon", "water-seller", "salvage"] },
+    { "id": "robots", "kinds": ["nutrient cube", "water bottle"], "shops": ["repair-bay", "fabricator", "archive"] },
+    { "id": "solarpunk", "kinds": ["bread", "water bottle"], "shops": ["repair-cafe", "infirmary", "stall", "hives"] },
+    { "id": "space-opera", "kinds": ["nutrient cube", "water bottle"], "shops": ["hangar", "spice-market", "medbay", "cantina"] },
+    { "id": "utopia", "kinds": ["nutrient cube", "water bottle"], "shops": ["wellness", "dispensary", "maker-studio"] }
+  ]
+}

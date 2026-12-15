@@ -123,6 +123,9 @@ const climb = (s: BotState): string => {
   const person = /is here\./.test(text);
   const coin = Number(/Purse: (\d+)/.exec(text)?.[1] ?? m.coin ?? 20);
   if (/Purse: /.test(text)) m.coin = String(coin);
+  // told it can't afford something: it has less than that, whatever it last saw in its purse
+  const short$ = /That is (\d+) [^,]*, and you haven't got it/.exec(text);
+  if (short$) { m.coin = String(Math.min(coin, Number(short$[1]) - 1)); m.broke = String(n); }
   // danger first: step back out of a hazard zone the way you came
   const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
   if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; m.flee = '1'; return 'go ' + back[m.prev]; }
@@ -133,7 +136,7 @@ const climb = (s: BotState): string => {
   // water: drink where there is some, else ask and walk the way you are told
   if (/water is|you drink|drink deep/.test(low)) { delete m.thirst; delete m.water; m.drank = String(n); }
   // carry water: count the drinks bought, take a flask, and top up wherever there is water
-  const DRINKS = /\b(water bottle|bottle of grog|horn of mead|tin of tea|bottle of whiskey|cask of rum|purified water)\b/;
+  const DRINKS = /\b(waterskin|water bottle|bottle of grog|horn of mead|tin of tea|bottle of whiskey|cask of rum|purified water)\b/;
   if (/you buy the /.test(low) && DRINKS.test(low)) m.drinks = String(Number(m.drinks ?? 0) + 1);
   if (/you eat the /.test(low) && DRINKS.test(low)) m.drinks = String(Math.max(0, Number(m.drinks ?? 0) - 1));
   if (/you fill the flask/.test(low)) m.flask = 'full';
@@ -160,7 +163,7 @@ const climb = (s: BotState): string => {
   }
   // food: pick up what grows or lies about, eat it when hungry, buy it in town
   const food = /\b(berries|apple|raw meat|meat|bread|cheese|potato|bean pod|salted fish|jerky|ration bar|ration pack|canned beans|honey|greens|algae cake|nutrient cube|pie slice)\b/.exec(low);
-  if (food && !/you take|you eat|not food/.test(low) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
+  if (food && !/you take|you eat|not food/.test(low) && !/: \d+ /.test(text) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
   const taken = /you (?:take|buy) (?:the |an? |some )?([a-z -]+?)(?:\.| for)/i.exec(text);
   // a find from foraging goes straight into the pack
   const found = /you (?:find|gather) (?:an? |some )([a-z -]+)\. You put it in your pack/.exec(text);
@@ -177,6 +180,8 @@ const climb = (s: BotState): string => {
     const which = /^Which [a-z' -]+?, the ([a-z' -]+?) or the /m.exec(text);
     if (which) return 'eat ' + which[1];
     if (f.length && n % 2 === 0) { const it = f.pop()!; m.food = f.join('|'); return 'eat ' + it; }
+    // nothing to eat, in a town with no coin to buy any: walk out into the country and gather there
+    if (!f.length && inTown && !m.noGather && (coin < 2 || n - Number(m.broke ?? -99) < 40) && s.exits.length) { delete m.town; m.wander = '12'; m.wdir = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'u' && d !== 'd').concat(s.exits).slice(0, 4)); }
     // nothing to eat out here: gather something (version 18), search the ground (once a region a day pays), then make for town
     if (!f.length && !inTown && !m.noGather && n - Number(m.gatherN ?? -99) >= 6) { m.gatherN = String(n); return 'gather'; }
     // this country is picked over today: strike out across the next one, gathering there
@@ -247,10 +252,20 @@ const climb = (s: BotState): string => {
   const foodN = (m.food ?? '').split('|').filter(Boolean).length, drinkN = Number(m.drinks ?? 0);
   const short = foodN < 2 || drinkN < 2 || !!m.hunger || !!m.thirst;
   const wantLight = (!m.light || !!m.fire) && coin >= (m.trained ? 3 : 6);
+  // any shopkeeper may keep food (every shop in towns drawn at version 20 does): ask each once, remember who had none
+  const FEEDS = /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|pie)\b/;
+  const who = /([A-Z][a-z'-]+), [^.]*, is here\./.exec(text)?.[1];
+  const fed = (m.noFood ?? '').split('|').filter(Boolean);
+  if (m.foodAsk && m.waresN === String(n - 1)) {
+    // a list of wares with nothing to eat or drink, or someone who keeps no shop at all, counts as none; a shut shop doesn't
+    const none = /Type buy or sell/.test(text) ? !FEEDS.test(low) && !DRINKS.test(low) : /nobody here to trade with|In town you could also/.test(text);
+    if (none) { fed.push(m.foodAsk); m.noFood = fed.slice(-16).join('|'); } else if (!/: \d+ /.test(text)) m.shut = String(n);
+    delete m.foodAsk;
+  }
   if (m.waresN === String(n - 1)) {
     const offers = [...text.matchAll(/([A-Z][a-z' -]*?): (\d+) /g)].map((x) => ({ name: x[1]!.toLowerCase(), price: Number(x[2]) })).filter((o) => o.price <= coin);
     const wantDrink = drinkN < 2 || !!m.thirst, wantFood = foodN < 2 || !!m.hunger;
-    const fits = offers.filter((o) => (wantDrink && DRINKS.test(o.name)) || (wantFood && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|pie)\b/.test(o.name)));
+    const fits = offers.filter((o) => (wantDrink && DRINKS.test(o.name)) || (wantFood && FEEDS.test(o.name)));
     if (fits.length) { fits.sort((a, b) => a.price - b.price); m.waresN = String(n); return 'buy ' + fits[0]!.name; }
     const warm = !m.warm && (m.cold || coin >= 15) ? offers.find((o) => WARM.test(o.name) && (m.cold || coin - o.price >= 8)) : undefined;
     if (warm) { m.waresN = String(n); return 'buy ' + warm.name; }
@@ -264,8 +279,9 @@ const climb = (s: BotState): string => {
     }
   }
   if (seller && coin >= 2 && short && n - Number(m.waresN ?? -99) > 4) { m.waresN = String(n); return 'wares'; }
+  const needNow = !!m.hunger || !!m.thirst || foodN === 0;
+  if (!seller && who && inTown && coin >= 2 && needNow && !fed.includes(who) && n - Number(m.waresN ?? -99) > 4 && n - Number(m.shut ?? -99) > 12) { m.foodAsk = who; m.waresN = String(n); return 'wares'; }
   // a light: ask each shopkeeper in town once what they have, and remember who had none
-  const who = /([A-Z][a-z'-]+), [^.]*, is here\./.exec(text)?.[1];
   const asked = (m.noLight ?? '').split('|').filter(Boolean);
   if (m.lightAsk && m.waresN === String(n - 1)) { if (!/: \d+ /.test(text) || !LIGHTS.test(low)) { asked.push(m.lightAsk); m.noLight = asked.slice(-16).join('|'); } delete m.lightAsk; }
   if (who && inTown && wantLight && !asked.includes(who) && m.waresN !== String(n - 1)) { m.lightAsk = who; m.waresN = String(n); return 'wares'; }
