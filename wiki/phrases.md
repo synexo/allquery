@@ -2,13 +2,14 @@
 
 # Phrases
 
-Kind `phrases`: 37 entries. [All kinds](README.md).
+Kind `phrases`: 46 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
+| `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
@@ -25,7 +26,11 @@ Kind `phrases`: 37 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [aim.home](phrases.md#aim-home) |  | v26 |
 | [aim.point](phrases.md#aim-point) |  | v25 |
+| [aim.quest](phrases.md#aim-quest) |  | v26 |
+| [aim.step](phrases.md#aim-step) |  | v26 |
+| [aim.way](phrases.md#aim-way) |  | v26 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
@@ -61,7 +66,20 @@ Kind `phrases`: 37 entries. [All kinds](README.md).
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
+| [size.deadly](phrases.md#size-deadly) |  | v26 |
+| [size.easy](phrases.md#size-easy) |  | v26 |
+| [size.fair](phrases.md#size-fair) |  | v26 |
+| [size.hard](phrases.md#size-hard) |  | v26 |
+| [size.wary](phrases.md#size-wary) |  | v26 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
+
+<a id="aim-home"></a>
+
+### aim.home
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: On your way: {for}'s home is {where}.
 
 <a id="aim-point"></a>
 
@@ -70,6 +88,30 @@ Kind `phrases`: 37 entries. [All kinds](README.md).
 Since v25. Pack **core** (`packs/text/aim-v25.json`).
 
 - **options**: If it's work you want, {who}, {where}, has a trouble. Ask them., I've nothing for you, but {who}, {where}, could use a hand., Go and see {who}, {where}. They've a trouble they can't sort out alone.
+
+<a id="aim-quest"></a>
+
+### aim.quest
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: On your way: {for}'s trouble lies {where}.
+
+<a id="aim-step"></a>
+
+### aim.step
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: You could try: go {dir}, toward {who}.
+
+<a id="aim-way"></a>
+
+### aim.way
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: On your way: {who} is {where}.
 
 <a id="ask-unknown"></a>
 
@@ -350,6 +392,46 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: It is night, and the stars are out.
+
+<a id="size-deadly"></a>
+
+### size.deadly
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: {it} looks far too strong for you. Better to walk away., {it} would surely kill you. Leave it be.
+
+<a id="size-easy"></a>
+
+### size.easy
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: {it} looks easy prey for you., {it} would be no match for you.
+
+<a id="size-fair"></a>
+
+### size.fair
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: {it} looks a fair match for you., {it} could be beaten, with care.
+
+<a id="size-hard"></a>
+
+### size.hard
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: {it} looks like a hard fight for you., {it} would likely hurt you badly.
+
+<a id="size-wary"></a>
+
+### size.wary
+
+Since v26. Pack **core** (`packs/text/aim-v26.json`).
+
+- **options**: It will run if you go for it.
 
 <a id="trap-sign"></a>
 

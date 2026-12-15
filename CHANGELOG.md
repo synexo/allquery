@@ -3,6 +3,25 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v26
+
+The way stays shown, and a fight you can judge (sample review, round 2).
+
+- **The way to someone you were sent to** (`STEP_V` in systems/quests.ts, `packs/text/aim-v26.json`): a person who
+  points a newcomer to a neighbour with a trouble also offers the first step ("You could try: go e, toward Rovoo"), and
+  each place on the way says "On your way: Rovoo the pedlar is close by to the north", with the next step, until they
+  arrive. A trouble taken on shows the way to it, and once what you found follows you, the way home. In round 1 the
+  sample player was told five times where to go and never found the person.
+- **Sizing up a creature** (`SIZE_V`, `sizeUp` in systems/combat.ts): each kind of creature in view gets a line on how a
+  fight would go ("The hare looks easy prey for you. It will run if you go for it."), from the same duel arithmetic a
+  fight uses. It reads only the player and the creature's kind, never anything a creature remembers.
+- **The guide teaches hunting** (`packs/guide/v26.json`, `when: creature`): the first time a creature is in view, a hint
+  shows `attack` with that creature's name, and says to walk away if it looks too strong.
+- **Smaller things**: status says "You are a wayfarer", not "You are wayfarer"; a guide example names a thing in full
+  when two things here share a word ("examine the purple flower").
+- The sample bot follows the way, tries a guide example as written, and talks to each person once. The review adds two
+  checks (`which`, `sent-on`), and `no-purpose` blames the bot when the game did point somewhere.
+
 ## Generator v25
 
 Something to do, and fair warning.

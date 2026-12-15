@@ -242,7 +242,10 @@ export function status(c: GameContext): Line[] {
     // version 6: no calling until you take one, and no face until you see it
     const calling = !p.role || p.role === 'drifter' ? 'with no calling yet' : 'a ' + ((Ro as { word?: string })?.word ?? p.role);
     const face = !p.look ? '' : p.look.seen ? ' You are ' + faceOf(c, p.look) + '.' : ' You have not seen your own face yet.';
-    out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', ' + calling + '.' + face + vows });
+    // version 26: an origin named by a noun reads "a wayfarer", not "wayfarer"
+    const ow = (O as { word?: string })?.word ?? 'nobody in particular';
+    const word = c.version >= 26 && !ow.includes('-') && !ow.includes(' ') && /(?:er|ant)$/.test(ow) ? 'a ' + ow : ow;
+    out.push({ t: 'text', s: 'You are ' + word + ', ' + calling + '.' + face + vows });
   } else out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', a ' + ((Ro as { word?: string })?.word ?? 'drifter') + '.' + vows });
   out.push({ t: 'text', s: 'Health ' + b.hp + ' of ' + lim.hp + ', stamina ' + b.stamina + ' of ' + lim.stamina + ', focus ' + b.focus + ' of ' + lim.focus + '.' });
   const needs = [needWord(b.hunger, ['fed', 'peckish', 'hungry', 'starving']), needWord(b.thirst, ['watered', 'thirsty', 'parched', 'desperate for water']), needWord(b.fatigue, ['fresh', 'weary', 'tired', 'exhausted'])];

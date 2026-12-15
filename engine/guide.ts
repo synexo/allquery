@@ -42,12 +42,19 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const fits = (s: GuideDef) => !s.when
     || (s.when === 'things' && here.some((o) => o.portable) )
     || (s.when === 'readable' && c.scope().some((x) => x.o.readable))
-    || (s.when === 'actor' && !!c.actorHere());
+    || (s.when === 'actor' && !!c.actorHere())
+    || (s.when === 'creature' && !!creatureHere(c));
   const next = left.find(fits);
   if (!next) return steer(c, left, g);
   g.shown++;
   g.last = c.player.turn;
-  return [{ t: 'hint', s: example(next, here) }];
+  return [{ t: 'hint', s: next.when === 'creature' ? next.hint.replace(/for example attack the [a-z -]+\./, 'for example attack the ' + creatureHere(c)!.def.word + '.') : example(next, here, c.version) }];
+}
+
+/** A creature in view that a newcomer could hunt or fight (not a tame one), in daylight or a lit room. */
+function creatureHere(c: GameContext) {
+  if (c.version < 3 || c.lightHere() === 'dark') return undefined;
+  return c.creatures.creaturesAt(...c.pos(), c.clock.now()).find((k) => k.def.behaviour !== 'tame');
 }
 
 /**
@@ -67,10 +74,12 @@ function guideSteps(c: GameContext): GuideDef[] {
 }
 
 /** A hint's example names something that is really here ("examine the feather"), not a stone that isn't. */
-function example(step: GuideDef, here: ReturnType<GameContext['roomThings']>): string {
+function example(step: GuideDef, here: ReturnType<GameContext['roomThings']>, v = 0): string {
   if (step.when !== 'things') return step.hint;
   const t = here.find((o) => o.portable);
-  return t ? step.hint.replace(/for example (\w+) the [a-z -]+\./, (_m, verb: string) => 'for example ' + verb + ' the ' + t.noun + '.') : step.hint;
+  // version 26: when two things here share a word (two flowers), the example names the thing in full
+  const word = t && v >= 26 && here.some((o) => o !== t && o.noun === t.noun) ? t.name : t?.noun;
+  return t ? step.hint.replace(/for example (\w+) the [a-z -]+\./, (_m, verb: string) => 'for example ' + verb + ' the ' + word + '.') : step.hint;
 }
 
 /**

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/guide.schema.json",
+  "pack": "core",
+  "kind": "guide",
+  "since": 26,
+  "description": "The first hour, version 26: the first time a creature is in view, show a newcomer that they can hunt or fight it, and that the line under it says how the fight would go.",
+  "entries": [
+    {
+      "id": "hunt",
+      "order": 9,
+      "after": "status",
+      "verbs": [
+        "attack",
+        "shoot",
+        "flee"
+      ],
+      "hint": "You can hunt or fight a creature with attack, for example attack the deer. The line under it says how the fight would go; walk away if it looks too strong.",
+      "when": "creature"
+    }
+  ]
+}

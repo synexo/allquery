@@ -365,7 +365,7 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **args**: text
 - **help**: attack \<creature\>
 
-**Named by**: [attack (paraphrases)](paraphrases.md#attack), [melee (skills)](skills.md#melee)
+**Named by**: [hunt (guide)](guide.md#hunt), [attack (paraphrases)](paraphrases.md#attack), [melee (skills)](skills.md#melee)
 
 <a id="augment"></a>
 
@@ -941,7 +941,7 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **args**: none
 - **help**: flee
 
-**Named by**: [flee (paraphrases)](paraphrases.md#flee)
+**Named by**: [hunt (guide)](guide.md#hunt), [flee (paraphrases)](paraphrases.md#flee)
 
 <a id="freight"></a>
 
@@ -1911,7 +1911,7 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **args**: text
 - **help**: shoot \<creature\>
 
-**Named by**: [shoot (paraphrases)](paraphrases.md#shoot), [ranged (skills)](skills.md#ranged)
+**Named by**: [hunt (guide)](guide.md#hunt), [shoot (paraphrases)](paraphrases.md#shoot), [ranged (skills)](skills.md#ranged)
 
 <a id="shout"></a>
 
