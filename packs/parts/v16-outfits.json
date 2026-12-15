@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 16,
+  "description": "Pictures for outfitting (version 16): a small hand lamp shared on purpose by the new lights, and a folded wrap shared on purpose by the new warm things.",
+  "entries": [
+    {
+      "id": "thing:hand-lamp",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "....ff..",
+        "...fgf..",
+        "..k22k..",
+        "..k12k..",
+        "..k12k..",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": ["wind-up lamp", "glowstick", "flashlight", "clay lamp"]
+    },
+    {
+      "id": "thing:folded-wrap",
+      "kit": "thing",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "........",
+        "..kkkk..",
+        ".k1111k.",
+        ".k2222k.",
+        ".k1111k.",
+        ".k2222k.",
+        "..kkkk..",
+        "........"
+      ],
+      "kinds": ["patchwork blanket", "thermal jacket", "wool mantle", "oilskin coat", "wool wrap", "greatcoat", "barn coat", "sheepskin coat"]
+    }
+  ]
+}

@@ -374,6 +374,13 @@ Read it all before changing anything. When you learn something the next session 
   before it hurts at 60. A pace entry counts only in games at its `since` or later, so a later pace never changes an
   older game.
 
+## How the world works (stage 16, generator v16: outfitting)
+
+- **Version gates** as before: towns in regions drawn at v16 or later (`OUTFIT_V` in systems/town.ts). `packs/outfits`,
+  keyed by genre id, names a light, a warm thing and the shops (kept by that genre's townsfolk) that always sell them;
+  `stock()` puts them first. A new genre with towns needs an outfit entry (`tests/outfits.test.ts` checks), in its own
+  style and with nothing the genre shuns.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -531,6 +538,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Shared homes and freight | `tests/holdings.test.ts` | you change who may use a home, add a good, a crate or a transport, or anything that feeds a production chain |
 | Adventurers, watch mode, their Nemesis rules | `tests/adventurers.test.ts` | you change the brain, how adventurers are paced or capped, or add a way for players to act on each other (refuse adventurers) |
 | Paces of the body | `tests/paces.test.ts` | you add a need, change how fast one rises, or add anything that wears the body per action |
+| Outfitting: a light and something warm in every genre's towns | `tests/outfits.test.ts` | you add a genre with towns, or change what outfitters sell |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |

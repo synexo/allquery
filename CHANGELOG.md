@@ -144,6 +144,19 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v16
+
+Outfitting. Nothing already generated changes (v1 to v15 snapshots and golden hashes still pass); towns drawn at v16
+or later stock differently.
+
+- **A light and something warm in every genre's towns** (packs/outfits, packs/kinds/v16-outfits.json,
+  systems/town.ts): each genre names a light, a warm thing and the shops its townsfolk keep that always sell them,
+  besides their usual stock: a lantern and a fur cloak at the loom and the forge, a clay lamp and a wool mantle at the
+  pottery, a glowstick and a thermal jacket at the fixer's, a flashlight and a barn coat at the diner, and so on.
+  Twelve new kinds, drawn with two shared pictures. Before, a light or a warm coat turned up only by chance in a
+  shop's six weekly wares, and in some genres (the wild, pirates) never.
+- **The adventurer dresses for the weather**: it buys something warm when it's cold, or when it has coin to spare.
+
 ## Generator v15
 
 The pace of the cold. Nothing in the world's generation changes (v1 to v14 snapshots and golden hashes still pass); play

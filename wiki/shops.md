@@ -104,6 +104,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} puts a find on the scales. "Let's see what the ground gave you."
   - **closed**: {name} is out at the claim.
 
+**Named by**: [weird-west (outfits)](outfits.md#weird-west)
+
 <a id="bone-house"></a>
 
 ### bone-house
@@ -136,6 +138,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} sets down the tongs. "Bronze, freshly cast. What will you have?"
   - **closed**: {name} has let the furnace cool for the night.
 
+**Named by**: [mythology (outfits)](outfits.md#mythology)
+
 <a id="cantina"></a>
 
 ### cantina
@@ -167,6 +171,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} counts on their fingers. "Powder, shot, rope, blades. Coin first."
   - **closed**: {name} has locked the stores. "Tide's out, shop's shut."
+
+**Named by**: [pirates (outfits)](outfits.md#pirates)
 
 <a id="chop-shop"></a>
 
@@ -202,6 +208,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **closed**: {name} has stopped every clock in the shop for the night.
 - **fits**: true
 
+**Named by**: [steampunk (outfits)](outfits.md#steampunk)
+
 <a id="decon"></a>
 
 ### decon
@@ -234,6 +242,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} slides a coffee across the counter. "Pie's fresh. Don't ask what's in the meatloaf."
   - **closed**: The diner's sign says OPEN but {name} has locked the door.
 
+**Named by**: [supernatural (outfits)](outfits.md#supernatural)
+
 <a id="dispensary"></a>
 
 ### dispensary
@@ -249,6 +259,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} beams. "Your ration, citizen. Have a harmonious day."
   - **closed**: The dispensary is closed for cleaning.
+
+**Named by**: [utopia (outfits)](outfits.md#utopia)
 
 <a id="engine-works"></a>
 
@@ -281,6 +293,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} hums. "STATE YOUR SPECIFICATION."
   - **closed**: {name} is printing its own spare parts and does not answer.
+
+**Named by**: [robots (outfits)](outfits.md#robots)
 
 <a id="fence"></a>
 
@@ -330,6 +344,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} doesn't look up from the screens. "I've got what you need. You've got the creds?"
   - **closed**: {name} is gone. The booth is dark.
 
+**Named by**: [cyberpunk (outfits)](outfits.md#cyberpunk)
+
 <a id="forge"></a>
 
 ### forge
@@ -345,6 +361,8 @@ Since v3. Pack **core** (`packs/shops/core.json`).
 - **lines**
   - **open**: {name} wipes their hands. "Iron and edge. What do you need?"
   - **closed**: {name} has banked the forge for the night. "Come back in the morning."
+
+**Named by**: [high-fantasy (outfits)](outfits.md#high-fantasy), [sword-sorcery (outfits)](outfits.md#sword-sorcery)
 
 <a id="gun-shop"></a>
 
@@ -394,6 +412,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} slides out from under a ship. "Need a part? Need a ship? Need a blaster?"
   - **closed**: {name} has sealed the hangar doors.
 
+**Named by**: [space-opera (outfits)](outfits.md#space-opera)
+
 <a id="herb-shop"></a>
 
 ### herb-shop
@@ -409,6 +429,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} peers at you over half-moon glasses. "Something following you, honey?"
   - **closed**: {name} has hung a CLOSED sign and a sprig of rowan on the door.
+
+**Named by**: [supernatural (outfits)](outfits.md#supernatural)
 
 <a id="hives"></a>
 
@@ -458,6 +480,8 @@ Since v3. Pack **core** (`packs/shops/core.json`).
   - **open**: {name} nods at the board. "Food and drink, fair prices."
   - **closed**: {name} is wiping down tables. "Kitchen's shut. Morning."
 
+**Named by**: [wild (outfits)](outfits.md#wild)
+
 <a id="loom"></a>
 
 ### loom
@@ -474,6 +498,8 @@ Since v3. Pack **core** (`packs/shops/core.json`).
   - **open**: {name} looks up from the loom. "Cloth, hides, cloaks. Have a look."
   - **closed**: {name} has covered the loom for the night.
 
+**Named by**: [high-fantasy (outfits)](outfits.md#high-fantasy)
+
 <a id="maker-studio"></a>
 
 ### maker-studio
@@ -489,6 +515,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} holds up something lovely. "Made with care. Do you like it?"
   - **closed**: {name} has gone home to rest.
+
+**Named by**: [utopia (outfits)](outfits.md#utopia)
 
 <a id="mead-hall"></a>
 
@@ -539,6 +567,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} ladles broth. "Noodles, extra spicy. You look like you need it."
   - **closed**: {name} is stacking stools. "Kitchen's closed."
 
+**Named by**: [cyberpunk (outfits)](outfits.md#cyberpunk)
+
 <a id="oracle-shrine"></a>
 
 ### oracle-shrine
@@ -571,6 +601,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} wipes clay from their hands. "Jars, cups, offerings. Take your pick."
   - **closed**: {name} has banked the kiln for the night.
 
+**Named by**: [mythology (outfits)](outfits.md#mythology)
+
 <a id="repair-bay"></a>
 
 ### repair-bay
@@ -588,6 +620,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **closed**: {name} is in low-power mode.
 - **fits**: true
 
+**Named by**: [robots (outfits)](outfits.md#robots)
+
 <a id="repair-cafe"></a>
 
 ### repair-cafe
@@ -603,6 +637,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} looks up from a soldering iron. "Broken? Bring it here. Buying? Even better."
   - **closed**: {name} has gone to the assembly.
+
+**Named by**: [solarpunk (outfits)](outfits.md#solarpunk)
 
 <a id="saloon"></a>
 
@@ -620,6 +656,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} slides a glass down the bar. "What'll it be?"
   - **closed**: The saloon's chairs are up on the tables; {name} is sweeping.
 
+**Named by**: [weird-west (outfits)](outfits.md#weird-west)
+
 <a id="salvage"></a>
 
 ### salvage
@@ -635,6 +673,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} spreads out a tarp of finds. "Dug it all up myself. Mostly safe."
   - **closed**: {name} is out in the wastes.
+
+**Named by**: [nuclear-wastes (outfits)](outfits.md#nuclear-wastes)
 
 <a id="sawbones"></a>
 
@@ -684,6 +724,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} spreads their many hands. "From a hundred worlds, my friend."
   - **closed**: {name} has packed the stall and gone off-world.
 
+**Named by**: [space-opera (outfits)](outfits.md#space-opera)
+
 <a id="stall"></a>
 
 ### stall
@@ -699,6 +741,8 @@ Since v3. Pack **core** (`packs/shops/core.json`).
 - **lines**
   - **open**: {name} waves at the baskets. "Fresh today."
   - **closed**: {name} has covered the baskets for the night.
+
+**Named by**: [post-apocalypse (outfits)](outfits.md#post-apocalypse), [solarpunk (outfits)](outfits.md#solarpunk), [steampunk (outfits)](outfits.md#steampunk)
 
 <a id="surgery"></a>
 
@@ -733,6 +777,8 @@ Since v3. Pack **core** (`packs/shops/core.json`).
   - **open**: {name} doesn't look up from the wires. "Buying or selling?"
   - **closed**: {name} has packed the tools away for the night.
 
+**Named by**: [post-apocalypse (outfits)](outfits.md#post-apocalypse)
+
 <a id="war-hall"></a>
 
 ### war-hall
@@ -749,6 +795,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
   - **open**: {name} looks you up and down. "Steel or service? Either costs gold."
   - **closed**: {name} is sleeping off the mead.
 
+**Named by**: [sword-sorcery (outfits)](outfits.md#sword-sorcery)
+
 <a id="water-seller"></a>
 
 ### water-seller
@@ -764,6 +812,8 @@ Since v5. Pack **core** (`packs/shops/v5.json`).
 - **lines**
   - **open**: {name} pats the purifier. "Clean water. Costs more than dirty water."
   - **closed**: {name} sleeps beside the purifier, gun in lap.
+
+**Named by**: [nuclear-wastes (outfits)](outfits.md#nuclear-wastes)
 
 <a id="wellness"></a>
 
