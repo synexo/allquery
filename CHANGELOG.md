@@ -3,6 +3,28 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v30
+
+What two outside reads of whole sessions caught (sample review, round 6).
+
+- **Words that hold here and now** (`FIT_V` in engine/game.ts, packs/text/fit-v30.json): no skylark or bees at night, no
+  sun or stars under cloud, no roofs and streetlights on an empty heath, no lines about trees where there are none. A way
+  down from the open country is in the room's words, and stepping out from under a weather front is said.
+- **Weather fronts** (`FRONT_V` in engine/calendar.ts): neighbouring regions share their weather in blocks of 3 x 3, so
+  one step no longer goes from a storm to a clear sky.
+- **The picture draws what the words name** (engine/art/motifs.ts, packs/parts/v30-motifs.json): gulls, a circling bird,
+  a hawk, a heron, gorse, heather, reeds, driftwood, flowers, lizards, sheep, mist, cloud shadows, a faint path and more.
+  A covered sky is drawn grey, with no sun, moon or stars.
+- **Play**: a stat that rises or the most health you can have is said; a creature you saw as you struck is still there
+  to strike, and one that has moved off says where; walks pass easy prey and go round hazards; a tip comes at most three
+  times; the way to a lit town in the dark isn't repeated every step; lines start with a capital; "the the", "There is
+  berries" and "A ripe berries" are mended; the alt text names the creatures in the picture.
+- **The review** (tools/review.ts, scripts/review.ts) gains checks for each thing the outside reads caught (`sky-clash`,
+  `weather-jump`, `out-of-place`, `silent-change`, `grammar`, `vanished`, `stuck-walk`, `nag`, `suggest-done`,
+  `hidden-exit`) and a coverage table (verbs never tried, tips and suggestions taken, people and things looked at, needs
+  offered, taken and met). The same-picture check counts only views of different places. The delver goes down and asks
+  the way to a dungeon; bots step up to prey just ahead instead of swinging at air.
+
 ## Generator v29
 
 No harm out of nowhere, and fewer bot repeats (sample review, round 5).

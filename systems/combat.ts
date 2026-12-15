@@ -42,8 +42,8 @@ const nameOf = (C: CreatureDef) => C.word;
 const plural = (C: CreatureDef) => C.plural ?? C.word + 's';
 
 /** Find a creature here by any word of its name. */
-export function findCreature(c: GameContext, words: string[]): Creature | null {
-  const here = creaturesHere(c);
+export function findCreature(c: GameContext, words: string[], among?: Creature[]): Creature | null {
+  const here = among ?? creaturesHere(c);
   if (!here.length) return null;
   if (!words.length) return here.find((k) => HOSTILE.has(k.def.behaviour) || c.store.prop(k.id, 'angry')) ?? here[0]!;
   const w = words.join(' ');
@@ -186,6 +186,17 @@ export const fightHooks: ((c: GameContext, words: string[], ranged: boolean) => 
 /** The weapon a player fights with, for systems that resolve fights of their own. */
 export function weaponOf(c: GameContext, ranged: boolean) { return weaponFor(c, ranged); }
 
+/** Version 30: world minutes a creature seen here can still be struck after it would have roamed on. */
+export const CAUGHT_MIN = 15;
+function caught(c: GameContext, words: string[]): Creature | null {
+  const [x, y, z] = c.pos(), then = c.clock.now() - realMsFor(CAUGHT_MIN);
+  const k = findCreature(c, words, c.creatures.creaturesAt(x, y, z, then));
+  if (!k) return null;
+  const h = c.store.prop(k.id, 'held') as { at?: string; until?: number } | undefined;
+  if (h && h.at !== c.key() && c.clock.now() < (h.until ?? 0)) return null;
+  return { ...k, at: c.key(), hp: (c.store.prop(k.id, 'hp') as number | undefined) ?? k.def.hp };
+}
+
 function attack(c: GameContext, i: Intent, ranged: boolean): Line[] {
   if (!v3(c)) return say('You think better of it.');
   ensureLife(c);
@@ -193,13 +204,27 @@ function attack(c: GameContext, i: Intent, ranged: boolean): Line[] {
   if (v) return say('You swore a ' + v.word + '\'s vow: ' + v.text);
   const words = i.text.toLowerCase().split(/\s+(?:with|using)\s+/)[0]!.split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   if (c.version >= 7) for (const h of fightHooks) { const r = h(c, words, ranged); if (r) return r; }
-  const k = findCreature(c, words);
+  // version 30: one you saw here as you struck (it was here a few minutes ago and is held nowhere else) is still here
+  // to strike: roaming moves on the hour, and it shouldn't slip away between seeing it and swinging
+  const k = findCreature(c, words) ?? (c.version >= 30 && words.length ? caught(c, words) : null);
   if (!k) {
     const a = c.actorHere();
     if (a && words.some((w) => a.name.toLowerCase().startsWith(w) || a.role.includes(w))) return attackPerson(c, a);
     if (words.some((w) => w === 'me' || w === 'myself' || w === 'self')) return say('You can\'t fight yourself.');
     const o = words.length ? c.roomThings(c.key()).concat(c.inventory()).find((t) => words.some((w) => t.name.toLowerCase().split(/\s+/).includes(w))) : undefined;
     if (o) return say('The ' + o.name + ' is not something you can fight.');
+    // version 30: one that was here a moment ago has moved on: say where, so it doesn't just vanish
+    if (c.version >= 30 && words.length) {
+      const [x, y, z] = c.pos(), ex = c.world.exits(x, y, z), now = c.clock.now();
+      for (const d of Object.keys(ex)) {
+        const to = ex[d]?.to;
+        const k2 = to && c.creatures.creaturesAt(to[0], to[1], to[2], now).find((k) => words.some((w) => k.def.word.split(/\s+/).includes(w)));
+        if (k2) {
+          const dn = c.registry.require<{ name: string } & import('../engine/packs.js').Entry>('directions', d).name;
+          return [{ t: 'text', s: 'The ' + k2.def.word + ' has moved off ' + (dn === 'up' || dn === 'down' ? dn : 'to the ' + dn) + '.' }, { t: 'suggest', s: 'You could follow it: go ' + d + '.', opts: ['go ' + d] }];
+        }
+      }
+    }
     return say(words.length ? 'There is no ' + words.join(' ') + ' here to fight.' : 'There is nothing here to fight.');
   }
   const wpn = weaponFor(c, ranged);

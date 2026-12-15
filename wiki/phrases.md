@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 60 entries. [All kinds](README.md).
+Kind `phrases`: 71 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `phrases`: 60 entries. [All kinds](README.md).
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
+| `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -63,7 +64,14 @@ Kind `phrases`: 60 entries. [All kinds](README.md).
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
+| [fit.day](phrases.md#fit-day) |  | v30 |
+| [fit.road](phrases.md#fit-road) |  | v30 |
+| [fit.sun](phrases.md#fit-sun) |  | v30 |
+| [fit.town](phrases.md#fit-town) |  | v30 |
+| [fit.trees](phrases.md#fit-trees) |  | v30 |
 | [follow.light](phrases.md#follow-light) |  | v28 |
+| [front.in](phrases.md#front-in) |  | v30 |
+| [front.out](phrases.md#front-out) |  | v30 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
@@ -76,15 +84,19 @@ Kind `phrases`: 60 entries. [All kinds](README.md).
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
+| [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
 | [size.hard](phrases.md#size-hard) |  | v26 |
 | [size.wary](phrases.md#size-wary) |  | v26 |
+| [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
+| [way.down](phrases.md#way-down) |  | v30 |
+| [way.down.words](phrases.md#way-down-words) |  | v30 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
@@ -362,6 +374,46 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You break off the fight and leave {it} behind., You back away from {it} and get clear.
 
+<a id="fit-day"></a>
+
+### fit.day
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: cloud shadows, skylark, birds are loud, sun feels close, light falling in patches, lizards flick, bees drone, insects drone in the long light, in the day sky, cicadas sing, its shadow sliding, solar panels glitter, white against the sky, vulture glides, heat shimmers, show white against the sky
+
+<a id="fit-road"></a>
+
+### fit.road
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: streetlights
+
+<a id="fit-sun"></a>
+
+### fit.sun
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: cloud shadows, sun feels close, light falling in patches, though the sky is clear, though there are no clouds, in the day sky, solar panels glitter, the heat shimmers
+
+<a id="fit-town"></a>
+
+### fit.town
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: even on the roofs, sweeping the street, a billboard flickers, pod cars glide, a calm voice reminds everyone
+
+<a id="fit-trees"></a>
+
+### fit.trees
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: between the trees, among the trees, the trees here, in the olive trees
+
 <a id="follow-light"></a>
 
 ### follow.light
@@ -369,6 +421,22 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: {who} is with you, holding up a lantern against the dark.
+
+<a id="front-in"></a>
+
+### front.in
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: You walk in under a sky of cloud.
+
+<a id="front-out"></a>
+
+### front.out
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: You walk out from under the cloud, into open sky.
 
 <a id="guide-back"></a>
 
@@ -466,6 +534,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: It is night, and the stars are out.
 
+<a id="phase-night-covered"></a>
+
+### phase.night.covered
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: It is night, and no stars show through the cloud.
+
 <a id="size-deadly"></a>
 
 ### size.deadly
@@ -506,6 +582,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 - **options**: It will run if you go for it.
 
+<a id="sky-covered"></a>
+
+### sky.covered
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: cloud, rain, storm, fog, snow, ashfall, spell-wind, neon-rain, acid-drizzle, dust-storm, squall, smog, omen-storm, witching-fog, sorcerous-gale, static-storm
+
 <a id="town-music"></a>
 
 ### town.music
@@ -537,6 +621,22 @@ Since v29. Pack **core** (`packs/text/signs-v29.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You stop: {it} is just ahead to the {dir}.
+
+<a id="way-down"></a>
+
+### way.down
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: A dark gap between the rocks leads down., The ground gives way to a hollow, and a way leads down into the dark., A crack in the earth opens wide enough to climb down., Cold air breathes up from a hole that leads down.
+
+<a id="way-down-words"></a>
+
+### way.down.words
+
+Since v30. Pack **core** (`packs/text/fit-v30.json`).
+
+- **options**: cave, stair, steps, hole, shaft, hatch, descend, ladder, pit, mouth, opening, crack, tunnel, entrance, cellar, hollow, sinkhole
 
 <a id="wound-bad"></a>
 

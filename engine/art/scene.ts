@@ -14,6 +14,7 @@ import { render, W, H, type PixelScene } from '../render/pixel.js';
 import { h32, rng } from '../hash.js';
 import { Canvas, hex, mix, paint, stamp, slotColour, flickers, rampOf, type RGB, type PartDef, type Paint, type StampOpts } from './sprite.js';
 import { daylight } from './daylight.js';
+import { drawMotifs } from './motifs.js';
 import type { ArtKit, Stage, Townscape } from './kit.js';
 
 /** What a version 4 scene shows, beyond the stage 1 scene. Built by the game and by systems (System.picture). */
@@ -35,6 +36,10 @@ export interface Art4 {
   rarity: string;
   /** Version 19: too dark to see; the picture is darkened to match the words. Absent means lit. */
   dark?: boolean;
+  /** Version 30: the room's own words (its line and more), whose gulls, gorse, mist and paths are drawn (engine/art/motifs.ts). */
+  said?: string[];
+  /** Version 30: the weather covers the sky; the sky is drawn grey, with no sun, moon or stars. */
+  overcast?: boolean;
 }
 
 export type Scene4 = PixelScene & { art4?: Art4 | null };
@@ -87,7 +92,7 @@ export function renderScene(sc: Scene4, kitAny: ArtKit | null, opts: { eyesClose
   const a = sc.art4;
   if (!a || !kitAny) return render(sc, opts.eyesClosed ? { eyesClosed: true } : undefined);
   const kit = kitAny.at(sc.v);
-  const base = render({ ...sc, objs: [], actor: null } as PixelScene);
+  const base = render({ ...sc, objs: [], actor: null, ...(a.overcast ? { overcast: true } : {}) } as PixelScene);
   const cv = new Canvas(W, H, base);
   const frame = opts.frame ?? 0;
   const G = kit.genre(a.genre);
@@ -103,6 +108,9 @@ export function renderScene(sc: Scene4, kitAny: ArtKit | null, opts: { eyesClose
 
   // weather over land and sky
   if (sc.z >= 0 && a.weather) weather(cv, kit, sc, a.weather, frame);
+
+  // version 30: what the room's words name is drawn too
+  if (a.said?.length && !a.dark) drawMotifs(cv, kit, sc, a.said, !!a.town, light);
 
   // version 19: what is here is staged in front, larger, rimmed and shadowed, so it reads against the land
   const ST = kit.stage();

@@ -93,6 +93,11 @@ const STATUS = /^(?:status|stats|me|score|body|health|hp)$/i;
 const DARK = /too dark to (?:make anything out|see)/i;
 
 const first = <T>(xs: T[]): T | undefined => xs[0];
+/** Round 6: weather that covers the sky, its words, and lines that hold only by day. */
+const COVER_IDS = new Set(['cloud', 'rain', 'storm', 'fog', 'snow', 'ashfall', 'spell-wind', 'neon-rain', 'acid-drizzle', 'dust-storm', 'squall', 'smog', 'omen-storm', 'witching-fog', 'sorcerous-gale', 'static-storm']);
+const COVERED = /low cloud|grey lid|rain (?:falls|is coming)|storm lashes|thick fog|snow is falling|drizzle|smog hangs|squall/i;
+const DAY_ONLY = /skylark|cloud shadows race|birds are loud|bees drone|sun feels close|light falling in patches|cicadas sing/i;
+const norm = (x: string) => x.toLowerCase().replace(/\b(?:the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim();
 const plural = (n: number, w: string) => n + ' ' + w + (n === 1 ? '' : 's');
 
 // ---- colours: the words for colours, and what colour a drawn thing really is ----
@@ -438,14 +443,16 @@ export const CHECKS: Check[] = [
   {
     id: 'same-picture', since: 1, about: 'The pictures change as the player goes: no long run of views that look all but the same (the same field, the same black).',
     run(s) {
-      const views = s.turns.flatMap((t) => { const sc = s.scene(t); return sc ? [{ turn: s.no(t), px: renderScene(sc, s.kit) }] : []; });
+      // round 6: only a new place counts; looking again at the room you stand in is meant to show the same picture
+      const all = s.turns.flatMap((t) => { const sc = s.scene(t); return sc ? [{ turn: s.no(t), room: sc.roomSeed + ':' + sc.z, px: renderScene(sc, s.kit) }] : []; });
+      const views = all.filter((v, i) => i === 0 || v.room !== all[i - 1]!.room);
       let best = { at: 0, len: 0 }, run = { at: 0, len: 0 };
       for (let i = 0; i < views.length; i++) {
         const same = i > 0 && likeness(views[i - 1]!.px, views[i]!.px) > 0.85;
         run = same ? { at: run.at, len: run.len + 1 } : { at: views[i]!.turn, len: 1 };
         if (run.len > best.len) best = run;
       }
-      return best.len >= 6 ? [{ check: 'same-picture', owner: 'game', turn: best.at, count: best.len, say: `${best.len} pictures in a row from turn ${best.at} look all but the same.` }] : [];
+      return best.len >= 6 ? [{ check: 'same-picture', owner: 'game', turn: best.at, count: best.len, say: `${best.len} places in a row from turn ${best.at} look all but the same.` }] : [];
     },
   },
   {
@@ -453,6 +460,128 @@ export const CHECKS: Check[] = [
     run(s) {
       const long = s.turns.filter((t) => s.texts(t, 'text').some((x) => x.split(/\s+/).length > 70));
       return long.length ? [{ check: 'wall-of-text', owner: 'game', turn: s.no(long[0]!), count: long.length, say: `${plural(long.length, 'turn')} carry a paragraph of more than 70 words.` }] : [];
+    },
+  },
+  // ---- round 6: turn against turn, from what two outside critiques caught and the counts didn't ----
+  {
+    id: 'sky-clash', since: 6, about: 'The words about the sky agree with each other and with the hour: no stars under cloud or rain, no skylark or cloud shadows at night, no sun drawn in the rain.',
+    run(s) {
+      const bad = s.turns.filter((t) => {
+        const a = s.all(t), sc = s.scene(t);
+        const night = /It is night\b/.test(a);
+        if (/stars are out/.test(a) && COVERED.test(a)) return true;
+        if (night && DAY_ONLY.test(a)) return true;
+        return !!sc?.art4 && sc.phase === 'day' && COVER_IDS.has(sc.art4.weather ?? '') && !(sc.art4 as { overcast?: boolean }).overcast && sc.v >= 30;
+      });
+      return bad.length ? [{ check: 'sky-clash', owner: 'game', turn: s.no(bad[0]!), count: bad.length, say: `${plural(bad.length, 'turn')} say or draw a sky that can't be: ${first(s.texts(bad[0]!).filter((x) => /stars|skylark|cloud shadows|birds are loud|bees drone|sun/i.test(x)))?.slice(0, 90) ?? 'the picture shows sun under cloud'}.` }] : [];
+    },
+  },
+  {
+    id: 'weather-jump', since: 6, about: 'One step does not take you from a storm or rain to a clear sky (or back) within the same hour.',
+    run(s) {
+      let n = 0, at = 0;
+      for (let i = 1; i < s.turns.length; i++) {
+        const a = s.scene(s.turns[i - 1]!), b = s.scene(s.turns[i]!);
+        const pa = s.turns[i - 1]!.result.status, pb = s.turns[i]!.result.status;
+        if (!a?.art4 || !b?.art4 || pa.z !== 0 || pb.z !== 0) continue;
+        if (Math.abs(pa.x - pb.x) + Math.abs(pa.y - pb.y) !== 1 || Math.abs(pa.hour - pb.hour) > 1) continue;
+        const wa = a.art4.weather ?? 'clear', wb = b.art4.weather ?? 'clear';
+        if (wa !== wb && (COVER_IDS.has(wa) !== COVER_IDS.has(wb)) && !/out from under|in under a sky/i.test(s.all(s.turns[i]!))) { n++; at ||= s.no(s.turns[i]!); }
+      }
+      return n >= 2 ? [{ check: 'weather-jump', owner: 'game', turn: at, count: n, say: `${plural(n, 'step')} go straight from cloud or rain to an open sky, or back.` }] : [];
+    },
+  },
+  {
+    id: 'out-of-place', since: 6, about: 'Lines about roofs, streets and streetlights come only where there are houses or a road; lines about trees only among trees.',
+    run(s) {
+      const bad = s.turns.filter((t) => {
+        const sc = s.scene(t), a = s.texts(t, 'text').join(' ');
+        if (!sc || sc.z !== 0) return false;
+        const town = !!sc.art4?.town, road = /\broad\b|\btrack\b|\bstreet\b|\blane\b/i.test(a);
+        if (!town && /even on the roofs|sweeping the street|billboard flickers|pod cars glide/i.test(a)) return true;
+        if (!town && !road && /streetlights/i.test(a)) return true;
+        return !['woods', 'forest', 'canopy'].includes(sc.biome) && /(?:between|among) the trees|the trees here grow/i.test(a);
+      });
+      return bad.length >= 2 ? [{ check: 'out-of-place', owner: 'game', turn: s.no(bad[0]!), count: bad.length, say: `${plural(bad.length, 'turn')} speak of roofs, streets or trees where there are none.` }] : [];
+    },
+  },
+  {
+    id: 'silent-change', since: 6, about: 'A stat or the most health you can have never changes without a line saying so.',
+    run(s) {
+      let max: string | null = null, st: string | null = null, toldMax = false, toldSt = false, bad = 0, at = 0;
+      for (const t of s.turns) {
+        const a = s.all(t);
+        if (/rises to|falls to|hardier|frailer|most health|stronger|you feel (?:tougher|weaker)/i.test(a)) { toldMax = true; toldSt = true; }
+        const h = /Health \d+ of (\d+)/.exec(a), b = /Body (\d+), mind (\d+), will (\d+), reflex (\d+), presence (\d+)/.exec(a);
+        if (h) { if (max !== null && max !== h[1] && !toldMax) { bad++; at ||= s.no(t); } max = h[1]!; toldMax = false; }
+        if (b) { const now = b.slice(1).join(','); if (st !== null && st !== now && !toldSt) { bad++; at ||= s.no(t); } st = now; toldSt = false; }
+      }
+      return bad ? [{ check: 'silent-change', owner: 'game', turn: at, count: bad, say: `Health or a stat changed ${plural(bad, 'time')} with no line saying so.` }] : [];
+    }
+  },
+  {
+    id: 'grammar', since: 6, about: 'No doubled words ("the the"), no "a" before a plural ("A ripe berries"), no "There is" before a plural, no line starting in lower case.',
+    run(s) {
+      const bad: { t: Turn; x: string }[] = [];
+      for (const t of s.turns) for (const x of t.result.messages.flatMap((m) => (m.kind === 'text' && m.style !== 'pre' && m.style !== 'art' ? [m.text] : []))) {
+        if (/\b(the|a|an|to|of) \1\b/i.test(x) || /\b[Aa]n? (?:[a-z]+ )?(?:berries|leaves|coins|seeds|scraps)\b/.test(x) || /\bThere is [a-z]+(?:ies|es)\b for/.test(x) || /^[a-z]/.test(x)) bad.push({ t, x });
+      }
+      return bad.length ? [{ check: 'grammar', owner: 'game', turn: s.no(bad[0]!.t), count: bad.length, say: `${plural(bad.length, 'line')} with a slip, like "${bad[0]!.x.slice(0, 70)}".` }] : [];
+    },
+  },
+  {
+    id: 'vanished', since: 6, about: 'A creature in view one turn is not simply gone the next with no line saying where it went.',
+    run(s) {
+      let n = 0, at = 0;
+      for (let i = 1; i < s.turns.length; i++) {
+        const t = s.turns[i]!, w = /^(?:attack|hit|fight|shoot) (.+)$/i.exec(t.input);
+        if (w && /^There is no .+ here to fight/m.test(s.all(t)) && (s.scene(s.turns[i - 1]!)?.art4?.creatures ?? []).some((k) => k.kind.includes(w[1]!.split(' ').pop()!))) { n++; at ||= s.no(t); }
+      }
+      return n ? [{ check: 'vanished', owner: 'game+bot', turn: at, count: n, say: `${plural(n, 'time')} a creature seen the turn before was simply not there, with no word of where it went.` }] : [];
+    },
+  },
+  {
+    id: 'stuck-walk', since: 6, about: 'Travel moves you: no run of travel commands that stop without a single step.',
+    run(s) {
+      let n = 0, at = 0;
+      for (const t of s.turns) if (WALK.test(t.input) && !/^You walk /m.test(s.all(t)) && /^You stop/m.test(s.all(t))) { n++; at ||= s.no(t); }
+      return n >= 2 ? [{ check: 'stuck-walk', owner: 'game+bot', turn: at, count: n, say: `${plural(n, 'travel')} stopped before a single step.` }] : [];
+    },
+  },
+  {
+    id: 'nag', since: 6, about: 'The same tip or reminder doesn\'t come back again and again: no line of advice shown more than four times.',
+    run(s) {
+      const seen = new Map<string, { n: number; at: number }>();
+      for (const t of s.turns) for (const m of t.result.messages) if (m.kind === 'text' && (m.style === 'hint' || m.style === 'suggest' || m.style === 'dim') && /\b(?:try|could|reflection|tip)\b/i.test(m.text)) {
+        const e = seen.get(m.text) ?? { n: 0, at: s.no(t) }; e.n++; seen.set(m.text, e);
+      }
+      const worst = [...seen.entries()].filter(([x]) => !/^You could try: go [nsewud]\b/.test(x)).sort((a, b) => b[1].n - a[1].n)[0];
+      return worst && worst[1].n > 4 ? [{ check: 'nag', owner: 'game', turn: worst[1].at, count: worst[1].n, say: `"${worst[0].slice(0, 70)}" shows ${worst[1].n} times.` }] : [];
+    },
+  },
+  {
+    id: 'suggest-done', since: 6, about: 'Suggestions don\'t offer what the player has just done (examine the bone, straight after examining it).',
+    run(s) {
+      let n = 0, at = 0;
+      for (let i = 1; i < s.turns.length; i++) {
+        const recent = new Set(s.turns.slice(Math.max(0, i - 3), i + 1).map((t) => norm(t.input)));
+        const offered = s.turns[i]!.result.messages.flatMap((m) => (m.kind === 'text' && m.options ? m.options : []));
+        if (offered.some((o) => /^(?:examine|look at|read|take|talk to)\b/.test(o) && recent.has(norm(o)))) { n++; at ||= s.no(s.turns[i]!); }
+      }
+      return n >= 2 ? [{ check: 'suggest-done', owner: 'game', turn: at, count: n, say: `${plural(n, 'turn')} suggest something the player just did.` }] : [];
+    },
+  },
+  {
+    id: 'hidden-exit', since: 6, about: 'An exit up or down is named in the room\'s words (a cave mouth, stairs, a hole), not only in the list of exits.',
+    run(s) {
+      let n = 0, at = 0;
+      for (const t of s.turns) {
+        const ex = s.texts(t, 'exits').join(' ');
+        if (!/\bdown\b/.test(ex)) continue;
+        if (/cave|stair|steps|hole|shaft|hatch|below|descend|down|ladder|pit|mouth|opening|well|crack|tunnel|entrance|cellar/i.test(s.texts(t).filter((x) => !/^You can go /.test(x)).join(' '))) continue;
+        n++; at ||= s.no(t);
+      }
+      return n >= 3 ? [{ check: 'hidden-exit', owner: 'game', turn: at, count: n, say: `${plural(n, 'room')} list a way down the words never mention.` }] : [];
     },
   },
 ];
@@ -559,6 +688,51 @@ export function steadiness(sets: Reviewed[][]): string {
   for (const c of CHECKS) L.push(`| ${c.id} | ${runs.filter((r) => r.findings.some((f) => f.check === c.id)).length} of ${runs.length} |`);
   const sum = (k: keyof Measures) => runs.reduce((a, r) => a + r.measures[k], 0);
   L.push('', `On average a run shows ${(sum('fights') / runs.length).toFixed(1)} fight turns, ${(sum('spoke') / runs.length).toFixed(1)} spoken lines, ${(sum('took') / runs.length).toFixed(1)} things taken, ${(sum('fumbles') / runs.length).toFixed(1)} fumbles and ${Math.round((100 * sum('steps')) / Math.max(1, sum('turns')))}% steps, with ${(sum('walks') / runs.length).toFixed(1)} walks.`);
+  return L.join('\n') + '\n';
+}
+
+/** Round 6: what a run tried and left untried, over every turn played (not only the shown window). */
+export interface Coverage { verbs: string[]; untried: string[]; tips: number; tipsTaken: number; chips: number; chipsTaken: number; examined: number; talked: number; offered: number; accepted: number; finished: number; firsts: Record<string, number> }
+
+/** The verbs a newcomer would expect a sample to show, in the order they matter. */
+export const MAIN_VERBS = ['look', 'examine', 'take', 'talk', 'ask', 'read', 'search', 'eat', 'drink', 'use', 'buy', 'sell', 'work', 'accept', 'attack', 'travel', 'sleep', 'make', 'reflect', 'journal', 'down'];
+
+export function coverage(turns: Turn[]): Coverage {
+  const T = turns;
+  const txt = (t: Turn) => t.result.messages.filter((m): m is Extract<Message, { kind: 'text' }> => m.kind === 'text');
+  const verb = (x: string) => { if (/reflection|mirror|\breflect\b/i.test(x)) return 'reflect'; const w = x.trim().toLowerCase().split(/\s+/); return w[0] === 'go' ? (w[1] === 'd' || w[1] === 'down' ? 'down' : 'go') : w[0] === 'd' ? 'down' : w[0] === 'x' || w[0] === 'l' && w[1] === 'at' ? 'examine' : w[0]!; };
+  const used = new Set(T.map((t) => verb(t.input)));
+  let tips = 0, tipsTaken = 0, chips = 0, chipsTaken = 0;
+  T.forEach((t, i) => {
+    const next = T.slice(i + 1, i + 4).map((u) => norm(u.input));
+    for (const m of txt(t)) {
+      const tip = /\b[Tt](?:ry|ype) ([a-z][a-z' -]+?)(?:[.,]| to | and |$)/.exec(m.text);
+      if (tip && m.style !== 'suggest') { tips++; if (next.some((x) => x.startsWith(norm(tip[1]!).split(' ')[0]!))) tipsTaken++; }
+    }
+    const opts = txt(t).flatMap((m) => m.options ?? []);
+    if (opts.length && T[i + 1]) { chips++; if (opts.some((o) => norm(o) === norm(T[i + 1]!.input))) chipsTaken++; }
+  });
+  const firsts: Record<string, number> = {};
+  T.forEach((t) => { const v = verb(t.input); if (MAIN_VERBS.includes(v) && !(v in firsts)) firsts[v] = t.n + 1; });
+  return {
+    verbs: [...used].sort(), untried: MAIN_VERBS.filter((v) => !used.has(v)), tips, tipsTaken, chips, chipsTaken,
+    examined: T.filter((t) => verb(t.input) === 'examine').length,
+    talked: T.filter((t) => /^(?:talk|ask|greet|say)\b/i.test(t.input)).length,
+    offered: T.filter((t) => txt(t).some((m) => /^Type accept to take it on/.test(m.text))).length,
+    accepted: T.filter((t) => /^accept\b/i.test(t.input) && txt(t).some((m) => /"Good\. Thank you\."/.test(m.text))).length,
+    finished: T.filter((t) => !/^(?:work|collect|sell|withdraw)\b/i.test(t.input) && txt(t).some((m) => /^You are paid /.test(m.text))).length,
+    firsts,
+  };
+}
+
+/** The coverage of each run as a table, with what a newcomer never saw it do. */
+export function coverageReport(runs: { title: string; turns: Turn[] }[]): string {
+  const L = ['## Coverage', '', 'Over every turn each sample played, not only the turns its page shows. Tips taken: a "try …" line followed within three turns. Chips taken: the next command was one of the suggestions.', '',
+    '| Sample | Verbs | Tips taken | Chips taken | Examined | Talked | Needs offered, taken, met | Never tried |', '|---|---|---|---|---|---|---|---|'];
+  for (const r of runs) {
+    const c = coverage(r.turns), pct = (a: number, b: number) => b ? `${a} of ${b} (${Math.round((100 * a) / b)}%)` : '0';
+    L.push(`| ${r.title} | ${c.verbs.length} | ${pct(c.tipsTaken, c.tips)} | ${pct(c.chipsTaken, c.chips)} | ${c.examined} | ${c.talked} | ${c.offered}, ${c.accepted}, ${c.finished} | ${c.untried.join(', ') || 'none'} |`);
+  }
   return L.join('\n') + '\n';
 }
 

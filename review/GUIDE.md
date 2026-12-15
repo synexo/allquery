@@ -42,12 +42,32 @@ Write down, in plain words:
 
 Mark each thing you notice with who fixes it, as the checks do.
 
+### 3b. An outside read (from round 6)
+
+Our own read knows the code, so it forgives what a newcomer wouldn't, and counts events where a reader follows turn
+against turn. Each round, start a fresh reviewer with no build context (an Agent subagent is fine) on one or two whole
+sample pages it hasn't seen. Give it only the page and Joseph's prompt, word for word:
+
+> This is a sample session of a game Claude is building for me. It's being played by a bot Claude built. Critique the
+> game and bot constructively to assist with improvement.
+
+Ask it to cite turns. Keep its critique as written, unedited, in `/mnt/project-files/reviews/outside/round-NN-<pages>.md`.
+Then diff it against the checks and your own read: every point it made that neither caught is a miss. Joseph's own
+critiques go in the same folder and count the same way (genre blending is intended; drop that point).
+
+Read the **Coverage** table in findings.md too: verbs never tried, tips and suggestions taken, people and things looked
+at, needs offered, taken and met. A sample whose bot never tries what its page promises (a delver that never goes down)
+shows the game less well than its checks suggest.
+
 ## 4. Improve the evaluator
 
-For everything the eyes found that the checks didn't, ask: could a check have caught it? If so, add one to `CHECKS`
+For everything the eyes found that the checks didn't, the outside read's misses first, ask: could a check have caught it? If so, add one to `CHECKS`
 in `tools/review.ts` with `since` set to this round, and run the review again to see it fire. Also loosen or tighten
 checks that cried wolf or stayed quiet. The aim is that each round the machine catches what the eyes caught last
-round, so the eyes can look further next time.
+round, so the eyes can look further next time. Turn-against-turn checks catch most of what an outside read finds:
+the sky, the weather and the stats from one turn to the next, words that can't hold here, the same tip again and
+again. Keep the misses that no check can catch (a quest that feels the same in every genre, a companion who never
+speaks) in the round's write-up, under "found but not fixed yet".
 
 ## 5. Write the round down
 

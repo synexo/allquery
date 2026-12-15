@@ -30,8 +30,13 @@ import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
 import { bodyOf, hueOf, HUE_V, STAGE_V, type Art4 } from './art/scene.js';
+import { MOTIF_V } from './art/motifs.js';
+
+/** Version 30: room words that can't hold here now are left out; a covered sky shows no stars (packs/text/fit-v30.json). */
+export const FIT_V = 30;
+const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
-import { clampBody, limits } from './life.js';
+import { clampBody, limits, stats as lifeStats } from './life.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -59,7 +64,7 @@ export interface Player extends Life {
   /** Stage 7: when this player last struck or was struck by another player (clock ms). */
   pvpAt?: number;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
-  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string };
+  guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string; told?: Record<string, number> };
 }
 
 /** A line the game could not answer well, for designers (the gap log). Never world state. */
@@ -92,7 +97,7 @@ export const walkHooks: ((c: GameContext) => { name: string; at: string }[])[] =
  * rooms whose regions the exits from here already read, so it pins nothing a step wouldn't. Undefined when no
  * room in reach is closer than here.
  */
-export function wayToward(world: World, x: number, y: number, z: number, tx: number, ty: number, skip: (dir: string, to: [number, number, number]) => boolean = () => false): string | undefined {
+export function wayToward(world: World, x: number, y: number, z: number, tx: number, ty: number, skip: (dir: string, to: [number, number, number]) => boolean = () => false, avoid?: (to: [number, number, number]) => boolean): string | undefined {
   const rx = Math.floor(x / REGION_SIZE), ry = Math.floor(y / REGION_SIZE);
   const dist = (a: number, b: number) => Math.abs(tx - a) + Math.abs(ty - b);
   const first = new Map<string, string>(), depth = new Map<string, number>(), q: [number, number, number][] = [[x, y, z]];
@@ -105,6 +110,8 @@ export function wayToward(world: World, x: number, y: number, z: number, tx: num
       if (!to || ex[d]!.blocked || to[2] !== z) continue;
       const k = to.join(',');
       if (first.has(k) || (i === 0 && skip(d, to))) continue;
+      // version 30: rooms to keep out of on the way (a hazard), unless it is where you are going
+      if (avoid && !(to[0] === tx && to[1] === ty) && avoid(to as [number, number, number])) continue;
       const f = i === 0 ? d : first.get(ck)!;
       const n = depth.get(ck)! + 1;
       first.set(k, f); depth.set(k, n);
@@ -394,6 +401,33 @@ export function createGame(save: Save, opts: GameOptions) {
     return calendar.light(x, y, z, clock.now(), here);
   }
 
+  /** Version 30: the sky is covered (cloud, rain, fog...), so no sun, stars or cloud shadows show. */
+  function covered(x: number, y: number): boolean {
+    const [rx, ry] = W.regionCoords(x, y), w = calendar.weather(rx, ry, clock.now());
+    return !!w && W.phrases('sky.covered').includes(w.id);
+  }
+
+  /** Version 30: the sentences of a room's words that hold here and now. A sentence holding a phrase from `fit.day`
+   * needs daylight, `fit.sun` an open sky by day, `fit.town` a settlement, `fit.road` a road or settlement, `fit.trees` trees. */
+  function fitted(text: string, rm: ReturnType<World['room']>): string {
+    const [x, y, z] = [rm.x, rm.y, rm.z], ph = phase(), lit = ph !== 'night', open = z === 0 && lit && ph !== 'dusk' && !covered(x, y);
+    const fails = (id: string, holds: boolean) => !holds && W.phrases(id).some((p) => sentence.toLowerCase().includes(p));
+    let sentence = '';
+    const bad = (sn: string) => {
+      sentence = sn;
+      return fails('fit.day', lit) || fails('fit.sun', open) || fails('fit.town', !!rm.settlement) || fails('fit.road', !!rm.settlement || !!rm.road) || fails('fit.trees', TREES.has(rm.biome));
+    };
+    // a sentence that fails keeps what comes before its last comma, if that holds alone ("You are among trees, light falling in patches.")
+    const fit = (sn: string): string => {
+      if (!bad(sn)) return sn;
+      const cut = sn.lastIndexOf(', ');
+      if (cut < 0) return '';
+      const head = sn.slice(0, cut);
+      return head.split(/\s+/).length < 3 ? '' : bad(head) ? fit(head) : head + '. ';
+    };
+    return (text.match(/[^.!?]+(?:[.!?]+["')]*\s*|$)/g) ?? [text]).map(fit).join('').trim();
+  }
+
   function describe(full: boolean): Line[] {
     const [x, y, z] = pos(), rm = W.room(x, y, z), R = W.regionOf(x, y), k = key();
     q('describe(room ' + k + ')');
@@ -410,13 +444,17 @@ export function createGame(save: Save, opts: GameOptions) {
     if (rm.site && z === 0) text += ' ' + rm.site.desc;
     if (rm.v >= 2 && z === 0) text += describeV2(rm);
     text = text.trim();
-    if (z === 0) { const ph = phase(); if (ph !== 'day') text += ' ' + W.phrases('phase.' + ph)[0]; }
+    // version 30: a sentence that can't hold here now (a skylark at night, bees on roofs out on the heath) is left out
+    if (version >= FIT_V) text = fitted(text, rm) || 'You are in ' + an(B.label) + '.';
+    // version 30: a way down from the open country is in the room's words, not only in the list of exits
+    if (version >= FIT_V && z === 0 && W.exits(x, y, z).d?.to && !W.phrases('way.down.words').some((w) => text.toLowerCase().includes(w))) text += ' ' + pick(W.streamFor('describe', rm.key, 'down'), W.phrases('way.down'));
+    if (z === 0) { const ph = phase(); if (ph !== 'day') text += ' ' + W.phrases('phase.' + (ph === 'night' && version >= FIT_V && covered(x, y) ? 'night.covered' : ph))[0]; }
     // version 28: what the place's systems add (customs, music, a sickness, how rare it is) is a paragraph of its own,
     // so the place itself reads in a glance on a phone
     const added: string[] = [];
     if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (version >= PARA_V) added.push(s); else text += ' ' + s; }
     L.push({ t: 'text', s: text });
-    if (added.length) L.push({ t: 'text', s: added.join(' ') });
+    if (added.length) { const a = version >= FIT_V ? fitted(added.join(' '), rm) : added.join(' '); if (a) L.push({ t: 'text', s: a }); }
     const dark = lightHere() === 'dark';
     if (z === 1) {
       const sights: string[] = [];
@@ -469,7 +507,12 @@ export function createGame(save: Save, opts: GameOptions) {
       t += ' ' + G.road.line.replace('{dirs}', list([...new Set(dirs)]));
     }
     if (rm.force) t += ' ' + reg.require<import('./types.js').ForceDef>('forces', rm.force).line;
-    if (rm.air) t += ' ' + rm.air;
+    if (rm.air) {
+      // version 30: an air line that can't hold here (a billboard out in the wild) gives way to one of the genre's that can
+      let air = rm.air;
+      if (version >= FIT_V && !fitted(air, rm)) air = (G.air ?? []).map((a) => fitted(a, rm)).find((a) => a === a.trim() && a.length > 0 && (G.air ?? []).includes(a)) ?? air;
+      t += ' ' + air;
+    }
     return t;
   }
 
@@ -487,6 +530,11 @@ export function createGame(save: Save, opts: GameOptions) {
     const k = key(), again = !!player.seen[k];
     player.seen[k] = 1;
     const extra = version >= 5 ? moveHooks.after.flatMap((h) => h(ctx, d, from)) : [];
+    // version 30: stepping out from under a weather front (or in under one) is said, so the sky doesn't just change
+    if (version >= FIT_V && from[2] === 0 && player.pos[2] === 0 && phase() !== 'night') {
+      const was = covered(from[0], from[1]), now = covered(player.pos[0], player.pos[1]);
+      if (was !== now) extra.push({ t: 'text', s: W.phrases(now ? 'front.in' : 'front.out')[0]! });
+    }
     return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, quiet ? [] : describe(false));
   }
 
@@ -590,6 +638,19 @@ export function createGame(save: Save, opts: GameOptions) {
     return chronicle.worldTick(store, clock.now(), version);
   }
 
+  /** Version 30: the stats and the most health the body holds, to tell the player when either changes. */
+  function selfNow(): { hp: number; st: Record<string, number> } { return { hp: limits(ctx).hp, st: lifeStats(ctx) }; }
+  function selfChanged(a: { hp: number; st: Record<string, number> }, b: { hp: number; st: Record<string, number> }, said: Line[]): Line[] {
+    const out: Line[] = [], told = said.map((l) => String(l.s ?? '').toLowerCase()).join(' ');
+    for (const k of Object.keys(b.st)) {
+      const was = a.st[k] ?? b.st[k]!, now = b.st[k]!;
+      if (was === now || told.includes(k + ' rises') || told.includes(k + ' falls')) continue;
+      out.push({ t: 'event', s: 'Your ' + k + ' ' + (now > was ? 'rises' : 'falls') + ' to ' + now + '.' });
+    }
+    if (b.hp !== a.hp && !/most health|health now/.test(told)) out.push({ t: 'event', s: (b.hp > a.hp ? 'You feel hardier' : 'You feel frailer') + ': the most health you can have is now ' + b.hp + '.' });
+    return out;
+  }
+
   function command(input: string): { lines: Line[]; queries: string[] } {
     Q = [];
     worldTick();
@@ -623,6 +684,7 @@ export function createGame(save: Save, opts: GameOptions) {
       }
       if (p.meta) { out.push({ t: 'meta', s: p.verb, arg: p.text.trim().split(/\s+/).join('-') }); continue; }
       const hp0 = player.body?.hp;
+      const self0 = version >= FIT_V && player.body ? selfNow() : null;
       const res = act(p);
       out = out.concat(res);
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
@@ -634,10 +696,16 @@ export function createGame(save: Save, opts: GameOptions) {
       // harm is always followed by where it leaves you, so a trap or a bite is never only a sentence
       const hp1 = player.body?.hp;
       if (hp0 !== undefined && hp1 !== undefined && hp1 < hp0 && hp1 > 0 && !out.some((l) => /\bHealth \d+ of \d+/.test(l.s))) out.push({ t: 'dim', s: 'Health ' + hp1 + ' of ' + limits(ctx).hp + (hp1 * 4 <= limits(ctx).hp ? '. You are badly hurt: rest, eat or find healing.' : '.') });
+      // version 30: a stat or the most health you hold never changes without a word
+      if (self0 && player.body) out.push(...selfChanged(self0, selfNow(), out));
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }
     // version 5: a named thing already carries its article ("the Sword of Belo"), so drop the one put before it
     if (version >= 5) for (const l of out) if (typeof l.s === 'string' && / the [A-Z]/.test(l.s)) l.s = l.s.replace(/\b(?:[Tt]he|[Aa]n?) (?=the [A-Z])/g, '');
+    // version 30: a name that already says "the" ("the grey cough") after a line that does too
+    if (version >= FIT_V) for (const l of out) if (typeof l.s === 'string' && /\b[Tt]he the\b/.test(l.s)) l.s = l.s.replace(/\b([Tt]he) the\b/g, '$1');
+    // version 30: a line of prose starts with a capital ("A rowboat costs …", not "a rowboat costs …")
+    if (version >= FIT_V && !/^\s*(?:help|commands|\?)/i.test(input)) for (const l of out) if ((l.t === 'text' || l.t === 'dim' || l.t === 'hint' || l.t === 'event') && typeof l.s === 'string' && /^[a-z][^<]* [^<]*[.!?]$/.test(l.s)) l.s = cap(l.s);
     return { lines: out, queries: Q };
   }
 
@@ -686,6 +754,10 @@ export function createGame(save: Save, opts: GameOptions) {
     if (who && !dark) a.person = { id: who.id, body: bodyOf(who.role, rm.genre), cloak: who.cloak, ill: false };
     if (!dark) a.creatures = creatures.creaturesAt(x, y, z, now).map((k) => ({ id: k.id, kind: k.def.id, tags: k.def.tags ?? [], boss: !!k.def.boss }));
     if (dark && rm.v >= STAGE_V) a.dark = true;
+    // version 30: the room's own words, so the picture can show what they name
+    if (rm.v >= MOTIF_V && !dark) { const said = [rm.line, rm.more].filter((l) => !!l).map((l) => fitted(l, rm)).filter((l) => !!l); if (said.length) a.said = said; }
+    // version 30: under cloud the sky is drawn grey, with no sun, moon or stars
+    if (rm.v >= FIT_V && z >= 0 && covered(x, y)) a.overcast = true;
     if (store.carvings(key()).length) a.marks.push('carved');
     // version 7: the other players here, as figures
     if (version >= 7 && opts.peers && !dark) a.players = opts.peers.here().map((p) => ({ id: p.id, body: bodyOf('traveller', rm.genre), cloak: h32('cloak:' + p.id, 0) % 8 }));
@@ -710,6 +782,12 @@ export function createGame(save: Save, opts: GameOptions) {
     if (others.length) s += ' ' + list(others.map((p) => p.name)) + (others.length > 1 ? ' stand' : ' stands') + ' with you.';
     const walking = version >= FOLLOW_V && lightHere() !== 'dark' ? followersOf(ctx) : [];
     if (walking.length) s += ' ' + list(walking) + (walking.length > 1 ? ' walk' : ' walks') + ' beside you.';
+    // version 30: the creatures drawn are named too
+    if (version >= FIT_V && rm.v >= 4 && lightHere() !== 'dark') {
+      const ks = creatures.creaturesAt(x, y, z, clock.now()).map((k) => k.def.word);
+      if (ks.length) s += ' ' + cap(list([...new Set(ks)].map((w) => an(w)))) + (ks.length > 1 ? ' are' : ' is') + ' there too.';
+    }
+    if (version >= FIT_V && rm.v >= FIT_V && z >= 0 && covered(x, y)) s += ' Cloud covers the sky.';
     return s;
   }
 

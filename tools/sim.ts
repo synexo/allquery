@@ -449,7 +449,13 @@ const delver: Bot = (s) => {
   if (/(strongbox|locker|chest|hoard)/.test(low) && s.r() < 0.4) return pick(s.r, ['open strongbox', 'open locker', 'open chest', 'take all']);
   if (/you are there/.test(low) && s.exits.includes('d')) return 'go down';
   if (/too dark/.test(low) && s.r() < 0.25) return pick(s.r, ['light torch', 'light lamp', 'make torch', 'light candle']);
-  if ((under || /stairs|steps lead|way down|hatch|shaft/.test(low)) && s.exits.includes('d') && s.r() < 0.6) return 'go down';
+  if ((under || /stairs|steps lead|way down|hatch|shaft|cave mouth|mouth of a cave|opening in the|down below|leads down/.test(low)) && s.exits.includes('d') && s.r() < 0.6) return 'go down';
+  // round 6: a delver takes what a delver needs and what is worth money
+  const loot = /You notice [^\n]*?\b(lantern|lamp|torch|ring|coins?|key|rope|salve|gem)\b/i.exec(text);
+  if (loot && !/^You take /m.test(text) && s.r() < 0.7) return 'take ' + loot[1]!.toLowerCase();
+  // round 6: a person here is asked by name about the dungeons, not the air
+  const who = /^([A-Z][a-z'-]+)(?: [A-Z][a-z'-]+)?, (?:a|an|the) [^\n]* is here\./m.exec(text);
+  if (who && !under && s.memo.askedDungeon !== who[1] && s.r() < 0.7) { s.memo.askedDungeon = who[1]!; return 'ask ' + who[1]!.toLowerCase() + ' about dungeons'; }
   if (under) {
     if (s.r() < 0.12) return 'search';
     if (s.r() < 0.06) return pick(s.r, ['journal', 'status', 'inventory', 'map']);
@@ -476,6 +482,9 @@ const delver: Bot = (s) => {
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
+
+/** Direction words to exits. */
+const DIR_OF: Record<string, string> = { north: 'n', south: 's', east: 'e', west: 'w', up: 'u', down: 'd' };
 
 /** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
 const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here |You already have |There is nobody here to |You owe nothing)|enough for one day|doesn't pay by the day|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
@@ -558,12 +567,14 @@ export function heeding(bot: Bot): Bot {
       const way = memo.went && s.exits.includes(back0[memo.went]!) ? back0[memo.went]! : pick(s.r, s.exits);
       memo.went = way; return send('go ' + way);
     }
+    // badly hurt with something still at you: a person gets away first (resting is refused with danger this close)
+    if (/badly hurt|barely stand/.test(all) && /slashes|bites|claws|lunges|attacks you|gores|strikes you/i.test(all) && s.exits.length) { const way = memo.went && s.exits.includes(back0[memo.went]!) ? back0[memo.went]! : pick(s.r, s.exits); memo.went = way; return send('go ' + way); }
     if (/badly hurt|barely stand/.test(all) && memo.sent !== 'rest' && s.r() < 0.7) return send(memo.went && s.exits.includes(back0[memo.went]!) && s.r() < 0.5 ? 'go ' + back0[memo.went]! : 'rest');
     // version 27: a creature that bolted one way: a hunter often follows it, and goes for it again there
     const fled = /It is gone to the (north|south|east|west)\./.exec(all);
     const quarry = /^attack (.+)$/.exec(memo.sent ?? '');
     if (fled && quarry && s.r() < 0.7) { memo.chase = quarry[1]!; return send('go ' + fled[1]!); }
-    if (memo.chase) { const q = memo.chase; delete memo.chase; if (new RegExp('\\b' + q + '\\b', 'i').test(all) && s.r() < 0.9) return send('attack ' + q); }
+    if (memo.chase) { const q = memo.chase, went = memo.sent?.startsWith('go '); delete memo.chase; if (went && new RegExp('\\b' + q + '\\b(?! circles| flies)', 'i').test(all) && s.r() < 0.9) return send('attack ' + q); }
     // a fight under way: a person keeps at it while the creature stands and they aren't badly hurt
     const swung = /^attack (.+)$/.exec(memo.sent ?? '');
     if (swung && /^You (?:hit|miss) the /m.test(all) && !/^It leaves |is gone to the|^Milestone|badly hurt and|close to finished|barely stand/m.test(all) && s.r() < 0.9) return send(memo.sent!);
@@ -572,7 +583,10 @@ export function heeding(bot: Bot): Bot {
     if (left && !done.has('take:' + memo.room + ':' + left[1]) && s.r() < 0.7) { done.add('take:' + memo.room + ':' + left[1]); memo.heeded = [...done].slice(-40).join('|'); return send('take ' + left[1]!.split(' ').pop()!); }
     // version 26: a creature the game says looks easy or a fair match: a person who is well often goes for it
     const prey = /^The ([a-z -]+?) (?:looks easy prey|would be no match|looks a fair match|could be beaten)/m.exec(all);
-    if (prey && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.75) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
+    // round 6: "just ahead to the east" is not here: step up to it first, then go for it there
+    const ahead = /is just ahead to the (north|south|east|west|[a-z]+)\./.exec(all);
+    if (prey && ahead && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.6) { const d = DIR_OF[ahead[1]!]; if (d && s.exits.includes(d)) { memo.chase = prey[1]!; return send('go ' + d); } }
+    if (prey && !ahead && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.75) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
     // someone pointed the way to a person with a trouble (version 26): most players take the step
     // version 28: where a letter or terms were meant for, a person does what the game says to do there
     const there = /is here\. You could try: ((?:give [a-z' -]+ to|talk to) [a-z'-]+)/m.exec(all);
