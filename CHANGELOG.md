@@ -7,6 +7,19 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 - **Symptom lines read right**: "The the dread dreams drags at you" is now "The dread dreams drag at you" (a disease's
   word may start with "the", and a plural takes "drag").
+
+Clearer replies.
+
+- **Harm says what it did**: any command that costs you health is followed by "Health 9 of 16", and a warning when you
+  are badly hurt, so a trap or a bite is never only a sentence.
+- **Replies point to the next step**: `work` with someone who pays by the job says so and points to `accept`; `use`
+  or `cast` of something you don't know says so before listing what you do know; a search that finds nothing hidden
+  after you have foraged says both; a second prayer in a day says it counts from tomorrow.
+- **Fewer repeats**: a regional event (the gods insulted, a beast slain) is told once a visit to its region, and only
+  once however many deeds started it. The guide stops after twenty hints even if some steps were never taken, and its
+  examples name a thing that is really there ("examine the feather").
+- **Wording**: "the the grey cough" and a lower-case "the" opening a sentence in the map's summary are fixed.
+
 - **Adventurers step back out of a hazard**: the step back out of a hot zone or a grave chill was overruled by the
   brain's wandering, so an adventurer could walk on through a whole zone. Stepping out now always wins.
 

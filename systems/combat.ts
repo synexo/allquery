@@ -204,7 +204,7 @@ function useAbility(c: GameContext, i: Intent): Line[] {
     if (spell) return spell;
     const thing = useThing(c, i.object);
     if (thing) return thing;
-    return say(mine.length ? 'You know how to use: ' + list(mine.map((a) => a.word)) + '.' : 'You have no abilities yet. Train with someone whose trade can teach one.');
+    return say((text ? 'You don\'t know how to ' + text + '. ' : '') + (mine.length ? 'What you know how to use: ' + list(mine.map((a) => a.word)) + '.' : 'You have no abilities yet. Train with someone whose trade can teach one.'));
   }
   const ready = c.player.cool?.[A.id] ?? 0;
   if (ready > c.player.turn) return say('You need a moment before you can ' + A.word + ' again.');

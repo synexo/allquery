@@ -33,7 +33,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { realMsFor } from '../engine/clock.js';
 import { worldDay } from '../engine/calendar.js';
 import { draw } from '../engine/streams.js';
-import { cap, list } from '../engine/text.js';
+import { cap, list, theWord } from '../engine/text.js';
 import { makeHooks } from './craft.js';
 import { brewHooks } from './survival.js';
 import { creaturesHere, findCreature, strike } from './combat.js';
@@ -220,9 +220,9 @@ function quaff(c: GameContext, o: Thing, from: string): Line[] | null {
 function cureWith(c: GameContext, tags: string[], how: string): Line[] {
   const D = playerIllness(c);
   if (!D) return [];
-  if (!D.cure.some((t) => tags.includes(t))) return [{ t: 'dim', s: 'It does nothing for the ' + D.word + '.' }];
+  if (!D.cure.some((t) => tags.includes(t))) return [{ t: 'dim', s: 'It does nothing for ' + theWord(D.word) + '.' }];
   c.player.sick = undefined;
-  return [{ t: 'text', s: 'The ' + D.word + ' lifts.' }, ...journalAdd(c, 'cure', 'Cured the ' + D.word + ' with ' + how + '.')];
+  return [{ t: 'text', s: cap(theWord(D.word)) + ' lifts.' }, ...journalAdd(c, 'cure', 'Cured ' + theWord(D.word) + ' with ' + how + '.')];
 }
 
 function findBrew(c: GameContext, words: string[]): Thing | null {
@@ -317,13 +317,13 @@ function prayed(c: GameContext, god: { id: string; name: string; domains: string
   if (!D) return blessing;
   if (!D.cure.some((t) => t === 'holy' || t === 'warded') && favour < PRAYER_CURE_FAVOUR) return blessing;
   c.player.sick = undefined;
-  return [{ t: 'text' as const, s: 'As you pray, the ' + D.word + ' leaves you.' }, ...journalAdd(c, 'cure', 'Cured the ' + D.word + ' by prayer.'), ...blessing];
+  return [{ t: 'text' as const, s: 'As you pray, ' + theWord(D.word) + ' leaves you.' }, ...journalAdd(c, 'cure', 'Cured ' + theWord(D.word) + ' by prayer.'), ...blessing];
 }
 function hacked(c: GameContext): Line[] {
   const D = playerIllness(c);
   if (!D || !D.cure.includes('tech')) return [];
   c.player.sick = undefined;
-  return [{ t: 'text', s: 'While you are in, you push a patch through to the implants in your own head. The ' + D.word + ' clears.' }, ...journalAdd(c, 'cure', 'Patched out the ' + D.word + '.')];
+  return [{ t: 'text', s: 'While you are in, you push a patch through to the implants in your own head. ' + cap(theWord(D.word)) + ' clears.' }, ...journalAdd(c, 'cure', 'Patched out ' + theWord(D.word) + '.')];
 }
 
 // ---------------------------------------------------------------- quarantine

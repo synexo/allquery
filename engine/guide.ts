@@ -13,6 +13,8 @@ import { compass, distWord, fill } from './text.js';
 
 /** Turns to wait between hints, by how many hints have been shown: they fade. */
 export const HINT_GAPS = [0, 2, 2, 3, 4, 6, 8, 12];
+/** Hints the guide gives at most; then it says it is done, whether or not every step was taken. */
+export const MAX_HINTS = 20;
 
 export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const g = (c.player.guide ??= { done: [], shown: 0, last: 0 });
@@ -20,7 +22,7 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const steps = [...c.registry.all<GuideDef>('guide')].sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
   for (const s of steps) if (s.verbs.includes(verb) && !g.done.includes(s.id)) g.done.push(s.id);
   const left = steps.filter((s) => !g.done.includes(s.id));
-  if (!left.length) {
+  if (!left.length || g.shown >= MAX_HINTS) {
     g.off = true;
     return [{ t: 'hint', s: 'You know your way around now. Type help any time to see everything you can do.' }];
   }
@@ -44,7 +46,14 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   if (!next) return steer(c, left, g);
   g.shown++;
   g.last = c.player.turn;
-  return [{ t: 'hint', s: next.hint }];
+  return [{ t: 'hint', s: example(next, here) }];
+}
+
+/** A hint's example names something that is really here ("examine the feather"), not a stone that isn't. */
+function example(step: GuideDef, here: ReturnType<GameContext['roomThings']>): string {
+  if (step.when !== 'things') return step.hint;
+  const t = here.find((o) => o.portable);
+  return t ? step.hint.replace(/for example (\w+) the [a-z -]+\./, (_m, verb: string) => 'for example ' + verb + ' the ' + t.noun + '.') : step.hint;
 }
 
 /**

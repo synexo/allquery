@@ -182,7 +182,7 @@ function mapSummary(c: GameContext): string {
   let s = 'Around you: ' + list(parts) + '.';
   const seen = c.player.seen, known = c.player.known ?? {};
   const places = W.places.near(px, py, 1).filter((e) => e.type !== 'history' && e.d > 0 && (known[e.id] || seen[e.x + ',' + e.y + ',0'])).slice(0, 3);
-  if (places.length) s += ' ' + list(places.map((e) => e.name + ', ' + distWord(e.d) + ' to the ' + compass(e.x - px, e.y - py))) + '.';
+  if (places.length) s += ' ' + cap(list(places.map((e) => e.name + ', ' + distWord(e.d) + ' to the ' + compass(e.x - px, e.y - py)))) + '.';
   return s;
 }
 

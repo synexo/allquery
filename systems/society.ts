@@ -31,13 +31,14 @@ import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick, stream } from '../engine/streams.js';
-import { cap, compass, distWord, list } from '../engine/text.js';
+import { cap, compass, distWord, list, theWord } from '../engine/text.js';
 import { money, pay, playerAccount, actorAccount, worth } from '../engine/economy.js';
 import { like, opinion } from '../engine/opinion.js';
 import { whereabouts } from '../engine/schedule.js';
 import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '../engine/rumours.js';
 import { rarityOf, rarityLine } from '../engine/rarity.js';
 import { bodyOf, type Art4 } from '../engine/art/scene.js';
+import { needOf } from './quests.js';
 import { h32 } from '../engine/hash.js';
 import { localCurrency } from '../engine/economy.js';
 
@@ -193,7 +194,12 @@ function work(c: GameContext): Line[] {
   const a = c.actorHere();
   if (!a || !a.person) return say('There is nobody here to work for.');
   const J = c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!));
-  if (!J) return say(a.name + ' has no work for you.');
+  if (!J) {
+    // a person who pays by the job, not the day, says so and points to the job
+    const n = needOf(c, a);
+    if (n && !n.met && !n.failed && c.clock.now() < n.ends) return say(a.name + ' doesn\'t pay by the day, but has a job for you. Talk to ' + a.name + ' to hear it, then type accept to take it on.');
+    return say(a.name + ' has no work by the day for you. Look for someone at a trade: a smith, a farmer, a shopkeeper.');
+  }
   if (whereabouts(c.registry, a.person, c.phase()) !== 'work') return say(a.name + ' isn\'t working now. Come back in working hours.');
   if (opinion(c, a.id) <= -25) return say(a.name + ' won\'t have you working here.');
   const b = ensureLife(c);
@@ -399,7 +405,7 @@ export function giveCure(c: GameContext, a: Actor, tags: string[]): Line[] | nul
   c.record({ op: 'set', id: a.id, prop: 'cured', value: today(c) });
   like(c, a.id, 25);
   recordDeed(c, 'cure-sick', a.name);
-  return [{ t: 'npc', s: a.name + ' takes it gratefully. Within the hour the ' + D.word + ' begins to ease.' }];
+  return [{ t: 'npc', s: a.name + ' takes it gratefully. Within the hour ' + theWord(D.word) + ' begins to ease.' }];
 }
 
 /** How often (in acting turns) an illness's symptoms land: an illness of a few world days lasts thousands of turns. */

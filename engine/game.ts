@@ -30,6 +30,7 @@ import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
 import { bodyOf, type Art4 } from './art/scene.js';
+import { limits } from './life.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -544,12 +545,16 @@ export function createGame(save: Save, opts: GameOptions) {
         continue;
       }
       if (p.meta) { out.push({ t: 'meta', s: p.verb, arg: p.text.trim().split(/\s+/).join('-') }); continue; }
+      const hp0 = player.body?.hp;
       const res = act(p);
       out = out.concat(res);
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
       if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
       out = out.concat(fireEvents());
+      // harm is always followed by where it leaves you, so a trap or a bite is never only a sentence
+      const hp1 = player.body?.hp;
+      if (hp0 !== undefined && hp1 !== undefined && hp1 < hp0 && hp1 > 0 && !out.some((l) => /\bHealth \d+ of \d+/.test(l.s))) out.push({ t: 'dim', s: 'Health ' + hp1 + ' of ' + limits(ctx).hp + (hp1 * 4 <= limits(ctx).hp ? '. You are badly hurt: rest, eat or find healing.' : '.') });
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
     }
     // version 5: a named thing already carries its article ("the Sword of Belo"), so drop the one put before it

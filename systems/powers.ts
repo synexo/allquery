@@ -460,7 +460,7 @@ function pray(c: GameContext, i: Intent): Line[] {
     if (feast) out.push({ t: 'dim', s: 'It is ' + g.name + "'s feast day, and your prayer is heard twice over." });
     out.push(...shift(c, g, feast ? 2 : 1));
     out.push(...(powerHooks.prayed?.(c, g, favourOf(c, g)) ?? []));
-  } else out.push({ t: 'dim', s: 'You have prayed to ' + g.name + ' today already.' });
+  } else out.push({ t: 'dim', s: g.name + ' has heard you today already. Another prayer counts from tomorrow.' });
   for (const C of liftable(c, 'pray', [], favourOf(c, g))) out.push(...liftCurse(c, C));
   c.player.turn += 1;
   return out;

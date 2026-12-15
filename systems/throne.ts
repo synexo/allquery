@@ -201,7 +201,13 @@ function present(c: GameContext): Line[] {
   if (!v5(c)) return [];
   const out: Line[] = [];
   const [x, y] = c.pos();
-  for (const r of regionalsAt(c, ...c.world.regionCoords(x, y))) out.push({ t: 'dim', s: r.def.line });
+  // each event once, and once a visit: told again only in another region, or when what is under way changes
+  const [rx, ry] = c.world.regionCoords(x, y);
+  const lines = [...new Set(regionalsAt(c, rx, ry).map((r) => r.def.line))];
+  const heard = rx + ',' + ry + ':' + lines.join('|');
+  const p = c.player as { heardRegional?: string };
+  if (lines.length && p.heardRegional !== heard) for (const s of lines) out.push({ t: 'dim', s });
+  p.heardRegional = lines.length ? heard : undefined;
   const R = courtHere(c);
   if (R) out.push({ t: 'npc', s: 'This is the court of ' + R.name + '. ' + ruleSentence(c, R) });
   return out;
