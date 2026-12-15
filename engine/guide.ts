@@ -17,6 +17,10 @@ export const HINT_GAPS = [0, 2, 2, 3, 4, 6, 8, 12];
 export const MAX_HINTS = 20;
 /** Version 30: the most times one step's hint is given. */
 export const TOLD_MAX = 3;
+/** Version 31: when every step left waits on something the player hasn't come across (writing, a creature) for this many
+ * turns since the last hint, the guide ends anyway and names what is left in a line: one missing note mustn't keep the
+ * first hour going forever. */
+export const GUIDE_REST = 120, GUIDE_REST_V = 31;
 
 export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const g = (c.player.guide ??= { done: [], shown: 0, last: 0 });
@@ -28,6 +32,11 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   if (!left.length || g.shown >= MAX_HINTS) {
     g.off = true;
     return [{ t: 'hint', s: 'You know your way around now. Type help any time to see everything you can do.' }];
+  }
+  if (c.version >= GUIDE_REST_V && left.every((s) => s.when && s.when !== 'things' && s.when !== 'actor') && c.player.turn - g.last >= GUIDE_REST) {
+    g.off = true;
+    const more = left.map((s) => s.when === 'readable' ? 'When you find something with writing on it, read it.' : s.when === 'creature' ? 'A creature can be hunted with attack, if it looks easy.' : '').filter(Boolean).join(' ');
+    return [{ t: 'hint', s: 'You know your way around now.' + (more ? ' ' + more : '') + ' Type help any time to see everything you can do.' }];
   }
   const readStep = left.find((s) => s.when === 'readable');
   const readable = readStep ? c.scope().find((x) => x.o.readable) : undefined;

@@ -162,28 +162,36 @@ const fighter: Bot = (s) => {
 /** Seeks shops and trades: buys, sells and reads wares. Tests money conservation and buy-below-sell. */
 const trader: Bot = (s) => {
   const text = lastText(s).join('\n');
-  const items = [...text.matchAll(/^\s*[-•]?\s*(?:a |an |some )?([a-z][a-z -]+?)(?: for|:| \()/gim)].map((m) => m[1]!.trim().split(' ').pop()!).filter(Boolean);
-  if (/is here\./.test(text) || /^wares|^buy|^sell|^talk/.test(s.memo.did ?? '')) {
+  // round 7: a trader buys and loads from what the game offers (chips), and sells only what it carries
+  const opts = (s.last?.messages ?? []).flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => /^(?:buy|sell|load) [a-z]/.test(o));
+  // what a shop's list names (one line each, "- a lamp for 5 ..."), not words out of a sentence
+  const items = [...text.matchAll(/^(?:An? |Some )?([A-Za-z][a-z -]+?): \d/gm)].map((m) => m[1]!.trim().split(' ').pop()!.toLowerCase()).filter(Boolean);
+  const held = (s.memo.held ?? '').split('|').filter(Boolean).map((h) => h.split(' ').pop()!);
+  const got = text.match(/You buy (?:a |an |some )?([a-z -]+?) for/);
+  if (got) s.memo.got = got[1]!.split(' ').pop()!;
+  const sellable = [...new Set([...(s.memo.got ? [s.memo.got] : []), ...held])];
+  if (opts.length && s.r() < 0.7) { const o = pick(s.r, opts); s.memo.did = o; return o; }
+  if (/is here\./.test(text) || /^wares|^buy|^sell|^talk|^freight|^load/.test(s.memo.did ?? '')) {
     delete s.memo.heading;
     const stay = Number(s.memo.stay ?? 0);
     if (stay < 8) {
       s.memo.stay = String(stay + 1);
-      const cmd = stay === 0 ? 'wares' : items.length && s.r() < 0.5 ? 'buy ' + pick(s.r, items) : pick(s.r, ['wares', 'sell ' + (s.memo.got ?? 'flint'), 'talk', 'train', 'freight', 'load', 'unload']);
+      const x = s.r();
+      const fresh = s.memo.waresAt !== s.memo.room;
+      if (stay === 0 && fresh) s.memo.waresAt = s.memo.room ?? '';
+      const cmd = stay === 0 && fresh ? 'wares' : x < 0.35 && items.length ? 'buy ' + pick(s.r, items) : x < 0.6 && sellable.length ? 'sell ' + pick(s.r, sellable) : pick(s.r, ['talk', 'freight', 'goods', 'train']);
       s.memo.did = cmd;
       return cmd;
     }
   }
   s.memo.stay = '0'; s.memo.did = '';
-  const got = text.match(/You buy (?:a |an |some )?([a-z -]+?) for/);
-  if (got) s.memo.got = got[1]!.split(' ').pop()!;
   const go = headTo(s, pick(s.r, ['where is the market', 'where is the village']));
   if (go && s.r() < 0.6) return go;
   const x = s.r();
-  if (x < 0.2 && items.length) return 'buy ' + pick(s.r, items);
-  if (x < 0.3) return 'sell ' + (s.nouns.length && s.r() < 0.5 ? pick(s.r, s.nouns) : pick(s.r, ['flint', 'stick', 'meat', 'hide', 'all', 'it']));
-  if (x < 0.36) return pick(s.r, ['inventory', 'status', 'wares', 'buy everything', 'sell nothing']);
-  if (x < 0.42 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
-  if (x < 0.5) return pick(s.r, ['where is the market', 'where is the village']);
+  if (x < 0.15 && sellable.length) return 'sell ' + pick(s.r, sellable);
+  if (x < 0.22) return pick(s.r, ['inventory', 'goods', 'freight']);
+  if (x < 0.3 && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
+  if (x < 0.4) return pick(s.r, ['where is the market', 'where is the village']);
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
@@ -348,7 +356,11 @@ const courtier: Bot = (s) => {
   if (seat) s.memo.seat = seat[1]!;
   // a courtier keeps to town: the streets of a v19 town say whose town it is ("This is Tibash, a port...")
   if (/is here\.|square|heart of|court|houses of|this is [a-z' -]+, an? /i.test(text) && s.r() < 0.85) {
-    return pick(s.r, ['court', 'assassinate the ruler', 'claim the throne', 'abdicate', 'take seal', 'legends', 'holidays', 'titles', 'compose song', 'compose a poem about the sea', 'spread rumour that the queen is ill', 'deface', 'hire', 'tame', 'companions', 'feed', 'dismiss', 'disguise', 'go by Ash', 'tongues', 'news', 'history', 'standing']);
+    // round 7: a courtier's business is the court, honours, tongues and brews: each once early, then the rest now and then
+    const plan = (s.memo.plan ?? 'court|tongues|honours|brews|standing').split('|').filter((x) => x && x !== '-');
+    if (plan.length && s.r() < 0.7) { const next = plan.shift()!; s.memo.plan = plan.join('|') || '-'; return next; }
+    if (s.r() < 0.6) return pick(s.r, ['court', 'court', 'honours', 'stand for election', 'tongues', 'tongues', 'brews', 'standing', 'titles', 'hire', 'companions']);
+    return pick(s.r, ['claim the throne', 'take seal', 'legends', 'holidays', 'compose song', 'compose a poem about the sea', 'tame', 'feed', 'disguise', 'go by Ash', 'news', 'history', 'advance', 'propose']);
   }
   const go = headTo(s, s.memo.seat ? 'where is ' + s.memo.seat : pick(s.r, ['court', 'where is the village']));
   if (go && s.r() < 0.85) return go;
@@ -545,6 +557,8 @@ export function heeding(bot: Bot): Bot {
     if (/^You take /m.test(all)) memo.carrying = ((memo.carrying ?? '') + ' ' + all.match(/^You take ([^.]+)/m)![1]).slice(-300);
     const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
     // the first reflection: keep the look, or change one thing about it
+    // round 7: a newcomer offered their reflection looks (it is the one chance to shape how they look)
+    if (opts.includes('look at my reflection') && !done.has('look at my reflection')) return send('look at my reflection', true);
     const look = opts.filter((o) => /^(?:keep my look|change my )/.test(o));
     if (look.length && !done.has('reflection')) { done.add('reflection'); return send(pick(s.r, look), true); }
     if (look.length && look.includes('keep my look') && !done.has('keep my look')) return send('keep my look', true);

@@ -25,8 +25,8 @@ import { whereabouts } from '../engine/schedule.js';
 import { actorAccount, localCurrency, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
-import { cap, list } from '../engine/text.js';
-import { buyHouse, finesOwed, merchantBuy, reveal, tariff } from './society.js';
+import { cap, compass, list } from '../engine/text.js';
+import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, tariff } from './society.js';
 import { v3 } from './survival.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -112,11 +112,30 @@ export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   return out;
 }
 
+/** Version 31: nobody here keeps a shop; in a town, say who does and which way. */
+function shopWay(c: GameContext): Line[] {
+  const [x, y, z] = c.pos(), st = c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
+  const nobody = 'There is nobody here to trade with.';
+  if (!st || z !== 0) return say(nobody);
+  let best: { a: Actor; S: ShopDef; d: number; cx: number; cy: number } | null = null;
+  for (const cell of st.cells) {
+    const [cx, cy] = cell.split(',').map(Number) as [number, number];
+    const a = c.world.room(cx, cy, 0).actor, S = shopOf(c, a);
+    if (!a || !S) continue;
+    const d = Math.abs(cx - x) + Math.abs(cy - y);
+    if (!best || d < best.d) best = { a, S, d, cx, cy };
+  }
+  if (!best) return say(nobody + ' Nobody keeps a shop in ' + st.name + '.');
+  const way = compass(best.cx - x, best.cy - y);
+  return [{ t: 'text', s: nobody + ' ' + best.a.name + ' keeps the ' + best.S.word + ' ' + (best.d === 1 ? 'next door' : 'in ' + st.name) + ', to the ' + way + '.' },
+    { t: 'suggest', s: 'You could try: go ' + way.split(/\s|-/)[0] + '.', opts: ['go ' + way.split(/\s|-/)[0]] }];
+}
+
 function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] {
   if (!v3(c)) return say('There is nobody here to trade with.');
   const a = c.actorHere();
   const S = shopOf(c, a);
-  if (!a || !S) return say('There is nobody here to trade with.');
+  if (!a || !S) return c.version >= MERCHANT_V ? shopWay(c) : say('There is nobody here to trade with.');
   if (whereabouts(c.registry, a.person, c.phase()) !== 'work') return say(S.lines.closed.replace('{name}', a.name));
   if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
   if (c.version >= 4) {
@@ -131,6 +150,8 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
 function wares(c: GameContext): Line[] {
   const extra = c.version >= 5 ? buyHooks.flatMap((h) => h.wares?.(c) ?? []) : [];
   const at = atShop(c);
+  // version 31: no shop, but a merchant selling here, or a stable: say so, without an "also" that follows nothing
+  if (Array.isArray(at) && c.version >= MERCHANT_V) { const m = merchantWares(c); return m.length || extra.length ? [...m, ...extra.map((l) => ({ ...l, s: l.s.replace(/ could also /, ' could ') }))] : at; }
   if (Array.isArray(at)) return extra.length ? extra : at;
   const { a, S, cur } = at;
   const offers = stock(c, a, S);
@@ -138,6 +159,11 @@ function wares(c: GameContext): Line[] {
   if (!offers.length) out.push({ t: 'text', s: 'The shelves are bare this week.' });
   for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
+  // version 31: the cheapest few as taps
+  if (c.version >= MERCHANT_V && offers.length) {
+    const opts = [...offers].sort((x, y) => x.price - y.price).slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
+    out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });
+  }
   return out.concat(extra);
 }
 
@@ -158,12 +184,14 @@ export const buyHooks: { buy: (c: GameContext, words: string[]) => Line[] | null
 function buy(c: GameContext, i: Intent): Line[] {
   if (c.version >= 4) {
     const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w) && w !== 'a' && w !== 'an' && w !== 'some' && w !== 'the');
+    // version 31: a merchant standing here selling just what was named comes first ("buy crate of charms" is not freight)
+    if (c.version >= MERCHANT_V && words.length) { const m = merchantBuy(c, words); if (m) return m; }
     if (c.version >= 5 && words.length) for (const h of buyHooks) { const r = h.buy(c, words); if (r) return r; }
     if (words.length && words.every((w) => ['house', 'home', 'empty'].includes(w))) { const h = buyHouse(c); if (h) return h; }
     if (words.length) { const m = merchantBuy(c, words); if (m) return m; }
   }
   const at = atShop(c);
-  if (Array.isArray(at)) return at;
+  if (Array.isArray(at)) { const m = merchantWares(c); return m.length ? m : at; }
   const v = vowed(c, 'buy');
   if (v) return say('You swore a ' + v.word + '\'s vow: ' + v.text);
   const { a, S, cur } = at;

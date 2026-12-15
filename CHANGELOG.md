@@ -3,6 +3,29 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v31
+
+What an outside read of Market day and Court and companions caught (sample review, round 7).
+
+- **Merchants and shops say what they sell** (`MERCHANT_V` in systems/society.ts): "wares" and a bare "buy" near a
+  merchant say what they have, how many and the price, with a tap to buy; "buy crate of charms" buys from the merchant
+  rather than loading freight; a merchant's line counts what they have left. A shop's wares and the freight board offer
+  the cheapest few as taps. In a town street with no shop, "sell" and "wares" say who keeps one and which way.
+- **Walks go further and say why they stop** (`FAR_WALK_V` in systems/transport.ts, packs/text/fit-v31.json): a walk can
+  take up to 24 steps, people in the town you set out from don't stop it, a front of weather doesn't, and every stop
+  says why (a beast ahead, a town reached, the dark, someone met, or a pause for bearings).
+- **Words that hold**: no warm air on a snowfield or in a frost (`fit.warm`); rain and storms over snow fall as sleet and
+  blizzard; "an arcology", not "a arcology" (`TIDY_V`); no "someone was never found" (`LOST_NAME_V` in engine/lore.ts).
+- **Told plainly**: stopping short of a trap and coming home are events, not tips (`TOLD_V`); an illness you have shows
+  in status with what would ease it (`ILL_SHOWN_V`); a room too dark to see is as dark in its picture in words
+  (`DARK_ALT_V`). When every guide step left waits on something you haven't come across (writing, a creature) for
+  `GUIDE_REST` turns, the guide ends and says what is left (`GUIDE_REST_V` in engine/guide.ts).
+- **The review** gains seven checks (`placeholder`, `event-as-tip`, `dark-alt`, `unseen-illness`, `junk-word`,
+  `bare-again`, `promise`), and each sample's page is chosen to show what its blurb promises (`PROMISES` in
+  tools/samples.ts). The trader buys from what the game offers and sells only what it carries; the courtier goes to
+  court, asks about tongues and brews; bots look at their reflection when it is offered. Market day moves to a seed whose
+  town has shops (`spice`).
+
 ## Generator v30
 
 What two outside reads of whole sessions caught (sample review, round 6).

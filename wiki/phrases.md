@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 71 entries. [All kinds](README.md).
+Kind `phrases`: 79 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `phrases`: 71 entries. [All kinds](README.md).
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
+| `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -69,6 +70,7 @@ Kind `phrases`: 71 entries. [All kinds](README.md).
 | [fit.sun](phrases.md#fit-sun) |  | v30 |
 | [fit.town](phrases.md#fit-town) |  | v30 |
 | [fit.trees](phrases.md#fit-trees) |  | v30 |
+| [fit.warm](phrases.md#fit-warm) |  | v31 |
 | [follow.light](phrases.md#follow-light) |  | v28 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
@@ -95,8 +97,15 @@ Kind `phrases`: 71 entries. [All kinds](README.md).
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
+| [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
+| [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
+| [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
+| [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
+| [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
 | [way.down](phrases.md#way-down) |  | v30 |
 | [way.down.words](phrases.md#way-down-words) |  | v30 |
+| [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
+| [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
@@ -414,6 +423,14 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: between the trees, among the trees, the trees here, in the olive trees
 
+<a id="fit-warm"></a>
+
+### fit.warm
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: warm air, warm breeze, warm wind, heat shimmers, the heat, sun-warmed, baking, sweltering
+
 <a id="follow-light"></a>
 
 ### follow.light
@@ -622,6 +639,46 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You stop: {it} is just ahead to the {dir}.
 
+<a id="walk-stop-beast"></a>
+
+### walk.stop.beast
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: You stop: {it} is just ahead.
+
+<a id="walk-stop-dark"></a>
+
+### walk.stop.dark
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: You stop: it is too dark to see the way on.
+
+<a id="walk-stop-far"></a>
+
+### walk.stop.far
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: You stop to get your bearings. The rest of the way is still ahead.
+
+<a id="walk-stop-person"></a>
+
+### walk.stop.person
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: You stop: {who} is here.
+
+<a id="walk-stop-town"></a>
+
+### walk.stop.town
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: You stop as you come into {town}.
+
 <a id="way-down"></a>
 
 ### way.down
@@ -637,6 +694,22 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: cave, stair, steps, hole, shaft, hatch, descend, ladder, pit, mouth, opening, crack, tunnel, entrance, cellar, hollow, sinkhole
+
+<a id="weather-cold-rain"></a>
+
+### weather.cold.rain
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: Sleet drives in sideways, half rain and half ice., A thin, freezing sleet is coming down.
+
+<a id="weather-cold-storm"></a>
+
+### weather.cold.storm
+
+Since v31. Pack **core** (`packs/text/fit-v31.json`).
+
+- **options**: A blizzard howls across the snow; you can barely see., Wind drives the snow in blinding sheets.
 
 <a id="wound-bad"></a>
 
