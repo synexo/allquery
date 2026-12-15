@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "freight",
+  "kind": "deeds",
+  "since": 13,
+  "description": "Deeds of hauling freight (generator v13): bringing a town a good it had none of.",
+  "entries": [
+    {
+      "id": "haul",
+      "values": { "industry": 1, "generosity": 1 },
+      "verbs": ["hauled", "brought in", "carried"],
+      "sizes": ["{what}", "{what} when there was none to be had"],
+      "spreads": true
+    }
+  ]
+}

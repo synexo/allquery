@@ -188,7 +188,7 @@ const trader: Bot = (s) => {
     const stay = Number(s.memo.stay ?? 0);
     if (stay < 8) {
       s.memo.stay = String(stay + 1);
-      const cmd = stay === 0 ? 'wares' : items.length && s.r() < 0.5 ? 'buy ' + pick(s.r, items) : pick(s.r, ['wares', 'sell ' + (s.memo.got ?? 'flint'), 'talk', 'train']);
+      const cmd = stay === 0 ? 'wares' : items.length && s.r() < 0.5 ? 'buy ' + pick(s.r, items) : pick(s.r, ['wares', 'sell ' + (s.memo.got ?? 'flint'), 'talk', 'train', 'freight', 'load', 'unload']);
       s.memo.did = cmd;
       return cmd;
     }
@@ -755,7 +755,7 @@ export const GOALS: Record<string, string> = {
   train: 'learned a way', quest: 'met a need', kill: 'killed a foe', delve: 'reached a hoard', craft: 'made a thing',
   property: 'owned a home', build: 'built', bond: 'gained a companion', learn: 'learned a power', artifact: 'found an artifact',
   war: 'fought in a war', rule: 'took a throne', cure: 'was cured', bounty: 'collected a bounty',
-  honour: 'was given a rank', trade: 'rose in a trade', wed: 'won an heir\'s hand',
+  honour: 'was given a rank', trade: 'rose in a trade', wed: 'won an heir\'s hand', haul: 'hauled freight',
 };
 
 /** Reads a finished game's progress (deaths by cause, skills, money, quests and kills). */

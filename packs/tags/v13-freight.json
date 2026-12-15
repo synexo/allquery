@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/tags.schema.json",
+  "pack": "core",
+  "kind": "tags",
+  "since": 13,
+  "description": "Tags of freight (version 13).",
+  "entries": [
+    {
+      "id": "freight",
+      "description": "A crate of goods bought where they are made, to be unloaded where a town needs them."
+    }
+  ]
+}

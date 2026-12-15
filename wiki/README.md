@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2649 entries in 104 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2695 entries in 106 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -31,10 +31,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Kinds of thing](kinds.md) | 439 | Templates for things: adjectives, examine lines, tags, containers and writing. |
+| [Kinds of thing](kinds.md) | 449 | Templates for things: adjectives, examine lines, tags, containers and writing. |
 | [Materials](materials.md) | 12 | Materials: a material tag implies others, which action rules read (wood burns, glass breaks). |
 | [States](states.md) | 5 | States a thing can be put in by an action rule. |
-| [Tags](tags.md) | 136 | Genre-neutral concepts. |
+| [Tags](tags.md) | 137 | Genre-neutral concepts. |
 | [Action rules](actions.md) | 10 | Verbs written as rules over tags. |
 | [Recipes](recipes.md) | 13 | Crafting rules: inputs by tags, a tool and a place. |
 | [Reagents](reagents.md) | 15 | What things are good for in a brew (version 5): any thing with the tag carries the properties, so old things in old places are ingredients too, read when they are used and never written into them. |
@@ -92,7 +92,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Armies](armies.md) | 19 | Armies that march (version 12): one for each government, raised when its realm goes to war. |
 | [Laws](laws.md) | 6 | Laws a government may make. |
 | [Factions](factions.md) | 18 | Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. |
-| [Deeds](deeds.md) | 58 | Deeds: what a character does that others hear about. |
+| [Deeds](deeds.md) | 59 | Deeds: what a character does that others hear about. |
 | [Rumour distortions](rumours.md) | 4 | How rumours distort as they are retold, one chance per town they pass through. |
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
@@ -121,6 +121,8 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | Kind | Entries | First pack says |
 | --- | --- | --- |
 | [Transports](transports.md) | 11 | Transports (version 5): a horse, a boat, a hoverbike or a shuttle is a thing with a movement ability (land, water, air or space) and a fuel or stamina cost, sold where the genre suits it. |
+| [Holds](holds.md) | 11 | Holds (generator v13): crates of freight each transport carries. |
+| [Freight](freight.md) | 10 | Freight (generator v13): what a crate of each good costs where it is made. |
 | [Hulls](hulls.md) | 8 | The parts of each vehicle (version 6): a hull that keeps it whole, what moves it, and any guns. |
 | [Raiders](raiders.md) | 4 | Raiders that fall on vehicles out of town (version 6), by what they travel: water, land, air or the void. |
 | [Regional events](regionals.md) | 5 | Regional events (version 5): big deeds change the world around them for a while. |
@@ -142,10 +144,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 177 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
+| [Verbs](verbs.md) | 183 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 176 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 182 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
 | [Phrases](phrases.md) | 28 | Reusable lines the text renderer picks from. |
 | [Guided first hour](guide.md) | 10 | The guided first hour: goals in order, each with a hint. |
@@ -154,5 +156,5 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Art parts](parts.md) | 354 | Part kits for procedural art (stage 4). |
+| [Art parts](parts.md) | 355 | Part kits for procedural art (stage 4). |
 | [Art palettes](palettes.md) | 94 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

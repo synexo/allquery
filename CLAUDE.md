@@ -351,6 +351,19 @@ Read it all before changing anything. When you learn something the next session 
   `help:<battle>:<pid>` prop as `enlist`. Quartering raises food and drink through `priceHooks`.
 - An army is never a creature: nobody fights it, and nothing that happens to creatures may read or change it.
 
+## How the world works (stage 14, generator v13: houses and caravans)
+
+- **Version gates** as before: everything here checks the game's `version >= 13` (`HOMES_V` in systems/homes.ts,
+  `FREIGHT_V` in systems/freight.ts); keys and handing over need `c.peers` (a shared world).
+- **Shared homes**: a key is a `key:<pid>` prop on a built home (the week given, or false once taken back). Keyholders
+  shelter through `homeGuestHooks` (building.ts) and their visits refresh a built home's `owner` week. Never let a
+  visit refresh a town house's week (that is its paid upkeep). Handing over rewrites the `owner` prop.
+- **Freight**: crates are kinds tagged `freight` (packs/kinds/v13-freight.json), never tagged `goods`, so travellers
+  never carry them. A crate is `freight:<pid>:<n>` (counter on `freight:<pid>`); unloaded crates move to `delivered`.
+  Deliveries are `got:<good>:<day>` counts on `freight:<settlement>`, read by `supplyHooks` (engine/production.ts)
+  as one working source. A hook there must stay pure: every reader and shard must get the same supply.
+  A new transport needs a `packs/holds` entry (the test checks).
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -484,6 +497,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Honours, trades, choosings and royal marriage | `tests/honours.test.ts` | you add a rank, a trade, a government or anything that changes who rules |
 | Group fights: flanking, shared anger, guarding, shared kills | `tests/group.test.ts` | you add a tactic, or anything a kill counts for (`shareHooks`) |
 | Armies: musters, marches, fields, size in battle, marching, quartering | `tests/armies.test.ts` | you add an army entry, change how armies move, or add anything an army leans |
+| Shared homes and freight | `tests/holdings.test.ts` | you change who may use a home, add a good, a crate or a transport, or anything that feeds a production chain |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |

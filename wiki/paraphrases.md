@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 176 entries. [All kinds](README.md).
+Kind `paraphrases`: 182 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `paraphrases`: 176 entries. [All kinds](README.md).
 | `packs/paraphrases/v10-power.json` | v10 | 4 | Paraphrases for peaceful roads to power (generator v10). |
 | `packs/paraphrases/v11-group.json` | v11 | 1 | Paraphrases for fighting together (generator v11). |
 | `packs/paraphrases/v12-armies.json` | v12 | 2 | Paraphrases for armies that march (generator v12). |
+| `packs/paraphrases/v13-holdings.json` | v13 | 6 | Paraphrases for shared homes and freight (generator v13). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -102,6 +103,7 @@ Kind `paraphrases`: 176 entries. [All kinds](README.md).
 | [fill](paraphrases.md#fill) |  | v4 |
 | [fire](paraphrases.md#fire) |  | v6 |
 | [flee](paraphrases.md#flee) |  | v4 |
+| [freight](paraphrases.md#freight) |  | v13 |
 | [gclaim](paraphrases.md#gclaim) |  | v7 |
 | [ginvite](paraphrases.md#ginvite) |  | v7 |
 | [give](paraphrases.md#give) |  | v4 |
@@ -112,6 +114,7 @@ Kind `paraphrases`: 176 entries. [All kinds](README.md).
 | [gsay](paraphrases.md#gsay) |  | v7 |
 | [guard](paraphrases.md#guard) |  | v11 |
 | [hack](paraphrases.md#hack) |  | v5 |
+| [handover](paraphrases.md#handover) |  | v13 |
 | [harvest](paraphrases.md#harvest) |  | v5 |
 | [help](paraphrases.md#help) |  | v4 |
 | [hints](paraphrases.md#hints) |  | v4 |
@@ -129,10 +132,12 @@ Kind `paraphrases`: 176 entries. [All kinds](README.md).
 | [join](paraphrases.md#join) |  | v7 |
 | [journal](paraphrases.md#journal) |  | v4 |
 | [keep](paraphrases.md#keep) |  | v6 |
+| [key](paraphrases.md#key) |  | v13 |
 | [laws](paraphrases.md#laws) |  | v4 |
 | [laws-v7](paraphrases.md#laws-v7) |  | v7 |
 | [legends](paraphrases.md#legends) |  | v5 |
 | [light](paraphrases.md#light) |  | v4 |
+| [load](paraphrases.md#load) |  | v13 |
 | [locate](paraphrases.md#locate) |  | v4 |
 | [lock](paraphrases.md#lock) |  | v4 |
 | [look](paraphrases.md#look) |  | v4 |
@@ -204,6 +209,8 @@ Kind `paraphrases`: 176 entries. [All kinds](README.md).
 | [traverse](paraphrases.md#traverse) |  | v5 |
 | [unalias](paraphrases.md#unalias) |  | v4 |
 | [unignore](paraphrases.md#unignore) |  | v7 |
+| [unkey](paraphrases.md#unkey) |  | v13 |
+| [unload](paraphrases.md#unload) |  | v13 |
 | [unlock](paraphrases.md#unlock) |  | v4 |
 | [use](paraphrases.md#use) |  | v4 |
 | [vow](paraphrases.md#vow) |  | v4 |
@@ -751,6 +758,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 - **verb**: [flee](verbs.md#flee)
 - **phrases**: run away, get out of here, escape, retreat now, flee for my life, make a run for it, back off, bolt, get away from it, scarper
 
+<a id="freight"></a>
+
+### freight
+
+Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
+
+- **verb**: [freight](verbs.md#freight)
+- **phrases**: what can i carry for trade here, is there cargo to haul, what does this town need brought in, what cargo is there for sale, what goods can i take on the road, what does this town need brought here
+
 <a id="gclaim"></a>
 
 ### gclaim
@@ -840,6 +856,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5.json`).
 
 - **verb**: [hack](verbs.md#hack)
 - **phrases**: hack into the {thing}, break into the {thing} with code, jack into the terminal, crack the machine's code, breach the {thing}
+
+<a id="handover"></a>
+
+### handover
+
+Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
+
+- **verb**: [handover](verbs.md#handover)
+- **phrases**: let {person} have my home, make this house belong to {person}, i'm giving this place to {person}, the home is {person}'s now, sign my home over to {person}, give my place away to {person}
 
 <a id="harvest"></a>
 
@@ -994,6 +1019,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-looks.json`).
 - **verb**: [keep](verbs.md#keep)
 - **phrases**: i'm happy with how i look, keep my appearance, leave my face as it is, i'll stay like this, no changes thanks
 
+<a id="key"></a>
+
+### key
+
+Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
+
+- **verb**: [key](verbs.md#key)
+- **phrases**: let {person} live here too, {person} needs a key to my place, share this place with {person}, who has keys to my home, make {person} welcome in my home, my friend should be able to stay here, share my home with a friend
+
 <a id="laws"></a>
 
 ### laws
@@ -1029,6 +1063,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [light](verbs.md#light)
 - **phrases**: light the {thing}, kindle the {thing}, get the {thing} going, spark the {thing}, make the {thing} glow, switch on the {thing}, turn on the {thing}, fire up the {thing}
+
+<a id="load"></a>
+
+### load
+
+Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
+
+- **verb**: [load](verbs.md#load)
+- **phrases**: buy a crate of {ware} to carry, pack up some {ware} for the road, load up some {ware}, haul some {ware} to another town, fill my hold with {ware}
 
 <a id="locate"></a>
 
@@ -1668,6 +1711,24 @@ Since v7. Pack **core** (`packs/paraphrases/v7-talk.json`).
 
 - **verb**: [unignore](verbs.md#unignore)
 - **phrases**: listen to that player again, unblock my friend, let them talk to me again, stop muting them
+
+<a id="unkey"></a>
+
+### unkey
+
+Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
+
+- **verb**: [unkey](verbs.md#unkey)
+- **phrases**: revoke {person}'s key, {person} can't stay here any more, stop sharing my home with {person}, lock {person} out of my home, get my key back from {person}
+
+<a id="unload"></a>
+
+### unload
+
+Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
+
+- **verb**: [unload](verbs.md#unload)
+- **phrases**: sell my crate here, sell the cargo to the town, drop off the {ware} for the town, deliver what i'm hauling, the town can have my crate, drop off my cargo for this town
 
 <a id="unlock"></a>
 

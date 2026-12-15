@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schemas/freight.schema.json",
+  "pack": "freight",
+  "kind": "freight",
+  "since": 13,
+  "description": "Freight (generator v13): what a crate of each good costs where it is made. A town short of it pays more.",
+  "entries": [
+    {
+      "id": "food",
+      "crate": "crate of food",
+      "price": 4
+    },
+    {
+      "id": "water",
+      "crate": "crate of clean water",
+      "price": 3
+    },
+    {
+      "id": "timber",
+      "crate": "crate of timber",
+      "price": 5
+    },
+    {
+      "id": "ore",
+      "crate": "crate of ore",
+      "price": 6
+    },
+    {
+      "id": "metal",
+      "crate": "crate of metal",
+      "price": 12
+    },
+    {
+      "id": "tools",
+      "crate": "crate of tools",
+      "price": 15
+    },
+    {
+      "id": "cloth",
+      "crate": "crate of cloth",
+      "price": 8
+    },
+    {
+      "id": "fuel",
+      "crate": "crate of fuel",
+      "price": 6
+    },
+    {
+      "id": "medicine",
+      "crate": "crate of medicine",
+      "price": 14
+    },
+    {
+      "id": "tech",
+      "crate": "crate of parts",
+      "price": 18
+    }
+  ]
+}

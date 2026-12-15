@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "holdings",
+  "kind": "paraphrases",
+  "since": 13,
+  "description": "Paraphrases for shared homes and freight (generator v13).",
+  "entries": [
+    { "id": "key", "verb": "key", "phrases": ["let {person} live here too", "{person} needs a key to my place", "share this place with {person}", "who has keys to my home", "make {person} welcome in my home", "my friend should be able to stay here", "share my home with a friend"] },
+    { "id": "unkey", "verb": "unkey", "phrases": ["revoke {person}'s key", "{person} can't stay here any more", "stop sharing my home with {person}", "lock {person} out of my home", "get my key back from {person}"] },
+    { "id": "handover", "verb": "handover", "phrases": ["let {person} have my home", "make this house belong to {person}", "i'm giving this place to {person}", "the home is {person}'s now", "sign my home over to {person}", "give my place away to {person}"] },
+    { "id": "freight", "verb": "freight", "phrases": ["what can i carry for trade here", "is there cargo to haul", "what does this town need brought in", "what cargo is there for sale", "what goods can i take on the road", "what does this town need brought here"] },
+    { "id": "load", "verb": "load", "phrases": ["buy a crate of {ware} to carry", "pack up some {ware} for the road", "load up some {ware}", "haul some {ware} to another town", "fill my hold with {ware}"] },
+    { "id": "unload", "verb": "unload", "phrases": ["sell my crate here", "sell the cargo to the town", "drop off the {ware} for the town", "deliver what i'm hauling", "the town can have my crate", "drop off my cargo for this town"] }
+  ]
+}

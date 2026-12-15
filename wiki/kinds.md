@@ -2,13 +2,14 @@
 
 # Kinds of thing
 
-Kind `kinds`: 439 entries. [All kinds](README.md).
+Kind `kinds`: 449 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/kinds/core.json` | v1 | 31 | Templates for things: adjectives, examine lines, tags, containers and writing. |
+| `packs/kinds/v13-freight.json` | v13 | 10 | Crates of freight (generator v13): one per good, loaded where it is made and unloaded where it is needed. |
 | `packs/kinds/v2.json` | v2 | 36 | Things of generator version 2: what actions leave behind, tools, books that cite real facts, settlement buildings and the trades they show. |
 | `packs/kinds/v3.json` | v3 | 45 | Kinds of generator version 3: food, drink and medicine (nourish), weapons (weapon), armour and clothing (armour), locks and keys (lock), creature yields, graves and quest things. Worth comes from tags (packs/values) plus value. |
 | `packs/kinds/v4.json` | v4 | 15 | Things of generator version 4: boards, houses, trade goods, cures, hoards and snares. |
@@ -142,9 +143,19 @@ Kind `kinds`: 439 entries. [All kinds](README.md).
 | [crate of charms](kinds.md#crate-of-charms) |  | v8 |
 | [crate of chips](kinds.md#crate-of-chips) |  | v5 |
 | [crate of circuits](kinds.md#crate-of-circuits) |  | v8 |
+| [crate of clean water](kinds.md#crate-of-clean-water) |  | v13 |
+| [crate of cloth](kinds.md#crate-of-cloth) |  | v13 |
+| [crate of food](kinds.md#crate-of-food) |  | v13 |
+| [crate of fuel](kinds.md#crate-of-fuel) |  | v13 |
+| [crate of medicine](kinds.md#crate-of-medicine) |  | v13 |
+| [crate of metal](kinds.md#crate-of-metal) |  | v13 |
+| [crate of ore](kinds.md#crate-of-ore) |  | v13 |
+| [crate of parts](kinds.md#crate-of-parts) |  | v13 |
 | [crate of relics](kinds.md#crate-of-relics) |  | v8 |
 | [crate of scrap](kinds.md#crate-of-scrap) |  | v4 |
 | [crate of spice](kinds.md#crate-of-spice) |  | v5 |
+| [crate of timber](kinds.md#crate-of-timber) |  | v13 |
+| [crate of tools](kinds.md#crate-of-tools) |  | v13 |
 | [credstick](kinds.md#credstick) |  | v5 |
 | [crude blade](kinds.md#crude-blade) |  | v3 |
 | [crystal](kinds.md#crystal) |  | v1 |
@@ -1882,6 +1893,118 @@ Since v8. Pack **quests-v8** (`packs/kinds/v8-quests.json`).
 - **tags**: [goods](tags.md#goods), [tech](tags.md#tech)
 - **value**: 14
 
+<a id="crate-of-clean-water"></a>
+
+### crate of clean water
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: cask, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of sealed casks of clean water, marked for the road. A town that needs clean water will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 3
+
+**Named by**: [water (freight)](freight.md#water)
+
+<a id="crate-of-cloth"></a>
+
+### crate of cloth
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: bundled, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of bolts of cloth, marked for the road. A town that needs cloth will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 8
+
+**Named by**: [cloth (freight)](freight.md#cloth)
+
+<a id="crate-of-food"></a>
+
+### crate of food
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: sacking, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of sacks of grain and smoked meat, marked for the road. A town that needs food will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 4
+
+**Named by**: [food (freight)](freight.md#food)
+
+<a id="crate-of-fuel"></a>
+
+### crate of fuel
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: sealed, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of charcoal and pitch, sealed against sparks, marked for the road. A town that needs fuel will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 6
+
+**Named by**: [fuel (freight)](freight.md#fuel)
+
+<a id="crate-of-medicine"></a>
+
+### crate of medicine
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: padded, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of stoppered jars of salves and tinctures, marked for the road. A town that needs medicine will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 14
+
+**Named by**: [medicine (freight)](freight.md#medicine)
+
+<a id="crate-of-metal"></a>
+
+### crate of metal
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: straw-packed, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of ingots packed in straw, marked for the road. A town that needs metal will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 12
+
+**Named by**: [metal (freight)](freight.md#metal)
+
+<a id="crate-of-ore"></a>
+
+### crate of ore
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: iron-bound, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of rough lumps of ore, marked for the road. A town that needs ore will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 6
+
+**Named by**: [ore (freight)](freight.md#ore)
+
+<a id="crate-of-parts"></a>
+
+### crate of parts
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: labelled, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of gears, wire and fittings in labelled trays, marked for the road. A town that needs parts will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 18
+
+**Named by**: [tech (freight)](freight.md#tech)
+
 <a id="crate-of-relics"></a>
 
 ### crate of relics
@@ -1919,6 +2042,34 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **tags**: [goods](tags.md#goods), [plant](tags.md#plant)
 - **genres**: [space-opera](genres.md#space-opera)
 - **value**: 9
+
+<a id="crate-of-timber"></a>
+
+### crate of timber
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: planking, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of sawn planks bound with rope, marked for the road. A town that needs timber will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 5
+
+**Named by**: [timber (freight)](freight.md#timber)
+
+<a id="crate-of-tools"></a>
+
+### crate of tools
+
+Since v13. Pack **freight-v13** (`packs/kinds/v13-freight.json`).
+
+- **adjectives**: oiled, heavy, stencilled
+- **portable**: true
+- **examine**: A crate of hammers, saws and chisels in oiled cloth, marked for the road. A town that needs tools will pay for it (unload).
+- **tags**: [freight](tags.md#freight)
+- **value**: 15
+
+**Named by**: [tools (freight)](freight.md#tools)
 
 <a id="credstick"></a>
 

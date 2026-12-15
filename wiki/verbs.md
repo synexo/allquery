@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 177 entries. [All kinds](README.md).
+Kind `verbs`: 183 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `verbs`: 177 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v10-power.json` | v10 | 4 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | `packs/grammar/verbs-v11-group.json` | v11 | 1 | Verbs of fighting together (generator v11). |
 | `packs/grammar/verbs-v12-armies.json` | v12 | 2 | Verbs of armies that march (generator v12). |
+| `packs/grammar/verbs-v13-holdings.json` | v13 | 6 | Verbs of shared homes and freight (generator v13). |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
@@ -107,6 +108,7 @@ Kind `verbs`: 177 entries. [All kinds](README.md).
 | [fill](verbs.md#fill) |  | v2 |
 | [fire](verbs.md#fire) |  | v6 |
 | [flee](verbs.md#flee) |  | v3 |
+| [freight](verbs.md#freight) |  | v13 |
 | [gclaim](verbs.md#gclaim) |  | v7 |
 | [ginvite](verbs.md#ginvite) |  | v7 |
 | [give](verbs.md#give) |  | v3 |
@@ -117,6 +119,7 @@ Kind `verbs`: 177 entries. [All kinds](README.md).
 | [gsay](verbs.md#gsay) |  | v7 |
 | [guard](verbs.md#guard) |  | v11 |
 | [hack](verbs.md#hack) |  | v5 |
+| [handover](verbs.md#handover) |  | v13 |
 | [harvest](verbs.md#harvest) |  | v5 |
 | [help](verbs.md#help) |  | v1 |
 | [hints](verbs.md#hints) |  | v2 |
@@ -134,9 +137,11 @@ Kind `verbs`: 177 entries. [All kinds](README.md).
 | [join](verbs.md#join) |  | v7 |
 | [journal](verbs.md#journal) |  | v3 |
 | [keep](verbs.md#keep) |  | v6 |
+| [key](verbs.md#key) |  | v13 |
 | [laws](verbs.md#laws) |  | v4 |
 | [legends](verbs.md#legends) |  | v5 |
 | [light](verbs.md#light) |  | v2 |
+| [load](verbs.md#load) |  | v13 |
 | [locate](verbs.md#locate) |  | v2 |
 | [lock](verbs.md#lock) |  | v3 |
 | [look](verbs.md#look) |  | v1 |
@@ -210,6 +215,8 @@ Kind `verbs`: 177 entries. [All kinds](README.md).
 | [traverse](verbs.md#traverse) |  | v5 |
 | [unalias](verbs.md#unalias) |  | v2 |
 | [unignore](verbs.md#unignore) |  | v7 |
+| [unkey](verbs.md#unkey) |  | v13 |
+| [unload](verbs.md#unload) |  | v13 |
 | [unlock](verbs.md#unlock) |  | v3 |
 | [use](verbs.md#use) |  | v3 |
 | [vow](verbs.md#vow) |  | v3 |
@@ -934,6 +941,18 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 
 **Named by**: [flee (paraphrases)](paraphrases.md#flee)
 
+<a id="freight"></a>
+
+### freight
+
+Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
+
+- **words**: freight, cargo, crates, haulage, what can i haul
+- **args**: none
+- **help**: freight (in a town: what you can load here, what it would pay for, and what you carry)
+
+**Named by**: [freight (paraphrases)](paraphrases.md#freight)
+
 <a id="gclaim"></a>
 
 ### gclaim
@@ -1053,6 +1072,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
 - **help**: hack \<machine\>
 
 **Named by**: [hack (paraphrases)](paraphrases.md#hack), [hacking (skills)](skills.md#hacking)
+
+<a id="handover"></a>
+
+### handover
+
+Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
+
+- **words**: hand over home, hand over house, give home, give my home, give house, give my house, leave home to, pass on home
+- **args**: text
+- **help**: give home \<name\> (in your home, with them beside you: it becomes theirs)
+
+**Named by**: [handover (paraphrases)](paraphrases.md#handover)
 
 <a id="harvest"></a>
 
@@ -1258,6 +1289,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-looks.json`).
 
 **Named by**: [keep (paraphrases)](paraphrases.md#keep)
 
+<a id="key"></a>
+
+### key
+
+Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
+
+- **words**: key, keys, give a key, give key, share home, share my home, share the home, share house, share my house, home keys
+- **args**: text
+- **help**: key \<name\> (in your home: give another player a key, so they may shelter there and keep it up; keys lists who holds one)
+
+**Named by**: [key (paraphrases)](paraphrases.md#key)
+
 <a id="laws"></a>
 
 ### laws
@@ -1293,6 +1336,18 @@ Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
 - **help**: light \<thing\>
 
 **Named by**: [light-candle (actions)](actions.md#light-candle), [light-lamp (actions)](actions.md#light-lamp), [light (paraphrases)](paraphrases.md#light)
+
+<a id="load"></a>
+
+### load
+
+Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
+
+- **words**: load, load up, buy crate, buy a crate, take on cargo
+- **args**: text
+- **help**: load \<good\> (in a town that makes it: buy a crate to haul; on foot you carry one, a mount or vehicle more)
+
+**Named by**: [load (paraphrases)](paraphrases.md#load)
 
 <a id="locate"></a>
 
@@ -2166,6 +2221,30 @@ Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
 - **help**: unignore \<player\>
 
 **Named by**: [unignore (paraphrases)](paraphrases.md#unignore)
+
+<a id="unkey"></a>
+
+### unkey
+
+Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
+
+- **words**: take back key, take back the key, take key back, take the key back, unshare home, change the locks, change locks
+- **args**: text
+- **help**: take back key \<name\> (in your home: they may no longer shelter there)
+
+**Named by**: [unkey (paraphrases)](paraphrases.md#unkey)
+
+<a id="unload"></a>
+
+### unload
+
+Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
+
+- **words**: unload, deliver crate, sell crate, sell cargo, unload cargo
+- **args**: text
+- **help**: unload \<good\> (in a town that needs it: it pays more where the good is short, and your crate keeps its makers working)
+
+**Named by**: [unload (paraphrases)](paraphrases.md#unload)
 
 <a id="unlock"></a>
 

@@ -48,6 +48,7 @@ What each system keeps secret:
 | Honours, trades, choosings, royal marriage (stage 11) | nothing yet | ranks and their needs are posted at court; a choosing is counted in public from the names that went forward. The sitting ruler's weight in a choosing and the heir's answer to a suit are drawn from the public seed, so someone with the seed could foresee them; take them from the key (GAPS.md) |
 | Group fights (stage 12) | nothing | who struck a creature and who guards whom are plain to everyone in the fight |
 | Armies (stage 13) | nothing | armies march in the open; where one is and how big is as public as the war it serves |
+| Shared homes and freight (stage 14) | nothing | who holds a key is plain to anyone who visits; what a town makes, lacks and pays is posted for all |
 
 ## Who holds the key
 
