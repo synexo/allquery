@@ -18,7 +18,7 @@
  * Plain Node, paths built with node:path, so it runs on Windows and Linux.
  */
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createSecrets, checkPlayerText, nearby, cleanSeed, DEFAULT_SEED, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
 import { createHost, type Host, type HostTurn } from './hosts.js';
@@ -31,7 +31,22 @@ const NAME = /^[A-Za-z][A-Za-z' -]{1,23}$/;
 export const MAX_BATCH = 10;
 
 interface Character { id: string; name: string; key: string }
-interface Account { created: number; characters: Character[] }
+/** `recovery` is a hash of the account's recovery code, never the code itself. */
+interface Account { created: number; characters: Character[]; recovery?: string }
+
+/** Recovery codes: 25 letters and digits from Crockford's base 32 (no I, L, O or U), 125 bits, in groups of five. */
+const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+export function newRecoveryCode(): string {
+  const b = randomBytes(25);
+  const chars = [...b].map((x) => CROCKFORD[x & 31]).join('');
+  return chars.match(/.{5}/g)!.join('-');
+}
+/** A code as typed: any case, any spaces or dashes, and the letters people mistake for digits read as those digits. */
+export function cleanRecoveryCode(code: unknown): string | null {
+  if (typeof code !== 'string') return null;
+  const c = code.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  return c.length === 25 && [...c].every((ch) => CROCKFORD.includes(ch)) ? c : null;
+}
 
 export interface WorldsOptions {
   data: string; registry: Registry; systems: System[]; clock: Clock; secretKey: SecretKey; disabled?: string[]; actorMemory?: boolean;
@@ -53,10 +68,13 @@ export function createWorlds(o: WorldsOptions) {
   const keys = new Map<string, Uint8Array>();
   const names = new Map<string, string>(); // lower-case name -> character id
   const owner = new Map<string, string>(); // character id -> account hash
+  const recovering = new Map<string, string>(); // recovery code hash -> account hash
   for (const f of readdirSync(ACC).filter((f) => f.endsWith('.json'))) {
     const a = JSON.parse(readFileSync(join(ACC, f), 'utf8')) as Account;
     for (const c of a.characters) { keys.set(c.id, Buffer.from(c.key, 'hex')); names.set(c.name.toLowerCase(), c.id); owner.set(c.id, f.slice(0, -5)); }
+    if (a.recovery) recovering.set(a.recovery, f.slice(0, -5));
   }
+  const recoveryHash = (clean: string) => createHash('sha256').update('allquery-recovery:' + clean).digest('hex');
   const ring: KeyRing = { get: (id) => keys.get(id) };
 
   function account(token: unknown): { h: string; a: Account } | null {
@@ -67,10 +85,47 @@ export function createWorlds(o: WorldsOptions) {
   }
   const saveAccount = (h: string, a: Account) => write(join(ACC, h + '.json'), a);
 
-  function newAccount(): { token: string } {
-    const token = randomUUID();
-    saveAccount(hashOf(token), { created: o.clock.now(), characters: [] });
-    return { token };
+  /** A new account, with its recovery code: the only time the code is shown until the player asks for a new one. */
+  function newAccount(): { token: string; recovery: string } {
+    const token = randomUUID(), h = hashOf(token);
+    const a: Account = { created: o.clock.now(), characters: [] };
+    const recovery = setRecovery(h, a);
+    saveAccount(h, a);
+    return { token, recovery };
+  }
+  /** Give an account a new recovery code (the old one stops working). The caller saves the account. */
+  function setRecovery(h: string, a: Account): string {
+    if (a.recovery) recovering.delete(a.recovery);
+    const code = newRecoveryCode();
+    a.recovery = recoveryHash(cleanRecoveryCode(code)!);
+    recovering.set(a.recovery, h);
+    return code;
+  }
+  /** A new recovery code for an account (accounts made before codes existed get their first this way). */
+  function recovery(token: unknown): { recovery: string } | { error: string } {
+    const acc = account(token);
+    if (!acc) return { error: 'no such account' };
+    const code = setRecovery(acc.h, acc.a);
+    saveAccount(acc.h, acc.a);
+    return { recovery: code };
+  }
+  /**
+   * Bring an account back with its recovery code, on a new device or after a browser forgot it: the account gets a
+   * new token (the old one stops working, wherever it was) and a new code (the one just used is spent).
+   */
+  function recover(code: unknown): { token: string; recovery: string; characters: { id: string; name: string }[] } | { error: string } {
+    const clean = cleanRecoveryCode(code);
+    const old = clean ? recovering.get(recoveryHash(clean)) : undefined;
+    const p = old ? join(ACC, old + '.json') : '';
+    if (!old || !existsSync(p)) return { error: 'That recovery code doesn\'t open any account here.' };
+    const a = JSON.parse(readFileSync(p, 'utf8')) as Account;
+    const token = randomUUID(), h = hashOf(token);
+    const next = setRecovery(h, a);
+    // the account under its new name first, then the old name goes: a crash between leaves the old token working too
+    saveAccount(h, a);
+    rmSync(p, { force: true });
+    for (const c of a.characters) owner.set(c.id, h);
+    return { token, recovery: next, characters: a.characters.map((c) => ({ id: c.id, name: c.name })) };
   }
 
   function checkName(name: unknown, self?: string): string | { error: string } {
@@ -252,7 +307,7 @@ export function createWorlds(o: WorldsOptions) {
   async function closeAll() { flushAll(); await Promise.all([...worlds.values()].map((L) => L.host.close())); }
 
   return {
-    newAccount, newCharacter, rename, erase, play, act, poll, leave, tick, flushAll, reload, closeAll,
+    newAccount, recovery, recover, newCharacter, rename, erase, play, act, poll, leave, tick, flushAll, reload, closeAll,
     characters: (token: unknown) => account(token)?.a.characters.map((c) => ({ id: c.id, name: c.name })) ?? null,
     /** The public log since `since`; with `near` (x, y) only what happened within `radius` rooms and news of the whole world. */
     sync: async (seed: unknown, since: number, near?: { x: number; y: number; radius: number }) => {

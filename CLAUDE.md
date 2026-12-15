@@ -235,7 +235,8 @@ Read it all before changing anything. When you learn something the next session 
   `c.peers` (online, here, near, find, nameOf, send, ctx, allow); `peers` is absent in single-player games, so every
   stage 7 verb says something sensible alone. Lines for other players go to their inbox (`poll`).
 - **Server accounts** (`server/worlds.ts`): an account token holds up to eight characters, each with an erasure
-  key; files are named by a hash of the token. Worlds live in `data/worlds/<seed>/` (see Storage below). Calls:
+  key, and a recovery code (only its hash is kept; `/api/recover` gives a new token and code, `/api/recovery` a new
+  code; the web client's words `recover <code>` and `recovery code`); files are named by a hash of the token. Worlds live in `data/worlds/<seed>/` (see Storage below). Calls:
   `/api/account`, `characters`, `character`, `rename`, `erase`, `play`, `act` (with `inputs` for batches), `poll`,
   `leave`, and `GET /api/sync?seed=&since=` (public deltas only, `isPublic`). The old `/api/open` and `/api/send`
   are a world for one session, as before.

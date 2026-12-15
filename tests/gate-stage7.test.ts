@@ -130,6 +130,58 @@ describe('accounts and shared worlds', () => {
     for (const f of readdirSync(join(data, 'accounts'))) expect(readFileSync(join(data, 'accounts', f), 'utf8')).not.toContain(token);
   });
 
+  it('a recovery code brings an account back on another device, and spends itself', async () => {
+    const { token, recovery } = await post<{ token: string; recovery: string }>('/api/account', {});
+    expect(recovery).toMatch(/^[0-9A-HJKMNP-TV-Z]{5}(-[0-9A-HJKMNP-TV-Z]{5}){4}$/);
+    const c = await post<{ id: string }>('/api/character', { token, name: 'Jory' });
+    await post('/api/play', { token, character: c.id, seed: 'gate-seven' });
+    // typed loosely on the other device: lower case, spaces for dashes
+    const back = await post<{ token: string; recovery: string; characters: { id: string; name: string }[] }>('/api/recover', { code: recovery.toLowerCase().replace(/-/g, ' ') });
+    expect(back.characters).toEqual([{ id: c.id, name: 'Jory' }]);
+    expect(back.token).not.toBe(token);
+    expect(back.recovery).not.toBe(recovery);
+    // the old token and the spent code no longer open anything; the new token plays the same character
+    expect((await post<{ error?: string }>('/api/play', { token, character: c.id, seed: 'gate-seven' })).error).toBe('no such character');
+    expect((await post<{ error?: string }>('/api/recover', { code: recovery })).error).toMatch(/doesn't open any account/);
+    expect(words(await post('/api/play', { token: back.token, character: c.id, seed: 'gate-seven' }))).toMatch(/remember where you were/);
+    // asking for a new code retires the one before it
+    const next = await post<{ recovery: string }>('/api/recovery', { token: back.token });
+    expect((await post<{ error?: string }>('/api/recover', { code: back.recovery })).error).toMatch(/doesn't open/);
+    expect((await post<{ characters: unknown[] }>('/api/recover', { code: next.recovery })).characters).toHaveLength(1);
+    expect((await post<{ error?: string }>('/api/recover', { code: 'not a code' })).error).toMatch(/doesn't open/);
+    // the data folder never holds a recovery code
+    for (const f of readdirSync(join(data, 'accounts'))) {
+      const text = readFileSync(join(data, 'accounts', f), 'utf8');
+      for (const code of [recovery, back.recovery, next.recovery]) { expect(text).not.toContain(code); expect(text).not.toContain(code.replace(/-/g, '')); }
+    }
+  });
+
+  it('the web client shows the code once and takes an account up on another device', async () => {
+    const { sharedSession } = await import('../clients/web/sessions.js');
+    const device = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
+    // the client doesn't retry when told to slow down, and every call here comes from one address: let the limit refill
+    const rest = () => new Promise((ok) => setTimeout(ok, 2600));
+    const g = globalThis as { localStorage?: unknown };
+    const was = g.localStorage;
+    try {
+      g.localStorage = device();
+      await rest();
+      const a = sharedSession(base);
+      const first = await a.open('gate-seven');
+      const code = /recovery code is ([0-9A-Z-]+)\./.exec(words(first as Turn))?.[1];
+      expect(code).toBeDefined();
+      expect(words(await a.send('Kerensa') as Turn)).not.toMatch(/recovery code is/);
+      g.localStorage = device(); // another device, knowing nothing
+      const b = sharedSession(base);
+      await rest();
+      expect(words(await b.open('gate-seven') as Turn)).toMatch(/What will you be called\?.*recover/);
+      const back = await b.send('recover ' + code);
+      expect(words(back as Turn)).toMatch(/recovery code is/);
+      expect(words(back as Turn)).toMatch(/remember where you were/);
+      expect(words(await b.send('recovery code') as Turn)).toMatch(/no longer works/);
+    } finally { g.localStorage = was; }
+  });
+
   it('client automation runs a batch of commands within the rate limit', async () => {
     const g = await character('Gwenna');
     await g.play();
