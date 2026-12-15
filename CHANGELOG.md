@@ -5,6 +5,17 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+Sample play sessions.
+
+- **Sample play sessions** (`npm run samples`, `tools/samples.ts`): seven test bots play seven worlds in seven genres
+  and every turn is written out as a page that reads like the web client, pictures included, so people can see what
+  playing looks like before they install. Each page shows the liveliest 100 turns of its run. The site build
+  publishes them beside the wiki at `/samples/` on every merge to main.
+- **Fixed, from the samples**: a dungeon room's picture crashed the renderer (no ground colours for the dungeon
+  biomes, so the web client could not draw any room below ground in a dungeon). They now fall back to cave colours.
+
+Bots and the court.
+
 - **The adventurer bot keeps itself alive**: it buys food and drink only from people who sell them (reading their wares
   and taking the cheapest that feeds or waters it), keeps two of each, fills a flask and drinks at springs before it is
   thirsty. Deaths fell from about 3.6 to 1.8 per 1000 turns over six worlds, and thirst is no longer the main cause.

@@ -2,6 +2,8 @@ name: Wiki
 
 # The content wiki (npm run wiki, tools/wiki.ts) published to GitHub Pages on every merge to main, so it always
 # matches the code. The pages come from the packs alone and leave the secret layer out (see SECURITY.md).
+# Sample play sessions (npm run samples, tools/samples.ts) are replayed and published beside it, under /samples/.
+# Run this workflow by hand (Actions > Wiki > Run workflow) to rebuild both from main.
 
 on:
   push:
@@ -31,6 +33,8 @@ jobs:
         run: npm run wiki -- --check
       - name: Build the site
         run: npm run wiki -- --html _site
+      - name: Sample play sessions
+        run: npm run samples -- --out _site/samples
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

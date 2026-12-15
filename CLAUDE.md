@@ -348,6 +348,22 @@ Read it all before changing anything. When you learn something the next session 
   rest (`yields` -> kinds). Give a new field that names another kind's ids an entry there.
 - Sections on the front page come from `SECTIONS`; a new kind lands under "Everything else" until you place it.
 
+## Sample play sessions
+
+- `npm run samples` (`tools/samples.ts`, `scripts/samples.ts`) has bots from `tools/sim.ts` play the worlds in
+  `SAMPLES` and writes each run as a mobile-friendly page (the command, then exactly what the game sent back, pictures
+  drawn with `renderScene`/`renderArt`), plus an index, into `./samples` (git-ignored). Each page shows the liveliest
+  `shown` turns of `played` (most different commands, fewest fumbles), after the opening turn.
+- The runs use the sim's manual clock and its public test key (`SIM_SECRET`), so they are deterministic and show no
+  live server's secret layer. They change only when the game does.
+- They are published, not checked in: the site build (`.github/workflows/wiki.yml`) runs
+  `npm run samples -- --out _site/samples` on every merge to main, so https://synexo.github.io/allquery/samples/
+  always matches main. **To refresh on request**: run the Wiki workflow by hand (Actions, Wiki, Run workflow), or
+  `gh api -X POST repos/synexo/allquery/actions/workflows/wiki.yml/dispatches -f ref=main`. For fresh adventures,
+  change seeds or bots in `SAMPLES` (`npm run samples` locally to look first; a seed/bot pair scores well when its
+  window has many different commands), then merge.
+- A sample that breaks the game (a sim failure) fails the build; `tests/samples.test.ts` builds the first hour.
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -386,6 +402,7 @@ ALLQUERY_SHARDS=4 npm start      # each shared world on 4 region shards in worke
 npm run build && npm run load -- --players 200 --turns 40 --shards 4   # load test against the built server
 npm run wiki                     # rewrite the content wiki in wiki/ from the packs (--check: is it current?)
 npm run balance                  # balance report: origins, roles, weapons, armour, abilities (--out file.md)
+npm run samples                  # sample play sessions as pages in ./samples (published at /samples/ on the site)
 npm run sim -- --bots adventurer --turns 4000 --crowd 0   # how far a goal-driven player gets (goals reached)
 ```
 
@@ -449,6 +466,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Group fights: flanking, shared anger, guarding, shared kills | `tests/group.test.ts` | you add a tactic, or anything a kill counts for (`shareHooks`) |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
+| Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,

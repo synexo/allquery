@@ -67,6 +67,12 @@ same steps work on Windows (PowerShell or Command Prompt) and Linux (any shell).
 Without the server: `npm run dev` serves the page alone at <http://localhost:8000>, with the world running in
 the browser.
 
+## Sample play sessions
+
+To see what playing looks like before installing anything, read the
+[sample play sessions](https://synexo.github.io/allquery/samples/): test bots playing real worlds, turn by turn, with
+the game's text and pictures as a player sees them. They are rebuilt with every merge to main (`npm run samples`).
+
 ## Content wiki
 
 Every race, origin, role, kind of thing, creature, spell, law and the rest, with all their fields and links between
