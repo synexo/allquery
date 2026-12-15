@@ -30,6 +30,7 @@ import { REALM_SIZE } from './society.js';
 import { createTravellers } from './travellers.js';
 import { rarityOf } from './rarity.js';
 import { bodyOf, hueOf, HUE_V, STAGE_V, type Art4 } from './art/scene.js';
+import { NIGHT_V } from './art/daylight.js';
 import { clampBody, limits } from './life.js';
 import type { Peers } from './shared.js';
 
@@ -327,13 +328,16 @@ export function createGame(save: Save, opts: GameOptions) {
     return W.latents(entity, carrier, v).filter((l) => store.isAwake(entity, l.id));
   }
 
-  /** How bright it is here (version 3 regions; older regions are always light enough). */
-  function lightHere(): Light {
+  /** How bright it is here (version 3 regions; older regions are always light enough). With `own`, only the lights the
+   * player brings count, not a town's street lamps (the curfew asks for a light you carry). */
+  function lightHere(own = false): Light {
     const [x, y, z] = pos();
     if (version < 3 || W.regionOf(x, y).v < 3) return 'bright';
     const lit = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire');
     // version 5: a light spell or a flare lights the way (a `light` buff on the player)
-    const here = inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && ((player.buffs?.light ?? 0) > player.turn || Object.values(player.parts ?? {}).some((p) => reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', p)?.tags?.includes('darkvision'))) || version >= 6 && lightHooks.some((h) => h(ctx));
+    // version 24: a town's streets are lamp-lit at night, so nobody gropes in the dark in the square
+    const lamps = !own && version >= NIGHT_V && z === 0 && !!W.room(x, y, z).settlement;
+    const here = lamps || inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && ((player.buffs?.light ?? 0) > player.turn || Object.values(player.parts ?? {}).some((p) => reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', p)?.tags?.includes('darkvision'))) || version >= 6 && lightHooks.some((h) => h(ctx));
     return calendar.light(x, y, z, clock.now(), here);
   }
 
@@ -372,7 +376,7 @@ export function createGame(save: Save, opts: GameOptions) {
     const others = version >= 7 ? opts.peers?.here() ?? [] : [];
     if (others.length) L.push({ t: 'npc', s: list(others.map((p) => p.name)) + (others.length > 1 ? ' are' : ' is') + ' here.' });
     const objs = roomThings(k);
-    if (dark) L.push({ t: 'dim', s: 'It is too dark to make anything out. A light would help.' });
+    if (dark) L.push({ t: 'dim', s: version >= NIGHT_V ? W.phrases('dark.shapes')[0]! : 'It is too dark to make anything out. A light would help.' });
     else {
       // version 22: what you can carry, then what stands here, so nobody tries to take a brick terrace
       const loose = version >= SCENERY_V ? objs.filter((o) => o.portable) : objs, fixed = version >= SCENERY_V ? objs.filter((o) => !o.portable) : [];

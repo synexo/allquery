@@ -91,7 +91,7 @@ export function renderScene(sc: Scene4, kitAny: ArtKit | null, opts: { eyesClose
   const cv = new Canvas(W, H, base);
   const frame = opts.frame ?? 0;
   const G = kit.genre(a.genre);
-  const light: RGB = sc.z < 0 ? [0.8, 0.78, 0.74] : sc.v >= STAGE_V && typeof sc.minute === 'number' ? daylight(sc.minute).light : TINT[sc.phase] ?? [1, 1, 1];
+  const light: RGB = sc.z < 0 ? [0.8, 0.78, 0.74] : sc.v >= STAGE_V && typeof sc.minute === 'number' ? daylight(sc.minute, sc.v).light : TINT[sc.phase] ?? [1, 1, 1];
   const r = rng(h32('art4', sc.roomSeed));
 
   cv.wash(G.wash, G.strength);

@@ -139,8 +139,11 @@ export function artKit(reg: Registry, version?: number): ArtKit {
       return { skin: (p?.skin ?? ['#e0b48a']).map(hex), hair: (p?.hair ?? ['#3a2a1a']).map(hex), cloak: (p?.cloak ?? ['#5a6a3a']).map(hex) };
     },
     stage() {
-      const st = pal.get('stage');
-      if (!st) return null;
+      const st0 = pal.get('stage');
+      if (!st0) return null;
+      // version 24: a dark room shows faint shapes (packs/palettes/v24-night.json)
+      const nt = pal.get('night');
+      const st = nt && typeof nt.darkStrength === 'number' ? { ...st0, darkStrength: nt.darkStrength } : st0;
       const n = (k: string, d: number) => (typeof st[k] === 'number' ? (st[k] as number) : d);
       const c = (k: string, d: string) => hex(typeof st[k] === 'string' ? (st[k] as string) : d);
       return {

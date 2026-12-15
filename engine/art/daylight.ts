@@ -39,7 +39,12 @@ export interface Daylight {
   stars: number;
 }
 
-export function daylight(minute: number): Daylight {
+/** Version 24: nights you can see by. The land is lit at least by the moon, and the night sky is a deep blue, not black. */
+export const NIGHT_V = 24;
+const MOONLIGHT: RGB = [0.68, 0.72, 0.9];
+const NIGHT_SKY: RGB = [28, 40, 86], NIGHT_HAZE: RGB = [52, 64, 112];
+
+export function daylight(minute: number, v = 0): Daylight {
   const m = ((Math.floor(minute) % 1440) + 1440) % 1440;
   let i = 0;
   while (KEYS[i + 1]![0] <= m) i++;
@@ -50,5 +55,12 @@ export function daylight(minute: number): Daylight {
   const moonSpan = 1440 - MOONRISE + MOONSET;
   const moon = m >= MOONRISE || m <= MOONSET ? arc((((m - MOONRISE) % 1440) + 1440) % 1440 / moonSpan) : null;
   const stars = Math.max(0, Math.min(60, Math.round(((0.62 - light[0]) / 0.26) * 60)));
-  return { top: mix(hex(a[1]), hex(b[1]), k), bottom: mix(hex(a[2]), hex(b[2]), k), light, sun, moon, stars };
+  const top = mix(hex(a[1]), hex(b[1]), k), bottom = mix(hex(a[2]), hex(b[2]), k);
+  if (v >= NIGHT_V) {
+    // how far into the night it is (0 by day, 1 at the darkest), from the light itself
+    const n = Math.max(0, Math.min(1, (0.98 - light[0]) / 0.62));
+    const lift = (c: RGB, to: RGB): RGB => [Math.max(c[0], to[0] * n), Math.max(c[1], to[1] * n), Math.max(c[2], to[2] * n)];
+    return { top: lift(top, NIGHT_SKY), bottom: lift(bottom, NIGHT_HAZE), light: [Math.max(light[0], MOONLIGHT[0]), Math.max(light[1], MOONLIGHT[1]), Math.max(light[2], MOONLIGHT[2])], sun, moon, stars };
+  }
+  return { top, bottom, light, sun, moon, stars };
 }

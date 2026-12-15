@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -1363,6 +1363,7 @@
     "palettes/material:venom": "60241bfa45328711",
     "palettes/material:water": "69f94e2ddaa9c122",
     "palettes/material:wood": "4829801b68bae2e0",
+    "palettes/night": "6536d7d0c1e9ed75",
     "palettes/people": "245e9ee2986794db",
     "palettes/stage": "bc3301529c1db2f0",
     "palettes/weather:acid-drizzle": "c70ef38763c1fcd9",
@@ -2034,6 +2035,7 @@
     "petitions/pardon": "bf25a4667f7d5cb0",
     "phrases/ask.unknown": "ecc2ef106e225253",
     "phrases/ask.waking": "9c044d3870c3ff26",
+    "phrases/dark.shapes": "ae5f1acdb5d86f2e",
     "phrases/dlg.costume.currency": "a50151146323146e",
     "phrases/dlg.costume.faith": "2d2845c8a45baa82",
     "phrases/dlg.costume.healer": "bc9d219dc66dd402",

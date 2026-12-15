@@ -59,7 +59,7 @@ export function render(sc: PixelScene, opts?: { eyesClosed?: boolean }): Uint8Cl
   const sky = [], skyline = new Array(W).fill(0);
   const ph = sc.phase, z = sc.z;
   // version 19: the sky, the sun and the moon follow the minute of the day
-  const DL = sc.v >= 19 && typeof sc.minute === 'number' ? daylight(sc.minute) : null;
+  const DL = sc.v >= 19 && typeof sc.minute === 'number' ? daylight(sc.minute, sc.v) : null;
   const haze0 = () => DL ? DL.bottom : hex(SKY[ph][1]);
 
   function drawSky(hor) {

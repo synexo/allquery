@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/palettes.schema.json",
+  "pack": "core",
+  "kind": "palettes",
+  "since": 24,
+  "description": "Version 24: a room too dark to see in is washed darker, but not to black, so the shapes in it show faintly, as the words say.",
+  "entries": [
+    {
+      "id": "night",
+      "of": "night",
+      "darkStrength": 0.45
+    }
+  ]
+}
