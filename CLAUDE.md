@@ -528,6 +528,19 @@ Read it all before changing anything. When you learn something the next session 
   `weather.cold.<id>`. A new weather line that can't hold in the cold needs a cold variant.
 - **Things that happen are events** (`t: 'event'`), not hints: a hint tells the player what they could do.
 
+## How the world works (stage 32, generator v32: dead ends that point on, a quieter sky)
+
+- **Version gates** as before: games at `version >= 32` (`QUIET_V` in engine/game.ts, `WAY_ON_V` in engine/guide.ts,
+  `QUICK_V` in systems/combat.ts, `SKY_V` in systems/survival.ts).
+- **Dead ends point on**: a refusal that leaves the player stuck offers the way on as a `suggest` with `opts`
+  (`wayOn(c, phrase)` for the nearest town, `hireWay` for who hires in a town, "where is water" for no water). A tap to
+  go names one of the four ways (`step(dx, dy)` in engine/text.ts), never "go northeast". The review's `dead-end` check
+  looks for these refusals with no tap; add a new stuck refusal to it.
+- **The sky**: system `describe` hooks can read `ctx.looking` (a full look); the weather and season lines come on a look,
+  on a change, or every `SKY_TURNS` (the last said is `body.sky`).
+- **Fit**: `fit.coast` (by water, here or a step away), `fit.green` (not on cold or dry ground) and `fit.autumn` phrases
+  join the fit lists; `tidyText` mends "an useful" and "driftwoods" in what is said and in the picture in words.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -705,6 +718,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Words that hold, weather fronts, motifs, creatures seen as you strike, tips at most three times (version 30) | `tests/round30.test.ts` | you add a room line that holds only some of the time, anything drawn from the room's words, or a tip the game repeats |
 | Merchants' wares, a shop's way, taps to buy and load, dark pictures in words, no blanks (version 31) | `tests/round31.test.ts` | you add a list the player picks from, a merchant or shop rule, or a line that names a person who may be unknown |
+| Dead ends that point on, who hires, a quieter sky, words by water and in season (version 32) | `tests/round32.test.ts` | you add a refusal that can leave a player stuck, an ambient line, or a line that only holds in a season or by water |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |

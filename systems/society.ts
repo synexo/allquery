@@ -31,7 +31,8 @@ import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick, stream } from '../engine/streams.js';
-import { cap, compass, distWord, list, theWord } from '../engine/text.js';
+import { cap, compass, distWord, list, step, theWord } from '../engine/text.js';
+import { wayOn, WAY_ON_V } from '../engine/guide.js';
 import { money, pay, playerAccount, actorAccount, worth } from '../engine/economy.js';
 import { like, opinion } from '../engine/opinion.js';
 import { whereabouts } from '../engine/schedule.js';
@@ -190,13 +191,37 @@ function standing(c: GameContext): Line[] {
 
 export interface JobDef { id: string; people: string[]; word: string; line: string; wage: number; fatigue: number; skill: string; [k: string]: unknown }
 
+/**
+ * Version 32: in a town, the nearest person who takes on hands by the day, with the way there.
+ * Null outside a settlement or where nobody hires.
+ */
+function hireWay(c: GameContext, not: Actor | null): Line | null {
+  if (c.version < WAY_ON_V || c.player.workedOn === today(c)) return null;
+  const [x, y, z] = c.pos(), st = z === 0 && c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
+  if (!st) return null;
+  const jobs = c.registry.all<JobDef>('jobs');
+  let best: { a: Actor; d: number; cx: number; cy: number } | null = null;
+  for (const cell of st.cells) {
+    const [cx, cy] = cell.split(',').map(Number) as [number, number];
+    const a = c.world.room(cx, cy, 0).actor;
+    if (!a?.person || a.id === not?.id || !jobs.some((j) => j.people.includes(a.person!))) continue;
+    const d = Math.abs(cx - x) + Math.abs(cy - y);
+    if (d > 0 && (!best || d < best.d)) best = { a, d, cx, cy };
+  }
+  if (!best) return null;
+  const go = step(best.cx - x, best.cy - y);
+  return { t: 'suggest', s: best.a.name + ', the ' + best.a.role + ', takes on hands by the day, ' + (best.d === 1 ? 'next door' : 'in ' + st.name) + ' to the ' + compass(best.cx - x, best.cy - y) + '. You could try: go ' + go + '.', opts: ['go ' + go] };
+}
+
 function work(c: GameContext): Line[] {
   const h = here(c);
   if (!h.on) return say('There is no work going here.');
   const a = c.actorHere();
-  if (!a || !a.person) return say('There is nobody here to work for.');
+  if (!a || !a.person) { const on = hireWay(c, null) ?? wayOn(c, 'way.work'); return on ? [{ t: 'text', s: 'There is nobody here to work for.' }, on] : say('There is nobody here to work for.'); }
   const J = c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!));
   if (!J) {
+    const on = c.version >= WAY_ON_V ? hireWay(c, a) : null;
+    if (on && !(needOf(c, a) && !needOf(c, a)!.met)) return [{ t: 'text', s: a.name + ' has no work by the day for you.' }, on];
     // a person who pays by the job, not the day, says so and points to the job
     const n = needOf(c, a);
     if (n && !n.met && !n.failed && c.clock.now() < n.ends) return say(a.name + ' doesn\'t pay by the day, but has a job for you. Talk to ' + a.name + ' to hear it, then type accept to take it on.');
@@ -209,6 +234,8 @@ function work(c: GameContext): Line[] {
   const acct = playerAccount(c.player.id), cur = localCurrency(c);
   const why = 'wage ' + a.id + ' day ' + today(c);
   if (c.store.paidOnce('faucet:wage', acct, why)) return say(a.name + ' shakes their head. "That\'s enough for one day. Come back tomorrow."');
+  // one day's work a day, whoever pays it
+  if (c.version >= WAY_ON_V && c.player.workedOn === today(c)) return say('You have done a day\'s work already today. That\'s enough for one day: come back tomorrow.');
   b.fatigue = Math.min(NEED_MAX, b.fatigue + J.fatigue);
   b.hunger = Math.min(NEED_MAX, b.hunger + 10);
   practise(c.registry, c.player, J.skill, 2);
@@ -218,6 +245,7 @@ function work(c: GameContext): Line[] {
   const extra: Line[] = [];
   for (const h of workHooks) { const r = h(c, J, a, wage); wage = r.wage; extra.push(...r.lines); }
   pay(c, 'faucet:wage', acct, wage, cur, why);
+  if (c.version >= WAY_ON_V) c.player.workedOn = today(c);
   like(c, a.id, 3);
   recordDeed(c, 'work', a.name);
   c.player.turn += 6;

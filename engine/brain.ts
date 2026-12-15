@@ -296,6 +296,9 @@ const climb = (s: BotState): string => {
     if (person && n % 9 === 4 && !m.hunt && !m.collect) return 'bounties';
     if (m.toSquare && !square) { const g = goHome(); if (g) return g; }
     if (person && !m.asked) { m.asked = '1'; return 'talk'; }
+    // round 8: the game names who takes on hands by the day, and the way there
+    const hire = /takes on hands by the day[^.]*\. You could try: go (\w+)/.exec(text);
+    if (hire && s.r() < 0.8) return 'go ' + hire[1]!;
     if (n % 5 === 0 && !/enough for one day/.test(low)) return 'work';
     if (!m.trained && m.way && coin >= 12 && n % 3 === 0) return 'train ' + m.way;
     if (!m.trained && person && n % 7 === 0) return 'train';

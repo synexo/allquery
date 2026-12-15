@@ -375,13 +375,29 @@ export function odds(c: GameContext, k: Creature): number | null {
 
 /** How a fight with this creature would likely go for the player as they are now: the same duel arithmetic every
  * fight uses (engine/power.ts), run a few times. It reads only the player and the creature's kind, never its past. */
+/** Version 32: easy, wary prey is said to be quick to run; its 'here' line keeps no trees where there are none. */
+export const QUICK_V = 32;
+
 export function sizeUp(c: GameContext, k: Creature): string | null {
   const w = odds(c, k);
   if (w === null) return null;
   const ph = c.registry.get<PhraseDef>('phrases', w >= 0.9 ? 'size.easy' : w >= 0.6 ? 'size.fair' : w >= 0.3 ? 'size.hard' : 'size.deadly');
   if (!ph) return null;
   const line = pick(c.world.streamFor('size', k.def.id, 'line'), ph.options).replace('{it}', 'The ' + k.def.word);
+  // version 32: easy prey that always runs is not easy to catch, so the line says what would do
+  if (c.version >= QUICK_V && k.def.behaviour === 'wary' && w >= 0.9) {
+    const q = c.registry.get<PhraseDef>('phrases', 'hunt.quick')?.options[0];
+    if (q) return q.replace(/\{It\}/g, 'The ' + k.def.word).replace(/\{it\}/g, 'it');
+  }
   return line + (k.def.behaviour === 'wary' ? ' ' + (c.registry.get<PhraseDef>('phrases', 'size.wary')?.options[0] ?? '') : '');
+}
+
+/** Version 32: "watches you from between the trees" out on open ground loses the trees. */
+function hereLine(c: GameContext, s: string): string {
+  if (c.version < QUICK_V) return s;
+  const rm = c.world.room(...c.pos());
+  if (c.world.biomeDef(rm.biome).tags?.includes('trees')) return s;
+  return s.replace(/,? (?:from )?(?:between|among|under|through|in) the (?:trees|branches|undergrowth|leaves)/i, '');
 }
 
 /** Creatures here, after the room's description. */
@@ -394,7 +410,7 @@ function present(c: GameContext): Line[] {
       const byDef = new Map<string, Creature[]>();
       for (const k of here) byDef.set(k.def.id, [...(byDef.get(k.def.id) ?? []), k]);
       for (const ks of byDef.values()) {
-        out.push({ t: 'npc', s: ks[0]!.def.lines.here + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
+        out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
         // version 26: the player can tell at a glance whether a fight is one they could win
         const size = c.version >= SIZE_V ? sizeUp(c, ks[0]!) : null;
         if (size) out.push({ t: 'dim', s: size });

@@ -9,6 +9,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.js';
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
+import { wayOn } from '../engine/guide.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
 import type { Thing, Actor } from '../engine/world.js';
@@ -369,7 +370,7 @@ export const coreSystem: System = {
     },
     talk: (c) => {
       const p = c.actorHere();
-      if (!p) return say('text', 'You say hello. Nobody answers.');
+      if (!p) { const on = wayOn(c, 'way.hello'); return on ? [{ t: 'text', s: 'You say hello. Nobody answers.' }, on] : say('text', 'You say hello. Nobody answers.'); }
       c.q('greet(actor ' + p.name + ')');
       const t = c.registry.require<TraitDef>('traits', p.trait);
       if (p.person && c.version >= 3) {

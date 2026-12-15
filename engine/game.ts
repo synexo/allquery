@@ -16,7 +16,7 @@ import { CODE_GENERATOR_VERSION } from './version.js';
 import { combineSystems, handlerFor, type Line, type System } from './systems.js';
 import { guideAfter } from './guide.js';
 import { advise } from './advisor.js';
-import { an, cap, compass, list, things } from './text.js';
+import { an, cap, compass, list, plural, things } from './text.js';
 import { h32, type Rng } from './hash.js';
 import type { BiomeDef, EventDef, LatentDef, TraitDef, StateDef, GenreDef } from './types.js';
 import { pick } from './streams.js';
@@ -36,6 +36,8 @@ import { MOTIF_V } from './art/motifs.js';
 export const FIT_V = 30;
 /** Version 31: in the dark the picture in words names nothing the eyes can't see. */
 export const DARK_ALT_V = 31;
+/** Version 32: words that hold in season and by water, a quieter sky, and small slips mended. */
+export const QUIET_V = 32;
 /** Version 31: small slips in the words, fixed ("an arcology"). */
 export const TIDY_V = 31;
 const TREES = new Set(['woods', 'forest', 'canopy']);
@@ -68,6 +70,8 @@ export interface Player extends Life {
   /** Stage 7: when this player last struck or was struck by another player (clock ms). */
   pvpAt?: number;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
+  /** Version 32: the world day this player last worked for a wage (one day's work a day). */
+  workedOn?: number;
   guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string; told?: Record<string, number> };
 }
 
@@ -418,11 +422,14 @@ export function createGame(save: Save, opts: GameOptions) {
     const fails = (id: string, holds: boolean) => !holds && W.phrases(id).some((p) => sentence.toLowerCase().includes(p));
     let sentence = '';
     // version 31: "warm air" can't hold on a snowfield or in a frost
+    // version 32: gulls and salt wind only by water (here or a step away)
+    const wet = () => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => W.biomeDef(W.room(x + dx!, y + dy!, z).biome).tags?.includes('water'));
     const chilly = () => W.biomeDef(rm.biome).tags?.includes('cold') || (z >= 0 && ['frost', 'snow'].includes(calendar.weather(...W.regionCoords(x, y), clock.now())?.id ?? ''));
     const bad = (sn: string) => {
       sentence = sn;
       return fails('fit.day', lit) || fails('fit.sun', open) || fails('fit.town', !!rm.settlement) || fails('fit.road', !!rm.settlement || !!rm.road) || fails('fit.trees', TREES.has(rm.biome))
-        || version >= DARK_ALT_V && fails('fit.warm', !chilly());
+        || version >= DARK_ALT_V && fails('fit.warm', !chilly())
+        || version >= QUIET_V && (fails('fit.autumn', calendar.season(clock.now())?.id === 'autumn') || fails('fit.coast', wet()) || fails('fit.green', !W.biomeDef(rm.biome).tags?.some((t) => t === 'cold' || t === 'dry')));
     };
     // a sentence that fails keeps what comes before its last comma, if that holds alone ("You are among trees, light falling in patches.")
     const fit = (sn: string): string => {
@@ -459,6 +466,7 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 28: what the place's systems add (customs, music, a sickness, how rare it is) is a paragraph of its own,
     // so the place itself reads in a glance on a phone
     const added: string[] = [];
+    ctx.looking = full;
     if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (version >= PARA_V) added.push(s); else text += ' ' + s; }
     L.push({ t: 'text', s: text });
     if (added.length) { const a = version >= FIT_V ? fitted(added.join(' '), rm) : added.join(' '); if (a) L.push({ t: 'text', s: a }); }
@@ -473,7 +481,12 @@ export function createGame(save: Save, opts: GameOptions) {
     const who = actorIn(rm);
     const aged = who?.age === undefined ? 'a ' : who.age >= ELDER ? 'an old ' : who.age < 25 ? 'a young ' : 'a ';
     if (who) L.push({ t: 'npc', s: who.name + ', ' + aged + who.trait + ' ' + who.role + (who.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
-    else if (rm.actor) L.push({ t: 'dim', s: 'Nobody is home. ' + (version >= 6 ? personNow(ctx, rm.actor).name : rm.actor.name) + ', the ' + rm.actor.role + ', is ' + awayWord(whereabouts(reg, rm.actor.person, phase())) + '.' });
+    else if (rm.actor) {
+      // version 32: an empty house says when its keeper is in, so the player knows to come back
+      const back = version >= QUIET_V ? (['dawn', 'day', 'dusk', 'night'] as const).find((p) => { const w = whereabouts(reg, rm.actor!.person, p); return w === 'home' || w === 'work'; }) : undefined;
+      const when = back ? ' Back ' + (back === 'day' ? 'during the day' : back === 'night' ? 'after dark' : 'at ' + back) + '.' : '';
+      L.push({ t: 'dim', s: 'Nobody is home. ' + (version >= 6 ? personNow(ctx, rm.actor).name : rm.actor.name) + ', the ' + rm.actor.role + ', is ' + awayWord(whereabouts(reg, rm.actor.person, phase())) + '.' + when });
+    }
     // version 7: other players standing here (a shared world)
     const others = version >= 7 ? opts.peers?.here() ?? [] : [];
     if (others.length) L.push({ t: 'npc', s: list(others.map((p) => p.name)) + (others.length > 1 ? ' are' : ' is') + ' here.' });
@@ -619,6 +632,8 @@ export function createGame(save: Save, opts: GameOptions) {
     roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
     regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, disasters, travellers,
     actorMemory: opts.actorMemory === true,
+    /** Version 32: true while a full look describes the room (systems say the sky then, not on every step). */
+    looking: false,
     /** Stage 7: the other players of a shared world (null when playing alone). */
     peers: opts.peers ?? null,
   };
@@ -658,6 +673,14 @@ export function createGame(save: Save, opts: GameOptions) {
     return out;
   }
 
+  /** Version 32: small slips mended in what is said ("a useful scrap", "two pieces of driftwood"). */
+  function tidy(out: Line[]): void {
+    if (version < QUIET_V) return;
+    for (const l of out) if (typeof l.s === 'string') l.s = tidyText(l.s);
+  }
+  function tidyText(s: string): string {
+    return s.replace(/\b([Aa])n (us[eu]|uni(?:corn|form|on|que|t|vers)|eu)/g, '$1 $2').replace(/\b(\w+) (driftwood|firewood|kindling|deadwood)s\b/g, '$1 pieces of $2');
+  }
   function command(input: string): { lines: Line[]; queries: string[] } {
     Q = [];
     worldTick();
@@ -675,6 +698,7 @@ export function createGame(save: Save, opts: GameOptions) {
         out = out.concat(describe(true));
         player.turn++;
         if (version >= 2) out.push(...guideAfter(ctx, 'look', out));
+        tidy(out);
         return { lines: out, queries: Q };
       }
     }
@@ -711,6 +735,9 @@ export function createGame(save: Save, opts: GameOptions) {
     if (version >= 5) for (const l of out) if (typeof l.s === 'string' && / the [A-Z]/.test(l.s)) l.s = l.s.replace(/\b(?:[Tt]he|[Aa]n?) (?=the [A-Z])/g, '');
     // version 30: a name that already says "the" ("the grey cough") after a line that does too
     if (version >= FIT_V) for (const l of out) if (typeof l.s === 'string' && /\b[Tt]he the\b/.test(l.s)) l.s = l.s.replace(/\b([Tt]he) the\b/g, '$1');
+    // version 32: "a useful scrap", not "an useful scrap"
+    // and "two pieces of driftwood", not "two driftwoods"
+    tidy(out);
     // version 30: a line of prose starts with a capital ("A rowboat costs …", not "a rowboat costs …")
     if (version >= FIT_V && !/^\s*(?:help|commands|\?)/i.test(input)) for (const l of out) if ((l.t === 'text' || l.t === 'dim' || l.t === 'hint' || l.t === 'event') && typeof l.s === 'string' && /^[a-z][^<]* [^<]*[.!?]$/.test(l.s)) l.s = cap(l.s);
     return { lines: out, queries: Q };
@@ -793,11 +820,15 @@ export function createGame(save: Save, opts: GameOptions) {
     if (walking.length) s += ' ' + list(walking) + (walking.length > 1 ? ' walk' : ' walks') + ' beside you.';
     // version 30: the creatures drawn are named too
     if (version >= FIT_V && rm.v >= 4 && lightHere() !== 'dark') {
-      const ks = creatures.creaturesAt(x, y, z, clock.now()).map((k) => k.def.word);
-      if (ks.length) s += ' ' + cap(list([...new Set(ks)].map((w) => an(w)))) + (ks.length > 1 ? ' are' : ' is') + ' there too.';
+      const cs = creatures.creaturesAt(x, y, z, clock.now()), ks = cs.map((k) => k.def.word);
+      const one = [...new Set(ks)];
+      // version 32: two deer are "Two deer", not "A deer are"
+      const many = (w: string) => { const d = cs.find((k) => k.def.word === w)!.def as { plural?: string }; return d.plural ?? plural(w); };
+      if (ks.length && version >= QUIET_V) s += ' ' + cap(list(one.map((w) => { const n = ks.filter((k) => k === w).length; return n > 1 ? (['two', 'three', 'four', 'five'][n - 2] ?? 'several') + ' ' + many(w) : an(w); }))) + (ks.length > 1 ? ' are' : ' is') + ' there too.';
+      else if (ks.length) s += ' ' + cap(list(one.map((w) => an(w)))) + (ks.length > 1 ? ' are' : ' is') + ' there too.';
     }
     if (version >= FIT_V && rm.v >= FIT_V && z >= 0 && covered(x, y)) s += ' Cloud covers the sky.';
-    return s;
+    return version >= QUIET_V ? tidyText(s) : s;
   }
 
   return {

@@ -171,6 +171,12 @@ const trader: Bot = (s) => {
   if (got) s.memo.got = got[1]!.split(' ').pop()!;
   const sellable = [...new Set([...(s.memo.got ? [s.memo.got] : []), ...held])];
   if (opts.length && s.r() < 0.7) { const o = pick(s.r, opts); s.memo.did = o; return o; }
+  // round 8: told who keeps a shop and which way, a trader goes there rather than ask again
+  const shopWay = /nobody here to trade with[^\n]*\n?[^\n]*You could try: go (\w+)/i.exec(text);
+  if (shopWay && s.r() < 0.9) { s.memo.stay = '0'; s.memo.did = ''; return 'go ' + shopWay[1]!; }
+  // a sale refused is not tried again in the same room
+  const no = /^You aren't carrying |won't buy|doesn't deal in|has no use for/m.test(text) ? (s.memo.did ?? '') : '';
+  if (no) s.memo.noSell = [...(s.memo.noSell ?? '').split('|').slice(-6), no].join('|');
   if (/is here\./.test(text) || /^wares|^buy|^sell|^talk|^freight|^load/.test(s.memo.did ?? '')) {
     delete s.memo.heading;
     const stay = Number(s.memo.stay ?? 0);
@@ -179,7 +185,9 @@ const trader: Bot = (s) => {
       const x = s.r();
       const fresh = s.memo.waresAt !== s.memo.room;
       if (stay === 0 && fresh) s.memo.waresAt = s.memo.room ?? '';
-      const cmd = stay === 0 && fresh ? 'wares' : x < 0.35 && items.length ? 'buy ' + pick(s.r, items) : x < 0.6 && sellable.length ? 'sell ' + pick(s.r, sellable) : pick(s.r, ['talk', 'freight', 'goods', 'train']);
+      const sells = sellable.filter((h) => !(s.memo.noSell ?? '').split('|').includes('sell ' + h));
+      const cmd = stay === 0 && fresh ? 'wares' : x < 0.35 && items.length ? 'buy ' + pick(s.r, items) : x < 0.6 && sells.length ? 'sell ' + pick(s.r, sells) : pick(s.r, ['freight', 'goods', ...(s.memo.talked === s.memo.room ? [] : ['talk'])]);
+      if (cmd === 'talk') s.memo.talked = s.memo.room ?? '';
       s.memo.did = cmd;
       return cmd;
     }
@@ -234,19 +242,27 @@ const survivor: Bot = (s) => {
 /** Finds a town and works there day after day, sleeping, eating, buying a house and paying its upkeep. Tests jobs, wages, property and sinks. */
 const worker: Bot = (s) => {
   const text = lastText(s).join(' ');
-  const inTown = /houses of|heart of|square|is here\./i.test(text) || s.memo.town === '1';
-  if (/is here\./.test(text)) s.memo.town = '1';
+  // round 8: a worker remembers it is in town until a step takes it out of the streets
+  const townWords = /houses of|heart of|square|is here\.|Nobody is home|a lane in|street/i.test(text);
+  if (townWords) s.memo.town = '1'; else if (/^You go /m.test(text)) s.memo.town = '';
+  const inTown = townWords || s.memo.town === '1';
   if (inTown) {
     delete s.memo.heading;
     if (/too tired|tired|exhausted/i.test(text)) return pick(s.r, ['sleep', 'rest']);
     if (/hungry|starving/i.test(text)) return pick(s.r, ['eat', 'buy bread', 'buy meat', 'wares']);
     if (/thirsty|parched|mouth is dry|thirst is desperate/i.test(text)) return pick(s.r, ['drink', 'buy water', 'buy drink', 'buy ale']);
     const x = s.r();
+    // round 8: the game names who takes on hands by the day, and the way: a worker goes there and works
+    const hire = /takes on hands by the day[^.]*\. You could try: go (\w+)/.exec(text);
+    if (hire && s.r() < 0.9) return 'go ' + hire[1]!;
+    if (/enough for one day|isn't working now/.test(text) && s.r() < 0.6) return pick(s.r, ['sleep', 'talk', 'news', 'status', ...(s.exits.length ? ['go ' + pick(s.r, s.exits)] : [])]);
+    if (/is here\./.test(text) && !/enough for one day|isn't working now/.test(text) && s.memo.asked !== lastText(s)[0] && s.r() < 0.8) { s.memo.asked = lastText(s)[0] ?? ''; return 'work'; }
+    if (/pays you/.test(text) && s.r() < 0.5) return pick(s.r, ['status', 'wares', 'sleep', 'news']);
     if (x < 0.35) return 'work';
     if (x < 0.45) return pick(s.r, ['home', 'buy house', ...(/the key is yours/.test(lastText(s).join(' ')) || s.memo.house ? (s.memo.house = '1', ['pay upkeep']) : []), 'pay fine']);
     if (x < 0.55) return pick(s.r, ['news', 'standing', 'laws', 'read market board', 'read notice board', 'history']);
     if (x < 0.62) return pick(s.r, ['status', 'journal', 'wares']);
-    if (x < 0.7 && s.exits.length) { s.memo.town = ''; return 'go ' + pick(s.r, s.exits); }
+    if (x < 0.62 + (/enough for one day/.test(text) ? 0.3 : 0.04) && s.exits.length) { s.memo.town = ''; return 'go ' + pick(s.r, s.exits); }
     return pick(s.r, ['work', 'sleep', 'talk', 'look']);
   }
   const go = headTo(s, 'where is the village');
@@ -298,9 +314,27 @@ const mage: Bot = (s) => {
   if (/shrine|altar|idol/i.test(text) && s.r() < 0.5) return pick(s.r, ['pray', 'offer bread', 'offer coin', 'gods']);
   if (/grimoire|tome|book|scroll|codex/i.test(text) && s.r() < 0.5) return pick(s.r, ['take book', 'take grimoire', 'take scroll', 'memorise grimoire', 'memorise book', 'memorise scroll']);
   if (/lamp|wishing|genie/i.test(text) && s.r() < 0.4) return pick(s.r, ['take lamp', 'wish for a knife', 'wish for bread', 'wish for gold', 'wish for a rope']);
+  // round 8: a mage learns before casting: it keeps the spells the game says it knows, and seeks a teacher in town
+  const knowM = /You know ([a-z, -]+?)(?: and ([a-z -]+))?\./.exec(text);
+  if (knowM && !/no spells/.test(text)) s.memo.spells = [...knowM[1]!.split(', '), ...(knowM[2] ? [knowM[2]] : [])].join('|');
+  if (/You know no spells/.test(text)) s.memo.spells = '-';
+  if (/You are an? [a-z]+ now|You learn /.test(text)) delete s.memo.spells;
+  // a god holds sway here, or the gods feel close: a mage prays (once a place)
+  if (/heard you today already/.test(text)) s.memo.prayed = String(s.turn + 40);
+  if (/holds sway here|gods feel close|shrine is to/.test(text) && s.turn >= Number(s.memo.prayed ?? 0) && s.r() < 0.7) { s.memo.prayed = String(s.turn + 15); return 'pray'; }
+  const teach = /I can teach the ways of an? ([a-z -]+?)(?:,| or |")/.exec(text);
+  if (teach && s.r() < 0.8) return 'train ' + teach[1]!;
+  const spells = (s.memo.spells ?? '').split('|').filter((x) => x && x !== '-');
+  if (!s.memo.spells && s.r() < 0.3) return 'spells';
+  if (!spells.length) {
+    if (/is here\./.test(text) && s.memo.trainAt !== lastText(s)[0] && s.r() < 0.6) { s.memo.trainAt = lastText(s)[0] ?? ''; return pick(s.r, ['train', 'talk']); }
+    const go = headTo(s, 'where is the village');
+    if (go && s.r() < 0.7) return go;
+  }
   const x = s.r();
-  if (x < 0.12) return pick(s.r, ['spells', 'cast witchlight', 'cast flame-dart', 'cast knock', 'cast mend', 'pray', 'insult the gods', 'gods', 'convert 5 to shells', 'search']);
-  if (x < 0.2 && s.nouns.length) return pick(s.r, ['take ', 'examine ', 'read ']) + pick(s.r, s.nouns);
+  if (x < 0.12 && spells.length) return 'cast ' + pick(s.r, spells);
+  if (x < 0.16) return pick(s.r, ['gods', 'search', ...(spells.length ? ['spells'] : [])]);
+  if (x < 0.24 && s.nouns.length) return pick(s.r, ['take ', 'examine ', 'read ']) + pick(s.r, s.nouns);
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
 };
 
@@ -499,7 +533,7 @@ const delver: Bot = (s) => {
 const DIR_OF: Record<string, string> = { north: 'n', south: 's', east: 'e', west: 'w', up: 'u', down: 'd' };
 
 /** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
-const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here |You already have |There is nobody here to |You owe nothing)|enough for one day|doesn't pay by the day|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
+const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here |You already have |There is nobody here to |You owe nothing)|enough for one day|doesn't pay by the day|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough|^You know no |^You don't know a spell|no god holds sway|nothing here to (?:hear|cast)|^The changer doesn't|Nothing happens\.|Nobody answers\./m;
 /** Commands a heeding bot never takes from a cue or a suggestion: they leave the world or turn the tips off. */
 const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
 
@@ -509,7 +543,8 @@ const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
  * for things it was shown (the "You notice" list and the people here), and doesn't send a command again that the
  * game just refused. Everything else is the bot's own choice.
  */
-export function heeding(bot: Bot): Bot {
+/** A bot that heeds the game's cues. `hunt` is how often it goes for prey the game calls easy (round 8: only a fighter hunts by habit). */
+export function heeding(bot: Bot, hunt = 0.75): Bot {
   return (s) => {
     const msgs = s.last?.messages ?? [];
     const all = lastText(s).join('\n');
@@ -599,8 +634,9 @@ export function heeding(bot: Bot): Bot {
     const prey = /^The ([a-z -]+?) (?:looks easy prey|would be no match|looks a fair match|could be beaten)/m.exec(all);
     // round 6: "just ahead to the east" is not here: step up to it first, then go for it there
     const ahead = /is just ahead to the (north|south|east|west|[a-z]+)\./.exec(all);
-    if (prey && ahead && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.6) { const d = DIR_OF[ahead[1]!]; if (d && s.exits.includes(d)) { memo.chase = prey[1]!; return send('go ' + d); } }
-    if (prey && !ahead && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.75) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
+    if (prey && ahead && !/hurt|wounded|bleeding|quick to run/.test(all) && s.r() < 0.8 * hunt) { const d = DIR_OF[ahead[1]!]; if (d && s.exits.includes(d)) { memo.chase = prey[1]!; return send('go ' + d); } }
+    // round 8: prey the game says runs from a blade is left alone, mostly
+    if (prey && !ahead && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < (/quick to run/.test(all) ? hunt / 4 : hunt)) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
     // someone pointed the way to a person with a trouble (version 26): most players take the step
     // version 28: where a letter or terms were meant for, a person does what the game says to do there
     const there = /is here\. You could try: ((?:give [a-z' -]+ to|talk to) [a-z'-]+)/m.exec(all);
@@ -867,7 +903,7 @@ function opsOf(save: Save | null): Record<string, number> {
 export async function simulate(o: SimOptions): Promise<SimReport> {
   const failures: string[] = [];
   const fail = (m: string) => { if (failures.length < 50) failures.push(m); };
-  const bot = BOTS[o.bot] && o.heed ? heeding(BOTS[o.bot]!) : BOTS[o.bot];
+  const bot = BOTS[o.bot] && o.heed ? heeding(BOTS[o.bot]!, /^(?:fighter|adventurer|delver|keeper)$/.test(o.bot) ? 0.75 : 0.45) : BOTS[o.bot];
   if (!bot) throw new Error('No bot "' + o.bot + '". Bots: ' + Object.keys(BOTS).join(', '));
   const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, hazards: hazardWords(o.registry) };
   const clock = manualClock();

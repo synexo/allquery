@@ -16,6 +16,7 @@ import type { Thing } from '../engine/world.js';
 import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { cap, list, theWord } from '../engine/text.js';
+import { WAY_ON_V } from '../engine/guide.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
@@ -130,6 +131,9 @@ function tick(c: GameContext): Line[] {
   return out;
 }
 
+/** Version 32: the sky and the season are said on a look, when they change, or once in this many turns. */
+export const SKY_V = 32, SKY_TURNS = 10;
+
 /** What the sky, the season and any hazard add to a room's description. */
 function describe(c: GameContext): string[] {
   if (!v3(c) || regionV(c) < 3) return [];
@@ -139,8 +143,15 @@ function describe(c: GameContext): string[] {
     const w = c.calendar.weather(rx, ry, c.clock.now());
     // version 31: rain and storms over a snowfield fall as sleet and blizzard
     const coldHere = c.version >= ILL_SHOWN_V && w && ['rain', 'storm'].includes(w.id) && c.world.biomeDef(c.world.room(x, y, z).biome).tags?.includes('cold');
-    if (w) out.push(pick(c.world.streamFor('weather', c.key(), 'line:' + w.id), coldHere ? c.world.phrases('weather.cold.' + w.id) : w.lines));
     const s = c.calendar.season(c.clock.now());
+    // version 32: the sky is said when you look, when it changes, or every so often, not on every step
+    const body = c.player.body as unknown as { sky?: { id: string; t: number } } | undefined;
+    if (c.version >= SKY_V && body && !c.looking) {
+      const id = (w?.id ?? '') + '/' + (s?.id ?? ''), last = body.sky;
+      if (last && last.id === id && c.player.turn - last.t < SKY_TURNS) { const hz0 = c.calendar.hazardAt(x, y, z); return hz0 ? [hz0.line] : []; }
+      body.sky = { id, t: c.player.turn };
+    } else if (c.version >= SKY_V && body) body.sky = { id: (w?.id ?? '') + '/' + (s?.id ?? ''), t: c.player.turn };
+    if (w) out.push(pick(c.world.streamFor('weather', c.key(), 'line:' + w.id), coldHere ? c.world.phrases('weather.cold.' + w.id) : w.lines));
     if (s && w?.id === 'clear') out.push(pick(c.world.streamFor('season', c.key(), s.id), (s as SeasonDef).lines));
   }
   const hz = c.calendar.hazardAt(x, y, z);
@@ -195,6 +206,8 @@ export function drink(c: GameContext, _i: Intent): Line[] {
   }
   const drinkable = c.inventory().find((o) => c.world.kindDef(o.kind).nourish?.thirst);
   if (drinkable) return eat(c, { verb: 'eat', object: drinkable.name.split(' '), text: drinkable.name, raw: 'drink ' + drinkable.name });
+  // version 32: a dead end offers the way on
+  if (c.version >= WAY_ON_V) return [{ t: 'text', s: 'There is no water here.' }, { t: 'suggest', s: c.world.phrases('way.water')[0]!, opts: ['where is water'] }];
   return say('There is no water here. Ask someone, or fill a flask where there is.');
 }
 

@@ -49,7 +49,11 @@ export function applyRule(c: GameContext, verb: string, s: ScopeItem, given?: st
     tool = toolFor(c, rule.tool, o);
     if (!tool) return say(rule.noTool ?? 'You have nothing to ' + verb + ' it with.');
   }
-  if (rule.place && !rule.place.some((t) => roomTags(c).has(t))) return say(rule.noPlace ?? 'You can\'t do that here.');
+  if (rule.place && !rule.place.some((t) => roomTags(c).has(t))) {
+    // version 32: a rule that needs water here says how to find some
+    if (c.version >= 32 && rule.place.includes('water')) return [{ t: 'text', s: rule.noPlace ?? 'You can\'t do that here.' }, { t: 'suggest', s: c.world.phrases('way.water')[0]!, opts: ['where is water'] }];
+    return say(rule.noPlace ?? 'You can\'t do that here.');
+  }
   c.q('rule(' + rule.id + ' on ' + o.id + ')');
   const where = placeOf(c, s);
   const made: string[] = [];
