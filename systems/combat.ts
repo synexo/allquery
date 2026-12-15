@@ -11,7 +11,7 @@
  * fight, wary ones run, and anything badly hurt tries to save itself.
  */
 import type { System, Line } from '../engine/systems.js';
-import type { GameContext } from '../engine/game.js';
+import { moveHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { AbilityDef, CreatureDef, DamageDef, PhraseDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
@@ -51,6 +51,19 @@ export function findCreature(c: GameContext, words: string[]): Creature | null {
     ?? here.find((k) => words.some((x) => x.length > 2 && (k.def.word.split(' ').some((p) => p.startsWith(x)) || plural(k.def).split(' ').some((p) => p.startsWith(x)))))
     ?? null;
 }
+
+/** From version 28, walking out of a fight says so, so a fight never just stops with nothing said. */
+export const BREAK_V = 28;
+moveHooks.after.push((c, _d, from) => {
+  if (c.version < BREAK_V) return [];
+  const now = c.clock.now(), at = from.join(',');
+  const left = c.creatures.creaturesAt(from[0], from[1], from[2], now).filter((k) => {
+    const h = c.store.prop(k.id, 'held') as { at?: string; until?: number } | undefined;
+    return h?.at === at && (h.until ?? 0) > now && c.store.prop(k.id, 'angry') === c.player.id && !c.store.prop(k.id, 'dead');
+  });
+  const ph = left.length ? c.registry.get<PhraseDef>('phrases', 'fight.leave')?.options : undefined;
+  return ph ? [{ t: 'dim', s: pick(c.world.streamFor('fight', left[0]!.def.id, 'leave'), ph).replace('{it}', 'the ' + left[0]!.def.word) }] : [];
+});
 
 export function engage(c: GameContext, k: Creature): void {
   c.record({ op: 'set', id: k.id, prop: 'held', value: { at: c.key(), until: c.clock.now() + realMsFor(ENGAGED_MIN) } });
@@ -325,14 +338,21 @@ function tick(c: GameContext): Line[] {
 /** From version 26, each kind of creature in view gets a line on how a fight with it would go. */
 export const SIZE_V = 26;
 
-/** How a fight with this creature would likely go for the player as they are now: the same duel arithmetic every
- * fight uses (engine/power.ts), run a few times. It reads only the player and the creature's kind, never its past. */
-export function sizeUp(c: GameContext, k: Creature): string | null {
+/** The chance the player as they are now would win a fight with this kind of creature (null for a tame one or no body).
+ * The same duel arithmetic every fight uses; it reads only the player and the creature's kind, never its past. */
+export function odds(c: GameContext, k: Creature): number | null {
   const b = c.player.body;
   if (!b || k.def.behaviour === 'tame') return null;
   const st = stats(c), wpn = weaponFor(c, false)!;
   const f: Fighter = { body: st.body ?? 2, reflex: st.reflex ?? 2, hp: b.hp, melee: skillLevel(c.registry, c.player, 'melee'), weapon: wpn.w, armour: resistOf(c) };
-  const w = winRate(c.world.S, f, k.def, 40);
+  return winRate(c.world.S, f, k.def, 40);
+}
+
+/** How a fight with this creature would likely go for the player as they are now: the same duel arithmetic every
+ * fight uses (engine/power.ts), run a few times. It reads only the player and the creature's kind, never its past. */
+export function sizeUp(c: GameContext, k: Creature): string | null {
+  const w = odds(c, k);
+  if (w === null) return null;
   const ph = c.registry.get<PhraseDef>('phrases', w >= 0.9 ? 'size.easy' : w >= 0.6 ? 'size.fair' : w >= 0.3 ? 'size.hard' : 'size.deadly');
   if (!ph) return null;
   const line = pick(c.world.streamFor('size', k.def.id, 'line'), ph.options).replace('{it}', 'The ' + k.def.word);

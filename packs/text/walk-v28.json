@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 28,
+  "description": "Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}).",
+  "entries": [
+    {
+      "id": "follow.light",
+      "options": [
+        "{who} is with you, holding up a lantern against the dark."
+      ]
+    },
+    {
+      "id": "aim.walk",
+      "options": [
+        "You could try: go {dir}, toward {who}, or travel to {who} in one go."
+      ]
+    },
+    {
+      "id": "arrive.give",
+      "options": [
+        "{who} is here. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "arrive.talk",
+      "options": [
+        "{who} is here. You could try: {cmd}, to talk terms."
+      ]
+    },
+    {
+      "id": "walk.ahead",
+      "options": [
+        "You stop: {it} is just ahead to the {dir}."
+      ]
+    },
+    {
+      "id": "fight.leave",
+      "options": [
+        "You break off the fight and leave {it} behind.",
+        "You back away from {it} and get clear."
+      ]
+    },
+    {
+      "id": "town.music",
+      "options": [
+        "As the light goes, you hear {music}."
+      ]
+    },
+    {
+      "id": "dark.town",
+      "options": [
+        "You could try: travel to {town}, where the streets are lit."
+      ]
+    }
+  ]
+}

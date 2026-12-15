@@ -74,6 +74,48 @@ const LIVE_HEARD_FOR = 24 * 60;
  */
 /** Version 6: later systems that light a room (a powered lamp post) say so here. */
 export const lightHooks: ((c: GameContext) => boolean)[] = [];
+/** Version 28: someone walking with the player (an escort, a rescued traveller): drawn beside them, named in the picture's words, and carrying a light at night. */
+export const FOLLOW_V = 28;
+/** Names of the people walking with the player now. A hook must only read. */
+export const followHooks: ((c: GameContext) => string[])[] = [];
+const followersOf = (c: GameContext): string[] => followHooks.flatMap((h) => h(c));
+/** Version 28: on foot, travel to walks several steps toward a place in one go, stopping when something happens. */
+export const WALK_V = 28;
+/** Version 28: what systems add to a room's description is a second paragraph. */
+export const PARA_V = 28;
+/** Places the game is showing the way to now (a person you were sent to, a trouble), by the name it shows. A hook must only read. */
+export const walkHooks: ((c: GameContext) => { name: string; at: string }[])[] = [];
+
+/**
+ * Version 28: the first step of the best way from (x, y, z) toward (tx, ty), searched over the rooms of this region
+ * (and the open edges into the next), so a coast or a thicket is walked around rather than paced along. Reads only
+ * rooms whose regions the exits from here already read, so it pins nothing a step wouldn't. Undefined when no
+ * room in reach is closer than here.
+ */
+export function wayToward(world: World, x: number, y: number, z: number, tx: number, ty: number, skip: (dir: string, to: [number, number, number]) => boolean = () => false): string | undefined {
+  const rx = Math.floor(x / REGION_SIZE), ry = Math.floor(y / REGION_SIZE);
+  const dist = (a: number, b: number) => Math.abs(tx - a) + Math.abs(ty - b);
+  const first = new Map<string, string>(), depth = new Map<string, number>(), q: [number, number, number][] = [[x, y, z]];
+  first.set(x + ',' + y + ',' + z, ''); depth.set(x + ',' + y + ',' + z, 0);
+  let best = '', bestD = dist(x, y), bestN = 0;
+  for (let i = 0; i < q.length && i < 400; i++) {
+    const [cx, cy, cz] = q[i]!, ck = cx + ',' + cy + ',' + cz, ex = world.exits(cx, cy, cz);
+    for (const d of ['n', 'e', 's', 'w']) {
+      const to = ex[d]?.to;
+      if (!to || ex[d]!.blocked || to[2] !== z) continue;
+      const k = to.join(',');
+      if (first.has(k) || (i === 0 && skip(d, to))) continue;
+      const f = i === 0 ? d : first.get(ck)!;
+      const n = depth.get(ck)! + 1;
+      first.set(k, f); depth.set(k, n);
+      const dd = dist(to[0], to[1]);
+      if (dd < bestD || dd === bestD && best && n < bestN) { best = f; bestD = dd; bestN = n; }
+      // the next region's edge rooms count as places to reach, but the search doesn't go into them
+      if (Math.floor(to[0] / REGION_SIZE) === rx && Math.floor(to[1] / REGION_SIZE) === ry) q.push(to as [number, number, number]);
+    }
+  }
+  return best || undefined;
+}
 
 export const moveHooks: {
   exit: ((c: GameContext, dir: string, e: import('./world.js').Exit | undefined) => import('./world.js').Exit | null)[];
@@ -294,7 +336,7 @@ export function createGame(save: Save, opts: GameOptions) {
     return out;
   }
 
-  function resolve(words: string[], pool: ScopeItem[]): { list: ScopeItem[]; all?: boolean } | { err: string; all?: boolean } {
+  function resolve(words: string[], pool: ScopeItem[], many = false): { list: ScopeItem[]; all?: boolean } | { err: string; all?: boolean } {
     if (!words.length) return { err: 'What do you mean?' };
     if (words.length === 1 && words[0] === 'it' && player.last) {
       const f = pool.find((s) => s.o.id === player.last);
@@ -306,7 +348,14 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 25: a whole word of the name ("clock" in "clock tower") wins over the start of one ("clockwork bench")
     if (!m.length && version >= WHOLE_WORD_V) m = pool.filter((s) => { const ws = s.o.name.toLowerCase().split(/[\s-]+/); return words.every((w) => ws.includes(w)); });
     if (!m.length) m = pool.filter((s) => { const nm = s.o.name.toLowerCase(); return words.every((w) => nm.split(/[\s-]+/).some((p) => p.startsWith(w) && w.length >= 2) || nm.includes(w)); });
+    // version 28: a plural names the things the room lists in a group ("examine boulders" for two huge boulders)
+    if (!m.length && version >= FOLLOW_V && /s$/.test(words[words.length - 1]!) && words[words.length - 1]!.length > 3) {
+      const last = words[words.length - 1]!, one = [last.slice(0, -1), ...(/(?:ch|sh|ss|x|o)es$/.test(last) ? [last.slice(0, -2)] : []), ...(/ies$/.test(last) ? [last.slice(0, -3) + 'y'] : [])];
+      for (const w of one) { const r = resolve([...words.slice(0, -1), w], pool, true); if ('list' in r) return r; }
+    }
     if (!m.length) return { err: 'You see no ' + phrase + ' here.' };
+    // a plural means them all ("take feathers")
+    if (many) return { list: m };
     if (m.length > 1) {
       const names = [...new Set(m.map((s) => s.o.name))];
       if (names.length > 1) return { err: 'Which ' + m[0]!.o.noun + ', the ' + list(names).replace(/, /g, ', the ').replace(' and ', ' or the ') + '?' };
@@ -341,7 +390,7 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 5: a light spell or a flare lights the way (a `light` buff on the player)
     // version 24: a town's streets are lamp-lit at night, so nobody gropes in the dark in the square
     const lamps = !own && version >= NIGHT_V && z === 0 && !!W.room(x, y, z).settlement;
-    const here = lamps || inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && ((player.buffs?.light ?? 0) > player.turn || Object.values(player.parts ?? {}).some((p) => reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', p)?.tags?.includes('darkvision'))) || version >= 6 && lightHooks.some((h) => h(ctx));
+    const here = lamps || inventory().some(lit) || roomThings(key()).some(lit) || version >= 5 && ((player.buffs?.light ?? 0) > player.turn || Object.values(player.parts ?? {}).some((p) => reg.get<{ tags?: string[] } & import('./packs.js').Entry>('augments', p)?.tags?.includes('darkvision'))) || version >= 6 && lightHooks.some((h) => h(ctx)) || !own && version >= FOLLOW_V && followersOf(ctx).length > 0;
     return calendar.light(x, y, z, clock.now(), here);
   }
 
@@ -362,8 +411,12 @@ export function createGame(save: Save, opts: GameOptions) {
     if (rm.v >= 2 && z === 0) text += describeV2(rm);
     text = text.trim();
     if (z === 0) { const ph = phase(); if (ph !== 'day') text += ' ' + W.phrases('phase.' + ph)[0]; }
-    if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) text += ' ' + s;
+    // version 28: what the place's systems add (customs, music, a sickness, how rare it is) is a paragraph of its own,
+    // so the place itself reads in a glance on a phone
+    const added: string[] = [];
+    if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (version >= PARA_V) added.push(s); else text += ' ' + s; }
     L.push({ t: 'text', s: text });
+    if (added.length) L.push({ t: 'text', s: added.join(' ') });
     const dark = lightHere() === 'dark';
     if (z === 1) {
       const sights: string[] = [];
@@ -420,7 +473,8 @@ export function createGame(save: Save, opts: GameOptions) {
     return t;
   }
 
-  function move(d: string): Line[] {
+  /** quiet (version 28, a walk): only the step and what happened on it, not the room's description. */
+  function move(d: string, quiet = false): Line[] {
     const ex = W.exits(...pos());
     q('exits(room ' + key() + ')');
     let e = ex[d];
@@ -433,7 +487,7 @@ export function createGame(save: Save, opts: GameOptions) {
     const k = key(), again = !!player.seen[k];
     player.seen[k] = 1;
     const extra = version >= 5 ? moveHooks.after.flatMap((h) => h(ctx, d, from)) : [];
-    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, describe(false));
+    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, quiet ? [] : describe(false));
   }
 
   // ---- world events: the only way new content reaches places already seen ----
@@ -635,6 +689,8 @@ export function createGame(save: Save, opts: GameOptions) {
     if (store.carvings(key()).length) a.marks.push('carved');
     // version 7: the other players here, as figures
     if (version >= 7 && opts.peers && !dark) a.players = opts.peers.here().map((p) => ({ id: p.id, body: bodyOf('traveller', rm.genre), cloak: h32('cloak:' + p.id, 0) % 8 }));
+    // version 28: whoever walks with the player stands beside them
+    if (version >= FOLLOW_V && !dark) for (const n of followersOf(ctx)) (a.players ??= []).push({ id: 'follow:' + n, body: bodyOf('traveller', rm.genre), cloak: h32('cloak:' + n, 0) % 8 });
     for (const sys of opts.systems) sys.picture?.(ctx, a);
     return a;
   }
@@ -652,6 +708,8 @@ export function createGame(save: Save, opts: GameOptions) {
     if (actorIn(rm)) s += ' ' + actorIn(rm)!.name + ' stands there.';
     const others = version >= 7 ? opts.peers?.here() ?? [] : [];
     if (others.length) s += ' ' + list(others.map((p) => p.name)) + (others.length > 1 ? ' stand' : ' stands') + ' with you.';
+    const walking = version >= FOLLOW_V && lightHere() !== 'dark' ? followersOf(ctx) : [];
+    if (walking.length) s += ' ' + list(walking) + (walking.length > 1 ? ' walk' : ' walks') + ' beside you.';
     return s;
   }
 

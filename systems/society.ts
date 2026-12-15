@@ -769,6 +769,9 @@ function tick(c: GameContext): Line[] {
   return out;
 }
 
+/** From version 28, a town's evening music is a whole sentence. */
+export const MUSIC_V = 28;
+
 function describe(c: GameContext): string[] {
   const h = here(c);
   if (!h.on) return [];
@@ -776,7 +779,9 @@ function describe(c: GameContext): string[] {
   if (h.z === 0 && h.rm.settlement?.square) {
     const rs = c.world.society.regionSociety(h.rx, h.ry);
     out.push(rs.culture.custom);
-    if (c.phase() === 'dusk' || c.phase() === 'night') out.push(rs.culture.music);
+    // version 28: the music is told in a sentence of its own, not left as a bare phrase
+    const tune = c.version >= MUSIC_V ? c.registry.get<{ id: string; options: string[] }>('phrases', 'town.music')?.options[0] : undefined;
+    if (c.phase() === 'dusk' || c.phase() === 'night') out.push(tune ? tune.replace('{music}', rs.culture.music) : rs.culture.music);
     for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c)).slice(0, 1)) out.push(e.outbreak.disease.line);
   }
   const line = rarityLine(rarityOf(c.world, h.x, h.y, h.z, c.creatures));

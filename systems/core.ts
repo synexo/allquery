@@ -317,7 +317,11 @@ export const coreSystem: System = {
     take: (c, i) => {
       const pool = c.scope().filter((s) => s.where !== 'inv');
       const r = c.resolve(i.object, pool);
-      if ('err' in r) return say('text', r.all ? 'There is nothing to take.' : r.err);
+      if ('err' in r) {
+        // version 28: what you already carry is said so, not "you see no"
+        if (c.version >= 28 && !r.all && /^You see no /.test(r.err)) { const h = c.resolve(i.object, c.scope().filter((s) => s.where === 'inv')); if ('list' in h) return say('text', 'You already have the ' + h.list[0]!.o.name + '.'); }
+        return say('text', r.all ? 'There is nothing to take.' : r.err);
+      }
       const chosen = r.all ? r.list.filter((s) => s.o.portable) : r.list;
       if (!chosen.length) return say('text', 'There is nothing here you can carry.');
       const out: Line[] = [];

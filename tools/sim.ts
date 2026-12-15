@@ -87,6 +87,9 @@ const guided: Bot = (s) => {
   if (eg && !(eg[1]!.startsWith('attack') && fierce)) return eg[1]!;
   // someone sent us to a person with a trouble: the game shows the way at each place, so take it
   const toward = lastText(s).join(' ').match(/You could try: (go [nsew]), toward/);
+  // version 28: the game offers to walk the way in one go; a person on an errand usually takes it
+  const walkOn = lastText(s).join(' ').match(/, or (travel to [a-z' -]+?) in one go/i);
+  if (walkOn && s.r() < 0.7) return walkOn[1]!.toLowerCase();
   if (toward && s.r() < 0.85) return toward[1]!;
   if (tip.includes('examine') && s.nouns.length) return 'examine ' + pick(s.r, s.nouns);
   if (tip.includes('take') && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
@@ -475,7 +478,7 @@ const delver: Bot = (s) => {
 
 
 /** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
-const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here )|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
+const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here |You already have )|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
 /** Commands a heeding bot never takes from a cue or a suggestion: they leave the world or turn the tips off. */
 const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
 
@@ -502,6 +505,13 @@ export function heeding(bot: Bot): Bot {
       if (one && fulls.length > 1) c = one[1] + ' ' + pick(s.r, fulls);
       memo.sent = c; return c;
     };
+    // asked which one, a person answers with one of the two the game named
+    const which = /^Which [a-z -]+?, the (.+)\?$/m.exec(all);
+    if (which && memo.sent && !memo.answered) {
+      const names = which[1]!.split(/, the | or the /), verb = memo.sent.split(' ')[0]!;
+      memo.answered = '1';
+      if (s.r() < 0.9) { const c = verb + ' ' + pick(s.r, names); memo.sent = c; return c; }
+    } else delete memo.answered;
     // only words for what it was shown: the things it notices and the people here
     if (msgs.some((m) => m.kind === 'scene')) {
       // a person is named by their name (before the first comma), not by the words that describe them
@@ -527,16 +537,17 @@ export function heeding(bot: Bot): Bot {
     if (look.length && look.includes('keep my look') && !done.has('keep my look')) return send('keep my look', true);
     // the game warns before the look is settled for good (version 23): a player who meant it says it again
     if (/yours for good/.test(all) && !done.has('keep for good')) { done.add('keep for good'); return send('keep my look', true); }
-    // "Which flint, the grey flint or the sharp flint?": a person picks one
-    const which = /^Which ([a-z -]+), the ([a-z -]+?) or the ([a-z -]+)\?$/m.exec(all);
-    if (which && memo.sent && !done.has('which:' + memo.sent)) { done.add('which:' + memo.sent); return send(memo.sent.split(' ')[0] + ' ' + pick(s.r, [which[2]!, which[3]!])); }
     // too dark to see, or badly hurt: a person turns back the way they came, or rests
     const back0 = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u', north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' } as Record<string, string>;
     // (underground, the way out is up: a person in the dark climbs out rather than pace between two dark rooms)
     const up = s.exits.find((x) => x === 'u' || x === 'up');
     if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && up && !/light/.test(memo.carrying ?? '') && s.r() < 0.85) { memo.went = up; return send('go ' + up); }
-    if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && memo.went && s.exits.includes(back0[memo.went]!) && !/light/.test(memo.carrying ?? '') && s.r() < 0.8) {
-      const b = back0[memo.went]!; memo.went = b; return send('go ' + b);
+    // version 28: lost in the dark, a person heads for the lit streets of a town they know
+    const lit = /You could try: (travel to [a-z' -]+?), where the streets are lit/m.exec(all);
+    if (lit && s.r() < 0.85) return send(lit[1]!.toLowerCase());
+    // turning back once; a second dark room the other way means pacing, so not again straight away
+    if (memo.sent?.startsWith('go ') && memo.turned !== memo.sent && /too dark to (?:see|make)/.test(all) && memo.went && s.exits.includes(back0[memo.went]!) && !/light/.test(memo.carrying ?? '') && s.r() < 0.8) {
+      const b = back0[memo.went]!; memo.went = b; memo.turned = 'go ' + b; return send('go ' + b);
     }
     if (/badly hurt|barely stand/.test(all) && memo.sent !== 'rest' && s.r() < 0.7) return send(memo.went && s.exits.includes(back0[memo.went]!) && s.r() < 0.5 ? 'go ' + back0[memo.went]! : 'rest');
     // version 27: a creature that bolted one way: a hunter often follows it, and goes for it again there
@@ -554,7 +565,15 @@ export function heeding(bot: Bot): Bot {
     const prey = /^The ([a-z -]+?) (?:looks easy prey|would be no match|looks a fair match|could be beaten)/m.exec(all);
     if (prey && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < 0.75) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
     // someone pointed the way to a person with a trouble (version 26): most players take the step
-    const step = /^You could try: go (\w+), toward /m.exec(all);
+    // version 28: where a letter or terms were meant for, a person does what the game says to do there
+    const there = /is here\. You could try: ((?:give [a-z' -]+ to|talk to) [a-z'-]+)/m.exec(all);
+    if (there && !done.has(there[1]!) && s.r() < 0.9) return send(there[1]!, true);
+    // a creature the game says is too strong: keep away from the way that leads to it for a while
+    if (/far too strong|surely kill you|hard fight for you|hurt you badly|You stop: /.test(all)) memo.fear = memo.turns ?? '0';
+    const afraid = Number(memo.turns ?? 0) - Number(memo.fear ?? -99) < 12;
+    const step = afraid ? null : /^You could try: go (\w+), toward /m.exec(all);
+    const walkOn = afraid ? null : /, or (travel to [a-z' -]+?) in one go/im.exec(all);
+    if (walkOn && s.r() < 0.6) return send(walkOn[1]!.toLowerCase());
     if (step && s.r() < 0.6) return send('go ' + step[1]!);
     // now and then a look at how it is doing, as a person glances at a health bar
     const turnNo = Number(memo.turns ?? 0) + 1; memo.turns = String(turnNo);
@@ -569,10 +588,10 @@ export function heeding(bot: Bot): Bot {
     }
     // a suggestion, now and then
     const fresh = opts.filter((o) => !done.has(o) && !no.has(o) && !/^(?:keep my look|change my )/.test(o));
-    if (fresh.length && s.r() < 0.5) return send(pick(s.r, fresh), true);
+    if (fresh.length && s.r() < 0.5) { const safe = fresh.filter((o) => !(afraid && /^travel to /.test(o))); if (safe.length) return send(pick(s.r, safe), true); }
     // a person only reads, takes, eats or examines what they have seen here or carry
     const known = new Set([...list('fulls'), ...list('held')].map((f) => f.split(' ').pop()!));
-    const unseen = (x: string) => { const m = /^(?:read|take|examine|eat|fill|memorise|drink from|open) (?:the )?([a-z -]+)$/.exec(x); return !!m && msgs.length > 0 && !known.has(m[1]!.split(' ').pop()!) && !known.has(m[1]!.split(' ').pop()!.replace(/s$/, '')); };
+    const unseen = (x: string) => { if (/^(?:hack|feed|dismiss|tame|light|ride|read|take|examine)$/.test(x)) return msgs.length > 0; const m = /^(?:read|take|examine|eat|fill|memorise|drink from|open|hack|light) (?:the )?([a-z -]+)$/.exec(x); return !!m && msgs.length > 0 && !known.has(m[1]!.split(' ').pop()!) && !known.has(m[1]!.split(' ').pop()!.replace(/s$/, '')); };
     let c = bot(s);
     for (let i = 0; i < 8 && (no.has(c) || unseen(c)); i++) c = bot(s);
     if (unseen(c)) { const f = list('fulls').filter((x) => !no.has('examine ' + x)); c = f.length && s.r() < 0.6 ? 'examine ' + pick(s.r, f) : s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look'; }

@@ -36,6 +36,8 @@ export interface Finding {
 export interface Measures {
   turns: number;
   steps: number;
+  /** Walks of several steps in one command (version 28). */
+  walks: number;
   verbs: number;
   places: number;
   spoke: number;
@@ -77,12 +79,14 @@ export class Sample {
 }
 
 const MOVE = /^(?:go\s+)?(?:n|s|e|w|u|d|north|south|east|west|up|down)$/i;
+/** A walk of several steps in one command (version 28): not counted as a step, but a run of steps and walks with nothing between is still only walking. */
+const WALK = /^travel\b/i;
 const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|You can't |There's nothing here to |You have no )/;
 /** The game asks which of two things was meant: fair, but the bot could have named it in full. */
 const WHICH = /^Which [a-z -]+, the /;
 const FIGHT = /\b(?:you (?:strike|hit|miss|attack|swing)|attacks you|bites you|claws you|lunges at you|you kill|dies\.|falls dead|flees)\b/i;
 /** Words that say a fight is over: the creature died (it leaves something, a milestone) or got away. */
-const ENDED = /^It leaves |^Milestone|dies|falls dead|goes still|drops|lies still|flees|bolts|darts|scurries|is gone to the|away|escapes|You kill/im;
+const ENDED = /^It leaves |break off the fight|^Milestone|dies|falls dead|goes still|drops|lies still|flees|bolts|darts|scurries|is gone to the|away|escapes|You kill/im;
 const HOSTILE = /\b(?:growls|bares its teeth|watches you hungrily|stalks|lunges|hisses|circles you)\b/i;
 const STATUS = /^(?:status|stats|me|score|body|health|hp)$/i;
 /** Rooms too dark to see in (round 3: the cave line "too dark to see much" too, which round 2 missed). */
@@ -292,9 +296,9 @@ export const CHECKS: Check[] = [
     },
   },
   {
-    id: 'which', since: 2, about: 'The bot names a thing by one word where two things here share it, and the game has to ask which.',
+    id: 'which', since: 2, about: 'The bot names a thing by one word where two things here share it, the game has to ask which, and the bot doesn\'t answer.',
     run(s) {
-      const out = s.turns.filter((t) => s.texts(t).some((x) => WHICH.test(x))).map((t) => ({ check: 'which', owner: 'bot' as const, turn: s.no(t), count: 1, say: `"${t.input}": ${s.texts(t).find((x) => WHICH.test(x))}` }));
+      const out = s.turns.filter((t, i) => s.texts(t).some((x) => WHICH.test(x)) && !(s.turns[i + 1] && s.turns[i + 1]!.input.split(' ')[0] === t.input.split(' ')[0] && !s.texts(s.turns[i + 1]!).some((x) => WHICH.test(x) || /^You see no /.test(x)))).map((t) => ({ check: 'which', owner: 'bot' as const, turn: s.no(t), count: 1, say: `"${t.input}": ${s.texts(t).find((x) => WHICH.test(x))}` }));
       return out.length > 2 ? merge(out) : out;
     },
   },
@@ -341,7 +345,7 @@ export const CHECKS: Check[] = [
         if (!/^(?:attack|hit|fight|kill|shoot)\b/i.test(t.input) || !/^You (?:hit|miss) the /m.test(s.all(t))) return;
         const next = s.turns[i + 1];
         if (!next || /^(?:attack|hit|fight|kill|shoot)\b/i.test(next.input)) return;
-        if (ENDED.test(s.all(t))) return;
+        if (ENDED.test(s.all(t)) || /break off the fight|back away from/i.test(s.all(next))) return;
         out.push({ check: 'fight-end', owner: 'bot', turn: s.no(t), count: 1, say: `The fight stops after "${t.input}" with the creature still standing, and nothing says why: the player just turns to "${next.input}".` });
       });
       // the creature is gone the next time it is struck at, with no word of it leaving
@@ -376,10 +380,10 @@ export const CHECKS: Check[] = [
     run(s) {
       const steps = s.turns.filter((t) => MOVE.test(t.input.trim())).length;
       let run = 0, worst = 0, at = 0;
-      s.turns.forEach((t) => { run = MOVE.test(t.input.trim()) ? run + 1 : 0; if (run > worst) { worst = run; at = s.no(t) - run + 1; } });
+      s.turns.forEach((t) => { run = MOVE.test(t.input.trim()) || WALK.test(t.input.trim()) ? run + 1 : 0; if (run > worst) { worst = run; at = s.no(t) - run + 1; } });
       const out: Finding[] = [];
       if (steps / s.turns.length > 0.5) out.push({ check: 'walking', owner: 'bot', count: steps, say: `${steps} of ${s.turns.length} turns are steps.` });
-      if (worst >= 8) out.push({ check: 'walking', owner: 'bot', turn: at, count: worst, say: `${worst} steps in a row from turn ${at}, with nothing done between them.` });
+      if (worst >= 8) out.push({ check: 'walking', owner: 'bot', turn: at, count: worst, say: `${worst} steps or walks in a row from turn ${at}, with nothing done between them.` });
       return out;
     },
   },
@@ -509,6 +513,7 @@ function measure(s: Sample): Measures {
   return {
     turns: T.length,
     steps: T.filter((t) => MOVE.test(t.input.trim())).length,
+    walks: T.filter((t) => WALK.test(t.input.trim()) && /^You walk /m.test(s.all(t))).length,
     verbs: new Set(T.map((t) => t.input.split(/\s+/)[0]!.toLowerCase())).size,
     places: new Set(T.map((t) => t.result.status.x + ',' + t.result.status.y + ',' + t.result.status.z)).size,
     spoke: T.filter((t) => t.result.messages.some((m) => m.kind === 'text' && m.style === 'npc' && !/ is here\.$| is waiting /.test(m.text))).length,
@@ -553,7 +558,7 @@ export function steadiness(sets: Reviewed[][]): string {
   const L = ['## Over more runs', '', `Each sample played ${sets.length} times with different bot seeds (${runs.length} runs): how many runs each check flags. One run moves a lot when the bot changes; this is the steadier measure.`, '', '| Check | Runs flagged |', '|---|---|'];
   for (const c of CHECKS) L.push(`| ${c.id} | ${runs.filter((r) => r.findings.some((f) => f.check === c.id)).length} of ${runs.length} |`);
   const sum = (k: keyof Measures) => runs.reduce((a, r) => a + r.measures[k], 0);
-  L.push('', `On average a run shows ${(sum('fights') / runs.length).toFixed(1)} fight turns, ${(sum('spoke') / runs.length).toFixed(1)} spoken lines, ${(sum('took') / runs.length).toFixed(1)} things taken, ${(sum('fumbles') / runs.length).toFixed(1)} fumbles and ${Math.round((100 * sum('steps')) / Math.max(1, sum('turns')))}% steps.`);
+  L.push('', `On average a run shows ${(sum('fights') / runs.length).toFixed(1)} fight turns, ${(sum('spoke') / runs.length).toFixed(1)} spoken lines, ${(sum('took') / runs.length).toFixed(1)} things taken, ${(sum('fumbles') / runs.length).toFixed(1)} fumbles and ${Math.round((100 * sum('steps')) / Math.max(1, sum('turns')))}% steps, with ${(sum('walks') / runs.length).toFixed(1)} walks.`);
   return L.join('\n') + '\n';
 }
 

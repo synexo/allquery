@@ -15,7 +15,7 @@
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
-import type { GameContext } from '../engine/game.js';
+import { FOLLOW_V, followHooks, WALK_V, wayToward, walkHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor } from '../engine/world.js';
@@ -407,35 +407,90 @@ function pointTo(c: GameContext, a: Actor): Line[] {
   return out;
 }
 
-/** Version 26: with a trouble taken on, each place says which way it lies (or, once they follow you, which way home). */
-function questWay(c: GameContext): Line[] {
-  if (c.pos()[2] !== 0) return [];
+/** The trouble whose way is shown now, and where it leads: the same choice for the words, the step and a walk there. Reads only. */
+function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string; label: string } | null {
+  if (c.pos()[2] !== 0) return null;
   const q = [...mine(c)].reverse().find((r) => r.state === 'open' && (r.following ? r.home : r.target));
-  if (!q) return [];
+  if (!q) return null;
   // version 27: someone you escort is taken where they are going (the target), not back home
   const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
   const at = q.following && !escort ? q.home : q.target!;
-  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following ? 'aim.home' : 'aim.quest')?.options[0];
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
-  if (!ph || c.key() === at || (!escort && Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2)) return [];
+  if (c.key() === at || (!escort && Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2)) return null;
   const place = (q.targetName ?? '').split('|')[1] ?? '';
-  return [{ t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) }, ...stepTo(c, escort ? place : q.actorName.split(' ')[0]! + (q.following ? '\'s home' : '\'s trouble'), at)];
+  // version 28: a letter, a parcel or terms are carried to someone: the way is named for them, not for "the trouble"
+  const to = c.version >= ARRIVE_V && !q.following && CARRIED.has(q.type) ? (q.targetName ?? '').split('|')[0]!.split(' ')[0]! : '';
+  return { q, escort, at, label: escort ? place : to || q.actorName.split(' ')[0]! + (q.following ? '\'s home' : '\'s trouble') };
 }
+
+/** From version 28, a need carried to someone (a letter, a parcel, terms) shows the way by their name, and on arriving
+ * says what to do there. */
+export const ARRIVE_V = 28;
+const CARRIED = new Set(['deliver', 'smuggle', 'negotiate']);
+
+/** Version 28: at the place a letter, a parcel or terms were meant for, with that person here, what to do now. */
+function arrived(c: GameContext): Line[] {
+  if (c.version < ARRIVE_V) return [];
+  const a = c.actorHere();
+  if (!a) return [];
+  const out: Line[] = [];
+  for (const q of mine(c)) {
+    if (q.state !== 'open' || q.target !== c.key() || !CARRIED.has(q.type) || q.progress) continue;
+    const who = (q.targetName ?? '').split('|')[0]!.split(' ')[0]!;
+    if (!who || !a.name.startsWith(who)) continue;
+    const it = q.item ? c.inventory().find((o) => o.id === q.item) : undefined;
+    if (q.type !== 'negotiate' && !it) continue;
+    const ph = c.registry.get<{ id: string; options: string[] }>('phrases', q.type === 'negotiate' ? 'arrive.talk' : 'arrive.give')?.options[0];
+    if (!ph) continue;
+    const cmd = q.type === 'negotiate' ? 'talk to ' + who.toLowerCase() : 'give ' + it!.noun + ' to ' + who.toLowerCase();
+    out.push({ t: 'suggest', s: ph.replace(/\{who\}/g, who).replace('{thing}', 'the ' + it?.noun).replace('{cmd}', cmd), opts: [cmd] });
+  }
+  return out;
+}
+
+/** Version 26: with a trouble taken on, each place says which way it lies (or, once they follow you, which way home). */
+function questWay(c: GameContext): Line[] {
+  const w = questAim(c);
+  if (!w) return [];
+  const { q, escort, at } = w;
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following ? 'aim.home' : 'aim.quest')?.options[0];
+  if (!ph) return [];
+  const place = (q.targetName ?? '').split('|')[1] ?? '';
+  return [{ t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) }, ...stepTo(c, w.label, at)];
+}
+
+/** The person someone pointed you to, while the way to them is shown (version 26). Reads only. */
+function aimNow(c: GameContext): { label: string; at: string } | null {
+  const aim = c.player.aim;
+  if (c.version < STEP_V || !aim || c.pos()[2] !== 0 || c.key() === aim.at || mine(c).some((q) => q.state === 'open')) return null;
+  const [x, y] = xyz(c.key()), [tx, ty] = xyz(aim.at);
+  if (Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) return null;
+  return { label: aim.name.split(' ')[0]!, at: aim.at };
+}
+
+// version 28: the way the game is showing is somewhere a player can walk to in one go (travel to, on foot)
+walkHooks.push((c) => {
+  if (c.version < WALK_V) return [];
+  const w = aimNow(c) ?? questAim(c);
+  return w ? [{ name: w.label, at: w.at }] : [];
+});
 
 /** The first step from here toward a room, as a suggestion a player can tap (version 26). */
 function stepTo(c: GameContext, who: string, at: string): Line[] {
-  const step = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0];
+  const step = c.registry.get<{ id: string; options: string[] }>('phrases', c.version >= WALK_V ? 'aim.walk' : 'aim.step')?.options[0];
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
   if (!step || (tx === x && ty === y)) return [];
   let dir = Math.abs(tx - x) >= Math.abs(ty - y) ? (tx > x ? 'e' : 'w') : (ty > y ? 'n' : 's');
   // version 27: never a step into a wall; the open way that gets closest instead
   if (c.version >= ESCORT_V) {
     const ex = c.world.exits(...c.pos()), D: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
-    const open = Object.keys(D).filter((d) => ex[d]?.to);
+    const open = Object.keys(D).filter((d) => ex[d]?.to && !(c.version >= WALK_V && ex[d]!.blocked));
     const far = (d: string) => Math.abs(tx - x - D[d]![0]) + Math.abs(ty - y - D[d]![1]);
     if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
+    // version 28: the same way round a coast or a thicket that travel to walks
+    if (c.version >= WALK_V) dir = wayToward(c.world, ...c.pos(), tx, ty) ?? dir;
   }
-  return [{ t: 'suggest', s: step.replace('{dir}', dir).replace('{who}', who), opts: ['go ' + dir] }];
+  return [{ t: 'suggest', s: step.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(c.version >= WALK_V ? ['travel to ' + who.toLowerCase()] : [])] }];
 }
 
 /** Version 26: on the way to someone a person sent you to, each place says which way they are, until you get there. */
@@ -694,16 +749,21 @@ function tick(c: GameContext): Line[] {
   return out;
 }
 
+// version 28: the people walking with the player (escorts, the rescued, the found), for the picture and the light
+followHooks.push((c) => c.version >= FOLLOW_V ? (c.player.quests ?? []).filter((q) => q.state === 'open' && q.following && !!q.who).map((q) => q.who!) : []);
+
 /** What you see because of needs: the lost animal, the animal home again, one following you. */
 function present(c: GameContext): Line[] {
   if (!v3(c)) return [];
   const out: Line[] = [];
-  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && q.who) out.push({ t: 'npc', s: q.who + ' is with you.' });
+  // version 28: someone walking with you carries a light, and says so when it is dark without one of your own
+  const lit = c.version >= FOLLOW_V && c.lightHere(true) === 'dark' ? c.registry.get<{ id: string; options: string[] }>('phrases', 'follow.light')?.options : undefined;
+  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && q.who) out.push({ t: 'npc', s: lit ? lit[0]!.replace('{who}', q.who) : q.who + ' is with you.' });
   for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && !q.who) {
     const C = c.registry.get<CreatureDef>('creatures', q.creature ?? '');
     out.push({ t: 'npc', s: 'The ' + (C?.word ?? 'animal') + ' plods behind you on its rope.' });
   }
-  out.push(...wayOn(c));
+  out.push(...wayOn(c), ...arrived(c));
   // a lost animal is out here for anyone to find, until someone brings it home
   const [x, y, z] = c.pos();
   if (z !== 0) return out;

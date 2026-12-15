@@ -21,6 +21,8 @@ import type { Deity } from './powers.js';
 import { stream, draw, pick, pickWeighted, int } from './streams.js';
 
 export const LORE_V = 5;
+/** Version 28: a legend that forgot a name still reads whole ("the pirate fleet under someone"). */
+export const NAMELESS_V = 28;
 /**
  * Hooks the lore system sets, so older systems can hand over in version 5
  * games without importing it: core SEARCH tries `search` first, people try
@@ -113,7 +115,8 @@ export function createLore(d: LoreDeps) {
   }
 
   /** An event of deep history as people tell it in region (rx, ry), or null if the story never reached them. */
-  function legendAt(h: HistoryEvent, rx: number, ry: number): Legend | null {
+  /** From version 28, a forgotten name after a word like under reads as someone. */
+  function legendAt(h: HistoryEvent, rx: number, ry: number, v = LORE_V): Legend | null {
     const hops = Math.max(Math.abs(rx - h.rx), Math.abs(ry - h.ry));
     if (hops > LEGEND_RANGE) return null;
     const gens = Math.max(1, Math.floor(h.years / GENERATION));
@@ -136,7 +139,10 @@ export function createLore(d: LoreDeps) {
       const name = H ? d.nameFrom(H.names, stream(S, 'history', h.id, 'name')) : '';
       if (name) {
         const re = (p: string, f = 'g') => new RegExp(p.replace('NAME', name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), f);
-        text = text.replace(re(', NAME,'), '').replace(re('(^|\\band |\\bby |\\bof |, )NAME\\b'), '$1someone').replace(re(' NAME\\b'), '');
+        text = text.replace(re(', NAME,'), '').replace(re('(^|\\band |\\bby |\\bof |, )NAME\\b'), '$1someone');
+        // version 28: after any other word that needs a name ("the fleet under NAME"), someone, not a gap
+        if (v >= NAMELESS_V) text = text.replace(re('(\\b(?:under|with|against|for|to|from|beside|after|before|led) )NAME\\b'), '$1someone');
+        text = text.replace(re(' NAME\\b'), '');
       }
     }
     const when = years >= 1000 ? 'Long before anyone can count' : years >= 300 ? 'In the old days, ' + years + ' years ago' : years + ' years ago';
@@ -145,7 +151,7 @@ export function createLore(d: LoreDeps) {
   /** The legends told in a region, nearest event first. */
   function legendsAt(rx: number, ry: number, v = LORE_V): Legend[] {
     return places.history(Math.max(v, LORE_V))
-      .map((h) => legendAt(h, rx, ry)).filter((l): l is Legend => !!l)
+      .map((h) => legendAt(h, rx, ry, v)).filter((l): l is Legend => !!l)
       .sort((a, b) => Math.max(Math.abs(a.event.rx - rx), Math.abs(a.event.ry - ry)) - Math.max(Math.abs(b.event.rx - rx), Math.abs(b.event.ry - ry)) || (a.event.id < b.event.id ? -1 : 1));
   }
 

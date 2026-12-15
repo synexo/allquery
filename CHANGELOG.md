@@ -3,6 +3,31 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v28
+
+Fewer turns spent only stepping, and company on the road (sample review, round 4).
+
+- **Walking in one go** (`WALK_V`, `walkHooks` in engine/game.ts; `walk` in systems/transport.ts): on foot, `travel to`
+  a place you know, or to the person or trouble the game is showing the way to, walks up to `WALK_STEPS` rooms toward it.
+  Each step is an ordinary move with its hooks and dangers; the walk stops at a person, a creature, a town, anything that
+  happened on the way, or when it gets dark. It finds the way round a coast or a thicket (`wayToward`, a search over
+  the rooms of the region that the step shown on the way uses too), and it stops short of a creature ahead that is more than a fair match,
+  saying so. The step the game offers on the way now also offers the walk.
+- **Company on the road** (`FOLLOW_V`, `followHooks` in engine/game.ts; systems/quests.ts): someone walking with you (an
+  escort, a rescued traveller) is drawn beside you, named in the picture's words, and carries a lantern at night.
+- **Arriving** (`ARRIVE_V` in systems/quests.ts): the way to a letter's, a parcel's or terms' recipient is named for them
+  ("toward Peletin", not "toward Polyxe's trouble"), and at the place, with them there, the game says what to do.
+- **The dark**: outdoors at night with no light, the game offers the walk to the nearest town you know, whose streets
+  are lit.
+- **Smaller things**: a plural means all the things the room lists in a group ("examine boulders", "take feathers");
+  taking what you already carry says so; walking out of a fight says
+  so (`BREAK_V` in systems/combat.ts); a town's evening music is a whole sentence (`MUSIC_V`); a legend that forgot a
+  name reads "under someone" (`NAMELESS_V` in engine/lore.ts); what systems add to a room's description is a second
+  paragraph (`PARA_V`), so the place reads in a glance on a phone.
+- The sample bots take the walk when offered, do what the game says on arriving, keep away from a way that leads to a
+  creature the game called too strong, head for a lit town in the dark rather than pace, and only name what they have
+  seen. The review counts walks, and a run of steps and walks with nothing between is still walking.
+
 ## Generator v27
 
 Something to hunt, and fights you can follow (sample review, round 3).
