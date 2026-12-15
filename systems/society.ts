@@ -59,6 +59,9 @@ export const weekOf = (c: GameContext) => Math.floor(today(c) / 7);
 // ---------------------------------------------------------------- laws
 
 /** The laws in force where the player stands (settlement laws only inside a settlement). */
+/** "The marsh fever drags at you." / "The dread dreams drag at you." (a word may already start with "the"). */
+export const symptomLine = (word: string): string => { const w = word.replace(/^the /, ''); return 'The ' + w + (/[^s]s$/.test(w) ? ' drag' : ' drags') + ' at you.'; };
+
 export function lawsHere(c: GameContext): Resolved<LawDef>[] {
   const h = here(c);
   if (!h.on) return [];
@@ -412,7 +415,7 @@ function diseaseTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
     const body = b as unknown as Record<string, number>;
     // an illness lasts world days, so its symptoms come every SYMPTOM_TURNS acting turns, not on every one
     if (c.player.turn % SYMPTOM_TURNS === 0) for (const [k, n] of Object.entries(sym)) if (typeof body[k] === 'number') body[k] = Math.max(0, Math.min(NEED_MAX, body[k]! + n));
-    if (draw(c.world.S, 'symptom', c.player.id, 'turn:' + c.player.turn) < 0.1) out.push({ t: 'dim', s: 'The ' + D.word + ' drags at you.' });
+    if (draw(c.world.S, 'symptom', c.player.id, 'turn:' + c.player.turn) < 0.1) out.push({ t: 'dim', s: symptomLine(D.word) });
     return out;
   }
   if (!h.on || h.z !== 0) return out;

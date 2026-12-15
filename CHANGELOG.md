@@ -5,6 +5,8 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+- **Symptom lines read right**: "The the dread dreams drags at you" is now "The dread dreams drag at you" (a disease's
+  word may start with "the", and a plural takes "drag").
 - **Adventurers step back out of a hazard**: the step back out of a hot zone or a grave chill was overruled by the
   brain's wandering, so an adventurer could walk on through a whole zone. Stepping out now always wins.
 
