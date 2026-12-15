@@ -31,7 +31,8 @@ import { join, resolve } from 'node:path';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
 import { audit, economyReport, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
-import { inBounds, revertCascade, type Delta } from '../engine/index.js';
+import { inBounds, revertCascade, type Delta, type WorldSave } from '../engine/index.js';
+import { readWorld, writeWorld } from '../server/worldstore.js';
 
 const args = process.argv.slice(2);
 const flag = (n: string) => { const i = args.indexOf('--' + n); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -41,8 +42,8 @@ const [sid, seed, cmd, a, b] = args;
 if (!sid || !seed || !cmd) { console.error('usage: see the top of scripts/operator.ts'); process.exit(2); }
 const DATA = resolve(process.env.ALLQUERY_DATA ?? join(process.cwd(), 'data'));
 const shared = sid === 'world';
-const path = shared ? join(DATA, 'worlds', seed, 'world.json') : join(DATA, 'sessions', sid + '.json');
-let file = JSON.parse(readFileSync(path, 'utf8'));
+const path = shared ? join(DATA, 'worlds', seed) : join(DATA, 'sessions', sid + '.json');
+let file = shared ? readWorld(path, seed) : JSON.parse(readFileSync(path, 'utf8'));
 const save = shared ? file : file.saves[seed];
 if (!save) { console.error('No world "' + seed + '" in that session.'); process.exit(1); }
 const registry = loadRegistry();
@@ -50,9 +51,12 @@ const registry = loadRegistry();
 function write(next: unknown, action: string, target: string) {
   if (!operator) { console.error('Changes need --as <operator name>.'); process.exit(2); }
   if (!reason) { console.error('Changes need --reason "...".'); process.exit(2); }
-  if (shared) file = next; else file.saves[seed] = next;
-  writeFileSync(path + '.tmp', JSON.stringify(file));
-  renameSync(path + '.tmp', path);
+  if (shared) writeWorld(path, next as WorldSave);
+  else {
+    file.saves[seed] = next;
+    writeFileSync(path + '.tmp', JSON.stringify(file));
+    renameSync(path + '.tmp', path);
+  }
   audit(DATA, { operator, action, target, reason, world: sid + '/' + seed });
   console.log('Done, and logged in audit.log.');
 }

@@ -235,7 +235,7 @@ Read it all before changing anything. When you learn something the next session 
   `c.peers` (online, here, near, find, nameOf, send, ctx, allow); `peers` is absent in single-player games, so every
   stage 7 verb says something sensible alone. Lines for other players go to their inbox (`poll`).
 - **Server accounts** (`server/worlds.ts`): an account token holds up to eight characters, each with an erasure
-  key; files are named by a hash of the token. Worlds live in `data/worlds/<seed>/world.json`. Calls:
+  key; files are named by a hash of the token. Worlds live in `data/worlds/<seed>/` (see Storage below). Calls:
   `/api/account`, `characters`, `character`, `rename`, `erase`, `play`, `act` (with `inputs` for batches), `poll`,
   `leave`, and `GET /api/sync?seed=&since=` (public deltas only, `isPublic`). The old `/api/open` and `/api/send`
   are a world for one session, as before.
@@ -391,6 +391,11 @@ Read it all before changing anything. When you learn something the next session 
   mismatched server and say so.
 - `server/` is plain Node with no native modules and paths built with `node:path`, so it runs on Windows and
   Linux (CI runs both). Rate limit per session, saves written atomically, secret key in `data/secret.key`.
+- **Storage** (`server/worldstore.ts`): a shared world is `snapshot.jsonl` (a header line, then a delta per line),
+  `log.jsonl` (deltas appended on each flush) and `state.json` (players and gaps, rewritten atomically). Read and write
+  worlds only through `readWorld`/`writeWorld`/`createWorldStore`, never by hand: they stream line by line, skip a torn
+  last line, drop repeats by `did` and refuse (`WorldUnreadable`) rather than start a world afresh over one they can't
+  read. The log must only grow; if a saved world doesn't start with what is on disk, the store writes it whole.
 - `clients/web/` is the web client: a chat-like scroll with text and pictures inline. It can also run the
   engine in the page (offline, with a local key) when no server answers.
 
@@ -435,6 +440,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Trial pack gate | `tests/trial-pack.test.ts` | keep passing; it proves packs land without restarts |
 | Moderation | `tests/moderation.test.ts` | you add a kind of player text |
 | Server | `tests/server.test.ts` | you add an API call |
+| World storage: append, compaction, crashes, old saves | `tests/worldstore.test.ts` | you change how worlds are saved or read |
 | Simulated play | `tests/sim.test.ts`, `tools/sim.ts` | see below |
 | Action rules | `tests/actions.test.ts` | you add an action rule, material or state |
 | Salience and perceptual difference | `tests/salience.test.ts` | you add anything that makes places remarkable or alike |
