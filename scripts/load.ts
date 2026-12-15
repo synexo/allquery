@@ -13,7 +13,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { conservation } from '../engine/index.js';
-import { readWorld } from '../server/worldstore.js';
+import { readWorld, worldDir } from '../server/worldstore.js';
 import { ROOT } from '../tools/packs.js';
 import { runLoad } from '../tools/load.js';
 
@@ -44,7 +44,7 @@ if (report.ms.p95 > p95) { console.log(`  p95 latency ${report.ms.p95} ms is ove
 
 if (stop) {
   await stop();
-  const save = readWorld(join(data, 'worlds', seed), seed)!;
+  const save = readWorld(join(data, 'worlds', worldDir(seed)), seed)!;
   const ids = new Set(save.deltas.map((d) => d.did));
   const problems = conservation(save.deltas).problems;
   console.log(`World saved: ${save.deltas.length} deltas, ${Object.keys(save.players).length} players; ` + (problems.length ? problems.length + ' conservation problems' : 'conservation clean'));

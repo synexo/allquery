@@ -21,8 +21,8 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createSecrets, checkPlayerText, nearby, cleanSeed, DEFAULT_SEED, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
-import { createHost, type Host, type HostTurn } from './hosts.js';
-import { createWorldStore, type WorldStore } from './worldstore.js';
+import { createHost, type Host, type Hosted, type HostTurn } from './hosts.js';
+import { createWorldStore, worldDir, worldsIn, type WorldStore } from './worldstore.js';
 
 export const MAX_CHARACTERS = 8;
 /** A character's name: a letter first, then letters, spaces, hyphens or apostrophes; 2 to 24 long. */
@@ -202,7 +202,7 @@ export function createWorlds(o: WorldsOptions) {
     let p = loading.get(seed);
     if (!p) {
       p = (async () => {
-        const store = createWorldStore(join(WORLDS, seed), seed, o.compactAt ? { compactAt: o.compactAt } : {});
+        const store = createWorldStore(join(WORLDS, worldDir(seed)), seed, o.compactAt ? { compactAt: o.compactAt } : {});
         // a world that is there but can't be read stops here: starting it afresh would write over it
         const save: WorldSave = store.load();
         // characters erased while this world was not loaded
@@ -217,6 +217,11 @@ export function createWorlds(o: WorldsOptions) {
       loading.set(seed, p);
     }
     return p;
+  }
+  /** A world that has been played in (an operator never makes one by asking for it). */
+  async function made(seed: string): Promise<Loaded> {
+    if (cleanSeed(seed) !== seed || (!worlds.has(seed) && !existsSync(join(WORLDS, worldDir(seed))))) throw new Error('No shared world ' + JSON.stringify(seed) + ' here.');
+    return world(seed);
   }
   /** Run a call on a world's host (after any reload in progress). */
   async function use<T>(L: Loaded, f: (h: Host) => Promise<T> | T): Promise<T> {
@@ -289,20 +294,27 @@ export function createWorlds(o: WorldsOptions) {
    */
   async function reload(registry: Registry, packs: { source: string; file: PackFile }[]) {
     o.registry = registry; o.packs = packs;
-    await Promise.all([...worlds.values()].map(async (L) => {
-      let open!: () => void;
-      while (L.paused) await L.paused;
-      L.paused = new Promise<void>((r) => { open = r; });
-      try {
-        if (L.running > 0) await new Promise<void>((r) => { L.idle = r; });
-        L.idle = null;
-        const snap = await L.host.snapshot();
-        L.store.save(snap.save);
-        await L.host.close();
-        L.host = await createHost(snap.save, hostOptions(L.seed));
-        for (const h of snap.hosted) await L.host.adopt(h);
-      } finally { L.paused = null; open(); }
-    }));
+    await Promise.all([...worlds.values()].map((L) => rebuild(L, () => undefined)));
+  }
+  /**
+   * Stop a world between calls, keep everyone's state and unread news, let `f` change the save (an operator's
+   * deltas, a player moved), then rebuild the world from its log and take everyone back where they stand.
+   */
+  async function rebuild<T>(L: Loaded, f: (s: { save: WorldSave; hosted: Hosted[] }) => T): Promise<T> {
+    let open!: () => void;
+    while (L.paused) await L.paused;
+    L.paused = new Promise<void>((r) => { open = r; });
+    try {
+      if (L.running > 0) await new Promise<void>((r) => { L.idle = r; });
+      L.idle = null;
+      const snap = await L.host.snapshot();
+      const out = f(snap);
+      L.store.save(snap.save);
+      await L.host.close();
+      L.host = await createHost(snap.save, hostOptions(L.seed));
+      for (const h of snap.hosted) await L.host.adopt(h);
+      return out;
+    } finally { L.paused = null; open(); }
   }
   async function closeAll() { flushAll(); await Promise.all([...worlds.values()].map((L) => L.host.close())); }
 
@@ -315,6 +327,20 @@ export function createWorlds(o: WorldsOptions) {
       return near ? { next: r.next, deltas: nearby(r.deltas, near.x, near.y, near.radius) } : r;
     },
     world: async (seed: unknown) => (await world(seed)).host,
+    /** The operator console (server/console.ts). Seeds come from operators, so only worlds already made open. */
+    console: {
+      list: async () => {
+        const seeds = new Set([...worlds.keys(), ...worldsIn(WORLDS).map((w) => w.seed)]);
+        return [...seeds].sort().map((seed) => ({ seed, loaded: worlds.has(seed), online: worlds.get(seed)?.host.online() ?? 0 }));
+      },
+      peek: async (seed: string) => { const L = await made(seed); return use(L, async (h) => ({ ...(await h.snapshot()), nameOf: (id: string) => h.world.nameOf(id) })); },
+      operate: async <T>(seed: string, f: (s: { save: WorldSave; hosted: Hosted[] }) => T): Promise<T> => {
+        const L = await made(seed);
+        const r = await rebuild(L, f);
+        return r;
+      },
+      sharedOptions: (seed: string) => hostOptions(seed).shared,
+    },
   };
 }
 export type Worlds = ReturnType<typeof createWorlds>;

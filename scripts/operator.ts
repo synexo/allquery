@@ -23,18 +23,36 @@
  * (picked up what they dropped, spent what they paid), so the log still
  * conserves; move needs a single-player session.
  *
+ * Operators of the live console (stage 15, the page /operator.html on the server):
+ *
+ *   npx tsx scripts/operator.ts add-operator <name>      (prints a new token once; the server keeps its hash)
+ *   npx tsx scripts/operator.ts remove-operator <name>
+ *   npx tsx scripts/operator.ts operators
+ *
  * ALLQUERY_DATA picks the data folder (default ./data). Stop the server first,
  * or it may overwrite the file (a live console is stage 2).
  */
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { addOperator, operatorNames, removeOperator } from '../server/console.js';
 import { join, resolve } from 'node:path';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
 import { audit, economyReport, freeze, gapsReport, inspect, liveEvent, moderate, movePlayer, reports, revert, revertPlayer, revertSince } from '../server/operator.js';
 import { inBounds, revertCascade, type Delta, type WorldSave } from '../engine/index.js';
-import { readWorld, writeWorld } from '../server/worldstore.js';
+import { readWorld, worldDir, writeWorld } from '../server/worldstore.js';
 
 const args = process.argv.slice(2);
+const DATA0 = resolve(process.env.ALLQUERY_DATA ?? join(process.cwd(), 'data'));
+if (args[0] === 'add-operator' || args[0] === 'remove-operator' || args[0] === 'operators') {
+  mkdirSync(DATA0, { recursive: true });
+  if (args[0] === 'operators') console.log(operatorNames(DATA0).join('\n') || 'No operators yet.');
+  else if (!args[1]) { console.error('Give the operator a name.'); process.exit(2); }
+  else if (args[0] === 'add-operator') {
+    const token = addOperator(DATA0, args[1]);
+    console.log('Operator ' + args[1] + '. Their token (shown once; give it to them privately):\n' + token);
+  } else console.log(removeOperator(DATA0, args[1]) ? 'Removed ' + args[1] + '.' : 'No operator called ' + args[1] + '.');
+  process.exit(0);
+}
 const flag = (n: string) => { const i = args.indexOf('--' + n); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
 const operator = flag('as');
 const reason = flag('reason') ?? '';
@@ -42,7 +60,7 @@ const [sid, seed, cmd, a, b] = args;
 if (!sid || !seed || !cmd) { console.error('usage: see the top of scripts/operator.ts'); process.exit(2); }
 const DATA = resolve(process.env.ALLQUERY_DATA ?? join(process.cwd(), 'data'));
 const shared = sid === 'world';
-const path = shared ? join(DATA, 'worlds', seed) : join(DATA, 'sessions', sid + '.json');
+const path = shared ? join(DATA, 'worlds', worldDir(seed)) : join(DATA, 'sessions', sid + '.json');
 let file = shared ? readWorld(path, seed) : JSON.parse(readFileSync(path, 'utf8'));
 const save = shared ? file : file.saves[seed];
 if (!save) { console.error('No world "' + seed + '" in that session.'); process.exit(1); }

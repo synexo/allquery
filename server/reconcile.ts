@@ -13,7 +13,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { conservation, type Delta, type Save } from '../engine/index.js';
-import { readWorld } from './worldstore.js';
+import { readWorld, worldsIn } from './worldstore.js';
 
 export interface ReconcileReport {
   sessions: number;
@@ -38,10 +38,8 @@ export function reconcile(dataDir: string): ReconcileReport {
     add(report.minted, c.minted);
     add(report.sunk, c.sunk);
   };
-  let seeds: string[] = [];
-  try { seeds = readdirSync(join(dataDir, 'worlds')); } catch { /* no shared worlds */ }
-  for (const seed of seeds) {
-    try { const w = readWorld(join(dataDir, 'worlds', seed), seed); if (w) check('shared world ' + seed, w.deltas); }
+  for (const { seed, dir: wd } of worldsIn(join(dataDir, 'worlds'))) {
+    try { const w = readWorld(wd, seed); if (w) check('shared world ' + seed, w.deltas); }
     catch (e) { report.problems.push('shared world ' + seed + ': ' + (e as Error).message); }
   }
   let files: string[] = [];

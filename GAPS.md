@@ -206,8 +206,10 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **Action durations and time dilation**: the clock has a rate hook; actions don't take time yet. Stage 7.
 - **Events trigger by the player's turn count**; they should trigger by world time or world state once worlds
   are shared.
-- **Operator console**: CLI only, and it edits files, so the server must be stopped first. A live console and a
-  web view that act on a running world are still to come.
+- **Operator console**: the live console (`/operator.html`) works on shared worlds; single-player sessions still need
+  the command line with the server stopped. Each change rebuilds the world as a pack reload does, which is fine for
+  a few changes an hour and slow for many. There is no map view, and operators have one level of power (no
+  read-only role).
 - **Moderation word list** is short and English-only; matching is whole words with common endings.
 - **Carrying capacity** is unlimited.
 - **Cross-browser golden** runs only in CI (Playwright browsers are not installed in every dev setup).

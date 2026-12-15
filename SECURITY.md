@@ -100,8 +100,14 @@ The key itself is never revealed; rotating it changes only secrets nobody has fo
 - Rate limit: 10 commands burst, 4 a second per session (per account token in shared worlds). Busy regions also
   ask clients to wait (`wait`), and a batch of commands counts each one against the limit. Request bodies over 64 KB are refused.
 - Kill switch: `ALLQUERY_DISABLE=verb,effect` switches a verb or event effect off without a deploy.
-- Operator actions (`npm run operator`) append to `<data>/audit.log` and never delete history: a revert or a
-  moderation is itself a delta.
+- Operator actions (`npm run operator`, and the live console at `/operator.html`) append to `<data>/audit.log` and
+  never delete history: a revert or a moderation is itself a delta. Console operators are named in
+  `<data>/operators.json` with only a hash of their token; the token is printed once (`add-operator`), goes only in
+  an `Authorization` header (never a URL or a cookie), stays in the browser tab's session storage, and stops working
+  the moment `remove-operator` runs. Console calls share the per-address rate limit; a change needs a reason.
+- World folders: players type seeds, so a seed never names a path. A plain name is its own folder under
+  `<data>/worlds`; anything with a separator, a leading or trailing dot, a reserved Windows name or a character a
+  file name can't hold is kept under a hash of the seed (`worldDir`, server/worldstore.ts).
 
 ## Reporting a vulnerability
 

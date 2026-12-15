@@ -8,7 +8,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { manualClock, newWorldSave, WORLD_FORMAT, type Delta, type WorldSave } from '../engine/index.js';
-import { createWorldStore, eachLine, readWorld, writeWorld, LEGACY, LOG, SNAPSHOT, STATE, WorldUnreadable } from '../server/worldstore.js';
+import { createWorldStore, eachLine, readWorld, worldDir, worldsIn, writeWorld, LEGACY, LOG, SNAPSHOT, STATE, WorldUnreadable } from '../server/worldstore.js';
 import { createWorlds } from '../server/worlds.js';
 import { reconcile } from '../server/reconcile.js';
 import { coreRegistry, coreSystems, TEST_KEY } from './lib/helpers.js';
@@ -230,3 +230,23 @@ describe('shared worlds on the server', () => {
     expect(reconcile(data).problems.join('\n')).toMatch(/shared world store-rec: .*spawned twice: gem/);
   });
 });
+
+describe('world folders', () => {
+  it('a seed never names a path: anything but a plain name is kept under a hash of it', () => {
+    for (const s of ['moss', 'my-world', 'Lantern_2', 'stör', 'a b']) expect(worldDir(s)).toBe(s);
+    for (const s of ['..', '../accounts', '..\\x', 'a/b', '.hidden', 'end.', 'CON', 'nul.txt', 'c:x', 'a\u0000b', ' pad', 'x'.repeat(65), 'seed-' + '0'.repeat(32)]) {
+      const d = worldDir(s);
+      expect(d, JSON.stringify(s)).toMatch(/^seed-[0-9a-f]{32}$/);
+      expect(worldDir(d)).not.toBe(d); // a typed seed can't land in another seed's hashed folder
+    }
+    expect(worldDir('../a')).not.toBe(worldDir('../b'));
+  });
+
+  it('every world is found again with its seed, hashed folders included', () => {
+    const root = tmp();
+    for (const s of ['plain', '../odd']) writeWorld(join(root, worldDir(s)), { ...newWorldSave(s), deltas: [delta(1)] });
+    expect(worldsIn(root).map((w) => w.seed).sort()).toEqual(['../odd', 'plain']);
+    expect(readWorld(worldsIn(root).find((w) => w.seed === '../odd')!.dir, '../odd')!.deltas).toHaveLength(1);
+  });
+});
+
