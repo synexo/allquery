@@ -1,0 +1,15 @@
+{
+  "name": "short help, topics and help all",
+  "seed": "allquery-1",
+  "steps": [
+    { "send": "look", "expect": ["torn note"] },
+    { "send": "help", "expect": ["Things to try", "Move: n, s, e, w, up, down.", "Here you could try: examine the", "help all for every command"], "expectNot": ["freight", "guild", "pvp"] },
+    { "send": "n", "expect": ["Maemela"] },
+    { "send": "help", "expect": ["Here you could try: talk"] },
+    { "send": "help people", "expect": ["People", "ask <person> about <topic>"], "expectNot": ["freight"] },
+    { "send": "help money", "expect": ["Money and work", "buy <thing>"] },
+    { "send": "help all", "expect": ["Every command", "Other players:", "freight"] },
+    { "send": "help burn", "expect": ["Burn works on things that are flammable"] },
+    { "send": "help nothing-like-this", "expect": ["There is no command or topic called"] }
+  ]
+}

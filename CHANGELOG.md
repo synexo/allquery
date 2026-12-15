@@ -33,6 +33,13 @@ Clearer maps.
   settlements are little houses and sites are diamonds.
 - Sample pages size each map picture to its cells.
 
+Shorter help.
+
+- **Help fits on a phone screen**: plain `help` now gives four short lines (look, move, carry, people), up to three
+  commands that would work where you stand (as taps), and how to see more. `help <topic>` lists one group of
+  commands (looking, moving, things, people, yourself, fighting, money, making, magic, the realm, other players, the
+  game), and `help all` gives every command, a line per group. `help <command>` is as before.
+
 Adventurers and watch mode.
 
 - **Torches can be lit** (packs/actions/v13-light.json, games at v13): `light torch` with a tinderbox or a flame you
