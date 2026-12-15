@@ -504,6 +504,11 @@ export function heeding(bot: Bot): Bot {
       const carry = msgs.flatMap((m) => (m.kind === 'text' && m.text.startsWith('You notice ') ? [m.text.slice(11).replace(/\.$/, '')] : [])).join(', ').split(/, | and /).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
       memo.carry = carry.join('|');
     }
+    if (msgs.some((m) => m.kind === 'scene')) {
+      const t = msgs.find((m) => m.kind === 'text' && m.style === 'title');
+      if (t?.kind === 'text') memo.room = t.text;
+      if (msgs.some((m) => m.kind === 'text' && m.style === 'npc' && /is here\./.test(m.text))) memo.npcRoom = memo.room; else delete memo.npcRoom;
+    }
     if (/^You take /m.test(all)) memo.carrying = ((memo.carrying ?? '') + ' ' + all.match(/^You take ([^.]+)/m)![1]).slice(-300);
     const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
     // the first reflection: keep the look, or change one thing about it
@@ -562,13 +567,15 @@ export function heeding(bot: Bot): Bot {
       if (title && title.kind === 'text') memo.room = title.text;
       const seen = new Set(list('looked'));
       const here = (memo.room ?? '') + ':';
-      const npc = msgs.some((m) => m.kind === 'text' && m.style === 'npc' && /is here\./.test(m.text));
+      // someone was here when it last looked (the last turn may have been something else, an examine)
+      const npc = msgs.some((m) => m.kind === 'text' && m.style === 'npc' && /is here\./.test(m.text)) || memo.npcRoom === memo.room;
       // the things named in the "You notice" line: the last word of each
       const notice = msgs.flatMap((m) => (m.kind === 'text' && /^(?:You notice |Fixed in place here: )/.test(m.text) ? [m.text] : [])).join(', ');
       const named = notice.replace(/(?:^|, )(?:You notice |Fixed in place here: )/g, ', ').replace(/^, /, '').replace(/\.(?:, |$)/g, ', ').split(/, | and /).filter(Boolean).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
       const fresh = [...new Set(named)].filter((n) => !seen.has(here + n) && !no.has('examine ' + n));
       const curious = npc && !seen.has(here + '@talk') ? '@talk' : fresh.length ? pick(s.r, fresh) : '';
-      if (curious && s.r() < 0.6) {
+      // someone here it hasn't spoken to: a person nearly always says hello before walking on
+      if (curious && s.r() < (curious === '@talk' ? 0.9 : 0.6)) {
         memo.looked = [...seen, here + curious].slice(-80).join('|');
         return send(curious === '@talk' ? 'talk' : 'examine ' + curious);
       }

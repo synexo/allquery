@@ -127,6 +127,9 @@ figure img{display:block;image-rendering:pixelated;border-radius:10px;background
 figure.scene{width:min(100%,384px)}
 figure.scene img,figure.map img{width:100%}
 figure.map{width:min(100%,384px)}
+.maps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-self:flex-start;max-width:100%}
+.maps figure,.maps pre{margin:0}
+.maps figure.map{width:min(60%,288px)!important}
 figure.closeup img,figure.portrait img{width:144px}
 figcaption{font-size:12px;color:var(--dim);margin-top:4px}
 details{font-size:13px;color:var(--dim);margin-top:4px}
@@ -199,7 +202,16 @@ async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>,
     const s = t.result.status;
     places.add(s.x + ',' + s.y + ',' + s.z);
     parts.push(`<p class="me" id="t${t.n + 1}"><small><a href="#t${t.n + 1}">${t.n + 1}</a></small>${esc(t.input)}</p>`);
-    for (const m of t.result.messages) {
+    const msgs = t.result.messages;
+    for (let i = 0; i < msgs.length; i++) {
+      const m = msgs[i]!;
+      // a map's picture and its text grid side by side, and the key and the line under it below both
+      const next = msgs[i + 1];
+      if (m.kind === 'art' && m.art.view === 'map' && next?.kind === 'text' && next.style === 'pre') {
+        parts.push('<div class="maps">' + messageHtml(m, pics) + messageHtml(next, pics) + '</div>');
+        i++;
+        continue;
+      }
       if (m.kind === 'scene') {
         const sc = m.scene as Scene4, src = pics.scene(sc).src;
         genre ??= sc.art4?.genre ?? null;
