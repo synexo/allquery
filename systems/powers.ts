@@ -28,7 +28,9 @@ import { isLocked } from './gear.js';
 import { draw } from '../engine/streams.js';
 import { realMsFor } from '../engine/clock.js';
 import { cap, list, an } from '../engine/text.js';
-import { pay, playerAccount, money, worth } from '../engine/economy.js';
+import { pay, playerAccount, money, worth, localCurrency } from '../engine/economy.js';
+/** Version 29: a coin from the purse can be offered at a shrine. */
+export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -473,6 +475,15 @@ function offerIt(c: GameContext, i: Intent, quiet: boolean): Line[] | null {
   const shrine = c.roomThings(c.key()).some((t) => t.tags.includes('shrine'));
   if (quiet && !shrine) return null;
   const words = i.object.length ? i.object : i.text.toLowerCase().split(/\s+to\s+/)[0]!.split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  // version 29: "offer coin" gives a coin from the purse, as a player would expect at a shrine
+  if (c.version >= COIN_OFFER_V && shrine && words.length && words.every((w) => /^(?:a|one|some|coins?|money|silver|gold)$/.test(w)) && words.some((w) => /^(?:coins?|money|silver|gold)$/.test(w))) {
+    const g0 = godFor(c, []);
+    if (!g0) return say('There is no god here to take it.');
+    const cur = localCurrency(c);
+    if (!pay(c, playerAccount(c.player.id), 'sink:offering', 1, cur, 'offering ' + g0.id)) return say('Your purse is empty.');
+    recordDeed(c, 'offer', g0.name);
+    return [{ t: 'text', s: 'You leave ' + money(1, cur) + ' at the shrine for ' + g0.name + '.' }, ...shift(c, g0, 0.5)];
+  }
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return say(r.err);
   const o = r.list[0]!.o;

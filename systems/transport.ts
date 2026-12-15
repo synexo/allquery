@@ -214,6 +214,8 @@ function travel(c: GameContext, i: Intent): Line[] {
 }
 
 /** Version 28: how far a walk looks for places you know (cells), and the most steps one travel on foot takes. */
+/** Version 29: a walk stops short of any creature ahead that would fight, not only a strong one, so the player chooses. */
+export const WARY_WALK_V = 29;
 export const WALK_REACH = 24, WALK_STEPS = 6;
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
@@ -243,7 +245,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
     const next = ex[dir]!.to!;
-    const foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour) && (odds(c, k) ?? 1) < 0.6);
+    const foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour) && (c.version >= WARY_WALK_V || (odds(c, k) ?? 1) < 0.6));
     if (foe) {
       const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'walk.ahead')?.options[0];
       const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;

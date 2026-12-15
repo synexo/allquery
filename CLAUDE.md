@@ -491,6 +491,12 @@ Read it all before changing anything. When you learn something the next session 
   picture's words name them, and they light the way (`lightHere`, never for `own`). A hook must only read.
 - **Descriptions**: from `PARA_V` what systems' `describe` adds is a second text line, not part of the first.
 
+## How the world works (stage 29, generator v29: no harm out of nowhere)
+
+- **Version gates** as before: games at `version >= 29`. Trap signs show from the surface too (`SIGN2_V`, `trap.sign2`
+  names the way in words); a walk stops short of any creature that would fight (`WARY_WALK_V`); "offer coin" at a shrine
+  pays one coin to `sink:offering` (`COIN_OFFER_V`). Anything new that can hurt on arrival needs a sign one room before.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -665,6 +671,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Towns, streets, staged scenes and the hour's sky | `tests/art.test.ts` | you add a genre (give it a townscape), change how towns are drawn or described, or what the sky does with the hour |
 | Provisions: food and drink in every shop of a new town | `tests/provisions.test.ts` | you add a genre with towns, a shop its townsfolk keep, or change what every shop sells |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
+| Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |

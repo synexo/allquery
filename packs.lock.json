@@ -1,5 +1,5 @@
 {
-  "version": 28,
+  "version": 29,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2092,6 +2092,7 @@
     "phrases/size.wary": "dda36c6d2fb1e9e4",
     "phrases/town.music": "760ebd717f51f770",
     "phrases/trap.sign": "df926158040b9a83",
+    "phrases/trap.sign2": "0bb9598346cb184c",
     "phrases/walk.ahead": "9ba88205558bb116",
     "phrases/wound.bad": "2a1a16db7711e179",
     "phrases/wound.bolt": "9f9e06c98eeebaf7",

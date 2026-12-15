@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 29,
+  "description": "Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down.",
+  "entries": [
+    {
+      "id": "trap.sign2",
+      "options": [
+        "Careful: the floor {dir} looks disturbed, as if something were set there.",
+        "Careful: there are scuff marks and a glint of wire {dir}.",
+        "Careful: something {dir} looks wrong. Go in slowly, or go another way."
+      ]
+    }
+  ]
+}

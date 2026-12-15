@@ -805,10 +805,13 @@ function present(c: GameContext): Line[] {
 
 /** Version 25: a trap shows a sign one room before it, so harm never comes out of nowhere (packs/text/aim-v25.json). */
 export const SIGN_V = 25;
+/** Version 29: signs on the surface too, and the way said in words. */
+export const SIGN2_V = 29;
 function trapSigns(c: GameContext): Line[] {
   if (c.version < SIGN_V) return [];
   const [x, y, z] = c.pos();
-  if (z >= 0) return [];
+  // version 29: on the surface too, so a trap just inside a cave mouth shows before you climb down
+  if (z >= 0 && c.version < SIGN2_V) return [];
   const ways: string[] = [];
   for (const [d, e] of Object.entries(c.world.exits(x, y, z))) {
     if (!e.to || e.blocked) continue;
@@ -816,6 +819,11 @@ function trapSigns(c: GameContext): Line[] {
     if (trapAt(c, to) && !trapState(c, to) && !c.player.traps?.[to]) { ways.push(d); (c.player.signs ??= {})[to] = 1; }
   }
   if (!ways.length) return [];
+  if (c.version >= SIGN2_V) {
+    const said: Record<string, string> = { n: 'to the north', s: 'to the south', e: 'to the east', w: 'to the west', u: 'up above', d: 'down below' };
+    const ph2 = c.registry.get<{ id: string; options: string[] }>('phrases', 'trap.sign2')?.options;
+    if (ph2) return [{ t: 'dim', s: pick(c.world.streamFor('trap', c.key(), 'sign'), ph2).replace('{dir}', list(ways.map((d) => said[d] ?? d))) }];
+  }
   const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'trap.sign')?.options;
   return ph ? [{ t: 'dim', s: pick(c.world.streamFor('trap', c.key(), 'sign'), ph).replace('{dir}', list(ways)) }] : [];
 }

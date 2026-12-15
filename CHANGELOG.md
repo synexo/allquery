@@ -3,6 +3,20 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v29
+
+No harm out of nowhere, and fewer bot repeats (sample review, round 5).
+
+- **Trap signs from the surface** (`SIGN2_V` in systems/society.ts, packs/text/signs-v29.json): a trap just inside a cave
+  mouth shows its sign before you climb down, and the way is said in words ("down below", "to the east").
+- **Walks stop short of any creature that would fight** (`WARY_WALK_V` in systems/transport.ts), not only a strong one:
+  the walk says what is ahead and how it sizes up, and the player chooses.
+- **A coin for the gods** (`COIN_OFFER_V` in systems/powers.ts): at a shrine, "offer coin" leaves one coin from the purse
+  (`sink:offering`).
+- The sample bots get away from a creature the game called too strong when it sets on them, read the version 29 signs,
+  forget refusals on arriving somewhere new, don't ask status, map, talk or where-is again for the same answer, and pay
+  upkeep only on a house they own. The review no longer counts a failed disarm as a fumble.
+
 ## Generator v28
 
 Fewer turns spent only stepping, and company on the road (sample review, round 4).

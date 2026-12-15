@@ -235,7 +235,7 @@ const worker: Bot = (s) => {
     if (/thirsty|parched|mouth is dry|thirst is desperate/i.test(text)) return pick(s.r, ['drink', 'buy water', 'buy drink', 'buy ale']);
     const x = s.r();
     if (x < 0.35) return 'work';
-    if (x < 0.45) return pick(s.r, ['home', 'buy house', 'pay upkeep', 'pay fine']);
+    if (x < 0.45) return pick(s.r, ['home', 'buy house', ...(/the key is yours/.test(lastText(s).join(' ')) || s.memo.house ? (s.memo.house = '1', ['pay upkeep']) : []), 'pay fine']);
     if (x < 0.55) return pick(s.r, ['news', 'standing', 'laws', 'read market board', 'read notice board', 'history']);
     if (x < 0.62) return pick(s.r, ['status', 'journal', 'wares']);
     if (x < 0.7 && s.exits.length) { s.memo.town = ''; return 'go ' + pick(s.r, s.exits); }
@@ -478,7 +478,7 @@ const delver: Bot = (s) => {
 
 
 /** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
-const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here |You already have )|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
+const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here |You already have |There is nobody here to |You owe nothing)|enough for one day|doesn't pay by the day|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want |^You are not (?:tired|hungry|thirsty) enough/m;
 /** Commands a heeding bot never takes from a cue or a suggestion: they leave the world or turn the tips off. */
 const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
 
@@ -495,6 +495,10 @@ export function heeding(bot: Bot): Bot {
     const memo = s.memo;
     const list = (k: string) => (memo[k] ?? '').split('|').filter(Boolean);
     const done = new Set(list('heeded'));
+    // what was refused in one place may work in the next: forget refusals on arriving somewhere new
+    const at = msgs.find((m) => m.kind === 'text' && m.style === 'title');
+    if (at?.kind === 'text' && memo.refRoom !== at.text) { memo.refRoom = at.text; delete memo.refused; }
+    if (/surely kill you|far too strong|too strong for you|hurt you badly/.test(all)) memo.lastWarn = all.match(/[^.\n]*(?:surely kill you|far too strong|too strong for you|hurt you badly)[^.\n]*/)![0]; else if (at?.kind === 'text') delete memo.lastWarn;
     if (memo.sent && REFUSED.test(all)) memo.refused = [...list('refused').slice(-15), memo.sent].join('|');
     const no = new Set(list('refused'));
     const send = (c: string, heeded = false) => {
@@ -549,6 +553,11 @@ export function heeding(bot: Bot): Bot {
     if (memo.sent?.startsWith('go ') && memo.turned !== memo.sent && /too dark to (?:see|make)/.test(all) && memo.went && s.exits.includes(back0[memo.went]!) && !/light/.test(memo.carrying ?? '') && s.r() < 0.8) {
       const b = back0[memo.went]!; memo.went = b; memo.turned = 'go ' + b; return send('go ' + b);
     }
+    // set on by something the game called too strong: a person gets away, not stand there and pray
+    if (/^Health \d+ of \d+/m.test(all) && /surely kill you|far too strong|too strong for you|hurt you badly/.test(memo.lastWarn ?? '') && !memo.sent?.startsWith('go ') && s.exits.length) {
+      const way = memo.went && s.exits.includes(back0[memo.went]!) ? back0[memo.went]! : pick(s.r, s.exits);
+      memo.went = way; return send('go ' + way);
+    }
     if (/badly hurt|barely stand/.test(all) && memo.sent !== 'rest' && s.r() < 0.7) return send(memo.went && s.exits.includes(back0[memo.went]!) && s.r() < 0.5 ? 'go ' + back0[memo.went]! : 'rest');
     // version 27: a creature that bolted one way: a hunter often follows it, and goes for it again there
     const fled = /It is gone to the (north|south|east|west)\./.exec(all);
@@ -569,7 +578,7 @@ export function heeding(bot: Bot): Bot {
     const there = /is here\. You could try: ((?:give [a-z' -]+ to|talk to) [a-z'-]+)/m.exec(all);
     if (there && !done.has(there[1]!) && s.r() < 0.9) return send(there[1]!, true);
     // a creature the game says is too strong: keep away from the way that leads to it for a while
-    if (/far too strong|surely kill you|hard fight for you|hurt you badly|You stop: /.test(all)) memo.fear = memo.turns ?? '0';
+    if (/far too strong|surely kill you|hard fight for you|hurt you badly/.test(all)) memo.fear = memo.turns ?? '0';
     const afraid = Number(memo.turns ?? 0) - Number(memo.fear ?? -99) < 12;
     const step = afraid ? null : /^You could try: go (\w+), toward /m.exec(all);
     const walkOn = afraid ? null : /, or (travel to [a-z' -]+?) in one go/im.exec(all);
@@ -598,10 +607,12 @@ export function heeding(bot: Bot): Bot {
     if (no.has(c)) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
     // a question it asked a moment ago gets the same answer: ask it again only now and then
     const recent = list('recent');
-    if (!c.startsWith('go ') && recent.includes(c) && s.r() < 0.8) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+    if (!c.startsWith('go ') && recent.includes(c) && (/^(?:inventory|status|map|journal|wares|pay |skills|talk|where is|gods|train|help)\b/.test(c) || s.r() < 0.8)) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
     memo.recent = [...recent, c].slice(-8).join('|');
     // a sign of a trap ahead (version 25): a careful player goes another way, or goes on and searches first
-    const sign = /^Careful: .*?the way ((?:north|south|east|west|up|down)(?:(?:, | and )(?:north|south|east|west|up|down))*)/m.exec(all);
+    // ("the way north and east" from version 25, "to the north and down below" from version 29)
+    const careful = /^Careful: .*$/m.exec(all)?.[0] ?? '';
+    const sign = careful ? [careful, [...careful.matchAll(/\b(north|south|east|west|up|down)\b/g)].map((m) => m[1]).join(', ')] as const : null;
     if (memo.searchNext) { delete memo.searchNext; return send('search'); }
     const go0 = /^go (\w+)$/.exec(c);
     if (sign && go0) {
