@@ -125,6 +125,21 @@ const AROUND: [number, number, string][] = [[0, 1, 'north'], [1, 0, 'east'], [0,
 
 /** The map in words, for players who listen rather than look: what lies each way, and the places they know of nearby. */
 /**
+ * What one place on the ground is, for the map: its glyph, its label in the key, and the words the line under the
+ * map uses for it. The map and that line both read it, so they never disagree (a town drawn north is a town said north).
+ */
+function cellAt(c: GameContext, x: number, y: number): { glyph: string; label: string; words: string } {
+  const W = c.world, v2 = c.version >= 2 && W.regionOf(x, y).v >= 2;
+  const set = v2 ? W.places.settlementAt(x, y) : null;
+  if (set) return { glyph: '#', label: 'a settlement', words: set.s.name };
+  if (v2 && W.places.roadAt(x, y)) return { glyph: '+', label: 'a road', words: 'a road' };
+  const site = W.siteAt(x, y);
+  if (site) return { glyph: 'o', label: 'a site', words: site.name.toLowerCase() };
+  const B = W.biomeDef(W.biomeAt(x, y));
+  return { glyph: B.glyph ?? '?', label: B.label.toLowerCase(), words: B.label.toLowerCase() };
+}
+
+/**
  * The rooms around you as text: two characters a room so the squares look
  * square, a frame and a north mark, cropped to what you have seen, with a key
  * that names only what is drawn. Above ground, the land; below, the rooms of
@@ -153,11 +168,8 @@ function textMap(c: GameContext): { rows: string[]; key: string[] } {
       }
       const near = Math.max(Math.abs(x - px), Math.abs(y - py)) <= 1;
       if (!c.player.seen[x + ',' + y + ',0'] && !near) { row.push(null); continue; }
-      const v2 = c.version >= 2 && W.regionOf(x, y).v >= 2;
-      if (v2 && W.places.settlementAt(x, y)) { row.push('#'); name('#', 'a settlement'); }
-      else if (v2 && W.places.roadAt(x, y)) { row.push('+'); name('+', 'a road'); }
-      else if (W.siteAt(x, y)) { row.push('o'); name('o', 'a site'); }
-      else { const B = W.biomeDef(W.biomeAt(x, y)), g = B.glyph ?? '?'; row.push(g); name(g, B.label.toLowerCase()); }
+      const cell = cellAt(c, x, y);
+      row.push(cell.glyph); name(cell.glyph, cell.label);
     }
     grid.push(row);
   }
@@ -175,13 +187,14 @@ function mapSummary(c: GameContext): string {
   const [px, py] = c.pos(), W = c.world, parts: string[] = [];
   const by = new Map<string, string[]>();
   for (const [dx, dy, word] of AROUND) {
-    const label = W.biomeDef(W.biomeAt(px + dx, py + dy)).label.toLowerCase();
+    const here = cellAt(c, px, py).words, cell = cellAt(c, px + dx, py + dy);
+    const label = cell.glyph === '#' && cell.words === here ? 'more of ' + here : cell.words;
     by.set(label, [...(by.get(label) ?? []), word]);
   }
   for (const [label, ways] of by) parts.push(ways.length === 4 ? label + ' all round' : label + ' to the ' + list(ways));
   let s = 'Around you: ' + list(parts) + '.';
   const seen = c.player.seen, known = c.player.known ?? {};
-  const places = W.places.near(px, py, 1).filter((e) => e.type !== 'history' && e.d > 0 && (known[e.id] || seen[e.x + ',' + e.y + ',0'])).slice(0, 3);
+  const places = W.places.near(px, py, 1).filter((e) => e.type !== 'history' && e.d > 0 && ![...by.keys()].some((l) => l === e.name || l === 'more of ' + e.name) && (known[e.id] || seen[e.x + ',' + e.y + ',0'])).slice(0, 3);
   if (places.length) s += ' ' + cap(list(places.map((e) => e.name + ', ' + distWord(e.d) + ' to the ' + compass(e.x - px, e.y - py)))) + '.';
   return s;
 }

@@ -54,7 +54,9 @@ export function headTo(s: BotState, ask: string): string | null {
     }
     if (best) s.memo.heading = (best[2] < 0 ? 'north' : best[2] > 0 ? 'south' : '') + (best[1] > 0 ? 'east' : best[1] < 0 ? 'west' : '');
   }
-  const told = lastText(s).join(' ').match(/to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
+  // what someone said, or the line under the map where it names a place ("Renso to the south"), not the land
+  const lines = lastText(s).map((l) => l.startsWith('Around you:') ? (/(?:: |, | and )(?:more of )?[A-Z][^,]*? to the (?:north|south|east|west)\b/.exec(l)?.[0] ?? '') : l);
+  const told = lines.join(' ').match(/to the (north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest|north|south|east|west)\b/);
   if (told) s.memo.heading = told[1]!.replace('-', '');
   if (!s.memo.heading && s.r() < 0.08) return pick(s.r, [ask, 'map', 'map', 'read ' + (s.nouns.find((n) => /note|map|book|sign|stone|letter/.test(n)) ?? 'note')]);
   const h = s.memo.heading;
