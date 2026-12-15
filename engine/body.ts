@@ -87,6 +87,8 @@ export interface Life {
   sick?: { disease: string; until: number; since: number };
   /** Traps they have spotted (room keys), so they step around them. */
   traps?: Record<string, 1>;
+  /** Version 25: rooms the player saw a sign of a trap before entering (they are on their guard there). */
+  signs?: Record<string, 1>;
   /** Facts of their own past they have discovered (backstory, home, kin). */
   past?: string[];
   /** The last room the tick looked at for traps and arrivals. */

@@ -2,12 +2,13 @@
 
 # Phrases
 
-Kind `phrases`: 35 entries. [All kinds](README.md).
+Kind `phrases`: 37 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
+| `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
@@ -24,6 +25,7 @@ Kind `phrases`: 35 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [aim.point](phrases.md#aim-point) |  | v25 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
@@ -59,6 +61,15 @@ Kind `phrases`: 35 entries. [All kinds](README.md).
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
+| [trap.sign](phrases.md#trap-sign) |  | v25 |
+
+<a id="aim-point"></a>
+
+### aim.point
+
+Since v25. Pack **core** (`packs/text/aim-v25.json`).
+
+- **options**: If it's work you want, {who}, {where}, has a trouble. Ask them., I've nothing for you, but {who}, {where}, could use a hand., Go and see {who}, {where}. They've a trouble they can't sort out alone.
 
 <a id="ask-unknown"></a>
 
@@ -339,3 +350,11 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: It is night, and the stars are out.
+
+<a id="trap-sign"></a>
+
+### trap.sign
+
+Since v25. Pack **core** (`packs/text/aim-v25.json`).
+
+- **options**: Careful: the floor the way {dir} looks disturbed, as if something were set there., Careful: there are scuff marks and a glint of wire the way {dir}., Careful: something about the way {dir} is wrong. Searching there first would be wise.

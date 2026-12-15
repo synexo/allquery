@@ -84,6 +84,7 @@ const guided: Bot = (s) => {
   if (tip.includes('examine') && s.nouns.length) return 'examine ' + pick(s.r, s.nouns);
   if (tip.includes('take') && s.nouns.length) return 'take ' + pick(s.r, s.nouns);
   if (tip.includes('read')) return 'read ' + (s.nouns.length ? pick(s.r, s.nouns) : 'note');
+  if (tip.includes('with status')) return 'status';
   if (tip.includes('inventory')) return 'inventory';
   if (tip.includes('map')) return 'map';
   if (tip.includes('where is')) return pick(s.r, ['where is the village', 'where is water', 'where is the market']);
@@ -458,7 +459,7 @@ const delver: Bot = (s) => {
 
 
 /** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
-const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here )|has no work for you|isn't here|doesn't want /m;
+const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here )|^Which [a-z -]+, the |has no work for you|isn't here|doesn't want /m;
 /** Commands a heeding bot never takes from a cue or a suggestion: they leave the world or turn the tips off. */
 const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
 
@@ -483,12 +484,33 @@ export function heeding(bot: Bot): Bot {
       // a person is named by their name (before the first comma), not by the words that describe them
       const shown = msgs.flatMap((m) => (m.kind !== 'text' ? [] : /^(?:You notice |Fixed in place here: )/.test(m.text) ? [m.text] : m.style === 'npc' ? [m.text.split(',')[0]!] : [])).join(' ').toLowerCase();
       s.nouns = s.nouns.filter((n) => new RegExp('\\b' + n.replace(/[^a-z0-9 -]/g, '') + '\\b').test(shown));
+      // what it could carry: the last word of each thing on the "You notice" line (not what is fixed in place)
+      const carry = msgs.flatMap((m) => (m.kind === 'text' && m.text.startsWith('You notice ') ? [m.text.slice(11).replace(/\.$/, '')] : [])).join(', ').split(/, | and /).map((x) => x.trim().split(/\s+/).pop()!.toLowerCase()).filter((x) => /^[a-z]+$/.test(x));
+      memo.carry = carry.join('|');
     }
+    if (/^You take /m.test(all)) memo.carrying = ((memo.carrying ?? '') + ' ' + all.match(/^You take ([^.]+)/m)![1]).slice(-300);
     const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
     // the first reflection: keep the look, or change one thing about it
     const look = opts.filter((o) => /^(?:keep my look|change my )/.test(o));
     if (look.length && !done.has('reflection')) { done.add('reflection'); return send(pick(s.r, look), true); }
     if (look.length && look.includes('keep my look') && !done.has('keep my look')) return send('keep my look', true);
+    // the game warns before the look is settled for good (version 23): a player who meant it says it again
+    if (/yours for good/.test(all) && !done.has('keep for good')) { done.add('keep for good'); return send('keep my look', true); }
+    // "Which flint, the grey flint or the sharp flint?": a person picks one
+    const which = /^Which ([a-z -]+), the ([a-z -]+?) or the ([a-z -]+)\?$/m.exec(all);
+    if (which && memo.sent && !done.has('which:' + memo.sent)) { done.add('which:' + memo.sent); return send(memo.sent.split(' ')[0] + ' ' + pick(s.r, [which[2]!, which[3]!])); }
+    // too dark to see, or badly hurt: a person turns back the way they came, or rests
+    const back0 = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u', north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' } as Record<string, string>;
+    if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && memo.went && s.exits.includes(back0[memo.went]!) && !/light/.test(memo.carrying ?? '') && s.r() < 0.8) {
+      const b = back0[memo.went]!; memo.went = b; return send('go ' + b);
+    }
+    if (/badly hurt|barely stand/.test(all) && memo.sent !== 'rest' && s.r() < 0.7) return send(memo.went && s.exits.includes(back0[memo.went]!) && s.r() < 0.5 ? 'go ' + back0[memo.went]! : 'rest');
+    // now and then a look at how it is doing, as a person glances at a health bar
+    const turnNo = Number(memo.turns ?? 0) + 1; memo.turns = String(turnNo);
+    if (turnNo % 23 === 0) return send('status');
+    // something it just looked at and could carry: a person often picks it up
+    const exam = /^examine (\w+)$/.exec(memo.sent ?? '');
+    if (exam && list('carry').includes(exam[1]!) && !no.has('take ' + exam[1]!) && !REFUSED.test(all) && s.r() < 0.6) return send('take ' + exam[1]!);
     // a line that says what to type
     for (const m of all.matchAll(/\b[Tt]ype ([a-z][a-z' ]{1,30}?)(?= to | and |,|\.|$)/g)) {
       const c = m[1]!.trim();
@@ -504,6 +526,19 @@ export function heeding(bot: Bot): Bot {
     const recent = list('recent');
     if (!c.startsWith('go ') && recent.includes(c) && s.r() < 0.8) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
     memo.recent = [...recent, c].slice(-8).join('|');
+    // a sign of a trap ahead (version 25): a careful player goes another way, or goes on and searches first
+    const sign = /^Careful: .*?the way ((?:north|south|east|west|up|down)(?:(?:, | and )(?:north|south|east|west|up|down))*)/m.exec(all);
+    if (memo.searchNext) { delete memo.searchNext; return send('search'); }
+    const go0 = /^go (\w+)$/.exec(c);
+    if (sign && go0) {
+      const short: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
+      const ways = sign[1]!.split(/, | and /), dir = short[go0[1]!] ?? go0[1]!;
+      if (ways.includes(dir)) {
+        const other = s.exits.filter((x) => !ways.includes(short[x] ?? x));
+        if (other.length && s.r() < 0.6) c = 'go ' + pick(s.r, other);
+        else memo.searchNext = '1';
+      }
+    }
     const move = /^go (\w+)$/.exec(c);
     if (move) {
       // curious before it leaves: a look at something new here, or a word with someone it hasn't met

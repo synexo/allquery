@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2033,6 +2033,7 @@
     "petitions/charter": "23b6a2aab932f757",
     "petitions/hearing": "7741114ad696cedf",
     "petitions/pardon": "bf25a4667f7d5cb0",
+    "phrases/aim.point": "18ab7a0b3faa6210",
     "phrases/ask.unknown": "ecc2ef106e225253",
     "phrases/ask.waking": "9c044d3870c3ff26",
     "phrases/dark.shapes": "ae5f1acdb5d86f2e",
@@ -2068,6 +2069,7 @@
     "phrases/phase.dawn": "c6624bf08bb876a0",
     "phrases/phase.dusk": "70917def347b8109",
     "phrases/phase.night": "52249c6f2defd0c7",
+    "phrases/trap.sign": "df926158040b9a83",
     "portals/fairy-ring": "f83480f068acf77c",
     "portals/jump-pad": "c3045de7ede96cea",
     "portals/rift-gate": "9ce6b1ba8fe37a66",

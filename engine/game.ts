@@ -138,6 +138,8 @@ export interface GameOptions {
 
 /** Version 22: things to carry are listed apart from what is fixed in place. */
 export const SCENERY_V = 22;
+/** Version 25: naming a thing by a whole word of its name picks it over things whose words only start the same. */
+export const WHOLE_WORD_V = 25;
 
 export function currentVersion(registry: Registry): number {
   return Math.max(CODE_GENERATOR_VERSION, registry.latest);
@@ -301,6 +303,8 @@ export function createGame(save: Save, opts: GameOptions) {
     if (words[0] === 'all' || words[0] === 'everything') return pool.length ? { list: pool, all: true } : { err: 'There is nothing here.', all: true };
     const phrase = words.join(' ');
     let m = pool.filter((s) => s.o.name.toLowerCase() === phrase || s.o.noun === phrase || s.o.name.toLowerCase() === 'the ' + phrase);
+    // version 25: a whole word of the name ("clock" in "clock tower") wins over the start of one ("clockwork bench")
+    if (!m.length && version >= WHOLE_WORD_V) m = pool.filter((s) => { const ws = s.o.name.toLowerCase().split(/[\s-]+/); return words.every((w) => ws.includes(w)); });
     if (!m.length) m = pool.filter((s) => { const nm = s.o.name.toLowerCase(); return words.every((w) => nm.split(/[\s-]+/).some((p) => p.startsWith(w) && w.length >= 2) || nm.includes(w)); });
     if (!m.length) return { err: 'You see no ' + phrase + ' here.' };
     if (m.length > 1) {

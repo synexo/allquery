@@ -3,6 +3,20 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v25
+
+Something to do, and fair warning.
+
+- **An aim for the first hour** (`AIM_V`, `needNear` in systems/quests.ts, `packs/text/aim-v25.json`): someone with
+  nothing to ask of a newcomer points them to the nearest neighbour (within `POINT_RANGE` rooms) who has a trouble,
+  and says where; "quests" with nothing taken on names that person too. Players used to wander a hundred turns with
+  nothing to do because nobody they met happened to have a need.
+- **A sign before a trap** (`SIGN_V` in systems/society.ts): underground, a room next to an unknown trap says
+  "Careful: ... the way north". A player who walks in anyway is on their guard (a better chance to stop short).
+- **A whole word wins** (`WHOLE_WORD_V` in engine/game.ts): "examine clock" means the clock tower, not the clockwork
+  bench; it used to ask "Which clock tower?".
+- The sample bot goes another way after a sign of a trap, or goes on and searches first.
+
 ## Generator v24
 
 Nights you can see by.

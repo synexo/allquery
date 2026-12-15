@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 25,
+  "description": "Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}).",
+  "entries": [
+    {
+      "id": "aim.point",
+      "options": [
+        "If it's work you want, {who}, {where}, has a trouble. Ask them.",
+        "I've nothing for you, but {who}, {where}, could use a hand.",
+        "Go and see {who}, {where}. They've a trouble they can't sort out alone."
+      ]
+    },
+    {
+      "id": "trap.sign",
+      "options": [
+        "Careful: the floor the way {dir} looks disturbed, as if something were set there.",
+        "Careful: there are scuff marks and a glint of wire the way {dir}.",
+        "Careful: something about the way {dir} is wrong. Searching there first would be wise."
+      ]
+    }
+  ]
+}
