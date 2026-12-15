@@ -456,12 +456,61 @@ const delver: Bot = (s) => {
 };
 
 
+/** Answers that refuse a command: a careful player doesn't send the same command again straight away. */
+const REFUSED = /^(?:You see no |You aren't carrying |You don't have |I don't know |There is no |There's no |Nobody here |You can't |You cannot |You have nothing |You have no |Nothing here )|has no work for you|isn't here|doesn't want /m;
+/** Commands a heeding bot never takes from a cue or a suggestion: they leave the world or turn the tips off. */
+const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
+
+/**
+ * Sample sessions: a bot that heeds what the game tells it, as a careful newcomer would. It answers the first
+ * reflection, does what a "Type ... to" line offers (once each), now and then taps a suggestion, uses only words
+ * for things it was shown (the "You notice" list and the people here), and doesn't send a command again that the
+ * game just refused. Everything else is the bot's own choice.
+ */
+export function heeding(bot: Bot): Bot {
+  return (s) => {
+    const msgs = s.last?.messages ?? [];
+    const all = lastText(s).join('\n');
+    const memo = s.memo;
+    const list = (k: string) => (memo[k] ?? '').split('|').filter(Boolean);
+    const done = new Set(list('heeded'));
+    if (memo.sent && REFUSED.test(all)) memo.refused = [...list('refused').slice(-15), memo.sent].join('|');
+    const no = new Set(list('refused'));
+    const send = (c: string, heeded = false) => { if (heeded) { done.add(c); memo.heeded = [...done].slice(-40).join('|'); } memo.sent = c; return c; };
+    // only words for what it was shown: the things it notices and the people here
+    if (msgs.some((m) => m.kind === 'scene')) {
+      const shown = msgs.filter((m) => m.kind === 'text' && (/^You notice /.test(m.text) || m.style === 'npc')).map((m) => (m.kind === 'text' ? m.text : '')).join(' ').toLowerCase();
+      s.nouns = s.nouns.filter((n) => shown.includes(n));
+    }
+    const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
+    // the first reflection: keep the look, or change one thing about it
+    const look = opts.filter((o) => /^(?:keep my look|change my )/.test(o));
+    if (look.length && !done.has('reflection')) { done.add('reflection'); return send(pick(s.r, look), true); }
+    // a line that says what to type
+    for (const m of all.matchAll(/\b[Tt]ype ([a-z][a-z' ]{1,30}?)(?= to | and |,|\.|$)/g)) {
+      const c = m[1]!.trim();
+      if (!done.has(c) && !no.has(c) && !NOT_HEEDED.test(c)) return send(c, true);
+    }
+    // a suggestion, now and then
+    const fresh = opts.filter((o) => !done.has(o) && !no.has(o));
+    if (fresh.length && s.r() < 0.5) return send(pick(s.r, fresh), true);
+    let c = bot(s);
+    for (let i = 0; i < 4 && no.has(c); i++) c = bot(s);
+    if (no.has(c)) c = s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
+    return send(c);
+  };
+}
+
 export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver, adventurer };
 
 export interface SimOptions {
   registry: Registry;
   systems: System[];
   seed: string;
+  /** Sample sessions: the bot heeds the game's cues (see heeding()). */
+  heed?: boolean;
+  /** The world hour the run starts at (default 6, dawn of the first day): later starts show other times of day. */
+  startHour?: number;
   /** Called after every turn with the command and the text it got back (for debugging a bot). */
   trace?: (turn: number, input: string, text: string, memo?: Record<string, string>) => void;
   /** Called after every turn with the command and everything the player was shown (sample sessions record these). */
@@ -637,10 +686,11 @@ function opsOf(save: Save | null): Record<string, number> {
 export async function simulate(o: SimOptions): Promise<SimReport> {
   const failures: string[] = [];
   const fail = (m: string) => { if (failures.length < 50) failures.push(m); };
-  const bot = BOTS[o.bot];
+  const bot = BOTS[o.bot] && o.heed ? heeding(BOTS[o.bot]!) : BOTS[o.bot];
   if (!bot) throw new Error('No bot "' + o.bot + '". Bots: ' + Object.keys(BOTS).join(', '));
   const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, hazards: hazardWords(o.registry) };
   const clock = manualClock();
+  if (o.startHour !== undefined) clock.advance(realMsFor((((o.startHour - 6) % 24) + 24) % 24 * 60));
   let saved: Save | null = null;
   let send: (s: string) => Promise<TurnResult>;
   let core: ReturnType<typeof createSessionCore> | null = null;
