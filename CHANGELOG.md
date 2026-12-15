@@ -25,9 +25,11 @@ Sample players that pay attention.
 - **Sample sessions heed the game** (tools/sim.ts `heeding()`, `SimOptions.heed`): the bots in the sample pages answer
   the first reflection, type what a line tells them to type, tap a suggestion now and then, look at what they notice
   and talk to who is there before they walk on, don't turn straight back the way they came, don't ask the same thing
-  over and over, and stop repeating a command the game refused. Other sims are unchanged.
+  over and over, and stop repeating a command the game refused. A bot keeping to a heading it was given still turns
+  back when told to, and a bot names a person by their name, not by the words that describe them. The courtier keeps
+  to town.
 - **Different times of day** (`SimOptions.startHour`, `hour` on each sample): each sample starts at its own hour, so
-  the pages show morning, noon, evening and night skies. The sample window also counts walking against itself, and
+  the pages show morning, noon, evening and night skies. The sample window counts each step against itself, and
   favours turns with people, news and light over turns spent walking in the dark. The blurbs say what each page shows.
 
 Tidier sample pages.

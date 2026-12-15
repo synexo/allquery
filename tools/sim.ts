@@ -326,11 +326,12 @@ const courtier: Bot = (s) => {
   const text = lastText(s).join(' ');
   const seat = text.match(/court of [A-Z][\w' -]+ sits in ([A-Z][\w' -]+?)\./);
   if (seat) s.memo.seat = seat[1]!;
-  if (/is here\.|square|heart of|court/i.test(text) && s.r() < 0.6) {
+  // a courtier keeps to town: the streets of a v19 town say whose town it is ("This is Tibash, a port...")
+  if (/is here\.|square|heart of|court|houses of|this is [a-z' -]+, an? /i.test(text) && s.r() < 0.85) {
     return pick(s.r, ['court', 'assassinate the ruler', 'claim the throne', 'abdicate', 'take seal', 'legends', 'holidays', 'titles', 'compose song', 'compose a poem about the sea', 'spread rumour that the queen is ill', 'deface', 'hire', 'tame', 'companions', 'feed', 'dismiss', 'disguise', 'go by Ash', 'tongues', 'news', 'history', 'standing']);
   }
   const go = headTo(s, s.memo.seat ? 'where is ' + s.memo.seat : pick(s.r, ['court', 'where is the village']));
-  if (go && s.r() < 0.7) return go;
+  if (go && s.r() < 0.85) return go;
   const x = s.r();
   if (x < 0.1) return pick(s.r, ['tame', 'companions', 'feed', 'tongues', 'body', 'brews', 'scribe', 'augment']);
   return s.exits.length ? 'go ' + pick(s.r, s.exits) : 'look';
@@ -479,8 +480,9 @@ export function heeding(bot: Bot): Bot {
     const send = (c: string, heeded = false) => { if (heeded) { done.add(c); memo.heeded = [...done].slice(-40).join('|'); } memo.sent = c; return c; };
     // only words for what it was shown: the things it notices and the people here
     if (msgs.some((m) => m.kind === 'scene')) {
-      const shown = msgs.filter((m) => m.kind === 'text' && (/^You notice /.test(m.text) || m.style === 'npc')).map((m) => (m.kind === 'text' ? m.text : '')).join(' ').toLowerCase();
-      s.nouns = s.nouns.filter((n) => shown.includes(n));
+      // a person is named by their name (before the first comma), not by the words that describe them
+      const shown = msgs.flatMap((m) => (m.kind !== 'text' ? [] : /^You notice /.test(m.text) ? [m.text] : m.style === 'npc' ? [m.text.split(',')[0]!] : [])).join(' ').toLowerCase();
+      s.nouns = s.nouns.filter((n) => new RegExp('\\b' + n.replace(/[^a-z0-9 -]/g, '') + '\\b').test(shown));
     }
     const opts = msgs.flatMap((m) => (m.kind === 'text' && m.options?.length ? m.options : [])).filter((o) => !NOT_HEEDED.test(o));
     // the first reflection: keep the look, or change one thing about it
@@ -522,7 +524,8 @@ export function heeding(bot: Bot): Bot {
       // and it doesn't turn straight back the way it came, unless there is no other way
       const back = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u', north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' } as Record<string, string>;
       const others = s.exits.filter((x) => x !== back[memo.went ?? '']);
-      if (move[1] === back[memo.went ?? ''] && others.length && s.r() < 0.8) c = 'go ' + pick(s.r, others);
+      // (a bot keeping to a heading someone gave it goes where it was told)
+      if (!memo.heading && move[1] === back[memo.went ?? ''] && others.length && s.r() < 0.8) c = 'go ' + pick(s.r, others);
       memo.went = /^go (\w+)$/.exec(c)![1]!;
     }
     return send(c);

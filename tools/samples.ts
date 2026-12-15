@@ -50,7 +50,7 @@ export const SAMPLES: SampleDef[] = [
     blurb: 'A would-be mage in the nuclear wastes, at nightfall, who learns spells, prays to the gods and casts.' },
   { slug: 'going-down', title: 'Going down', seed: 'copper', bot: 'delver', played: 400, shown: 100, hour: 15,
     blurb: 'A delver in a sword-and-sorcery land who asks the way to a dungeon, loots what they find and fights what they meet.' },
-  { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 400, shown: 100, hour: 17,
+  { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 100, shown: 100, hour: 17,
     blurb: 'A would-be courtier on a pirate coast who roams the harbour town and its wilds, learns the tongues there and tries brews.' },
 ];
 
@@ -83,7 +83,7 @@ export function liveliest(turns: Turn[], shown: number): number {
     const places = new Set(win.map((t) => t.result.status.x + ',' + t.result.status.y + ',' + t.result.status.z));
     const steps = win.filter((t) => MOVE.test(t.input.trim())).length;
     const score = acts.size + 2 * verbs.size - 3 * win.filter(fumbled).length + 2 * win.filter(talked).length
-      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - steps / 2 - Math.max(0, steps - 2 * places.size);
+      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - steps - Math.max(0, steps - 2 * places.size);
     if (score > bestScore) { best = s; bestScore = score; }
   }
   return best;
