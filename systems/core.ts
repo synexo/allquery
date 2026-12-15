@@ -198,25 +198,94 @@ function ruleHelp(c: GameContext, verb: string): string[] {
     + ': ' + (r.effect.becomes ? 'it becomes ' + r.effect.becomes : r.effect.state ? 'it becomes ' + c.registry.get<import('../engine/types.js').StateDef>('states', r.effect.state)?.word : 'it changes') + (r.effect.yields?.length ? ', and you get ' + list(r.effect.yields.map((k) => an(k))) : '') + '.');
 }
 
-/** Help is generated from the verbs and action rules in the packs, so new packs document themselves. */
+/**
+ * Help topics: which verbs belong together. A verb a later pack adds and no
+ * topic names lands under "more", so new packs still document themselves.
+ */
+const HELP_TOPICS: [id: string, title: string, verbs: string[]][] = [
+  ['looking', 'Looking around', ['look', 'examine', 'read', 'search', 'map', 'where', 'locate', 'time', 'wait', 'remember']],
+  ['moving', 'Getting about', ['go', 'climb', 'enter', 'ride', 'dismount', 'refuel', 'travel', 'traverse']],
+  ['things', 'Things you carry', ['take', 'drop', 'inventory', 'open', 'close', 'use', 'wear', 'wield', 'remove', 'unlock', 'lock', 'give', 'eat', 'drink', 'throw', 'burn', 'cut', 'break', 'light', 'douse', 'fill', 'empty']],
+  ['people', 'People', ['talk', 'ask', 'quests', 'accept', 'hire', 'tame', 'feed', 'dismiss', 'companions', 'tongues', 'goby', 'disguise']],
+  ['yourself', 'Yourself', ['status', 'journal', 'sleep', 'body', 'augment', 'age', 'reflect', 'reshape', 'keep', 'vow', 'train', 'titles', 'standing']],
+  ['fighting', 'Fighting and stealth', ['attack', 'shoot', 'flee', 'sneak', 'steal', 'disarm', 'set', 'fire', 'hull', 'guard', 'pvp', 'duel', 'yield']],
+  ['money', 'Money and work', ['wares', 'buy', 'sell', 'work', 'pay', 'bounties', 'collect', 'account', 'deposit', 'withdraw', 'borrow', 'repay', 'fence', 'convert', 'goods', 'freight', 'load', 'unload', 'sabotage']],
+  ['making', 'Making, farming and homes', ['make', 'recipes', 'scribe', 'brews', 'plant', 'water', 'harvest', 'crops', 'home', 'repair', 'demolish', 'homerules', 'key', 'unkey', 'handover', 'connect', 'disconnect', 'power', 'breed', 'summon', 'animate', 'recharge', 'carve', 'name']],
+  ['magic', 'Spells and gods', ['cast', 'spells', 'study', 'hack', 'wish', 'pray', 'offer', 'insult', 'gods', 'prophecy']],
+  ['realm', 'The realm and its news', ['news', 'laws', 'history', 'legends', 'holidays', 'songs', 'spread', 'compose', 'deface', 'war', 'enlist', 'armies', 'march', 'court', 'claim', 'assassinate', 'abdicate', 'honours', 'advance', 'stand', 'propose']],
+  ['players', 'Other players', ['who', 'say', 'shout', 'emote', 'tell', 'reply', 'ignore', 'unignore', 'post', 'invite', 'ginvite', 'join', 'quit', 'psay', 'gsay', 'fellows', 'loot', 'promote', 'demote', 'tithe', 'draw', 'gclaim', 'trade', 'petition']],
+  ['game', 'The game itself', ['help', 'alias', 'hints', 'report']],
+];
+
+/** The topics this game has verbs for, each with its verbs in topic order; unplaced verbs go under "more". */
+function helpTopics(verbs: VerbDef[]): { id: string; title: string; verbs: VerbDef[] }[] {
+  const byId = new Map(verbs.map((v) => [v.id, v]));
+  const placed = new Set<string>();
+  const out = HELP_TOPICS.map(([id, title, ids]) => {
+    const vs = ids.map((x) => byId.get(x)).filter((v): v is VerbDef => !!v);
+    vs.forEach((v) => placed.add(v.id));
+    return { id, title, verbs: vs };
+  });
+  out.push({ id: 'more', title: 'More', verbs: verbs.filter((v) => !placed.has(v.id)) });
+  return out.filter((t) => t.verbs.length);
+}
+
+/** A few commands that would do something here and now, named with what is here. */
+function helpHere(c: GameContext): string[] {
+  const out: string[] = [];
+  const a = c.actorHere();
+  if (a?.person) out.push('talk');
+  if (a && shopOf(c, a)) out.push('wares');
+  const thing = c.lightHere() !== 'dark' ? c.roomThings(c.key()).find((o) => o.portable) ?? c.roomThings(c.key())[0] : undefined;
+  if (thing) out.push('examine the ' + thing.name);
+  if (!out.length) out.push('map');
+  return out.slice(0, 3);
+}
+
+/**
+ * Help is generated from the verbs and action rules in the packs, so new packs
+ * document themselves. Plain help is short enough for a phone screen: the few
+ * commands everyone needs, a few that work here, and the topics; "help all",
+ * "help <topic>" and "help <command>" say more.
+ */
 function help(c: GameContext, i: Intent): Line[] {
   const verbs = c.parser.verbs.filter((v) => v.help && !v.meta);
   const want = i.object.join(' ');
+  const rules = new Set(c.registry.all<ActionDef>('actions').map((r) => r.verb));
+  const topics = helpTopics(verbs);
+  const usage = (v: VerbDef) => v.help!;
+  if (want === 'all' || want === 'everything' || want === 'commands') {
+    const out: Line[] = [{ t: 'title', s: 'Every command' }];
+    for (const t of topics) out.push({ t: 'text', s: t.title + ': ' + list(t.verbs.map(usage)) + '.' });
+    out.push({ t: 'dim', s: 'Directions: n, s, e, w, up, down. seed <word> starts a different world; reset forgets your changes to this one.' });
+    return out;
+  }
+  const topic = want ? topics.find((t) => t.id === want || t.id === want + 's' || t.title.toLowerCase() === want) : undefined;
+  if (topic) {
+    const out: Line[] = [{ t: 'title', s: topic.title }];
+    for (const v of topic.verbs) out.push({ t: 'text', s: usage(v) });
+    if (topic.verbs.some((v) => rules.has(v.id))) out.push({ t: 'dim', s: 'Type help and a command, such as help burn, to see what it works on.' });
+    return out;
+  }
   if (want) {
     const v = verbs.find((x) => x.id === want || x.words.includes(want));
-    if (!v) return say('text', 'There is no command called ' + want + '. Type help to see them all.');
+    if (!v) return say('text', 'There is no command or topic called ' + want + '. Type help to see the topics.');
     const out: Line[] = [{ t: 'title', s: v.help! }, { t: 'text', s: 'You can also say: ' + list(v.words.map((w) => '"' + w + '"')).replace(' and ', ' or ') + '.' }];
     for (const r of ruleHelp(c, v.id)) out.push({ t: 'text', s: r });
     return out;
   }
-  const rules = new Set(c.registry.all<ActionDef>('actions').map((r) => r.verb));
-  const plain = verbs.filter((v) => !rules.has(v.id)).map((v) => v.help!);
+  const has = (id: string) => verbs.some((v) => v.id === id);
   const out: Line[] = [
-    { t: 'title', s: 'Things you can try' },
-    { t: 'text', s: list(plain) + '. Directions: n, s, e, w, up, down.' },
+    { t: 'title', s: 'Things to try' },
+    { t: 'text', s: 'Look: look, examine <thing>' + (has('map') ? ', map' : '') + '.' },
+    { t: 'text', s: 'Move: n, s, e, w, up, down.' },
+    { t: 'text', s: 'Carry: take <thing>, drop <thing>, inventory.' },
+    { t: 'text', s: 'People: talk, ask <person> about <topic>.' },
   ];
-  if (c.version >= 2 && rules.size) out.push({ t: 'text', s: 'Things you can do to things: ' + list(verbs.filter((v) => rules.has(v.id)).map((v) => v.help!)) + '. Type help and a command, such as help burn, to see what it works on.' });
-  out.push({ t: 'dim', s: 'seed <word> starts a different world. reset forgets your changes to this one.' });
+  const here = helpHere(c);
+  out.push({ t: 'suggest', s: 'Here you could try: ' + list(here).replace(/ and ([^,]*)$/, ' or $1') + '.', opts: here });
+  const more = topics.filter((t) => t.id !== 'game');
+  out.push({ t: 'dim', s: 'More: help and a topic (' + list(more.map((t) => t.id)).replace(/ and ([^,]*)$/, ' or $1') + '), or help all for every command.' });
   return out;
 }
 
