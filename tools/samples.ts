@@ -32,24 +32,26 @@ export interface SampleDef {
   /** Turns played, and how many of them the page shows. */
   played: number;
   shown: number;
+  /** The world hour the session starts at, so the pages show different times of day. */
+  hour: number;
 }
 
 /** The sessions on the site. Change a seed or a bot here to get a fresh adventure. */
 export const SAMPLES: SampleDef[] = [
-  { slug: 'first-hour', title: 'A first hour', seed: 'allquery-1', bot: 'guided', played: 100, shown: 100,
-    blurb: 'A newcomer who reads only the text, follows the tips and taps the suggestions, waking in a steam-age country.' },
-  { slug: 'making-a-start', title: 'Making a start', seed: 'river', bot: 'adventurer', played: 400, shown: 100,
-    blurb: 'A goal-driven player in a cyberpunk country: keeping fed, finding work, taking on bounties and what people need.' },
-  { slug: 'market-day', title: 'Market day', seed: 'hollow', bot: 'trader', played: 400, shown: 100,
-    blurb: 'A trader in a green, sun-powered country who picks things up, finds the shops, buys, sells and learns a trade.' },
-  { slug: 'a-working-life', title: 'A working life', seed: 'violet', bot: 'worker', played: 400, shown: 100,
-    blurb: 'A worker in a wild country town who takes jobs, pays their way, reads the news and learns the local laws.' },
-  { slug: 'gods-and-spells', title: 'Gods and spells', seed: 'lantern', bot: 'mage', played: 400, shown: 100,
-    blurb: 'A would-be mage in the nuclear wastes who learns spells, prays to the gods, casts and walks strange ways.' },
-  { slug: 'going-down', title: 'Going down', seed: 'copper', bot: 'delver', played: 400, shown: 100,
-    blurb: 'A delver in a land of myth who asks the way to a dungeon, lights a lamp, unlocks doors and fights what lives below.' },
-  { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 400, shown: 100,
-    blurb: 'A would-be courtier on a pirate coast who tames a companion, composes songs, spreads word of their deeds and courts favour.' },
+  { slug: 'first-hour', title: 'A first hour', seed: 'allquery-1', bot: 'guided', played: 100, shown: 100, hour: 8,
+    blurb: 'A newcomer who reads only the text, follows the tips and taps the suggestions, starting out in a steam-age town.' },
+  { slug: 'making-a-start', title: 'Making a start', seed: 'river', bot: 'adventurer', played: 400, shown: 100, hour: 10,
+    blurb: 'A goal-driven player on the edge of a cyberpunk country: searching for supplies, asking the way to town and looking for work.' },
+  { slug: 'market-day', title: 'Market day', seed: 'hollow', bot: 'trader', played: 400, shown: 100, hour: 12,
+    blurb: 'A trader in a green, sun-powered country who gathers what they find, sells it in town, buys and loads freight.' },
+  { slug: 'a-working-life', title: 'A working life', seed: 'violet', bot: 'worker', played: 400, shown: 100, hour: 7,
+    blurb: 'A worker in a walled scrap town of the wastes who takes jobs, talks to the locals, sleeps it off and saves for a house.' },
+  { slug: 'gods-and-spells', title: 'Gods and spells', seed: 'lantern', bot: 'mage', played: 400, shown: 100, hour: 19,
+    blurb: 'A would-be mage in the nuclear wastes, at nightfall, who learns spells, prays to the gods and casts.' },
+  { slug: 'going-down', title: 'Going down', seed: 'copper', bot: 'delver', played: 400, shown: 100, hour: 15,
+    blurb: 'A delver in a sword-and-sorcery land who asks the way to a dungeon, loots what they find and fights what they meet.' },
+  { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 100, shown: 100, hour: 17,
+    blurb: 'A would-be courtier on a pirate coast who roams the harbour town and its wilds, learns the tongues there and tries brews.' },
 ];
 
 export interface Turn { n: number; input: string; result: TurnResult }
@@ -58,8 +60,17 @@ const MOVE = /^(?:go\s+)?(?:n|s|e|w|u|d|north|south|east|west|up|down)$/i;
 /** Answers that mean the bot fumbled (a word picked out of the scenery, a command half typed): a page with many is no fun. */
 const FUMBLE = /^(?:You see no |You aren't carrying |I don't know the word|What do you mean|\w+ what\?$|Convert how much|You have no home here)/;
 const fumbled = (t: Turn) => t.result.messages.some((m) => m.kind === 'text' && FUMBLE.test(m.text));
+/** Someone speaks: a person's words, not just that they are here. */
+const talked = (t: Turn) => t.result.messages.some((m) => m.kind === 'text' && m.style === 'npc' && !/ is here\.$| is waiting /.test(m.text));
+/** Something happens: an event, coin changing hands, a fight, something learned or made. */
+const happened = (t: Turn) => t.result.messages.some((m) => m.kind === 'text' && (m.style === 'event' || /\b(?:coin|coins|you (?:buy|sell|earn|learn|make|strike|hit|kill|tame|cast|pray)|wages?|bounty|you take on)\b/i.test(m.text)));
+/** A view too dark to see anything in. */
+const dark = (t: Turn) => t.result.messages.some((m) => m.kind === 'text' && /too dark to see|pitch dark|can't see a thing/i.test(m.text));
 
-/** The window of `shown` turns (after the opening) with the fewest plain steps and the most kinds of command. */
+/**
+ * The window of `shown` turns (after the opening) that shows the most of the game: the most kinds of command,
+ * people talking, things happening and new places, with few fumbles, dark views or walks back and forth.
+ */
 export function liveliest(turns: Turn[], shown: number): number {
   const rest = turns.length - 1;
   if (rest <= shown) return 1;
@@ -69,7 +80,10 @@ export function liveliest(turns: Turn[], shown: number): number {
     const verbs = new Set(win.map((t) => t.input.split(/\s+/)[0]!.toLowerCase()));
     // distinct commands, so a bot repeating the same few things in a loop doesn't look lively
     const acts = new Set(win.map((t) => t.input.trim().toLowerCase()).filter((i) => !MOVE.test(i)));
-    const score = acts.size + 2 * verbs.size - 3 * win.filter(fumbled).length;
+    const places = new Set(win.map((t) => t.result.status.x + ',' + t.result.status.y + ',' + t.result.status.z));
+    const steps = win.filter((t) => MOVE.test(t.input.trim())).length;
+    const score = acts.size + 2 * verbs.size - 3 * win.filter(fumbled).length + 2 * win.filter(talked).length
+      + 2 * win.filter(happened).length - 2 * win.filter(dark).length + places.size - steps - Math.max(0, steps - 2 * places.size);
     if (score > bestScore) { best = s; bestScore = score; }
   }
   return best;
@@ -171,7 +185,7 @@ export interface BuiltSample { def: SampleDef; html: string; thumb: string | nul
 /** Plays one sample and writes its page. */
 async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string): Promise<BuiltSample> {
   const turns: Turn[] = [];
-  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, record: (n, input, result) => { turns.push({ n, input, result }); } });
+  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, heed: true, startHour: def.hour, record: (n, input, result) => { turns.push({ n, input, result }); } });
   if (report.failures.length) throw new Error('Sample "' + def.slug + '" broke the game: ' + report.failures.join('; '));
   const start = liveliest(turns, def.shown);
   const shown = start === 1 ? turns.slice(0, def.shown) : [turns[0]!, ...turns.slice(start, start + def.shown)];
