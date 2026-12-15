@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 27,
+  "description": "Version 27: small animals and deer drawn as themselves, not as one shared shape: a hare with long ears, a rat with its tail, a deer with antlers, a beetle with its legs.",
+  "entries": [
+    {
+      "id": "creature:hare",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..11......",
+        "..121.....",
+        "..121.....",
+        ".1k22.....",
+        ".22222....",
+        ".222222...",
+        ".2222222..",
+        "..33.33..."
+      ],
+      "kinds": [
+        "hare"
+      ]
+    },
+    {
+      "id": "creature:rat",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..........",
+        "..........",
+        ".......1..",
+        ".k22222.1.",
+        "2222222...",
+        ".222222.33",
+        "..3..3...3",
+        ".........."
+      ],
+      "kinds": [
+        "rad-rat"
+      ]
+    },
+    {
+      "id": "creature:deer",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "1.1.......",
+        ".111......",
+        "..1k2.....",
+        "..222.....",
+        "...2222222",
+        "...2222222",
+        "...2.2..2.",
+        "...3.3..3."
+      ],
+      "kinds": [
+        "deer"
+      ]
+    },
+    {
+      "id": "creature:beetle",
+      "kit": "creature",
+      "w": 10,
+      "h": 8,
+      "rows": [
+        "..........",
+        "..........",
+        "..k....k..",
+        "...k11k...",
+        "..122221..",
+        ".k222222k.",
+        "..k2kk2k..",
+        ".k..kk..k."
+      ],
+      "kinds": [
+        "blight-beetle"
+      ]
+    }
+  ]
+}

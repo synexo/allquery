@@ -3,6 +3,25 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v27
+
+Something to hunt, and fights you can follow (sample review, round 3).
+
+- **Gentle game near towns** (`COMMONS_V`, `COMMONS` in engine/creatures.ts): new regions draw extra wary and curious
+  creatures (hares, deer, crows) on a stream of their own, so there is something to hunt within a walk of any town.
+  Nothing hostile is added, so a sanctuary stays safe. In round 2, six of seven samples met nothing to fight.
+- **Fights you can follow** (`FIGHT_V`, `packs/text/fight-v27.json`): a blow that doesn't kill says how the creature is
+  ("The deer is bleeding now."), and a wary creature does what its sizing-up said: struck at and still standing, it runs
+  to a neighbouring room, and the player is told which way, so they can follow it.
+- **Animals drawn as themselves** (`CREATURE_ART_V` in engine/art/kit.ts, `packs/parts/v27-creatures.json`): a hare with
+  long ears, a rat with its tail, a deer with antlers and a beetle with its legs, where all four shared a shape before.
+- **Smaller things**: the map's key names each site it draws ("o a cairn", not "o a site"); the way shown for someone you
+  escort leads where they are going, not back home; a step shown on the way never points into a wall.
+- The sample bots hunt what looks easy or fair, follow a creature that runs, take what a kill leaves, name a thing in full
+  where two things share a word, use only words for what they have seen, and climb out of a dark cave. The review adds
+  two checks (`creature-picture`, `fight-end`), counts dark caves it missed, and plays each sample with more bot seeds
+  (`--seeds`, default 3) so a check is judged over many runs.
+
 ## Generator v26
 
 The way stays shown, and a fight you can judge (sample review, round 2).

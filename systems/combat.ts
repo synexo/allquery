@@ -119,11 +119,43 @@ export function strike(c: GameContext, k: Creature, dmgBase: number, type: strin
       if (lairKey !== c.key()) {
         c.record({ op: 'set', id: k.id, prop: 'held', value: { at: lairKey, until: c.clock.now() + realMsFor(ENGAGED_MIN * 3) } });
         out.push({ t: 'text', s: k.def.lines.flee });
+        return c.version >= FIGHT_V ? [...out, ...(rose ? [improved(c, skill)] : [])] : out;
       }
     }
+    // version 27: the player can tell how a fight is going
+    if (c.version >= FIGHT_V && dmg > 0) out.push({ t: 'dim', s: woundLine(c, k, hp) });
   }
-  if (rose) out.push({ t: 'dim', s: 'Your ' + c.registry.require<{ id: string; word: string } & import('../engine/packs.js').Entry>('skills', skill).word + ' improves.' });
+  // version 27: a wary creature does what its sizing-up said: struck at and still standing, it runs, and the
+  // player sees which way, so they can follow
+  if (c.version >= FIGHT_V && k.def.behaviour === 'wary') out.push(...bolt(c, k));
+  if (rose) out.push(improved(c, skill));
   return out;
+}
+
+/** From version 27, a fight says how the creature is after each blow, and a wary creature runs as it was said to. */
+export const FIGHT_V = 27;
+
+const improved = (c: GameContext, skill: string): Line => ({ t: 'dim', s: 'Your ' + c.registry.require<{ id: string; word: string } & import('../engine/packs.js').Entry>('skills', skill).word + ' improves.' });
+
+/** How hurt a creature is after a blow that didn't kill it. */
+function woundLine(c: GameContext, k: Creature, hp: number): string {
+  const f = hp / k.def.hp;
+  const ph = c.registry.get<PhraseDef>('phrases', f <= 0.4 ? 'wound.bad' : f <= 0.75 ? 'wound.some' : 'wound.little');
+  return pick(c.world.streamFor('wound', k.id, 'hp:' + hp), ph?.options ?? ['{it} is hurt.']).replace('{it}', 'The ' + nameOf(k.def));
+}
+
+/** A wary creature struck at runs to a neighbouring room, and the player is told which way. */
+function bolt(c: GameContext, k: Creature): Line[] {
+  const [x, y, z] = c.pos();
+  const dirs = c.registry.all<import('../engine/types.js').DirectionDef>('directions');
+  const ex = c.world.exits(x, y, z);
+  const ways = Object.keys(ex).filter((d) => { const to = ex[d]!.to; return to && to[2] === z && !c.world.room(...to).settlement; });
+  if (!ways.length) return [];
+  const d = pick(c.world.streamFor('bolt', k.id, 'turn:' + c.player.turn), ways);
+  const to = ex[d]!.to!;
+  c.record({ op: 'set', id: k.id, prop: 'held', value: { at: to.join(','), until: c.clock.now() + realMsFor(ENGAGED_MIN * 3) } });
+  const ph = c.registry.get<PhraseDef>('phrases', 'wound.bolt');
+  return [{ t: 'text', s: k.def.lines.flee + ' ' + pick(c.world.streamFor('bolt', k.id, 'line'), ph?.options ?? ['It is gone to the {dir}.']).replace('{dir}', dirs.find((x) => x.id === d)?.name ?? d) }];
 }
 
 /** What you fight with: the wielded weapon, or (for shooting) any ranged weapon you carry. */

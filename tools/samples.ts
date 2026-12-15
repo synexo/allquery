@@ -127,6 +127,9 @@ figure img{display:block;image-rendering:pixelated;border-radius:10px;background
 figure.scene{width:min(100%,384px)}
 figure.scene img,figure.map img{width:100%}
 figure.map{width:min(100%,384px)}
+.maps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-self:flex-start;max-width:100%}
+.maps figure,.maps pre{margin:0}
+.maps figure.map{width:min(60%,288px)!important}
 figure.closeup img,figure.portrait img{width:144px}
 figcaption{font-size:12px;color:var(--dim);margin-top:4px}
 details{font-size:13px;color:var(--dim);margin-top:4px}
@@ -183,9 +186,9 @@ function sightsOf(sc: Scene4): number {
 export interface BuiltSample { def: SampleDef; html: string; thumb: string | null; from: number; to: number; genre: string | null; places: number; turns: Turn[]; shown: Turn[] }
 
 /** Plays one sample and writes its page. */
-async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string): Promise<BuiltSample> {
+async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string, botSeed?: number): Promise<BuiltSample> {
   const turns: Turn[] = [];
-  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, heed: true, startHour: def.hour, record: (n, input, result) => { turns.push({ n, input, result }); } });
+  const report = await simulate({ registry: reg, systems, seed: def.seed, bot: def.bot, turns: def.played, heed: true, startHour: def.hour, ...(botSeed !== undefined ? { botSeed } : {}), record: (n, input, result) => { turns.push({ n, input, result }); } });
   if (report.failures.length) throw new Error('Sample "' + def.slug + '" broke the game: ' + report.failures.join('; '));
   const start = liveliest(turns, def.shown);
   const shown = start === 1 ? turns.slice(0, def.shown) : [turns[0]!, ...turns.slice(start, start + def.shown)];
@@ -199,7 +202,16 @@ async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>,
     const s = t.result.status;
     places.add(s.x + ',' + s.y + ',' + s.z);
     parts.push(`<p class="me" id="t${t.n + 1}"><small><a href="#t${t.n + 1}">${t.n + 1}</a></small>${esc(t.input)}</p>`);
-    for (const m of t.result.messages) {
+    const msgs = t.result.messages;
+    for (let i = 0; i < msgs.length; i++) {
+      const m = msgs[i]!;
+      // a map's picture and its text grid side by side, and the key and the line under it below both
+      const next = msgs[i + 1];
+      if (m.kind === 'art' && m.art.view === 'map' && next?.kind === 'text' && next.style === 'pre') {
+        parts.push('<div class="maps">' + messageHtml(m, pics) + messageHtml(next, pics) + '</div>');
+        i++;
+        continue;
+      }
       if (m.kind === 'scene') {
         const sc = m.scene as Scene4, src = pics.scene(sc).src;
         genre ??= sc.art4?.genre ?? null;
@@ -228,14 +240,14 @@ ${parts.join('\n')}
 }
 
 /** Plays every sample and returns the site's files (pages, the index and the pictures) by path. */
-export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[] } = {}): Promise<Map<string, string | Buffer>> {
+export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[]; botSeed?: number } = {}): Promise<Map<string, string | Buffer>> {
   const reg = loadRegistry();
   const pics = new Pictures(artKit(reg));
   const ref = opts.ref ?? 'dev';
   const out = new Map<string, string | Buffer>();
   const built: BuiltSample[] = [];
   for (const def of SAMPLES.filter((d) => !opts.only?.length || opts.only.includes(d.slug))) {
-    const b = await buildSample(def, reg, pics, ref);
+    const b = await buildSample(def, reg, pics, ref, opts.botSeed);
     built.push(b);
     opts.runs?.push(b);
     out.set(def.slug + '.html', b.html);

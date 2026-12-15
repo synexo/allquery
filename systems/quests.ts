@@ -412,11 +412,14 @@ function questWay(c: GameContext): Line[] {
   if (c.pos()[2] !== 0) return [];
   const q = [...mine(c)].reverse().find((r) => r.state === 'open' && (r.following ? r.home : r.target));
   if (!q) return [];
-  const at = q.following ? q.home : q.target!;
-  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', q.following ? 'aim.home' : 'aim.quest')?.options[0];
+  // version 27: someone you escort is taken where they are going (the target), not back home
+  const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
+  const at = q.following && !escort ? q.home : q.target!;
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following ? 'aim.home' : 'aim.quest')?.options[0];
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
-  if (!ph || c.key() === at || Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) return [];
-  return [{ t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{where}', where(c, c.key(), at)) }, ...stepTo(c, q.actorName.split(' ')[0]! + (q.following ? '\'s home' : '\'s trouble'), at)];
+  if (!ph || c.key() === at || (!escort && Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2)) return [];
+  const place = (q.targetName ?? '').split('|')[1] ?? '';
+  return [{ t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) }, ...stepTo(c, escort ? place : q.actorName.split(' ')[0]! + (q.following ? '\'s home' : '\'s trouble'), at)];
 }
 
 /** The first step from here toward a room, as a suggestion a player can tap (version 26). */
@@ -424,7 +427,14 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
   const step = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0];
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
   if (!step || (tx === x && ty === y)) return [];
-  const dir = Math.abs(tx - x) >= Math.abs(ty - y) ? (tx > x ? 'e' : 'w') : (ty > y ? 'n' : 's');
+  let dir = Math.abs(tx - x) >= Math.abs(ty - y) ? (tx > x ? 'e' : 'w') : (ty > y ? 'n' : 's');
+  // version 27: never a step into a wall; the open way that gets closest instead
+  if (c.version >= ESCORT_V) {
+    const ex = c.world.exits(...c.pos()), D: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
+    const open = Object.keys(D).filter((d) => ex[d]?.to);
+    const far = (d: string) => Math.abs(tx - x - D[d]![0]) + Math.abs(ty - y - D[d]![1]);
+    if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
+  }
   return [{ t: 'suggest', s: step.replace('{dir}', dir).replace('{who}', who), opts: ['go ' + dir] }];
 }
 
@@ -441,6 +451,9 @@ function wayOn(c: GameContext): Line[] {
   if (!ph || Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) { delete c.player.aim; return []; }
   return [{ t: 'dim', s: ph.replace('{who}', aim.name).replace('{where}', where(c, c.key(), aim.at)) }, ...stepTo(c, aim.name.split(' ')[0]!, aim.at)];
 }
+
+/** From version 27, the way shown for an escort leads to where they are going. */
+export const ESCORT_V = 27;
 
 /** From version 26, a person who points you to someone also offers the first step toward them. */
 export const STEP_V = 26;
