@@ -49,6 +49,7 @@ What each system keeps secret:
 | Group fights (stage 12) | nothing | who struck a creature and who guards whom are plain to everyone in the fight |
 | Armies (stage 13) | nothing | armies march in the open; where one is and how big is as public as the war it serves |
 | Shared homes and freight (stage 14) | nothing | who holds a key is plain to anyone who visits; what a town makes, lacks and pays is posted for all |
+| Adventurers and watch mode | nothing | a watcher sees exactly what an adventurer saw, as a player sharing their screen would: their own caches and any trap they met, nothing a player there couldn't see. The brain reads only its own turns |
 
 ## Who holds the key
 

@@ -364,6 +364,18 @@ Read it all before changing anything. When you learn something the next session 
   as one working source. A hook there must stay pure: every reader and shard must get the same supply.
   A new transport needs a `packs/holds` entry (the test checks).
 
+## Adventurers and watch mode (no new generator version)
+
+- **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
+  `adventurer:` (`isAdventurer`), names in the start culture's sounds. They play through `host.join`/`host.command`,
+  like a player's client, with the goal-driven brain in `engine/brain.ts` (shared with `tools/sim.ts`: change the brain
+  there, and measure it with `npm run sim -- --bots adventurer`). One acts per region per round; they rest after
+  `AWAKE_MS` with nobody playing or watching. They have no account, so a world load must never drop them as erased.
+- **Rules for systems**: a system that lets one player act on another (fight, duel, party, trade, anything new) must
+  refuse an adventurer (`isAdventurer`), and `who`-like listings name them as adventurers. Nemesis rule 7 below.
+- **Watch mode**: `GET /api/watch` (list, or one's turns since `n`), and the web client's `watch`, `watch <name>`,
+  `stop`. A watcher sees only what the adventurer saw; watching keeps them awake.
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -442,6 +454,7 @@ npm run wiki                     # rewrite the content wiki in wiki/ from the pa
 npm run balance                  # balance report: origins, roles, weapons, armour, abilities (--out file.md)
 npm run samples                  # sample play sessions as pages in ./samples (published at /samples/ on the site)
 npm run sim -- --bots adventurer --turns 4000 --crowd 0   # how far a goal-driven player gets (goals reached)
+ALLQUERY_ADVENTURERS=0 npm start   # no adventurers (default 3 a world; ALLQUERY_ADVENTURER_MS sets their pace)
 ```
 
 ## Tests: what they are and how to add them
@@ -506,6 +519,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Armies: musters, marches, fields, size in battle, marching, quartering | `tests/armies.test.ts` | you add an army entry, change how armies move, or add anything an army leans |
 | Live operator console, operator tokens, world folders | `tests/console.test.ts` | you add a console action or change how a running world is changed or named on disk |
 | Shared homes and freight | `tests/holdings.test.ts` | you change who may use a home, add a good, a crate or a transport, or anything that feeds a production chain |
+| Adventurers, watch mode, their Nemesis rules | `tests/adventurers.test.ts` | you change the brain, how adventurers are paced or capped, or add a way for players to act on each other (refuse adventurers) |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
@@ -517,7 +531,8 @@ unique, and world stats in sane ranges.
 
 - **Add a scenario**: a JSON file in `tests/sim/scenarios/` (see the README there). Add one for every new verb
   and every bug fixed.
-- **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS`. Bots now: explorer,
+- **Add a bot**: a function `(state) => command` in `tools/sim.ts`, listed in `BOTS` (the adventurer's brain lives in
+  `engine/brain.ts`, because the server plays it too). Bots now: explorer,
   hoarder, chaos, guided (text only, follows tips and taps suggestions), talker (asks people everything),
   crafter (tries every action rule), fighter, trader (finds shops and trades), quester (takes on needs),
   survivor (eats, drinks, sleeps, makes), worker (takes jobs), thief (sneaks and steals), pilgrim (follows roads), mage (powers, gods, wishes, portals), settler (builds and
@@ -584,6 +599,9 @@ There is no review step; these rules are the design, and every session keeps to 
 5. **Hostiles don't answer deeds.** Hostile creatures never react to what a player did to other creatures.
    Ecology (`systems/ecology.ts`) counts only prey that is wary, tame or curious, never territorial or a predator.
 6. **Tier is a budget.** It decides how much simulation someone gets (`budget()`), never what they are.
+7. **Adventurers are players, not foes.** Characters the server plays (`server/adventurers.ts`, tier 4) never fight,
+   duel, party or trade with a player, read nothing players say to them, rise only as a player does (work, needs,
+   bounties on creatures, honours) and are never listed by strength. Their brain reads only their own turns.
 
 If a feature seems to need any of these (a nemesis, a grudge, a rival who grows), it is out. `tests/tiers.test.ts`
 holds a test for each rule; keep them passing and add one when you add anything that touches people or creatures.

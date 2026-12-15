@@ -20,9 +20,10 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createSecrets, checkPlayerText, nearby, cleanSeed, DEFAULT_SEED, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
+import { createSecrets, checkPlayerText, nearby, cleanSeed, isAdventurer, DEFAULT_SEED, type Clock, type KeyRing, type Message, type PackFile, type Registry, type SecretKey, type Status, type System, type TurnResult, type WorldSave } from '../engine/index.js';
 import { createHost, type Host, type Hosted, type HostTurn } from './hosts.js';
 import { createWorldStore, worldDir, worldsIn, type WorldStore } from './worldstore.js';
+import { AWAKE_MS, createAdventurers } from './adventurers.js';
 
 export const MAX_CHARACTERS = 8;
 /** A character's name: a letter first, then letters, spaces, hyphens or apostrophes; 2 to 24 long. */
@@ -56,6 +57,8 @@ export interface WorldsOptions {
   compactAt?: number;
   /** The packs the registry was made from (shards in workers build their own registry from them). */
   packs?: { source: string; file: PackFile }[];
+  /** Characters the server plays in each world (server/adventurers.ts); 0 or absent for none. */
+  adventurers?: number;
 }
 
 export function createWorlds(o: WorldsOptions) {
@@ -76,6 +79,7 @@ export function createWorlds(o: WorldsOptions) {
   }
   const recoveryHash = (clean: string) => createHash('sha256').update('allquery-recovery:' + clean).digest('hex');
   const ring: KeyRing = { get: (id) => keys.get(id) };
+  const adv = createAdventurers({ registry: o.registry, clock: o.clock, count: o.adventurers ?? 0, taken: (n) => names.has(n.toLowerCase()) });
 
   function account(token: unknown): { h: string; a: Account } | null {
     if (typeof token !== 'string' || !/^[0-9a-f-]{36}$/.test(token)) return null;
@@ -133,7 +137,7 @@ export function createWorlds(o: WorldsOptions) {
     const t = checkPlayerText(name, 'name', o.registry);
     if (!t.ok || !NAME.test(t.text)) return { error: 'That name won\'t do here. Use letters (and spaces, hyphens or apostrophes), 2 to 24 of them.' };
     const taken = names.get(t.text.toLowerCase());
-    if (taken && taken !== self) return { error: 'Someone here is already called ' + t.text + '.' };
+    if ((taken && taken !== self) || adv.holds(t.text)) return { error: 'Someone here is already called ' + t.text + '.' };
     return t.text;
   }
 
@@ -185,7 +189,11 @@ export function createWorlds(o: WorldsOptions) {
    * A loaded world: its host (this thread, or shards in worker threads) and the calls running on it. A reload
    * of the packs waits for those calls, swaps the host and lets the next calls through, so nobody is dropped.
    */
-  interface Loaded { seed: string; store: WorldStore; host: Host; timer: ReturnType<typeof setTimeout> | null; running: number; paused: Promise<void> | null; idle: (() => void) | null }
+  interface Loaded {
+    seed: string; store: WorldStore; host: Host; timer: ReturnType<typeof setTimeout> | null; running: number; paused: Promise<void> | null; idle: (() => void) | null;
+    /** When a person last played in or watched this world (the adventurers play while it is recent). */
+    human: number; adventuring: boolean;
+  }
   const worlds = new Map<string, Loaded>();
   const loading = new Map<string, Promise<Loaded>>();
   const hostOptions = (seed: string) => ({
@@ -205,10 +213,10 @@ export function createWorlds(o: WorldsOptions) {
         const store = createWorldStore(join(WORLDS, worldDir(seed)), seed, o.compactAt ? { compactAt: o.compactAt } : {});
         // a world that is there but can't be read stops here: starting it afresh would write over it
         const save: WorldSave = store.load();
-        // characters erased while this world was not loaded
-        for (const id of Object.keys(save.players)) if (!keys.has(id)) delete save.players[id];
+        // characters erased while this world was not loaded (adventurers have no account and stay)
+        for (const id of Object.keys(save.players)) if (!keys.has(id) && !isAdventurer(id)) delete save.players[id];
         const host = await createHost(save, hostOptions(seed));
-        const L: Loaded = { seed, store, host, timer: null, running: 0, paused: null, idle: null };
+        const L: Loaded = { seed, store, host, timer: null, running: 0, paused: null, idle: null, human: 0, adventuring: false };
         worlds.set(seed, L);
         loading.delete(seed);
         return L;
@@ -242,6 +250,7 @@ export function createWorlds(o: WorldsOptions) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
     const L = await world(seed);
+    L.human = o.clock.now();
     return use(L, async (h) => {
       const r = await h.join(f.c.id, f.c.name);
       dirty(L);
@@ -254,6 +263,7 @@ export function createWorlds(o: WorldsOptions) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
     const L = await world(seed);
+    L.human = o.clock.now();
     return use(L, async (h) => {
       const all: HostTurn = { messages: [], meta: [], queries: [], status: undefined as unknown as Status };
       let done = 0, wait: number | undefined;
@@ -273,6 +283,7 @@ export function createWorlds(o: WorldsOptions) {
     const f = characterOf(token, id);
     if (!f) return { error: 'no such character' };
     const L = await world(seed);
+    L.human = o.clock.now();
     return use(L, async (h) => (h.playing(f.c.id) ? { messages: await h.poll(f.c.id), online: h.online() } : { messages: [] }));
   }
 
@@ -282,6 +293,36 @@ export function createWorlds(o: WorldsOptions) {
     const L = await world(seed);
     await use(L, async (h) => { await h.leave(f.c.id); dirty(L); });
     return { left: true };
+  }
+
+  /**
+   * One round of the adventurers in every loaded world (server/main.ts calls this every ALLQUERY_ADVENTURER_MS). They
+   * play while a person has been in the world or watched it within AWAKE_MS, and leave like a player when not.
+   */
+  async function adventure(): Promise<number> {
+    let n = 0;
+    for (const L of worlds.values()) {
+      if (L.adventuring || L.paused) continue;
+      L.adventuring = true;
+      try {
+        const acted = await use(L, (h) => adv.round(L.seed, h, o.clock.now() - L.human < AWAKE_MS));
+        if (acted) dirty(L);
+        n += acted;
+      } finally { L.adventuring = false; }
+    }
+    return n;
+  }
+  /** The adventurers of a world, for someone who wants to watch it evolve. Watching keeps them playing. */
+  async function watching(seed: unknown) {
+    const L = await world(seed);
+    L.human = o.clock.now();
+    return use(L, (h) => ({ seed: L.seed, adventurers: adv.list(L.seed, h) }));
+  }
+  /** What one adventurer has done since turn `since` (each turn: what it typed and what the world answered). */
+  async function watch(seed: unknown, who: unknown, since: number) {
+    const L = await world(seed);
+    L.human = o.clock.now();
+    return use(L, (h) => (typeof who === 'string' && adv.turns(L.seed, h, who, since)) || { error: 'Nobody by that name is adventuring in this world.' });
   }
 
   function tick() { for (const L of worlds.values()) { if (!L.paused && L.host.tick() > 0) dirty(L); } }
@@ -319,7 +360,7 @@ export function createWorlds(o: WorldsOptions) {
   async function closeAll() { flushAll(); await Promise.all([...worlds.values()].map((L) => L.host.close())); }
 
   return {
-    newAccount, recovery, recover, newCharacter, rename, erase, play, act, poll, leave, tick, flushAll, reload, closeAll,
+    newAccount, recovery, recover, newCharacter, rename, erase, play, act, poll, leave, tick, adventure, watching, watch, flushAll, reload, closeAll,
     characters: (token: unknown) => account(token)?.a.characters.map((c) => ({ id: c.id, name: c.name })) ?? null,
     /** The public log since `since`; with `near` (x, y) only what happened within `radius` rooms and news of the whole world. */
     sync: async (seed: unknown, since: number, near?: { x: number; y: number; radius: number }) => {

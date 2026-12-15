@@ -14,6 +14,8 @@ let base = '', server: Server;
 beforeAll(async () => {
   process.env.ALLQUERY_NO_LISTEN = '1';
   process.env.ALLQUERY_DATA = data;
+  process.env.ALLQUERY_ADVENTURERS = '2';
+  process.env.ALLQUERY_ADVENTURER_MS = '3600000';
   delete process.env.ALLQUERY_SECRET_KEY;
   server = (await import('../server/main.js')).server;
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
@@ -85,5 +87,18 @@ describe('server', () => {
     expect(await r.json()).toMatchObject({ operator: 'kim', worlds: expect.any(Array) });
     expect((await op(token, { action: 'live', seed: 'nowhere', voice: 'a god', text: 'hello' })).status).toBe(400);
     expect((await fetch(base + '/operator.html')).status).not.toBe(500);
+  });
+
+  it('lists the adventurers of a world for watchers, by name, in a fixed order', async () => {
+    const r = await fetch(base + '/api/watch?seed=watched');
+    expect(r.status).toBe(200);
+    const w = await r.json() as { seed: string; adventurers: { name: string; resting: boolean; turns: number }[] };
+    expect(w.seed).toBe('watched');
+    expect(w.adventurers).toHaveLength(2);
+    expect(w.adventurers.every((a) => a.resting && a.turns === 0 && /^[A-Z]/.test(a.name))).toBe(true);
+    expect((await (await fetch(base + '/api/watch?seed=watched')).json()).adventurers).toEqual(w.adventurers);
+    expect((await fetch(base + '/api/watch?seed=watched&who=Nobody')).status).toBe(404);
+    const one = await (await fetch(base + '/api/watch?seed=watched&who=' + encodeURIComponent(w.adventurers[0]!.name))).json();
+    expect(one).toMatchObject({ name: w.adventurers[0]!.name, turns: [], next: 0 });
   });
 });

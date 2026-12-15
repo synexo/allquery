@@ -108,6 +108,8 @@ export function sharedSession(base = ''): Session {
   let choosing: { id: string; name: string }[] | null = null;
   /** A new account's recovery code, shown with the first answer. */
   let fresh: string | null = null;
+  /** The adventurer being watched (server/adventurers.ts) and the last turn of theirs shown. */
+  let watching: { name: string; next: number } | null = null;
   const post = async <T>(path: string, body: unknown): Promise<T & { error?: string }> => {
     const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     if (r.status === 429) return { error: 'Too many at once. Wait a moment.' } as T & { error?: string };
@@ -130,6 +132,33 @@ export function sharedSession(base = ''): Session {
     if (r.characters.length === 1) { character = r.characters[0]!.id; ls.set('allquery:character' + at, character); return withCode(await play(), r.recovery); }
     choosing = r.characters;
     return withCode(say('Your account is back. Which of your characters will you play?', 'hint', r.characters.map((c) => c.name)), r.recovery);
+  }
+  type Watched = { n: number; input: string; messages: Message[] };
+  const get = async <T>(q: Record<string, string | number>): Promise<T & { error?: string }> => {
+    const r = await fetch(base + '/api/watch?' + new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])).toString());
+    if (r.status === 429) return { error: 'Too many at once. Wait a moment.' } as T & { error?: string };
+    return r.json();
+  };
+  /** An adventurer's turns as the page shows them: what they typed, then what the world answered. */
+  const turnsOf = (name: string, ts: Watched[]): Message[] => ts.flatMap((t) => [{ kind: 'text', style: 'dim', text: '▸ ' + name + ': ' + t.input } as Message, ...t.messages]);
+  /**
+   * Watching: `watch` lists the adventurers the server plays in this world, `watch <name>` follows one (their turns
+   * arrive with the news, every few seconds), and `stop` ends it. Works before you have a character.
+   */
+  async function watch(who: string): Promise<TurnResult> {
+    if (!who) {
+      const r = await get<{ adventurers: { name: string; region: string; turns: number; resting: boolean }[] }>({ seed });
+      if (r.error || !r.adventurers) return say(r.error ?? 'The server didn\'t answer.', 'hint');
+      if (!r.adventurers.length) return say('Nobody adventures in this world but the people who play it.', 'hint');
+      const line = r.adventurers.map((a) => a.name + (a.resting ? ' (resting)' : a.region ? ' (in ' + a.region + ')' : '')).join(', ');
+      return say('Adventurers here: ' + line + '. Type watch and a name to follow one.', 'hint', r.adventurers.map((a) => 'watch ' + a.name));
+    }
+    const r = await get<{ name: string; turns: Watched[]; next: number }>({ seed, who, since: 0 });
+    if (r.error || !r.name) return say(r.error ?? 'The server didn\'t answer.', 'hint');
+    watching = { name: r.name, next: r.next };
+    const shown = r.turns.slice(-8);
+    const note = say('You watch ' + r.name + '. Their turns arrive as they play. Type stop to stop watching.', 'hint', ['stop']);
+    return { ...note, messages: [...turnsOf(r.name, shown), ...note.messages] };
   }
   async function play(): Promise<TurnResult> {
     const r = await post<TurnResult>('/api/play', { token, character, seed });
@@ -157,6 +186,9 @@ export function sharedSession(base = ''): Session {
     async send(input) {
       const rec = /^\s*recover\s+(.+)$/i.exec(input);
       if (rec) return recover(rec[1]!);
+      const w = /^\s*watch(?:\s+(.*))?$/i.exec(input);
+      if (w) return watch((w[1] ?? '').trim());
+      if (watching && /^\s*(stop|stop watching|unwatch)\s*$/i.test(input)) { const n = watching.name; watching = null; return say('You stop watching ' + n + '.', 'hint'); }
       if (/^\s*recovery( code)?\s*$/i.test(input) && token) {
         const r = await post<{ recovery: string }>('/api/recovery', { token });
         if (r.error || !r.recovery) return say(r.error ?? 'The server didn\'t answer.', 'hint');
@@ -184,9 +216,15 @@ export function sharedSession(base = ''): Session {
       }
     },
     async poll() {
-      if (!token || !character || naming) return [];
+      const out: Message[] = [];
+      if (watching) {
+        const w = watching;
+        const r = await get<{ name: string; turns: Watched[]; next: number }>({ seed, who: w.name, since: w.next });
+        if (!r.error && r.turns) { out.push(...turnsOf(r.name, r.turns)); w.next = r.next; }
+      }
+      if (!token || !character || naming) return out;
       const r = await post<{ messages: Message[] }>('/api/poll', { token, character, seed });
-      return r.messages ?? [];
+      return out.concat(r.messages ?? []);
     },
   };
 }

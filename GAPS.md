@@ -2,6 +2,17 @@
 
 What is missing or rough, newest first. Remove an item when you finish it; add what you find.
 
+## Found with adventurers and watch mode
+
+- **The adventurer's brain dithers**: with two errands pulling different ways (hungry with nothing to eat, and a need
+  to the south) it steps one way and back on alternate turns until its loop breaker sends it wandering. Watching one
+  shows it. A brain that commits to one errand at a time is the next step; changing it moves the balance test's
+  numbers, so measure deaths over several seeds before and after.
+- **No watching offline**: the page's own engine (no server) has no adventurers; `watch` needs a server.
+- **Adventurers can't be talked to**: what players say to them is dropped unread (the Nemesis rules), so `tell` gets
+  no answer. A line saying they don't answer would be kinder.
+- **Every adventurer starts in the culture of the region at the world's origin**, so their names sound alike.
+
 ## Found in generator v12 (armies)
 
 - **Only wars between v12 realms raise armies**: realms first read at an older version keep coarse battles with no
