@@ -307,6 +307,30 @@ describe('pictures in play (version 4 only)', () => {
       expect(v3.command(cmd).lines.some((l) => l.t === 'art'), cmd + ' in version 3').toBe(false);
     }
   });
+  it('the line under the map says what the map draws each way (a town, a road, a site, or the land)', () => {
+    let checked = 0;
+    for (const seed of ['allquery-1', 'allquery-2', 'steam-7', 'market-3']) {
+      const { game } = newGame(seed, { startInTown: true });
+      game.command('look');
+      for (const step of ['', 'n', 'e', 's', 's', 'w', 'w', 'n']) {
+        if (step) game.command(step);
+        const lines = game.command('map').lines.map((l) => l.s).join('\n').split('\n');
+        const body = lines.filter((r) => r.startsWith('\u2502')).map((r) => r.slice(2, -2));
+        const y = body.findIndex((r) => r.includes('@')), x = body[y]!.indexOf('@');
+        const around = lines.find((l) => l.startsWith('Around you:'))!;
+        const D = '(?:north|south|east|west)', said: Record<string, string> = {};
+        for (const m of around.split('.')[0]!.matchAll(new RegExp(`(?:: |, | and )([^,]+?) (?:to the (${D}(?:(?:, | and )${D})*)|all round)`, 'g'))) {
+          for (const w of m[2] ? m[2].split(/, | and /) : ['north', 'east', 'south', 'west']) said[w] = m[1]!;
+        }
+        const drawn: Record<string, string | undefined> = { north: body[y - 1]?.[x], south: body[y + 1]?.[x], east: body[y]![x + 2], west: body[y]![x - 2] };
+        for (const [w, g] of Object.entries(drawn)) {
+          if (g === '+') { expect(said[w], `${seed} ${around}`).toBe('a road'); checked++; }
+          if (g === '#') { expect(said[w], `${seed} ${around}`).toMatch(/^(?:more of )?[A-Z]/); checked++; }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(4);
+  });
   it('a map shows only what you have seen: walking reveals more', () => {
     const { game } = newGame('allquery-1');
     game.command('look');

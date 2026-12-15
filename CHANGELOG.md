@@ -29,6 +29,11 @@ Food in every town.
   each finding naming whether the game, the bot or the page should change. Then Claude reads the pages as a player and
   a reviewer and writes the round in `review/rounds/` (round 1 is there), adding checks for what the machine missed.
 
+- **The line under the map says what the map draws**: where the map draws a town, a road or a site next to you,
+  "Around you" now names it ("more of Renso all round", "a road to the east") instead of the land underneath, and a
+  town it names isn't named again after it. Both read one place for each cell (`cellAt` in systems/core.ts).
+  Bots that follow directions now take them from a named place on that line, never from the land.
+
 - **Symptom lines read right**: "The the dread dreams drags at you" is now "The dread dreams drag at you" (a disease's
   word may start with "the", and a plural takes "drag").
 
