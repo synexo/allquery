@@ -20,7 +20,7 @@ const said = (r: unknown) => JSON.stringify((r as { messages?: unknown }).messag
 
 async function setup(shards = 0) {
   const data = tmp(), clock = manualClock(Date.UTC(2026, 0, 1));
-  const s = createWorlds({ data, registry: coreRegistry(), systems: coreSystems, clock, secretKey: TEST_KEY, shards, shardMode: 'local' });
+  const s = createWorlds({ data, registry: coreRegistry(), systems: coreSystems, clock, secretKey: TEST_KEY, shards, shardMode: 'local', startInTown: false });
   const { token } = s.newAccount();
   const ana = (s.newCharacter(token, 'Ana') as { id: string }).id;
   const bo = (s.newCharacter(token, 'Bo') as { id: string }).id;

@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://allquery.dev/schemas/townscapes.schema.json",
+  "title": "Townscapes",
+  "description": "Townscapes (generator v16): a town's streets in each genre, keyed by genre id. In places first drawn at v16, town rooms are described by `streets` instead of the open country's lines, and scenes draw a street of the genre's buildings from `art`. Open schema: unknown fields are allowed and kept.",
+  "type": "object",
+  "required": [
+    "pack",
+    "kind",
+    "since",
+    "entries"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Pack name; files with the same name form one pack."
+    },
+    "kind": {
+      "const": "townscapes"
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Packs this one builds on; they load first."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "streets",
+          "art"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9 _.:-]*$",
+            "description": "The genre id this townscape belongs to. Unique within its kind, forever. No '/' or '#' (they mean something in thing ids)."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Generator version this entry joins at (defaults to the file's since)."
+          },
+          "deprecated": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "From this version, new generation stops using it; things made earlier keep it."
+          },
+          "streets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "Lines for a street of a town in this genre, one picked per room; they replace the open country's lines."
+          },
+          "art": {
+            "type": "object",
+            "required": [
+              "roof",
+              "height",
+              "width",
+              "windows",
+              "wall",
+              "roof_colour",
+              "glow",
+              "ground",
+              "paving"
+            ],
+            "description": "How the street is drawn: roof shape (peak, gable, flat, dome, sawtooth, false), building height and width ranges in pixels, windows (grid, band, arched, round, slit, none), colours, ground paving (cobbles, flags, wet, boards, dirt, grass, metal) and features drawn on or between the houses.",
+            "properties": {
+              "roof": {
+                "enum": [
+                  "peak",
+                  "gable",
+                  "flat",
+                  "dome",
+                  "sawtooth",
+                  "false"
+                ]
+              },
+              "height": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "width": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "windows": {
+                "enum": [
+                  "grid",
+                  "band",
+                  "arched",
+                  "round",
+                  "slit",
+                  "none"
+                ]
+              },
+              "paving": {
+                "enum": [
+                  "cobbles",
+                  "flags",
+                  "wet",
+                  "boards",
+                  "dirt",
+                  "grass",
+                  "metal"
+                ]
+              },
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

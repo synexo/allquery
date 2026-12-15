@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2748 entries in 110 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2764 entries in 111 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -62,6 +62,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Food web](foodweb.md) | 11 | Who eats whom (version 5): a predator and its prey, by creature id or by a creature tag (tag:animal). |
 | [Biomes](biomes.md) | 26 | The terrain kinds of the first wilderness. |
 | [Genres](genres.md) | 15 | Cyberpunk: neon sprawls under corporate towers. |
+| [Townscapes](townscapes.md) | 15 | Townscapes (generator v19): what the streets of a town look like in each genre, keyed by genre id. |
 | [Forces meeting](forces.md) | 13 | What happens where two genre forces meet. |
 | [Sites](sites.md) | 11 | Places within a room: one landmark per region, and minor sites scattered by chance. |
 | [Dungeons](dungeons.md) | 10 | Dungeons (generator v8): one may lie under a region, themed by the genre of the land above. |
@@ -161,4 +162,4 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | Kind | Entries | First pack says |
 | --- | --- | --- |
 | [Art parts](parts.md) | 357 | Part kits for procedural art (stage 4). |
-| [Art palettes](palettes.md) | 94 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |
+| [Art palettes](palettes.md) | 95 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

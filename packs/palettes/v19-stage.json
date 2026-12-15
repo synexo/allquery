@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/palettes.schema.json",
+  "pack": "core",
+  "kind": "palettes",
+  "since": 19,
+  "description": "How a version 19 scene stages what is in it: things, people and creatures drawn larger in front, each with a dark rim and a shadow so it stands out from the land, and how a dark room and a plague mark look.",
+  "entries": [
+    {
+      "id": "stage",
+      "of": "stage",
+      "rim": "#1a1410",
+      "shadow": "#000000",
+      "shadowStrength": 0.35,
+      "thing": 2,
+      "fixture": 2,
+      "person": 2,
+      "creature": 2,
+      "boss": 3,
+      "most": 6,
+      "dark": "#05060c",
+      "darkStrength": 0.82,
+      "plague": "#d8c040"
+    }
+  ]
+}

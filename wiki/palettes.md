@@ -2,7 +2,7 @@
 
 # Art palettes
 
-Kind `palettes`: 94 entries. [All kinds](README.md).
+Kind `palettes`: 95 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `palettes`: 94 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/palettes/core.json` | v4 | 60 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people, and the map's own colours. Cultures add their tint and wall colour (packs/cultures, art). |
 | `packs/palettes/dungeons.json` | v8 | 10 | Map colours of dungeon rooms (generator v8). |
+| `packs/palettes/v19-stage.json` | v19 | 1 | How a version 19 scene stages what is in it: things, people and creatures drawn larger in front, each with a dark rim and a shadow so it stands out from the land, and how a dark room and a plague mark look. |
 | `packs/palettes/v5.json` | v5 | 24 | Colours of the stage 5 genres and their weather. |
 
 ## Fields
@@ -100,6 +101,7 @@ Kind `palettes`: 94 entries. [All kinds](README.md).
 | `material:water` |  | v4 |
 | `material:wood` |  | v4 |
 | `people` |  | v4 |
+| `stage` |  | v19 |
 | `weather:acid-drizzle` |  | v5 |
 | `weather:ashfall` |  | v4 |
 | `weather:aurora` |  | v4 |

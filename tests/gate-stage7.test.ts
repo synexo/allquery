@@ -62,7 +62,9 @@ function room(t: Turn) {
 function withoutPlayers(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(withoutPlayers);
   if (!v || typeof v !== 'object') return v;
-  return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'players').map(([k, x]) => [k, withoutPlayers(x)]));
+  // the hour and minute are when a client looked (v19 skies follow them), not what the room holds: two looks a
+  // moment apart can fall either side of an hour
+  return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'players' && k !== 'minute' && k !== 'hour').map(([k, x]) => [k, withoutPlayers(x)]));
 }
 
 describe('stage 7 gate', () => {

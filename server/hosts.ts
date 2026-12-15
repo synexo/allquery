@@ -120,6 +120,7 @@ async function clusterHost(save: WorldSave, o: HostOptions): Promise<Host> {
       save, shard: i, shards: n, keys, packs: o.packs ?? [], secretHex: o.secretHex ?? '',
       ...(o.shared.disabled ? { disabled: o.shared.disabled } : {}),
       ...(o.shared.actorMemory !== undefined ? { actorMemory: o.shared.actorMemory } : {}),
+      ...(o.shared.startInTown !== undefined ? { startInTown: o.shared.startInTown } : {}),
     })));
   }
   const c = createCluster(save, o.shared, transports, o.block ? { block: o.block } : {});

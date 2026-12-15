@@ -17,6 +17,21 @@ export interface PaletteDef {
   [k: string]: unknown;
 }
 
+/** How a version 19 scene stages what is in it (packs/palettes/v19-stage.json). */
+export interface Stage {
+  rim: RGB; shadow: RGB; shadowStrength: number;
+  thing: number; fixture: number; person: number; creature: number; boss: number;
+  /** The most small things drawn in front; the rest are left to the words. */
+  most: number;
+  dark: RGB; darkStrength: number; plague: RGB;
+}
+
+/** How a version 19 town's street is drawn in a genre (packs/townscapes). */
+export interface Townscape {
+  roof: string; height: [number, number]; width: [number, number]; windows: string;
+  wall: RGB; roofColour: RGB; trim: RGB; glow: RGB; ground: RGB; paving: string; features: string[];
+}
+
 export interface ArtKit {
   /** The version whose parts and palettes this kit holds. */
   v: number;
@@ -41,6 +56,10 @@ export interface ArtKit {
   biome(id: string): RGB;
   people(): { skin: RGB[]; hair: RGB[]; cloak: RGB[] };
   map(): Record<string, RGB>;
+  /** Version 19: how a scene stages its things, people and creatures (null in older kits, which draw them small). */
+  stage(): Stage | null;
+  /** Version 19: how a town's street looks in a genre (null in older kits, which draw a town as houses in a field). */
+  townscape(genre: string | null | undefined): Townscape | null;
   /** True if a kind is drawn by a rule made for it (not the fallback). */
   covers(kind: string, tags: string[], fixture: boolean): boolean;
 }
@@ -60,6 +79,7 @@ export function artKit(reg: Registry, version?: number): ArtKit {
   const byKit = new Map<string, PartDef[]>();
   for (const p of parts) byKit.set(p.kit, [...(byKit.get(p.kit) ?? []), p]);
   const pal = new Map(pals.map((p) => [p.id, p] as const));
+  const towns = new Map(reg.at<{ id: string; art: Record<string, unknown> } & import('../packs.js').Entry>('townscapes', V).map((t) => [t.id, t] as const));
   const memo = new Map<string, PartDef>();
 
   const fallback = (kit: string) => byKit.get(kit)?.[0] ?? parts[0]!;
@@ -114,6 +134,27 @@ export function artKit(reg: Registry, version?: number): ArtKit {
     people() {
       const p = pal.get('people');
       return { skin: (p?.skin ?? ['#e0b48a']).map(hex), hair: (p?.hair ?? ['#3a2a1a']).map(hex), cloak: (p?.cloak ?? ['#5a6a3a']).map(hex) };
+    },
+    stage() {
+      const st = pal.get('stage');
+      if (!st) return null;
+      const n = (k: string, d: number) => (typeof st[k] === 'number' ? (st[k] as number) : d);
+      const c = (k: string, d: string) => hex(typeof st[k] === 'string' ? (st[k] as string) : d);
+      return {
+        rim: c('rim', '#1a1410'), shadow: c('shadow', '#000000'), shadowStrength: n('shadowStrength', 0.35),
+        thing: n('thing', 2), fixture: n('fixture', 2), person: n('person', 2), creature: n('creature', 2), boss: n('boss', 3),
+        most: n('most', 6), dark: c('dark', '#05060c'), darkStrength: n('darkStrength', 0.8), plague: c('plague', '#d8c040'),
+      };
+    },
+    townscape(genre) {
+      const t = genre ? towns.get(genre) : undefined;
+      if (!t) return null;
+      const a = t.art as Record<string, unknown>, c = (k: string, d: string) => hex(typeof a[k] === 'string' ? (a[k] as string) : d);
+      return {
+        roof: String(a.roof ?? 'peak'), height: (a.height as [number, number]) ?? [22, 30], width: (a.width as [number, number]) ?? [18, 24], windows: String(a.windows ?? 'grid'),
+        wall: c('wall', '#b0a890'), roofColour: c('roof_colour', '#5a4a3a'), trim: c('trim', '#3a3028'), glow: c('glow', '#ffd080'), ground: c('ground', '#7a7050'),
+        paving: String(a.paving ?? 'dirt'), features: (a.features as string[]) ?? [],
+      };
     },
     map() {
       const m = pal.get('map') ?? ({} as PaletteDef);

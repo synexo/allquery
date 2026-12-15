@@ -27,6 +27,8 @@ export function cleanSeed(s: string): string {
 }
 
 export interface SessionOptions {
+  /** Version 19: start newcomers in a town (on unless false). */
+  startInTown?: boolean;
   registry: Registry;
   systems: System[];
   storage: SaveStorage;
@@ -78,6 +80,7 @@ export function createSessionCore(opts: SessionOptions) {
     if (!save || save.format !== SAVE_FORMAT || save.seed !== seed || !save.player?.id) save = newSave(seed, opts.playerId, opts.playerName);
     game = createGame(save, {
       registry: opts.registry, systems: opts.systems, clock: opts.clock, disabled: opts.disabled, actorMemory: opts.actorMemory === true, fixedVersion: opts.fixedVersion,
+      ...(opts.startInTown === false ? { startInTown: false } : {}),
       secrets: opts.secretKey ? createSecrets(opts.secretKey, seed) : null,
     });
     opts.storage.setLast?.(seed);

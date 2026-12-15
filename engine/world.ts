@@ -34,6 +34,8 @@ import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 export const REGION_SIZE = 16;
 /** Regions around the start region that are always sanctuary. */
 export const SANCTUARY_RADIUS = 1;
+/** Version 19: a town is one genre through all its streets, and its rooms are described as streets (packs/townscapes). */
+export const TOWN_V = 19;
 
 export interface WorldOptions {
   registry: Registry;
@@ -360,6 +362,9 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     const biome = biomeAt(x, y);
     let actor: Actor | null = null;
     const S2 = places.settlementAt(x, y);
+    // version 19: every street of a town is in the town's own genre, with no borderland air
+    const town = S2 && v >= TOWN_V ? S2.s.genre : null;
+    if (town) { fields.genre = town; fields.border = null; }
     if (S2) {
       const st = S2.s, SG = reg.require<GenreDef>('genres', st.genre).settlement;
       fields.settlement = { id: st.id, name: st.name, word: st.word, square: S2.square, trade: st.trade.word };
@@ -371,7 +376,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         else if (st.cells[1] === x + ',' + y) add('empty house');
       }
       const role = S2.square ? SG.elder : chance(stream(S, 'settlement', key, 'resident'), 0.6) ? pick(stream(S, 'settlement', key, 'resident-role'), SG.residents) : null;
-      if (role) actor = person(key, role, st, bl.top);
+      if (role) actor = person(key, role, st, town ?? bl.top);
     } else {
       for (const f of G.finds ?? []) {
         if (f.biomes && !f.biomes.includes(biome)) continue;
@@ -390,7 +395,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       }
     }
     // in borderlands the air can carry the neighbouring genre: the first hint of what lies ahead
-    const AG = bl.border && bl.second && draw(S, 'genre', key, 'air-border') < 0.5 ? reg.require<GenreDef>('genres', bl.second) : G;
+    const AG = town ? reg.require<GenreDef>('genres', town) : bl.border && bl.second && draw(S, 'genre', key, 'air-border') < 0.5 ? reg.require<GenreDef>('genres', bl.second) : G;
     if (draw(S, 'genre', key, 'air') < AG.airChance) fields.air = pick(stream(S, 'genre', key, 'air-line'), AG.air);
     return { things, actor, fields };
   }
@@ -633,6 +638,23 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     return [cx, cy, 0];
   }
 
+  /**
+   * version 19: the square of the town nearest a start, among the regions around it, if it is
+   * sanctuary (so a newcomer starts among people, and still safe). Reading the settlements pins
+   * those regions, as walking there would; the start itself is unchanged, so the sanctuary is too.
+   */
+  function townStart(from: [number, number, number]): [number, number, number] | null {
+    const [rx, ry] = regionCoords(from[0], from[1]);
+    let best: { x: number; y: number; d: number; id: string } | null = null;
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      const s = places.settlement(rx + dx, ry + dy);
+      if (!s || lawAt(s.x, s.y) !== 'sanctuary') continue;
+      const d = (s.x - from[0]) ** 2 + (s.y - from[1]) ** 2;
+      if (!best || d < best.d || (d === best.d && s.id < best.id)) best = { x: s.x, y: s.y, d, id: s.id };
+    }
+    return best ? [best.x, best.y, 0] : null;
+  }
+
   // ---------- law ----------
   /**
    * The law of a place. Newcomers must be safe: the regions around the start
@@ -658,7 +680,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     seed: String(seedText), S, registry: reg,
     fields, biomeAt, rawBiome, biomeDef, kindDef, region, regionOf, regionCoords, regionName, siteAt, room, exits, object, originOf,
     genres, places, society, powers, lore, dungeons,
-    findWater, findSite, start, startIn, lawAt, latents, nameFrom, phrases,
+    findWater, findSite, start, startIn, townStart, lawAt, latents, nameFrom, phrases,
     streamFor: (system: string, entity: string | number, purpose: string) => stream(S, system, entity, purpose),
     mix,
   };
