@@ -2019,7 +2019,7 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **args**: none
 - **help**: status
 
-**Named by**: [status (paraphrases)](paraphrases.md#status)
+**Named by**: [status (guide)](guide.md#status), [status (paraphrases)](paraphrases.md#status)
 
 <a id="steal"></a>
 

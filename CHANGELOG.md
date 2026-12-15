@@ -3,6 +3,18 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v22
+
+Things to carry, apart from what stands here.
+
+- **A look lists two things apart** (`SCENERY_V` in engine/game.ts): "You notice ..." now names only what you can pick
+  up, and "Fixed in place here: ..." names what stands in the room (a brick terrace, a gate, a boulder). A player used
+  to try "take brick" and be told it won't budge, with nothing to say it was scenery. Games before v22 keep one line.
+- **The guide teaches status** (`packs/guide/v22.json`): right after a newcomer picks something up, a hint shows them
+  `status` (health, hunger, thirst), so they know the numbers before they matter. A guide step can now name the step it
+  comes `after`, because the registry overwrites `order` with load order. Steps count only in games at their version.
+- The bot reads both lines; the review's scenery check blames the bot, not the game, when the thing was listed as fixed.
+
 ## Generator v21
 
 Colours you read are colours you see.

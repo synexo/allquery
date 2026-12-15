@@ -19,7 +19,8 @@ export const MAX_HINTS = 20;
 export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const g = (c.player.guide ??= { done: [], shown: 0, last: 0 });
   if (g.off) return [];
-  const steps = [...c.registry.all<GuideDef>('guide')].sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
+  // a step counts only in games at its pack's version or later, so a later step never changes an older game
+  const steps = guideSteps(c);
   for (const s of steps) if (s.verbs.includes(verb) && !g.done.includes(s.id)) g.done.push(s.id);
   const left = steps.filter((s) => !g.done.includes(s.id));
   if (!left.length || g.shown >= MAX_HINTS) {
@@ -47,6 +48,22 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   g.shown++;
   g.last = c.player.turn;
   return [{ t: 'hint', s: example(next, here) }];
+}
+
+/**
+ * The steps in this game, in order. `order` is the registry's load order (it overwrites the field), so a later
+ * step names the step it comes `after`; a step counts only in games at its pack's version or later.
+ */
+function guideSteps(c: GameContext): GuideDef[] {
+  const all = [...c.registry.all<GuideDef>('guide')].filter((s) => ((s as { since?: number }).since ?? 0) <= c.version).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
+  const out = all.filter((s) => !(s as { after?: string }).after);
+  for (const s of all) {
+    const after = (s as { after?: string }).after;
+    if (!after) continue;
+    const i = out.findIndex((x) => x.id === after);
+    out.splice(i < 0 ? out.length : i + 1, 0, s);
+  }
+  return out;
 }
 
 /** A hint's example names something that is really here ("examine the feather"), not a stone that isn't. */

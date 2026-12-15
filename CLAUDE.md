@@ -425,11 +425,18 @@ Read it all before changing anything. When you learn something the next session 
   provisions entry to list it (`tests/provisions.test.ts` checks), with food and drink worth 7 or less and nothing the
   genre shuns.
 
-## How the world works (stage 17, generator v21: colours in words)
+## How the world works (stage 21, generator v21: colours in words)
 
 - **Version gates** as before: places drawn at v21 or later (`HUE_V` in engine/art/scene.ts) give each thing in a scene
   or close-up the `hue` its name names (`hueOf`), drawn from `hue:<word>` palettes. A new colour word in names needs a
   `HUE_WORDS` entry and a palette; `npm run review` (colour-words) catches any it misses.
+
+## How the world works (stage 22, generator v22: scenery apart)
+
+- **Version gates** as before: games at `version >= 22` (`SCENERY_V` in engine/game.ts) list portable things on
+  "You notice ..." and the rest on "Fixed in place here: ...". Anything that reads the look (bots, the review) must read
+  both lines. Guide steps can name the step they come `after` (the registry overwrites `order`), and count only in
+  games at their pack's `since` or later.
 
 ## Adventurers and watch mode (no new generator version)
 

@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -569,6 +569,7 @@
     "guide/map": "891c7f77d82d322f",
     "guide/move": "a811e3cd41adfc0d",
     "guide/read": "e151b739b869f691",
+    "guide/status": "9390a7276f373b3f",
     "guide/take": "05dbfd630ec0afa2",
     "guide/talk": "04ca33724688a33a",
     "hacks/dispense": "de024e0fb3977c58",
