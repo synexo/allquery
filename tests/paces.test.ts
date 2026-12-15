@@ -6,7 +6,10 @@ import { describe, it, expect } from 'vitest';
 import { newGame } from './lib/helpers.js';
 import { ensureLife } from '../engine/life.js';
 import { realMsFor } from '../engine/clock.js';
-import { PACE_V, CHILL_V, sheltered } from '../systems/survival.js';
+import { PACE_V, CHILL_V, RHYTHM_V, sheltered } from '../systems/survival.js';
+
+/** The last version before needs followed the clock (version 17): the version 14 tests run there. */
+const PRE_RHYTHM = RHYTHM_V - 1;
 
 /** Act `turns` times, `msEach` apart, and report how far each need rose. */
 function rise(fixedVersion: number | undefined, turns: number, msEach: number) {
@@ -22,7 +25,7 @@ function rise(fixedVersion: number | undefined, turns: number, msEach: number) {
 describe('paces of the body (version 14)', () => {
   it('a quick player grows no hungrier in a world day than the pace allows', () => {
     // 1200 actions in one world day (two real hours): fast play
-    const r = rise(undefined, 1200, realMsFor(24 * 60) / 1200);
+    const r = rise(PRE_RHYTHM, 1200, realMsFor(24 * 60) / 1200);
     expect(r.version).toBeGreaterThanOrEqual(PACE_V);
     expect(r.hunger).toBeLessThanOrEqual(Math.ceil((24 * 60) / 18) + 1);
     expect(r.thirst).toBeLessThanOrEqual(Math.ceil((24 * 60) / 12) + 1);
@@ -30,7 +33,7 @@ describe('paces of the body (version 14)', () => {
   });
   it('a slow player still gets hungry by effort, as before', () => {
     // 160 actions spread over a world day: the pace never holds them back
-    const slow = rise(undefined, 160, realMsFor(24 * 60) / 160);
+    const slow = rise(PRE_RHYTHM, 160, realMsFor(24 * 60) / 160);
     expect(slow.hunger).toBe(20);
     expect(slow.thirst).toBe(32);
   });
@@ -38,8 +41,34 @@ describe('paces of the body (version 14)', () => {
     // 400 quick actions in a third of a world day: a point every 8 actions, whatever the clock says
     const r = rise(PACE_V - 1, 400, realMsFor(8 * 60) / 400);
     expect(r.hunger).toBe(50);
-    const paced = rise(undefined, 400, realMsFor(8 * 60) / 400);
+    const paced = rise(PRE_RHYTHM, 400, realMsFor(8 * 60) / 400);
     expect(paced.hunger).toBeLessThanOrEqual(Math.ceil((8 * 60) / 18) + 1);
+  });
+});
+
+describe('rhythms of the body (version 17)', () => {
+  it('at ten world minutes a turn, a day brings about a meal, a drink and most of a night\'s sleep', () => {
+    const r = rise(undefined, 144, realMsFor(10));
+    expect(r.version).toBeGreaterThanOrEqual(RHYTHM_V);
+    // a point each 80, 50 and 25 world minutes of play (packs/rhythms), never more than one a turn
+    expect(r.hunger).toBeGreaterThanOrEqual(17); expect(r.hunger).toBeLessThanOrEqual(19);
+    expect(r.thirst).toBeGreaterThanOrEqual(27); expect(r.thirst).toBeLessThanOrEqual(30);
+    expect(r.fatigue).toBeGreaterThanOrEqual(46); expect(r.fatigue).toBeLessThanOrEqual(58);
+  });
+  it('a quick player grows no hungrier than the clock allows', () => {
+    const r = rise(undefined, 1200, realMsFor(24 * 60) / 1200);
+    expect(r.hunger).toBeLessThanOrEqual(19);
+    expect(r.thirst).toBeLessThanOrEqual(30);
+  });
+  it('time away never counts: at most one point a turn', () => {
+    const r = rise(undefined, 10, realMsFor(24 * 60));
+    expect(r.hunger).toBe(10);
+    expect(r.thirst).toBe(10);
+    expect(r.fatigue).toBe(10);
+  });
+  it('the same quick play in a version 16 game follows effort, as before', () => {
+    const before = rise(PRE_RHYTHM, 144, realMsFor(10));
+    expect(before.hunger).toBe(18);
   });
 });
 

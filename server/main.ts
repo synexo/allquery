@@ -55,7 +55,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packFiles from 'virtual:allquery-packs';
-import { createSessionCore, currentVersion, registryFrom, reloadProblems, systemClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type PackFile, type Registry, type Save, type SessionCore } from '../engine/index.js';
+import { createSessionCore, currentVersion, registryFrom, reloadProblems, systemClock, worldClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type PackFile, type Registry, type Save, type SessionCore } from '../engine/index.js';
 import { systems } from '../systems/index.js';
 import { loadSecretKey } from './keys.js';
 import { createWorlds } from './worlds.js';
@@ -103,7 +103,7 @@ const hello = (): Hello => ({ name: 'allquery', protocol: PROTOCOL_VERSION, gene
 const SHARDS = shardCount();
 /** Characters the server plays in each shared world (server/adventurers.ts). */
 const ADVENTURERS = adventurerSettings();
-const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs, adventurers: ADVENTURERS.count });
+const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, worldClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs, adventurers: ADVENTURERS.count });
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
 interface SessionFile { player: string; saves: Record<string, Save>; last?: string }
@@ -129,7 +129,7 @@ function getSession(id: string): SessionCore {
   if (s) return s;
   const file = readFile(id);
   s = createSessionCore({
-    registry, systems, playerId: file.player, clock: systemClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY,
+    registry, systems, playerId: file.player, clock: worldClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY,
     storage: {
       load: (seed) => file.saves[seed] ?? null,
       store: (save) => { file.saves[save.seed] = save; writeFile(id, file); },
@@ -267,7 +267,7 @@ export const server = createServer(async (req, res) => {
       const auth = req.headers.authorization ?? '';
       const name = operatorOf(auth.startsWith('Bearer ') ? auth.slice(7).trim() : '');
       if (!name) return json(res, 401, { error: 'That is not an operator\'s token.' });
-      const r = await consoleCall({ data: DATA, clock: systemClock, worlds: worlds.console }, name, await body(req));
+      const r = await consoleCall({ data: DATA, clock: worldClock, worlds: worlds.console }, name, await body(req));
       return json(res, r && typeof r === 'object' && 'error' in r ? 400 : 200, { operator: name, ...(r as object) });
     }
     if (path.startsWith('/api/')) return json(res, 404, { error: 'no such call' });

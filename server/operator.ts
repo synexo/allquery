@@ -12,7 +12,7 @@
 import { flowReport, type FlowReport } from '../engine/economy.js';
 import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createGame, systemClock, type Clock, type Delta, type Registry, type Save, type System } from '../engine/index.js';
+import { createGame, systemClock, worldClock, hasten, type Clock, type Delta, type Registry, type Save, type System } from '../engine/index.js';
 
 export interface AuditEntry { at: string; operator: string; action: string; target: string; reason: string; world: string }
 
@@ -41,7 +41,7 @@ function opDelta(save: Save, body: Record<string, unknown>, operator: string, cl
 }
 
 /** Undo one delta. Returns the new save; the original is untouched. */
-export function revert(save: Save, did: string, operator: string, reason: string, clock: Clock = systemClock): Save {
+export function revert(save: Save, did: string, operator: string, reason: string, clock: Clock = worldClock): Save {
   const t = save.deltas.find((d) => d.did === did);
   if (!t) throw new Error('No delta ' + did);
   if (t.op === 'pin') throw new Error('A region pin can never be reverted.');
@@ -49,14 +49,14 @@ export function revert(save: Save, did: string, operator: string, reason: string
 }
 
 /** Hide or replace a carving or a place name. */
-export function moderate(save: Save, did: string, action: 'hide' | 'replace', operator: string, reason: string, text?: string, clock: Clock = systemClock): Save {
+export function moderate(save: Save, did: string, action: 'hide' | 'replace', operator: string, reason: string, text?: string, clock: Clock = worldClock): Save {
   const t = save.deltas.find((d) => d.did === did);
   if (!t || (t.op !== 'carve' && t.op !== 'name')) throw new Error('No player text with id ' + did);
   return { ...save, deltas: [...save.deltas, opDelta(save, { op: 'moderate', target: did, action, ...(text ? { text } : {}), reason }, operator, clock)] };
 }
 
 /** Undo every change one player made (rollback after griefing). */
-export function revertPlayer(save: Save, player: string, operator: string, reason: string, clock: Clock = systemClock): Save {
+export function revertPlayer(save: Save, player: string, operator: string, reason: string, clock: Clock = worldClock): Save {
   let out = save;
   for (const d of save.deltas) if (d.by === player && d.did && d.op !== 'pin') out = revert(out, d.did, operator, reason, clock);
   return out;
@@ -67,7 +67,7 @@ export function reports(save: Save): Delta[] {
 }
 
 /** Undo every player change made at or after a world-clock time (rollback after an exploit). Pins and operator deltas stay. */
-export function revertSince(save: Save, since: number, operator: string, reason: string, clock: Clock = systemClock): Save {
+export function revertSince(save: Save, since: number, operator: string, reason: string, clock: Clock = worldClock): Save {
   let out = save;
   const done = new Set(save.deltas.filter((d) => d.op === 'revert').map((d) => (d as { target?: string }).target));
   for (const d of save.deltas) {
@@ -78,19 +78,19 @@ export function revertSince(save: Save, since: number, operator: string, reason:
 }
 
 /** Hold a player still (on) or let them go (off). A frozen player can look but not act. */
-export function freeze(save: Save, player: string, on: boolean, operator: string, reason: string, clock: Clock = systemClock): Save {
+export function freeze(save: Save, player: string, on: boolean, operator: string, reason: string, clock: Clock = worldClock): Save {
   return { ...save, deltas: [...save.deltas, opDelta(save, { op: 'freeze', player, on, reason }, operator, clock)] };
 }
 
 /** Move the player to an address (a stuck or trapped player). The delta records where from. */
-export function movePlayer(save: Save, to: [number, number, number], operator: string, reason: string, clock: Clock = systemClock): Save {
+export function movePlayer(save: Save, to: [number, number, number], operator: string, reason: string, clock: Clock = worldClock): Save {
   const from = save.player.pos;
   const next = { ...save, player: { ...save.player, pos: to }, deltas: [...save.deltas, opDelta(save, { op: 'relocate', player: save.player.id, from, to, reason }, operator, clock)] };
   return next;
 }
 
 /** A live event, spoken in character (a deity, a faction), recorded as canon. Players hear it within a world day. */
-export function liveEvent(save: Save, voice: string, text: string, operator: string, reason: string, clock: Clock = systemClock): Save {
+export function liveEvent(save: Save, voice: string, text: string, operator: string, reason: string, clock: Clock = worldClock): Save {
   if (!voice.trim() || !text.trim()) throw new Error('A live event needs a voice and words.');
   return { ...save, deltas: [...save.deltas, opDelta(save, { op: 'live', voice: voice.trim(), text: text.trim(), reason }, operator, clock)] };
 }
@@ -109,5 +109,5 @@ export function gapsReport(save: Save): { kind: string; text: string; count: num
 
 /** Live faucet and sink report per currency and region (stage 4): where money is made and destroyed. */
 export function economyReport(save: Save, sinceIso?: string): FlowReport {
-  return flowReport(save.deltas, sinceIso ? Date.parse(sinceIso) : -Infinity);
+  return flowReport(save.deltas, sinceIso ? hasten(Date.parse(sinceIso)) : -Infinity);
 }

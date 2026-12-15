@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2729 entries in 108 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2732 entries in 109 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -25,6 +25,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Milestones](milestones.md) | 7 | Milestones: first deeds that unlock something new. |
 | [Death models](deaths.md) | 15 | How dying works where each genre holds. |
 | [Paces](paces.md) | 4 | Paces (generator v14): however busy you are, you grow no hungrier than about three meals a day, no thirstier than five drinks, and no wearier than one night's sleep makes good. |
+| [Rhythms](rhythms.md) | 3 | Rhythms (generator v17): with the world clock at about ten minutes a turn, needs follow the clock while you play: as hungry and thirsty a turn as a person typing every fifteen seconds was before (a me |
 | [Titles](titles.md) | 10 | Titles people give a character when news of enough of their deeds has reached them (version 5). |
 | [Virtues](virtues.md) | 8 | The values deeds are tagged with. |
 

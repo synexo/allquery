@@ -14,7 +14,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createSharedWorld, inBounds, revertCascade, type Clock, type Delta, type Save, type SharedOptions, type WorldSave } from '../engine/index.js';
+import { createSharedWorld, hasten, inBounds, revertCascade, type Clock, type Delta, type Save, type SharedOptions, type WorldSave } from '../engine/index.js';
 import { audit, economyReport, freeze, gapsReport, liveEvent, moderate, reports, revert, revertSince } from './operator.js';
 import type { Hosted } from './hosts.js';
 
@@ -118,7 +118,7 @@ export async function consoleCall(o: ConsoleOptions, operator: string, b: Record
       if (!Number.isFinite(t)) return { error: 'Give a time like 2026-12-14T06:00:00Z.' };
       const r = await o.worlds.operate(seed, (s) => {
         const before = s.save.deltas.length;
-        append(s, revertSince(asSave(s.save), t, operator, reason));
+        append(s, revertSince(asSave(s.save), hasten(t), operator, reason));
         return { reverted: s.save.deltas.length - before };
       });
       log(a);

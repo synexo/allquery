@@ -292,7 +292,7 @@ export interface TurnView { messages: Message[]; meta: Line[]; status: Status; q
 export function createCluster(save: WorldSave, opts: SharedOptions, shards: ShardTransport[], how: { block?: number } = {}) {
   const n = shards.length;
   const shardFor = (pos: readonly number[] | null | undefined) => shardOf(pos, n, how.block);
-  const clock = opts.clock!;
+  const real = opts.realClock ?? opts.clock!;
   const world = createSharedWorld(save, { ...opts, cluster: undefined });
   // the world writes in the last stripe of delta ids, each shard in its own (so ids never collide)
   world.store.stripe = { of: n + 1, at: n };
@@ -303,7 +303,7 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
   const forPlayer = (pid: string) => { let q = lockPlayer.get(pid); if (!q) lockPlayer.set(pid, (q = queue())); return q; };
   let refused = 0, accepted = 0, handoffs = 0;
 
-  const online = (id: string) => { const a = at.get(id); return !!a && clock.now() - a.seen < ONLINE_MS; };
+  const online = (id: string) => { const a = at.get(id); return !!a && real.now() - a.seen < ONLINE_MS; };
   function presence(pid: string, shard: number): Presence {
     const me = at.get(pid)?.pos;
     const remote: Peer[] = [], names: { id: string; name: string }[] = [];
@@ -341,13 +341,13 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
           spread(reply.deltas, shard);
           return reply;
         });
-        if (!r) at.set(pid, { ...(at.get(pid) ?? { name: name ?? world.nameOf(pid), pos: null }), shard, seen: clock.now() });
+        if (!r) at.set(pid, { ...(at.get(pid) ?? { name: name ?? world.nameOf(pid), pos: null }), shard, seen: real.now() });
       }
       if (!r) {
         return { messages: [{ kind: 'text', style: 'dim', text: 'The world shifted as you moved. Try that again.' }], meta: [], status: (await statusNow(pid, shard)), queries: [] };
       }
       world.remember(pid, r.player);
-      at.set(pid, { shard, name: world.nameOf(pid), pos: r.player.pos ? [...r.player.pos] as [number, number, number] : null, seen: clock.now() });
+      at.set(pid, { shard, name: world.nameOf(pid), pos: r.player.pos ? [...r.player.pos] as [number, number, number] : null, seen: real.now() });
       for (const o of r.outbox) { const a = at.get(o.to); if (a) shards[a.shard]!.post({ t: 'deliver', ...o }); }
       // walked into another shard's regions: hand them over with their unread news
       const next = shardFor(r.player.pos);
@@ -394,13 +394,13 @@ export function createCluster(save: WorldSave, opts: SharedOptions, shards: Shar
     async adopt(pid: string, player: Player, waiting: Line[]) {
       const shard = shardFor(player.pos);
       world.remember(pid, player);
-      at.set(pid, { shard, name: world.nameOf(pid), pos: player.pos ? [...player.pos] as [number, number, number] : null, seen: clock.now() });
+      at.set(pid, { shard, name: world.nameOf(pid), pos: player.pos ? [...player.pos] as [number, number, number] : null, seen: real.now() });
       await lockShard[shard]!(() => shards[shard]!.request({ t: 'take', pid, player, waiting }));
     },
     async poll(pid: string): Promise<Message[]> {
       const a = at.get(pid);
       if (!a) return [];
-      a.seen = clock.now();
+      a.seen = real.now();
       return (await shards[a.shard]!.request<{ messages: Message[] }>({ t: 'poll', pid })).messages;
     },
     async leave(pid: string): Promise<void> {

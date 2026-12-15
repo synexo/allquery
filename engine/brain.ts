@@ -141,7 +141,7 @@ const climb = (s: BotState): string => {
   const wet = /lake|river|stream|pond|spring|\bwell\b|water tank|fountain|lakeshore|shore/.test(low) && !/no water here/.test(low);
   if (wet && m.flask === 'empty') { m.flask = 'trying'; return 'fill flask'; }
   if (wet && n - Number(m.drank ?? 0) > 25) { m.drank = String(n); return 'drink'; }
-  if (/thirsty|parched|dying of thirst/.test(low)) m.thirst = '1';
+  if (/thirsty|parched|dying of thirst|mouth is dry|thirst is desperate/.test(low)) m.thirst = '1';
   if (m.thirst) {
     if (/lake|river|stream|pond|spring|well|water tank|fountain|lakeshore|shore/.test(low) && !/no water here/.test(low)) return 'drink';
     const w = /water|lake|river|well|spring|shore/i.test(text) ? DIRS.exec(text) : null;
@@ -158,6 +158,9 @@ const climb = (s: BotState): string => {
   const food = /\b(berries|apple|raw meat|meat|bread|cheese|potato|bean pod|salted fish|jerky|ration bar|ration pack|canned beans|honey|greens|algae cake|nutrient cube|pie slice)\b/.exec(low);
   if (food && !/you take|you eat|not food/.test(low) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
   const taken = /you (?:take|buy) (?:the |an? |some )?([a-z -]+?)(?:\.| for)/i.exec(text);
+  // a find from foraging goes straight into the pack
+  const found = /you find (?:an? |some )([a-z -]+)\. You put it in your pack/.exec(text);
+  if (found && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|nuts|mushrooms?|roots?|eggs?|fruit)\b/.test(found[1]!)) { const f = (m.food ?? '').split('|').filter(Boolean); f.push(found[1]!.trim().split(' ').pop()!); m.food = f.slice(-8).join('|'); }
   if (taken && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|food)\b/.test(taken[1]!)) { const f = (m.food ?? '').split('|').filter(Boolean); f.push(taken[1]!.trim().split(' ').pop()!); m.food = f.slice(-8).join('|'); }
   if (/hungry|starving/.test(low)) m.hunger = '1';
   if (/you eat/.test(low)) delete m.hunger;
@@ -165,6 +168,8 @@ const climb = (s: BotState): string => {
   if (m.hunger) {
     const f = (m.food ?? '').split('|').filter(Boolean);
     if (f.length && n % 2 === 0) { const it = f.pop()!; m.food = f.join('|'); return 'eat ' + it; }
+    // nothing to eat out here: search the ground for something (once a region a day pays), then make for town
+    if (!f.length && !inTown && n - Number(m.forageN ?? -99) >= 12) { m.forageN = String(n); return 'search'; }
     if (!f.length && !inTown && n % 2 === 1) { const g = goHome(); if (g) return g; }
   }
   // cold: wrap up in anything warm it carries or can pick up, and get under a roof (a town, below ground) until warm
@@ -182,7 +187,7 @@ const climb = (s: BotState): string => {
       const go = headTo(s, 'where is the village'); if (go) return go;
     }
   }
-  if (/tired|exhausted/.test(low) && s.r() < 0.5) return 'sleep';
+  if (/too tired to|tired\. rest|exhausted/.test(low) || (/tired/.test(low) && s.r() < 0.5)) return 'sleep';
   // goals, in order: a town, coin, a way, needs, a light, the deep
   const ways = /teach the ways of an? ([a-z -]+?)(?:,| or|\.|")/i.exec(text);
   if (ways) m.way = ways[1]!.trim();

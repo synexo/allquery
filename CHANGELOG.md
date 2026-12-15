@@ -175,6 +175,28 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v17
+
+A faster world clock, and needs that follow it.
+
+- **The world clock runs three times as fast from 2026-12-16 00:00 UTC** (`HASTE_FROM_MS`, `HASTE` in
+  engine/clock.ts): a world day now passes in 40 real minutes, not 2 hours, so a person who types every 15 seconds
+  or so spends about ten world minutes a turn and a day is about 144 turns, not 1,440 at the bots' old pace. The
+  engine still reads one clock; `worldClock` turns real time into world-clock time, the same as before the switch
+  and three times as fast after it, so no world's date jumps and every duration in world time stays as it was.
+  Nights, seasons, illnesses, needs' deadlines, aging and reigns all come three times sooner in real time. Who is
+  online, rate limits and load stay on real time (`realClock` on a shared world); operators' times are turned into
+  world-clock time (`hasten`).
+- **Needs follow the clock** (packs/rhythms, games at v17): hunger, thirst and tiredness rise a point each 60, 40 and
+  25 world minutes of play, at most one a turn, so time away never counts and a quick player is held to the clock.
+  At ten minutes a turn that is about a meal a day, a drink every day or two and a night's sleep every day or so.
+  Older games keep rising by effort.
+- **The adventurer hears its thirst and tiredness**: it missed the warnings "Your mouth is dry" and "You are
+  tired" and only knew from its status, and it never slept when too tired to work. It now drinks and sleeps on
+  them, and searches the ground for food when it is hungry and carries none. The worker bot drinks too.
+- **Simulated play takes ten world minutes a turn** (`TURN_MINUTES` in tools/sim.ts; `npm run sim -- --minutes n`
+  sets it), so bots and the sample sessions play at a person's pace on the new clock.
+
 ## Generator v16
 
 Outfitting. Nothing already generated changes (v1 to v15 snapshots and golden hashes still pass); towns drawn at v16

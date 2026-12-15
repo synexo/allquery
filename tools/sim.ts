@@ -21,6 +21,10 @@ import {
 } from '../engine/index.js';
 import { flowReport, type FlowReport } from '../engine/economy.js';
 import { realMsFor } from '../engine/clock.js';
+
+/** World minutes a turn takes in simulated play: a person who types every 15 seconds or so, on the world clock from 2026-12-16. */
+export const TURN_MINUTES = 10;
+export const TURN_MS = realMsFor(TURN_MINUTES);
 import { adventurer, exitsFrom, hazardWords, headTo, lastText, nounsFrom, choose as pick, stepToward, textOf, type Bot, type BotState } from '../engine/brain.js';
 export { nounsFrom, exitsFrom, type Bot, type BotState } from '../engine/brain.js';
 export const SIM_SECRET = secretKeyFromHex('5'.repeat(64));
@@ -208,6 +212,7 @@ const worker: Bot = (s) => {
     delete s.memo.heading;
     if (/too tired|tired|exhausted/i.test(text)) return pick(s.r, ['sleep', 'rest']);
     if (/hungry|starving/i.test(text)) return pick(s.r, ['eat', 'buy bread', 'buy meat', 'wares']);
+    if (/thirsty|parched|mouth is dry|thirst is desperate/i.test(text)) return pick(s.r, ['drink', 'buy water', 'buy drink', 'buy ale']);
     const x = s.r();
     if (x < 0.35) return 'work';
     if (x < 0.45) return pick(s.r, ['home', 'buy house', 'pay upkeep', 'pay fine']);
@@ -467,7 +472,7 @@ export interface SimOptions {
   botSeed?: number;
   /** Run against a server instead of in-process. */
   http?: string;
-  /** Real milliseconds the clock moves per turn (default 5000). A long step lets a run cover world years. */
+  /** Clock milliseconds per turn (default TURN_MS, ten world minutes). A long step lets a run cover world years. */
   clockStep?: number;
   /** Called once at the end with the finished game, to read how far the player got. */
   onEnd?: (game: ReturnType<typeof createGame>) => void;
@@ -669,7 +674,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     let r: TurnResult;
     try { r = await send(input); }
     catch (e) { fail('crash on "' + input + '" at turn ' + t + ': ' + ((e as Error).stack ?? e)); break; }
-    clock.advance(o.clockStep ?? 5000);
+    clock.advance(o.clockStep ?? TURN_MS);
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
     if (o.trace) o.trace(t, input, text, state.memo);
@@ -696,7 +701,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     ops: opsOf(finalSave),
     progress,
     flows: flowReport(finalSave ? finalSave.deltas : []),
-    days: Math.floor((o.turns * (o.clockStep ?? 5000)) / realMsFor(24 * 60)),
+    days: Math.floor((o.turns * (o.clockStep ?? TURN_MS)) / realMsFor(24 * 60)),
     guide: core?.game().player.guide ? { done: [...core.game().player.guide!.done], off: !!core.game().player.guide!.off } : null,
   };
   // world and economy stats must stay in sane ranges
@@ -796,7 +801,7 @@ export function simulateCrowd(o: CrowdOptions): CrowdReport {
       rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
       p.state.last = r;
     }
-    clock.advance(o.clockStep ?? 5000);
+    clock.advance(o.clockStep ?? TURN_MS);
     if (t % 20 === 19) w.tick();
     if (t % CHECK_EVERY === CHECK_EVERY - 1 || t === o.turns - 1) {
       const save = w.save();

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/rhythms.schema.json",
+  "pack": "core-rhythms",
+  "kind": "rhythms",
+  "since": 17,
+  "description": "Rhythms (generator v17): with the world clock at about ten minutes a turn, needs follow the clock while you play: as hungry and thirsty a turn as a person typing every fifteen seconds was before (a meal about once a day, a drink every day or two), and a night's sleep every day or so. Time away never counts, and no need rises more than once a turn.",
+  "entries": [
+    { "id": "hunger", "minutes": 80 },
+    { "id": "thirst", "minutes": 50 },
+    { "id": "fatigue", "minutes": 25 }
+  ]
+}

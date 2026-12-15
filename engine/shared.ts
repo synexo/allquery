@@ -43,7 +43,7 @@ import { revertCascade, type Delta } from './deltas.js';
 import { seal, unseal, type KeyRing } from './seal.js';
 import { realMsFor } from './clock.js';
 import type { Line } from './systems.js';
-import { systemClock } from './clock.js';
+import { worldClock, systemClock, type Clock } from './clock.js';
 import { stream, int } from './streams.js';
 import { REGION_SIZE, SANCTUARY_RADIUS } from './world.js';
 
@@ -139,6 +139,8 @@ export interface ClusterLink {
 export interface SharedOptions extends Omit<GameOptions, 'shared' | 'parser' | 'startFor' | 'peers'> {
   /** Make new starts for newcomers (on by default). */
   spreadStarts?: boolean;
+  /** Real time, for who is online, rate limits and load; by default the given clock, or the system's (engine/clock.ts). */
+  realClock?: Clock;
   /** Each person's key (engine/seal.ts): with it, what players write about themselves is sealed and erasable. */
   keys?: KeyRing;
   /** Let regions slow under load (on by default; tests of many players in one room turn it off). */
@@ -150,7 +152,9 @@ export interface SharedOptions extends Omit<GameOptions, 'shared' | 'parser' | '
 }
 
 export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
-  const clock = opts.clock ?? systemClock;
+  const clock = opts.clock ?? worldClock;
+  /** Real time, for who is online, rate limits and load (the world clock runs faster than it). */
+  const real = opts.realClock ?? (opts.clock ? opts.clock : systemClock);
   const players: Record<string, Player> = structuredClone(save.players ?? {});
   const gaps: Gap[] = structuredClone(save.gaps ?? []);
   let parts: WorldParts;
@@ -175,7 +179,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   const shares = () => parts.version >= SHARED_V;
   const W = parts.W;
   const nameOf = (id: string) => parts.store.displayName(id) ?? players[id]?.name ?? 'someone';
-  const localOnline = (id: string) => games.has(id) && clock.now() - (seen.get(id) ?? 0) < ONLINE_MS;
+  const localOnline = (id: string) => games.has(id) && real.now() - (seen.get(id) ?? 0) < ONLINE_MS;
   const isOnline = (id: string) => localOnline(id) || (!!cluster && cluster.remoteOnline().some((p) => p.id === id));
   const peerOf = (id: string): Peer => ({ id, name: nameOf(id), pos: [...games.get(id)!.player.pos!] as [number, number, number] });
 
@@ -269,7 +273,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
       send: (to, lines, o) => deliver(to, lines, me, !!o?.replyTo),
       ctx: (id) => (localOnline(id) ? games.get(id)!.ctx : null),
       allow: (kind, perMinute) => {
-        const k = me + '\u0000' + kind, now = clock.now();
+        const k = me + '\u0000' + kind, now = real.now();
         const list = (rates.get(k) ?? []).filter((t) => now - t < 60_000);
         if (list.length >= perMinute) { rates.set(k, list); return false; }
         list.push(now);
@@ -319,7 +323,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
       g.player.name = name;
       parts.store.record({ op: 'ident', player: id, name }, id, clock.now(), parts.version);
     }
-    seen.set(id, clock.now());
+    seen.set(id, real.now());
     return g;
   }
 
@@ -337,7 +341,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   /** Run one player's command. Others in the rooms they left and entered see them come and go. */
   function command(id: string, input: string): { lines: Line[]; queries: string[]; wait?: number } {
     const g = games.get(id) ?? join(id);
-    seen.set(id, clock.now());
+    seen.set(id, real.now());
     const slow = g.player.woke ? slowed(id, g.player.pos!) : 0;
     if (slow > 0) return { lines: [{ t: 'dim', s: 'So many are here that everything takes longer. Wait a moment.' }], queries: [], wait: slow };
     const before = g.player.woke ? g.player.pos!.join(',') : null;
@@ -360,7 +364,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   /** How long this player must still wait before their next command here (0 = now), counting this one if not. */
   function slowed(id: string, pos: [number, number, number]): number {
     if (opts.slowUnderLoad === false) return 0;
-    const now = clock.now();
+    const now = real.now();
     const wait = (nextAt.get(id) ?? 0) - now;
     if (wait > 0) return wait;
     const r = W.regionCoords(pos[0], pos[1]).join(',');
@@ -373,14 +377,14 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   }
   /** Regions that took a command in the last LOAD_WINDOW_MS (they share this server's compute). */
   function activeRegions(): number {
-    const now = clock.now();
+    const now = real.now();
     let n = 0;
     for (const [k, ts] of load) { const recent = ts.filter((t) => now - t < LOAD_WINDOW_MS); if (recent.length) n++; else load.delete(k); }
     return n;
   }
   /** How busy a region is now: commands in the last LOAD_WINDOW_MS. */
   function loadAt(rx: number, ry: number): number {
-    const now = clock.now();
+    const now = real.now();
     return (load.get(rx + ',' + ry) ?? []).filter((t) => now - t < LOAD_WINDOW_MS).length;
   }
 
@@ -440,7 +444,7 @@ export function createSharedWorld(save: WorldSave, opts: SharedOptions) {
   /** Talk and news that reached a player since they last looked. Counts as being here. */
   function poll(id: string): Line[] {
     if (!games.has(id)) return [];
-    seen.set(id, clock.now());
+    seen.set(id, real.now());
     const out = inbox.get(id) ?? [];
     inbox.delete(id);
     return out;

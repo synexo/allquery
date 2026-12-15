@@ -49,7 +49,8 @@ Read it all before changing anything. When you learn something the next session 
   (carvings, place names) goes through `engine/moderation.ts`.
 - **Secret layer** (`engine/secrets.ts`): HMAC-SHA-256 keyed by the server's secret key. Hidden caches found
   with SEARCH are the first secret facts. The key never leaves the server and never enters a save.
-- **Clock** (`engine/clock.ts`): world time comes from the server's clock (1 world day = 2 real hours).
+- **Clock** (`engine/clock.ts`): world time comes from the server's clock (1 world day = 2 real hours until
+  2026-12-16, 40 real minutes after it; see stage 17).
 - **Addresses** (`engine/coords.ts`): integers, |x|,|y| ≤ 2^20, z in [-1, 1]. The world ends at the edge.
 - **Law** (`lawAt`): the start region and its neighbours are a sanctuary, so newcomers start somewhere safe.
 - **Systems** (`systems/`, API in `engine/systems.ts`): verb and effect handlers. Content stays in packs;
@@ -381,6 +382,18 @@ Read it all before changing anything. When you learn something the next session 
   `stock()` puts them first. A new genre with towns needs an outfit entry (`tests/outfits.test.ts` checks), in its own
   style and with nothing the genre shuns.
 
+## How the world works (stage 17, generator v17: a faster clock)
+
+- **The world clock** (`engine/clock.ts`): games read world-clock milliseconds, 12 world seconds each. `worldClock`
+  (the default) is real time until `HASTE_FROM_MS` and `HASTE` (3) times as fast after it, so a world day is 40 real
+  minutes and nothing jumped. Never change either constant. Keep every duration in world time (`realMsFor` gives its
+  world-clock milliseconds); anything about real time (who is online, rate limits, load, dates in an audit log, how
+  long nobody has played) reads `systemClock` or `realClock` on a shared world. Times an operator types are real:
+  `hasten` them before comparing with a delta's `t`.
+- **Rhythms** (`packs/rhythms`, keyed by need, `RHYTHM_V` in systems/survival.ts): in games at v17 a need with a rhythm
+  rises a point per its `minutes` of world time, at most once a turn, instead of by effort. Paces still hold for
+  needs without one. Tune a rhythm with the sims at ten minutes a turn (`TURN_MINUTES` in tools/sim.ts).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -537,7 +550,8 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Live operator console, operator tokens, world folders | `tests/console.test.ts` | you add a console action or change how a running world is changed or named on disk |
 | Shared homes and freight | `tests/holdings.test.ts` | you change who may use a home, add a good, a crate or a transport, or anything that feeds a production chain |
 | Adventurers, watch mode, their Nemesis rules | `tests/adventurers.test.ts` | you change the brain, how adventurers are paced or capped, or add a way for players to act on each other (refuse adventurers) |
-| Paces of the body | `tests/paces.test.ts` | you add a need, change how fast one rises, or add anything that wears the body per action |
+| Paces and rhythms of the body | `tests/paces.test.ts` | you add a need, change how fast one rises, or add anything that wears the body per action |
+| The world clock: its speed, the switch, real time beside it | `tests/clock.test.ts` | you change the clock, or add anything that must count real time |
 | Outfitting: a light and something warm in every genre's towns | `tests/outfits.test.ts` | you add a genre with towns, or change what outfitters sell |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |

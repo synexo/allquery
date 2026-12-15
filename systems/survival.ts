@@ -29,6 +29,8 @@ export const PACE_V = 14;
 /** Version 15: cold creeps in by the clock too, and a warning comes before it hurts. */
 export const CHILL_V = 15;
 export interface PaceDef { id: string; minutes: number; [k: string]: unknown }
+/** Version 17: needs follow the world clock while you act (packs/rhythms), at most one point a turn. */
+export const RHYTHM_V = 17;
 const regionV = (c: GameContext) => { const [x, y] = c.pos(); return c.world.regionOf(x, y).v; };
 
 /** Version 5: a built thing that gives no shelter to this player (a ruin, a home closed to them). */
@@ -67,16 +69,22 @@ function tick(c: GameContext): Line[] {
   // needs rise with effort: a few hundred actions before thirst turns dangerous, longer for hunger
   // version 14: no faster than a body tires in a day, so a quick player isn't starved by the clock (packs/paces)
   /** May this need rise now? Not if its pace (an entry no newer than the game) says it rose too lately. */
+  const entry = (kind: string, need: string, from: number): PaceDef | undefined => {
+    const P = c.version >= from ? c.registry.get<PaceDef>(kind, need) : undefined;
+    return P && (P as unknown as { since: number }).since <= c.version ? P : undefined;
+  };
+  // version 17: a need with a rhythm rises by the clock alone (each turn may be its turn), paced by the rhythm
+  const rhythm = (need: string) => entry('rhythms', need, RHYTHM_V);
   const due = (need: string): boolean => {
-    const P = c.version >= PACE_V ? c.registry.get<PaceDef>('paces', need) : undefined;
-    if (!P || (P as unknown as { since: number }).since > c.version) return true;
+    const P = rhythm(need) ?? entry('paces', need, PACE_V);
+    if (!P) return true;
     const now = worldMinutes(c.clock.now()), paced = ((b as unknown as { paced?: Record<string, number> }).paced ??= {});
     if (paced[need] !== undefined && now - paced[need]! < P.minutes) return false;
     paced[need] = now;
     return true;
   };
   const rise = (need: 'hunger' | 'thirst' | 'fatigue', every: number) => {
-    if (t % every || !due(need)) return;
+    if ((!rhythm(need) && t % every) || !due(need)) return;
     b[need] = Math.min(NEED_MAX, b[need] + 1);
   };
   rise('hunger', 8);
