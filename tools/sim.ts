@@ -554,7 +554,20 @@ const climb = (s: BotState): string => {
   if (/badly hurt|can barely stand|bleeding/.test(low)) return pick(s.r, ['flee', 'rest', 'use salve', 'go up']);
   if (/attacks you|bites you|claws you|strikes you|lunges at you/.test(low)) return s.r() < 0.5 ? 'attack' : 'flee';
   // water: drink where there is some, else ask and walk the way you are told
-  if (/water is|you drink|drink deep/.test(low)) { delete m.thirst; delete m.water; }
+  if (/water is|you drink|drink deep/.test(low)) { delete m.thirst; delete m.water; m.drank = String(n); }
+  // carry water: count the drinks bought, take a flask, and top up wherever there is water
+  const DRINKS = /\b(water bottle|bottle of grog|horn of mead|tin of tea|bottle of whiskey|cask of rum|purified water)\b/;
+  if (/you buy the /.test(low) && DRINKS.test(low)) m.drinks = String(Number(m.drinks ?? 0) + 1);
+  if (/you eat the /.test(low) && DRINKS.test(low)) m.drinks = String(Math.max(0, Number(m.drinks ?? 0) - 1));
+  if (/you fill the flask/.test(low)) m.flask = 'full';
+  if (/no water here to fill/.test(low) && m.flask === 'trying') m.flask = 'empty';
+  if (/you drink from the flask/.test(low)) m.flask = 'empty';
+  if (/you take the [a-z ]*flask/.test(low)) m.flask = 'empty';
+  if (/you see no flask|can't take/.test(low)) m.noFlask = String(n);
+  if (!m.flask && /you notice [^.]*\bflask\b/.test(low) && n - Number(m.noFlask ?? -99) > 20) return 'take flask';
+  const wet = /lake|river|stream|pond|spring|\bwell\b|water tank|fountain|lakeshore|shore/.test(low) && !/no water here/.test(low);
+  if (wet && m.flask === 'empty') { m.flask = 'trying'; return 'fill flask'; }
+  if (wet && n - Number(m.drank ?? 0) > 25) { m.drank = String(n); return 'drink'; }
   if (/thirsty|parched|dying of thirst/.test(low)) m.thirst = '1';
   if (m.thirst) {
     if (/lake|river|stream|pond|spring|well|water tank|fountain|lakeshore|shore/.test(low) && !/no water here/.test(low)) return 'drink';
@@ -579,7 +592,6 @@ const climb = (s: BotState): string => {
   if (m.hunger) {
     const f = (m.food ?? '').split('|').filter(Boolean);
     if (f.length && n % 2 === 0) { const it = f.pop()!; m.food = f.join('|'); return 'eat ' + it; }
-    if (inTown && n % 3 === 1) return pick(s.r, ['buy bread', 'buy food', 'buy meat', 'buy ration bar', 'buy beans', 'buy noodles', 'buy stew']);
     if (!f.length && !inTown && n % 2 === 1) { const g = goHome(); if (g) return g; }
   }
   if (/tired|exhausted/.test(low) && s.r() < 0.5) return 'sleep';
@@ -588,6 +600,20 @@ const climb = (s: BotState): string => {
   if (ways) m.way = ways[1]!.trim();
   if (/You are an? [a-z ]+ now|already know the ways/.test(text)) m.trained = '1';
   if (/Type accept/.test(text)) return 'accept';
+  // version 10 honours: once it has done something for people, go to court and seek a rank
+  if (/You are paid|arrived safely|go back and tell/.test(text)) m.served = '1';
+  const ct = /The court of [^.]*? sits in [^.,]*(?:, [a-z ]+ to the (north-?east|north-?west|south-?east|south-?west|north|south|east|west))?\./.exec(text);
+  if (ct) { if (ct[1]) m.courtDir = ct[1].replace('-', '').toLowerCase(); else delete m.courtDir; }
+  if (/Nobody here talks of the court|There is no court here/.test(text)) { delete m.courtDir; m.courtWait = String(n + 400); }
+  if (/rules as [^.]*, from the/.test(text) && !/sits in/.test(text) && m.courtDir !== 'here') { m.courtDir = 'here'; return 'seek advancement'; }
+  if (m.courtDir === 'here') {
+    if (/does not know you well enough|have not served|can't pay it|highest honour|Honours are given at court/.test(text)) { delete m.courtDir; m.courtWait = String(n + 300); }
+    else if (/You are now|Made |Rise,|grants you|names you|raises you/.test(text)) { delete m.courtDir; m.courtWait = String(n + 200); return 'honours'; }
+    else return 'seek advancement';
+  }
+  const wantCourt = !!m.served && n > Number(m.courtWait ?? 0);
+  if (wantCourt && !m.courtDir && n % 30 === 17) return 'court';
+  if (wantCourt && m.courtDir && n % 8 === 5) return 'court';
   // version 9 ways to earn: a bounty to hunt, loot and finds to sell
   const got = /(?:you find|it leaves|turn up) (?:an? |some )([a-z -]+?)(?:\.| among| in | and| under| at)/i.exec(text);
   if (got && !/nothing/.test(got[1]!)) { const l = (m.loot ?? '').split('|').filter(Boolean); l.push(got[1]!.trim().split(' ').pop()!); m.loot = l.slice(-6).join('|'); }
@@ -598,6 +624,17 @@ const climb = (s: BotState): string => {
   }
   if (/had this week's|nothing owed|someone has already dealt/i.test(text)) { delete m.hunt; delete m.collect; }
   if (m.hunt && /dies|falls dead|collapses|is dead/.test(low)) { delete m.hunt; m.collect = '1'; m.goTown = '1'; }
+  // provisions: only from someone who sells food or drink (read their wares, buy the cheapest that feeds or waters)
+  const seller = /\b(innkeeper|grower|pedlar|skald|cook|surgeon|barkeep|sawbones|preacher|fishwife|spice trader|cantina keeper|star pilot|bounty hunter|dispenser|citizen|beekeeper|water seller) of [A-Z]/.test(text);
+  const foodN = (m.food ?? '').split('|').filter(Boolean).length, drinkN = Number(m.drinks ?? 0);
+  const short = foodN < 2 || drinkN < 2 || !!m.hunger || !!m.thirst;
+  if (m.waresN === String(n - 1)) {
+    const offers = [...text.matchAll(/([A-Z][a-z' -]*?): (\d+) /g)].map((x) => ({ name: x[1]!.toLowerCase(), price: Number(x[2]) })).filter((o) => o.price <= coin);
+    const wantDrink = drinkN < 2 || !!m.thirst, wantFood = foodN < 2 || !!m.hunger;
+    const fits = offers.filter((o) => (wantDrink && DRINKS.test(o.name)) || (wantFood && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|pie)\b/.test(o.name)));
+    if (fits.length) { fits.sort((a, b) => a.price - b.price); m.waresN = String(n); return 'buy ' + fits[0]!.name; }
+  }
+  if (seller && coin >= 2 && short && n - Number(m.waresN ?? -99) > 4) { m.waresN = String(n); return 'wares'; }
   if (inTown) {
     if (m.collect && person && n % 2 === 0) { if (/counts|pays you|transfers|credits you|throws you|tosses you|slides|weighs out/.test(low)) delete m.collect; else return 'collect bounty'; }
     if (m.loot && person && n % 4 === 2) { const l = m.loot.split('|'); const it = l.pop()!; m.loot = l.join('|'); return 'sell ' + it; }
@@ -641,6 +678,7 @@ const climb = (s: BotState): string => {
     else { const flat = s.exits.filter((d) => d !== 'u' && d !== 'd'); if (flat.length) return 'go ' + pick(s.r, flat); }
   }
   if (n % 7 === 3 && !/level \d+ of/.test(low)) return 'search';
+  if (m.courtDir && m.courtDir !== 'here' && !m.hunt && !m.collect && !m.quest) { const go = stepToward(s, m.courtDir); if (go) return go; }
   if (m.quest && n % 10 === 0) return 'quests';
   if (m.quest) { const go = stepToward(s, m.quest); if (go) return go; }
   if (m.trained && !m.deep && n % 25 === 0) return 'where is the dungeon';

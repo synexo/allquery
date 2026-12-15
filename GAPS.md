@@ -4,10 +4,10 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 
 ## Found before beta
 
-- **The world is harsh for a careful player**: the adventurer bot, which drinks, eats and steps out of hazards, still
-  dies 3 to 6 times per 1000 turns (thirst, cold, hazard zones, bog gas), and in 2500 turns usually reaches one goal.
-  Water is far for a newcomer who starts with no flask and knows no place. A flask or a known spring at the start is
-  worth weighing.
+- **The world is still harsh for a careful player, now mostly from hunger and cold**: the adventurer bot carries water,
+  buys food and drink from people who sell it and tops up a flask at springs, and dies about 1.8 times per 1000 turns
+  (was 3.6, then mostly thirst). Hunger is now the commonest cause: food sellers are few in small towns, and the bot
+  can't afford them until it has worked. A flask or a known spring at the start is still worth weighing.
 - **Origins differ a lot in a fight**: those that add body win about 0.8 to 0.97 against danger-2 creatures with a
   spear, the rest about 0.37 (`npm run balance`). Their budgets are even (mind and presence pay off elsewhere), but a
   newcomer can't choose an origin. The first reflection could let them trade a point.
@@ -38,8 +38,9 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 - **The sitting ruler's weight in a choosing and the heir's answer to a suit come from the public seed**, so someone
   with the seed could foresee them (SECURITY.md). Drawing them from the key needs the chronicle to reach the secret
   layer, which it can't yet (it runs on clients and shards from the seed alone).
-- **No bot seeks honours yet**: the adventurer bot never goes to court. A courtier goal (serve a realm, rise, stand)
-  would show how long a crown takes to earn.
+- **The bot reaches court but seldom earns a rank**: once it has met a need it asks after the court and walks there,
+  but in six runs of 4000 turns it met a need only once or twice, so no run has yet been raised. Needs are the slow
+  step; a quester's goal that seeks them out would show how long a crown takes to earn.
 - **Ranks are per realm and never lost**: a knight who turns regicide keeps the title. Losing a rank for crimes
   against the realm, or when a realm is ceded in a treaty, is not built.
 - **Only players stand and only players marry heirs**: no other candidate is drawn beyond the sitting ruler's weight.
@@ -51,8 +52,7 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
   hunt at dusk often finds nothing. A notice that names the lair's landmark, or tracks a player can follow, would help.
 - **Some weeks a town posts no bounty** (no dangerous lair within ten rooms of its square). Towns in quiet country
   never post one; a wider range for those would need its own stream.
-- **The adventurer bot still earns little**: it now keeps to a home town and dies about half as often (4 times per 2500
-  turns on average over five worlds, mostly thirst, against 9 before), but it seldom sees a quarry, so most coin is still wages.
+- **The adventurer bot still earns little**: it seldom sees a quarry, so most coin is still wages.
 
 ## Found in stage 9 (generator v8)
 

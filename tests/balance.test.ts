@@ -36,12 +36,14 @@ describe('balance limits', () => {
 
 const TURNS = Number(process.env.ALLQUERY_PROGRESS_TURNS ?? 2500);
 describe('progress limits (a goal-driven adventurer, ' + TURNS + ' turns)', () => {
-  it('climbs: on two worlds it learns a way or meets a need, and dies no more than once in a hundred and twenty turns', async () => {
+  it('climbs: on two worlds it reaches a goal, dies no more than once in three hundred turns, and rarely of thirst', async () => {
     const goals = new Set<string>();
     for (const seed of ['allquery-1', 'moss']) {
       const r = await simulate({ registry: reg, systems: coreSystems, seed, bot: 'adventurer', turns: TURNS });
       expect(r.failures).toEqual([]);
-      expect(r.progress!.deaths, seed).toBeLessThanOrEqual(Math.ceil(TURNS / 120));
+      expect(r.progress!.deaths, seed).toBeLessThanOrEqual(Math.ceil(TURNS / 300));
+      // it carries water and buys drink, so thirst should no longer be what kills it
+      expect(r.progress!.causes['of thirst'] ?? 0, seed + ' thirst').toBeLessThanOrEqual(Math.ceil(TURNS / 1000));
       for (const g of r.progress!.goals) goals.add(g);
     }
     expect([...goals].length).toBeGreaterThan(0);

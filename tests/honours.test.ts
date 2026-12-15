@@ -55,6 +55,16 @@ function beLiked(g: Game, R: Realm, times: number, clock: { advance(ms: number):
 const give = (g: Game, n: number) => { const c = ctxOf(g); pay(c, 'faucet:test', playerAccount(c.player.id), n, localCurrency(c), 'test ' + n + ' ' + c.store.log.length); };
 
 describe('honours', () => {
+  it('away from court, asking after it gives the way there, and its heart is the court', () => {
+    const { game, R } = courtOf(() => true);
+    const c = ctxOf(game), [hx, hy] = heartOf(c, ...R.seat);
+    at(game, hx + 12, hy + 5);
+    if (c.world.society.realmOf(...c.world.regionCoords(hx + 12, hy + 5)).id !== R.id) return; // a border: another realm's court
+    const out = play(game, ['court']).join(' ');
+    expect(out).toMatch(new RegExp('The court of ' + R.name + ' sits in [^,]+, a (?:long|short) walk to the (?:west|north-?west|south-?west)\\.'));
+    at(game, hx, hy);
+    expect(play(game, ['court']).join(' ')).toContain('rules as');
+  });
   it('a court lists its ranks and how its ruler is chosen', () => {
     const { game, R, H } = courtOf(() => true);
     const out = play(game, ['honours']).join('\n');
