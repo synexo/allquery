@@ -180,7 +180,7 @@ function sightsOf(sc: Scene4): number {
   return (a.person ? 4 : 0) + a.creatures.length * 4 + (a.town ? 3 : 0) + a.travellers.length * 2 + Math.min(4, a.things.length);
 }
 
-export interface BuiltSample { def: SampleDef; html: string; thumb: string | null; from: number; to: number; genre: string | null; places: number }
+export interface BuiltSample { def: SampleDef; html: string; thumb: string | null; from: number; to: number; genre: string | null; places: number; turns: Turn[]; shown: Turn[] }
 
 /** Plays one sample and writes its page. */
 async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>, pics: Pictures, ref: string): Promise<BuiltSample> {
@@ -224,11 +224,11 @@ async function buildSample(def: SampleDef, reg: ReturnType<typeof loadRegistry>,
 ${parts.join('\n')}
 </main>
 <footer>Made by <code>npm run samples</code> from Allquery ${esc(ref)}. <a href="index.html">More sample sessions</a></footer>`);
-  return { def, html, thumb, from: start, to: last, genre: genreName, places: places.size };
+  return { def, html, thumb, from: start, to: last, genre: genreName, places: places.size, turns, shown };
 }
 
 /** Plays every sample and returns the site's files (pages, the index and the pictures) by path. */
-export async function buildSamples(opts: { ref?: string; only?: string[] } = {}): Promise<Map<string, string | Buffer>> {
+export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[] } = {}): Promise<Map<string, string | Buffer>> {
   const reg = loadRegistry();
   const pics = new Pictures(artKit(reg));
   const ref = opts.ref ?? 'dev';
@@ -237,6 +237,7 @@ export async function buildSamples(opts: { ref?: string; only?: string[] } = {})
   for (const def of SAMPLES.filter((d) => !opts.only?.length || opts.only.includes(d.slug))) {
     const b = await buildSample(def, reg, pics, ref);
     built.push(b);
+    opts.runs?.push(b);
     out.set(def.slug + '.html', b.html);
   }
   const cards = built.map((b) => `<li>${b.thumb ? `<img src="${b.thumb}" alt="" width="${PIXEL_W}" height="${PIXEL_H}" loading="lazy">` : ''}<div><h2><a href="${esc(b.def.slug)}.html">${esc(b.def.title)}</a></h2>

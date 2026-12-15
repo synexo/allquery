@@ -463,6 +463,17 @@ Read it all before changing anything. When you learn something the next session 
   window has many different commands), then merge.
 - A sample that breaks the game (a sim failure) fails the build; `tests/samples.test.ts` builds the first hour.
 
+## The sample review (a loop that improves the game, the bot and itself)
+
+- `npm run review` (`tools/review.ts`, `scripts/review.ts`) plays the samples and runs `CHECKS` over the turns each
+  page shows, writing `review-out/findings.md`, the pages, and a sheet of every view per sample (`<slug>-views.png`).
+  Each finding names its owner: `game`, `bot`, `page` or `game+bot` (the bot did what the game said it could, and the
+  game refused: fix both).
+- After the checks, Claude reads the pages and the views sheets as a player and as a reviewer (understandable? fun?
+  want to keep playing?), writes the round in `review/rounds/round-NN.md`, and turns anything the checks missed into a
+  new check (`since` = the round). Follow `review/GUIDE.md`. Each planned fix is its own pull request.
+- A check that cries wolf is a bug: fix it and add a case to `tests/review.test.ts`.
+
 ## Clients, server and protocol
 
 - `engine/` has no DOM and no Node APIs. It runs in browsers, the server and (later) apps.
@@ -590,6 +601,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
+| Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
 HTTP (`--http`). After every turn and every 25 turns it checks invariants: no crash, no broken text,
