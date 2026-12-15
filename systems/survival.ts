@@ -20,9 +20,13 @@ import { ownsHere, pastDream, takeCure } from './society.js';
 import { currencyOf, playerAccount, money } from '../engine/economy.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
+import { worldMinutes } from '../engine/clock.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 export const v3 = (c: GameContext) => c.version >= 3;
+/** Version 14: a need rises no faster than its pace (packs/paces), however many actions a player takes. */
+export const PACE_V = 14;
+export interface PaceDef { id: string; minutes: number; [k: string]: unknown }
 const regionV = (c: GameContext) => { const [x, y] = c.pos(); return c.world.regionOf(x, y).v; };
 
 /** Version 5: a built thing that gives no shelter to this player (a ruin, a home closed to them). */
@@ -59,9 +63,20 @@ function tick(c: GameContext): Line[] {
   b.focus = Math.min(b.focus, lim.focus);
   const [x, y, z] = c.pos();
   // needs rise with effort: a few hundred actions before thirst turns dangerous, longer for hunger
-  if (t % 8 === 0) b.hunger = Math.min(NEED_MAX, b.hunger + 1);
-  if (t % 5 === 0) b.thirst = Math.min(NEED_MAX, b.thirst + 1);
-  if (t % 6 === 0) b.fatigue = Math.min(NEED_MAX, b.fatigue + 1);
+  // version 14: no faster than a body tires in a day, so a quick player isn't starved by the clock (packs/paces)
+  const rise = (need: 'hunger' | 'thirst' | 'fatigue', every: number) => {
+    if (t % every) return;
+    const P = c.version >= PACE_V ? c.registry.get<PaceDef>('paces', need) : undefined;
+    if (P) {
+      const now = worldMinutes(c.clock.now()), paced = ((b as unknown as { paced?: Record<string, number> }).paced ??= {});
+      if (paced[need] !== undefined && now - paced[need]! < P.minutes) return;
+      paced[need] = now;
+    }
+    b[need] = Math.min(NEED_MAX, b[need] + 1);
+  };
+  rise('hunger', 8);
+  rise('thirst', 5);
+  rise('fatigue', 6);
   // weather on the skin
   const prot = protections(c);
   const [rx, ry] = c.world.regionCoords(x, y);

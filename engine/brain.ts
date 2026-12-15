@@ -88,6 +88,8 @@ function unstick(s: BotState, cmd: string): string {
   m.fam = /This place is familiar/.test(text) ? String(Number(m.fam ?? 0) + 1) : '0';
   const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u' };
   const dir = /^go ([nsewud])$/.exec(cmd)?.[1];
+  // stepping back out of a hazard is never overruled (climb marks it)
+  if (m.flee) { delete m.flee; if (dir) m.prev = dir; return cmd; }
   if (Number(m.wander ?? 0) > 0 && !(m.hunt || m.goTown || m.collect || m.toSquare)) {
     m.wander = String(Number(m.wander) - 1);
     if (dir) { const ok = s.exits.filter((d) => d !== back[m.prev ?? ''] && d !== 'd' && d !== 'u'); if (ok.length) { const keep = m.wdir && ok.includes(m.wdir) ? m.wdir : pick(s.r, ok); m.wdir = keep; m.prev = keep; return 'go ' + keep; } }
@@ -121,7 +123,7 @@ const climb = (s: BotState): string => {
   if (/Purse: /.test(text)) m.coin = String(coin);
   // danger first: step back out of a hazard zone the way you came
   const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
-  if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; return 'go ' + back[m.prev]; }
+  if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; m.flee = '1'; return 'go ' + back[m.prev]; }
   if (/badly hurt|can barely stand|bleeding/.test(low)) return pick(s.r, ['flee', 'rest', 'use salve', 'go up']);
   if (/attacks you|bites you|claws you|strikes you|lunges at you/.test(low)) return s.r() < 0.5 ? 'attack' : 'flee';
   // water: drink where there is some, else ask and walk the way you are told

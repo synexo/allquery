@@ -5,6 +5,10 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 ## Unreleased engine
 
+- **Adventurers step back out of a hazard**: the step back out of a hot zone or a grave chill was overruled by the
+  brain's wandering, so an adventurer could walk on through a whole zone. Stepping out now always wins.
+
+
 Adventurers and watch mode.
 
 - **Torches can be lit** (packs/actions/v13-light.json, games at v13): `light torch` with a tinderbox or a flame you
@@ -139,6 +143,18 @@ Nemesis patent"). Nothing generated changes.
 - Actor tiers are on by default on the server; `ALLQUERY_ACTOR_MEMORY=off` turns them off.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
+
+## Generator v14
+
+Paces of the body. Nothing in the world's generation changes (v1 to v13 snapshots and golden hashes still pass); play
+changes only in games at v14.
+
+- **A need rises no faster than a body's pace** (packs/paces, systems/survival.ts): hunger, thirst and fatigue still
+  rise with effort (a point every 8, 5 and 6 actions), but no more than one point every 18, 12 and 15 world minutes.
+  However quickly someone plays, a world day holds at most about three meals of hunger and five drinks of thirst.
+  Before, a quick player (or the adventurers, a command every few seconds) needed seven meals a world day and could
+  earn a wage only once a day per employer, so hunger was the commonest death. The adventurer's deaths in 2500 turns
+  over six seeds fell from 25 to 12, and from hunger from 12 to 2.
 
 ## Generator v13
 
