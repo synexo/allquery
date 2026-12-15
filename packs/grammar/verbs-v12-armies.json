@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "armies",
+  "kind": "verbs",
+  "since": 12,
+  "description": "Verbs of armies that march (generator v12).",
+  "entries": [
+    {
+      "id": "armies",
+      "words": ["armies", "army", "troops", "soldiers", "where are the armies", "where is the army"],
+      "args": "none",
+      "help": "armies (the armies of the realm you stand in, where they are and where they march)"
+    },
+    {
+      "id": "march",
+      "words": ["march", "march with", "fall in", "fall in with", "join the march", "march off", "follow the army"],
+      "args": "text",
+      "help": "march (where an army has its camp or column: march with it to the next battle; march stop to fall out)"
+    }
+  ]
+}

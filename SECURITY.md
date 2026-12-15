@@ -47,6 +47,7 @@ What each system keeps secret:
 | Disasters (stage 5) | nothing yet | a disaster is drawn from the public seed, so someone with the seed could foresee next season's flood. That is a forecast rather than a spoiler today; in a shared world, draw the season's disaster from the key (GAPS.md) |
 | Honours, trades, choosings, royal marriage (stage 11) | nothing yet | ranks and their needs are posted at court; a choosing is counted in public from the names that went forward. The sitting ruler's weight in a choosing and the heir's answer to a suit are drawn from the public seed, so someone with the seed could foresee them; take them from the key (GAPS.md) |
 | Group fights (stage 12) | nothing | who struck a creature and who guards whom are plain to everyone in the fight |
+| Armies (stage 13) | nothing | armies march in the open; where one is and how big is as public as the war it serves |
 
 ## Who holds the key
 

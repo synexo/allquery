@@ -1,0 +1,11 @@
+{
+  "name": "v12-armies",
+  "seed": "lantern",
+  "steps": [
+    { "send": "look" },
+    { "send": "armies", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "march", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "march stop", "expectNot": ["undefined", "{", "NaN"] },
+    { "send": "war", "expectNot": ["undefined", "{", "NaN"] }
+  ]
+}

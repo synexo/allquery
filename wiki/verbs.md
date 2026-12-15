@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 175 entries. [All kinds](README.md).
+Kind `verbs`: 177 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `verbs`: 175 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/grammar/verbs-v10-power.json` | v10 | 4 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | `packs/grammar/verbs-v11-group.json` | v11 | 1 | Verbs of fighting together (generator v11). |
+| `packs/grammar/verbs-v12-armies.json` | v12 | 2 | Verbs of armies that march (generator v12). |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
@@ -54,6 +55,7 @@ Kind `verbs`: 175 entries. [All kinds](README.md).
 | [age](verbs.md#age) |  | v6 |
 | [alias](verbs.md#alias) |  | v2 |
 | [animate](verbs.md#animate) |  | v6 |
+| [armies](verbs.md#armies) |  | v12 |
 | [ask](verbs.md#ask) |  | v1 |
 | [assassinate](verbs.md#assassinate) |  | v5 |
 | [attack](verbs.md#attack) |  | v3 |
@@ -141,6 +143,7 @@ Kind `verbs`: 175 entries. [All kinds](README.md).
 | [loot](verbs.md#loot) |  | v7 |
 | [make](verbs.md#make) |  | v3 |
 | [map](verbs.md#map) |  | v1 |
+| [march](verbs.md#march) |  | v12 |
 | [name](verbs.md#name) |  | v1 |
 | [news](verbs.md#news) |  | v4 |
 | [offer](verbs.md#offer) |  | v5 |
@@ -306,6 +309,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
 - **help**: animate \<construct\> (a creature made from materials you carry)
 
 **Named by**: [animate (paraphrases)](paraphrases.md#animate)
+
+<a id="armies"></a>
+
+### armies
+
+Since v12. Pack **armies** (`packs/grammar/verbs-v12-armies.json`).
+
+- **words**: armies, army, troops, soldiers, where are the armies, where is the army
+- **args**: none
+- **help**: armies (the armies of the realm you stand in, where they are and where they march)
+
+**Named by**: [armies (paraphrases)](paraphrases.md#armies)
 
 <a id="ask"></a>
 
@@ -1350,6 +1365,18 @@ Since v1. Pack **core** (`packs/grammar/verbs.json`).
 - **help**: map
 
 **Named by**: [map (guide)](guide.md#map), [map (paraphrases)](paraphrases.md#map)
+
+<a id="march"></a>
+
+### march
+
+Since v12. Pack **armies** (`packs/grammar/verbs-v12-armies.json`).
+
+- **words**: march, march with, fall in, fall in with, join the march, march off, follow the army
+- **args**: text
+- **help**: march (where an army has its camp or column: march with it to the next battle; march stop to fall out)
+
+**Named by**: [march (paraphrases)](paraphrases.md#march)
 
 <a id="name"></a>
 

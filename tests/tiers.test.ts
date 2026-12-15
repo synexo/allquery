@@ -194,4 +194,24 @@ describe('design around the Nemesis patent', () => {
       if (d.op === 'set' && id.startsWith('cr@')) expect(id.startsWith(k.lair), id).toBe(true);
     }
   });
+  it('rule 1: an army is never fought, and nothing a player does to a creature moves or grows it', async () => {
+    const { armyAt } = await import('../engine/armies.js');
+    const { atWar } = await import('../engine/war.js');
+    const { YEAR_DAYS } = await import('../engine/chronicle.js');
+    const { game } = newGame('nemesis-army'); play(game, ['look']);
+    const c = (game as unknown as { ctx: Ctx }).ctx, W = c.world.society;
+    const [gx, gy] = game.world.start(), S = W.realmOf(...c.world.regionCoords(gx, gy));
+    let found: { A: ReturnType<typeof W.realmAt>; B: ReturnType<typeof W.realmAt>; y: number } | null = null;
+    for (let dx = -2; dx <= 2 && !found; dx++) for (let y = 0; y < 40 && !found; y++) {
+      const A = W.realmAt(S.bx + dx, S.by), B = W.realmAt(S.bx + dx + 1, S.by);
+      if (atWar(c, A, B, y)) found = { A, B, y };
+    }
+    expect(found).not.toBeNull();
+    const { A, B, y } = found!;
+    const t = y * YEAR_DAYS + 2.5, before = JSON.stringify(armyAt(c, A, B, t), (k, v) => (k === 'R' || k === 'O' || k === 'def' ? undefined : v));
+    const wolf = c.registry.require<CreatureDef>('creatures', 'wolf') as Resolved<CreatureDef>;
+    kill(c, { id: 'cr@' + c.key() + ':wolf~0.0', lair: 'cr@' + c.key() + ':wolf', def: wolf, hp: wolf.hp, at: c.key() });
+    expect(JSON.stringify(armyAt(c, A, B, t), (k, v) => (k === 'R' || k === 'O' || k === 'def' ? undefined : v))).toBe(before);
+    expect(play(game, ['attack army']).join(' ')).not.toMatch(/you (hit|strike|kill)/i);
+  });
 });

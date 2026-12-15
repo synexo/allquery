@@ -88,6 +88,24 @@ Nemesis patent"). Nothing generated changes.
 - Decisions recorded: English-only play, in-world languages for flavour, no real-money sales, PvP opt-in
   everywhere, and the ways players will talk in stage 7.
 
+## Generator v12
+
+Armies that march. Nothing in the world's generation changes (v1 to v11 snapshots and golden hashes still pass); armies
+are drawn on their own stream (`army`), only in games at v12 and only for wars between realms drawn at v12 or later.
+
+- **An army for each side of a war** (engine/armies.ts, packs/armies, one entry per government): it musters at the
+  realm's seat on the first day of the war, marches a few regions a day to the field of the next battle on its own
+  front, moves between fields after each battle and marches home when peace comes. Where it is is closed form, the
+  same for every reader and shard. Its size is drawn once a year and leans the battles it fights, a tenth at most
+  (`battleHooks` in engine/war.ts).
+- **Seen where it stands**: its region's description says where it marches; at the region's heart the column or camp
+  itself, with a picture (`army:march`, `army:camp`). `armies` tells where the realm's armies are.
+- **March with it**: `march` at the column falls in (it counts as help in the next battle, like `enlist`); the player
+  is carried along a region at a time and stands in the battle. Walking off, or `march stop`, leaves the march.
+- **Quartering**: food and drink cost half again in a region where an army is (`priceHooks`).
+- The Nemesis rules hold: an army is a group actor, never fought, and nothing a player does to a creature moves or
+  grows it (`tests/tiers.test.ts`).
+
 ## Generator v11
 
 Group fights. Nothing in the world's generation changes (v1 to v10 snapshots and golden hashes still pass); play changes

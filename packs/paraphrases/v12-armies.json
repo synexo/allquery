@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "armies",
+  "kind": "paraphrases",
+  "since": 12,
+  "description": "Paraphrases for armies that march (generator v12).",
+  "entries": [
+    {
+      "id": "armies",
+      "verb": "armies",
+      "phrases": ["where is the army now", "which way are the soldiers going", "are there troops near here", "is an army coming", "where are the soldiers marching", "tell me about the armies"]
+    },
+    {
+      "id": "march",
+      "verb": "march",
+      "phrases": ["go with the soldiers", "join the column", "travel with the army to the battle", "sign up and march with them", "walk with the troops", "i want to march to war"]
+    }
+  ]
+}

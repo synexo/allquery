@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 174 entries. [All kinds](README.md).
+Kind `paraphrases`: 176 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `paraphrases`: 174 entries. [All kinds](README.md).
 | `packs/paraphrases/core.json` | v4 | 69 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). Slots {thing}, {creature}, {ware}, {dir}, {person} and {topic} are filled from the packs when the model trains. A pack that adds a verb adds its paraphrases here or in its own paraphrases file. |
 | `packs/paraphrases/v10-power.json` | v10 | 4 | Paraphrases for peaceful roads to power (generator v10). |
 | `packs/paraphrases/v11-group.json` | v11 | 1 | Paraphrases for fighting together (generator v11). |
+| `packs/paraphrases/v12-armies.json` | v12 | 2 | Paraphrases for armies that march (generator v12). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -49,6 +50,7 @@ Kind `paraphrases`: 174 entries. [All kinds](README.md).
 | [age](paraphrases.md#age) |  | v6 |
 | [alias](paraphrases.md#alias) |  | v4 |
 | [animate](paraphrases.md#animate) |  | v6 |
+| [armies](paraphrases.md#armies) |  | v12 |
 | [ask](paraphrases.md#ask) |  | v4 |
 | [assassinate](paraphrases.md#assassinate) |  | v5 |
 | [attack](paraphrases.md#attack) |  | v4 |
@@ -137,6 +139,7 @@ Kind `paraphrases`: 174 entries. [All kinds](README.md).
 | [loot](paraphrases.md#loot) |  | v7 |
 | [make](paraphrases.md#make) |  | v4 |
 | [map](paraphrases.md#map) |  | v4 |
+| [march](paraphrases.md#march) |  | v12 |
 | [name](paraphrases.md#name) |  | v4 |
 | [news](paraphrases.md#news) |  | v4 |
 | [offer](paraphrases.md#offer) |  | v5 |
@@ -279,6 +282,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-bonds.json`).
 
 - **verb**: [animate](verbs.md#animate)
 - **phrases**: make a golem from these stones, animate a stone golem, build a clockwork dog, bring the golem to life, put together a clockwork hound, make a construct
+
+<a id="armies"></a>
+
+### armies
+
+Since v12. Pack **armies** (`packs/paraphrases/v12-armies.json`).
+
+- **verb**: [armies](verbs.md#armies)
+- **phrases**: where is the army now, which way are the soldiers going, are there troops near here, is an army coming, where are the soldiers marching, tell me about the armies
 
 <a id="ask"></a>
 
@@ -1071,6 +1083,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [map](verbs.md#map)
 - **phrases**: show me the map, where have i been, draw a map, look at the map, show the area, show my surroundings on a map, open the map, map of the region, show the world map, chart the land
+
+<a id="march"></a>
+
+### march
+
+Since v12. Pack **armies** (`packs/paraphrases/v12-armies.json`).
+
+- **verb**: [march](verbs.md#march)
+- **phrases**: go with the soldiers, join the column, travel with the army to the battle, sign up and march with them, walk with the troops, i want to march to war
 
 <a id="name"></a>
 

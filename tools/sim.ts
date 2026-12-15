@@ -394,7 +394,7 @@ const banker: Bot = (s) => {
   if (need) return need;
   const text = lastText(s).join(' ');
   if (/is here\.|square|heart of/i.test(text) && s.r() < 0.7) {
-    return pick(s.r, ['work', 'work', 'account', 'deposit 5', 'withdraw 3', 'borrow 20', 'repay 10', 'repay', 'fence', 'fence knife', 'war', 'enlist', 'prophecy', 'songs', 'laws', 'news', 'age']);
+    return pick(s.r, ['work', 'work', 'account', 'deposit 5', 'withdraw 3', 'borrow 20', 'repay 10', 'repay', 'fence', 'fence knife', 'war', 'enlist', 'armies', 'march', 'march stop', 'prophecy', 'songs', 'laws', 'news', 'age']);
   }
   const go = headTo(s, pick(s.r, ['where is the village', 'where is the town', 'where is the city']));
   if (go && s.r() < 0.6) return go;

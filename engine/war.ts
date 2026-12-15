@@ -63,11 +63,17 @@ export function helpIn(c: GameContext, a: Realm, b: Realm, battle: number): Reco
   return out;
 }
 
+/**
+ * What later systems add to the first realm's chance in a battle (armies, v12). Each hook must be a pure function of
+ * the seed, the realms and the battle, so every reader gets the same winner.
+ */
+export const battleHooks: ((c: GameContext, A: Realm, B: Realm, battle: number) => number)[] = [];
+
 /** Who won one battle between two realms (the battle numbered from day 0). */
 export function battleWinner(c: GameContext, a: Realm, b: Realm, battle: number): Realm {
   const [A, B] = a.id < b.id ? [a, b] : [b, a];
   const day = battle * BATTLE_DAYS, h = helpIn(c, A, B, battle);
-  const p = Math.max(0.1, Math.min(0.9, 0.5 + 0.5 * (c.chronicle.fortune(A, day) - c.chronicle.fortune(B, day)) + 0.1 * ((h[A.id] ?? 0) - (h[B.id] ?? 0))));
+  const p = Math.max(0.1, Math.min(0.9, 0.5 + 0.5 * (c.chronicle.fortune(A, day) - c.chronicle.fortune(B, day)) + 0.1 * ((h[A.id] ?? 0) - (h[B.id] ?? 0)) + battleHooks.reduce((n, f) => n + f(c, A, B, battle), 0)));
   return draw(c.world.S, 'war', pairOf(A, B), 'battle:' + battle) < p ? A : B;
 }
 
