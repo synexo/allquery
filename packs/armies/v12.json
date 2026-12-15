@@ -1,0 +1,313 @@
+{
+  "$schema": "../../schemas/armies.schema.json",
+  "pack": "core",
+  "kind": "armies",
+  "since": 12,
+  "description": "Armies that march (version 12): one for each government, raised when its realm goes to war. They march from the seat to the front, between battlefields and home when peace comes. Read by systems/armies.ts.",
+  "entries": [
+    {
+      "id": "kingdom",
+      "word": "royal host",
+      "soldiers": "men-at-arms",
+      "min": 20,
+      "max": 60,
+      "speed": 3,
+      "sight": "banners of {realm} snap above a column of spears",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "theocracy",
+      "word": "holy host",
+      "soldiers": "faithful",
+      "min": 15,
+      "max": 45,
+      "speed": 3,
+      "sight": "hymns rise from a column of pilgrims under arms",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "free-towns",
+      "word": "town levy",
+      "soldiers": "levies",
+      "min": 10,
+      "max": 35,
+      "speed": 3,
+      "sight": "a column of townsfolk with pikes and borrowed helmets trudges past",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "warlord",
+      "word": "war band",
+      "soldiers": "raiders",
+      "min": 10,
+      "max": 40,
+      "speed": 3,
+      "sight": "trucks bristling with spikes roar past in a cloud of dust",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "scrap-council",
+      "word": "salvage column",
+      "soldiers": "scrappers",
+      "min": 8,
+      "max": 30,
+      "speed": 3,
+      "sight": "patched carts and welded rigs rattle along in a line",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "ai-council",
+      "word": "drone column",
+      "soldiers": "units",
+      "min": 10,
+      "max": 30,
+      "speed": 3,
+      "sight": "machines walk in perfect step, their lamps sweeping the ground",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "moot",
+      "word": "war party",
+      "soldiers": "warriors",
+      "min": 5,
+      "max": 25,
+      "speed": 3,
+      "sight": "painted warriors run in a long loose line, drums beating",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "polis-league",
+      "word": "phalanx",
+      "soldiers": "hoplites",
+      "min": 10,
+      "max": 40,
+      "speed": 3,
+      "sight": "bronze shields catch the light as the phalanx marches in step",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "jarldom",
+      "word": "war host",
+      "soldiers": "huscarls",
+      "min": 8,
+      "max": 30,
+      "speed": 3,
+      "sight": "axemen march under raven banners, singing",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "county",
+      "word": "militia",
+      "soldiers": "deputies",
+      "min": 5,
+      "max": 20,
+      "speed": 3,
+      "sight": "lanterns bob along a column of deputies with shotguns",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "governorate",
+      "word": "regiment",
+      "soldiers": "fusiliers",
+      "min": 15,
+      "max": 50,
+      "speed": 3,
+      "sight": "a brass band leads a regiment in red coats, a steam tractor hauling the guns",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "territory",
+      "word": "posse",
+      "soldiers": "riders",
+      "min": 4,
+      "max": 15,
+      "speed": 3,
+      "sight": "a posse rides past in a cloud of dust, rifles across their saddles",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "brethren",
+      "word": "landing party",
+      "soldiers": "corsairs",
+      "min": 6,
+      "max": 25,
+      "speed": 3,
+      "sight": "corsairs march with cutlasses and a stolen cannon on a cart",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "corporate-zone",
+      "word": "security division",
+      "soldiers": "contractors",
+      "min": 10,
+      "max": 40,
+      "speed": 3,
+      "sight": "armoured carriers roll past with the corporate logo on every door",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "process",
+      "word": "assault process",
+      "soldiers": "frames",
+      "min": 10,
+      "max": 35,
+      "speed": 3,
+      "sight": "heavy frames stride in a grid, scanning everything they pass",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "viceroyalty",
+      "word": "legion",
+      "soldiers": "troopers",
+      "min": 20,
+      "max": 60,
+      "speed": 3,
+      "sight": "troopers in white armour march beneath hovering gunships",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "harmony",
+      "word": "peacekeepers",
+      "soldiers": "keepers",
+      "min": 5,
+      "max": 20,
+      "speed": 3,
+      "sight": "keepers in pale uniforms walk in quiet, ordered rows",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "assembly",
+      "word": "people's brigade",
+      "soldiers": "volunteers",
+      "min": 8,
+      "max": 30,
+      "speed": 3,
+      "sight": "volunteers on bicycles and in solar carts ride in a loose column",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    },
+    {
+      "id": "shelter-command",
+      "word": "shelter detail",
+      "soldiers": "troopers",
+      "min": 6,
+      "max": 25,
+      "speed": 3,
+      "sight": "troopers in sealed suits march behind a radiation-shielded crawler",
+      "quarter": 1.5,
+      "lines": {
+        "march": "The {army} of {realm}, about {size} {soldiers}, is on the march here, heading {dir} toward the war with {enemy}.",
+        "camp": "The {army} of {realm} has made camp here, about {size} {soldiers}, before the next battle with {enemy}.",
+        "home": "The {army} of {realm} is marching home, heading {dir}.",
+        "join": "You fall in with the {army} of {realm}. You will march with them to the next battle against {enemy}, in {days} days."
+      }
+    }
+  ]
+}

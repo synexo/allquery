@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/parts.schema.json",
+  "pack": "core",
+  "kind": "parts",
+  "since": 12,
+  "description": "Pictures for armies (version 12): a column on the march and a camp before battle.",
+  "entries": [
+    {
+      "id": "overlay:army:march",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "k...k...",
+        "kk..kk..",
+        "k...k...",
+        "k.k.k.k.",
+        "k.k.k.k.",
+        "kkkkkkkk",
+        ".k.k.k.k",
+        "22222222"
+      ],
+      "mark": "army:march"
+    },
+    {
+      "id": "overlay:army:camp",
+      "kit": "overlay",
+      "w": 8,
+      "h": 8,
+      "rows": [
+        "...k....",
+        "...kk...",
+        "...k....",
+        "..kkk...",
+        ".kk2kk..",
+        "kk222kk.",
+        "k22222k.",
+        "22222222"
+      ],
+      "mark": "army:camp"
+    }
+  ]
+}

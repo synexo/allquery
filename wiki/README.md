@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2624 entries in 103 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2649 entries in 104 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -89,6 +89,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Cultures](cultures.md) | 20 | Cultures: peoples with their own names, greetings, customs, taboos, food, dress, music and building style. |
 | [Governments](governments.md) | 19 | Group actors that rule realms: shape by genre blend, with a ruler, a currency, a seat, the values they weigh and the laws they may make. |
 | [Charters](charters.md) | 19 | Money rules of each kind of government (version 6, realms drawn at 6 or later): the toll on roads into the realm, whether it keeps a bank and at what weekly interest (percent), goods it outlaws (one i |
+| [Armies](armies.md) | 19 | Armies that march (version 12): one for each government, raised when its realm goes to war. |
 | [Laws](laws.md) | 6 | Laws a government may make. |
 | [Factions](factions.md) | 18 | Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. |
 | [Deeds](deeds.md) | 58 | Deeds: what a character does that others hear about. |
@@ -141,10 +142,10 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 175 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
+| [Verbs](verbs.md) | 177 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 174 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 176 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
 | [Phrases](phrases.md) | 28 | Reusable lines the text renderer picks from. |
 | [Guided first hour](guide.md) | 10 | The guided first hour: goals in order, each with a hint. |
@@ -153,5 +154,5 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Art parts](parts.md) | 352 | Part kits for procedural art (stage 4). |
+| [Art parts](parts.md) | 354 | Part kits for procedural art (stage 4). |
 | [Art palettes](palettes.md) | 94 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

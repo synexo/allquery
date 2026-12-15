@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://allquery.dev/schemas/armies.schema.json",
+  "title": "Armies",
+  "description": "Armies (generator v12): one entry per government id, raised when its realm goes to war. Open schema: unknown fields are allowed and kept.",
+  "type": "object",
+  "required": [
+    "pack",
+    "kind",
+    "since",
+    "entries"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pack": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Pack name; files with the same name form one pack."
+    },
+    "kind": {
+      "const": "armies"
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Packs this one builds on; they load first."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "word",
+          "soldiers",
+          "min",
+          "max",
+          "speed",
+          "sight",
+          "quarter",
+          "lines"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9 _.:-]*$",
+            "description": "Unique within its kind, forever. No '/' or '#' (they mean something in thing ids)."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Generator version this entry joins at (defaults to the file's since)."
+          },
+          "deprecated": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "From this version, new generation stops using it; things made earlier keep it."
+          },
+          "word": {
+            "type": "string",
+            "description": "What the army is called (host, legion, posse)"
+          },
+          "soldiers": {
+            "type": "string",
+            "description": "What its fighters are called, plural"
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Fewest hundreds it raises in a year"
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Most hundreds it raises in a year"
+          },
+          "speed": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Regions it marches in a world day"
+          },
+          "sight": {
+            "type": "string",
+            "description": "What a player sees at the heart of the region the army is in"
+          },
+          "quarter": {
+            "type": "number",
+            "minimum": 1,
+            "description": "What food and drink cost while it is quartered in a region (a multiplier)"
+          },
+          "lines": {
+            "type": "object",
+            "required": [
+              "march",
+              "camp",
+              "home",
+              "join"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "march": {
+                "type": "string"
+              },
+              "camp": {
+                "type": "string"
+              },
+              "home": {
+                "type": "string"
+              },
+              "join": {
+                "type": "string"
+              }
+            },
+            "description": "Lines for marching, camp, the march home and falling in; {army}, {realm}, {size}, {soldiers}, {dir}, {enemy}, {days}"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

@@ -2,13 +2,14 @@
 
 # Art parts
 
-Kind `parts`: 352 entries. [All kinds](README.md).
+Kind `parts`: 354 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/parts/core.json` | v4 | 143 | Part kits for procedural art (stage 4). Each part is a small sprite whose letters name colour slots, not colours: . clear, 1 2 3 the light, middle and dark of the material or palette it is painted with, k outline, w highlight, a accent (genre or culture tint), f flame and g glow (both flicker in light animation), s skin, h hair, c cloth. A thing or creature picks its part by kind id first, then the best-ranked part whose tags it has; roofs match a culture's roof, overlays mark states from deltas. tests/art.test.ts and the contact sheets (npm run contact) check every part. |
+| `packs/parts/v12-armies.json` | v12 | 2 | Pictures for armies (version 12): a column on the march and a camp before battle. |
 | `packs/parts/v5-alchemy.json` | v5 | 20 | Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card. |
 | `packs/parts/v5-lore.json` | v5 | 10 | Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting. |
 | `packs/parts/v5-making.json` | v5 | 29 | Pictures for building, farming, travel and disasters (version 5). |
@@ -160,6 +161,8 @@ Kind `parts`: 352 entries. [All kinds](README.md).
 | `fixture:workshop` |  | v5 |
 | `fixture:wormhole` |  | v5 |
 | `fixture:wreck` |  | v5 |
+| `overlay:army:camp` |  | v12 |
+| `overlay:army:march` |  | v12 |
 | `overlay:art:work` |  | v5 |
 | `overlay:boss:crown` |  | v4 |
 | `overlay:bound` |  | v6 |

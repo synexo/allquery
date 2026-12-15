@@ -338,6 +338,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Other players' state**: a guard's hurt and a share's journal are written on the other player's game through
   `c.peers.ctx(id)` (the same shard, since they stand in the same room); their lines go by `c.peers.send`.
 
+## How the world works (stage 13, generator v12: armies that march)
+
+- **Version gates** as before: armies exist only in games at `version >= 12` (`ARMY_V` in engine/armies.ts) and only
+  for wars between realms drawn at v12 or later, on their own stream (`army`).
+- **Armies** (`engine/armies.ts`, `packs/armies` keyed by government id, `systems/armies.ts`): `armyAt(c, R, O, t)`
+  is closed form in the war, the seed and the day (with its fraction): muster at the seat, march to `fieldOf` the next
+  battle, camp, march on, home after peace. Never write an army's position down; compute it. Its size leans battles
+  through `battleHooks` (engine/war.ts), which must stay pure so every reader gets the same winner.
+- **Marching** is `player.marching`, moved in the tick to the army's region heart; it writes the same
+  `help:<battle>:<pid>` prop as `enlist`. Quartering raises food and drink through `priceHooks`.
+- An army is never a creature: nobody fights it, and nothing that happens to creatures may read or change it.
+
 ## The content wiki
 
 - `wiki/` is written by `npm run wiki` (`tools/wiki.ts`) from the packs and schemas; never edit it by hand. The tests
@@ -447,6 +459,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Bounties, dealers, found coin and foraging | `tests/earn.test.ts` | you add a bounty, a dealer, a forage entry or anything a player can find or loot that's worth money |
 | Honours, trades, choosings and royal marriage | `tests/honours.test.ts` | you add a rank, a trade, a government or anything that changes who rules |
 | Group fights: flanking, shared anger, guarding, shared kills | `tests/group.test.ts` | you add a tactic, or anything a kill counts for (`shareHooks`) |
+| Armies: musters, marches, fields, size in battle, marching, quartering | `tests/armies.test.ts` | you add an army entry, change how armies move, or add anything an army leans |
 | Balance and progress limits | `tests/balance.test.ts`, `tools/balance.ts` | you add an origin, role, weapon or armour, or change what makes the world harsh (`ALLQUERY_PROGRESS_TURNS`) |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 
