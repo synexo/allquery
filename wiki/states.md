@@ -75,7 +75,7 @@ Since v2. Pack **core** (`packs/states/core.json`).
 - **adds**: [fire](tags.md#fire)
 - **examine**: A small flame burns in it.
 
-**Named by**: [light-candle (actions)](actions.md#light-candle), [light-lamp (actions)](actions.md#light-lamp)
+**Named by**: [light-candle (actions)](actions.md#light-candle), [light-lamp (actions)](actions.md#light-lamp), [light-torch (actions)](actions.md#light-torch)
 
 <a id="out"></a>
 

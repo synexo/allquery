@@ -2,13 +2,14 @@
 
 # Action rules
 
-Kind `actions`: 10 entries. [All kinds](README.md).
+Kind `actions`: 11 entries. [All kinds](README.md).
 
 ## Packs
 
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/actions/core.json` | v2 | 10 | Verbs written as rules over tags. The first rule whose tags match the target applies; packs add rules freely. |
+| `packs/actions/v13-light.json` | v13 | 1 | Torches, which shops have long sold 'ready to light', can be lit with a flame or a tinderbox; lit, they burn and light the way. |
 
 ## Fields
 
@@ -38,6 +39,7 @@ Kind `actions`: 10 entries. [All kinds](README.md).
 | [fill](actions.md#fill) |  | v2 |
 | [light-candle](actions.md#light-candle) |  | v2 |
 | [light-lamp](actions.md#light-lamp) |  | v2 |
+| [light-torch](actions.md#light-torch) |  | v13 |
 
 <a id="break"></a>
 
@@ -180,4 +182,19 @@ Since v2. Pack **core** (`packs/actions/core.json`).
 - **effect**
   - **state**: [lit](states.md#lit)
 - **text**: You light the {name} with the {tool}. It throws a warm glow.
+- **noTool**: You need a flame or a tinderbox to light it.
+
+<a id="light-torch"></a>
+
+### light-torch
+
+Since v13. Pack **v13-light** (`packs/actions/v13-light.json`).
+
+- **verb**: [light](verbs.md#light)
+- **needs**: [torch](tags.md#torch)
+- **not**: fire
+- **tool**: fire, fire-starter
+- **effect**
+  - **state**: [lit](states.md#lit)
+- **text**: You put the {tool} to the {name}. The pitch catches, and it burns with a smoky light.
 - **noTool**: You need a flame or a tinderbox to light it.

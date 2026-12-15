@@ -195,17 +195,45 @@ const climb = (s: BotState): string => {
   }
   if (/had this week's|nothing owed|someone has already dealt/i.test(text)) { delete m.hunt; delete m.collect; }
   if (m.hunt && /dies|falls dead|collapses|is dead/.test(low)) { delete m.hunt; m.collect = '1'; m.goTown = '1'; }
+  // light: remember what light it carries (a lamp shines by itself; a torch or candle must be lit), light it in the
+  // dark, and leave a dark place it can't light
+  const LIGHTS = /\b(lantern|lamp|glowcap|wisp dust|rad-salt|glowstick|flashlight|torch|candle)\b/;
+  const gotLight = /you (?:buy|take) the ([a-z -]+?)(?: for|\.)/.exec(low);
+  if (gotLight && LIGHTS.test(gotLight[1]!)) { m.light = LIGHTS.exec(gotLight[1]!)![1]!; delete m.lit; }
+  if (/you have no |you aren't carrying/.test(low) && m.light && low.includes(m.light)) delete m.light;
+  if (/smoky light|takes the flame|throws a warm glow/.test(low)) m.lit = '1';
+  if (/need a flame or a tinderbox/.test(low)) m.fire = 'need';
+  if (/you (?:buy|take) the [a-z -]*tinderbox/.test(low)) delete m.fire;
+  if (m.light && /you can't light/.test(low)) { m.unlit = m.light; delete m.light; }
+  const dark = /too dark to make anything out/.test(text);
+  if (dark && m.light && /torch|candle/.test(m.light) && !m.lit && !m.fire && m.tried !== String(n - 1)) { m.tried = String(n); return 'light ' + m.light; }
+  if (dark && !m.light && /level \d+ of|beneath /i.test(text) && s.exits.includes('u')) return 'go up';
   // provisions: only from someone who sells food or drink (read their wares, buy the cheapest that feeds or waters)
   const seller = /\b(innkeeper|grower|pedlar|skald|cook|surgeon|barkeep|sawbones|preacher|fishwife|spice trader|cantina keeper|star pilot|bounty hunter|dispenser|citizen|beekeeper|water seller) of [A-Z]/.test(text);
   const foodN = (m.food ?? '').split('|').filter(Boolean).length, drinkN = Number(m.drinks ?? 0);
   const short = foodN < 2 || drinkN < 2 || !!m.hunger || !!m.thirst;
+  const wantLight = (!m.light || !!m.fire) && coin >= (m.trained ? 3 : 6);
   if (m.waresN === String(n - 1)) {
     const offers = [...text.matchAll(/([A-Z][a-z' -]*?): (\d+) /g)].map((x) => ({ name: x[1]!.toLowerCase(), price: Number(x[2]) })).filter((o) => o.price <= coin);
     const wantDrink = drinkN < 2 || !!m.thirst, wantFood = foodN < 2 || !!m.hunger;
     const fits = offers.filter((o) => (wantDrink && DRINKS.test(o.name)) || (wantFood && /\b(berries|apple|meat|bread|cheese|potato|pod|fish|jerky|bar|pack|beans|honey|greens|cake|cube|slice|noodles|stew|pie)\b/.test(o.name)));
     if (fits.length) { fits.sort((a, b) => a.price - b.price); m.waresN = String(n); return 'buy ' + fits[0]!.name; }
+    // a light that shines by itself first; a torch or a candle only with something to light it
+    if (wantLight) {
+      const lights = offers.filter((o) => LIGHTS.test(o.name) && !(m.unlit && o.name.includes(m.unlit)));
+      const own = lights.find((o) => !/torch|candle/.test(o.name)) ?? lights.find(() => !m.fire);
+      if (own) { m.waresN = String(n); return 'buy ' + own.name; }
+      const box = offers.find((o) => /tinderbox/.test(o.name));
+      if (m.fire && box) { m.waresN = String(n); return 'buy ' + box.name; }
+    }
   }
   if (seller && coin >= 2 && short && n - Number(m.waresN ?? -99) > 4) { m.waresN = String(n); return 'wares'; }
+  // a light: ask each shopkeeper in town once what they have, and remember who had none
+  const who = /([A-Z][a-z'-]+), [^.]*, is here\./.exec(text)?.[1];
+  const asked = (m.noLight ?? '').split('|').filter(Boolean);
+  if (m.lightAsk && m.waresN === String(n - 1)) { if (!/: \d+ /.test(text) || !LIGHTS.test(low)) { asked.push(m.lightAsk); m.noLight = asked.slice(-16).join('|'); } delete m.lightAsk; }
+  if (who && inTown && wantLight && !asked.includes(who) && m.waresN !== String(n - 1)) { m.lightAsk = who; m.waresN = String(n); return 'wares'; }
+  const seekLight = wantLight && inTown && (!who || asked.includes(who));
   if (inTown) {
     if (m.collect && person && n % 2 === 0) { if (/counts|pays you|transfers|credits you|throws you|tosses you|slides|weighs out/.test(low)) delete m.collect; else return 'collect bounty'; }
     if (m.loot && person && n % 4 === 2) { const l = m.loot.split('|'); const it = l.pop()!; m.loot = l.join('|'); return 'sell ' + it; }
@@ -217,10 +245,8 @@ const climb = (s: BotState): string => {
     if (n % 5 === 0 && !/enough for one day/.test(low)) return 'work';
     if (!m.trained && m.way && coin >= 12 && n % 3 === 0) return 'train ' + m.way;
     if (!m.trained && person && n % 7 === 0) return 'train';
-    if (m.trained && !m.light && coin >= 8 && n % 4 === 0) { return pick(s.r, ['buy torch', 'buy lamp', 'buy lantern', 'wares']); }
-    if (/you buy (?:a |an )?(torch|lamp|lantern|candle)/.test(low)) m.light = '1';
     if (n % 11 === 0) return 'quests';
-    if (s.r() < 0.15 && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
+    if (s.r() < (seekLight ? 0.5 : 0.15) && s.exits.length) { m.asked = ''; return 'go ' + pick(s.r, s.exits.filter((d) => d !== 'd' && d !== 'u').length ? s.exits.filter((d) => d !== 'd' && d !== 'u') : s.exits); }
     if (person && s.r() < 0.3) return pick(s.r, ['talk', 'ask about the dungeon', 'ask about danger', 'ask about work']);
     return pick(s.r, ['look', 'work', 'talk', 'wait']);
   }

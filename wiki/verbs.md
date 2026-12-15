@@ -1335,7 +1335,7 @@ Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
 - **args**: object
 - **help**: light \<thing\>
 
-**Named by**: [light-candle (actions)](actions.md#light-candle), [light-lamp (actions)](actions.md#light-lamp), [light (paraphrases)](paraphrases.md#light)
+**Named by**: [light-candle (actions)](actions.md#light-candle), [light-lamp (actions)](actions.md#light-lamp), [light-torch (actions)](actions.md#light-torch), [light (paraphrases)](paraphrases.md#light)
 
 <a id="load"></a>
 

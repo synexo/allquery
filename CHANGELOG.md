@@ -7,6 +7,11 @@ Engine changes that do not change what the world generates go under **Unreleased
 
 Adventurers and watch mode.
 
+- **Torches can be lit** (packs/actions/v13-light.json, games at v13): `light torch` with a tinderbox or a flame you
+  carry. A torch from a stall used to be no light at all. Action rules from a pack now apply only in games at their
+  `since` or later.
+- **The adventurer looks for a light**: in town it asks each shopkeeper once what they sell and buys a lamp or a
+  lantern, or a torch and a tinderbox, and lights the torch in the dark.
 - **Adventurers**: a few characters the server plays in each shared world (`ALLQUERY_ADVENTURERS`, 3 by default, at
   most 12; `ALLQUERY_ADVENTURER_MS` sets their pace), with the goal-driven bot's brain, which moved to
   `engine/brain.ts` so the sims and the server share it. They play through the same calls a player's client makes,

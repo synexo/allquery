@@ -76,8 +76,10 @@ What is missing or rough, newest first. Remove an item when you finish it; add w
 ## Found in stage 9 (generator v8)
 
 - **Dungeons are found by asking.** People and maps point the way (the entrance is in the landmark index), but a
-  dungeon's rooms are dark and bots carry no light, so the delver bot reaches level 2 at best in 3000 turns.
-  Lights that last, and bots that carry them, come with the goal-driven bots.
+  dungeon's rooms are dark, so the delver bot reaches level 2 at best in 3000 turns. The adventurer now asks each
+  shopkeeper for a light and lights a torch, but few shops stock one (a tinkery, a stall, a chandlery, an assay, a
+  repair cafe) and a torch needs a tinderbox, so in many towns it still finds none. A lantern-maker in every genre's
+  towns, or a light that people give as thanks, would help.
 - **A dungeon is the same for everyone**: its loot and hoard are spawned once (shared finite things); hidden caches
   are per player as before. Dungeons don't restock; a world event could refill one later.
 - **Dungeon rooms have no pictures of their own yet** beyond their biome's: no marks for stairs, doors or hoards.

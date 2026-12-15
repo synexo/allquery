@@ -40,7 +40,8 @@ export const matches = (r: ActionDef, o: Thing) => r.needs.every((t) => o.tags.i
 export function applyRule(c: GameContext, verb: string, s: ScopeItem, given?: string): Line[] {
   const o = s.o;
   c.player.last = o.id;
-  const rules = c.registry.all<ActionDef>('actions').filter((r) => r.verb === verb);
+  // rules came with things as tags (version 2); a later pack's rules change play only in games at its version
+  const rules = c.registry.all<ActionDef>('actions').filter((r) => r.verb === verb && (r.since <= 2 || r.since <= c.version));
   const rule = rules.find((r) => matches(r, o));
   if (!rule) return say('You can\'t ' + verb + ' the ' + o.name + '.');
   let tool: Thing | null = null;

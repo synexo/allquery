@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/actions.schema.json",
+  "pack": "v13-light",
+  "kind": "actions",
+  "since": 13,
+  "description": "Torches, which shops have long sold 'ready to light', can be lit with a flame or a tinderbox; lit, they burn and light the way.",
+  "entries": [
+    {
+      "id": "light-torch",
+      "verb": "light",
+      "needs": [
+        "torch"
+      ],
+      "not": [
+        "fire"
+      ],
+      "tool": [
+        "fire",
+        "fire-starter"
+      ],
+      "effect": {
+        "state": "lit"
+      },
+      "text": "You put the {tool} to the {name}. The pitch catches, and it burns with a smoky light.",
+      "noTool": "You need a flame or a tinderbox to light it."
+    }
+  ]
+}
