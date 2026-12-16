@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 182 entries. [All kinds](README.md).
+Kind `phrases`: 185 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -30,6 +30,7 @@ Kind `phrases`: 182 entries. [All kinds](README.md).
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
+| `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
@@ -134,6 +135,7 @@ Kind `phrases`: 182 entries. [All kinds](README.md).
 | [front.out](phrases.md#front-out) |  | v30 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
+| [greet.back](phrases.md#greet-back) |  | v44 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
@@ -187,6 +189,7 @@ Kind `phrases`: 182 entries. [All kinds](README.md).
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
+| [quest.word](phrases.md#quest-word) |  | v44 |
 | [rule.again](phrases.md#rule-again) |  | v44 |
 | [rule.await](phrases.md#rule-await) |  | v44 |
 | [rule.chosen](phrases.md#rule-chosen) |  | v44 |
@@ -205,6 +208,7 @@ Kind `phrases`: 182 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
@@ -835,6 +839,14 @@ Since v44. Pack **core** (`packs/text/grave-v44.json`).
 
 - **options**: Your grave is here, with what you carried. You could try: {cmd}.
 
+<a id="greet-back"></a>
+
+### greet.back
+
+Since v44. Pack **core** (`packs/text/here-v44.json`).
+
+- **options**: You're back. Good to see you., Ah, it's you again. Good., There you are. I was hoping you'd come by.
+
 <a id="greet-rank"></a>
 
 ### greet.rank
@@ -1259,6 +1271,14 @@ Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
 
 - **options**: {who} need your help within {left}. {first}'s job lies nearest, {where}.
 
+<a id="quest-word"></a>
+
+### quest.word
+
+Since v44. Pack **core** (`packs/text/here-v44.json`).
+
+- **options**: Word of it reaches {who}, who sends what was promised.
+
 <a id="rule-again"></a>
 
 ### rule.again
@@ -1402,6 +1422,14 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
+
+<a id="shop-shut"></a>
+
+### shop.shut
+
+Since v44. Pack **core** (`packs/text/here-v44.json`).
+
+- **options**: {name} is here, but isn't trading at this hour.
 
 <a id="sick-carried"></a>
 

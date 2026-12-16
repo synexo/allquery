@@ -929,6 +929,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Same job** (`sameJob`): a need with the same id and target as a job the player has open, or did this week, for
   someone else is not taken on again, not offered (`Type accept`), and not pointed to (`needNear`).
 
+## How the world works (generator v44: words with whoever is here)
+
+- **Version gates**: `HERE_V` (systems/quests.ts) and `OPEN_V` (systems/town.ts); games at v44 or later. The pack is
+  phrases only.
+- **Someone just spoken with** (`justSpoken`): when the last command was talking with the person whose room this is,
+  `accept` reaches them even if the hour has just sent them out. Read from `player.recent` only (no memory on the actor).
+- **Thanks from afar**: a job finished where its asker isn't (a letter delivered) says word reaches them (`quest.word`);
+  only someone here speaks.
+- **A returning hand** (`workedFor`): someone you took on work for greets you with `greet.back`, never as a stranger.
+- **Shops shut, not gone** (`shopOpen`): a shopkeeper home for the night is said to be here and not trading
+  (`shop.shut`); `wares` is offered only while the shop is open. Use `shopOpen` for any new offer to trade.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1166,6 +1178,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
 | One job for neighbours who want the same (version 44) | `tests/samejob44.test.ts` | you change how jobs are taken on or pointed to |
+| Words with whoever is here: an answer as they go out, thanks from afar, greeting a returning hand, shops shut (version 44) | `tests/here44.test.ts` | you change who is here to talk, trade or thank |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

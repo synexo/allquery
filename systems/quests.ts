@@ -328,7 +328,9 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   const N = c.registry.require<NeedDef>('needs', q.need);
   if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { done: c.player.id } });
   // version 44: someone who isn't in leaves their thanks with the pay
-  if (!away) out.push({ t: 'npc', s: q.actorName + ': "' + fillNeed(c, N.thanks, { N, ...q }) + '"' });
+  // version 44: someone who isn't here doesn't speak; word of it reaches them and they send the pay
+  if (!away && c.version >= HERE_V && c.actorHere()?.id !== q.actor) out.push({ t: 'event', s: phraseOf(c, 'quest.word', { who: q.actorName.split(/[ ,]/)[0]! }) });
+  else if (!away) out.push({ t: 'npc', s: q.actorName + ': "' + fillNeed(c, N.thanks, { N, ...q }) + '"' });
   if (N.type === 'cull') {
     const [x, y] = xyz(q.home), [rx, ry] = c.world.regionCoords(x, y);
     for (const cr of N.creatures ?? []) c.record({ op: 'set', id: 'region:' + rx + ',' + ry, prop: 'culled:' + cr, value: c.clock.now() + realMsFor(N.days * 1440 * 2) });
@@ -620,7 +622,7 @@ export const STEP_V = 26;
 function accept(c: GameContext): Line[] {
   if (!v3(c)) return say('There is nothing to accept.');
   ensureLife(c);
-  const a = c.actorHere();
+  const a = c.actorHere() ?? justSpoken(c);
   if (!a) return say('There is nobody here asking for anything.');
   const n = needOf(c, a);
   if (!n || n.met || n.failed || c.clock.now() >= n.ends) return say(a.name + ' has nothing for you just now.');
@@ -975,6 +977,21 @@ function sameJob(c: GameContext, a: Actor, n: Need): QuestRecord | undefined {
   if (c.version < SAME_JOB_V || !n.target) return undefined;
   const now = c.clock.now();
   return mine(c).find((q) => q.actor !== a.id && q.need === n.N.id && q.target === n.target && (q.state === 'open' || q.state === 'done' && now < q.until));
+}
+/** Version 44: words with whoever is here. Someone just spoken with who goes out as the hour turns still hears your
+ * answer; thanks from someone who isn't here come as word sent; someone you work for greets you as a returning hand. */
+export const HERE_V = 44;
+/** Version 44: the person whose room this is, when the last thing done was talking with them, though they are leaving. */
+function justSpoken(c: GameContext): Actor | null {
+  const last = (c.player.recent ?? []).slice(-1)[0] ?? '';
+  if (c.version < HERE_V || !/^(talk|ask|greet|hello)\b/.test(last)) return null;
+  const a = c.world.room(...c.pos()).actor;
+  if (!a?.person || c.store.prop(a.id, 'hiredBy')) return null;
+  return c.version >= 6 ? personNow(c, a) : a;
+}
+/** Version 44: has the player taken on a job for this person (open, or done)? */
+export function workedFor(c: GameContext, id: string): boolean {
+  return c.version >= HERE_V && mine(c).some((q) => q.actor === id);
 }
 function phraseOf(c: GameContext, id: string, vars: Record<string, string>): string {
   return (c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '').replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);

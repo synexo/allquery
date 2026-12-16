@@ -26,3 +26,13 @@ Closes #92.
 
 - **The same job twice** (systems/quests.ts, `SAME_JOB_V`): when two neighbours want the same thing done at the same
   place, taking it on for one says so to the other and doesn't take it on again or pay twice; people don't point you to it.
+
+Closes #121, closes #122, closes #123, closes #124.
+
+- **An answer as they go out** (systems/quests.ts, `HERE_V`): `accept` right after talking with someone reaches them even
+  when the hour has just sent them out to work.
+- **Thanks from afar**: a letter delivered far from its sender no longer has the sender speak; word reaches them and they
+  send the pay.
+- **A returning hand**: someone you took on work for greets you as such, not as a stranger.
+- **Shops shut, not gone** (systems/town.ts, `OPEN_V`): a shopkeeper home for the night is said to be here but not
+  trading, and `wares` isn't offered until they open.
