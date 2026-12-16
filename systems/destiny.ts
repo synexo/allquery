@@ -480,8 +480,11 @@ function lessonHere(c: GameContext, skill: string | null, why: string): Offer | 
   const word = c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('skills', skill)?.word ?? skill;
   return { cmd: 'train ' + word, note: 'a lesson costs ' + SKILL_FEE, keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' could give you a lesson in ' + word + '. ' + why + ' You could try: train ' + word + '.' };
 }
-function toEmployer(c: GameContext): Offer | null {
+export function toEmployer(c: GameContext): Offer | null {
   if (worked(c)) return null;
+  // version 44: too tired for the work here means too tired for the next employer's too (the wealth destiny walked back
+  // and forth between two employers in one town, each sending the player to the other)
+  if (c.version >= TRADE_V) { const a = c.actorHere(), J = jobOf(c, a); if (a && J && ensureLife(c).fatigue + J.fatigue > 90) return null; }
   const l = hireWay(c, c.actorHere());
   return l?.opts?.[0] ? { cmd: l.opts[0], say: l.s } : null;
 }

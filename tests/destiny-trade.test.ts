@@ -4,10 +4,11 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { TRADE_V, NAMED_LEVEL_38, SECOND_LEVEL, keptTrade, type DestinyState } from '../systems/destiny.js';
+import { TRADE_V, NAMED_LEVEL_38, SECOND_LEVEL, keptTrade, toEmployer, type DestinyState } from '../systems/destiny.js';
 import { skillLevel } from '../engine/body.js';
 import type { GameContext } from '../engine/game.js';
-import type { JobDef } from '../systems/society.js';
+import { hireWay, type JobDef } from '../systems/society.js';
+import { whereabouts } from '../engine/schedule.js';
 
 const ctx = (g: unknown) => (g as { ctx: GameContext }).ctx;
 const text = (r: string[]) => r.join('\n');
@@ -110,5 +111,34 @@ describe('version 44: a trade you can follow, and a destiny that ends well', () 
     r = play(game, ['wait']);
     expect(text(r)).toContain('a name in ' + word('ranged') + ' (level ' + NAMED_LEVEL_38 + ')');
     expect(keptTrade(c)).toBe('melee');
+  });
+  it('too tired to work here, the player is not sent to the next employer and back (wealth)', () => {
+    for (let s = 0; s < 30; s++) {
+      const { game } = newGame('d44-tired-' + s, { startInTown: true });
+      const c = ctx(game), [x, y] = game.player.pos!, st = c.world.places.settlementAt(x, y)?.s;
+      if (!st) continue;
+      const jobs = c.registry.all<JobDef>('jobs');
+      const cells = st.cells.map((k) => k.split(',').map(Number) as [number, number]).filter(([cx, cy]) => {
+        const a = c.world.room(cx, cy, 0).actor;
+        return a?.person && jobs.some((j) => j.people.includes(a.person!)) && whereabouts(c.registry, a.person, c.phase()) === 'work';
+      });
+      const jobAt = ([cx, cy]: [number, number]) => jobs.find((j) => j.people.includes(c.world.room(cx, cy, 0).actor!.person!))!;
+      // an employer whose work is tiring enough to refuse while the player is not yet tired enough to be sent to bed
+      cells.sort((p, q) => (jobAt(q).fatigue as number) - (jobAt(p).fatigue as number));
+      if (cells.length < 2 || (jobAt(cells[0]!).fatigue as number) < 22) continue;
+      play(game, ['hints off', 'destiny wealth']);
+      game.player.pos = [cells[0]![0], cells[0]![1], 0];
+      const b = c.player.body!;
+      b.fatigue = 91 - (jobAt(cells[0]!).fatigue as number); b.thirst = 0; b.hunger = 0;
+      const away = hireWay(c, c.actorHere())?.opts?.[0];
+      if (!away) continue;
+      // the employer here would refuse (too tiring), and the next one is no less tiring: no way offered there and back
+      expect(toEmployer(c)).toBeNull();
+      // rested, the way to the next employer is offered as before
+      b.fatigue = 0;
+      expect(toEmployer(c)?.cmd).toBe(away);
+      return;
+    }
+    throw new Error('no town with two employers at work');
   });
 });
