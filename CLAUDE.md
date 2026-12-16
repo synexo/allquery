@@ -746,6 +746,17 @@ Read it all before changing anything. When you learn something the next session 
 - **Pictures** (engine/session.ts): from v42 the scene goes before the last room title of the turn (the one followed by
   ways out), the room the turn ends in.
 
+## How the world works (stage 43, generator v43: back to the one who asked)
+
+- **Version gate**: `RETURN_V` (systems/quests.ts); games at v43 or later. The pack is phrases only.
+- **Finished work leads home**: `backHome(c, q)` is true when a job is only left to be told (investigate, negotiate, a
+  cull done) or handed over (`inHand`: the thing a recover, retrieve, fetch or repair needs is carried). `questAim` takes
+  such a job first, and at home `present` offers `give <it> to <them>` (`back.give`) or `talk to <them>`.
+- **Promised things** (`promisedHooks`, `spare` in engine/next.ts): any offer to eat, drink or sell something carried
+  must check `spare(c, o)`, so nothing a job waits for is used up.
+- **A job's carried thing** (`q.item`) that lies in a room other than where it was lost is gone back for (`dropped`);
+  one anywhere else (given away, rotted, sold) ends the job (`gone`), saying so (`quest.gone`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -964,6 +975,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Smoother play: loops, live odds, hazard ways out, courtship | `tests/flow40.test.ts` | you add an offer that walks, or change how fights are weighed |
 | Tidier play: busy hands, fines, jobs, letters, boats, destiny steps | `tests/tidy41.test.ts` | you change how jobs are offered, warned or ended |
 | A death ends the turn: no move after it, stale taps dropped, safe waking, the turn's picture | `tests/revive42.test.ts` | you add anything that loops over steps or blows in one command, or change death or waking |
+| Back to the one who asked: finished jobs lead home, hand-overs, promised things, dropped and lost things | `tests/return43.test.ts` | you add a job that ends by giving or telling, or an offer that eats, drinks or sells something carried |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

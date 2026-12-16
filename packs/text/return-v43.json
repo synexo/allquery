@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 43,
+  "description": "Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job.",
+  "entries": [
+    { "id": "back.give", "options": ["{who} is here, and you have what they asked for. You could try: {cmd}."] },
+    { "id": "aim.dropped", "options": ["On your way: {thing}, which you dropped, lies {where}."] },
+    { "id": "quest.gone", "options": ["{thing} is gone, and with it the job for {who}."] }
+  ]
+}

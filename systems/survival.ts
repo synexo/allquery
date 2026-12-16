@@ -17,7 +17,7 @@ import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed }
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, spare, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
@@ -281,7 +281,7 @@ export function beset(c: GameContext): boolean {
 }
 /** Food that quenches thirst too, for when there is nothing to drink (version 37). */
 function juicy(c: GameContext): Thing | undefined {
-  return c.inventory().find((o) => !!c.world.kindDef(o.kind).nourish?.thirst);
+  return c.inventory().find((o) => !!c.world.kindDef(o.kind).nourish?.thirst && spare(c, o));
 }
 function waterWay(c: GameContext): Offer | null {
   const [x, y, z] = c.pos();
@@ -391,7 +391,7 @@ nextHooks.push((c) => {
     if (c.version >= SIP_V ? canDrink(c) : waterHere(c) || inv.some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || c.world.kindDef(o.kind).nourish?.thirst)) return { cmd: 'drink' };
     if (b.thirst >= 60) return { cmd: 'where is water' };
   }
-  const food = inv.find((o) => o.tags.includes('food') || c.world.kindDef(o.kind).nourish?.hunger);
+  const food = inv.find((o) => (o.tags.includes('food') || c.world.kindDef(o.kind).nourish?.hunger) && spare(c, o));
   if (b.hunger >= 50 && food) return { cmd: 'eat ' + call(c, food) };
   if (c.lightHere() === 'dark') {
     const lamp = inv.find((o) => (o.tags.includes('light-source') || o.tags.includes('torch')) && !o.tags.includes('fire') && !o.tags.includes('lit'));
