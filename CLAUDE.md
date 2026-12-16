@@ -725,6 +725,14 @@ Read it all before changing anything. When you learn something the next session 
   rest (`yields` -> kinds). Give a new field that names another kind's ids an entry there.
 - Sections on the front page come from `SECTIONS`; a new kind lands under "Everything else" until you place it.
 
+## Playtest runs (rounds 15 to 20)
+
+- `npm run playtest -- --round <n> --out <dir>` (`tools/playtest.ts`, `scripts/playtest.ts`) plays one run per destiny in
+  its fixed world (`playtest-<destiny>`, the same every round) and writes each as a transcript (`round-<n>-<destiny>.txt`:
+  every turn, every line the game sent, pictures as their words) and its result (`.json`). `--fresh` adds a fresh world per
+  destiny. Reviewers read them as human playtesters; keep them outside the repo (they are megabytes), in
+  `/mnt/project-files/reviews/playtests/`.
+
 ## Sample play sessions
 
 - `npm run samples` (`tools/samples.ts`, `scripts/samples.ts`) has bots from `tools/sim.ts` play the worlds in
@@ -896,6 +904,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Gentle game near towns, fights you can follow, creature shapes, map key (version 27) | `tests/hunt.test.ts` | you change how common creatures are, what a blow says, how a creature runs, or which part draws a creature |
 | Walking in one go, followers drawn and lighting the way, plurals (version 28) | `tests/walk.test.ts` | you change how a walk chooses its way or where it stops, who walks with the player, or how names are matched |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
+| Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over
