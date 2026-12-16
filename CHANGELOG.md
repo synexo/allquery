@@ -3,6 +3,19 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v43
+
+Back to the one who asked (round 17 playtests, issues #68 and #69).
+
+- **Finished jobs lead home** (systems/quests.ts, `RETURN_V`): a lair cleared, or the thing asked for in the pack (a
+  stolen heirloom, a relic from below, meat for the pot, something to mend with), points the way to the asker's home,
+  and there `give <it> to <them>` or `talk to <them>` is offered. A job ready to hand in is shown before the others.
+- **Nothing promised is eaten** (engine/next.ts `promisedHooks`, `spare`): hunger and thirst offers skip what a job is
+  waiting for.
+- **Dropped and lost things**: a letter or relic dropped where the player fell is gone back for ("which you dropped,
+  lies ..."); one gone for good ends the job, saying so.
+- **The way names who a letter is for**, not "the asker's trouble"; the job list says "You have ..." when you do.
+
 ## Generator v42
 
 A death ends the turn (round 17 playtest issues #75, #76, #97 and #125).

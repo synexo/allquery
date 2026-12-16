@@ -44,7 +44,7 @@ import { an, compass, distWord, fill, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, TIDY_V, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
 import { finesOwed } from './society.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
@@ -153,7 +153,8 @@ readyHooks.push((c) => payFine(c, 'You have a fine to settle.'));
 
 function hungerStep(c: GameContext): Offer | null {
   const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
-  const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags));
+  // (version 43: never what a job is waiting for, the meat asked for or an heirloom brought back: systems/quests.ts)
+  const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags) && spare(c, o));
   if (food) return { cmd: 'eat ' + call(c, food), keep: true };
   const [x, y, z] = c.pos();
   if (z < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }

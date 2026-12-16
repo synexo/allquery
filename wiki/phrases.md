@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 112 entries. [All kinds](README.md).
+Kind `phrases`: 115 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -24,6 +24,7 @@ Kind `phrases`: 112 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
@@ -42,6 +43,7 @@ Kind `phrases`: 112 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [aim.dropped](phrases.md#aim-dropped) |  | v43 |
 | [aim.escort](phrases.md#aim-escort) |  | v27 |
 | [aim.home](phrases.md#aim-home) |  | v26 |
 | [aim.point](phrases.md#aim-point) |  | v25 |
@@ -54,6 +56,7 @@ Kind `phrases`: 112 entries. [All kinds](README.md).
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
+| [back.give](phrases.md#back-give) |  | v43 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
@@ -127,6 +130,7 @@ Kind `phrases`: 112 entries. [All kinds](README.md).
 | [phase.night](phrases.md#phase-night) |  | v1 |
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
+| [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
@@ -154,6 +158,14 @@ Kind `phrases`: 112 entries. [All kinds](README.md).
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
 | [wound.some](phrases.md#wound-some) |  | v27 |
+
+<a id="aim-dropped"></a>
+
+### aim.dropped
+
+Since v43. Pack **core** (`packs/text/return-v43.json`).
+
+- **options**: On your way: {thing}, which you dropped, lies {where}.
 
 <a id="aim-escort"></a>
 
@@ -250,6 +262,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: You are not the first to wake out there with nothing. You will not be the last., Everyone here woke up somewhere. Best not to dwell on it., I do not know who you are. Does it matter?
+
+<a id="back-give"></a>
+
+### back.give
+
+Since v43. Pack **core** (`packs/text/return-v43.json`).
+
+- **options**: {who} is here, and you have what they asked for. You could try: {cmd}.
 
 <a id="dark-shapes"></a>
 
@@ -834,6 +854,14 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v41. Pack **core** (`packs/text/tidy-v41.json`).
 
 - **options**: You already have {n} jobs on your hands. Type accept if you want this one too.
+
+<a id="quest-gone"></a>
+
+### quest.gone
+
+Since v43. Pack **core** (`packs/text/return-v43.json`).
+
+- **options**: {thing} is gone, and with it the job for {who}.
 
 <a id="size-deadly"></a>
 

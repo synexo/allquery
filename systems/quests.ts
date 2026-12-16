@@ -13,14 +13,14 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, nextHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, nextHooks, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
 import { FOLLOW_V, followHooks, WALK_V, wayFor, walkHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
-import type { Actor } from '../engine/world.js';
+import type { Actor, Thing } from '../engine/world.js';
 import { tierHooks } from '../engine/tiers.js';
 import type { QuestRecord } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
@@ -422,10 +422,22 @@ function pointTo(c: GameContext, a: Actor): Line[] {
 function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string; label: string } | null {
   if (c.pos()[2] !== 0) return null;
   // version 34: terms turned down today aren't pressed again until tomorrow (the way to another trouble is shown instead)
-  const q = [...mine(c)].reverse().find((r) => r.state === 'open' && (r.following ? r.home : r.target) && !(c.version >= TRAVEL_V && turnedDown(c, r)));
+  const open = [...mine(c)].reverse().filter((r) => r.state === 'open' && !(c.version >= TRAVEL_V && turnedDown(c, r)));
+  // version 43: a job whose work is done (a lair cleared, the thing asked for in the pack) is taken back first; a thing a
+  // job hangs on that was dropped (where the player fell) is gone back for
+  const q = (c.version >= RETURN_V ? open.find((r) => backHome(c, r)) ?? open.find((r) => !!dropped(c, r)) : undefined)
+    ?? open.find((r) => (r.following ? r.home : r.target) || (c.version >= RETURN_V && backHome(c, r)));
   if (!q) return null;
+  // version 43: the thing to carry lies where it was dropped: the way leads there first
+  const lies = c.version >= RETURN_V ? dropped(c, q) : undefined;
+  if (lies) {
+    const [x, y] = xyz(c.key()), [tx, ty] = xyz(lies.at);
+    if (c.key() === lies.at || Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) return null;
+    return { q, escort: false, at: lies.at, label: q.actorName.split(/[ ,]/)[0]! + '\'s ' + lies.o.noun };
+  }
   // version 33: something seen that is to be told back (a place looked into, terms heard) leads home
-  if (c.version >= NEXT_V && told(q)) {
+  // (version 43: so does a lair cleared, or the thing asked for carried)
+  if (backHome(c, q)) {
     const [x, y] = xyz(c.key()), [hx, hy] = xyz(q.home);
     if (c.key() === q.home || Math.max(Math.abs(hx - x), Math.abs(hy - y)) > POINT_RANGE * 2) return null;
     return { q, escort: false, at: q.home, label: q.actorName.split(' ')[0]! + '\'s home' };
@@ -473,13 +485,18 @@ function questWay(c: GameContext): Line[] {
   const w = questAim(c);
   if (!w) return [];
   const { q, escort, at } = w;
-  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following || (c.version >= NEXT_V && told(q)) ? 'aim.home' : 'aim.quest')?.options[0];
+  const lies = c.version >= RETURN_V ? dropped(c, q) : undefined;
+  const ph = lies ? c.world.phrases('aim.dropped')[0]?.replace('{thing}', 'the ' + lies.o.name) : c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following || backHome(c, q) ? 'aim.home' : 'aim.quest')?.options[0];
   if (!ph) return [];
   const place = (q.targetName ?? '').split('|')[1] ?? '';
-  const line: Line = { t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) };
+  // version 43: a letter, a parcel or terms carried: the line names who they are for (it said "Ninko's trouble" while
+  // carrying Ninko's letter to Reitoi)
+  const carried = c.version >= RETURN_V && !lies && !q.following && !backHome(c, q) && CARRIED.has(q.type) && q.targetName ? (c.world.phrases('aim.way')[0] ?? '') : '';
+  const line: Line = { t: 'dim', s: carried ? carried.replace('{who}', q.targetName!.split('|')[0]!).replace('{where}', where(c, c.key(), at))
+    : ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) };
   // version 33: once you have found someone held, or a thing kept, at a lair you couldn't clear, the way is still said
   // but no longer offered as the next step at every place, so a player can go and grow stronger
-  if (c.version >= NEXT_V && q.progress && (q.type === 'rescue' || q.type === 'recover')) return [line];
+  if (c.version >= NEXT_V && q.progress && (q.type === 'rescue' || q.type === 'recover') && !backHome(c, q)) return [line];
   // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
   if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
@@ -646,6 +663,9 @@ function quests(c: GameContext): Line[] {
     if (q.type === 'cure') s += ' Bring something that cures what ails them.';
     if (q.type === 'guard') s += ' Stand watch by their home: ' + Math.max(0, (q.turns ?? 30) - (q.progress ?? 0)) + ' turns more.';
     if (q.type === 'negotiate') s += (q.progress ?? 0) >= 1 ? ' Agreed; go back and tell them.' : ' Talk terms with ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
+    // version 43: what was asked for is in your pack, or lies where you dropped it
+    if (inHand(c, q)) s = cap(N.word) + ', for ' + q.actorName + '. You have ' + inHand(c, q)!.name + '; take it to them, ' + where(c, c.key(), q.home) + '.';
+    else { const d = dropped(c, q); if (d) s += ' You dropped ' + d.o.name + ' ' + where(c, c.key(), d.at).replace(/^right here$/, 'here') + '.'; }
     if (q.type === 'smuggle') s += ' Get the parcel to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + ', past the guards.';
     out.push({ t: 'text', s });
   }
@@ -785,6 +805,15 @@ function tick(c: GameContext): Line[] {
       out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
       continue;
     }
+    // version 43: the thing this job hangs on is gone for good: the job ends, and says so
+    if (gone(c, q)) {
+      q.state = 'failed';
+      const N = c.registry.require<NeedDef>('needs', q.need), o = c.world.object(q.item!);
+      if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
+      out.push({ t: 'dim', s: (c.world.phrases('quest.gone')[0] ?? '{thing} is gone, and with it the job for {who}.').replace('{thing}', cap(o ? 'the ' + o.name : 'what you carried')).replace('{who}', q.actorName.split(/[ ,]/)[0]!) });
+      out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
+      continue;
+    }
     // version 41: a day before a trouble runs out, once, a word that it will
     if (c.version >= TIDY_V && !q.warned && q.until - now <= realMsFor(WARN_MIN)) {
       q.warned = true;
@@ -851,6 +880,9 @@ function present(c: GameContext): Line[] {
     out.push({ t: 'npc', s: 'The ' + (C?.word ?? 'animal') + ' plods behind you on its rope.' });
   }
   out.push(...wayOn(c), ...arrived(c));
+  // version 43: back home with what they asked for: the hand-over, offered as a tap
+  const h = handOver(c) ?? tellBack(c);
+  if (h) out.push({ t: 'suggest', s: h.say, opts: [h.cmd] });
   // a lost animal is out here for anyone to find, until someone brings it home
   const [x, y, z] = c.pos();
   if (z !== 0) return out;
@@ -881,6 +913,67 @@ tierHooks.push((c, a) => needOf(c, a) !== null);
 /** A need whose work is done where it was, and now only to be told back at home. */
 const told = (q: QuestRecord) => (q.type === 'investigate' || q.type === 'negotiate') && (q.progress ?? 0) >= 1;
 
+/** Version 43 (round 17): a job's work done leads back to the one who asked. A lair cleared, or the thing asked for (a
+ * stolen heirloom, a relic from below, the meat for the pot) carried, points the way home and offers the hand-over
+ * there; what a job waits for is never offered to eat; a thing to carry that was dropped (where the player fell) is gone
+ * back for, and one that is gone for good ends the job, saying so. Round 17: a chip in the pack was pointed back at its
+ * dungeon 101 times, meat was offered to eat beside the one who asked for it, a cleared lair was walked to twelve times. */
+export const RETURN_V = 43;
+/** Jobs done by giving something with these tags (the need's `wants`). */
+const WANTS = new Set(['fetch', 'repair']);
+/** Version 43: what the player carries that would finish this job, given to the one who asked. Reads only. */
+function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
+  if (c.version < RETURN_V || q.state !== 'open') return undefined;
+  if (q.type === 'recover' || q.type === 'retrieve') return q.item ? c.inventory().find((o) => o.id === q.item) : undefined;
+  if (!WANTS.has(q.type)) return undefined;
+  const w = c.registry.get<NeedDef>('needs', q.need)?.wants ?? [];
+  return w.length ? c.inventory().find((o) => w.every((t) => o.tags.includes(t))) : undefined;
+}
+/** The job is done where it was, and now only to be told back or handed over at home. Reads only. */
+function backHome(c: GameContext, q: QuestRecord): boolean {
+  if (c.version >= NEXT_V && told(q)) return true;
+  return c.version >= RETURN_V && ((q.type === 'cull' && (q.progress ?? 0) >= 1) || !!inHand(c, q));
+}
+const ROOM = /^-?\d+,-?\d+,-?\d+$/;
+/** Version 43: a thing to carry for this job (a letter, a parcel, what was brought back) that lies dropped in a room
+ * (not where it was first lost), or undefined. Reads only. */
+function dropped(c: GameContext, q: QuestRecord): { o: Thing; at: string } | undefined {
+  if (c.version < RETURN_V || q.state !== 'open' || !q.item || !c.store.spawn(q.item)) return undefined;
+  const at = c.store.locationOf(q.item) ?? c.store.spawn(q.item)!.at;
+  if (at === c.invKey || !ROOM.test(at) || ((q.type === 'recover' || q.type === 'retrieve') && at === q.target)) return undefined;
+  const o = c.world.object(q.item);
+  return o ? { o, at } : undefined;
+}
+/** Version 43: the thing to carry for this job has gone for good (given to someone else, taken, left to rot). Reads only. */
+function gone(c: GameContext, q: QuestRecord): boolean {
+  if (c.version < RETURN_V || q.state !== 'open' || !q.item || !c.store.spawn(q.item)) return false;
+  const at = c.store.locationOf(q.item) ?? c.store.spawn(q.item)!.at;
+  return at !== c.invKey && !ROOM.test(at);
+}
+// version 43: what a job waits for is not to be eaten or sold (engine/next.ts `spare`)
+promisedHooks.push((c, o) => c.version >= RETURN_V && mine(c).some((q) => q.state === 'open' && (q.item === o.id || inHand(c, q)?.id === o.id)));
+/** Version 43: at home with the one who asked, and the thing they want in the pack: hand it over. */
+function handOver(c: GameContext): { cmd: string; say: string } | null {
+  if (c.version < RETURN_V) return null;
+  const a = c.actorHere();
+  if (!a) return null;
+  for (const q of openWith(c, a.id)) {
+    const it = inHand(c, q);
+    if (!it) continue;
+    const who = a.name.split(/[ ,]/)[0]!, cmd = 'give ' + call(c, it) + ' to ' + who.toLowerCase();
+    return { cmd, say: (c.world.phrases('back.give')[0] ?? '{who} is here. You could try: {cmd}.').replace('{who}', who).replace('{cmd}', cmd) };
+  }
+  return null;
+}
+/** Version 43: at home with the one who asked, with news for them (a lair cleared, a place seen, terms agreed): tell them. */
+function tellBack(c: GameContext): { cmd: string; say: string } | null {
+  if (c.version < RETURN_V) return null;
+  const a = c.actorHere();
+  if (!a || !openWith(c, a.id).some((q) => backHome(c, q) && !inHand(c, q))) return null;
+  const who = a.name.split(/[ ,]/)[0]!, cmd = 'talk to ' + who.toLowerCase();
+  return { cmd, say: who + ' is waiting to hear how it went. You could try: ' + cmd + '.' };
+}
+
 /** Version 33: the player carries a light they can use below ground (a lamp, something lit, or a torch and a way to light it). */
 function lampIn(c: GameContext): boolean {
   const inv = c.inventory(), fire = inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'));
@@ -907,6 +1000,8 @@ nextHooks.push((c) => {
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const a = c.actorHere();
+  const h = handOver(c);
+  if (h) return { cmd: h.cmd, keep: true, say: h.say };
   const q = a && (c.player.quests ?? []).find((r) => r.state === 'open' && r.actor === a.id && told(r));
   if (!a || !q) return null;
   const name = a.name.split(/[ ,]/)[0]!;

@@ -58,6 +58,12 @@ export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[
  * at 561, side errands winning every time). Must read only. */
 export const READY_V = 37;
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 43 (systems/quests.ts): a thing carried that a job is waiting for (a stolen heirloom brought back, the meat
+ * asked for) is never offered to eat or sell (round 17: quest meat was offered to eat beside the one who asked for it).
+ * A hook must only read, and says false in games before its version. */
+export const promisedHooks: ((c: GameContext, o: Thing) => boolean)[] = [];
+/** Not promised to anyone: free to eat, sell or use up. */
+export const spare = (c: GameContext, o: Thing): boolean => !promisedHooks.some((h) => h(c, o));
 
 /** Version 38 (round 14): dire conditions. A danger offer says how soon it would kill (`soon`) and the soonest is
  * offered first; a condition stays dire until well eased (each hook keeps `player.dire`), and an offer tapped that did

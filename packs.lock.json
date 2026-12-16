@@ -1,5 +1,5 @@
 {
-  "version": 42,
+  "version": 43,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2097,6 +2097,7 @@
     "petitions/charter": "23b6a2aab932f757",
     "petitions/hearing": "7741114ad696cedf",
     "petitions/pardon": "bf25a4667f7d5cb0",
+    "phrases/aim.dropped": "61478f03883fcfdf",
     "phrases/aim.escort": "bf1a085f1a0f3c84",
     "phrases/aim.home": "c886343319f27c0a",
     "phrases/aim.point": "18ab7a0b3faa6210",
@@ -2109,6 +2110,7 @@
     "phrases/arrive.talk": "84dd9f2786d91745",
     "phrases/ask.unknown": "ecc2ef106e225253",
     "phrases/ask.waking": "9c044d3870c3ff26",
+    "phrases/back.give": "3bb93555e99a1047",
     "phrases/dark.shapes": "ae5f1acdb5d86f2e",
     "phrases/dark.town": "148c836ec0a48ca4",
     "phrases/dlg.costume.currency": "a50151146323146e",
@@ -2182,6 +2184,7 @@
     "phrases/phase.night": "52249c6f2defd0c7",
     "phrases/phase.night.covered": "3b52ad1d336f2453",
     "phrases/quest.busy": "050de9810c33dcbf",
+    "phrases/quest.gone": "06f6e1e3e968d520",
     "phrases/size.deadly": "ffce7c949ae7508a",
     "phrases/size.easy": "9541636bded772b3",
     "phrases/size.fair": "6d7d43019c4ba0fe",
