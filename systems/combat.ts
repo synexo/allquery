@@ -11,7 +11,7 @@
  * fight, wary ones run, and anything badly hurt tries to save itself.
  */
 import type { System, Line } from '../engine/systems.js';
-import { moveHooks, type GameContext } from '../engine/game.js';
+import { GRAMMAR_V, moveHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { AbilityDef, CreatureDef, DamageDef, PhraseDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
@@ -21,7 +21,7 @@ import { ensureLife, gear, hurt, heal, journalAdd, resistOf, stats, vowed, limit
 import { abilitiesOf, afterResist, check, practise, skillLevel } from '../engine/body.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
-import { cap, list } from '../engine/text.js';
+import { cap, list, plural as wordsOf } from '../engine/text.js';
 import { v3 } from './survival.js';
 import { blowOdds, creatureSwing, groupRate, playerSwing, winRate, type Fighter } from '../engine/power.js';
 import { questKill } from './quests.js';
@@ -597,7 +597,8 @@ function present(c: GameContext): Line[] {
       for (const k of here) byDef.set(k.def.id, [...(byDef.get(k.def.id) ?? []), k]);
       if (c.version >= SHOWN_V) { const S = shownOf(c); for (const k of here) S.ids.add(k.id); }
       for (const ks of byDef.values()) {
-        out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
+        // (version 44, issue #116: "3 glow roaches", not "3 glow roachs")
+        out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + (c.version >= GRAMMAR_V ? ks[0]!.def.plural ?? wordsOf(ks[0]!.def.word) : plural(ks[0]!.def)) + '.' : '') });
         // version 26: the player can tell at a glance whether a fight is one they could win
         const size = c.version >= SIZE_V ? sizeUp(c, ks[0]!) : null;
         if (size) out.push({ t: 'dim', s: size });

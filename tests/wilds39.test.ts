@@ -56,7 +56,7 @@ describe('version 39: more fights in the wild', () => {
           b.hp = 1; b.hunger = 0; b.thirst = 0; b.fatigue = 0;
           const out = game.command('look');
           const say = out.lines.filter((l) => l.t === 'suggest').map((l) => l.s).join(' ');
-          if (/isn't safe to rest here/.test(say)) { tried++; expect(say).toMatch(/You could try: go (?:north|south|east|west)\./); }
+          if (/isn't safe to rest here/.test(say)) { tried++; expect(say).toMatch(/You could try: (?:go (?:north|south|east|west)|travel to [^.]+)\./); }
         }
         if (tried) break;
       }

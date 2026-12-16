@@ -32,7 +32,7 @@ import { pay, playerAccount, money, worth, localCurrency } from '../engine/econo
 /** Version 29: a coin from the purse can be offered at a shrine. */
 export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
-import { nextHooks, NEXT_V } from '../engine/next.js';
+import { nextHooks, NEXT_V, HELP_TAP_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NOT_YET = 'Nothing happens.';
@@ -447,7 +447,10 @@ nextHooks.push((c) => {
   if (c.version < NEXT_V || c.lightHere() === 'dark' || !c.roomThings(c.key()).some((o) => o.tags.includes('shrine'))) return null;
   // once a day for each god: a prayer already heard today is not offered again
   const g = godFor(c, []);
-  return g && c.store.prop(g.id, 'prayed:' + c.player.id) !== dayOf(c) ? { cmd: 'pray' } : null;
+  if (!g || c.store.prop(g.id, 'prayed:' + c.player.id) === dayOf(c)) return null;
+  // version 44 (issue #119): not where the gods are too far away to hear
+  if (c.version >= HELP_TAP_V && c.world.powers.sourceFails('faith', ...c.pos().slice(0, 2) as [number, number])) return null;
+  return { cmd: 'pray' };
 });
 
 function pray(c: GameContext, i: Intent): Line[] {

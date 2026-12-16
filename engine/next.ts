@@ -93,6 +93,8 @@ export const spare = (c: GameContext, o: Thing): boolean => !promisedHooks.some(
  * nothing twice in a day (a walk that can't go on, a give of something not found) isn't offered again that day. Round 13:
  * starving players walked between a shut food stall and a camp across a lake for hundreds of turns. */
 export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
+/** Version 44: a tip's command ends before "for" (issue #115), and pray is offered only where prayer is heard (#119). */
+export const HELP_TAP_V = 44;
 /** Version 40 (round 15): the offers' loops are broken. Two offers that only walk the player back and forth between two
  * rooms (a way out of a hazard and a way back toward the stairs, two travels that each stop a step on) are both set
  * aside for the day, as offers that did nothing are; fights are weighed against what is left of a creature's health. */
@@ -309,7 +311,8 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   // 1. what the game just said to try
   for (const l of out) {
     if (!['hint', 'text', 'dim', 'suggest', 'npc'].includes(l.t) || typeof l.s !== 'string') continue;
-    const m = /\b(?:[Tt]ry:?|[Tt]ype|[Yy]ou could try:?|for example) ([a-z][a-z' -]*?[a-z])(?=[.,!;:]|$| to | and | or | if )/.exec(l.s)
+    // (version 44, issue #115: "Type map for the rooms around you" offers map, not "map for the rooms around you")
+    const m = (c.version >= HELP_TAP_V ? /\b(?:[Tt]ry:?|[Tt]ype|[Yy]ou could try:?|for example) ([a-z][a-z' -]*?[a-z])(?=[.,!;:]|$| to | and | or | if | for )/ : /\b(?:[Tt]ry:?|[Tt]ype|[Yy]ou could try:?|for example) ([a-z][a-z' -]*?[a-z])(?=[.,!;:]|$| to | and | or | if )/).exec(l.s)
       // a tip that names a command at its end: "See what you carry with inventory, or just i."
       ?? (l.t === 'hint' ? /\bwith ([a-z]+)(?=[.,])/.exec(l.s) : null);
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
@@ -396,7 +399,8 @@ function kit(c: GameContext): Offer | null {
   const it = c.roomThings(c.key()).find((o) => o.portable && useful(o));
   if (!it) return null;
   const cmd = 'take ' + call(c, it);
-  return { cmd, say: fill(phrase(c, 'kit.take') ?? 'You could try: {cmd}.', { cmd, it: an(it.name) }) };
+  // (version 44, issue #116: "some ripe berries", never "a ripe berries")
+  return { cmd, say: fill(phrase(c, 'kit.take') ?? 'You could try: {cmd}.', { cmd, it: c.version >= HELP_TAP_V && it.mass ? 'some ' + it.name : an(it.name) }) };
 }
 /** Version 38 (round 14): a step into a room with a hazard on it now. A need's way (to water, to food) never takes it,
  * and neither does any other offer: round 14's players walked from bog gas to a marsh and back until they died. */

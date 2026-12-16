@@ -14,7 +14,7 @@ import { wayOn } from '../engine/guide.js';
 import { NEXT_V } from '../engine/next.js';
 import { GRAVE_V, ownGrave, phraseOf } from '../engine/life.js';
 import { checkPlayerText } from '../engine/moderation.js';
-import type { ScopeItem } from '../engine/game.js';
+import { ECHO_V, type ScopeItem } from '../engine/game.js';
 import type { Thing, Actor } from '../engine/world.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
@@ -57,6 +57,8 @@ function examineThing(c: GameContext, words: string[]): Line[] {
     c.q('describe(object ' + o.id + ', depth 1)');
     // version 30: "Some ripe berries", never "A ripe berries"
     let t = (c.version >= 30 && o.mass ? 'Some ' + o.name : cap(an(o.name))) + '. ' + o.examine;
+    // version 44 (issue #88): "A white wind turbine, turning slowly.", not "A white wind turbine. A white wind turbine, ..."
+    if (c.version >= ECHO_V && o.examine.toLowerCase().startsWith(t.slice(0, t.indexOf('. ')).toLowerCase())) t = cap(o.examine);
     if (o.container) {
       if (c.isOpen(o)) { const inner = c.contentsOf(o); t += ' Inside: ' + (inner.length ? things(inner) : 'nothing') + '.'; }
       else t += ' It is closed.';
