@@ -41,6 +41,12 @@ export interface Creature {
 export const COMMONS_V = 27;
 /** How many times a gentle creature's own chance the commons draw adds. */
 export const COMMONS = 1.5;
+/** From version 39 (round 14, Joseph: "increase encounters so there are more fights"), regions draw more creatures that
+ * fight (predators and territorial ones) on the `wilds` stream, so a fight is a common part of a day out; the lairs
+ * drawn above stay as they were. */
+export const WILDS_V = 39;
+/** How many times a fighting creature's own chance the wilds draw adds. */
+export const WILDS = 6;
 
 export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal: Calendar) {
   const S = W.S;
@@ -113,6 +119,12 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
       if (C.danger > danger) continue;
       if (safe && HOSTILE.has(C.behaviour)) continue;
       if (draw(S, 'creature:' + C.id, key, 'lair') < C.chance) return [{ id: 'cr@' + key + ':' + C.id, def: C }];
+    }
+    // version 39: more of what fights, on a stream of its own (never in a sanctuary)
+    if (R.v >= WILDS_V && !safe) for (const C of reg.at<CreatureDef>('creatures', R.v)) {
+      if (!HOSTILE.has(C.behaviour) || (C.z ?? 0) !== z || !C.biomes.includes(rm.biome) || C.danger > danger) continue;
+      if (C.genres && !(rm.genre && C.genres.includes(rm.genre))) continue;
+      if (draw(S, 'wilds:' + C.id, key, 'lair') < C.chance * WILDS) return [{ id: 'cr@' + key + ':' + C.id, def: C }];
     }
     // version 27: gentle game (things that run or watch, never fight) is commoner, so there is something to hunt
     // within a walk of any town; drawn on a stream of its own, so the lairs above are untouched

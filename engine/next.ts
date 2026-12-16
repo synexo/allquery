@@ -26,6 +26,7 @@ import type { Thing } from './world.js';
 import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { gear } from './life.js';
+import { WILDS_V } from './creatures.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -164,7 +165,7 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   if (c.version >= PERIL_V && !c.player.ended) {
     const d = danger(c, last);
     if (d) {
-      if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd }), opts: [d.cmd] }); }
+      if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd + (c.version >= WILDS_V && d.note ? ' (' + d.note + ')' : '') }), opts: [d.cmd] }); }
       return;
     }
   }
@@ -176,7 +177,9 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
       // a tip that names a command at its end: "See what you carry with inventory, or just i."
       ?? (l.t === 'hint' ? /\bwith ([a-z]+)(?=[.,])/.exec(l.s) : null);
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
-    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd)) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
+    // forth into scorched ground on the way to a trouble)
+    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
   }
   const o = pick(c, last);
   if (!o) return;

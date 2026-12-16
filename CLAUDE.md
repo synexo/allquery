@@ -689,6 +689,17 @@ Read it all before changing anything. When you learn something the next session 
   (`parked = ['below:<rx>,<ry>', turn]`), and twelve steps below ground with no room not seen before (`ROUND_BELOW`,
   `tally['new-room']`) counts as going round. Read a parked place only through `isParked`.
 
+## How the world works (stage 39, generator v39: more fights in the wild)
+
+- **Wilds** (`WILDS_V`, `WILDS` in engine/creatures.ts): regions drawn at v39 or later draw creatures that fight (predator
+  or territorial) a second time on the `wilds:<creature>` stream, at `WILDS` times their chance, never in a sanctuary
+  (Joseph: combat is a big part of this kind of game; the target was about 10 to 12% of turns in a fight). Tune it by
+  the share of turns in a fight and deaths per run, measured over destiny runs.
+- **Ambush**: a creature that turns on you unprovoked says so first (`fight.ambush`).
+- **Mending somewhere safe** (`exposed`, `MEND_TOWN` in systems/survival.ts): badly hurt where something that fights
+  lives within roaming reach, the mend offer is the way to the nearest town seen within `MEND_TOWN` steps, around
+  hazards and creatures that fight (`mend.town`); with none near, rest as before.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -875,6 +886,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Dire conditions, failed offers, hazards on the way, goal wording, things picked up in passing, the flask and provisions | `tests/dire38.test.ts` | you add a dire condition (a danger hook with `soon`) or change what's offered when one is dire, what is picked up or bought for the road |
+| More fights in the wild, ambush lines, mending in a nearby town | `tests/wilds39.test.ts` | you change how many creatures that fight are drawn, or where a hurt player is offered to mend |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 107 entries. [All kinds](README.md).
+Kind `phrases`: 109 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,7 @@ Kind `phrases`: 107 entries. [All kinds](README.md).
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
+| `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
 
 ## Fields
 
@@ -72,6 +73,7 @@ Kind `phrases`: 107 entries. [All kinds](README.md).
 | [dlg.unknown](phrases.md#dlg-unknown) |  | v2 |
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
+| [fight.ambush](phrases.md#fight-ambush) |  | v39 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
 | [fight.stepback](phrases.md#fight-stepback) |  | v38 |
@@ -102,6 +104,7 @@ Kind `phrases`: 107 entries. [All kinds](README.md).
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
 | [mend](phrases.md#mend) |  | v36 |
+| [mend.town](phrases.md#mend-town) |  | v39 |
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
@@ -418,6 +421,14 @@ Since v2. Pack **core** (`packs/text/dialogue.json`).
 
 - **options**: Water? The {water} is just to the {dir}., There is the {water}, just to the {dir}. Drink your fill.
 
+<a id="fight-ambush"></a>
+
+### fight.ambush
+
+Since v39. Pack **core** (`packs/text/wilds-v39.json`).
+
+- **options**: {it} comes at you!
+
 <a id="fight-even"></a>
 
 ### fight.even
@@ -657,6 +668,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: You are badly hurt. You could try: {cmd}, and mend.
+
+<a id="mend-town"></a>
+
+### mend.town
+
+Since v39. Pack **core** (`packs/text/wilds-v39.json`).
+
+- **options**: You are badly hurt, and it isn't safe to rest here. {place} is to the {where}. You could try: {cmd}.
 
 <a id="need-buydrink"></a>
 

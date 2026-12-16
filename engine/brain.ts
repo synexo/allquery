@@ -133,6 +133,15 @@ const climb = (s: BotState): string => {
   if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; m.flee = '1'; return 'go ' + back[m.prev]; }
   // something moving close by in a dark cave, with no light to see it: climb back out before it strikes
   if (/too dark to make anything out/.test(low) && /something moves in the dark/.test(low) && s.exits.includes('up')) { m.flee = '1'; return 'go up'; }
+  // dying of thirst with nothing to drink but something juicy carried: the game says what to eat (with more fights it is
+  // often badly hurt and parched at once, and wandered off to rest while it died of thirst)
+  const juicy = /would quench you\. You could try: (eat [a-z' -]+?)\./.exec(text);
+  if (juicy) return juicy[1]!;
+  // told the way to water when it needs it: take it (the game's way goes around hazards and walls)
+  const toWater = /You need water\.[^\n]*?You could try: (go [a-z]+)\./.exec(text);
+  if (toWater) return toWater[1]!;
+  // brought back after a death, the pack is empty: no flask, no drinks
+  if (/You die,/.test(text)) { delete m.flask; m.drinks = '0'; }
   if (/badly hurt|can barely stand|bleeding/.test(low)) return pick(s.r, ['flee', 'rest', 'use salve', 'go up']);
   if (/attacks you|bites you|claws you|strikes you|lunges at you|drops and bites/.test(low)) return s.r() < 0.5 ? 'attack' : 'flee';
   // water: drink where there is some, else ask and walk the way you are told

@@ -16,7 +16,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { AbilityDef, CreatureDef, DamageDef, PhraseDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
 import type { Creature } from '../engine/creatures.js';
-import { HOSTILE } from '../engine/creatures.js';
+import { HOSTILE, WILDS_V } from '../engine/creatures.js';
 import { ensureLife, gear, hurt, heal, journalAdd, resistOf, stats, vowed, limits } from '../engine/life.js';
 import { abilitiesOf, afterResist, check, practise, skillLevel } from '../engine/body.js';
 import { realMsFor } from '../engine/clock.js';
@@ -366,6 +366,8 @@ function tick(c: GameContext): Line[] {
     // version 38: a creature that falls on you unprovoked is fighting you, so getting away and the fight come first
     // (in-fight state on the one that attacked, nothing else: Nemesis rule 1)
     if (c.version >= DIRE_V && !angry) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
+    // version 39: one plain line says a fight has started, before the blow
+    if (c.version >= WILDS_V && !angry) { const s = c.world.phrases('fight.ambush')[0]; if (s) out.push({ t: 'text', s: s.replace('{it}', 'The ' + nameOf(k.def)) }); }
     out.push(...creatureHits(c, k));
   }
   return out;

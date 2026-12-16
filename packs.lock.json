@@ -1,5 +1,5 @@
 {
-  "version": 38,
+  "version": 39,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2131,6 +2131,7 @@
     "phrases/dlg.unknown": "363180a3eba956ef",
     "phrases/dlg.water.here": "15284449a040bacf",
     "phrases/dlg.water.near": "ebb6061e03f6f4fb",
+    "phrases/fight.ambush": "7ece764d37e23583",
     "phrases/fight.even": "68e4d7fb378b3b68",
     "phrases/fight.leave": "6d5cc166379cdae0",
     "phrases/fight.stepback": "4cb831258cfc1f7e",
@@ -2161,6 +2162,7 @@
     "phrases/looks.warn": "96cdc8ce24ba0227",
     "phrases/marks": "172200e3cfb29a11",
     "phrases/mend": "7041ca7a17ad004a",
+    "phrases/mend.town": "3dc93e6d716c7a96",
     "phrases/need.buydrink": "c2a8c2cbbcc564d2",
     "phrases/need.cure": "612fef5a75f2c972",
     "phrases/need.juicy": "98fa8d8c2d8b7df0",

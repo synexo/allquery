@@ -12,6 +12,7 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
+import { WILDS_V } from '../engine/creatures.js';
 import { call, DIRE_V, isParked, NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
@@ -534,7 +535,8 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
     const far = (d: string) => Math.abs(tx - x - D[d]![0]) + Math.abs(ty - y - D[d]![1]);
     if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
     // version 28: the same way round a coast or a thicket that travel to walks
-    if (c.version >= WALK_V) dir = wayFor(c.version, c.world, ...c.pos(), tx, ty) ?? dir;
+    // (version 39: and around a hazard, as every need's way goes; round 14 stepped back and forth into hot ground)
+    if (c.version >= WALK_V) dir = wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined) ?? dir;
   }
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];

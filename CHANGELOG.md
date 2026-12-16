@@ -3,6 +3,22 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v39
+
+More fights (round 14, try 5; Joseph: "We should increase encounters so there are more fights… Combat is an expected
+big part of this sort of game"). In try 4 a player was in a fight on about 4% of turns.
+
+- **Wilds** (engine/creatures.ts, `WILDS_V`, `WILDS` = 6): new regions draw creatures that fight again on a stream of
+  their own, at six times their chance, never in a sanctuary. In twelve destiny runs this put a player in a fight on
+  10.4% of turns, with 7.8 deaths a run (was 2).
+- **Ambush**: a creature that turns on you unprovoked says so first ("The wolf comes at you!").
+- **Mending somewhere safe** (systems/survival.ts, `exposed`): badly hurt beside a lair, the way to a town seen nearby is
+  offered before a rest (one run rested beside a rats' nest and died to it again and again).
+- **Fixes found on the way**: a fight kept at as a danger offer says its odds again; the step toward a trouble goes
+  around a hazard (one run stepped back and forth into hot ground); an ordinary lair no longer makes a place stand out,
+  now that lairs are common (engine/rarity.ts); and the server's adventurers eat something juicy and take the way to
+  water when parched, and know a death empties the pack (engine/brain.ts).
+
 ## Generator v38
 
 What's dire comes first (round 14 of the destiny loop): in round 13 hunger was the biggest killer, not in fights but in

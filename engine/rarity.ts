@@ -10,6 +10,7 @@
  */
 import type { World } from './world.js';
 import type { Creatures } from './creatures.js';
+import { WILDS_V } from './creatures.js';
 
 export type Tier = 'plain' | 'notable' | 'remarkable' | 'wondrous';
 export const TIERS: Tier[] = ['plain', 'notable', 'remarkable', 'wondrous'];
@@ -25,7 +26,9 @@ export function rarityScore(W: World, x: number, y: number, z: number, creatures
   else if (rm.settlement) s += 0;
   if (rm.force) s += 2;
   if (rm.actor && !rm.settlement) s += 1;
-  if (creatures) for (const L of creatures.lairsAt(x, y, z)) s += L.def.boss ? 3 : 1;
+  // version 39: creatures that fight are common in the wild, so an ordinary lair no longer sets a place apart
+  const common = creatures && W.regionOf(x, y).v >= WILDS_V;
+  if (creatures) for (const L of creatures.lairsAt(x, y, z)) s += L.def.boss ? 3 : common ? 0 : 1;
   return s;
 }
 

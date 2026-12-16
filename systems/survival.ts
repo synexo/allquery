@@ -23,7 +23,7 @@ import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
 import { currencyOf, playerAccount, money } from '../engine/economy.js';
-import { HOSTILE } from '../engine/creatures.js';
+import { HOSTILE, ROAM_MAX, WILDS_V } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
 import { worldMinutes } from '../engine/clock.js';
 
@@ -306,6 +306,44 @@ function thirstStep(c: GameContext): Offer | null {
   return waterWay(c);
 }
 
+/** Version 39: with more that fights in the wild, a room is no place to rest when something that fights lives within
+ * roaming reach of it (round 14 rested beside a rats' nest and was bitten awake, again and again). */
+export function exposed(c: GameContext): boolean {
+  const [x, y, z] = c.pos();
+  if (c.world.room(x, y, z).settlement) return false;
+  const now = c.clock.now();
+  for (let dx = -ROAM_MAX; dx <= ROAM_MAX; dx++) for (let dy = -ROAM_MAX; dy <= ROAM_MAX; dy++) {
+    for (const L of c.creatures.lairsAt(x + dx, y + dy, z)) {
+      if (!HOSTILE.has(L.def.behaviour) || Math.max(Math.abs(dx), Math.abs(dy)) > L.def.range) continue;
+      if (c.creatures.individuals(L.id, L.def, now).length) return true;
+    }
+  }
+  return false;
+}
+/** How far (in steps) a town the player has seen may be, to be worth walking to before resting. */
+export const MEND_TOWN = 12;
+/** Version 39: the way toward the nearest town the player has seen, around hazards and anything that fights. */
+function townToMend(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return null;
+  let best: { x: number; y: number; d: number; name: string } | undefined;
+  for (const k of Object.keys(c.player.seen)) {
+    const [sx, sy, sz] = k.split(',').map(Number) as [number, number, number];
+    const d = Math.max(Math.abs(sx - x), Math.abs(sy - y));
+    if (sz !== 0 || d === 0 || d > MEND_TOWN || (best && d >= best.d)) continue;
+    const s = c.world.room(sx, sy, 0).settlement;
+    if (s) best = { x: sx, y: sy, d, name: s.name };
+  }
+  if (!best) return null;
+  const now = c.clock.now();
+  const avoid = (to: [number, number, number]) => !!c.calendar.hazardAt(to[0], to[1], to[2]) || c.creatures.creaturesAt(to[0], to[1], to[2], now).some((k) => HOSTILE.has(k.def.behaviour));
+  const d = wayFor(c.version, c.world, x, y, z, best.x, best.y, undefined, avoid);
+  if (!d) return null;
+  const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!, cmd = 'go ' + dir;
+  const ph = c.world.phrases('mend.town')[0] ?? 'You are badly hurt, and it isn\'t safe to rest here. {place} is to the {where}. You could try: {cmd}.';
+  return { cmd, keep: true, say: ph.replace('{place}', best.name).replace('{where}', compass(best.x - x, best.y - y)).replace('{cmd}', cmd) };
+}
+
 /** Version 36: badly hurt (a third of your health or less) with nothing at you, the tap is to rest (or sleep, when tired)
  * until you are two thirds well again. */
 dangerHooks.push((c) => {
@@ -314,6 +352,8 @@ dangerHooks.push((c) => {
   if (b.hp * 3 <= lim.hp) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
   if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
+  // version 39: something that fights lives within reach of here, and a town is near: mend there
+  if (c.version >= WILDS_V && exposed(c)) { const o = townToMend(c); if (o) return { ...o, soon: b.hp * 4 }; }
   const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
   return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd), ...(c.version >= DIRE_V ? { soon: b.hp * 4 } : {}) };
 });
