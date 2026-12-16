@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 62 entries. [All kinds](README.md).
+Kind `deeds`: 67 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `deeds`: 62 entries. [All kinds](README.md).
 | `packs/deeds/v10-power.json` | v10 | 4 | Deeds of peaceful roads to power (generator v10). |
 | `packs/deeds/v13-freight.json` | v13 | 1 | Deeds of hauling freight (generator v13): bringing a town a good it had none of. |
 | `packs/deeds/v35.json` | v35 | 3 | Deeds of households and art (generator v35): people talk about weddings, children taken in and masterworks. |
+| `packs/deeds/v44-forms.json` | v44 | 5 | Version 44 (round 17): how a finished need is told, by what it was. Each is a form of the deed it names (\`deed\`): news, songs and renown tell it in these words, and everything else (laws, service, titles, standing) counts it as that deed. Forms never spread on their own and have no values. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -65,15 +66,19 @@ Kind `deeds`: 62 entries. [All kinds](README.md).
 | [delve](deeds.md#delve) |  | v8 |
 | [discover](deeds.md#discover) |  | v5 |
 | [elected](deeds.md#elected) |  | v10 |
+| [escort](deeds.md#escort) |  | v44 |
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
 | [fight-war](deeds.md#fight-war) |  | v6 |
+| [find-lost](deeds.md#find-lost) |  | v44 |
 | [finish-need](deeds.md#finish-need) |  | v4 |
 | [found-guild](deeds.md#found-guild) |  | v7 |
 | [give](deeds.md#give) |  | v4 |
 | [hack](deeds.md#hack) |  | v5 |
 | [harvest](deeds.md#harvest) |  | v5 |
 | [haul](deeds.md#haul) |  | v13 |
+| [help](deeds.md#help) |  | v44 |
 | [honoured](deeds.md#honoured) |  | v10 |
+| [keep-watch](deeds.md#keep-watch) |  | v44 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
 | [marry](deeds.md#marry) |  | v35 |
@@ -86,6 +91,7 @@ Kind `deeds`: 62 entries. [All kinds](README.md).
 | [plant](deeds.md#plant) |  | v5 |
 | [pray](deeds.md#pray) |  | v5 |
 | [regicide](deeds.md#regicide) |  | v5 |
+| [rescue](deeds.md#rescue) |  | v44 |
 | [rob-traveller](deeds.md#rob-traveller) |  | v4 |
 | [sabotage](deeds.md#sabotage) |  | v6 |
 | [slay-boss](deeds.md#slay-boss) |  | v4 |
@@ -382,6 +388,18 @@ Since v10. Pack **power** (`packs/deeds/v10-power.json`).
 - **sizes**: {what}, {what}, by a wide margin
 - **spreads**: true
 
+<a id="escort"></a>
+
+### escort
+
+Since v44. Pack **deed-forms** (`packs/deeds/v44-forms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: saw, saw, guarded, was the shield of
+- **sizes**: {what} safely on their way, {what} safely through wild country, {what} through a land of terrors, every traveller on the road
+
 <a id="evade-tax"></a>
 
 ### evade-tax
@@ -404,6 +422,18 @@ Since v6. Pack **core** (`packs/deeds/v6-war.json`).
 - **sizes**: {what}, {what} at the front
 - **spreads**: true
 
+<a id="find-lost"></a>
+
+### find-lost
+
+Since v44. Pack **deed-forms** (`packs/deeds/v44-forms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: found, found, brought home, was the saviour of
+- **sizes**: {what}, {what}, lost in the wild, {what} and brought them home, every lost soul in the land
+
 <a id="finish-need"></a>
 
 ### finish-need
@@ -414,6 +444,8 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: helped, saved, rescued, was the saviour of
 - **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
 - **spreads**: true
+
+**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [keep-watch (deeds)](deeds.md#keep-watch), [rescue (deeds)](deeds.md#rescue)
 
 <a id="found-guild"></a>
 
@@ -470,6 +502,18 @@ Since v13. Pack **freight** (`packs/deeds/v13-freight.json`).
 - **sizes**: {what}, {what} when there was none to be had
 - **spreads**: true
 
+<a id="help"></a>
+
+### help
+
+Since v44. Pack **deed-forms** (`packs/deeds/v44-forms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: helped, helped, did a great kindness for, was the friend of
+- **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
+
 <a id="honoured"></a>
 
 ### honoured
@@ -480,6 +524,18 @@ Since v10. Pack **power** (`packs/deeds/v10-power.json`).
 - **verbs**: was made, was raised to, was named
 - **sizes**: {what}, {what}, before the whole court
 - **spreads**: true
+
+<a id="keep-watch"></a>
+
+### keep-watch
+
+Since v44. Pack **deed-forms** (`packs/deeds/v44-forms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: kept watch for, kept watch for, stood guard for, was the shield of
+- **sizes**: {what}, {what} through the night, {what} against all comers, the whole town
 
 <a id="kill-creature"></a>
 
@@ -614,6 +670,18 @@ Since v5. Pack **core** (`packs/deeds/v5-people.json`).
 - **spreads**: true
 
 **Named by**: [unrest (regionals)](regionals.md#unrest)
+
+<a id="rescue"></a>
+
+### rescue
+
+Since v44. Pack **deed-forms** (`packs/deeds/v44-forms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: rescued, rescued, freed, was the saviour of
+- **sizes**: {what}, {what} from their captors, {what} single-handed, a whole band of captives
 
 <a id="rob-traveller"></a>
 

@@ -166,7 +166,8 @@ function advance(c: GameContext): Line[] {
   recordDeed(c, 'honoured', next.title + ' of ' + R.name);
   const ruler = r.vacant ? 'The regency council' : cap(r.name);
   return [
-    { t: 'event', s: fill(H.grant, { ruler, title: next.title, realm: R.name }) },
+    // version 44: a title that opens what is said starts with a capital ("Deputy, congratulations.")
+    { t: 'event', s: c.version >= 44 ? fill(H.grant, { ruler, title: next.title, realm: R.name }).replace(/"([a-z])/g, (_m, ch: string) => '"' + ch.toUpperCase()) : fill(H.grant, { ruler, title: next.title, realm: R.name }) },
     ...(next.fee ? [{ t: 'dim' as const, s: 'You pay ' + money(next.fee, cur) + ' to the court.' }] : []),
     ...journalAdd(c, 'honour', 'Made ' + next.title + ' of ' + R.name + '.'),
   ];

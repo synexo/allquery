@@ -39,6 +39,8 @@ export interface DeedDelta {
   mask?: string; as?: string;
   /** Version 6: how the doer looked when it was done barefaced ("a tall copper-haired elven woman"). */
   face?: string;
+  /** Version 44: how it is told (a deeds entry that is a form of `act`: a rescue, a watch kept), if not as `act` itself. */
+  form?: string;
 }
 
 /**
@@ -62,14 +64,18 @@ export interface Rumour {
 }
 
 /** Record a deed (version 4 games). `what` names the one it was done to; `place` where. */
-export function recordDeed(c: GameContext, act: string, what: string, place?: string): void {
+/** Version 44: deeds told in the words of their form (packs/deeds/v44-forms.json: "rescued Belo", not "saved" the one who asked). */
+export const FORM_V = 44;
+/** The words a deed is told in: its form's verbs and sizes, if it has one, else its own. */
+export const wordsOf = (c: GameContext, d: DeedDelta, def: DeedDef): DeedDef => (d.form ? c.registry.get<DeedDef>('deeds', d.form) ?? def : def);
+export function recordDeed(c: GameContext, act: string, what: string, place?: string, form?: string): void {
   if (c.version < 4) return;
   const D = c.registry.get<DeedDef>('deeds', act);
   if (!D) return;
   const [x, y] = c.pos();
   const rm = c.world.room(x, y, 0);
   const look = c.version >= 5 ? identityHooks.look?.(c) : undefined;
-  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name, ...(look?.mask ? { mask: look.mask } : {}), ...(look?.as ? { as: look.as } : {}), ...(look?.face && !look.mask ? { face: look.face } : {}) });
+  c.record({ op: 'deed', act, who: c.player.id, at: c.key(), what, place: place ?? rm.settlement?.name ?? c.world.regionOf(x, y).name, ...(look?.mask ? { mask: look.mask } : {}), ...(look?.as ? { as: look.as } : {}), ...(look?.face && !look.mask ? { face: look.face } : {}), ...(form && c.registry.get<DeedDef>('deeds', form) ? { form } : {}) });
 }
 
 const regionOfKey = (k: string): [number, number] => { const [x, y] = k.split(',').map(Number) as [number, number]; return [Math.floor(x / REGION_SIZE), Math.floor(y / REGION_SIZE)]; };
@@ -109,10 +115,11 @@ export function rumourAt(c: GameContext, d: DeedDelta, rx: number, ry: number, n
   if (d.act === 'plant') return { deed: d, def, arrived, hops, text: 'They say ' + d.what + '.', truth: 0, swell: 0 };
   const who = blur ? 'a stranger' : d.mask ? 'someone in ' + (/^[aeiou]/.test(d.mask) ? 'an ' : 'a ') + d.mask : d.as ? d.as : c.nameOfPlayer(d.who) === 'you' ? 'you' : c.nameOfPlayer(d.who);
   const where = drift ? c.world.regionName(drift[0], drift[1]) : d.place;
-  const v = def.verbs[Math.min(verb, def.verbs.length - 1)]!;
+  const W = wordsOf(c, d, def);
+  const v = W.verbs[Math.min(verb, W.verbs.length - 1)]!;
   // a verb like 'broke the law in' takes the place itself as its object
   const placeVerb = / (in|of|through)$/.test(v);
-  const what = def.sizes[Math.min(size, def.sizes.length - 1)]!.replace('{what}', placeVerb ? where : d.what);
+  const what = W.sizes[Math.min(size, W.sizes.length - 1)]!.replace('{what}', placeVerb ? where : d.what);
   // version 6: news tells how the doer looked; if you have changed since, it no longer sounds like you
   const faceNow = d.face && who === 'you' ? identityHooks.look?.(c).face ?? null : null;
   const like = who === 'you' && (!d.face || d.face === faceNow);

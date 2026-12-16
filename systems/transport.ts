@@ -232,6 +232,8 @@ export const CLEAR_WALK_V = 30;
 export const FAR_WALK_V = 31;
 /** Version 35: travel on something that only crosses water walks you there, dragging it along. */
 export const DRAG_V = 35;
+/** Version 44: a boat dragged over land isn't said on every step. */
+export const BOAT_V = 44;
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
  * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
@@ -415,6 +417,9 @@ export const transportSystem: System = {
   present(c) {
     const r = v5(c) ? riding(c) : null;
     if (!r) return darkWay(c);
+    // version 44: a boat that only crosses water, dragged along on land, is said on a full look only (round 17: it was
+    // said on half of all turns, in mines and tombs)
+    if (c.version >= BOAT_V && !r.T.ability.some((a) => a !== 'water') && !c.looking) return [];
     const n = fuelOf(c, r.o, r.T);
     return [{ t: 'dim', s: 'You are riding your ' + r.o.name + (r.T.max ? (r.o.tags.includes('mount') ? ' (strength ' : ' (fuel ') + n + ' of ' + r.T.max + ').' : '.') }];
   },

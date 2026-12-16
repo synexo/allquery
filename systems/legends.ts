@@ -18,7 +18,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Entry } from '../engine/packs.js';
-import { deedsOf, RUMOUR_RANGE, type DeedDelta, type DeedDef } from '../engine/rumours.js';
+import { deedsOf, wordsOf, RUMOUR_RANGE, type DeedDelta, type DeedDef } from '../engine/rumours.js';
 import { draw, pickWeighted, stream } from '../engine/streams.js';
 import { realMsFor } from '../engine/clock.js';
 import { YEAR_DAYS } from '../engine/chronicle.js';
@@ -65,11 +65,13 @@ export function songAt(c: GameContext, d: DeedDelta, rx: number, ry: number, now
     } else if (D.field === 'where') where = c.world.regionName(dx + (draw(c.world.S, 'song', key, 'wx:' + y) < 0.5 ? -1 : 1), dy + (draw(c.world.S, 'song', key, 'wy:' + y) < 0.5 ? -1 : 1));
     else if (D.field === 'when') when = D.line;
   }
-  const v = def.verbs[Math.min(size, def.verbs.length - 1)]!;
+  // version 44: in its form's words, if it has one (a rescue, a watch kept)
+  const W = wordsOf(c, d, def);
+  const v = W.verbs[Math.min(size, W.verbs.length - 1)]!;
   const placeVerb = / (in|of|through)$/.test(v);
-  const what = def.sizes[Math.min(size, def.sizes.length - 1)]!.replace('{what}', placeVerb ? where : d.what);
+  const what = W.sizes[Math.min(size, W.sizes.length - 1)]!.replace('{what}', placeVerb ? where : d.what);
   // a song that has grown past the biggest telling adds on
-  const grown = size >= def.sizes.length ? drifts.find((x) => x.field === 'what')?.line ?? '' : '';
+  const grown = size >= W.sizes.length ? drifts.find((x) => x.field === 'what')?.line ?? '' : '';
   const deed = who + ' ' + v + ' ' + what + grown + (placeVerb ? '' : ' near ' + where);
   const text = fill(form.line, { deed, when: when ? when + ', ' : '' });
   return { deed: d, form: form.word, text: cap(text.replace(/\s+/g, ' ').trim()), years, hops };

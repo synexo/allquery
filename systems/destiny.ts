@@ -26,22 +26,27 @@ import { YEAR_DAYS } from '../engine/chronicle.js';
 import { realMsFor } from '../engine/clock.js';
 import { journalAdd, ensureLife } from '../engine/life.js';
 import { skillLevel } from '../engine/body.js';
-import { deedsOf } from '../engine/rumours.js';
+import { deedsOf, standings, wordsOf, FORM_V, type DeedDef } from '../engine/rumours.js';
 import { RUMOUR_RANGE } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
+import { REALM_SIZE } from '../engine/society.js';
 import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
 import { opinion } from '../engine/opinion.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
-import { cap, list } from '../engine/text.js';
+import { cap, list, an, compass, distWord } from '../engine/text.js';
+import { walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
-import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH } from './legends.js';
+import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, STAND_RANK, PROPOSE_RANK, tradeRank } from './honours.js';
 import { courtHere, rulerNow } from './throne.js';
-import { heartOf } from './lore.js';
+import { heartOf, madeWorks } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
+import { needOf, DEED_FORMS } from './quests.js';
 import { forSale } from './transport.js';
+import { plan } from './craft.js';
+import type { RecipeDef } from '../engine/types.js';
 import { spouseOf, WOO_DAYS, MARRY_OPINION, type Household } from './household.js';
 
 export const DESTINY_V = 35;
@@ -50,7 +55,7 @@ const CHECK_TURNS = 6;
 
 export const DESTINIES = ['power', 'skill', 'lineage', 'wealth', 'renown', 'artistry'] as const;
 export type DestinyId = (typeof DESTINIES)[number];
-export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number } }
+export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number }
 
 interface Step { id: string; word: string; test: (c: GameContext, m: Facts) => boolean }
 interface Facts { worth: number; journal: { kind: string; text: string }[]; realms: () => number; h: Household; trades: number; ranks: number }
@@ -62,7 +67,7 @@ const me = (c: GameContext): DestinyState => ((c.player as { destiny?: DestinySt
 const has = (f: Facts, kind: string, re?: RegExp) => f.journal.some((j) => j.kind === kind && (!re || re.test(j.text)));
 
 /** What each destiny asks, step by step; the last step is the destiny itself. */
-export const STEPS: Record<DestinyId, { goal: string; steps: Step[] }> = {
+export const STEPS: Record<DestinyId, { goal: string; done?: string; steps: Step[] }> = {
   power: { goal: 'rule a realm', steps: [
     { id: 'rank1', word: 'a first rank of honour', test: (_c, f) => f.ranks >= 1 },
     { id: 'rank2', word: 'a second rank', test: (_c, f) => f.ranks >= 2 },
@@ -106,10 +111,16 @@ export const STEPS: Record<DestinyId, { goal: string; steps: Step[] }> = {
 /** Version 36: renown asks for songs of four different deeds (where one deed's song could carry far by itself), and the
  * other destinies get more ways to their next step (a way to learn, a teacher to seek, an empty house to buy). */
 export const RENOWN_V = 36;
+/** A deed's kind for renown: its form from version 44 (a rescue and a watch kept are two kinds), else its act. */
+const kindOf = (c: GameContext, d: { act: string; form?: string }) => (c.version >= FORM_V && d.form ? d.form : d.act);
+/** Version 44: a law broken unawares (a blade worn in town, out after curfew) is talked of, but renown doesn't count it. */
+const UNSUNG = new Set(['break-law']);
+const counts = (c: GameContext, d: { act: string }) => c.version < FORM_V || !UNSUNG.has(d.act);
 /** The kinds of deed people sing of the player for (a song starts SONG_DAYS after the deed). */
 export function sungActs(c: GameContext): number {
   const now = c.clock.now(), DAY = realMsFor(24 * 60);
-  return new Set(myDeeds(c).filter((d) => (now - d.t) / DAY >= SONG_DAYS).map((d) => d.act)).size;
+  // version 44: each form counts as a kind of its own (a rescue, a watch kept, a child found)
+  return new Set(myDeeds(c).filter((d) => (now - d.t) / DAY >= SONG_DAYS && counts(c, d)).map((d) => kindOf(c, d))).size;
 }
 // (round 12: three kinds were sung of by about turn 1,000 in every run, and five by none in 5,000, so it asks for four; the step ids stay)
 export const STEPS_36: typeof STEPS = { ...STEPS, renown: { goal: 'be sung of for four different deeds', steps: [
@@ -175,7 +186,27 @@ export const STEPS_39: typeof STEPS = {
   artistry: { goal: STEPS_38.artistry.goal, steps: STEPS_38.artistry.steps.map((s) => (s.id === 'hand'
     ? { id: 'hand', word: 'a master\'s hand (craft ' + HAND_LEVEL_39 + ')', test: (c: GameContext, f: Facts) => has(f, 'masterwork') && skillLevel(c.registry, c.player, 'craft') >= HAND_LEVEL_39 } : s)) },
 };
-export const stepsFor = (v: number): typeof STEPS => (v >= GOALS_39 ? STEPS_39 : v >= GOALS_V ? STEPS_38 : v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
+/** Version 44 (round 17): renown counts one step for each kind of deed sung of, one to six, so the steps read as the
+ * count ("songs of three different deeds" is never skipped), and each is told with the song that made it. */
+export const SUNG_V = 44;
+const COUNT_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+export const STEPS_44: typeof STEPS = {
+  ...STEPS_39,
+  renown: { goal: 'be sung of for six different deeds', done: 'are sung of for six different deeds', steps: [1, 2, 3, 4, 5, 6].map((n) => ({
+    id: n === 1 ? 'song' : COUNT_WORDS[n]!, word: n === 1 ? 'a song of one of your deeds' : 'songs of ' + COUNT_WORDS[n] + ' different deeds', test: (c: GameContext) => sungActs(c) >= n,
+  })) },
+};
+/** Version 44 (round 17): the mount is something that carries you over land or through the air; a boat bought in a town
+ * by a heath was dragged along for thousands of turns and counted. Read from what the purchase bought. */
+const carries = (c: GameContext, f: Facts) => f.journal.some((j) => {
+  if (j.kind !== 'property') return false;
+  const m = /^Bought an? (.+?)[.,]/.exec(j.text);
+  const T = m ? c.registry.get<{ ability: string[] } & import('../engine/packs.js').Entry>('transports', m[1]!) : undefined;
+  return !!T && T.ability.some((a) => a !== 'water');
+});
+// (and three steps for its three goals: "100 coin" was a step of its own beside "100 coin besides", #114)
+STEPS_44.wealth = { goal: STEPS_39.wealth.goal, steps: STEPS_39.wealth.steps.filter((s) => s.id !== 'hundred').map((s) => (s.id === 'mount' ? { id: 'mount', word: 'a mount or vehicle that carries you over land', test: carries } : s)) };
+export const stepsFor = (v: number): typeof STEPS => (v >= SUNG_V ? STEPS_44 : v >= GOALS_39 ? STEPS_39 : v >= GOALS_V ? STEPS_38 : v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
 
 /** The player's own deeds that people sing of (not in a mask or under another name). */
 function myDeeds(c: GameContext) {
@@ -223,31 +254,93 @@ function facts(c: GameContext, songs: boolean): Facts {
 /** Mark every step newly reached, for every destiny; say so for the player's own. */
 function check(c: GameContext, force = false): Line[] {
   const s = me(c), t = c.player.turn ?? 0;
-  if (!force && s.checked !== undefined && t - s.checked < CHECK_TURNS) return [];
+  // version 44: every turn, so a step is told on the turn it is reached, not on some later tap
+  if (!force && s.checked !== undefined && t - s.checked < (c.version >= SUNG_V ? 1 : CHECK_TURNS)) return [];
   s.checked = t;
   const songs = !s.songs || s.songs.day !== today(c);
   const f = facts(c, songs);
   const out: Line[] = [];
   for (const id of DESTINIES) {
     const m = (s.marks[id] ??= {});
-    const { steps, goal } = stepsFor(c.version)[id];
+    const { steps, goal, done: fulfilled } = stepsFor(c.version)[id];
     for (const st of steps) {
       if (m[st.id] !== undefined || !st.test(c, f)) continue;
       m[st.id] = t;
       const last = st === steps[steps.length - 1];
       if (last) (s.reached ??= {})[id] = t;
       if (s.id !== id) continue;
-      if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + goal + '. The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + goal + '.'));
+      const why = c.version >= SUNG_V ? stepWhy(c, id) : '';
+      const g = c.version >= SUNG_V ? fulfilled ?? goal : goal;
+      if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + g + '.' + why + ' The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + g + '.'));
       else if (c.version >= TIDY_V) {
         // version 41: how far, and what comes next, so the player can see the way
         const done = steps.filter((x) => m[x.id] !== undefined).length, next = steps.find((x) => m[x.id] === undefined);
-        out.push({ t: 'event', s: 'A step toward your destiny (' + done + ' of ' + steps.length + '): ' + st.word + '.' + (next ? ' Next: ' + next.word + '.' : '') }, ...journalAdd(c, 'destiny', 'A step toward my destiny: ' + st.word + '.'));
+        // version 44: and what brought it, and what the next step asks
+        const ask = next && c.version >= SUNG_V ? nextAsk(c, id) : '';
+        out.push({ t: 'event', s: 'A step toward your destiny (' + done + ' of ' + steps.length + '): ' + st.word + '.' + why + (next ? ' Next: ' + next.word + ask + '.' : '') }, ...journalAdd(c, 'destiny', 'A step toward my destiny: ' + st.word + '.'));
       }
       else out.push({ t: 'dim', s: 'A step toward your destiny: ' + st.word + '.' });
     }
   }
+  if (c.version >= ART_V && s.id === 'artistry') out.push(...craftLadder(c));
   s.seen = t;
   return out;
+}
+
+/** Version 44: artistry's craft, told whenever it rises or falls ("craft 5 of 6"), until a master's hand is reached. */
+export const ART_V = 44;
+function craftLadder(c: GameContext): Line[] {
+  const s = me(c), lvl = skillLevel(c.registry, c.player, 'craft'), was = s.craft;
+  s.craft = lvl;
+  if (was === undefined || was === lvl || s.marks.artistry?.hand !== undefined) return [];
+  const of = ' of ' + HAND_LEVEL_39 + ' for a master\'s hand';
+  return [{ t: 'dim', s: lvl > was ? 'Your craft rises to ' + lvl + of + '.' : 'Your craft falls to ' + lvl + of + '.' }];
+}
+
+/** Version 44: the player's deeds that are sung of, the first of each kind, oldest first. */
+export function sungDeeds(c: GameContext): ReturnType<typeof myDeeds> {
+  const now = c.clock.now(), DAY = realMsFor(24 * 60), seen = new Set<string>(), out: ReturnType<typeof myDeeds> = [];
+  for (const d of [...myDeeds(c)].sort((a, b) => a.t - b.t)) if ((now - d.t) / DAY >= SONG_DAYS && counts(c, d) && !seen.has(kindOf(c, d))) { seen.add(kindOf(c, d)); out.push(d); }
+  return out;
+}
+/** A deed in a few words, as a song would first tell it ("rescued Belo", "killed a boar"). */
+export function deedWords(c: GameContext, d: ReturnType<typeof myDeeds>[number]): string {
+  const D = c.registry.get<DeedDef>('deeds', d.act);
+  if (!D) return d.act;
+  const def = wordsOf(c, d, D);
+  const v = def.verbs[0]!, place = / (in|of|through)$/.test(v);
+  return v + ' ' + def.sizes[0]!.replace('{what}', place ? d.place : d.what);
+}
+/** Version 44: what brought a step about, told with it (the song that made it, the skill that rose). */
+function stepWhy(c: GameContext, id: DestinyId): string {
+  if (id === 'renown') {
+    const d = sungDeeds(c).sort((a, b) => b.t - a.t)[0];
+    if (!d) return '';
+    const [rx, ry] = c.world.regionCoords(...(d.at.split(',').map(Number) as [number, number]));
+    const song = songAt(c, d, rx, ry);
+    // told where it is sung, wherever the player is now ("In Sabawbrook, there is a ballad sung of how ...")
+    const t = song ? song.text.replace(/ here\b/, '').replace(/\.$/, '') : '';
+    return ' ' + (t ? 'In ' + c.world.regionName(rx, ry) + ', ' + t.charAt(0).toLowerCase() + t.slice(1) + '.' : 'They have begun to sing of how you ' + deedWords(c, d) + '.');
+  }
+  return '';
+}
+/** Version 44: what the next step asks, in numbers the player can watch (craft, a trade's level, a court's terms). */
+function nextAsk(c: GameContext, id: DestinyId): string {
+  if (id === 'power') {
+    const [x, y, z] = c.pos();
+    if (z !== 0) return '';
+    const R = c.world.society.realmOf(...c.world.regionCoords(x, y)), H = R.v >= 5 ? honourOf(c, R) : undefined, next = H?.ranks[rankIn(c, R)];
+    if (!H || !next) return '';
+    return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + standingIn(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met here are service)';
+  }
+  if (id === 'renown') return sungDeeds(c).length ? ' (a kind of deed not sung of yet: each kind counts once)' : '';
+  if (id === 'artistry') {
+    const lvl = skillLevel(c.registry, c.player, 'craft');
+    if (lvl >= HAND_LEVEL_39) return '';
+    // a sentence of its own, after the step's word (which may itself say "(craft 4)")
+    return '. Your craft is ' + lvl + ' of ' + HAND_LEVEL_39 + ': a lesson in making raises it, and so does each work you make';
+  }
+  return '';
 }
 
 function destiny(c: GameContext, i: Intent): Line[] {
@@ -269,6 +362,9 @@ function destiny(c: GameContext, i: Intent): Line[] {
     const next = steps.find((x) => m[x.id] === undefined);
     out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + stepsFor(c.version)[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + next.word + '.' : 'Fulfilled.') });
   }
+  // version 44: the deeds already sung of, so renown can be aimed at a kind not yet sung
+  if (c.version >= ART_V && s.id === 'artistry') out.push({ t: 'dim', s: 'Your craft is ' + skillLevel(c.registry, c.player, 'craft') + ' of the ' + HAND_LEVEL_39 + ' a master\'s hand needs. Lessons in making and each work you make raise it; a death costs some of it.' });
+  if (c.version >= SUNG_V) { const sung = sungDeeds(c); if (sung.length) out.push({ t: 'dim', s: 'Songs are sung of how you ' + list(sung.map((d) => deedWords(c, d))) + '. Each kind of deed counts once toward Renown.' }); }
   out.push({ t: 'dim', s: s.id ? 'Your heart is set on ' + cap(s.id) + '. Type destiny and another name to change it.' : 'Type destiny and a name to set your heart on one. Each only changes what I offer you to do.' });
   return out;
 }
@@ -346,6 +442,71 @@ function towardCourt(c: GameContext, why: string): Offer | null {
   const st = c.world.places.settlementAt(hx, hy)?.s;
   return offerToward(c, { id: st?.id ?? 'court:' + R.id, name: st?.name ?? R.name, x: hx, y: hy, type: 'settlement' }, why);
 }
+
+/** Version 44 (round 17): the court the player is seeking, kept until it is reached, the rank comes, or the way there
+ * stops getting shorter: one court, named, with its town and how far, and `travel to` it (walkHooks), never a fresh court
+ * from a new bearing each time the player crosses into another realm. */
+export const COURT_V = 44;
+/** Journeys toward a sought court that may fail to bring it nearer before it is given up as out of reach, and turns
+ * before a court given up is sought again. */
+export const COURT_TRIES = 4, COURT_RETRY = 600;
+interface CourtAim { realm: string; name: string; town?: string; x: number; y: number; rank: number; best: number; tried: number }
+type Courting = { court?: CourtAim; courtsTried?: Record<string, number> };
+/** Where a realm's court sits: its seat town's square, or the heart of its seat region. */
+function courtSpot(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>): { x: number; y: number; town?: string } {
+  const st = c.world.places.settlement(R.seat[0], R.seat[1]);
+  if (st?.cells[0]) { const [x, y] = st.cells[0].split(',').map(Number) as [number, number]; if (c.world.room(x, y, 0).exists) return { x, y, town: st.name }; }
+  const [x, y] = heartOf(c, ...R.seat);
+  return { x, y };
+}
+/** The court being sought (version 44); null once it is reached, the rank has come, or the player rules. */
+function soughtCourt(c: GameContext): CourtAim | null {
+  const p = c.player as Courting, a = p.court;
+  if (!a) return null;
+  const ranks = (c.player as { honours?: Record<string, number> }).honours ?? {};
+  if ((ranks[a.realm] ?? 0) > a.rank || c.player.rules || courtHere(c)?.id === a.realm) { delete p.court; return null; }
+  return a;
+}
+/** Version 44, each turn: a journey toward the sought court that brought it no nearer counts against it, and after
+ * COURT_TRIES of them the court is given up for a while, and the player is told. */
+function courtProgress(c: GameContext): Line[] {
+  const a = soughtCourt(c), p = c.player as Courting;
+  if (!a || c.pos()[2] !== 0) return [];
+  const [x, y] = c.pos(), d = Math.abs(a.x - x) + Math.abs(a.y - y);
+  if (d < a.best) { a.best = d; a.tried = 0; return []; }
+  if ((c.player.recent ?? []).slice(-1)[0] !== 'travel to the court of ' + a.name.toLowerCase()) return [];
+  if (++a.tried < COURT_TRIES) return [];
+  (p.courtsTried ??= {})[a.realm] = c.player.turn ?? 0;
+  delete p.court;
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'court.far')?.options[0];
+  return ph ? [{ t: 'dim', s: ph.replace('{realm}', a.name) }] : [];
+}
+/** Version 44: why a realm's court would see the player now (it would raise them, or take their name for the next
+ * choosing), or '' if it wouldn't. Standing is as the seat's own region sees it, wherever the player stands. */
+function courtWhy(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>, H: NonNullable<ReturnType<typeof honourOf>>): string {
+  const rank = rankIn(c, R), next = H.ranks[rank], r = rulerNow(c, R);
+  const standing = standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0;
+  if (next && standing >= next.standing && serviceIn(c, R, H) >= next.service) return 'The court of ' + R.name + ' can raise you to ' + next.title + ' now.';
+  const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
+  const nx = H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant ? c.chronicle.nextElection(R, today(c) + 1) : null;
+  if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return 'The court of ' + R.name + ' will take your name for the next choosing.';
+  return '';
+}
+/** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
+function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return null;
+  const d = Math.abs(a.x - x) + Math.abs(a.y - y), name = 'the court of ' + a.name;
+  const where = (a.town ? ' It sits in ' + a.town + ', ' : ' It lies ') + distWord(Math.max(Math.abs(a.x - x), Math.abs(a.y - y))) + ' to the ' + compass(a.x - x, a.y - y) + '.';
+  const cmd = 'travel to ' + name.toLowerCase();
+  // again after a journey that brought it nearer; a step after one that didn't
+  if (d >= 3 && ((c.player.recent ?? []).slice(-1)[0] !== cmd || a.tried === 0)) return { cmd, say: why + where + ' You could try: ' + cmd + '.' };
+  return offerToward(c, { id: 'court:' + a.realm, name, x: a.x, y: a.y, type: 'settlement' }, why);
+}
+walkHooks.push((c) => {
+  const a = c.version >= COURT_V && me(c).id === 'power' ? (c.player as Courting).court : undefined;
+  return a ? [{ name: 'the court of ' + a.name, at: a.x + ',' + a.y + ',0' }] : [];
+});
 
 /** Version 36: a way (a role) to learn here that teaches one of these skills, for a drifter who can pay for it. */
 function wayHere(c: GameContext, skills: string[], why: string): Offer | null {
@@ -432,7 +593,7 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     if (m.mount === undefined) {
       // something that carries you over land first (a boat in a heath town only waits to be dragged), and only with
       // a day's money besides, so a purchase never leaves you unable to eat
-      const T = forSale(c).filter((t) => t.price + 20 <= f).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
+      const T = forSale(c).filter((t) => t.price + 20 <= f && (c.version < SUNG_V || t.ability.some((a) => a !== 'water'))).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
       if (T) return { cmd: 'buy ' + T.id, note: 'it costs ' + T.price, keep: true, say: 'You can afford ' + (/^[aeiou]/.test(T.id) ? 'an ' : 'a ') + T.id + ' here for ' + T.price + '. You could try: buy ' + T.id + '.' };
     }
     if (m.home === undefined && f >= HOUSE_PRICE && c.roomThings(c.key()).some((o) => o.kind === 'empty house') && !c.store.prop(c.roomThings(c.key()).find((o) => o.kind === 'empty house')!.id, 'owner')) {
@@ -443,6 +604,7 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   },
   power: (c) => {
     const R = courtHere(c);
+    if (R && c.version >= COURT_V) soughtCourt(c);
     if (R) {
       const H = honourOf(c, R);
       if (!H) return null;
@@ -464,6 +626,30 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     }
     // ready for the next rank, or to stand: go to court (service comes from needs, which are offered anyway)
     const [x, y] = c.pos(), Rh = c.world.society.realmOf(...c.world.regionCoords(x, y)), H = Rh.v >= 5 ? honourOf(c, Rh) : undefined;
+    if (c.version >= COURT_V) {
+      // version 44: one court, sought until reached; nobody who rules is summoned
+      const a = soughtCourt(c);
+      if (c.player.rules) return null;
+      if (a) return toCourt(c, a, 'The court of ' + a.name + ' can raise you now.');
+      // the realm to climb in: where the player already holds their highest rank (a first rank in a second realm is no
+      // step), or, with none yet, the realm they stand in; the court is sought only when it would raise them or take
+      // their name for a choosing
+      const tried = (c.player as Courting).courtsTried ?? {}, t = c.player.turn ?? 0;
+      const ranks = (c.player as { honours?: Record<string, number> }).honours ?? {}, top = Math.max(0, ...Object.values(ranks));
+      const realms = top > 0 ? Object.keys(ranks).filter((id) => ranks[id] === top).map((id) => { const [bx, by] = id.split(',').map(Number) as [number, number]; return c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE); }) : H ? [Rh] : [];
+      let best: { aim: CourtAim; why: string; d: number } | null = null;
+      for (const R of realms) {
+        const HR = R.v >= 5 ? honourOf(c, R) : undefined;
+        if (!HR || R.id !== Rh.id && top === 0 || (tried[R.id] !== undefined && t - tried[R.id]! < COURT_RETRY)) continue;
+        const why = courtWhy(c, R, HR);
+        if (!why) continue;
+        const spot = courtSpot(c, R), d = Math.abs(spot.x - x) + Math.abs(spot.y - y);
+        if (!best || d < best.d) best = { aim: { realm: R.id, name: R.name, town: spot.town, x: spot.x, y: spot.y, rank: rankIn(c, R), best: d, tried: 0 }, why, d };
+      }
+      if (!best) return null;
+      (c.player as Courting).court = best.aim;
+      return toCourt(c, best.aim, best.why);
+    }
     if (!H) return null;
     const rank = rankIn(c, Rh), next = H.ranks[rank];
     const ready = next && standingIn(c, Rh) >= next.standing && serviceIn(c, Rh, H) >= next.service;
@@ -488,18 +674,106 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     return towardPerson(c, (b) => (fav ? b.id === fav[0] : wooable(c, b)) && h.wooed?.[b.id]?.last !== today(c), (b) => cap(b.name.split(/[ ,]/)[0]!) + (fav ? ' would be glad to see you again.' : ' is in town, and unwed.'));
   },
   renown: (c) => {
+    if (c.version >= FORM_V) return renownKinds(c);
     // a work in a town square is a deed people talk about; needs and bounties are offered anyway
     const rm = c.world.room(...c.pos());
     if (rm.settlement?.square && c.player.composedOn !== today(c)) return { cmd: 'compose a song about ' + rm.settlement.name.toLowerCase(), say: 'People would sing about a song made here. You could try: compose a song about ' + rm.settlement.name.toLowerCase() + '.' };
     return null;
   },
   artistry: (c) => {
+    if (c.version >= ART_V) return artistryRoad(c);
     const rm = c.world.room(...c.pos());
     if (rm.settlement?.square && c.player.composedOn !== today(c)) return { cmd: 'compose a mural about ' + rm.settlement.name.toLowerCase(), say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name.toLowerCase() + '.' };
     return wayHere(c, ['craft'], 'A way that knows making steadies your hand.') ?? lessonHere(c, 'craft', 'A surer hand makes finer work.')
       ?? towardTeacher(c, ['craft'], 'A surer hand makes finer work.') ?? (c.version >= RENOWN_V ? workHere(c, 'A day\'s wage pays for lessons.') ?? toEmployer(c) : null);
   },
 };
+
+// ------------------------------------------------------------------ version 44: renown's kinds of deed
+
+/** How a kind of deed is named in an offer ("No one sings yet of you finding someone lost"). */
+const KIND_WORDS: Record<string, string> = { 'find-lost': 'finding someone lost', rescue: 'rescuing someone', escort: 'seeing someone safely on their way', 'keep-watch': 'keeping watch for someone', help: 'helping someone in need', compose: 'making a song' };
+/** Version 44 (round 17): a work of your own in the square while no song of one is sung; else someone in town whose need
+ * is a kind of deed not yet sung of you, and the way to them. Needs here and bounties are offered anyway. */
+function renownKinds(c: GameContext): Offer | null {
+  const kinds = new Set(sungDeeds(c).map((d) => kindOf(c, d))), mine = new Set(myDeeds(c).map((d) => kindOf(c, d)));
+  const rm = c.world.room(...c.pos()), name = rm.settlement?.name;
+  if (rm.settlement?.square && name && c.player.composedOn !== today(c) && !mine.has('compose') && !paintedHere(c, rm.key)) return { cmd: 'compose a song about ' + name, say: 'No one sings yet of you ' + KIND_WORDS.compose + '. You could try: compose a song about ' + name + '.' };
+  const taken = new Set((c.player.quests ?? []).filter((q) => q.state === 'open').map((q) => q.actor));
+  const fresh = (a: Actor) => { const n = needOf(c, a); const f = n && !n.met && !n.failed ? DEED_FORMS[n.N.type]?.form ?? 'help' : null; return f && !kinds.has(f) && !mine.has(f) && !taken.has(a.id) ? f : null; };
+  const here = c.actorHere();
+  if (here && fresh(here)) return null;
+  return towardPerson(c, (a) => !!fresh(a), (a) => 'No one sings yet of you ' + (KIND_WORDS[fresh(a)!] ?? 'helping someone') + ': ' + cap(a.name.split(/[ ,]/)[0]!) + ' needs help.');
+}
+
+// ------------------------------------------------------------------ version 44: artistry's road
+
+/** The player has a work of their own on this square. */
+const paintedHere = (c: GameContext, key: string) => madeWorks(c, key).some((w) => w.by === c.player.id);
+/** Kinds of thing kept back from making: what feeds, waters, lights, heals, arms or pays. */
+const KEEP = ['food', 'drink', 'light-source', 'weapon', 'armour', 'armor', 'cure', 'currency', 'container', 'vessel'];
+/** Settlements known or seen within a walk's reach (this region and the next), nearest first, but this one. */
+function knownTowns(c: GameContext): { e: ReturnType<GameContext['world']['places']['near']>[number]; s: NonNullable<ReturnType<GameContext['world']['places']['settlementAt']>>['s'] }[] {
+  const [x, y] = c.pos(), here = c.world.room(x, y, 0).settlement?.id, out = [];
+  for (const e of c.world.places.near(x, y, 1)) {
+    if (e.type !== 'settlement' || e.d > 24 || !(c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0'])) continue;
+    const st = c.world.places.settlementAt(e.x, e.y)?.s;
+    if (st && st.id !== here) out.push({ e, s: st });
+  }
+  return out;
+}
+/** A teacher of making in another town known, who would give a lesson today: the way there. */
+function teacherTown(c: GameContext, why: string): Offer | null {
+  if (!tenderFor(c, SKILL_FEE, localCurrency(c))) return null;
+  const day = today(c);
+  for (const { e, s } of knownTowns(c)) {
+    for (const cell of s.cells) {
+      const [cx, cy] = cell.split(',').map(Number) as [number, number];
+      const a = c.world.room(cx, cy, 0).actor;
+      if (!a?.person || (c.player.lessons ?? {})[a.id] === day || opinion(c, a.id) < -5) continue;
+      if (!teaches(c, a).some((r) => Object.keys(r.skills ?? {}).includes('craft'))) continue;
+      return offerToward(c, { id: e.id, name: e.name, x: e.x, y: e.y, type: 'settlement' }, cap(a.name.split(/[ ,]/)[0]!) + ' teaches making in ' + s.name + '. ' + why);
+    }
+  }
+  return null;
+}
+/** A square in another known town without a work of the player's: the way there. */
+function squareTown(c: GameContext): Offer | null {
+  for (const { e, s } of knownTowns(c)) {
+    if (!s.cells[0] || paintedHere(c, s.cells[0] + ',0')) continue;
+    return offerToward(c, { id: e.id, name: e.name, x: e.x, y: e.y, type: 'settlement' }, 'The square of ' + s.name + ' has no work of yours yet.');
+  }
+  return null;
+}
+/** Something the player could make now from what they carry, without using up anything they need. */
+function makeNow(c: GameContext): Offer | null {
+  for (const R of c.registry.at<RecipeDef>('recipes', c.version)) {
+    const p = plan(c, R);
+    if (p.missing.length || p.inputs.some((o) => o.tags.some((t) => KEEP.includes(t)))) continue;
+    const cmd = 'make ' + R.makes.replace(/-/g, ' ');
+    return { cmd, say: 'You carry what it takes to make ' + an(R.makes.replace(/-/g, ' ')) + ', and making steadies your hand. You could try: ' + cmd + '.' };
+  }
+  return null;
+}
+/** Version 44 (round 17): a work on every square once, never twice; then the craft that a master's hand needs: a teacher
+ * here or in a town known, a square not yet worked, something to make from what is carried, and work to pay for lessons. */
+function artistryRoad(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z), fresh = c.player.composedOn !== today(c);
+  const st = z === 0 && rm.settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
+  const sq = st?.cells[0];
+  // (the town's name as it is written, so the work and its songs name it so: round 17 sang of "sabawbrook")
+  if (rm.settlement?.square && fresh && !paintedHere(c, rm.key)) return { cmd: 'compose a mural about ' + rm.settlement.name, say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name + '.' };
+  if (sq && fresh && !rm.settlement?.square && !paintedHere(c, sq + ',0')) {
+    const [sx, sy] = sq.split(',').map(Number) as [number, number];
+    const o = offerToward(c, { id: 'square:' + sq, name: 'the square of ' + st!.name, x: sx, y: sy, type: 'settlement' }, 'The square of ' + st!.name + ' has no work of yours yet.');
+    if (o) return o;
+  }
+  const short = skillLevel(c.registry, c.player, 'craft') < HAND_LEVEL_39 || me(c).marks.artistry?.masterwork === undefined;
+  const why = 'A surer hand makes finer work.';
+  return wayHere(c, ['craft'], 'A way that knows making steadies your hand.') ?? lessonHere(c, 'craft', why) ?? towardTeacher(c, ['craft'], why)
+    ?? (short ? teacherTown(c, why) : null) ?? (fresh ? squareTown(c) : null) ?? (short ? makeNow(c) : null)
+    ?? workHere(c, tenderFor(c, SKILL_FEE, localCurrency(c)) ? 'A day\'s wage keeps your purse full.' : 'A day\'s wage pays for lessons.') ?? toEmployer(c);
+}
 
 // version 37: a step that can be taken now (the court would raise you, you can stand, you can afford the house here, the
 // one you court would say yes) comes before someone new to talk to
@@ -509,7 +783,7 @@ readyHooks.push((c) => {
   if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
   const id = me(c).id;
   const o = id ? OFFERS[id](c) : null;
-  return o && (READY.test(o.cmd) || (id === 'power' && /would hear you now/.test(o.say ?? ''))) ? o : null;
+  return o && (READY.test(o.cmd) || (id === 'power' && /would hear you now|can raise you|will take your name/.test(o.say ?? ''))) ? o : null;
 });
 const READY = /^(seek advancement|stand for election|propose|marry|buy house|heir |buy )/;
 
@@ -526,5 +800,5 @@ export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
   actions: { destiny },
-  tick: (c) => (on(c) ? check(c) : []),
+  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : [])] : []),
 };

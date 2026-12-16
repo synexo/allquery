@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm).",
+  "entries": [
+    {
+      "id": "court.far",
+      "options": [
+        "The way to the court of {realm} isn't getting any shorter from here, so I'll stop pointing you there for now. Needs met nearby still count as service."
+      ]
+    }
+  ]
+}
