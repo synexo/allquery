@@ -1,5 +1,5 @@
 {
-  "version": 40,
+  "version": 41,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2181,6 +2181,7 @@
     "phrases/phase.dusk": "70917def347b8109",
     "phrases/phase.night": "52249c6f2defd0c7",
     "phrases/phase.night.covered": "3b52ad1d336f2453",
+    "phrases/quest.busy": "050de9810c33dcbf",
     "phrases/size.deadly": "ffce7c949ae7508a",
     "phrases/size.easy": "9541636bded772b3",
     "phrases/size.fair": "6d7d43019c4ba0fe",

@@ -32,6 +32,7 @@ import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
 import { list } from '../engine/text.js';
 import { riding, fitHooks, type TransportDef } from './transport.js';
 import { repairHooks } from './building.js';
+import { TIDY_V } from '../engine/next.js';
 
 export const VESSELS_V = 6;
 /** How much one piece of the right stuff mends. */
@@ -85,6 +86,8 @@ function afterMove(c: GameContext, from: [number, number, number]): Line[] {
   const [x, y, z] = c.pos();
   if (!v || z !== 0 || c.world.room(x, y, z).settlement || c.world.regionOf(x, y).v < VESSELS_V) return out;
   if (from[0] === x && from[1] === y) return out;
+  // version 41: a boat dragged over land meets no pirates; only a crossing of the water does
+  if (c.version >= TIDY_V && !v.T.ability.some((a) => a !== 'water') && Math.abs(x - from[0]) + Math.abs(y - from[1]) <= 1) return out;
   const kinds = raidersFor(c, v.T);
   const roll = draw(c.world.S, 'raid', c.player.id, 'turn:' + c.player.turn);
   const R = kinds.find((k, i) => roll < k.chance * (i + 1) / kinds.length && roll >= k.chance * i / kinds.length);
@@ -92,7 +95,9 @@ function afterMove(c: GameContext, from: [number, number, number]): Line[] {
   p.raid = { raider: R.id, hurt: 0, n: (p.tally?.raids ?? 0) + 1 };
   (p.tally ??= {}).raids = p.raid.n;
   out.push({ t: 'event', s: R.arrive.replace('{vehicle}', v.o.name) });
-  out.push({ t: 'suggest', s: 'Fire your guns, or press on and take your chances.', opts: ['fire', 'look'] });
+  // version 41: with no guns aboard, the only choice is to press on
+  if (c.version >= TIDY_V && !v.H.parts.some((x) => x.damage)) out.push({ t: 'suggest', s: 'You have no guns aboard. Press on and take your chances.', opts: ['look'] });
+  else out.push({ t: 'suggest', s: 'Fire your guns, or press on and take your chances.', opts: ['fire', 'look'] });
   return out;
 }
 

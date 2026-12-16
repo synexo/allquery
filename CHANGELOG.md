@@ -3,6 +3,19 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v41
+
+Tidier play (round 16: six recorded runs in one world, read by playtest reviewers).
+
+- **Small circles broken**: going round three or four rooms is caught before any other offer, not only two.
+- **Pay the fine**: a player barred from every trader by an unpaid fine is offered `pay fine` in town.
+- **No new fights at low health**: attack offers wait while hp is a third or less.
+- **Jobs**: guard jobs point at the house and offer `wait` there; jobs warn once before they run out and end with a
+  plain line; with four jobs open, taking on another is no longer the first tap (`quest.busy`).
+- **Letters**: giving one of several sealed letters gives the one meant for the person here.
+- **Boats**: no pirates while a boat is dragged over land, and no `fire` offer without guns.
+- **Destiny steps** show how far along the player is and the next step, and go in the journal.
+
 ## Generator v40
 
 Smoother play (round 15: six recorded runs read by playtest reviewers).

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 41,
+  "description": "Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open).",
+  "entries": [
+    {
+      "id": "quest.busy",
+      "options": [
+        "You already have {n} jobs on your hands. Type accept if you want this one too."
+      ]
+    }
+  ]
+}

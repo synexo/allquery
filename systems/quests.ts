@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, nextHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -370,8 +370,13 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
   if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : pointTo(c, a);
   if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + fillNeed(c, n.N.fail, n) + '"' }];
   if (mine(c).some((q) => q.id === questId(n))) return [];
+  // version 41: with a full hand of jobs, say so, and leave taking on another to the player
+  const open = mine(c).filter((q) => q.state === 'open').length;
+  if (c.version >= TIDY_V && open >= BUSY) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open)) }];
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
 }
+/** Version 41: open jobs past which taking on another is no longer the first thing offered. */
+export const BUSY = 4;
 
 const questId = (n: Need) => n.N.id + '@' + keyOf(n.actor) + '@' + n.epoch;
 
@@ -427,13 +432,15 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   }
   // version 27: someone you escort is taken where they are going (the target), not back home
   const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
-  const at = q.following && !escort ? q.home : q.target!;
+  // version 41: a watch is stood at the house, not at the lair the prowler comes from (round 16: every watch failed)
+  const guard = c.version >= TIDY_V && q.type === 'guard';
+  const at = (q.following && !escort) || guard ? q.home : q.target!;
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
   if (c.key() === at || (!escort && Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2)) return null;
   const place = (q.targetName ?? '').split('|')[1] ?? '';
   // version 28: a letter, a parcel or terms are carried to someone: the way is named for them, not for "the trouble"
   const to = c.version >= ARRIVE_V && !q.following && CARRIED.has(q.type) ? (q.targetName ?? '').split('|')[0]!.split(' ')[0]! : '';
-  return { q, escort, at, label: escort ? place : to || q.actorName.split(' ')[0]! + (q.following ? '\'s home' : '\'s trouble') };
+  return { q, escort, at, label: escort ? place : to || q.actorName.split(' ')[0]! + (q.following || guard ? '\'s home' : '\'s trouble') };
 }
 
 /** From version 28, a need carried to someone (a letter, a parcel, terms) shows the way by their name, and on arriving
@@ -684,7 +691,10 @@ export function give(c: GameContext, i: Intent): Line[] {
   if (!a) return say('There is nobody here to give it to.');
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return say(words.length ? 'You aren\'t carrying ' + an(words.join(' ')) + '.' : 'Give what?');
-  const o = r.list[0]!.o;
+  // version 41: of several alike (sealed letters, parcels), the one meant for this person
+  const alike = c.version >= TIDY_V ? c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })), true) : null;
+  const meant = alike && 'list' in alike ? alike.list.find(({ o }) => mine(c).some((q) => q.state === 'open' && q.item === o.id && (q.target === c.key() || q.actor === a.id))) : undefined;
+  const o = (meant ?? r.list[0]!).o;
   if (!v3(c)) return say(a.name + ' shakes their head politely.');
   ensureLife(c);
   // a letter for this person
@@ -770,9 +780,15 @@ function tick(c: GameContext): Line[] {
       q.state = 'failed';
       const N = c.registry.require<NeedDef>('needs', q.need);
       if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
-      out.push({ t: 'dim', s: 'Too late: ' + q.actorName + '\'s ' + N.word + ' is past helping.' });
+      // version 41: said plainly (it read "Riatan's a watch over the house is past helping")
+      out.push({ t: 'dim', s: c.version >= TIDY_V ? 'Too late: ' + q.actorName + ' no longer needs your help with ' + N.word + '.' : 'Too late: ' + q.actorName + '\'s ' + N.word + ' is past helping.' });
       out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
       continue;
+    }
+    // version 41: a day before a trouble runs out, once, a word that it will
+    if (c.version >= TIDY_V && !q.warned && q.until - now <= realMsFor(WARN_MIN)) {
+      q.warned = true;
+      out.push({ t: 'dim', s: q.actorName.split(/[ ,]/)[0] + '\'s ' + c.registry.require<NeedDef>('needs', q.need).word + ' won\'t wait much longer: before the day is out.' });
     }
     if (q.type === 'lost-person' || q.type === 'rescue') {
       if (!q.following && q.target === c.key()) {
@@ -873,7 +889,19 @@ function lampIn(c: GameContext): boolean {
 
 /** Version 33: a trouble's place the player found too hard to face for now (set by combat's offer), for PARK_TURNS turns. */
 export const PARK_TURNS = 40;
+/** Version 41: world minutes before a trouble runs out that the player is warned (once). */
+export const WARN_MIN = 360;
 const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS);
+
+// version 41: standing watch at the house: wait there until the watch is done (it counts turns spent here)
+nextHooks.push((c) => {
+  if (c.version < TIDY_V) return null;
+  const q = mine(c).find((r) => r.state === 'open' && r.type === 'guard' && r.home === c.key());
+  if (!q) return null;
+  const left = Math.max(0, (q.turns ?? 30) - (q.progress ?? 0));
+  if (!left) return null;
+  return { cmd: 'wait', keep: true, say: 'You are standing watch over ' + q.actorName.split(/[ ,]/)[0] + '\'s house: ' + left + ' turn' + (left === 1 ? '' : 's') + ' more. You could try: wait.' };
+});
 
 // version 33: back with news for the one who asked: tell them
 nextHooks.push((c) => {
