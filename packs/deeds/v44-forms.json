@@ -1,0 +1,23 @@
+{
+  "pack": "deed-forms",
+  "kind": "deeds",
+  "since": 44,
+  "description": "Version 44 (round 17): how a finished need is told, by what it was. Each is a form of the deed it names (`deed`): news, songs and renown tell it in these words, and everything else (laws, service, titles, standing) counts it as that deed. Forms never spread on their own and have no values.",
+  "entries": [
+    { "id": "find-lost", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["found", "found", "brought home", "was the saviour of"],
+      "sizes": ["{what}", "{what}, lost in the wild", "{what} and brought them home", "every lost soul in the land"] },
+    { "id": "rescue", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["rescued", "rescued", "freed", "was the saviour of"],
+      "sizes": ["{what}", "{what} from their captors", "{what} single-handed", "a whole band of captives"] },
+    { "id": "escort", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["saw", "saw", "guarded", "was the shield of"],
+      "sizes": ["{what} safely on their way", "{what} safely through wild country", "{what} through a land of terrors", "every traveller on the road"] },
+    { "id": "keep-watch", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["kept watch for", "kept watch for", "stood guard for", "was the shield of"],
+      "sizes": ["{what}", "{what} through the night", "{what} against all comers", "the whole town"] },
+    { "id": "help", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["helped", "helped", "did a great kindness for", "was the friend of"],
+      "sizes": ["{what}", "{what} in their hour of need", "the whole village", "the realm itself"] }
+  ]
+}

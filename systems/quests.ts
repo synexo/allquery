@@ -31,7 +31,9 @@ import { cap, compass, distWord, list } from '../engine/text.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
-import { recordDeed } from '../engine/rumours.js';
+import { recordDeed, FORM_V } from '../engine/rumours.js';
+/** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
+export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { giveCure, personIll } from './society.js';
 import { charterAt, contrabandOf } from './finance.js';
 import { check, practise, skillLevel } from '../engine/body.js';
@@ -339,7 +341,9 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' });
   out.push(...gift(c, q, N));
   like(c, q.actor, 20);
-  recordDeed(c, 'finish-need', q.actorName);
+  // version 44: told as what it was, of the one it was done for (the child found, not the parent who asked)
+  if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, f?.form ?? 'help'); }
+  else recordDeed(c, 'finish-need', q.actorName);
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
   return out;
 }

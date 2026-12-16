@@ -198,7 +198,7 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
 }
 interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string }
 /** Works players made here (newest last). */
-const madeWorks = (c: GameContext, key: string) => c.store.propsOf('works:' + key).filter(([k]) => k.startsWith('w:')).map(([k, v]) => ({ id: k.slice(2), ...(v as Work) }));
+export const madeWorks = (c: GameContext, key: string) => c.store.propsOf('works:' + key).filter(([k]) => k.startsWith('w:')).map(([k, v]) => ({ id: k.slice(2), ...(v as Work) }));
 const defaced = (c: GameContext, key: string, id: string) => !!c.store.prop('works:' + key, 'defaced:' + id);
 
 /** The feast days a place keeps, as day-of-year → name and what people do. */

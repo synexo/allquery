@@ -757,6 +757,21 @@ Read it all before changing anything. When you learn something the next session 
 - **A job's carried thing** (`q.item`) that lies in a room other than where it was lost is gone back for (`dropped`);
   one anywhere else (given away, rotted, sold) ends the job (`gone`), saying so (`quest.gone`).
 
+## How the world works (stage 44, generator v44: destinies you can follow)
+
+- **Version gates**: games at `version >= 44` (`COURT_V`, `SUNG_V`, `ART_V` in systems/destiny.ts, `FORM_V` in
+  engine/rumours.ts, `BOAT_V` in systems/transport.ts). Nothing new is generated.
+- **Courts** (`player.court`, `courtsTried`): one court is sought until reached, the rank comes or the player rules;
+  `courtProgress` gives it up after `COURT_TRIES` journeys that brought it no nearer (`court.far`), for `COURT_RETRY`
+  turns. Read readiness with `courtWhy` (standing as the seat's region sees it).
+- **Steps** are checked every turn; `stepWhy` and `nextAsk` say what brought a step and what the next one asks.
+- **Deed forms** (`packs/deeds/v44-forms.json`): a deeds entry with `deed: <act>` is a way of telling that act. The
+  delta keeps `act` (laws, service, titles and standing read it) and adds `form`; news, songs and renown read
+  `wordsOf`. A new kind of finished need gets a form in `DEED_FORMS` (systems/quests.ts), and its `who` names the one
+  it was done for. Renown counts forms as kinds, never `break-law`.
+- **Artistry** never offers a square with a work of the player's (`paintedHere`); a new way to practise craft should
+  join `artistryRoad`. **Wealth**'s mount is read from what was bought (`carries`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -976,6 +991,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Tidier play: busy hands, fines, jobs, letters, boats, destiny steps | `tests/tidy41.test.ts` | you change how jobs are offered, warned or ended |
 | A death ends the turn: no move after it, stale taps dropped, safe waking, the turn's picture | `tests/revive42.test.ts` | you add anything that loops over steps or blows in one command, or change death or waking |
 | Back to the one who asked: finished jobs lead home, hand-overs, promised things, dropped and lost things | `tests/return43.test.ts` | you add a job that ends by giving or telling, or an offer that eats, drinks or sells something carried |
+| Destinies you can follow: courts, renown kinds, deed forms, artistry's road, the mount | `tests/destiny44.test.ts` | you change how a destiny is offered, counted or told, or add a kind of finished need |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
