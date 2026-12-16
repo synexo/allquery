@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 162 entries. [All kinds](README.md).
+Kind `phrases`: 166 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -32,6 +32,7 @@ Kind `phrases`: 162 entries. [All kinds](README.md).
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
+| `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
@@ -150,6 +151,7 @@ Kind `phrases`: 162 entries. [All kinds](README.md).
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
 | [mend](phrases.md#mend) |  | v36 |
+| [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
@@ -188,12 +190,15 @@ Kind `phrases`: 162 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [sick.carried](phrases.md#sick-carried) |  | v44 |
+| [sick.sold](phrases.md#sick-sold) |  | v44 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
 | [size.hard](phrases.md#size-hard) |  | v26 |
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
+| [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
@@ -992,6 +997,14 @@ Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: You are badly hurt. You could try: {cmd}, and mend.
 
+<a id="mend-health"></a>
+
+### mend.health
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You are badly hurt: health {hp} of {max}. You could try: {cmd}, and mend.
+
 <a id="mend-town"></a>
 
 ### mend.town
@@ -1296,6 +1309,22 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
 
+<a id="sick-carried"></a>
+
+### sick.carried
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You are sick with {ill}, and {it} would ease it. You could try: {cmd}.
+
+<a id="sick-sold"></a>
+
+### sick.sold
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.
+
 <a id="size-deadly"></a>
 
 ### size.deadly
@@ -1343,6 +1372,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: cloud, rain, storm, fog, snow, ashfall, spell-wind, neon-rain, acid-drizzle, dust-storm, squall, smog, omen-storm, witching-fog, sorcerous-gale, static-storm
+
+<a id="sleep-hurt"></a>
+
+### sleep.hurt
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You wake rested, though still badly hurt.
 
 <a id="town-music"></a>
 

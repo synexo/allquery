@@ -41,12 +41,12 @@ import { like } from '../engine/opinion.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
-import { an, compass, distWord, fill, things } from '../engine/text.js';
+import { an, compass, distWord, fill, theWord, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
-import { finesOwed } from './society.js';
+import { cures, finesOwed, playerIllness } from './society.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
 import { opinion } from '../engine/opinion.js';
@@ -503,6 +503,21 @@ function provision(c: GameContext, want: (K: KindDef, tags: string[]) => boolean
   const cmd = 'buy ' + o.name.replace(/^(?:an?|some) /, '');
   return { cmd, say: fill(say, { who: sh.a.name.split(/[ ,]/)[0]!, it: o.name, price: money(o.price, sh.cur), cmd }) };
 }
+/** Version 44 (round 17, #98): sick, with a cure carried or sold here: take it (rest was the only advice for weeks of
+ * fever). Offered behind anything that would kill sooner. */
+export const CURE_V = 44;
+dangerHooks.push((c) => {
+  if (c.version < CURE_V || !c.player.body || beset(c)) return null;
+  const D = playerIllness(c);
+  if (!D) return null;
+  const edible = (K: KindDef, tags: string[]) => isFood(K, tags) || tags.includes('cure');
+  const soon = 400 + c.player.body.hp * 4;
+  const carried = c.inventory().find((o) => cures(c, o.tags, D) && edible(c.world.kindDef(o.kind), o.tags));
+  if (carried) { const cmd = 'eat ' + call(c, carried); return { cmd, keep: true, soon, say: fill(phraseOf(c, 'sick.carried') ?? 'You are sick with {ill}, and {it} would ease it. You could try: {cmd}.', { ill: theWord(D.word), it: 'the ' + carried.name, cmd }) }; }
+  const o = provision(c, (K, tags) => cures(c, tags, D) && edible(K, tags), 1, phraseOf(c, 'sick.sold') ?? 'You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.');
+  return o ? { ...o, keep: true, soon } : null;
+});
+
 // first of the ready steps: stocking up before the road comes before the next step toward a destiny
 readyHooks.unshift((c) => {
   if (c.version < DIRE_V || !c.player.body || c.pos()[2] !== 0) return null;
