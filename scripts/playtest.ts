@@ -1,7 +1,7 @@
 /**
  * Playtest runs for a review round (see tools/playtest.ts): one recorded run per destiny, all in one world.
  *
- *   npm run playtest -- --round 15 --out <dir>            # six runs, 5,000 turns each: <dir>/round-15-<destiny>.txt (repeats folded), -full.txt and .json
+ *   npm run playtest -- --round 15 --out <dir>            # six runs, 2,000 turns each: <dir>/round-15-<destiny>.txt (repeats folded), -full.txt, .json and -checks.md (tools/runcheck.ts)
  *   --turns 500 for a quick look, --only skill,power, --jobs 4 (default: one per core but one)
  */
 import { spawn } from 'node:child_process';
@@ -18,6 +18,7 @@ if (args[0] === '--worker') {
   const { loadRegistry } = await import('../tools/packs.js');
   const { systems } = await import('../systems/index.js');
   const { playtest } = await import('../tools/playtest.js');
+  const { checkRun, parseRun, report } = await import('../tools/runcheck.js');
   const reg = loadRegistry();
   const [jobs, turns, out, round] = [JSON.parse(args[1]!) as import('../tools/playtest.js').PlaytestJob[], Number(args[2]), args[3]!, args[4]!];
   for (const job of jobs) {
@@ -26,11 +27,13 @@ if (args[0] === '--worker') {
     writeFileSync(name + '.txt', text);
     writeFileSync(name + '-full.txt', full);
     writeFileSync(name + '.json', JSON.stringify(run, null, 1) + '\n');
+    const turnsOf = parseRun(full);
+    writeFileSync(name + '-checks.md', report('round-' + round + '-' + job.destiny, turnsOf, checkRun(turnsOf)));
     process.stdout.write(name + ': ' + (run.reached !== null ? 'fulfilled on turn ' + run.reached : 'not fulfilled') + ', ' + run.deaths + ' deaths\n');
   }
 } else {
   const { playtestPlan } = await import('../tools/playtest.js');
-  const round = opt('round', '15'), turns = opt('turns', '5000'), only = opt('only', '');
+  const round = opt('round', '15'), turns = opt('turns', '2000'), only = opt('only', '');
   const out = resolve(opt('out', join(process.cwd(), 'playtests')));
   mkdirSync(out, { recursive: true });
   const all = playtestPlan(Number(round)).filter((j) => !only || only.split(',').includes(j.destiny));

@@ -446,6 +446,10 @@ Food in every town.
 
 ## Unreleased engine
 
+- **Playtest checks** (`npm run runcheck`, tools/runcheck.ts): loops, back-and-forth walks, repeated taps, doubled
+  and frequent lines, clashing advice and wrong-direction hints, written beside every playtest run (`-checks.md`).
+  Playtest runs are 2,000 turns by default and record where each turn ended.
+
 - **Destiny rounds** (`npm run destiny`, `tools/destiny.ts`, `scripts/destiny.ts`): a tap-only player chooses a
   destiny and plays a week (~5,000 turns) on seeds named for the round, many at once; the round's summary (success per
   destiny, median turn per step, where runs stall, deaths, turns by kind, the share of turns that were a tap) goes in
