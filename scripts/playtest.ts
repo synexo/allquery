@@ -1,7 +1,7 @@
 /**
  * Playtest runs for a review round (see tools/playtest.ts): one recorded run per destiny in its fixed world.
  *
- *   npm run playtest -- --round 15 --out <dir>            # six runs, 5,000 turns each: <dir>/round-15-<destiny>.txt and .json
+ *   npm run playtest -- --round 15 --out <dir>            # six runs, 5,000 turns each: <dir>/round-15-<destiny>.txt (repeats folded), -full.txt and .json
  *   npm run playtest -- --round 16 --fresh --out <dir>    # and a fresh world per destiny (-fresh in the file names)
  *   --turns 500 for a quick look, --only skill,power, --jobs 4 (default: one per core but one)
  */
@@ -22,9 +22,10 @@ if (args[0] === '--worker') {
   const reg = loadRegistry();
   const [jobs, turns, out, round] = [JSON.parse(args[1]!) as import('../tools/playtest.js').PlaytestJob[], Number(args[2]), args[3]!, args[4]!];
   for (const job of jobs) {
-    const { run, text } = await playtest({ registry: reg, systems, job, turns });
+    const { run, text, full } = await playtest({ registry: reg, systems, job, turns });
     const name = join(out, 'round-' + round + '-' + job.destiny + (job.fresh ? '-fresh' : ''));
     writeFileSync(name + '.txt', text);
+    writeFileSync(name + '-full.txt', full);
     writeFileSync(name + '.json', JSON.stringify(run, null, 1) + '\n');
     process.stdout.write(name + ': ' + (run.reached !== null ? 'fulfilled on turn ' + run.reached : 'not fulfilled') + ', ' + run.deaths + ' deaths\n');
   }

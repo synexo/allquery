@@ -4,7 +4,8 @@
  * last round's in the same world; a fresh world can be added (`fresh`) so the fixed ones don't become the only test.
  *
  * The transcript is plain text: a header, then each turn as `[t] > command` and the lines the game sent, with pictures
- * as their words (`(picture) ...`) and suggestions with their taps (`[a | b]`).
+ * as their words (`(picture) ...`) and suggestions with their taps (`[a | b]`). Repeats are folded (`fold`); the full
+ * transcript is kept beside it.
  */
 import type { Registry } from '../engine/packs.js';
 import type { System } from '../engine/systems.js';
@@ -27,8 +28,30 @@ export function lineOf(m: Message): string {
   return '(picture) ' + m.alt;
 }
 
+/** The length of a picture's words that names the place (what follows changes with the hour and the weather). */
+export const PICTURE_KEY = 50;
+/**
+ * Fold repeats out of a transcript: a line already shown earlier in the run (a picture: of the same place) is left out,
+ * and the turn says how many were (`(3 lines as before)`). The most folded lines are listed at the end with their counts,
+ * so a reader can still tell what repeats and how often.
+ */
+export function fold(lines: string[], keep = 60): string[] {
+  const seen = new Set<string>(), count = new Map<string, number>(), out: string[] = [];
+  let n = 0;
+  const flush = () => { if (n) out.push('(' + n + ' line' + (n > 1 ? 's' : '') + ' as before)'); n = 0; };
+  for (const l of lines) {
+    if (!l || /^\[\d+\] > /.test(l)) { flush(); out.push(l); continue; }
+    const k = l.startsWith('(picture) ') ? l.slice(0, PICTURE_KEY) : l;
+    if (seen.has(k)) { n++; count.set(k, (count.get(k) ?? 0) + 1); continue; }
+    seen.add(k); out.push(l);
+  }
+  flush();
+  const top = [...count].sort((a, b) => b[1] - a[1]).slice(0, keep);
+  return [...out, '', 'Lines left out as repeats, most often first (count, then the line; a picture by its start):', ...top.map(([k, c]) => c + ' x ' + k)];
+}
+
 /** Play one run and give its transcript and result. */
-export async function playtest(o: { registry: Registry; systems: System[]; job: PlaytestJob; turns: number }): Promise<{ run: DestinyRun; text: string }> {
+export async function playtest(o: { registry: Registry; systems: System[]; job: PlaytestJob; turns: number }): Promise<{ run: DestinyRun; text: string; full: string }> {
   const body: string[] = [];
   const run = await playDestiny({ registry: o.registry, systems: o.systems, seed: o.job.seed, destiny: o.job.destiny, botSeed: o.job.botSeed, turns: o.turns,
     record: (t, input, r) => {
@@ -43,5 +66,6 @@ export async function playtest(o: { registry: Registry; systems: System[]; job: 
     'Destiny ' + (run.reached !== null ? 'fulfilled on turn ' + run.reached : 'not fulfilled') + '. Deaths: ' + run.deaths + '.',
     'Steps:', ...steps,
   ];
-  return { run, text: head.join('\n') + '\n' + body.join('\n') + '\n' };
+  const folded = 'Repeats are folded: a line already shown earlier in the run is left out, and the turn says how many were. The full run is in the -full file.';
+  return { run, text: [...head, folded].join('\n') + '\n' + fold(body).join('\n') + '\n', full: head.join('\n') + '\n' + body.join('\n') + '\n' };
 }

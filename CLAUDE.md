@@ -731,7 +731,8 @@ Read it all before changing anything. When you learn something the next session 
   its fixed world (`playtest-<destiny>`, the same every round) and writes each as a transcript (`round-<n>-<destiny>.txt`:
   every turn, every line the game sent, pictures as their words) and its result (`.json`). `--fresh` adds a fresh world per
   destiny. Reviewers read them as human playtesters; keep them outside the repo (they are megabytes), in
-  `/mnt/project-files/reviews/playtests/`.
+  `/mnt/project-files/reviews/playtests/`. Repeats are folded (`fold`: a line shown earlier is left out and counted at
+  the end), which halves a transcript; the full one is written beside it (`-full.txt`).
 
 ## Sample play sessions
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
-import { playtest, playtestPlan } from '../tools/playtest.js';
+import { fold, playtest, playtestPlan } from '../tools/playtest.js';
 import { DESTINIES } from '../systems/destiny.js';
 
 describe('playtest runs', () => {
@@ -18,5 +18,12 @@ describe('playtest runs', () => {
     expect(text).toContain('[30] > ');
     expect(text).toMatch(/\(picture\) /);
     expect(run.turns).toBe(30);
+    expect(text).toMatch(/lines? as before\)/);
+  }, 60_000);
+
+  it('folds a line shown before, and counts it', () => {
+    const out = fold(['[1] > look', 'A field.', '(picture) A picture of a field at dawn, at the heart of Moss. Sun.', '', '[2] > look', 'A field.', '(picture) A picture of a field at dawn, at the heart of Moss. Rain.']);
+    expect(out.slice(0, 7)).toEqual(['[1] > look', 'A field.', '(picture) A picture of a field at dawn, at the heart of Moss. Sun.', '', '[2] > look', '(2 lines as before)', '']);
+    expect(out).toContain('1 x A field.');
   }, 60_000);
 });
