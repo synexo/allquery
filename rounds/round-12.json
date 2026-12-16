@@ -1,0 +1,7142 @@
+{
+ "summary": {
+  "round": 12,
+  "turns": 5000,
+  "runs": 120,
+  "version": 36,
+  "destinies": {
+   "power": {
+    "runs": 20,
+    "reached": 8,
+    "rate": 0.4,
+    "steps": {
+     "rank1": {
+      "reached": 19,
+      "median": 967
+     },
+     "rank2": {
+      "reached": 15,
+      "median": 1802
+     },
+     "rank3": {
+      "reached": 1,
+      "median": 1804
+     },
+     "forward": {
+      "reached": 13,
+      "median": 1804
+     },
+     "rule": {
+      "reached": 8,
+      "median": 2848
+     }
+    },
+    "stalls": {
+     "rank2": 4,
+     "rule": 5,
+     "rank3": 2,
+     "rank1": 1
+    },
+    "deaths": 59,
+    "after": {
+     "kill": 110,
+     "quest": 109,
+     "failed": 213,
+     "trap": 30,
+     "honour": 30,
+     "ecology": 3,
+     "death": 8,
+     "sick": 12,
+     "cure": 8,
+     "body": 6
+    }
+   },
+   "skill": {
+    "runs": 20,
+    "reached": 16,
+    "rate": 0.8,
+    "steps": {
+     "way": {
+      "reached": 20,
+      "median": 80
+     },
+     "work": {
+      "reached": 20,
+      "median": 9
+     },
+     "apprentice": {
+      "reached": 20,
+      "median": 319
+     },
+     "journeyman": {
+      "reached": 19,
+      "median": 1299
+     },
+     "master": {
+      "reached": 16,
+      "median": 2012
+     }
+    },
+    "stalls": {
+     "journeyman": 1,
+     "master": 3
+    },
+    "deaths": 54,
+    "after": {
+     "failed": 588,
+     "quest": 236,
+     "kill": 488,
+     "body": 8,
+     "sick": 29,
+     "cure": 26,
+     "trap": 95,
+     "trade": 22,
+     "death": 14,
+     "ecology": 13,
+     "past": 4
+    }
+   },
+   "lineage": {
+    "runs": 20,
+    "reached": 12,
+    "rate": 0.6,
+    "steps": {
+     "courting": {
+      "reached": 20,
+      "median": 12
+     },
+     "married": {
+      "reached": 13,
+      "median": 1993
+     },
+     "child": {
+      "reached": 12,
+      "median": 2705
+     },
+     "heir": {
+      "reached": 12,
+      "median": 2705
+     }
+    },
+    "stalls": {
+     "married": 7,
+     "child": 1
+    },
+    "deaths": 94,
+    "after": {
+     "quest": 202,
+     "kill": 215,
+     "failed": 426,
+     "sick": 10,
+     "trap": 52,
+     "death": 18,
+     "child": 8,
+     "grown": 7,
+     "cure": 9,
+     "body": 3,
+     "past": 2,
+     "ecology": 5,
+     "discover": 1
+    }
+   },
+   "wealth": {
+    "runs": 20,
+    "reached": 8,
+    "rate": 0.4,
+    "steps": {
+     "hundred": {
+      "reached": 14,
+      "median": 1594
+     },
+     "mount": {
+      "reached": 20,
+      "median": 527
+     },
+     "home": {
+      "reached": 12,
+      "median": 2050
+     },
+     "rich": {
+      "reached": 8,
+      "median": 3013
+     }
+    },
+    "stalls": {
+     "home": 8,
+     "rich": 4
+    },
+    "deaths": 83,
+    "after": {
+     "quest": 109,
+     "kill": 316,
+     "cure": 14,
+     "bounty": 21,
+     "failed": 251,
+     "trap": 36,
+     "sick": 15,
+     "death": 5,
+     "ecology": 12,
+     "trade": 3,
+     "body": 1
+    }
+   },
+   "renown": {
+    "runs": 20,
+    "reached": 15,
+    "rate": 0.75,
+    "steps": {
+     "talked": {
+      "reached": 20,
+      "median": 8
+     },
+     "song": {
+      "reached": 20,
+      "median": 589
+     },
+     "two": {
+      "reached": 20,
+      "median": 679
+     },
+     "three": {
+      "reached": 15,
+      "median": 1811
+     }
+    },
+    "stalls": {
+     "three": 5
+    },
+    "deaths": 74,
+    "after": {
+     "sick": 36,
+     "quest": 319,
+     "cure": 34,
+     "kill": 417,
+     "art": 229,
+     "failed": 692,
+     "trap": 85,
+     "death": 28,
+     "ecology": 28,
+     "body": 5,
+     "masterwork": 2
+    }
+   },
+   "artistry": {
+    "runs": 20,
+    "reached": 20,
+    "rate": 1,
+    "steps": {
+     "made": {
+      "reached": 20,
+      "median": 11
+     },
+     "fine": {
+      "reached": 20,
+      "median": 599
+     },
+     "skill4": {
+      "reached": 20,
+      "median": 697
+     },
+     "masterwork": {
+      "reached": 20,
+      "median": 1051
+     }
+    },
+    "stalls": {},
+    "deaths": 79,
+    "after": {
+     "quest": 456,
+     "failed": 1049,
+     "kill": 611,
+     "death": 66,
+     "art": 193,
+     "trap": 181,
+     "trade": 71,
+     "masterwork": 117,
+     "body": 9,
+     "sick": 46,
+     "cure": 28,
+     "past": 2,
+     "discover": 1,
+     "ecology": 15
+    }
+   }
+  },
+  "kinds": {
+   "looking": 72895,
+   "other": 9235,
+   "people": 74485,
+   "moving": 382670,
+   "making": 1043,
+   "earning": 18903,
+   "fighting": 20230,
+   "body": 20539
+  },
+  "tappedShare": 0.9922783333333334,
+  "deathsPerRun": 3.691666666666667,
+  "causes": {
+   "to a raider": 13,
+   "hunger": 71,
+   "to a void raider": 29,
+   "to a goblin": 8,
+   "to a cave spider": 23,
+   "to a bog lurker": 4,
+   "to a serpent man": 7,
+   "wild magic": 12,
+   "to a wolf": 46,
+   "radiation": 47,
+   "thirst": 19,
+   "to a rogue drone": 36,
+   "to a wild boar": 11,
+   "to a cyberpsycho": 1,
+   "grave chill": 13,
+   "the hot zone": 11,
+   "to a rewilded bear": 1,
+   "bog gas": 10,
+   "to a xeno stalker": 13,
+   "to a bat swarm": 1,
+   "to a drowned sailor": 20,
+   "to a harpy": 3,
+   "to a rad rat": 14,
+   "to a glow roach": 5,
+   "bitter cold": 7,
+   "to a runaway automaton": 1,
+   "to a scrap crawler": 5,
+   "to a sabre cat": 2,
+   "to a feral ghoul": 3,
+   "cold": 2,
+   "to a clockwork hound": 2,
+   "to a wyvern": 1,
+   "to a black dog": 1,
+   "to a wendigo": 1
+  },
+  "failures": [],
+  "best": {
+   "seed": "r12-power-2",
+   "destiny": "power",
+   "botSeed": 1200238,
+   "reached": 1261
+  }
+ },
+ "runs": [
+  {
+   "seed": "r12-artistry-0",
+   "destiny": "artistry",
+   "botSeed": 1200041,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 41,
+     "song": 618,
+     "two": 624,
+     "three": 1558
+    },
+    "artistry": {
+     "made": 41,
+     "skill4": 340,
+     "fine": 509,
+     "masterwork": 988
+    },
+    "skill": {
+     "work": 42,
+     "way": 328,
+     "apprentice": 330,
+     "journeyman": 3198,
+     "master": 4466
+    },
+    "wealth": {
+     "hundred": 510
+    }
+   },
+   "reached": 988,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    1213,
+    2266,
+    3525,
+    3938
+   ],
+   "causes": {
+    "to a raider": 1,
+    "hunger": 1,
+    "to a void raider": 1,
+    "to a goblin": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 680,
+    "other": 59,
+    "people": 663,
+    "moving": 3068,
+    "making": 26,
+    "earning": 183,
+    "fighting": 154,
+    "body": 167
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 38,
+    "failed": 72,
+    "kill": 38,
+    "death": 4,
+    "art": 14,
+    "trap": 12,
+    "trade": 4,
+    "masterwork": 4
+   },
+   "failures": [],
+   "ms": 74604
+  },
+  {
+   "seed": "r12-artistry-1",
+   "destiny": "artistry",
+   "botSeed": 1200142,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 35,
+     "song": 612,
+     "two": 1032,
+     "three": 1763
+    },
+    "artistry": {
+     "made": 35,
+     "skill4": 1969,
+     "fine": 2204,
+     "masterwork": 3010
+    },
+    "skill": {
+     "work": 67,
+     "apprentice": 594,
+     "journeyman": 1313,
+     "way": 1969,
+     "master": 3740
+    },
+    "wealth": {
+     "hundred": 1775
+    }
+   },
+   "reached": 3010,
+   "stalled": null,
+   "deaths": 6,
+   "deathTurns": [
+    2050,
+    3034,
+    3581,
+    3624,
+    4614,
+    4893
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "to a void raider": 3,
+    "to a bog lurker": 1,
+    "to a serpent man": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 675,
+    "other": 74,
+    "people": 708,
+    "moving": 2920,
+    "earning": 207,
+    "making": 24,
+    "fighting": 201,
+    "body": 191
+   },
+   "tapped": 4998,
+   "after": {
+    "death": 5,
+    "quest": 22,
+    "art": 6,
+    "kill": 26,
+    "failed": 28,
+    "trade": 3,
+    "trap": 9,
+    "masterwork": 3
+   },
+   "failures": [],
+   "ms": 65554
+  },
+  {
+   "seed": "r12-artistry-10",
+   "destiny": "artistry",
+   "botSeed": 1201051,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 585,
+     "two": 716,
+     "three": 1612
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 270,
+     "skill4": 287,
+     "masterwork": 1034
+    },
+    "skill": {
+     "work": 9,
+     "way": 227,
+     "apprentice": 287,
+     "journeyman": 287
+    },
+    "wealth": {
+     "hundred": 4574
+    }
+   },
+   "reached": 1034,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    1677,
+    2089,
+    2666,
+    3327,
+    3541
+   ],
+   "causes": {
+    "hunger": 3,
+    "wild magic": 1,
+    "to a wolf": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 425,
+    "other": 85,
+    "people": 722,
+    "making": 19,
+    "earning": 166,
+    "moving": 3349,
+    "fighting": 97,
+    "body": 137
+   },
+   "tapped": 4998,
+   "after": {
+    "body": 1,
+    "kill": 20,
+    "failed": 38,
+    "sick": 1,
+    "death": 5,
+    "art": 11,
+    "trade": 4,
+    "quest": 26,
+    "trap": 1,
+    "masterwork": 1
+   },
+   "failures": [],
+   "ms": 64152
+  },
+  {
+   "seed": "r12-artistry-11",
+   "destiny": "artistry",
+   "botSeed": 1201152,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 12,
+     "way": 166,
+     "apprentice": 382,
+     "journeyman": 431
+    },
+    "renown": {
+     "talked": 18,
+     "song": 595,
+     "two": 702,
+     "three": 998
+    },
+    "artistry": {
+     "made": 125,
+     "fine": 392,
+     "skill4": 396,
+     "masterwork": 404
+    },
+    "wealth": {
+     "hundred": 4119
+    }
+   },
+   "reached": 404,
+   "stalled": null,
+   "deaths": 10,
+   "deathTurns": [
+    535,
+    891,
+    1652,
+    1959,
+    2021,
+    2498,
+    3322,
+    3389,
+    3568,
+    3724
+   ],
+   "causes": {
+    "to a cave spider": 2,
+    "hunger": 1,
+    "radiation": 1,
+    "thirst": 1,
+    "to a rogue drone": 1,
+    "to a serpent man": 1,
+    "to a wolf": 2,
+    "to a goblin": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 679,
+    "other": 36,
+    "people": 668,
+    "moving": 2906,
+    "earning": 202,
+    "making": 22,
+    "body": 252,
+    "fighting": 235
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 37,
+    "trade": 5,
+    "quest": 30,
+    "death": 10,
+    "art": 12,
+    "failed": 101,
+    "body": 1,
+    "trap": 10,
+    "masterwork": 7,
+    "sick": 1
+   },
+   "failures": [],
+   "ms": 61354
+  },
+  {
+   "seed": "r12-artistry-12",
+   "destiny": "artistry",
+   "botSeed": 1201253,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 26,
+     "song": 599,
+     "two": 605,
+     "three": 3020
+    },
+    "artistry": {
+     "made": 26,
+     "fine": 1229,
+     "skill4": 1432,
+     "masterwork": 2936
+    },
+    "skill": {
+     "work": 27,
+     "apprentice": 740,
+     "way": 1378,
+     "journeyman": 2600,
+     "master": 3463
+    },
+    "wealth": {
+     "hundred": 2637
+    }
+   },
+   "reached": 2936,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    2438,
+    3114,
+    3880,
+    3894,
+    4857
+   ],
+   "causes": {
+    "hunger": 1,
+    "to a wild boar": 1,
+    "to a cyberpsycho": 1,
+    "to a rogue drone": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 672,
+    "other": 75,
+    "people": 633,
+    "moving": 3078,
+    "making": 24,
+    "earning": 173,
+    "body": 164,
+    "fighting": 181
+   },
+   "tapped": 4998,
+   "after": {
+    "trade": 4,
+    "art": 9,
+    "quest": 17,
+    "kill": 26,
+    "death": 4,
+    "trap": 15,
+    "sick": 3,
+    "failed": 40,
+    "masterwork": 4,
+    "cure": 3,
+    "body": 1
+   },
+   "failures": [],
+   "ms": 61007
+  },
+  {
+   "seed": "r12-artistry-13",
+   "destiny": "artistry",
+   "botSeed": 1201354,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 18,
+     "way": 406,
+     "apprentice": 863,
+     "journeyman": 1149
+    },
+    "renown": {
+     "talked": 18,
+     "song": 594,
+     "two": 683,
+     "three": 1162
+    },
+    "artistry": {
+     "made": 18,
+     "skill4": 410,
+     "fine": 572,
+     "masterwork": 1051
+    },
+    "wealth": {
+     "hundred": 2598
+    }
+   },
+   "reached": 1051,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    201,
+    1220,
+    2314,
+    2744
+   ],
+   "causes": {
+    "to a void raider": 1,
+    "to a goblin": 1,
+    "hunger": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 2571,
+    "other": 38,
+    "people": 344,
+    "moving": 1570,
+    "making": 13,
+    "earning": 253,
+    "fighting": 96,
+    "body": 115
+   },
+   "tapped": 2837,
+   "after": {
+    "quest": 5,
+    "kill": 9,
+    "art": 4,
+    "sick": 2,
+    "trade": 3,
+    "failed": 36,
+    "trap": 6,
+    "death": 3,
+    "masterwork": 1
+   },
+   "failures": [],
+   "ms": 30737
+  },
+  {
+   "seed": "r12-artistry-14",
+   "destiny": "artistry",
+   "botSeed": 1201455,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 18,
+     "apprentice": 716,
+     "way": 826,
+     "journeyman": 904,
+     "master": 4629
+    },
+    "renown": {
+     "talked": 18,
+     "song": 594,
+     "two": 797,
+     "three": 2516
+    },
+    "artistry": {
+     "made": 18,
+     "skill4": 830,
+     "fine": 1012,
+     "masterwork": 1937
+    },
+    "wealth": {
+     "hundred": 1746
+    }
+   },
+   "reached": 1937,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    1381
+   ],
+   "causes": {
+    "grave chill": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 563,
+    "other": 49,
+    "people": 692,
+    "moving": 3158,
+    "making": 26,
+    "earning": 191,
+    "body": 176,
+    "fighting": 145
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 28,
+    "kill": 22,
+    "art": 8,
+    "trade": 4,
+    "failed": 43,
+    "masterwork": 7,
+    "trap": 14,
+    "sick": 1
+   },
+   "failures": [],
+   "ms": 68461
+  },
+  {
+   "seed": "r12-artistry-15",
+   "destiny": "artistry",
+   "botSeed": 1201556,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 588,
+     "two": 600,
+     "three": 1844
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 599,
+     "skill4": 697,
+     "masterwork": 1268
+    },
+    "skill": {
+     "work": 16,
+     "way": 111,
+     "apprentice": 430,
+     "journeyman": 874,
+     "master": 4614
+    },
+    "wealth": {
+     "hundred": 1042
+    }
+   },
+   "reached": 1268,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    2577
+   ],
+   "causes": {
+    "the hot zone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 479,
+    "other": 43,
+    "people": 1071,
+    "making": 31,
+    "moving": 3015,
+    "earning": 147,
+    "fighting": 92,
+    "body": 122
+   },
+   "tapped": 4998,
+   "after": {
+    "art": 13,
+    "failed": 38,
+    "masterwork": 8,
+    "quest": 15,
+    "kill": 15,
+    "trap": 4,
+    "death": 1,
+    "trade": 3,
+    "sick": 2
+   },
+   "failures": [],
+   "ms": 54810
+  },
+  {
+   "seed": "r12-artistry-16",
+   "destiny": "artistry",
+   "botSeed": 1201657,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 49,
+     "way": 137,
+     "apprentice": 607,
+     "journeyman": 885
+    },
+    "renown": {
+     "talked": 49,
+     "song": 625,
+     "two": 750,
+     "three": 1468
+    },
+    "artistry": {
+     "made": 49,
+     "fine": 607,
+     "skill4": 885,
+     "masterwork": 890
+    },
+    "wealth": {
+     "hundred": 1578
+    }
+   },
+   "reached": 890,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1021,
+    4757
+   ],
+   "causes": {
+    "the hot zone": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 603,
+    "other": 60,
+    "people": 572,
+    "moving": 3186,
+    "earning": 177,
+    "fighting": 164,
+    "making": 22,
+    "body": 216
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 46,
+    "death": 2,
+    "art": 10,
+    "quest": 28,
+    "cure": 5,
+    "failed": 56,
+    "sick": 5,
+    "body": 1,
+    "past": 2,
+    "masterwork": 6,
+    "trade": 3,
+    "trap": 5
+   },
+   "failures": [],
+   "ms": 48246
+  },
+  {
+   "seed": "r12-artistry-17",
+   "destiny": "artistry",
+   "botSeed": 1201758,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 17,
+     "way": 266,
+     "apprentice": 483,
+     "journeyman": 1625
+    },
+    "renown": {
+     "talked": 22,
+     "song": 596,
+     "two": 602,
+     "three": 1062
+    },
+    "artistry": {
+     "made": 22,
+     "fine": 278,
+     "skill4": 523,
+     "masterwork": 834
+    },
+    "wealth": {
+     "hundred": 739
+    }
+   },
+   "reached": 834,
+   "stalled": null,
+   "deaths": 6,
+   "deathTurns": [
+    1050,
+    1839,
+    2420,
+    2670,
+    2855,
+    3772
+   ],
+   "causes": {
+    "to a rewilded bear": 1,
+    "to a cave spider": 1,
+    "to a wolf": 2,
+    "wild magic": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 709,
+    "other": 54,
+    "people": 710,
+    "moving": 3013,
+    "earning": 179,
+    "making": 26,
+    "fighting": 174,
+    "body": 135
+   },
+   "tapped": 4998,
+   "after": {
+    "trade": 4,
+    "failed": 76,
+    "kill": 30,
+    "trap": 16,
+    "death": 6,
+    "art": 14,
+    "quest": 33,
+    "masterwork": 5,
+    "discover": 1,
+    "sick": 4,
+    "body": 1
+   },
+   "failures": [],
+   "ms": 98044
+  },
+  {
+   "seed": "r12-artistry-18",
+   "destiny": "artistry",
+   "botSeed": 1201859,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 11,
+     "song": 587,
+     "two": 625,
+     "three": 1773
+    },
+    "artistry": {
+     "made": 11,
+     "skill4": 722,
+     "fine": 850,
+     "masterwork": 2422
+    },
+    "skill": {
+     "work": 49,
+     "apprentice": 443,
+     "way": 720,
+     "journeyman": 722,
+     "master": 4951
+    },
+    "wealth": {
+     "hundred": 2160
+    }
+   },
+   "reached": 2422,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 491,
+    "other": 41,
+    "people": 614,
+    "moving": 3209,
+    "making": 25,
+    "earning": 175,
+    "fighting": 201,
+    "body": 244
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 17,
+    "kill": 17,
+    "trap": 5,
+    "masterwork": 6,
+    "failed": 37,
+    "art": 5,
+    "trade": 1
+   },
+   "failures": [],
+   "ms": 49038
+  },
+  {
+   "seed": "r12-artistry-19",
+   "destiny": "artistry",
+   "botSeed": 1201960,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 26,
+     "song": 607,
+     "two": 650,
+     "three": 1432
+    },
+    "artistry": {
+     "made": 26,
+     "skill4": 634,
+     "fine": 854,
+     "masterwork": 854
+    },
+    "skill": {
+     "work": 31,
+     "way": 452,
+     "apprentice": 611,
+     "journeyman": 1724,
+     "master": 2449
+    },
+    "wealth": {
+     "hundred": 2449
+    }
+   },
+   "reached": 854,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    737,
+    1306,
+    3679,
+    4190,
+    4382
+   ],
+   "causes": {
+    "to a bog lurker": 1,
+    "to a void raider": 1,
+    "to a serpent man": 1,
+    "hunger": 1,
+    "radiation": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 636,
+    "other": 75,
+    "people": 829,
+    "moving": 2874,
+    "fighting": 182,
+    "making": 31,
+    "earning": 194,
+    "body": 179
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 83,
+    "art": 12,
+    "kill": 46,
+    "quest": 21,
+    "sick": 4,
+    "body": 1,
+    "cure": 4,
+    "trap": 14,
+    "death": 4,
+    "masterwork": 12,
+    "trade": 4
+   },
+   "failures": [],
+   "ms": 62277
+  },
+  {
+   "seed": "r12-artistry-2",
+   "destiny": "artistry",
+   "botSeed": 1200243,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 589,
+     "two": 964,
+     "three": 1203
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 1278,
+     "skill4": 1282,
+     "masterwork": 1452
+    },
+    "skill": {
+     "work": 9,
+     "apprentice": 336,
+     "way": 1282,
+     "journeyman": 1885
+    },
+    "wealth": {
+     "hundred": 1278
+    }
+   },
+   "reached": 1452,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 472,
+    "other": 46,
+    "people": 463,
+    "making": 21,
+    "earning": 142,
+    "moving": 3548,
+    "fighting": 149,
+    "body": 159
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 13,
+    "failed": 42,
+    "trade": 3,
+    "kill": 33,
+    "sick": 6,
+    "art": 11,
+    "trap": 5,
+    "cure": 5,
+    "masterwork": 1,
+    "body": 1
+   },
+   "failures": [],
+   "ms": 59901
+  },
+  {
+   "seed": "r12-artistry-3",
+   "destiny": "artistry",
+   "botSeed": 1200344,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 43,
+     "way": 313,
+     "apprentice": 315,
+     "journeyman": 754
+    },
+    "renown": {
+     "talked": 57,
+     "song": 633,
+     "two": 724,
+     "three": 1264
+    },
+    "artistry": {
+     "made": 57,
+     "fine": 424,
+     "skill4": 551,
+     "masterwork": 688
+    },
+    "wealth": {
+     "hundred": 2974
+    }
+   },
+   "reached": 688,
+   "stalled": null,
+   "deaths": 8,
+   "deathTurns": [
+    1102,
+    1259,
+    1629,
+    1881,
+    2191,
+    2612,
+    3650,
+    4195
+   ],
+   "causes": {
+    "bog gas": 1,
+    "to a serpent man": 1,
+    "hunger": 2,
+    "to a xeno stalker": 2,
+    "to a wolf": 1,
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 586,
+    "other": 56,
+    "people": 577,
+    "moving": 3221,
+    "fighting": 167,
+    "earning": 142,
+    "making": 26,
+    "body": 225
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 68,
+    "body": 1,
+    "trade": 6,
+    "quest": 28,
+    "sick": 6,
+    "kill": 26,
+    "art": 16,
+    "cure": 5,
+    "trap": 11,
+    "death": 8,
+    "masterwork": 4,
+    "ecology": 10
+   },
+   "failures": [],
+   "ms": 91848
+  },
+  {
+   "seed": "r12-artistry-4",
+   "destiny": "artistry",
+   "botSeed": 1200445,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 587,
+     "two": 594,
+     "three": 1050
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 256,
+     "skill4": 609,
+     "masterwork": 1841
+    },
+    "skill": {
+     "work": 9,
+     "way": 146,
+     "apprentice": 284,
+     "journeyman": 609,
+     "master": 3255
+    },
+    "wealth": {
+     "hundred": 522
+    }
+   },
+   "reached": 1841,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    2267
+   ],
+   "causes": {
+    "radiation": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 676,
+    "other": 67,
+    "people": 722,
+    "making": 28,
+    "earning": 194,
+    "moving": 2932,
+    "fighting": 164,
+    "body": 217
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 50,
+    "trade": 2,
+    "quest": 20,
+    "masterwork": 4,
+    "art": 11,
+    "failed": 40,
+    "death": 1,
+    "trap": 5,
+    "sick": 1,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 68429
+  },
+  {
+   "seed": "r12-artistry-5",
+   "destiny": "artistry",
+   "botSeed": 1200546,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 588,
+     "two": 601,
+     "three": 1148
+    },
+    "artistry": {
+     "made": 8,
+     "skill4": 21,
+     "fine": 262,
+     "masterwork": 544
+    },
+    "skill": {
+     "way": 17,
+     "work": 21,
+     "apprentice": 21,
+     "journeyman": 21,
+     "master": 2464
+    },
+    "wealth": {
+     "hundred": 431
+    }
+   },
+   "reached": 544,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    795,
+    1152,
+    1693,
+    2230,
+    3016
+   ],
+   "causes": {
+    "to a raider": 1,
+    "to a rogue drone": 1,
+    "to a cave spider": 1,
+    "thirst": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 621,
+    "other": 40,
+    "people": 892,
+    "making": 32,
+    "moving": 2944,
+    "earning": 165,
+    "fighting": 142,
+    "body": 164
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 34,
+    "failed": 61,
+    "quest": 41,
+    "death": 5,
+    "art": 14,
+    "trade": 6,
+    "masterwork": 13,
+    "trap": 9
+   },
+   "failures": [],
+   "ms": 55204
+  },
+  {
+   "seed": "r12-artistry-6",
+   "destiny": "artistry",
+   "botSeed": 1200647,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 584,
+     "two": 690,
+     "three": 949
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 3005,
+     "skill4": 3136,
+     "masterwork": 3501
+    },
+    "skill": {
+     "work": 9,
+     "apprentice": 431,
+     "journeyman": 2456,
+     "way": 3136
+    },
+    "wealth": {
+     "hundred": 429
+    }
+   },
+   "reached": 3501,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    771,
+    1805,
+    2058,
+    4716
+   ],
+   "causes": {
+    "to a rogue drone": 1,
+    "hunger": 1,
+    "radiation": 1,
+    "to a bat swarm": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 689,
+    "other": 77,
+    "people": 588,
+    "making": 26,
+    "earning": 152,
+    "moving": 3070,
+    "body": 207,
+    "fighting": 191
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 16,
+    "art": 4,
+    "failed": 19,
+    "trap": 5,
+    "masterwork": 2,
+    "quest": 1,
+    "sick": 1,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 81711
+  },
+  {
+   "seed": "r12-artistry-7",
+   "destiny": "artistry",
+   "botSeed": 1200748,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 7,
+     "song": 589,
+     "two": 733,
+     "three": 1604
+    },
+    "artistry": {
+     "made": 7,
+     "skill4": 745,
+     "fine": 855,
+     "masterwork": 1026
+    },
+    "skill": {
+     "work": 8,
+     "way": 453,
+     "apprentice": 605,
+     "journeyman": 2322,
+     "master": 2464
+    },
+    "wealth": {
+     "hundred": 1593
+    }
+   },
+   "reached": 1026,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    111,
+    843,
+    4795,
+    4802,
+    4976
+   ],
+   "causes": {
+    "to a wild boar": 1,
+    "to a cave spider": 1,
+    "to a xeno stalker": 2,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 756,
+    "other": 78,
+    "people": 792,
+    "making": 32,
+    "earning": 244,
+    "moving": 2587,
+    "fighting": 245,
+    "body": 266
+   },
+   "tapped": 4998,
+   "after": {
+    "trade": 7,
+    "trap": 20,
+    "failed": 86,
+    "quest": 35,
+    "art": 7,
+    "kill": 67,
+    "masterwork": 17,
+    "body": 1,
+    "sick": 5,
+    "cure": 3,
+    "ecology": 5,
+    "death": 3
+   },
+   "failures": [],
+   "ms": 82124
+  },
+  {
+   "seed": "r12-artistry-8",
+   "destiny": "artistry",
+   "botSeed": 1200849,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 585,
+     "two": 597,
+     "three": 2780
+    },
+    "artistry": {
+     "made": 8,
+     "skill4": 1555,
+     "fine": 1844,
+     "masterwork": 2503
+    },
+    "skill": {
+     "work": 25,
+     "apprentice": 860,
+     "way": 1508,
+     "journeyman": 1726,
+     "master": 4631
+    },
+    "wealth": {
+     "hundred": 1001
+    }
+   },
+   "reached": 2503,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    842,
+    3927
+   ],
+   "causes": {
+    "hunger": 1,
+    "to a wild boar": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 663,
+    "other": 50,
+    "people": 710,
+    "making": 24,
+    "moving": 3015,
+    "earning": 179,
+    "fighting": 178,
+    "body": 181
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 24,
+    "trade": 4,
+    "art": 5,
+    "kill": 29,
+    "failed": 52,
+    "trap": 9,
+    "masterwork": 8,
+    "sick": 2,
+    "cure": 1,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 76741
+  },
+  {
+   "seed": "r12-artistry-9",
+   "destiny": "artistry",
+   "botSeed": 1200950,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 587,
+     "two": 593,
+     "three": 1829
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 574,
+     "skill4": 2443,
+     "masterwork": 2572
+    },
+    "skill": {
+     "work": 9,
+     "apprentice": 297,
+     "journeyman": 1307,
+     "way": 2443
+    },
+    "wealth": {
+     "hundred": 1307
+    }
+   },
+   "reached": 2572,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    461,
+    2415,
+    4537,
+    4607,
+    4814
+   ],
+   "causes": {
+    "to a wild boar": 1,
+    "to a raider": 2,
+    "hunger": 1,
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 580,
+    "other": 70,
+    "people": 529,
+    "making": 24,
+    "earning": 146,
+    "moving": 3315,
+    "fighting": 173,
+    "body": 163
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 14,
+    "failed": 33,
+    "kill": 24,
+    "masterwork": 4,
+    "art": 7,
+    "trade": 1,
+    "trap": 6,
+    "death": 3,
+    "sick": 2,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 52492
+  },
+  {
+   "seed": "r12-lineage-0",
+   "destiny": "lineage",
+   "botSeed": 1200038,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8,
+     "married": 1862,
+     "child": 2705,
+     "heir": 2705
+    },
+    "renown": {
+     "talked": 59,
+     "song": 636,
+     "two": 750,
+     "three": 2167
+    },
+    "wealth": {
+     "hundred": 679,
+     "home": 1862
+    }
+   },
+   "reached": 2705,
+   "stalled": null,
+   "deaths": 7,
+   "deathTurns": [
+    1000,
+    1531,
+    1730,
+    2376,
+    4408,
+    4415,
+    4604
+   ],
+   "causes": {
+    "to a void raider": 1,
+    "radiation": 1,
+    "to a xeno stalker": 1,
+    "to a drowned sailor": 1,
+    "to a serpent man": 1,
+    "to a wolf": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 827,
+    "other": 51,
+    "people": 895,
+    "moving": 2626,
+    "earning": 190,
+    "body": 185,
+    "fighting": 226
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 22,
+    "kill": 31,
+    "failed": 62,
+    "sick": 1,
+    "trap": 7,
+    "death": 3,
+    "child": 1,
+    "grown": 1
+   },
+   "failures": [],
+   "ms": 87901
+  },
+  {
+   "seed": "r12-lineage-1",
+   "destiny": "lineage",
+   "botSeed": 1200139,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 18,
+     "married": 2592,
+     "child": 3423,
+     "heir": 3428
+    },
+    "renown": {
+     "talked": 193,
+     "song": 770,
+     "two": 843,
+     "three": 3165
+    },
+    "wealth": {
+     "hundred": 713,
+     "home": 2592
+    }
+   },
+   "reached": 3428,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    1753
+   ],
+   "causes": {
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 640,
+    "other": 58,
+    "people": 1065,
+    "moving": 2813,
+    "earning": 153,
+    "body": 159,
+    "fighting": 112
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 14,
+    "failed": 46,
+    "trap": 3,
+    "sick": 2,
+    "kill": 17,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 73366
+  },
+  {
+   "seed": "r12-lineage-10",
+   "destiny": "lineage",
+   "botSeed": 1201048,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 7,
+     "married": 1034,
+     "child": 1838,
+     "heir": 1838
+    },
+    "renown": {
+     "talked": 75,
+     "song": 648,
+     "two": 1196,
+     "three": 1611
+    },
+    "wealth": {
+     "home": 1034,
+     "hundred": 1587
+    }
+   },
+   "reached": 1838,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    1032,
+    1658,
+    1888,
+    2447,
+    2600
+   ],
+   "causes": {
+    "grave chill": 1,
+    "to a void raider": 1,
+    "to a wolf": 2,
+    "to a drowned sailor": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 699,
+    "other": 53,
+    "people": 799,
+    "moving": 3007,
+    "earning": 156,
+    "fighting": 139,
+    "body": 147
+   },
+   "tapped": 4998,
+   "after": {
+    "death": 3,
+    "quest": 27,
+    "trap": 8,
+    "failed": 66,
+    "kill": 15,
+    "child": 1,
+    "grown": 1,
+    "sick": 1
+   },
+   "failures": [],
+   "ms": 73584
+  },
+  {
+   "seed": "r12-lineage-11",
+   "destiny": "lineage",
+   "botSeed": 1201149,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 13,
+     "married": 3440,
+     "child": 4289,
+     "heir": 4531
+    },
+    "renown": {
+     "talked": 162,
+     "song": 737,
+     "two": 1164,
+     "three": 4017
+    },
+    "wealth": {
+     "home": 3440
+    }
+   },
+   "reached": 4531,
+   "stalled": null,
+   "deaths": 8,
+   "deathTurns": [
+    837,
+    2134,
+    2273,
+    2307,
+    3094,
+    3438,
+    3906,
+    4691
+   ],
+   "causes": {
+    "to a rogue drone": 1,
+    "thirst": 2,
+    "the hot zone": 2,
+    "hunger": 1,
+    "to a xeno stalker": 1,
+    "to a harpy": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 617,
+    "other": 40,
+    "people": 643,
+    "moving": 3150,
+    "earning": 127,
+    "fighting": 218,
+    "body": 205
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 3,
+    "kill": 6,
+    "failed": 7,
+    "trap": 2,
+    "death": 1,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 56429
+  },
+  {
+   "seed": "r12-lineage-12",
+   "destiny": "lineage",
+   "botSeed": 1201250,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 13,
+     "married": 668,
+     "child": 1406,
+     "heir": 1406
+    },
+    "renown": {
+     "talked": 29,
+     "song": 602,
+     "two": 1246,
+     "three": 3864
+    },
+    "wealth": {
+     "home": 668,
+     "hundred": 2557
+    }
+   },
+   "reached": 1406,
+   "stalled": null,
+   "deaths": 6,
+   "deathTurns": [
+    1204,
+    1758,
+    2691,
+    4118,
+    4438,
+    4525
+   ],
+   "causes": {
+    "hunger": 1,
+    "to a drowned sailor": 1,
+    "the hot zone": 1,
+    "to a goblin": 1,
+    "to a void raider": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 625,
+    "other": 65,
+    "people": 557,
+    "moving": 3278,
+    "body": 158,
+    "earning": 156,
+    "fighting": 161
+   },
+   "tapped": 4998,
+   "after": {
+    "cure": 3,
+    "quest": 34,
+    "sick": 2,
+    "body": 1,
+    "past": 2,
+    "kill": 49,
+    "failed": 62,
+    "death": 5,
+    "trap": 6,
+    "child": 2,
+    "ecology": 5,
+    "grown": 1
+   },
+   "failures": [],
+   "ms": 57774
+  },
+  {
+   "seed": "r12-lineage-13",
+   "destiny": "lineage",
+   "botSeed": 1201351,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 7,
+     "married": 1993,
+     "child": 2848,
+     "heir": 2883
+    },
+    "renown": {
+     "talked": 125,
+     "song": 697,
+     "two": 787,
+     "three": 3654
+    },
+    "wealth": {
+     "home": 1993,
+     "hundred": 4715
+    }
+   },
+   "reached": 2883,
+   "stalled": null,
+   "deaths": 24,
+   "deathTurns": [
+    153,
+    1078,
+    1429,
+    1812,
+    1841,
+    1871,
+    1899,
+    1988,
+    2015,
+    2041,
+    2076,
+    2104,
+    2134,
+    2160,
+    2184,
+    2243,
+    2273,
+    2299,
+    2325,
+    2352,
+    2378,
+    2478,
+    2846,
+    4894
+   ],
+   "causes": {
+    "to a rad rat": 1,
+    "to a void raider": 1,
+    "thirst": 1,
+    "radiation": 18,
+    "to a raider": 1,
+    "wild magic": 1,
+    "to a goblin": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 512,
+    "other": 53,
+    "people": 538,
+    "moving": 3489,
+    "fighting": 140,
+    "earning": 102,
+    "body": 166
+   },
+   "tapped": 4998,
+   "after": {
+    "body": 1,
+    "cure": 1,
+    "quest": 16,
+    "kill": 8,
+    "discover": 1,
+    "failed": 13,
+    "child": 1,
+    "grown": 1,
+    "trap": 2,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 68017
+  },
+  {
+   "seed": "r12-lineage-14",
+   "destiny": "lineage",
+   "botSeed": 1201452,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 12
+    },
+    "renown": {
+     "talked": 113,
+     "song": 692,
+     "two": 1576
+    },
+    "wealth": {
+     "hundred": 3493
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 1,
+   "deathTurns": [
+    4570
+   ],
+   "causes": {
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 678,
+    "other": 50,
+    "people": 940,
+    "moving": 2915,
+    "earning": 147,
+    "body": 136,
+    "fighting": 134
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 73277
+  },
+  {
+   "seed": "r12-lineage-15",
+   "destiny": "lineage",
+   "botSeed": 1201553,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 12,
+     "married": 4575
+    },
+    "renown": {
+     "talked": 25,
+     "song": 600,
+     "two": 962
+    },
+    "wealth": {
+     "hundred": 275,
+     "home": 4575
+    }
+   },
+   "reached": null,
+   "stalled": "child",
+   "deaths": 2,
+   "deathTurns": [
+    646,
+    3616
+   ],
+   "causes": {
+    "to a rad rat": 1,
+    "to a glow roach": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 811,
+    "other": 69,
+    "people": 989,
+    "moving": 2633,
+    "fighting": 192,
+    "body": 139,
+    "earning": 167
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 64924
+  },
+  {
+   "seed": "r12-lineage-16",
+   "destiny": "lineage",
+   "botSeed": 1201654,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 13,
+     "married": 3296,
+     "child": 4142,
+     "heir": 4142
+    },
+    "renown": {
+     "talked": 37,
+     "song": 615,
+     "two": 615,
+     "three": 3873
+    },
+    "wealth": {
+     "hundred": 2866,
+     "home": 3296
+    }
+   },
+   "reached": 4142,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    3240,
+    4000
+   ],
+   "causes": {
+    "to a harpy": 1,
+    "radiation": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 771,
+    "other": 60,
+    "people": 1007,
+    "moving": 2637,
+    "earning": 176,
+    "fighting": 181,
+    "body": 168
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 9,
+    "failed": 14,
+    "quest": 8,
+    "trap": 3
+   },
+   "failures": [],
+   "ms": 65266
+  },
+  {
+   "seed": "r12-lineage-17",
+   "destiny": "lineage",
+   "botSeed": 1201755,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 13
+    },
+    "renown": {
+     "talked": 34,
+     "song": 610,
+     "two": 1981
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 6,
+   "deathTurns": [
+    1204,
+    1375,
+    1443,
+    2341,
+    2822,
+    3252
+   ],
+   "causes": {
+    "hunger": 1,
+    "to a drowned sailor": 2,
+    "grave chill": 1,
+    "bitter cold": 1,
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 552,
+    "other": 60,
+    "people": 551,
+    "moving": 3496,
+    "earning": 111,
+    "fighting": 107,
+    "body": 123
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 51794
+  },
+  {
+   "seed": "r12-lineage-18",
+   "destiny": "lineage",
+   "botSeed": 1201856,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 13,
+     "married": 2995,
+     "child": 3855,
+     "heir": 3968
+    },
+    "renown": {
+     "talked": 229,
+     "song": 802,
+     "two": 1587
+    },
+    "wealth": {
+     "hundred": 1000,
+     "home": 2995
+    }
+   },
+   "reached": 3968,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    1307,
+    3963,
+    4178,
+    4352,
+    4677
+   ],
+   "causes": {
+    "grave chill": 1,
+    "radiation": 3,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 582,
+    "other": 38,
+    "people": 923,
+    "moving": 3045,
+    "earning": 129,
+    "body": 128,
+    "fighting": 155
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 8,
+    "death": 3,
+    "sick": 1,
+    "kill": 3,
+    "quest": 4
+   },
+   "failures": [],
+   "ms": 52741
+  },
+  {
+   "seed": "r12-lineage-19",
+   "destiny": "lineage",
+   "botSeed": 1201957,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8
+    },
+    "renown": {
+     "talked": 82,
+     "song": 659,
+     "two": 1223
+    },
+    "wealth": {
+     "hundred": 4138
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 4,
+   "deathTurns": [
+    357,
+    802,
+    2055,
+    4202
+   ],
+   "causes": {
+    "to a rad rat": 1,
+    "to a void raider": 2,
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 626,
+    "other": 93,
+    "people": 725,
+    "moving": 3012,
+    "earning": 143,
+    "body": 184,
+    "fighting": 217
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 46769
+  },
+  {
+   "seed": "r12-lineage-2",
+   "destiny": "lineage",
+   "botSeed": 1200240,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8
+    },
+    "renown": {
+     "talked": 76,
+     "song": 654,
+     "two": 832,
+     "three": 3499
+    },
+    "wealth": {
+     "hundred": 1068
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 3,
+   "deathTurns": [
+    1841,
+    2689,
+    4642
+   ],
+   "causes": {
+    "to a wolf": 2,
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 703,
+    "other": 31,
+    "people": 910,
+    "moving": 2829,
+    "earning": 153,
+    "body": 183,
+    "fighting": 191
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 58501
+  },
+  {
+   "seed": "r12-lineage-3",
+   "destiny": "lineage",
+   "botSeed": 1200341,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 13,
+     "married": 1702,
+     "child": 2559,
+     "heir": 2559
+    },
+    "renown": {
+     "talked": 130,
+     "song": 706,
+     "two": 1360,
+     "three": 4669
+    },
+    "wealth": {
+     "hundred": 863,
+     "home": 1702
+    }
+   },
+   "reached": 2559,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1196,
+    1416
+   ],
+   "causes": {
+    "to a runaway automaton": 1,
+    "to a scrap crawler": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 733,
+    "other": 85,
+    "people": 940,
+    "moving": 2628,
+    "fighting": 200,
+    "earning": 178,
+    "body": 236
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 31,
+    "quest": 23,
+    "kill": 19,
+    "trap": 9,
+    "sick": 1,
+    "cure": 1,
+    "body": 1,
+    "child": 1,
+    "grown": 1
+   },
+   "failures": [],
+   "ms": 66569
+  },
+  {
+   "seed": "r12-lineage-4",
+   "destiny": "lineage",
+   "botSeed": 1200442,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 12
+    },
+    "renown": {
+     "talked": 23,
+     "song": 599,
+     "two": 728,
+     "three": 1697
+    },
+    "wealth": {
+     "hundred": 481
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 4,
+   "deathTurns": [
+    735,
+    1715,
+    3298,
+    4994
+   ],
+   "causes": {
+    "to a rogue drone": 1,
+    "hunger": 1,
+    "bog gas": 1,
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 697,
+    "other": 72,
+    "people": 871,
+    "moving": 2553,
+    "earning": 334,
+    "body": 266,
+    "fighting": 207
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 50842
+  },
+  {
+   "seed": "r12-lineage-5",
+   "destiny": "lineage",
+   "botSeed": 1200543,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8,
+     "married": 2559,
+     "child": 3424,
+     "heir": 3424
+    },
+    "renown": {
+     "talked": 62,
+     "song": 636,
+     "two": 986,
+     "three": 3136
+    },
+    "wealth": {
+     "hundred": 1861,
+     "home": 2559
+    }
+   },
+   "reached": 3424,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    594,
+    979
+   ],
+   "causes": {
+    "thirst": 1,
+    "radiation": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 508,
+    "other": 53,
+    "people": 620,
+    "moving": 3483,
+    "earning": 114,
+    "fighting": 102,
+    "body": 120
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 35,
+    "quest": 21,
+    "sick": 1,
+    "kill": 15,
+    "cure": 1,
+    "trap": 4
+   },
+   "failures": [],
+   "ms": 88848
+  },
+  {
+   "seed": "r12-lineage-6",
+   "destiny": "lineage",
+   "botSeed": 1200644,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8
+    },
+    "renown": {
+     "talked": 107,
+     "song": 682,
+     "two": 1023
+    },
+    "wealth": {
+     "hundred": 4468
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 6,
+   "deathTurns": [
+    246,
+    2584,
+    3056,
+    3591,
+    4279,
+    4594
+   ],
+   "causes": {
+    "radiation": 1,
+    "to a rad rat": 1,
+    "to a rogue drone": 2,
+    "hunger": 1,
+    "the hot zone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 665,
+    "other": 50,
+    "people": 833,
+    "moving": 2872,
+    "fighting": 169,
+    "earning": 168,
+    "body": 243
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 56486
+  },
+  {
+   "seed": "r12-lineage-7",
+   "destiny": "lineage",
+   "botSeed": 1200745,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8
+    },
+    "renown": {
+     "talked": 47,
+     "song": 621,
+     "two": 1156,
+     "three": 3770
+    },
+    "wealth": {
+     "hundred": 1273
+    }
+   },
+   "reached": null,
+   "stalled": "married",
+   "deaths": 3,
+   "deathTurns": [
+    684,
+    3901,
+    4866
+   ],
+   "causes": {
+    "to a rogue drone": 1,
+    "to a xeno stalker": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 614,
+    "other": 39,
+    "people": 746,
+    "moving": 2965,
+    "earning": 139,
+    "body": 265,
+    "fighting": 232
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 47964
+  },
+  {
+   "seed": "r12-lineage-8",
+   "destiny": "lineage",
+   "botSeed": 1200846,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 12,
+     "married": 1713,
+     "child": 2559,
+     "heir": 2559
+    },
+    "renown": {
+     "talked": 57,
+     "song": 636,
+     "two": 1054
+    },
+    "wealth": {
+     "hundred": 397,
+     "home": 1713
+    }
+   },
+   "reached": 2559,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 336,
+    "other": 140,
+    "people": 378,
+    "moving": 3663,
+    "earning": 195,
+    "fighting": 157,
+    "body": 131
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 3,
+    "quest": 1,
+    "kill": 4,
+    "child": 1,
+    "grown": 1
+   },
+   "failures": [],
+   "ms": 34784
+  },
+  {
+   "seed": "r12-lineage-9",
+   "destiny": "lineage",
+   "botSeed": 1200947,
+   "turns": 5000,
+   "marks": {
+    "lineage": {
+     "courting": 8,
+     "married": 848,
+     "child": 1694,
+     "heir": 1694
+    },
+    "renown": {
+     "talked": 86,
+     "song": 664,
+     "two": 711,
+     "three": 2508
+    },
+    "wealth": {
+     "home": 848,
+     "hundred": 3374
+    }
+   },
+   "reached": 1694,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    956,
+    2511,
+    3464
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "to a wild boar": 1,
+    "to a serpent man": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 850,
+    "other": 83,
+    "people": 808,
+    "moving": 2613,
+    "earning": 166,
+    "fighting": 254,
+    "body": 226
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 79,
+    "quest": 29,
+    "trap": 8,
+    "kill": 39,
+    "death": 2,
+    "child": 1,
+    "sick": 1,
+    "grown": 1,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 91598
+  },
+  {
+   "seed": "r12-power-0",
+   "destiny": "power",
+   "botSeed": 1200036,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 398,
+     "song": 973,
+     "two": 1396,
+     "three": 4186
+    },
+    "power": {
+     "rank1": 967,
+     "rank2": 3609,
+     "forward": 3609,
+     "rule": 3710
+    },
+    "wealth": {
+     "hundred": 2151
+    }
+   },
+   "reached": 3710,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    2061,
+    3089
+   ],
+   "causes": {
+    "hunger": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 451,
+    "other": 51,
+    "people": 638,
+    "moving": 3572,
+    "earning": 80,
+    "fighting": 89,
+    "body": 119
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 7,
+    "quest": 6,
+    "failed": 12,
+    "trap": 6,
+    "honour": 2
+   },
+   "failures": [],
+   "ms": 105167
+  },
+  {
+   "seed": "r12-power-1",
+   "destiny": "power",
+   "botSeed": 1200137,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 44,
+     "song": 622,
+     "two": 1318,
+     "three": 2380
+    },
+    "power": {
+     "rank1": 1015,
+     "rank2": 1802,
+     "rank3": 1804,
+     "forward": 1804,
+     "rule": 2850
+    },
+    "wealth": {
+     "hundred": 1728
+    }
+   },
+   "reached": 2850,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    660,
+    3524
+   ],
+   "causes": {
+    "grave chill": 1,
+    "to a sabre cat": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 295,
+    "other": 37,
+    "people": 305,
+    "moving": 4038,
+    "fighting": 77,
+    "earning": 134,
+    "body": 114
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 17,
+    "ecology": 3,
+    "quest": 10,
+    "death": 1,
+    "honour": 4,
+    "failed": 17,
+    "sick": 1,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 53302
+  },
+  {
+   "seed": "r12-power-10",
+   "destiny": "power",
+   "botSeed": 1201046,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 15,
+     "song": 586,
+     "two": 766
+    },
+    "power": {
+     "rank1": 1168
+    },
+    "wealth": {
+     "hundred": 2163
+    }
+   },
+   "reached": null,
+   "stalled": "rank2",
+   "deaths": 4,
+   "deathTurns": [
+    1688,
+    3236,
+    4540,
+    4696
+   ],
+   "causes": {
+    "to a rogue drone": 1,
+    "to a wolf": 2,
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 565,
+    "other": 57,
+    "people": 511,
+    "moving": 3410,
+    "earning": 130,
+    "fighting": 171,
+    "body": 156
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 61258
+  },
+  {
+   "seed": "r12-power-11",
+   "destiny": "power",
+   "botSeed": 1201147,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 13,
+     "song": 593,
+     "two": 1818,
+     "three": 2164
+    },
+    "power": {
+     "rank1": 1242,
+     "rank2": 1310,
+     "forward": 1314,
+     "rule": 2418
+    },
+    "wealth": {
+     "hundred": 1356
+    }
+   },
+   "reached": 2418,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    2796
+   ],
+   "causes": {
+    "to a drowned sailor": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 425,
+    "other": 54,
+    "people": 486,
+    "moving": 3680,
+    "earning": 106,
+    "fighting": 113,
+    "body": 136
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 15,
+    "quest": 20,
+    "trap": 3,
+    "death": 1,
+    "honour": 4,
+    "failed": 29,
+    "sick": 3,
+    "cure": 3
+   },
+   "failures": [],
+   "ms": 94422
+  },
+  {
+   "seed": "r12-power-12",
+   "destiny": "power",
+   "botSeed": 1201248,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 205,
+     "song": 777,
+     "two": 875,
+     "three": 2126
+    },
+    "power": {
+     "rank1": 1461,
+     "rank2": 1545,
+     "forward": 1549,
+     "rule": 2848
+    },
+    "wealth": {
+     "hundred": 4140
+    }
+   },
+   "reached": 2848,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    1302,
+    2223,
+    2316,
+    3647
+   ],
+   "causes": {
+    "to a feral ghoul": 1,
+    "to a glow roach": 1,
+    "to a wild boar": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 647,
+    "other": 70,
+    "people": 468,
+    "moving": 3340,
+    "earning": 100,
+    "body": 193,
+    "fighting": 182
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 25,
+    "kill": 16,
+    "quest": 8,
+    "sick": 3,
+    "death": 1,
+    "honour": 2,
+    "trap": 7,
+    "body": 1,
+    "cure": 2
+   },
+   "failures": [],
+   "ms": 56646
+  },
+  {
+   "seed": "r12-power-13",
+   "destiny": "power",
+   "botSeed": 1201349,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 20,
+     "song": 601,
+     "two": 619,
+     "three": 2637
+    },
+    "power": {
+     "rank1": 43
+    },
+    "wealth": {
+     "hundred": 2380
+    }
+   },
+   "reached": null,
+   "stalled": "rank2",
+   "deaths": 5,
+   "deathTurns": [
+    1029,
+    1358,
+    1461,
+    2762,
+    3264
+   ],
+   "causes": {
+    "thirst": 1,
+    "bitter cold": 1,
+    "to a scrap crawler": 1,
+    "to a rogue drone": 1,
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 506,
+    "other": 57,
+    "people": 579,
+    "moving": 3443,
+    "earning": 118,
+    "fighting": 143,
+    "body": 154
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 57074
+  },
+  {
+   "seed": "r12-power-14",
+   "destiny": "power",
+   "botSeed": 1201450,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 339,
+     "song": 913,
+     "two": 1009,
+     "three": 1801
+    },
+    "power": {
+     "rank1": 1225
+    },
+    "wealth": {
+     "hundred": 1779
+    }
+   },
+   "reached": null,
+   "stalled": "rank2",
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 510,
+    "other": 45,
+    "people": 698,
+    "moving": 3297,
+    "earning": 128,
+    "fighting": 170,
+    "body": 152
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 78842
+  },
+  {
+   "seed": "r12-power-15",
+   "destiny": "power",
+   "botSeed": 1201551,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 252,
+     "song": 826,
+     "two": 863,
+     "three": 4110
+    },
+    "power": {
+     "rank1": 3534,
+     "rank2": 3907,
+     "forward": 3907
+    },
+    "wealth": {
+     "hundred": 4898
+    }
+   },
+   "reached": null,
+   "stalled": "rule",
+   "deaths": 4,
+   "deathTurns": [
+    689,
+    1364,
+    2158,
+    2419
+   ],
+   "causes": {
+    "to a rad rat": 1,
+    "the hot zone": 1,
+    "thirst": 1,
+    "bog gas": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 500,
+    "other": 64,
+    "people": 470,
+    "moving": 3591,
+    "earning": 113,
+    "fighting": 130,
+    "body": 132
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 47309
+  },
+  {
+   "seed": "r12-power-16",
+   "destiny": "power",
+   "botSeed": 1201652,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 104,
+     "song": 682,
+     "two": 1013,
+     "three": 1717
+    },
+    "power": {
+     "rank1": 440,
+     "rank2": 667,
+     "forward": 1143,
+     "rule": 2848
+    },
+    "wealth": {
+     "hundred": 3690
+    }
+   },
+   "reached": 2848,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 282,
+    "other": 30,
+    "people": 418,
+    "moving": 3912,
+    "earning": 94,
+    "fighting": 100,
+    "body": 164
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 13,
+    "kill": 11,
+    "honour": 2,
+    "failed": 20,
+    "body": 1,
+    "sick": 1
+   },
+   "failures": [],
+   "ms": 83535
+  },
+  {
+   "seed": "r12-power-17",
+   "destiny": "power",
+   "botSeed": 1201753,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 21,
+     "song": 599,
+     "two": 955
+    },
+    "power": {
+     "rank1": 377,
+     "rank2": 931
+    },
+    "wealth": {
+     "hundred": 1598
+    }
+   },
+   "reached": null,
+   "stalled": "rank3",
+   "deaths": 3,
+   "deathTurns": [
+    98,
+    3178,
+    3631
+   ],
+   "causes": {
+    "to a rogue drone": 1,
+    "radiation": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 486,
+    "other": 69,
+    "people": 422,
+    "moving": 3621,
+    "earning": 103,
+    "body": 159,
+    "fighting": 140
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 54762
+  },
+  {
+   "seed": "r12-power-18",
+   "destiny": "power",
+   "botSeed": 1201854,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 151,
+     "song": 725,
+     "two": 1197,
+     "three": 3024
+    },
+    "power": {
+     "rank1": 622
+    }
+   },
+   "reached": null,
+   "stalled": "rank2",
+   "deaths": 2,
+   "deathTurns": [
+    601,
+    4539
+   ],
+   "causes": {
+    "bitter cold": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 397,
+    "other": 38,
+    "people": 337,
+    "moving": 3934,
+    "fighting": 103,
+    "earning": 80,
+    "body": 111
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 42116
+  },
+  {
+   "seed": "r12-power-19",
+   "destiny": "power",
+   "botSeed": 1201955,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 14,
+     "song": 587
+    }
+   },
+   "reached": null,
+   "stalled": "rank1",
+   "deaths": 14,
+   "deathTurns": [
+    405,
+    796,
+    1187,
+    1578,
+    1945,
+    2294,
+    2644,
+    2997,
+    3362,
+    3709,
+    4006,
+    4289,
+    4588,
+    4856
+   ],
+   "causes": {
+    "cold": 1,
+    "radiation": 10,
+    "hunger": 3
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 40,
+    "other": 17,
+    "people": 17,
+    "moving": 4799,
+    "body": 126,
+    "fighting": 1
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 15238
+  },
+  {
+   "seed": "r12-power-2",
+   "destiny": "power",
+   "botSeed": 1200238,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 20,
+     "song": 599,
+     "two": 1140,
+     "three": 1730
+    },
+    "power": {
+     "rank1": 561,
+     "rank2": 563,
+     "forward": 563,
+     "rule": 1261
+    },
+    "wealth": {
+     "hundred": 2413
+    }
+   },
+   "reached": 1261,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    2658
+   ],
+   "causes": {
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 420,
+    "other": 48,
+    "people": 480,
+    "moving": 3670,
+    "earning": 95,
+    "fighting": 143,
+    "body": 144
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 22,
+    "quest": 25,
+    "body": 2,
+    "failed": 49,
+    "honour": 13,
+    "sick": 1,
+    "death": 1,
+    "trap": 2
+   },
+   "failures": [],
+   "ms": 71249
+  },
+  {
+   "seed": "r12-power-3",
+   "destiny": "power",
+   "botSeed": 1200339,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 103,
+     "song": 675,
+     "two": 913,
+     "three": 3417
+    },
+    "power": {
+     "rank1": 2842,
+     "rank2": 2842,
+     "forward": 2846,
+     "rule": 3997
+    }
+   },
+   "reached": 3997,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    228,
+    4846
+   ],
+   "causes": {
+    "to a wild boar": 1,
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 478,
+    "other": 75,
+    "people": 583,
+    "moving": 3439,
+    "fighting": 139,
+    "body": 153,
+    "earning": 133
+   },
+   "tapped": 4998,
+   "after": {
+    "trap": 11,
+    "failed": 20,
+    "kill": 8,
+    "quest": 6,
+    "sick": 3,
+    "cure": 2,
+    "honour": 1,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 78484
+  },
+  {
+   "seed": "r12-power-4",
+   "destiny": "power",
+   "botSeed": 1200440,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 104,
+     "song": 676,
+     "two": 712,
+     "three": 1481
+    },
+    "power": {
+     "rank1": 347,
+     "rank2": 904,
+     "forward": 904
+    }
+   },
+   "reached": null,
+   "stalled": "rule",
+   "deaths": 4,
+   "deathTurns": [
+    228,
+    2426,
+    2547,
+    4226
+   ],
+   "causes": {
+    "to a wolf": 2,
+    "to a goblin": 1,
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 404,
+    "other": 45,
+    "people": 392,
+    "moving": 3659,
+    "earning": 89,
+    "fighting": 176,
+    "body": 235
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 53567
+  },
+  {
+   "seed": "r12-power-5",
+   "destiny": "power",
+   "botSeed": 1200541,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 31,
+     "song": 600,
+     "two": 672,
+     "three": 3372
+    },
+    "power": {
+     "rank1": 2792,
+     "rank2": 4228,
+     "forward": 4228
+    }
+   },
+   "reached": null,
+   "stalled": "rule",
+   "deaths": 3,
+   "deathTurns": [
+    95,
+    1473,
+    3500
+   ],
+   "causes": {
+    "radiation": 1,
+    "to a clockwork hound": 1,
+    "to a wolf": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 499,
+    "other": 40,
+    "people": 414,
+    "moving": 3683,
+    "earning": 103,
+    "fighting": 128,
+    "body": 133
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 81307
+  },
+  {
+   "seed": "r12-power-6",
+   "destiny": "power",
+   "botSeed": 1200642,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 21,
+     "song": 595,
+     "two": 827,
+     "three": 1402
+    },
+    "power": {
+     "rank1": 249,
+     "rank2": 1039,
+     "forward": 1039,
+     "rule": 1408
+    },
+    "wealth": {
+     "hundred": 4241
+    }
+   },
+   "reached": 1408,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    1686,
+    1884,
+    3640
+   ],
+   "causes": {
+    "bog gas": 2,
+    "to a rad rat": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 422,
+    "other": 47,
+    "people": 510,
+    "moving": 3667,
+    "fighting": 100,
+    "earning": 123,
+    "body": 131
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 41,
+    "death": 3,
+    "kill": 14,
+    "body": 2,
+    "quest": 21,
+    "honour": 2,
+    "trap": 1
+   },
+   "failures": [],
+   "ms": 113010
+  },
+  {
+   "seed": "r12-power-7",
+   "destiny": "power",
+   "botSeed": 1200743,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 101,
+     "song": 674,
+     "two": 769,
+     "three": 1484
+    },
+    "power": {
+     "rank1": 910,
+     "rank2": 2611,
+     "forward": 4457
+    }
+   },
+   "reached": null,
+   "stalled": "rule",
+   "deaths": 1,
+   "deathTurns": [
+    2318
+   ],
+   "causes": {
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 392,
+    "other": 78,
+    "people": 678,
+    "moving": 3534,
+    "body": 134,
+    "earning": 90,
+    "fighting": 94
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 57350
+  },
+  {
+   "seed": "r12-power-8",
+   "destiny": "power",
+   "botSeed": 1200844,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 14,
+     "song": 591,
+     "two": 603,
+     "three": 873
+    },
+    "power": {
+     "rank1": 292,
+     "rank2": 2517,
+     "forward": 4771
+    },
+    "wealth": {
+     "hundred": 404
+    }
+   },
+   "reached": null,
+   "stalled": "rule",
+   "deaths": 2,
+   "deathTurns": [
+    464,
+    1916
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 535,
+    "other": 48,
+    "people": 832,
+    "moving": 3194,
+    "fighting": 97,
+    "earning": 134,
+    "body": 160
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 62115
+  },
+  {
+   "seed": "r12-power-9",
+   "destiny": "power",
+   "botSeed": 1200945,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 32,
+     "song": 605,
+     "two": 1979
+    },
+    "power": {
+     "rank1": 1569,
+     "rank2": 2897
+    }
+   },
+   "reached": null,
+   "stalled": "rank3",
+   "deaths": 2,
+   "deathTurns": [
+    4293,
+    4981
+   ],
+   "causes": {
+    "to a raider": 1,
+    "grave chill": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 351,
+    "other": 32,
+    "people": 363,
+    "moving": 3943,
+    "fighting": 113,
+    "earning": 83,
+    "body": 115
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 49172
+  },
+  {
+   "seed": "r12-renown-0",
+   "destiny": "renown",
+   "botSeed": 1200040,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 25,
+     "song": 599,
+     "two": 639
+    },
+    "artistry": {
+     "made": 25,
+     "fine": 2250
+    }
+   },
+   "reached": null,
+   "stalled": "three",
+   "deaths": 8,
+   "deathTurns": [
+    81,
+    1409,
+    1587,
+    2240,
+    2491,
+    3200,
+    4275,
+    4684
+   ],
+   "causes": {
+    "to a rad rat": 1,
+    "hunger": 1,
+    "to a wolf": 1,
+    "to a drowned sailor": 2,
+    "to a void raider": 1,
+    "to a cave spider": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 798,
+    "other": 73,
+    "people": 727,
+    "moving": 2791,
+    "earning": 170,
+    "making": 25,
+    "fighting": 176,
+    "body": 240
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 69557
+  },
+  {
+   "seed": "r12-renown-1",
+   "destiny": "renown",
+   "botSeed": 1200141,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 589,
+     "two": 643,
+     "three": 1224
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 840
+    },
+    "wealth": {
+     "hundred": 1434
+    }
+   },
+   "reached": 1224,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    2484,
+    2812,
+    3323,
+    4205,
+    4252
+   ],
+   "causes": {
+    "grave chill": 1,
+    "wild magic": 2,
+    "to a drowned sailor": 1,
+    "to a wolf": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 587,
+    "other": 69,
+    "people": 744,
+    "making": 29,
+    "moving": 3104,
+    "earning": 143,
+    "fighting": 171,
+    "body": 153
+   },
+   "tapped": 4998,
+   "after": {
+    "sick": 3,
+    "quest": 27,
+    "cure": 3,
+    "kill": 23,
+    "art": 20,
+    "failed": 59,
+    "trap": 4,
+    "death": 5
+   },
+   "failures": [],
+   "ms": 69992
+  },
+  {
+   "seed": "r12-renown-10",
+   "destiny": "renown",
+   "botSeed": 1201050,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 587,
+     "two": 707,
+     "three": 2652
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 2704
+    },
+    "wealth": {
+     "hundred": 2076
+    }
+   },
+   "reached": 2652,
+   "stalled": null,
+   "deaths": 6,
+   "deathTurns": [
+    1896,
+    2642,
+    2971,
+    3051,
+    3200,
+    4933
+   ],
+   "causes": {
+    "radiation": 1,
+    "to a void raider": 2,
+    "to a rogue drone": 2,
+    "to a rad rat": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 624,
+    "other": 35,
+    "people": 813,
+    "making": 29,
+    "moving": 2961,
+    "earning": 152,
+    "fighting": 174,
+    "body": 212
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 12,
+    "kill": 13,
+    "art": 16,
+    "failed": 41,
+    "death": 4,
+    "trap": 1,
+    "sick": 1
+   },
+   "failures": [],
+   "ms": 75286
+  },
+  {
+   "seed": "r12-renown-11",
+   "destiny": "renown",
+   "botSeed": 1201151,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 40,
+     "song": 618,
+     "two": 697,
+     "three": 2083
+    },
+    "artistry": {
+     "made": 40,
+     "fine": 1600
+    },
+    "wealth": {
+     "hundred": 1538
+    }
+   },
+   "reached": 2083,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    3151
+   ],
+   "causes": {
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 572,
+    "other": 64,
+    "people": 877,
+    "moving": 3008,
+    "making": 29,
+    "earning": 133,
+    "body": 171,
+    "fighting": 146
+   },
+   "tapped": 4998,
+   "after": {
+    "art": 18,
+    "failed": 46,
+    "kill": 20,
+    "trap": 6,
+    "cure": 2,
+    "quest": 11,
+    "ecology": 8,
+    "death": 1,
+    "sick": 1
+   },
+   "failures": [],
+   "ms": 120904
+  },
+  {
+   "seed": "r12-renown-12",
+   "destiny": "renown",
+   "botSeed": 1201252,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 91,
+     "song": 664,
+     "two": 766,
+     "three": 1062
+    },
+    "artistry": {
+     "made": 91,
+     "fine": 1097,
+     "skill4": 4909
+    },
+    "wealth": {
+     "hundred": 628
+    }
+   },
+   "reached": 1062,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    813,
+    1526,
+    3025
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "to a feral ghoul": 1,
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 744,
+    "other": 52,
+    "people": 756,
+    "moving": 2830,
+    "earning": 156,
+    "making": 32,
+    "fighting": 248,
+    "body": 182
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 31,
+    "art": 25,
+    "kill": 51,
+    "failed": 75,
+    "death": 2,
+    "body": 2,
+    "sick": 5,
+    "cure": 5,
+    "trap": 10
+   },
+   "failures": [],
+   "ms": 89098
+  },
+  {
+   "seed": "r12-renown-13",
+   "destiny": "renown",
+   "botSeed": 1201353,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 19,
+     "song": 593,
+     "two": 635,
+     "three": 1156
+    },
+    "artistry": {
+     "made": 56,
+     "fine": 1135
+    },
+    "wealth": {
+     "hundred": 3962
+    }
+   },
+   "reached": 1156,
+   "stalled": null,
+   "deaths": 5,
+   "deathTurns": [
+    953,
+    1626,
+    2175,
+    3742,
+    4297
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "wild magic": 1,
+    "to a void raider": 1,
+    "to a clockwork hound": 1,
+    "to a drowned sailor": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 759,
+    "other": 34,
+    "people": 620,
+    "moving": 2975,
+    "body": 205,
+    "making": 28,
+    "earning": 150,
+    "fighting": 229
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 31,
+    "kill": 45,
+    "art": 19,
+    "failed": 60,
+    "sick": 1,
+    "death": 4,
+    "ecology": 1,
+    "cure": 1,
+    "trap": 1
+   },
+   "failures": [],
+   "ms": 66418
+  },
+  {
+   "seed": "r12-renown-14",
+   "destiny": "renown",
+   "botSeed": 1201454,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 14,
+     "song": 588,
+     "two": 604,
+     "three": 1811
+    },
+    "artistry": {
+     "made": 30,
+     "fine": 1034
+    },
+    "wealth": {
+     "hundred": 1139
+    }
+   },
+   "reached": 1811,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    3050,
+    3519
+   ],
+   "causes": {
+    "to a harpy": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 545,
+    "other": 59,
+    "people": 553,
+    "moving": 3352,
+    "making": 20,
+    "earning": 128,
+    "body": 174,
+    "fighting": 169
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 38,
+    "failed": 27,
+    "quest": 13,
+    "art": 10,
+    "death": 2,
+    "sick": 2,
+    "ecology": 5,
+    "cure": 2,
+    "trap": 7
+   },
+   "failures": [],
+   "ms": 64994
+  },
+  {
+   "seed": "r12-renown-15",
+   "destiny": "renown",
+   "botSeed": 1201555,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 7,
+     "song": 585,
+     "two": 764
+    },
+    "artistry": {
+     "made": 7,
+     "fine": 1415
+    },
+    "wealth": {
+     "hundred": 3949
+    }
+   },
+   "reached": null,
+   "stalled": "three",
+   "deaths": 6,
+   "deathTurns": [
+    1304,
+    1599,
+    2333,
+    2841,
+    3196,
+    4051
+   ],
+   "causes": {
+    "thirst": 1,
+    "to a rad rat": 1,
+    "to a glow roach": 1,
+    "radiation": 1,
+    "to a drowned sailor": 1,
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 683,
+    "other": 46,
+    "people": 697,
+    "making": 28,
+    "moving": 3044,
+    "body": 176,
+    "fighting": 183,
+    "earning": 143
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 60274
+  },
+  {
+   "seed": "r12-renown-16",
+   "destiny": "renown",
+   "botSeed": 1201656,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 589,
+     "two": 679,
+     "three": 1029
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 1042,
+     "skill4": 3959
+    },
+    "wealth": {
+     "hundred": 2029
+    }
+   },
+   "reached": 1029,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1294,
+    1890
+   ],
+   "causes": {
+    "to a raider": 1,
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 727,
+    "other": 74,
+    "people": 681,
+    "making": 31,
+    "moving": 2834,
+    "fighting": 244,
+    "earning": 151,
+    "body": 258
+   },
+   "tapped": 4998,
+   "after": {
+    "sick": 4,
+    "art": 25,
+    "cure": 4,
+    "quest": 42,
+    "kill": 52,
+    "trap": 17,
+    "failed": 77,
+    "death": 2,
+    "body": 1
+   },
+   "failures": [],
+   "ms": 65263
+  },
+  {
+   "seed": "r12-renown-17",
+   "destiny": "renown",
+   "botSeed": 1201757,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 28,
+     "song": 604,
+     "two": 604,
+     "three": 4253
+    },
+    "artistry": {
+     "made": 28,
+     "fine": 134,
+     "skill4": 2436,
+     "masterwork": 3843
+    },
+    "wealth": {
+     "hundred": 616
+    }
+   },
+   "reached": 4253,
+   "stalled": null,
+   "deaths": 6,
+   "deathTurns": [
+    917,
+    1324,
+    1447,
+    2040,
+    2698,
+    4863
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "to a cave spider": 1,
+    "to a drowned sailor": 1,
+    "bitter cold": 1,
+    "to a rogue drone": 1,
+    "to a wyvern": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 634,
+    "other": 69,
+    "people": 544,
+    "moving": 3162,
+    "earning": 126,
+    "making": 29,
+    "fighting": 253,
+    "body": 183
+   },
+   "tapped": 4998,
+   "after": {
+    "art": 3,
+    "failed": 3,
+    "kill": 22,
+    "quest": 2,
+    "ecology": 14,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 68298
+  },
+  {
+   "seed": "r12-renown-18",
+   "destiny": "renown",
+   "botSeed": 1201858,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 27,
+     "song": 598,
+     "two": 641
+    },
+    "artistry": {
+     "made": 66,
+     "fine": 991
+    },
+    "wealth": {
+     "hundred": 586
+    }
+   },
+   "reached": null,
+   "stalled": "three",
+   "deaths": 2,
+   "deathTurns": [
+    2236,
+    3220
+   ],
+   "causes": {
+    "to a feral ghoul": 1,
+    "to a wolf": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 740,
+    "other": 54,
+    "people": 737,
+    "moving": 2903,
+    "fighting": 210,
+    "making": 27,
+    "earning": 164,
+    "body": 165
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 61255
+  },
+  {
+   "seed": "r12-renown-19",
+   "destiny": "renown",
+   "botSeed": 1201959,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 588,
+     "two": 671,
+     "three": 833
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 563
+    },
+    "wealth": {
+     "hundred": 4918
+    }
+   },
+   "reached": 833,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    3093,
+    3391,
+    4805
+   ],
+   "causes": {
+    "to a void raider": 1,
+    "to a raider": 1,
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 594,
+    "other": 68,
+    "people": 909,
+    "making": 32,
+    "moving": 2953,
+    "earning": 114,
+    "fighting": 163,
+    "body": 167
+   },
+   "tapped": 4998,
+   "after": {
+    "art": 26,
+    "sick": 9,
+    "failed": 78,
+    "kill": 41,
+    "cure": 9,
+    "quest": 25,
+    "body": 1,
+    "trap": 10,
+    "death": 3
+   },
+   "failures": [],
+   "ms": 48584
+  },
+  {
+   "seed": "r12-renown-2",
+   "destiny": "renown",
+   "botSeed": 1200242,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 584,
+     "two": 764,
+     "three": 1038
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 1295
+    },
+    "wealth": {
+     "hundred": 2835
+    }
+   },
+   "reached": 1038,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    963,
+    1369,
+    2005,
+    2959
+   ],
+   "causes": {
+    "wild magic": 1,
+    "to a wolf": 1,
+    "hunger": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 2462,
+    "other": 41,
+    "people": 414,
+    "making": 17,
+    "moving": 1695,
+    "earning": 100,
+    "body": 157,
+    "fighting": 114
+   },
+   "tapped": 2961,
+   "after": {
+    "quest": 25,
+    "kill": 21,
+    "failed": 42,
+    "art": 11,
+    "body": 1,
+    "sick": 2,
+    "death": 3,
+    "cure": 1,
+    "trap": 3
+   },
+   "failures": [],
+   "ms": 42814
+  },
+  {
+   "seed": "r12-renown-3",
+   "destiny": "renown",
+   "botSeed": 1200343,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 7,
+     "song": 586,
+     "two": 628,
+     "three": 3471
+    },
+    "artistry": {
+     "made": 7,
+     "fine": 1286
+    },
+    "wealth": {
+     "hundred": 2406
+    }
+   },
+   "reached": 3471,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    343,
+    1248,
+    3370
+   ],
+   "causes": {
+    "to a scrap crawler": 1,
+    "hunger": 1,
+    "to a cave spider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 511,
+    "other": 69,
+    "people": 710,
+    "making": 26,
+    "moving": 3330,
+    "body": 129,
+    "earning": 107,
+    "fighting": 118
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 10,
+    "art": 9,
+    "quest": 6,
+    "kill": 6
+   },
+   "failures": [],
+   "ms": 78490
+  },
+  {
+   "seed": "r12-renown-4",
+   "destiny": "renown",
+   "botSeed": 1200444,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 585,
+     "two": 591,
+     "three": 1164
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 1164,
+     "skill4": 4019,
+     "masterwork": 4667
+    },
+    "wealth": {
+     "hundred": 1164
+    }
+   },
+   "reached": 1164,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    395,
+    838
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "to a drowned sailor": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 647,
+    "other": 78,
+    "people": 846,
+    "making": 30,
+    "moving": 2891,
+    "earning": 156,
+    "fighting": 174,
+    "body": 178
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 62,
+    "trap": 12,
+    "art": 20,
+    "kill": 29,
+    "quest": 32,
+    "sick": 2,
+    "cure": 2,
+    "masterwork": 2
+   },
+   "failures": [],
+   "ms": 78706
+  },
+  {
+   "seed": "r12-renown-5",
+   "destiny": "renown",
+   "botSeed": 1200545,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 8,
+     "song": 589,
+     "two": 745
+    },
+    "artistry": {
+     "made": 8,
+     "fine": 262
+    },
+    "wealth": {
+     "hundred": 1555
+    }
+   },
+   "reached": null,
+   "stalled": "three",
+   "deaths": 6,
+   "deathTurns": [
+    3423,
+    3487,
+    3490,
+    3839,
+    4304,
+    4945
+   ],
+   "causes": {
+    "to a goblin": 1,
+    "to a drowned sailor": 3,
+    "hunger": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 632,
+    "other": 49,
+    "people": 644,
+    "making": 26,
+    "moving": 3129,
+    "earning": 137,
+    "fighting": 204,
+    "body": 179
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 111581
+  },
+  {
+   "seed": "r12-renown-6",
+   "destiny": "renown",
+   "botSeed": 1200646,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 7,
+     "song": 583,
+     "two": 750,
+     "three": 2086
+    },
+    "artistry": {
+     "made": 7,
+     "fine": 1607
+    },
+    "wealth": {
+     "hundred": 1977
+    }
+   },
+   "reached": 2086,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1385,
+    4349
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "to a drowned sailor": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 650,
+    "other": 44,
+    "people": 738,
+    "making": 25,
+    "moving": 3099,
+    "earning": 156,
+    "body": 138,
+    "fighting": 150
+   },
+   "tapped": 4998,
+   "after": {
+    "trap": 7,
+    "failed": 67,
+    "kill": 23,
+    "art": 14,
+    "quest": 37,
+    "sick": 5,
+    "cure": 4,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 88898
+  },
+  {
+   "seed": "r12-renown-7",
+   "destiny": "renown",
+   "botSeed": 1200747,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 95,
+     "song": 668,
+     "two": 680,
+     "three": 2883
+    },
+    "artistry": {
+     "made": 106,
+     "fine": 871
+    },
+    "wealth": {
+     "hundred": 1337
+    }
+   },
+   "reached": 2883,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    466
+   ],
+   "causes": {
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 577,
+    "other": 47,
+    "people": 898,
+    "moving": 2955,
+    "earning": 149,
+    "body": 176,
+    "fighting": 168,
+    "making": 30
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 19,
+    "kill": 25,
+    "art": 10,
+    "sick": 1,
+    "cure": 1,
+    "failed": 37,
+    "trap": 3
+   },
+   "failures": [],
+   "ms": 83545
+  },
+  {
+   "seed": "r12-renown-8",
+   "destiny": "renown",
+   "botSeed": 1200848,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 41,
+     "song": 616,
+     "two": 831
+    },
+    "artistry": {
+     "made": 41,
+     "fine": 114,
+     "skill4": 4629
+    },
+    "wealth": {
+     "hundred": 4934
+    }
+   },
+   "reached": null,
+   "stalled": "three",
+   "deaths": 5,
+   "deathTurns": [
+    1440,
+    1590,
+    1843,
+    2682,
+    2785
+   ],
+   "causes": {
+    "hunger": 1,
+    "grave chill": 2,
+    "to a wolf": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 572,
+    "other": 48,
+    "people": 441,
+    "moving": 3506,
+    "earning": 114,
+    "making": 22,
+    "fighting": 139,
+    "body": 158
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 57860
+  },
+  {
+   "seed": "r12-renown-9",
+   "destiny": "renown",
+   "botSeed": 1200949,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 7,
+     "song": 588,
+     "two": 696,
+     "three": 4222
+    },
+    "artistry": {
+     "made": 7,
+     "fine": 2281,
+     "skill4": 4899
+    },
+    "wealth": {
+     "hundred": 1669
+    }
+   },
+   "reached": 4222,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1153,
+    2447
+   ],
+   "causes": {
+    "hunger": 1,
+    "radiation": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 628,
+    "other": 72,
+    "people": 646,
+    "making": 26,
+    "moving": 3093,
+    "earning": 158,
+    "fighting": 200,
+    "body": 177
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 8,
+    "kill": 8,
+    "art": 3,
+    "quest": 6,
+    "trap": 4
+   },
+   "failures": [],
+   "ms": 55184
+  },
+  {
+   "seed": "r12-skill-0",
+   "destiny": "skill",
+   "botSeed": 1200037,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "way": 80,
+     "apprentice": 432,
+     "journeyman": 432,
+     "master": 1148
+    },
+    "renown": {
+     "talked": 80,
+     "song": 654,
+     "two": 1141
+    },
+    "wealth": {
+     "hundred": 1273
+    }
+   },
+   "reached": 1148,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    3930,
+    4768
+   ],
+   "causes": {
+    "to a wolf": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 803,
+    "other": 67,
+    "people": 881,
+    "earning": 273,
+    "moving": 2523,
+    "body": 208,
+    "fighting": 245
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 95,
+    "quest": 43,
+    "kill": 68,
+    "body": 1,
+    "sick": 8,
+    "cure": 6,
+    "trap": 15,
+    "trade": 3,
+    "death": 2
+   },
+   "failures": [],
+   "ms": 104138
+  },
+  {
+   "seed": "r12-skill-1",
+   "destiny": "skill",
+   "botSeed": 1200138,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 8,
+     "work": 9,
+     "apprentice": 9,
+     "journeyman": 303,
+     "master": 1499
+    },
+    "renown": {
+     "talked": 121,
+     "song": 693,
+     "two": 731,
+     "three": 1408
+    },
+    "wealth": {
+     "hundred": 1443
+    }
+   },
+   "reached": 1499,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    4987
+   ],
+   "causes": {
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 343,
+    "other": 37,
+    "people": 342,
+    "earning": 96,
+    "moving": 3975,
+    "fighting": 85,
+    "body": 122
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 12,
+    "body": 1,
+    "trap": 7,
+    "kill": 15,
+    "failed": 17,
+    "ecology": 2,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 47560
+  },
+  {
+   "seed": "r12-skill-10",
+   "destiny": "skill",
+   "botSeed": 1201047,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 11,
+     "apprentice": 579,
+     "way": 1782,
+     "journeyman": 1944,
+     "master": 1944
+    },
+    "renown": {
+     "talked": 30,
+     "song": 608,
+     "two": 628
+    },
+    "wealth": {
+     "hundred": 1362
+    }
+   },
+   "reached": 1944,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    1608,
+    3881,
+    4220
+   ],
+   "causes": {
+    "to a bog lurker": 1,
+    "to a rad rat": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 623,
+    "other": 38,
+    "people": 645,
+    "moving": 3163,
+    "earning": 175,
+    "fighting": 163,
+    "body": 193
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 30,
+    "quest": 14,
+    "failed": 35,
+    "sick": 1,
+    "death": 2,
+    "cure": 1,
+    "trade": 1,
+    "trap": 3
+   },
+   "failures": [],
+   "ms": 86033
+  },
+  {
+   "seed": "r12-skill-11",
+   "destiny": "skill",
+   "botSeed": 1201148,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "apprentice": 1050,
+     "way": 3582
+    },
+    "renown": {
+     "talked": 77,
+     "song": 654,
+     "two": 3750
+    }
+   },
+   "reached": null,
+   "stalled": "journeyman",
+   "deaths": 5,
+   "deathTurns": [
+    1049,
+    1773,
+    2490,
+    2886,
+    3129
+   ],
+   "causes": {
+    "hunger": 4,
+    "bog gas": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 282,
+    "other": 39,
+    "people": 209,
+    "earning": 198,
+    "moving": 4055,
+    "body": 139,
+    "fighting": 78
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 229196
+  },
+  {
+   "seed": "r12-skill-12",
+   "destiny": "skill",
+   "botSeed": 1201249,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "way": 60,
+     "apprentice": 141,
+     "journeyman": 141,
+     "master": 883
+    },
+    "renown": {
+     "talked": 14,
+     "song": 586,
+     "two": 722,
+     "three": 944
+    },
+    "wealth": {
+     "hundred": 1212
+    }
+   },
+   "reached": 883,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 711,
+    "other": 67,
+    "people": 841,
+    "earning": 211,
+    "moving": 2862,
+    "body": 163,
+    "fighting": 145
+   },
+   "tapped": 4998,
+   "after": {
+    "past": 2,
+    "trap": 8,
+    "kill": 61,
+    "quest": 36,
+    "body": 1,
+    "failed": 77,
+    "trade": 2,
+    "sick": 3,
+    "cure": 2
+   },
+   "failures": [],
+   "ms": 72776
+  },
+  {
+   "seed": "r12-skill-13",
+   "destiny": "skill",
+   "botSeed": 1201350,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "way": 127,
+     "apprentice": 346,
+     "journeyman": 346,
+     "master": 1235
+    },
+    "renown": {
+     "talked": 21,
+     "song": 595,
+     "two": 621,
+     "three": 753
+    },
+    "wealth": {
+     "hundred": 127
+    }
+   },
+   "reached": 1235,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    3064,
+    3919,
+    4288,
+    4686
+   ],
+   "causes": {
+    "thirst": 1,
+    "hunger": 2,
+    "to a scrap crawler": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 566,
+    "other": 46,
+    "people": 588,
+    "earning": 184,
+    "moving": 3298,
+    "body": 157,
+    "fighting": 161
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 52,
+    "quest": 21,
+    "failed": 58,
+    "sick": 2,
+    "cure": 2,
+    "trade": 1,
+    "death": 4,
+    "trap": 2,
+    "ecology": 3
+   },
+   "failures": [],
+   "ms": 71419
+  },
+  {
+   "seed": "r12-skill-14",
+   "destiny": "skill",
+   "botSeed": 1201451,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 12,
+     "work": 59,
+     "apprentice": 288,
+     "journeyman": 288,
+     "master": 3619
+    },
+    "renown": {
+     "talked": 66,
+     "song": 641,
+     "two": 832
+    },
+    "wealth": {
+     "hundred": 1594
+    }
+   },
+   "reached": 3619,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1409,
+    4989
+   ],
+   "causes": {
+    "to a void raider": 1,
+    "the hot zone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 445,
+    "other": 70,
+    "people": 488,
+    "moving": 3534,
+    "earning": 149,
+    "fighting": 128,
+    "body": 186
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 8,
+    "trap": 6,
+    "kill": 12,
+    "trade": 1,
+    "failed": 23,
+    "body": 4,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 65145
+  },
+  {
+   "seed": "r12-skill-15",
+   "destiny": "skill",
+   "botSeed": 1201552,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "apprentice": 774,
+     "way": 964,
+     "journeyman": 1299,
+     "master": 2515
+    },
+    "renown": {
+     "talked": 150,
+     "song": 727,
+     "two": 884
+    },
+    "wealth": {
+     "hundred": 2011
+    }
+   },
+   "reached": 2515,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    1851
+   ],
+   "causes": {
+    "thirst": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 583,
+    "other": 57,
+    "people": 581,
+    "earning": 151,
+    "moving": 3336,
+    "fighting": 105,
+    "body": 187
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 11,
+    "failed": 32,
+    "kill": 32,
+    "trade": 1,
+    "trap": 1
+   },
+   "failures": [],
+   "ms": 83521
+  },
+  {
+   "seed": "r12-skill-16",
+   "destiny": "skill",
+   "botSeed": 1201653,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 57,
+     "way": 366,
+     "apprentice": 1306,
+     "journeyman": 2601,
+     "master": 4895
+    },
+    "renown": {
+     "talked": 67,
+     "song": 636,
+     "two": 1874
+    },
+    "wealth": {
+     "hundred": 1517
+    }
+   },
+   "reached": 4895,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 466,
+    "other": 50,
+    "people": 471,
+    "moving": 3610,
+    "earning": 139,
+    "fighting": 102,
+    "body": 162
+   },
+   "tapped": 4998,
+   "after": {
+    "past": 2,
+    "trap": 1
+   },
+   "failures": [],
+   "ms": 58615
+  },
+  {
+   "seed": "r12-skill-17",
+   "destiny": "skill",
+   "botSeed": 1201754,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 8,
+     "work": 9,
+     "apprentice": 9,
+     "journeyman": 945,
+     "master": 2012
+    },
+    "renown": {
+     "talked": 13,
+     "song": 589,
+     "two": 687
+    },
+    "wealth": {
+     "hundred": 1021
+    }
+   },
+   "reached": 2012,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 472,
+    "other": 50,
+    "people": 934,
+    "earning": 166,
+    "moving": 3138,
+    "fighting": 108,
+    "body": 132
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 39,
+    "quest": 9,
+    "kill": 16,
+    "trap": 9,
+    "trade": 2
+   },
+   "failures": [],
+   "ms": 79097
+  },
+  {
+   "seed": "r12-skill-18",
+   "destiny": "skill",
+   "botSeed": 1201855,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 8,
+     "work": 9,
+     "apprentice": 9,
+     "journeyman": 719,
+     "master": 1584
+    },
+    "renown": {
+     "talked": 18,
+     "song": 591,
+     "two": 660,
+     "three": 840
+    },
+    "wealth": {
+     "hundred": 719
+    }
+   },
+   "reached": 1584,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    637,
+    1006
+   ],
+   "causes": {
+    "to a black dog": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 480,
+    "other": 42,
+    "people": 744,
+    "earning": 153,
+    "moving": 3295,
+    "fighting": 145,
+    "body": 141
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 49,
+    "quest": 13,
+    "trap": 6,
+    "failed": 38,
+    "cure": 7,
+    "trade": 2,
+    "sick": 6
+   },
+   "failures": [],
+   "ms": 109007
+  },
+  {
+   "seed": "r12-skill-19",
+   "destiny": "skill",
+   "botSeed": 1201956,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 29,
+     "way": 94,
+     "apprentice": 889,
+     "journeyman": 2593,
+     "master": 3646
+    },
+    "renown": {
+     "talked": 37,
+     "song": 611,
+     "two": 1615,
+     "three": 4201
+    },
+    "wealth": {
+     "hundred": 4183
+    }
+   },
+   "reached": 3646,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    1340,
+    2234,
+    3443
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "hunger": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 745,
+    "other": 100,
+    "people": 746,
+    "moving": 2805,
+    "earning": 238,
+    "body": 186,
+    "fighting": 180
+   },
+   "tapped": 4998,
+   "after": {
+    "trap": 16,
+    "quest": 16,
+    "kill": 13,
+    "sick": 2,
+    "cure": 2,
+    "failed": 21,
+    "trade": 1
+   },
+   "failures": [],
+   "ms": 78713
+  },
+  {
+   "seed": "r12-skill-2",
+   "destiny": "skill",
+   "botSeed": 1200239,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 12,
+     "way": 15,
+     "apprentice": 433,
+     "journeyman": 1591
+    },
+    "renown": {
+     "talked": 187,
+     "song": 765,
+     "two": 1431,
+     "three": 3645
+    },
+    "wealth": {
+     "hundred": 4575
+    }
+   },
+   "reached": null,
+   "stalled": "master",
+   "deaths": 8,
+   "deathTurns": [
+    759,
+    816,
+    854,
+    3150,
+    3295,
+    3843,
+    4391,
+    4807
+   ],
+   "causes": {
+    "to a rad rat": 3,
+    "to a wendigo": 1,
+    "to a xeno stalker": 1,
+    "hunger": 3
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 573,
+    "other": 68,
+    "people": 498,
+    "moving": 2875,
+    "earning": 670,
+    "body": 163,
+    "fighting": 153
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 50787
+  },
+  {
+   "seed": "r12-skill-3",
+   "destiny": "skill",
+   "botSeed": 1200340,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 8,
+     "work": 9,
+     "apprentice": 9,
+     "journeyman": 1440,
+     "master": 1440
+    },
+    "renown": {
+     "talked": 19,
+     "song": 595,
+     "two": 1065,
+     "three": 2938
+    },
+    "wealth": {
+     "hundred": 219
+    }
+   },
+   "reached": 1440,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    3032
+   ],
+   "causes": {
+    "to a bog lurker": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 616,
+    "other": 41,
+    "people": 678,
+    "earning": 211,
+    "moving": 3070,
+    "body": 171,
+    "fighting": 213
+   },
+   "tapped": 4998,
+   "after": {
+    "failed": 67,
+    "cure": 4,
+    "kill": 64,
+    "quest": 19,
+    "trade": 3,
+    "ecology": 8,
+    "trap": 4,
+    "death": 1,
+    "sick": 3
+   },
+   "failures": [],
+   "ms": 62851
+  },
+  {
+   "seed": "r12-skill-4",
+   "destiny": "skill",
+   "botSeed": 1200441,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 17,
+     "work": 53,
+     "apprentice": 479,
+     "journeyman": 1728,
+     "master": 4639
+    },
+    "renown": {
+     "talked": 94,
+     "song": 668,
+     "two": 904
+    },
+    "wealth": {
+     "hundred": 1059
+    }
+   },
+   "reached": 4639,
+   "stalled": null,
+   "deaths": 6,
+   "deathTurns": [
+    1146,
+    1203,
+    1499,
+    1699,
+    4031,
+    4308
+   ],
+   "causes": {
+    "the hot zone": 2,
+    "to a void raider": 2,
+    "to a drowned sailor": 1,
+    "to a glow roach": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 664,
+    "other": 77,
+    "people": 731,
+    "moving": 2965,
+    "earning": 200,
+    "fighting": 168,
+    "body": 195
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 3,
+    "sick": 1,
+    "cure": 1,
+    "quest": 6,
+    "trade": 1
+   },
+   "failures": [],
+   "ms": 67671
+  },
+  {
+   "seed": "r12-skill-5",
+   "destiny": "skill",
+   "botSeed": 1200542,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "way": 10,
+     "work": 88,
+     "apprentice": 88,
+     "journeyman": 1534
+    },
+    "renown": {
+     "talked": 83,
+     "song": 659,
+     "two": 659,
+     "three": 1861
+    }
+   },
+   "reached": null,
+   "stalled": "master",
+   "deaths": 3,
+   "deathTurns": [
+    1092,
+    4232,
+    4647
+   ],
+   "causes": {
+    "hunger": 1,
+    "to a wolf": 1,
+    "bitter cold": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 462,
+    "other": 63,
+    "people": 599,
+    "moving": 3454,
+    "earning": 134,
+    "fighting": 148,
+    "body": 140
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 43423
+  },
+  {
+   "seed": "r12-skill-6",
+   "destiny": "skill",
+   "botSeed": 1200643,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 70,
+     "song": 643,
+     "two": 882
+    },
+    "skill": {
+     "work": 73,
+     "apprentice": 319,
+     "way": 2161,
+     "journeyman": 2161,
+     "master": 2161
+    },
+    "wealth": {
+     "hundred": 2361
+    }
+   },
+   "reached": 2161,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1459,
+    4583
+   ],
+   "causes": {
+    "hunger": 1,
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 552,
+    "other": 54,
+    "people": 442,
+    "moving": 3507,
+    "earning": 130,
+    "body": 149,
+    "fighting": 166
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 17,
+    "failed": 36,
+    "trade": 2,
+    "sick": 1,
+    "kill": 32,
+    "trap": 4,
+    "body": 1,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 53072
+  },
+  {
+   "seed": "r12-skill-7",
+   "destiny": "skill",
+   "botSeed": 1200744,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "apprentice": 141,
+     "way": 245,
+     "journeyman": 1209
+    },
+    "renown": {
+     "talked": 118,
+     "song": 697,
+     "two": 1087,
+     "three": 4068
+    },
+    "wealth": {
+     "hundred": 2701
+    }
+   },
+   "reached": null,
+   "stalled": "master",
+   "deaths": 5,
+   "deathTurns": [
+    2011,
+    3078,
+    3280,
+    3870,
+    4991
+   ],
+   "causes": {
+    "to a raider": 1,
+    "to a serpent man": 1,
+    "grave chill": 2,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 485,
+    "other": 67,
+    "people": 582,
+    "earning": 169,
+    "moving": 3426,
+    "fighting": 149,
+    "body": 122
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 57678
+  },
+  {
+   "seed": "r12-skill-8",
+   "destiny": "skill",
+   "botSeed": 1200845,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "way": 197,
+     "apprentice": 305,
+     "journeyman": 305,
+     "master": 4663
+    },
+    "renown": {
+     "talked": 29,
+     "song": 604,
+     "two": 790
+    },
+    "wealth": {
+     "hundred": 577
+    }
+   },
+   "reached": 4663,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    908,
+    1490
+   ],
+   "causes": {
+    "to a drowned sailor": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 710,
+    "other": 68,
+    "people": 832,
+    "earning": 187,
+    "moving": 2932,
+    "fighting": 128,
+    "body": 143
+   },
+   "tapped": 4998,
+   "after": {
+    "sick": 1,
+    "quest": 2,
+    "trap": 1,
+    "kill": 5
+   },
+   "failures": [],
+   "ms": 78827
+  },
+  {
+   "seed": "r12-skill-9",
+   "destiny": "skill",
+   "botSeed": 1200946,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 38,
+     "song": 614,
+     "two": 912
+    },
+    "skill": {
+     "work": 76,
+     "way": 300,
+     "apprentice": 574,
+     "journeyman": 1380,
+     "master": 2907
+    },
+    "wealth": {
+     "hundred": 716
+    }
+   },
+   "reached": 2907,
+   "stalled": null,
+   "deaths": 4,
+   "deathTurns": [
+    1104,
+    1766,
+    4368,
+    4769
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "hunger": 2,
+    "to a rad rat": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 813,
+    "other": 96,
+    "people": 778,
+    "moving": 2499,
+    "earning": 340,
+    "body": 239,
+    "fighting": 235
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 9,
+    "kill": 36,
+    "trap": 12,
+    "failed": 50,
+    "sick": 1,
+    "trade": 2,
+    "death": 2,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 61738
+  },
+  {
+   "seed": "r12-wealth-0",
+   "destiny": "wealth",
+   "botSeed": 1200039,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8
+    },
+    "renown": {
+     "talked": 214,
+     "song": 788,
+     "two": 836,
+     "three": 1844
+    },
+    "wealth": {
+     "mount": 440
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 10,
+   "deathTurns": [
+    214,
+    1057,
+    1496,
+    1579,
+    1712,
+    2195,
+    3236,
+    3878,
+    4237,
+    4674
+   ],
+   "causes": {
+    "to a glow roach": 1,
+    "radiation": 1,
+    "to a xeno stalker": 3,
+    "hunger": 2,
+    "to a wolf": 1,
+    "to a wild boar": 1,
+    "bog gas": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 300,
+    "other": 32,
+    "people": 178,
+    "earning": 107,
+    "moving": 4098,
+    "fighting": 140,
+    "body": 145
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 44926
+  },
+  {
+   "seed": "r12-wealth-1",
+   "destiny": "wealth",
+   "botSeed": 1200140,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 15,
+     "apprentice": 2039,
+     "journeyman": 2039
+    },
+    "renown": {
+     "talked": 398,
+     "song": 978,
+     "two": 990,
+     "three": 2125
+    },
+    "wealth": {
+     "mount": 1614,
+     "hundred": 4080
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 6,
+   "deathTurns": [
+    1799,
+    2363,
+    2955,
+    3170,
+    3205,
+    4640
+   ],
+   "causes": {
+    "to a void raider": 1,
+    "to a rogue drone": 3,
+    "wild magic": 1,
+    "bog gas": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 593,
+    "other": 154,
+    "people": 611,
+    "moving": 3095,
+    "earning": 158,
+    "fighting": 206,
+    "body": 183
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 64822
+  },
+  {
+   "seed": "r12-wealth-10",
+   "destiny": "wealth",
+   "botSeed": 1201049,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 15,
+     "apprentice": 286
+    },
+    "renown": {
+     "talked": 37,
+     "song": 613,
+     "two": 773,
+     "three": 1375
+    },
+    "wealth": {
+     "mount": 64,
+     "hundred": 1723,
+     "home": 1936,
+     "rich": 3114
+    }
+   },
+   "reached": 3114,
+   "stalled": null,
+   "deaths": 7,
+   "deathTurns": [
+    252,
+    300,
+    643,
+    1273,
+    1826,
+    4141,
+    4634
+   ],
+   "causes": {
+    "to a wild boar": 1,
+    "to a raider": 1,
+    "radiation": 2,
+    "to a wolf": 1,
+    "to a rogue drone": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 730,
+    "other": 233,
+    "people": 574,
+    "moving": 2819,
+    "earning": 143,
+    "body": 212,
+    "fighting": 289
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 13,
+    "kill": 40,
+    "cure": 4,
+    "bounty": 3,
+    "failed": 34,
+    "trap": 3,
+    "sick": 3,
+    "death": 2
+   },
+   "failures": [],
+   "ms": 64592
+  },
+  {
+   "seed": "r12-wealth-11",
+   "destiny": "wealth",
+   "botSeed": 1201150,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 15,
+     "apprentice": 881
+    },
+    "renown": {
+     "talked": 131,
+     "song": 709,
+     "two": 1498,
+     "three": 2156
+    },
+    "wealth": {
+     "mount": 961,
+     "hundred": 1510,
+     "home": 2268,
+     "rich": 3159
+    }
+   },
+   "reached": 3159,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    1542,
+    1623,
+    2480
+   ],
+   "causes": {
+    "to a wolf": 2,
+    "to a raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 648,
+    "other": 183,
+    "people": 695,
+    "moving": 2891,
+    "earning": 168,
+    "fighting": 230,
+    "body": 185
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 34,
+    "quest": 13,
+    "failed": 36,
+    "ecology": 1,
+    "sick": 2,
+    "bounty": 2,
+    "trap": 4,
+    "cure": 1
+   },
+   "failures": [],
+   "ms": 72666
+  },
+  {
+   "seed": "r12-wealth-12",
+   "destiny": "wealth",
+   "botSeed": 1201251,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 87,
+     "song": 663,
+     "two": 687,
+     "three": 4230
+    },
+    "skill": {
+     "work": 142,
+     "apprentice": 3750,
+     "journeyman": 3750
+    },
+    "wealth": {
+     "mount": 3197
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 7,
+   "deathTurns": [
+    1009,
+    1316,
+    2663,
+    2682,
+    3597,
+    4018,
+    4865
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "to a drowned sailor": 1,
+    "to a rogue drone": 1,
+    "to a wolf": 2,
+    "hunger": 2
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 493,
+    "other": 51,
+    "people": 370,
+    "moving": 3594,
+    "fighting": 207,
+    "earning": 124,
+    "body": 161
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 51554
+  },
+  {
+   "seed": "r12-wealth-13",
+   "destiny": "wealth",
+   "botSeed": 1201352,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 11,
+     "apprentice": 1155,
+     "journeyman": 2242
+    },
+    "renown": {
+     "talked": 105,
+     "song": 678,
+     "two": 1376,
+     "three": 3410
+    },
+    "wealth": {
+     "mount": 1096
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 7,
+   "deathTurns": [
+    337,
+    555,
+    1378,
+    2696,
+    2804,
+    2819,
+    3904
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "wild magic": 1,
+    "to a scrap crawler": 1,
+    "to a raider": 1,
+    "to a rogue drone": 2,
+    "the hot zone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 685,
+    "other": 233,
+    "people": 569,
+    "moving": 2981,
+    "earning": 146,
+    "fighting": 219,
+    "body": 167
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 66448
+  },
+  {
+   "seed": "r12-wealth-14",
+   "destiny": "wealth",
+   "botSeed": 1201453,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 27,
+     "song": 601,
+     "two": 699,
+     "three": 3696
+    },
+    "skill": {
+     "work": 43,
+     "apprentice": 4848,
+     "journeyman": 4848
+    },
+    "wealth": {
+     "mount": 748
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 5,
+   "deathTurns": [
+    3118,
+    3694,
+    4245,
+    4529,
+    4847
+   ],
+   "causes": {
+    "hunger": 3,
+    "wild magic": 1,
+    "to a xeno stalker": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 339,
+    "other": 68,
+    "people": 167,
+    "moving": 4112,
+    "earning": 64,
+    "fighting": 147,
+    "body": 103
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 39635
+  },
+  {
+   "seed": "r12-wealth-15",
+   "destiny": "wealth",
+   "botSeed": 1201554,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 123,
+     "song": 695,
+     "two": 1716,
+     "three": 2348
+    },
+    "skill": {
+     "work": 191,
+     "apprentice": 310
+    },
+    "wealth": {
+     "mount": 218,
+     "hundred": 1135,
+     "home": 1764,
+     "rich": 1770
+    }
+   },
+   "reached": 1770,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    3756
+   ],
+   "causes": {
+    "to a void raider": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 539,
+    "other": 196,
+    "people": 461,
+    "moving": 3366,
+    "earning": 159,
+    "fighting": 161,
+    "body": 118
+   },
+   "tapped": 4998,
+   "after": {
+    "sick": 4,
+    "cure": 4,
+    "kill": 45,
+    "bounty": 1,
+    "trade": 1,
+    "quest": 15,
+    "failed": 25,
+    "trap": 4,
+    "death": 1,
+    "body": 1
+   },
+   "failures": [],
+   "ms": 78754
+  },
+  {
+   "seed": "r12-wealth-16",
+   "destiny": "wealth",
+   "botSeed": 1201655,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "apprentice": 432,
+     "journeyman": 3741,
+     "master": 3741
+    },
+    "renown": {
+     "talked": 81,
+     "song": 654,
+     "two": 972,
+     "three": 1258
+    },
+    "wealth": {
+     "mount": 527,
+     "hundred": 777,
+     "home": 1243,
+     "rich": 1642
+    }
+   },
+   "reached": 1642,
+   "stalled": null,
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 548,
+    "other": 226,
+    "people": 489,
+    "earning": 177,
+    "moving": 3173,
+    "fighting": 242,
+    "body": 145
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 52,
+    "trap": 5,
+    "failed": 42,
+    "quest": 16,
+    "bounty": 7,
+    "ecology": 1,
+    "trade": 1
+   },
+   "failures": [],
+   "ms": 97035
+  },
+  {
+   "seed": "r12-wealth-17",
+   "destiny": "wealth",
+   "botSeed": 1201756,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 141,
+     "apprentice": 286
+    },
+    "renown": {
+     "talked": 264,
+     "song": 834,
+     "two": 1003,
+     "three": 2490
+    },
+    "wealth": {
+     "mount": 846
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 7,
+   "deathTurns": [
+    1460,
+    2239,
+    2600,
+    3040,
+    3510,
+    3897,
+    4140
+   ],
+   "causes": {
+    "to a wild boar": 1,
+    "wild magic": 1,
+    "to a wolf": 2,
+    "hunger": 2,
+    "bitter cold": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 334,
+    "other": 54,
+    "people": 197,
+    "moving": 3987,
+    "earning": 218,
+    "body": 103,
+    "fighting": 107
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 42334
+  },
+  {
+   "seed": "r12-wealth-18",
+   "destiny": "wealth",
+   "botSeed": 1201857,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 16,
+     "apprentice": 2918,
+     "journeyman": 2918
+    },
+    "renown": {
+     "talked": 24,
+     "song": 599,
+     "two": 1979,
+     "three": 2918
+    },
+    "wealth": {
+     "mount": 1449,
+     "hundred": 2918,
+     "home": 4225
+    }
+   },
+   "reached": null,
+   "stalled": "rich",
+   "deaths": 2,
+   "deathTurns": [
+    2005,
+    3314
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "to a xeno stalker": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 568,
+    "other": 193,
+    "people": 487,
+    "moving": 3144,
+    "earning": 174,
+    "fighting": 192,
+    "body": 242
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 41617
+  },
+  {
+   "seed": "r12-wealth-19",
+   "destiny": "wealth",
+   "botSeed": 1201958,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 16,
+     "apprentice": 862
+    },
+    "renown": {
+     "talked": 79,
+     "song": 651,
+     "two": 1518,
+     "three": 2402
+    },
+    "wealth": {
+     "mount": 215,
+     "hundred": 4138,
+     "home": 4158
+    }
+   },
+   "reached": null,
+   "stalled": "rich",
+   "deaths": 4,
+   "deathTurns": [
+    702,
+    1782,
+    3133,
+    3669
+   ],
+   "causes": {
+    "bog gas": 1,
+    "grave chill": 1,
+    "to a rogue drone": 1,
+    "cold": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 595,
+    "other": 193,
+    "people": 488,
+    "moving": 3238,
+    "earning": 150,
+    "fighting": 192,
+    "body": 144
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 62913
+  },
+  {
+   "seed": "r12-wealth-2",
+   "destiny": "wealth",
+   "botSeed": 1200241,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 11,
+     "apprentice": 430,
+     "journeyman": 1012
+    },
+    "renown": {
+     "talked": 65,
+     "song": 646,
+     "two": 840,
+     "three": 1156
+    },
+    "wealth": {
+     "mount": 536,
+     "hundred": 978,
+     "home": 1652,
+     "rich": 3192
+    }
+   },
+   "reached": 3192,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1896,
+    2586
+   ],
+   "causes": {
+    "to a raider": 1,
+    "hunger": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 630,
+    "other": 253,
+    "people": 499,
+    "moving": 2924,
+    "earning": 168,
+    "body": 198,
+    "fighting": 328
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 47,
+    "quest": 20,
+    "failed": 32,
+    "trap": 2,
+    "bounty": 2,
+    "ecology": 5
+   },
+   "failures": [],
+   "ms": 78878
+  },
+  {
+   "seed": "r12-wealth-3",
+   "destiny": "wealth",
+   "botSeed": 1200342,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 32,
+     "song": 607,
+     "two": 892,
+     "three": 4237
+    },
+    "wealth": {
+     "mount": 127,
+     "hundred": 1438,
+     "home": 2148,
+     "rich": 2737
+    },
+    "skill": {
+     "work": 318,
+     "apprentice": 729
+    }
+   },
+   "reached": 2737,
+   "stalled": null,
+   "deaths": 3,
+   "deathTurns": [
+    759,
+    1196,
+    3034
+   ],
+   "causes": {
+    "to a wild boar": 1,
+    "to a goblin": 1,
+    "to a wolf": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 639,
+    "other": 227,
+    "people": 486,
+    "moving": 2954,
+    "earning": 184,
+    "body": 227,
+    "fighting": 283
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 10,
+    "failed": 28,
+    "kill": 34,
+    "death": 1,
+    "trap": 11,
+    "ecology": 2,
+    "sick": 3,
+    "cure": 3,
+    "bounty": 1
+   },
+   "failures": [],
+   "ms": 73195
+  },
+  {
+   "seed": "r12-wealth-4",
+   "destiny": "wealth",
+   "botSeed": 1200443,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 95,
+     "apprentice": 1869,
+     "journeyman": 1869,
+     "master": 2884
+    },
+    "renown": {
+     "talked": 95,
+     "song": 669,
+     "two": 675,
+     "three": 2140
+    },
+    "wealth": {
+     "mount": 388,
+     "hundred": 1594,
+     "home": 1868,
+     "rich": 3013
+    }
+   },
+   "reached": 3013,
+   "stalled": null,
+   "deaths": 2,
+   "deathTurns": [
+    1962,
+    4699
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 482,
+    "other": 240,
+    "people": 511,
+    "moving": 3065,
+    "fighting": 271,
+    "earning": 182,
+    "body": 249
+   },
+   "tapped": 4998,
+   "after": {
+    "quest": 14,
+    "kill": 18,
+    "bounty": 3,
+    "failed": 27,
+    "trap": 3,
+    "sick": 1,
+    "death": 1
+   },
+   "failures": [],
+   "ms": 65388
+  },
+  {
+   "seed": "r12-wealth-5",
+   "destiny": "wealth",
+   "botSeed": 1200544,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 11,
+     "apprentice": 297,
+     "journeyman": 1325
+    },
+    "renown": {
+     "talked": 185,
+     "song": 761,
+     "two": 886,
+     "three": 2149
+    },
+    "wealth": {
+     "mount": 270,
+     "hundred": 743,
+     "home": 2628
+    }
+   },
+   "reached": null,
+   "stalled": "rich",
+   "deaths": 3,
+   "deathTurns": [
+    1683,
+    1700,
+    4374
+   ],
+   "causes": {
+    "to a wolf": 1,
+    "to a sabre cat": 1,
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 602,
+    "other": 249,
+    "people": 580,
+    "moving": 3007,
+    "earning": 146,
+    "fighting": 256,
+    "body": 160
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 48067
+  },
+  {
+   "seed": "r12-wealth-6",
+   "destiny": "wealth",
+   "botSeed": 1200645,
+   "turns": 5000,
+   "marks": {
+    "renown": {
+     "talked": 106,
+     "song": 681,
+     "two": 784
+    },
+    "skill": {
+     "work": 332,
+     "apprentice": 1759
+    },
+    "wealth": {
+     "mount": 379,
+     "hundred": 4181
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 0,
+   "deathTurns": [],
+   "causes": {},
+   "version": 36,
+   "kinds": {
+    "looking": 504,
+    "other": 213,
+    "people": 463,
+    "moving": 3243,
+    "fighting": 214,
+    "earning": 154,
+    "body": 209
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 57765
+  },
+  {
+   "seed": "r12-wealth-7",
+   "destiny": "wealth",
+   "botSeed": 1200746,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "apprentice": 2026,
+     "journeyman": 2807
+    },
+    "renown": {
+     "talked": 232,
+     "song": 808,
+     "two": 838,
+     "three": 1944
+    },
+    "wealth": {
+     "mount": 321,
+     "hundred": 4078,
+     "home": 4215
+    }
+   },
+   "reached": null,
+   "stalled": "rich",
+   "deaths": 6,
+   "deathTurns": [
+    398,
+    888,
+    1344,
+    1356,
+    2463,
+    4701
+   ],
+   "causes": {
+    "to a cave spider": 1,
+    "grave chill": 1,
+    "hunger": 1,
+    "to a wolf": 2,
+    "bog gas": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 555,
+    "other": 236,
+    "people": 362,
+    "earning": 152,
+    "moving": 3229,
+    "fighting": 272,
+    "body": 194
+   },
+   "tapped": 4998,
+   "after": {},
+   "failures": [],
+   "ms": 62507
+  },
+  {
+   "seed": "r12-wealth-8",
+   "destiny": "wealth",
+   "botSeed": 1200847,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 17
+    },
+    "renown": {
+     "talked": 107,
+     "song": 684,
+     "two": 840,
+     "three": 1870
+    },
+    "wealth": {
+     "mount": 1109
+    }
+   },
+   "reached": null,
+   "stalled": "home",
+   "deaths": 7,
+   "deathTurns": [
+    453,
+    2154,
+    2255,
+    3299,
+    3585,
+    4012,
+    4586
+   ],
+   "causes": {
+    "to a wolf": 2,
+    "hunger": 3,
+    "to a cave spider": 1,
+    "bitter cold": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 557,
+    "other": 31,
+    "people": 229,
+    "moving": 3816,
+    "earning": 88,
+    "fighting": 129,
+    "body": 150
+   },
+   "tapped": 4803,
+   "after": {},
+   "failures": [],
+   "ms": 40202
+  },
+  {
+   "seed": "r12-wealth-9",
+   "destiny": "wealth",
+   "botSeed": 1200948,
+   "turns": 5000,
+   "marks": {
+    "skill": {
+     "work": 8,
+     "apprentice": 4029,
+     "journeyman": 4029,
+     "master": 4029
+    },
+    "renown": {
+     "talked": 141,
+     "song": 720,
+     "two": 858,
+     "three": 2751
+    },
+    "wealth": {
+     "mount": 1065,
+     "hundred": 2016,
+     "home": 2050,
+     "rich": 3068
+    }
+   },
+   "reached": 3068,
+   "stalled": null,
+   "deaths": 1,
+   "deathTurns": [
+    2434
+   ],
+   "causes": {
+    "to a rogue drone": 1
+   },
+   "version": 36,
+   "kinds": {
+    "looking": 597,
+    "other": 210,
+    "people": 626,
+    "earning": 209,
+    "moving": 2886,
+    "fighting": 273,
+    "body": 199
+   },
+   "tapped": 4998,
+   "after": {
+    "kill": 46,
+    "quest": 8,
+    "trap": 4,
+    "failed": 27,
+    "bounty": 2,
+    "trade": 1,
+    "sick": 2,
+    "cure": 2,
+    "ecology": 3
+   },
+   "failures": [],
+   "ms": 76337
+  }
+ ]
+}

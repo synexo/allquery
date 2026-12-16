@@ -3,6 +3,32 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v36
+
+Staying alive, and every destiny in reach (round 12 of the destiny loop): a player who only taps died about eleven
+times a week in round 11, mostly of thirst, hunger and hazards they walked back into, and wealth was out of reach.
+
+- **Danger first** (engine/next.ts, `PERIL_V`): a way out of danger is offered before anything else a turn offers or
+  says to try (the first-hour tips too): flee a losing fight (and not straight back; `player.fled`), the way out of a
+  hazard (systems/survival.ts, `OUT_V`), a drink or the way to water once thirsty (`THIRST_AT`), and rest or sleep
+  while badly hurt until two thirds well. Rooms with a creature that would likely kill you are not stepped into.
+- **Ways that find their way** (engine/game.ts, `FAR_WAY_V`): `wayFor` searches the nine regions around for the way
+  to a place, so a walk goes round a coast or a ridge instead of into a pocket; a way that only reaches the place
+  through a hazard gives way to one that doesn't avoid it, so a walk never circles forever.
+- **Hunger** (systems/earn.ts, `HUNGER_AT`): eat what you carry, buy from a keeper here, forage, walk to the nearest
+  food seller in town or to the nearest town; thirst below ground leads back up first.
+- **Below ground** (engine/next.ts): the way back up is searched for, and a walk round the same rooms of a level heads
+  up and out; **walks** (systems/transport.ts, `PASS_V`) aren't stopped again by someone they stopped for that day.
+- **A waterskin is drunk** (`DRINK_V`), not refused as no food.
+- **Waking safe** (engine/life.ts, `WAKE_V`): the healers bring you back where nothing that would likely kill you waits.
+- **Hiring** (systems/society.ts, `HIRE_V`): only people at work now are pointed to for work.
+- **Bounties as a way to wealth** (systems/earn.ts, `HUNT_V`): a bounty you were told of is noted, `travel to` takes
+  you to the quarry and, once it is dead, back to whoever pays.
+- **Destinies** (systems/destiny.ts, `RENOWN_V`): renown asks for songs of four different deeds; wealth for 100 coin
+  besides a home and a mount; skill, wealth and artistry walk to a teacher, an empty house or a town with work;
+  destiny offers wait while thirst, hunger or tiredness need seeing to.
+- The round tool records how each death came (`causes`) and a `--only` destiny for probes.
+
 ## Generator v35
 
 Destinies made possible (the step before round 11): each of the six destinies (Power, Skill, Lineage, Wealth, Renown,

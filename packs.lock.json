@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2154,6 +2154,8 @@
     "phrases/looks.remind": "c4730264164e0d85",
     "phrases/looks.warn": "96cdc8ce24ba0227",
     "phrases/marks": "172200e3cfb29a11",
+    "phrases/mend": "7041ca7a17ad004a",
+    "phrases/need.water": "ed3988ab25abd1a5",
     "phrases/next.dark": "b348ab046dde6f63",
     "phrases/next.person": "32f1664925a50a02",
     "phrases/next.place": "69942057b037efca",
@@ -2162,6 +2164,7 @@
     "phrases/next.try": "1e2b471c11dfdbf7",
     "phrases/next.unseen": "cbe952e4d5716b84",
     "phrases/note.lastwords": "2f244023e8954b9c",
+    "phrases/out.hazard": "76a4db5d1eb4bf02",
     "phrases/phase.dawn": "c6624bf08bb876a0",
     "phrases/phase.dusk": "70917def347b8109",
     "phrases/phase.night": "52249c6f2defd0c7",

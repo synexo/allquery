@@ -15,9 +15,10 @@ import type { SeasonDef, HistoryDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
 import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
-import { cap, list, theWord } from '../engine/text.js';
+import { an, cap, compass, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { call, nextHooks, NEXT_V } from '../engine/next.js';
+import { backWay, call, dangerHooks, nextHooks, NEXT_V, type Offer } from '../engine/next.js';
+import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
@@ -165,6 +166,9 @@ function describe(c: GameContext): string[] {
 /** Version 5: drinking a brew (alchemy): null when the thing isn't one. */
 export const brewHooks: { quaff?: (c: GameContext, o: Thing, from: string) => Line[] | null; find?: (c: GameContext, words: string[]) => Thing | null } = {};
 
+/** Version 36: a drink with nothing to eat in it (a waterskin) can be drunk. */
+export const DRINK_V = 36;
+
 export function eat(c: GameContext, i: Intent): Line[] {
   if (!v3(c)) return say('You think better of it.');
   const b = ensureLife(c);
@@ -173,9 +177,12 @@ export function eat(c: GameContext, i: Intent): Line[] {
   if ('err' in r) return say(r.err);
   const s = r.list[0]!, o = s.o, K = c.world.kindDef(o.kind);
   if (c.version >= 5 && o.tags.includes('brew')) { const q = brewHooks.quaff?.(c, o, s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key()); if (q) return q; }
-  if (!K.nourish?.hunger && !o.tags.includes('food') && !(c.version >= 4 && o.tags.includes('cure'))) return say('The ' + o.name + ' is not food.');
+  // version 36: a drink (a waterskin) is drunk, not refused as no food
+  const drunk = c.version >= DRINK_V && !K.nourish?.hunger && !!K.nourish?.thirst && !o.tags.includes('food');
+  if (!drunk && !K.nourish?.hunger && !o.tags.includes('food') && !(c.version >= 4 && o.tags.includes('cure'))) return say('The ' + o.name + ' is not food.');
   const from = s.where === 'in' ? s.parent!.id : s.where === 'inv' ? c.invKey : c.key();
   if (!c.transfer(o.id, from, 'eaten')) return say('The ' + o.name + ' is gone.');
+  if (drunk) { b.thirst = Math.max(0, b.thirst - K.nourish!.thirst!); practise(c.registry, c.player, 'survival'); return say('You drink the ' + o.name.replace(/^full /, '') + ' dry.'); }
   b.hunger = Math.max(0, b.hunger - (K.nourish?.hunger ?? 20));
   if (K.nourish?.thirst) b.thirst = Math.max(0, b.thirst - K.nourish.thirst);
   const healed = K.nourish?.heal ? heal(c, K.nourish.heal) : 0;
@@ -190,6 +197,92 @@ function waterHere(c: GameContext): boolean {
   const rm = c.world.room(x, y, z), B = c.world.biomeDef(rm.biome);
   return !!(B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source')) || c.version >= 6 && waterHooks.some((h) => h(c)));
 }
+
+/** Version 36: standing on a hazard's ground that hurts (a killing wind, poison air), the tap is the nearest way off it. */
+export const OUT_V = 36;
+
+/** The first step of the shortest way, on this level, to a room the hazard doesn't reach (null when none is near). Reads only. */
+function wayOut(c: GameContext): string | null {
+  const [x0, y0, z] = c.pos(), start = x0 + ',' + y0;
+  const first = new Map<string, string>([[start, '']]), queue: [number, number][] = [[x0, y0]];
+  for (let i = 0; i < queue.length && i < 200; i++) {
+    const [x, y] = queue[i]!, ex = c.world.exits(x, y, z);
+    for (const d of ['n', 'e', 's', 'w']) {
+      const t = ex[d]?.to;
+      if (!t || ex[d]!.blocked || t[2] !== z) continue;
+      const tk = t[0] + ',' + t[1];
+      if (first.has(tk)) continue;
+      const f = i === 0 ? d : first.get(x + ',' + y)!;
+      if (!c.calendar.hazardAt(t[0], t[1], z)) return f;
+      first.set(tk, f);
+      queue.push([t[0], t[1]]);
+    }
+  }
+  return null;
+}
+
+dangerHooks.push((c) => {
+  if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
+  const hz = c.calendar.hazardAt(...c.pos());
+  if (!hz) return null;
+  const prot = protections(c);
+  if (hz.protect.some((p) => prot.has(p))) return null;
+  // a trouble taken on here is worth a little hurt: leave once half your health is gone
+  const busy = (c.player.quests ?? []).some((q) => q.state === 'open' && q.target === c.key());
+  if (busy && c.player.body.hp * 2 > limits(c).hp) return null;
+  const d = wayOut(c);
+  if (!d) return null;
+  const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
+  const ph = c.world.phrases('out.hazard')[0] ?? '{it} here will kill you if you stay. You could try: go {dir}, out of it.';
+  return { cmd: 'go ' + dir, keep: true, say: ph.replace('{it}', cap(theWord(hz.word))).replace('{dir}', dir) };
+});
+
+/** Version 36: badly thirsty, the tap is to drink, or the way toward the nearest water: water remembered, else water
+ * near enough to find. Thirst came before anything a destiny or a trouble asked for. */
+export const THIRST_AT = 60;
+function canDrink(c: GameContext): boolean {
+  return waterHere(c) || c.inventory().some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || !!c.world.kindDef(o.kind).nourish?.thirst);
+}
+function waterWay(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return null;
+  let best: { x: number; y: number; d: number; name: string } | null = null;
+  for (const k of Object.keys(c.player.seen)) {
+    const [sx, sy, sz] = k.split(',').map(Number) as [number, number, number];
+    const d = Math.max(Math.abs(sx - x), Math.abs(sy - y));
+    if (sz !== 0 || d === 0 || d > 30 || (best && d >= best.d)) continue;
+    const B = c.world.biomeDef(c.world.biomeAt(sx, sy)), site = c.world.siteAt(sx, sy);
+    if (B.water || site?.water) best = { x: sx, y: sy, d, name: 'the ' + (site?.water ? site.name : B.label) };
+  }
+  const near = best ? null : c.world.findWater(x, y, 16);
+  const t = best ?? (near && near.d > 0 ? { x: near.x, y: near.y, d: near.d, name: an(near.what) } : null);
+  if (!t) return null;
+  const d = wayFor(c.version, c.world, x, y, z, t.x, t.y);
+  if (!d) return null;
+  const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
+  const ph = c.world.phrases('need.water')[0] ?? 'You need water. There is {place} to the {where}. You could try: go {dir}.';
+  return { cmd: 'go ' + dir, keep: true, say: ph.replace('{place}', t.name).replace('{where}', compass(t.x - x, t.y - y)).replace('{dir}', dir) };
+}
+dangerHooks.push((c) => {
+  if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
+  if (c.player.body.thirst < THIRST_AT) return null;
+  if (canDrink(c)) return { cmd: 'drink', keep: true };
+  // below ground there is no water to walk to: back up toward daylight first
+  if (c.pos()[2] < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
+  return waterWay(c);
+});
+
+/** Version 36: badly hurt (a third of your health or less) with nothing at you, the tap is to rest (or sleep, when tired)
+ * until you are two thirds well again. */
+dangerHooks.push((c) => {
+  if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
+  const b = c.player.body, lim = limits(c), m = b as unknown as { mending?: boolean };
+  if (b.hp * 3 <= lim.hp) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
+  if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
+  if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
+  const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
+  return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd) };
+});
 
 // version 33: what the body asks for is a natural next move (engine/next.ts)
 nextHooks.push((c) => {

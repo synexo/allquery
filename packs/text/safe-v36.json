@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 36,
+  "description": "Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep).",
+  "entries": [
+    {
+      "id": "out.hazard",
+      "options": [
+        "{it} here will kill you if you stay. You could try: go {dir}, out of it."
+      ]
+    },
+    {
+      "id": "need.water",
+      "options": [
+        "You need water. There is {place} to the {where}. You could try: go {dir}."
+      ]
+    },
+    {
+      "id": "mend",
+      "options": [
+        "You are badly hurt. You could try: {cmd}, and mend."
+      ]
+    }
+  ]
+}

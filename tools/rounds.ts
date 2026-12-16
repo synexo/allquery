@@ -8,14 +8,18 @@ import { join } from 'node:path';
 import type { Registry } from '../engine/packs.js';
 import type { Message, Scene4 } from '../engine/index.js';
 import { systems } from '../systems/index.js';
-import { STEPS, DESTINIES } from '../systems/destiny.js';
+import { stepsFor, DESTINIES } from '../systems/destiny.js';
+
+/** The steps as the newest game asks them (the Destiny run is played again now). */
+const STEPS = stepsFor(Infinity);
 import { playDestiny, KINDS, type DestinyRun, type RoundSummary } from './destiny.js';
 import { esc, page, messageHtml, type Pictures } from './samples.js';
 
 export interface RoundLink { href: string; title: string; blurb: string }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const pct = (x: number) => Math.round(x * 100) + '%';
-const stepWord = (d: string, s: string) => STEPS[d as keyof typeof STEPS]?.steps.find((x) => x.id === s)?.word ?? s;
+/** A step's words as the round's games asked it (rounds before version 36 kept no version). */
+const stepWord = (d: string, s: string, v?: number) => stepsFor(v ?? 35)[d as keyof typeof STEPS]?.steps.find((x) => x.id === s)?.word ?? s;
 
 /** A little markdown: headings, bullets and paragraphs. */
 function notesHtml(md: string): string {
@@ -36,14 +40,15 @@ function notesHtml(md: string): string {
 }
 
 function resultsPage(n: number, S: RoundSummary, prev: RoundSummary | null, notes: string | null, ref: string, run: RoundLink | null): string {
+  const ST = stepsFor(S.version ?? 35);
   const rows = DESTINIES.map((d) => {
     const x = S.destinies[d]!, p = prev?.destinies[d];
     const was = p ? ' (round ' + prev!.round + ': ' + pct(p.rate) + ')' : '';
-    const steps = STEPS[d].steps.map((s) => { const v = x.steps[s.id]!; return esc(s.word) + ': ' + v.reached + '/' + x.runs + (v.median !== null ? ', turn ' + v.median : ''); }).join('<br>');
-    const stalls = Object.entries(x.stalls).sort((a, b) => b[1] - a[1]).map(([k, v]) => esc(stepWord(d, k)) + ' (' + v + ')').join(', ') || 'none';
+    const steps = ST[d].steps.map((s) => { const v = x.steps[s.id]!; return esc(s.word) + ': ' + v.reached + '/' + x.runs + (v.median !== null ? ', turn ' + v.median : ''); }).join('<br>');
+    const stalls = Object.entries(x.stalls).sort((a, b) => b[1] - a[1]).map(([k, v]) => esc(stepWord(d, k, S.version)) + ' (' + v + ')').join(', ') || 'none';
     // the target: more than 10% and fewer than 50% of runs
     const verdict = x.rate > 0.1 && x.rate < 0.5 ? 'on target' : x.rate >= 0.5 ? 'too easy' : 'too hard';
-    return `<tr><td><b>${cap(d)}</b><br>${esc(STEPS[d].goal)}</td><td>${x.reached}/${x.runs}<br><b>${pct(x.rate)}</b>, ${verdict}${esc(was)}</td><td>${steps}</td><td>${stalls}</td><td>${(x.deaths / Math.max(1, x.runs)).toFixed(1)}</td></tr>`;
+    return `<tr><td><b>${cap(d)}</b><br>${esc(ST[d].goal)}</td><td>${x.reached}/${x.runs}<br><b>${pct(x.rate)}</b>, ${verdict}${esc(was)}</td><td>${steps}</td><td>${stalls}</td><td>${(x.deaths / Math.max(1, x.runs)).toFixed(1)}</td></tr>`;
   }).join('\n');
   const total = Object.values(S.kinds).reduce((a, b) => a + b, 0) || 1;
   const kinds = [...KINDS.map(([k]) => k), 'other'].filter((k) => S.kinds[k]).map((k) => `<tr><td>${k}</td><td>${pct(S.kinds[k]! / total)}</td>${prev ? `<td>${prev.kinds[k] ? pct(prev.kinds[k]! / (Object.values(prev.kinds).reduce((a, b) => a + b, 0) || 1)) : '-'}</td>` : ''}</tr>`).join('');
@@ -58,7 +63,7 @@ ${notes ? notesHtml(notes) : ''}
 <div class="wrap"><table><tr><th>Destiny</th><th>Reached</th><th>Steps (runs, median turn)</th><th>Where the others stopped</th><th>Deaths a run</th></tr>
 ${rows}</table></div>
 <h2>How the turns were spent</h2>
-<p class="meta">${pct(S.tappedShare)} of turns were a tap of what the game offered. ${S.deathsPerRun.toFixed(1)} deaths a run.</p>
+<p class="meta">${pct(S.tappedShare)} of turns were a tap of what the game offered. ${S.deathsPerRun.toFixed(1)} deaths a run.${S.causes && Object.keys(S.causes).length ? ' Most often ' + Object.entries(S.causes).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => esc(k) + ' (' + v + ')').join(', ') + '.' : ''}</p>
 <div class="wrap"><table><tr><th>Kind</th><th>Round ${n}</th>${prev ? `<th>Round ${prev.round}</th>` : ''}</tr>${kinds}</table></div>
 ${S.failures.length ? '<h2>Problems the runs found</h2><ul>' + S.failures.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' : ''}
 </main>

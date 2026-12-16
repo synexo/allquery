@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 95 entries. [All kinds](README.md).
+Kind `phrases`: 98 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -21,6 +21,7 @@ Kind `phrases`: 95 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
@@ -92,6 +93,8 @@ Kind `phrases`: 95 entries. [All kinds](README.md).
 | [looks.remind](phrases.md#looks-remind) |  | v23 |
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
+| [mend](phrases.md#mend) |  | v36 |
+| [need.water](phrases.md#need-water) |  | v36 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
 | [next.person](phrases.md#next-person) |  | v33 |
 | [next.place](phrases.md#next-place) |  | v33 |
@@ -100,6 +103,7 @@ Kind `phrases`: 95 entries. [All kinds](README.md).
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
+| [out.hazard](phrases.md#out-hazard) |  | v36 |
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
@@ -587,6 +591,22 @@ Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: a spiral, three short lines, an eye, a crescent, a branching tree, two linked rings, a hand, a wave
 
+<a id="mend"></a>
+
+### mend
+
+Since v36. Pack **core** (`packs/text/safe-v36.json`).
+
+- **options**: You are badly hurt. You could try: {cmd}, and mend.
+
+<a id="need-water"></a>
+
+### need.water
+
+Since v36. Pack **core** (`packs/text/safe-v36.json`).
+
+- **options**: You need water. There is {place} to the {where}. You could try: go {dir}.
+
 <a id="next-dark"></a>
 
 ### next.dark
@@ -650,6 +670,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: {name}, I waited as long as I could.
+
+<a id="out-hazard"></a>
+
+### out.hazard
+
+Since v36. Pack **core** (`packs/text/safe-v36.json`).
+
+- **options**: {it} here will kill you if you stay. You could try: go {dir}, out of it.
 
 <a id="phase-dawn"></a>
 
