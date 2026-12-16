@@ -739,13 +739,23 @@ Read it all before changing anything. When you learn something the next session 
   rest (`yields` -> kinds). Give a new field that names another kind's ids an entry there.
 - Sections on the front page come from `SECTIONS`; a new kind lands under "Everything else" until you place it.
 
-## Playtest runs (rounds 15 to 20)
+## Playtest runs (rolling, from round 17)
 
 - `npm run playtest -- --round <n> --out <dir>` (`tools/playtest.ts`, `scripts/playtest.ts`) plays one run per destiny,
-  all in one world (`PLAYTEST_SEED`, the same every round, so rounds compare by their reviewers' scores), and writes each as a transcript (`round-<n>-<destiny>.txt`:
-  every turn, every line the game sent, pictures as their words) and its result (`.json`). Reviewers read them as human playtesters; keep them outside the repo (they are megabytes), in
+  2,000 turns each (`--turns`), all in one world (`PLAYTEST_SEED`, the same every time, so runs compare by their
+  reviewers' scores), and writes each as a transcript (`round-<n>-<destiny>.txt`: every turn, every line the game sent,
+  pictures as their words; each command line ends with ` @x,y,z`, where the turn ended), its result (`.json`) and its
+  automatic checks (`-checks.md`). Keep them outside the repo (they are megabytes), in
   `/mnt/project-files/reviews/playtests/`. Repeats are folded (`fold`: a line shown earlier is left out and counted at
-  the end), which halves a transcript; the full one is written beside it (`-full.txt`).
+  the end); the full transcript is written beside it (`-full.txt`).
+- **Automatic checks** (`tools/runcheck.ts`, `npm run runcheck -- <run>-full.txt`): loops (a few rooms over many
+  turns), two rooms walked back and forth, repeated taps, lines said twice in one turn or most often, two suggestions
+  that tap different things, and a hint that names one direction and taps another. Reviewers read these first and spend
+  their reading on fun and choice. Add a check when a reviewer finds a kind of problem a script could have found.
+- **The loop**: whenever a few fixes have merged to main, record six runs on main, run the checks, have each run reviewed
+  with the rubric (`reviews/playtests/RUBRIC.md`), and file every problem as a GitHub issue with one area label
+  (`area:suggestions`, `area:quests`, `area:survival`, `area:destinies`), one kind (`kind:bug`, `kind:fun`) and a
+  priority (`p1` to `p3`); close the ones the new runs show fixed.
 
 ## Sample play sessions
 
@@ -920,6 +930,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Smoother play: loops, live odds, hazard ways out, courtship | `tests/flow40.test.ts` | you add an offer that walks, or change how fights are weighed |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
+| Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over

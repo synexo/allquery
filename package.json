@@ -28,7 +28,8 @@
     "samples": "tsx scripts/samples.ts",
     "destiny": "tsx scripts/destiny.ts",
     "playtest": "tsx scripts/playtest.ts",
-    "review": "tsx scripts/review.ts"
+    "review": "tsx scripts/review.ts",
+    "runcheck": "tsx scripts/runcheck.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

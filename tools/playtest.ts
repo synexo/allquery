@@ -54,8 +54,10 @@ export function fold(lines: string[], keep = 60): string[] {
 export async function playtest(o: { registry: Registry; systems: System[]; job: PlaytestJob; turns: number }): Promise<{ run: DestinyRun; text: string; full: string }> {
   const body: string[] = [];
   const run = await playDestiny({ registry: o.registry, systems: o.systems, seed: o.job.seed, destiny: o.job.destiny, botSeed: o.job.botSeed, turns: o.turns,
-    record: (t, input, r) => {
-      body.push('', '[' + (t + 1) + '] > ' + input);
+    record: (t, input, r, game) => {
+      // where the turn ended, for the automatic checks (tools/runcheck.ts)
+      const pos = (game as { player?: { pos?: number[] } } | undefined)?.player?.pos;
+      body.push('', '[' + (t + 1) + '] > ' + input + (pos ? '  @' + pos.join(',') : ''));
       for (const m of r.messages) body.push(lineOf(m));
     } });
   const goal = stepsFor(run.version ?? 35)[o.job.destiny as keyof ReturnType<typeof stepsFor>];

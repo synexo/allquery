@@ -1,0 +1,122 @@
+/**
+ * Automatic checks over a recorded playtest run (the `-full.txt` transcript `npm run playtest` writes), so reviewers can
+ * spend their reading on fun and choice. It finds:
+ *
+ * - **loops**: stretches where the player keeps to a few rooms (`LOOP_ROOMS` or fewer over `LOOP_TURNS` turns or more),
+ *   and two rooms walked back and forth;
+ * - **repeated taps**: one command tapped again and again within a short span;
+ * - **repeated lines**: a line said twice in one turn, and the lines said most often in the run;
+ * - **clashing advice**: two suggestions in one turn that tap different things, and a hint whose words name one direction
+ *   while its tap goes another.
+ *
+ * Rooms come from the `@x,y,z` the recorder puts after each command (older transcripts without it fall back to the
+ * place line, the one with ` · `). Pure: text in, findings out.
+ */
+
+export interface Turn { n: number; cmd: string; at: string; lines: string[] }
+export interface Finding { kind: 'loop' | 'ping-pong' | 'repeated tap' | 'doubled line' | 'frequent line' | 'clashing advice' | 'wrong direction'; from: number; to: number; count: number; what: string }
+
+export const LOOP_TURNS = 30;
+export const LOOP_ROOMS = 4;
+export const PING_MIN = 10;
+export const TAP_SPAN = 60;
+export const TAP_MIN = 12;
+/** Taps that are fine to repeat (resting and waiting out a watch). */
+const RESTFUL = /^(wait|sleep|rest|look|status|journal)\b/;
+const DIRS = ['north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest', 'up', 'down'];
+
+/** Split a transcript into turns. */
+export function parseRun(text: string): Turn[] {
+  const out: Turn[] = [];
+  let cur: Turn | null = null;
+  for (const l of text.split(/\r?\n/)) {
+    const m = /^\[(\d+)\] > (.*?)(?:\s+@(-?\d+,-?\d+,-?\d+))?$/.exec(l);
+    if (m) { cur = { n: Number(m[1]), cmd: m[2]!.trim(), at: m[3] ?? '', lines: [] }; out.push(cur); continue; }
+    if (cur && l) cur.lines.push(l);
+  }
+  // no positions recorded: the place line stands for the room
+  let last = '';
+  for (const t of out) if (!t.at) { const p = t.lines.find((l) => l.includes(' · ') && !l.startsWith('(picture)')); if (p) last = p; t.at = last; }
+  return out;
+}
+
+const tapsOf = (l: string) => /\s\s\[([^\]]*)\]$/.exec(l)?.[1]?.split(' | ') ?? [];
+
+/** Every finding in one run, in order of where it starts. */
+export function checkRun(turns: Turn[]): Finding[] {
+  const out: Finding[] = [];
+  // loops: a window of LOOP_TURNS turns that stays in LOOP_ROOMS rooms or fewer, grown while it holds, above ground or below
+  let i = 0;
+  while (i + LOOP_TURNS <= turns.length) {
+    const rooms = (a: number, b: number) => new Set(turns.slice(a, b).map((t) => t.at));
+    const moves = (a: number, b: number) => turns.slice(a, b).filter((t) => /^(go|travel|n|s|e|w|ne|nw|se|sw|u|d|north|south|east|west|up|down)\b/.test(t.cmd)).length;
+    if (rooms(i, i + LOOP_TURNS).size <= LOOP_ROOMS && rooms(i, i + LOOP_TURNS).size > 1 && moves(i, i + LOOP_TURNS) >= LOOP_TURNS / 2) {
+      let j = i + LOOP_TURNS;
+      while (j < turns.length && rooms(i, j + 1).size <= LOOP_ROOMS) j++;
+      out.push({ kind: 'loop', from: turns[i]!.n, to: turns[j - 1]!.n, count: moves(i, j), what: 'walked between ' + rooms(i, j).size + ' rooms: ' + [...rooms(i, j)].join(' / ') });
+      i = j;
+    } else i++;
+  }
+  // ping-pong: A, B, A, B ... between two rooms
+  for (let k = 2; k < turns.length;) {
+    let j = k;
+    while (j < turns.length && turns[j]!.at === turns[j - 2]!.at && turns[j]!.at !== turns[j - 1]!.at) j++;
+    if (j - k + 2 >= PING_MIN) out.push({ kind: 'ping-pong', from: turns[k - 2]!.n, to: turns[j - 1]!.n, count: j - k + 2, what: 'back and forth: ' + turns[k - 2]!.at + ' / ' + turns[k - 1]!.at + ' (' + turns[k - 2]!.cmd + ', ' + turns[k - 1]!.cmd + ')' });
+    k = Math.max(j, k + 1);
+  }
+  // repeated taps: one command TAP_MIN times or more within TAP_SPAN turns
+  const seen = new Map<string, number>();
+  for (let k = 0; k < turns.length; k++) {
+    const c = turns[k]!.cmd;
+    if (RESTFUL.test(c) || (seen.get(c) ?? -1) >= k) continue;
+    const at: number[] = [];
+    for (let j = k; j < turns.length && j < k + TAP_SPAN * 4; j++) if (turns[j]!.cmd === c) { if (at.length && j - at[at.length - 1]! > TAP_SPAN) break; at.push(j); }
+    seen.set(c, at[at.length - 1]!);
+    if (at.length >= TAP_MIN) out.push({ kind: 'repeated tap', from: turns[at[0]!]!.n, to: turns[at[at.length - 1]!]!.n, count: at.length, what: c });
+  }
+  // lines: said twice in one turn; and the lines said most often (not room words or pictures)
+  const doubled = new Map<string, number[]>(), often = new Map<string, number[]>();
+  for (const t of turns) {
+    const here = new Set<string>();
+    for (const l of t.lines) {
+      if (l.startsWith('(picture)')) continue;
+      if (here.has(l)) (doubled.get(l) ?? doubled.set(l, []).get(l)!).push(t.n);
+      here.add(l);
+      if (!/^Suggest:/.test(l)) (often.get(l) ?? often.set(l, []).get(l)!).push(t.n);
+    }
+  }
+  for (const [l, ns] of doubled) out.push({ kind: 'doubled line', from: ns[0]!, to: ns[ns.length - 1]!, count: ns.length, what: l });
+  const places = new Set(turns.flatMap((t) => t.lines.filter((l) => l.includes(' · '))));
+  const top = [...often].filter(([l, ns]) => ns.length >= turns.length / 50 && !places.has(l) && l.length < 200).sort((a, b) => b[1].length - a[1].length).slice(0, 15);
+  for (const [l, ns] of top) out.push({ kind: 'frequent line', from: ns[0]!, to: ns[ns.length - 1]!, count: ns.length, what: l });
+  // clashing advice and a hint that names one way and taps another
+  const clash = new Map<string, number[]>(), wrong = new Map<string, number[]>();
+  for (const t of turns) {
+    const sug = t.lines.filter((l) => l.startsWith('Suggest:'));
+    const firsts = [...new Set(sug.map((l) => tapsOf(l)[0]).filter((x): x is string => !!x))];
+    if (firsts.length > 1) { const k = firsts.slice(0, 2).join(' / '); (clash.get(k) ?? clash.set(k, []).get(k)!).push(t.n); }
+    for (const l of sug) {
+      const tap = tapsOf(l)[0] ?? '', go = /^go (\w+)$/.exec(tap)?.[1];
+      const said = /\bis (?:to the |)(north(?:east|west)?|south(?:east|west)?|east|west|up|down)\b/.exec(l.replace(/\s\s\[.*$/, ''))?.[1];
+      if (go && said && DIRS.includes(go) && said !== go) { const k = 'says ' + said + ', taps go ' + go; (wrong.get(k) ?? wrong.set(k, []).get(k)!).push(t.n); }
+    }
+  }
+  for (const [k, ns] of clash) out.push({ kind: 'clashing advice', from: ns[0]!, to: ns[ns.length - 1]!, count: ns.length, what: k });
+  for (const [k, ns] of wrong) out.push({ kind: 'wrong direction', from: ns[0]!, to: ns[ns.length - 1]!, count: ns.length, what: k });
+  return out.sort((a, b) => a.from - b.from);
+}
+
+/** The findings as a short markdown report, biggest first within each kind. */
+export function report(name: string, turns: Turn[], f: Finding[]): string {
+  const kinds: Finding['kind'][] = ['loop', 'ping-pong', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
+  const lost = f.filter((x) => x.kind === 'loop').reduce((s, x) => s + x.to - x.from + 1, 0);
+  const out = ['# Automatic checks: ' + name, '', turns.length + ' turns. Turns spent in loops: ' + lost + '.', ''];
+  for (const k of kinds) {
+    const of = f.filter((x) => x.kind === k).sort((a, b) => (k === 'loop' || k === 'ping-pong' ? (b.to - b.from) - (a.to - a.from) : b.count - a.count));
+    out.push('## ' + k + ' (' + of.length + ')', '');
+    for (const x of of.slice(0, 20)) out.push('- turns ' + x.from + (x.to !== x.from ? '-' + x.to : '') + ', ' + x.count + ' times: ' + x.what.slice(0, 220));
+    if (of.length > 20) out.push('- and ' + (of.length - 20) + ' more');
+    out.push('');
+  }
+  return out.join('\n');
+}
