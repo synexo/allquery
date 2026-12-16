@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 185 entries. [All kinds](README.md).
+Kind `phrases`: 186 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -33,6 +33,7 @@ Kind `phrases`: 185 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
@@ -168,6 +169,7 @@ Kind `phrases`: 185 entries. [All kinds](README.md).
 | [mend](phrases.md#mend) |  | v36 |
 | [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
+| [name.shun](phrases.md#name-shun) |  | v44 |
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
@@ -1102,6 +1104,14 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v39. Pack **core** (`packs/text/wilds-v39.json`).
 
 - **options**: You are badly hurt, and it isn't safe to rest here. {place} is to the {where}. You could try: {cmd}.
+
+<a id="name-shun"></a>
+
+### name.shun
+
+Since v44. Pack **core** (`packs/text/names-v44.json`).
+
+- **options**: a, all, also, am, an, and, any, are, as, ask, at, back, bad, be, big, but, buy, by, can, close, come, do, done, door, down, drink, drop, east, eat, far, few, fill, for, from, get, give, go, good, got, had, he, help, her, here, him, his, hit, if, in, into, is, it, just, kill, let, look, man, may, me, men, more, most, my, new, no, nor, north, not, now, of, off, old, on, one, only, open, or, our, out, over, own, pay, put, read, rest, run, say, see, sell, set, she, sit, sleep, so, some, south, take, talk, that, the, them, then, there, they, this, to, too, try, two, up, us, use, very, wait, wall, was, way, we, went, west, what, when, where, which, who, why, will, with, work, yes, yet, you, your
 
 <a id="need-buydrink"></a>
 

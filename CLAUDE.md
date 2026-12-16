@@ -941,6 +941,13 @@ Read it all before changing anything. When you learn something the next session 
 - **Shops shut, not gone** (`shopOpen`): a shopkeeper home for the night is said to be here and not trading
   (`shop.shut`); `wares` is offered only while the shop is open. Use `shopOpen` for any new offer to trade.
 
+## How the world works (generator v44: names that aren't words)
+
+- **Version gate**: `PLAIN_NAME_V` (engine/society.ts); people in places (and realms) drawn at v44 or later. Callers of
+  `personName` pass the version of the place the person belongs to; a name that is a word of `name.shun` ("To", "Not")
+  is drawn again from the same stream. Older places keep their names. Add a word to `name.shun` in a new pack entry
+  only with a new version.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1179,6 +1186,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
 | One job for neighbours who want the same (version 44) | `tests/samejob44.test.ts` | you change how jobs are taken on or pointed to |
 | Words with whoever is here: an answer as they go out, thanks from afar, greeting a returning hand, shops shut (version 44) | `tests/here44.test.ts` | you change who is here to talk, trade or thank |
+| Names that are not common words (version 44) | `tests/names44.test.ts` | you change how people are named |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

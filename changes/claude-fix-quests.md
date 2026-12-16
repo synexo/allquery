@@ -36,3 +36,8 @@ Closes #121, closes #122, closes #123, closes #124.
 - **A returning hand**: someone you took on work for greets you as such, not as a stranger.
 - **Shops shut, not gone** (systems/town.ts, `OPEN_V`): a shopkeeper home for the night is said to be here but not
   trading, and `wares` isn't offered until they open.
+
+Part of #117.
+
+- **Names that aren't words** (engine/society.ts, `PLAIN_NAME_V`): people in places drawn from now on are never named
+  with a common word ("To", "Not"), so "talk to to" can't happen.

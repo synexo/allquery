@@ -39,6 +39,12 @@ export const yearOf = (clockMs: number) => Math.floor(worldDay(clockMs) / YEAR_D
 export interface Lineage { gen: number; born: number; dies: number; age: number; name: string }
 
 /** The household's head at this year: which generation, born and dying when (world years), how old, and their name. */
+/** Version 44: the version of the region where this person lives (their room is in it), for how their child is named. */
+function homeV(c: GameContext, a: Actor): number {
+  const [x, y] = a.id.startsWith('actor@') ? a.id.slice(6).split(',').map(Number) as [number, number] : [NaN, NaN];
+  return Number.isFinite(x) && Number.isFinite(y) ? c.world.regionOf(x, y).v : 0;
+}
+
 export function lineageOf(c: GameContext, a: Actor, year = yearOf(c.clock.now())): Lineage {
   const S = c.world.S;
   let born = -int(stream(S, 'age', a.id, 'born'), 18, 70);
@@ -54,7 +60,7 @@ export function lineageOf(c: GameContext, a: Actor, year = yearOf(c.clock.now())
   let name = a.name;
   if (gen > 0) {
     const C = a.culture ? c.registry.get<CultureDef>('cultures', a.culture) : null;
-    if (C) name = c.world.society.personName(C, stream(S, 'age', a.id + '#' + gen, 'name'));
+    if (C) name = c.world.society.personName(C, stream(S, 'age', a.id + '#' + gen, 'name'), homeV(c, a));
   }
   return { gen, born, dies, age: year - born, name };
 }

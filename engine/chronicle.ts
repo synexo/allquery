@@ -93,7 +93,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
   function ruler(R: Realm, n: number, from: number): Ruler {
     const r = stream(S, 'reign', R.id, 'ruler:' + n);
     const alt = r() < 0.5;
-    const name = society.personName(R.culture, r);
+    const name = society.personName(R.culture, r, R.v);
     return { realm: R.id, n, name, title: (alt ? R.government.rulerAlt : R.government.ruler), from, to: from + reignLength(R.id, n) };
   }
 

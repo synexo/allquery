@@ -150,7 +150,7 @@ export function untilAge(c: GameContext, k: Child): string {
 function childName(c: GameContext, at: string, k: number, salt: string): string {
   const [x, y] = at.split(',').map(Number) as [number, number];
   const C = c.world.society.regionSociety(...c.world.regionCoords(x, y)).culture;
-  return c.world.society.personName(C, stream(c.world.S, 'household', salt, 'child:' + k)).split(' ')[0]!;
+  return c.world.society.personName(C, stream(c.world.S, 'household', salt, 'child:' + k), c.world.regionOf(x, y).v).split(' ')[0]!;
 }
 
 function family(c: GameContext): Line[] {
