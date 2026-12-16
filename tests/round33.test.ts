@@ -94,10 +94,11 @@ describe('version 33: always a tap', () => {
       let bounce = 0;
       for (let i = 2; i < offers.length; i++) if (/^go (?:up|down)$/.test(offers[i]!.cmd) && offers[i]!.cmd === offers[i - 2]!.cmd && offers[i - 1]!.cmd !== offers[i]!.cmd && /^go (?:up|down)$/.test(offers[i - 1]!.cmd)) bounce++;
       expect(bounce, seed).toBeLessThan(4);
-      // (in any hundred turns; a fight's blows are one fight, not a nag)
+      // (in any hundred turns; a fight's blows are one fight, not a nag, and from version 38 resting in a row until
+      // mended is one rest; from version 39 fights are common, and getting away from one is part of that fight)
       for (let at = 0; at + 100 <= offers.length; at += 50) {
-        const counts = new Map<string, number>();
-        for (const o of offers.slice(at, at + 100)) if (!/^(?:go|attack) /.test(o.cmd) && o.n === 1) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
+        const counts = new Map<string, number>(), w = offers.slice(at, at + 100);
+        for (const [i, o] of w.entries()) if (!/^(?:go|attack) |^flee$/.test(o.cmd) && o.n === 1 && !(/^(?:rest|sleep)$/.test(o.cmd) && w[i - 1]?.cmd === o.cmd)) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
         for (const [cmd, n] of counts) expect(n, seed + ': ' + cmd).toBeLessThan(6);
       }
     }

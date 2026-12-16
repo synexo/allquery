@@ -15,7 +15,7 @@ import type { Registry } from './packs.js';
 import { CODE_GENERATOR_VERSION } from './version.js';
 import { combineSystems, handlerFor, type Line, type System } from './systems.js';
 import { guideAfter } from './guide.js';
-import { offerNext, noteDone, noteLooked, noteTalked } from './next.js';
+import { offerNext, noteBefore, noteDone, noteLooked, noteTalked } from './next.js';
 import { advise } from './advisor.js';
 import { an, cap, compass, list, plural, things } from './text.js';
 import { h32, type Rng } from './hash.js';
@@ -90,6 +90,10 @@ export interface Player extends Life {
   fled?: [string, number];
   /** Version 36: the person a walk last stopped for, and the turn (they don't stop the next walks that day). */
   stoppedFor?: [string, number];
+  /** Version 38: offers tapped that did nothing (a walk that couldn't go on, a give of something not found), with the turn. */
+  failed?: [string, number][];
+  /** Version 38: dire conditions being seen to (sticky until well eased): need ids. */
+  dire?: string[];
   /** Version 33: ways from a room that refused a step just now (first letters of directions). */
   shut?: [string, string[]];
   /** Version 32: the world day this player last worked for a wage (one day's work a day). */
@@ -793,6 +797,7 @@ export function createGame(save: Save, opts: GameOptions) {
       if (p.meta) { out.push({ t: 'meta', s: p.verb, arg: p.text.trim().split(/\s+/).join('-') }); continue; }
       const hp0 = player.body?.hp;
       const self0 = version >= FIT_V && player.body ? selfNow() : null;
+      noteBefore(ctx);
       const res = act(p);
       out = out.concat(res);
       lastIntent = p;

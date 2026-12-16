@@ -246,7 +246,7 @@ function present(c: GameContext): Line[] {
     if (w) out.push({ t: 'dim', s: defaced(c, h.rm.key, w.id) ? 'Someone has defaced the ' + w.form + ' here.' : w.line });
     const made = madeWorks(c, h.rm.key);
     // version 35: masterworks stay on show; other works, the newest two
-    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : (m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: a ' + m.form + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made a ' + m.form + ' here about ' + m.about + '.') });
+    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: a ' + m.form + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made a ' + m.form + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: a ' + m.form + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made a ' + m.form + ' here about ' + m.about + '.') });
     for (const f of feastsAt(c, h.rx, h.ry)) if (f.day === today(c) % LORE_YEAR) out.push({ t: 'event', s: 'Today is ' + f.name + '. ' + f.rite });
   }
   return out;

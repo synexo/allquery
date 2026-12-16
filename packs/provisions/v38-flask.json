@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/provisions.schema.json",
+  "pack": "core-provisions",
+  "kind": "provisions",
+  "since": 38,
+  "description": "Provisions kept everywhere (generator v38): a flask to carry water in, sold beside the food and drink in every shop that keeps provisions, in towns drawn at v38 or later. An entry marked everywhere names no genre and no shops of its own.",
+  "entries": [
+    {
+      "id": "everywhere-flask",
+      "kinds": [
+        "flask"
+      ],
+      "shops": [],
+      "everywhere": true
+    }
+  ]
+}

@@ -43,12 +43,12 @@ function notesHtml(md: string): string {
 }
 
 function resultsPage(n: number, S: RoundSummary, prev: RoundSummary | null, notes: string | null, ref: string, run: RoundLink | null): string {
-  const ST = stepsFor(S.version ?? 35);
+  const GV = S.goals ?? S.version ?? 35, ST = stepsFor(GV);
   const rows = DESTINIES.map((d) => {
     const x = S.destinies[d]!, p = prev?.destinies[d];
     const was = p ? ' (round ' + prev!.round + ': ' + pct(p.rate) + ')' : '';
-    const steps = ST[d].steps.map((s) => { const v = x.steps[s.id]!; return esc(s.word) + ': ' + v.reached + '/' + x.runs + (v.median !== null ? ', turn ' + v.median : ''); }).join('<br>');
-    const stalls = Object.entries(x.stalls).sort((a, b) => b[1] - a[1]).map(([k, v]) => esc(stepWord(d, k, S.version)) + ' (' + v + ')').join(', ') || 'none';
+    const steps = ST[d].steps.filter((s) => x.steps[s.id]).map((s) => { const v = x.steps[s.id]!; return esc(s.word) + ': ' + v.reached + '/' + x.runs + (v.median !== null ? ', turn ' + v.median : ''); }).join('<br>');
+    const stalls = Object.entries(x.stalls).sort((a, b) => b[1] - a[1]).map(([k, v]) => esc(stepWord(d, k, GV)) + ' (' + v + ')').join(', ') || 'none';
     // the target: more than 10% and fewer than 50% of runs
     const verdict = x.rate > 0.1 && x.rate < 0.5 ? 'on target' : x.rate >= 0.5 ? 'too easy' : 'too hard';
     return `<tr><td><b>${cap(d)}</b><br>${esc(ST[d].goal)}</td><td>${x.reached}/${x.runs}<br><b>${pct(x.rate)}</b>, ${verdict}${esc(was)}</td><td>${steps}</td><td>${stalls}</td><td>${(x.deaths / Math.max(1, x.runs)).toFixed(1)}</td></tr>`;

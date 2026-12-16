@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 38,
+  "description": "Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature).",
+  "entries": [
+    {
+      "id": "need.cure",
+      "options": [
+        "You are ill with {ill}, and you carry what cures it. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "kit.wield",
+      "options": [
+        "You carry {it}, a better weapon than what's in your hand. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "kit.wear",
+      "options": [
+        "You carry {it} and aren't wearing it. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "kit.take",
+      "options": [
+        "There is {it} here, and it could be useful. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "kit.buy",
+      "options": [
+        "{who} sells {it} for {price}, and you carry little for the road. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "need.buydrink",
+      "options": [
+        "You are parched, and {who} sells {it} for {price}. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "kit.fill",
+      "options": [
+        "There is water here, and {it} is empty. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "fight.stepback",
+      "options": [
+        "{it} hasn't turned on you yet, and it would likely win. You could try: {cmd}, and leave it be."
+      ]
+    }
+  ]
+}

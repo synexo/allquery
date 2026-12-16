@@ -27,6 +27,7 @@
     "balance": "tsx scripts/balance.ts",
     "samples": "tsx scripts/samples.ts",
     "destiny": "tsx scripts/destiny.ts",
+    "playtest": "tsx scripts/playtest.ts",
     "review": "tsx scripts/review.ts"
   },
   "devDependencies": {

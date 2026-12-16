@@ -21,9 +21,12 @@
 import { wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
-import { cap, compass, fill, step } from './text.js';
+import { an, cap, compass, fill, step } from './text.js';
+import type { Thing } from './world.js';
 import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
+import { gear } from './life.js';
+import { WILDS_V } from './creatures.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -37,7 +40,9 @@ export const TOWARD_RAD = 2;
 
 /** One offer: the command, and the sentence it goes in (the command alone when none). `note` says what it risks, and an
  * offer to fight or spend is made only with one. */
-export interface Offer { cmd: string; say?: string; note?: string; about?: string; /** offered however often: the work of a trouble taken on */ keep?: boolean }
+export interface Offer { cmd: string; say?: string; note?: string; about?: string; /** offered however often: the work of a trouble taken on */ keep?: boolean;
+  /** Version 38, danger offers: about how many turns until this would kill (the soonest is offered first). */
+  soon?: number }
 
 /** A system offers a natural next move here (step 2), given the last thing done. Must read only. */
 /** Offers that come before everything else: getting out of a fight going badly. */
@@ -53,6 +58,43 @@ export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[
  * at 561, side errands winning every time). Must read only. */
 export const READY_V = 37;
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
+
+/** Version 38 (round 14): dire conditions. A danger offer says how soon it would kill (`soon`) and the soonest is
+ * offered first; a condition stays dire until well eased (each hook keeps `player.dire`), and an offer tapped that did
+ * nothing twice in a day (a walk that can't go on, a give of something not found) isn't offered again that day. Round 13:
+ * starving players walked between a shut food stall and a camp across a lake for hundreds of turns. */
+export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
+/** Is this need dire for the player now: from `start`, until it falls below `ease` (version 38). */
+export function dire(c: GameContext, need: string, value: number, start: number, ease: number): boolean {
+  if (c.version < DIRE_V) return value >= start;
+  const d = (c.player.dire ??= []), on = d.includes(need);
+  if (!on && value >= start) d.push(need);
+  else if (on && value < ease) d.splice(d.indexOf(need), 1);
+  return d.includes(need);
+}
+const before = new WeakMap<object, { log: number; at: string }>();
+/** The game calls this just before a command acts, so a tap that did nothing can be told (version 38). */
+export function noteBefore(c: GameContext): void {
+  if (c.version >= DIRE_V) before.set(c.player, { log: c.store.log.length, at: c.key() });
+}
+const REFUSED = /^(?:You (?:aren't|are not|don't|do not|can't|cannot|have no|see no|find no)\b|There(?:'s| is) no(?:body|thing| one)?\b|Nobody\b|No one\b|The [^.]+ (?:is|are) not\b)/;
+/** Version 38: the last command, if it was offered and did nothing: a walk stopped with no way on, or a refusal with
+ * nothing written and nowhere gone. */
+function noteFailed(c: GameContext, out: Line[]): void {
+  const b = before.get(c.player);
+  before.delete(c.player);
+  const cmd = (c.player.recent ?? []).slice(-1)[0];
+  if (!b || !cmd || /^go /.test(cmd) || !(c.player.offered ?? []).slice(-3).includes('+' + cmd)) return;
+  const said = out.filter((l) => typeof l.s === 'string').map((l) => l.s as string);
+  const stuck = /^travel to /.test(cmd) && said.some((s) => /The way on isn't clear from here|too dark to see the way on/.test(s));
+  const refused = c.store.log.length === b.log && c.key() === b.at && !!said[0] && REFUSED.test(said[0]);
+  if (!stuck && !refused) return;
+  const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
+  f.push([cmd, now]);
+  while (f.length && (f.length > 40 || now - f[0]![1] > FAIL_TURNS)) f.shift();
+}
+/** Offered and tried twice lately to no effect (version 38). */
+export const failed = (c: GameContext, cmd: string) => c.version >= DIRE_V && (c.player.failed ?? []).filter(([x, t]) => x === cmd && (c.player.turn ?? 0) - t <= FAIL_TURNS).length >= FAILS;
 
 const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
 const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish', 'destiny']);
@@ -81,6 +123,8 @@ const shutHere = (c: GameContext, d: string) => c.player.shut?.[0] === c.key() &
 const fresh = (c: GameContext, cmd: string) => !(c.player.recent ?? []).includes(cmd) || /^go /.test(cmd);
 /** Turns a trouble too hard for now is left before it is offered again (as quests' PARK_TURNS). */
 const PARK = 40;
+/** Version 38: steps below ground with no new room before the level counts as gone round. */
+const ROUND_BELOW = 12;
 /** Offered three times in the last hundred turns and passed over each time: give the player something else to try. */
 const STALE = 3, WINDOW = 40, MEMORY = 100;
 const stale = (c: GameContext, cmd: string) => !/^go /.test(cmd) && (c.player.offered ?? []).filter((x) => x === cmd).length >= STALE;
@@ -95,12 +139,15 @@ function noteOffered(c: GameContext, cmd: string): void {
 /** Add a tap to the turn when it has none. */
 export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
   if (c.version < NEXT_V || !c.player.pos) return;
+  if (c.version >= DIRE_V) noteFailed(c, out);
   const trail = (c.player.trail ??= []);
   const moved = trail[trail.length - 1] !== c.key();
   if (moved) {
     // version 36: a flight remembers where it fled from
     if (c.version >= PERIL_V && last?.verb === 'flee' && trail.length) c.player.fled = [trail[trail.length - 1]!, c.player.turn];
     trail.push(c.key()); if (trail.length > TRAIL) trail.shift();
+    // version 38: when a room not seen before was last reached (below ground, a level with nothing new is a round)
+    if (c.version >= DIRE_V) { const t = (c.player.tally ??= {}), n = Object.keys(c.player.seen).length; if (n !== t['seen-rooms']) { t['seen-rooms'] = n; t['new-room'] = c.player.turn; } }
   }
   // a way that just refused a step (a locked door, a cliff) is not offered again from here
   if (!moved && last?.verb === 'go' && last.object[0]) {
@@ -118,7 +165,7 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   if (c.version >= PERIL_V && !c.player.ended) {
     const d = danger(c, last);
     if (d) {
-      if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd }), opts: [d.cmd] }); }
+      if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd + (c.version >= WILDS_V && d.note ? ' (' + d.note + ')' : '') }), opts: [d.cmd] }); }
       return;
     }
   }
@@ -130,7 +177,9 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
       // a tip that names a command at its end: "See what you carry with inventory, or just i."
       ?? (l.t === 'hint' ? /\bwith ([a-z]+)(?=[.,])/.exec(l.s) : null);
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
-    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd)) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
+    // forth into scorched ground on the way to a trouble)
+    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
   }
   const o = pick(c, last);
   if (!o) return;
@@ -159,12 +208,59 @@ function bounce(c: GameContext, cmd: string): boolean {
 
 /** The first offer a danger hook makes that would parse. */
 function danger(c: GameContext, last: Intent | null): Offer | null {
-  for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
-  return null;
+  if (c.version < DIRE_V) {
+    for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
+    return null;
+  }
+  // version 38: every danger is weighed, and the one that would kill soonest comes first (a fight before hunger)
+  let best: Offer | null = null;
+  for (const h of dangerHooks) {
+    const o = h(c, last);
+    if (o && parses(c, o.cmd, true) && !failed(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd))) && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
+  }
+  return best;
+}
+/** Version 38 (round 14): runs passed four in five useful things and never wielded a weapon they carried. The best
+ * melee weapon carried is wielded, armour carried is worn, and a useful thing lying here (outside towns, where things
+ * may be someone's) is picked up when the player lacks it: food or drink below three, a light, a cure, a better
+ * weapon, armour of a new kind, or something worth selling of a kind not carried yet. */
+export const KIT_FOOD = 3, KIT_SELL = 5, KIT_MAX = 30;
+function kit(c: GameContext): Offer | null {
+  const inv = c.inventory(), g = gear(c), K = (o: { kind: string }) => c.world.kindDef(o.kind);
+  const melee = (o: { kind: string }) => { const w = K(o).weapon; return w && !w.ranged ? w.damage : 0; };
+  const wielded = g.weapon ? melee(g.weapon) : 0;
+  const best = inv.filter((o) => melee(o) > 0).sort((a, b) => melee(b) - melee(a))[0];
+  if (best && melee(best) > wielded && best.id !== g.weapon?.id) return { cmd: 'wield ' + call(c, best), say: fill(phrase(c, 'kit.wield') ?? 'You could try: {cmd}.', { cmd: 'wield ' + call(c, best), it: 'the ' + best.name }) };
+  const arm = inv.find((o) => K(o).armour && !g.worn.some((w) => w.id === o.id || w.kind === o.kind));
+  if (arm) return { cmd: 'wear ' + call(c, arm), say: fill(phrase(c, 'kit.wear') ?? 'You could try: {cmd}.', { cmd: 'wear ' + call(c, arm), it: 'the ' + arm.name }) };
+  const [x, y, z] = c.pos();
+  if (c.world.room(x, y, z).settlement || inv.length >= KIT_MAX) return null;
+  const food = (o: Thing) => !!K(o).nourish?.hunger || o.tags.includes('food');
+  const drink = (o: Thing) => !!K(o).nourish?.thirst && !food(o);
+  const light = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('torch');
+  const cure = (o: Thing) => o.tags.includes('cure');
+  const useful = (o: Thing): boolean =>
+    (food(o) && inv.filter(food).length < KIT_FOOD) || (drink(o) && inv.filter(drink).length < KIT_FOOD)
+    || (light(o) && !inv.some(light)) || (cure(o) && !inv.some(cure))
+    || melee(o) > Math.max(wielded, best ? melee(best) : 0)
+    || (!!K(o).armour && !inv.some((i) => i.kind === o.kind))
+    || ((K(o).value ?? 0) >= KIT_SELL && !inv.some((i) => i.kind === o.kind));
+  const it = c.roomThings(c.key()).find((o) => o.portable && useful(o));
+  if (!it) return null;
+  const cmd = 'take ' + call(c, it);
+  return { cmd, say: fill(phrase(c, 'kit.take') ?? 'You could try: {cmd}.', { cmd, it: an(it.name) }) };
+}
+/** Version 38 (round 14): a step into a room with a hazard on it now. A need's way (to water, to food) never takes it,
+ * and neither does any other offer: round 14's players walked from bog gas to a marsh and back until they died. */
+function intoHazard(c: GameContext, cmd: string): boolean {
+  const m = /^go (north|south|east|west|up|down|n|s|e|w|u|d)$/.exec(cmd);
+  if (!m) return false;
+  const t = c.world.exits(...c.pos())[m[1]!.charAt(0)]?.to;
+  return !!t && !!c.calendar.hazardAt(t[0], t[1], t[2]);
 }
 
 function pick(c: GameContext, last: Intent | null): Offer | null {
-  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd);
+  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd));
   const d = danger(c, last);
   if (d) return d;
   // below ground in the dark with nothing to light: back the way you came, toward daylight
@@ -189,6 +285,8 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
       if (ok(o)) return o;
     }
   }
+  // version 38: what anyone would do in passing: wield and wear the best carried, pick up what's useful and lacking
+  if (c.version >= DIRE_V && !dark) { const o = kit(c); if (o && ok(o)) return o; }
   if (c.version >= READY_V && !dark) for (const h of readyHooks) { const o = h(c); if (o && ok(o)) return o; }
   // someone here not yet spoken to comes first: a person who was sent to them, or just met them, says hello
   if (!dark) {
@@ -372,8 +470,21 @@ export function carriesLight(c: GameContext): boolean {
   return inv.some((o) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire') || (o.tags.includes('torch') && fire));
 }
 
-/** Gone round the same rooms below ground: the trouble below (this region's first) is left a while. */
+/** Version 38: a trouble's place is parked (left a while): the one place parked, or (from version 38) any place below
+ * ground in the region whose depths were parked. Round 14: two troubles on one dungeon level took turns pulling a
+ * player back down as soon as the other was parked, and they went up and down the stairs for a hundred turns. */
+export function isParked(c: GameContext, at: string | undefined, window = PARK): boolean {
+  const p = c.player.parked;
+  if (!at || !p || c.player.turn - p[1] >= window) return false;
+  if (p[0] === at) return true;
+  if (c.version < DIRE_V || !p[0].startsWith('below:')) return false;
+  const [x, y, z] = at.split(',').map(Number) as [number, number, number];
+  return z < 0 && p[0] === 'below:' + c.world.regionCoords(x, y).join(',');
+}
+/** Gone round the same rooms below ground: the trouble below (this region's first) is left a while; from version 38,
+ * every trouble below this region. */
 function parkBelow(c: GameContext, x: number, y: number): void {
+  if (c.version >= DIRE_V) { const k = 'below:' + c.world.regionCoords(x, y).join(','); if (c.player.parked?.[0] !== k || c.player.turn - c.player.parked[1] >= PARK) c.player.parked = [k, c.player.turn]; return; }
   const sunkAll = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < 0);
   const inHere = (q: { target?: string }) => c.world.regionCoords(...(q.target!.split(',').map(Number) as [number, number])).join(',') === c.world.regionCoords(x, y).join(',');
   const sunk = c.version >= TRAVEL_V ? sunkAll.find(inHere) ?? sunkAll[0] : sunkAll[0];
@@ -400,7 +511,9 @@ function wander(c: GameContext): Offer | null {
     const last = (c.player.trail ?? []).slice(-16), long = (c.player.trail ?? []).slice(-TRAIL);
     // (version 36: and a wider ring, thirty steps round no more than ten rooms)
     const round = last.length >= 16 && new Set(last).size <= 6 || last.length >= 5 && new Set(last.slice(-5)).size <= 2
-      || c.version >= PERIL_V && long.length >= TRAIL && new Set(long).size <= 10;
+      || c.version >= PERIL_V && long.length >= TRAIL && new Set(long).size <= 10
+      // (version 38: or twelve steps below ground without a room not seen before: the level is done for now)
+      || c.version >= DIRE_V && z < 0 && c.player.turn - (c.player.tally?.['new-room'] ?? c.player.turn) >= ROUND_BELOW;
     const signed = raw.filter((d) => !open.includes(d) && c.player.signs?.[ex[d]!.to!.join(',')] && !c.calendar.hazardAt(...ex[d]!.to!) && !(round && last.includes(ex[d]!.to!.join(','))));
     if (signed.length && (round || open.every((d) => back.includes(ex[d]!.to!.join(','))))) open = signed;
     // version 36: gone round the same rooms with no warned way to try: back up and out (the trouble below is parked)
@@ -420,11 +533,11 @@ function wander(c: GameContext): Offer | null {
   const pk = c.player.parked;
   if (flees && below.length && !(pk && pk[0] === below[0]!.target && c.player.turn - pk[1] < PARK)) c.player.parked = [below[0]!.target!, c.player.turn];
   // version 34: and only with a light of your own: down in the dark without one the player is only sent back up
-  let deeper = below.some((q) => { const p = c.player.parked; return !(p && p[0] === q.target && c.player.turn - p[1] < PARK); }) && (c.version < TRAVEL_V || carriesLight(c));
+  let deeper = below.some((q) => !isParked(c, q.target)) && (c.version < TRAVEL_V || carriesLight(c));
   // version 34: below ground, every way on toward it warned of and only the way back up open: leave it for a while
   // (going up only to be sent straight back down is a loop, not a way)
   if (c.version >= TRAVEL_V && z < 0 && deeper && open.length === 1 && open[0] === 'u') {
-    const q = below.find((b) => { const p = c.player.parked; return !(p && p[0] === b.target && c.player.turn - p[1] < PARK); });
+    const q = below.find((b) => !isParked(c, b.target));
     if (q) { c.player.parked = [q.target!, c.player.turn]; deeper = false; }
   }
   const fled = flees > 0;

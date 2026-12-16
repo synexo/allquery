@@ -40,7 +40,7 @@ import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '..
 import { rarityOf, rarityLine } from '../engine/rarity.js';
 import { bodyOf, type Art4 } from '../engine/art/scene.js';
 import { needOf } from './quests.js';
-import { nextHooks, TRAVEL_V } from '../engine/next.js';
+import { call, dangerHooks, DIRE_V, nextHooks, TRAVEL_V } from '../engine/next.js';
 import { h32 } from '../engine/hash.js';
 import { localCurrency } from '../engine/economy.js';
 
@@ -451,6 +451,18 @@ export function giveCure(c: GameContext, a: Actor, tags: string[]): Line[] | nul
   recordDeed(c, 'cure-sick', a.name);
   return [{ t: 'npc', s: a.name + ' takes it gratefully. Within the hour ' + theWord(D.word) + ' begins to ease.' }];
 }
+
+/** Version 38: ill and carrying what cures it, taking it is a dire step (after anything quicker to kill). */
+dangerHooks.push((c) => {
+  if (c.version < DIRE_V || c.player.ended) return null;
+  const D = playerIllness(c);
+  if (!D) return null;
+  // only what `eat` takes (a cure, or food): a bandage cures nothing eaten (round 14 offered one 482 times)
+  const it = c.inventory().find((o) => cures(c, o.tags, D) && (o.tags.includes('cure') || o.tags.includes('food') || !!c.world.kindDef(o.kind).nourish?.hunger));
+  if (!it) return null;
+  const cmd = 'eat ' + call(c, it);
+  return { cmd, keep: true, soon: 400, say: (c.world.phrases('need.cure')[0] ?? 'You are ill with {ill}. You could try: {cmd}.').replace('{ill}', D.word).replace('{cmd}', cmd) };
+});
 
 /** How often (in acting turns) an illness's symptoms land: an illness of a few world days lasts thousands of turns. */
 export const SYMPTOM_TURNS = 20;

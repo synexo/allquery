@@ -661,6 +661,48 @@ Read it all before changing anything. When you learn something the next session 
 - **Fewer repeats**: the journey line isn't pressed on a player stepping by hand; `status` is offered once after turn 15
   to a player who hasn't looked; a town's "this place stands out" is said on its square only.
 
+## How the world works (stage 38, generator v38: what's dire comes first)
+
+- **Dire** (`dire()` in engine/next.ts, `DIRE_V`): a danger hook asks `dire(c, need, value, start, ease)`, which stays
+  true from `start` until the value falls below `ease` (kept in `player.dire`). A danger offer may carry `soon` (turns
+  until it would kill); the soonest wins. A new dire condition should be a danger hook with a `soon`, and must always
+  offer something that works here and now, or nothing (hunger offers no `rest` when there is no food: work can pay).
+- **Failed offers** (`noteBefore`/`noteFailed`/`failed`): an offered command that did nothing (a walk with no way on,
+  a refusal with no deltas and no move) is remembered in `player.failed`; twice within `FAIL_TURNS` and it isn't offered.
+  Name things in offers with `call(c, thing)`, never the bare noun.
+- **Attacked first**: an unprovoked attack sets `angry` on the attacker (in-fight state; Nemesis rule 1).
+- **In passing** (`kit` in engine/next.ts): wield the best weapon carried, wear armour not worn, and outside towns take
+  what is useful and lacking (food or drink under `KIT_FOOD`, a light, a cure, a better weapon, new armour, something
+  worth `KIT_SELL`), up to `KIT_MAX` things carried. There are no carry limits yet (Joseph: later, with a rule for what
+  to drop).
+- **Water to carry** (systems/survival.ts, `FLASK_V`): a newcomer wakes with a full flask (`flask:<pid>`, spawned once by
+  key, `faucet:start`); an empty vessel is offered a fill where there is water. Provisions entries marked `everywhere`
+  (packs/provisions/v38-flask.json) add their kinds to every shop that keeps provisions in regions drawn at their version.
+- **Provisions for the road** (systems/earn.ts, `PROVISIONS`): at a shop at work, a player carrying fewer than two drinks
+  or foods, or nothing to carry water in, is offered one they can pay for twice over (a `readyHooks` step); a parched
+  player at a shop with a drink is offered it (`drinkHooks` in survival.ts).
+- **Hazards and fights**: no need's way passes through a hazard (`wayFor`'s `avoid`); `flee` never picks a locked door
+  or (when there is another way) a hazard; beside a predator or territorial creature you would likely lose to, and not
+  yet at you, stepping back out the way you came is a danger offer; a walk stopped by a foe offers the way around first
+  unless the odds are 0.6 or better.
+- **Parked below** (`isParked` in engine/next.ts): from v38 going round a level parks every trouble below that region
+  (`parked = ['below:<rx>,<ry>', turn]`), and twelve steps below ground with no room not seen before (`ROUND_BELOW`,
+  `tally['new-room']`) counts as going round. Read a parked place only through `isParked`.
+
+## How the world works (stage 39, generator v39: more fights in the wild)
+
+- **Wilds** (`WILDS_V`, `WILDS` in engine/creatures.ts): regions drawn at v39 or later draw creatures that fight (predator
+  or territorial) a second time on the `wilds:<creature>` stream, at `WILDS` times their chance, never in a sanctuary
+  (Joseph: combat is a big part of this kind of game; the target was about 10 to 12% of turns in a fight). Tune it by
+  the share of turns in a fight and deaths per run, measured over destiny runs.
+- **Ambush**: a creature that turns on you unprovoked says so first (`fight.ambush`).
+- **Mending somewhere safe** (`exposed`, `MEND_TOWN` in systems/survival.ts): badly hurt where something that fights
+  lives within roaming reach, the mend offer is the way to the nearest town seen within `MEND_TOWN` steps, around
+  hazards and creatures that fight (`mend.town`); with none near, rest as before.
+- **Goals** (`GOALS_39`, `STEPS_39` in systems/destiny.ts): skill adds `second` (a second job skill at `SECOND_LEVEL`,
+  read by `secondTrade`), renown adds `six` (`SUNG_DEEDS_39`), artistry's `hand` is craft `HAND_LEVEL_39`. Add a new
+  goal as a new step id; never change what an old id means for an older version.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -682,6 +724,15 @@ Read it all before changing anything. When you learn something the next session 
 - Links come from field names: a field named for a kind (or its singular) links to it, and `FIELD_KINDS` names the
   rest (`yields` -> kinds). Give a new field that names another kind's ids an entry there.
 - Sections on the front page come from `SECTIONS`; a new kind lands under "Everything else" until you place it.
+
+## Playtest runs (rounds 15 to 20)
+
+- `npm run playtest -- --round <n> --out <dir>` (`tools/playtest.ts`, `scripts/playtest.ts`) plays one run per destiny in
+  its fixed world (`playtest-<destiny>`, the same every round) and writes each as a transcript (`round-<n>-<destiny>.txt`:
+  every turn, every line the game sent, pictures as their words) and its result (`.json`). `--fresh` adds a fresh world per
+  destiny. Reviewers read them as human playtesters; keep them outside the repo (they are megabytes), in
+  `/mnt/project-files/reviews/playtests/`. Repeats are folded (`fold`: a line shown earlier is left out and counted at
+  the end), which halves a transcript; the full one is written beside it (`-full.txt`).
 
 ## Sample play sessions
 
@@ -846,12 +897,15 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Harder goals, drinks, beset, group odds, destiny when ready (version 37) | `tests/harder37.test.ts` | you change a destiny goal, what counts as a drink, or fight odds |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
+| Dire conditions, failed offers, hazards on the way, goal wording, things picked up in passing, the flask and provisions | `tests/dire38.test.ts` | you add a dire condition (a danger hook with `soon`) or change what's offered when one is dire, what is picked up or bought for the road |
+| More fights in the wild, ambush lines, mending in a nearby town | `tests/wilds39.test.ts` | you change how many creatures that fight are drawn, or where a hurt player is offered to mend |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |
 | Gentle game near towns, fights you can follow, creature shapes, map key (version 27) | `tests/hunt.test.ts` | you change how common creatures are, what a blow says, how a creature runs, or which part draws a creature |
 | Walking in one go, followers drawn and lighting the way, plurals (version 28) | `tests/walk.test.ts` | you change how a walk chooses its way or where it stops, who walks with the player, or how names are matched |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
+| Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 
 **Simulated play runner** (`tools/sim.ts`, `npm run sim`): bots play many turns headless, in-process or over

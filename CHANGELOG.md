@@ -3,6 +3,64 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v39
+
+More fights (round 14, try 5; Joseph: "We should increase encounters so there are more fights… Combat is an expected
+big part of this sort of game"). In try 4 a player was in a fight on about 4% of turns.
+
+- **Wilds** (engine/creatures.ts, `WILDS_V`, `WILDS` = 6): new regions draw creatures that fight again on a stream of
+  their own, at six times their chance, never in a sanctuary. In twelve destiny runs this put a player in a fight on
+  10.4% of turns, with 7.8 deaths a run (was 2).
+- **Ambush**: a creature that turns on you unprovoked says so first ("The wolf comes at you!").
+- **Mending somewhere safe** (systems/survival.ts, `exposed`): badly hurt beside a lair, the way to a town seen nearby is
+  offered before a rest (one run rested beside a rats' nest and died to it again and again).
+- **Fixes found on the way**: a fight kept at as a danger offer says its odds again; the step toward a trouble goes
+  around a hazard (one run stepped back and forth into hot ground); an ordinary lair no longer makes a place stand out,
+  now that lairs are common (engine/rarity.ts); and the server's adventurers eat something juicy and take the way to
+  water when parched, and know a death empties the pack (engine/brain.ts).
+- **Playtest runs** (`npm run playtest`, tools/playtest.ts): one run per destiny in a fixed world, recorded turn by turn
+  for a reviewer, for rounds 15 to 20.
+- **Goals** (systems/destiny.ts, `GOALS_39`, `STEPS_39`): with fights common, skill and renown were still fulfilled in 85%
+  of runs and artistry in 10%, so skill now also asks to master a second trade (level 6; once named, lessons go to it,
+  `secondTrade`), renown asks for songs of six different deeds (step `six`), and a master's hand is craft 6. Measured
+  beforehand on try 5's runs: about 5%, 15% and 50% would have reached these without the lesson steer.
+
+## Generator v38
+
+What's dire comes first (round 14 of the destiny loop): in round 13 hunger was the biggest killer, not in fights but in
+a loop (a town whose food seller was shut for the night, then a walk somewhere else that never arrived), a letter was
+offered 204 times under a name the parser couldn't place, and a predator that attacked first wasn't counted as fighting.
+
+- **Dire conditions** (engine/next.ts, `DIRE_V`, `dire`): hunger, thirst, wounds, illness and a losing fight stay first
+  until well eased (hunger from 70 to below 30, `FED_AT`; thirst from 60 to below 25, `QUENCHED_AT`), and when several
+  are dire the one that would kill soonest comes first (an offer's `soon`, in turns).
+- **Always a step for hunger** (systems/earn.ts, `hungerElse`): when nothing here sells food now, rest until the town's
+  food seller opens, walk to wild country not foraged today, or walk to another known town.
+- **Illness**: carrying what cures it, taking it is offered (`need.cure`).
+- **Failed offers** (`failed`): an offered walk that stopped with no way on, or an offered command refused with nothing
+  done, twice within a world day, is not offered again for a while; letters are given by a name the parser can place.
+- **Attacked first** (systems/combat.ts): a creature that falls on you unprovoked is angry at you, so getting away and
+  the fight are offered (in-fight state on that creature only).
+- **Hazards and loops**: no offer steps into a room with a hazard on it now, water in a hazard isn't aimed for, and a
+  need's offer that has bounced between two rooms gives way. A starving player walks only to a town that sells food now,
+  and keeps to the wild country they set out for; with nothing to be had, no rest is offered (work can pay for a meal).
+- **Destinies** (systems/destiny.ts, `GOALS_V`): every goal reads as something done in the fulfilment line. Your own
+  masterwork reads "Your masterwork stands here".
+- **In passing** (`kit`): the best weapon carried is wielded, armour carried is worn, and outside towns useful things
+  you lack are picked up (food, drink, a light, a cure, a better weapon, armour, something worth selling).
+- **Water to carry** (Joseph): every newcomer wakes with a full flask, shops that keep provisions sell flasks
+  (packs/provisions/v38-flask.json), and an empty flask is offered a fill at water.
+- **Provisions for the road**: at a shop, a player short of drink, food or a flask is offered one they can pay for
+  twice over, and a parched player is offered a drink there. Round 14's players had passed waterskins in 13 shops and
+  bought none.
+- **Cures**: only something `eat` accepts is offered as a cure (try 3 offered `eat bandage` hundreds of times).
+- **Fights**: `flee` never runs at a locked door, or into a hazard when there's another way; beside something that
+  would likely win and hasn't turned on you yet, stepping back out is offered; a walk stopped by a foe offers the way
+  around first unless the odds are good.
+- **Dungeon loops**: a level gone round leaves every trouble below that region for a while (two troubles on one level
+  had taken turns pulling a player back down the stairs), and twelve steps below ground with nothing new counts as
+  going round.
+
 ## Generator v37
 
 Harder goals and fewer slips (round 13 of the destiny loop): in round 12 skill, renown and artistry were reached too

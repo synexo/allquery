@@ -12,7 +12,8 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
-import { NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
+import { WILDS_V } from '../engine/creatures.js';
+import { call, DIRE_V, isParked, NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -454,7 +455,7 @@ function arrived(c: GameContext): Line[] {
     if (q.type !== 'negotiate' && !it) continue;
     const ph = c.registry.get<{ id: string; options: string[] }>('phrases', q.type === 'negotiate' ? 'arrive.talk' : 'arrive.give')?.options[0];
     if (!ph) continue;
-    const cmd = q.type === 'negotiate' ? 'talk to ' + who.toLowerCase() : 'give ' + it!.noun + ' to ' + who.toLowerCase();
+    const cmd = q.type === 'negotiate' ? 'talk to ' + who.toLowerCase() : 'give ' + (c.version >= DIRE_V ? call(c, it!) : it!.noun) + ' to ' + who.toLowerCase();
     out.push({ t: 'suggest', s: ph.replace(/\{who\}/g, who).replace('{thing}', 'the ' + it?.noun).replace('{cmd}', cmd), opts: [cmd] });
   }
   return out;
@@ -534,7 +535,8 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
     const far = (d: string) => Math.abs(tx - x - D[d]![0]) + Math.abs(ty - y - D[d]![1]);
     if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
     // version 28: the same way round a coast or a thicket that travel to walks
-    if (c.version >= WALK_V) dir = wayFor(c.version, c.world, ...c.pos(), tx, ty) ?? dir;
+    // (version 39: and around a hazard, as every need's way goes; round 14 stepped back and forth into hot ground)
+    if (c.version >= WALK_V) dir = wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined) ?? dir;
   }
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];
@@ -871,7 +873,7 @@ function lampIn(c: GameContext): boolean {
 
 /** Version 33: a trouble's place the player found too hard to face for now (set by combat's offer), for PARK_TURNS turns. */
 export const PARK_TURNS = 40;
-const parked = (c: GameContext, at?: string) => !!at && c.player.parked?.[0] === at && c.player.turn - c.player.parked[1] < PARK_TURNS;
+const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS);
 
 // version 33: back with news for the one who asked: tell them
 nextHooks.push((c) => {

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 39,
+  "description": "Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command).",
+  "entries": [
+    {
+      "id": "fight.ambush",
+      "options": [
+        "{it} comes at you!"
+      ]
+    },
+    {
+      "id": "mend.town",
+      "options": [
+        "You are badly hurt, and it isn't safe to rest here. {place} is to the {where}. You could try: {cmd}."
+      ]
+    }
+  ]
+}

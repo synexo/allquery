@@ -32,7 +32,7 @@ import { realMsFor } from '../engine/clock.js';
 import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
-import { nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
+import { DIRE_V, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
 export const PASS_V = 36, PASS_TURNS = 144;
@@ -276,7 +276,8 @@ function walk(c: GameContext, i: Intent): Line[] {
           const around = wayFor(c.version, c.world, x, y, z, tx, ty, (d, to) => d === dir || been.has(to.join(',')));
           const name = (d: string) => c.registry.require<{ name: string } & Entry>('directions', d).name;
           // version 34: when it is more than an even fight, the way around comes first
-          if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < 0.45) {
+          // version 38: unless it is plainly a fight you'd win (round 14 walked into the same boar again and again)
+          if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < (c.version >= DIRE_V ? 0.6 : 0.45)) {
             happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: ['go ' + around, 'go ' + dir] });
             return happened;
           }

@@ -17,13 +17,13 @@ import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed }
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, nextHooks, NEXT_V, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, nextHooks, NEXT_V, readyHooks, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
 import { currencyOf, playerAccount, money } from '../engine/economy.js';
-import { HOSTILE } from '../engine/creatures.js';
+import { HOSTILE, ROAM_MAX, WILDS_V } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
 import { worldMinutes } from '../engine/clock.js';
 
@@ -246,7 +246,7 @@ function canDrink(c: GameContext): boolean {
 /** Version 37: `drink` drinks only a drink (it quenches and doesn't feed); food that also quenches is eaten as food
  * (round 12: a tapped `drink` ate a nutrient cube, seven times in one run). */
 export const SIP_V = 37;
-function isDrink(c: GameContext, o: Thing): boolean {
+export function isDrink(c: GameContext, o: Thing): boolean {
   const n = c.world.kindDef(o.kind).nourish;
   return !!n?.thirst && !n.hunger && !o.tags.includes('food');
 }
@@ -265,14 +265,16 @@ function waterWay(c: GameContext): Offer | null {
   for (const k of Object.keys(c.player.seen)) {
     const [sx, sy, sz] = k.split(',').map(Number) as [number, number, number];
     const d = Math.max(Math.abs(sx - x), Math.abs(sy - y));
-    if (sz !== 0 || d === 0 || d > 30 || (best && d >= best.d)) continue;
+    if (sz !== 0 || d === 0 || d > 30 || (best && d >= best.d) || (c.version >= DIRE_V && c.calendar.hazardAt(sx, sy, 0))) continue;
     const B = c.world.biomeDef(c.world.biomeAt(sx, sy)), site = c.world.siteAt(sx, sy);
     if (B.water || site?.water) best = { x: sx, y: sy, d, name: 'the ' + (site?.water ? site.name : B.label) };
   }
   const near = best ? null : c.world.findWater(x, y, 16);
-  const t = best ?? (near && near.d > 0 ? { x: near.x, y: near.y, d: near.d, name: an(near.what) } : null);
+  // version 38: never water in a hazard, and never a way through one (round 14 walked into falling ash and back)
+  const hazard = (to: [number, number, number]) => c.version >= DIRE_V && !!c.calendar.hazardAt(to[0], to[1], to[2]);
+  const t = best ?? (near && near.d > 0 && !hazard([near.x, near.y, 0]) ? { x: near.x, y: near.y, d: near.d, name: an(near.what) } : null);
   if (!t) return null;
-  const d = wayFor(c.version, c.world, x, y, z, t.x, t.y);
+  const d = wayFor(c.version, c.world, x, y, z, t.x, t.y, undefined, c.version >= DIRE_V ? hazard : undefined);
   if (!d) return null;
   const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   const ph = c.world.phrases('need.water')[0] ?? 'You need water. There is {place} to the {where}. You could try: go {dir}.';
@@ -280,17 +282,67 @@ function waterWay(c: GameContext): Offer | null {
 }
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
-  if (c.player.body.thirst < THIRST_AT) return null;
+  // version 38: dire from THIRST_AT until drunk back below QUENCHED_AT, and weighed by how soon it would kill
+  const t = c.player.body.thirst, soon = c.version >= DIRE_V ? (NEED_MAX - t) * 5 + c.player.body.hp * 3 : undefined;
+  if (!dire(c, 'thirst', t, THIRST_AT, QUENCHED_AT)) return null;
   // version 37: not with something at you (the fight, or getting away, comes first)
   if (c.version >= SIP_V && beset(c)) return null;
+  const o = thirstStep(c);
+  return o && soon !== undefined ? { ...o, soon } : o;
+});
+/** Version 38: thirsty enough to be dire until drunk back down to this. */
+export const QUENCHED_AT = 25;
+/** Version 38: something to drink to be had right here (a shop), for a thirsty player with nothing to drink. */
+export const drinkHooks: ((c: GameContext) => Offer | null)[] = [];
+function thirstStep(c: GameContext): Offer | null {
   if (canDrink(c)) return { cmd: 'drink', keep: true };
   // version 37: nothing to drink, but food that quenches: eat it, and say so
   const j = c.version >= SIP_V ? juicy(c) : undefined;
   if (j) { const cmd = 'eat ' + call(c, j); return { cmd, keep: true, say: (c.world.phrases('need.juicy')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + j.name).replace('{cmd}', cmd) }; }
+  // version 38: a drink sold right here (earn.ts: a shop at work with a drink you can pay for)
+  if (c.version >= DIRE_V) for (const h of drinkHooks) { const o = h(c); if (o) return o; }
   // below ground there is no water to walk to: back up toward daylight first
   if (c.pos()[2] < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
   return waterWay(c);
-});
+}
+
+/** Version 39: with more that fights in the wild, a room is no place to rest when something that fights lives within
+ * roaming reach of it (round 14 rested beside a rats' nest and was bitten awake, again and again). */
+export function exposed(c: GameContext): boolean {
+  const [x, y, z] = c.pos();
+  if (c.world.room(x, y, z).settlement) return false;
+  const now = c.clock.now();
+  for (let dx = -ROAM_MAX; dx <= ROAM_MAX; dx++) for (let dy = -ROAM_MAX; dy <= ROAM_MAX; dy++) {
+    for (const L of c.creatures.lairsAt(x + dx, y + dy, z)) {
+      if (!HOSTILE.has(L.def.behaviour) || Math.max(Math.abs(dx), Math.abs(dy)) > L.def.range) continue;
+      if (c.creatures.individuals(L.id, L.def, now).length) return true;
+    }
+  }
+  return false;
+}
+/** How far (in steps) a town the player has seen may be, to be worth walking to before resting. */
+export const MEND_TOWN = 12;
+/** Version 39: the way toward the nearest town the player has seen, around hazards and anything that fights. */
+function townToMend(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return null;
+  let best: { x: number; y: number; d: number; name: string } | undefined;
+  for (const k of Object.keys(c.player.seen)) {
+    const [sx, sy, sz] = k.split(',').map(Number) as [number, number, number];
+    const d = Math.max(Math.abs(sx - x), Math.abs(sy - y));
+    if (sz !== 0 || d === 0 || d > MEND_TOWN || (best && d >= best.d)) continue;
+    const s = c.world.room(sx, sy, 0).settlement;
+    if (s) best = { x: sx, y: sy, d, name: s.name };
+  }
+  if (!best) return null;
+  const now = c.clock.now();
+  const avoid = (to: [number, number, number]) => !!c.calendar.hazardAt(to[0], to[1], to[2]) || c.creatures.creaturesAt(to[0], to[1], to[2], now).some((k) => HOSTILE.has(k.def.behaviour));
+  const d = wayFor(c.version, c.world, x, y, z, best.x, best.y, undefined, avoid);
+  if (!d) return null;
+  const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!, cmd = 'go ' + dir;
+  const ph = c.world.phrases('mend.town')[0] ?? 'You are badly hurt, and it isn\'t safe to rest here. {place} is to the {where}. You could try: {cmd}.';
+  return { cmd, keep: true, say: ph.replace('{place}', best.name).replace('{where}', compass(best.x - x, best.y - y)).replace('{cmd}', cmd) };
+}
 
 /** Version 36: badly hurt (a third of your health or less) with nothing at you, the tap is to rest (or sleep, when tired)
  * until you are two thirds well again. */
@@ -300,8 +352,10 @@ dangerHooks.push((c) => {
   if (b.hp * 3 <= lim.hp) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
   if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
+  // version 39: something that fights lives within reach of here, and a town is near: mend there
+  if (c.version >= WILDS_V && exposed(c)) { const o = townToMend(c); if (o) return { ...o, soon: b.hp * 4 }; }
   const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
-  return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd) };
+  return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd), ...(c.version >= DIRE_V ? { soon: b.hp * 4 } : {}) };
 });
 
 // version 33: what the body asks for is a natural next move (engine/next.ts)
@@ -441,7 +495,29 @@ export const survivalSystem: System = {
   },
   tick,
   describe,
+  present: flaskAtStart,
 };
+
+/** Version 38 (round 14): every newcomer wakes with a full flask, made once by key, and a flask that is empty or
+ * dry is offered a fill wherever there is water. Round 14's players set out with nothing to drink and died of thirst
+ * walking to water they had passed. */
+export const FLASK_V = 38;
+function flaskAtStart(c: GameContext): Line[] {
+  if (c.version < FLASK_V || (c.player.turn ?? 0) > 2 || !c.registry.get('kinds', 'flask')) return [];
+  const id = 'flask:' + c.player.id;
+  if (c.store.spawn(id)) return [];
+  c.record({ op: 'spawn', id, kind: 'flask', at: c.key(), v: c.version, source: 'faucet:start' });
+  c.record({ op: 'set', id, prop: 'state', value: 'full' });
+  c.transfer(id, c.key(), c.invKey);
+  return [];
+}
+readyHooks.push((c) => {
+  if (c.version < FLASK_V || !c.player.body || !waterHere(c)) return null;
+  const dry = c.inventory().find((o) => o.tags.includes('vessel') && !o.tags.includes('water-source') && !o.tags.includes('vessel-brew') && c.store.prop(o.id, 'state') !== 'full');
+  if (!dry) return null;
+  const cmd = 'fill ' + call(c, dry);
+  return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + dry.name).replace('{cmd}', cmd) };
+});
 
 export { journalAdd };
 export type { HistoryDef };
