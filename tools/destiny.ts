@@ -16,6 +16,7 @@ import type { Registry } from '../engine/packs.js';
 import type { System } from '../engine/systems.js';
 import type { TurnResult } from '../engine/index.js';
 import { DESTINIES, stepsFor, type DestinyState } from '../systems/destiny.js';
+import { beset } from '../systems/survival.js';
 
 /** The steps as the newest game asks them. */
 const STEPS = stepsFor(Infinity);
@@ -44,6 +45,8 @@ export interface DestinyRun {
   stalled: string | null;
   deaths: number; deathTurns: number[]; causes: Record<string, number>; version?: number;
   kinds: Record<string, number>;
+  /** Turns spent in a fight: something at you, or an attack or flight of your own (round 14, try 5). */
+  fight?: number;
   /** Turns that were a tap of something the game offered (the rest are the opening and looks when nothing was offered). */
   tapped: number;
   /** Journal kinds after the destiny was reached (what happened next). */
@@ -61,7 +64,7 @@ export async function playDestiny(o: { registry: Registry; systems: System[]; se
   const causes: Record<string, number> = {};
   const after: Record<string, number> = {};
   let version: number | undefined;
-  let tapped = 0, reached: number | null = null, offered: string[] = [], deaths = 0, atReach: Record<string, number> | null = null;
+  let fight = 0, tapped = 0, reached: number | null = null, offered: string[] = [], deaths = 0, atReach: Record<string, number> | null = null;
   const jkinds = new Set<string>();
   const report = await simulate({
     registry: o.registry, systems: o.systems, seed: o.seed, bot: 'tapper', turns, botSeed: o.botSeed, opening: ['destiny ' + o.destiny], checkEvery: 500, lazySave: true,
@@ -73,6 +76,8 @@ export async function playDestiny(o: { registry: Registry; systems: System[]; se
       // what each death was of, as the game said it ("You die, of bitter cold.")
       for (const m of r.messages) if (m.kind === 'text') for (const d of m.text.matchAll(/You die, (?:of |by |from )?([^.]+)\./g)) causes[d[1]!] = (causes[d[1]!] ?? 0) + 1;
       if (!game) return;
+      let at = false; try { at = beset(game.ctx); } catch { /* no body yet */ }
+      if (at || k === 'fighting') fight++;
       version ??= game.version;
       const p = game.player as typeof game.player & { destiny?: DestinyState; deaths?: number };
       for (const [d, m] of Object.entries(p.destiny?.marks ?? {})) for (const s of Object.keys(m)) { const x = (marks[d] ??= {}); x[s] ??= t + 1; }
@@ -92,7 +97,7 @@ export async function playDestiny(o: { registry: Registry; systems: System[]; se
   // where a run that fell short stopped: the step after the furthest one it reached (steps can come out of order)
   const furthest = own.steps.reduce((n, s, i) => (marks[o.destiny]?.[s.id] !== undefined ? i : n), -1);
   const stalled = reached === null ? own.steps[furthest + 1]?.id ?? null : null;
-  return { seed: o.seed, destiny: o.destiny, botSeed: o.botSeed, turns, marks, reached, stalled, deaths, deathTurns, causes, version, kinds, tapped, after, failures: report.failures, ms: Date.now() - t0 };
+  return { seed: o.seed, destiny: o.destiny, botSeed: o.botSeed, turns, marks, reached, stalled, deaths, deathTurns, causes, version, kinds, fight, tapped, after, failures: report.failures, ms: Date.now() - t0 };
 }
 
 /** The runs of a round: `runs` per destiny, on seeds named for the round. */
@@ -107,7 +112,7 @@ const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs
 export interface RoundSummary {
   round: number; turns: number; runs: number; version?: number;
   destinies: Record<string, { runs: number; reached: number; rate: number; steps: Record<string, { reached: number; median: number | null }>; stalls: Record<string, number>; deaths: number; after: Record<string, number> }>;
-  kinds: Record<string, number>; tappedShare: number; deathsPerRun: number; causes?: Record<string, number>; failures: string[];
+  kinds: Record<string, number>; fightShare?: number; tappedShare: number; deathsPerRun: number; causes?: Record<string, number>; failures: string[];
   best: { seed: string; destiny: string; botSeed: number; reached: number } | null;
 }
 
@@ -115,7 +120,7 @@ export interface RoundSummary {
 export function summarise(round: number, runs: DestinyRun[]): RoundSummary {
   const destinies: RoundSummary['destinies'] = {};
   const kinds: Record<string, number> = {};
-  let tapped = 0, turns = 0, deaths = 0;
+  let tapped = 0, turns = 0, deaths = 0, fight = 0;
   for (const d of DESTINIES) {
     const rs = runs.filter((r) => r.destiny === d);
     const steps: Record<string, { reached: number; median: number | null }> = {};
@@ -127,7 +132,7 @@ export function summarise(round: number, runs: DestinyRun[]): RoundSummary {
   }
   const causes: Record<string, number> = {};
   for (const r of runs) {
-    for (const [k, n] of Object.entries(r.kinds)) kinds[k] = (kinds[k] ?? 0) + n; tapped += r.tapped; turns += r.turns; deaths += r.deaths;
+    for (const [k, n] of Object.entries(r.kinds)) kinds[k] = (kinds[k] ?? 0) + n; tapped += r.tapped; turns += r.turns; deaths += r.deaths; fight += r.fight ?? 0;
     for (const [k, n] of Object.entries(r.causes ?? {})) causes[k] = (causes[k] ?? 0) + n;
   }
   // the best run: of the destinies reached least often, the run that got there soonest (and died least), so the Destiny
@@ -136,7 +141,7 @@ export function summarise(round: number, runs: DestinyRun[]): RoundSummary {
   const won = runs.filter((r) => r.reached !== null).sort((a, b) => rate(a.destiny) - rate(b.destiny) || a.reached! - b.reached! || a.deaths - b.deaths);
   const b = won[0];
   return {
-    round, turns: runs[0]?.turns ?? 0, runs: runs.length, version: runs[0]?.version, destinies, kinds, tappedShare: turns ? tapped / turns : 0, deathsPerRun: runs.length ? deaths / runs.length : 0, causes,
+    round, turns: runs[0]?.turns ?? 0, runs: runs.length, version: runs[0]?.version, destinies, kinds, fightShare: turns ? fight / turns : 0, tappedShare: turns ? tapped / turns : 0, deathsPerRun: runs.length ? deaths / runs.length : 0, causes,
     failures: runs.flatMap((r) => r.failures.map((f) => r.seed + ': ' + f)).slice(0, 20),
     best: b ? { seed: b.seed, destiny: b.destiny, botSeed: b.botSeed, reached: b.reached! } : null,
   };
