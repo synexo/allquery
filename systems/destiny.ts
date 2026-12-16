@@ -40,7 +40,7 @@ import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
-import { heartOf, madeWorks } from './lore.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, workOffer } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS } from './quests.js';
@@ -865,8 +865,11 @@ function artistryRoad(c: GameContext): Offer | null {
   const st = z === 0 && rm.settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
   const sq = st?.cells[0];
   // (the town's name as it is written, so the work and its songs name it so: round 17 sang of "sabawbrook")
-  if (rm.settlement?.square && fresh && !paintedHere(c, rm.key)) return { cmd: 'compose a mural about ' + rm.settlement.name, say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name + '.' };
-  if (sq && fresh && !rm.settlement?.square && !paintedHere(c, sq + ',0')) {
+  // version 44 (#109): the form and subject go round, and something carried that suits a form is offered for it
+  if (c.version >= WORKS_V && rm.settlement?.square) { const w = workOffer(c); if (w) return { cmd: w.cmd, say: w.say + ' You could try: ' + w.cmd + '.' }; }
+  else if (rm.settlement?.square && fresh && !paintedHere(c, rm.key)) return { cmd: 'compose a mural about ' + rm.settlement.name, say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name + '.' };
+  const room = (k: string) => !paintedHere(c, k) || c.version >= WORKS_V && formsLeft(c, k).some((f) => (f.kinds?.length || f.tags?.length) && materialFor(c, f));
+  if (sq && fresh && !rm.settlement?.square && room(sq + ',0')) {
     const [sx, sy] = sq.split(',').map(Number) as [number, number];
     const o = offerToward(c, { id: 'square:' + sq, name: 'the square of ' + st!.name, x: sx, y: sy, type: 'settlement' }, 'The square of ' + st!.name + ' has no work of yours yet.');
     if (o) return o;

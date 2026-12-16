@@ -798,6 +798,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Campaigns**: a name stood with is offered again at court once the weight it would bring has grown by
   `CAMPAIGN_GAIN` (systems/destiny.ts), since a stand counts what is brought when it is put forward.
 
+## How the world works (stage 44, generator v44: art made with what you carry)
+
+- **Version gate**: games at `version >= 44` (`WORKS_V` in systems/lore.ts).
+- **Forms** come from `packs/artforms` (word, `kinds` and `tags` a work can be made with, `made` saying how, `needs` when
+  it can't be made without). A carried thing that suits the form (`materialFor`, never one a job waits for) is moved into
+  `works:<room>:<work>` and adds `MATERIAL_BONUS` to the quality roll; the work keeps `made` and the square shows it. A new
+  wild thing a player can pick up should suit some form.
+- **Offers** (`workOffer`): a form that uses something carried and isn't in this square yet, else (a square with no work
+  of the player's) the next form in turn; the subject goes round the town, the season and whoever is here.
+- **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
+  townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1021,6 +1033,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A trade you can follow, a destiny fulfilled, signs that leave out their own town | `tests/destiny-trade.test.ts` | you change how a skill step is named, what follows a fulfilled destiny, or what signs and maps show |
 | Word from home, the way home, children met at home | `tests/home-word.test.ts` | you change what a household sends word of, or when an heir counts |
 | Ruling: campaigns that count, the crowning, holding court, greetings by title, the end of a term | `tests/rule44.test.ts` | you change what a ruler or a candidate is offered, or how people greet someone of rank |
+| Art made with what you carry: forms, materials, offers, what makes the next finer, masterworks talked of | `tests/art44.test.ts` | you add an art form, a thing a work can be made with, or change what an artist is offered |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 143 entries. [All kinds](README.md).
+Kind `phrases`: 149 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `phrases`: 143 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
+| `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
@@ -58,6 +59,12 @@ Kind `phrases`: 143 entries. [All kinds](README.md).
 | [aim.way](phrases.md#aim-way) |  | v26 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
+| [art.echo.1](phrases.md#art-echo-1) |  | v44 |
+| [art.echo.2](phrases.md#art-echo-2) |  | v44 |
+| [art.echo.3](phrases.md#art-echo-3) |  | v44 |
+| [art.hand](phrases.md#art-hand) |  | v44 |
+| [art.needs](phrases.md#art-needs) |  | v44 |
+| [art.stuff](phrases.md#art-stuff) |  | v44 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
@@ -278,6 +285,54 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: {who} is here. You could try: {cmd}, to talk terms.
+
+<a id="art-echo-1"></a>
+
+### art.echo.1
+
+Since v44. Pack **core** (`packs/text/art-v44.json`).
+
+- **options**: "Have you seen {name} in the square? {by} made it. People come from the next towns to see it."
+
+<a id="art-echo-2"></a>
+
+### art.echo.2
+
+Since v44. Pack **core** (`packs/text/art-v44.json`).
+
+- **options**: "We have {name} in our square, you know. {by} made it, and I never tire of it."
+
+<a id="art-echo-3"></a>
+
+### art.echo.3
+
+Since v44. Pack **core** (`packs/text/art-v44.json`).
+
+- **options**: "Children here play at being in {name}. {by} made it for the square, and they never tire of it."
+
+<a id="art-hand"></a>
+
+### art.hand
+
+Since v44. Pack **core** (`packs/text/art-v44.json`).
+
+- **options**: A surer hand would make finer work: your craft is {level}, and a masterwork asks {need}.
+
+<a id="art-needs"></a>
+
+### art.needs
+
+Since v44. Pack **core** (`packs/text/art-v44.json`).
+
+- **options**: A {form} needs something to make it with: {things}.
+
+<a id="art-stuff"></a>
+
+### art.stuff
+
+Since v44. Pack **core** (`packs/text/art-v44.json`).
+
+- **options**: Something to work with would help too: {things} for a {form}.
 
 <a id="ask-unknown"></a>
 

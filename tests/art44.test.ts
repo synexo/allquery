@@ -1,0 +1,123 @@
+/**
+ * Version 44 (#109): works of art in many forms, made with what the player carries (the thing goes into the work and
+ * makes it finer), offered with subjects and forms that go round, a word after each work on what would make the next
+ * one finer, and townsfolk who speak of a masterwork in their square. Older games are unchanged.
+ */
+import { describe, expect, it } from 'vitest';
+import { newGame, play } from './lib/helpers.js';
+import { realMsFor } from '../engine/clock.js';
+import { conservation } from '../engine/deltas.js';
+import { MATERIAL_BONUS, WORKS_V, madeWorks } from '../systems/lore.js';
+import { MASTER_SKILL } from '../engine/quality.js';
+import type { GameContext } from '../engine/game.js';
+
+const ctx = (g: unknown) => (g as { ctx: GameContext }).ctx;
+const DAY = realMsFor(1440);
+const opts = (r: { lines: unknown[] }) => (r.lines as { opts?: string[] }[]).flatMap((l) => l.opts ?? []);
+const text = (r: { lines: unknown[] }) => (r.lines as { s?: string }[]).map((l) => l.s ?? '').join('\n');
+
+/** A game standing in a town square. */
+function inSquare(seed: string, fixedVersion?: number) {
+  for (let s = 0; s < 20; s++) {
+    const { game, clock } = newGame(seed + '-' + s, { startInTown: true, ...(fixedVersion ? { fixedVersion } : {}) });
+    const c = ctx(game), [x, y] = game.player.pos!, st = c.world.places.settlementAt(x, y)?.s;
+    if (!st?.cells[0]) continue;
+    const [sx, sy] = st.cells[0].split(',').map(Number) as [number, number];
+    game.player.pos = [sx, sy, 0];
+    play(game, ['hints off']);
+    return { game, clock, c, town: st.name, key: sx + ',' + sy + ',0' };
+  }
+  throw new Error('no town square found');
+}
+let n = 0;
+function give(c: GameContext, kind: string): string {
+  const id = 'test:art:' + kind + ':' + n++;
+  c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'faucet:test' });
+  c.transfer(id, c.key(), c.invKey);
+  return id;
+}
+
+describe('version 44: works of art made with what you carry (#109)', () => {
+  it('gates at 44, and a thing used adds to the work', () => {
+    expect(WORKS_V).toBe(44);
+    expect(MATERIAL_BONUS).toBeGreaterThan(0);
+  });
+
+  it('a mosaic is set with a shell carried: the shell goes into the work, and the square shows it', () => {
+    const { game, c, key } = inSquare('art44-mosaic');
+    const id = give(c, 'shell');
+    const t = text(game.command('compose a mosaic about the sea with shell'));
+    expect(t).toMatch(/You make a mosaic set with an? [a-z ]*shell about the sea/);
+    expect(c.inventory().some((o) => o.id === id)).toBe(false);
+    expect(madeWorks(c, key).pop()).toMatchObject({ form: 'mosaic', made: expect.stringMatching(/^set with an? [a-z ]*shell$/) });
+    expect(conservation(c.store.toJSON()).problems).toEqual([]);
+    expect(text(game.command('look'))).toMatch(/You made a mosaic set with an? [a-z ]*shell here about the sea/);
+  });
+
+  it('a form that needs something says what, and a thing that does not suit is refused', () => {
+    const { game, c } = inSquare('art44-needs');
+    expect(text(game.command('compose a mosaic about the sea'))).toMatch(/A mosaic needs something to make it with: a shell, glass or stone/);
+    give(c, 'feather');
+    expect(text(game.command('compose a mosaic about the sea with feather'))).toMatch(/A mosaic can't be made with [a-z ]*feather\. It could be made with a shell, glass or stone/);
+    // a mask takes the feather on its own
+    expect(text(game.command('compose a mask about the wind'))).toMatch(/You make a mask made of an? [a-z ]*feather about the wind/);
+  });
+
+  it('after a work that is not a masterwork, it says what would make the next finer', () => {
+    const { game, c } = inSquare('art44-better');
+    c.player.skills = { ...(c.player.skills ?? {}), craft: 0 };
+    const t = text(game.command('compose a song about the rain'));
+    expect(t).toMatch(/You make a song about the rain/);
+    expect(t).toMatch(new RegExp('A surer hand would make finer work: your craft is \\d, and a masterwork asks ' + MASTER_SKILL));
+  });
+
+  it('the tap offers a form that uses what is carried, and the subject goes round', () => {
+    const { game, clock, c, town } = inSquare('art44-offer');
+    play(game, ['destiny artistry']);
+    // whoever stands here is greeted first
+    for (let i = 0; i < 3; i++) { const o = opts(game.command('wait')).find((x) => x.startsWith('talk to')); if (!o) break; game.command(o); }
+    const first = opts(game.command('wait')).find((o) => o.startsWith('compose'));
+    expect(first).toBe('compose a mural about ' + town);
+    game.command(first!);
+    clock.advance(DAY);
+    // the square has a work of the player's: nothing more to offer there, until they carry something to work with
+    expect(opts(game.command('wait')).some((o) => o.startsWith('compose'))).toBe(false);
+    give(c, 'shell');
+    const next = opts(game.command('wait')).find((o) => o.startsWith('compose'));
+    expect(next).toMatch(/^compose a mosaic about .+ with [a-z ]*shell$/);
+    expect(next).not.toBe('compose a mosaic about ' + town + ' with shell');
+    game.command(next!);
+    expect(madeWorks(c, c.key()).filter((w) => w.by === c.player.id).map((w) => w.form)).toEqual(['mural', 'mosaic']);
+  });
+
+  it('townsfolk speak of a masterwork in their square', () => {
+    const { game, clock, c } = inSquare('art44-echo');
+    c.player.skills = { ...(c.player.skills ?? {}), craft: 4 * 64 };
+    let name = '';
+    for (let d = 0; d < 30 && !name; d++) {
+      give(c, 'stone');
+      const t = text(game.command('compose a statue called The Long Road about the travellers'));
+      if (/masterwork/.test(t)) name = 'The Long Road';
+      clock.advance(DAY);
+    }
+    expect(name).toBe('The Long Road');
+    let heard = false;
+    for (let d = 0; d < 30 && !heard; d++) {
+      for (let i = 0; i < 12 && !heard; i++) {
+        const a = c.actorHere();
+        if (a) heard = /The Long Road/.test(text(game.command('talk to ' + a.name.split(' ')[0]!.toLowerCase())));
+        if (!heard) game.command(['go north', 'go south', 'go east', 'go west'][i % 4]!);
+      }
+      clock.advance(DAY);
+    }
+    expect(heard).toBe(true);
+  });
+
+  it('an older game makes its works as before', () => {
+    const { game, c } = inSquare('art44-old', 43);
+    give(c, 'shell');
+    const t = text(game.command('compose a mosaic about the sea with shell'));
+    expect(t).not.toMatch(/set with/);
+    expect(c.inventory().some((o) => o.kind === 'shell')).toBe(true);
+  });
+});

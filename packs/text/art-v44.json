@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker.",
+  "entries": [
+    { "id": "art.needs", "options": ["A {form} needs something to make it with: {things}."] },
+    { "id": "art.hand", "options": ["A surer hand would make finer work: your craft is {level}, and a masterwork asks {need}."] },
+    { "id": "art.stuff", "options": ["Something to work with would help too: {things} for a {form}."] },
+    { "id": "art.echo.1", "options": ["\"Have you seen {name} in the square? {by} made it. People come from the next towns to see it.\""] },
+    { "id": "art.echo.2", "options": ["\"We have {name} in our square, you know. {by} made it, and I never tire of it.\""] },
+    { "id": "art.echo.3", "options": ["\"Children here play at being in {name}. {by} made it for the square, and they never tire of it.\""] }
+  ]
+}

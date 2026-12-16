@@ -34,12 +34,15 @@ import { v5 } from '../engine/powerplay.js';
 import { recordDeed, rumoursAt } from '../engine/rumours.js';
 import { barrierHere, practise, recognised } from './identity.js';
 import { rulerNow, toppled } from './throne.js';
-import { worldDay } from '../engine/calendar.js';
+import { seasonOfDay, worldDay } from '../engine/calendar.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import { journalAdd } from '../engine/life.js';
 import { practise as practiseSkill, skillLevel } from '../engine/body.js';
-import { QUALITY_V, qualityOf } from '../engine/quality.js';
-import { cap, compass, list } from '../engine/text.js';
+import { MASTER_SKILL, QUALITY_V, qualityOf } from '../engine/quality.js';
+import { an, cap, compass, list } from '../engine/text.js';
+import { call, spare } from '../engine/next.js';
+import type { Actor, Thing } from '../engine/world.js';
+import type { Entry } from '../engine/packs.js';
 import { int, pick, stream } from '../engine/streams.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -196,7 +199,7 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
 }
-interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string }
+interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string; made?: string }
 /** Works players made here (newest last). */
 export const madeWorks = (c: GameContext, key: string) => c.store.propsOf('works:' + key).filter(([k]) => k.startsWith('w:')).map(([k, v]) => ({ id: k.slice(2), ...(v as Work) }));
 const defaced = (c: GameContext, key: string, id: string) => !!c.store.prop('works:' + key, 'defaced:' + id);
@@ -245,8 +248,10 @@ function present(c: GameContext): Line[] {
     const w = townWork(c, h);
     if (w) out.push({ t: 'dim', s: defaced(c, h.rm.key, w.id) ? 'Someone has defaced the ' + w.form + ' here.' : w.line });
     const made = madeWorks(c, h.rm.key);
+    // version 44: what a work was made with ("a mosaic set with a shell")
+    const of = (m: Work) => (c.version >= WORKS_V && m.made ? ' ' + m.made : '');
     // version 35: masterworks stay on show; other works, the newest two
-    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: a ' + m.form + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made a ' + m.form + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: a ' + m.form + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made a ' + m.form + ' here about ' + m.about + '.') });
+    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') });
     for (const f of feastsAt(c, h.rx, h.ry)) if (f.day === today(c) % LORE_YEAR) out.push({ t: 'event', s: 'Today is ' + f.name + '. ' + f.rite });
   }
   return out;
@@ -352,27 +357,100 @@ function spread(c: GameContext, i: Intent): Line[] {
 }
 
 const FORMS = ['song', 'poem', 'mural', 'play', 'statue', 'painting', 'ballad', 'hymn'];
+
+// version 44 (#109): forms of art come from the artforms pack, and a carried thing that suits the form goes into the
+// work and makes it finer. A square takes one work of each form from each maker, and after a work that wasn't a
+// masterwork the maker is told what would make the next one finer. Masterworks echo: townsfolk speak of them.
+export const WORKS_V = 44, MATERIAL_BONUS = 1;
+export interface ArtFormDef extends Entry { word: string; kinds?: string[]; tags?: string[]; made?: string; needs?: boolean }
+export const artForms = (c: GameContext) => c.registry.all<ArtFormDef>('artforms').filter((f) => (f.since ?? 0) <= c.version);
+const suits = (f: ArtFormDef, t: Thing) => (f.kinds ?? []).includes(t.kind) || (f.tags ?? []).some((g) => t.tags.includes(g));
+/** A carried thing this form could be made with (never one a job waits for). */
+export const materialFor = (c: GameContext, f: ArtFormDef): Thing | undefined => c.inventory().find((t) => suits(f, t) && spare(c, t));
+/** What a form could be made with, in words ("a shell, glass or stone"). */
+const suitWords = (f: ArtFormDef) => { const ws = [...(f.kinds ?? []), ...(f.tags ?? [])].map((w, k) => k ? w : an(w)); return ws.length > 1 ? ws.slice(0, -1).join(', ') + ' or ' + ws[ws.length - 1] : ws[0] ?? ''; };
+const artPhrase = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
+/** The forms of art this player hasn't yet made in this square. */
+export const formsLeft = (c: GameContext, key: string) => { const made = new Set(madeWorks(c, key).filter((w) => w.by === c.player.id).map((w) => w.form)); return artForms(c).filter((f) => !made.has(f.word)); };
+
+/** Version 44: the work to offer in this square, if any: a form that uses something carried (and not made here yet),
+ * else (where the square has no work of the player's) a form in turn; the subject goes round the town, the season and
+ * whoever is here. Reads only. */
+export function workOffer(c: GameContext): { cmd: string; say: string } | null {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (!rm.settlement?.square || c.player.composedOn === today(c)) return null;
+  const left = formsLeft(c, rm.key), n = (c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0);
+  const season = seasonOfDay(c.registry, today(c), c.version)?.word, a = c.actorHere();
+  const subjects = [rm.settlement.name, ...(season ? ['the ' + season + ' in ' + rm.settlement.name] : []), ...(a ? [a.name] : [])];
+  const subject = subjects[n % subjects.length]!;
+  for (const f of [...left.filter((f) => f.needs), ...left.filter((f) => !f.needs)]) {
+    const t = (f.kinds?.length || f.tags?.length) ? materialFor(c, f) : undefined;
+    if (t) return { cmd: 'compose ' + an(f.word) + ' about ' + subject + ' with ' + call(c, t), say: 'You carry ' + an(t.name.replace(/^(the|a|an) /i, '')) + ' that would make ' + an(f.word) + ' finer.' };
+  }
+  if (madeWorks(c, rm.key).some((w) => w.by === c.player.id)) return null;
+  const plain = left.filter((f) => !f.needs);
+  const f = plain[n % Math.max(1, plain.length)];
+  return f ? { cmd: 'compose ' + an(f.word) + ' about ' + subject, say: 'The square has room for ' + an(f.word) + '.' } : null;
+}
+
+/** Version 44: townsfolk speak of a masterwork in their square, now and then (one in three, by person and day). A talk
+ * hook, registered in legends.ts (lore.ts is reached while core.ts loads, so it can't push to core's hooks). Reads only. */
+export function masterworkTalk(c: GameContext, a: Actor): Line[] {
+  if (c.version < WORKS_V) return [];
+  const [x, y, z] = c.pos();
+  if (z !== 0) return [];
+  const sq = c.world.places.settlementAt(x, y)?.s.cells[0];
+  if (!sq) return [];
+  const m = madeWorks(c, sq + ',0').filter((w) => w.name && !defaced(c, sq + ',0', w.id)).pop();
+  if (!m || int(stream(c.world.S, 'artecho', a.id + ':' + today(c), 'echo'), 0, 2) !== 0) return [];
+  const k = 1 + int(stream(c.world.S, 'artecho', a.id + ':' + m.id, 'words'), 0, 2);
+  return [{ t: 'npc', s: artPhrase(c, 'art.echo.' + k, { name: m.name!, by: m.by === c.player.id ? 'You' : cap(c.nameOfPlayer(m.by)) }) }];
+}
+
 function compose(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You hum a little tune.');
   const h = loreHere(c);
   if (!h || !h.rm.settlement?.square) return say('Make art where people will see it: in a town square.');
   const t = (i.verb === 'compose' ? i.raw : i.raw).toLowerCase();
-  const form = FORMS.find((f) => t.includes(f)) ?? (/\bpaint/.test(t) ? 'painting' : /\bsculpt/.test(t) ? 'statue' : /\bperform/.test(t) ? 'play' : 'song');
-  const m = /\b(?:about|of|for)\s+(.+)$/.exec(i.text);
+  const w44 = c.version >= WORKS_V;
+  const kinds = w44 ? artForms(c) : [];
+  const named = w44 ? kinds.find((f) => new RegExp('\\b' + f.word + '\\b').test(t)) : undefined;
+  const form = named?.word ?? FORMS.find((f) => t.includes(f)) ?? (/\bpaint/.test(t) ? 'painting' : /\bsculpt/.test(t) ? 'statue' : /\bperform/.test(t) ? 'play' : 'song');
+  const F = w44 ? kinds.find((f) => f.word === form) : undefined;
+  // version 44: "with <thing>" (or "using <thing>") names what to make it with; it ends the subject
+  const rest = w44 ? i.text.replace(/\s+(?:with|using)\s+(.+)$/i, '') : i.text;
+  const withWords = w44 ? /\s+(?:with|using)\s+(.+)$/i.exec(i.text)?.[1]?.toLowerCase().replace(/^(the|a|an|some|my)\s+/, '').trim() : undefined;
+  const m = /\b(?:about|of|for)\s+(.+)$/.exec(rest);
   const about = (m?.[1] ?? 'your travels').trim();
   const chk = checkPlayerText(about, 'carve', c.registry);
   if (!chk.ok) return say(chk.reason);
   // version 35: a work takes the day, it has a quality, and a masterwork has a name
   const q35 = c.version >= QUALITY_V;
   if (q35 && c.player.composedOn === today(c)) return say('You have made a work today already. Rest your hands and come back tomorrow.');
-  const called = q35 ? /\bcalled\s+(.+?)(?=\s+(?:about|of|for)\s|$)/i.exec(i.text)?.[1]?.trim() : undefined;
+  let stuff: Thing | undefined;
+  if (F) {
+    if (withWords) {
+      const r = c.resolve(withWords.split(/\s+/), c.scope().filter((s) => s.where === 'inv'));
+      if ('err' in r) return say('You carry no ' + withWords + '.');
+      stuff = r.list[0]!.o;
+      if (!suits(F, stuff)) return say(cap(an(F.word)) + ' can\'t be made with ' + stuff.name.replace(/^(the|a|an) /i, '') + '. It could be made with ' + suitWords(F) + '.');
+      if (!spare(c, stuff)) return say('You are keeping ' + call(c, stuff) + ' for someone. Make it with something else.');
+    } else stuff = materialFor(c, F);
+    if (F.needs && !stuff) return say(artPhrase(c, 'art.needs', { form: F.word, things: suitWords(F) }));
+  }
+  const called = q35 ? /\bcalled\s+(.+?)(?=\s+(?:about|of|for)\s|$)/i.exec(rest)?.[1]?.trim() : undefined;
   const nameChk = called ? checkPlayerText(called, 'carve', c.registry) : null;
   if (nameChk && !nameChk.ok) return say(nameChk.reason);
   const n = madeWorks(c, h.rm.key).length;
   const key = 'w:' + c.player.id + ':' + n;
-  const q = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, skillLevel(c.registry, c.player, 'craft')) : undefined;
+  const level = skillLevel(c.registry, c.player, 'craft');
+  const q = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, level, stuff ? MATERIAL_BONUS : 0) : undefined;
   const name = q === 3 ? (nameChk?.ok ? nameChk.text : 'The ' + cap(chk.text.replace(/^(the|a|an)\s+/i, ''))) : undefined;
-  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: key, value: { form, about: chk.text, by: c.player.id, day: today(c), ...(q !== undefined ? { quality: q } : {}), ...(name ? { name } : {}) } });
+  // the thing goes into the work (it is moved, never destroyed: conservation holds)
+  const what = stuff ? (stuff.mass ? 'some ' : '') + stuff.name.replace(/^(the|a|an) /i, '') : undefined;
+  if (stuff) c.transfer(stuff.id, c.invKey, 'works:' + h.rm.key + ':' + key);
+  const madeOf = F?.made && what ? F.made.replace('{thing}', stuff!.mass ? what : an(what)) : undefined;
+  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: key, value: { form, about: chk.text, by: c.player.id, day: today(c), ...(q !== undefined ? { quality: q } : {}), ...(name ? { name } : {}), ...(madeOf ? { made: madeOf } : {}) } });
   c.player.turn += 1;
   if (!q35) {
     recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
@@ -380,14 +458,21 @@ function compose(c: GameContext, i: Intent): Line[] {
   }
   c.player.composedOn = today(c);
   const rose = practiseSkill(c.registry, c.player, 'craft', 2);
+  const whole = form + (madeOf ? ' ' + madeOf : '') + ' about ' + chk.text;
   if (q === 3) {
     recordDeed(c, 'masterwork', 'a ' + form + ' called ' + name);
-    return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + ', and it is a masterwork. People come from the next street to see it, and they call it ' + name + '.' },
+    return [{ t: 'event', s: 'You make ' + an(whole) + ', and it is a masterwork. People come from the next street to see it, and they call it ' + name + '.' },
       ...journalAdd(c, 'masterwork', 'Made a masterwork ' + form + ', ' + name + ', in ' + h.rm.settlement!.name + '.')];
   }
   recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
-  return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + '. ' + (q === 2 ? 'It is fine work, and people stop to take it in.' : q === 1 ? 'People stop to take it in.' : 'It is rough, but people are kind about it.') },
-    ...(rose ? [{ t: 'dim' as const, s: 'Your hands are getting surer.' }] : []),
+  // version 44: what would make the next one finer (a surer hand, something to work with)
+  const better: Line[] = [];
+  if (w44) {
+    if (level < MASTER_SKILL) better.push({ t: 'dim', s: artPhrase(c, 'art.hand', { level: String(level), need: String(MASTER_SKILL) }) });
+    if (!stuff) { const G = artForms(c).find((f) => f.word === form && (f.kinds?.length || f.tags?.length)); if (G) better.push({ t: 'dim', s: artPhrase(c, 'art.stuff', { form: G.word, things: suitWords(G) }) }); }
+  }
+  return [{ t: 'event', s: (w44 ? 'You make ' + an(whole) : 'You make a ' + form + ' about ' + chk.text) + '. ' + (q === 2 ? 'It is fine work, and people stop to take it in.' : q === 1 ? 'People stop to take it in.' : 'It is rough, but people are kind about it.') },
+    ...(rose ? [{ t: 'dim' as const, s: 'Your hands are getting surer.' }] : []), ...better.slice(0, 1),
     ...journalAdd(c, 'art', 'Made a ' + (q === 2 ? 'fine ' : '') + form + ' about ' + chk.text + '.')];
 }
 

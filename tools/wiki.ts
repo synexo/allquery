@@ -30,7 +30,7 @@ const SECTIONS: [string, string[]][] = [
   ['People and society', ['people', 'actors', 'jobs', 'needs', 'schedules', 'temperaments', 'values', 'cultures', 'governments', 'charters', 'armies', 'laws', 'factions', 'deeds', 'rumours', 'travellers', 'shops', 'outfits', 'provisions', 'dealers', 'bounties', 'honours', 'trades', 'petitions', 'names']],
   ['Powers', ['sources', 'spells', 'hacks', 'domains', 'portals', 'curses', 'suppressions', 'bindings', 'latent']],
   ['Travel, trade and war', ['transports', 'holds', 'freight', 'hulls', 'raiders', 'regionals']],
-  ['Story and lore', ['history', 'events', 'legends', 'myths', 'mysteries', 'songforms', 'drifts', 'seers', 'omens']],
+  ['Story and lore', ['history', 'events', 'legends', 'myths', 'mysteries', 'songforms', 'artforms', 'drifts', 'seers', 'omens']],
   ['Words and play', ['verbs', 'directions', 'filler', 'paraphrases', 'paraphrase-slots', 'phrases', 'text', 'guide']],
   ['Art', ['parts', 'palettes']],
 ];
