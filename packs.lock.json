@@ -1,5 +1,5 @@
 {
-  "version": 39,
+  "version": 40,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2135,6 +2135,7 @@
     "phrases/fight.even": "68e4d7fb378b3b68",
     "phrases/fight.leave": "6d5cc166379cdae0",
     "phrases/fight.stepback": "4cb831258cfc1f7e",
+    "phrases/fight.turned": "07fcd99ec2cfefcb",
     "phrases/fit.autumn": "ddc5dbbee9f73b1f",
     "phrases/fit.coast": "e3fe2066f962a1db",
     "phrases/fit.day": "606e2257a9642f23",

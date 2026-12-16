@@ -64,6 +64,12 @@ export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
  * nothing twice in a day (a walk that can't go on, a give of something not found) isn't offered again that day. Round 13:
  * starving players walked between a shut food stall and a camp across a lake for hundreds of turns. */
 export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
+/** Version 40 (round 15): the offers' loops are broken. Two offers that only walk the player back and forth between two
+ * rooms (a way out of a hazard and a way back toward the stairs, two travels that each stop a step on) are both set
+ * aside for the day, as offers that did nothing are; fights are weighed against what is left of a creature's health. */
+export const FLOW_V = 40;
+/** Version 40: the steps (trail rooms, and commands) that make a back-and-forth loop. */
+export const LOOP_STEPS = 6;
 /** Is this need dire for the player now: from `start`, until it falls below `ease` (version 38). */
 export function dire(c: GameContext, need: string, value: number, start: number, ease: number): boolean {
   if (c.version < DIRE_V) return value >= start;
@@ -86,12 +92,26 @@ function noteFailed(c: GameContext, out: Line[]): void {
   const cmd = (c.player.recent ?? []).slice(-1)[0];
   if (!b || !cmd || /^go /.test(cmd) || !(c.player.offered ?? []).slice(-3).includes('+' + cmd)) return;
   const said = out.filter((l) => typeof l.s === 'string').map((l) => l.s as string);
-  const stuck = /^travel to /.test(cmd) && said.some((s) => /The way on isn't clear from here|too dark to see the way on/.test(s));
+  // (version 40: or a travel that left the player where they stood, whatever stopped it: round 15 tapped a travel a
+  // quarantine guard turned back 283 times)
+  const stuck = /^travel to /.test(cmd) && (said.some((s) => /The way on isn't clear from here|too dark to see the way on/.test(s)) || (c.version >= FLOW_V && c.key() === b.at));
   const refused = c.store.log.length === b.log && c.key() === b.at && !!said[0] && REFUSED.test(said[0]);
   if (!stuck && !refused) return;
   const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
   f.push([cmd, now]);
   while (f.length && (f.length > 40 || now - f[0]![1] > FAIL_TURNS)) f.shift();
+}
+/** Version 40: the last LOOP_STEPS rooms went A, B, A, B and the last LOOP_STEPS commands were two, taken in turn: both
+ * commands are set aside as failed, so whatever comes next is something else (round 15: a cure's two travels walked one
+ * step each way between a town and a lakeshore 300 times, and the player starved on a street with shops). */
+function noteLoop(c: GameContext): void {
+  const trail = (c.player.trail ?? []).slice(-LOOP_STEPS), cmds = (c.player.recent ?? []).slice(-LOOP_STEPS);
+  if (trail.length < LOOP_STEPS || cmds.length < LOOP_STEPS) return;
+  const two = (xs: string[]) => new Set(xs).size === 2 && xs.every((x, i) => i < 2 || x === xs[i - 2]);
+  if (!two(trail) || !two(cmds)) return;
+  const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
+  for (const cmd of new Set(cmds)) for (let i = 0; i < FAILS; i++) f.push([cmd, now]);
+  while (f.length > 40) f.shift();
 }
 /** Offered and tried twice lately to no effect (version 38). */
 export const failed = (c: GameContext, cmd: string) => c.version >= DIRE_V && (c.player.failed ?? []).filter(([x, t]) => x === cmd && (c.player.turn ?? 0) - t <= FAIL_TURNS).length >= FAILS;
@@ -146,6 +166,7 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
     // version 36: a flight remembers where it fled from
     if (c.version >= PERIL_V && last?.verb === 'flee' && trail.length) c.player.fled = [trail[trail.length - 1]!, c.player.turn];
     trail.push(c.key()); if (trail.length > TRAIL) trail.shift();
+    if (c.version >= FLOW_V) noteLoop(c);
     // version 38: when a room not seen before was last reached (below ground, a level with nothing new is a round)
     if (c.version >= DIRE_V) { const t = (c.player.tally ??= {}), n = Object.keys(c.player.seen).length; if (n !== t['seen-rooms']) { t['seen-rooms'] = n; t['new-room'] = c.player.turn; } }
   }

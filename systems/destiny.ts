@@ -32,7 +32,7 @@ import { REGION_SIZE } from '../engine/world.js';
 import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
 import { opinion } from '../engine/opinion.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
-import { nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
+import { FLOW_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list } from '../engine/text.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH } from './legends.js';
@@ -314,6 +314,23 @@ function towardPerson(c: GameContext, want: (a: Actor) => boolean, why: (a: Acto
   }
   return best ? offerToward(c, { id: 'person:' + best.a.id, name: best.a.name, x: best.cx, y: best.cy, type: 'person' }, why(best.a)) : null;
 }
+/** Version 40: back to the one being courted, where they were courted, on a day not spent with them yet (or any day,
+ * once they would say yes). Null while they are out, or on a day already spent with them. */
+function toCourted(c: GameContext, id: string, w: { days: number; last: number; at?: string }): Offer | null {
+  if (!w.at) return null;
+  const [x, y, z] = w.at.split(',').map(Number) as [number, number, number];
+  const rm = c.world.room(x, y, z), a = rm.actor;
+  if (!a || a.id !== id || !wooable(c, a)) return null;
+  const ready = w.days >= WOO_DAYS && opinion(c, id) >= MARRY_OPINION;
+  if (!ready && w.last === today(c)) return null;
+  const first = cap(a.name.split(/[ ,]/)[0]!), st = c.world.places.settlementAt(x, y)?.s;
+  const why = first + (ready ? ' would say yes if you asked.' : ' would be glad to see you again.') + (st ? ' They live in ' + st.name + '.' : '');
+  // away from their town: travel to the town; in it: to their door, when they are in
+  const [px, py] = c.pos(), here = c.world.places.settlementAt(px, py)?.s;
+  if (st && here?.id !== st.id) return offerToward(c, { id: st.id, name: st.name, x, y, type: 'settlement' }, why);
+  if (!isIn(c.registry, a, c.phase(), rm.v, c.version)) return null;
+  return offerToward(c, { id: 'person:' + a.id, name: a.name, x, y, type: 'person' }, why);
+}
 /** A realm's court, if its seat is near enough to walk toward. */
 function towardCourt(c: GameContext, why: string): Offer | null {
   const [x, y, z] = c.pos();
@@ -453,13 +470,16 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     if (kids.length && !h.heir) return { cmd: 'heir ' + kids[0]!.name.toLowerCase(), say: 'You could name ' + kids[0]!.name + ' your heir. You could try: heir ' + kids[0]!.name.toLowerCase() + '.' };
     if (h.spouse) return null;
     const a = c.actorHere();
+    // version 40: one courtship, carried through: once someone has been courted, the others met on the road are only
+    // passed by, and the courtship goes back to them (round 15 courted about 200 people for a day each and never wed)
+    const fav = Object.entries(h.wooed ?? {}).sort((x, y) => y[1].days - x[1].days)[0];
+    if (c.version >= FLOW_V && fav?.[1].at && a?.id !== fav[0]) return toCourted(c, fav[0], fav[1]);
     if (a?.person && wooable(c, a)) {
       const w = h.wooed?.[a.id];
       if (w && w.days >= WOO_DAYS && opinion(c, a.id) >= MARRY_OPINION) return { cmd: 'marry', keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' would say yes. You could try: marry.' };
       if (!w || w.last !== today(c)) return { cmd: 'woo', keep: true, say: 'You could spend some time with ' + a.name.split(/[ ,]/)[0] + '. You could try: woo.' };
     }
     // the one you have been courting, if they are in town; else anyone you might court
-    const fav = Object.entries(h.wooed ?? {}).sort((x, y) => y[1].days - x[1].days)[0];
     return towardPerson(c, (b) => (fav ? b.id === fav[0] : wooable(c, b)) && h.wooed?.[b.id]?.last !== today(c), (b) => cap(b.name.split(/[ ,]/)[0]!) + (fav ? ' would be glad to see you again.' : ' is in town, and unwed.'));
   },
   renown: (c) => {

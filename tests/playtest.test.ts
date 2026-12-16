@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { loadRegistry } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
-import { fold, playtest, playtestPlan } from '../tools/playtest.js';
+import { fold, playtest, playtestPlan, PLAYTEST_SEED } from '../tools/playtest.js';
 import { DESTINIES } from '../systems/destiny.js';
 
 describe('playtest runs', () => {
-  it('has a fixed world per destiny every round, and a fresh one when asked', () => {
-    expect(playtestPlan(15).map((j) => j.seed)).toEqual(playtestPlan(16).map((j) => j.seed));
-    expect(playtestPlan(15).length).toBe(DESTINIES.length);
-    expect(playtestPlan(16, true).filter((j) => j.fresh).length).toBe(DESTINIES.length);
+  it('plays every destiny in one world, the same every round', () => {
+    expect(playtestPlan(15)).toEqual(playtestPlan(16));
+    expect(playtestPlan(15).map((j) => j.destiny)).toEqual([...DESTINIES]);
+    expect(new Set(playtestPlan(15).map((j) => j.seed))).toEqual(new Set([PLAYTEST_SEED]));
   });
 
   it('records every turn with what the game sent back', async () => {

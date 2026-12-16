@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, NEXT_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -383,14 +383,19 @@ export function odds(c: GameContext, k: Creature): number | null {
   if (!b || k.def.behaviour === 'tame') return null;
   const st = stats(c), wpn = weaponFor(c, false)!;
   const f: Fighter = { body: st.body ?? 2, reflex: st.reflex ?? 2, hp: b.hp, melee: skillLevel(c.registry, c.player, 'melee'), weapon: wpn.w, armour: resistOf(c) };
-  const one = winRate(c.world.S, f, k.def, 40);
+  // version 40: what is left of the creature's health, not a fresh one of its kind (round 15: a wolf nearly dead was
+  // "too much for you" the turn after "you should win", and the player fled a fight that was won)
+  const live = (o: Creature) => (c.version >= FLOW_V ? { ...o.def, hp: Math.max(1, o.hp ?? o.def.hp) } : o.def);
+  const one = winRate(c.world.S, f, live(k), 40);
   // version 37: the others of its kind and other hostile things in the same room fight too, so the odds are of beating
   // them all (round 12: three rogue drones were sized up as easy prey, one at a time, and the third one killed)
   if (c.version < PACK_V || !HOSTILE.has(k.def.behaviour) || !k.at) return one;
   const [x, y, z] = k.at.split(',').map(Number) as [number, number, number];
   const rest = c.creatures.creaturesAt(x, y, z, c.clock.now()).filter((o) => o.id !== k.id && HOSTILE.has(o.def.behaviour) && !c.store.prop(o.id, 'dead')).slice(0, 4);
-  return rest.reduce((w, o) => w * winRate(c.world.S, f, o.def, 40), one);
+  return rest.reduce((w, o) => w * winRate(c.world.S, f, live(o), 40), one);
 }
+/** Version 40: badly hurt, a fight is kept at only while it would likely still be won. */
+export const HOLD_ON = 0.75;
 /** Version 37: a fight is weighed against everything hostile in the room, not one creature of it. */
 export const PACK_V = 37;
 
@@ -424,7 +429,14 @@ dangerHooks.push((c) => {
     const at = c.store.prop(k.id, 'angry') === c.player.id;
     if (!at && !(hurt && k.def.behaviour === 'predator')) continue;
     const w = odds(c, k);
-    if (hurt || (w !== null && w < (c.version >= EVEN_V ? 0.45 : 0.6))) return { cmd: 'flee', keep: true, say: 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
+    // version 40: badly hurt but still likely to win, the fight goes on (fleeing a fight nearly won only lets it heal
+    // and follow); a fight that has turned says so
+    const losing = c.version >= FLOW_V ? (w !== null && (w < 0.45 || (hurt && w < HOLD_ON))) || (w === null && hurt) : hurt || (w !== null && w < (c.version >= EVEN_V ? 0.45 : 0.6));
+    if (losing) {
+      const turned = c.version >= FLOW_V && at && (c.player.recent ?? []).slice(-1)[0]?.startsWith('attack');
+      const ph = turned ? c.world.phrases('fight.turned')[0] : undefined;
+      return { cmd: 'flee', keep: true, say: ph ? ph.replace('{it}', 'The ' + nameOf(k.def)) : 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
+    }
     // a fight you can win, still going: the tap is to keep at it, not to look at the flowers
     if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: oddsNote(c, w) };
   }

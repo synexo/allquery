@@ -28,6 +28,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { personNow } from '../engine/generations.js';
 import { cap, list } from '../engine/text.js';
 import { rulerNow } from './throne.js';
+import { FLOW_V } from '../engine/next.js';
 
 export const HOUSEHOLD_V = 35;
 /** Days of courting before a proposal is heard, and how much they must like you (opinion). */
@@ -42,7 +43,8 @@ const GROWN = 18;
 export interface Child { name: string; born: number; adopted?: boolean; grown?: boolean }
 export interface Household {
   spouse?: { actor: string; name: string; gen: number; day: number; at: string };
-  wooed?: Record<string, { days: number; last: number }>;
+  /** `at` (version 40): where they were courted, so the courtship can be taken back to them. */
+  wooed?: Record<string, { days: number; last: number; at?: string }>;
   children?: Child[];
   heir?: string;
 }
@@ -94,6 +96,7 @@ function woo(c: GameContext): Line[] {
   const h = me(c), w = ((h.wooed ??= {})[a.id] ??= { days: 0, last: -1 });
   if (w.last === today(c)) return say(cap(a.name) + ' smiles. "Again, today? Come and find me tomorrow."', 'npc');
   w.days++; w.last = today(c);
+  if (c.version >= FLOW_V) w.at = c.key();
   const op = like(c, a.id, WOO_LIKE);
   c.player.turn += 1;
   const lines = [

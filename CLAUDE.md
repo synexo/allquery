@@ -703,6 +703,20 @@ Read it all before changing anything. When you learn something the next session 
   read by `secondTrade`), renown adds `six` (`SUNG_DEEDS_39`), artistry's `hand` is craft `HAND_LEVEL_39`. Add a new
   goal as a new step id; never change what an old id means for an older version.
 
+## How the world works (stage 40, generator v40: smoother play)
+
+- **Version gate**: `FLOW_V` (engine/next.ts); games at v40 or later. The pack is one phrase (`fight.turned`).
+- **Loops are broken** (`noteLoop`, `LOOP_STEPS`): when the last six rooms went A, B, A, B and the last six commands were
+  two taken in turn, both commands are set aside as failed for the day (`failed`). A travel that leaves the player
+  where they stood counts as failed too. Any new offer that walks somewhere is covered; don't add per-offer loop guards.
+- **Fights by what is left** (`odds` in systems/combat.ts): a creature's live `hp` is weighed, not its kind's; badly
+  hurt, a fight is kept at while it would still be won at `HOLD_ON`; a fight that turns says so (`fight.turned`).
+- **Hazard ways out** (`wayOut` in systems/survival.ts) search up and down too, and skip the room just left while another
+  way out exists.
+- **A hook's blocked text** that ends in a full stop is said as it is (engine/game.ts `move`).
+- **Courtship** (`toCourted` in systems/destiny.ts): the household remembers where each person was courted
+  (`wooed[id].at`); once one courtship has begun, the lineage offer goes back to them instead of courting whoever is met.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -727,10 +741,9 @@ Read it all before changing anything. When you learn something the next session 
 
 ## Playtest runs (rounds 15 to 20)
 
-- `npm run playtest -- --round <n> --out <dir>` (`tools/playtest.ts`, `scripts/playtest.ts`) plays one run per destiny in
-  its fixed world (`playtest-<destiny>`, the same every round) and writes each as a transcript (`round-<n>-<destiny>.txt`:
-  every turn, every line the game sent, pictures as their words) and its result (`.json`). `--fresh` adds a fresh world per
-  destiny. Reviewers read them as human playtesters; keep them outside the repo (they are megabytes), in
+- `npm run playtest -- --round <n> --out <dir>` (`tools/playtest.ts`, `scripts/playtest.ts`) plays one run per destiny,
+  all in one world (`PLAYTEST_SEED`, the same every round, so rounds compare by their reviewers' scores), and writes each as a transcript (`round-<n>-<destiny>.txt`:
+  every turn, every line the game sent, pictures as their words) and its result (`.json`). Reviewers read them as human playtesters; keep them outside the repo (they are megabytes), in
   `/mnt/project-files/reviews/playtests/`. Repeats are folded (`fold`: a line shown earlier is left out and counted at
   the end), which halves a transcript; the full one is written beside it (`-full.txt`).
 
@@ -905,6 +918,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Gentle game near towns, fights you can follow, creature shapes, map key (version 27) | `tests/hunt.test.ts` | you change how common creatures are, what a blow says, how a creature runs, or which part draws a creature |
 | Walking in one go, followers drawn and lighting the way, plurals (version 28) | `tests/walk.test.ts` | you change how a walk chooses its way or where it stops, who walks with the player, or how names are matched |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
+| Smoother play: loops, live odds, hazard ways out, courtship | `tests/flow40.test.ts` | you add an offer that walks, or change how fights are weighed |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 

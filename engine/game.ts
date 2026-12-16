@@ -15,7 +15,7 @@ import type { Registry } from './packs.js';
 import { CODE_GENERATOR_VERSION } from './version.js';
 import { combineSystems, handlerFor, type Line, type System } from './systems.js';
 import { guideAfter } from './guide.js';
-import { offerNext, noteBefore, noteDone, noteLooked, noteTalked } from './next.js';
+import { FLOW_V, offerNext, noteBefore, noteDone, noteLooked, noteTalked } from './next.js';
 import { advise } from './advisor.js';
 import { an, cap, compass, list, plural, things } from './text.js';
 import { h32, type Rng } from './hash.js';
@@ -624,7 +624,8 @@ export function createGame(save: Save, opts: GameOptions) {
     const from = [...pos()] as [number, number, number];
     const dname = reg.require<import('./types.js').DirectionDef>('directions', d).name;
     if (!e) return [{ t: 'text', s: d === 'u' ? 'There is nothing to climb here.' : d === 'd' ? 'There is no way down here.' : 'You can\'t go that way.' }];
-    if (e.blocked) return [{ t: 'text', s: e.blocked + ' blocks the way ' + dname + '.' }];
+    // version 40: a hook's whole sentence is said as it is
+    if (e.blocked) return [{ t: 'text', s: version >= FLOW_V && /[.!]$/.test(e.blocked) ? e.blocked : e.blocked + ' blocks the way ' + dname + '.' }];
     player.pos = [...e.to!] as [number, number, number];
     const k = key(), again = !!player.seen[k];
     player.seen[k] = 1;

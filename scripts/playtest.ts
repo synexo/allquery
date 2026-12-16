@@ -1,8 +1,7 @@
 /**
- * Playtest runs for a review round (see tools/playtest.ts): one recorded run per destiny in its fixed world.
+ * Playtest runs for a review round (see tools/playtest.ts): one recorded run per destiny, all in one world.
  *
  *   npm run playtest -- --round 15 --out <dir>            # six runs, 5,000 turns each: <dir>/round-15-<destiny>.txt (repeats folded), -full.txt and .json
- *   npm run playtest -- --round 16 --fresh --out <dir>    # and a fresh world per destiny (-fresh in the file names)
  *   --turns 500 for a quick look, --only skill,power, --jobs 4 (default: one per core but one)
  */
 import { spawn } from 'node:child_process';
@@ -23,7 +22,7 @@ if (args[0] === '--worker') {
   const [jobs, turns, out, round] = [JSON.parse(args[1]!) as import('../tools/playtest.js').PlaytestJob[], Number(args[2]), args[3]!, args[4]!];
   for (const job of jobs) {
     const { run, text, full } = await playtest({ registry: reg, systems, job, turns });
-    const name = join(out, 'round-' + round + '-' + job.destiny + (job.fresh ? '-fresh' : ''));
+    const name = join(out, 'round-' + round + '-' + job.destiny);
     writeFileSync(name + '.txt', text);
     writeFileSync(name + '-full.txt', full);
     writeFileSync(name + '.json', JSON.stringify(run, null, 1) + '\n');
@@ -34,7 +33,7 @@ if (args[0] === '--worker') {
   const round = opt('round', '15'), turns = opt('turns', '5000'), only = opt('only', '');
   const out = resolve(opt('out', join(process.cwd(), 'playtests')));
   mkdirSync(out, { recursive: true });
-  const all = playtestPlan(Number(round), args.includes('--fresh')).filter((j) => !only || only.split(',').includes(j.destiny));
+  const all = playtestPlan(Number(round)).filter((j) => !only || only.split(',').includes(j.destiny));
   const n = Math.max(1, Number(opt('jobs', String(Math.max(1, cpus().length - 1)))));
   const slices: (typeof all)[] = Array.from({ length: n }, () => []);
   all.forEach((j, i) => slices[i % n]!.push(j));
