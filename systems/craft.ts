@@ -17,6 +17,7 @@ import type { RecipeDef, VowDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
 import { ensureLife, journalAdd, vowed } from '../engine/life.js';
 import { check, practise, skillLevel } from '../engine/body.js';
+import { QUALITY_V, qualityOf } from '../engine/quality.js';
 import { list } from '../engine/text.js';
 import { v3 } from './survival.js';
 
@@ -119,6 +120,13 @@ function make(c: GameContext, i: Intent): Line[] {
   if (K.portable) c.transfer(id, c.key(), c.invKey);
   c.player.last = id;
   const out: Line[] = [{ t: 'text', s: p.R.text }];
+  // version 35: how well it came out (engine/quality.ts), from skill before this practice
+  if (c.version >= QUALITY_V) {
+    const q = qualityOf(c.world.S, id, skillLevel(c.registry, c.player, 'craft'));
+    c.record({ op: 'set', id, prop: 'quality', value: q });
+    if (q !== 1) out.push({ t: q === 3 ? 'event' : 'dim', s: q === 3 ? 'It is a masterwork: the best thing you have ever made.' : q === 2 ? 'It came out fine work.' : 'It came out rough, but it will do.' });
+    if (q === 3) out.push(...journalAdd(c, 'masterwork', 'Made a masterwork ' + p.R.makes.replace(/-/g, ' ') + '.'));
+  }
   const rose = practise(c.registry, c.player, 'craft');
   if (!known(c, p.R)) {
     (c.player.recipes ??= []).push(p.R.id);

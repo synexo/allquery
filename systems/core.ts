@@ -2,6 +2,7 @@
  * The core system: the verbs of stage 0, and the generic event effects
  * (spawn, awaken) that let packs bring new things into visited places.
  */
+import { QUALITY_V } from '../engine/quality.js';
 import { loreHooks } from '../engine/lore.js';
 import { boardText, trapSearch } from './society.js';
 import type { System, Line } from '../engine/systems.js';
@@ -60,6 +61,9 @@ function examineThing(c: GameContext, words: string[]): Line[] {
       else t += ' It is closed.';
     }
     if (o.readable) t += ' There is writing on it.';
+    // version 35: how well it was made (engine/quality.ts)
+    const qv = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
+    if (qv !== undefined) t += qv === 3 ? ' It is a masterwork.' : qv === 2 ? ' It is fine work.' : qv === 0 ? ' It is rough work.' : ' It is plain, honest work.';
     const woke = c.awakeLatents(o.id, 'thing', o.v).map((l) => l.awakenedText).filter(Boolean);
     if (woke.length) t += ' ' + woke.join(' ');
     if (c.version >= 4 && r.list.length === 1) out.push(closeupOf(c, o));

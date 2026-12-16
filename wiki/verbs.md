@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 184 entries. [All kinds](README.md).
+Kind `verbs`: 189 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -15,6 +15,7 @@ Kind `verbs`: 184 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v18-wild.json` | v18 | 1 | Verbs of living off the land (version 18). |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
+| `packs/grammar/verbs-v35-household.json` | v35 | 5 | Verbs of a household (generator v35): courting, marriage, children, foundlings and an heir. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
@@ -53,6 +54,7 @@ Kind `verbs`: 184 entries. [All kinds](README.md).
 | [abdicate](verbs.md#abdicate) |  | v5 |
 | [accept](verbs.md#accept) |  | v3 |
 | [account](verbs.md#account) |  | v6 |
+| [adopt](verbs.md#adopt) |  | v35 |
 | [advance](verbs.md#advance) |  | v10 |
 | [age](verbs.md#age) |  | v6 |
 | [alias](verbs.md#alias) |  | v2 |
@@ -103,6 +105,7 @@ Kind `verbs`: 184 entries. [All kinds](README.md).
 | [enlist](verbs.md#enlist) |  | v6 |
 | [enter](verbs.md#enter) |  | v1 |
 | [examine](verbs.md#examine) |  | v1 |
+| [family](verbs.md#family) |  | v35 |
 | [feed](verbs.md#feed) |  | v5 |
 | [fellows](verbs.md#fellows) |  | v7 |
 | [fence](verbs.md#fence) |  | v6 |
@@ -123,6 +126,7 @@ Kind `verbs`: 184 entries. [All kinds](README.md).
 | [hack](verbs.md#hack) |  | v5 |
 | [handover](verbs.md#handover) |  | v13 |
 | [harvest](verbs.md#harvest) |  | v5 |
+| [heir](verbs.md#heir) |  | v35 |
 | [help](verbs.md#help) |  | v1 |
 | [hints](verbs.md#hints) |  | v2 |
 | [hire](verbs.md#hire) |  | v5 |
@@ -151,6 +155,7 @@ Kind `verbs`: 184 entries. [All kinds](README.md).
 | [make](verbs.md#make) |  | v3 |
 | [map](verbs.md#map) |  | v1 |
 | [march](verbs.md#march) |  | v12 |
+| [marry](verbs.md#marry) |  | v35 |
 | [name](verbs.md#name) |  | v1 |
 | [news](verbs.md#news) |  | v4 |
 | [offer](verbs.md#offer) |  | v5 |
@@ -232,6 +237,7 @@ Kind `verbs`: 184 entries. [All kinds](README.md).
 | [wield](verbs.md#wield) |  | v3 |
 | [wish](verbs.md#wish) |  | v5 |
 | [withdraw](verbs.md#withdraw) |  | v6 |
+| [woo](verbs.md#woo) |  | v35 |
 | [work](verbs.md#work) |  | v4 |
 | [yield](verbs.md#yield) |  | v7 |
 
@@ -270,6 +276,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
 - **help**: account (what the bank holds of yours and what you owe)
 
 **Named by**: [account (paraphrases)](paraphrases.md#account)
+
+<a id="adopt"></a>
+
+### adopt
+
+Since v35. Pack **core** (`packs/grammar/verbs-v35-household.json`).
+
+- **words**: adopt, take in, adopt the child, take in the foundling, adopt foundling, foster
+- **args**: none
+- **help**: adopt (take in a town's foundling, if you have a home or a spouse)
+
+**Named by**: [adopt (paraphrases)](paraphrases.md#adopt)
 
 <a id="advance"></a>
 
@@ -871,6 +889,18 @@ Since v1. Pack **core** (`packs/grammar/verbs.json`).
 
 **Named by**: [examine (guide)](guide.md#examine), [examine (paraphrases)](paraphrases.md#examine)
 
+<a id="family"></a>
+
+### family
+
+Since v35. Pack **core** (`packs/grammar/verbs-v35-household.json`).
+
+- **words**: family, household, my family, spouse, children, my children, kids
+- **args**: none
+- **help**: family (who is in your household, and who is your heir)
+
+**Named by**: [family (paraphrases)](paraphrases.md#family)
+
 <a id="feed"></a>
 
 ### feed
@@ -1110,6 +1140,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
 - **help**: harvest (bring in a ripe crop here)
 
 **Named by**: [harvest (paraphrases)](paraphrases.md#harvest)
+
+<a id="heir"></a>
+
+### heir
+
+Since v35. Pack **core** (`packs/grammar/verbs-v35-household.json`).
+
+- **words**: heir, name heir, name my heir, make heir, choose heir
+- **args**: text
+- **help**: heir \<child\> (name the child who takes up your life at its end)
+
+**Named by**: [heir (paraphrases)](paraphrases.md#heir)
 
 <a id="help"></a>
 
@@ -1446,6 +1488,18 @@ Since v12. Pack **armies** (`packs/grammar/verbs-v12-armies.json`).
 - **help**: march (where an army has its camp or column: march with it to the next battle; march stop to fall out)
 
 **Named by**: [march (paraphrases)](paraphrases.md#march)
+
+<a id="marry"></a>
+
+### marry
+
+Since v35. Pack **core** (`packs/grammar/verbs-v35-household.json`).
+
+- **words**: marry, wed, marry me, ask to marry, ask for their hand, get married, propose marriage
+- **args**: text
+- **help**: marry (ask the person here to marry you, once they like you and you have courted them)
+
+**Named by**: [marry (paraphrases)](paraphrases.md#marry)
 
 <a id="name"></a>
 
@@ -2415,6 +2469,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
 - **help**: withdraw \[amount\] (take your savings out)
 
 **Named by**: [withdraw (paraphrases)](paraphrases.md#withdraw)
+
+<a id="woo"></a>
+
+### woo
+
+Since v35. Pack **core** (`packs/grammar/verbs-v35-household.json`).
+
+- **words**: woo, flirt, flirt with, woo the, spend time with, go walking with, sweet talk
+- **args**: text
+- **help**: woo (spend time with the person here; court them over a few days)
+
+**Named by**: [woo (paraphrases)](paraphrases.md#woo)
 
 <a id="work"></a>
 

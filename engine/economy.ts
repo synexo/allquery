@@ -81,8 +81,41 @@ export function prices(base: number, scarce: number, opinion: number): { sell: n
 }
 
 /** Move money. Returns false (and changes nothing) if the payer hasn't got it. */
+/** What a foreign coin is worth here: this many of it buy one of the local coin (a money changer's cut). */
+export const EXCHANGE = 1.25;
+/** Generator v35: coin is coin. A price can be paid from every currency in the purse together, foreign ones changed at EXCHANGE. */
+export const COIN_V = 35;
+
+/** Everything in a purse, in one currency: its own coin, and foreign coin as the changer would count it. Reads only. */
+export function worthIn(c: GameContext, acct: string, cur: string): number {
+  let n = 0;
+  for (const [k, v] of Object.entries(c.store.purse(acct))) n += k === cur ? v : Math.floor(v / EXCHANGE);
+  return n;
+}
+
+/**
+ * Version 35: before a player pays for something and is short of the local coin, the changer makes up the
+ * difference from their other currencies (largest first): foreign coin goes to `sink:exchange`, local coin comes
+ * from `faucet:exchange`. Nothing changes unless all of it can be made up. Never between players.
+ */
+function changeFor(c: GameContext, from: string, to: string, amount: number, cur: string): void {
+  if (c.version < COIN_V || from !== playerAccount(c.player.id) || to.startsWith('player:')) return;
+  let short = amount - c.store.balance(from, cur);
+  if (short <= 0 || worthIn(c, from, cur) < amount) return;
+  const purse = Object.entries(c.store.purse(from)).filter(([k, v]) => k !== cur && v > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  for (const [k, v] of purse) {
+    if (short <= 0) break;
+    const get = Math.min(short, Math.floor(v / EXCHANGE));
+    if (get <= 0) continue;
+    c.record({ op: 'pay', from, to: 'sink:exchange', amount: Math.ceil(get * EXCHANGE), cur: k, why: 'change ' + cur });
+    c.record({ op: 'pay', from: 'faucet:exchange', to: from, amount: get, cur, why: 'change ' + k });
+    short -= get;
+  }
+}
+
 export function pay(c: GameContext, from: string, to: string, amount: number, cur: string, why?: string, by?: string): boolean {
   if (amount <= 0) return true;
+  changeFor(c, from, to, amount, cur);
   // version 4 notes the region each payment happened in, for the faucet and sink reports
   const at = c.version >= 4 ? (() => { const [x, y] = c.pos(); const [rx, ry] = c.world.regionCoords(x, y); return rx + ',' + ry; })() : null;
   try { c.record({ op: 'pay', from, to, amount, cur, ...(why ? { why } : {}), ...(at ? { at } : {}) }, by); return true; }

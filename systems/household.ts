@@ -1,0 +1,232 @@
+/**
+ * Households (generator v35): courting, marriage, children and a named heir.
+ *
+ * - `woo <person>` spends some time with one of the world's grown, unwed people: once a day each, it warms them
+ *   to you (opinion) and counts the days you have courted them.
+ * - `marry <person>` asks them, once they like you enough and you have courted them on WOO_DAYS days. The
+ *   marriage is the world's as well as yours: a `spouse` prop on the person, so nobody else can wed them, and
+ *   a `marry` deed that people talk about.
+ * - A child is born CHILD_DAYS after the wedding (then one every CHILD_GAP days, up to CHILD_MOST) and comes of
+ *   age GROW_DAYS after birth (this is a magical world; children grow fast). Children are `child:<n>` props on
+ *   the spouse, so anyone who meets the family sees them. `adopt` takes in a foundling a town has this season
+ *   (FOUNDLING_CHANCE), for anyone with a home or a spouse.
+ * - `heir <name>` names the child who takes up your life at its end (systems/aging.ts reads it).
+ * - `family` says who is in your household.
+ *
+ * People only: nothing here reads fights, and adventurers can be neither wooed nor wed (they are players).
+ * Draws use the `household` stream.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { Actor } from '../engine/world.js';
+import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
+import { draw, stream } from '../engine/streams.js';
+import { like, opinion } from '../engine/opinion.js';
+import { journalAdd } from '../engine/life.js';
+import { recordDeed } from '../engine/rumours.js';
+import { personNow } from '../engine/generations.js';
+import { cap, list } from '../engine/text.js';
+import { rulerNow } from './throne.js';
+
+export const HOUSEHOLD_V = 35;
+/** Days of courting before a proposal is heard, and how much they must like you (opinion). */
+export const WOO_DAYS = 3, MARRY_OPINION = 15, WOO_LIKE = 5;
+/** Days from the wedding to the first child, between children, the most children, and days for a child to come of age. */
+export const CHILD_DAYS = 6, CHILD_GAP = 12, CHILD_MOST = 3, GROW_DAYS = 14;
+/** The chance a town has a foundling looking for a home this season. */
+export const FOUNDLING_CHANCE = 0.35;
+/** The youngest a person may be wooed. */
+const GROWN = 18;
+
+export interface Child { name: string; born: number; adopted?: boolean; grown?: boolean }
+export interface Household {
+  spouse?: { actor: string; name: string; gen: number; day: number; at: string };
+  wooed?: Record<string, { days: number; last: number }>;
+  children?: Child[];
+  heir?: string;
+}
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+const on = (c: GameContext) => c.version >= HOUSEHOLD_V;
+const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
+const me = (c: GameContext): Household => ((c.player as { household?: Household }).household ??= {});
+
+/** The person standing here, as they are today, if they could be courted at all. */
+function personHere(c: GameContext): Actor | null {
+  const a = c.actorHere();
+  return a && a.person ? personNow(c, a) : null;
+}
+/** Who a person is wed to: a player id, or none. */
+export const spouseOf = (c: GameContext, actor: string): string | null => {
+  const v = c.store.prop(actor, 'spouse') as { pid: string } | null | undefined;
+  return v?.pid ?? null;
+};
+/** Is the player still wed (their spouse lives: the same generation of the household)? */
+function spouse(c: GameContext): Household['spouse'] | null {
+  const s = me(c).spouse;
+  if (!s) return null;
+  const [x, y, z] = s.at.split(',').map(Number) as [number, number, number];
+  const a = c.world.room(x, y, z).actor;
+  if (!a || a.id !== s.actor) return s;
+  const now = personNow(c, a);
+  return (now.gen ?? 0) === s.gen ? s : null;
+}
+/** Why this person can't be courted, or null. */
+function whyNot(c: GameContext, a: Actor): string | null {
+  if ((a.age ?? GROWN) < GROWN) return cap(a.name) + ' is too young for that.';
+  const wed = spouseOf(c, a.id);
+  if (wed && wed !== c.player.id) return cap(a.name) + ' is married already.';
+  if (wed === c.player.id) return cap(a.name) + ' is your ' + 'spouse' + '.';
+  const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+  if (c.version >= 5 && rulerNow(c, R).name === a.name) return cap(a.name) + ' rules here, and rulers marry for their realm.';
+  if (opinion(c, a.id) <= -5) return cap(a.name) + ' wants nothing to do with you.';
+  return null;
+}
+
+function woo(c: GameContext): Line[] {
+  if (!on(c)) return say('There is nobody here to woo.');
+  const a = personHere(c);
+  if (!a) return say('There is nobody here to woo.');
+  if (spouse(c)) return say('You are married. Your heart is spoken for.');
+  const no = whyNot(c, a);
+  if (no) return say(no);
+  const h = me(c), w = ((h.wooed ??= {})[a.id] ??= { days: 0, last: -1 });
+  if (w.last === today(c)) return say(cap(a.name) + ' smiles. "Again, today? Come and find me tomorrow."', 'npc');
+  w.days++; w.last = today(c);
+  const op = like(c, a.id, WOO_LIKE);
+  c.player.turn += 1;
+  const lines = [
+    cap(a.name) + ' is surprised, then pleased. You talk a while about nothing much.',
+    cap(a.name) + ' laughs at your stories and tells you one of their own.',
+    cap(a.name) + ' walks with you a while, closer than before.',
+  ];
+  const out: Line[] = [{ t: 'npc', s: lines[Math.min(w.days, lines.length) - 1]! }];
+  const ready = w.days >= WOO_DAYS && opinion(c, a.id) >= MARRY_OPINION;
+  out.push({ t: 'dim', s: ready ? cap(a.name) + ' would say yes if you asked them to marry you.' : 'You have courted ' + a.name + ' on ' + w.days + ' day' + (w.days === 1 ? '' : 's') + '.' + (op < MARRY_OPINION ? ' They like you better each time.' : '') });
+  return out;
+}
+
+function marry(c: GameContext): Line[] {
+  if (!on(c)) return say('There is nobody here to marry.');
+  const a = personHere(c);
+  if (!a) return say('There is nobody here to marry.');
+  if (spouse(c)) return say('You are married already.');
+  const no = whyNot(c, a);
+  if (no) return say(no);
+  const w = me(c).wooed?.[a.id];
+  if (!w || w.days < WOO_DAYS) return say(cap(a.name) + ' blinks. "We hardly know each other." Spend time with them first: woo them on ' + WOO_DAYS + ' days.', 'npc');
+  if (opinion(c, a.id) < MARRY_OPINION) return say(cap(a.name) + ' looks away. "I\'m fond of you, but not like that. Not yet."', 'npc');
+  const day = today(c);
+  c.record({ op: 'set', id: a.id, prop: 'spouse', value: { pid: c.player.id, day } });
+  me(c).spouse = { actor: a.id, name: a.name, gen: a.gen ?? 0, day, at: c.key() };
+  recordDeed(c, 'marry', a.name);
+  c.player.turn += 2;
+  return [
+    { t: 'event', s: cap(a.name) + ' says yes. Half the street comes to the wedding, and the other half hears about it.' },
+    { t: 'dim', s: a.name + ' keeps their home here; it is yours too now.' },
+    ...journalAdd(c, 'wed', 'Married ' + a.name + '.'),
+  ];
+}
+
+/** Children of a marriage: born on the spouse's household, the same for anyone who looks. */
+function childName(c: GameContext, at: string, k: number, salt: string): string {
+  const [x, y] = at.split(',').map(Number) as [number, number];
+  const C = c.world.society.regionSociety(...c.world.regionCoords(x, y)).culture;
+  return c.world.society.personName(C, stream(c.world.S, 'household', salt, 'child:' + k)).split(' ')[0]!;
+}
+
+function family(c: GameContext): Line[] {
+  if (!on(c)) return say('You have nobody but yourself.');
+  const h = me(c), s = spouse(c), kids = h.children ?? [];
+  const out: Line[] = [];
+  out.push({ t: 'text', s: s ? 'You are married to ' + s.name + ', who keeps your home in ' + c.world.regionName(...c.world.regionCoords(...s.at.split(',').map(Number) as [number, number])) + '.' : h.spouse ? 'You were married to ' + h.spouse.name + ', who has died.' : 'You are not married.' });
+  if (kids.length) out.push({ t: 'text', s: 'Your children: ' + list(kids.map((k) => k.name + (k.grown ? ' (grown)' : ' (' + ((d) => d <= 1 ? 'a day' : d + ' days')(today(c) - k.born) + ' old)') + (k.adopted ? ', taken in' : ''))) + '.' });
+  out.push({ t: 'dim', s: h.heir ? 'Your heir is ' + h.heir + '.' : kids.length ? 'You have named no heir. Type heir and a child\'s name.' : s ? 'A child should come ' + (CHILD_DAYS - (today(c) - s.day) > 0 ? 'in ' + (CHILD_DAYS - (today(c) - s.day)) + ' days' : 'soon') + '.' : 'Woo someone you like, then marry them.' });
+  return out;
+}
+
+function heir(c: GameContext, i: Intent): Line[] {
+  if (!on(c)) return say('You have nobody to name.');
+  const kids = me(c).children ?? [];
+  if (!kids.length) return say('You have no children to name as your heir.');
+  const w = i.text.toLowerCase().trim();
+  const k = w ? kids.find((x) => x.name.toLowerCase().startsWith(w)) : kids.length === 1 ? kids[0] : undefined;
+  if (!k) return say('Which child? ' + list(kids.map((x) => x.name)) + '.');
+  if (me(c).heir === k.name) return say(k.name + ' is your heir already.');
+  me(c).heir = k.name;
+  c.player.turn += 1;
+  return [{ t: 'event', s: 'You name ' + k.name + ' your heir. When your life ends, ' + k.name + ' will take it up.' }, ...journalAdd(c, 'heir', 'Named ' + k.name + ' my heir.')];
+}
+
+/** This season's foundling in a town, if it has one and nobody has taken them in. */
+function foundling(c: GameContext): { id: string; name: string } | null {
+  const rm = c.world.room(...c.pos());
+  const S = rm.settlement;
+  if (!S || !S.square) return null;
+  const season = Math.floor(today(c) / SEASON_DAYS);
+  if (draw(c.world.S, 'household', S.id, 'foundling:' + season) >= FOUNDLING_CHANCE) return null;
+  const id = 'foundling:' + S.id + ':' + season;
+  if (c.store.prop(id, 'taken')) return null;
+  return { id, name: childName(c, c.key(), 0, id) };
+}
+const hasHome = (c: GameContext) => !!spouse(c) || ((c.player as { homes?: string[] }).homes?.length ?? 0) > 0 || !!(c.player as { home?: string }).home;
+
+function adopt(c: GameContext): Line[] {
+  if (!on(c)) return say('There is nobody here to take in.');
+  const f = foundling(c);
+  if (!f) return say('No child here needs a home this season.');
+  if (!hasHome(c)) return say('A foundling, ' + f.name + ', needs a home, and you have none to give. Marry, or own a home, first.');
+  if ((me(c).children ?? []).length >= CHILD_MOST + 2) return say('Your house is full.');
+  c.record({ op: 'set', id: f.id, prop: 'taken', value: c.player.id });
+  (me(c).children ??= []).push({ name: f.name, born: today(c) - 4, adopted: true });
+  recordDeed(c, 'adopt', f.name);
+  c.player.turn += 2;
+  return [{ t: 'event', s: 'You take ' + f.name + ' in. They hold your hand all the way home.' }, ...journalAdd(c, 'child', 'Took in ' + f.name + ', a foundling.')];
+}
+
+/** Each turn: children are born and come of age. */
+function tick(c: GameContext): Line[] {
+  if (!on(c)) return [];
+  const h = me(c);
+  const out: Line[] = [];
+  const s = spouse(c);
+  if (s) {
+    const born = (h.children ?? []).filter((k) => !k.adopted).length;
+    const due = s.day + CHILD_DAYS + born * CHILD_GAP;
+    if (born < CHILD_MOST && today(c) >= due) {
+      const name = childName(c, s.at, born, c.player.id + ':' + s.actor);
+      (h.children ??= []).push({ name, born: due });
+      c.record({ op: 'set', id: s.actor, prop: 'child:' + born, value: { name, born: due, of: c.player.id } });
+      out.push({ t: 'event', s: 'News from home: you and ' + s.name + ' have a child. You name them ' + name + '.' }, ...journalAdd(c, 'child', 'A child, ' + name + ', born to me and ' + s.name + '.'));
+    }
+  }
+  for (const k of h.children ?? []) {
+    if (!k.grown && today(c) >= k.born + GROW_DAYS) {
+      k.grown = true;
+      out.push({ t: 'event', s: k.name + ' has come of age, and looks at the world the way you once did.' }, ...journalAdd(c, 'grown', k.name + ' came of age.'));
+    }
+  }
+  return out;
+}
+
+/** Anyone meeting a married person hears of their family: the household is the world's, not only the player's. */
+function present(c: GameContext): Line[] {
+  if (!on(c)) return [];
+  const a = c.actorHere();
+  if (!a) return [];
+  const pid = spouseOf(c, a.id);
+  if (!pid) return [];
+  const kids: string[] = [];
+  for (let k = 0; k < CHILD_MOST; k++) { const v = c.store.prop(a.id, 'child:' + k) as { name: string } | undefined; if (v) kids.push(v.name); }
+  const who = pid === c.player.id ? 'you' : c.nameOfPlayer(pid);
+  return [{ t: 'dim', s: cap(personNow(c, a).name) + ' is married to ' + who + (kids.length ? '; ' + (kids.length === 1 ? 'their child ' + kids[0] + ' plays' : 'their children ' + list(kids) + ' play') + ' nearby' : '') + '.' }];
+}
+
+export const householdSystem: System = {
+  id: 'household',
+  description: 'Courting, marriage, children, foundlings and a named heir (generator v35).',
+  actions: { woo, marry, family, heir, adopt },
+  tick,
+  present,
+};

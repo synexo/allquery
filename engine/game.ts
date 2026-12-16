@@ -90,6 +90,10 @@ export interface Player extends Life {
   shut?: [string, string[]];
   /** Version 32: the world day this player last worked for a wage (one day's work a day). */
   workedOn?: number;
+  /** Version 35: the world day this player last made a work of art (one a day). */
+  composedOn?: number;
+  /** Version 35: the day of the last lesson from each teacher (actor id to world day). */
+  lessons?: Record<string, number>;
   guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string; told?: Record<string, number> };
 }
 

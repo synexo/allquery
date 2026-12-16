@@ -61,6 +61,10 @@ function succeed(c: GameContext): Line[] {
     c.record({ op: 'set', id: m.id, prop: 'bound', value: null });
     for (const h of partHooks) h(c, m, 'left');
   }
+  // version 35: the heir you named takes it up (systems/household.ts)
+  const hh = (p as { household?: { heir?: string; children?: { name: string }[] } }).household;
+  const heirName = c.version >= 35 ? hh?.heir : undefined;
+  if (heirName && hh) { hh.children = (hh.children ?? []).filter((k) => k.name !== heirName); delete hh.heir; }
   p.gen = gen + 1;
   p.bornYear = year - int(stream(c.world.S, 'age', lineKey(c), 'start'), HEIR_MIN, HEIR_MAX);
   for (const k of Object.keys(p.skills ?? {})) p.skills![k] = Math.floor(p.skills![k]! / 2);
@@ -69,7 +73,7 @@ function succeed(c: GameContext): Line[] {
   p.body = freshBody(stats(c));
   return [
     { t: 'event', s: 'You die in your sleep, of old age, at ' + a + '. Your grave stays where you lay.' },
-    { t: 'event', s: 'Your child takes up the life you left: your home, your purse and your debts, your companions, and your name among the people.' },
+    { t: 'event', s: (heirName ? heirName + ', your heir,' : 'Your child') + ' takes up the life you left: your home, your purse and your debts, your companions, and your name among the people.' },
     ...journalAdd(c, 'death', 'Died of old age at ' + a + '. My child goes on.'),
   ];
 }

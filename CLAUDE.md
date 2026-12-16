@@ -565,6 +565,26 @@ Read it all before changing anything. When you learn something the next session 
   is offered as a hunt only when it is surely yours. Neither changes any other creature (Nemesis rules hold).
 - The review's `no-tap` check holds every turn to this; the `just-tapping` sample plays only taps.
 
+## How the world works (stage 35, generator v35: destinies made possible)
+
+- **Version gates** as before: games at `version >= 35` (`COIN_V` in engine/economy.ts, `LESSON_V` in systems/town.ts,
+  `DEATH_V` in engine/life.ts, `HOUSEHOLD_V` in systems/household.ts, `QUALITY_V` in engine/quality.ts); the throne
+  changes only in realms drawn at v35 or later (`CROWN_V` in engine/chronicle.ts). Paper math for each destiny is in
+  the project's reviews (`destinies-paper.md`); a week of play is ~5,000 turns, ~35 game days.
+- **Coin is coin**: `pay()` makes up a player's shortfall in the local coin from their other currencies (largest first,
+  at `EXCHANGE`) through `sink:exchange` and `faucet:exchange`, only when all of it can be made up and never to another
+  player. Anything that checks "can they pay" should use `worthIn`, not one currency's balance.
+- **Choosings and weddings**: a chosen ruler's term is one season; a royal wedding (`wed:<n>`) ends reign n on its day
+  and crowns the heir with the player as consort, inside `rulerAt` (pure, from the props).
+- **Death** takes `DEATH_TOLL` of every currency (to `sink:healers`) and `DEATH_RUST` of practice, besides the grave.
+- **Households**: the spouse is a `spouse` prop on the person (nobody else may wed them) and children are `child:<n>`
+  props there, so the family is the world's; the player keeps `household` (spouse, days wooed, children, heir). A
+  spouse whose household passes to the next generation is gone (widowed). Foundlings are drawn per town per season on
+  the `household` stream; `taken` on `foundling:<town>:<season>`. Never let a fight change anything here.
+- **Quality**: `qualityOf(S, key, skill)` is pure (the `quality` stream, keyed by what was made). The thing's `quality`
+  prop is read by examine and by shops (`QUALITY_PRICE`). Works of art carry `quality` and, for a masterwork, `name`;
+  masterworks stay on show in the square.
+
 ## How the world works (stage 34, generator v34: fewer steps, fewer loops)
 
 - **Version gates** as before: games at `version >= 34` (`TRAVEL_V` in engine/next.ts, `EVEN_V` in systems/combat.ts).
@@ -772,6 +792,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Merchants' wares, a shop's way, taps to buy and load, dark pictures in words, no blanks (version 31) | `tests/round31.test.ts` | you add a list the player picks from, a merchant or shop rule, or a line that names a person who may be unknown |
 | Dead ends that point on, who hires, a quieter sky, words by water and in season (version 32) | `tests/round32.test.ts` | you add a refusal that can leave a player stuck, an ambient line, or a line that only holds in a season or by water |
 | A tap after every turn: what is offered, when it stops, ways that avoid harm (version 33) | `tests/round33.test.ts` | you add a `nextHooks` or `dangerHooks` entry, or anything a player could be offered to do next |
+| Destinies made possible: coin across currencies, lessons, seasonal choosings, royal weddings, death's cost, households, quality (version 35) | `tests/round35.test.ts` | you change money across currencies, lessons, how rulers are chosen or wed, what death takes, households or quality |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |

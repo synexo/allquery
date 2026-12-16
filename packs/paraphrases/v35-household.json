@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 35,
+  "description": "Paraphrases for a household (generator v35).",
+  "entries": [
+    {
+      "id": "woo",
+      "verb": "woo",
+      "phrases": [
+        "court {person}",
+        "i want to court them",
+        "take them for a walk",
+        "charm {person}",
+        "try to win their heart",
+        "ask {person} out",
+        "spend the afternoon with {person}"
+      ]
+    },
+    {
+      "id": "marry",
+      "verb": "marry",
+      "phrases": [
+        "will you marry me",
+        "ask {person} to be my wife",
+        "ask {person} to be my husband",
+        "i want to marry {person}",
+        "let's get married",
+        "propose to {person}"
+      ]
+    },
+    {
+      "id": "family",
+      "verb": "family",
+      "phrases": [
+        "who is my family",
+        "how are my children",
+        "tell me about my spouse",
+        "who lives in my house",
+        "am i married",
+        "do i have kids"
+      ]
+    },
+    {
+      "id": "heir",
+      "verb": "heir",
+      "phrases": [
+        "who inherits",
+        "make my child my heir",
+        "leave everything to my son",
+        "leave everything to my daughter",
+        "who takes over when i die",
+        "pick an heir"
+      ]
+    },
+    {
+      "id": "adopt",
+      "verb": "adopt",
+      "phrases": [
+        "give the orphan a home",
+        "take the orphan home",
+        "i will raise the child",
+        "adopt the orphan",
+        "look after the foundling"
+      ]
+    }
+  ]
+}

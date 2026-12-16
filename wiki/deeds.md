@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 59 entries. [All kinds](README.md).
+Kind `deeds`: 62 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `deeds`: 59 entries. [All kinds](README.md).
 | `packs/deeds/core.json` | v4 | 16 | Deeds: what a character does that others hear about. Each is tagged with values, and has words that rumours distort (verbs and sizes, mild to wild). |
 | `packs/deeds/v10-power.json` | v10 | 4 | Deeds of peaceful roads to power (generator v10). |
 | `packs/deeds/v13-freight.json` | v13 | 1 | Deeds of hauling freight (generator v13): bringing a town a good it had none of. |
+| `packs/deeds/v35.json` | v35 | 3 | Deeds of households and art (generator v35): people talk about weddings, children taken in and masterworks. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -39,6 +40,7 @@ Kind `deeds`: 59 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [adopt](deeds.md#adopt) |  | v35 |
 | [animate](deeds.md#animate) |  | v6 |
 | [attack-person](deeds.md#attack-person) |  | v4 |
 | [attack-player](deeds.md#attack-player) |  | v7 |
@@ -74,6 +76,8 @@ Kind `deeds`: 59 entries. [All kinds](README.md).
 | [honoured](deeds.md#honoured) |  | v10 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
+| [marry](deeds.md#marry) |  | v35 |
+| [masterwork](deeds.md#masterwork) |  | v35 |
 | [mend](deeds.md#mend) |  | v6 |
 | [offer](deeds.md#offer) |  | v5 |
 | [open-home](deeds.md#open-home) |  | v5 |
@@ -98,6 +102,17 @@ Kind `deeds`: 59 entries. [All kinds](README.md).
 | [win-duel](deeds.md#win-duel) |  | v7 |
 | [wish](deeds.md#wish) |  | v5 |
 | [work](deeds.md#work) |  | v4 |
+
+<a id="adopt"></a>
+
+### adopt
+
+Since v35. Pack **core** (`packs/deeds/v35.json`).
+
+- **values**: generosity 1
+- **verbs**: took in, gave a home to
+- **sizes**: {what}, a foundling, {what}, a foundling nobody else would take
+- **spreads**: true
 
 <a id="animate"></a>
 
@@ -486,6 +501,28 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **values**: cruelty 2, lawfulness -2
 - **verbs**: killed, murdered, butchered, massacred
 - **sizes**: {what}, {what}, {what} and their family, a whole household
+- **spreads**: true
+
+<a id="marry"></a>
+
+### marry
+
+Since v35. Pack **core** (`packs/deeds/v35.json`).
+
+- **values**: loyalty 1
+- **verbs**: married, wed
+- **sizes**: {what}, {what}, and the feast lasted three days
+- **spreads**: true
+
+<a id="masterwork"></a>
+
+### masterwork
+
+Since v35. Pack **core** (`packs/deeds/v35.json`).
+
+- **values**: generosity 2
+- **verbs**: made, created
+- **sizes**: {what}, {what}, the finest anyone has seen
 - **spreads**: true
 
 <a id="mend"></a>
