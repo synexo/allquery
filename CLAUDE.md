@@ -885,6 +885,14 @@ Read it all before changing anything. When you learn something the next session 
 - **No blood**: `woundLine` reads `wound.<level>.<tag>` for a creature tagged `machine` or `spirit`. A new bloodless tag
   needs its phrases.
 
+## How the world works (stage 44, generator v44: only the fight or the way out)
+
+- **Version gate**: `FOE_V` (engine/next.ts); games at v44 or later. No pack of its own.
+- **A foe at you** (`foeHere`, `fitsFoe`): while a creature that fights is angry at the player here, every tap a turn
+  offers (its own lines' taps, danger hooks, what the game said to try, the next step) must be `attack`, `flee`, a step,
+  `wield` or `wear`; with nothing else, `flee`. With one here not at you yet, `rest` and `sleep` aren't offered.
+  A new offer that makes sense mid-fight needs adding to `FIGHT_OR_FLIGHT`.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1116,6 +1124,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Your grave named and offered back, taking from a container, skills death took, blessings that pass | `tests/grave47.test.ts` | you change death, graves, taking from containers, or blessings and curses |
 | Health after rest and sleep, the mend offer's numbers, a cure offered when sick | `tests/rest48.test.ts` | you change rest, sleep, mending or what a sick player is offered |
 | Creatures shown before they strike, "another", wounds without blood | `tests/shown49.test.ts` | you change what a fight says about who strikes or how a creature is hurt |
+| Only the fight or the way out while a foe is at you | `tests/foes44.test.ts` | you add an offer that could come mid-fight |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
