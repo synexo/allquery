@@ -822,7 +822,15 @@ Read it all before changing anything. When you learn something the next session 
   line's taps. A new kind of danger in a room should add a risk hook.
 - **Hazard crossings**: the room a player stepped from into a hazard is kept (`player.crossing`, `CROSS_TURNS`); the way
   out goes on from there, not back.
+- **One line in a danger** (`ONE_LINE_V`, `oneLine`): a danger's offer takes every other walk (in a fight, every tap) off
+  the turn; a suggestion left with none is said as plain text (the adventurer's brain reads that text). A system's own
+  walk can't outvote a danger hook; give it one instead.
+- **Every step says why** (`WHY_V`): an offer that steps gives `to` (the place's name) beside its `say`; a step's reason is
+  never dropped as said before. A new `go` offer must say why, in words: never a bare "You could try: go east."
 - **Turning aside**: a trouble's step that isn't the way the place lies says why (`roundWhy`).
+- **Real choices** (`CHOICE_V`, `choices` in engine/next.ts): in a town, the offer comes with up to `CHOICES` steps of
+  other kinds beside it ("Or you could: ..."); a walk and a travel are one kind. Every one passes `acceptable`. A journey
+  given up as lost isn't offered to break a round either (`outOfRound`).
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1174,6 +1182,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
 | Ways that hold: kept routes, walks that give up, unsafe steps, hazard ways on, turning aside | `tests/route44.test.ts` | you add anything that steps or walks toward a place, or a new danger a step could lead into |
+| One line in a danger: no two suggestions pulling different ways | `tests/oneline44.test.ts` | you add a system line with taps, or change how danger offers are shown |
+| Every step says why: no bare compass taps | `tests/why44.test.ts` | you add an offer that steps somewhere |
+| Real choices in town: other kinds of step beside the offer | `tests/choice44.test.ts` | you add an offer a town could make, or change how offers are chosen |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

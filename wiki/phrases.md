@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 184 entries. [All kinds](README.md).
+Kind `phrases`: 193 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `phrases`: 184 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
+| `packs/text/choice-v44.json` | v44 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
@@ -48,6 +49,7 @@ Kind `phrases`: 184 entries. [All kinds](README.md).
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
+| `packs/text/why-v44.json` | v44 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
 
 ## Fields
@@ -168,10 +170,19 @@ Kind `phrases`: 184 entries. [All kinds](README.md).
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
 | [need.water](phrases.md#need-water) |  | v36 |
+| [next.below.down](phrases.md#next-below-down) |  | v44 |
+| [next.below.out](phrases.md#next-below-out) |  | v44 |
+| [next.below.round](phrases.md#next-below-round) |  | v44 |
+| [next.below.stairs](phrases.md#next-below-stairs) |  | v44 |
+| [next.below.up](phrases.md#next-below-up) |  | v44 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
+| [next.longest](phrases.md#next-longest) |  | v44 |
+| [next.or](phrases.md#next-or) |  | v44 |
 | [next.person](phrases.md#next-person) |  | v33 |
 | [next.place](phrases.md#next-place) |  | v33 |
+| [next.road](phrases.md#next-road) |  | v44 |
 | [next.round](phrases.md#next-round) |  | v33 |
+| [next.toward](phrases.md#next-toward) |  | v44 |
 | [next.town](phrases.md#next-town) |  | v33 |
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
@@ -1109,6 +1120,46 @@ Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: You need water. There is {place} to the {where}. You could try: go {dir}.
 
+<a id="next-below-down"></a>
+
+### next.below.down
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: Your trouble lies further down. You could try: {cmd}.
+
+<a id="next-below-out"></a>
+
+### next.below.out
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: There is nothing new down here. You could try: {cmd}, toward the way up you found.
+
+<a id="next-below-round"></a>
+
+### next.below.round
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: You have gone round these rooms enough for now. You could try: {cmd}, toward the way out.
+
+<a id="next-below-stairs"></a>
+
+### next.below.stairs
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: Your trouble lies further down. You could try: {cmd}, toward the way down you found.
+
+<a id="next-below-up"></a>
+
+### next.below.up
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: There is nothing new down here. You could try: {cmd}, back toward daylight.
+
 <a id="next-dark"></a>
 
 ### next.dark
@@ -1116,6 +1167,22 @@ Since v36. Pack **core** (`packs/text/safe-v36.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: Without a light there is little to do down here but go back the way you came. You could try: {cmd}.
+
+<a id="next-longest"></a>
+
+### next.longest
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: You have been every way from here; {dir} is the way you went longest ago. You could try: {cmd}.
+
+<a id="next-or"></a>
+
+### next.or
+
+Since v44. Pack **core** (`packs/text/choice-v44.json`).
+
+- **options**: Or you could: {cmd}.
 
 <a id="next-person"></a>
 
@@ -1133,6 +1200,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: The way to {place} is to the {dir}. You could try: {cmd}.
 
+<a id="next-road"></a>
+
+### next.road
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: The road goes on {dir}. You could try: {cmd}.
+
 <a id="next-round"></a>
 
 ### next.round
@@ -1140,6 +1215,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: {place} lies to the {dir}, but the way there goes {step} from here. You could try: {cmd}.
+
+<a id="next-toward"></a>
+
+### next.toward
+
+Since v44. Pack **core** (`packs/text/why-v44.json`).
+
+- **options**: You could try: {cmd}, toward {place}.
 
 <a id="next-town"></a>
 
