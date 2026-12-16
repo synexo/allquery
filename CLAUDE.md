@@ -565,6 +565,20 @@ Read it all before changing anything. When you learn something the next session 
   is offered as a hunt only when it is surely yours. Neither changes any other creature (Nemesis rules hold).
 - The review's `no-tap` check holds every turn to this; the `just-tapping` sample plays only taps.
 
+## How the world works (stage 37, generator v37: harder goals and fewer slips)
+
+- **Version gates** as before: games at `version >= 37` (`HARDER_V` in systems/destiny.ts, `SIP_V` in
+  systems/survival.ts, `PACK_V` in systems/combat.ts, `READY_V` in engine/next.ts). Nothing new is generated.
+- **Goals** (`STEPS_37`): skill adds a name in a trade (job skill `NAMED_LEVEL`), lineage's heir must be grown,
+  renown asks `SUNG_DEEDS` different deeds, artistry adds a master's hand (craft `HAND_LEVEL`). Power and wealth are the
+  v36 steps. Measure a goal change with a destiny round; aim for each destiny reached in 10% to 50% of tap-only runs.
+- **Drinks are drinks**: `isDrink` (quenches, doesn't feed, not tagged food); a juicy food is offered as `eat`.
+- **Beset**: `beset(c)` (survival.ts) is true while a hostile creature here is angry at the player; eat and drink
+  danger offers wait for it. Fights come first.
+- **Group odds**: `odds()` multiplies by the win rate against up to four other live hostile creatures in the room.
+- **readyHooks** (engine/next.ts): offers taken before talking to strangers, wandering and status; destiny pushes its
+  step there when it can be taken now (advancement, election, a proposal, a house, an heir, buying).
+
 ## How the world works (stage 36, generator v36: staying alive, and every destiny in reach)
 
 - **Version gates** as before: games at `version >= 36` (`PERIL_V` in engine/next.ts, `FAR_WAY_V` in engine/game.ts,
@@ -829,6 +843,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Destinies: choosing, steps for all six, offers (never the verb), the round tool | `tests/destiny.test.ts` | you add a destiny or a step, or change what a destiny offers or how rounds are counted |
 | Destinies made possible: coin across currencies, lessons, seasonal choosings, royal weddings, death's cost, households, quality (version 35) | `tests/round35.test.ts` | you change money across currencies, lessons, how rulers are chosen or wed, what death takes, households or quality |
 | Staying alive and destinies in reach: danger offers, ways round, drinking, waking safe, bounty hunts, goals (version 36) | `tests/safety36.test.ts` | you add something that can kill a player who only taps, change how ways are found, or change a destiny's goal |
+| Harder goals, drinks, beset, group odds, destiny when ready (version 37) | `tests/harder37.test.ts` | you change a destiny goal, what counts as a drink, or fight odds |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |

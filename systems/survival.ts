@@ -241,7 +241,22 @@ dangerHooks.push((c) => {
  * near enough to find. Thirst came before anything a destiny or a trouble asked for. */
 export const THIRST_AT = 60;
 function canDrink(c: GameContext): boolean {
-  return waterHere(c) || c.inventory().some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || !!c.world.kindDef(o.kind).nourish?.thirst);
+  return waterHere(c) || c.inventory().some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || (c.version >= SIP_V ? isDrink(c, o) : !!c.world.kindDef(o.kind).nourish?.thirst));
+}
+/** Version 37: `drink` drinks only a drink (it quenches and doesn't feed); food that also quenches is eaten as food
+ * (round 12: a tapped `drink` ate a nutrient cube, seven times in one run). */
+export const SIP_V = 37;
+function isDrink(c: GameContext, o: Thing): boolean {
+  const n = c.world.kindDef(o.kind).nourish;
+  return !!n?.thirst && !n.hunger && !o.tags.includes('food');
+}
+/** Version 37: something hostile here is fighting you. */
+export function beset(c: GameContext): boolean {
+  return c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour) && c.store.prop(k.id, 'angry') === c.player.id);
+}
+/** Food that quenches thirst too, for when there is nothing to drink (version 37). */
+function juicy(c: GameContext): Thing | undefined {
+  return c.inventory().find((o) => !!c.world.kindDef(o.kind).nourish?.thirst);
 }
 function waterWay(c: GameContext): Offer | null {
   const [x, y, z] = c.pos();
@@ -266,7 +281,12 @@ function waterWay(c: GameContext): Offer | null {
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
   if (c.player.body.thirst < THIRST_AT) return null;
+  // version 37: not with something at you (the fight, or getting away, comes first)
+  if (c.version >= SIP_V && beset(c)) return null;
   if (canDrink(c)) return { cmd: 'drink', keep: true };
+  // version 37: nothing to drink, but food that quenches: eat it, and say so
+  const j = c.version >= SIP_V ? juicy(c) : undefined;
+  if (j) { const cmd = 'eat ' + call(c, j); return { cmd, keep: true, say: (c.world.phrases('need.juicy')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + j.name).replace('{cmd}', cmd) }; }
   // below ground there is no water to walk to: back up toward daylight first
   if (c.pos()[2] < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
   return waterWay(c);
@@ -289,7 +309,7 @@ nextHooks.push((c) => {
   if (c.version < NEXT_V || !c.player.body) return null;
   const b = c.player.body, inv = c.inventory();
   if (b.thirst >= 50) {
-    if (waterHere(c) || inv.some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || c.world.kindDef(o.kind).nourish?.thirst)) return { cmd: 'drink' };
+    if (c.version >= SIP_V ? canDrink(c) : waterHere(c) || inv.some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || c.world.kindDef(o.kind).nourish?.thirst)) return { cmd: 'drink' };
     if (b.thirst >= 60) return { cmd: 'where is water' };
   }
   const food = inv.find((o) => o.tags.includes('food') || c.world.kindDef(o.kind).nourish?.hunger);
@@ -321,7 +341,7 @@ export function drink(c: GameContext, _i: Intent): Line[] {
     b.thirst = Math.max(0, b.thirst - 60);
     return say('You drink from the ' + flask.name.replace(/^full /, '') + ' until it is empty.');
   }
-  const drinkable = c.inventory().find((o) => c.world.kindDef(o.kind).nourish?.thirst);
+  const drinkable = c.inventory().find((o) => c.version >= SIP_V ? isDrink(c, o) : c.world.kindDef(o.kind).nourish?.thirst);
   if (drinkable) return eat(c, { verb: 'eat', object: drinkable.name.split(' '), text: drinkable.name, raw: 'drink ' + drinkable.name });
   // version 32: a dead end offers the way on
   if (c.version >= WAY_ON_V) return [{ t: 'text', s: 'There is no water here.' }, { t: 'suggest', s: c.world.phrases('way.water')[0]!, opts: ['where is water'] }];

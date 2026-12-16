@@ -32,7 +32,7 @@ import { REGION_SIZE } from '../engine/world.js';
 import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
 import { opinion } from '../engine/opinion.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
-import { nextHooks, offerToward, type Offer } from '../engine/next.js';
+import { nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list } from '../engine/text.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH } from './legends.js';
@@ -107,7 +107,7 @@ export const STEPS: Record<DestinyId, { goal: string; steps: Step[] }> = {
  * other destinies get more ways to their next step (a way to learn, a teacher to seek, an empty house to buy). */
 export const RENOWN_V = 36;
 /** The kinds of deed people sing of the player for (a song starts SONG_DAYS after the deed). */
-function sungActs(c: GameContext): number {
+export function sungActs(c: GameContext): number {
   const now = c.clock.now(), DAY = realMsFor(24 * 60);
   return new Set(myDeeds(c).filter((d) => (now - d.t) / DAY >= SONG_DAYS).map((d) => d.act)).size;
 }
@@ -122,7 +122,29 @@ export const STEPS_36: typeof STEPS = { ...STEPS, renown: { goal: 'be sung of fo
 // version 36: 250 besides a home and a mount was more than a month of wages, needs and bounties could make
 STEPS_36.wealth = { goal: 'a home, a mount and 100 coin besides', steps: STEPS.wealth.steps.map((s) => (s.id === 'rich'
   ? { id: 'rich', word: '100 coin besides', test: (c: GameContext, f: Facts) => f.worth >= 100 && !!me(c).marks.wealth?.mount && !!me(c).marks.wealth?.home } : s)) };
-export const stepsFor = (v: number): typeof STEPS => (v >= RENOWN_V ? STEPS_36 : STEPS);
+/** Version 37 (round 13): four destinies came too easily once a tapping player stopped dying so often (Skill 80%, Lineage
+ * 60%, Renown 75%, Artistry 100% of runs in a week), so each asks for one more step, the same for everyone who reaches
+ * it: a name in your trade, an heir come of age, songs of a fifth kind of deed, and a master's hand. Step ids before it stay. */
+export const HARDER_V = 37;
+/** The level a trade's master must reach to be named in it (a trade's master rank is level 6). */
+export const NAMED_LEVEL = 8;
+/** The craft a master's hand has. */
+export const HAND_LEVEL = 7;
+/** Different deeds sung of (songs reach every realm near within a few days, so realms tell nothing apart). */
+export const SUNG_DEEDS = 5, SUNG_DEEDS_WORD = 'five';
+const tradeLevel = (c: GameContext) => { const sk = tradeSkill(c); return sk ? skillLevel(c.registry, c.player, sk) : 0; };
+export const STEPS_37: typeof STEPS = {
+  ...STEPS_36,
+  skill: { goal: 'make a name in a trade', steps: [...STEPS_36.skill.steps,
+    { id: 'named', word: 'a name in your trade (level ' + NAMED_LEVEL + ')', test: (c, f) => f.trades >= 3 && tradeLevel(c) >= NAMED_LEVEL }] },
+  lineage: { goal: 'found a household with an heir come of age', steps: STEPS_36.lineage.steps.map((s) => (s.id === 'heir'
+    ? { id: 'heir', word: 'an heir come of age', test: (_c: GameContext, f: Facts) => !!f.h.heir && (f.h.children ?? []).some((k) => k.grown) } : s)) },
+  renown: { goal: 'be sung of for ' + SUNG_DEEDS_WORD + ' different deeds', steps: [...STEPS_36.renown.steps,
+    { id: 'five', word: 'songs of ' + SUNG_DEEDS_WORD + ' different deeds', test: (c) => sungActs(c) >= SUNG_DEEDS }] },
+  artistry: { goal: 'a named masterwork, and a master\'s hand', steps: [...STEPS_36.artistry.steps,
+    { id: 'hand', word: 'a master\'s hand (craft ' + HAND_LEVEL + ')', test: (c, f) => has(f, 'masterwork') && skillLevel(c.registry, c.player, 'craft') >= HAND_LEVEL }] },
+};
+export const stepsFor = (v: number): typeof STEPS => (v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
 
 /** The player's own deeds that people sing of (not in a mask or under another name). */
 function myDeeds(c: GameContext) {
@@ -131,7 +153,7 @@ function myDeeds(c: GameContext) {
 const span = (lo: number, hi: number) => { const o: number[] = []; for (let v = lo; v < hi; v += 2) o.push(v); o.push(hi); return o; };
 /** Realms where a song of the player is sung now (legends.ts: a song starts SONG_DAYS after the deed and goes a region every
  * SONG_HOP_DAYS, as far as the news and a little further each year). */
-function songRealms(c: GameContext): number {
+export function songRealms(c: GameContext): number {
   const now = c.clock.now(), DAY = realMsFor(24 * 60), out = new Set<string>();
   for (const d of myDeeds(c)) {
     const e = (now - d.t) / DAY;
@@ -381,6 +403,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
         const season = Math.floor(today(c) / 12);
         if (c.store.prop('throne:' + R.id, 'suit:' + r.n + ':' + c.player.id) !== season && !c.store.prop('throne:' + R.id, 'wed:' + r.n)) return { cmd: 'propose', keep: true, say: 'You have the rank to ask for the heir\'s hand. You could try: propose.' };
       }
+      // version 37: waiting for a choosing already stood at: work and errands raise standing meanwhile, and you can go
+      if (c.version >= HARDER_V && stood?.realm === R.id) return workHere(c, 'The choosing is days off; work here raises your standing, and you will hear the count wherever you are.') ?? toEmployer(c);
       return null;
     }
     // ready for the next rank, or to stand: go to court (service comes from needs, which are offered anyway)
@@ -418,6 +442,18 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       ?? towardTeacher(c, ['craft'], 'A surer hand makes finer work.') ?? (c.version >= RENOWN_V ? workHere(c, 'A day\'s wage pays for lessons.') ?? toEmployer(c) : null);
   },
 };
+
+// version 37: a step that can be taken now (the court would raise you, you can stand, you can afford the house here, the
+// one you court would say yes) comes before someone new to talk to
+readyHooks.push((c) => {
+  if (!on(c) || c.version < HARDER_V) return null;
+  const b = c.player.body;
+  if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
+  const id = me(c).id;
+  const o = id ? OFFERS[id](c) : null;
+  return o && (READY.test(o.cmd) || (id === 'power' && /would hear you now/.test(o.say ?? ''))) ? o : null;
+});
+const READY = /^(seek advancement|stand for election|propose|marry|buy house|heir |buy )/;
 
 nextHooks.unshift((c) => {
   if (!on(c)) return null;
