@@ -1,7 +1,7 @@
 /**
  * Playtest runs (rounds 15 to 20): one run per destiny, recorded turn by turn with everything the game sent back, for a
- * reviewer to read as a human playtester would. Each destiny has a fixed world, so a round's run can be set beside the
- * last round's in the same world; a fresh world can be added (`fresh`) so the fixed ones don't become the only test.
+ * reviewer to read as a human playtester would. Every destiny plays in the same world (`PLAYTEST_SEED`), every round, so
+ * rounds are compared by their reviewers' scores in one place that changes only as the game does.
  *
  * The transcript is plain text: a header, then each turn as `[t] > command` and the lines the game sent, with pictures
  * as their words (`(picture) ...`) and suggestions with their taps (`[a | b]`). Repeats are folded (`fold`); the full
@@ -13,13 +13,13 @@ import type { Message } from '../engine/protocol.js';
 import { DESTINIES, stepsFor } from '../systems/destiny.js';
 import { playDestiny, type DestinyRun } from './destiny.js';
 
-export interface PlaytestJob { seed: string; destiny: string; botSeed: number; fresh: boolean }
+export interface PlaytestJob { seed: string; destiny: string; botSeed: number }
 
-/** The fixed world of each destiny (the same every round), and a fresh one for a round when asked. */
-export function playtestPlan(round: number, fresh = false): PlaytestJob[] {
-  const out: PlaytestJob[] = DESTINIES.map((d, i) => ({ seed: 'playtest-' + d, destiny: d, botSeed: 15000 + i, fresh: false }));
-  if (fresh) DESTINIES.forEach((d, i) => out.push({ seed: 'r' + round + '-fresh-' + d, destiny: d, botSeed: round * 1000 + i, fresh: true }));
-  return out;
+/** The one world every playtest run plays in, every destiny and every round (Joseph, round 15). */
+export const PLAYTEST_SEED = 'playtest';
+/** One run per destiny, all in the same world, the same every round. */
+export function playtestPlan(_round?: number): PlaytestJob[] {
+  return DESTINIES.map((d, i) => ({ seed: PLAYTEST_SEED, destiny: d, botSeed: 15000 + i }));
 }
 
 /** One message as a transcript line. */
@@ -61,7 +61,7 @@ export async function playtest(o: { registry: Registry; systems: System[]; job: 
   const goal = stepsFor(run.version ?? 35)[o.job.destiny as keyof ReturnType<typeof stepsFor>];
   const steps = goal.steps.map((s) => '  ' + s.word + ': ' + (run.marks[o.job.destiny]?.[s.id] !== undefined ? 'turn ' + run.marks[o.job.destiny]![s.id] : 'not reached'));
   const head = [
-    'Playtest run: destiny ' + o.job.destiny + ' (' + goal.goal + '), world "' + o.job.seed + '"' + (o.job.fresh ? ' (a fresh world)' : ' (the fixed world)') + ', generator v' + run.version + ', ' + run.turns + ' turns.',
+    'Playtest run: destiny ' + o.job.destiny + ' (' + goal.goal + '), world "' + o.job.seed + '", generator v' + run.version + ', ' + run.turns + ' turns.',
     'The player only taps what the game suggests (a bot); the first command chooses the destiny.',
     'Destiny ' + (run.reached !== null ? 'fulfilled on turn ' + run.reached : 'not fulfilled') + '. Deaths: ' + run.deaths + '.',
     'Steps:', ...steps,

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 40,
+  "description": "Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature).",
+  "entries": [
+    {
+      "id": "fight.turned",
+      "options": [
+        "The fight has turned. {it} is too much for you now. You could try: flee."
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed }
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, nextHooks, NEXT_V, readyHooks, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
@@ -201,8 +201,12 @@ function waterHere(c: GameContext): boolean {
 /** Version 36: standing on a hazard's ground that hurts (a killing wind, poison air), the tap is the nearest way off it. */
 export const OUT_V = 36;
 
-/** The first step of the shortest way, on this level, to a room the hazard doesn't reach (null when none is near). Reads only. */
+/** The first step of the shortest way, on this level, to a room the hazard doesn't reach (null when none is near). Reads only.
+ * Version 40: up and down count, and the room just left is no way out while another is (round 15: a dormitory full of
+ * radiation sent the player east into a dead-end mess hall, whose only way on was back through the dormitory, for 1,500
+ * turns, when the way up was the way out). */
 function wayOut(c: GameContext): string | null {
+  if (c.version >= FLOW_V) return wayOut3(c);
   const [x0, y0, z] = c.pos(), start = x0 + ',' + y0;
   const first = new Map<string, string>([[start, '']]), queue: [number, number][] = [[x0, y0]];
   for (let i = 0; i < queue.length && i < 200; i++) {
@@ -220,6 +224,27 @@ function wayOut(c: GameContext): string | null {
   }
   return null;
 }
+function wayOut3(c: GameContext): string | null {
+  const trail = c.player.trail ?? [], back = trail[trail.length - 1] === c.key() ? trail[trail.length - 2] : undefined;
+  const search = (skip?: string): string | null => {
+    const start = c.pos(), first = new Map<string, string>([[start.join(','), '']]), queue: [number, number, number][] = [start];
+    for (let i = 0; i < queue.length && i < 400; i++) {
+      const at = queue[i]!, ex = c.world.exits(...at), k = at.join(',');
+      for (const d of ['n', 'e', 's', 'w', 'u', 'd']) {
+        const t = ex[d]?.to;
+        if (!t || ex[d]!.blocked) continue;
+        const tk = t.join(',');
+        if (first.has(tk) || (i === 0 && tk === skip)) continue;
+        const f = i === 0 ? d : first.get(k)!;
+        if (!c.calendar.hazardAt(t[0], t[1], t[2])) return f;
+        first.set(tk, f);
+        queue.push(t);
+      }
+    }
+    return null;
+  };
+  return (back ? search(back) : null) ?? search();
+}
 
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
@@ -232,7 +257,7 @@ dangerHooks.push((c) => {
   if (busy && c.player.body.hp * 2 > limits(c).hp) return null;
   const d = wayOut(c);
   if (!d) return null;
-  const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
+  const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' } as Record<string, string>)[d]!;
   const ph = c.world.phrases('out.hazard')[0] ?? '{it} here will kill you if you stay. You could try: go {dir}, out of it.';
   return { cmd: 'go ' + dir, keep: true, say: ph.replace('{it}', cap(theWord(hz.word))).replace('{dir}', dir) };
 });

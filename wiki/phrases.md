@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 109 entries. [All kinds](README.md).
+Kind `phrases`: 110 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `phrases`: 109 entries. [All kinds](README.md).
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
+| `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
@@ -77,6 +78,7 @@ Kind `phrases`: 109 entries. [All kinds](README.md).
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
 | [fight.stepback](phrases.md#fight-stepback) |  | v38 |
+| [fight.turned](phrases.md#fight-turned) |  | v40 |
 | [fit.autumn](phrases.md#fit-autumn) |  | v32 |
 | [fit.coast](phrases.md#fit-coast) |  | v32 |
 | [fit.day](phrases.md#fit-day) |  | v30 |
@@ -452,6 +454,14 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v38. Pack **core** (`packs/text/dire-v38.json`).
 
 - **options**: {it} hasn't turned on you yet, and it would likely win. You could try: {cmd}, and leave it be.
+
+<a id="fight-turned"></a>
+
+### fight.turned
+
+Since v40. Pack **core** (`packs/text/flow-v40.json`).
+
+- **options**: The fight has turned. {it} is too much for you now. You could try: flee.
 
 <a id="fit-autumn"></a>
 

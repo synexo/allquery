@@ -3,6 +3,20 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v40
+
+Smoother play (round 15: six recorded runs read by playtest reviewers).
+
+- **Loops broken** (engine/next.ts, `noteLoop`): two offers that only walked the player back and forth between two rooms
+  are set aside for the day. One run lost 1,500 turns stepping in and out of radiation; another starved walking a
+  town and a lakeshore. A travel that leaves the player where they stood counts as failed.
+- **Fight odds use what is left of a creature** (systems/combat.ts): no more "you should win" then "too much for you";
+  badly hurt, a fight that would still likely be won is kept at; a fight that turns says so.
+- **Ways out of a hazard** take up and down, and not the room just left (systems/survival.ts).
+- **A quarantine guard's line** is a whole sentence (it read "A way through blocks the way west.").
+- **One courtship at a time** (systems/destiny.ts): lineage goes back to the person being courted, in their town.
+- **Playtests** play every destiny in one world (`PLAYTEST_SEED`), the same every round.
+
 ## Generator v39
 
 More fights (round 14, try 5; Joseph: "We should increase encounters so there are more fights… Combat is an expected

@@ -39,6 +39,7 @@ import { brewHooks } from './survival.js';
 import { creaturesHere, findCreature, strike } from './combat.js';
 import { lawHooks, levyFine, playerIllness } from './society.js';
 import { v5 } from '../engine/powerplay.js';
+import { FLOW_V } from '../engine/next.js';
 import { bless, mutate } from './changes.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -344,6 +345,8 @@ function quarantineExit(c: GameContext, _dir: string, e: import('../engine/world
   const [rx, ry] = c.world.regionCoords(x, y);
   const q = quarantineAt(c, rx, ry, day(c));
   if (!q || c.player.sneaking) return null;
+  // version 40: a whole sentence (the game used to add "blocks the way west." to "A way through")
+  if (c.version >= FLOW_V) return { blocked: 'A guard at the edge of ' + there.settlement.name + ' turns you back: the town is shut against the ' + q.outbreak.disease.word + ', and you are sick. Get well first, or slip past unseen.' };
   return { blocked: 'A guard at the edge of ' + there.settlement.name + ' turns you back: the town is shut against the ' + q.outbreak.disease.word + ', and you are sick. A way through' };
 }
 function quarantineAfter(c: GameContext, _dir: string, from: [number, number, number]): Line[] {
