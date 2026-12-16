@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (playtest issue #85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}).",
+  "entries": [
+    { "id": "next.people", "options": ["There are people in {place}, to the {dir}, that you haven't met yet, {who} among them. You could try: {cmd}."] }
+  ]
+}

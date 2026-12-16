@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -534,6 +534,9 @@ function questWay(c: GameContext): Line[] {
   // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
   if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
+  // version 44 (issue #85): what waits there would likely kill the player as they are: the way is said, not pressed,
+  // for a while (round 18 went round a goblin's lair for a hundred turns, the walk stopping short each time)
+  if (c.version >= MIDDLE_V && at === q.target && xyz(at)[2] === 0 && unsafe(c, xyz(at) as [number, number, number])) { c.player.parked = [at, c.player.turn]; return [line]; }
   // version 34: night outside with no light: the way is said, not offered as a step into the dark
   if (c.version >= TRAVEL_V && nightOut(c, at)) return [line];
   // version 33: the creature this trouble is about is right here: the next step is to deal with it, not to walk on
@@ -551,10 +554,10 @@ function questWay(c: GameContext): Line[] {
       // it is dark below: without a light of your own the way is said, but not offered as a step
       if (!lampIn(c)) return [line, { t: 'dim', s: 'It is ' + where(c, c.key(), D.x + ',' + D.y + ',0').replace(/^right here$/, 'below here') + ', down in the dark: you will want a light first. Outfitters in towns sell one.' }];
       if (x === D.x && y === D.y) return [line, { t: 'suggest', s: 'The way down is here. You could try: go down.', opts: ['go down'] }];
-      return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0')];
+      return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0', q.target ?? at)];
     }
   }
-  return [line, ...stepTo(c, w.label, at)];
+  return [line, ...stepTo(c, w.label, at, q.target ?? at)];
 }
 
 /** The person someone pointed you to, while the way to them is shown (version 26). Reads only. */
@@ -582,7 +585,7 @@ walkHooks.push((c) => {
 });
 
 /** The first step from here toward a room, as a suggestion a player can tap (version 26). */
-function stepTo(c: GameContext, who: string, at: string): Line[] {
+function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] {
   const step = c.registry.get<{ id: string; options: string[] }>('phrases', c.version >= WALK_V ? 'aim.walk' : 'aim.step')?.options[0];
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
   if (!step || (tx === x && ty === y)) return [];
@@ -595,6 +598,9 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
     if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
     // version 28: the same way round a coast or a thicket that travel to walks
     // (version 39: and around a hazard, as every need's way goes; round 14 stepped back and forth into hot ground)
+    // version 44 (issue #85): a trouble with no way to it from here is left a while, not stepped back and forth about
+    // (round 18 went between two rooms for a hundred turns beside a trouble across water)
+    if (c.version >= MIDDLE_V && park && !routeStep(c, tx, ty)) { c.player.parked = [park, c.player.turn]; return []; }
     if (c.version >= WALK_V) dir = (c.version >= ROUTE_V ? routeStep(c, tx, ty) : wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined)) ?? dir;
   }
   // version 44: a step that leads away from where they lie says why (the way goes round), so the bearing can be trusted
