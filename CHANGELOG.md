@@ -3,6 +3,19 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v42
+
+A death ends the turn (round 17 playtest issues #75, #76, #97 and #125).
+
+- **Nothing after a death**: a flee or a walk under way when you die goes no further, so you no longer wake in town and
+  walk straight back out; commands typed after it in the same go aren't carried out, and taps offered before it are
+  dropped, so an old `accept` can't take on a job from someone else.
+- **No blows on the cot**: the others in the room where you fell stop striking, and for a few turns after waking nothing
+  falls on you unprovoked. The healers weigh the body you wake in, and choose a place with nothing that fights in it.
+- **No fines on the cot**: nothing else happens on the turn you die, and nobody is fined while being brought back.
+  What you held ready went to the grave, so a weapon you no longer carry can't break a law.
+- **The picture is of where the turn ends**, set before that room's words.
+
 ## Generator v41
 
 Tidier play (round 16: six recorded runs in one world, read by playtest reviewers).

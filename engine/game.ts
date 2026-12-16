@@ -43,7 +43,7 @@ export const QUIET_V = 32;
 export const TIDY_V = 31;
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
-import { clampBody, limits, stats as lifeStats } from './life.js';
+import { clampBody, limits, REVIVE_V, stats as lifeStats } from './life.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -617,6 +617,8 @@ export function createGame(save: Save, opts: GameOptions) {
 
   /** quiet (version 28, a walk): only the step and what happened on it, not the room's description. */
   function move(d: string, quiet = false): Line[] {
+    // version 42: a death ends the turn: a flee or a walk that was under way when it came goes no further
+    if (diedNow()) return [];
     const ex = W.exits(...pos());
     q('exits(room ' + key() + ')');
     let e = ex[d];
@@ -709,7 +711,7 @@ export function createGame(save: Save, opts: GameOptions) {
   const ctx = {
     world: W, store, player, registry: reg, version, parser, clock, secrets, invKey,
     q, key, pos, hour, phase, record, transfer, nameOfPlayer,
-    roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, actorHere, phrase, awakeLatents, seenGroundRooms,
+    roomThings, contentsOf, isOpen, inventory, scope, resolve, describe, move, diedNow, actorHere, phrase, awakeLatents, seenGroundRooms,
     regionSize: REGION_SIZE, thing, gap, learn, aliases, aliasKey, calendar, lightHere, creatures, chronicle, disasters, travellers,
     actorMemory: opts.actorMemory === true,
     /** Version 32: true while a full look describes the room (systems say the sky then, not on every step). */
@@ -761,8 +763,12 @@ export function createGame(save: Save, opts: GameOptions) {
   function tidyText(s: string): string {
     return s.replace(/\b([Aa])n (us[eu]|uni(?:corn|form|on|que|t|vers)|eu)/g, '$1 $2').replace(/\b(\w+) (driftwood|firewood|kindling|deadwood)s\b/g, '$1 pieces of $2');
   }
+  /** Version 42: the player died during the command now being carried out. */
+  let deaths0 = 0;
+  function diedNow(): boolean { return version >= REVIVE_V && (player.deaths ?? 0) > deaths0; }
   function command(input: string): { lines: Line[]; queries: string[] } {
     Q = [];
+    deaths0 = player.deaths ?? 0;
     worldTick();
     const alias = aliases().get(aliasKey(input));
     if (alias) { q('alias(' + aliasKey(input) + ' → ' + alias + ')'); input = alias; }
@@ -799,6 +805,7 @@ export function createGame(save: Save, opts: GameOptions) {
       const hp0 = player.body?.hp;
       const self0 = version >= FIT_V && player.body ? selfNow() : null;
       noteBefore(ctx);
+      deaths0 = player.deaths ?? 0;
       const res = act(p);
       out = out.concat(res);
       lastIntent = p;
@@ -807,7 +814,8 @@ export function createGame(save: Save, opts: GameOptions) {
       noteTalked(ctx, p);
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
-      if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
+      // version 42: a death ends the turn, so nothing more of it happens to the one brought back (no fine on the cot)
+      if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) { if (diedNow()) break; out.push(...(sys.tick?.(ctx) ?? [])); }
       // a tick can lower the most the body holds (a curse, thirst, a fading power): keep hp, stamina and focus within it
       if (version >= 3 && !TIMELESS.has(p.verb)) clampBody(ctx);
       out = out.concat(fireEvents());
@@ -817,6 +825,8 @@ export function createGame(save: Save, opts: GameOptions) {
       // version 30: a stat or the most health you hold never changes without a word
       if (self0 && player.body) out.push(...selfChanged(self0, selfNow(), out));
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
+      // version 42: nothing typed after a death in the same go is carried out, and no tap offered before it stands
+      if (diedNow()) { staleBeforeDeath(out); break; }
     }
     // version 5: a named thing already carries its article ("the Sword of Belo"), so drop the one put before it
     if (version >= 5) for (const l of out) if (typeof l.s === 'string' && / the [A-Z]/.test(l.s)) l.s = l.s.replace(/\b(?:[Tt]he|[Aa]n?) (?=the [A-Z])/g, '');
@@ -932,5 +942,16 @@ export function createGame(save: Save, opts: GameOptions) {
 
 export type Game = ReturnType<typeof createGame>;
 export type GameContext = Game['ctx'];
+
+/** Version 42: taps and suggestions shown before a death in this turn were for a body and a place that are gone. */
+export function staleBeforeDeath(out: Line[]): void {
+  let i = -1;
+  for (let j = out.length - 1; j >= 0; j--) if (out[j]!.t === 'event' && /^You die\b/.test(out[j]!.s)) { i = j; break; }
+  for (let j = i - 1; j >= 0; j--) {
+    if (out[j]!.t === 'suggest') out.splice(j, 1);
+    else if (out[j]!.opts) delete out[j]!.opts;
+  }
+}
+
 export type Scene = ReturnType<Game['scene']>;
 export type { BiomeDef, LatentDef, TraitDef };

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 42,
+  "description": "Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake.",
+  "entries": [
+    {
+      "id": "walk.fell",
+      "options": [
+        "You set off for {place}."
+      ]
+    }
+  ]
+}
