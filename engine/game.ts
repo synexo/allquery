@@ -119,6 +119,8 @@ export interface Player extends Life {
   failed?: [string, number][];
   /** Version 44 (engine/route.ts): routes kept to places: the place (x,y,z), the turn it was searched, and its rooms in order. */
   routes?: [string, number, string[]][];
+  /** Version 44: towns offered for the people in them (id: turn first offered, times offered since), so it isn't pressed. */
+  peopleOffered?: Record<string, [number, number]>;
   /** Version 44: the last travels to a place that got no nearer: the place, the nearest it got, and how many tries since. */
   goes?: [string, number, number];
   /** Version 44: every tap the last turn offered, from any line (engine/next.ts: a tap that did nothing is known as one). */

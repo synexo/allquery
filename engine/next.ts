@@ -28,6 +28,7 @@ import { isIn } from './schedule.js';
 import { gear } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
 import { GIVE_UP, ROUTE_V, routeStep } from './route.js';
+import { worth } from './economy.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -490,7 +491,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   const seen = (c.player.looked ??= []);
   if (!dark) {
     // a kind of thing not looked at yet (one feather is enough to know feathers), carryable first
-    const things = c.roomThings(c.key()).filter((t) => !seen.includes(t.kind));
+    const things = c.roomThings(c.key()).filter((t) => !seen.includes(t.kind) && (!middle(c) || worthALook(c, t)));
     const t = things.find((x) => x.portable) ?? things[0];
     if (t) { const o = { cmd: 'examine ' + call(c, t) }; if (ok(o)) return o; }
   }
@@ -557,27 +558,55 @@ function towardSomewhere(c: GameContext): Offer | null {
     || (e.type === 'settlement' && !!c.world.places.settlementAt(e.x, e.y)?.s.cells.some((k) => seen[k + ',0']));
   const gave = (c.player.gaveUp ??= []), trail = c.player.trail ?? [];
   const D: Record<string, [number, number]> = { north: [0, 1], south: [0, -1], east: [1, 0], west: [-1, 0] };
-  for (const e of c.world.places.near(x, y, TOWARD_RAD)) {
-    if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id)) continue;
-    const dir = way(c, e.x - x, e.y - y);
-    if (!dir) continue;
-    // the way leads back where we just were (water or rock between): give this place up and try the next
-    const to = (x + D[dir]![0]) + ',' + (y + D[dir]![1]) + ',0';
-    if (trail.slice(-6, -1).includes(to)) { gave.push(e.id); if (gave.length > 20) gave.shift(); continue; }
-    c.learn([e.id]);
-    // version 34: a place a few steps off is walked to in one go (travel stops for anything worth stopping for), not step by step
-    // (only where a walk can set off toward it, and not again straight after a walk there that couldn't)
-    const tcmd = 'travel to ' + e.name.toLowerCase();
-    if (c.version >= TRAVEL_V && e.d >= 3 && walkable(c, e) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) {
-      const cmd = 'travel to ' + e.name.toLowerCase(), ph = phrase(c, e.type === 'settlement' ? 'next.town' : 'next.place');
-      return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: dir, cmd })) : undefined };
+  const scan = (strict: boolean, walkOnly = false): Offer | null => {
+    for (const e of c.world.places.near(x, y, TOWARD_RAD)) {
+      if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id)) continue;
+      // version 44 (issue #85): in the middle game a sight is first worth the walk only with someone there
+      if (strict && e.type === 'landmark' && !newFace(c, e.x, e.y)) continue;
+      const dir = way(c, e.x - x, e.y - y);
+      if (!dir) continue;
+      // the way leads back where we just were (water or rock between): give this place up and try the next
+      const to = (x + D[dir]![0]) + ',' + (y + D[dir]![1]) + ',0';
+      if (trail.slice(-6, -1).includes(to)) { gave.push(e.id); if (gave.length > 20) gave.shift(); continue; }
+      c.learn([e.id]);
+      // version 34: a place a few steps off is walked to in one go (travel stops for anything worth stopping for), not step by step
+      // (only where a walk can set off toward it, and not again straight after a walk there that couldn't)
+      const tcmd = 'travel to ' + e.name.toLowerCase();
+      if (c.version >= TRAVEL_V && e.d >= 3 && walkable(c, e) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) {
+        const cmd = 'travel to ' + e.name.toLowerCase(), ph = phrase(c, e.type === 'settlement' ? 'next.town' : 'next.place');
+        return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: dir, cmd })) : undefined };
+      }
+      // (version 44: a journey somewhere is taken before a step toward somewhere too far for one)
+      if (walkOnly) continue;
+      const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
+      // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
+      const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
+      return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
     }
-    const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
-    // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
-    const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
-    return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
-  }
-  return null;
+    return null;
+  };
+  // version 44 (issue #85): in the middle game, a town (one seen before too) where someone in now hasn't been met yet
+  const people = (): Offer | null => {
+    const here = inTown ? c.world.places.settlementAt(x, y)?.s.id : undefined;
+    for (const e of c.world.places.near(x, y, 1)) {
+      if (e.type !== 'settlement' || e.d < 3 || gave.includes(e.id)) continue;
+      const s2 = c.world.places.settlementAt(e.x, e.y)?.s;
+      if (!s2 || s2.id === here) continue;
+      const who = s2.cells.map((k) => k.split(',').map(Number) as [number, number]).map(([cx, cy]) => newFace(c, cx, cy)).find(Boolean);
+      const tcmd = 'travel to ' + e.name.toLowerCase();
+      if (!who || !walkable(c, e) || failed(c, tcmd) || !parses(c, tcmd)) continue;
+      // offered once in a while: again only to go on with a walk there that stopped short, at most twice
+      const turn = c.player.turn ?? 0, po = (c.player.peopleOffered ??= {}), was = po[e.id];
+      const goingOn = (c.player.recent ?? []).slice(-1)[0] === tcmd;
+      if (was && turn - was[0] < PEOPLE_AGAIN && !(goingOn && was[1] < 3)) continue;
+      po[e.id] = was && turn - was[0] < PEOPLE_AGAIN ? [was[0], was[1] + 1] : [turn, 1];
+      const ph = phrase(c, 'next.people');
+      return { cmd: tcmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, who, dir: compass(e.x - x, e.y - y), cmd: tcmd })) : undefined };
+    }
+    return null;
+  };
+  // (sights with no one there come after a town with people, and before wandering)
+  return middle(c) ? scan(true, true) ?? people() ?? scan(false, true) ?? scan(true) ?? scan(false) : scan(false);
 }
 
 /** Version 35: an offer to head for a place the player wants to reach (a town, a court): travel there when a walk sets off
@@ -621,6 +650,24 @@ function way(c: GameContext, dx: number, dy: number): string | null {
   return name(open.reduce((a, d) => (far(d) < far(a) ? d : a)));
 }
 
+/** Version 44 (issue #85): after the opening, the middle game. Only things worth a look are offered to examine, a sight
+ * is walked to only when someone is there, and a town with people not yet met is offered instead. */
+export const MIDDLE_V = 44, MIDDLE_TURNS = 150, PEOPLE_AGAIN = 120;
+const middle = (c: GameContext) => c.version >= MIDDLE_V && (c.player.turn ?? 0) >= MIDDLE_TURNS;
+/** A thing worth examining in the middle game: writing, a box, something of use or of worth. */
+function worthALook(c: GameContext, t: Thing): boolean {
+  if (t.readable || t.container) return true;
+  const K = c.world.kindDef(t.kind);
+  if (K.weapon || K.armour || K.nourish) return true;
+  if (t.tags.some((g) => ['light', 'cure', 'vessel', 'tool', 'key', 'currency'].includes(g))) return true;
+  return worth(c.registry, K, t.tags) >= KIT_SELL;
+}
+/** Someone in now, not yet talked to, at a room (version 44). */
+function newFace(c: GameContext, x: number, y: number): string | undefined {
+  const rm = c.world.room(x, y, 0), a = rm.actor;
+  return a?.person && !(c.player.talked ?? []).includes(a.id) && isIn(c.registry, a, c.phase(), rm.v, c.version) ? a.name.split(',')[0]! : undefined;
+}
+
 /** Version 34: the most rooms a walk on foot looks for places to go (transport's WALK_REACH; engine can't import systems). */
 const WALK_REACH = 24;
 /** Version 34: a known place that travel to will walk toward from here (near enough, known, and a way sets off toward it). */
@@ -631,9 +678,12 @@ function walkable(c: GameContext, e: { id: string; x: number; y: number; d: numb
 }
 
 /** Version 34: going round the same few rooms above ground: a journey to a known place out of them, the nearest first. */
-function outOfRound(c: GameContext): Offer | null {
+function outOfRound(c: GameContext, stroll = false): Offer | null {
   const [x, y, z] = c.pos(), last = (c.player.trail ?? []).slice(-16);
-  if (c.version < TRAVEL_V || z !== 0 || last.length < 16 || new Set(last).size > 6) return null;
+  // (version 44, for a stroll in the middle game: or twelve steps without a room not seen before, the country round
+  // about is walked out; a playtest strolled twenty turns round a dozen known rooms with a boar across the way on)
+  const stale = stroll && middle(c) && c.player.turn - (c.player.tally?.['new-room'] ?? c.player.turn) >= ROUND_BELOW;
+  if (c.version < TRAVEL_V || z !== 0 || last.length < 16 || new Set(last).size > 6 && !stale) return null;
   const town = c.world.room(x, y, 0).settlement?.id;
   for (const e of c.world.places.near(x, y, 1)) {
     if (!(e.type === 'settlement' || e.type === 'landmark') || e.d < 3 || last.includes(e.x + ',' + e.y + ',0')) continue;
@@ -676,7 +726,7 @@ function parkBelow(c: GameContext, x: number, y: number): void {
 
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 function wander(c: GameContext): Offer | null {
-  const out = outOfRound(c);
+  const out = outOfRound(c, true);
   if (out) return out;
   const [x, y, z] = c.pos(), ex = c.world.exits(x, y, z);
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };

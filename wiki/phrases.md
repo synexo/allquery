@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 199 entries. [All kinds](README.md).
+Kind `phrases`: 200 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -34,6 +34,7 @@ Kind `phrases`: 199 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/middle-v44.json` | v44 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -185,6 +186,7 @@ Kind `phrases`: 199 entries. [All kinds](README.md).
 | [next.dark](phrases.md#next-dark) |  | v33 |
 | [next.longest](phrases.md#next-longest) |  | v44 |
 | [next.or](phrases.md#next-or) |  | v44 |
+| [next.people](phrases.md#next-people) |  | v44 |
 | [next.person](phrases.md#next-person) |  | v33 |
 | [next.place](phrases.md#next-place) |  | v33 |
 | [next.road](phrases.md#next-road) |  | v44 |
@@ -1224,6 +1226,14 @@ Since v44. Pack **core** (`packs/text/why-v44.json`).
 Since v44. Pack **core** (`packs/text/choice-v44.json`).
 
 - **options**: Or you could: {cmd}.
+
+<a id="next-people"></a>
+
+### next.people
+
+Since v44. Pack **core** (`packs/text/middle-v44.json`).
+
+- **options**: There are people in {place}, to the {dir}, that you haven't met yet, {who} among them. You could try: {cmd}.
 
 <a id="next-person"></a>
 

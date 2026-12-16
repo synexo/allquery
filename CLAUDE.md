@@ -837,6 +837,9 @@ Read it all before changing anything. When you learn something the next session 
 - **Ways in full**: a tap to go says `go south`, never `go s`; a badly hurt player far from a town travels there in one go.
 - **A trouble below lies below**: from the surface its way is said as below, down its way in; a `walkHooks` entry may
   give `arrive`, the words a walk says on coming there ("the way down to X's trouble").
+- **The middle game** (`MIDDLE_V`, `MIDDLE_TURNS`): after the opening, examine is offered only for things `worthALook`, a
+  sight first only with someone there (`newFace`), and a town with people not yet met before a sight; a new filler offer
+  should point at people, work or a job before scenery.
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1221,6 +1224,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Real choices in town: other kinds of step beside the offer | `tests/choice44.test.ts` | you add an offer a town could make, or change how offers are chosen |
 | Words said once, taps that work, words that agree, ways named in full | `tests/quiet44.test.ts` | you add ambient words a place says, a tip naming a command, or a name that may be plural or mass |
 | A trouble below lies below: the way on and a walk there name the way down | `tests/below44.test.ts` | you change how a trouble below ground is pointed to from the surface |
+| The middle game: people before sights, examine only what is worth a look | `tests/middle44.test.ts` | you add a filler offer (somewhere to go, something to look at) |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
