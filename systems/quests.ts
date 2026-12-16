@@ -27,7 +27,7 @@ import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
 import { realMsFor, WORLD_EPOCH_MS } from '../engine/clock.js';
 import { draw, int, stream } from '../engine/streams.js';
-import { cap, compass, distWord, list } from '../engine/text.js';
+import { cap, compass, distWord, fill, list } from '../engine/text.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
@@ -427,32 +427,44 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   if (c.pos()[2] !== 0) return null;
   // version 34: terms turned down today aren't pressed again until tomorrow (the way to another trouble is shown instead)
   const open = [...mine(c)].reverse().filter((r) => r.state === 'open' && !(c.version >= TRAVEL_V && turnedDown(c, r)));
+  // version 44: the first job with a way to show, in order: work done to take back, something dropped to go back for,
+  // a job about to run out, then the soonest to run out (round 17: four jobs warned at once, and the way shown to none)
+  if (c.version >= DEADLINE_V) {
+    const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
+    const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || a.until - b.until);
+    for (const r of order) { const w = aimFor(c, r); if (w) return w; }
+    return null;
+  }
   // version 43: a job whose work is done (a lair cleared, the thing asked for in the pack) is taken back first; a thing a
   // job hangs on that was dropped (where the player fell) is gone back for
   const q = (c.version >= RETURN_V ? open.find((r) => backHome(c, r)) ?? open.find((r) => !!dropped(c, r)) : undefined)
     ?? open.find((r) => (r.following ? r.home : r.target) || (c.version >= RETURN_V && backHome(c, r)));
-  if (!q) return null;
+  return q ? aimFor(c, q) : null;
+}
+
+/** Where the way for this one job leads now, and what it is called, or null (nowhere to go, here already, too far). */
+function aimFor(c: GameContext, q: QuestRecord): { q: QuestRecord; escort: boolean; at: string; label: string } | null {
+  // version 44: a job about to run out is shown however far off it is
+  const reach = (at: string) => { const [x, y] = xyz(c.key()), [tx, ty] = xyz(at); return (c.version >= DEADLINE_V && !!q.warned) || Math.max(Math.abs(tx - x), Math.abs(ty - y)) <= POINT_RANGE * 2; };
   // version 43: the thing to carry lies where it was dropped: the way leads there first
   const lies = c.version >= RETURN_V ? dropped(c, q) : undefined;
   if (lies) {
-    const [x, y] = xyz(c.key()), [tx, ty] = xyz(lies.at);
-    if (c.key() === lies.at || Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2) return null;
+    if (c.key() === lies.at || !reach(lies.at)) return null;
     return { q, escort: false, at: lies.at, label: q.actorName.split(/[ ,]/)[0]! + '\'s ' + lies.o.noun };
   }
   // version 33: something seen that is to be told back (a place looked into, terms heard) leads home
   // (version 43: so does a lair cleared, or the thing asked for carried)
   if (backHome(c, q)) {
-    const [x, y] = xyz(c.key()), [hx, hy] = xyz(q.home);
-    if (c.key() === q.home || Math.max(Math.abs(hx - x), Math.abs(hy - y)) > POINT_RANGE * 2) return null;
+    if (c.key() === q.home || !reach(q.home)) return null;
     return { q, escort: false, at: q.home, label: q.actorName.split(' ')[0]! + '\'s home' };
   }
+  if (!(q.following ? q.home : q.target)) return null;
   // version 27: someone you escort is taken where they are going (the target), not back home
   const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
   // version 41: a watch is stood at the house, not at the lair the prowler comes from (round 16: every watch failed)
   const guard = c.version >= TIDY_V && q.type === 'guard';
   const at = (q.following && !escort) || guard ? q.home : q.target!;
-  const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
-  if (c.key() === at || (!escort && Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2)) return null;
+  if (c.key() === at || (!escort && !reach(at))) return null;
   const place = (q.targetName ?? '').split('|')[1] ?? '';
   // version 28: a letter, a parcel or terms are carried to someone: the way is named for them, not for "the trouble"
   const to = c.version >= ARRIVE_V && !q.following && CARRIED.has(q.type) ? (q.targetName ?? '').split('|')[0]!.split(' ')[0]! : '';
@@ -671,6 +683,8 @@ function quests(c: GameContext): Line[] {
     if (inHand(c, q)) s = cap(N.word) + ', for ' + q.actorName + '. You have ' + inHand(c, q)!.name + '; take it to them, ' + where(c, c.key(), q.home) + '.';
     else { const d = dropped(c, q); if (d) s += ' You dropped ' + d.o.name + ' ' + where(c, c.key(), d.at).replace(/^right here$/, 'here') + '.'; }
     if (q.type === 'smuggle') s += ' Get the parcel to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + ', past the guards.';
+    // version 44: and how long it has left
+    if (c.version >= DEADLINE_V) s += ' Time left: ' + timeLeft(c, q.until) + '.';
     out.push({ t: 'text', s });
   }
   return out;
@@ -797,7 +811,7 @@ export function questKill(c: GameContext, lairId: string): Line[] {
 function tick(c: GameContext): Line[] {
   if (!v3(c) || !c.player.quests?.length) return [];
   const out: Line[] = [];
-  const now = c.clock.now();
+  const now = c.clock.now(), warned: QuestRecord[] = [];
   for (const q of c.player.quests) {
     if (q.state !== 'open') continue;
     if (now >= q.until) {
@@ -819,7 +833,9 @@ function tick(c: GameContext): Line[] {
       continue;
     }
     // version 41: a day before a trouble runs out, once, a word that it will
-    if (c.version >= TIDY_V && !q.warned && q.until - now <= realMsFor(WARN_MIN)) {
+    // (version 44: a whole day before, said plainly, together for all that run out at once, with where the nearest lies)
+    if (c.version >= DEADLINE_V && !q.warned && q.until - now <= realMsFor(WARN_DAY)) { q.warned = true; warned.push(q); }
+    else if (c.version >= TIDY_V && !q.warned && q.until - now <= realMsFor(WARN_MIN)) {
       q.warned = true;
       out.push({ t: 'dim', s: q.actorName.split(/[ ,]/)[0] + '\'s ' + c.registry.require<NeedDef>('needs', q.need).word + ' won\'t wait much longer: before the day is out.' });
     }
@@ -866,6 +882,7 @@ function tick(c: GameContext): Line[] {
       }
     }
   }
+  if (warned.length) out.push(warning(c, warned));
   return out;
 }
 
@@ -986,6 +1003,29 @@ function lampIn(c: GameContext): boolean {
 
 /** Version 33: a trouble's place the player found too hard to face for now (set by combat's offer), for PARK_TURNS turns. */
 export const PARK_TURNS = 40;
+/** Version 44 (round 17, issues 70 and 89): jobs are warned a day before they run out, in plain words that say where
+ * the nearest lies, and its way is shown however far it is; the way shown is to the job that runs out soonest, and the
+ * job list says how long each has left. Round 17: about half of all jobs taken ran out, most warned too late to reach. */
+export const DEADLINE_V = 44;
+/** Version 44: world minutes before a job runs out that the player is warned (once). */
+export const WARN_DAY = 1440;
+/** How long is left, in plain words: "about 3 days", "about 5 hours", "less than an hour". */
+function timeLeft(c: GameContext, until: number): string {
+  const min = Math.max(0, (until - c.clock.now()) / realMsFor(1));
+  if (min >= 1440 * 1.5) return 'about ' + Math.round(min / 1440) + ' days';
+  if (min >= 1440 * 0.75) return 'about a day';
+  if (min >= 90) return 'about ' + Math.round(min / 60) + ' hours';
+  return min >= 45 ? 'about an hour' : 'less than an hour';
+}
+/** Version 44: one line for the jobs that are about to run out, naming each asker and where the nearest one lies. */
+function warning(c: GameContext, qs: QuestRecord[]): Line {
+  const at = (q: QuestRecord) => aimFor(c, q)?.at ?? q.target ?? q.home;
+  const d = (q: QuestRecord) => { const [x, y] = xyz(c.key()), [tx, ty] = xyz(at(q)); return Math.max(Math.abs(tx - x), Math.abs(ty - y)); };
+  const near = [...qs].sort((a, b) => d(a) - d(b))[0]!, who = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
+  const N = c.registry.require<NeedDef>('needs', near.need);
+  const ph = c.world.phrases(qs.length > 1 ? 'quest.warns' : 'quest.warn')[0] ?? '{who} needs your help with {job} within {left}. It is {where}.';
+  return { t: 'dim', s: fill(ph, { who: list(qs.map(who)), first: who(near), job: N.word, left: timeLeft(c, near.until), where: where(c, c.key(), at(near)) }) };
+}
 /** Version 41: world minutes before a trouble runs out that the player is warned (once). */
 export const WARN_MIN = 360;
 const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS);

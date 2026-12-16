@@ -893,6 +893,15 @@ Read it all before changing anything. When you learn something the next session 
   `wield` or `wear`; with nothing else, `flee`. With one here not at you yet, `rest` and `sleep` aren't offered.
   A new offer that makes sense mid-fight needs adding to `FIGHT_OR_FLIGHT`.
 
+## How the world works (generator v44: deadlines in time)
+
+- **Version gate**: `DEADLINE_V` (systems/quests.ts); games at v44 or later. The pack is phrases only.
+- **Warned a day ahead** (`WARN_DAY`): a job is warned once, a world day before it runs out, in one line for all jobs
+  warned that turn (`quest.warn`, `quest.warns`), with the time left (`timeLeft`) and where the job lies. The quests log
+  gives the time left too.
+- **What comes first** (`questAim`): a job ready to hand in, then a dropped thing, then a warned job (shown however far,
+  and never set aside as parked), then the rest; within each, the one that runs out soonest. Per-job ways are `aimFor`.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1125,6 +1134,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Health after rest and sleep, the mend offer's numbers, a cure offered when sick | `tests/rest48.test.ts` | you change rest, sleep, mending or what a sick player is offered |
 | Creatures shown before they strike, "another", wounds without blood | `tests/shown49.test.ts` | you change what a fight says about who strikes or how a creature is hurt |
 | Only the fight or the way out while a foe is at you | `tests/foes44.test.ts` | you add an offer that could come mid-fight |
+| Deadlines warned a day ahead, the job that runs out first shown first (version 44) | `tests/return43.test.ts` | you change how jobs are warned or which job's way is shown |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

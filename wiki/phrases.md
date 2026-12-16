@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 170 entries. [All kinds](README.md).
+Kind `phrases`: 172 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `phrases`: 170 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
+| `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
@@ -173,6 +174,8 @@ Kind `phrases`: 170 entries. [All kinds](README.md).
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
+| [quest.warn](phrases.md#quest-warn) |  | v44 |
+| [quest.warns](phrases.md#quest-warns) |  | v44 |
 | [rule.again](phrases.md#rule-again) |  | v44 |
 | [rule.await](phrases.md#rule-await) |  | v44 |
 | [rule.chosen](phrases.md#rule-chosen) |  | v44 |
@@ -1169,6 +1172,22 @@ Since v41. Pack **core** (`packs/text/tidy-v41.json`).
 Since v43. Pack **core** (`packs/text/return-v43.json`).
 
 - **options**: {thing} is gone, and with it the job for {who}.
+
+<a id="quest-warn"></a>
+
+### quest.warn
+
+Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
+
+- **options**: {who} needs your help with {job} within {left}. It lies {where}.
+
+<a id="quest-warns"></a>
+
+### quest.warns
+
+Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
+
+- **options**: {who} need your help within {left}. {first}'s job lies nearest, {where}.
 
 <a id="rule-again"></a>
 

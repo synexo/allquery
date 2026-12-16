@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { needOf, RETURN_V, type Need } from '../systems/quests.js';
+import { DEADLINE_V, needOf, RETURN_V, WARN_DAY, type Need } from '../systems/quests.js';
 import { spare } from '../engine/next.js';
 import { ensureLife } from '../engine/life.js';
 import { realMsFor } from '../engine/clock.js';
@@ -118,5 +118,36 @@ describe('version 43: back to the one who asked', () => {
     const out = text(lines(game, 'wait'));
     expect(out).toContain('is gone, and with it the job for ' + first);
     expect(q.state).toBe('failed');
+  });
+});
+
+describe('version 44: deadlines', () => {
+  it('gates at 44', () => expect(DEADLINE_V).toBe(44));
+
+  it('a day before a job runs out, it is warned in plain words, with where it lies and its way shown', () => {
+    const { game, c, a, clock } = find('lantern', 'deliver');
+    goTo(game, keyOf(a));
+    play(game, ['talk', 'accept']);
+    const q = game.player.quests!.find((x) => x.type === 'deliver')!;
+    expect(text(lines(game, 'quests'))).toMatch(/Time left: about (\d+ days|a day|\d+ hours)\./);
+    clock.advance(q.until - c.clock.now() - realMsFor(WARN_DAY - 30));
+    const out = lines(game, 'wait');
+    const first = a.name.split(/[ ,]/)[0]!;
+    expect(text(out)).toMatch(new RegExp(first + ' needs your help with .+ within about (a day|\\d+ hours)\\. It lies '));
+    expect(text(out)).not.toMatch(/won't wait|'s a /);
+    expect(q.warned).toBe(true);
+  });
+
+  it('several jobs running out at once are warned in one line', () => {
+    const { game, c, a } = find('lantern', 'deliver');
+    goTo(game, keyOf(a));
+    play(game, ['talk', 'accept']);
+    const q = game.player.quests!.find((x) => x.type === 'deliver')!;
+    const twin = { ...q, id: q.id + ':twin', actorName: 'Someone Else', until: q.until };
+    game.player.quests!.push(twin);
+    q.until = twin.until = c.clock.now() + realMsFor(WARN_DAY - 60);
+    const s = text(lines(game, 'wait'));
+    expect(s).toContain(a.name.split(/[ ,]/)[0]! + ' and Someone need your help within');
+    expect(s.match(/need your help/g)?.length).toBe(1);
   });
 });
