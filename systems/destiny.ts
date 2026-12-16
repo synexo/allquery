@@ -38,8 +38,8 @@ import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
-import { honourOf, rankIn, standingIn, serviceIn, STAND_RANK, PROPOSE_RANK, tradeRank } from './honours.js';
-import { courtHere, rulerNow } from './throne.js';
+import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, tradeRank } from './honours.js';
+import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { heartOf, madeWorks } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
@@ -538,12 +538,6 @@ export const COURT_TRIES = 4, COURT_RETRY = 600;
 interface CourtAim { realm: string; name: string; town?: string; x: number; y: number; rank: number; best: number; tried: number }
 type Courting = { court?: CourtAim; courtsTried?: Record<string, number> };
 /** Where a realm's court sits: its seat town's square, or the heart of its seat region. */
-function courtSpot(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>): { x: number; y: number; town?: string } {
-  const st = c.world.places.settlement(R.seat[0], R.seat[1]);
-  if (st?.cells[0]) { const [x, y] = st.cells[0].split(',').map(Number) as [number, number]; if (c.world.room(x, y, 0).exists) return { x, y, town: st.name }; }
-  const [x, y] = heartOf(c, ...R.seat);
-  return { x, y };
-}
 /** The court being sought (version 44); null once it is reached, the rank has come, or the player rules. */
 function soughtCourt(c: GameContext): CourtAim | null {
   const p = c.player as Courting, a = p.court;
@@ -575,7 +569,18 @@ function courtWhy(c: GameContext, R: ReturnType<GameContext['world']['society'][
   const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
   const nx = H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant ? c.chronicle.nextElection(R, today(c) + 1) : null;
   if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return 'The court of ' + R.name + ' will take your name for the next choosing.';
+  if (nx && c.version >= RULE_V && campaignGain(c, R, H, nx.k, standing) >= CAMPAIGN_GAIN) return 'You stand better with ' + R.name + ' than when you put your name forward: at court, what you have done since will count.';
   return '';
+}
+/** Version 44 (#107): weight gained since standing that is worth a journey back to court to stand again. */
+export const CAMPAIGN_GAIN = 2;
+/** Version 44 (#107): how much more the player would bring to a choosing they stood at than the name they put forward
+ * (0 when they haven't stood, or bring no more). Standing as the seat sees it unless given. */
+function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>, H: NonNullable<ReturnType<typeof honourOf>>, k: number, standing?: number): number {
+  const v = c.store.prop('throne:' + R.id, 'stand:' + k + ':' + c.player.id) as { score?: number } | undefined;
+  if (!v) return 0;
+  const now = weightOf(c, R, H, standing ?? standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0);
+  return Math.max(0, now - (v.score ?? 0));
 }
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
@@ -708,6 +713,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       if (H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant && !c.player.rules) {
         const nx = c.chronicle.nextElection(R, today(c) + 1);
         if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return { cmd: 'stand for election', keep: true, say: 'You have the rank to stand at the next choosing. You could try: stand for election.' };
+        // version 44 (#107): what was done since putting the name forward counts once it is put forward again
+        if (nx && c.version >= RULE_V && campaignGain(c, R, H, nx.k) >= CAMPAIGN_GAIN) return { cmd: 'stand for election', keep: true, say: 'You stand better with ' + R.name + ' than when you put your name forward. Put it forward again, and what you have done since counts. You could try: stand for election.' };
       }
       if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed) {
         const season = Math.floor(today(c) / 12);

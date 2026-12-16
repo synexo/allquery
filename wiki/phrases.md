@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 123 entries. [All kinds](README.md).
+Kind `phrases`: 143 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -29,6 +29,7 @@ Kind `phrases`: 123 entries. [All kinds](README.md).
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
+| `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
@@ -101,6 +102,8 @@ Kind `phrases`: 123 entries. [All kinds](README.md).
 | [follow.light](phrases.md#follow-light) |  | v28 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
+| [greet.rank](phrases.md#greet-rank) |  | v44 |
+| [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
 | [home.call.born](phrases.md#home-call-born) |  | v44 |
 | [home.call.grown](phrases.md#home-call-grown) |  | v44 |
@@ -142,6 +145,24 @@ Kind `phrases`: 123 entries. [All kinds](README.md).
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
+| [rule.again](phrases.md#rule-again) |  | v44 |
+| [rule.await](phrases.md#rule-await) |  | v44 |
+| [rule.chosen](phrases.md#rule-chosen) |  | v44 |
+| [rule.crowned](phrases.md#rule-crowned) |  | v44 |
+| [rule.duties](phrases.md#rule-duties) |  | v44 |
+| [rule.granted](phrases.md#rule-granted) |  | v44 |
+| [rule.hall](phrases.md#rule-hall) |  | v44 |
+| [rule.heard](phrases.md#rule-heard) |  | v44 |
+| [rule.offer](phrases.md#rule-offer) |  | v44 |
+| [rule.petition.1](phrases.md#rule-petition-1) |  | v44 |
+| [rule.petition.2](phrases.md#rule-petition-2) |  | v44 |
+| [rule.petition.3](phrases.md#rule-petition-3) |  | v44 |
+| [rule.petition.4](phrases.md#rule-petition-4) |  | v44 |
+| [rule.petition.5](phrases.md#rule-petition-5) |  | v44 |
+| [rule.poor](phrases.md#rule-poor) |  | v44 |
+| [rule.refused](phrases.md#rule-refused) |  | v44 |
+| [rule.term](phrases.md#rule-term) |  | v44 |
+| [rule.term.when](phrases.md#rule-term-when) |  | v44 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
@@ -610,6 +631,22 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: You walk out from under the cloud, into open sky.
 
+<a id="greet-rank"></a>
+
+### greet.rank
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Well met, {title}.
+
+<a id="greet-ruler"></a>
+
+### greet.ruler
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Welcome, {title}. You honour us.
+
 <a id="guide-back"></a>
 
 ### guide.back
@@ -937,6 +974,150 @@ Since v41. Pack **core** (`packs/text/tidy-v41.json`).
 Since v43. Pack **core** (`packs/text/return-v43.json`).
 
 - **options**: {thing} is gone, and with it the job for {who}.
+
+<a id="rule-again"></a>
+
+### rule.again
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: News from {realm}: {word} has chosen you again. You stay {title} until the next choosing.
+
+<a id="rule-await"></a>
+
+### rule.await
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: The court of {realm} waits to crown you.
+
+<a id="rule-chosen"></a>
+
+### rule.chosen
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: News from {realm}: {word} has chosen you {title}. The court in {town} waits to crown you.
+
+<a id="rule-crowned"></a>
+
+### rule.crowned
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: The hall is full when you come in. The chain of office goes over your head, and the court says your name: {title} of {realm}.
+
+<a id="rule-duties"></a>
+
+### rule.duties
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: While you rule, hold court here once a day to hear what the people of {realm} ask.
+
+<a id="rule-granted"></a>
+
+### rule.granted
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: You grant it, and pay {cost} from your own purse. Word of it will go out from {town}.
+
+<a id="rule-hall"></a>
+
+### rule.hall
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: You take your seat as {title}, and the first petitioner steps forward.
+
+<a id="rule-heard"></a>
+
+### rule.heard
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: You have heard today's petition. The hall fills again tomorrow.
+
+<a id="rule-offer"></a>
+
+### rule.offer
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Petitioners wait in the hall for the ruler of {realm}.
+
+<a id="rule-petition-1"></a>
+
+### rule.petition.1
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: People from {town} ask for coin to mend their well. Granting it would cost you {cost}.
+
+<a id="rule-petition-2"></a>
+
+### rule.petition.2
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: The traders of {town} ask you to ease the tolls on their road for a season. Granting it would cost you {cost}.
+
+<a id="rule-petition-3"></a>
+
+### rule.petition.3
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: A family of {town} lost their roof in a storm and asks for help to build again. Granting it would cost you {cost}.
+
+<a id="rule-petition-4"></a>
+
+### rule.petition.4
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: The watch of {town} asks for better lights on its streets. Granting it would cost you {cost}.
+
+<a id="rule-petition-5"></a>
+
+### rule.petition.5
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Farmers near {town} ask for a crossing over the stream that floods their fields. Granting it would cost you {cost}.
+
+<a id="rule-poor"></a>
+
+### rule.poor
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Granting it would cost {cost}, and you can't pay that now.
+
+<a id="rule-refused"></a>
+
+### rule.refused
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: You refuse, and the petitioners from {town} go home with nothing.
+
+<a id="rule-term"></a>
+
+### rule.term
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Your term as {title} of {realm} ends with the choosing {days}. Stand again at court to keep it.
+
+<a id="rule-term-when"></a>
+
+### rule.term.when
+
+Since v44. Pack **core** (`packs/text/rule-v44.json`).
+
+- **options**: Your term ends with the next choosing, {days}.
 
 <a id="size-deadly"></a>
 

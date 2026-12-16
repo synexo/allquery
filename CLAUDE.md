@@ -788,6 +788,16 @@ Read it all before changing anything. When you learn something the next session 
 - **A town house** (`player.houses`): its upkeep is told the week it falls due, with the squatters' deadline, and the way
   back (`my house`) and `pay upkeep` are offered while two weeks or more are owed.
 
+## How the world works (stage 44, generator v44: ruling is something to do)
+
+- **Version gate**: games at `version >= 44` (`RULE_V` in systems/honours.ts).
+- **Ruling**: `player.crown` is a crowning still to come at court (played by the honours tick there); `hold court` (verb
+  `audience`) draws one petition a day on the `polity` stream (`petition:<day>`), granted through `sink:largesse` and
+  told as the `grant-petition` deed. `greetHooks` (systems/core.ts) replace a trait's greeting (a ruler by title). A
+  chosen ruler is told `TERM_WARN_DAYS` before the choosing that ends the term and offered the way to stand again.
+- **Campaigns**: a name stood with is offered again at court once the weight it would bring has grown by
+  `CAMPAIGN_GAIN` (systems/destiny.ts), since a stand counts what is brought when it is put forward.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1010,6 +1020,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Destinies you can follow: courts, renown kinds, deed forms, artistry's road, the mount | `tests/destiny44.test.ts` | you change how a destiny is offered, counted or told, or add a kind of finished need |
 | A trade you can follow, a destiny fulfilled, signs that leave out their own town | `tests/destiny-trade.test.ts` | you change how a skill step is named, what follows a fulfilled destiny, or what signs and maps show |
 | Word from home, the way home, children met at home | `tests/home-word.test.ts` | you change what a household sends word of, or when an heir counts |
+| Ruling: campaigns that count, the crowning, holding court, greetings by title, the end of a term | `tests/rule44.test.ts` | you change what a ruler or a candidate is offered, or how people greet someone of rank |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

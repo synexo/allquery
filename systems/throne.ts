@@ -100,6 +100,14 @@ export function courtHere(c: GameContext): Realm | null {
   return hx === x && hy === y ? R : null;
 }
 
+/** Where a realm's court sits: the first square of its seat's town, else the heart of its seat region. */
+export function courtSpot(c: GameContext, R: Realm): { x: number; y: number; town?: string } {
+  const st = c.world.places.settlement(R.seat[0], R.seat[1]);
+  if (st?.cells[0]) { const [x, y] = st.cells[0].split(',').map(Number) as [number, number]; if (c.world.room(x, y, 0).exists) return { x, y, town: st.name }; }
+  const [x, y] = heartOf(c, ...R.seat);
+  return { x, y };
+}
+
 function assassinate(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You think better of it.');
   ensureLife(c);
