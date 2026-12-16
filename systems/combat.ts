@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, FLOW_V, NEXT_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -471,11 +471,13 @@ nextHooks.push((c) => {
     if (k.def.behaviour === 'tame' || k.def.behaviour === 'curious') continue;
     const w = odds(c, k);
     // game that runs from you is a hunt, offered only when it is surely yours (food, and a hide to sell)
-    if (k.def.behaviour === 'wary') { if (w !== null && w >= (c.version >= EVEN_V ? 0.7 : 0.9)) return { cmd: 'attack ' + k.def.word, note: (w >= 0.9 ? 'you should win' : 'a fair match') + ', if it doesn\'t run' }; continue; }
+    if (k.def.behaviour === 'wary') { if (c.version >= TIDY_V && c.player.body && c.player.body.hp * 3 <= limits(c).hp) continue; if (w !== null && w >= (c.version >= EVEN_V ? 0.7 : 0.9)) return { cmd: 'attack ' + k.def.word, note: (w >= 0.9 ? 'you should win' : 'a fair match') + ', if it doesn\'t run' }; continue; }
     // a creature a trouble you took on is about (a cull, someone taken, a thing to recover) is worth a harder fight, said plainly
     const held = (c.player.quests ?? []).some((q) => q.state === 'open' && !q.following && q.creature === k.def.id);
     // too hard even for a trouble taken on: leave it be for a while, rather than be led back to it again and again
     if (held && w !== null && w < 0.3) c.player.parked = [c.key(), c.player.turn];
+    // version 41: badly hurt, no new fight is picked (round 16 offered "you should win" at 2 health of 25, and died)
+    if (c.version >= TIDY_V && c.player.body && c.player.body.hp * 3 <= limits(c).hp) continue;
     // version 34: a fight about even is offered too (Joseph: "suggest if not worse than 50/50"), and says so
     if (w === null || w < (held ? 0.3 : c.version >= EVEN_V ? 0.5 : 0.6)) continue;
     return { cmd: 'attack ' + k.def.word, keep: held, note: oddsNote(c, w) };

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 110 entries. [All kinds](README.md).
+Kind `phrases`: 111 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -26,6 +26,7 @@ Kind `phrases`: 110 entries. [All kinds](README.md).
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
+| `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
@@ -124,6 +125,7 @@ Kind `phrases`: 110 entries. [All kinds](README.md).
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
+| [quest.busy](phrases.md#quest-busy) |  | v41 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
@@ -822,6 +824,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: It is night, and no stars show through the cloud.
+
+<a id="quest-busy"></a>
+
+### quest.busy
+
+Since v41. Pack **core** (`packs/text/tidy-v41.json`).
+
+- **options**: You already have {n} jobs on your hands. Type accept if you want this one too.
 
 <a id="size-deadly"></a>
 

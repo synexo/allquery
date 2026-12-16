@@ -44,7 +44,8 @@ import { an, compass, distWord, fill, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, TIDY_V, type Offer } from '../engine/next.js';
+import { finesOwed } from './society.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
 import { opinion } from '../engine/opinion.js';
@@ -134,13 +135,31 @@ export function bountyHere(c: GameContext): { b: Bounty; killed: boolean; paid: 
 /** Version 36: very hungry: something carried to eat; below ground, the way up; else food a shop here sells that you
  * can pay for, a forage in this country (once a day), or the nearest town you know, where food is sold. */
 export const HUNGER_AT = 70;
+/** Version 41: the fine owed to the realm at (x, y) that bars its traders (0 when none, or before version 41). */
+function barred(c: GameContext, x: number, y: number): number {
+  if (c.version < TIDY_V || c.world.regionOf(x, y).v < 4) return 0;
+  return finesOwed(c, c.world.society.realmOf(...c.world.regionCoords(x, y)).faction);
+}
+/** Version 41: in a town of a realm you owe a fine to, with the coin for it: pay it, since no trader there will deal with
+ * you until you do (round 16: two runs starved in front of shops, offered `buy` hundreds of times and never `pay fine`). */
+function payFine(c: GameContext, why: string): Offer | null {
+  const [x, y, z] = c.pos(), owed = barred(c, x, y);
+  if (!owed || z !== 0 || !c.world.room(x, y, z).settlement) return null;
+  const cur = localCurrency(c);
+  if (!tenderFor(c, owed, cur)) return null;
+  return { cmd: 'pay fine', keep: true, note: 'it costs ' + money(owed, cur), say: why + ' You owe ' + money(owed, cur) + ' in fines here, and no trader will deal with you until it is paid. You could try: pay fine.' };
+}
+readyHooks.push((c) => payFine(c, 'You have a fine to settle.'));
+
 function hungerStep(c: GameContext): Offer | null {
   const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
   const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags));
   if (food) return { cmd: 'eat ' + call(c, food), keep: true };
   const [x, y, z] = c.pos();
   if (z < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
-  const a = c.actorHere(), S = a && shopOf(c, a);
+  // version 41: a fine here bars every trader: pay it first, or look elsewhere
+  if (barred(c, x, y)) { const f = payFine(c, 'You are starving.'); if (f) return f; }
+  const a = barred(c, x, y) ? null : c.actorHere(), S = a && shopOf(c, a);
   if (a && S && whereabouts(c.registry, a.person, c.phase()) === 'work' && opinion(c, a.id) > -40) {
     const cur = localCurrency(c, a.genre);
     const o = stock(c, a, S).filter((f) => isFood(f.K, f.tags) && !!tenderFor(c, f.price, cur)).sort((p, q) => p.price - q.price)[0];
@@ -151,7 +170,7 @@ function hungerStep(c: GameContext): Offer | null {
     if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) !== today(c)) return { cmd: 'search', keep: true, say: 'You are starving. The country here might give you something to eat. You could try: search.' };
   }
   // in town: the nearest shop at work here that sells food you can pay for
-  if (c.world.room(x, y, z).settlement) {
+  if (c.world.room(x, y, z).settlement && !barred(c, x, y)) {
     const st = c.world.places.settlementAt(x, y)?.s;
     let best: { a: Actor; d: number; cx: number; cy: number } | null = null;
     for (const cell of st?.cells ?? []) {
@@ -170,6 +189,9 @@ function hungerStep(c: GameContext): Offer | null {
 }
 /** Version 38: someone in the town at (x, y) sells food you can pay for, and is at work now. */
 function feedsNow(c: GameContext, x: number, y: number): boolean {
+  // version 41: not a town whose traders a fine bars you from, unless you could pay it there
+  const owed = barred(c, x, y);
+  if (owed && !tenderFor(c, owed, localCurrency(c))) return false;
   const st = c.world.places.settlementAt(x, y)?.s;
   const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
   for (const cell of st?.cells ?? []) {
