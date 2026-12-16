@@ -584,6 +584,15 @@ Read it all before changing anything. When you learn something the next session 
 - **Quality**: `qualityOf(S, key, skill)` is pure (the `quality` stream, keyed by what was made). The thing's `quality`
   prop is read by examine and by shops (`QUALITY_PRICE`). Works of art carry `quality` and, for a masterwork, `name`;
   masterworks stay on show in the square.
+- **Destinies** (systems/destiny.ts): `player.destiny` holds the chosen one and `marks[destiny][step]` (the turn each
+  step was first seen, for all six); steps are checked every `CHECK_TURNS` turns from facts (purse, journal tallies,
+  ranks, trades, household, realms a song reached). A destiny changes only what is offered, through `nextHooks`
+  (first): never add a step that only its chooser can take, and never offer `destiny` as a tap. Reaching one doesn't
+  end anything.
+- **Destiny rounds** (`npm run destiny -- --round N --runs 20`): runs go in `rounds/round-N.json` and notes in
+  `rounds/round-N.md`; the site build makes `samples/round-N.html` and the `destiny-run` pages from them
+  (`tools/rounds.ts`). Commit both files after a round. Long runs need the caches in world/creatures/calendar/genre:
+  anything kept per room must read only the generated world, never the store.
 
 ## How the world works (stage 34, generator v34: fewer steps, fewer loops)
 
@@ -792,6 +801,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Merchants' wares, a shop's way, taps to buy and load, dark pictures in words, no blanks (version 31) | `tests/round31.test.ts` | you add a list the player picks from, a merchant or shop rule, or a line that names a person who may be unknown |
 | Dead ends that point on, who hires, a quieter sky, words by water and in season (version 32) | `tests/round32.test.ts` | you add a refusal that can leave a player stuck, an ambient line, or a line that only holds in a season or by water |
 | A tap after every turn: what is offered, when it stops, ways that avoid harm (version 33) | `tests/round33.test.ts` | you add a `nextHooks` or `dangerHooks` entry, or anything a player could be offered to do next |
+| Destinies: choosing, steps for all six, offers (never the verb), the round tool | `tests/destiny.test.ts` | you add a destiny or a step, or change what a destiny offers or how rounds are counted |
 | Destinies made possible: coin across currencies, lessons, seasonal choosings, royal weddings, death's cost, households, quality (version 35) | `tests/round35.test.ts` | you change money across currencies, lessons, how rulers are chosen or wed, what death takes, households or quality |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |

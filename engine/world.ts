@@ -439,7 +439,16 @@ export function createWorld(seedText: string, opts: WorldOptions) {
 
   const DIRS = () => reg.all<import('./types.js').DirectionDef>('directions');
 
+  // a room's exits read only the generated world, so they are kept per room (callers never change them)
+  const exitMemo = new Map<string, Record<string, Exit>>();
   function exits(x: number, y: number, z: number): Record<string, Exit> {
+    const k = x + ',' + y + ',' + z;
+    let e = exitMemo.get(k);
+    if (!e) { e = exitsOf(x, y, z); if (exitMemo.size > 100000) exitMemo.clear(); exitMemo.set(k, e); }
+    return e;
+  }
+
+  function exitsOf(x: number, y: number, z: number): Record<string, Exit> {
     const here = room(x, y, z), out: Record<string, Exit> = {};
     if (!here.exists) return out;
     for (const d of DIRS()) {

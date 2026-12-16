@@ -45,7 +45,7 @@ export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null
 export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 
 const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
-const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish']);
+const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish', 'destiny']);
 
 const phrase = (c: GameContext, id: string): string | undefined => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
 
@@ -257,6 +257,19 @@ function towardSomewhere(c: GameContext): Offer | null {
     return { cmd, about: e.id, say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
   }
   return null;
+}
+
+/** Version 35: an offer to head for a place the player wants to reach (a town, a court): travel there when a walk sets off
+ * toward it, else a step its way. Used by systems that steer toward a goal (systems/destiny.ts). Reads only. */
+export function offerToward(c: GameContext, e: { id: string; name: string; x: number; y: number; type: string }, why: string): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0 || (e.x === x && e.y === y)) return null;
+  const d = Math.abs(e.x - x) + Math.abs(e.y - y);
+  const tcmd = 'travel to ' + e.name.toLowerCase();
+  if (d >= 3 && walkable(c, { ...e, d }) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) return { cmd: tcmd, about: e.id, say: why + ' You could try: ' + tcmd + '.' };
+  const dir = way(c, e.x - x, e.y - y);
+  if (!dir) return null;
+  return { cmd: 'go ' + dir, about: e.id, say: why + ' It lies to the ' + compass(e.x - x, e.y - y) + '. You could try: go ' + dir + '.' };
 }
 
 /** The open way that leads most toward (dx, dy), or null when every way is shut. */

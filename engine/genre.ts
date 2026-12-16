@@ -64,7 +64,15 @@ export function createGenres(S: number, reg: Registry) {
   }
 
   /** The genre blend at a cell for generator version v (genres added later don't exist in older regions). */
+  const blends = new Map<string, Blend | null>();
   function blend(x: number, y: number, v: number): Blend | null {
+    const k = x + ',' + y + ',' + v;
+    let b = blends.get(k);
+    if (b === undefined) { b = blendOf(x, y, v); if (blends.size > 50000) blends.clear(); blends.set(k, b); }
+    return b;
+  }
+
+  function blendOf(x: number, y: number, v: number): Blend | null {
     const gs = reg.at<GenreDef>('genres', v);
     if (!gs.length) return null;
     const a = axes(x, y);

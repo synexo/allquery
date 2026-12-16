@@ -103,7 +103,7 @@ export function liveliest(turns: Turn[], shown: number, promised: RegExp[] = [])
   return best;
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** The client's colours and type, cut down to what a read-only page needs; narrow screens first. */
 const CSS = `:root{color-scheme:dark;--bg:#13201a;--panel:#0d1612;--ink:#ece6d2;--dim:#9fb3a2;--moss:#8fc46a;--accent:#ff8a5c;--line:#2a3a31;--npc:#f2c98a;--me:#2c3a2f}
@@ -152,15 +152,16 @@ summary{cursor:pointer}
 .cards li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:flex-start}
 .cards img{width:128px;flex:0 0 auto;image-rendering:pixelated;border-radius:8px}
 @media(max-width:480px){.cards li{flex-direction:column}.cards img{width:100%}}
+table{border-collapse:collapse;font-size:13px;width:100%;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:600}.wrap{overflow-x:auto}
 footer{color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-bottom:calc(16px + env(safe-area-inset-bottom))}`;
 
-function page(title: string, body: string): string {
+export function page(title: string, body: string): string {
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
     + '<meta name="theme-color" content="#13201a"><title>' + esc(title) + '</title><style>' + CSS + '</style></head><body>\n' + body + '\n</body></html>\n';
 }
 
 /** Draws pictures once each, named by their bytes, so a scene seen twice is one file. */
-class Pictures {
+export class Pictures {
   readonly files = new Map<string, Buffer>();
   constructor(private kit: ReturnType<typeof artKit>) {}
   private put(w: number, h: number, d: Uint8ClampedArray | number[]): { src: string; w: number; h: number } {
@@ -173,7 +174,7 @@ class Pictures {
   art(spec: Parameters<typeof renderArt>[0]) { const p = renderArt(spec, this.kit); return this.put(p.w, p.h, p.d); }
 }
 
-function messageHtml(m: Message, pics: Pictures): string {
+export function messageHtml(m: Message, pics: Pictures): string {
   if (m.kind === 'scene') {
     const p = pics.scene(m.scene as Scene4);
     return `<figure class="scene"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(m.alt || 'Picture of ' + m.caption)}" loading="lazy"><figcaption>${esc(m.caption)}</figcaption></figure>`;
@@ -254,7 +255,7 @@ ${parts.join('\n')}
 }
 
 /** Plays every sample and returns the site's files (pages, the index and the pictures) by path. */
-export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[]; botSeed?: number } = {}): Promise<Map<string, string | Buffer>> {
+export async function buildSamples(opts: { ref?: string; only?: string[]; runs?: BuiltSample[]; botSeed?: number; rounds?: string | false; roundTurns?: number } = {}): Promise<Map<string, string | Buffer>> {
   const reg = loadRegistry();
   const pics = new Pictures(artKit(reg));
   const ref = opts.ref ?? 'dev';
@@ -266,13 +267,21 @@ export async function buildSamples(opts: { ref?: string; only?: string[]; runs?:
     opts.runs?.push(b);
     out.set(def.slug + '.html', b.html);
   }
+  // the destiny review rounds (tools/rounds.ts): the Destiny run and each round's results
+  const { buildRounds } = await import('./rounds.js');
+  const rounds = opts.rounds === false || (opts.only?.length && opts.rounds === undefined) ? { files: new Map<string, string>(), links: [] } : await buildRounds(reg, pics, ref, opts.rounds, opts.roundTurns);
+  for (const [k, v] of rounds.files) out.set(k, v);
+  const roundList = rounds.links.length ? `<h2>Destinies</h2>
+<p class="blurb">Each round, a player who only taps sets their heart on a destiny (Power, Skill, Lineage, Wealth, Renown or Artistry) and plays about a week of game time.</p>
+<ul class="rounds">${rounds.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.title)}</a>: ${esc(l.blurb)}</li>`).join('\n')}</ul>
+<h2>Sample sessions</h2>` : '';
   const cards = built.map((b) => `<li>${b.thumb ? `<img src="${b.thumb}" alt="" width="${PIXEL_W}" height="${PIXEL_H}" loading="lazy">` : ''}<div><h2><a href="${esc(b.def.slug)}.html">${esc(b.def.title)}</a></h2>
 <p class="blurb">${esc(b.def.blurb)}</p><p class="meta">${b.genre ? esc(b.genre) + ' · ' : ''}${b.def.shown} turns · ${b.places} places</p></div></li>`).join('\n');
   out.set('index.html', page('Allquery: sample play sessions', `<header><p class="crumb"><a href="../index.html">Allquery content wiki</a></p>
 <h1>What playing Allquery looks like</h1>
 <p class="blurb">Allquery is one endless world computed from a seed: you type what you want to do, and the world answers in words and small pictures. Each page below is a real session, played by one of the game's test bots and shown exactly as the game answered it.</p>
 </header>
-<main><ul class="cards">
+<main>${roundList}<ul class="cards">
 ${cards}
 </ul></main>
 <footer>Made by <code>npm run samples</code> from Allquery ${esc(ref)}. The sessions are replayed from fixed seeds, so they change only when the game does.</footer>`));

@@ -1,0 +1,12 @@
+{
+  "name": "v35-destiny",
+  "seed": "moss",
+  "steps": [
+    { "send": "look" },
+    { "send": "destiny", "expect": ["Destinies"], "expectNot": ["undefined", "{"] },
+    { "send": "destiny wealth", "expect": ["Wealth"], "expectNot": ["undefined", "{"] },
+    { "send": "destiny", "expect": ["Wealth"], "expectNot": ["undefined", "{"] },
+    { "send": "destiny of nothing", "expectNot": ["undefined", "{"] },
+    { "send": "destiny artistry", "expect": ["Artistry"], "expectNot": ["undefined", "{"] }
+  ]
+}

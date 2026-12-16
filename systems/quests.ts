@@ -284,9 +284,9 @@ function fillNeed(c: GameContext, text: string, n: { N: NeedDef; creature?: stri
 const mine = (c: GameContext) => (c.player.quests ??= []);
 const openWith = (c: GameContext, actorId: string) => mine(c).filter((q) => q.actor === actorId && q.state === 'open');
 
-function reward(c: GameContext, n: Need, q: QuestRecord): number {
+function reward(c: GameContext, n: Need, q: QuestRecord, type: string = n.N.type): number {
   const C = q.creature ? c.registry.get<CreatureDef>('creatures', q.creature) : undefined;
-  switch (n.N.type) {
+  switch (type) {
     case 'lost-animal': return 12;
     case 'cull': return 10 + 6 * (C?.danger ?? 1);
     case 'deliver': { const [x, y] = xyz(q.home), [tx, ty] = xyz(q.target!); return 8 + Math.ceil(Math.max(Math.abs(tx - x), Math.abs(ty - y)) / 4); }
@@ -327,7 +327,11 @@ function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
     const [x, y] = xyz(q.home), [rx, ry] = c.world.regionCoords(x, y);
     for (const cr of N.creatures ?? []) c.record({ op: 'set', id: 'region:' + rx + ',' + ry, prop: 'culled:' + cr, value: c.clock.now() + realMsFor(N.days * 1440 * 2) });
   }
-  const amount = (n ? reward(c, n, q) : 10) + extra;
+  // the person's need now may be another kind than the one taken on (it moved on meanwhile): a reward that can't be
+  // read from it is read from the quest's own kind, so a finished need never fails to pay
+  let base = n ? reward(c, n, q) : 10;
+  if (!Number.isFinite(base)) base = n ? reward(c, n, q, q.type) : 10;
+  const amount = Math.max(1, Math.round(base)) + extra;
   const a = c.world.room(...xyz(q.home)).actor;
   const [hx, hy] = xyz(q.home);
   const cur = localCurrency(c, a?.genre, hx, hy);

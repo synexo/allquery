@@ -84,10 +84,21 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
   }
 
   /** Lairs in one room (version 3 regions), each creature on its own stream. */
+  // the lairs drawn in a room never change (they read only the seed, the room and its region's version),
+  // so they are kept per room; hungry predators read the store and are looked at every time
+  const drawn = new Map<string, { id: string; def: Resolved<CreatureDef> }[]>();
   function lairsAt(x: number, y: number, z: number): { id: string; def: Resolved<CreatureDef> }[] {
     const R = W.regionOf(x, y);
     if (R.v < 3) return [];
     if (R.v >= 5) { const h = hungryAt(x, y, z); if (h.length) return h; }
+    const k = x + ',' + y + ',' + z + '@' + R.v;
+    let got = drawn.get(k);
+    if (!got) { got = drawnAt(x, y, z, R.v); if (drawn.size > 200000) drawn.clear(); drawn.set(k, got); }
+    return got;
+  }
+
+  function drawnAt(x: number, y: number, z: number, v: number): { id: string; def: Resolved<CreatureDef> }[] {
+    const R = { v };
     const rm = W.room(x, y, z);
     if (!rm.exists || rm.settlement || (z === 0 && rm.site)) return [];
     // version 8: a dungeon's rooms hold only the lairs its level was drawn with

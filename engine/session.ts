@@ -14,6 +14,8 @@ import { createSecrets, type SecretKey } from './secrets.js';
 export interface SaveStorage {
   load(seed: string): Save | null;
   store(save: Save): void;
+  /** Instead of store after a turn: be handed a way to make the save, and make it only when needed (a long bot run). */
+  storeLater?(make: () => Save): void;
   clear(seed: string): void;
   /** Remember the last world opened (optional). */
   setLast?(seed: string): void;
@@ -90,7 +92,8 @@ export function createSessionCore(opts: SessionOptions) {
   const toMessages = (lines: Line[]) => messagesFor(game, lines);
 
   function result(messages: Message[], queries: string[]): TurnResult {
-    opts.storage.store(game.save());
+    if (opts.storage.storeLater) { const g = game; opts.storage.storeLater(() => g.save()); }
+    else opts.storage.store(game.save());
     return { messages, queries, status: status() };
   }
 
