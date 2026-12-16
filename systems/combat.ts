@@ -303,7 +303,14 @@ function useAbility(c: GameContext, i: Intent): Line[] {
 
 function flee(c: GameContext): Line[] {
   const ex = c.world.exits(...c.pos());
-  const open = Object.keys(ex).filter((d) => ex[d]!.to && d !== 'u' && d !== 'd');
+  let open = Object.keys(ex).filter((d) => ex[d]!.to && d !== 'u' && d !== 'd');
+  // version 38: never run at a locked door (round 14 fled into one four times while bats bit), and away from a hazard
+  // when there is another way
+  if (c.version >= DIRE_V) {
+    open = open.filter((d) => { let e = ex[d]; for (const h of moveHooks.exit) e = h(c, d, e) ?? e; return !!e?.to && !e.blocked; });
+    const safe = open.filter((d) => !c.calendar.hazardAt(...ex[d]!.to!));
+    if (safe.length) open = safe;
+  }
   if (!open.length) return say('There is nowhere to run.');
   const angry = creaturesHere(c).filter((k) => c.store.prop(k.id, 'angry') === c.player.id || k.def.behaviour === 'predator');
   if (!creaturesHere(c).length) return say('There is nothing here to run from.');
@@ -420,6 +427,22 @@ dangerHooks.push((c) => {
     if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: oddsNote(c, w) };
   }
   return null;
+});
+
+// version 38: something here that would turn on you and likely win, not at you yet: the offer is to step back out the
+// way you came (round 14 stopped to pick up a pinecone beside a boar, and a key beside a goblin, and was hurt each time)
+dangerHooks.push((c) => {
+  if (c.version < DIRE_V || !c.player.body || c.pos()[2] < 0 && c.lightHere() === 'dark') return null;
+  const k = creaturesHere(c).find((k) => (k.def.behaviour === 'predator' || k.def.behaviour === 'territorial') && c.store.prop(k.id, 'angry') !== c.player.id && (odds(c, k) ?? 1) < 0.45);
+  if (!k) return null;
+  const ex = c.world.exits(...c.pos()), trail = c.player.trail ?? [], back = trail[trail.length - 2];
+  const safe = (d: string) => { const to = ex[d]?.to; if (!to || ex[d]!.blocked || c.calendar.hazardAt(...to)) return false;
+    return !c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((o) => HOSTILE.has(o.def.behaviour) && !c.store.prop(o.id, 'dead')); };
+  const dirs = Object.keys(ex).filter(safe);
+  const d = dirs.find((d) => ex[d]!.to!.join(',') === back) ?? dirs[0];
+  if (!d) return null;
+  const dname = c.registry.require<{ id: string; name: string }>('directions', d).name, cmd = 'go ' + dname;
+  return { cmd, keep: true, soon: c.player.body.hp * 2, say: (c.world.phrases('fight.stepback')[0] ?? 'You could try: {cmd}.').replace('{it}', 'The ' + nameOf(k.def)).replace('{cmd}', cmd) };
 });
 
 // version 36: a room with a creature in it that would turn on you and likely kill you is no place to step into

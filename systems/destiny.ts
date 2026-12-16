@@ -144,10 +144,10 @@ export const STEPS_37: typeof STEPS = {
   artistry: { goal: 'a named masterwork, and a master\'s hand', steps: [...STEPS_36.artistry.steps,
     { id: 'hand', word: 'a master\'s hand (craft ' + HAND_LEVEL + ')', test: (c, f) => has(f, 'masterwork') && skillLevel(c.registry, c.player, 'craft') >= HAND_LEVEL }] },
 };
-/** Version 38 (round 14): Skill (55% of runs) and Wealth (50%) came at the top edge of the aim, so a name in a trade
- * asks one level more and wealth 150 coin besides; and every goal reads as something done ("you gain a home…"). */
+/** Version 38 (round 14): every goal reads as something done in the fulfilment line ("you gain a home…"). The bar for
+ * skill and wealth stays as round 13 set it (raising it was tried, and round 14 measures the dire changes alone). */
 export const GOALS_V = 38;
-export const NAMED_LEVEL_38 = 9, RICH_38 = 150;
+export const NAMED_LEVEL_38 = 8, RICH_38 = 100;
 export const STEPS_38: typeof STEPS = {
   ...STEPS_37,
   skill: { goal: STEPS_37.skill.goal, steps: STEPS_37.skill.steps.map((s) => (s.id === 'named'

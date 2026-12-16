@@ -12,7 +12,7 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
-import { call, DIRE_V, NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -871,7 +871,7 @@ function lampIn(c: GameContext): boolean {
 
 /** Version 33: a trouble's place the player found too hard to face for now (set by combat's offer), for PARK_TURNS turns. */
 export const PARK_TURNS = 40;
-const parked = (c: GameContext, at?: string) => !!at && c.player.parked?.[0] === at && c.player.turn - c.player.parked[1] < PARK_TURNS;
+const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS);
 
 // version 33: back with news for the one who asked: tell them
 nextHooks.push((c) => {

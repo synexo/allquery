@@ -17,7 +17,7 @@ import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed }
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, nextHooks, NEXT_V, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, nextHooks, NEXT_V, readyHooks, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
@@ -246,7 +246,7 @@ function canDrink(c: GameContext): boolean {
 /** Version 37: `drink` drinks only a drink (it quenches and doesn't feed); food that also quenches is eaten as food
  * (round 12: a tapped `drink` ate a nutrient cube, seven times in one run). */
 export const SIP_V = 37;
-function isDrink(c: GameContext, o: Thing): boolean {
+export function isDrink(c: GameContext, o: Thing): boolean {
   const n = c.world.kindDef(o.kind).nourish;
   return !!n?.thirst && !n.hunger && !o.tags.includes('food');
 }
@@ -265,14 +265,16 @@ function waterWay(c: GameContext): Offer | null {
   for (const k of Object.keys(c.player.seen)) {
     const [sx, sy, sz] = k.split(',').map(Number) as [number, number, number];
     const d = Math.max(Math.abs(sx - x), Math.abs(sy - y));
-    if (sz !== 0 || d === 0 || d > 30 || (best && d >= best.d)) continue;
+    if (sz !== 0 || d === 0 || d > 30 || (best && d >= best.d) || (c.version >= DIRE_V && c.calendar.hazardAt(sx, sy, 0))) continue;
     const B = c.world.biomeDef(c.world.biomeAt(sx, sy)), site = c.world.siteAt(sx, sy);
     if (B.water || site?.water) best = { x: sx, y: sy, d, name: 'the ' + (site?.water ? site.name : B.label) };
   }
   const near = best ? null : c.world.findWater(x, y, 16);
-  const t = best ?? (near && near.d > 0 ? { x: near.x, y: near.y, d: near.d, name: an(near.what) } : null);
+  // version 38: never water in a hazard, and never a way through one (round 14 walked into falling ash and back)
+  const hazard = (to: [number, number, number]) => c.version >= DIRE_V && !!c.calendar.hazardAt(to[0], to[1], to[2]);
+  const t = best ?? (near && near.d > 0 && !hazard([near.x, near.y, 0]) ? { x: near.x, y: near.y, d: near.d, name: an(near.what) } : null);
   if (!t) return null;
-  const d = wayFor(c.version, c.world, x, y, z, t.x, t.y);
+  const d = wayFor(c.version, c.world, x, y, z, t.x, t.y, undefined, c.version >= DIRE_V ? hazard : undefined);
   if (!d) return null;
   const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   const ph = c.world.phrases('need.water')[0] ?? 'You need water. There is {place} to the {where}. You could try: go {dir}.';
@@ -290,11 +292,15 @@ dangerHooks.push((c) => {
 });
 /** Version 38: thirsty enough to be dire until drunk back down to this. */
 export const QUENCHED_AT = 25;
+/** Version 38: something to drink to be had right here (a shop), for a thirsty player with nothing to drink. */
+export const drinkHooks: ((c: GameContext) => Offer | null)[] = [];
 function thirstStep(c: GameContext): Offer | null {
   if (canDrink(c)) return { cmd: 'drink', keep: true };
   // version 37: nothing to drink, but food that quenches: eat it, and say so
   const j = c.version >= SIP_V ? juicy(c) : undefined;
   if (j) { const cmd = 'eat ' + call(c, j); return { cmd, keep: true, say: (c.world.phrases('need.juicy')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + j.name).replace('{cmd}', cmd) }; }
+  // version 38: a drink sold right here (earn.ts: a shop at work with a drink you can pay for)
+  if (c.version >= DIRE_V) for (const h of drinkHooks) { const o = h(c); if (o) return o; }
   // below ground there is no water to walk to: back up toward daylight first
   if (c.pos()[2] < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
   return waterWay(c);
@@ -449,7 +455,29 @@ export const survivalSystem: System = {
   },
   tick,
   describe,
+  present: flaskAtStart,
 };
+
+/** Version 38 (round 14): every newcomer wakes with a full flask, made once by key, and a flask that is empty or
+ * dry is offered a fill wherever there is water. Round 14's players set out with nothing to drink and died of thirst
+ * walking to water they had passed. */
+export const FLASK_V = 38;
+function flaskAtStart(c: GameContext): Line[] {
+  if (c.version < FLASK_V || (c.player.turn ?? 0) > 2 || !c.registry.get('kinds', 'flask')) return [];
+  const id = 'flask:' + c.player.id;
+  if (c.store.spawn(id)) return [];
+  c.record({ op: 'spawn', id, kind: 'flask', at: c.key(), v: c.version, source: 'faucet:start' });
+  c.record({ op: 'set', id, prop: 'state', value: 'full' });
+  c.transfer(id, c.key(), c.invKey);
+  return [];
+}
+readyHooks.push((c) => {
+  if (c.version < FLASK_V || !c.player.body || !waterHere(c)) return null;
+  const dry = c.inventory().find((o) => o.tags.includes('vessel') && !o.tags.includes('water-source') && !o.tags.includes('vessel-brew') && c.store.prop(o.id, 'state') !== 'full');
+  if (!dry) return null;
+  const cmd = 'fill ' + call(c, dry);
+  return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + dry.name).replace('{cmd}', cmd) };
+});
 
 export { journalAdd };
 export type { HistoryDef };

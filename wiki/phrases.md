@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 100 entries. [All kinds](README.md).
+Kind `phrases`: 107 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,7 +12,7 @@ Kind `phrases`: 100 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
-| `packs/text/dire-v38.json` | v38 | 1 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command). |
+| `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
@@ -74,6 +74,7 @@ Kind `phrases`: 100 entries. [All kinds](README.md).
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
+| [fight.stepback](phrases.md#fight-stepback) |  | v38 |
 | [fit.autumn](phrases.md#fit-autumn) |  | v32 |
 | [fit.coast](phrases.md#fit-coast) |  | v32 |
 | [fit.day](phrases.md#fit-day) |  | v30 |
@@ -88,6 +89,11 @@ Kind `phrases`: 100 entries. [All kinds](README.md).
 | [front.out](phrases.md#front-out) |  | v30 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
+| [kit.buy](phrases.md#kit-buy) |  | v38 |
+| [kit.fill](phrases.md#kit-fill) |  | v38 |
+| [kit.take](phrases.md#kit-take) |  | v38 |
+| [kit.wear](phrases.md#kit-wear) |  | v38 |
+| [kit.wield](phrases.md#kit-wield) |  | v38 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
 | [looks.near](phrases.md#looks-near) |  | v23 |
@@ -96,6 +102,7 @@ Kind `phrases`: 100 entries. [All kinds](README.md).
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
 | [mend](phrases.md#mend) |  | v36 |
+| [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
 | [need.water](phrases.md#need-water) |  | v36 |
@@ -427,6 +434,14 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You break off the fight and leave {it} behind., You back away from {it} and get clear.
 
+<a id="fight-stepback"></a>
+
+### fight.stepback
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: {it} hasn't turned on you yet, and it would likely win. You could try: {cmd}, and leave it be.
+
 <a id="fit-autumn"></a>
 
 ### fit.autumn
@@ -539,6 +554,46 @@ Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
 
+<a id="kit-buy"></a>
+
+### kit.buy
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: {who} sells {it} for {price}, and you carry little for the road. You could try: {cmd}.
+
+<a id="kit-fill"></a>
+
+### kit.fill
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: There is water here, and {it} is empty. You could try: {cmd}.
+
+<a id="kit-take"></a>
+
+### kit.take
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: There is {it} here, and it could be useful. You could try: {cmd}.
+
+<a id="kit-wear"></a>
+
+### kit.wear
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: You carry {it} and aren't wearing it. You could try: {cmd}.
+
+<a id="kit-wield"></a>
+
+### kit.wield
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: You carry {it}, a better weapon than what's in your hand. You could try: {cmd}.
+
 <a id="looks-left"></a>
 
 ### looks.left
@@ -602,6 +657,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: You are badly hurt. You could try: {cmd}, and mend.
+
+<a id="need-buydrink"></a>
+
+### need.buydrink
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: You are parched, and {who} sells {it} for {price}. You could try: {cmd}.
 
 <a id="need-cure"></a>
 

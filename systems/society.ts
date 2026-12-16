@@ -457,7 +457,8 @@ dangerHooks.push((c) => {
   if (c.version < DIRE_V || c.player.ended) return null;
   const D = playerIllness(c);
   if (!D) return null;
-  const it = c.inventory().find((o) => cures(c, o.tags, D));
+  // only what `eat` takes (a cure, or food): a bandage cures nothing eaten (round 14 offered one 482 times)
+  const it = c.inventory().find((o) => cures(c, o.tags, D) && (o.tags.includes('cure') || o.tags.includes('food') || !!c.world.kindDef(o.kind).nourish?.hunger));
   if (!it) return null;
   const cmd = 'eat ' + call(c, it);
   return { cmd, keep: true, soon: 400, say: (c.world.phrases('need.cure')[0] ?? 'You are ill with {ill}. You could try: {cmd}.').replace('{ill}', D.word).replace('{cmd}', cmd) };

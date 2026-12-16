@@ -46,12 +46,15 @@ export function outfitOf(c: GameContext, genre: string | undefined, shop: string
 }
 /** Version 20: in towns drawn at v20 or later, every shop a genre's townsfolk keep sells something to eat and to drink. */
 export const PROVISION_V = 20;
-export interface ProvisionDef { id: string; kinds: string[]; shops: string[]; [k: string]: unknown }
+export interface ProvisionDef { id: string; kinds: string[]; shops: string[]; everywhere?: boolean; [k: string]: unknown }
 /** The food and drink this shop always has for sale in a region drawn at version `v` (nothing before v20). */
 export function provisionsOf(c: GameContext, genre: string | undefined, shop: string, v: number): string[] {
   if (v < PROVISION_V || !genre) return [];
   const P = c.registry.get<ProvisionDef>('provisions', genre);
-  return P && P.shops.includes(shop) ? P.kinds.filter((k) => c.registry.at<KindDef>('kinds', v).some((K) => K.id === k && K.portable)) : [];
+  if (!P || !P.shops.includes(shop)) return [];
+  // version 38: entries kept everywhere provisions are (a flask to carry water in), from regions drawn at their version
+  const all = [...P.kinds, ...c.registry.at<ProvisionDef>('provisions', v).filter((E) => E.everywhere).flatMap((E) => E.kinds)];
+  return all.filter((k, i) => all.indexOf(k) === i && c.registry.at<KindDef>('kinds', v).some((K) => K.id === k && K.portable));
 }
 export const TRAIN_FEE = 12;
 export const SKILL_FEE = 5;

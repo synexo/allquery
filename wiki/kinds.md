@@ -2840,7 +2840,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A glass flask with a cork stopper. It would hold water.
 - **tags**: [glass](tags.md#glass), [small](tags.md#small), [vessel](tags.md#vessel)
 
-**Named by**: [wild (genres)](genres.md#wild)
+**Named by**: [wild (genres)](genres.md#wild), [everywhere-flask (provisions)](provisions.md#everywhere-flask)
 
 <a id="flickering-rune-stone"></a>
 

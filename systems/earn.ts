@@ -23,7 +23,7 @@
  *   each region, likelier with survival skill. Drawn on the `forage` stream for
  *   the player, the region and the day; spawned once by key.
  */
-import { beset, SIP_V } from './survival.js';
+import { beset, drinkHooks, SIP_V } from './survival.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { walkHooks, wayFor } from '../engine/game.js';
@@ -44,7 +44,7 @@ import { an, compass, distWord, fill, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
 import { opinion } from '../engine/opinion.js';
@@ -165,14 +165,30 @@ function hungerStep(c: GameContext): Offer | null {
     }
     return best ? offerToward(c, { id: 'person:' + best.a.id, name: best.a.name, x: best.cx, y: best.cy, type: 'person' }, 'You are starving, and ' + best.a.name.split(/[ ,]/)[0] + ' sells food.') : null;
   }
-  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= 24 && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= 24 && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists && (c.version < DIRE_V || feedsNow(c, p.x, p.y)));
   return e ? offerToward(c, e, 'You are starving, and food is sold in ' + e.name + '.') : null;
+}
+/** Version 38: someone in the town at (x, y) sells food you can pay for, and is at work now. */
+function feedsNow(c: GameContext, x: number, y: number): boolean {
+  const st = c.world.places.settlementAt(x, y)?.s;
+  const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
+  for (const cell of st?.cells ?? []) {
+    const [cx, cy] = cell.split(',').map(Number) as [number, number];
+    const rm = c.world.room(cx, cy, 0), p = rm.actor;
+    if (!p?.person || !isIn(c.registry, p, c.phase(), rm.v, c.version)) continue;
+    const P = shopOf(c, p);
+    if (!P || whereabouts(c.registry, p.person, c.phase()) !== 'work' || opinion(c, p.id) <= -40) continue;
+    const cur = localCurrency(c, p.genre);
+    if (stock(c, p, P).some((f) => isFood(f.K, f.tags) && !!tenderFor(c, f.price, cur))) return true;
+  }
+  return false;
 }
 
 /** Version 38: hungry enough to be dire until eaten back down to this. */
 export const FED_AT = 30;
 /** Version 38: what a starving player can still do when nothing here sells them food now: rest until a shop in this
- * town opens, forage in wild country not foraged today, walk to another town, or rest. Never nothing. */
+ * town opens, forage in wild country not foraged today, or walk to another town that sells food now. Otherwise nothing,
+ * so the usual next steps can earn the price of a meal. */
 function hungerElse(c: GameContext): Offer | null {
   const [x, y, z] = c.pos();
   if (z !== 0) return null;
@@ -189,13 +205,19 @@ function hungerElse(c: GameContext): Offer | null {
       }
     }
   }
-  // wild country not foraged today, within a short walk
+  // wild country not foraged today, within a short walk (the one aimed for, while it is still worth the walk)
   const day = today(c);
+  const P = c.player as { forageAim?: [number, number, number] };
   let best: { x: number; y: number; d: number } | null = null;
+  const aim = P.forageAim;
+  if (aim && (c.player.turn ?? 0) - aim[2] < 40 && (aim[0] !== x || aim[1] !== y)) {
+    const [rx, ry] = c.world.regionCoords(aim[0], aim[1]);
+    if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) !== day) best = { x: aim[0], y: aim[1], d: Math.abs(aim[0] - x) + Math.abs(aim[1] - y) };
+  }
   for (let r = 1; r <= 8 && !best; r++) {
     for (let dx = -r; dx <= r; dx++) for (const dy of Math.abs(dx) === r ? [...Array(2 * r + 1).keys()].map((k) => k - r) : [-r, r]) {
       const tx = x + dx, ty = y + dy, t = c.world.room(tx, ty, 0);
-      if (!t.exists || t.settlement || t.dungeon || !forageAt(c, tx, ty, 0).length) continue;
+      if (!t.exists || t.settlement || t.dungeon || c.calendar.hazardAt(tx, ty, 0) || !forageAt(c, tx, ty, 0).length) continue;
       const [rx, ry] = c.world.regionCoords(tx, ty);
       if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) === day) continue;
       const d = Math.abs(dx) + Math.abs(dy);
@@ -203,15 +225,18 @@ function hungerElse(c: GameContext): Offer | null {
     }
   }
   if (best) {
-    const d = wayFor(c.version, c.world, x, y, z, best.x, best.y);
+    if (!P.forageAim || P.forageAim[0] !== best.x || P.forageAim[1] !== best.y) P.forageAim = [best.x, best.y, c.player.turn ?? 0];
+    const d = wayFor(c.version, c.world, x, y, z, best.x, best.y, undefined, (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]));
     const dir = d ? ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d] : undefined;
     if (dir) return { cmd: 'go ' + dir, keep: true, say: 'You are starving. The wild country to the ' + compass(best.x - x, best.y - y) + ' might give you something to eat. You could try: go ' + dir + '.' };
   }
   // another town you know
   const here = st?.name;
-  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= 24 && p.name !== here && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= 24 && p.name !== here && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists && feedsNow(c, p.x, p.y));
   const o = e ? offerToward(c, e, 'You are starving, and food is sold in ' + e.name + '.') : null;
-  return o ? { ...o, keep: true } : { cmd: rest, keep: true, say: 'You are starving and there is no food to be had here. You could try: ' + rest + ', and look again.' };
+  // nothing to buy, gather or walk to: no danger offer, so the usual next steps (work, a need, a trade) can earn the
+  // price of a meal (round 14: resting here instead took 37% of all turns)
+  return o ? { ...o, keep: true } : null;
 }
 
 dangerHooks.push((c) => {
@@ -381,3 +406,43 @@ export const earnSystem: System = {
   description: 'Ways to earn: bounties, dealers, found coin and foraging (stage 10).',
   actions: { bounties: (c) => bounties(c), collect: (c) => collect(c) },
 };
+
+/** Version 38 (round 14): provisions. Nobody heads into the wild with nothing to eat or drink: at a shop at work that
+ * sells them, a player carrying fewer than PROVISIONS drinks (or foods) buys one, when they can pay for it twice
+ * over. Round 14's players passed waterskins in 13 shops in four runs and bought none, then died of thirst outside. */
+export const PROVISIONS = 2;
+function shopWares(c: GameContext): { a: Actor; cur: string; wares: { name: string; price: number; K: KindDef; tags: string[] }[] } | null {
+  const a = c.actorHere(), S = a && shopOf(c, a);
+  if (!a || !S || whereabouts(c.registry, a.person, c.phase()) !== 'work' || opinion(c, a.id) <= -40) return null;
+  const cur = localCurrency(c, a.genre);
+  return { a, cur, wares: stock(c, a, S) };
+}
+const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
+const isDrinkKind = (K: KindDef, tags: string[]) => !!K.nourish?.thirst && !isFood(K, tags);
+function provision(c: GameContext, want: (K: KindDef, tags: string[]) => boolean, spare: number, say: string): Offer | null {
+  const sh = shopWares(c);
+  if (!sh) return null;
+  const o = sh.wares.filter((f) => want(f.K, f.tags) && !!tenderFor(c, f.price * spare, sh.cur)).sort((p, q) => p.price - q.price)[0];
+  if (!o) return null;
+  const cmd = 'buy ' + o.name.replace(/^(?:an?|some) /, '');
+  return { cmd, say: fill(say, { who: sh.a.name.split(/[ ,]/)[0]!, it: o.name, price: money(o.price, sh.cur), cmd }) };
+}
+// first of the ready steps: stocking up before the road comes before the next step toward a destiny
+readyHooks.unshift((c) => {
+  if (c.version < DIRE_V || !c.player.body || c.pos()[2] !== 0) return null;
+  const inv = c.inventory(), K = (o: Thing) => c.world.kindDef(o.kind);
+  const say = c.world.phrases('kit.buy')[0] ?? '{who} sells {it} for {price}, for the road. You could try: {cmd}.';
+  if (inv.filter((o) => isDrinkKind(K(o), o.tags) || (o.tags.includes('vessel') && o.tags.includes('water-source'))).length < PROVISIONS) {
+    const o = provision(c, isDrinkKind, 2, say);
+    if (o) return o;
+  }
+  if (inv.filter((o) => isFood(K(o), o.tags)).length < PROVISIONS) { const o = provision(c, isFood, 2, say); if (o) return o; }
+  // version 38: something to carry water in, when you carry nothing that holds it
+  const vessel = (K: KindDef, tags: string[]) => tags.includes('vessel') && !tags.includes('vessel-brew') && !K.nourish;
+  if (!inv.some((o) => vessel(K(o), o.tags))) return provision(c, vessel, 2, say);
+  return null;
+});
+drinkHooks.push((c) => {
+  const o = provision(c, isDrinkKind, 1, c.world.phrases('need.buydrink')[0] ?? 'You are parched, and {who} sells {it} for {price}. You could try: {cmd}.');
+  return o && { ...o, keep: true };
+});

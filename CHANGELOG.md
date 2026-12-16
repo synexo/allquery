@@ -13,14 +13,31 @@ offered 204 times under a name the parser couldn't place, and a predator that at
   until well eased (hunger from 70 to below 30, `FED_AT`; thirst from 60 to below 25, `QUENCHED_AT`), and when several
   are dire the one that would kill soonest comes first (an offer's `soon`, in turns).
 - **Always a step for hunger** (systems/earn.ts, `hungerElse`): when nothing here sells food now, rest until the town's
-  food seller opens, walk to wild country not foraged today, walk to another known town, or rest.
+  food seller opens, walk to wild country not foraged today, or walk to another known town.
 - **Illness**: carrying what cures it, taking it is offered (`need.cure`).
 - **Failed offers** (`failed`): an offered walk that stopped with no way on, or an offered command refused with nothing
   done, twice within a world day, is not offered again for a while; letters are given by a name the parser can place.
 - **Attacked first** (systems/combat.ts): a creature that falls on you unprovoked is angry at you, so getting away and
   the fight are offered (in-fight state on that creature only).
-- **Destinies** (systems/destiny.ts, `GOALS_V`): a name in a trade asks level 9, wealth 150 coin besides, and every
-  goal reads as something done in the fulfilment line. Your own masterwork reads "Your masterwork stands here".
+- **Hazards and loops**: no offer steps into a room with a hazard on it now, water in a hazard isn't aimed for, and a
+  need's offer that has bounced between two rooms gives way. A starving player walks only to a town that sells food now,
+  and keeps to the wild country they set out for; with nothing to be had, no rest is offered (work can pay for a meal).
+- **Destinies** (systems/destiny.ts, `GOALS_V`): every goal reads as something done in the fulfilment line. Your own
+  masterwork reads "Your masterwork stands here".
+- **In passing** (`kit`): the best weapon carried is wielded, armour carried is worn, and outside towns useful things
+  you lack are picked up (food, drink, a light, a cure, a better weapon, armour, something worth selling).
+- **Water to carry** (Joseph): every newcomer wakes with a full flask, shops that keep provisions sell flasks
+  (packs/provisions/v38-flask.json), and an empty flask is offered a fill at water.
+- **Provisions for the road**: at a shop, a player short of drink, food or a flask is offered one they can pay for
+  twice over, and a parched player is offered a drink there. Round 14's players had passed waterskins in 13 shops and
+  bought none.
+- **Cures**: only something `eat` accepts is offered as a cure (try 3 offered `eat bandage` hundreds of times).
+- **Fights**: `flee` never runs at a locked door, or into a hazard when there's another way; beside something that
+  would likely win and hasn't turned on you yet, stepping back out is offered; a walk stopped by a foe offers the way
+  around first unless the odds are good.
+- **Dungeon loops**: a level gone round leaves every trouble below that region for a while (two troubles on one level
+  had taken turns pulling a player back down the stairs), and twelve steps below ground with nothing new counts as
+  going round.
 
 ## Generator v37
 

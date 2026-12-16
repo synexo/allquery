@@ -75,11 +75,37 @@
             "items": {
               "type": "string"
             },
-            "minItems": 1,
-            "description": "Shops (by id) in the genre's towns that always carry them: every shop its townsfolk keep"
+            "description": "Shops (by id) in the genre's towns that always carry them: every shop its townsfolk keep. Empty only for an entry marked everywhere."
+          },
+          "everywhere": {
+            "type": "boolean",
+            "description": "Version 38: the kinds go to every shop that keeps provisions, in every genre (in regions drawn at the entry's since or later); the id names no genre."
           }
         },
-        "additionalProperties": true
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "not": {
+                "properties": {
+                  "everywhere": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "everywhere"
+                ]
+              }
+            },
+            "then": {
+              "properties": {
+                "shops": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
       }
     }
   }

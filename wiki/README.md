@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2944 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2952 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -101,7 +101,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
 | [Outfits](outfits.md) | 15 | Outfitting (generator v16), one entry per genre: in towns drawn at v16 or later, each of these shops always has these things for sale (a light and something warm), besides its usual stock. |
-| [Provisions](provisions.md) | 15 | Provisions (generator v20), one entry per genre: in towns drawn at v20 or later, every shop the genre's townsfolk keep always has something to eat and something to drink for sale, besides its usual st |
+| [Provisions](provisions.md) | 16 | Provisions (generator v20), one entry per genre: in towns drawn at v20 or later, every shop the genre's townsfolk keep always has something to eat and something to drink for sale, besides its usual st |
 | [Dealers](dealers.md) | 14 | Dealers (generator v9): shopkeepers who also buy what nobody else in their town would, at a poorer price, so every find and every trophy has a buyer. |
 | [Bounties](bounties.md) | 15 | Bounties (generator v9): each week a settlement's elder or keeper of the peace pays for one hostile lair near it to be dealt with. |
 | [Honours](honours.md) | 19 | Honours and how each government chooses its ruler (generator v10): four ranks a player rises through at court by standing, service and a fee, and whether the throne passes by heredity (so a royal marr |
@@ -155,7 +155,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Filler words](filler.md) | 1 | Words the parser drops. |
 | [Paraphrases](paraphrases.md) | 189 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
-| [Phrases](phrases.md) | 100 | Version 25: something to do and fair warning. |
+| [Phrases](phrases.md) | 107 | Version 25: something to do and fair warning. |
 | [Guided first hour](guide.md) | 12 | The guided first hour: goals in order, each with a hint. |
 
 ## Art

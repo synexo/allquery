@@ -1,13 +1,14 @@
 /**
  * Version 38 (round 14): a dire condition (hunger, thirst, wounds, illness, a fight) stays first until it is well
- * eased, the quickest to kill comes first, a starving player is always offered something that works here and now,
- * offers that failed twice are not made again for a while, and two destinies ask a little more.
+ * eased, the quickest to kill comes first, a starving player is offered something that works here and now,
+ * offers that failed twice are not made again for a while, and no offer steps into a hazard.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame } from './lib/helpers.js';
 import { DIRE_V, dire, failed } from '../engine/next.js';
 import { FED_AT } from '../systems/earn.js';
-import { QUENCHED_AT } from '../systems/survival.js';
+import { FLASK_V, QUENCHED_AT } from '../systems/survival.js';
+import { provisionsOf } from '../systems/town.js';
 import { GOALS_V, NAMED_LEVEL_38, RICH_38, stepsFor } from '../systems/destiny.js';
 import type { GameContext } from '../engine/game.js';
 
@@ -46,6 +47,30 @@ describe('version 38: dire conditions come first', () => {
     }
   });
 
+  it('a newcomer wakes with a full flask, and an empty one is offered a fill at water', () => {
+    expect(FLASK_V).toBe(38);
+    const { game } = newGame('allquery-1');
+    const c = ctx(game);
+    game.command('look');
+    const flask = c.inventory().find((o) => o.kind === 'flask');
+    expect(flask).toBeTruthy();
+    expect(flask!.tags).toContain('water-source');
+    c.player.body!.thirst = 50;
+    game.command('drink');
+    expect(c.player.body!.thirst).toBeLessThan(50);
+    expect(c.inventory().find((o) => o.kind === 'flask')!.tags).not.toContain('water-source');
+    const old = newGame('allquery-1', { fixedVersion: 37 }).game;
+    old.command('look');
+    expect(ctx(old).inventory().some((o) => o.kind === 'flask')).toBe(false);
+  });
+
+  it('shops that keep provisions sell flasks from version 38', () => {
+    const c = ctx(newGame('allquery-1').game);
+    expect(provisionsOf(c, 'high-fantasy', 'inn', 38)).toContain('flask');
+    expect(provisionsOf(c, 'high-fantasy', 'inn', 37)).not.toContain('flask');
+    expect(provisionsOf(c, 'high-fantasy', 'inn', 38)).toContain('waterskin');
+  });
+
   it('an offer that failed twice lately is not made again', () => {
     const { game } = newGame('allquery-1');
     const c = ctx(game);
@@ -56,7 +81,7 @@ describe('version 38: dire conditions come first', () => {
     expect(failed(c, 'travel to nowhere')).toBe(true);
   });
 
-  it('skill and wealth ask a little more, and every goal reads as something done', () => {
+  it('skill and wealth keep round 13\'s bar, and every goal reads as something done', () => {
     const s = stepsFor(38), old = stepsFor(37);
     expect(s.skill.steps.map((x) => x.id)).toEqual(old.skill.steps.map((x) => x.id));
     expect(s.wealth.steps.map((x) => x.id)).toEqual(old.wealth.steps.map((x) => x.id));

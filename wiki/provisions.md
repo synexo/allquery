@@ -2,7 +2,7 @@
 
 # Provisions
 
-Kind `provisions`: 15 entries. [All kinds](README.md).
+Kind `provisions`: 16 entries. [All kinds](README.md).
 
 Provisions (generator v20), keyed by genre id: the food and the drink that the named shops in that genre's towns always have for sale, in towns drawn at v20 or later. Open schema: unknown fields are allowed and kept.
 
@@ -11,19 +11,22 @@ Provisions (generator v20), keyed by genre id: the food and the drink that the n
 | File | Since | Entries | What it adds |
 | --- | --- | --- | --- |
 | `packs/provisions/v20.json` | v20 | 15 | Provisions (generator v20), one entry per genre: in towns drawn at v20 or later, every shop the genre's townsfolk keep always has something to eat and something to drink for sale, besides its usual stock, so nobody with coin goes hungry in town. |
+| `packs/provisions/v38-flask.json` | v38 | 1 | Provisions kept everywhere (generator v38): a flask to carry water in, sold beside the food and drink in every shop that keeps provisions, in towns drawn at v38 or later. An entry marked everywhere names no genre and no shops of its own. |
 
 ## Fields
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `kinds` | list of strings | Kinds of thing always for sale: something to eat and something to drink, in the genre's own style |
-| `shops` | list of strings | Shops (by id) in the genre's towns that always carry them: every shop its townsfolk keep |
+| `shops` | list of strings | Shops (by id) in the genre's towns that always carry them: every shop its townsfolk keep. Empty only for an entry marked everywhere. |
+| `everywhere` | boolean | Version 38: the kinds go to every shop that keeps provisions, in every genre (in regions drawn at the entry's since or later); the id names no genre. |
 
 ## Entries
 
 | Id | Name | Since |
 | --- | --- | --- |
 | [cyberpunk](provisions.md#cyberpunk) |  | v20 |
+| [everywhere-flask](provisions.md#everywhere-flask) |  | v38 |
 | [high-fantasy](provisions.md#high-fantasy) |  | v20 |
 | [mythology](provisions.md#mythology) |  | v20 |
 | [nuclear-wastes](provisions.md#nuclear-wastes) |  | v20 |
@@ -47,6 +50,16 @@ Since v20. Pack **core-provisions** (`packs/provisions/v20.json`).
 
 - **kinds**: [nutrient cube](kinds.md#nutrient-cube), [water bottle](kinds.md#water-bottle)
 - **shops**: [chop-shop](shops.md#chop-shop), [fixer](shops.md#fixer), [noodle-bar](shops.md#noodle-bar)
+
+<a id="everywhere-flask"></a>
+
+### everywhere-flask
+
+Since v38. Pack **core-provisions** (`packs/provisions/v38-flask.json`).
+
+- **kinds**: [flask](kinds.md#flask)
+- **shops**: none
+- **everywhere**: true
 
 <a id="high-fantasy"></a>
 

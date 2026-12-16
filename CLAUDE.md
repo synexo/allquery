@@ -666,11 +666,28 @@ Read it all before changing anything. When you learn something the next session 
 - **Dire** (`dire()` in engine/next.ts, `DIRE_V`): a danger hook asks `dire(c, need, value, start, ease)`, which stays
   true from `start` until the value falls below `ease` (kept in `player.dire`). A danger offer may carry `soon` (turns
   until it would kill); the soonest wins. A new dire condition should be a danger hook with a `soon`, and must always
-  offer something that works here and now (hunger's last resort is `rest`).
+  offer something that works here and now, or nothing (hunger offers no `rest` when there is no food: work can pay).
 - **Failed offers** (`noteBefore`/`noteFailed`/`failed`): an offered command that did nothing (a walk with no way on,
   a refusal with no deltas and no move) is remembered in `player.failed`; twice within `FAIL_TURNS` and it isn't offered.
   Name things in offers with `call(c, thing)`, never the bare noun.
 - **Attacked first**: an unprovoked attack sets `angry` on the attacker (in-fight state; Nemesis rule 1).
+- **In passing** (`kit` in engine/next.ts): wield the best weapon carried, wear armour not worn, and outside towns take
+  what is useful and lacking (food or drink under `KIT_FOOD`, a light, a cure, a better weapon, new armour, something
+  worth `KIT_SELL`), up to `KIT_MAX` things carried. There are no carry limits yet (Joseph: later, with a rule for what
+  to drop).
+- **Water to carry** (systems/survival.ts, `FLASK_V`): a newcomer wakes with a full flask (`flask:<pid>`, spawned once by
+  key, `faucet:start`); an empty vessel is offered a fill where there is water. Provisions entries marked `everywhere`
+  (packs/provisions/v38-flask.json) add their kinds to every shop that keeps provisions in regions drawn at their version.
+- **Provisions for the road** (systems/earn.ts, `PROVISIONS`): at a shop at work, a player carrying fewer than two drinks
+  or foods, or nothing to carry water in, is offered one they can pay for twice over (a `readyHooks` step); a parched
+  player at a shop with a drink is offered it (`drinkHooks` in survival.ts).
+- **Hazards and fights**: no need's way passes through a hazard (`wayFor`'s `avoid`); `flee` never picks a locked door
+  or (when there is another way) a hazard; beside a predator or territorial creature you would likely lose to, and not
+  yet at you, stepping back out the way you came is a danger offer; a walk stopped by a foe offers the way around first
+  unless the odds are 0.6 or better.
+- **Parked below** (`isParked` in engine/next.ts): from v38 going round a level parks every trouble below that region
+  (`parked = ['below:<rx>,<ry>', turn]`), and twelve steps below ground with no room not seen before (`ROUND_BELOW`,
+  `tally['new-room']`) counts as going round. Read a parked place only through `isParked`.
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -857,7 +874,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Harder goals, drinks, beset, group odds, destiny when ready (version 37) | `tests/harder37.test.ts` | you change a destiny goal, what counts as a drink, or fight odds |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
-| Dire conditions, failed offers, harder skill and wealth | `tests/dire38.test.ts` | you add a dire condition (a danger hook with `soon`) or change what's offered when one is dire |
+| Dire conditions, failed offers, hazards on the way, goal wording, things picked up in passing, the flask and provisions | `tests/dire38.test.ts` | you add a dire condition (a danger hook with `soon`) or change what's offered when one is dire, what is picked up or bought for the road |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |

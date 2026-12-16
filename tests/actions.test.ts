@@ -33,7 +33,8 @@ describe('action rules', () => {
   });
 
   it('a flask fills only where there is water, and breaks into shards', () => {
-    const { game } = newGame('allquery-1', { save: holding('allquery-1', ['flask']) });
+    // (from v38 a newcomer wakes with a full flask of their own; this is the one rule over one flask, as before)
+    const { game } = newGame('allquery-1', { save: holding('allquery-1', ['flask']), fixedVersion: 37 });
     const out = play(game, ['look', 'fill flask', 'empty flask', 'break flask', 'look']).join('\n');
     expect(out).toContain('There is no water here to fill it from.');
     expect(out).toMatch(/shards/);
@@ -54,8 +55,8 @@ describe('action rules', () => {
     const out = play(game, ['look', 'break boulder', 'burn dragon']).join('\n');
     expect(out).toMatch(/can't break the lichened boulder|You can't break/);
     expect(out).toMatch(/no dragon/i);
-    // (from v23 a hand mirror waits where a newcomer wakes; it is no rule's doing)
-    expect(game.save().deltas.filter((d) => d.op === 'spawn' && !String(d.id).startsWith('mirror:'))).toEqual([]);
+    // (from v23 a hand mirror waits where a newcomer wakes, and from v38 a flask comes with them; neither is a rule's doing)
+    expect(game.save().deltas.filter((d) => d.op === 'spawn' && !/^(?:mirror|flask):/.test(String(d.id)))).toEqual([]);
   });
 
   it('a torch lights with a tinderbox and lights the dark, in games at version 13 (a rule a later pack adds)', () => {
