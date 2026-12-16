@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names).",
+  "entries": [
+    {
+      "id": "destiny.other",
+      "options": [
+        "Another destiny could be yours: {list}. Type destiny and one of them to set your heart on it."
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 116 entries. [All kinds](README.md).
+Kind `phrases`: 123 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `phrases`: 116 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
+| `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
@@ -22,6 +23,7 @@ Kind `phrases`: 116 entries. [All kinds](README.md).
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
+| `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -61,6 +63,7 @@ Kind `phrases`: 116 entries. [All kinds](README.md).
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [destiny.other](phrases.md#destiny-other) |  | v44 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
 | [dlg.costume.healer](phrases.md#dlg-costume-healer) |  | v2 |
@@ -99,6 +102,12 @@ Kind `phrases`: 116 entries. [All kinds](README.md).
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
+| [home.call.born](phrases.md#home-call-born) |  | v44 |
+| [home.call.grown](phrases.md#home-call-grown) |  | v44 |
+| [home.heir](phrases.md#home-heir) |  | v44 |
+| [home.scene.born](phrases.md#home-scene-born) |  | v44 |
+| [home.scene.grown](phrases.md#home-scene-grown) |  | v44 |
+| [home.way](phrases.md#home-way) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
 | [kit.buy](phrases.md#kit-buy) |  | v38 |
 | [kit.fill](phrases.md#kit-fill) |  | v38 |
@@ -296,6 +305,14 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="destiny-other"></a>
+
+### destiny.other
+
+Since v44. Pack **core** (`packs/text/destiny-fulfilled-v44.json`).
+
+- **options**: Another destiny could be yours: {list}. Type destiny and one of them to set your heart on it.
 
 <a id="dlg-costume-currency"></a>
 
@@ -600,6 +617,54 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v5. Pack **core** (`packs/text/guide-v5.json`).
 
 - **options**: There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it.
+
+<a id="home-call-born"></a>
+
+### home.call.born
+
+Since v44. Pack **core** (`packs/text/household-v44.json`).
+
+- **options**: {spouse} sends word: come home to meet them.
+
+<a id="home-call-grown"></a>
+
+### home.call.grown
+
+Since v44. Pack **core** (`packs/text/household-v44.json`).
+
+- **options**: News from home: {child} has come of age. {spouse} sends word that they are waiting to see you.
+
+<a id="home-heir"></a>
+
+### home.heir
+
+Since v44. Pack **core** (`packs/text/household-v44.json`).
+
+- **options**: {child} is home, and you have named no heir.
+
+<a id="home-scene-born"></a>
+
+### home.scene.born
+
+Since v44. Pack **core** (`packs/text/household-v44.json`).
+
+- **options**: {spouse} meets you at the door and puts {child} in your arms. The little one grips your finger and will not let go.
+
+<a id="home-scene-grown"></a>
+
+### home.scene.grown
+
+Since v44. Pack **core** (`packs/text/household-v44.json`).
+
+- **options**: {child} is at the door before {spouse} is, taller than you remember, and asks what you would have them do with the life ahead.
+
+<a id="home-way"></a>
+
+### home.way
+
+Since v44. Pack **core** (`packs/text/household-v44.json`).
+
+- **options**: {spouse} sent word to come home, and {child} is waiting there.
 
 <a id="hunt-quick"></a>
 

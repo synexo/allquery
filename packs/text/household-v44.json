@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child).",
+  "entries": [
+    { "id": "home.call.born", "options": ["{spouse} sends word: come home to meet them."] },
+    { "id": "home.call.grown", "options": ["News from home: {child} has come of age. {spouse} sends word that they are waiting to see you."] },
+    { "id": "home.way", "options": ["{spouse} sent word to come home, and {child} is waiting there."] },
+    { "id": "home.scene.born", "options": ["{spouse} meets you at the door and puts {child} in your arms. The little one grips your finger and will not let go."] },
+    { "id": "home.scene.grown", "options": ["{child} is at the door before {spouse} is, taller than you remember, and asks what you would have them do with the life ahead."] },
+    { "id": "home.heir", "options": ["{child} is home, and you have named no heir."] }
+  ]
+}
