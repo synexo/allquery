@@ -810,6 +810,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
   townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
 
+## How the world works (stage 44, generator v44: fights weighed as they are fought)
+
+- **Version gate**: `STAND_V` (systems/combat.ts); games at v44 or later. The pack is three phrases (`fight.stand`,
+  `fight.hurt.near`, `fight.hurt.risk`).
+- **Group odds** (`melee` and `groupRate` in engine/power.ts): the player strikes the first creature still standing,
+  and up to `STRIKERS` still standing strike back each round. With one creature it is exactly `duel`. `odds` uses it
+  for everything hostile in the room, at the player's current health.
+- **Fleeing** (`flee`, `clearOf`, `fleeRisk`): the way back if clear, else a way with no hazard, nothing that fights and
+  no peril, else a hazard with nothing that fights (a hazard hurts over time, a blow at once). `fleeRisk` is the exact chance the free blows of turning to run kill (every roll counted, `blowOdds`); the
+  danger hook offers to fight on when it is greater than the chance of losing the fight. Badly hurt, the note with a
+  fight still going is `hurtNote`, never "you should win".
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1034,6 +1046,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Word from home, the way home, children met at home | `tests/home-word.test.ts` | you change what a household sends word of, or when an heir counts |
 | Ruling: campaigns that count, the crowning, holding court, greetings by title, the end of a term | `tests/rule44.test.ts` | you change what a ruler or a candidate is offered, or how people greet someone of rank |
 | Art made with what you carry: forms, materials, offers, what makes the next finer, masterworks talked of | `tests/art44.test.ts` | you add an art form, a thing a work can be made with, or change what an artist is offered |
+| Group odds, the risk of fleeing, fights offered when badly hurt | `tests/stand44.test.ts` | you change how fights are weighed, how a flight picks its way, or what a fight offer says |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

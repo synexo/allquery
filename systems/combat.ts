@@ -23,7 +23,7 @@ import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
 import { cap, list } from '../engine/text.js';
 import { v3 } from './survival.js';
-import { creatureSwing, playerSwing, winRate, type Fighter } from '../engine/power.js';
+import { blowOdds, creatureSwing, groupRate, playerSwing, winRate, type Fighter } from '../engine/power.js';
 import { questKill } from './quests.js';
 import { like } from '../engine/opinion.js';
 import { recordDeed } from '../engine/rumours.js';
@@ -303,17 +303,21 @@ function useAbility(c: GameContext, i: Intent): Line[] {
 
 function flee(c: GameContext): Line[] {
   const ex = c.world.exits(...c.pos());
-  let open = Object.keys(ex).filter((d) => ex[d]!.to && d !== 'u' && d !== 'd');
+  let open = Object.keys(ex).filter((d) => ex[d]!.to && d !== 'u' && d !== 'd'), unlocked = open;
   // version 38: never run at a locked door (round 14 fled into one four times while bats bit), and away from a hazard
   // when there is another way
   if (c.version >= DIRE_V) {
     open = open.filter((d) => { let e = ex[d]; for (const h of moveHooks.exit) e = h(c, d, e) ?? e; return !!e?.to && !e.blocked; });
+    unlocked = open;
     const safe = open.filter((d) => !c.calendar.hazardAt(...ex[d]!.to!));
     if (safe.length) open = safe;
   }
   if (!open.length) return say('There is nowhere to run.');
   const angry = creaturesHere(c).filter((k) => c.store.prop(k.id, 'angry') === c.player.id || k.def.behaviour === 'predator');
   if (!creaturesHere(c).length) return say('There is nothing here to run from.');
+  // version 44: run where nothing that fights waits, the way you came if that is clear, and rather into a hazard than
+  // into something that fights (round 17 fled into a raider that would surely kill, and died)
+  if (c.version >= STAND_V) { const clear = open.filter((d) => clearOf(c, ex[d]!.to!)), trail = c.player.trail ?? [], back = clear.find((d) => ex[d]!.to!.join(',') === trail[trail.length - 2]); if (back) open = [back]; else if (clear.length) open = clear; else { const safe = unlocked.filter((d) => clearOf(c, ex[d]!.to!, true)); if (safe.length) open = safe; } }
   const d = pick(c.world.streamFor('flee', c.player.id, 'turn:' + c.player.turn), open);
   const out: Line[] = [];
   const st = stats(c);
@@ -391,13 +395,16 @@ export function odds(c: GameContext, k: Creature): number | null {
   // version 40: what is left of the creature's health, not a fresh one of its kind (round 15: a wolf nearly dead was
   // "too much for you" the turn after "you should win", and the player fled a fight that was won)
   const live = (o: Creature) => (c.version >= FLOW_V ? { ...o.def, hp: Math.max(1, o.hp ?? o.def.hp) } : o.def);
-  const one = winRate(c.world.S, f, live(k), 40);
+  const one = () => winRate(c.world.S, f, live(k), 40);
   // version 37: the others of its kind and other hostile things in the same room fight too, so the odds are of beating
   // them all (round 12: three rogue drones were sized up as easy prey, one at a time, and the third one killed)
-  if (c.version < PACK_V || !HOSTILE.has(k.def.behaviour) || !k.at) return one;
+  if (c.version < PACK_V || !HOSTILE.has(k.def.behaviour) || !k.at) return one();
   const [x, y, z] = k.at.split(',').map(Number) as [number, number, number];
   const rest = c.creatures.creaturesAt(x, y, z, c.clock.now()).filter((o) => o.id !== k.id && HOSTILE.has(o.def.behaviour) && !c.store.prop(o.id, 'dead')).slice(0, 4);
-  return rest.reduce((w, o) => w * winRate(c.world.S, f, live(o), 40), one);
+  // version 44: all of them at once, as a fight goes, every one still standing striking each round (round 17: a room of
+  // drones each "no match for you", weighed one after another from full health, killed in a turn)
+  if (c.version >= STAND_V) return groupRate(c.world.S, f, [live(k), ...rest.map(live)], 40);
+  return rest.reduce((w, o) => w * winRate(c.world.S, f, live(o), 40), one());
 }
 /** Version 40: badly hurt, a fight is kept at only while it would likely still be won. */
 export const HOLD_ON = 0.75;
@@ -437,13 +444,16 @@ dangerHooks.push((c) => {
     // version 40: badly hurt but still likely to win, the fight goes on (fleeing a fight nearly won only lets it heal
     // and follow); a fight that has turned says so
     const losing = c.version >= FLOW_V ? (w !== null && (w < 0.45 || (hurt && w < HOLD_ON))) || (w === null && hurt) : hurt || (w !== null && w < (c.version >= EVEN_V ? 0.45 : 0.6));
+    // version 44: when turning to run would more likely kill than fighting on (it is nearly beaten, or a free blow
+    // would finish you), the tap is to fight on, and says why (round 17: most deaths came on a flee the game offered)
+    if (losing && c.version >= STAND_V && at && w !== null && fleeRisk(c) > 1 - w) return { cmd: 'attack ' + k.def.word, keep: true, note: c.world.phrases('fight.stand')[0] ?? 'running would give it a free blow' };
     if (losing) {
       const turned = c.version >= FLOW_V && at && (c.player.recent ?? []).slice(-1)[0]?.startsWith('attack');
       const ph = turned ? c.world.phrases('fight.turned')[0] : undefined;
       return { cmd: 'flee', keep: true, say: ph ? ph.replace('{it}', 'The ' + nameOf(k.def)) : 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
     }
     // a fight you can win, still going: the tap is to keep at it, not to look at the flowers
-    if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: oddsNote(c, w) };
+    if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: c.version >= STAND_V && hurt ? hurtNote(c, k) : oddsNote(c, w) };
   }
   return null;
 });
@@ -489,6 +499,40 @@ nextHooks.push((c) => {
   }
   return null;
 });
+
+/** Version 44: fights weighed against everything in the room at once and the health you have now; badly hurt, a fight
+ * is never said to be sure; a flight goes where nothing that fights waits; fighting on is offered over fleeing when
+ * the free blow of turning to run is the greater risk. */
+export const STAND_V = 44;
+/** Version 44: nothing that fights (and no hazard, and nothing the game warns would kill) in this room. */
+function clearOf(c: GameContext, to: [number, number, number], hazards = false): boolean {
+  if (!hazards && c.calendar.hazardAt(...to)) return false;
+  if (c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((o) => HOSTILE.has(o.def.behaviour) && !c.store.prop(o.id, 'dead'))) return false;
+  return !perilHooks.some((h) => h(c, to));
+}
+/** Version 44: the chance that turning to run now kills you: each of the (at most two) at you may get a free blow, as
+ * `flee` rolls it; every roll is counted. With nowhere to run but to something that fights, the run is no escape:
+ * counted as sure. */
+export function fleeRisk(c: GameContext): number {
+  const hp = c.player.body?.hp ?? 0, st = stats(c), reflex = st.reflex ?? 2, armour = resistOf(c);
+  const ex = c.world.exits(...c.pos());
+  // (a hazard hurts over time, not in one blow: ground to run to, if nothing waits there)
+  if (!Object.values(ex).some((e) => e.to && !e.blocked && clearOf(c, e.to, true))) return 1;
+  let dist = [1];
+  for (const k of creaturesHere(c).filter((k) => c.store.prop(k.id, 'angry') === c.player.id || k.def.behaviour === 'predator').slice(0, 2)) {
+    const fail = Math.min(10, Math.max(0, 4 + Math.floor(k.def.attack / 2) - reflex - 1)) / 10;
+    const blow = blowOdds(k.def, reflex, armour), per = blow.map((p, d) => (d === 0 ? 1 - fail + fail * p : fail * p));
+    const next: number[] = [];
+    for (let a = 0; a < dist.length; a++) for (let b = 0; b < per.length; b++) next[a + b] = (next[a + b] ?? 0) + dist[a]! * per[b]!;
+    dist = next.map((p) => p ?? 0);
+  }
+  return dist.reduce((sum, p, d) => (d >= hp ? sum + p : sum), 0);
+}
+/** Version 44: what is said with the offer to fight on, badly hurt: never that you should win. */
+function hurtNote(c: GameContext, k: Creature): string {
+  const near = (k.hp ?? k.def.hp) * 3 <= k.def.hp;
+  return c.world.phrases(near ? 'fight.hurt.near' : 'fight.hurt.risk')[0] ?? (near ? 'it is nearly beaten, but so are you' : 'a risk, badly hurt as you are');
+}
 
 /** Version 34: fights about even are offered as taps too, and the player flees only when the odds are worse than that. */
 export const EVEN_V = 34;

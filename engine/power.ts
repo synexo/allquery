@@ -45,6 +45,46 @@ export function winRate(S: number, f: Fighter, C: Pick<CreatureDef, 'hp' | 'atta
   return w / n;
 }
 
+/** Version 44: one fight against several at once. The fighter strikes the first still standing (the one sized up
+ * comes first), and every one still standing strikes back each round, at most `STRIKERS` of them (as many as fall on a
+ * player in one turn). With one creature this is exactly `duel`. */
+export const STRIKERS = 3;
+export function melee(S: number, seed: string, f: Fighter, Cs: Pick<CreatureDef, 'hp' | 'attack' | 'damage' | 'defence' | 'resist'>[]): { won: boolean; rounds: number; hpLeft: number } {
+  let hp = f.hp;
+  const chp = Cs.map((C) => C.hp), tag = (j: number) => (j ? 'c' + j : 'c');
+  for (let t = 0; t < 60; t++) {
+    const i = chp.findIndex((h) => h > 0), C = Cs[i]!;
+    chp[i]! -= playerSwing(S, seed, tag(i), t, 'hit', f.melee, f.body, C.defence, f.weapon.damage, f.weapon.type, C.resist ?? {}).dmg;
+    if (chp.every((h) => h <= 0)) return { won: true, rounds: t + 1, hpLeft: hp };
+    let n = 0;
+    for (let j = 0; j < Cs.length && n < STRIKERS; j++) {
+      if (chp[j]! <= 0) continue;
+      n++;
+      hp -= creatureSwing(S, tag(j) + ':' + seed, seed, t, Cs[j]!, f.reflex, f.armour).dmg;
+    }
+    if (hp <= 0) return { won: false, rounds: t + 1, hpLeft: 0 };
+  }
+  return { won: false, rounds: 60, hpLeft: hp };
+}
+/** Version 44: the chance of winning a fight against all of these at once. */
+export function groupRate(S: number, f: Fighter, Cs: Pick<CreatureDef, 'hp' | 'attack' | 'damage' | 'defence' | 'resist'>[], n = 200): number {
+  let w = 0;
+  for (let i = 0; i < n; i++) if (melee(S, 'm' + i, f, Cs).won) w++;
+  return w / n;
+}
+/** Version 44: the chance one blow from a creature (a free one, as you turn to run) does at least each amount of damage:
+ * `at[d]` is the chance of exactly d. Every roll of the ten is counted, so it is exact. */
+export function blowOdds(C: Pick<CreatureDef, 'attack' | 'damage'>, reflex: number, armour: Record<string, number>): number[] {
+  const at: number[] = [];
+  for (let roll = 1; roll <= 10; roll++) {
+    const margin = roll + C.attack - (5 + Math.floor(reflex / 2));
+    const d = margin < 0 ? 0 : afterResist(1 + Math.floor((C.attack * 3) / 4) + (margin >= 4 ? 1 : 0), C.damage, armour);
+    at[d] = (at[d] ?? 0) + 0.1;
+  }
+  for (let i = 0; i < at.length; i++) at[i] ??= 0;
+  return at;
+}
+
 /** How dangerous a creature is: what it takes to kill times what it deals. */
 export const threat = (C: Pick<CreatureDef, 'hp' | 'attack' | 'defence'>) => C.hp * (1 + C.defence / 5) * (1 + C.attack / 2);
 /** A weapon's power per swing. */
