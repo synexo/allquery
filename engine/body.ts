@@ -53,6 +53,10 @@ export interface Life {
   deaths?: number;
   /** Version 42: until this turn, just brought back from death: nothing falls on you unprovoked. */
   grace?: number;
+  /** Version 44: the weapon slung on entering a town whose law wants blades sheathed, taken in hand again on leaving. */
+  slung?: string;
+  /** Version 44: the curfew's warning: the day and town it was given for, and the turn. */
+  curfewWarned?: { k: string; turn: number };
   /** Version 6: race, skin and looks, drawn at birth and kept or changed at the first reflection (engine/looks.ts). */
   look?: import('./looks.js').Look;
   /** Permadeath came: the character can only look. */

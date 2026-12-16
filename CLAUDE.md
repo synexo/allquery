@@ -810,6 +810,89 @@ Read it all before changing anything. When you learn something the next session 
 - **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
   townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
 
+## How the world works (stage 44, generator v44: fights weighed as they are fought)
+
+- **Version gate**: `STAND_V` (systems/combat.ts); games at v44 or later. The pack is three phrases (`fight.stand`,
+  `fight.hurt.near`, `fight.hurt.risk`).
+- **Group odds** (`melee` and `groupRate` in engine/power.ts): the player strikes the first creature still standing,
+  and up to `STRIKERS` still standing strike back each round. With one creature it is exactly `duel`. `odds` uses it
+  for everything hostile in the room, at the player's current health.
+- **Fleeing** (`flee`, `clearOf`, `fleeRisk`): the way back if clear, else a way with no hazard, nothing that fights and
+  no peril, else a hazard with nothing that fights (a hazard hurts over time, a blow at once). `fleeRisk` is the exact chance the free blows of turning to run kill (every roll counted, `blowOdds`); the
+  danger hook offers to fight on when it is greater than the chance of losing the fight. Badly hurt, the note with a
+  fight still going is `hurtNote`, never "you should win".
+
+## How the world works (stage 44, generator v44: the town warns before it fines)
+
+- **Version gate**: `FINE_V` (systems/society.ts); games at v44 or later. The pack is three phrases (`law.curfew.warn`,
+  `law.weapon.slung`, `law.weapon.drawn`).
+- **The weapon law** (`weaponLaw`, `unsling`): the first time in a day a weapon is in hand in a town with `bare-weapon`,
+  it is slung (`player.slung`), not fined; out of such a town it is wielded again. `holsterHooks` (engine/next.ts) keep
+  the in-passing `wield` offer away while a law holds; a hook must only read.
+- **The curfew** (`curfewTick`): warns once a night per town (`player.curfewWarned`), and fines only a move made
+  `CURFEW_GRACE` turns or more after the warning, once that night. Only the player's own light counts.
+- **Settling** (`settleWay`): every fine and the shop's refusal over one add `pay fine` when `worthIn` covers all that is
+  owed, else `hireWay`. A new refusal over a fine should add it too.
+- **Dark ways** (`knownTown` in systems/transport.ts): a known town without a curfew comes first.
+
+## How the world works (stage 44, generator v44: food where you are)
+
+- **Version gate**: `FEED_V` (systems/earn.ts); games at v44 or later. The pack is two phrases (`hunger.lying`,
+  `hunger.gather`).
+- **Hunger offers** (`hungerStep`): out of town, food lying here comes first (`eat`), then `gather` where the wild has
+  food today (`gatherAt` in systems/wild.ts), then a forage search. Places that can be gathered count when looking for
+  somewhere to find food. A shut shop is waited at for `FOOD_WAIT` turns at most, then the next way is offered.
+- **Words**: a hunger offer says "hungry" until `STARVING`, as the body does; a forage that finds nothing says so, even
+  on a second search the same day.
+
+## How the world works (stage 44, generator v44: bounties that pay)
+
+- **Version gate**: `QUARRY_V` (systems/earn.ts); games at v44 or later. The pack is one phrase (`bounty.any`).
+- **Any of the kind**: a kill is noted on the player by kind and room (`player.slain`, up to `SLEW_LIMIT`); a bounty is
+  met by one of its kind killed within `QUARRY_NEAR` rooms of its lair on or after its week, and the kill that pays is
+  used up. Older games still want the one from the lair (`slew`).
+- **Kinds first**: a town in a region drawn at v44 or later picks a kind of quarry, then one of its lairs (the town's
+  version, not the player's, so everyone is told the same).
+
+## How the world works (stage 44, generator v44: what a death leaves)
+
+- **Version gate**: `GRAVE_V` (engine/life.ts); games at v44 or later. The pack is four phrases (`grave.yours`,
+  `grave.own`, `death.skill`, `affliction.passes`).
+- **Your grave** (`ownGrave`, by its `of` prop): the room says "In your grave", examine says it is yours, and a
+  `readyHooks` offer in systems/survival.ts takes back what is in it (`take all from grave`) while it holds anything.
+- **Taking from a container** (`take` in systems/core.ts): words after `from` name the container; only what is in it is
+  taken, and `take from X` with nothing before it takes all.
+- **What death took**: each skill whose level fell is said with its new level. A blessing or curse says when it passes.
+
+## How the world works (stage 44, generator v44: rest that says how you are)
+
+- **Version gate**: `REST_V` (systems/survival.ts), `CURE_V` (systems/earn.ts); games at v44 or later. The pack is four
+  phrases (`mend.health`, `sleep.hurt`, `sick.carried`, `sick.sold`).
+- **Health after rest**: `rest` and `sleep` end with the health line; waking a third hurt or worse says so. The mend
+  offer gives the numbers.
+- **Sickness** (a danger hook in systems/earn.ts, `soon` behind anything that kills): a cure carried is offered
+  (`eat`), else one sold here that can be paid for. A cure is a thing whose tags meet the illness's `cure` and that can
+  be eaten (food or tagged `cure`).
+
+## How the world works (stage 44, generator v44: fights that name who is fighting)
+
+- **Version gate**: `SHOWN_V` (systems/combat.ts); games at v44 or later. The pack is four phrases (`wound.some.machine`,
+  `wound.bad.machine`, `wound.some.spirit`, `wound.bad.spirit`).
+- **Shown before it acts**: creatures `present` shows are remembered per game (in memory, by room); one that strikes
+  without having been shown gets its `here` line first.
+- **Another**: in a tick, a second creature of a kind that already struck this turn, or one whose fellow fell this
+  turn, is "Another ..." in its lines (`creatureHits(c, k, when, another)`).
+- **No blood**: `woundLine` reads `wound.<level>.<tag>` for a creature tagged `machine` or `spirit`. A new bloodless tag
+  needs its phrases.
+
+## How the world works (stage 44, generator v44: only the fight or the way out)
+
+- **Version gate**: `FOE_V` (engine/next.ts); games at v44 or later. No pack of its own.
+- **A foe at you** (`foeHere`, `fitsFoe`): while a creature that fights is angry at the player here, every tap a turn
+  offers (its own lines' taps, danger hooks, what the game said to try, the next step) must be `attack`, `flee`, a step,
+  `wield` or `wear`; with nothing else, `flee`. With one here not at you yet, `rest` and `sleep` aren't offered.
+  A new offer that makes sense mid-fight needs adding to `FIGHT_OR_FLIGHT`.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1034,6 +1117,14 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Word from home, the way home, children met at home | `tests/home-word.test.ts` | you change what a household sends word of, or when an heir counts |
 | Ruling: campaigns that count, the crowning, holding court, greetings by title, the end of a term | `tests/rule44.test.ts` | you change what a ruler or a candidate is offered, or how people greet someone of rank |
 | Art made with what you carry: forms, materials, offers, what makes the next finer, masterworks talked of | `tests/art44.test.ts` | you add an art form, a thing a work can be made with, or change what an artist is offered |
+| Group odds, the risk of fleeing, fights offered when badly hurt | `tests/stand44.test.ts` | you change how fights are weighed, how a flight picks its way, or what a fight offer says |
+| Slung weapons, the curfew's warning, a way to settle a fine | `tests/fines44.test.ts` | you add a law, a fine, or anything that refuses a player over one |
+| Food where you are: eating what lies here, gathering before searching, shut shops | `tests/feed45.test.ts` | you change what a hungry player is offered, or add a wild food or a way to find one |
+| Bounties met by any of the kind, kinds before lairs | `tests/quarry46.test.ts` | you change what a bounty asks, what counts as its kill, or how its quarry is picked |
+| Your grave named and offered back, taking from a container, skills death took, blessings that pass | `tests/grave47.test.ts` | you change death, graves, taking from containers, or blessings and curses |
+| Health after rest and sleep, the mend offer's numbers, a cure offered when sick | `tests/rest48.test.ts` | you change rest, sleep, mending or what a sick player is offered |
+| Creatures shown before they strike, "another", wounds without blood | `tests/shown49.test.ts` | you change what a fight says about who strikes or how a creature is hurt |
+| Only the fight or the way out while a foe is at you | `tests/foes44.test.ts` | you add an offer that could come mid-fight |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

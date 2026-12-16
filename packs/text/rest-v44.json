@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}).",
+  "entries": [
+    { "id": "mend.health", "options": ["You are badly hurt: health {hp} of {max}. You could try: {cmd}, and mend."] },
+    { "id": "sleep.hurt", "options": ["You wake rested, though still badly hurt."] },
+    { "id": "sick.carried", "options": ["You are sick with {ill}, and {it} would ease it. You could try: {cmd}."] },
+    { "id": "sick.sold", "options": ["You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}."] }
+  ]
+}

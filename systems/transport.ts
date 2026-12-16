@@ -32,6 +32,7 @@ import { realMsFor } from '../engine/clock.js';
 import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
+import { FINE_V } from './society.js';
 import { DIRE_V, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
@@ -345,7 +346,11 @@ function worthStopping(c: GameContext, k: Creature): boolean {
 /** The nearest town you know within a walk, as a place travel to takes. Reads only. */
 function knownTown(c: GameContext): { name: string; d: number } | null {
   const [x, y] = c.pos();
-  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= WALK_REACH && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  const all = c.world.places.near(x, y, 1).filter((p) => p.type === 'settlement' && p.d > 0 && p.d <= WALK_REACH && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  // version 44 (round 17, #106): sent in the dark to a town whose curfew then fined a player with no light; a town
+  // without a curfew comes first (only the dark ways ask this, and they ask only for a player with no light)
+  const curfew = (p: { x: number; y: number }) => c.world.regionOf(p.x, p.y).v >= 4 && c.world.society.regionSociety(...c.world.regionCoords(p.x, p.y)).laws.some((l) => l.act === 'break-curfew');
+  const e = c.version >= FINE_V ? all.find((p) => !curfew(p)) ?? all[0] : all[0];
   return e ? { name: e.name, d: e.d } : null;
 }
 

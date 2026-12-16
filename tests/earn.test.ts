@@ -103,9 +103,11 @@ describe('bounties', () => {
   it('a kill last week can still be collected, but not one from before the bounty', () => {
     const { game, clock, c, s, b } = withBounty('moss');
     const day = worldDay(clock.now());
-    (c.player as { slew?: Record<string, number> }).slew = { [b.lair]: b.week * 7 - 1 };
+    // a kill noted on the player: by lair, and from version 44 by kind and where it fell
+    const killed = (d: number) => Object.assign(c.player, { slew: { [b.lair]: d }, slain: [[b.creature.id, b.x, b.y, d]] });
+    killed(b.week * 7 - 1);
     expect(play(game, ['collect bounty']).join(' ')).toMatch(/isn't dead yet/);
-    (c.player as { slew?: Record<string, number> }).slew = { [b.lair]: day };
+    killed(day);
     clock.advance(realMsFor(1440 * (7 - (day % 7))));
     const lines = play(game, ['collect bounty']).join(' ');
     expect(lines).toMatch(String(b.reward));

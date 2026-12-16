@@ -24,6 +24,7 @@
  *   the player, the region and the day; spawned once by key.
  */
 import { beset, drinkHooks, SIP_V } from './survival.js';
+import { gatherAt, gatherHere } from './wild.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { walkHooks, wayFor } from '../engine/game.js';
@@ -32,7 +33,7 @@ import type { CreatureDef, GenreDef, KindDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import type { Settlement } from '../engine/places.js';
 import type { Creature } from '../engine/creatures.js';
-import { HOSTILE } from '../engine/creatures.js';
+import { HOSTILE, ROAM_MAX } from '../engine/creatures.js';
 import { worldDay } from '../engine/calendar.js';
 import { draw, pick, pickWeighted, stream } from '../engine/streams.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
@@ -40,12 +41,12 @@ import { like } from '../engine/opinion.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
-import { an, compass, distWord, fill, things } from '../engine/text.js';
+import { an, compass, distWord, fill, theWord, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
-import { finesOwed } from './society.js';
+import { cures, finesOwed, playerIllness } from './society.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
 import { opinion } from '../engine/opinion.js';
@@ -79,7 +80,10 @@ const memo = new WeakMap<object, Map<string, Bounty | null>>();
 export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | null {
   let m = memo.get(c.world);
   if (!m) memo.set(c.world, (m = new Map()));
-  const key = s.id + '@' + week;
+  // version 44 (round 17, #80): a town drawn at 44 or later picks a kind of quarry first, then one of its lairs, so a
+  // common beast doesn't take nearly every week. The town's version, not the player's, so everyone is told the same.
+  const kinds = c.world.regionOf(s.x, s.y).v >= QUARRY_V;
+  const key = s.id + '@' + week + (kinds ? '#k' : '');
   if (m.has(key)) return m.get(key)!;
   const found: { lair: string; def: Resolved<CreatureDef>; x: number; y: number }[] = [];
   for (let dy = -BOUNTY_RANGE; dy <= BOUNTY_RANGE; dy++) for (let dx = -BOUNTY_RANGE; dx <= BOUNTY_RANGE; dx++) {
@@ -91,11 +95,22 @@ export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | 
     }
   }
   const b = found.length ? (() => {
-    const f = pick(stream(c.world.S, 'bounty', s.id, 'week:' + week), found);
+    const r = stream(c.world.S, 'bounty', s.id, 'week:' + week);
+    const f = kinds ? (() => { const k = pick(r, [...new Set(found.map((o) => o.def.id))].sort()); return pick(r, found.filter((o) => o.def.id === k)); })() : pick(r, found);
     return { settlement: s.id, week, lair: f.lair, creature: f.def, x: f.x, y: f.y, reward: BOUNTY_BASE + BOUNTY_PER_DANGER * f.def.danger };
   })() : null;
   m.set(key, b);
   return b;
+}
+
+/** Version 44 (round 17, #80): a bounty is met by any of the named kind killed near its lair (within twice a creature's
+ * roam), on or after the bounty's week. Kills are kept on the player (`slain`), and the one that pays is used up. */
+export const QUARRY_V = 44, QUARRY_NEAR = 2 * ROAM_MAX;
+type Kill = [kind: string, x: number, y: number, day: number];
+type Slain = GameContext['player'] & { slain?: Kill[] };
+/** The kill that meets a bounty, as an index into `slain`, or -1. */
+function killFor(c: GameContext, b: Bounty): number {
+  return ((c.player as Slain).slain ?? []).findIndex(([k, x, y, d]) => k === b.creature.id && d >= b.week * 7 && Math.max(Math.abs(x - b.x), Math.abs(y - b.y)) <= QUARRY_NEAR);
 }
 
 /** Version 36: the bounty a player was last told of, noted on them: its lair, and who pays it and where. */
@@ -157,6 +172,16 @@ function hungerStep(c: GameContext): Offer | null {
   const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags) && spare(c, o));
   if (food) return { cmd: 'eat ' + call(c, food), keep: true };
   const [x, y, z] = c.pos();
+  // version 44 (round 17, #79): food lying here, out in the wild (a kill's meat, a mushroom), is eaten where it lies
+  if (c.version >= FEED_V && z <= 0 && !c.world.room(x, y, z).settlement) {
+    const lying = c.roomThings(c.key()).find((o) => o.portable && !o.tags.includes('brew') && isFood(c.world.kindDef(o.kind), o.tags));
+    if (lying) return { cmd: 'eat ' + call(c, lying), keep: true, say: fill(phraseOf(c, 'hunger.lying') ?? '{hungry}, and there is {it} here. You could try: {cmd}.', { hungry: hungerWord(c), it: an(lying.name), cmd: 'eat ' + call(c, lying) }) };
+    // gathering finds only food, so it comes before a search of the ground
+    if (z === 0 && gatherHere(c).length) {
+      const [rx, ry] = c.world.regionCoords(x, y);
+      if (c.store.prop('region:' + rx + ',' + ry, 'gathered:' + c.player.id) !== today(c)) return { cmd: 'gather', keep: true, say: fill(phraseOf(c, 'hunger.gather') ?? '{hungry}. You could try: gather.', { hungry: hungerWord(c) }) };
+    }
+  }
   if (z < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
   // version 41: a fine here bars every trader: pay it first, or look elsewhere
   if (barred(c, x, y)) { const f = payFine(c, 'You are starving.'); if (f) return f; }
@@ -207,6 +232,18 @@ function feedsNow(c: GameContext, x: number, y: number): boolean {
   return false;
 }
 
+/** Version 44 (round 17, #79): food lying here is eaten, gathering comes before a search, a shut shop is waited for
+ * `FOOD_WAIT` turns at most, and hungry is said as hungry until `STARVING`. */
+export const FEED_V = 44, FOOD_WAIT = 6, STARVING = 90;
+const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
+const hungerWord = (c: GameContext) => ((c.player.body?.hunger ?? 0) >= STARVING ? 'You are starving' : 'You are hungry');
+/** Version 44: the turns spent waiting for a shop here to open, kept on the player by town and day. */
+function waitedForFood(c: GameContext, town: string): boolean {
+  const P = c.player as { foodWait?: [string, number] }, k = town + ':' + today(c);
+  if (!P.foodWait || P.foodWait[0] !== k) P.foodWait = [k, c.player.turn ?? 0];
+  return (c.player.turn ?? 0) - P.foodWait[1] >= FOOD_WAIT;
+}
+
 /** Version 38: hungry enough to be dire until eaten back down to this. */
 export const FED_AT = 30;
 /** Version 38: what a starving player can still do when nothing here sells them food now: rest until a shop in this
@@ -224,6 +261,8 @@ function hungerElse(c: GameContext): Offer | null {
       const p = c.world.room(cx, cy, 0).actor, P = p?.person ? shopOf(c, p) : null;
       if (!p || !P || whereabouts(c.registry, p.person, c.phase()) === 'work' || opinion(c, p.id) <= -40) continue;
       if (stock(c, p, P).some((f) => !!f.K.nourish?.hunger || f.tags.includes('food'))) {
+        // version 44 (round 17, #79: 41 rests in a row): waited for a few turns at most, then the other ways to eat
+        if (c.version >= FEED_V && waitedForFood(c, st.name)) break;
         return { cmd: rest, keep: true, say: 'You are starving, and nobody in ' + st.name + ' sells food at this hour; ' + p.name.split(/[ ,]/)[0] + ' will, later. You could try: ' + rest + '.' };
       }
     }
@@ -234,15 +273,18 @@ function hungerElse(c: GameContext): Offer | null {
   let best: { x: number; y: number; d: number } | null = null;
   const aim = P.forageAim;
   if (aim && (c.player.turn ?? 0) - aim[2] < 40 && (aim[0] !== x || aim[1] !== y)) {
-    const [rx, ry] = c.world.regionCoords(aim[0], aim[1]);
-    if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) !== day) best = { x: aim[0], y: aim[1], d: Math.abs(aim[0] - x) + Math.abs(aim[1] - y) };
+    const [rx, ry] = c.world.regionCoords(aim[0], aim[1]), rid = 'region:' + rx + ',' + ry;
+    if (c.store.prop(rid, 'foraged:' + c.player.id) !== day || (c.version >= FEED_V && !!gatherAt(c, aim[0], aim[1], 0).length && c.store.prop(rid, 'gathered:' + c.player.id) !== day)) best = { x: aim[0], y: aim[1], d: Math.abs(aim[0] - x) + Math.abs(aim[1] - y) };
   }
   for (let r = 1; r <= 8 && !best; r++) {
     for (let dx = -r; dx <= r; dx++) for (const dy of Math.abs(dx) === r ? [...Array(2 * r + 1).keys()].map((k) => k - r) : [-r, r]) {
       const tx = x + dx, ty = y + dy, t = c.world.room(tx, ty, 0);
-      if (!t.exists || t.settlement || t.dungeon || c.calendar.hazardAt(tx, ty, 0) || !forageAt(c, tx, ty, 0).length) continue;
-      const [rx, ry] = c.world.regionCoords(tx, ty);
-      if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) === day) continue;
+      if (!t.exists || t.settlement || t.dungeon || c.calendar.hazardAt(tx, ty, 0)) continue;
+      const [rx, ry] = c.world.regionCoords(tx, ty), rid = 'region:' + rx + ',' + ry;
+      // version 44: country still to gather in counts too (gathering finds only food)
+      const forage = !!forageAt(c, tx, ty, 0).length && c.store.prop(rid, 'foraged:' + c.player.id) !== day;
+      const gather = c.version >= FEED_V && !!gatherAt(c, tx, ty, 0).length && c.store.prop(rid, 'gathered:' + c.player.id) !== day;
+      if (!forage && !gather) continue;
       const d = Math.abs(dx) + Math.abs(dy);
       if (!best || d < best.d) best = { x: tx, y: ty, d };
     }
@@ -269,7 +311,9 @@ dangerHooks.push((c) => {
   if (!dire(c, 'hunger', b.hunger, HUNGER_AT, FED_AT)) return null;
   // version 37: not with something at you (the fight, or getting away, comes first)
   if (c.version >= SIP_V && beset(c)) return null;
-  const o = hungerStep(c) ?? (c.version >= DIRE_V ? hungerElse(c) : null);
+  const o0 = hungerStep(c) ?? (c.version >= DIRE_V ? hungerElse(c) : null);
+  // version 44: hungry is said as hungry until it is starving (the body's own words, 70 and 90)
+  const o = o0 && c.version >= FEED_V && o0.say && b.hunger < STARVING ? { ...o0, say: o0.say.replace(/\bYou are starving\b/g, 'You are hungry') } : o0;
   return o && c.version >= DIRE_V ? { ...o, soon: (NEED_MAX - b.hunger) * 8 + b.hp * 3 } : o;
 });
 
@@ -298,7 +342,7 @@ function poster(c: GameContext): { a: Actor; B: Resolved<BountyDef>; s: Settleme
 }
 
 const whyOf = (b: Bounty) => 'bounty ' + b.settlement + ' week ' + b.week;
-const killedFor = (c: GameContext, b: Bounty) => ((c.player as Slayer).slew?.[b.lair] ?? -Infinity) >= b.week * 7;
+const killedFor = (c: GameContext, b: Bounty) => c.version >= QUARRY_V ? killFor(c, b) >= 0 : ((c.player as Slayer).slew?.[b.lair] ?? -Infinity) >= b.week * 7;
 
 function bounties(c: GameContext): Line[] {
   if (!on(c)) return say('Nobody here is offering bounties.');
@@ -319,7 +363,7 @@ function bounties(c: GameContext): Line[] {
   if (killedFor(c, b)) out.push({ t: 'dim', s: 'You have already killed it. Type collect bounty.' });
   else if (!c.creatures.individuals(b.lair, b.creature, c.clock.now()).length) out.push({ t: 'dim', s: 'It seems someone has already dealt with it. There will be another next week.' });
   else {
-    out.push({ t: 'dim', s: 'Kill it, come back here and type collect bounty.' });
+    out.push({ t: 'dim', s: c.version >= QUARRY_V ? fill(phraseOf(c, 'bounty.any') ?? 'Kill it, come back here and type collect bounty.', { creature: b.creature.word }) : 'Kill it, come back here and type collect bounty.' });
     // version 36: what you were told is noted on you, so travel can take you to the lair and back again
     if (c.version >= HUNT_V) (c.player as Hunter).hunt = { s: s.id, week, lair: b.lair, word: b.creature.word, x: b.x, y: b.y, at: c.key(), who: a.name };
   }
@@ -339,6 +383,7 @@ function collect(c: GameContext): Line[] {
     if (!b || c.store.paidOnce('faucet:bounty', acct, whyOf(b))) continue;
     if (!killedFor(c, b)) { if (w === week) open = b; continue; }
     ensureLife(c);
+    if (c.version >= QUARRY_V) (c.player as Slain).slain!.splice(killFor(c, b), 1);
     pay(c, 'faucet:bounty', acct, b.reward, cur, whyOf(b), 'world');
     like(c, a.id, 3);
     recordDeed(c, 'bounty', b.creature.word);
@@ -359,6 +404,12 @@ function slewIt(c: GameContext, k: Creature): Line[] {
   slew[k.lair] = today(c);
   const keys = Object.keys(slew);
   if (keys.length > SLEW_LIMIT) for (const old of keys.slice(0, keys.length - SLEW_LIMIT)) delete slew[old];
+  if (c.version >= QUARRY_V && k.at) {
+    const [x, y] = k.at.split(',').map(Number) as [number, number];
+    const slain = ((p as Slain).slain ??= []);
+    slain.push([k.def.id, x, y, today(c)]);
+    if (slain.length > SLEW_LIMIT) slain.splice(0, slain.length - SLEW_LIMIT);
+  }
   return [];
 }
 killHooks.push(slewIt);
@@ -414,7 +465,9 @@ findHooks.push((c, again) => {
   ensureLife(c);
   practise(c.registry, c.player, 'survival');
   const p = Math.min(FORAGE_MAX, FORAGE_BASE + FORAGE_PER_SKILL * skillLevel(c.registry, c.player, 'survival'));
-  if (draw(c.world.S, 'forage', c.player.id, region + ':' + day) >= p) return again ? null : say('You search the ground but find nothing hidden here, and nothing worth carrying.');
+  // version 44 (round 17, #79): a fresh look over the country that finds nothing says so, even in a room searched before
+  // (it read "You have already searched here thoroughly", as if the search had not been made)
+  if (draw(c.world.S, 'forage', c.player.id, region + ':' + day) >= p) return again && c.version < FEED_V ? null : say('You search the ground but find nothing hidden here, and nothing worth carrying.');
   const f = pickWeighted(stream(c.world.S, 'forage', c.player.id, region + ':' + day + ':kind'), pool);
   const id = 'forage:' + c.player.id + ':' + region + ':' + day;
   if (!c.store.spawn(id)) c.record({ op: 'spawn', id, kind: f.kind, at: c.key(), v: c.version, source: 'forage' });
@@ -450,6 +503,21 @@ function provision(c: GameContext, want: (K: KindDef, tags: string[]) => boolean
   const cmd = 'buy ' + o.name.replace(/^(?:an?|some) /, '');
   return { cmd, say: fill(say, { who: sh.a.name.split(/[ ,]/)[0]!, it: o.name, price: money(o.price, sh.cur), cmd }) };
 }
+/** Version 44 (round 17, #98): sick, with a cure carried or sold here: take it (rest was the only advice for weeks of
+ * fever). Offered behind anything that would kill sooner. */
+export const CURE_V = 44;
+dangerHooks.push((c) => {
+  if (c.version < CURE_V || !c.player.body || beset(c)) return null;
+  const D = playerIllness(c);
+  if (!D) return null;
+  const edible = (K: KindDef, tags: string[]) => isFood(K, tags) || tags.includes('cure');
+  const soon = 400 + c.player.body.hp * 4;
+  const carried = c.inventory().find((o) => cures(c, o.tags, D) && edible(c.world.kindDef(o.kind), o.tags));
+  if (carried) { const cmd = 'eat ' + call(c, carried); return { cmd, keep: true, soon, say: fill(phraseOf(c, 'sick.carried') ?? 'You are sick with {ill}, and {it} would ease it. You could try: {cmd}.', { ill: theWord(D.word), it: 'the ' + carried.name, cmd }) }; }
+  const o = provision(c, (K, tags) => cures(c, tags, D) && edible(K, tags), 1, phraseOf(c, 'sick.sold') ?? 'You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.');
+  return o ? { ...o, keep: true, soon } : null;
+});
+
 // first of the ready steps: stocking up before the road comes before the next step toward a destiny
 readyHooks.unshift((c) => {
   if (c.version < DIRE_V || !c.player.body || c.pos()[2] !== 0) return null;

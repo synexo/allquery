@@ -26,7 +26,7 @@ import type { Thing } from './world.js';
 import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { gear } from './life.js';
-import { WILDS_V } from './creatures.js';
+import { HOSTILE, WILDS_V } from './creatures.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -57,6 +57,8 @@ export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[
  * a choosing to stand at): offered before someone new to talk to (round 12: the court was offered at turn 39 and taken
  * at 561, side errands winning every time). Must read only. */
 export const READY_V = 37;
+/** Version 44: anything that says a weapon should stay slung here (a town's law), so it isn't offered in passing. Must only read. */
+export const holsterHooks: ((c: GameContext) => boolean)[] = [];
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 43 (systems/quests.ts): a thing carried that a job is waiting for (a stolen heirloom brought back, the meat
  * asked for) is never offered to eat or sell (round 17: quest meat was offered to eat beside the one who asked for it).
@@ -76,6 +78,21 @@ export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
 export const FLOW_V = 40;
 /** Version 41 (round 16): a fine that bars every trader is offered to be paid; loops of a few rooms are broken too. */
 export const TIDY_V = 41;
+/** Version 44 (round 17, #77): while something that fights is at you, only the fight or a way out is offered (round 17
+ * offered rest, talk, disarm and a drink mid-fight, and some of those ended in death); with one here not yet at you,
+ * rest and sleep (which it refuses) aren't offered. */
+export const FOE_V = 44;
+const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear) ?/;
+/** 'on' while something that fights is at you here, 'near' while one is here but not at you yet. */
+function foeHere(c: GameContext): 'on' | 'near' | null {
+  if (c.version < FOE_V) return null;
+  const ks = c.creatures.creaturesAt(...c.pos(), c.clock.now()).filter((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
+  return !ks.length ? null : ks.some((k) => c.store.prop(k.id, 'angry') === c.player.id) ? 'on' : 'near';
+}
+/** Whether an offer fits with a foe here (always, with none). */
+function fitsFoe(foe: 'on' | 'near' | null, cmd: string): boolean {
+  return foe === 'on' ? FIGHT_OR_FLIGHT.test(cmd) : foe === 'near' ? !/^(?:rest|sleep)\b/.test(cmd) : true;
+}
 /** Version 40: the steps (trail rooms, and commands) that make a back-and-forth loop. */
 export const LOOP_STEPS = 6;
 /** Is this need dire for the player now: from `start`, until it falls below `ease` (version 38). */
@@ -191,8 +208,18 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   }
   // version 36: something that could kill you now (a fight going badly, a hazard, thirst, wounds) comes before what
   // the turn already offered or said to try, as the newest offer
+  const foe = foeHere(c);
+  if (foe) {
+    // version 44: taps a turn's lines offered that don't fit with a foe here are taken off (a suggestion with none left goes)
+    for (let i = out.length - 1; i >= 0; i--) {
+      const l = out[i]!;
+      if (!l.opts?.length) continue;
+      l.opts = l.opts.filter((o) => fitsFoe(foe, o));
+      if (!l.opts.length) { if (l.t === 'suggest') out.splice(i, 1); else delete l.opts; }
+    }
+  }
   if (c.version >= PERIL_V && !c.player.ended) {
-    const d = danger(c, last);
+    const d = danger(c, last, foe);
     if (d) {
       if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd + (c.version >= WILDS_V && d.note ? ' (' + d.note + ')' : '') }), opts: [d.cmd] }); }
       return;
@@ -208,9 +235,11 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
     // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
     // forth into scorched ground on the way to a trouble)
-    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    if (cmd && fitsFoe(foe, cmd) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
   }
-  const o = pick(c, last);
+  const p = pick(c, last);
+  // version 44: with something at you and no fight or way out offered, the way out
+  const o = p && fitsFoe(foe, p.cmd) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer : null;
   if (!o) return;
   noteOffered(c, o.cmd);
   const ph = phrase(c, 'next.try') ?? 'You could try: {cmd}.';
@@ -236,7 +265,7 @@ function bounce(c: GameContext, cmd: string): boolean {
 }
 
 /** The first offer a danger hook makes that would parse. */
-function danger(c: GameContext, last: Intent | null): Offer | null {
+function danger(c: GameContext, last: Intent | null, foe: 'on' | 'near' | null = null): Offer | null {
   if (c.version < DIRE_V) {
     for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
     return null;
@@ -245,7 +274,7 @@ function danger(c: GameContext, last: Intent | null): Offer | null {
   let best: Offer | null = null;
   for (const h of dangerHooks) {
     const o = h(c, last);
-    if (o && parses(c, o.cmd, true) && !failed(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd))) && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
+    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd) && !failed(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd))) && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
   }
   return best;
 }
@@ -259,7 +288,7 @@ function kit(c: GameContext): Offer | null {
   const melee = (o: { kind: string }) => { const w = K(o).weapon; return w && !w.ranged ? w.damage : 0; };
   const wielded = g.weapon ? melee(g.weapon) : 0;
   const best = inv.filter((o) => melee(o) > 0).sort((a, b) => melee(b) - melee(a))[0];
-  if (best && melee(best) > wielded && best.id !== g.weapon?.id) return { cmd: 'wield ' + call(c, best), say: fill(phrase(c, 'kit.wield') ?? 'You could try: {cmd}.', { cmd: 'wield ' + call(c, best), it: 'the ' + best.name }) };
+  if (best && melee(best) > wielded && best.id !== g.weapon?.id && !holsterHooks.some((h) => h(c))) return { cmd: 'wield ' + call(c, best), say: fill(phrase(c, 'kit.wield') ?? 'You could try: {cmd}.', { cmd: 'wield ' + call(c, best), it: 'the ' + best.name }) };
   const arm = inv.find((o) => K(o).armour && !g.worn.some((w) => w.id === o.id || w.kind === o.kind));
   if (arm) return { cmd: 'wear ' + call(c, arm), say: fill(phrase(c, 'kit.wear') ?? 'You could try: {cmd}.', { cmd: 'wear ' + call(c, arm), it: 'the ' + arm.name }) };
   const [x, y, z] = c.pos();

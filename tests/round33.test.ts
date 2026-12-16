@@ -47,7 +47,7 @@ describe('version 33: always a tap', () => {
   it('never offers again what was just done, and never offers a fight without saying the risk', () => {
     const { offers } = tap('violet', 160);
     for (const o of offers) {
-      if (/^attack /.test(o.cmd)) expect(o.line).toMatch(/\((?:you should win|a fair match|about even|a hard fight)/);
+      if (/^attack /.test(o.cmd)) expect(o.line).toMatch(/\((?:you should win|a fair match|about even|a hard fight|it is nearly beaten|a risk, badly hurt|turning to run)/);
       if (/^(?:You could try: |You haven't been )/.test(o.line) && !/^(?:go|attack) /.test(o.cmd) && o.cmd !== 'disarm') expect(o.before.slice(-1), o.cmd).not.toContain(o.cmd);
     }
   });

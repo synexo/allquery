@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}).",
+  "entries": [
+    { "id": "bounty.any", "options": ["Kill it, or any {creature} near where it lairs, then come back here and type collect bounty."] }
+  ]
+}

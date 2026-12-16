@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 149 entries. [All kinds](README.md).
+Kind `phrases`: 170 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,23 +16,30 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
+| `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
+| `packs/text/fines-v44.json` | v44 | 3 | Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
+| `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
+| `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
+| `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
+| `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
@@ -48,6 +55,7 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [affliction.passes](phrases.md#affliction-passes) |  | v44 |
 | [aim.dropped](phrases.md#aim-dropped) |  | v43 |
 | [aim.escort](phrases.md#aim-escort) |  | v27 |
 | [aim.home](phrases.md#aim-home) |  | v26 |
@@ -68,9 +76,11 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
+| [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [death.skill](phrases.md#death-skill) |  | v44 |
 | [destiny.other](phrases.md#destiny-other) |  | v44 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
@@ -94,7 +104,10 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
 | [fight.ambush](phrases.md#fight-ambush) |  | v39 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
+| [fight.hurt.near](phrases.md#fight-hurt-near) |  | v44 |
+| [fight.hurt.risk](phrases.md#fight-hurt-risk) |  | v44 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
+| [fight.stand](phrases.md#fight-stand) |  | v44 |
 | [fight.stepback](phrases.md#fight-stepback) |  | v38 |
 | [fight.turned](phrases.md#fight-turned) |  | v40 |
 | [fit.autumn](phrases.md#fit-autumn) |  | v32 |
@@ -109,6 +122,8 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [follow.light](phrases.md#follow-light) |  | v28 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
+| [grave.own](phrases.md#grave-own) |  | v44 |
+| [grave.yours](phrases.md#grave-yours) |  | v44 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
@@ -118,12 +133,17 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [home.scene.born](phrases.md#home-scene-born) |  | v44 |
 | [home.scene.grown](phrases.md#home-scene-grown) |  | v44 |
 | [home.way](phrases.md#home-way) |  | v44 |
+| [hunger.gather](phrases.md#hunger-gather) |  | v44 |
+| [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
 | [kit.buy](phrases.md#kit-buy) |  | v38 |
 | [kit.fill](phrases.md#kit-fill) |  | v38 |
 | [kit.take](phrases.md#kit-take) |  | v38 |
 | [kit.wear](phrases.md#kit-wear) |  | v38 |
 | [kit.wield](phrases.md#kit-wield) |  | v38 |
+| [law.curfew.warn](phrases.md#law-curfew-warn) |  | v44 |
+| [law.weapon.drawn](phrases.md#law-weapon-drawn) |  | v44 |
+| [law.weapon.slung](phrases.md#law-weapon-slung) |  | v44 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
 | [looks.near](phrases.md#looks-near) |  | v23 |
@@ -132,6 +152,7 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
 | [mend](phrases.md#mend) |  | v36 |
+| [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
@@ -170,12 +191,15 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [sick.carried](phrases.md#sick-carried) |  | v44 |
+| [sick.sold](phrases.md#sick-sold) |  | v44 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
 | [size.hard](phrases.md#size-hard) |  | v26 |
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
+| [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
@@ -194,9 +218,21 @@ Kind `phrases`: 149 entries. [All kinds](README.md).
 | [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
 | [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
+| [wound.bad.machine](phrases.md#wound-bad-machine) |  | v44 |
+| [wound.bad.spirit](phrases.md#wound-bad-spirit) |  | v44 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
 | [wound.some](phrases.md#wound-some) |  | v27 |
+| [wound.some.machine](phrases.md#wound-some-machine) |  | v44 |
+| [wound.some.spirit](phrases.md#wound-some-spirit) |  | v44 |
+
+<a id="affliction-passes"></a>
+
+### affliction.passes
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: The {kind} of {word} will pass {when}.
 
 <a id="aim-dropped"></a>
 
@@ -358,6 +394,14 @@ Since v43. Pack **core** (`packs/text/return-v43.json`).
 
 - **options**: {who} is here, and you have what they asked for. You could try: {cmd}.
 
+<a id="bounty-any"></a>
+
+### bounty.any
+
+Since v44. Pack **core** (`packs/text/quarry-v44.json`).
+
+- **options**: Kill it, or any {creature} near where it lairs, then come back here and type collect bounty.
+
 <a id="court-far"></a>
 
 ### court.far
@@ -381,6 +425,14 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="death-skill"></a>
+
+### death.skill
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: Your skill at {skill} falls to {n}.
 
 <a id="destiny-other"></a>
 
@@ -566,6 +618,22 @@ Since v34. Pack **core** (`packs/text/fight-v34.json`).
 
 - **options**: about even, it could go either way
 
+<a id="fight-hurt-near"></a>
+
+### fight.hurt.near
+
+Since v44. Pack **core** (`packs/text/stand-v44.json`).
+
+- **options**: it is nearly beaten, but so are you
+
+<a id="fight-hurt-risk"></a>
+
+### fight.hurt.risk
+
+Since v44. Pack **core** (`packs/text/stand-v44.json`).
+
+- **options**: a risk, badly hurt as you are
+
 <a id="fight-leave"></a>
 
 ### fight.leave
@@ -573,6 +641,14 @@ Since v34. Pack **core** (`packs/text/fight-v34.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You break off the fight and leave {it} behind., You back away from {it} and get clear.
+
+<a id="fight-stand"></a>
+
+### fight.stand
+
+Since v44. Pack **core** (`packs/text/stand-v44.json`).
+
+- **options**: turning to run would give it a free blow, so fighting on is the better chance
 
 <a id="fight-stepback"></a>
 
@@ -686,6 +762,22 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: You walk out from under the cloud, into open sky.
 
+<a id="grave-own"></a>
+
+### grave.own
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: It is your own grave, where you fell.
+
+<a id="grave-yours"></a>
+
+### grave.yours
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: Your grave is here, with what you carried. You could try: {cmd}.
+
 <a id="greet-rank"></a>
 
 ### greet.rank
@@ -758,6 +850,22 @@ Since v44. Pack **core** (`packs/text/household-v44.json`).
 
 - **options**: {spouse} sent word to come home, and {child} is waiting there.
 
+<a id="hunger-gather"></a>
+
+### hunger.gather
+
+Since v44. Pack **core** (`packs/text/feed-v44.json`).
+
+- **options**: {hungry}. Something to eat may grow near here. You could try: gather.
+
+<a id="hunger-lying"></a>
+
+### hunger.lying
+
+Since v44. Pack **core** (`packs/text/feed-v44.json`).
+
+- **options**: {hungry}, and there is {it} here. You could try: {cmd}.
+
 <a id="hunt-quick"></a>
 
 ### hunt.quick
@@ -805,6 +913,30 @@ Since v38. Pack **core** (`packs/text/dire-v38.json`).
 Since v38. Pack **core** (`packs/text/dire-v38.json`).
 
 - **options**: You carry {it}, a better weapon than what's in your hand. You could try: {cmd}.
+
+<a id="law-curfew-warn"></a>
+
+### law.curfew.warn
+
+Since v44. Pack **core** (`packs/text/fines-v44.json`).
+
+- **options**: The watch is about. After dark this town wants you indoors or carrying a light, and anyone still walking its streets without one is fined.
+
+<a id="law-weapon-drawn"></a>
+
+### law.weapon.drawn
+
+Since v44. Pack **core** (`packs/text/fines-v44.json`).
+
+- **options**: You take {it} in hand again.
+
+<a id="law-weapon-slung"></a>
+
+### law.weapon.slung
+
+Since v44. Pack **core** (`packs/text/fines-v44.json`).
+
+- **options**: You sling {it}, as the law here asks of blades and guns in town.
 
 <a id="looks-left"></a>
 
@@ -869,6 +1001,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: You are badly hurt. You could try: {cmd}, and mend.
+
+<a id="mend-health"></a>
+
+### mend.health
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You are badly hurt: health {hp} of {max}. You could try: {cmd}, and mend.
 
 <a id="mend-town"></a>
 
@@ -1174,6 +1314,22 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
 
+<a id="sick-carried"></a>
+
+### sick.carried
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You are sick with {ill}, and {it} would ease it. You could try: {cmd}.
+
+<a id="sick-sold"></a>
+
+### sick.sold
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.
+
 <a id="size-deadly"></a>
 
 ### size.deadly
@@ -1221,6 +1377,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: cloud, rain, storm, fog, snow, ashfall, spell-wind, neon-rain, acid-drizzle, dust-storm, squall, smog, omen-storm, witching-fog, sorcerous-gale, static-storm
+
+<a id="sleep-hurt"></a>
+
+### sleep.hurt
+
+Since v44. Pack **core** (`packs/text/rest-v44.json`).
+
+- **options**: You wake rested, though still badly hurt.
 
 <a id="town-music"></a>
 
@@ -1366,6 +1530,22 @@ Since v27. Pack **core** (`packs/text/fight-v27.json`).
 
 - **options**: {it} is badly hurt and slowing., {it} is close to finished.
 
+<a id="wound-bad-machine"></a>
+
+### wound.bad.machine
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} is badly damaged and slowing., {it} is close to finished.
+
+<a id="wound-bad-spirit"></a>
+
+### wound.bad.spirit
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} is fading fast., {it} is close to finished.
+
 <a id="wound-bolt"></a>
 
 ### wound.bolt
@@ -1389,3 +1569,19 @@ Since v27. Pack **core** (`packs/text/fight-v27.json`).
 Since v27. Pack **core** (`packs/text/fight-v27.json`).
 
 - **options**: {it} is hurt., {it} is bleeding now.
+
+<a id="wound-some-machine"></a>
+
+### wound.some.machine
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} is damaged., {it} is sparking now.
+
+<a id="wound-some-spirit"></a>
+
+### wound.some.spirit
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} wavers., {it} is fainter now.

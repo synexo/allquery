@@ -31,16 +31,16 @@ import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick, stream } from '../engine/streams.js';
-import { cap, compass, distWord, list, step, theWord } from '../engine/text.js';
+import { cap, compass, distWord, fill, list, step, theWord } from '../engine/text.js';
 import { wayOn, WAY_ON_V } from '../engine/guide.js';
-import { money, pay, playerAccount, actorAccount, worth } from '../engine/economy.js';
+import { money, pay, playerAccount, actorAccount, worth, worthIn } from '../engine/economy.js';
 import { like, opinion } from '../engine/opinion.js';
 import { whereabouts } from '../engine/schedule.js';
 import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '../engine/rumours.js';
 import { rarityOf, rarityLine } from '../engine/rarity.js';
 import { bodyOf, type Art4 } from '../engine/art/scene.js';
 import { needOf } from './quests.js';
-import { call, dangerHooks, DIRE_V, nextHooks, TRAVEL_V } from '../engine/next.js';
+import { call, dangerHooks, DIRE_V, holsterHooks, nextHooks, TRAVEL_V } from '../engine/next.js';
 import { h32 } from '../engine/hash.js';
 import { localCurrency } from '../engine/economy.js';
 
@@ -99,7 +99,23 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
   c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + fine });
   recordDeed(c, 'break-law', what);
   const cur = localCurrency(c);
-  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(fine, cur) + '. Type pay fine to settle it.' }];
+  const on = settleWay(c, R.faction);
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: L.line + ' You owe a fine of ' + money(fine, cur) + (on.length ? '.' : '. Type pay fine to settle it.') }, ...on];
+}
+
+/** Version 44 (round 17: "Type pay fine." with no tap, and fines that piled up unpaid): a fine, or a trader who won't
+ * deal over one, comes with the way to settle it: `pay fine` in town when the purse holds it all, else who hires here. */
+export const FINE_V = 44, CURFEW_GRACE = 6;
+const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
+export function settleWay(c: GameContext, faction: string): Line[] {
+  if (c.version < FINE_V) return [];
+  const owed = finesOwed(c, faction);
+  const [x, y, z] = c.pos();
+  if (!owed || z !== 0 || !c.world.room(x, y, z).settlement) return [];
+  const cur = localCurrency(c);
+  if (worthIn(c, playerAccount(c.player.id), cur) >= owed) return [{ t: 'suggest', s: 'You owe ' + money(owed, cur) + ' in all. You could try: pay fine.', opts: ['pay fine'] }];
+  const on = hireWay(c, c.actorHere());
+  return on ? [{ t: 'dim', s: 'You owe ' + money(owed, cur) + ' in all, more than you have. A day\'s work would go toward it.' }, on] : [];
 }
 
 /** Version 5: a fine for a law that isn't in the realm's code but in force for a while (quarantine). Seen only in town or by someone. */
@@ -111,7 +127,8 @@ export function levyFine(c: GameContext, amount: number, deed: string, what: str
   const fine = fineFor(c, amount);
   c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: finesOwed(c, R.faction) + fine });
   recordDeed(c, deed, what);
-  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: line + ' You owe a fine of ' + money(fine, localCurrency(c)) + '. Type pay fine to settle it.' }];
+  const on = settleWay(c, R.faction);
+  return [{ t: 'npc', s: 'A voice calls out: "That is against the law in ' + R.name + '!"' }, { t: 'dim', s: line + ' You owe a fine of ' + money(fine, localCurrency(c)) + (on.length ? '.' : '. Type pay fine to settle it.') }, ...on];
 }
 /** Stage 11: systems that lower a fine (a rank halves it in its realm). */
 export const fineHooks: ((c: GameContext, fine: number) => number)[] = [];
@@ -579,7 +596,10 @@ function payVerb(c: GameContext, i: Intent): Line[] {
   const owed = finesOwed(c, R.faction);
   if (!owed) return say('You owe nothing to ' + R.title + '.');
   if (!h.rm.settlement) return say('Fines are paid in town.');
-  if (!pay(c, acct, 'sink:fines', owed, cur, 'fine ' + R.faction)) return say('You owe ' + money(owed, cur) + ' and can\'t pay it all.');
+  if (!pay(c, acct, 'sink:fines', owed, cur, 'fine ' + R.faction)) {
+    const on = c.version >= FINE_V ? hireWay(c, c.actorHere()) : null;
+    return [{ t: 'text', s: 'You owe ' + money(owed, cur) + ' and can\'t pay it all.' }, ...(on ? [on] : [])];
+  }
   c.record({ op: 'set', id: R.faction, prop: fineProp(c.player.id), value: 0 });
   recordDeed(c, 'pay-fine', 'a fine');
   return say('You pay your fine of ' + money(owed, cur) + '. The matter is closed.');
@@ -786,17 +806,61 @@ export function hoardProvenance(c: GameContext, thingIds: string[]): Line[] {
 
 // ---------------------------------------------------------------- curfew and weapons
 
-function curfewTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
+function curfewTick(c: GameContext, h: ReturnType<typeof here>, moved = false): Line[] {
   if (!h.rm.settlement || h.z !== 0) return [];
   // version 42: nobody is fined while being brought back from death (round 17: fined on the cot, at night, with no light)
   if (c.version >= REVIVE_V && (c.player.grace ?? 0) > c.player.turn) return [];
   const out: Line[] = [];
   const day = today(c);
   const once = (what: string) => { const k = 'law:' + what + ':' + day + ':' + h.rm.settlement!.id; const b = c.player.body as unknown as { lawSeen?: string[] }; b.lawSeen ??= []; if (b.lawSeen.includes(k)) return false; b.lawSeen.push(k); if (b.lawSeen.length > 40) b.lawSeen.shift(); return true; };
-  if (c.phase() === 'night' && lawsHere(c).some((l) => l.act === 'break-curfew') && c.lightHere(true) === 'dark' && !c.player.sneaking && !ownsHere(c) && once('curfew')) out.push(...breakLaw(c, 'break-curfew', 'the curfew'));
-  if (c.player.equipped?.wield && c.world.kindDef(c.thing(c.player.equipped.wield)?.kind ?? '')?.weapon && lawsHere(c).some((l) => l.act === 'bare-weapon') && once('weapon')) out.push(...breakLaw(c, 'bare-weapon', 'the weapon law'));
+  const fines = c.version >= FINE_V;
+  const dark = c.lightHere(true) === 'dark';
+  if (c.phase() === 'night' && lawsHere(c).some((l) => l.act === 'break-curfew') && dark && !c.player.sneaking && !ownsHere(c)) {
+    if (!fines) { if (once('curfew')) out.push(...breakLaw(c, 'break-curfew', 'the curfew')); }
+    else {
+      // version 44: the watch warns first, and fines only someone still walking the dark streets a while later
+      // (round 17: fined on arrival, and while resting or eating)
+      const k = day + ':' + h.rm.settlement.id, w = c.player.curfewWarned;
+      if (!w || w.k !== k) { c.player.curfewWarned = { k, turn: c.player.turn }; out.push({ t: 'event', s: phraseOf(c, 'law.curfew.warn') ?? 'The watch is about. After dark, this town wants you indoors or carrying a light.' }); }
+      else if (moved && c.player.turn - w.turn >= CURFEW_GRACE && once('curfew')) out.push(...breakLaw(c, 'break-curfew', 'the curfew'));
+    }
+  }
+  out.push(...weaponLaw(c, once));
   return out;
 }
+
+/** The weapon law. From version 44 a weapon in hand is slung on coming into town (the first time in a day, with a
+ * word), and a fine falls only on someone who takes it in hand again there (round 17: up to 26 fines a run, most as a
+ * walk arrived, after the game itself had offered to wield the weapon). */
+function weaponLaw(c: GameContext, once: (what: string) => boolean): Line[] {
+  const wid = c.player.equipped?.wield, o = wid ? c.thing(wid) : undefined;
+  if (!o || !c.world.kindDef(o.kind)?.weapon || !lawsHere(c).some((l) => l.act === 'bare-weapon')) return [];
+  if (c.version < FINE_V) return once('weapon') ? breakLaw(c, 'bare-weapon', 'the weapon law') : [];
+  if (once('weapon-slung')) {
+    delete c.player.equipped!.wield;
+    c.player.slung = o.id;
+    return [{ t: 'event', s: fill(phraseOf(c, 'law.weapon.slung') ?? 'You sling {it}, as the law here asks.', { it: 'the ' + o.name }) }];
+  }
+  return once('weapon') ? breakLaw(c, 'bare-weapon', 'the weapon law') : [];
+}
+
+/** Version 44: out of a town that wants blades slung, the weapon slung there is taken in hand again. */
+function unsling(c: GameContext): Line[] {
+  const id = c.player.slung;
+  if (!id || c.version < FINE_V) return [];
+  const [x, y, z] = c.pos();
+  if (z === 0 && c.world.room(x, y, z).settlement && lawsHere(c).some((l) => l.act === 'bare-weapon')) return [];
+  delete c.player.slung;
+  const o = c.inventory().find((t) => t.id === id);
+  if (!o || c.player.equipped?.wield) return [];
+  (c.player.equipped ??= {}).wield = o.id;
+  return [{ t: 'dim', s: fill(phraseOf(c, 'law.weapon.drawn') ?? 'You take {it} in hand again.', { it: 'the ' + o.name }) }];
+}
+holsterHooks.push((c) => {
+  if (c.version < FINE_V) return false;
+  const [x, y, z] = c.pos();
+  return z === 0 && !!c.world.room(x, y, z).settlement && lawsHere(c).some((l) => l.act === 'bare-weapon');
+});
 
 // ---------------------------------------------------------------- boards
 
@@ -839,8 +903,9 @@ function tick(c: GameContext): Line[] {
   c.player.lastTick = c.key();
   if (moved) out.push(...trapTick(c));
   out.push(...diseaseTick(c, h));
+  out.push(...unsling(c));
   if (h.on) {
-    out.push(...curfewTick(c, h));
+    out.push(...curfewTick(c, h, moved));
     if (moved) out.push(...pastTick(c));
   }
   return out;

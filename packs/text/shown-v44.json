@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature.",
+  "entries": [
+    { "id": "wound.some.machine", "options": ["{it} is damaged.", "{it} is sparking now."] },
+    { "id": "wound.bad.machine", "options": ["{it} is badly damaged and slowing.", "{it} is close to finished."] },
+    { "id": "wound.some.spirit", "options": ["{it} wavers.", "{it} is fainter now."] },
+    { "id": "wound.bad.spirit", "options": ["{it} is fading fast.", "{it} is close to finished."] }
+  ]
+}

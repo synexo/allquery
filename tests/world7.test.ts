@@ -44,7 +44,8 @@ describe('loot in a shared world', () => {
     if (/trap|hidden mechanism|artifact/i.test(a + b)) return; // a trap or lore find took the search here
     expect(a).toMatch(/pocket it/);
     expect(b).toMatch(/pocket it/);
-    expect(text(w.command('ana', 'search'))).toMatch(/already searched here/);
+    // the cache isn't found twice (from version 44 a fresh forage of the country that finds nothing says so instead)
+    expect(text(w.command('ana', 'search'))).toMatch(/already searched here|find nothing hidden here|already foraged/);
     const mine = (id: string) => w.game(id)!.ctx.inventory().filter((o) => o.id.startsWith('cache:'));
     expect(mine('ana').length).toBe(1);
     expect(mine('bo').length).toBe(1);

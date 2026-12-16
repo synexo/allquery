@@ -13,9 +13,9 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { SeasonDef, HistoryDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
-import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
+import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
-import { an, cap, compass, list, theWord } from '../engine/text.js';
+import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, spare, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
@@ -380,7 +380,9 @@ dangerHooks.push((c) => {
   // version 39: something that fights lives within reach of here, and a town is near: mend there
   if (c.version >= WILDS_V && exposed(c)) { const o = townToMend(c); if (o) return { ...o, soon: b.hp * 4 }; }
   const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
-  return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd), ...(c.version >= DIRE_V ? { soon: b.hp * 4 } : {}) };
+  // version 44 (round 17, #98): the offer says how hurt, so "badly hurt" can be weighed
+  const ph = c.version >= REST_V ? fill(phraseOf(c, 'mend.health') ?? 'You are badly hurt: health {hp} of {max}. You could try: {cmd}, and mend.', { hp: String(b.hp), max: String(lim.hp), cmd }) : (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd);
+  return { cmd, keep: true, say: ph, ...(c.version >= DIRE_V ? { soon: b.hp * 4 } : {}) };
 });
 
 // version 33: what the body asks for is a natural next move (engine/next.ts)
@@ -427,6 +429,10 @@ export function drink(c: GameContext, _i: Intent): Line[] {
   return say('There is no water here. Ask someone, or fill a flask where there is.');
 }
 
+/** Version 44 (round 17, #98): rest and sleep say how you are after them, and the mend offer says how hurt you are. */
+export const REST_V = 44;
+const healthLine = (c: GameContext): Line => { const b = ensureLife(c), m = limits(c).hp; return { t: 'dim', s: 'Health ' + b.hp + ' of ' + m + (b.hp >= m ? ', whole again.' : '.') }; };
+
 export function sleep(c: GameContext, deep: boolean): Line[] {
   if (!v3(c)) return say('Time passes.');
   const b = ensureLife(c), lim = limits(c);
@@ -443,6 +449,8 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
     const out: Line[] = [{ t: 'text', s: 'You sleep' + (outdoors ? ' rough, under the open sky' : '') + '.' }];
     const dream = (c.version >= 4 ? pastDream(c) : null) ?? dreamOf(c);
     if (dream) out.push({ t: 'dim', s: dream });
+    // version 44 (round 17, #98): waking says how you are, and doesn't call a badly hurt body only rested
+    if (c.version >= REST_V) return [...out, { t: 'text', s: b.hp * 3 <= lim.hp ? phraseOf(c, 'sleep.hurt') ?? 'You wake rested, though still badly hurt.' : 'You wake rested.' }, healthLine(c)];
     out.push({ t: 'text', s: 'You wake rested.' });
     return out;
   }
@@ -450,6 +458,7 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
   b.stamina = Math.min(lim.stamina, b.stamina + 4);
   heal(c, 1);
   c.player.turn += 2;
+  if (c.version >= REST_V) return [{ t: 'text', s: 'You rest a while.' }, healthLine(c)];
   return say('You rest a while.');
 }
 
@@ -542,6 +551,15 @@ readyHooks.push((c) => {
   if (!dry) return null;
   const cmd = 'fill ' + call(c, dry);
   return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + dry.name).replace('{cmd}', cmd) };
+});
+
+// version 44 (round 17, #94): standing at your own grave with things still in it, take them back
+readyHooks.push((c) => {
+  if (c.version < GRAVE_V || beset(c)) return null;
+  const g = c.roomThings(c.key()).find((o) => ownGrave(c, o) && c.contentsOf(o).length);
+  if (!g) return null;
+  const cmd = 'take all from ' + call(c, g);
+  return { cmd, say: fill(phraseOf(c, 'grave.yours') ?? 'Your grave is here, with what you carried. You could try: {cmd}.', { cmd }) };
 });
 
 export { journalAdd };

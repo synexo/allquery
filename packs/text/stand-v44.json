@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win).",
+  "entries": [
+    { "id": "fight.stand", "options": ["turning to run would give it a free blow, so fighting on is the better chance"] },
+    { "id": "fight.hurt.near", "options": ["it is nearly beaten, but so are you"] },
+    { "id": "fight.hurt.risk", "options": ["a risk, badly hurt as you are"] }
+  ]
+}

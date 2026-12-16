@@ -125,7 +125,8 @@ describe.each(SEEDS)('society, seed %s', (seed) => {
       const L = lawsHere(h.game.ctx).find((l) => l.act === 'steal');
       if (!L) continue;
       const R = Soc.realmOf(rx, ry);
-      expect(breakLaw(h.game.ctx, 'steal', 'theft').length).toBe(2);
+      // the call and the fine, and from version 44 the way to settle it
+      expect(breakLaw(h.game.ctx, 'steal', 'theft').length).toBeGreaterThanOrEqual(2);
       expect(finesOwed(h.game.ctx, R.faction)).toBe(L.fine);
       expect(text(h, 'laws')).toMatch(/fine/i);
       // a fine is paid from the purse into a sink
