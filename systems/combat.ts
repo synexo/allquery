@@ -87,6 +87,7 @@ export const killHooks: ((c: GameContext, k: Creature) => Line[])[] = [];
 export function kill(c: GameContext, k: Creature): Line[] {
   const out: Line[] = [{ t: 'text', s: k.def.lines.dies }];
   c.record({ op: 'set', id: k.id, prop: 'dead', value: true });
+  if (c.version >= SHOWN_V) shownOf(c).fell.set(k.def.word, c.player.turn);
   (k.def.yields ?? []).forEach((kind, n) => {
     const id = 'kill:' + k.id + ':' + n;
     if (!c.store.spawn(id)) c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'kill:' + k.def.id });
@@ -152,9 +153,10 @@ export const FIGHT_V = 27;
 const improved = (c: GameContext, skill: string): Line => ({ t: 'dim', s: 'Your ' + c.registry.require<{ id: string; word: string } & import('../engine/packs.js').Entry>('skills', skill).word + ' improves.' });
 
 /** How hurt a creature is after a blow that didn't kill it. */
-function woundLine(c: GameContext, k: Creature, hp: number): string {
+export function woundLine(c: GameContext, k: Creature, hp: number): string {
   const f = hp / k.def.hp;
-  const ph = c.registry.get<PhraseDef>('phrases', f <= 0.4 ? 'wound.bad' : f <= 0.75 ? 'wound.some' : 'wound.little');
+  const id = f <= 0.4 ? 'wound.bad' : f <= 0.75 ? 'wound.some' : 'wound.little', kind = c.version >= SHOWN_V ? bloodless(k.def) : undefined;
+  const ph = (kind && c.registry.get<PhraseDef>('phrases', id + '.' + kind)) || c.registry.get<PhraseDef>('phrases', id);
   return pick(c.world.streamFor('wound', k.id, 'hp:' + hp), ph?.options ?? ['{it} is hurt.']).replace('{it}', 'The ' + nameOf(k.def));
 }
 
@@ -331,16 +333,16 @@ function flee(c: GameContext): Line[] {
 }
 
 /** A creature attacks the player. */
-export function creatureHits(c: GameContext, k: Creature, when = ''): Line[] {
+export function creatureHits(c: GameContext, k: Creature, when = '', another = false): Line[] {
   const st = stats(c);
   // version 5: some things a creature will not come near
   const shy = countersAgainst(c, k.def).shy;
   if (shy) return [{ t: 'dim', s: shy.line.replace('{creature}', nameOf(k.def)) }];
   for (const h of hitHooks) { const r = h(c, k, when); if (r) return r; }
   const sw = creatureSwing(c.world.S, k.id, c.player.id, c.player.turn, k.def, st.reflex ?? 2, resistOf(c));
-  if (!sw.hit) return [{ t: 'dim', s: 'The ' + nameOf(k.def) + ' lunges' + (when ? ' ' + when : '') + ', but you twist away.' }];
+  if (!sw.hit) return [{ t: 'dim', s: (another ? 'Another ' : 'The ') + nameOf(k.def) + ' lunges' + (when ? ' ' + when : '') + ', but you twist away.' }];
   const dmg = sw.dmg;
-  const out: Line[] = [{ t: 'text', s: k.def.lines.attack + (dmg <= 0 ? ' Your armour turns it.' : '') }];
+  const out: Line[] = [{ t: 'text', s: (another ? k.def.lines.attack.replace(/^The /, 'Another ') : k.def.lines.attack) + (dmg <= 0 ? ' Your armour turns it.' : '') }];
   out.push(...hurt(c, dmg, 'to ' + an(k.def.word)));
   return out;
 }
@@ -357,6 +359,7 @@ function tick(c: GameContext): Line[] {
   let attacks = 0;
   // version 42: just brought back from death, nothing falls on you unprovoked for a few turns
   const graced = c.version >= REVIVE_V && (c.player.grace ?? 0) > c.player.turn;
+  const S = c.version >= SHOWN_V ? shownOf(c) : null, struck = new Set<string>([...(S?.fell ?? [])].filter(([, t]) => t >= c.player.turn - 1).map(([w]) => w));
   for (const k of here) {
     // version 42: a death ends the turn: the others in the room where you fell don't go on striking the one brought back
     if (c.player.ended || attacks >= 3 || c.diedNow()) break;
@@ -376,8 +379,12 @@ function tick(c: GameContext): Line[] {
     // (in-fight state on the one that attacked, nothing else: Nemesis rule 1)
     if (c.version >= DIRE_V && !angry) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
     // version 39: one plain line says a fight has started, before the blow
-    if (c.version >= WILDS_V && !angry) { const s = c.world.phrases('fight.ambush')[0]; if (s) out.push({ t: 'text', s: s.replace('{it}', 'The ' + nameOf(k.def)) }); }
-    out.push(...creatureHits(c, k));
+    // version 44: one never shown is shown before it acts, and a second of a kind is "another"
+    if (S && !S.ids.has(k.id) && c.lightHere() !== 'dark') { out.push({ t: 'npc', s: hereLine(c, k.def.lines.here) }); S.ids.add(k.id); }
+    const another = !!S && struck.has(k.def.word);
+    if (S) struck.add(k.def.word);
+    if (c.version >= WILDS_V && !angry) { const s = c.world.phrases('fight.ambush')[0]; if (s) out.push({ t: 'text', s: s.replace('{it}', (another ? 'Another ' : 'The ') + nameOf(k.def)) }); }
+    out.push(...creatureHits(c, k, '', another));
   }
   return out;
 }
@@ -504,6 +511,17 @@ nextHooks.push((c) => {
  * is never said to be sure; a flight goes where nothing that fights waits; fighting on is offered over fleeing when
  * the free blow of turning to run is the greater risk. */
 export const STAND_V = 44;
+/** Version 44 (round 17, #93): fight text names who is fighting. A creature that strikes without having been shown is
+ * shown first; a second of the same kind (or one after its fellow fell this turn) is "another"; machines and spirits
+ * don't bleed. In memory only (per game): the creatures shown in this room, and the kinds that fell this command. */
+export const SHOWN_V = 44;
+const shown = new WeakMap<object, { at: string; ids: Set<string>; fell: Map<string, number> }>();
+function shownOf(c: GameContext) {
+  let s = shown.get(c.player);
+  if (!s || s.at !== c.key()) shown.set(c.player, (s = { at: c.key(), ids: new Set(), fell: new Map() }));
+  return s;
+}
+const bloodless = (d: CreatureDef) => (d.tags ?? []).find((t) => t === 'machine' || t === 'spirit');
 /** Version 44: nothing that fights (and no hazard, and nothing the game warns would kill) in this room. */
 function clearOf(c: GameContext, to: [number, number, number], hazards = false): boolean {
   if (!hazards && c.calendar.hazardAt(...to)) return false;
@@ -562,6 +580,7 @@ function present(c: GameContext): Line[] {
     else {
       const byDef = new Map<string, Creature[]>();
       for (const k of here) byDef.set(k.def.id, [...(byDef.get(k.def.id) ?? []), k]);
+      if (c.version >= SHOWN_V) { const S = shownOf(c); for (const k of here) S.ids.add(k.id); }
       for (const ks of byDef.values()) {
         out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
         // version 26: the player can tell at a glance whether a fight is one they could win

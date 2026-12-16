@@ -874,6 +874,17 @@ Read it all before changing anything. When you learn something the next session 
   (`eat`), else one sold here that can be paid for. A cure is a thing whose tags meet the illness's `cure` and that can
   be eaten (food or tagged `cure`).
 
+## How the world works (stage 44, generator v44: fights that name who is fighting)
+
+- **Version gate**: `SHOWN_V` (systems/combat.ts); games at v44 or later. The pack is four phrases (`wound.some.machine`,
+  `wound.bad.machine`, `wound.some.spirit`, `wound.bad.spirit`).
+- **Shown before it acts**: creatures `present` shows are remembered per game (in memory, by room); one that strikes
+  without having been shown gets its `here` line first.
+- **Another**: in a tick, a second creature of a kind that already struck this turn, or one whose fellow fell this
+  turn, is "Another ..." in its lines (`creatureHits(c, k, when, another)`).
+- **No blood**: `woundLine` reads `wound.<level>.<tag>` for a creature tagged `machine` or `spirit`. A new bloodless tag
+  needs its phrases.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1104,6 +1115,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Bounties met by any of the kind, kinds before lairs | `tests/quarry46.test.ts` | you change what a bounty asks, what counts as its kill, or how its quarry is picked |
 | Your grave named and offered back, taking from a container, skills death took, blessings that pass | `tests/grave47.test.ts` | you change death, graves, taking from containers, or blessings and curses |
 | Health after rest and sleep, the mend offer's numbers, a cure offered when sick | `tests/rest48.test.ts` | you change rest, sleep, mending or what a sick player is offered |
+| Creatures shown before they strike, "another", wounds without blood | `tests/shown49.test.ts` | you change what a fight says about who strikes or how a creature is hurt |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

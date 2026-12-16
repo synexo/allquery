@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 166 entries. [All kinds](README.md).
+Kind `phrases`: 170 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -37,6 +37,7 @@ Kind `phrases`: 166 entries. [All kinds](README.md).
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
+| `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
@@ -217,9 +218,13 @@ Kind `phrases`: 166 entries. [All kinds](README.md).
 | [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
 | [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
+| [wound.bad.machine](phrases.md#wound-bad-machine) |  | v44 |
+| [wound.bad.spirit](phrases.md#wound-bad-spirit) |  | v44 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
 | [wound.some](phrases.md#wound-some) |  | v27 |
+| [wound.some.machine](phrases.md#wound-some-machine) |  | v44 |
+| [wound.some.spirit](phrases.md#wound-some-spirit) |  | v44 |
 
 <a id="affliction-passes"></a>
 
@@ -1525,6 +1530,22 @@ Since v27. Pack **core** (`packs/text/fight-v27.json`).
 
 - **options**: {it} is badly hurt and slowing., {it} is close to finished.
 
+<a id="wound-bad-machine"></a>
+
+### wound.bad.machine
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} is badly damaged and slowing., {it} is close to finished.
+
+<a id="wound-bad-spirit"></a>
+
+### wound.bad.spirit
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} is fading fast., {it} is close to finished.
+
 <a id="wound-bolt"></a>
 
 ### wound.bolt
@@ -1548,3 +1569,19 @@ Since v27. Pack **core** (`packs/text/fight-v27.json`).
 Since v27. Pack **core** (`packs/text/fight-v27.json`).
 
 - **options**: {it} is hurt., {it} is bleeding now.
+
+<a id="wound-some-machine"></a>
+
+### wound.some.machine
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} is damaged., {it} is sparking now.
+
+<a id="wound-some-spirit"></a>
+
+### wound.some.spirit
+
+Since v44. Pack **core** (`packs/text/shown-v44.json`).
+
+- **options**: {it} wavers., {it} is fainter now.
