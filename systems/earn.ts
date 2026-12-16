@@ -24,6 +24,7 @@
  *   the player, the region and the day; spawned once by key.
  */
 import { beset, drinkHooks, SIP_V } from './survival.js';
+import { gatherAt, gatherHere } from './wild.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { walkHooks, wayFor } from '../engine/game.js';
@@ -157,6 +158,16 @@ function hungerStep(c: GameContext): Offer | null {
   const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags) && spare(c, o));
   if (food) return { cmd: 'eat ' + call(c, food), keep: true };
   const [x, y, z] = c.pos();
+  // version 44 (round 17, #79): food lying here, out in the wild (a kill's meat, a mushroom), is eaten where it lies
+  if (c.version >= FEED_V && z <= 0 && !c.world.room(x, y, z).settlement) {
+    const lying = c.roomThings(c.key()).find((o) => o.portable && !o.tags.includes('brew') && isFood(c.world.kindDef(o.kind), o.tags));
+    if (lying) return { cmd: 'eat ' + call(c, lying), keep: true, say: fill(phraseOf(c, 'hunger.lying') ?? '{hungry}, and there is {it} here. You could try: {cmd}.', { hungry: hungerWord(c), it: an(lying.name), cmd: 'eat ' + call(c, lying) }) };
+    // gathering finds only food, so it comes before a search of the ground
+    if (z === 0 && gatherHere(c).length) {
+      const [rx, ry] = c.world.regionCoords(x, y);
+      if (c.store.prop('region:' + rx + ',' + ry, 'gathered:' + c.player.id) !== today(c)) return { cmd: 'gather', keep: true, say: fill(phraseOf(c, 'hunger.gather') ?? '{hungry}. You could try: gather.', { hungry: hungerWord(c) }) };
+    }
+  }
   if (z < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
   // version 41: a fine here bars every trader: pay it first, or look elsewhere
   if (barred(c, x, y)) { const f = payFine(c, 'You are starving.'); if (f) return f; }
@@ -207,6 +218,18 @@ function feedsNow(c: GameContext, x: number, y: number): boolean {
   return false;
 }
 
+/** Version 44 (round 17, #79): food lying here is eaten, gathering comes before a search, a shut shop is waited for
+ * `FOOD_WAIT` turns at most, and hungry is said as hungry until `STARVING`. */
+export const FEED_V = 44, FOOD_WAIT = 6, STARVING = 90;
+const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
+const hungerWord = (c: GameContext) => ((c.player.body?.hunger ?? 0) >= STARVING ? 'You are starving' : 'You are hungry');
+/** Version 44: the turns spent waiting for a shop here to open, kept on the player by town and day. */
+function waitedForFood(c: GameContext, town: string): boolean {
+  const P = c.player as { foodWait?: [string, number] }, k = town + ':' + today(c);
+  if (!P.foodWait || P.foodWait[0] !== k) P.foodWait = [k, c.player.turn ?? 0];
+  return (c.player.turn ?? 0) - P.foodWait[1] >= FOOD_WAIT;
+}
+
 /** Version 38: hungry enough to be dire until eaten back down to this. */
 export const FED_AT = 30;
 /** Version 38: what a starving player can still do when nothing here sells them food now: rest until a shop in this
@@ -224,6 +247,8 @@ function hungerElse(c: GameContext): Offer | null {
       const p = c.world.room(cx, cy, 0).actor, P = p?.person ? shopOf(c, p) : null;
       if (!p || !P || whereabouts(c.registry, p.person, c.phase()) === 'work' || opinion(c, p.id) <= -40) continue;
       if (stock(c, p, P).some((f) => !!f.K.nourish?.hunger || f.tags.includes('food'))) {
+        // version 44 (round 17, #79: 41 rests in a row): waited for a few turns at most, then the other ways to eat
+        if (c.version >= FEED_V && waitedForFood(c, st.name)) break;
         return { cmd: rest, keep: true, say: 'You are starving, and nobody in ' + st.name + ' sells food at this hour; ' + p.name.split(/[ ,]/)[0] + ' will, later. You could try: ' + rest + '.' };
       }
     }
@@ -234,15 +259,18 @@ function hungerElse(c: GameContext): Offer | null {
   let best: { x: number; y: number; d: number } | null = null;
   const aim = P.forageAim;
   if (aim && (c.player.turn ?? 0) - aim[2] < 40 && (aim[0] !== x || aim[1] !== y)) {
-    const [rx, ry] = c.world.regionCoords(aim[0], aim[1]);
-    if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) !== day) best = { x: aim[0], y: aim[1], d: Math.abs(aim[0] - x) + Math.abs(aim[1] - y) };
+    const [rx, ry] = c.world.regionCoords(aim[0], aim[1]), rid = 'region:' + rx + ',' + ry;
+    if (c.store.prop(rid, 'foraged:' + c.player.id) !== day || (c.version >= FEED_V && !!gatherAt(c, aim[0], aim[1], 0).length && c.store.prop(rid, 'gathered:' + c.player.id) !== day)) best = { x: aim[0], y: aim[1], d: Math.abs(aim[0] - x) + Math.abs(aim[1] - y) };
   }
   for (let r = 1; r <= 8 && !best; r++) {
     for (let dx = -r; dx <= r; dx++) for (const dy of Math.abs(dx) === r ? [...Array(2 * r + 1).keys()].map((k) => k - r) : [-r, r]) {
       const tx = x + dx, ty = y + dy, t = c.world.room(tx, ty, 0);
-      if (!t.exists || t.settlement || t.dungeon || c.calendar.hazardAt(tx, ty, 0) || !forageAt(c, tx, ty, 0).length) continue;
-      const [rx, ry] = c.world.regionCoords(tx, ty);
-      if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) === day) continue;
+      if (!t.exists || t.settlement || t.dungeon || c.calendar.hazardAt(tx, ty, 0)) continue;
+      const [rx, ry] = c.world.regionCoords(tx, ty), rid = 'region:' + rx + ',' + ry;
+      // version 44: country still to gather in counts too (gathering finds only food)
+      const forage = !!forageAt(c, tx, ty, 0).length && c.store.prop(rid, 'foraged:' + c.player.id) !== day;
+      const gather = c.version >= FEED_V && !!gatherAt(c, tx, ty, 0).length && c.store.prop(rid, 'gathered:' + c.player.id) !== day;
+      if (!forage && !gather) continue;
       const d = Math.abs(dx) + Math.abs(dy);
       if (!best || d < best.d) best = { x: tx, y: ty, d };
     }
@@ -269,7 +297,9 @@ dangerHooks.push((c) => {
   if (!dire(c, 'hunger', b.hunger, HUNGER_AT, FED_AT)) return null;
   // version 37: not with something at you (the fight, or getting away, comes first)
   if (c.version >= SIP_V && beset(c)) return null;
-  const o = hungerStep(c) ?? (c.version >= DIRE_V ? hungerElse(c) : null);
+  const o0 = hungerStep(c) ?? (c.version >= DIRE_V ? hungerElse(c) : null);
+  // version 44: hungry is said as hungry until it is starving (the body's own words, 70 and 90)
+  const o = o0 && c.version >= FEED_V && o0.say && b.hunger < STARVING ? { ...o0, say: o0.say.replace(/\bYou are starving\b/g, 'You are hungry') } : o0;
   return o && c.version >= DIRE_V ? { ...o, soon: (NEED_MAX - b.hunger) * 8 + b.hp * 3 } : o;
 });
 
@@ -414,7 +444,9 @@ findHooks.push((c, again) => {
   ensureLife(c);
   practise(c.registry, c.player, 'survival');
   const p = Math.min(FORAGE_MAX, FORAGE_BASE + FORAGE_PER_SKILL * skillLevel(c.registry, c.player, 'survival'));
-  if (draw(c.world.S, 'forage', c.player.id, region + ':' + day) >= p) return again ? null : say('You search the ground but find nothing hidden here, and nothing worth carrying.');
+  // version 44 (round 17, #79): a fresh look over the country that finds nothing says so, even in a room searched before
+  // (it read "You have already searched here thoroughly", as if the search had not been made)
+  if (draw(c.world.S, 'forage', c.player.id, region + ':' + day) >= p) return again && c.version < FEED_V ? null : say('You search the ground but find nothing hidden here, and nothing worth carrying.');
   const f = pickWeighted(stream(c.world.S, 'forage', c.player.id, region + ':' + day + ':kind'), pool);
   const id = 'forage:' + c.player.id + ':' + region + ':' + day;
   if (!c.store.spawn(id)) c.record({ op: 'spawn', id, kind: f.kind, at: c.key(), v: c.version, source: 'forage' });

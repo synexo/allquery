@@ -35,7 +35,10 @@ const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 
 /** What gathering may turn up here: the entries for this biome and genre, less what the genre shuns. */
 export function gatherHere(c: GameContext): { E: Resolved<GatherDef>; kind: string; weight: number }[] {
-  const [x, y, z] = c.pos();
+  return gatherAt(c, ...c.pos());
+}
+/** What the country at a place could give a gatherer (version 44 reads it for places nearby, for the hungry). */
+export function gatherAt(c: GameContext, x: number, y: number, z: number): { E: Resolved<GatherDef>; kind: string; weight: number }[] {
   const rm = c.world.room(x, y, z);
   if (z > 0 || !rm.exists || rm.settlement || rm.dungeon) return [];
   const shuns = c.registry.get<GenreDef>('genres', rm.genre ?? '')?.shuns ?? [];

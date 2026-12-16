@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}).",
+  "entries": [
+    { "id": "hunger.lying", "options": ["{hungry}, and there is {it} here. You could try: {cmd}."] },
+    { "id": "hunger.gather", "options": ["{hungry}. Something to eat may grow near here. You could try: gather."] }
+  ]
+}

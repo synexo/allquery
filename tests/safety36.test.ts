@@ -88,9 +88,9 @@ describe('generator v36', () => {
     expect(opts(game.command('wait'))).toContain('eat bread');
     game.command('eat bread');
     b.hunger = HUNGER_AT + 5;
-    // nothing to eat: search the country, buy food, or walk toward a town (never nothing at all, out here)
+    // nothing to eat: gather or search the country (or eat what lies here), buy food, or walk toward a town
     const o = opts(game.command('wait'));
-    expect(o.some((x) => x === 'search' || x.startsWith('buy ') || /^(go|travel to) /.test(x))).toBe(true);
+    expect(o.some((x) => x === 'search' || x === 'gather' || x.startsWith('eat ') || x.startsWith('buy ') || /^(go|travel to) /.test(x))).toBe(true);
   });
 
   it('offers rest to a player badly hurt with nothing on them, until they are mended', () => {
