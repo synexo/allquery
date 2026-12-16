@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (playtest issue #84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads.",
+  "entries": [
+    { "id": "next.toward", "options": ["You could try: {cmd}, toward {place}."] },
+    { "id": "next.road", "options": ["The road goes on {dir}. You could try: {cmd}."] },
+    { "id": "next.longest", "options": ["You have been every way from here; {dir} is the way you went longest ago. You could try: {cmd}."] },
+    { "id": "next.below.down", "options": ["Your trouble lies further down. You could try: {cmd}."] },
+    { "id": "next.below.stairs", "options": ["Your trouble lies further down. You could try: {cmd}, toward the way down you found."] },
+    { "id": "next.below.up", "options": ["There is nothing new down here. You could try: {cmd}, back toward daylight."] },
+    { "id": "next.below.out", "options": ["There is nothing new down here. You could try: {cmd}, toward the way up you found."] },
+    { "id": "next.below.round", "options": ["You have gone round these rooms enough for now. You could try: {cmd}, toward the way out."] }
+  ]
+}
