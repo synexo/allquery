@@ -32,7 +32,7 @@ import { REGION_SIZE } from '../engine/world.js';
 import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
 import { opinion } from '../engine/opinion.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
-import { FLOW_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
+import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list } from '../engine/text.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH } from './legends.js';
@@ -238,6 +238,11 @@ function check(c: GameContext, force = false): Line[] {
       if (last) (s.reached ??= {})[id] = t;
       if (s.id !== id) continue;
       if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + goal + '. The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + goal + '.'));
+      else if (c.version >= TIDY_V) {
+        // version 41: how far, and what comes next, so the player can see the way
+        const done = steps.filter((x) => m[x.id] !== undefined).length, next = steps.find((x) => m[x.id] === undefined);
+        out.push({ t: 'event', s: 'A step toward your destiny (' + done + ' of ' + steps.length + '): ' + st.word + '.' + (next ? ' Next: ' + next.word + '.' : '') }, ...journalAdd(c, 'destiny', 'A step toward my destiny: ' + st.word + '.'));
+      }
       else out.push({ t: 'dim', s: 'A step toward your destiny: ' + st.word + '.' });
     }
   }

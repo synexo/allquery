@@ -68,6 +68,8 @@ export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
  * rooms (a way out of a hazard and a way back toward the stairs, two travels that each stop a step on) are both set
  * aside for the day, as offers that did nothing are; fights are weighed against what is left of a creature's health. */
 export const FLOW_V = 40;
+/** Version 41 (round 16): a fine that bars every trader is offered to be paid; loops of a few rooms are broken too. */
+export const TIDY_V = 41;
 /** Version 40: the steps (trail rooms, and commands) that make a back-and-forth loop. */
 export const LOOP_STEPS = 6;
 /** Is this need dire for the player now: from `start`, until it falls below `ease` (version 38). */
@@ -306,6 +308,9 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
       if (ok(o)) return o;
     }
   }
+  // version 41: gone round the same few rooms above ground: somewhere else, before anything that would lead round again
+  // (round 16: 2,570 turns round three rooms of one town, 1,036 between two rooms of a forest)
+  if (c.version >= TIDY_V) { const o = outOfRound(c); if (o && ok(o)) return o; }
   // version 38: what anyone would do in passing: wield and wear the best carried, pick up what's useful and lacking
   if (c.version >= DIRE_V && !dark) { const o = kit(c); if (o && ok(o)) return o; }
   if (c.version >= READY_V && !dark) for (const h of readyHooks) { const o = h(c); if (o && ok(o)) return o; }

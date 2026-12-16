@@ -717,6 +717,22 @@ Read it all before changing anything. When you learn something the next session 
 - **Courtship** (`toCourted` in systems/destiny.ts): the household remembers where each person was courted
   (`wooed[id].at`); once one courtship has begun, the lineage offer goes back to them instead of courting whoever is met.
 
+## How the world works (stage 41, generator v41: tidier play)
+
+- **Version gate**: `TIDY_V` (engine/next.ts); games at v41 or later. The pack is one phrase (`quest.busy`).
+- **Going round in a small circle** (`outOfRound`) is checked before any other offer, so a walk around three or four
+  rooms is broken too, not only one between two.
+- **Fines** (systems/earn.ts, `payFine`): a player barred by an unpaid fine is offered `pay fine` in town when they
+  can pay it, before the hungry step to a trader.
+- **No new fights badly hurt**: attack offers wait while hp is a third or less (systems/combat.ts).
+- **Jobs** (systems/quests.ts): a guard job points at the house, not the lair, and offers `wait` there; a job warns once
+  before it runs out (`WARN_MIN`, `warned` on the record) and its end says plainly whose help is no longer needed; with
+  `BUSY` jobs open, someone asking for help says so (`quest.busy`) and `accept` isn't the first tap. Giving one of
+  several alike things (sealed letters) gives the one meant for the person here.
+- **Boats** (systems/vessels.ts): a boat that only crosses water meets raiders only on a crossing, not dragged over
+  land, and with no guns aboard `fire` isn't offered.
+- **Destiny steps** say how far (`2 of 5`) and the next step, and go in the journal (kind `destiny`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -933,6 +949,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Walking in one go, followers drawn and lighting the way, plurals (version 28) | `tests/walk.test.ts` | you change how a walk chooses its way or where it stops, who walks with the player, or how names are matched |
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Smoother play: loops, live odds, hazard ways out, courtship | `tests/flow40.test.ts` | you add an offer that walks, or change how fights are weighed |
+| Tidier play: busy hands, fines, jobs, letters, boats, destiny steps | `tests/tidy41.test.ts` | you change how jobs are offered, warned or ended |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
