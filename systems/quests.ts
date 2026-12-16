@@ -12,6 +12,7 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
+import { NEXT_V, nextHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -412,6 +413,12 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   if (c.pos()[2] !== 0) return null;
   const q = [...mine(c)].reverse().find((r) => r.state === 'open' && (r.following ? r.home : r.target));
   if (!q) return null;
+  // version 33: something seen that is to be told back (a place looked into, terms heard) leads home
+  if (c.version >= NEXT_V && told(q)) {
+    const [x, y] = xyz(c.key()), [hx, hy] = xyz(q.home);
+    if (c.key() === q.home || Math.max(Math.abs(hx - x), Math.abs(hy - y)) > POINT_RANGE * 2) return null;
+    return { q, escort: false, at: q.home, label: q.actorName.split(' ')[0]! + '\'s home' };
+  }
   // version 27: someone you escort is taken where they are going (the target), not back home
   const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
   const at = q.following && !escort ? q.home : q.target!;
@@ -453,10 +460,31 @@ function questWay(c: GameContext): Line[] {
   const w = questAim(c);
   if (!w) return [];
   const { q, escort, at } = w;
-  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following ? 'aim.home' : 'aim.quest')?.options[0];
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', escort ? 'aim.escort' : q.following || (c.version >= NEXT_V && told(q)) ? 'aim.home' : 'aim.quest')?.options[0];
   if (!ph) return [];
   const place = (q.targetName ?? '').split('|')[1] ?? '';
-  return [{ t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) }, ...stepTo(c, w.label, at)];
+  const line: Line = { t: 'dim', s: ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) };
+  // version 33: once you have found someone held, or a thing kept, at a lair you couldn't clear, the way is still said
+  // but no longer offered as the next step at every place, so a player can go and grow stronger
+  if (c.version >= NEXT_V && q.progress && (q.type === 'rescue' || q.type === 'recover')) return [line];
+  // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
+  if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
+  if (c.version >= NEXT_V && parked(c, q.target)) return [line];
+  // version 33: the creature this trouble is about is right here: the next step is to deal with it, not to walk on
+  if (c.version >= NEXT_V && q.creature && c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.id === q.creature)) return [line];
+  // version 33: something below ground (a dungeon's level) is reached by its way down: the step leads there
+  const [tx, ty, tz] = xyz(at);
+  if (c.version >= NEXT_V && tz < 0) {
+    const D = c.world.dungeons.inRegion(...c.world.regionCoords(tx, ty));
+    if (D) {
+      const [x, y] = xyz(c.key());
+      // it is dark below: without a light of your own the way is said, but not offered as a step
+      if (!lampIn(c)) return [line, { t: 'dim', s: 'It is ' + where(c, c.key(), D.x + ',' + D.y + ',0').replace(/^right here$/, 'below here') + ', down in the dark: you will want a light first. Outfitters in towns sell one.' }];
+      if (x === D.x && y === D.y) return [line, { t: 'suggest', s: 'The way down is here. You could try: go down.', opts: ['go down'] }];
+      return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0')];
+    }
+  }
+  return [line, ...stepTo(c, w.label, at)];
 }
 
 /** The person someone pointed you to, while the way to them is shown (version 26). Reads only. */
@@ -789,3 +817,57 @@ export const questsSystem: System = {
 
 /** A person with an open need is caught up in the world's events (engine/tiers.ts). */
 tierHooks.push((c, a) => needOf(c, a) !== null);
+
+// version 33: at the lair a trouble is about, with nothing there now, waiting for it to come back is the next move
+/** A need whose work is done where it was, and now only to be told back at home. */
+const told = (q: QuestRecord) => (q.type === 'investigate' || q.type === 'negotiate') && (q.progress ?? 0) >= 1;
+
+/** Version 33: the player carries a light they can use below ground (a lamp, something lit, or a torch and a way to light it). */
+function lampIn(c: GameContext): boolean {
+  const inv = c.inventory(), fire = inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'));
+  return inv.some((o) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire') || (o.tags.includes('torch') && fire));
+}
+
+/** Version 33: a trouble's place the player found too hard to face for now (set by combat's offer), for PARK_TURNS turns. */
+export const PARK_TURNS = 40;
+const parked = (c: GameContext, at?: string) => !!at && c.player.parked?.[0] === at && c.player.turn - c.player.parked[1] < PARK_TURNS;
+
+// version 33: back with news for the one who asked: tell them
+nextHooks.push((c) => {
+  if (c.version < NEXT_V) return null;
+  const a = c.actorHere();
+  const q = a && (c.player.quests ?? []).find((r) => r.state === 'open' && r.actor === a.id && told(r));
+  if (!a || !q) return null;
+  const name = a.name.split(/[ ,]/)[0]!;
+  return { cmd: 'talk to ' + name.toLowerCase(), keep: true, say: name + ' is waiting to hear what you found. You could try: talk to ' + name.toLowerCase() + '.' };
+});
+
+// version 33: a trouble taken on comes before landmarks and wandering: the way to it, in one go
+nextHooks.push((c) => {
+  if (c.version < NEXT_V) return null;
+  const w = questAim(c);
+  if (!w || parked(c, w.q.target)) return null;
+  const cmd = 'travel to ' + w.label.toLowerCase();
+  // the walk just stopped short (something in the way): one step on toward it, so the player meets what stopped them
+  if ((c.player.recent ?? []).slice(-1)[0] === cmd && w.at !== c.key()) {
+    const [tx, ty] = xyz(w.at), d = wayToward(c.world, ...c.pos(), tx, ty);
+    const dir = d && ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d];
+    if (dir) return { cmd: 'go ' + dir, keep: true, say: 'The way to ' + w.label + ' goes on to the ' + dir + '. You could try: go ' + dir + '.' };
+    // no way on from here (water, a cliff): leave it a while rather than walk back and try again
+    c.player.parked = [w.q.target ?? w.at, c.player.turn];
+    return null;
+  }
+  // down in the dark with no light: the way is said (with where to get one), not offered as a walk
+  if (Number(w.at.split(',')[2]) < 0 && !lampIn(c)) return null;
+  return { cmd, about: 'quest:' + w.at, say: cap(w.label) + ' lies ' + where(c, c.key(), w.at) + '. You could try: ' + cmd + '.' };
+});
+
+nextHooks.push((c) => {
+  if (c.version < NEXT_V) return null;
+  const q = (c.player.quests ?? []).find((r) => r.state === 'open' && !r.following && r.creature && r.target === c.key() && !(r.type === 'cull' && (r.progress ?? 0) >= 1));
+  if (!q || parked(c, q.target) || c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.id === q.creature)) return null;
+  // waited a while and nothing came: go about other things and come back later
+  if ((c.player.recent ?? []).filter((x) => x === 'wait' || x === 'z').length >= 4) { c.player.parked = [c.key(), c.player.turn]; return null; }
+  const C = c.registry.get<CreatureDef>('creatures', q.creature!);
+  return { cmd: 'wait', keep: true, say: 'Nothing is at the lair just now; ' + (C ? (C.plural ?? C.word + 's') : 'whatever lives here') + ' will be back. You could try: wait.' };
+});

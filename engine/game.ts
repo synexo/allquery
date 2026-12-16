@@ -15,6 +15,7 @@ import type { Registry } from './packs.js';
 import { CODE_GENERATOR_VERSION } from './version.js';
 import { combineSystems, handlerFor, type Line, type System } from './systems.js';
 import { guideAfter } from './guide.js';
+import { offerNext, noteDone, noteLooked, noteTalked } from './next.js';
 import { advise } from './advisor.js';
 import { an, cap, compass, list, plural, things } from './text.js';
 import { h32, type Rng } from './hash.js';
@@ -70,6 +71,23 @@ export interface Player extends Life {
   /** Stage 7: when this player last struck or was struck by another player (clock ms). */
   pvpAt?: number;
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
+  /** Version 33: the last few commands, and things examined (engine/next.ts: never offer what was just done). */
+  recent?: string[];
+  looked?: string[];
+  talked?: string[];
+  /** The last rooms stood in, and places the offers gave up on (no way there from here). */
+  trail?: string[];
+  gaveUp?: string[];
+  path?: string[];
+  /** Version 33: the commands offered in the last hundred turns (blank where taken), and the place the long way to was last said (with the turn). */
+  offered?: string[];
+  /** Version 33: the reasons given with the last offers (so one isn't said over and over). */
+  lines?: string[];
+  aimed?: [string, number];
+  /** Version 33: a trouble's place found too hard for now, and the turn (systems/quests.ts PARK_TURNS). */
+  parked?: [string, number];
+  /** Version 33: ways from a room that refused a step just now (first letters of directions). */
+  shut?: [string, string[]];
   /** Version 32: the world day this player last worked for a wage (one day's work a day). */
   workedOn?: number;
   guide?: { done: string[]; shown: number; last: number; off?: boolean; steered?: string[]; readAt?: { x: number; y: number; z: number; name: string }; back?: string; told?: Record<string, number> };
@@ -699,10 +717,12 @@ export function createGame(save: Save, opts: GameOptions) {
         player.turn++;
         if (version >= 2) out.push(...guideAfter(ctx, 'look', out));
         tidy(out);
+        offerNext(ctx, null, out);
         return { lines: out, queries: Q };
       }
     }
     out.push(...liveEvents());
+    let lastIntent: Intent | null = null;
     for (const p of parsed.slice(0, 5)) {
       if (!isError(p) && !p.meta && frozen() && !FROZEN_VERBS.has(p.verb)) {
         out.push({ t: 'dim', s: 'The world holds you still for a moment while its keepers look into something. You can look around, but not act.' });
@@ -718,6 +738,10 @@ export function createGame(save: Save, opts: GameOptions) {
       const self0 = version >= FIT_V && player.body ? selfNow() : null;
       const res = act(p);
       out = out.concat(res);
+      lastIntent = p;
+      noteDone(ctx, p.raw);
+      noteLooked(ctx, p);
+      noteTalked(ctx, p);
       if (version >= 2) out.push(...advise(ctx, p.raw, { intent: p, result: res }));
       player.turn++;
       if (version >= 3 && !TIMELESS.has(p.verb)) for (const sys of opts.systems) out.push(...(sys.tick?.(ctx) ?? []));
@@ -738,6 +762,8 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 32: "a useful scrap", not "an useful scrap"
     // and "two pieces of driftwood", not "two driftwoods"
     tidy(out);
+    // version 33: always at least one tap
+    offerNext(ctx, lastIntent, out);
     // version 30: a line of prose starts with a capital ("A rowboat costs …", not "a rowboat costs …")
     if (version >= FIT_V && !/^\s*(?:help|commands|\?)/i.test(input)) for (const l of out) if ((l.t === 'text' || l.t === 'dim' || l.t === 'hint' || l.t === 'event') && typeof l.s === 'string' && /^[a-z][^<]* [^<]*[.!?]$/.test(l.s)) l.s = cap(l.s);
     return { lines: out, queries: Q };

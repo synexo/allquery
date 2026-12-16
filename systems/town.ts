@@ -28,6 +28,7 @@ import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, tariff } from './society.js';
 import { v3 } from './survival.js';
+import { nextHooks, NEXT_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
@@ -317,3 +318,10 @@ export const townSystem: System = {
   description: 'Shops as people with tills and weekly stock, teachers, and opinions (stage 3).',
   actions: { wares: (c) => wares(c), buy, sell, train },
 };
+
+// version 33: someone who keeps a shop: seeing the wares is a natural next move (engine/next.ts)
+nextHooks.push((c) => {
+  if (c.version < NEXT_V) return null;
+  const a = c.actorHere();
+  return a && shopOf(c, a) ? { cmd: 'wares' } : null;
+});

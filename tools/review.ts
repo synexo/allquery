@@ -183,7 +183,7 @@ export const CHECKS: Check[] = [
         if (!around || !key || !pre.length) continue;
         const grid = gridAround(pre), words = wordsAround(around), k = keyOf(key);
         if (!grid) continue;
-        const wrong = Object.entries(grid).filter(([w, g]) => g.trim() && words[w] && !(k.get(g) ?? '').split(' or ').some((l) => words[w]!.includes(l) || l.includes(words[w]!)));
+        const wrong = Object.entries(grid).filter(([w, g]) => g.trim() && words[w] && !(/^more of /.test(words[w]!) && /settlement|town|street/.test(k.get(g) ?? '')) && !(k.get(g) ?? '').split(' or ').some((l) => words[w]!.includes(l) || l.includes(words[w]!)));
         if (wrong.length) out.push({ check: 'map-words', owner: 'game', turn: s.no(t), count: 1, say: `The map draws ${wrong.map(([w, g]) => `${k.get(g) ?? g} (${g}) to the ${w}`).join(', ')}, but the line under it says ${wrong.map(([w]) => `${words[w]} to the ${w}`).join(', ')}.` });
       }
       return merge(out);
@@ -336,7 +336,8 @@ export const CHECKS: Check[] = [
           if (seen.has(c.kind)) continue;
           seen.add(c.kind);
           const p = s.kit.at(sc!.v).creaturePart(c.kind, c.tags);
-          const others = (p.kinds ?? []).filter((k) => k !== c.kind);
+          // another kind counts only if it is still drawn by this part (a later part of its own takes it away)
+          const others = (p.kinds ?? []).filter((k) => k !== c.kind && s.kit.at(sc!.v).creaturePart(k, []).id === p.id);
           if (!p.kinds?.includes(c.kind)) out.push({ check: 'creature-picture', owner: 'game', turn: s.no(t), count: 1, say: `The ${c.kind} has no picture of its own: it is drawn as "${p.id}".` });
           else if (others.length) out.push({ check: 'creature-picture', owner: 'game', turn: s.no(t), count: 1, say: `The ${c.kind} is drawn with the same shape as ${others.join(', ')}.` });
         }
@@ -555,10 +556,12 @@ export const CHECKS: Check[] = [
     id: 'nag', since: 6, about: 'The same tip or reminder doesn\'t come back again and again: no line of advice shown more than four times.',
     run(s) {
       const seen = new Map<string, { n: number; at: number }>();
-      for (const t of s.turns) for (const m of t.result.messages) if (m.kind === 'text' && (m.style === 'hint' || m.style === 'suggest' || m.style === 'dim') && /\b(?:try|could|reflection|tip)\b/i.test(m.text)) {
+      // a bare tap the player took next ("You could try: attack rat." through a fight) is a button, not a nag
+      const tookBare = (t: Turn, m: { text: string; options?: string[] }) => /^You could try: [^.]+\.$/.test(m.text) && !!m.options?.length && norm(s.turns[s.turns.indexOf(t) + 1]?.input ?? '') === norm(m.options[0]!);
+      for (const t of s.turns) for (const m of t.result.messages) if (m.kind === 'text' && (m.style === 'hint' || m.style === 'suggest' || m.style === 'dim') && /\b(?:try|could|reflection|tip)\b/i.test(m.text) && !tookBare(t, m)) {
         const e = seen.get(m.text) ?? { n: 0, at: s.no(t) }; e.n++; seen.set(m.text, e);
       }
-      const worst = [...seen.entries()].filter(([x]) => !/^You could try: go [nsewud]\b/.test(x)).sort((a, b) => b[1].n - a[1].n)[0];
+      const worst = [...seen.entries()].filter(([x]) => !/^You could try: go (?:north|south|east|west|up|down|[nsewud])\b/.test(x)).sort((a, b) => b[1].n - a[1].n)[0];
       return worst && worst[1].n > 4 ? [{ check: 'nag', owner: 'game', turn: worst[1].at, count: worst[1].n, say: `"${worst[0].slice(0, 70)}" shows ${worst[1].n} times.` }] : [];
     },
   },
@@ -712,14 +715,23 @@ export const CHECKS: Check[] = [
   {
     id: 'out-of-season', since: 8, about: 'Words about gulls and salt wind come only by water; new growth and green things not on snow or in dry scrub; leaves turning only in autumn.',
     run(s) {
-      const bad = s.turns.filter((t) => {
+      // the game lets the sea be heard a step from it: water walked by within two turns of the room counts as near
+      const wet = (i: number) => s.turns.slice(Math.max(0, i - 2), i + 3).some((u) => { const b = s.scene(u); return !!b && b.z === 0 && ['shore', 'lake', 'marsh'].includes(b.biome); });
+      const bad = s.turns.filter((t, i) => {
         const sc = s.scene(t), a = s.texts(t, 'text').join(' ');
         if (!sc || sc.z !== 0) return false;
-        if (!['shore', 'lake', 'marsh'].includes(sc.biome) && /\bgulls\b|salt wind|tideline/i.test(a)) return true;
+        if (!wet(i) && /\bgulls\b|salt wind|tideline/i.test(a)) return true;
         if (['snow', 'scrub'].includes(sc.biome) && /new growth|green things|green and heavy/i.test(a)) return true;
         return false;
       });
       return bad.length >= 2 ? [{ check: 'out-of-season', owner: 'game', turn: s.no(bad[0]!), count: bad.length, say: `${plural(bad.length, 'room')} speak of gulls far from water, or new growth on snow or dry ground.` }] : [];
+    },
+  },
+  {
+    id: 'no-tap', since: 9, about: 'Every turn offers at least one command to tap (version 33): a player who only taps can always go on.',
+    run(s) {
+      const bad = s.turns.filter((t) => t.n > 0 && !t.result.messages.some((m) => m.kind === 'text' && !!m.options?.length));
+      return bad.length ? [{ check: 'no-tap', owner: 'game', turn: s.no(bad[0]!), count: bad.length, say: `${plural(bad.length, 'turn')} offered nothing to tap, after "${bad[0]!.input}".` }] : [];
     },
   },
   {
@@ -840,6 +852,13 @@ export function steadiness(sets: Reviewed[][]): string {
   const L = ['## Over more runs', '', `Each sample played ${sets.length} times with different bot seeds (${runs.length} runs): how many runs each check flags. One run moves a lot when the bot changes; this is the steadier measure.`, '', '| Check | Runs flagged |', '|---|---|'];
   for (const c of CHECKS) L.push(`| ${c.id} | ${runs.filter((r) => r.findings.some((f) => f.check === c.id)).length} of ${runs.length} |`);
   const sum = (k: keyof Measures) => runs.reduce((a, r) => a + r.measures[k], 0);
+  // round 9: the same count for each sample, so a change between builds can be traced to the page it came from
+  const slugs = [...new Set(runs.map((r) => r.slug))];
+  L.push('', '### By sample', '', '| Check | ' + slugs.join(' | ') + ' |', '|---|' + slugs.map(() => '---|').join(''));
+  for (const c of CHECKS) {
+    const n = slugs.map((sl) => runs.filter((r) => r.slug === sl && r.findings.some((f) => f.check === c.id)).length);
+    if (n.some(Boolean)) L.push(`| ${c.id} | ${n.join(' | ')} |`);
+  }
   L.push('', `On average a run shows ${(sum('fights') / runs.length).toFixed(1)} fight turns, ${(sum('spoke') / runs.length).toFixed(1)} spoken lines, ${(sum('took') / runs.length).toFixed(1)} things taken, ${(sum('fumbles') / runs.length).toFixed(1)} fumbles and ${Math.round((100 * sum('steps')) / Math.max(1, sum('turns')))}% steps, with ${(sum('walks') / runs.length).toFixed(1)} walks.`);
   return L.join('\n') + '\n';
 }

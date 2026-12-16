@@ -2,7 +2,7 @@
 
 # Art parts
 
-Kind `parts`: 389 entries. [All kinds](README.md).
+Kind `parts`: 412 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -15,6 +15,7 @@ Kind `parts`: 389 entries. [All kinds](README.md).
 | `packs/parts/v20-provisions.json` | v20 | 1 | Pictures for provisions (version 20): a leather waterskin, round with a stopper. |
 | `packs/parts/v27-creatures.json` | v27 | 4 | Version 27: small animals and deer drawn as themselves, not as one shared shape: a hare with long ears, a rat with its tail, a deer with antlers, a beetle with its legs. |
 | `packs/parts/v30-motifs.json` | v30 | 27 | Version 30: what the room's own words name (gulls, gorse, a heron, a faint path, mist), drawn into the picture so the picture shows what the words say. |
+| `packs/parts/v33-creatures.json` | v33 | 23 | Version 33: creatures that were drawn as a stand-in or a borrowed shape get pictures of their own: a harpy with spread wings, a sabre-cat with its fangs, a rattler coiled, a glass scorpion with its tail raised, an ox with its horns, a crowned barrow-king, and the rest. |
 | `packs/parts/v5-alchemy.json` | v5 | 20 | Pictures for alchemy (version 5): ingredients, a bottle shape for each brew in all its styles, and the recipe card. |
 | `packs/parts/v5-lore.json` | v5 | 10 | Pictures for lore (version 5): the artifacts, the marked stone and turned earth that are clues to them, works of art in towns and festival bunting. |
 | `packs/parts/v5-making.json` | v5 | 29 | Pictures for building, farming, travel and disasters (version 5). |
@@ -67,31 +68,54 @@ Kind `parts`: 389 entries. [All kinds](README.md).
 | `body:rags` |  | v4 |
 | `body:robe` |  | v4 |
 | `creature:automaton` |  | v5 |
+| `creature:barrow-king` |  | v33 |
 | `creature:bats` |  | v4 |
 | `creature:bear` |  | v4 |
 | `creature:beetle` |  | v27 |
 | `creature:behemoth` |  | v4 |
 | `creature:bird` |  | v4 |
+| `creature:black-dog` |  | v33 |
 | `creature:boar` |  | v4 |
+| `creature:bog-lurker` |  | v33 |
 | `creature:bull` |  | v5 |
+| `creature:compliance-drone` |  | v33 |
 | `creature:crab` |  | v4 |
 | `creature:crawler` |  | v5 |
+| `creature:cyber-psycho` |  | v33 |
 | `creature:deer` |  | v27 |
 | `creature:drone` |  | v5 |
+| `creature:drowned-sailor` |  | v33 |
 | `creature:ghost` |  | v5 |
+| `creature:ghoul` |  | v33 |
 | `creature:giant` |  | v4 |
+| `creature:glass-scorpion` |  | v33 |
+| `creature:glow-roach` |  | v33 |
+| `creature:goat` |  | v33 |
+| `creature:great-elk` |  | v33 |
 | `creature:hare` |  | v27 |
+| `creature:harpy` |  | v33 |
 | `creature:hound` |  | v5 |
 | `creature:humanoid` |  | v4 |
+| `creature:mutant-brute` |  | v33 |
+| `creature:ox` |  | v33 |
 | `creature:quadruped` |  | v4 |
+| `creature:raider` |  | v33 |
 | `creature:rat` |  | v27 |
+| `creature:rattler` |  | v33 |
+| `creature:rewilded-bear` |  | v33 |
+| `creature:sabre-cat` |  | v33 |
 | `creature:serpent` |  | v5 |
+| `creature:serpent-man` |  | v33 |
 | `creature:small` |  | v4 |
 | `creature:spider` |  | v4 |
+| `creature:vault-horror` |  | v33 |
+| `creature:void-raider` |  | v33 |
+| `creature:war-frame` |  | v33 |
 | `creature:wendigo` |  | v5 |
 | `creature:wisp` |  | v4 |
 | `creature:wolf` |  | v4 |
 | `creature:wyvern` |  | v4 |
+| `creature:xeno-stalker` |  | v33 |
 | `fixture:anvil` |  | v4 |
 | `fixture:arch` |  | v5 |
 | `fixture:armoury` |  | v5 |

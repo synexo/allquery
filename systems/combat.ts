@@ -30,6 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
+import { NEXT_V, dangerHooks, nextHooks } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -391,6 +392,41 @@ export function sizeUp(c: GameContext, k: Creature): string | null {
   }
   return line + (k.def.behaviour === 'wary' ? ' ' + (c.registry.get<PhraseDef>('phrases', 'size.wary')?.options[0] ?? '') : '');
 }
+
+// version 33: a creature that would stand and fight, and that the player would likely beat, is a next move, said with
+// how it would go (never wary prey, which runs, and never a tame one; never another player: those are not creatures)
+// version 33: something is fighting you and you are losing, or badly hurt: the offer is to get away
+dangerHooks.push((c) => {
+  if (c.version < NEXT_V || !c.player.body) return null;
+  const hurt = c.player.body.hp * 3 <= limits(c).hp;
+  for (const k of creaturesHere(c)) {
+    // only something at you now: a predator that hasn't turned on you yet is weighed by the offer to fight, not fled
+    const at = c.store.prop(k.id, 'angry') === c.player.id;
+    if (!at && !(hurt && k.def.behaviour === 'predator')) continue;
+    const w = odds(c, k);
+    if (hurt || (w !== null && w < 0.6)) return { cmd: 'flee', keep: true, say: 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
+    // a fight you can win, still going: the tap is to keep at it, not to look at the flowers
+    if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: w >= 0.9 ? 'you should win' : 'a fair match, it could hurt you' };
+  }
+  return null;
+});
+
+nextHooks.push((c) => {
+  if (c.version < NEXT_V || c.lightHere() === 'dark') return null;
+  for (const k of creaturesHere(c)) {
+    if (k.def.behaviour === 'tame' || k.def.behaviour === 'curious') continue;
+    const w = odds(c, k);
+    // game that runs from you is a hunt, offered only when it is surely yours (food, and a hide to sell)
+    if (k.def.behaviour === 'wary') { if (w !== null && w >= 0.9) return { cmd: 'attack ' + k.def.word, note: 'you should win, if it doesn\'t run' }; continue; }
+    // a creature a trouble you took on is about (a cull, someone taken, a thing to recover) is worth a harder fight, said plainly
+    const held = (c.player.quests ?? []).some((q) => q.state === 'open' && !q.following && q.creature === k.def.id);
+    // too hard even for a trouble taken on: leave it be for a while, rather than be led back to it again and again
+    if (held && w !== null && w < 0.3) c.player.parked = [c.key(), c.player.turn];
+    if (w === null || w < (held ? 0.3 : 0.6)) continue;
+    return { cmd: 'attack ' + k.def.word, keep: held, note: w >= 0.9 ? 'you should win' : w >= 0.6 ? 'a fair match, it could hurt you' : 'a hard fight, it could kill you' };
+  }
+  return null;
+});
 
 /** Version 32: "watches you from between the trees" out on open ground loses the trees. */
 function hereLine(c: GameContext, s: string): string {

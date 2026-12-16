@@ -544,6 +544,8 @@ const NOT_HEEDED = /^(?:help|reset|seed\b|hints off|quit|erase)/;
  * game just refused. Everything else is the bot's own choice.
  */
 /** A bot that heeds the game's cues. `hunt` is how often it goes for prey the game calls easy (round 8: only a fighter hunts by habit). */
+/** The lines version 33 adds when nothing else offers a tap (packs/text/next-v33.json). */
+const NEXT_LINE = /^(?:You could try: |You haven't been |The way to .*You could try: |.* someone you haven't spoken to\.|Without a light there is little)/;
 export function heeding(bot: Bot, hunt = 0.75): Bot {
   return (s) => {
     const msgs = s.last?.messages ?? [];
@@ -555,7 +557,8 @@ export function heeding(bot: Bot, hunt = 0.75): Bot {
     const at = msgs.find((m) => m.kind === 'text' && m.style === 'title');
     if (at?.kind === 'text' && memo.refRoom !== at.text) { memo.refRoom = at.text; delete memo.refused; }
     if (/surely kill you|far too strong|too strong for you|hurt you badly/.test(all)) memo.lastWarn = all.match(/[^.\n]*(?:surely kill you|far too strong|too strong for you|hurt you badly)[^.\n]*/)![0]; else if (at?.kind === 'text') delete memo.lastWarn;
-    if (memo.sent && REFUSED.test(all)) memo.refused = [...list('refused').slice(-15), memo.sent].join('|');
+    // a walk stopped before its first step (something just ahead) is as good as refused here: a person does something else
+    if (memo.sent && (REFUSED.test(all) || (/^travel to /.test(memo.sent) && /^You stop: /m.test(all) && !/^You walk /m.test(all)))) memo.refused = [...list('refused').slice(-15), memo.sent].join('|');
     const no = new Set(list('refused'));
     const send = (c: string, heeded = false) => {
       if (heeded) { done.add(c); memo.heeded = [...done].slice(-40).join('|'); }
@@ -603,9 +606,9 @@ export function heeding(bot: Bot, hunt = 0.75): Bot {
     const back0 = { n: 's', s: 'n', e: 'w', w: 'e', u: 'd', d: 'u', north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' } as Record<string, string>;
     // (underground, the way out is up: a person in the dark climbs out rather than pace between two dark rooms)
     const up = s.exits.find((x) => x === 'u' || x === 'up');
-    if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && up && !/light/.test(memo.carrying ?? '') && s.r() < 0.85) { memo.went = up; return send('go ' + up); }
+    if (memo.sent?.startsWith('go ') && /too dark to (?:see|make)/.test(all) && up && !/dusk|night|stars|the sky|light is failing/i.test(all) && !/light/.test(memo.carrying ?? '') && s.r() < 0.85) { memo.went = up; return send('go ' + up); }
     // version 28: lost in the dark, a person heads for the lit streets of a town they know
-    const lit = /You could try: (travel to [a-z' -]+?), where the streets are lit/m.exec(all);
+    const lit = /You could try: (travel to [a-z' -]+?), where the streets are lit/im.exec(all);
     if (lit && s.r() < 0.85) return send(lit[1]!.toLowerCase());
     // turning back once; a second dark room the other way means pacing, so not again straight away
     if (memo.sent?.startsWith('go ') && memo.turned !== memo.sent && /too dark to (?:see|make)/.test(all) && memo.went && s.exits.includes(back0[memo.went]!) && !/light/.test(memo.carrying ?? '') && s.r() < 0.8) {
@@ -637,6 +640,8 @@ export function heeding(bot: Bot, hunt = 0.75): Bot {
     if (prey && ahead && !/hurt|wounded|bleeding|quick to run/.test(all) && s.r() < 0.8 * hunt) { const d = DIR_OF[ahead[1]!]; if (d && s.exits.includes(d)) { memo.chase = prey[1]!; return send('go ' + d); } }
     // round 8: prey the game says runs from a blade is left alone, mostly
     if (prey && !ahead && !done.has('hunt:' + memo.room) && !/hurt|wounded|bleeding/.test(all) && s.r() < (/quick to run/.test(all) ? hunt / 4 : hunt)) { done.add('hunt:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('attack ' + prey[1]!); }
+    // offered a trouble to take on (version 33 offers accept as a tap, not a line to type): a newcomer mostly does
+    if (opts.includes('accept') && !done.has('accept:' + memo.room) && s.r() < 0.9) { done.add('accept:' + memo.room); memo.heeded = [...done].slice(-40).join('|'); return send('accept'); }
     // someone pointed the way to a person with a trouble (version 26): most players take the step
     // version 28: where a letter or terms were meant for, a person does what the game says to do there
     const there = /is here\. You could try: ((?:give [a-z' -]+ to|talk to) [a-z'-]+)/m.exec(all);
@@ -661,7 +666,9 @@ export function heeding(bot: Bot, hunt = 0.75): Bot {
     }
     // a suggestion, now and then
     const fresh = opts.filter((o) => !done.has(o) && !no.has(o) && !/^(?:keep my look|change my )/.test(o));
-    if (fresh.length && s.r() < 0.5) { const safe = fresh.filter((o) => !(afraid && /^travel to /.test(o))); if (safe.length) return send(pick(s.r, safe), true); }
+    // version 33 offers something after every turn; a player with aims of their own takes those general offers less often
+    const general = msgs.some((m) => m.kind === 'text' && !!m.options?.length && NEXT_LINE.test(m.text));
+    if (fresh.length && s.r() < (general ? 0.15 : 0.5)) { const safe = fresh.filter((o) => !(afraid && /^travel to /.test(o))); if (safe.length) return send(pick(s.r, safe), true); }
     // a person only reads, takes, eats or examines what they have seen here or carry
     const known = new Set([...list('fulls'), ...list('held')].map((f) => f.split(' ').pop()!));
     const unseen = (x: string) => { if (/^(?:hack|feed|dismiss|tame|light|ride|read|take|examine)$/.test(x)) return msgs.length > 0; const m = /^(?:read|take|examine|eat|fill|memorise|drink from|open|hack|light) (?:the )?([a-z -]+)$/.exec(x); return !!m && msgs.length > 0 && !known.has(m[1]!.split(' ').pop()!) && !known.has(m[1]!.split(' ').pop()!.replace(/s$/, '')); };
@@ -684,7 +691,7 @@ export function heeding(bot: Bot, hunt = 0.75): Bot {
       const ways = sign[1]!.split(/, | and /), dir = short[go0[1]!] ?? go0[1]!;
       if (ways.includes(dir)) {
         const other = s.exits.filter((x) => !ways.includes(short[x] ?? x));
-        if (other.length && s.r() < 0.6) c = 'go ' + pick(s.r, other);
+        if (other.length && s.r() < 0.85) c = 'go ' + pick(s.r, other);
         else memo.searchNext = '1';
       }
     }
@@ -718,7 +725,20 @@ export function heeding(bot: Bot, hunt = 0.75): Bot {
   };
 }
 
-export const BOTS: Record<string, Bot> = { explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver, adventurer };
+/**
+ * The tapper (version 33): never types. It taps what the game offers, the newest offer most of the time and another
+ * now and then, and looks around when nothing is offered (which the review counts as a turn with no tap). It shows
+ * whether the game can be played by tapping alone.
+ */
+const tapper: Bot = (s) => {
+  const offers = (s.last?.messages ?? []).flatMap((m) => (m.kind === 'text' && m.options?.length ? [m.options] : []));
+  if (!offers.length) return 'look';
+  const all = offers.flat();
+  if (all.length > 1 && s.r() < 0.2) return pick(s.r, all);
+  return offers[offers.length - 1]![0]!;
+};
+
+export const BOTS: Record<string, Bot> = { tapper, explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver, adventurer };
 
 export interface SimOptions {
   registry: Registry;
@@ -903,7 +923,7 @@ function opsOf(save: Save | null): Record<string, number> {
 export async function simulate(o: SimOptions): Promise<SimReport> {
   const failures: string[] = [];
   const fail = (m: string) => { if (failures.length < 50) failures.push(m); };
-  const bot = BOTS[o.bot] && o.heed ? heeding(BOTS[o.bot]!, /^(?:fighter|adventurer|delver|keeper)$/.test(o.bot) ? 0.75 : 0.45) : BOTS[o.bot];
+  const bot = BOTS[o.bot] && o.heed && o.bot !== 'tapper' ? heeding(BOTS[o.bot]!, /^(?:fighter|adventurer|delver|keeper)$/.test(o.bot) ? 0.75 : 0.45) : BOTS[o.bot];
   if (!bot) throw new Error('No bot "' + o.bot + '". Bots: ' + Object.keys(BOTS).join(', '));
   const state: BotState = { turn: 0, last: null, nouns: [], exits: [], r: rng(o.botSeed ?? h32(o.seed + o.bot)), verbs: o.registry.all<VerbDef>('verbs'), memo: {}, hazards: hazardWords(o.registry) };
   const clock = manualClock();

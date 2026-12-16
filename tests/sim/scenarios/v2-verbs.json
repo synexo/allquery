@@ -17,7 +17,7 @@
     { "send": "peek", "expect": ["I don't know the word \"peek\"."] },
     { "send": "nroth", "expect": ["Did you mean NORTH?", "You could try: go north."] },
     { "send": "tkae flint", "expect": ["You could try: take the flint"] },
-    { "send": "take dragon", "expect": ["You see no dragon here."], "expectNot": ["You could try"] },
+    { "send": "take dragon", "expect": ["You see no dragon here."], "expectNot": ["You could try: take"] },
     { "send": "hints off", "expect": ["Hints are off."] },
     { "send": "map", "expect": ["Around you:", "# a settlement"] },
     { "send": "hints on", "expect": ["Hints are on."] }

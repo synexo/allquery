@@ -1,0 +1,350 @@
+/**
+ * Always a tap (generator version 33, review round 9).
+ *
+ * After every turn, the game offers at least one reasonable next command a player can tap, so that the whole game can
+ * be played by tapping and a newcomer learns what can be done. It doesn't have to be the best move, only a sensible
+ * one. When the turn already offers taps (a quest step, a way on, a near miss), nothing is added. Otherwise, first
+ * match wins:
+ *
+ * 1. what the game just told you to try ("Try read note."): the line it is on gets the tap, and nothing is added;
+ * 2. the natural next move from the last one (take what you examined, read what you picked up), or what a system
+ *    offers through `nextHooks` (eat when hungry, an easy hunt, a shop's wares), each saying what it risks;
+ * 3. something here worth a look: someone to talk to, a thing not yet examined;
+ * 4. a way toward somewhere more interesting: the nearest town, landmark or way down not yet visited;
+ * 5. a way not yet walked, and failing that any open way.
+ *
+ * It reads only: what it offers is a pure function of the room, the player and the turn, so a replay or another shard
+ * offers the same. It never offers something just done (the last few commands), never a fight with another player or
+ * an adventurer (it offers no fight but an easy hunt of a creature), and it points only at places the index names, as
+ * the guide does.
+ */
+import { wayToward, type GameContext } from './game.js';
+import type { Intent } from './grammar.js';
+import type { Line } from './systems.js';
+import { cap, compass, fill, step } from './text.js';
+import { h32 } from './hash.js';
+import { isIn } from './schedule.js';
+
+/** Rooms remembered for the walk: enough to work through a dungeon level. */
+export const TRAIL = 30;
+export const NEXT_V = 33;
+/** How many recent commands count as just done. */
+export const RECENT = 6;
+/** Index regions searched for somewhere to head for. */
+export const TOWARD_RAD = 2;
+
+/** One offer: the command, and the sentence it goes in (the command alone when none). `note` says what it risks, and an
+ * offer to fight or spend is made only with one. */
+export interface Offer { cmd: string; say?: string; note?: string; about?: string; /** offered however often: the work of a trouble taken on */ keep?: boolean }
+
+/** A system offers a natural next move here (step 2), given the last thing done. Must read only. */
+/** Offers that come before everything else: getting out of a fight going badly. */
+export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
+export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
+
+const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
+const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish']);
+
+const phrase = (c: GameContext, id: string): string | undefined => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
+
+/** The commands just typed, newest last (recorded by the game at version 33). */
+export function noteDone(c: GameContext, raw: string): void {
+  if (c.version < NEXT_V) return;
+  const r = (c.player.recent ??= []);
+  const w = raw.trim().toLowerCase();
+  r.push(w);
+  if (r.length > RECENT) r.splice(0, r.length - RECENT);
+  // an offer taken is not one passed over: only offers the player let go by make an offer stale
+  const o = c.player.offered;
+  if (o?.length && o[o.length - 1] === w) o[o.length - 1] = '+' + w;
+}
+
+/** Does this command parse into a real, acting command? */
+function parses(c: GameContext, cmd: string, risky = false): boolean {
+  const p = c.parser.parse(cmd)[0];
+  return !!p && !('error' in p) && !p.meta && (risky || !SKIP.has(p.verb));
+}
+
+const shutHere = (c: GameContext, d: string) => c.player.shut?.[0] === c.key() && c.player.shut[1].includes(d);
+const fresh = (c: GameContext, cmd: string) => !(c.player.recent ?? []).includes(cmd) || /^go /.test(cmd);
+/** Turns a trouble too hard for now is left before it is offered again (as quests' PARK_TURNS). */
+const PARK = 40;
+/** Offered three times in the last hundred turns and passed over each time: give the player something else to try. */
+const STALE = 3, WINDOW = 40, MEMORY = 100;
+const stale = (c: GameContext, cmd: string) => !/^go /.test(cmd) && (c.player.offered ?? []).filter((x) => x === cmd).length >= STALE;
+/** Shown four times in the last hundred turns, taken or not: a fifth time reads as nagging (not for a trouble's own work). */
+const often = (c: GameContext, cmd: string) => !/^go /.test(cmd) && (c.player.offered ?? []).filter((x) => x === cmd || x === '+' + cmd).length >= 4;
+function noteOffered(c: GameContext, cmd: string): void {
+  const o = (c.player.offered ??= []);
+  o.push(cmd);
+  if (o.length > MEMORY) o.splice(0, o.length - MEMORY);
+}
+
+/** Add a tap to the turn when it has none. */
+export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
+  if (c.version < NEXT_V || !c.player.pos) return;
+  const trail = (c.player.trail ??= []);
+  const moved = trail[trail.length - 1] !== c.key();
+  if (moved) { trail.push(c.key()); if (trail.length > TRAIL) trail.shift(); }
+  // a way that just refused a step (a locked door, a cliff) is not offered again from here
+  if (!moved && last?.verb === 'go' && last.object[0]) {
+    const d = last.object[0]!.charAt(0);
+    const shut = c.player.shut?.[0] === c.key() ? c.player.shut[1] : [];
+    if (!shut.includes(d)) c.player.shut = [c.key(), [...shut, d]];
+  }
+  // the way back: rooms walked through, with steps back taken off, so it always leads back the way you came
+  const path = (c.player.path ??= []);
+  if (path[path.length - 1] !== c.key()) {
+    if (path[path.length - 2] === c.key()) path.pop(); else { path.push(c.key()); if (path.length > 40) path.shift(); }
+  }
+  if (out.some((l) => l.opts?.length)) return;
+  // 1. what the game just said to try
+  for (const l of out) {
+    if (!['hint', 'text', 'dim', 'suggest', 'npc'].includes(l.t) || typeof l.s !== 'string') continue;
+    const m = /\b(?:[Tt]ry:?|[Tt]ype|[Yy]ou could try:?|for example) ([a-z][a-z' -]*?[a-z])(?=[.,!;:]|$| to | and | or | if )/.exec(l.s)
+      // a tip that names a command at its end: "See what you carry with inventory, or just i."
+      ?? (l.t === 'hint' ? /\bwith ([a-z]+)(?=[.,])/.exec(l.s) : null);
+    const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
+    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd)) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+  }
+  const o = pick(c, last);
+  if (!o) return;
+  noteOffered(c, o.cmd);
+  const ph = phrase(c, 'next.try') ?? 'You could try: {cmd}.';
+  // the long way to a place is said once; while the player keeps on toward it, just the step
+  const said = c.player.aimed, now = c.player.turn ?? 0;
+  const again = !!o.about && !!said && said[0] === o.about && now - said[1] < WINDOW;
+  if (o.about && !again) c.player.aimed = [o.about, now];
+  // a reason already given twice lately (a fight's odds, the dark, an unseen way) is not given again: just the tap
+  const lines = (c.player.lines ??= []);
+  const say = !again && o.say && lines.filter((x) => x === o.say).length < 2 ? o.say : null;
+  if (say) { lines.push(say); if (lines.length > 30) lines.splice(0, lines.length - 30); }
+  out.push({ t: 'suggest', s: say || fill(ph, { cmd: o.cmd + (o.note ? ' (' + o.note + ')' : '') }), opts: [o.cmd] });
+}
+
+function pick(c: GameContext, last: Intent | null): Offer | null {
+  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd);
+  for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
+  // below ground in the dark with nothing to light: back the way you came, toward daylight
+  if (c.pos()[2] < 0 && c.lightHere() === 'dark') {
+    const back = backWay(c);
+    if (back) return back;
+  }
+  // an offer that risks something (a fight, money) must say so: a hook's `note`
+  const dark = c.lightHere() === 'dark';
+  // 2. the natural next move
+  if (last && !dark) {
+    const named = (words: string[]) => c.scope().find(({ o }) => words.length && words.every((w) => o.name.toLowerCase().includes(w) || o.noun.includes(w)));
+    const it = named(last.object);
+    // take what you examined, unless you carry one like it already
+    if (it && (last.verb === 'examine' || last.verb === 'look') && it.o.portable && it.where !== 'inv' && !c.inventory().some((o) => o.kind === it.o.kind)) {
+      const o = { cmd: 'take ' + call(c, it.o) };
+      if (ok(o)) return o;
+    }
+    // writing on something you looked at, or just picked up: read it
+    if (it && it.o.readable && (last.verb === 'take' ? it.where === 'inv' : last.verb === 'examine' && (!it.o.portable || it.where === 'inv' || c.inventory().some((o) => o.kind === it.o.kind)))) {
+      const o = { cmd: 'read ' + call(c, it.o) };
+      if (ok(o)) return o;
+    }
+  }
+  // someone here not yet spoken to comes first: a person who was sent to them, or just met them, says hello
+  if (!dark) {
+    const a = c.actorHere();
+    if (a && !(c.player.talked ?? []).includes(a.id)) {
+      // by name, so talking to the next person is never taken for the talk just had
+      const o = { cmd: 'talk to ' + a.name.split(/[ ,]/)[0]!.toLowerCase() };
+      if (ok(o)) return o;
+    }
+  }
+  for (const h of nextHooks) { const o = h(c, last); if (ok(o)) return o; }
+  // 3. something here
+  const seen = (c.player.looked ??= []);
+  if (!dark) {
+    // a kind of thing not looked at yet (one feather is enough to know feathers), carryable first
+    const things = c.roomThings(c.key()).filter((t) => !seen.includes(t.kind));
+    const t = things.find((x) => x.portable) ?? things[0];
+    if (t) { const o = { cmd: 'examine ' + call(c, t) }; if (ok(o)) return o; }
+  }
+  // 4. toward somewhere more interesting
+  // (after dark with no light of your own, a sight is for the morning: not a walk out into the dark)
+  const toward = c.pos()[2] === 0 && c.lightHere(true) === 'dark' ? null : towardSomewhere(c);
+  if (ok(toward)) return toward;
+  // 5. a way not walked yet, else any open way
+  return wander(c);
+}
+
+/** Remember what was examined, so it isn't offered again. */
+export function noteLooked(c: GameContext, last: Intent | null): void {
+  if (c.version < NEXT_V || !last || !['examine', 'look', 'take', 'read'].includes(last.verb) || !last.object.length) return;
+  const it = c.scope().find(({ o }) => last.object.every((w) => o.name.toLowerCase().includes(w) || o.noun.includes(w)));
+  if (!it) return;
+  const s = (c.player.looked ??= []);
+  if (!s.includes(it.o.kind)) s.push(it.o.kind);
+  if (s.length > 60) s.splice(0, s.length - 60);
+}
+
+/** Remember who was talked to, so talking to them isn't offered again (version 33). */
+export function noteTalked(c: GameContext, last: Intent | null): void {
+  if (c.version < NEXT_V || !last || !['talk', 'ask', 'give', 'accept', 'work', 'wares', 'buy', 'sell', 'train'].includes(last.verb)) return;
+  const a = c.actorHere();
+  if (!a) return;
+  const t = (c.player.talked ??= []);
+  if (!t.includes(a.id)) t.push(a.id);
+  if (t.length > 40) t.splice(0, t.length - 40);
+}
+
+/** What to call a thing so the parser finds just it: its noun, or its adjective too when another thing shares the noun. */
+export function call(c: GameContext, t: { id: string; noun: string; adj: string }): string {
+  const same = c.scope().filter(({ o }) => o.noun === t.noun && o.id !== t.id);
+  return same.length && t.adj ? t.adj + ' ' + t.noun : t.noun;
+}
+
+/** Step 4: in a town, the nearest person not yet talked to; else the nearest town (when not in one), landmark or way
+ * down that this player hasn't stood at. */
+function towardSomewhere(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return null;
+  const inTown = !!c.world.room(x, y, z).settlement;
+  const st = inTown ? c.world.places.settlementAt(x, y)?.s : undefined;
+  if (st) {
+    let best: { name: string; d: number; cx: number; cy: number } | null = null;
+    for (const cell of st.cells) {
+      const [cx, cy] = cell.split(',').map(Number) as [number, number];
+      const rm = c.world.room(cx, cy, 0), a = rm.actor;
+      const d = Math.abs(cx - x) + Math.abs(cy - y);
+      // only someone who is in now
+      if (!a?.person || d === 0 || (c.player.talked ?? []).includes(a.id) || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+      if (!best || d < best.d) best = { name: a.name.split(',')[0]!, d, cx, cy };
+    }
+    const dir = best && way(c, best.cx - x, best.cy - y);
+    if (best && dir) {
+      const cmd = 'go ' + dir, toward = compass(best.cx - x, best.cy - y);
+      const ph = phrase(c, toward.includes(dir) ? 'next.person' : 'next.round');
+      return { cmd, about: 'person:' + best.name, say: ph ? cap(fill(ph, { who: best.name, place: best.name, dir: toward, step: dir, cmd })) : undefined };
+    }
+  }
+  const seen = c.player.seen;
+  const been = (e: { type: string; x: number; y: number }) => seen[e.x + ',' + e.y + ',0']
+    || (e.type === 'settlement' && !!c.world.places.settlementAt(e.x, e.y)?.s.cells.some((k) => seen[k + ',0']));
+  const gave = (c.player.gaveUp ??= []), trail = c.player.trail ?? [];
+  const D: Record<string, [number, number]> = { north: [0, 1], south: [0, -1], east: [1, 0], west: [-1, 0] };
+  for (const e of c.world.places.near(x, y, TOWARD_RAD)) {
+    if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id)) continue;
+    const dir = way(c, e.x - x, e.y - y);
+    if (!dir) continue;
+    // the way leads back where we just were (water or rock between): give this place up and try the next
+    const to = (x + D[dir]![0]) + ',' + (y + D[dir]![1]) + ',0';
+    if (trail.slice(-6, -1).includes(to)) { gave.push(e.id); if (gave.length > 20) gave.shift(); continue; }
+    c.learn([e.id]);
+    const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
+    // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
+    const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
+    return { cmd, about: e.id, say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
+  }
+  return null;
+}
+
+/** The open way that leads most toward (dx, dy), or null when every way is shut. */
+/** Ways the game warned of (a trap's sign one room before it) and a hazard's ground are left out, while another way is open (version 33). */
+function safer(c: GameContext, ex: ReturnType<GameContext['world']['exits']>, open: string[]): string[] {
+  const ok = open.filter((d) => !c.player.signs?.[ex[d]!.to!.join(',')]);
+  // and out of a hazard's ground (a killing wind, grave-cold air) rather than on through it
+  const clear = ok.filter((d) => { const t = ex[d]!.to!; return !c.calendar.hazardAt(t[0], t[1], t[2]); });
+  return clear.length ? clear : ok.length ? ok : open;
+}
+
+function way(c: GameContext, dx: number, dy: number): string | null {
+  const ex = c.world.exits(...c.pos());
+  const open = safer(c, ex, Object.keys(DIRS).filter((d) => ex[d]?.to && !ex[d]!.blocked && !shutHere(c, d)));
+  if (!open.length) return null;
+  const name = (d: string) => ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
+  // the way travel would walk, round a coast or a thicket, so the offers never lead back and forth
+  const [x, y, z] = c.pos(), w = wayToward(c.world, x, y, z, x + dx, y + dy);
+  if (w && open.includes(w)) return name(w);
+  const want = step(dx, dy);
+  if (open.some((d) => name(d) === want)) return want;
+  const far = (d: string) => Math.abs(dx - DIRS[d]![0]) + Math.abs(dy - DIRS[d]![1]);
+  return name(open.reduce((a, d) => (far(d) < far(a) ? d : a)));
+}
+
+/** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
+function wander(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos(), ex = c.world.exits(x, y, z);
+  const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
+  const open = safer(c, ex, Object.keys(named).filter((d) => ex[d]?.to && !ex[d]!.blocked && !shutHere(c, d)));
+  if (!open.length) return null;
+  // a way down into the dark is taken when there is a reason to (a trouble below), not on a stroll
+  const below = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < z);
+  // driven back on the way down: too hard for now; leave it a while (as a trouble too hard to face is left)
+  const flees = (c.player.recent ?? []).filter((r) => r === 'flee').length;
+  const pk = c.player.parked;
+  if (flees && below.length && !(pk && pk[0] === below[0]!.target && c.player.turn - pk[1] < PARK)) c.player.parked = [below[0]!.target!, c.player.turn];
+  const deeper = below.some((q) => { const p = c.player.parked; return !(p && p[0] === q.target && c.player.turn - p[1] < PARK); });
+  const fled = flees > 0;
+  if (deeper && !fled && open.includes('d')) return { cmd: 'go down', say: phrase(c, 'next.try')?.replace('{cmd}', 'go down') };
+  if (!deeper && open.length > 1 && open.includes('d')) open.splice(open.indexOf('d'), 1);
+  if (deeper && !fled) {
+    // a trouble below: never back up and out, and head for stairs down already found on this level
+    if (open.length > 1 && open.includes('u')) open.splice(open.indexOf('u'), 1);
+    const toStairs = stairsWay(c);
+    if (toStairs && open.includes(toStairs)) return { cmd: 'go ' + named[toStairs]!, keep: true, say: phrase(c, 'next.try')?.replace('{cmd}', 'go ' + named[toStairs]!) };
+  }
+  // in a town after dark with no light of your own: keep to the lamp-lit streets (where a light can be bought), not the dark beyond
+  if (z === 0 && c.world.room(x, y, z).settlement && c.lightHere(true) === 'dark') {
+    const inTown = open.filter((d) => { const t = ex[d]!.to!; return t[2] === 0 && !!c.world.room(t[0], t[1], 0).settlement; });
+    if (inTown.length) open.splice(0, open.length, ...inTown);
+  }
+  // above ground, a climb (a tower, a rise) is for the view: not in the dark, and not twice
+  if (z >= 0 && open.length > 1 && open.includes('u') && (c.lightHere() === 'dark' || c.player.seen[ex.u!.to!.join(',')])) open.splice(open.indexOf('u'), 1);
+  const unseen = open.filter((d) => !c.player.seen[ex[d]!.to!.join(',')]);
+  // below ground with nothing to go deeper for and nothing new here: back up the way out, not round the maze again
+  if (z < 0 && !deeper && !unseen.length) {
+    if (open.includes('u')) return { cmd: 'go up', say: phrase(c, 'next.try')?.replace('{cmd}', 'go up') };
+    const out = stairsWay(c, 'u');
+    if (out && open.includes(out)) return { cmd: 'go ' + named[out]!, say: phrase(c, 'next.try')?.replace('{cmd}', 'go ' + named[out]!) };
+  }
+  // every way seen: the one stood in longest ago (or never lately), so a walk drifts on and works through a maze
+  // rather than going back and forth
+  const trail = c.player.trail ?? [];
+  const last = (d: string) => trail.lastIndexOf(ex[d]!.to!.join(','));
+  const oldest = Math.min(...open.map(last));
+  const pool = unseen.length ? unseen : open.filter((d) => last(d) === oldest);
+  const roads = pool.filter((d) => { const t = ex[d]!.to!; return t[2] === 0 && !!c.world.places.roadAt(t[0], t[1]); });
+  const from = roads.length ? roads : pool;
+  const d = from[h32(c.player.id + ':' + c.player.turn) % from.length]!;
+  const cmd = 'go ' + named[d]!;
+  const ph = phrase(c, unseen.length ? 'next.unseen' : 'next.try');
+  return { cmd, say: ph ? fill(ph, { dir: named[d]!, cmd }) : undefined };
+}
+
+/** The first step, over rooms already seen on this level, toward the nearest way down (or up) (version 33). */
+function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
+  const [x0, y0, z] = c.pos(), start = x0 + ',' + y0;
+  const first = new Map<string, string>([[start, '']]), queue: [number, number][] = [[x0, y0]];
+  for (let i = 0; i < queue.length && i < 300; i++) {
+    const [x, y] = queue[i]!, ex = c.world.exits(x, y, z);
+    const k = x + ',' + y;
+    if (k !== start && ex[v]?.to && !ex[v]!.blocked) return first.get(k)!;
+    for (const d of ['n', 's', 'e', 'w']) {
+      const t = ex[d]?.to;
+      if (!t || ex[d]!.blocked || t[2] !== z || !c.player.seen[t.join(',')]) continue;
+      if (k === start && shutHere(c, d)) continue;
+      const tk = t[0] + ',' + t[1];
+      if (first.has(tk)) continue;
+      first.set(tk, k === start ? d : first.get(k)!);
+      queue.push([t[0], t[1]]);
+    }
+  }
+  return null;
+}
+
+/** Below ground in the dark: the step back toward where you came in (version 33). */
+function backWay(c: GameContext): Offer | null {
+  const ex = c.world.exits(...c.pos());
+  if (ex.u?.to && !ex.u.blocked && !shutHere(c, 'u')) return { cmd: 'go up', say: phrase(c, 'next.dark')?.replace('{cmd}', 'go up') };
+  const prev = (c.player.path ?? [])[(c.player.path ?? []).length - 2];
+  if (!prev) return null;
+  const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
+  for (const d of Object.keys(named)) if (ex[d]?.to?.join(',') === prev && !ex[d]!.blocked && !shutHere(c, d)) return { cmd: 'go ' + named[d]!, say: phrase(c, 'next.dark')?.replace('{cmd}', 'go ' + named[d]!) };
+  return null;
+}

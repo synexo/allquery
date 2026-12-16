@@ -32,6 +32,7 @@ import { pay, playerAccount, money, worth, localCurrency } from '../engine/econo
 /** Version 29: a coin from the purse can be offered at a shrine. */
 export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
+import { nextHooks, NEXT_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NOT_YET = 'Nothing happens.';
@@ -440,6 +441,14 @@ function godFor(c: GameContext, words: string[]): Deity | null {
   const [rx, ry] = c.world.regionCoords(x, y);
   return P.patronAt(rx, ry);
 }
+
+// version 33: at a shrine, praying is a natural next move (engine/next.ts)
+nextHooks.push((c) => {
+  if (c.version < NEXT_V || c.lightHere() === 'dark' || !c.roomThings(c.key()).some((o) => o.tags.includes('shrine'))) return null;
+  // once a day for each god: a prayer already heard today is not offered again
+  const g = godFor(c, []);
+  return g && c.store.prop(g.id, 'prayed:' + c.player.id) !== dayOf(c) ? { cmd: 'pray' } : null;
+});
 
 function pray(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You pray. The silence answers.');

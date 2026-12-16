@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 2892 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 2922 entries in 112 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -155,12 +155,12 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Filler words](filler.md) | 1 | Words the parser drops. |
 | [Paraphrases](paraphrases.md) | 183 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
-| [Phrases](phrases.md) | 86 | Version 25: something to do and fair warning. |
+| [Phrases](phrases.md) | 93 | Version 25: something to do and fair warning. |
 | [Guided first hour](guide.md) | 12 | The guided first hour: goals in order, each with a hint. |
 
 ## Art
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Art parts](parts.md) | 389 | Part kits for procedural art (stage 4). |
+| [Art parts](parts.md) | 412 | Part kits for procedural art (stage 4). |
 | [Art palettes](palettes.md) | 114 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

@@ -10,6 +10,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.js';
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { wayOn } from '../engine/guide.js';
+import { NEXT_V } from '../engine/next.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
 import type { Thing, Actor } from '../engine/world.js';
@@ -380,6 +381,13 @@ export const coreSystem: System = {
         const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
         // version 26: when the need lines already suggest a step (toward someone with a trouble), that is the suggestion
         const stepped = c.version >= 26 && need.some((l) => l.t === 'suggest');
+        // version 33: a trouble just asked of you is the first thing to tap
+        const offered = c.version >= NEXT_V && !stepped ? need.findIndex((l) => l.t === 'dim' && /^Type accept to take it on/.test(l.s)) : -1;
+        if (offered >= 0) {
+          need.splice(offered, 1);
+          return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
+            { t: 'suggest', s: 'You could try: accept, to take it on, or ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? ['accept', ask, 'wares'] : ['accept', ask] }];
+        }
         return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
           ...(stepped ? [] : [{ t: 'suggest' as const, s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }])];
       }

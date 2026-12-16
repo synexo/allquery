@@ -32,6 +32,7 @@ import { realMsFor } from '../engine/clock.js';
 import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
+import { nextHooks, NEXT_V } from '../engine/next.js';
 import { odds, sizeUp } from './combat.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -337,6 +338,16 @@ function darkWay(c: GameContext): Line[] {
   }
   return [{ t: 'suggest', s: ph.replace('{town}', t.name), opts: ['travel to ' + t.name.toLowerCase()] }];
 }
+// version 33: out in the dark with nothing to light, the tap is the way to a lit town you know (rather than a step into the dark)
+nextHooks.push((c) => {
+  if (c.version < NEXT_V || c.pos()[2] !== 0 || c.world.room(...c.pos()).settlement || c.lightHere() !== 'dark') return null;
+  const inv = c.inventory();
+  if (inv.some((o) => o.tags.includes('light-source') || o.tags.includes('torch')) && inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'))) return null;
+  const t = knownTown(c), ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'dark.town')?.options[0];
+  if (!t || !ph) return null;
+  return { cmd: 'travel to ' + t.name.toLowerCase(), keep: true, say: ph.replace('{town}', t.name) };
+});
+
 /** Version 30: turns before the way to a lit town is suggested again in the dark. */
 export const DARK_AGAIN = 20;
 
@@ -367,6 +378,8 @@ buyHooks.push({
     const ts = forSale(c);
     if (!ts.length) return [];
     const cur = localCurrency(c);
+    // version 33: said in the first shop, not in every shop of the town after it
+    if (c.version >= NEXT_V) { const tally = (c.player.tally ??= {}); if (c.player.turn - (tally.rideWares ?? -Infinity) < 50) return []; tally.rideWares = c.player.turn; }
     return [{ t: 'dim', s: 'In town you could also buy ' + list(ts.map((T) => an(T.id) + ' (' + money(T.price, cur) + ')')) + '.' }];
   },
 });

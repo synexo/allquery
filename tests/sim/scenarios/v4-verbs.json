@@ -15,7 +15,7 @@
     { "send": "home", "expect": ["You own no house."] },
     { "send": "pay fine", "expect": ["You owe nothing to the Kingdom of Daramere."] },
     { "send": "pay upkeep", "expect": ["You have no house here to pay upkeep on."] },
-    { "send": "set snare", "expect": ["You are not carrying a snare."], "expectNot": ["You could try"] },
+    { "send": "set snare", "expect": ["You are not carrying a snare."], "expectNot": ["You could try: set"] },
     { "send": "status", "expect": ["Purse: 20 Daramere crowns."] }
   ]
 }
