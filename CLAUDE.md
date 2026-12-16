@@ -757,6 +757,9 @@ Read it all before changing anything. When you learn something the next session 
   with the rubric (`reviews/playtests/RUBRIC.md`), and file every problem as a GitHub issue with one area label
   (`area:suggestions`, `area:quests`, `area:survival`, `area:destinies`), one kind (`kind:bug`, `kind:fun`) and a
   priority (`p1` to `p3`); close the ones the new runs show fixed.
+- **The report after each pass** leads with fun: each destiny's fun score, what the reviewers said drove it up or down,
+  and which closed `kind:fun` issues seem to have helped. Then every rubric score with its change since the last pass
+  (up, down or flat, with the previous value), and the commit tested.
 
 ## Sample play sessions
 
