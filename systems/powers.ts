@@ -537,7 +537,14 @@ function gods(c: GameContext): Line[] {
 function convert(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say(NOT_YET);
   const m = /^(\d+)\s+(.+?)\s+(?:to|into|for)\s+(.+)$/.exec(i.text.toLowerCase().trim());
-  if (!m) return say('Convert how much of what into what? For example: convert 10 marks to shells.');
+  if (!m) {
+    // version 32: the example names this place's own money, not one from another world
+    if (c.version >= 32) {
+      const here = localCurrency(c), other = [...new Set(c.registry.all<GenreDef>('genres').map((g) => g.costumes.currency).filter(Boolean))].find((x) => x !== here);
+      if (here && other) return say('Convert how much of what into what? For example: convert 10 ' + other + 's to ' + here + 's.');
+    }
+    return say('Convert how much of what into what? For example: convert 10 marks to shells.');
+  }
   const n = Number(m[1]), from = m[2]!.trim(), to = m[3]!.trim();
   const srcs = c.registry.all<SourceDef>('sources');
   const Sf = srcs.find((s) => s.word === from || s.id === from), St = srcs.find((s) => s.word === to || s.id === to);

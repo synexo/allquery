@@ -525,8 +525,9 @@ export const CHECKS: Check[] = [
     id: 'grammar', since: 6, about: 'No doubled words ("the the"), no "a" before a plural ("A ripe berries"), no "There is" before a plural, no line starting in lower case.',
     run(s) {
       const bad: { t: Turn; x: string }[] = [];
-      for (const t of s.turns) for (const x of t.result.messages.flatMap((m) => (m.kind === 'text' && m.style !== 'pre' && m.style !== 'art' ? [m.text] : []))) {
-        if (/\b(the|a|an|to|of) \1\b/i.test(x) || /\b[Aa] (?![Oo]ne\b|[Uu](?:ni|s[eu]|r)|[Ee]u)[aeiouAEIOU][a-z]/.test(x) || /\b[Aa]n? (?:[a-z]+ )?(?:berries|leaves|coins|seeds|scraps)\b/.test(x) || /\bThere is [a-z]+(?:ies|es)\b for/.test(x) || /^[a-z]/.test(x)) bad.push({ t, x });
+      // (round 8: the picture in words is read too)
+      for (const t of s.turns) for (const x of t.result.messages.flatMap((m) => (m.kind === 'text' && m.style !== 'pre' && m.style !== 'art' ? [m.text] : m.kind === 'scene' ? [m.alt] : []))) {
+        if (/\b(the|a|an|to|of) \1\b/i.test(x) || /\b[Aa] (?![Oo]ne\b|[Uu](?:ni|s[eu]|r)|[Ee]u)[aeiouAEIOU][a-z]/.test(x) || /\b[Aa]n? (?:[a-z]+ )?(?:berries|leaves|coins|seeds|scraps)\b/.test(x) || /\bThere is [a-z]+(?:ies|es)\b for/.test(x) || /^[a-z]/.test(x) || /\b[Aa]n us[eu]/.test(x) || /\bA [a-z]+ are (?:there|here)\b/.test(x) || /\b(?:driftwood|firewood)s\b/.test(x)) bad.push({ t, x });
       }
       return bad.length ? [{ check: 'grammar', owner: 'game', turn: s.no(bad[0]!.t), count: bad.length, say: `${plural(bad.length, 'line')} with a slip, like "${bad[0]!.x.slice(0, 70)}".` }] : [];
     },
@@ -669,6 +670,71 @@ export const CHECKS: Check[] = [
       const done = (t: Turn) => !s.texts(t).some((x) => FUMBLE.test(x) || /^There is nobody here|^Nobody here|^You can't|^You have nothing/.test(x));
       const missing = def.filter(([, re]) => !s.turns.some((t) => re.test(t.input.trim()) && done(t)));
       return missing.length ? [{ check: 'promise', owner: 'bot', turn: 1, count: missing.length, say: `The blurb promises ${missing.map(([w]) => w).join(', ')}, and the turns shown have none of it.` }] : [];
+    },
+  },
+  {
+    id: 'dead-end', since: 8, about: 'A refusal that leaves the player stuck ("nobody here to work for", "nobody answers", "no water here") says where to go next, with something to tap.',
+    run(s) {
+      const bad: { t: Turn; x: string }[] = [];
+      for (const t of s.turns) {
+        const x = s.texts(t).find((y) => /^There is nobody here to work for|^You say hello\. Nobody answers|^There is no water here/.test(y));
+        if (x && !t.result.messages.some((m) => m.kind === 'text' && !!m.options?.length)) bad.push({ t, x });
+      }
+      return bad.length ? [{ check: 'dead-end', owner: 'game', turn: s.no(bad[0]!.t), count: bad.length, say: `${plural(bad.length, 'refusal')} with no way on, like "${bad[0]!.x.slice(0, 60)}".` }] : [];
+    },
+  },
+  {
+    id: 'easy-uncaught', since: 8, about: 'A creature the game calls easy is one the player can catch: easy prey that always runs from a blade is said to be quick, not "no match".',
+    run(s) {
+      let n = 0, at = 0, easy = '';
+      for (const t of s.turns) {
+        const a = s.all(t), e = /^The ([a-z -]+?) (?:looks easy prey|would be no match for you)(?!, but)/m.exec(a);
+        if (e) easy = e[1]!;
+        if (easy && /^attack /.test(t.input) && t.input.includes(easy.split(' ').pop()!) && /is gone to the|bolts|flees|runs off/i.test(a)) { n++; at ||= s.no(t); }
+      }
+      return n >= 2 ? [{ check: 'easy-uncaught', owner: 'game', turn: at, count: n, say: `${plural(n, 'time')} a creature the game called easy got away from the player.` }] : [];
+    },
+  },
+  {
+    id: 'ambient-repeat', since: 8, about: 'The sky, the season and the air are said now and then, not in nearly every room: no one such line in more than a third of the rooms walked into.',
+    run(s) {
+      const rooms = s.turns.filter((t) => !!s.scene(t));
+      if (rooms.length < 12) return [];
+      const seen = new Map<string, number>();
+      for (const t of rooms) {
+        const paras = s.texts(t, 'text').slice(1).join(' ').split(/(?<=[.!?])\s+/).filter((x) => x.length > 12);
+        for (const x of new Set(paras)) seen.set(x, (seen.get(x) ?? 0) + 1);
+      }
+      const top = [...seen].filter(([, n]) => n >= 6 && n / rooms.length > 1 / 3).sort((a, b) => b[1] - a[1]);
+      return top.length ? [{ check: 'ambient-repeat', owner: 'game', turn: 1, count: top[0]![1], say: `"${top[0]![0].slice(0, 60)}" comes in ${top[0]![1]} of ${rooms.length} rooms.` }] : [];
+    },
+  },
+  {
+    id: 'out-of-season', since: 8, about: 'Words about gulls and salt wind come only by water; new growth and green things not on snow or in dry scrub; leaves turning only in autumn.',
+    run(s) {
+      const bad = s.turns.filter((t) => {
+        const sc = s.scene(t), a = s.texts(t, 'text').join(' ');
+        if (!sc || sc.z !== 0) return false;
+        if (!['shore', 'lake', 'marsh'].includes(sc.biome) && /\bgulls\b|salt wind|tideline/i.test(a)) return true;
+        if (['snow', 'scrub'].includes(sc.biome) && /new growth|green things|green and heavy/i.test(a)) return true;
+        return false;
+      });
+      return bad.length >= 2 ? [{ check: 'out-of-season', owner: 'game', turn: s.no(bad[0]!), count: bad.length, say: `${plural(bad.length, 'room')} speak of gulls far from water, or new growth on snow or dry ground.` }] : [];
+    },
+  },
+  {
+    id: 'retry-refused', since: 8, about: 'A command the game refused is not tried again, word for word, a few turns later in the same place.',
+    run(s) {
+      let n = 0, at = 0;
+      const refused = new Map<string, number>();
+      s.turns.forEach((t, i) => {
+        const w = t.input.trim().toLowerCase(), a = s.all(t);
+        if (MOVE.test(w) || WALK.test(w)) return;
+        const no = s.texts(t).some((x) => FUMBLE.test(x) || /^You know no |^You don't know a spell|no god holds sway|Nothing happens\.|^There is nobody here/.test(x));
+        if (no && refused.has(w) && i - refused.get(w)! <= 12 && !a.includes('Milestone')) { n++; at ||= s.no(t); }
+        if (no) refused.set(w, i);
+      });
+      return n >= 2 ? [{ check: 'retry-refused', owner: 'bot', turn: at, count: n, say: `${plural(n, 'time')} the bot tried again what the game had just refused.` }] : [];
     },
   },
 ];

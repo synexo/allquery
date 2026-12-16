@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 32,
+  "description": "Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers.",
+  "entries": [
+    { "id": "fit.autumn", "options": ["leaves turn slowly", "leaves turn as they fall"] },
+    { "id": "fit.coast", "options": ["gulls", "salt wind", "the tideline", "salt spray"] },
+    { "id": "fit.green", "options": ["new growth", "green things", "green and heavy", "warm underfoot", "insects drone", "seed heads"] },
+    { "id": "way.work", "options": ["Work is found in a town. {town} is the nearest, to the {dir}."] },
+    { "id": "way.water", "options": ["Ask where water is, or look for a stream, a lake or a well."] },
+    { "id": "way.hello", "options": ["Nobody is near enough to hear. People live in towns; {town} is the nearest, to the {dir}."] },
+    { "id": "hunt.quick", "options": ["{It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade."] }
+  ]
+}

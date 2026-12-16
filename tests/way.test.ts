@@ -57,7 +57,7 @@ describe('the way stays shown (version 26)', () => {
     const easy = sizeUp(game.ctx, { id: 'test:deer', def: { ...weak, hp: 1, attack: 0, defence: 0 } } as never);
     const deadly = sizeUp(game.ctx, { id: 'test:big', def: { ...weak, behaviour: 'predator', hp: 400, attack: 30, defence: 30 } } as never);
     expect(easy).toMatch(/^The deer (looks easy prey|would be no match)/);
-    expect(easy).toMatch(/run if you go for it/);
+    expect(easy).toMatch(/run if you go for it|quick to run/);
     expect(deadly).toMatch(/too strong|surely kill/);
     expect(SIZE_V).toBe(26);
   });

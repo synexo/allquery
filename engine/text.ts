@@ -29,6 +29,11 @@ export function compass(dx: number, dy: number): string {
   return (dy > 0 ? 'north' : 'south') + (dx > 0 ? 'east' : 'west');
 }
 
+/** Version 32: the one way of north, south, east or west that leads most toward (dx, dy), for a "go" that works. */
+export function step(dx: number, dy: number): string {
+  return Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'east' : 'west') : dy > 0 ? 'north' : 'south';
+}
+
 export function distWord(d: number): string {
   return d <= 3 ? 'close by' : d <= 10 ? 'a short walk' : d <= 25 ? 'a long walk' : 'far off';
 }

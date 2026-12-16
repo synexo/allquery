@@ -9,7 +9,7 @@
 import type { GameContext } from './game.js';
 import type { Line } from './systems.js';
 import type { GuideDef } from './types.js';
-import { compass, distWord, fill } from './text.js';
+import { compass, distWord, fill, step } from './text.js';
 
 /** Turns to wait between hints, by how many hints have been shown: they fade. */
 export const HINT_GAPS = [0, 2, 2, 3, 4, 6, 8, 12];
@@ -39,7 +39,9 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
     return [{ t: 'hint', s: 'You know your way around now.' + (more ? ' ' + more : '') + ' Type help any time to see everything you can do.' }];
   }
   const readStep = left.find((s) => s.when === 'readable');
-  const readable = readStep ? c.scope().find((x) => x.o.readable) : undefined;
+  // version 32: no reading hint in the dark, where nothing can be read
+  const sees = c.version < WAY_ON_V || c.lightHere() !== 'dark';
+  const readable = readStep && sees ? c.scope().find((x) => x.o.readable) : undefined;
   if (readStep && readable) {
     const [x, y, z] = c.pos();
     g.readAt = { x, y, z, name: readable.o.name };
@@ -52,7 +54,7 @@ export function guideAfter(c: GameContext, verb: string, out: Line[]): Line[] {
   const here = c.roomThings(c.key());
   const fits = (s: GuideDef) => !s.when
     || (s.when === 'things' && here.some((o) => o.portable) )
-    || (s.when === 'readable' && c.scope().some((x) => x.o.readable))
+    || (s.when === 'readable' && sees && c.scope().some((x) => x.o.readable))
     || (s.when === 'actor' && !!c.actorHere())
     || (s.when === 'creature' && !!creatureHere(c));
   // version 30: a step's hint comes at most TOLD_MAX times; then the guide lets it be (one tip six times is nagging)
@@ -142,4 +144,23 @@ function goBack(c: GameContext, left: GuideDef[], g: NonNullable<GameContext['pl
   const phrase = c.registry.get<{ id: string; options: string[] }>('phrases', 'guide.back')?.options[0]
     ?? 'There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it.';
   return [{ t: 'hint', s: fill(phrase, { thing: at.name, dir: compass(at.x - x, at.y - y), dist: distWord(Math.max(Math.abs(at.x - x), Math.abs(at.y - y))) }) }];
+}
+
+/** Version 32: a dead end ("nobody here to work for") points on to the nearest town, with taps. */
+export const WAY_ON_V = 32;
+
+/**
+ * Version 32: the way on from a dead end. The nearest settlement within three regions (as the guide's
+ * steer reads it) becomes known, and the line offers to walk there. Null in a town, or with none near.
+ */
+export function wayOn(c: GameContext, phrase: string): Line | null {
+  if (c.version < WAY_ON_V) return null;
+  const [x, y, z] = c.pos();
+  if (z !== 0 || c.world.room(x, y, z).settlement) return null;
+  const town = c.world.places.near(x, y, 3).find((e) => e.type === 'settlement' && e.d > 0);
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', phrase)?.options[0];
+  if (!town || !ph) return null;
+  c.learn([town.id]);
+  const dir = compass(town.x - x, town.y - y);
+  return { t: 'suggest', s: fill(ph, { town: town.name, dir }), opts: ['travel to ' + town.name.toLowerCase(), 'go ' + step(town.x - x, town.y - y)] };
 }

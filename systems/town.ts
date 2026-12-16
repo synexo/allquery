@@ -25,7 +25,7 @@ import { whereabouts } from '../engine/schedule.js';
 import { actorAccount, localCurrency, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
-import { cap, compass, list } from '../engine/text.js';
+import { cap, compass, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, tariff } from './society.js';
 import { v3 } from './survival.js';
 
@@ -128,7 +128,9 @@ function shopWay(c: GameContext): Line[] {
   if (!best) return say(nobody + ' Nobody keeps a shop in ' + st.name + '.');
   const way = compass(best.cx - x, best.cy - y);
   return [{ t: 'text', s: nobody + ' ' + best.a.name + ' keeps the ' + best.S.word + ' ' + (best.d === 1 ? 'next door' : 'in ' + st.name) + ', to the ' + way + '.' },
-    { t: 'suggest', s: 'You could try: go ' + way.split(/\s|-/)[0] + '.', opts: ['go ' + way.split(/\s|-/)[0]] }];
+    // version 32: a "go" that works (north, south, east or west), not "go northeast"
+    ...(c.version >= 32 ? [{ t: 'suggest' as const, s: 'You could try: go ' + step(best.cx - x, best.cy - y) + '.', opts: ['go ' + step(best.cx - x, best.cy - y)] }]
+      : [{ t: 'suggest' as const, s: 'You could try: go ' + way.split(/\s|-/)[0] + '.', opts: ['go ' + way.split(/\s|-/)[0]] }])];
 }
 
 function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] {

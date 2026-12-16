@@ -3,6 +3,29 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v32
+
+What an outside read of A working life and Gods and spells caught (sample review, round 8).
+
+- **Dead ends point on** (`wayOn` in engine/guide.ts, `WAY_ON_V`): "work" with nobody here and "talk" with nobody near
+  name the nearest town, with taps to walk there; "drink" and "fill" with no water offer "where is water". In a town,
+  "work" where nobody hires names who takes on hands by the day and the way (`hireWay` in systems/society.ts). An empty
+  house says when its keeper is back. Taps to go name one of the four ways (`step` in engine/text.ts).
+  A player earns one day's wage a day, whoever pays it (`player.workedOn`), so being sent on to another employer
+  never pays twice.
+- **Honest hunting** (`QUICK_V` in systems/combat.ts): easy prey that always runs is said to be quick, with what would do
+  better than a blade; a creature's line keeps no trees where there are none.
+- **A quieter sky** (`SKY_V`, `SKY_TURNS` in systems/survival.ts): the weather and season are said on a look, when they
+  change, or once in ten turns, not on every step.
+- **Words that hold** (packs/text/fit-v32.json): gulls and salt wind only by water (`fit.coast`), new growth and green
+  things not on snow or dry scrub (`fit.green`), leaves turning only in autumn (`fit.autumn`). "a useful scrap", "two
+  deer are there too", "pieces of driftwood" (`QUIET_V` in engine/game.ts, also in the picture in words); the
+  money-changer's example names this place's money. No reading hint in the dark.
+- **The review** gains five checks (`dead-end`, `easy-uncaught`, `ambient-repeat`, `out-of-season`, `retry-refused`),
+  and the grammar check reads the picture in words. The worker goes where the game says someone hires and works; the
+  mage prays where a god holds sway, trains with teachers and casts only spells it knows; the trader follows the way to
+  a shop; only fighting bots hunt by habit, and none chase prey the game says is quick.
+
 ## Generator v31
 
 What an outside read of Market day and Court and companions caught (sample review, round 7).

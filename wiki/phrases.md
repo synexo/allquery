@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 79 entries. [All kinds](README.md).
+Kind `phrases`: 86 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -15,6 +15,7 @@ Kind `phrases`: 79 entries. [All kinds](README.md).
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
+| `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -65,7 +66,10 @@ Kind `phrases`: 79 entries. [All kinds](README.md).
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
+| [fit.autumn](phrases.md#fit-autumn) |  | v32 |
+| [fit.coast](phrases.md#fit-coast) |  | v32 |
 | [fit.day](phrases.md#fit-day) |  | v30 |
+| [fit.green](phrases.md#fit-green) |  | v32 |
 | [fit.road](phrases.md#fit-road) |  | v30 |
 | [fit.sun](phrases.md#fit-sun) |  | v30 |
 | [fit.town](phrases.md#fit-town) |  | v30 |
@@ -75,6 +79,7 @@ Kind `phrases`: 79 entries. [All kinds](README.md).
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
+| [hunt.quick](phrases.md#hunt-quick) |  | v32 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
 | [looks.near](phrases.md#looks-near) |  | v23 |
@@ -104,6 +109,9 @@ Kind `phrases`: 79 entries. [All kinds](README.md).
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
 | [way.down](phrases.md#way-down) |  | v30 |
 | [way.down.words](phrases.md#way-down-words) |  | v30 |
+| [way.hello](phrases.md#way-hello) |  | v32 |
+| [way.water](phrases.md#way-water) |  | v32 |
+| [way.work](phrases.md#way-work) |  | v32 |
 | [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
 | [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
@@ -383,6 +391,22 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You break off the fight and leave {it} behind., You back away from {it} and get clear.
 
+<a id="fit-autumn"></a>
+
+### fit.autumn
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: leaves turn slowly, leaves turn as they fall
+
+<a id="fit-coast"></a>
+
+### fit.coast
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: gulls, salt wind, the tideline, salt spray
+
 <a id="fit-day"></a>
 
 ### fit.day
@@ -390,6 +414,14 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: cloud shadows, skylark, birds are loud, sun feels close, light falling in patches, lizards flick, bees drone, insects drone in the long light, in the day sky, cicadas sing, its shadow sliding, solar panels glitter, white against the sky, vulture glides, heat shimmers, show white against the sky
+
+<a id="fit-green"></a>
+
+### fit.green
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: new growth, green things, green and heavy, warm underfoot, insects drone, seed heads
 
 <a id="fit-road"></a>
 
@@ -462,6 +494,14 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v5. Pack **core** (`packs/text/guide-v5.json`).
 
 - **options**: There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it.
+
+<a id="hunt-quick"></a>
+
+### hunt.quick
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
 
 <a id="looks-left"></a>
 
@@ -694,6 +734,30 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: cave, stair, steps, hole, shaft, hatch, descend, ladder, pit, mouth, opening, crack, tunnel, entrance, cellar, hollow, sinkhole
+
+<a id="way-hello"></a>
+
+### way.hello
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: Nobody is near enough to hear. People live in towns; {town} is the nearest, to the {dir}.
+
+<a id="way-water"></a>
+
+### way.water
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: Ask where water is, or look for a stream, a lake or a well.
+
+<a id="way-work"></a>
+
+### way.work
+
+Since v32. Pack **core** (`packs/text/fit-v32.json`).
+
+- **options**: Work is found in a town. {town} is the nearest, to the {dir}.
 
 <a id="weather-cold-rain"></a>
 
