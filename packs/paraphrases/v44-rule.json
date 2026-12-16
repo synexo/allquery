@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "power",
+  "kind": "paraphrases",
+  "since": 44,
+  "description": "Version 44: paraphrases for holding court as a ruler.",
+  "entries": [
+    {
+      "id": "audience",
+      "verb": "audience",
+      "phrases": ["let the petitioners in", "i will hear my subjects", "what do the people ask of me", "open the hall to the people", "see who has come to ask the ruler", "judge the cases brought to me"]
+    }
+  ]
+}

@@ -1015,7 +1015,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **chance**: 0.03
 - **mass**: true
 
-**Named by**: [grassland (forage)](forage.md#grassland), [woodland (forage)](forage.md#woodland), [cold (gather)](gather.md#cold), [grassland (gather)](gather.md#grassland), [highland (gather)](gather.md#highland), [wetland (gather)](gather.md#wetland), [woodland (gather)](gather.md#woodland), [buried-garden (setpieces)](setpieces.md#buried-garden)
+**Named by**: [mural (artforms)](artforms.md#mural), [painting (artforms)](artforms.md#painting), [grassland (forage)](forage.md#grassland), [woodland (forage)](forage.md#woodland), [cold (gather)](gather.md#cold), [grassland (gather)](gather.md#grassland), [highland (gather)](gather.md#highland), [wetland (gather)](gather.md#wetland), [woodland (gather)](gather.md#woodland), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="bitter-tonic"></a>
 
@@ -1119,7 +1119,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: From some animal, long dead., Sun and rain have cleaned it white.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small)
 
-**Named by**: [wendigo (creatures)](creatures.md#wendigo), [crypt (dungeons)](dungeons.md#crypt), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
+**Named by**: [carving (artforms)](artforms.md#carving), [wendigo (creatures)](creatures.md#wendigo), [crypt (dungeons)](dungeons.md#crypt), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
 
 <a id="book"></a>
 
@@ -2499,7 +2499,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: The water has worn it smooth as bone., It is surprisingly light.
 - **tags**: [wood](tags.md#wood), [small](tags.md#small), [floats](tags.md#floats)
 
-**Named by**: [waterside (forage)](forage.md#waterside)
+**Named by**: [carving (artforms)](artforms.md#carving), [waterside (forage)](forage.md#waterside)
 
 <a id="drying-rack"></a>
 
@@ -2659,7 +2659,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: It is long and perfectly made., It lifts in the slightest breath of air.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small), [light](tags.md#light)
 
-**Named by**: [crow (creatures)](creatures.md#crow), [harpy (creatures)](creatures.md#harpy)
+**Named by**: [mask (artforms)](artforms.md#mask), [play (artforms)](artforms.md#play), [crow (creatures)](creatures.md#crow), [harpy (creatures)](creatures.md#harpy)
 
 <a id="fever-draught"></a>
 
@@ -2899,7 +2899,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: Its petals are soft and smell faintly sweet., A bee has been here before you.
 - **tags**: [plant](tags.md#plant), [small](tags.md#small)
 
-**Named by**: [buried-garden (setpieces)](setpieces.md#buried-garden)
+**Named by**: [garland (artforms)](artforms.md#garland), [mural (artforms)](artforms.md#mural), [painting (artforms)](artforms.md#painting), [buried-garden (setpieces)](setpieces.md#buried-garden)
 
 <a id="flush-nanites"></a>
 
@@ -5144,6 +5144,8 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: It is hollow. You could whistle through it., It bends without breaking.
 - **tags**: [plant](tags.md#plant), [small](tags.md#small)
 
+**Named by**: [ballad (artforms)](artforms.md#ballad), [hymn (artforms)](artforms.md#hymn), [song (artforms)](artforms.md#song), [weaving (artforms)](artforms.md#weaving)
+
 <a id="regen-tonic"></a>
 
 ### regen tonic
@@ -5647,7 +5649,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: Something lived in it, long ago., Hold it close and you hear a far-off hush.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small)
 
-**Named by**: [waterside (forage)](forage.md#waterside)
+**Named by**: [mosaic (artforms)](artforms.md#mosaic), [waterside (forage)](forage.md#waterside)
 
 <a id="shelter-hatch"></a>
 

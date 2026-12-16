@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17, #107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs.",
+  "entries": [
+    { "id": "rule.chosen", "options": ["News from {realm}: {word} has chosen you {title}. The court in {town} waits to crown you."] },
+    { "id": "rule.again", "options": ["News from {realm}: {word} has chosen you again. You stay {title} until the next choosing."] },
+    { "id": "rule.await", "options": ["The court of {realm} waits to crown you."] },
+    { "id": "rule.crowned", "options": ["The hall is full when you come in. The chain of office goes over your head, and the court says your name: {title} of {realm}."] },
+    { "id": "rule.duties", "options": ["While you rule, hold court here once a day to hear what the people of {realm} ask."] },
+    { "id": "rule.term.when", "options": ["Your term ends with the next choosing, {days}."] },
+    { "id": "rule.term", "options": ["Your term as {title} of {realm} ends with the choosing {days}. Stand again at court to keep it."] },
+    { "id": "rule.offer", "options": ["Petitioners wait in the hall for the ruler of {realm}."] },
+    { "id": "rule.hall", "options": ["You take your seat as {title}, and the first petitioner steps forward."] },
+    { "id": "rule.petition.1", "options": ["People from {town} ask for coin to mend their well. Granting it would cost you {cost}."] },
+    { "id": "rule.petition.2", "options": ["The traders of {town} ask you to ease the tolls on their road for a season. Granting it would cost you {cost}."] },
+    { "id": "rule.petition.3", "options": ["A family of {town} lost their roof in a storm and asks for help to build again. Granting it would cost you {cost}."] },
+    { "id": "rule.petition.4", "options": ["The watch of {town} asks for better lights on its streets. Granting it would cost you {cost}."] },
+    { "id": "rule.petition.5", "options": ["Farmers near {town} ask for a crossing over the stream that floods their fields. Granting it would cost you {cost}."] },
+    { "id": "rule.granted", "options": ["You grant it, and pay {cost} from your own purse. Word of it will go out from {town}."] },
+    { "id": "rule.refused", "options": ["You refuse, and the petitioners from {town} go home with nothing."] },
+    { "id": "rule.poor", "options": ["Granting it would cost {cost}, and you can't pay that now."] },
+    { "id": "rule.heard", "options": ["You have heard today's petition. The hall fills again tomorrow."] },
+    { "id": "greet.ruler", "options": ["Welcome, {title}. You honour us."] },
+    { "id": "greet.rank", "options": ["Well met, {title}."] }
+  ]
+}

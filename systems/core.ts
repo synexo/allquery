@@ -235,7 +235,7 @@ const HELP_TOPICS: [id: string, title: string, verbs: string[]][] = [
   ['money', 'Money and work', ['wares', 'buy', 'sell', 'work', 'pay', 'bounties', 'collect', 'account', 'deposit', 'withdraw', 'borrow', 'repay', 'fence', 'convert', 'goods', 'freight', 'load', 'unload', 'sabotage']],
   ['making', 'Making, farming and homes', ['make', 'recipes', 'scribe', 'brews', 'plant', 'water', 'harvest', 'crops', 'home', 'repair', 'demolish', 'homerules', 'key', 'unkey', 'handover', 'connect', 'disconnect', 'power', 'breed', 'summon', 'animate', 'recharge', 'carve', 'name']],
   ['magic', 'Spells and gods', ['cast', 'spells', 'study', 'hack', 'wish', 'pray', 'offer', 'insult', 'gods', 'prophecy']],
-  ['realm', 'The realm and its news', ['news', 'laws', 'history', 'legends', 'holidays', 'songs', 'spread', 'compose', 'deface', 'war', 'enlist', 'armies', 'march', 'court', 'claim', 'assassinate', 'abdicate', 'honours', 'advance', 'stand', 'propose']],
+  ['realm', 'The realm and its news', ['news', 'laws', 'history', 'legends', 'holidays', 'songs', 'spread', 'compose', 'deface', 'war', 'enlist', 'armies', 'march', 'court', 'claim', 'assassinate', 'abdicate', 'honours', 'advance', 'stand', 'propose', 'audience']],
   ['players', 'Other players', ['who', 'say', 'shout', 'emote', 'tell', 'reply', 'ignore', 'unignore', 'post', 'invite', 'ginvite', 'join', 'quit', 'psay', 'gsay', 'fellows', 'loot', 'promote', 'demote', 'tithe', 'draw', 'gclaim', 'trade', 'petition']],
   ['game', 'The game itself', ['help', 'alias', 'hints', 'report']],
 ];
@@ -389,10 +389,10 @@ export const coreSystem: System = {
         const offered = c.version >= NEXT_V && !stepped ? need.findIndex((l) => l.t === 'dim' && /^Type accept to take it on/.test(l.s)) : -1;
         if (offered >= 0) {
           need.splice(offered, 1);
-          return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
+          return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + greetOf(c, p, t) + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
             { t: 'suggest', s: 'You could try: accept, to take it on, or ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? ['accept', ask, 'wares'] : ['accept', ask] }];
         }
-        return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + t.greet + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
+        return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + greetOf(c, p, t) + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
           ...(stepped ? [] : [{ t: 'suggest' as const, s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }])];
       }
       if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
@@ -508,6 +508,10 @@ export const cacheHooks: ((c: GameContext) => { chance: number; kinds: string[] 
 /** Run when a search turns up no cache; `again` when this room was searched before (say only what is new). */
 /** Lines a person adds when greeted (stage 11: how they address someone of rank). */
 export const talkHooks: ((c: GameContext, a: Actor) => Line[])[] = [];
+/** Version 44: how a person greets the player in place of their trait's words (a ruler by title, not as a stranger).
+ * The first hook that answers speaks. Must read only. */
+export const greetHooks: ((c: GameContext, a: Actor) => string | null)[] = [];
+const greetOf = (c: GameContext, a: Actor, t: TraitDef) => { for (const h of greetHooks) { const g = h(c, a); if (g) return g; } return t.greet; };
 export const findHooks: ((c: GameContext, again: boolean) => Line[] | null)[] = [];
 const found = (c: GameContext, fallback: string, again = false): Line[] => {
   for (const h of findHooks) { const r = h(c, again); if (r) return r; }

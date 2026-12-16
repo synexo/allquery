@@ -31,6 +31,8 @@ import { createPlaces, type Settlement } from './places.js';
 import { createDungeons, linkKey } from './dungeons.js';
 import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 
+/** Version 44 (round 17): signs and maps in a town leave that town out, and names keep their own case in a list. */
+export const WRITING_V = 44;
 /** Version 23: a thing's adjective is left out when the kind's name already has that word. */
 export const NAME_V = 23;
 
@@ -592,16 +594,19 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       if (mode === 'terminal') return { text: 'The screen reads: "LAST ENTRY. ' + cap(h.text).toUpperCase() + '. ' + h.years + ' YEARS SINCE."', facts: ['hist:' + h.id] };
       return { text: 'The chronicle says that ' + h.years + ' years ago ' + h.text + '.' + (h2 ? ' Later pages tell how, ' + h2.years + ' years ago, ' + h2.text + '.' : ''), facts: ['hist:' + h.id, ...(h2 ? ['hist:' + h2.id] : [])] };
     }
+    // version 44 (round 17, #118): a sign or a map in a town never points to that town, and a name keeps its own case
+    // mid-sentence ("It shows the abandoned cabin of Eldwick Barrens", not "The abandoned cabin")
+    const own = v >= WRITING_V ? places.settlementAt(x, y)?.s.id : undefined;
     if (mode === 'waystone') {
-      const s = places.near(x, y, 2).filter((e) => e.type === 'settlement' && e.d > 0).slice(0, 2);
+      const s = places.near(x, y, 2).filter((e) => e.type === 'settlement' && e.d > 0 && e.id !== own).slice(0, 2);
       if (!s.length) return { text: 'The carving is worn away.', facts: [] };
       return { text: 'Arrows are carved into it: ' + list(s.map((e) => e.name + ', ' + where(e))) + '.', facts: s.map((e) => e.id) };
     }
     // a map scrap
-    const es = places.near(x, y, 2).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0);
+    const es = places.near(x, y, 2).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && e.id !== own);
     if (!es.length) return { text: 'The map shows only blank country.', facts: [] };
     const chosen = [...es.slice(0, 2), ...(es.length > 2 ? [pick(r, es.slice(2))] : [])];
-    return { text: 'It shows ' + list(chosen.map((e) => cap(e.name) + ', ' + where(e))) + '.', facts: chosen.map((e) => e.id) };
+    return { text: 'It shows ' + list(chosen.map((e) => (v >= WRITING_V ? e.name : cap(e.name)) + ', ' + where(e))) + '.', facts: chosen.map((e) => e.id) };
   }
 
   // ---------- bounded searches ----------

@@ -20,7 +20,10 @@ import type { Thing } from '../engine/world.js';
 import { journalAdd } from '../engine/life.js';
 import { list } from '../engine/text.js';
 import { homeGuestHooks } from './building.js';
-import { RUIN_WEEKS, SQUAT_WEEKS, weekOf, type HomeOwner } from './society.js';
+import { RUIN_WEEKS, SQUAT_WEEKS, UPKEEP, weekOf, type HomeOwner } from './society.js';
+import { nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
+import { walkHooks } from '../engine/game.js';
+import { localCurrency, money, playerAccount, worthIn } from '../engine/economy.js';
 
 export const HOMES_V = 13;
 /** Keys one home can have out at once. */
@@ -113,6 +116,79 @@ function handover(c: GameContext, i: Intent): Line[] {
     ...journalAdd(c, 'gift', 'Gave my ' + H.o.name + ' to ' + who.name + '.')];
 }
 
+/** Version 44 (round 17, #127): a town house bought is remembered: its upkeep is told when it falls due (once a week),
+ * the way back to it is shown and offered before squatters would move in, and paying is offered at its door. */
+export const KEEP_V = 44;
+type Houses = { houses?: Record<string, string>; housesTold?: Record<string, number>; housesFound?: boolean };
+const kept = (c: GameContext) => c.player as typeof c.player & Houses;
+/** The player's town houses ({ house id: room key }), found once from the log and kept up as they are seen. */
+function housesOf(c: GameContext): Record<string, string> {
+  const p = kept(c), out = (p.houses ??= {});
+  if (!p.housesFound) {
+    p.housesFound = true;
+    for (const d of c.store.log) {
+      if (d.op !== 'set' || d.prop !== 'owner' || (d.value as { pid?: string } | null)?.pid !== c.player.id) continue;
+      const id = String((d as { id?: string }).id), at = c.store.spawn(id)?.at ?? id.split('#')[0]!;
+      if (!id.startsWith('build:')) out[id] = at;
+    }
+  }
+  const H = homeHere(c);
+  if (H && !H.built && H.own.pid === c.player.id) out[H.o.id] = c.key();
+  return out;
+}
+/** Weeks of upkeep owed on a house of the player's, or null once it isn't theirs (sold, handed over or squatted). */
+function owed(c: GameContext, id: string): number | null {
+  const own = c.store.prop(id, 'owner') as HomeOwner | null | undefined;
+  if (!own || own.pid !== c.player.id) return null;
+  const w = weekOf(c) - own.week;
+  return w >= SQUAT_WEEKS ? null : Math.max(0, w);
+}
+const townOf = (c: GameContext, at: string) => { const [x, y] = at.split(',').map(Number) as [number, number]; return c.world.room(x, y, 0).settlement?.name ?? c.world.regionName(...c.world.regionCoords(x, y)); };
+function keepTick(c: GameContext): Line[] {
+  const p = kept(c), out: Line[] = [];
+  for (const [id, at] of Object.entries(housesOf(c))) {
+    const due = owed(c, id);
+    if (due === null) {
+      const own = c.store.prop(id, 'owner') as HomeOwner | null | undefined;
+      if (own?.pid === c.player.id) out.push({ t: 'event', s: 'Word reaches you that squatters have moved into your house in ' + townOf(c, at) + ': the upkeep went unpaid ' + SQUAT_WEEKS + ' weeks.' });
+      delete p.houses![id];
+      continue;
+    }
+    if (!due || (p.housesTold ??= {})[id] === weekOf(c)) continue;
+    p.housesTold[id] = weekOf(c);
+    const [x, y] = at.split(',').map(Number) as [number, number];
+    const cur = localCurrency(c, c.world.room(x, y, 0).genre, x, y);
+    out.push({ t: 'event', s: 'Upkeep on your house in ' + townOf(c, at) + ' is due: ' + due + ' week' + (due > 1 ? 's' : '') + ', ' + money(due * UPKEEP, cur) + '. After ' + SQUAT_WEEKS + ' unpaid weeks squatters move in.' });
+  }
+  return out;
+}
+/** The house whose upkeep has run longest, when it is a week from being lost (and its key). */
+function pressing(c: GameContext): [string, string, number] | null {
+  let best: [string, string, number] | null = null;
+  for (const [id, at] of Object.entries(kept(c).houses ?? {})) { const d = owed(c, id); if (d && d >= SQUAT_WEEKS - 1 && (!best || d > best[2])) best = [id, at, d]; }
+  return best;
+}
+walkHooks.push((c) => { if (c.version < KEEP_V) return []; const h = pressing(c); return h ? [{ name: 'my house', at: h[1] }] : []; });
+// at the door with upkeep owed: paying is a step that can be taken now
+readyHooks.push((c): Offer | null => {
+  if (c.version < KEEP_V) return null;
+  const H = homeHere(c);
+  if (!H || H.built || H.own.pid !== c.player.id) return null;
+  const due = owed(c, H.o.id) ?? 0, cur = localCurrency(c);
+  return due && worthIn(c, playerAccount(c.player.id), cur) >= due * UPKEEP ? { cmd: 'pay upkeep', note: 'it costs ' + money(due * UPKEEP, cur), keep: true, say: 'Upkeep on this house is due. You could try: pay upkeep.' } : null;
+});
+nextHooks.push((c): Offer | null => {
+  if (c.version < KEEP_V) return null;
+  const H = homeHere(c);
+  if (H && !H.built && H.own.pid === c.player.id) return null;
+  const h = pressing(c);
+  if (!h || c.pos()[2] !== 0) return null;
+  const [x, y] = h[1].split(',').map(Number) as [number, number], [px, py] = c.pos();
+  const why = 'Your house in ' + townOf(c, h[1]) + ' is a week from being lost for its upkeep.';
+  if (Math.abs(x - px) + Math.abs(y - py) >= 3) return { cmd: 'travel to my house', about: 'house', say: why + ' You could try: travel to my house.' };
+  return offerToward(c, { id: 'house', name: 'my house', x, y, type: 'house' }, why);
+});
+
 // a keyholder shelters in a built home whatever its rules
 homeGuestHooks.push((c, id) => on(c) && holdsKey(c, id, c.player.id));
 
@@ -120,6 +196,7 @@ export const homesSystem: System = {
   id: 'homes',
   description: 'Shared homes: keys for other players and handing a home over (generator v13).',
   actions: { key, unkey, handover },
+  tick: (c) => (c.version >= KEEP_V ? keepTick(c) : []),
   present(c) {
     if (!on(c)) return [];
     const H = homeHere(c);

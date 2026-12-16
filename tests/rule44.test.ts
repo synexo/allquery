@@ -1,0 +1,123 @@
+/**
+ * Version 44 (round 17 playtest issue #107): ruling is something to do. A ruler chosen away from court is crowned when
+ * they come, holds court once a day to grant or refuse a petition, is greeted by title, and is told before the choosing
+ * that ends the term, with the way to stand again. A name put forward counts again once more has been done.
+ */
+import { describe, it, expect } from 'vitest';
+import { newGame, play } from './lib/helpers.js';
+import { realMsFor, WORLD_EPOCH_MS } from '../engine/clock.js';
+import { worldDay } from '../engine/calendar.js';
+import { conservation } from '../engine/deltas.js';
+import { playerAccount, pay, localCurrency } from '../engine/economy.js';
+import { heartOf } from '../systems/lore.js';
+import { courtHere } from '../systems/throne.js';
+import { honourOf, RULE_V, TERM_WARN_DAYS, type HonourDef } from '../systems/honours.js';
+import { greetHooks } from '../systems/core.js';
+import { deedsOf } from '../engine/rumours.js';
+import { ensureLife } from '../engine/life.js';
+import type { Realm } from '../engine/society.js';
+import type { Actor } from '../engine/world.js';
+
+type Game = ReturnType<typeof newGame>['game'];
+type Ctx = import('../engine/game.js').GameContext;
+const ctxOf = (g: Game) => (g as unknown as { ctx: Ctx }).ctx;
+const at = (g: Game, x: number, y: number) => { g.player.pos = [x, y, 0]; g.player.seen[x + ',' + y + ',0'] = 1; };
+const day = () => realMsFor(24 * 60);
+const text = (r: string[]) => r.join('\n');
+
+function chosenCourt(): { game: Game; clock: ReturnType<typeof newGame>['clock']; R: Realm; H: HonourDef } {
+  for (let s = 0; s < 40; s++) {
+    const r = newGame('rule44-' + s);
+    play(r.game, ['look', 'hints off']);
+    const g = r.game, c = ctxOf(g), W = g.world, [sx, sy] = W.start(), [rx, ry] = W.regionCoords(sx, sy);
+    const R0 = W.society.realmOf(rx, ry);
+    for (let d = 0; d < 4; d++) for (let dx = -d; dx <= d; dx++) for (let dy = -d; dy <= d; dy++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
+      const R = W.society.realmAt(R0.bx + dx, R0.by + dy);
+      const H = honourOf(c, R);
+      if (!H || H.succession === 'heredity' || R.v < 35) continue;
+      const [hx, hy] = heartOf(c, ...R.seat);
+      at(g, hx, hy);
+      if (courtHere(c)?.id === R.id) return { game: g, clock: r.clock, R, H };
+    }
+  }
+  throw new Error('no such court');
+}
+
+describe('version 44: ruling is something to do', () => {
+  it('gates at 44', () => {
+    expect(RULE_V).toBe(44);
+    const { game } = newGame('rule44-gate');
+    play(game, ['look']);
+    expect(ctxOf(game).version).toBeGreaterThanOrEqual(44);
+  });
+
+  it('a ruler chosen away from court is crowned there, holds court once a day, is greeted by title and told before the term ends', () => {
+    const { game, clock, R } = chosenCourt();
+    const c = ctxOf(game);
+    ensureLife(c);
+    (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 2 };
+    const [hx, hy] = heartOf(c, ...R.seat);
+    const nx = c.chronicle.nextElection(R, worldDay(c.clock.now()) + 4)!;
+    clock.set(WORLD_EPOCH_MS + (nx.day - 3) * day());
+    expect(text(play(game, ['stand for election']))).toContain('Your name goes forward');
+    c.record({ op: 'set', id: 'throne:' + R.id, prop: 'stand:' + nx.k + ':' + c.player.id, value: { day: nx.day - 3, score: 999, title: R.government.ruler } });
+    // away from court on the day
+    at(game, hx + 9, hy + 9);
+    clock.set(WORLD_EPOCH_MS + nx.day * day() + realMsFor(60));
+    let out = text(play(game, ['wait']));
+    expect(out).toContain('waits to crown you');
+    expect(c.player.rules).toBe(R.id);
+    expect(out).toMatch(/travel to the court of /);
+    // the crowning comes at court
+    at(game, hx, hy);
+    out = text(play(game, ['wait']));
+    expect(out).toContain('The chain of office goes over your head');
+    expect(out).toContain('hold court here once a day');
+    expect(text(play(game, ['wait']))).not.toContain('The chain of office');
+    expect(out + text(play(game, ['wait']))).toMatch(/hold court/);
+    // a petition, granted from the ruler's own purse, is news
+    pay(c, 'faucet:test', playerAccount(c.player.id), 100, localCurrency(c), 'test');
+    out = text(play(game, ['hold court']));
+    expect(out).toContain('the first petitioner steps forward');
+    expect(out).toContain('grant the petition');
+    out = text(play(game, ['grant the petition']));
+    expect(out).toContain('from your own purse');
+    expect(deedsOf(c).some((d) => d.act === 'grant-petition' && d.who === c.player.id)).toBe(true);
+    expect(text(play(game, ['hold court']))).toContain('The hall fills again tomorrow');
+    // greeted by title, not as a stranger
+    const greet = greetHooks.map((h) => h(c, { id: 'x', name: 'Someone', person: {} } as unknown as Actor)).find(Boolean);
+    expect(greet).toContain(R.government.ruler);
+    // told before the choosing that ends the term, with the way to stand again
+    const end = c.chronicle.nextElection(R, worldDay(c.clock.now()) + 1)!;
+    clock.set(WORLD_EPOCH_MS + (end.day - TERM_WARN_DAYS + 1) * day());
+    out = text(play(game, ['wait']));
+    expect(out).toContain('ends with the choosing in');
+    expect(out).toContain('stand for election');
+    expect(conservation(c.store.log).problems).toEqual([]);
+  });
+
+  it('a campaign counts: a name stood with less is offered again at court once more has been done', () => {
+    const { game, clock, R } = chosenCourt();
+    const c = ctxOf(game);
+    ensureLife(c);
+    (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 2 };
+    (c.player as { trades?: Record<string, number> }).trades = { craft: 3 };
+    play(game, ['destiny power']);
+    const nx = c.chronicle.nextElection(R, worldDay(c.clock.now()) + 4)!;
+    clock.set(WORLD_EPOCH_MS + (nx.day - 3) * day());
+    expect(text(play(game, ['stand for election']))).toContain('Your name goes forward');
+    expect(text(play(game, ['wait']))).not.toContain('Put it forward again');
+    c.record({ op: 'set', id: 'throne:' + R.id, prop: 'stand:' + nx.k + ':' + c.player.id, value: { day: nx.day - 3, score: -10, title: R.government.ruler } });
+    const out = text(play(game, ['wait']));
+    expect(out).toContain('Put it forward again');
+    expect(text(play(game, ['stand for election']))).toContain('with all you have done since');
+    expect(text(play(game, ['wait']))).not.toContain('Put it forward again');
+  });
+
+  it('an older game has no court to hold', () => {
+    const { game } = newGame('rule44-old', { fixedVersion: 43 });
+    play(game, ['look']);
+    expect(text(play(game, ['hold court']))).not.toContain('petition');
+  });
+});

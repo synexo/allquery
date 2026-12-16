@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 67 entries. [All kinds](README.md).
+Kind `deeds`: 68 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `deeds`: 67 entries. [All kinds](README.md).
 | `packs/deeds/v13-freight.json` | v13 | 1 | Deeds of hauling freight (generator v13): bringing a town a good it had none of. |
 | `packs/deeds/v35.json` | v35 | 3 | Deeds of households and art (generator v35): people talk about weddings, children taken in and masterworks. |
 | `packs/deeds/v44-forms.json` | v44 | 5 | Version 44 (round 17): how a finished need is told, by what it was. Each is a form of the deed it names (\`deed\`): news, songs and renown tell it in these words, and everything else (laws, service, titles, standing) counts it as that deed. Forms never spread on their own and have no values. |
+| `packs/deeds/v44-rule.json` | v44 | 1 | Version 44 (\#107): a ruler's petition granted at court, told across the realm. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -73,6 +74,7 @@ Kind `deeds`: 67 entries. [All kinds](README.md).
 | [finish-need](deeds.md#finish-need) |  | v4 |
 | [found-guild](deeds.md#found-guild) |  | v7 |
 | [give](deeds.md#give) |  | v4 |
+| [grant-petition](deeds.md#grant-petition) |  | v44 |
 | [hack](deeds.md#hack) |  | v5 |
 | [harvest](deeds.md#harvest) |  | v5 |
 | [haul](deeds.md#haul) |  | v13 |
@@ -467,6 +469,17 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **values**: generosity 1, mercy 1
 - **verbs**: gave a gift to, was generous to, showered gifts on, gave everything to
 - **sizes**: {what}, {what}, {what} and all their kin, the whole town
+- **spreads**: true
+
+<a id="grant-petition"></a>
+
+### grant-petition
+
+Since v44. Pack **power** (`packs/deeds/v44-rule.json`).
+
+- **values**: generosity 2, loyalty 1
+- **verbs**: granted a petition from, heard and helped, answered the plea of
+- **sizes**: {what}, {what}, out of their own purse
 - **spreads**: true
 
 <a id="hack"></a>

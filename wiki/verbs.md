@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 190 entries. [All kinds](README.md).
+Kind `verbs`: 191 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `verbs`: 190 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v35-destiny.json` | v35 | 1 | Destinies (generator v35): what a player has set their heart on, and how far they are along it. |
 | `packs/grammar/verbs-v35-household.json` | v35 | 5 | Verbs of a household (generator v35): courting, marriage, children, foundlings and an heir. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
+| `packs/grammar/verbs-v44-rule.json` | v44 | 1 | Version 44 (round 17, \#107): a ruler holds court at the seat of their realm once a day and grants or refuses the petition heard there. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -64,6 +65,7 @@ Kind `verbs`: 190 entries. [All kinds](README.md).
 | [ask](verbs.md#ask) |  | v1 |
 | [assassinate](verbs.md#assassinate) |  | v5 |
 | [attack](verbs.md#attack) |  | v3 |
+| [audience](verbs.md#audience) |  | v44 |
 | [augment](verbs.md#augment) |  | v5 |
 | [body](verbs.md#body) |  | v5 |
 | [borrow](verbs.md#borrow) |  | v6 |
@@ -386,6 +388,18 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **help**: attack \<creature\>
 
 **Named by**: [hunt (guide)](guide.md#hunt), [attack (paraphrases)](paraphrases.md#attack), [melee (skills)](skills.md#melee)
+
+<a id="audience"></a>
+
+### audience
+
+Since v44. Pack **power** (`packs/grammar/verbs-v44-rule.json`).
+
+- **words**: hold court, hear petitions, hear the petitions, give audience, sit in judgement, sit in judgment, grant the petition, grant petition, refuse the petition, refuse petition, deny the petition
+- **args**: text
+- **help**: hold court (a ruler, at the seat of their realm, once a day: hear a petition, then grant the petition or refuse the petition)
+
+**Named by**: [audience (paraphrases)](paraphrases.md#audience)
 
 <a id="augment"></a>
 

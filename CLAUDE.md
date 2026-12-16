@@ -772,6 +772,44 @@ Read it all before changing anything. When you learn something the next session 
 - **Artistry** never offers a square with a work of the player's (`paintedHere`); a new way to practise craft should
   join `artistryRoad`. **Wealth**'s mount is read from what was bought (`carries`).
 
+## How the world works (stage 44, generator v44: a trade you can follow, a household you come home to)
+
+- **Version gates**: games at `version >= 44` (`TRADE_V` in systems/destiny.ts, `HOME_V` in systems/household.ts,
+  `KEEP_V` in systems/homes.ts); regions drawn at v44 or later for signs and maps (`WRITING_V` in engine/world.ts).
+- **Step words** come from `wordOf(c, destiny, step)`, which names the trade for skill; use it wherever a step is said.
+  `tradeAim` is the trade and level the skill destiny works toward now; `tradeLadder` tells it as it changes. The
+  skill destiny keeps to one trade (`keptTrade`: the way learned, then the trade a rank was earned in); a name is made
+  in a trade held at a master's rank (`nameTrade`), never just the skill with most practice.
+- **Fulfilled destinies offer nothing more**: nextHooks and readyHooks skip a destiny in `reached`; the fulfilment line
+  names the others (`destiny.other`). Never offer `destiny` as a tap.
+- **Word from home**: `household.call` holds word waiting at home (a child born or come of age away from home); a
+  walkHooks entry names `home`, `homeCall` offers the way, and `cameHome` (the tick) plays the scene and clears it. A
+  child come of age away from home is `met: false` until then; Lineage's heir step waits for it.
+- **A town house** (`player.houses`): its upkeep is told the week it falls due, with the squatters' deadline, and the way
+  back (`my house`) and `pay upkeep` are offered while two weeks or more are owed.
+
+## How the world works (stage 44, generator v44: ruling is something to do)
+
+- **Version gate**: games at `version >= 44` (`RULE_V` in systems/honours.ts).
+- **Ruling**: `player.crown` is a crowning still to come at court (played by the honours tick there); `hold court` (verb
+  `audience`) draws one petition a day on the `polity` stream (`petition:<day>`), granted through `sink:largesse` and
+  told as the `grant-petition` deed. `greetHooks` (systems/core.ts) replace a trait's greeting (a ruler by title). A
+  chosen ruler is told `TERM_WARN_DAYS` before the choosing that ends the term and offered the way to stand again.
+- **Campaigns**: a name stood with is offered again at court once the weight it would bring has grown by
+  `CAMPAIGN_GAIN` (systems/destiny.ts), since a stand counts what is brought when it is put forward.
+
+## How the world works (stage 44, generator v44: art made with what you carry)
+
+- **Version gate**: games at `version >= 44` (`WORKS_V` in systems/lore.ts).
+- **Forms** come from `packs/artforms` (word, `kinds` and `tags` a work can be made with, `made` saying how, `needs` when
+  it can't be made without). A carried thing that suits the form (`materialFor`, never one a job waits for) is moved into
+  `works:<room>:<work>` and adds `MATERIAL_BONUS` to the quality roll; the work keeps `made` and the square shows it. A new
+  wild thing a player can pick up should suit some form.
+- **Offers** (`workOffer`): a form that uses something carried and isn't in this square yet, else (a square with no work
+  of the player's) the next form in turn; the subject goes round the town, the season and whoever is here.
+- **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
+  townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -992,6 +1030,10 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A death ends the turn: no move after it, stale taps dropped, safe waking, the turn's picture | `tests/revive42.test.ts` | you add anything that loops over steps or blows in one command, or change death or waking |
 | Back to the one who asked: finished jobs lead home, hand-overs, promised things, dropped and lost things | `tests/return43.test.ts` | you add a job that ends by giving or telling, or an offer that eats, drinks or sells something carried |
 | Destinies you can follow: courts, renown kinds, deed forms, artistry's road, the mount | `tests/destiny44.test.ts` | you change how a destiny is offered, counted or told, or add a kind of finished need |
+| A trade you can follow, a destiny fulfilled, signs that leave out their own town | `tests/destiny-trade.test.ts` | you change how a skill step is named, what follows a fulfilled destiny, or what signs and maps show |
+| Word from home, the way home, children met at home | `tests/home-word.test.ts` | you change what a household sends word of, or when an heir counts |
+| Ruling: campaigns that count, the crowning, holding court, greetings by title, the end of a term | `tests/rule44.test.ts` | you change what a ruler or a candidate is offered, or how people greet someone of rank |
+| Art made with what you carry: forms, materials, offers, what makes the next finer, masterworks talked of | `tests/art44.test.ts` | you add an art form, a thing a work can be made with, or change what an artist is offered |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

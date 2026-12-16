@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "power",
+  "kind": "deeds",
+  "since": 44,
+  "description": "Version 44 (#107): a ruler's petition granted at court, told across the realm.",
+  "entries": [
+    { "id": "grant-petition", "values": { "generosity": 2, "loyalty": 1 }, "verbs": ["granted a petition from", "heard and helped", "answered the plea of"], "sizes": ["{what}", "{what}, out of their own purse"], "spreads": true }
+  ]
+}

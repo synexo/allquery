@@ -42,10 +42,12 @@ import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
 import { skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { deedsOf, recordDeed, standings } from '../engine/rumours.js';
-import { cap, fill } from '../engine/text.js';
-import { courtHere, rulerNow } from './throne.js';
+import { cap, compass, distWord, fill } from '../engine/text.js';
+import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { fineHooks, workHooks } from './society.js';
-import { talkHooks } from './core.js';
+import { greetHooks, talkHooks } from './core.js';
+import { nextHooks, offerToward, type Offer } from '../engine/next.js';
+import { walkHooks } from '../engine/game.js';
 
 export const HONOURS_V = 10;
 /** Days before a choosing in which names may go forward. */
@@ -60,7 +62,10 @@ export interface HonourDef extends SuccessionDef {
   ranks: { title: string; standing: number; service: number; fee: number }[];
 }
 interface TradeDef { id: string; level: number; rank: number; title: string; bonus: number; line: string; [k: string]: unknown }
-type Ranked = { honours?: Record<string, number>; trades?: Record<string, number>; stood?: { realm: string; k: number }; wed?: { realm: string; n: number } };
+type Ranked = { honours?: Record<string, number>; trades?: Record<string, number>; stood?: { realm: string; k: number }; wed?: { realm: string; n: number } } & Ruling;
+/** Version 44: a crowning still to come at court, the day court was last held, today's petition, and the choosing whose
+ * end of term was told. */
+type Ruling = { crown?: { realm: string; title: string }; courtDay?: number; petition?: { day: number; n: number; town: string; cost: number; cur: string }; termTold?: number };
 
 const on = (c: GameContext) => c.version >= HONOURS_V;
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -100,9 +105,9 @@ export function serviceIn(c: GameContext, R: Realm, H: HonourDef): number {
 /** The player's best rank in any trade. */
 export const tradeRank = (c: GameContext) => Math.max(0, ...Object.values(me(c).trades ?? {}));
 /** What the player brings to a choosing, by the government's weights. */
-export function weightOf(c: GameContext, R: Realm, H: HonourDef): number {
+export function weightOf(c: GameContext, R: Realm, H: HonourDef, standing = standingIn(c, R)): number {
   const v = H.vote;
-  return Math.round((v.standing ?? 0) * Math.max(0, standingIn(c, R)) + (v.rank ?? 0) * rankIn(c, R) + (v.trade ?? 0) * tradeRank(c));
+  return Math.round((v.standing ?? 0) * Math.max(0, standing) + (v.rank ?? 0) * rankIn(c, R) + (v.trade ?? 0) * tradeRank(c));
 }
 
 // ------------------------------------------------------------------ honours
@@ -259,9 +264,16 @@ function tick(c: GameContext): Line[] {
       const r = rulerNow(c, R, E);
       delete p.stood;
       if (r.player === c.player.id && r.how === 'elected') {
+        const again = c.player.rules === R.id;
         c.player.rules = R.id;
         recordDeed(c, 'elected', r.title + ' of ' + R.name);
-        out.push({ t: 'event', s: 'News from ' + R.name + ': ' + (H?.word ?? 'the choosing') + ' has chosen you. You are ' + r.title + ' of ' + R.name + ' until the next choosing.' });
+        if (c.version >= RULE_V && again) out.push({ t: 'event', s: phrase(c, 'rule.again', { word: H?.word ?? 'the choosing', title: r.title, realm: R.name }) });
+        else if (c.version >= RULE_V) {
+          // version 44: the court waits to crown you, and tells you where
+          p.crown = { realm: R.id, title: r.title };
+          const spot = courtSpot(c, R);
+          out.push({ t: 'event', s: phrase(c, 'rule.chosen', { word: H?.word ?? 'the choosing', title: r.title, realm: R.name, town: spot.town ?? c.world.regionName(...R.seat) }) });
+        } else out.push({ t: 'event', s: 'News from ' + R.name + ': ' + (H?.word ?? 'the choosing') + ' has chosen you. You are ' + r.title + ' of ' + R.name + ' until the next choosing.' });
         out.push(...journalAdd(c, 'rule', 'Chosen ' + r.title + ' of ' + R.name + '.'));
       } else out.push({ t: 'text', s: 'News from ' + R.name + ': ' + (H?.word ?? 'the choosing') + ' went to ' + (r.vacant ? 'nobody yet' : r.name) + '. Your name was not enough this time.' });
     }
@@ -284,9 +296,11 @@ function tick(c: GameContext): Line[] {
     const R = realmById(c.player.rules), r = rulerNow(c, R);
     if (!r.vacant && r.player !== c.player.id && r.consort !== c.player.id) {
       delete c.player.rules;
+      if (c.version >= RULE_V) { delete p.crown; delete p.petition; }
       out.push({ t: 'text', s: 'Your time as ruler of ' + R.name + ' is over. ' + cap(r.name) + ' holds the throne now.' });
     }
   }
+  if (c.version >= RULE_V) out.push(...ruling(c));
   return out;
 }
 
@@ -302,6 +316,142 @@ function present(c: GameContext): Line[] {
   const names = c.store.propsOf('throne:' + R.id).filter(([k]) => k.startsWith('stand:' + nx.k + ':')).map(([k]) => c.nameOfPlayer(k.split(':')[2]!));
   return [{ t: 'dim', s: cap(H.word) + ' sits ' + (d <= 1 ? 'tomorrow' : 'in ' + d + ' days') + '. ' + (names.length ? 'Standing: ' + names.join(', ') + '.' : 'Those of rank may stand for election.') }];
 }
+
+// ------------------------------------------------------------------ ruling (version 44)
+
+/** Version 44 (round 17, #107): ruling is something to do. A ruler chosen away from court is crowned when they come
+ * (the way there is shown), holds court once a day to hear a petition drawn for the realm (granting it costs coin and is
+ * news across the realm; refusing costs nothing), is greeted by title, and is told before the choosing that ends the
+ * term, with the way back to stand again. Nothing here reads a fight. */
+export const RULE_V = 44;
+/** Days before the choosing that ends a term when the ruler is told, and the way to stand again is offered. */
+export const TERM_WARN_DAYS = 4;
+/** Petitions a court hears (phrases rule.petition.<n>), and what granting one costs: a base and a step per petition. */
+export const PETITIONS = 5, PETITION_COST = 6;
+const phrase = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
+const realmOfId = (c: GameContext, id: string) => { const [bx, by] = id.split(',').map(Number) as [number, number]; return c.world.society.realmAt(bx, by); };
+/** The realm the player rules and its honours, while they rule. */
+function reign(c: GameContext): { R: Realm; H: Resolved<HonourDef> | undefined; title: string } | null {
+  if (!c.player.rules) return null;
+  const R = realmOfId(c, c.player.rules), r = rulerNow(c, R);
+  if (r.player !== c.player.id && r.consort !== c.player.id) return null;
+  const H = honourOf(c, R);
+  return { R, H, title: r.player === c.player.id ? r.title : H?.consort ?? 'consort' };
+}
+/** A chosen ruler's next choosing, and the days until it (null where the throne passes by heredity). */
+function termEnd(c: GameContext, R: Realm, H: HonourDef | undefined): { k: number; d: number } | null {
+  if (!H || H.succession === 'heredity' || rulerNow(c, R).player !== c.player.id) return null;
+  const nx = c.chronicle.nextElection(R, today(c) + 1);
+  return nx ? { k: nx.k, d: nx.day - today(c) } : null;
+}
+const days = (d: number) => (d <= 1 ? 'tomorrow' : 'in ' + d + ' days');
+const stoodFor = (c: GameContext, R: Realm, k: number) => !!c.store.prop('throne:' + R.id, 'stand:' + k + ':' + c.player.id);
+
+/** Each turn: the crowning at court, and the end of a term told once before it comes. */
+function ruling(c: GameContext): Line[] {
+  const p = me(c), out: Line[] = [];
+  if (p.crown && !reign(c)) delete p.crown;
+  const g = reign(c);
+  if (!g) return out;
+  if (p.crown && courtHere(c)?.id === g.R.id) {
+    const end = termEnd(c, g.R, g.H);
+    out.push({ t: 'event', s: phrase(c, 'rule.crowned', { title: p.crown.title, realm: g.R.name }) },
+      { t: 'dim', s: phrase(c, 'rule.duties', { realm: g.R.name }) + (end ? ' ' + phrase(c, 'rule.term.when', { days: days(end.d) }) : '') });
+    out.push(...journalAdd(c, 'rule', 'Crowned ' + p.crown.title + ' of ' + g.R.name + '.'));
+    delete p.crown;
+  }
+  const end = termEnd(c, g.R, g.H);
+  if (end && end.d <= TERM_WARN_DAYS && p.termTold !== end.k && !stoodFor(c, g.R, end.k)) {
+    p.termTold = end.k;
+    out.push({ t: 'event', s: phrase(c, 'rule.term', { title: g.title, realm: g.R.name, days: days(end.d) }) });
+  }
+  return out;
+}
+
+/** The way to the court of the realm ruled: a journey when far, a step when near. */
+function toOwnCourt(c: GameContext, R: Realm, why: string): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0 || courtHere(c)?.id === R.id) return null;
+  const spot = courtSpot(c, R), d = Math.abs(spot.x - x) + Math.abs(spot.y - y), name = 'the court of ' + R.name;
+  if (d >= 3) {
+    const cmd = 'travel to ' + name.toLowerCase();
+    return { cmd, say: why + (spot.town ? ' It sits in ' + spot.town + ', ' : ' It lies ') + distWord(Math.max(Math.abs(spot.x - x), Math.abs(spot.y - y))) + ' to the ' + compass(spot.x - x, spot.y - y) + '. You could try: ' + cmd + '.' };
+  }
+  return offerToward(c, { id: 'court:' + R.id, name, x: spot.x, y: spot.y, type: 'settlement' }, why);
+}
+walkHooks.push((c) => {
+  if (c.version < RULE_V) return [];
+  const g = reign(c);
+  if (!g) return [];
+  const spot = courtSpot(c, g.R);
+  return [{ name: 'the court of ' + g.R.name, at: spot.x + ',' + spot.y + ',0' }];
+});
+
+/** Today's petition at the court of the realm ruled: drawn for the realm and the day, naming a town near the seat. */
+function petitionFor(c: GameContext, R: Realm): NonNullable<Ruling['petition']> {
+  const day = today(c), n = 1 + Math.floor(draw(c.world.S, 'polity', R.id, 'petition:' + day) * PETITIONS);
+  const [x, y] = c.pos(), towns = c.world.places.near(x, y, 1).filter((e) => e.type === 'settlement' && c.world.society.realmOf(...c.world.regionCoords(e.x, e.y)).id === R.id);
+  const town = towns.length ? towns[Math.floor(draw(c.world.S, 'polity', R.id, 'petition-town:' + day) * towns.length)]!.name : c.world.regionName(...R.seat);
+  return { day, n, town, cost: PETITION_COST * (1 + Math.floor(draw(c.world.S, 'polity', R.id, 'petition-cost:' + day) * 3)), cur: localCurrency(c) };
+}
+
+function audience(c: GameContext, i: Intent): Line[] {
+  if (c.version < RULE_V) return say('There is nobody here to hear.');
+  const g = reign(c), R = courtHere(c);
+  if (!g) return say('Only a ruler holds court.');
+  if (R?.id !== g.R.id) {
+    const way = toOwnCourt(c, g.R, 'You hold court at the seat of ' + g.R.name + '.');
+    return way ? [{ t: 'text', s: 'You hold court at the seat of ' + g.R.name + ', not here.' }, { t: 'suggest', s: way.say ?? 'You could try: ' + way.cmd + '.', opts: [way.cmd] }] : say('You hold court at the seat of ' + g.R.name + ', not here.');
+  }
+  const p = me(c), word = i.raw.toLowerCase();
+  const pet = p.petition?.day === today(c) ? p.petition : undefined;
+  if (pet && /\b(grant|refuse|deny|reject)/.test(word)) {
+    delete p.petition;
+    if (/\bgrant/.test(word)) {
+      if (!pay(c, playerAccount(c.player.id), 'sink:largesse', pet.cost, pet.cur, 'petition ' + R.id + ' ' + pet.day)) {
+        p.petition = pet;
+        return [{ t: 'text', s: phrase(c, 'rule.poor', { cost: money(pet.cost, pet.cur) }) }, { t: 'suggest', s: 'You could try: refuse the petition.', opts: ['refuse the petition'] }];
+      }
+      recordDeed(c, 'grant-petition', 'the people of ' + pet.town);
+      return [{ t: 'event', s: phrase(c, 'rule.granted', { town: pet.town, cost: money(pet.cost, pet.cur) }) }, ...journalAdd(c, 'rule', 'Granted a petition from ' + pet.town + '.')];
+    }
+    return say(phrase(c, 'rule.refused', { town: pet.town }));
+  }
+  if (pet) return [{ t: 'text', s: phrase(c, 'rule.petition.' + pet.n, { town: pet.town, cost: money(pet.cost, pet.cur) }) }, { t: 'suggest', s: 'You could try: grant the petition, or refuse the petition.', opts: ['grant the petition', 'refuse the petition'] }];
+  if (p.courtDay === today(c)) return say(phrase(c, 'rule.heard', {}));
+  p.courtDay = today(c);
+  const P = p.petition = petitionFor(c, R);
+  c.player.turn += 1;
+  return [{ t: 'event', s: phrase(c, 'rule.hall', { title: g.title }) }, { t: 'text', s: phrase(c, 'rule.petition.' + P.n, { town: P.town, cost: money(P.cost, P.cur) }) },
+    { t: 'suggest', s: 'You could try: grant the petition, or refuse the petition.', opts: ['grant the petition', 'refuse the petition'] }];
+}
+
+// a ruler's day: to court for a crowning or to stand again before the term ends, and at court, to hold it
+nextHooks.push((c) => {
+  if (c.version < RULE_V) return null;
+  const g = reign(c), p = me(c);
+  if (!g) return null;
+  const end = termEnd(c, g.R, g.H);
+  const here = courtHere(c)?.id === g.R.id;
+  if (end && end.d <= TERM_WARN_DAYS && !stoodFor(c, g.R, end.k)) {
+    if (here) return { cmd: 'stand for election', keep: true, say: phrase(c, 'rule.term', { title: g.title, realm: g.R.name, days: days(end.d) }) + ' You could try: stand for election.' };
+    return toOwnCourt(c, g.R, phrase(c, 'rule.term', { title: g.title, realm: g.R.name, days: days(end.d) }));
+  }
+  if (p.crown) return toOwnCourt(c, g.R, phrase(c, 'rule.await', { realm: g.R.name }));
+  if (here && p.courtDay !== today(c)) return { cmd: 'hold court', keep: true, say: phrase(c, 'rule.offer', { realm: g.R.name }) + ' You could try: hold court.' };
+  return null;
+});
+
+// a ruler in their own realm is greeted by title, not as a stranger; someone of rank by their rank
+greetHooks.push((c, a) => {
+  if (c.version < RULE_V || !a.person) return null;
+  const R = realmHere(c);
+  if (!R) return null;
+  const g = reign(c);
+  if (g && g.R.id === R.id) return phrase(c, 'greet.ruler', { title: g.title });
+  const H = honourOf(c, R), rank = rankIn(c, R);
+  return H && rank ? phrase(c, 'greet.rank', { title: rankTitle(H, rank) }) : null;
+});
 
 // ------------------------------------------------------------------ hooks into other systems
 
@@ -342,7 +492,7 @@ workHooks.push((c, J, a, wage) => {
 export const honoursSystem: System = {
   id: 'honours',
   description: 'Peaceful roads to power: honours, trades, chosen rulers and royal marriage (stage 11).',
-  actions: { honours: (c) => honours(c), advance: (c) => advance(c), stand: (c, i) => standFor(c, i), propose: (c) => propose(c) },
+  actions: { honours: (c) => honours(c), advance: (c) => advance(c), stand: (c, i) => standFor(c, i), propose: (c) => propose(c), audience },
   present,
   tick,
 };

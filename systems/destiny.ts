@@ -38,16 +38,16 @@ import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
-import { honourOf, rankIn, standingIn, serviceIn, STAND_RANK, PROPOSE_RANK, tradeRank } from './honours.js';
-import { courtHere, rulerNow } from './throne.js';
-import { heartOf, madeWorks } from './lore.js';
+import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, tradeRank } from './honours.js';
+import { courtHere, courtSpot, rulerNow } from './throne.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, workOffer } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS } from './quests.js';
 import { forSale } from './transport.js';
 import { plan } from './craft.js';
 import type { RecipeDef } from '../engine/types.js';
-import { spouseOf, WOO_DAYS, MARRY_OPINION, type Household } from './household.js';
+import { spouseOf, WOO_DAYS, MARRY_OPINION, HOME_V, homeCall, untilAge, type Household } from './household.js';
 
 export const DESTINY_V = 35;
 /** Steps are looked at once a world hour (six turns), and songs once a world day. */
@@ -55,7 +55,7 @@ const CHECK_TURNS = 6;
 
 export const DESTINIES = ['power', 'skill', 'lineage', 'wealth', 'renown', 'artistry'] as const;
 export type DestinyId = (typeof DESTINIES)[number];
-export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number }
+export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number; trade?: string }
 
 interface Step { id: string; word: string; test: (c: GameContext, m: Facts) => boolean }
 interface Facts { worth: number; journal: { kind: string; text: string }[]; realms: () => number; h: Household; trades: number; ranks: number }
@@ -143,7 +143,13 @@ export const NAMED_LEVEL = 8;
 export const HAND_LEVEL = 7;
 /** Different deeds sung of (songs reach every realm near within a few days, so realms tell nothing apart). */
 export const SUNG_DEEDS = 5, SUNG_DEEDS_WORD = 'five';
-const tradeLevel = (c: GameContext) => { const sk = tradeSkill(c); return sk ? skillLevel(c.registry, c.player, sk) : 0; };
+const tradeLevel = (c: GameContext) => { const sk = c.version >= TRADE_V ? nameTrade(c) : tradeSkill(c); return sk ? skillLevel(c.registry, c.player, sk) : 0; };
+/** Version 44 (#112): the trade a name is made in is one the player holds a master's rank in (the best of them), not
+ * whichever skill has the most practice (a fighter's close fighting outgrew the shooting they worked at). */
+function nameTrade(c: GameContext): string | null {
+  const trades = (c.player as { trades?: Record<string, number> }).trades ?? {};
+  return Object.keys(trades).filter((k) => trades[k]! >= 3).map((k) => [k, skillLevel(c.registry, c.player, k)] as const).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
 export const STEPS_37: typeof STEPS = {
   ...STEPS_36,
   skill: { goal: 'make a name in a trade', steps: [...STEPS_36.skill.steps,
@@ -174,7 +180,7 @@ export const GOALS_39 = 39;
 export const SECOND_LEVEL = 6, SUNG_DEEDS_39 = 6, HAND_LEVEL_39 = 6;
 /** The best job skill besides the trade you work most. */
 export function secondTrade(c: GameContext): { skill: string; level: number } | null {
-  const top = tradeSkill(c), jobs = [...new Set(c.registry.all<JobDef>('jobs').map((j) => j.skill))].filter((k) => k !== top);
+  const top = (c.version >= TRADE_V ? nameTrade(c) : null) ?? tradeSkill(c), jobs = [...new Set(c.registry.all<JobDef>('jobs').map((j) => j.skill))].filter((k) => k !== top);
   return jobs.map((k) => ({ skill: k, level: skillLevel(c.registry, c.player, k), pts: (c.player.skills ?? {})[k] ?? 0 })).sort((a, b) => b.level - a.level || b.pts - a.pts)[0] ?? null;
 }
 export const STEPS_39: typeof STEPS = {
@@ -206,6 +212,10 @@ const carries = (c: GameContext, f: Facts) => f.journal.some((j) => {
 });
 // (and three steps for its three goals: "100 coin" was a step of its own beside "100 coin besides", #114)
 STEPS_44.wealth = { goal: STEPS_39.wealth.goal, steps: STEPS_39.wealth.steps.filter((s) => s.id !== 'hundred').map((s) => (s.id === 'mount' ? { id: 'mount', word: 'a mount or vehicle that carries you over land', test: carries } : s)) };
+/** Version 44 (round 17, #113): an heir come of age counts once the player has met them at home (word comes when they
+ * come of age, and the way home is shown), so the household's last step happens there and not mid-chat elsewhere. */
+STEPS_44.lineage = { ...STEPS_39.lineage, steps: STEPS_39.lineage.steps.map((s) => (s.id === 'heir'
+  ? { id: 'heir', word: 'an heir come of age, met at home', test: (_c: GameContext, f: Facts) => !!f.h.heir && (f.h.children ?? []).some((k) => k.grown && k.met !== false) } : s)) };
 export const stepsFor = (v: number): typeof STEPS => (v >= SUNG_V ? STEPS_44 : v >= GOALS_39 ? STEPS_39 : v >= GOALS_V ? STEPS_38 : v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
 
 /** The player's own deeds that people sing of (not in a mask or under another name). */
@@ -271,18 +281,27 @@ function check(c: GameContext, force = false): Line[] {
       if (s.id !== id) continue;
       const why = c.version >= SUNG_V ? stepWhy(c, id) : '';
       const g = c.version >= SUNG_V ? fulfilled ?? goal : goal;
-      if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + g + '.' + why + ' The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + g + '.'));
+      if (last && c.version >= TRADE_V) {
+        // version 44: the step that reached it, and where to turn next (the offers toward this one stop)
+        const others = unreached(c);
+        out.push({ t: 'event', s: 'Your destiny is fulfilled (' + steps.length + ' of ' + steps.length + '): ' + wordOf(c, id, st) + '. You ' + g + '.' + why + ' The world goes on, and so do you.' },
+          ...(others.length ? [{ t: 'dim' as const, s: (c.registry.get<{ id: string; options: string[] }>('phrases', 'destiny.other')?.options[0] ?? '{list}').replace('{list}', list(others.map(cap))) }] : []),
+          ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + g + '.'));
+      }
+      else if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + g + '.' + why + ' The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + g + '.'));
       else if (c.version >= TIDY_V) {
         // version 41: how far, and what comes next, so the player can see the way
         const done = steps.filter((x) => m[x.id] !== undefined).length, next = steps.find((x) => m[x.id] === undefined);
         // version 44: and what brought it, and what the next step asks
         const ask = next && c.version >= SUNG_V ? nextAsk(c, id) : '';
-        out.push({ t: 'event', s: 'A step toward your destiny (' + done + ' of ' + steps.length + '): ' + st.word + '.' + why + (next ? ' Next: ' + next.word + ask + '.' : '') }, ...journalAdd(c, 'destiny', 'A step toward my destiny: ' + st.word + '.'));
+        const w = wordOf(c, id, st);
+        out.push({ t: 'event', s: 'A step toward your destiny (' + done + ' of ' + steps.length + '): ' + w + '.' + why + (next ? ' Next: ' + wordOf(c, id, next) + ask + '.' : '') }, ...journalAdd(c, 'destiny', 'A step toward my destiny: ' + w + '.'));
       }
       else out.push({ t: 'dim', s: 'A step toward your destiny: ' + st.word + '.' });
     }
   }
   if (c.version >= ART_V && s.id === 'artistry') out.push(...craftLadder(c));
+  if (c.version >= TRADE_V && s.id === 'skill') out.push(...tradeLadder(c));
   s.seen = t;
   return out;
 }
@@ -296,6 +315,43 @@ function craftLadder(c: GameContext): Line[] {
   const of = ' of ' + HAND_LEVEL_39 + ' for a master\'s hand';
   return [{ t: 'dim', s: lvl > was ? 'Your craft rises to ' + lvl + of + '.' : 'Your craft falls to ' + lvl + of + '.' }];
 }
+
+/** Version 44 (round 17, #111 #105): skill names its trade and shows its level as it rises toward the next step; a
+ * destiny reached says the step that reached it, stops offering steps, and points to the others. */
+export const TRADE_V = 44;
+const skillWord = (c: GameContext, sk: string) => c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('skills', sk)?.word ?? sk;
+/** The trade a skill destiny is working at now and the level its next step asks ([skill, level]), or null. */
+function tradeAim(c: GameContext): [string, number] | null {
+  const m = me(c).marks.skill ?? {};
+  if (m.second !== undefined) return null;
+  if (m.named !== undefined) { const sec = secondTrade(c); return sec ? [sec.skill, SECOND_LEVEL] : null; }
+  const top = nameTrade(c) ?? keptTrade(c) ?? tradeSkill(c);
+  return top ? [top, NAMED_LEVEL_38] : null;
+}
+/** A step's words, naming the trade where the step is about one ("a name in smithing (level 8)"). */
+function wordOf(c: GameContext, id: DestinyId, st: Step): string {
+  if (c.version < TRADE_V || id !== 'skill') return st.word;
+  const trades = (c.player as { trades?: Record<string, number> }).trades ?? {};
+  if (st.id === 'master') { const sk = Object.entries(trades).find(([, r]) => r >= 3)?.[0]; return sk ? 'master of a trade, ' + skillWord(c, sk) : st.word; }
+  if (st.id === 'named') { const top = me(c).marks.skill?.named !== undefined ? nameTrade(c) ?? tradeSkill(c) : tradeAim(c)?.[0] ?? null; return top ? 'a name in ' + skillWord(c, top) + ' (level ' + NAMED_LEVEL_38 + ')' : st.word; }
+  if (st.id === 'second' && me(c).marks.skill?.named !== undefined) { const sec = secondTrade(c); return sec ? 'master a second trade, ' + skillWord(c, sec.skill) + ' (level ' + SECOND_LEVEL + ')' : st.word; }
+  return st.word;
+}
+/** Version 44: the trade's level, told whenever it rises or falls, for the skill destiny's chooser ("Your smithing rises to
+ * 5 of 8 for a name in your trade."). */
+function tradeLadder(c: GameContext): Line[] {
+  const s = me(c), aim = tradeAim(c);
+  if (!aim) { delete s.trade; return []; }
+  const lvl = skillLevel(c.registry, c.player, aim[0]), key = aim[0] + ':' + aim[1], was = s.trade;
+  s.trade = key + ':' + lvl;
+  if (!was || !was.startsWith(key + ':')) return [];
+  const before = Number(was.slice(key.length + 1));
+  if (before === lvl) return [];
+  const goal = aim[1] === SECOND_LEVEL && s.marks.skill?.named !== undefined ? ' to master it as a second trade' : ' for a name in your trade';
+  return [{ t: 'dim', s: 'Your ' + skillWord(c, aim[0]) + (lvl > before ? ' rises to ' : ' falls to ') + lvl + ' of ' + aim[1] + goal + '.' }];
+}
+/** The destinies not reached yet, for the line that says one is fulfilled. */
+const unreached = (c: GameContext) => DESTINIES.filter((d) => me(c).reached?.[d] === undefined);
 
 /** Version 44: the player's deeds that are sung of, the first of each kind, oldest first. */
 export function sungDeeds(c: GameContext): ReturnType<typeof myDeeds> {
@@ -334,6 +390,12 @@ function nextAsk(c: GameContext, id: DestinyId): string {
     return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + standingIn(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met here are service)';
   }
   if (id === 'renown') return sungDeeds(c).length ? ' (a kind of deed not sung of yet: each kind counts once)' : '';
+  if (id === 'skill' && c.version >= TRADE_V) {
+    const aim = tradeAim(c);
+    if (!aim) return '';
+    const lvl = skillLevel(c.registry, c.player, aim[0]);
+    return lvl >= aim[1] ? '' : '. Your ' + skillWord(c, aim[0]) + ' is ' + lvl + ' of ' + aim[1] + ': a day\'s work and lessons raise it';
+  }
   if (id === 'artistry') {
     const lvl = skillLevel(c.registry, c.player, 'craft');
     if (lvl >= HAND_LEVEL_39) return '';
@@ -360,10 +422,15 @@ function destiny(c: GameContext, i: Intent): Line[] {
   for (const d of DESTINIES) {
     const m = s.marks[d] ?? {}, steps = stepsFor(c.version)[d].steps, done = steps.filter((x) => m[x.id] !== undefined).length;
     const next = steps.find((x) => m[x.id] === undefined);
-    out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + stepsFor(c.version)[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + next.word + '.' : 'Fulfilled.') });
+    out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + stepsFor(c.version)[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + wordOf(c, d, next) + '.' : 'Fulfilled.') });
   }
   // version 44: the deeds already sung of, so renown can be aimed at a kind not yet sung
   if (c.version >= ART_V && s.id === 'artistry') out.push({ t: 'dim', s: 'Your craft is ' + skillLevel(c.registry, c.player, 'craft') + ' of the ' + HAND_LEVEL_39 + ' a master\'s hand needs. Lessons in making and each work you make raise it; a death costs some of it.' });
+  if (c.version >= TRADE_V && s.id === 'skill') { const aim = tradeAim(c); if (aim) out.push({ t: 'dim', s: 'Your ' + skillWord(c, aim[0]) + ' is ' + skillLevel(c.registry, c.player, aim[0]) + ' of the ' + aim[1] + (s.marks.skill?.named !== undefined ? ' a second trade mastered needs' : ' a name in your trade needs') + '. A day\'s work and lessons raise it.' }); }
+  if (c.version >= HOME_V && s.id === 'lineage') {
+    const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown).sort((a, b) => a.born - b.born)[0];
+    if (k) out.push({ t: 'dim', s: k.name + ' comes of age ' + untilAge(c, k) + '.' });
+  }
   if (c.version >= SUNG_V) { const sung = sungDeeds(c); if (sung.length) out.push({ t: 'dim', s: 'Songs are sung of how you ' + list(sung.map((d) => deedWords(c, d))) + '. Each kind of deed counts once toward Renown.' }); }
   out.push({ t: 'dim', s: s.id ? 'Your heart is set on ' + cap(s.id) + '. Type destiny and another name to change it.' : 'Type destiny and a name to set your heart on one. Each only changes what I offer you to do.' });
   return out;
@@ -379,12 +446,30 @@ function tradeSkill(c: GameContext): string | null {
   const best = Object.entries(c.player.skills ?? {}).filter(([k]) => jobs.has(k)).sort((a, b) => b[1] - a[1])[0];
   return best?.[0] ?? null;
 }
-function workHere(c: GameContext, why: string): Offer | null {
+function workHere(c: GameContext, why: string, skills?: string[]): Offer | null {
   const a = c.actorHere(), J = jobOf(c, a);
-  if (!a || !J || worked(c) || whereabouts(c.registry, a.person!, c.phase()) !== 'work' || opinion(c, a.id) <= -25) return null;
+  if (!a || !J || (skills && !skills.includes(J.skill)) || worked(c) || whereabouts(c.registry, a.person!, c.phase()) !== 'work' || opinion(c, a.id) <= -25) return null;
   const b = ensureLife(c);
   if (b.fatigue + J.fatigue > 90) return null;
   return { cmd: 'work', say: why + ' You could try: work.' };
+}
+/** Version 44 (round 17, #112): the trade a skill destiny keeps to, so its ranks come from one chosen craft and not
+ * from whatever work is nearest (seven of fifteen days were wall watches): the second trade once a name is made, else
+ * the trade a rank was earned in, else the job skill of the way learned. Null for a drifter with no rank yet. */
+export function keptTrade(c: GameContext): string | null {
+  const jobs = jobSkills(c);
+  if (me(c).marks.skill?.named !== undefined) return secondTrade(c)?.skill ?? null;
+  const ranked = Object.entries((c.player as { trades?: Record<string, number> }).trades ?? {}).filter(([k, r]) => r > 0 && jobs.includes(k)).sort((a, b) => b[1] - a[1])[0];
+  if (ranked) return ranked[0];
+  const R = c.player.role && c.player.role !== 'drifter' ? c.registry.get<{ skills?: Record<string, number> } & import('../engine/packs.js').Entry>('roles', c.player.role) : undefined;
+  const fromWay = Object.entries(R?.skills ?? {}).filter(([k]) => jobs.includes(k)).sort((a, b) => b[1] - a[1])[0];
+  return fromWay?.[0] ?? null;
+}
+/** Version 44: the nearest person in town who gives work in one of these skills today. */
+function towardWork(c: GameContext, skills: string[], why: string): Offer | null {
+  if (worked(c)) return null;
+  return towardPerson(c, (a) => { const J = jobOf(c, a); return !!J && skills.includes(J.skill) && whereabouts(c.registry, a.person!, c.phase()) === 'work' && opinion(c, a.id) > -25; },
+    (a) => cap(a.name.split(/[ ,]/)[0]!) + ' gives work in ' + list(skills.map((k) => skillWord(c, k))) + '. ' + why);
 }
 function lessonHere(c: GameContext, skill: string | null, why: string): Offer | null {
   const a = c.actorHere();
@@ -395,8 +480,11 @@ function lessonHere(c: GameContext, skill: string | null, why: string): Offer | 
   const word = c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('skills', skill)?.word ?? skill;
   return { cmd: 'train ' + word, note: 'a lesson costs ' + SKILL_FEE, keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' could give you a lesson in ' + word + '. ' + why + ' You could try: train ' + word + '.' };
 }
-function toEmployer(c: GameContext): Offer | null {
+export function toEmployer(c: GameContext): Offer | null {
   if (worked(c)) return null;
+  // version 44: too tired for the work here means too tired for the next employer's too (the wealth destiny walked back
+  // and forth between two employers in one town, each sending the player to the other)
+  if (c.version >= TRADE_V) { const a = c.actorHere(), J = jobOf(c, a); if (a && J && ensureLife(c).fatigue + J.fatigue > 90) return null; }
   const l = hireWay(c, c.actorHere());
   return l?.opts?.[0] ? { cmd: l.opts[0], say: l.s } : null;
 }
@@ -453,12 +541,6 @@ export const COURT_TRIES = 4, COURT_RETRY = 600;
 interface CourtAim { realm: string; name: string; town?: string; x: number; y: number; rank: number; best: number; tried: number }
 type Courting = { court?: CourtAim; courtsTried?: Record<string, number> };
 /** Where a realm's court sits: its seat town's square, or the heart of its seat region. */
-function courtSpot(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>): { x: number; y: number; town?: string } {
-  const st = c.world.places.settlement(R.seat[0], R.seat[1]);
-  if (st?.cells[0]) { const [x, y] = st.cells[0].split(',').map(Number) as [number, number]; if (c.world.room(x, y, 0).exists) return { x, y, town: st.name }; }
-  const [x, y] = heartOf(c, ...R.seat);
-  return { x, y };
-}
 /** The court being sought (version 44); null once it is reached, the rank has come, or the player rules. */
 function soughtCourt(c: GameContext): CourtAim | null {
   const p = c.player as Courting, a = p.court;
@@ -490,7 +572,18 @@ function courtWhy(c: GameContext, R: ReturnType<GameContext['world']['society'][
   const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
   const nx = H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant ? c.chronicle.nextElection(R, today(c) + 1) : null;
   if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return 'The court of ' + R.name + ' will take your name for the next choosing.';
+  if (nx && c.version >= RULE_V && campaignGain(c, R, H, nx.k, standing) >= CAMPAIGN_GAIN) return 'You stand better with ' + R.name + ' than when you put your name forward: at court, what you have done since will count.';
   return '';
+}
+/** Version 44 (#107): weight gained since standing that is worth a journey back to court to stand again. */
+export const CAMPAIGN_GAIN = 2;
+/** Version 44 (#107): how much more the player would bring to a choosing they stood at than the name they put forward
+ * (0 when they haven't stood, or bring no more). Standing as the seat sees it unless given. */
+function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>, H: NonNullable<ReturnType<typeof honourOf>>, k: number, standing?: number): number {
+  const v = c.store.prop('throne:' + R.id, 'stand:' + k + ':' + c.player.id) as { score?: number } | undefined;
+  if (!v) return 0;
+  const now = weightOf(c, R, H, standing ?? standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0);
+  return Math.max(0, now - (v.score ?? 0));
 }
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
@@ -581,6 +674,14 @@ const wooable = (c: GameContext, a: Actor) => {
 
 const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   skill: (c) => {
+    if (c.version >= TRADE_V) {
+      // version 44: one trade kept to (#112); a drifter first learns a way, which chooses it
+      const keep = keptTrade(c), want = keep ? [keep] : jobSkills(c);
+      const why = keep ? 'Your trade is ' + skillWord(c, keep) + '.' : 'A way of your own makes a trade come easier.';
+      return wayHere(c, want, 'A way of your own makes a trade come easier.') ?? workHere(c, 'A day\'s work in your trade keeps your hands learning.', keep ? want : undefined)
+        ?? lessonHere(c, keep ?? tradeSkill(c), 'Lessons make a master sooner.')
+        ?? (keep ? towardWork(c, want, why) ?? towardTeacher(c, want, 'Lessons make a master sooner.') : towardTeacher(c, want, why) ?? toEmployer(c));
+    }
     // version 39: once named in your trade, lessons go to the second trade
     const named = c.version >= GOALS_39 && me(c).marks.skill?.named !== undefined;
     const sk = named ? secondTrade(c)?.skill ?? tradeSkill(c) : tradeSkill(c), want = sk ? [sk] : jobSkills(c);
@@ -615,6 +716,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       if (H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant && !c.player.rules) {
         const nx = c.chronicle.nextElection(R, today(c) + 1);
         if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return { cmd: 'stand for election', keep: true, say: 'You have the rank to stand at the next choosing. You could try: stand for election.' };
+        // version 44 (#107): what was done since putting the name forward counts once it is put forward again
+        if (nx && c.version >= RULE_V && campaignGain(c, R, H, nx.k) >= CAMPAIGN_GAIN) return { cmd: 'stand for election', keep: true, say: 'You stand better with ' + R.name + ' than when you put your name forward. Put it forward again, and what you have done since counts. You could try: stand for election.' };
       }
       if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed) {
         const season = Math.floor(today(c) / 12);
@@ -658,6 +761,9 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   lineage: (c) => {
     const h = (c.player as { household?: Household }).household ?? {};
     const kids = h.children ?? [];
+    // version 44: word from home first
+    const home = homeCall(c);
+    if (home) return home;
     if (kids.length && !h.heir) return { cmd: 'heir ' + kids[0]!.name.toLowerCase(), say: 'You could name ' + kids[0]!.name + ' your heir. You could try: heir ' + kids[0]!.name.toLowerCase() + '.' };
     if (h.spouse) return null;
     const a = c.actorHere();
@@ -762,8 +868,11 @@ function artistryRoad(c: GameContext): Offer | null {
   const st = z === 0 && rm.settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
   const sq = st?.cells[0];
   // (the town's name as it is written, so the work and its songs name it so: round 17 sang of "sabawbrook")
-  if (rm.settlement?.square && fresh && !paintedHere(c, rm.key)) return { cmd: 'compose a mural about ' + rm.settlement.name, say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name + '.' };
-  if (sq && fresh && !rm.settlement?.square && !paintedHere(c, sq + ',0')) {
+  // version 44 (#109): the form and subject go round, and something carried that suits a form is offered for it
+  if (c.version >= WORKS_V && rm.settlement?.square) { const w = workOffer(c); if (w) return { cmd: w.cmd, say: w.say + ' You could try: ' + w.cmd + '.' }; }
+  else if (rm.settlement?.square && fresh && !paintedHere(c, rm.key)) return { cmd: 'compose a mural about ' + rm.settlement.name, say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name + '.' };
+  const room = (k: string) => !paintedHere(c, k) || c.version >= WORKS_V && formsLeft(c, k).some((f) => (f.kinds?.length || f.tags?.length) && materialFor(c, f));
+  if (sq && fresh && !rm.settlement?.square && room(sq + ',0')) {
     const [sx, sy] = sq.split(',').map(Number) as [number, number];
     const o = offerToward(c, { id: 'square:' + sq, name: 'the square of ' + st!.name, x: sx, y: sy, type: 'settlement' }, 'The square of ' + st!.name + ' has no work of yours yet.');
     if (o) return o;
@@ -782,6 +891,7 @@ readyHooks.push((c) => {
   const b = c.player.body;
   if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
   const id = me(c).id;
+  if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   const o = id ? OFFERS[id](c) : null;
   return o && (READY.test(o.cmd) || (id === 'power' && /would hear you now|can raise you|will take your name/.test(o.say ?? ''))) ? o : null;
 });
@@ -793,6 +903,8 @@ nextHooks.unshift((c) => {
   const b = c.player.body;
   if (c.version >= RENOWN_V && b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
   const id = me(c).id;
+  // version 44: a destiny fulfilled offers no more steps (lessons were bought after a trade was already mastered)
+  if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   return id ? OFFERS[id](c) : null;
 });
 

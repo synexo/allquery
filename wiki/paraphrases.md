@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 189 entries. [All kinds](README.md).
+Kind `paraphrases`: 190 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `paraphrases`: 189 entries. [All kinds](README.md).
 | `packs/paraphrases/v18-wild.json` | v18 | 1 | Paraphrases for living off the land (version 18). |
 | `packs/paraphrases/v35-destiny.json` | v35 | 1 | Paraphrases for destinies (generator v35). |
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
+| `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -59,6 +60,7 @@ Kind `paraphrases`: 189 entries. [All kinds](README.md).
 | [ask](paraphrases.md#ask) |  | v4 |
 | [assassinate](paraphrases.md#assassinate) |  | v5 |
 | [attack](paraphrases.md#attack) |  | v4 |
+| [audience](paraphrases.md#audience) |  | v44 |
 | [augment](paraphrases.md#augment) |  | v5 |
 | [body](paraphrases.md#body) |  | v5 |
 | [borrow](paraphrases.md#borrow) |  | v6 |
@@ -344,6 +346,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [attack](verbs.md#attack)
 - **phrases**: fight the {creature}, hit the {creature}, attack that {creature}, kill the {creature}, strike the {creature}, punch the {creature}, stab the {creature}, go for the {creature}, charge the {creature}, slay the {creature}, beat up the {creature}, lunge at the {creature}
+
+<a id="audience"></a>
+
+### audience
+
+Since v44. Pack **power** (`packs/paraphrases/v44-rule.json`).
+
+- **verb**: [audience](verbs.md#audience)
+- **phrases**: let the petitioners in, i will hear my subjects, what do the people ask of me, open the hall to the people, see who has come to ask the ruler, judge the cases brought to me
 
 <a id="augment"></a>
 

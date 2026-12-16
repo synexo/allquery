@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "power",
+  "kind": "verbs",
+  "since": 44,
+  "description": "Version 44 (round 17, #107): a ruler holds court at the seat of their realm once a day and grants or refuses the petition heard there.",
+  "entries": [
+    {
+      "id": "audience",
+      "words": ["hold court", "hear petitions", "hear the petitions", "give audience", "sit in judgement", "sit in judgment", "grant the petition", "grant petition", "refuse the petition", "refuse petition", "deny the petition"],
+      "args": "text",
+      "help": "hold court (a ruler, at the seat of their realm, once a day: hear a petition, then grant the petition or refuse the petition)"
+    }
+  ]
+}

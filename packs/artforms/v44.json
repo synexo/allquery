@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/artforms.schema.json",
+  "pack": "core",
+  "kind": "artforms",
+  "since": 44,
+  "description": "Forms of art a player makes in a town square (version 44, #109; systems/lore.ts compose). A carried thing of one of its kinds, or with one of its tags, goes into the work and makes it finer; a form that needs one can't be made without it. made says how the thing is used ({thing}).",
+  "entries": [
+    { "id": "mural", "word": "mural", "kinds": ["flower", "berries"], "made": "in colours ground from {thing}" },
+    { "id": "song", "word": "song", "kinds": ["reed"], "made": "played on {thing}" },
+    { "id": "ballad", "word": "ballad", "kinds": ["reed"], "made": "played on {thing}" },
+    { "id": "hymn", "word": "hymn", "kinds": ["reed"], "made": "played on {thing}" },
+    { "id": "poem", "word": "poem", "tags": ["paper"], "made": "written out on {thing}" },
+    { "id": "play", "word": "play", "kinds": ["feather"], "made": "with costumes trimmed with {thing}" },
+    { "id": "painting", "word": "painting", "kinds": ["flower", "berries"], "made": "in colours ground from {thing}" },
+    { "id": "statue", "word": "statue", "tags": ["stone"], "made": "cut from {thing}" },
+    { "id": "mosaic", "word": "mosaic", "kinds": ["shell"], "tags": ["glass", "stone"], "made": "set with {thing}", "needs": true },
+    { "id": "carving", "word": "carving", "kinds": ["bone", "driftwood"], "tags": ["wood"], "made": "cut from {thing}", "needs": true },
+    { "id": "mask", "word": "mask", "kinds": ["feather"], "tags": ["leather"], "made": "made of {thing}", "needs": true },
+    { "id": "weaving", "word": "weaving", "kinds": ["reed"], "tags": ["cloth"], "made": "woven of {thing}", "needs": true },
+    { "id": "garland", "word": "garland", "kinds": ["flower"], "made": "made of {thing}", "needs": true }
+  ]
+}

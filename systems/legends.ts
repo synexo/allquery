@@ -24,7 +24,8 @@ import { realMsFor } from '../engine/clock.js';
 import { YEAR_DAYS } from '../engine/chronicle.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { cap, fill } from '../engine/text.js';
-import { titlesIn } from './lore.js';
+import { masterworkTalk, titlesIn } from './lore.js';
+import { talkHooks } from './core.js';
 
 export const LEGENDS_V = 6;
 /** World days from a deed to its song, days a song takes per region, the most a song outruns the news, the most songs told at once. */
@@ -103,3 +104,6 @@ export const legendsSystem: System = {
   description: 'Player legends: deeds become songs that travel and drift over the years (stage 6).',
   actions: { songs: (c) => songs(c) },
 };
+
+// version 44 (#109): a masterwork in the square is talked of, as a song is
+talkHooks.push(masterworkTalk);
