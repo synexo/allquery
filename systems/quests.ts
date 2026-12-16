@@ -847,11 +847,15 @@ function tick(c: GameContext): Line[] {
         // someone held at a lair comes away only once the lair is clear
         const n = q.type === 'rescue' ? needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(now, q.until - 1)) : null;
         const C = q.creature ? c.registry.get<CreatureDef>('creatures', q.creature) : undefined;
-        if (n?.lair && C && c.creatures.individuals(n.lair, C, now).length) {
-          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C.plural ?? C.word + 's') + '. You will have to deal with them first.' }); }
+        // version 44: held only while a guard is in the room; with them all out, the captive slips away with you
+        const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
+        const away = guarded && c.version >= CAPTIVE_V && !c.creatures.creaturesAt(...c.pos(), now).some((k) => k.def.id === C!.id);
+        if (guarded && !away) {
+          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
         } else {
           q.following = true;
-          out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
+          if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
+          else out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
         }
       } else if (q.following && q.home === c.key()) {
         const a = c.actorHere();
@@ -956,6 +960,9 @@ export const RETURN_V = 43;
 /** Version 44 (round 17, issues 91 and 120): a watch is kept in one wait at the house, what it is about comes close and
  * goes, it ends when its count does whether or not the one who asked is in, and a house that is a lair has no watch. */
 export const WATCH_V = 44;
+/** Version 44 (round 17, issue 90): a captive is held only while a guard is in the room; with the guards out, the
+ * captive comes away at once. */
+export const CAPTIVE_V = 44;
 function phraseOf(c: GameContext, id: string, vars: Record<string, string>): string {
   return (c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '').replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
 }

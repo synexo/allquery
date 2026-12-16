@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 179 entries. [All kinds](README.md).
+Kind `phrases`: 180 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `phrases`: 179 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
+| `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
@@ -80,6 +81,7 @@ Kind `phrases`: 179 entries. [All kinds](README.md).
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
+| [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
@@ -413,6 +415,14 @@ Since v43. Pack **core** (`packs/text/return-v43.json`).
 Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 
 - **options**: Kill it, or any {creature} near where it lairs, then come back here and type collect bounty.
+
+<a id="captive-away"></a>
+
+### captive.away
+
+Since v44. Pack **core** (`packs/text/captive-v44.json`).
+
+- **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
 
 <a id="court-far"></a>
 

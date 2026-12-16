@@ -16,3 +16,8 @@ Closes #91, closes #120.
   thirty; halfway, what the watch is about comes close, sees you and goes.
 - **A watch ends when its count does**, and pays even if the one who asked is out.
 - **No watch over a house that is itself the lair.**
+
+Closes #90.
+
+- **A captive whose guards are out comes away at once** (systems/quests.ts, `CAPTIVE_V`), instead of being "held by"
+  creatures that aren't there while the job runs out.
