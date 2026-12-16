@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 180 entries. [All kinds](README.md).
+Kind `phrases`: 184 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
+| `packs/text/route-v44.json` | v44 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
@@ -184,6 +185,9 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
+| [route.round](phrases.md#route-round) |  | v44 |
+| [route.why.hazard](phrases.md#route-why-hazard) |  | v44 |
+| [route.why.land](phrases.md#route-why-land) |  | v44 |
 | [rule.again](phrases.md#rule-again) |  | v44 |
 | [rule.await](phrases.md#rule-await) |  | v44 |
 | [rule.chosen](phrases.md#rule-chosen) |  | v44 |
@@ -219,6 +223,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
+| [walk.stop.lost](phrases.md#walk-stop-lost) |  | v44 |
 | [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
 | [watch.away](phrases.md#watch-away) |  | v44 |
@@ -1240,6 +1245,30 @@ Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
 
 - **options**: {who} need your help within {left}. {first}'s job lies nearest, {where}.
 
+<a id="route-round"></a>
+
+### route.round
+
+Since v44. Pack **core** (`packs/text/route-v44.json`).
+
+- **options**: The way to {place} goes {step} from here, {why}.
+
+<a id="route-why-hazard"></a>
+
+### route.why.hazard
+
+Since v44. Pack **core** (`packs/text/route-v44.json`).
+
+- **options**: around dangerous ground
+
+<a id="route-why-land"></a>
+
+### route.why.land
+
+Since v44. Pack **core** (`packs/text/route-v44.json`).
+
+- **options**: around what blocks the way
+
 <a id="rule-again"></a>
 
 ### rule.again
@@ -1519,6 +1548,14 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: You stop to get your bearings. The rest of the way is still ahead.
+
+<a id="walk-stop-lost"></a>
+
+### walk.stop.lost
+
+Since v44. Pack **core** (`packs/text/route-v44.json`).
+
+- **options**: You can't find a way on to {place} from here, not for now.
 
 <a id="walk-stop-person"></a>
 

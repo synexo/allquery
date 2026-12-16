@@ -30,7 +30,8 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, riskHooks, unsafe } from '../engine/next.js';
+import { ROUTE_V } from '../engine/route.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -314,6 +315,8 @@ function flee(c: GameContext): Line[] {
     const safe = open.filter((d) => !c.calendar.hazardAt(...ex[d]!.to!));
     if (safe.length) open = safe;
   }
+  // version 44: not into something worse, nor back where you just fled from, while another way is open
+  if (c.version >= ROUTE_V) { const safe = open.filter((d) => !unsafe(c, ex[d]!.to! as [number, number, number])); if (safe.length) open = safe; }
   if (!open.length) return say('There is nowhere to run.');
   const angry = creaturesHere(c).filter((k) => c.store.prop(k.id, 'angry') === c.player.id || k.def.behaviour === 'predator');
   if (!creaturesHere(c).length) return say('There is nothing here to run from.');
@@ -485,6 +488,18 @@ dangerHooks.push((c) => {
 perilHooks.push((c, to) => {
   if (c.version < PERIL_V || !c.player.body) return false;
   return c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => (k.def.behaviour === 'predator' || k.def.behaviour === 'territorial') && (odds(c, k) ?? 1) < 0.3);
+});
+
+// version 44: the worst odds of a fight a room would bring, for the offers' safety check (engine/next.ts unsafe)
+riskHooks.push((c, to) => {
+  if (!c.player.body) return null;
+  let worst: number | null = null;
+  for (const k of c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now())) {
+    if (k.def.behaviour !== 'predator' && k.def.behaviour !== 'territorial') continue;
+    const w = odds(c, k) ?? 1;
+    if (worst === null || w < worst) worst = w;
+  }
+  return worst;
 });
 
 nextHooks.push((c) => {

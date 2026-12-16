@@ -27,6 +27,7 @@ import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { gear } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
+import { GIVE_UP, ROUTE_V, routeStep } from './route.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -50,6 +51,26 @@ export interface Offer { cmd: string; say?: string; note?: string; about?: strin
  * out of the room just fled from for FLED_TURNS, while another way is open. A hook must only read. */
 export const PERIL_V = 36, FLED_TURNS = 30;
 export const perilHooks: ((c: GameContext, to: [number, number, number]) => boolean)[] = [];
+
+/** Version 44 (issue #66): the worst odds of a fight a room would bring (a creature there that would fight you), or
+ * null for none. A hook must only read. Every step the game offers keeps out of a room where you would likely lose
+ * (`RISK`), and no step a line offers goes where you would surely lose (`DEADLY`), whoever offered it. */
+export const riskHooks: ((c: GameContext, to: [number, number, number]) => number | null)[] = [];
+export const RISK = 0.6, DEADLY = 0.3;
+/** Version 44: a step into this room is one the game shouldn't offer: a hazard (unless you are in one already: the way
+ * out comes from the danger offers), the room just fled from, or a fight there you would likely lose (below `line`). */
+export function unsafe(c: GameContext, to: [number, number, number], line = RISK): boolean {
+  if (c.version < ROUTE_V) return false;
+  if (c.calendar.hazardAt(to[0], to[1], to[2]) && !c.calendar.hazardAt(...c.pos())) return true;
+  const fled = c.player.fled && c.player.turn - c.player.fled[1] < FLED_TURNS ? c.player.fled[0] : null;
+  if (fled === to.join(',')) return true;
+  return riskHooks.some((h) => { const w = h(c, to); return w !== null && w < line; });
+}
+/** Version 44: the room a "go" command would step into from here, if it is a way. */
+function stepInto(c: GameContext, cmd: string): [number, number, number] | undefined {
+  const m = /^go (north|south|east|west|up|down|n|s|e|w|u|d)$/.exec(cmd);
+  return m ? c.world.exits(...c.pos())[m[1]!.charAt(0)]?.to as [number, number, number] | undefined : undefined;
+}
 
 export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
@@ -115,15 +136,20 @@ function noteFailed(c: GameContext, out: Line[]): void {
   const b = before.get(c.player);
   before.delete(c.player);
   const cmd = (c.player.recent ?? []).slice(-1)[0];
-  if (!b || !cmd || /^go /.test(cmd) || !(c.player.offered ?? []).slice(-3).includes('+' + cmd)) return;
+  // (version 44: a tap any line offered counts, not only the ones offered here: a trouble's way was tapped to no effect for
+  // hundreds of turns because its taps were never known as offers)
+  if (!b || !cmd || /^go /.test(cmd) || !((c.player.offered ?? []).slice(-3).includes('+' + cmd) || c.version >= ROUTE_V && (c.player.shown ?? []).includes(cmd))) return;
   const said = out.filter((l) => typeof l.s === 'string').map((l) => l.s as string);
   // (version 40: or a travel that left the player where they stood, whatever stopped it: round 15 tapped a travel a
   // quarantine guard turned back 283 times)
   const stuck = /^travel to /.test(cmd) && (said.some((s) => /The way on isn't clear from here|too dark to see the way on/.test(s)) || (c.version >= FLOW_V && c.key() === b.at));
   const refused = c.store.log.length === b.log && c.key() === b.at && !!said[0] && REFUSED.test(said[0]);
-  if (!stuck && !refused) return;
+  // version 44: travels to one place that got no nearer three times running (systems/transport.ts keeps the count)
+  const lost = c.version >= ROUTE_V && /^travel to /.test(cmd) && (c.player.goes?.[2] ?? 0) >= GIVE_UP;
+  if (!stuck && !refused && !lost) return;
   const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
   f.push([cmd, now]);
+  if (lost) { f.push([cmd, now]); delete c.player.goes; }
   while (f.length && (f.length > 40 || now - f[0]![1] > FAIL_TURNS)) f.shift();
 }
 /** Version 40: the last LOOP_STEPS rooms went A, B, A, B and the last LOOP_STEPS commands were two, taken in turn: both
@@ -183,6 +209,36 @@ function noteOffered(c: GameContext, cmd: string): void {
 
 /** Add a tap to the turn when it has none. */
 export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
+  offer(c, last, out);
+  if (c.version < ROUTE_V || !c.player.pos) return;
+  // version 44: what was offered, from every line, so a tap that did nothing is known next turn
+  c.player.shown = [...new Set(out.flatMap((l) => l.opts ?? []))].slice(0, 12);
+  // and a step offered from safe ground into a hazard (every way on goes through it) is a crossing: the way out of the
+  // hazard then leads on, not back (systems/survival.ts)
+  const tap = [...out].reverse().find((l) => l.t === 'suggest' && l.opts?.length)?.opts?.[0], to = tap ? stepInto(c, tap) : undefined;
+  if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
+}
+/** Version 44: turns a crossing of hazardous ground is remembered. */
+export const CROSS_TURNS = 8;
+
+/** Version 44: taps the systems' own lines offer that were tapped twice to no effect, or are half of a back-and-forth
+ * (noteLoop), are taken off; a suggestion left with none is dropped, so the turn's offer comes from here instead. */
+function dropFailed(c: GameContext, out: Line[]): void {
+  for (let i = out.length - 1; i >= 0; i--) {
+    const l = out[i]!;
+    if (!l.opts?.length) continue;
+    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !(to && unsafe(c, to, DEADLY)); });
+    if (keep.length === l.opts.length) continue;
+    if (keep.length) {
+      // the sentence said the taps taken off too: say just the one left
+      if (l.t === 'suggest' && typeof l.s === 'string' && keep.length === 1) { const to = /, toward ([^,.]+)/.exec(l.s)?.[1]; l.s = fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: keep[0]! + (to ? ', toward ' + to : '') }); }
+      l.opts = keep;
+    } else if (l.t === 'suggest') out.splice(i, 1);
+    else delete l.opts;
+  }
+}
+
+function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   if (c.version < NEXT_V || !c.player.pos) return;
   if (c.version >= DIRE_V) noteFailed(c, out);
   const trail = (c.player.trail ??= []);
@@ -206,6 +262,7 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   if (path[path.length - 1] !== c.key()) {
     if (path[path.length - 2] === c.key()) path.pop(); else { path.push(c.key()); if (path.length > 40) path.shift(); }
   }
+  if (c.version >= ROUTE_V) dropFailed(c, out);
   // version 36: something that could kill you now (a fight going badly, a hazard, thirst, wounds) comes before what
   // the turn already offered or said to try, as the newest offer
   const foe = foeHere(c);
@@ -274,7 +331,10 @@ function danger(c: GameContext, last: Intent | null, foe: 'on' | 'near' | null =
   let best: Offer | null = null;
   for (const h of dangerHooks) {
     const o = h(c, last);
-    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd) && !failed(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd))) && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
+    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd) && !failed(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd)))
+      // version 44: no way out of one danger straight into a fight you would surely lose
+      && !(c.version >= ROUTE_V && ((t) => !!t && unsafe(c, t, DEADLY))(stepInto(c, o.cmd)))
+      && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
   }
   return best;
 }
@@ -318,7 +378,9 @@ function intoHazard(c: GameContext, cmd: string): boolean {
 }
 
 function pick(c: GameContext, last: Intent | null): Offer | null {
-  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd));
+  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
+    // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
+    && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)));
   const d = danger(c, last);
   if (d) return d;
   // below ground in the dark with nothing to light: back the way you came, toward daylight
@@ -482,7 +544,7 @@ function safer(c: GameContext, ex: ReturnType<GameContext['world']['exits']>, op
   if (c.version < PERIL_V) return best;
   // version 36: and not into a creature that would likely kill you, or back where you just fled from
   const fled = c.player.fled && c.player.turn - c.player.fled[1] < FLED_TURNS ? c.player.fled[0] : null;
-  const safe = best.filter((d) => { const t = ex[d]!.to!; return t.join(',') !== fled && !perilHooks.some((h) => h(c, t)); });
+  const safe = best.filter((d) => { const t = ex[d]!.to!; return t.join(',') !== fled && !perilHooks.some((h) => h(c, t)) && !unsafe(c, t as [number, number, number]); });
   return safe.length ? safe : best;
 }
 
@@ -492,7 +554,7 @@ function way(c: GameContext, dx: number, dy: number): string | null {
   if (!open.length) return null;
   const name = (d: string) => ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   // the way travel would walk, round a coast or a thicket, so the offers never lead back and forth
-  const [x, y, z] = c.pos(), w = wayFor(c.version, c.world, x, y, z, x + dx, y + dy);
+  const [x, y, z] = c.pos(), w = c.version >= ROUTE_V ? routeStep(c, x + dx, y + dy) : wayFor(c.version, c.world, x, y, z, x + dx, y + dy);
   if (w && open.includes(w)) return name(w);
   const want = step(dx, dy);
   if (open.some((d) => name(d) === want)) return want;

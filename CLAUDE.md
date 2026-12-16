@@ -809,6 +809,20 @@ Read it all before changing anything. When you learn something the next session 
   of the player's) the next form in turn; the subject goes round the town, the season and whoever is here.
 - **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
   townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
+## How the world works (generator v44: ways that hold)
+
+- **Version gate**: `ROUTE_V` (engine/route.ts); games at v44 or later. The pack is four phrases (packs/text/route-v44.json).
+- **Routes** (`routeStep`): the one way to take a step toward a place from v44. It keeps up to `ROUTES` routes on the
+  player (`player.routes`: target, turn, rooms) and follows one while the player stands on it, so the way doesn't change
+  as the 3x3-region search window moves. Use `routeStep` for anything new that steps toward a place, never `wayFor` per step.
+- **Walks give up** after `GIVE_UP` tries that get no nearer (`player.goes`), saying `walk.stop.lost`; the travel then counts
+  as failed for the day.
+- **Unsafe rooms** (`unsafe` in engine/next.ts): a hazard (unless already in one), the room just fled, or a room where a
+  `riskHooks` entry gives odds under `RISK`. Step offers skip them; `dropFailed` takes failed or deadly steps off any
+  line's taps. A new kind of danger in a room should add a risk hook.
+- **Hazard crossings**: the room a player stepped from into a hazard is kept (`player.crossing`, `CROSS_TURNS`); the way
+  out goes on from there, not back.
+- **Turning aside**: a trouble's step that isn't the way the place lies says why (`roundWhy`).
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1159,6 +1173,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Keys at their doors: unlock with the key, fetch the key, park a job past a door with no key (version 44) | `tests/doors44.test.ts` | you change dungeon doors or keys, or how a job below is led to |
 | A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
+| Ways that hold: kept routes, walks that give up, unsafe steps, hazard ways on, turning aside | `tests/route44.test.ts` | you add anything that steps or walks toward a place, or a new danger a step could lead into |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -34,6 +34,7 @@ import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
 import { DIRE_V, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
+import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
 export const PASS_V = 36, PASS_TURNS = 144;
@@ -236,6 +237,7 @@ export const DRAG_V = 35;
 /** Version 44: a boat dragged over land isn't said on every step. */
 export const BOAT_V = 44;
 
+
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
  * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
  * or the dark. Each step is an ordinary move (its hooks and dangers all apply); only the description is kept for the end. */
@@ -264,7 +266,9 @@ function walk(c: GameContext, i: Intent): Line[] {
     const ex = c.world.exits(x, y, z);
     // the way around a coast or a thicket, never a step that only leads back (version 28)
     const hot = c.version >= CLEAR_WALK_V && !c.calendar.hazardAt(x, y, z) ? (to: [number, number, number]) => !!c.calendar.hazardAt(...to) : undefined;
-    const dir = (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    // version 44: the route kept to the place, followed step by step, rather than a new search at every step (a walk
+    // that searched afresh circled twenty rooms back to the town it set out from: issue #63)
+    const dir = c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
     const next = ex[dir]!.to!;
@@ -331,6 +335,13 @@ function walk(c: GameContext, i: Intent): Line[] {
   const head = 'You walk ' + path + (there ? ' and come to ' + t.name + '.' : ', on your way to ' + t.name + '.');
   // version 31: a walk cut short says why
   if (far && !there && !why) why = told('walk.stop.far');
+  // version 44: travels to one place that get it no nearer, three times running, are given up for now, and said so once
+  // (round 17 tapped one travel 202 times for "a short walk": issue #63)
+  if (c.version >= ROUTE_V && !there) {
+    const d = Math.abs(tx - c.pos()[0]) + Math.abs(ty - c.pos()[1]), g = c.player.goes;
+    c.player.goes = g && g[0] === t.at ? (d < g[1] ? [t.at, d, 0] : [t.at, g[1], g[2] + 1]) : [t.at, d, 0];
+    if (c.player.goes[2] >= GIVE_UP) why = told('walk.stop.lost', { place: t.name });
+  } else if (c.version >= ROUTE_V) delete c.player.goes;
   return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...c.describe(false)];
 }
 

@@ -22,6 +22,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { tierHooks } from '../engine/tiers.js';
+import { ROUTE_V, roundWhy, routeStep } from '../engine/route.js';
 import type { QuestRecord } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
@@ -579,19 +580,22 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
     if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
     // version 28: the same way round a coast or a thicket that travel to walks
     // (version 39: and around a hazard, as every need's way goes; round 14 stepped back and forth into hot ground)
-    if (c.version >= WALK_V) dir = wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined) ?? dir;
+    if (c.version >= WALK_V) dir = (c.version >= ROUTE_V ? routeStep(c, tx, ty) : wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined)) ?? dir;
   }
+  // version 44: a step that leads away from where they lie says why (the way goes round), so the bearing can be trusted
+  const why = roundWhy(c, who, tx, ty, dir);
+  const pre = why ? why + ' ' : '';
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];
   // (a player stepping along toward it, step by step, is shown just the step, not the journey again and again)
   const stepping = /^go /.test((c.player.recent ?? []).slice(-1)[0] ?? '');
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
-    return [{ t: 'suggest', s: long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
+    return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
   }
   const walks = c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
   const short = walks || c.version < TRAVEL_V ? step : c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0] ?? step;
-  return [{ t: 'suggest', s: short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
+  return [{ t: 'suggest', s: pre + short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
 }
 
 /** Version 26: on the way to someone a person sent you to, each place says which way they are, until you get there. */

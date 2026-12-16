@@ -17,7 +17,8 @@ import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protection
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, spare, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, spare, unsafe, CROSS_TURNS, type Offer } from '../engine/next.js';
+import { ROUTE_V } from '../engine/route.js';
 import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
@@ -206,6 +207,7 @@ export const OUT_V = 36;
  * radiation sent the player east into a dead-end mess hall, whose only way on was back through the dormitory, for 1,500
  * turns, when the way up was the way out). */
 function wayOut(c: GameContext): string | null {
+  if (c.version >= ROUTE_V) return wayOutKept(c);
   if (c.version >= FLOW_V) return wayOut3(c);
   const [x0, y0, z] = c.pos(), start = x0 + ',' + y0;
   const first = new Map<string, string>([[start, '']]), queue: [number, number][] = [[x0, y0]];
@@ -244,6 +246,32 @@ function wayOut3(c: GameContext): string | null {
     return null;
   };
   return (back ? search(back) : null) ?? search();
+}
+
+/** Version 44 (issue #62): the nearest way out of a hazard, never into a fight you would surely lose while there is
+ * another; crossing hazardous ground from a pocket ringed by it (engine/next.ts notes the crossing), the way on, not back
+ * into the pocket. Round 17 went round four rooms of wild magic for 500 turns: each way out led into more of it, because
+ * the room just left was always passed over. */
+function wayOutKept(c: GameContext): string | null {
+  const cr = c.player.crossing, from = cr && c.player.turn - cr[1] <= CROSS_TURNS ? cr[0] : undefined;
+  const search = (no: string | undefined, careful: boolean): string | null => {
+    const start = c.pos(), first = new Map<string, string>([[start.join(','), '']]), queue: [number, number, number][] = [start];
+    for (let i = 0; i < queue.length && i < 400; i++) {
+      const at = queue[i]!, ex = c.world.exits(...at), k = at.join(',');
+      for (const d of ['n', 'e', 's', 'w', 'u', 'd']) {
+        const t = ex[d]?.to;
+        if (!t || ex[d]!.blocked) continue;
+        const tk = t.join(',');
+        if (first.has(tk) || tk === no) continue;
+        const f = i === 0 ? d : first.get(k)!;
+        if (!c.calendar.hazardAt(t[0], t[1], t[2]) && !(careful && unsafe(c, t as [number, number, number], DEADLY))) return f;
+        first.set(tk, f);
+        queue.push(t as [number, number, number]);
+      }
+    }
+    return null;
+  };
+  return (from ? search(from, true) ?? search(from, false) : null) ?? search(undefined, true) ?? search(undefined, false);
 }
 
 dangerHooks.push((c) => {
