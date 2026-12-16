@@ -23,6 +23,12 @@ couldn't fit.
 - **Quality** (engine/quality.ts): made things and works of art come out rough, plain, fine or a masterwork from skill
   and a roll; better things sell for more; a work of art takes the day and practises making; a masterwork in a town
   square is named (`compose a statue called <name> about <topic>`), stays on show and is a `masterwork` deed.
+- **Destinies** (systems/destiny.ts, `DESTINY_V`): `destiny` lists the six and `destiny <name>` sets the player's heart
+  on one; when nothing more pressing is on, the next step toward it is offered to tap (never the `destiny` verb
+  itself). Steps of every destiny are marked for everyone, so changing destiny keeps what was done; reaching one
+  is a journal entry and the game goes on.
+- **A boat is dragged** (systems/transport.ts, `DRAG_V`): travel while aboard something that only crosses water walks
+  you there instead of refusing.
 
 ## Generator v34
 
@@ -299,6 +305,14 @@ Food in every town.
   same as before (it starves out in the wild, not in town).
 
 ## Unreleased engine
+
+- **Destiny rounds** (`npm run destiny`, `tools/destiny.ts`, `scripts/destiny.ts`): a tap-only player chooses a
+  destiny and plays a week (~5,000 turns) on seeds named for the round, many at once; the round's summary (success per
+  destiny, median turn per step, where runs stall, deaths, turns by kind, the share of turns that were a tap) goes in
+  `rounds/round-N.json`, with notes in `rounds/round-N.md`. The site build turns them into a results page per round and
+  a chaptered "Destiny run" (the best run so far, replayed), linked from the samples index (`tools/rounds.ts`).
+- **Faster long runs**: lairs, hazards, genre blends and exits are kept per room (they read only the generated world),
+  and a bot run can save lazily (`storeLater` on a session's storage), so a week of play takes ~15 s, not ~80 s.
 
 - **The sample review** (`npm run review`, `tools/review.ts`, `review/GUIDE.md`): plays the sample sessions and runs
   18 checks over them (the map and its line agree, colours in words are drawn, the bot takes what it looks at, stats

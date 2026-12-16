@@ -196,7 +196,7 @@ export interface JobDef { id: string; people: string[]; word: string; line: stri
  * Version 32: in a town, the nearest person who takes on hands by the day, with the way there.
  * Null outside a settlement or where nobody hires.
  */
-function hireWay(c: GameContext, not: Actor | null): Line | null {
+export function hireWay(c: GameContext, not: Actor | null): Line | null {
   if (c.version < WAY_ON_V || c.player.workedOn === today(c)) return null;
   const [x, y, z] = c.pos(), st = z === 0 && c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
   if (!st) return null;

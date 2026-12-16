@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 189 entries. [All kinds](README.md).
+Kind `verbs`: 190 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -15,6 +15,7 @@ Kind `verbs`: 189 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v18-wild.json` | v18 | 1 | Verbs of living off the land (version 18). |
 | `packs/grammar/verbs-v2.json` | v2 | 11 | Verbs of generator version 2. Most are rules over tags (packs/actions); help is generated from those rules. |
 | `packs/grammar/verbs-v3.json` | v3 | 22 | Verbs of generator version 3: the body, fighting, gear, locks, making, trade, vows and quests. |
+| `packs/grammar/verbs-v35-destiny.json` | v35 | 1 | Destinies (generator v35): what a player has set their heart on, and how far they are along it. |
 | `packs/grammar/verbs-v35-household.json` | v35 | 5 | Verbs of a household (generator v35): courting, marriage, children, foundlings and an heir. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
@@ -89,6 +90,7 @@ Kind `verbs`: 189 entries. [All kinds](README.md).
 | [demolish](verbs.md#demolish) |  | v5 |
 | [demote](verbs.md#demote) |  | v7 |
 | [deposit](verbs.md#deposit) |  | v6 |
+| [destiny](verbs.md#destiny) |  | v35 |
 | [disarm](verbs.md#disarm) |  | v4 |
 | [disconnect](verbs.md#disconnect) |  | v6 |
 | [disguise](verbs.md#disguise) |  | v5 |
@@ -696,6 +698,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-finance.json`).
 - **help**: deposit \<amount\> (keep coin safe at the bank)
 
 **Named by**: [deposit (paraphrases)](paraphrases.md#deposit)
+
+<a id="destiny"></a>
+
+### destiny
+
+Since v35. Pack **core** (`packs/grammar/verbs-v35-destiny.json`).
+
+- **words**: destiny, my destiny, fate, my fate, set my heart on, choose my destiny, goals
+- **args**: text
+- **help**: destiny \[power\|skill\|lineage\|wealth\|renown\|artistry\] (what you have set your heart on, and how far along you are)
+
+**Named by**: [destiny (paraphrases)](paraphrases.md#destiny)
 
 <a id="disarm"></a>
 

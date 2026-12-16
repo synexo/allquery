@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 35,
+  "description": "Paraphrases for destinies (generator v35).",
+  "entries": [
+    { "id": "destiny", "verb": "destiny", "phrases": ["what is my destiny", "what am i meant to do", "i want to rule", "i want to be rich", "what are my goals", "how far am i along my path", "choose a path"] }
+  ]
+}

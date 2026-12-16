@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 188 entries. [All kinds](README.md).
+Kind `paraphrases`: 189 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `paraphrases`: 188 entries. [All kinds](README.md).
 | `packs/paraphrases/v12-armies.json` | v12 | 2 | Paraphrases for armies that march (generator v12). |
 | `packs/paraphrases/v13-holdings.json` | v13 | 6 | Paraphrases for shared homes and freight (generator v13). |
 | `packs/paraphrases/v18-wild.json` | v18 | 1 | Paraphrases for living off the land (version 18). |
+| `packs/paraphrases/v35-destiny.json` | v35 | 1 | Paraphrases for destinies (generator v35). |
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
@@ -84,6 +85,7 @@ Kind `paraphrases`: 188 entries. [All kinds](README.md).
 | [demolish](paraphrases.md#demolish) |  | v5 |
 | [demote](paraphrases.md#demote) |  | v7 |
 | [deposit](paraphrases.md#deposit) |  | v6 |
+| [destiny](paraphrases.md#destiny) |  | v35 |
 | [disarm](paraphrases.md#disarm) |  | v4 |
 | [disconnect](paraphrases.md#disconnect) |  | v6 |
 | [disguise](paraphrases.md#disguise) |  | v5 |
@@ -576,6 +578,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-finance.json`).
 
 - **verb**: [deposit](verbs.md#deposit)
 - **phrases**: put my coins in the bank, store 20 coins with the bank, put money in the bank, leave money with the clerk, keep my money safe in the bank, deposit my coins at the bank
+
+<a id="destiny"></a>
+
+### destiny
+
+Since v35. Pack **core** (`packs/paraphrases/v35-destiny.json`).
+
+- **verb**: [destiny](verbs.md#destiny)
+- **phrases**: what is my destiny, what am i meant to do, i want to rule, i want to be rich, what are my goals, how far am i along my path, choose a path
 
 <a id="disarm"></a>
 

@@ -1,0 +1,339 @@
+/**
+ * Destinies (generator v35): what a player has set their heart on.
+ *
+ * `destiny` names the six (Power, Skill, Lineage, Wealth, Renown, Artistry) and how far you are along each;
+ * `destiny <name>` sets your heart on one, and you may change it whenever you like. Nothing in the world changes
+ * for it: every step is something anyone can do (work, lessons, honours, courting, songs, making), and the
+ * destiny only decides which of those the game offers you to tap when nothing more pressing is on. Taps never
+ * offer the `destiny` command itself.
+ *
+ * Steps are marked on the player as they are first reached, for every destiny (`player.destiny.marks`), so a
+ * player who changes their mind keeps what they did, and a run can be measured. Reaching your own destiny is a
+ * journal entry and changes nothing else: the game goes on, and what was won can still be lost.
+ *
+ * Reads only fights' absence: nothing here counts a kill (Nemesis rules), and adventurers have destinies of their
+ * own only if they choose them.
+ */
+import type { System, Line } from '../engine/systems.js';
+import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import type { Actor } from '../engine/world.js';
+import { worldDay } from '../engine/calendar.js';
+import { YEAR_DAYS } from '../engine/chronicle.js';
+import { realMsFor } from '../engine/clock.js';
+import { journalAdd, ensureLife } from '../engine/life.js';
+import { skillLevel } from '../engine/body.js';
+import { deedsOf } from '../engine/rumours.js';
+import { RUMOUR_RANGE } from '../engine/rumours.js';
+import { REGION_SIZE } from '../engine/world.js';
+import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
+import { opinion } from '../engine/opinion.js';
+import { whereabouts, isIn } from '../engine/schedule.js';
+import { nextHooks, offerToward, type Offer } from '../engine/next.js';
+import { cap, list } from '../engine/text.js';
+import { personNow } from '../engine/generations.js';
+import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH } from './legends.js';
+import { honourOf, rankIn, standingIn, serviceIn, STAND_RANK, PROPOSE_RANK, tradeRank } from './honours.js';
+import { courtHere, rulerNow } from './throne.js';
+import { heartOf } from './lore.js';
+import { teaches, tenderFor, SKILL_FEE } from './town.js';
+import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
+import { forSale } from './transport.js';
+import { spouseOf, WOO_DAYS, MARRY_OPINION, type Household } from './household.js';
+
+export const DESTINY_V = 35;
+/** Steps are looked at once a world hour (six turns), and songs once a world day. */
+const CHECK_TURNS = 6;
+
+export const DESTINIES = ['power', 'skill', 'lineage', 'wealth', 'renown', 'artistry'] as const;
+export type DestinyId = (typeof DESTINIES)[number];
+export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number } }
+
+interface Step { id: string; word: string; test: (c: GameContext, m: Facts) => boolean }
+interface Facts { worth: number; journal: { kind: string; text: string }[]; realms: () => number; h: Household; trades: number; ranks: number }
+
+const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
+const on = (c: GameContext) => c.version >= DESTINY_V;
+const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
+const me = (c: GameContext): DestinyState => ((c.player as { destiny?: DestinyState }).destiny ??= { marks: {} });
+const has = (f: Facts, kind: string, re?: RegExp) => f.journal.some((j) => j.kind === kind && (!re || re.test(j.text)));
+
+/** What each destiny asks, step by step; the last step is the destiny itself. */
+export const STEPS: Record<DestinyId, { goal: string; steps: Step[] }> = {
+  power: { goal: 'rule a realm', steps: [
+    { id: 'rank1', word: 'a first rank of honour', test: (_c, f) => f.ranks >= 1 },
+    { id: 'rank2', word: 'a second rank', test: (_c, f) => f.ranks >= 2 },
+    { id: 'rank3', word: 'a third rank', test: (_c, f) => f.ranks >= 3 },
+    { id: 'forward', word: 'your name put forward, or the heir\'s hand', test: (c) => !!(c.player as { stood?: unknown }).stood || !!(c.player as { wed?: unknown }).wed },
+    { id: 'rule', word: 'rule a realm', test: (c, f) => !!c.player.rules || has(f, 'rule') },
+  ] },
+  skill: { goal: 'become a master of a trade', steps: [
+    { id: 'way', word: 'learn a way', test: (c) => !!c.player.role && c.player.role !== 'drifter' },
+    { id: 'work', word: 'a day\'s work', test: (c) => c.player.workedOn !== undefined },
+    { id: 'apprentice', word: 'apprentice', test: (_c, f) => f.trades >= 1 },
+    { id: 'journeyman', word: 'journeyman', test: (_c, f) => f.trades >= 2 },
+    { id: 'master', word: 'master of a trade', test: (_c, f) => f.trades >= 3 },
+  ] },
+  lineage: { goal: 'found a household with an heir', steps: [
+    { id: 'courting', word: 'court someone', test: (_c, f) => Object.keys(f.h.wooed ?? {}).length > 0 || !!f.h.spouse },
+    { id: 'married', word: 'marry', test: (_c, f) => !!f.h.spouse },
+    { id: 'child', word: 'a child', test: (_c, f) => (f.h.children ?? []).length > 0 },
+    { id: 'heir', word: 'name an heir', test: (_c, f) => !!f.h.heir },
+  ] },
+  wealth: { goal: 'a home, a mount and 250 coin besides', steps: [
+    { id: 'hundred', word: '100 coin', test: (_c, f) => f.worth >= 100 },
+    { id: 'mount', word: 'a mount or vehicle', test: (_c, f) => has(f, 'property', /^Bought (?!a house)/) },
+    { id: 'home', word: 'a home', test: (_c, f) => has(f, 'property', /house/) || has(f, 'build') || !!f.h.spouse },
+    { id: 'rich', word: '250 coin besides', test: (c, f) => f.worth >= 250 && !!me(c).marks.wealth?.mount && !!me(c).marks.wealth?.home },
+  ] },
+  renown: { goal: 'be sung of in three realms', steps: [
+    { id: 'talked', word: 'a deed people talk about', test: (c) => myDeeds(c).length > 0 },
+    { id: 'song', word: 'a song of you', test: (_c, f) => f.realms() >= 1 },
+    { id: 'two', word: 'sung in two realms', test: (_c, f) => f.realms() >= 2 },
+    { id: 'three', word: 'sung in three realms', test: (_c, f) => f.realms() >= 3 },
+  ] },
+  artistry: { goal: 'a named masterwork', steps: [
+    { id: 'made', word: 'make something', test: (_c, f) => has(f, 'art') || has(f, 'craft') || has(f, 'masterwork') },
+    { id: 'fine', word: 'a fine piece', test: (_c, f) => has(f, 'art', /^Made a fine/) || has(f, 'masterwork') },
+    { id: 'skill4', word: 'a sure hand (craft 4)', test: (c) => skillLevel(c.registry, c.player, 'craft') >= 4 },
+    { id: 'masterwork', word: 'a named masterwork', test: (_c, f) => has(f, 'masterwork') },
+  ] },
+};
+
+/** The player's own deeds that people sing of (not in a mask or under another name). */
+function myDeeds(c: GameContext) {
+  return deedsOf(c).filter((d) => d.who === c.player.id && !d.mask && !d.as && d.act !== 'plant' && !!c.registry.get<{ id: string; spreads?: boolean }>('deeds', d.act)?.spreads);
+}
+const span = (lo: number, hi: number) => { const o: number[] = []; for (let v = lo; v < hi; v += 2) o.push(v); o.push(hi); return o; };
+/** Realms where a song of the player is sung now (legends.ts: a song starts SONG_DAYS after the deed and goes a region every
+ * SONG_HOP_DAYS, as far as the news and a little further each year). */
+function songRealms(c: GameContext): number {
+  const now = c.clock.now(), DAY = realMsFor(24 * 60), out = new Set<string>();
+  for (const d of myDeeds(c)) {
+    const e = (now - d.t) / DAY;
+    if (e < SONG_DAYS) continue;
+    const years = Math.floor(e / YEAR_DAYS);
+    const h = Math.min(Math.floor((e - SONG_DAYS) / SONG_HOP_DAYS), RUMOUR_RANGE + Math.min(SONG_REACH, years));
+    const [x, y] = d.at.split(',').map(Number) as [number, number];
+    const dx = Math.floor(x / REGION_SIZE), dy = Math.floor(y / REGION_SIZE);
+    // realms are blocks of regions: every other region across the square, and its far edge, finds them all
+    for (const rx of span(dx - h, dx + h)) for (const ry of span(dy - h, dy + h)) out.add(c.world.society.realmOf(rx, ry).id);
+    if (out.size >= 3) break;
+  }
+  return out.size;
+}
+
+function facts(c: GameContext, songs: boolean): Facts {
+  const s = me(c);
+  const acct = playerAccount(c.player.id), cur = localCurrency(c);
+  let realms: number | null = null;
+  return {
+    worth: worthIn(c, acct, cur),
+    journal: (c.player.journal ?? []).filter((j) => j.turn >= (s.seen ?? 0) - 1),
+    realms: () => {
+      if (realms !== null) return realms;
+      if (!songs && s.songs) return (realms = s.songs.realms);
+      realms = songRealms(c);
+      s.songs = { day: today(c), realms };
+      return realms;
+    },
+    h: ((c.player as { household?: Household }).household ?? {}),
+    trades: tradeRank(c),
+    ranks: Math.max(0, ...Object.values((c.player as { honours?: Record<string, number> }).honours ?? {})),
+  };
+}
+
+/** Mark every step newly reached, for every destiny; say so for the player's own. */
+function check(c: GameContext, force = false): Line[] {
+  const s = me(c), t = c.player.turn ?? 0;
+  if (!force && s.checked !== undefined && t - s.checked < CHECK_TURNS) return [];
+  s.checked = t;
+  const songs = !s.songs || s.songs.day !== today(c);
+  const f = facts(c, songs);
+  const out: Line[] = [];
+  for (const id of DESTINIES) {
+    const m = (s.marks[id] ??= {});
+    const { steps, goal } = STEPS[id];
+    for (const st of steps) {
+      if (m[st.id] !== undefined || !st.test(c, f)) continue;
+      m[st.id] = t;
+      const last = st === steps[steps.length - 1];
+      if (last) (s.reached ??= {})[id] = t;
+      if (s.id !== id) continue;
+      if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + goal + '. The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + goal + '.'));
+      else out.push({ t: 'dim', s: 'A step toward your destiny: ' + st.word + '.' });
+    }
+  }
+  s.seen = t;
+  return out;
+}
+
+function destiny(c: GameContext, i: Intent): Line[] {
+  if (!on(c)) return say('Your fate is your own business.');
+  const s = me(c);
+  check(c, true);
+  const w = i.text.toLowerCase().trim().replace(/^(?:of |to )/, '');
+  const pickId = DESTINIES.find((d) => w && (d.startsWith(w) || w.startsWith(d) || STEPS[d].goal.includes(w)));
+  if (w && !pickId) return say('Destinies are ' + list(DESTINIES.map(cap)) + '. Type destiny and one of them.');
+  if (pickId) {
+    if (s.id === pickId) return say('Your heart is set on ' + cap(pickId) + ' already: ' + STEPS[pickId].goal + '.');
+    s.id = pickId; s.chose = c.player.turn ?? 0;
+    ensureLife(c);
+    return [{ t: 'event', s: 'You set your heart on ' + cap(pickId) + ': to ' + STEPS[pickId].goal + '.' }, { t: 'dim', s: 'When nothing more pressing is on, I will offer you the next step toward it. Type destiny to see how far you are.' }];
+  }
+  const out: Line[] = [{ t: 'title', s: 'Destinies' }];
+  for (const d of DESTINIES) {
+    const m = s.marks[d] ?? {}, steps = STEPS[d].steps, done = steps.filter((x) => m[x.id] !== undefined).length;
+    const next = steps.find((x) => m[x.id] === undefined);
+    out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + STEPS[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + next.word + '.' : 'Fulfilled.') });
+  }
+  out.push({ t: 'dim', s: s.id ? 'Your heart is set on ' + cap(s.id) + '. Type destiny and another name to change it.' : 'Type destiny and a name to set your heart on one. Each only changes what I offer you to do.' });
+  return out;
+}
+
+// ------------------------------------------------------------------ offers: the next step, when nothing more pressing is on
+
+const worked = (c: GameContext) => c.player.workedOn === today(c);
+const jobOf = (c: GameContext, a: Actor | null) => (a?.person ? c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!)) : undefined);
+/** The skill of the work the player does most (or any job's skill they have practised most). */
+function tradeSkill(c: GameContext): string | null {
+  const jobs = new Set(c.registry.all<JobDef>('jobs').map((j) => j.skill));
+  const best = Object.entries(c.player.skills ?? {}).filter(([k]) => jobs.has(k)).sort((a, b) => b[1] - a[1])[0];
+  return best?.[0] ?? null;
+}
+function workHere(c: GameContext, why: string): Offer | null {
+  const a = c.actorHere(), J = jobOf(c, a);
+  if (!a || !J || worked(c) || whereabouts(c.registry, a.person!, c.phase()) !== 'work' || opinion(c, a.id) <= -25) return null;
+  const b = ensureLife(c);
+  if (b.fatigue + J.fatigue > 90) return null;
+  return { cmd: 'work', say: why + ' You could try: work.' };
+}
+function lessonHere(c: GameContext, skill: string | null, why: string): Offer | null {
+  const a = c.actorHere();
+  if (!a || !skill || (c.player.lessons ?? {})[a.id] === today(c) || opinion(c, a.id) < -5) return null;
+  const roles = teaches(c, a);
+  if (!roles.some((R) => Object.keys(R.skills ?? {}).includes(skill))) return null;
+  if (!tenderFor(c, SKILL_FEE, localCurrency(c, a.genre))) return null;
+  const word = c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('skills', skill)?.word ?? skill;
+  return { cmd: 'train ' + word, note: 'a lesson costs ' + SKILL_FEE, keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' could give you a lesson in ' + word + '. ' + why + ' You could try: train ' + word + '.' };
+}
+function toEmployer(c: GameContext): Offer | null {
+  if (worked(c)) return null;
+  const l = hireWay(c, c.actorHere());
+  return l?.opts?.[0] ? { cmd: l.opts[0], say: l.s } : null;
+}
+/** The nearest person in this town for whom `want` holds, and the way there. */
+function towardPerson(c: GameContext, want: (a: Actor) => boolean, why: (a: Actor) => string): Offer | null {
+  const [x, y, z] = c.pos();
+  const st = z === 0 && c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
+  if (!st) return null;
+  let best: { a: Actor; d: number; cx: number; cy: number } | null = null;
+  for (const cell of st.cells) {
+    const [cx, cy] = cell.split(',').map(Number) as [number, number];
+    const rm = c.world.room(cx, cy, 0), a = rm.actor;
+    const d = Math.abs(cx - x) + Math.abs(cy - y);
+    if (!a?.person || d === 0 || !isIn(c.registry, a, c.phase(), rm.v, c.version) || !want(a)) continue;
+    if (!best || d < best.d) best = { a, d, cx, cy };
+  }
+  return best ? offerToward(c, { id: 'person:' + best.a.id, name: best.a.name, x: best.cx, y: best.cy, type: 'person' }, why(best.a)) : null;
+}
+/** A realm's court, if its seat is near enough to walk toward. */
+function towardCourt(c: GameContext, why: string): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return null;
+  const R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+  if (R.v < 5) return null;
+  const [hx, hy] = heartOf(c, ...R.seat);
+  const st = c.world.places.settlementAt(hx, hy)?.s;
+  return offerToward(c, { id: st?.id ?? 'court:' + R.id, name: st?.name ?? R.name, x: hx, y: hy, type: 'settlement' }, why);
+}
+
+const wooable = (c: GameContext, a: Actor) => {
+  const p = personNow(c, a);
+  return (p.age ?? 18) >= 18 && !spouseOf(c, a.id) && opinion(c, a.id) > -5 && (c.version < 5 || rulerNow(c, c.world.society.realmOf(...c.world.regionCoords(c.pos()[0], c.pos()[1]))).name !== p.name);
+};
+
+const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
+  skill: (c) => {
+    const sk = tradeSkill(c);
+    return workHere(c, 'A day\'s work keeps your hands learning.') ?? lessonHere(c, sk, 'Lessons make a master sooner.') ?? toEmployer(c);
+  },
+  wealth: (c) => {
+    const m = me(c).marks.wealth ?? {}, f = worthIn(c, playerAccount(c.player.id), localCurrency(c));
+    if (m.mount === undefined) {
+      // something that carries you over land first (a boat in a heath town only waits to be dragged), and only with
+      // a day's money besides, so a purchase never leaves you unable to eat
+      const T = forSale(c).filter((t) => t.price + 20 <= f).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
+      if (T) return { cmd: 'buy ' + T.id, note: 'it costs ' + T.price, keep: true, say: 'You can afford ' + (/^[aeiou]/.test(T.id) ? 'an ' : 'a ') + T.id + ' here for ' + T.price + '. You could try: buy ' + T.id + '.' };
+    }
+    if (m.home === undefined && f >= HOUSE_PRICE && c.roomThings(c.key()).some((o) => o.kind === 'empty house') && !c.store.prop(c.roomThings(c.key()).find((o) => o.kind === 'empty house')!.id, 'owner')) {
+      return { cmd: 'buy house', note: 'it costs ' + HOUSE_PRICE, keep: true, say: 'This house stands empty, and you can afford it. You could try: buy house.' };
+    }
+    return workHere(c, 'A day\'s wage adds up.') ?? toEmployer(c);
+  },
+  power: (c) => {
+    const R = courtHere(c);
+    if (R) {
+      const H = honourOf(c, R);
+      if (!H) return null;
+      const rank = rankIn(c, R), next = H.ranks[rank], r = rulerNow(c, R);
+      if (r.player === c.player.id || r.consort === c.player.id) return null;
+      if (next && standingIn(c, R) >= next.standing && serviceIn(c, R, H) >= next.service && (!next.fee || tenderFor(c, next.fee, localCurrency(c)))) return { cmd: 'seek advancement', note: next.fee ? 'the fee is ' + next.fee : undefined, keep: true, say: 'The court would raise you to ' + next.title + ' now. You could try: seek advancement.' };
+      const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
+      if (H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant && !c.player.rules) {
+        const nx = c.chronicle.nextElection(R, today(c) + 1);
+        if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return { cmd: 'stand for election', keep: true, say: 'You have the rank to stand at the next choosing. You could try: stand for election.' };
+      }
+      if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed) {
+        const season = Math.floor(today(c) / 12);
+        if (c.store.prop('throne:' + R.id, 'suit:' + r.n + ':' + c.player.id) !== season && !c.store.prop('throne:' + R.id, 'wed:' + r.n)) return { cmd: 'propose', keep: true, say: 'You have the rank to ask for the heir\'s hand. You could try: propose.' };
+      }
+      return null;
+    }
+    // ready for the next rank, or to stand: go to court (service comes from needs, which are offered anyway)
+    const [x, y] = c.pos(), Rh = c.world.society.realmOf(...c.world.regionCoords(x, y)), H = Rh.v >= 5 ? honourOf(c, Rh) : undefined;
+    if (!H) return null;
+    const rank = rankIn(c, Rh), next = H.ranks[rank];
+    const ready = next && standingIn(c, Rh) >= next.standing && serviceIn(c, Rh, H) >= next.service;
+    return ready || rank >= STAND_RANK ? towardCourt(c, 'The court of ' + Rh.name + ' would hear you now.') : null;
+  },
+  lineage: (c) => {
+    const h = (c.player as { household?: Household }).household ?? {};
+    const kids = h.children ?? [];
+    if (kids.length && !h.heir) return { cmd: 'heir ' + kids[0]!.name.toLowerCase(), say: 'You could name ' + kids[0]!.name + ' your heir. You could try: heir ' + kids[0]!.name.toLowerCase() + '.' };
+    if (h.spouse) return null;
+    const a = c.actorHere();
+    if (a?.person && wooable(c, a)) {
+      const w = h.wooed?.[a.id];
+      if (w && w.days >= WOO_DAYS && opinion(c, a.id) >= MARRY_OPINION) return { cmd: 'marry', keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' would say yes. You could try: marry.' };
+      if (!w || w.last !== today(c)) return { cmd: 'woo', keep: true, say: 'You could spend some time with ' + a.name.split(/[ ,]/)[0] + '. You could try: woo.' };
+    }
+    // the one you have been courting, if they are in town; else anyone you might court
+    const fav = Object.entries(h.wooed ?? {}).sort((x, y) => y[1].days - x[1].days)[0];
+    return towardPerson(c, (b) => (fav ? b.id === fav[0] : wooable(c, b)) && h.wooed?.[b.id]?.last !== today(c), (b) => cap(b.name.split(/[ ,]/)[0]!) + (fav ? ' would be glad to see you again.' : ' is in town, and unwed.'));
+  },
+  renown: (c) => {
+    // a work in a town square is a deed people talk about; needs and bounties are offered anyway
+    const rm = c.world.room(...c.pos());
+    if (rm.settlement?.square && c.player.composedOn !== today(c)) return { cmd: 'compose a song about ' + rm.settlement.name.toLowerCase(), say: 'People would sing about a song made here. You could try: compose a song about ' + rm.settlement.name.toLowerCase() + '.' };
+    return null;
+  },
+  artistry: (c) => {
+    const rm = c.world.room(...c.pos());
+    if (rm.settlement?.square && c.player.composedOn !== today(c)) return { cmd: 'compose a mural about ' + rm.settlement.name.toLowerCase(), say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name.toLowerCase() + '.' };
+    return lessonHere(c, 'craft', 'A surer hand makes finer work.');
+  },
+};
+
+nextHooks.unshift((c) => {
+  if (!on(c)) return null;
+  const id = me(c).id;
+  return id ? OFFERS[id](c) : null;
+});
+
+export const destinySystem: System = {
+  id: 'destiny',
+  description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
+  actions: { destiny },
+  tick: (c) => (on(c) ? check(c) : []),
+};

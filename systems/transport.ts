@@ -197,6 +197,8 @@ function travel(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You go on foot.');
   const r = riding(c);
   if (!r && c.version >= WALK_V) return walk(c, i);
+  // version 35: what can't carry you over land (a boat) is dragged along, so travel walks there instead of refusing
+  if (r && c.version >= DRAG_V && !r.T.ability.some((a) => a !== 'water')) return walk(c, i);
   if (!r) return say('On foot, you go one way at a time. Ride something to travel far.');
   if (c.pos()[2] !== 0) return say('Not from under the ground.');
   const why = unfit(c, r.o);
@@ -225,6 +227,8 @@ export const CLEAR_WALK_V = 30;
 /** Version 31: a walk goes on until it gets there or something stops it, and says what stopped it: the people of a
  * town you walk through, the weather and a passing ache don't. */
 export const FAR_WALK_V = 31;
+/** Version 35: travel on something that only crosses water walks you there, dragging it along. */
+export const DRAG_V = 35;
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
  * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
@@ -357,7 +361,7 @@ nextHooks.push((c) => {
 export const DARK_AGAIN = 20;
 
 /** Transports a town sells: those whose genres include the town's. */
-function forSale(c: GameContext): TransportDef[] {
+export function forSale(c: GameContext): TransportDef[] {
   const [x, y, z] = c.pos();
   const rm = c.world.room(x, y, z);
   if (!rm.settlement || z !== 0 || c.world.regionOf(x, y).v < 5) return [];

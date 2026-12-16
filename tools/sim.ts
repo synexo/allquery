@@ -751,7 +751,13 @@ export interface SimOptions {
   /** Called after every turn with the command and the text it got back (for debugging a bot). */
   trace?: (turn: number, input: string, text: string, memo?: Record<string, string>) => void;
   /** Called after every turn with the command and everything the player was shown (sample sessions record these). */
-  record?: (turn: number, input: string, result: TurnResult) => void;
+  record?: (turn: number, input: string, result: TurnResult, game?: ReturnType<typeof createGame>) => void;
+  /** Commands typed after the opening look, before the bot takes over (a destiny run types its destiny). */
+  opening?: string[];
+  /** Turns between whole-world checks (default CHECK_EVERY); long runs check less often. */
+  checkEvery?: number;
+  /** Keep the save without copying it each turn (long runs). */
+  lazySave?: boolean;
   bot: string;
   turns: number;
   /** Random seed for the bot's choices. */
@@ -929,6 +935,8 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   const clock = manualClock();
   if (o.startHour !== undefined) clock.advance(realMsFor((((o.startHour - 6) % 24) + 24) % 24 * 60));
   let saved: Save | null = null;
+  let later: (() => Save) | null = null;
+  const settle = () => { if (later) { saved = later(); later = null; } };
   let send: (s: string) => Promise<TurnResult>;
   let core: ReturnType<typeof createSessionCore> | null = null;
   if (o.http) {
@@ -950,7 +958,8 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     core = createSessionCore({
       registry: o.registry, systems: o.systems, playerId: 'bot-' + o.bot, clock, secretKey: SIM_SECRET,
       ...(o.startInTown === false ? { startInTown: false } : {}),
-      storage: { load: () => saved, store: (s) => { saved = structuredClone(s); }, clear: () => { saved = null; } },
+      // (a long run keeps the save as given and copies it only to check it: copying every turn is slow)
+      storage: { load: () => saved, store: (s) => { saved = structuredClone(s); later = null; }, clear: () => { saved = null; later = null; }, ...(o.lazySave ? { storeLater: (make: () => Save) => { later = make; } } : {}) },
     });
     state.last = core.open(o.seed);
     send = async (input) => core!.send(input);
@@ -960,7 +969,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   let deepest = 0;
   for (let t = 0; t < o.turns; t++) {
     state.turn = t;
-    const input = t === 0 ? 'look' : bot(state);
+    const input = t === 0 ? 'look' : o.opening?.[t - 1] ?? bot(state);
     let r: TurnResult;
     try { r = await send(input); }
     catch (e) { fail('crash on "' + input + '" at turn ' + t + ': ' + ((e as Error).stack ?? e)); break; }
@@ -968,13 +977,15 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
     checkTurn(r, input, fail);
     const text = textOf(r.messages);
     if (o.trace) o.trace(t, input, text, state.memo);
-    if (o.record) o.record(t, input, r);
+    if (o.record) o.record(t, input, r, core?.game());
     if (/I don't know the word/.test(text)) unknown++;
     if (r.messages.some((m) => m.kind === 'scene' || (m.kind === 'text' && m.style === 'exits'))) { state.nouns = nounsFrom(text); state.exits = exitsFrom(text); }
     rooms.add(r.status.x + ',' + r.status.y + ',' + r.status.z);
     deepest = Math.min(deepest, r.status.z);
     state.last = r;
-    if (core && (t % CHECK_EVERY === CHECK_EVERY - 1 || t === o.turns - 1) && saved) {
+    const every = o.checkEvery ?? CHECK_EVERY;
+    if (core && (t % every === every - 1 || t === o.turns - 1)) settle();
+    if (core && (t % every === every - 1 || t === o.turns - 1) && saved) {
       try { checkWorld(saved, o.registry, o.systems, core.game(), fail); }
       catch (e) { fail('world check crashed at turn ' + t + ': ' + (e as Error).message); }
     }
@@ -982,6 +993,7 @@ export async function simulate(o: SimOptions): Promise<SimReport> {
   }
   if (core && o.onEnd) o.onEnd(core.game());
   const progress = core ? progressOf(core.game()) : null;
+  settle();
   const finalSave = saved as Save | null;
   const c = finalSave ? conservation(finalSave.deltas) : { created: {}, moves: 0, problems: [] };
   const carried = core ? core.game().ctx.inventory().length : 0;

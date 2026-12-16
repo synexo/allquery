@@ -85,9 +85,19 @@ export function createCalendar(W: World, reg: Registry) {
     return dim >= 3 ? 'dark' : dim >= 1 ? 'dim' : 'bright';
   }
 
+  // a room's hazard reads only the seed, the room and its region's version, so it is kept per room
+  const hazards = new Map<string, Resolved<HazardDef> | null>();
   /** The hazard zone a cell lies in, if any (version 3 regions only). */
   function hazardAt(x: number, y: number, z: number): Resolved<HazardDef> | null {
     const R = W.regionOf(x, y);
+    const k = x + ',' + y + ',' + z + '@' + R.v;
+    let h = hazards.get(k);
+    if (h === undefined) { h = hazardOf(x, y, z, R.v); if (hazards.size > 100000) hazards.clear(); hazards.set(k, h); }
+    return h;
+  }
+
+  function hazardOf(x: number, y: number, z: number, v: number): Resolved<HazardDef> | null {
+    const R = { v };
     if (R.v < 3 || z > 0) return null;
     const b = W.room(x, y, z).biome;
     const bl = W.genres.blend(x, y, R.v);

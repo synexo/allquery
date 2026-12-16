@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 35,
+  "description": "Destinies (generator v35): what a player has set their heart on, and how far they are along it.",
+  "entries": [
+    {
+      "id": "destiny",
+      "words": ["destiny", "my destiny", "fate", "my fate", "set my heart on", "choose my destiny", "goals"],
+      "args": "text",
+      "help": "destiny [power|skill|lineage|wealth|renown|artistry] (what you have set your heart on, and how far along you are)"
+    }
+  ]
+}

@@ -272,7 +272,7 @@ export const wantHooks: ((c: GameContext, a: Actor, o: Thing) => number | null)[
 export const cashHooks: ((c: GameContext, a: Actor, o: Thing) => Line[] | null)[] = [];
 
 /** Roles this person can teach. */
-const teaches = (c: GameContext, a: Actor) => c.registry.all<BundleDef>('roles').filter((R) => a.person && (R.teachers ?? []).includes(a.person));
+export const teaches = (c: GameContext, a: Actor) => c.registry.all<BundleDef>('roles').filter((R) => a.person && (R.teachers ?? []).includes(a.person));
 
 function train(c: GameContext, i: Intent): Line[] {
   if (!v3(c)) return say('There is nobody here to learn from.');
