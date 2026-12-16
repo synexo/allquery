@@ -334,7 +334,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   const runs: string[] = [], times = ['', '', ' twice', ' three times', ' four times', ' five times', ' six times'];
   for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
-  const head = 'You walk ' + path + (there ? ' and come to ' + t.name + '.' : ', on your way to ' + t.name + '.');
+  const head = 'You walk ' + path + (there ? ' and come to ' + (('arrive' in t && t.arrive) || t.name) + '.' : ', on your way to ' + t.name + '.');
   // version 31: a walk cut short says why
   if (far && !there && !why) why = told('walk.stop.far');
   // version 44: travels to one place that get it no nearer, three times running, are given up for now, and said so once

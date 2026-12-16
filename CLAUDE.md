@@ -835,6 +835,8 @@ Read it all before changing anything. When you learn something the next session 
   again only after a while or on a look, and no line is said twice in one turn. **Words that agree**: `agree` (`GRAMMAR_V`)
   mends articles and verbs in what is said; a new plural or mass name that reads wrong gets a case there.
 - **Ways in full**: a tap to go says `go south`, never `go s`; a badly hurt player far from a town travels there in one go.
+- **A trouble below lies below**: from the surface its way is said as below, down its way in; a `walkHooks` entry may
+  give `arrive`, the words a walk says on coming there ("the way down to X's trouble").
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1218,6 +1220,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Every step says why: no bare compass taps | `tests/why44.test.ts` | you add an offer that steps somewhere |
 | Real choices in town: other kinds of step beside the offer | `tests/choice44.test.ts` | you add an offer a town could make, or change how offers are chosen |
 | Words said once, taps that work, words that agree, ways named in full | `tests/quiet44.test.ts` | you add ambient words a place says, a tip naming a command, or a name that may be plural or mass |
+| A trouble below lies below: the way on and a walk there name the way down | `tests/below44.test.ts` | you change how a trouble below ground is pointed to from the surface |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
