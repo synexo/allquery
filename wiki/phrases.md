@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 176 entries. [All kinds](README.md).
+Kind `phrases`: 179 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -45,6 +45,7 @@ Kind `phrases`: 176 entries. [All kinds](README.md).
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
+| `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
 
 ## Fields
@@ -218,6 +219,9 @@ Kind `phrases`: 176 entries. [All kinds](README.md).
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
 | [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
+| [watch.away](phrases.md#watch-away) |  | v44 |
+| [watch.keep](phrases.md#watch-keep) |  | v44 |
+| [watch.near](phrases.md#watch-near) |  | v44 |
 | [way.down](phrases.md#way-down) |  | v30 |
 | [way.down.words](phrases.md#way-down-words) |  | v30 |
 | [way.hello](phrases.md#way-hello) |  | v32 |
@@ -1521,6 +1525,30 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: You stop as you come into {town}.
+
+<a id="watch-away"></a>
+
+### watch.away
+
+Since v44. Pack **core** (`packs/text/watch-v44.json`).
+
+- **options**: Your watch is over, and nothing got past you. {who} is out, but left your pay where you would find it.
+
+<a id="watch-keep"></a>
+
+### watch.keep
+
+Since v44. Pack **core** (`packs/text/watch-v44.json`).
+
+- **options**: You are standing watch over {who}'s house. Keep it till it is done: {cmd}.
+
+<a id="watch-near"></a>
+
+### watch.near
+
+Since v44. Pack **core** (`packs/text/watch-v44.json`).
+
+- **options**: The hours pass. Then {creature} comes close to the house, sees you standing watch, and goes back the way it came.
 
 <a id="way-down"></a>
 
