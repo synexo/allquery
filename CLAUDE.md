@@ -753,7 +753,7 @@ Read it all before changing anything. When you learn something the next session 
   that tap different things, and a hint that names one direction and taps another. Reviewers read these first and spend
   their reading on fun and choice. Add a check when a reviewer finds a kind of problem a script could have found.
 - **The loop**: once at least 10 playtest issues have been closed by merged fixes since the last test (most of the open
-  `p1` ones among them), and only when woken for it, record six runs on main (note the commit), run the checks, have each run reviewed
+  `p1` ones and at least one `kind:fun` among them), and only when woken for it, record six runs on main (note the commit), run the checks, have each run reviewed
   with the rubric (`reviews/playtests/RUBRIC.md`), and file every problem as a GitHub issue with one area label
   (`area:suggestions`, `area:quests`, `area:survival`, `area:destinies`), one kind (`kind:bug`, `kind:fun`) and a
   priority (`p1` to `p3`); close the ones the new runs show fixed.
