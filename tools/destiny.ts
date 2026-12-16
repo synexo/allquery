@@ -111,6 +111,8 @@ const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs
 
 export interface RoundSummary {
   round: number; turns: number; runs: number; version?: number;
+  /** The version whose goals the runs were measured against, where it differs from the game's (round 14's goals changed after its runs). */
+  goals?: number;
   destinies: Record<string, { runs: number; reached: number; rate: number; steps: Record<string, { reached: number; median: number | null }>; stalls: Record<string, number>; deaths: number; after: Record<string, number> }>;
   kinds: Record<string, number>; fightShare?: number; tappedShare: number; deathsPerRun: number; causes?: Record<string, number>; failures: string[];
   best: { seed: string; destiny: string; botSeed: number; reached: number } | null;

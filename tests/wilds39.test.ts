@@ -65,3 +65,16 @@ describe('version 39: more fights in the wild', () => {
     expect(tried).toBe(1);
   });
 });
+
+describe('version 39 goals', () => {
+  it('asks for a second trade, a sixth song and craft 6, and keeps every step id before them', async () => {
+    const { stepsFor, GOALS_39, SECOND_LEVEL, SUNG_DEEDS_39, HAND_LEVEL_39 } = await import('../systems/destiny.js');
+    const s = stepsFor(GOALS_39), old = stepsFor(GOALS_39 - 1);
+    expect([SECOND_LEVEL, SUNG_DEEDS_39, HAND_LEVEL_39]).toEqual([6, 6, 6]);
+    expect(s.skill.steps.map((x) => x.id)).toEqual([...old.skill.steps.map((x) => x.id), 'second']);
+    expect(s.renown.steps.map((x) => x.id)).toEqual([...old.renown.steps.map((x) => x.id), 'six']);
+    expect(s.artistry.steps.map((x) => x.id)).toEqual(old.artistry.steps.map((x) => x.id));
+    expect(s.artistry.steps.at(-1)!.word).toContain('craft 6');
+    expect(stepsFor(38)).toBe(old);
+  });
+});

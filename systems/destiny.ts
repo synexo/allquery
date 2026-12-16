@@ -156,7 +156,26 @@ export const STEPS_38: typeof STEPS = {
     ? { id: 'rich', word: RICH_38 + ' coin besides', test: (c: GameContext, f: Facts) => f.worth >= RICH_38 && !!me(c).marks.wealth?.mount && !!me(c).marks.wealth?.home } : s)) },
   artistry: { goal: 'make a named masterwork with a master\'s hand', steps: STEPS_37.artistry.steps },
 };
-export const stepsFor = (v: number): typeof STEPS => (v >= GOALS_V ? STEPS_38 : v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
+/** Version 39 (round 14, try 6): with fights common, skill and renown still came to 85% of runs in a week and artistry's
+ * master's hand to 10%, so skill asks for a second trade mastered, renown for songs of a sixth kind of deed, and a
+ * master's hand is craft 6 (a trade's master rank). Step ids before them stay. */
+export const GOALS_39 = 39;
+export const SECOND_LEVEL = 6, SUNG_DEEDS_39 = 6, HAND_LEVEL_39 = 6;
+/** The best job skill besides the trade you work most. */
+export function secondTrade(c: GameContext): { skill: string; level: number } | null {
+  const top = tradeSkill(c), jobs = [...new Set(c.registry.all<JobDef>('jobs').map((j) => j.skill))].filter((k) => k !== top);
+  return jobs.map((k) => ({ skill: k, level: skillLevel(c.registry, c.player, k), pts: (c.player.skills ?? {})[k] ?? 0 })).sort((a, b) => b.level - a.level || b.pts - a.pts)[0] ?? null;
+}
+export const STEPS_39: typeof STEPS = {
+  ...STEPS_38,
+  skill: { goal: 'make a name in a trade and master a second', steps: [...STEPS_38.skill.steps,
+    { id: 'second', word: 'master a second trade (level ' + SECOND_LEVEL + ')', test: (c) => (secondTrade(c)?.level ?? 0) >= SECOND_LEVEL && me(c).marks.skill?.named !== undefined }] },
+  renown: { goal: 'be sung of for six different deeds', steps: [...STEPS_38.renown.steps,
+    { id: 'six', word: 'songs of six different deeds', test: (c) => sungActs(c) >= SUNG_DEEDS_39 }] },
+  artistry: { goal: STEPS_38.artistry.goal, steps: STEPS_38.artistry.steps.map((s) => (s.id === 'hand'
+    ? { id: 'hand', word: 'a master\'s hand (craft ' + HAND_LEVEL_39 + ')', test: (c: GameContext, f: Facts) => has(f, 'masterwork') && skillLevel(c.registry, c.player, 'craft') >= HAND_LEVEL_39 } : s)) },
+};
+export const stepsFor = (v: number): typeof STEPS => (v >= GOALS_39 ? STEPS_39 : v >= GOALS_V ? STEPS_38 : v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
 
 /** The player's own deeds that people sing of (not in a mask or under another name). */
 function myDeeds(c: GameContext) {
@@ -379,7 +398,9 @@ const wooable = (c: GameContext, a: Actor) => {
 
 const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   skill: (c) => {
-    const sk = tradeSkill(c), want = sk ? [sk] : jobSkills(c);
+    // version 39: once named in your trade, lessons go to the second trade
+    const named = c.version >= GOALS_39 && me(c).marks.skill?.named !== undefined;
+    const sk = named ? secondTrade(c)?.skill ?? tradeSkill(c) : tradeSkill(c), want = sk ? [sk] : jobSkills(c);
     return wayHere(c, want, 'A way of your own makes a trade come easier.') ?? workHere(c, 'A day\'s work keeps your hands learning.') ?? lessonHere(c, sk, 'Lessons make a master sooner.')
       ?? (c.player.role && c.player.role !== 'drifter' ? toEmployer(c) : towardTeacher(c, want, 'A way of your own makes a trade come easier.') ?? toEmployer(c))
       ?? towardTeacher(c, want, 'Lessons make a master sooner.');

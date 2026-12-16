@@ -699,6 +699,9 @@ Read it all before changing anything. When you learn something the next session 
 - **Mending somewhere safe** (`exposed`, `MEND_TOWN` in systems/survival.ts): badly hurt where something that fights
   lives within roaming reach, the mend offer is the way to the nearest town seen within `MEND_TOWN` steps, around
   hazards and creatures that fight (`mend.town`); with none near, rest as before.
+- **Goals** (`GOALS_39`, `STEPS_39` in systems/destiny.ts): skill adds `second` (a second job skill at `SECOND_LEVEL`,
+  read by `secondTrade`), renown adds `six` (`SUNG_DEEDS_39`), artistry's `hand` is craft `HAND_LEVEL_39`. Add a new
+  goal as a new step id; never change what an old id means for an older version.
 
 ## Adventurers and watch mode (no new generator version)
 

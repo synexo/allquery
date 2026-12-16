@@ -18,6 +18,10 @@ big part of this sort of game"). In try 4 a player was in a fight on about 4% of
   around a hazard (one run stepped back and forth into hot ground); an ordinary lair no longer makes a place stand out,
   now that lairs are common (engine/rarity.ts); and the server's adventurers eat something juicy and take the way to
   water when parched, and know a death empties the pack (engine/brain.ts).
+- **Goals** (systems/destiny.ts, `GOALS_39`, `STEPS_39`): with fights common, skill and renown were still fulfilled in 85%
+  of runs and artistry in 10%, so skill now also asks to master a second trade (level 6; once named, lessons go to it,
+  `secondTrade`), renown asks for songs of six different deeds (step `six`), and a master's hand is craft 6. Measured
+  beforehand on try 5's runs: about 5%, 15% and 50% would have reached these without the lesson steer.
 
 ## Generator v38
 
