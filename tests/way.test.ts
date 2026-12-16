@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import { STEP_V } from '../systems/quests.js';
+import { TRAVEL_V } from '../engine/next.js';
 import { sizeUp, SIZE_V } from '../systems/combat.js';
 import type { CreatureDef } from '../engine/types.js';
 
@@ -20,8 +21,9 @@ const follow = (game: ReturnType<typeof newGame>['game'], out: string[], max = 3
 };
 
 describe('the way stays shown (version 26)', () => {
+  // From version 34 the way is offered as a journey first (tests/round34.test.ts); these keep the step-by-step way.
   it('a pointer offers the first step, each place on the way says where they are, and following it gets you there', () => {
-    const { game } = newGame('allquery-1', { startInTown: true });
+    const { game } = newGame('allquery-1', { startInTown: true, fixedVersion: TRAVEL_V - 1 });
     const out = play(game, ['look', 'talk']);
     const who = /Go and see ([A-Z][a-z]+) the|If it's work you want, ([A-Z][a-z]+) the|but ([A-Z][a-z]+) the/.exec(out.join('\n'));
     expect(who, out.join('\n')).not.toBeNull();
@@ -35,7 +37,7 @@ describe('the way stays shown (version 26)', () => {
   });
 
   it('a trouble taken on shows the way to it', () => {
-    const { game } = newGame('allquery-1', { startInTown: true });
+    const { game } = newGame('allquery-1', { startInTown: true, fixedVersion: TRAVEL_V - 1 });
     const out = play(game, ['look', 'talk']);
     follow(game, out);
     const after = play(game, ['talk', 'accept', 'go n', 'go s']);

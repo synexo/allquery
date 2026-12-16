@@ -32,7 +32,7 @@ import { realMsFor } from '../engine/clock.js';
 import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
-import { nextHooks, NEXT_V } from '../engine/next.js';
+import { nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
 import { odds, sizeUp } from './combat.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -268,6 +268,11 @@ function walk(c: GameContext, i: Intent): Line[] {
         if (c.version >= CLEAR_WALK_V) {
           const around = wayToward(c.world, x, y, z, tx, ty, (d, to) => d === dir || been.has(to.join(',')));
           const name = (d: string) => c.registry.require<{ name: string } & Entry>('directions', d).name;
+          // version 34: when it is more than an even fight, the way around comes first
+          if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < 0.45) {
+            happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: ['go ' + around, 'go ' + dir] });
+            return happened;
+          }
           const opts = ['go ' + dir, ...(around ? ['go ' + around] : [])];
           happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
         }

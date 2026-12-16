@@ -565,6 +565,34 @@ Read it all before changing anything. When you learn something the next session 
   is offered as a hunt only when it is surely yours. Neither changes any other creature (Nemesis rules hold).
 - The review's `no-tap` check holds every turn to this; the `just-tapping` sample plays only taps.
 
+## How the world works (stage 34, generator v34: fewer steps, fewer loops)
+
+- **Version gates** as before: games at `version >= 34` (`TRAVEL_V` in engine/next.ts, `EVEN_V` in systems/combat.ts).
+  Nothing new is generated; only what is offered and said changes.
+- **Journeys, not steps**: a place three or more rooms off that a walk can set off toward (`walkable`: known, within
+  `WALK_REACH`, a way toward it) is offered as `travel to`, and a trouble's way three or more rooms off offers the
+  journey first (`aim.travel`). A walk that just couldn't start isn't offered again at once. Going round the same few
+  rooms above ground (`outOfRound`: 16 turns, 6 rooms or fewer) offers a journey to a known place out of them.
+- **Loops closed**: terms turned down today aren't pressed again that day (`turnedDown` in systems/quests.ts); night
+  outside with no light of your own says a trouble's way but doesn't press it (`nightOut`); a cave mouth just climbed
+  out of isn't offered again at once; a trouble below counts as a reason to go down only in its own region and only with
+  a light (`carriesLight`); below ground, the way past a warning is offered when every other way leads back or the
+  last turns went round the same rooms, and a spotted trap offers `disarm`; an empty lair is waited at once, then left.
+- **Buying**: a shop's buy taps are only what the player can pay for, never a second of a lasting thing they carry, and
+  with no light of your own a light comes first; after dark a shopkeeper here who sells a light offers it with its price.
+- **Fights about even** (`w >= 0.5`) are offered too, saying "about even, it could go either way" (`oddsNote`); flee is
+  offered below `0.45`; a wary creature is offered as a hunt from `0.7`. Still nothing changes any other creature.
+- **No refused journeys**: `walkable` also needs the place among the ones a walk looks through (this region and the next,
+  `places.near(x, y, 1)`); a trouble's way offers `travel to` only where `wayToward` finds a way from here, above ground;
+  a trouble below ground is walked to by its way down (walkHooks). The review's `refused-tap` check flags a command the
+  game offered as a tap and then refused (a walk that got some of the way is not a refusal); keep it at zero.
+- **Below ground**: on the level where a trouble lies, a hook leads along the level to it, keeping out of rooms where
+  something would fight; with no way, the trouble is parked and the player is led out. Going round two rooms (5 turns)
+  or six (16 turns) parks the trouble below in this region. A walk stopped by something more than an even fight offers
+  the way around first.
+- **Fewer repeats**: the journey line isn't pressed on a player stepping by hand; `status` is offered once after turn 15
+  to a player who hasn't looked; a town's "this place stands out" is said on its square only.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -744,6 +772,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Merchants' wares, a shop's way, taps to buy and load, dark pictures in words, no blanks (version 31) | `tests/round31.test.ts` | you add a list the player picks from, a merchant or shop rule, or a line that names a person who may be unknown |
 | Dead ends that point on, who hires, a quieter sky, words by water and in season (version 32) | `tests/round32.test.ts` | you add a refusal that can leave a player stuck, an ambient line, or a line that only holds in a season or by water |
 | A tap after every turn: what is offered, when it stops, ways that avoid harm (version 33) | `tests/round33.test.ts` | you add a `nextHooks` or `dangerHooks` entry, or anything a player could be offered to do next |
+| Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |

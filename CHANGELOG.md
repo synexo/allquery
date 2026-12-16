@@ -3,6 +3,27 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v34
+
+Fewer steps, fewer loops (sample review, round 10): Joseph's first aim, less walking for a player who only taps, and
+fights offered at about even odds.
+
+- **Journeys, not steps** (engine/next.ts, `TRAVEL_V`): a known place a few rooms off is offered as `travel to`, a
+  trouble's way offers the journey first, and going round the same few rooms offers a journey out of them.
+- **Loops closed**: terms turned down aren't pressed again that day; night outside with no light says a trouble's way
+  without pressing it; no climbing back into a cave mouth just left; a trouble far off under other ground no longer
+  sends the player down every cave, and none without a light; the way past a warning below ground when every other way
+  leads back, and `disarm` for a trap spotted; one wait at an empty lair, then on.
+- **Buying**: buy taps only for what the player can pay for and doesn't already carry, a light first when they have
+  none, and after dark a shopkeeper who sells a light offers it with its price.
+- **Fewer repeats**: the journey line isn't pressed on a player who is stepping by hand; `status` is offered once
+  after a while for a player who hasn't looked; a town's "this place stands out" is said on its square only.
+- **Fights about even** are offered with the words "about even, it could go either way" (systems/combat.ts, `EVEN_V`).
+- **No refused journeys**: a journey is offered only where the walk can take it (places within a walk's reach, a way it
+  can find, a trouble below ground by its way down); below ground, on a trouble's own level, the way leads along the level
+  to it, and a ladder walked up and down is left; a walk stopped by something too strong offers the way around first.
+- **The review** gains `refused-tap`: a command the game offered and then refused (10 in round 9's runs, 0 now).
+
 ## Generator v33
 
 Always a tap (sample review, round 9): Joseph's principle that a player could play the whole game by tapping one

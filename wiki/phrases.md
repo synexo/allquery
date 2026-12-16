@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 93 entries. [All kinds](README.md).
+Kind `phrases`: 95 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `phrases`: 93 entries. [All kinds](README.md).
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
+| `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
@@ -21,6 +22,7 @@ Kind `phrases`: 93 entries. [All kinds](README.md).
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
+| `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 
 ## Fields
@@ -38,6 +40,7 @@ Kind `phrases`: 93 entries. [All kinds](README.md).
 | [aim.point](phrases.md#aim-point) |  | v25 |
 | [aim.quest](phrases.md#aim-quest) |  | v26 |
 | [aim.step](phrases.md#aim-step) |  | v26 |
+| [aim.travel](phrases.md#aim-travel) |  | v34 |
 | [aim.walk](phrases.md#aim-walk) |  | v28 |
 | [aim.way](phrases.md#aim-way) |  | v26 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
@@ -66,6 +69,7 @@ Kind `phrases`: 93 entries. [All kinds](README.md).
 | [dlg.unknown](phrases.md#dlg-unknown) |  | v2 |
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
+| [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.leave](phrases.md#fight-leave) |  | v28 |
 | [fit.autumn](phrases.md#fit-autumn) |  | v32 |
 | [fit.coast](phrases.md#fit-coast) |  | v32 |
@@ -166,6 +170,14 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 - **options**: You could try: go {dir}, toward {who}.
+
+<a id="aim-travel"></a>
+
+### aim.travel
+
+Since v34. Pack **core** (`packs/text/travel-v34.json`).
+
+- **options**: You could travel to {who} in one go, or go {dir} a step at a time.
 
 <a id="aim-walk"></a>
 
@@ -390,6 +402,14 @@ Since v2. Pack **core** (`packs/text/dialogue.json`).
 Since v2. Pack **core** (`packs/text/dialogue.json`).
 
 - **options**: Water? The {water} is just to the {dir}., There is the {water}, just to the {dir}. Drink your fill.
+
+<a id="fight-even"></a>
+
+### fight.even
+
+Since v34. Pack **core** (`packs/text/fight-v34.json`).
+
+- **options**: about even, it could go either way
 
 <a id="fight-leave"></a>
 

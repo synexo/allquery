@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 34,
+  "description": "Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go.",
+  "entries": [
+    {
+      "id": "aim.travel",
+      "options": [
+        "You could travel to {who} in one go, or go {dir} a step at a time."
+      ]
+    }
+  ]
+}

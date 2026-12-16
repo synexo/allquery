@@ -28,7 +28,7 @@ import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, tariff } from './society.js';
 import { v3 } from './survival.js';
-import { nextHooks, NEXT_V } from '../engine/next.js';
+import { carriesLight, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
@@ -164,8 +164,13 @@ function wares(c: GameContext): Line[] {
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
   // version 31: the cheapest few as taps
   if (c.version >= MERCHANT_V && offers.length) {
-    const opts = [...offers].sort((x, y) => x.price - y.price).slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
-    out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });
+    // version 34: with no light of your own, a light you can pay for comes first
+    const light = c.version >= TRAVEL_V && !carriesLight(c) ? lightFor(c, offers, cur) : undefined;
+    // version 34: and only what the player can pay for, and not another of a lasting thing they already carry
+    const have = new Set(c.inventory().map((o) => o.kind));
+    const fit = (o: Offer) => c.version < TRAVEL_V || (!!tenderFor(c, o.price, cur) && !(have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')));
+    const opts = [...(light ? [light] : []), ...[...offers].filter((o) => o !== light && fit(o)).sort((x, y) => x.price - y.price)].slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
+    if (opts.length) out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });
   }
   return out.concat(extra);
 }
@@ -318,6 +323,23 @@ export const townSystem: System = {
   description: 'Shops as people with tills and weekly stock, teachers, and opinions (stage 3).',
   actions: { wares: (c) => wares(c), buy, sell, train },
 };
+
+/** Version 34: a light among a shop's offers that the player can pay for. Reads only. */
+function lightFor(c: GameContext, offers: Offer[], cur: string): Offer | undefined {
+  return offers.find((o) => o.tags.includes('light-source') && !!tenderFor(c, o.price, cur));
+}
+
+// version 34: after dark with no light of your own, a shop here that sells one you can pay for: buy it
+nextHooks.push((c) => {
+  if (c.version < TRAVEL_V || c.pos()[2] !== 0 || !['dusk', 'night'].includes(c.phase()) || carriesLight(c)) return null;
+  const a = c.actorHere(), S = a && shopOf(c, a);
+  if (!a || !S || whereabouts(c.registry, a.person, c.phase()) !== 'work' || opinion(c, a.id) <= -40) return null;
+  const cur = localCurrency(c, a.genre), o = lightFor(c, stock(c, a, S), cur);
+  if (!o) return null;
+  // (the price is said, as on a list of wares, so the tap is the player's own choice to spend)
+  const cmd = 'buy ' + o.name.replace(/^(?:an?|some) /, '');
+  return { cmd, keep: true, say: a.name.split(/[ ,]/)[0] + ' sells ' + o.name + ' for ' + money(o.price, cur) + ', and you have no light of your own after dark. You could try: ' + cmd + '.' };
+});
 
 // version 33: someone who keeps a shop: seeing the wares is a natural next move (engine/next.ts)
 nextHooks.push((c) => {
