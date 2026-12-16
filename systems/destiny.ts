@@ -16,6 +16,9 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
+import { bountyHere, huntNow } from './earn.js';
+import { odds } from './combat.js';
+import type { Creature } from '../engine/creatures.js';
 import type { Intent } from '../engine/grammar.js';
 import type { Actor } from '../engine/world.js';
 import { worldDay } from '../engine/calendar.js';
@@ -36,7 +39,7 @@ import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, STAND_RANK, PROPOSE_RANK, tradeRank } from './honours.js';
 import { courtHere, rulerNow } from './throne.js';
 import { heartOf } from './lore.js';
-import { teaches, tenderFor, SKILL_FEE } from './town.js';
+import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { forSale } from './transport.js';
 import { spouseOf, WOO_DAYS, MARRY_OPINION, type Household } from './household.js';
@@ -100,6 +103,27 @@ export const STEPS: Record<DestinyId, { goal: string; steps: Step[] }> = {
   ] },
 };
 
+/** Version 36: renown asks for songs of four different deeds (where one deed's song could carry far by itself), and the
+ * other destinies get more ways to their next step (a way to learn, a teacher to seek, an empty house to buy). */
+export const RENOWN_V = 36;
+/** The kinds of deed people sing of the player for (a song starts SONG_DAYS after the deed). */
+function sungActs(c: GameContext): number {
+  const now = c.clock.now(), DAY = realMsFor(24 * 60);
+  return new Set(myDeeds(c).filter((d) => (now - d.t) / DAY >= SONG_DAYS).map((d) => d.act)).size;
+}
+// (round 12: three kinds were sung of by about turn 1,000 in every run, and five by none in 5,000, so it asks for four; the step ids stay)
+export const STEPS_36: typeof STEPS = { ...STEPS, renown: { goal: 'be sung of for four different deeds', steps: [
+  { id: 'talked', word: 'a deed people talk about', test: (c) => myDeeds(c).length > 0 },
+  { id: 'song', word: 'a song of you', test: (c) => sungActs(c) >= 1 },
+  { id: 'two', word: 'songs of two different deeds', test: (c) => sungActs(c) >= 2 },
+  { id: 'three', word: 'songs of four different deeds', test: (c) => sungActs(c) >= 4 },
+] } };
+/** The steps of every destiny as a game at this version asks them. */
+// version 36: 250 besides a home and a mount was more than a month of wages, needs and bounties could make
+STEPS_36.wealth = { goal: 'a home, a mount and 100 coin besides', steps: STEPS.wealth.steps.map((s) => (s.id === 'rich'
+  ? { id: 'rich', word: '100 coin besides', test: (c: GameContext, f: Facts) => f.worth >= 100 && !!me(c).marks.wealth?.mount && !!me(c).marks.wealth?.home } : s)) };
+export const stepsFor = (v: number): typeof STEPS => (v >= RENOWN_V ? STEPS_36 : STEPS);
+
 /** The player's own deeds that people sing of (not in a mask or under another name). */
 function myDeeds(c: GameContext) {
   return deedsOf(c).filter((d) => d.who === c.player.id && !d.mask && !d.as && d.act !== 'plant' && !!c.registry.get<{ id: string; spreads?: boolean }>('deeds', d.act)?.spreads);
@@ -153,7 +177,7 @@ function check(c: GameContext, force = false): Line[] {
   const out: Line[] = [];
   for (const id of DESTINIES) {
     const m = (s.marks[id] ??= {});
-    const { steps, goal } = STEPS[id];
+    const { steps, goal } = stepsFor(c.version)[id];
     for (const st of steps) {
       if (m[st.id] !== undefined || !st.test(c, f)) continue;
       m[st.id] = t;
@@ -173,19 +197,19 @@ function destiny(c: GameContext, i: Intent): Line[] {
   const s = me(c);
   check(c, true);
   const w = i.text.toLowerCase().trim().replace(/^(?:of |to )/, '');
-  const pickId = DESTINIES.find((d) => w && (d.startsWith(w) || w.startsWith(d) || STEPS[d].goal.includes(w)));
+  const pickId = DESTINIES.find((d) => w && (d.startsWith(w) || w.startsWith(d) || stepsFor(c.version)[d].goal.includes(w)));
   if (w && !pickId) return say('Destinies are ' + list(DESTINIES.map(cap)) + '. Type destiny and one of them.');
   if (pickId) {
-    if (s.id === pickId) return say('Your heart is set on ' + cap(pickId) + ' already: ' + STEPS[pickId].goal + '.');
+    if (s.id === pickId) return say('Your heart is set on ' + cap(pickId) + ' already: ' + stepsFor(c.version)[pickId].goal + '.');
     s.id = pickId; s.chose = c.player.turn ?? 0;
     ensureLife(c);
-    return [{ t: 'event', s: 'You set your heart on ' + cap(pickId) + ': to ' + STEPS[pickId].goal + '.' }, { t: 'dim', s: 'When nothing more pressing is on, I will offer you the next step toward it. Type destiny to see how far you are.' }];
+    return [{ t: 'event', s: 'You set your heart on ' + cap(pickId) + ': to ' + stepsFor(c.version)[pickId].goal + '.' }, { t: 'dim', s: 'When nothing more pressing is on, I will offer you the next step toward it. Type destiny to see how far you are.' }];
   }
   const out: Line[] = [{ t: 'title', s: 'Destinies' }];
   for (const d of DESTINIES) {
-    const m = s.marks[d] ?? {}, steps = STEPS[d].steps, done = steps.filter((x) => m[x.id] !== undefined).length;
+    const m = s.marks[d] ?? {}, steps = stepsFor(c.version)[d].steps, done = steps.filter((x) => m[x.id] !== undefined).length;
     const next = steps.find((x) => m[x.id] === undefined);
-    out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + STEPS[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + next.word + '.' : 'Fulfilled.') });
+    out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + stepsFor(c.version)[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + next.word + '.' : 'Fulfilled.') });
   }
   out.push({ t: 'dim', s: s.id ? 'Your heart is set on ' + cap(s.id) + '. Type destiny and another name to change it.' : 'Type destiny and a name to set your heart on one. Each only changes what I offer you to do.' });
   return out;
@@ -248,6 +272,72 @@ function towardCourt(c: GameContext, why: string): Offer | null {
   return offerToward(c, { id: st?.id ?? 'court:' + R.id, name: st?.name ?? R.name, x: hx, y: hy, type: 'settlement' }, why);
 }
 
+/** Version 36: a way (a role) to learn here that teaches one of these skills, for a drifter who can pay for it. */
+function wayHere(c: GameContext, skills: string[], why: string): Offer | null {
+  const a = c.actorHere();
+  if (c.version < RENOWN_V || !a || (c.player.role && c.player.role !== 'drifter') || opinion(c, a.id) < -5) return null;
+  const R = teaches(c, a).find((r) => Object.keys(r.skills ?? {}).some((k) => skills.includes(k)));
+  if (!R || !tenderFor(c, TRAIN_FEE, localCurrency(c, a.genre))) return null;
+  return { cmd: 'train ' + R.word, note: 'it costs ' + TRAIN_FEE, keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' could teach you the ways of a ' + R.word + '. ' + why + ' You could try: train ' + R.word + '.' };
+}
+/** Version 36: the nearest teacher in town of a way (for a drifter) or a lesson (once a day each) in one of these skills. */
+function towardTeacher(c: GameContext, skills: string[], why: string): Offer | null {
+  if (c.version < RENOWN_V || !skills.length) return null;
+  const drifter = !c.player.role || c.player.role === 'drifter', day = today(c);
+  const fee = drifter ? TRAIN_FEE : SKILL_FEE;
+  if (!tenderFor(c, fee, localCurrency(c))) return null;
+  return towardPerson(c, (a) => opinion(c, a.id) >= -5 && (drifter || (c.player.lessons ?? {})[a.id] !== day) && teaches(c, a).some((r) => Object.keys(r.skills ?? {}).some((k) => skills.includes(k))),
+    (a) => cap(a.name.split(/[ ,]/)[0]!) + ' teaches ' + (drifter ? 'a way' : 'lessons') + ' in this town. ' + why);
+}
+/** Version 36: the nearest empty house in this town nobody owns, for a player who can buy it. */
+function towardHouse(c: GameContext, why: string): Offer | null {
+  const [x, y, z] = c.pos();
+  const st = c.version >= RENOWN_V && z === 0 && c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
+  if (!st) return null;
+  let best: { d: number; cx: number; cy: number } | null = null;
+  for (const cell of st.cells) {
+    const [cx, cy] = cell.split(',').map(Number) as [number, number];
+    const d = Math.abs(cx - x) + Math.abs(cy - y);
+    if (d === 0 || (best && d >= best.d)) continue;
+    const h = c.roomThings(cx + ',' + cy + ',0').find((o) => o.kind === 'empty house');
+    if (h && !c.store.prop(h.id, 'owner')) best = { d, cx, cy };
+  }
+  return best ? offerToward(c, { id: 'house:' + best.cx + ',' + best.cy, name: 'an empty house', x: best.cx, y: best.cy, type: 'house' }, why) : null;
+}
+/** Version 36: a bounty as a way to wealth: collect one that is owed, go after one you were told of while the
+ * fight is fair, back to whoever pays it once it is dead, or ask a poster here what this week's is. */
+function bountyWay(c: GameContext): Offer | null {
+  if (c.version < RENOWN_V) return null;
+  const here = bountyHere(c);
+  if (here?.killed && !here.paid) return { cmd: 'collect bounty', keep: true, say: 'The bounty is yours to collect. You could try: collect bounty.' };
+  const fair = (alive: Creature[]) => alive.some((k) => (odds(c, k) ?? 1) >= 0.5);
+  const n = huntNow(c);
+  const go = (name: string, x: number, y: number, why: string): Offer | null => {
+    const [px, py, pz] = c.pos();
+    if (pz !== 0 || (px === x && py === y)) return null;
+    const cmd = 'travel to ' + name.toLowerCase();
+    if (Math.abs(x - px) + Math.abs(y - py) >= 3 && (c.player.recent ?? []).slice(-1)[0] !== cmd) return { cmd, say: why + ' You could try: ' + cmd + '.' };
+    return offerToward(c, { id: 'hunt:' + x + ',' + y, name, x, y, type: 'lair' }, why);
+  };
+  if (n && !n.paid) {
+    if (n.killed) { const [hx, hy] = n.h.at.split(',').map(Number) as [number, number]; const o = go(n.h.who, hx, hy, n.h.who + ' owes you the bounty.'); if (o) return o; }
+    else if (fair(n.alive)) { const [kx, ky, kz] = n.alive[0]!.at.split(',').map(Number) as [number, number, number]; const o = kz === 0 ? go('the ' + n.h.word, kx, ky, 'The bounty is on the ' + n.h.word + '.') : null; if (o) return o; }
+  }
+  if (here && !here.told && !here.paid && !here.killed && fair(here.alive)) return { cmd: 'bounties', say: 'There may be a bounty to earn here. You could try: bounties.' };
+  return null;
+}
+
+/** Version 36: out in the wild by day with the day's work still to do: the nearest town you know, where work is. */
+function toTown(c: GameContext, why: string): Offer | null {
+  const [x, y, z] = c.pos();
+  if (c.version < RENOWN_V || z !== 0 || worked(c) || c.phase() === 'night' || c.world.room(x, y, z).settlement) return null;
+  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= 24 && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  return e ? offerToward(c, e, why) : null;
+}
+
+/** The skills of the work people pay for by the day. */
+const jobSkills = (c: GameContext) => [...new Set(c.registry.all<JobDef>('jobs').map((j) => j.skill))];
+
 const wooable = (c: GameContext, a: Actor) => {
   const p = personNow(c, a);
   return (p.age ?? 18) >= 18 && !spouseOf(c, a.id) && opinion(c, a.id) > -5 && (c.version < 5 || rulerNow(c, c.world.society.realmOf(...c.world.regionCoords(c.pos()[0], c.pos()[1]))).name !== p.name);
@@ -255,8 +345,10 @@ const wooable = (c: GameContext, a: Actor) => {
 
 const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   skill: (c) => {
-    const sk = tradeSkill(c);
-    return workHere(c, 'A day\'s work keeps your hands learning.') ?? lessonHere(c, sk, 'Lessons make a master sooner.') ?? toEmployer(c);
+    const sk = tradeSkill(c), want = sk ? [sk] : jobSkills(c);
+    return wayHere(c, want, 'A way of your own makes a trade come easier.') ?? workHere(c, 'A day\'s work keeps your hands learning.') ?? lessonHere(c, sk, 'Lessons make a master sooner.')
+      ?? (c.player.role && c.player.role !== 'drifter' ? toEmployer(c) : towardTeacher(c, want, 'A way of your own makes a trade come easier.') ?? toEmployer(c))
+      ?? towardTeacher(c, want, 'Lessons make a master sooner.');
   },
   wealth: (c) => {
     const m = me(c).marks.wealth ?? {}, f = worthIn(c, playerAccount(c.player.id), localCurrency(c));
@@ -269,7 +361,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     if (m.home === undefined && f >= HOUSE_PRICE && c.roomThings(c.key()).some((o) => o.kind === 'empty house') && !c.store.prop(c.roomThings(c.key()).find((o) => o.kind === 'empty house')!.id, 'owner')) {
       return { cmd: 'buy house', note: 'it costs ' + HOUSE_PRICE, keep: true, say: 'This house stands empty, and you can afford it. You could try: buy house.' };
     }
-    return workHere(c, 'A day\'s wage adds up.') ?? toEmployer(c);
+    if (m.home === undefined && f >= HOUSE_PRICE) { const h = towardHouse(c, 'You could buy a house of your own now.'); if (h) return h; }
+    return bountyWay(c) ?? workHere(c, 'A day\'s wage adds up.') ?? toEmployer(c) ?? toTown(c, 'There is paid work in town.');
   },
   power: (c) => {
     const R = courtHere(c);
@@ -321,12 +414,16 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   artistry: (c) => {
     const rm = c.world.room(...c.pos());
     if (rm.settlement?.square && c.player.composedOn !== today(c)) return { cmd: 'compose a mural about ' + rm.settlement.name.toLowerCase(), say: 'The square has room for a mural. You could try: compose a mural about ' + rm.settlement.name.toLowerCase() + '.' };
-    return lessonHere(c, 'craft', 'A surer hand makes finer work.');
+    return wayHere(c, ['craft'], 'A way that knows making steadies your hand.') ?? lessonHere(c, 'craft', 'A surer hand makes finer work.')
+      ?? towardTeacher(c, ['craft'], 'A surer hand makes finer work.') ?? (c.version >= RENOWN_V ? workHere(c, 'A day\'s wage pays for lessons.') ?? toEmployer(c) : null);
   },
 };
 
 nextHooks.unshift((c) => {
   if (!on(c)) return null;
+  // version 36: the body first (thirst, hunger, sleep): a destiny waits for nothing more pressing
+  const b = c.player.body;
+  if (c.version >= RENOWN_V && b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
   const id = me(c).id;
   return id ? OFFERS[id](c) : null;
 });

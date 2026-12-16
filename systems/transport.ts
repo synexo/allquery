@@ -24,7 +24,7 @@ import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
 import type { Creature } from '../engine/creatures.js';
-import { moveHooks, WALK_V, wayToward, walkHooks } from '../engine/game.js';
+import { moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
@@ -33,6 +33,9 @@ import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
+
+/** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
+export const PASS_V = 36, PASS_TURNS = 144;
 import { odds, sizeUp } from './combat.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -258,7 +261,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     const ex = c.world.exits(x, y, z);
     // the way around a coast or a thicket, never a step that only leads back (version 28)
     const hot = c.version >= CLEAR_WALK_V && !c.calendar.hazardAt(x, y, z) ? (to: [number, number, number]) => !!c.calendar.hazardAt(...to) : undefined;
-    const dir = (hot && wayToward(c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayToward(c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    const dir = (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
     const next = ex[dir]!.to!;
@@ -270,7 +273,7 @@ function walk(c: GameContext, i: Intent): Line[] {
       if (!went.length) {
         // version 30: nothing moved, so say what can be done: step up to it, or a way round it
         if (c.version >= CLEAR_WALK_V) {
-          const around = wayToward(c.world, x, y, z, tx, ty, (d, to) => d === dir || been.has(to.join(',')));
+          const around = wayFor(c.version, c.world, x, y, z, tx, ty, (d, to) => d === dir || been.has(to.join(',')));
           const name = (d: string) => c.registry.require<{ name: string } & Entry>('directions', d).name;
           // version 34: when it is more than an even fight, the way around comes first
           if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < 0.45) {
@@ -300,7 +303,14 @@ function walk(c: GameContext, i: Intent): Line[] {
     const who = c.actorHere(), beast = c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).find((k) => c.version < CLEAR_WALK_V || worthStopping(c, k));
     const intoTown = rm.settlement && !c.world.room(x, y, z).settlement && !(far && rm.settlement.name === t.name), darkNow = !darkAtStart && c.lightHere() === 'dark';
     // version 31: the people of the town you set out from, or walk through, don't stop you; someone met in the wild does
-    const person = who && (!far || !rm.settlement || rm.settlement.id !== startTown && !c.world.room(x, y, z).settlement);
+    let person = who && (!far || !rm.settlement || rm.settlement.id !== startTown && !c.world.room(x, y, z).settlement);
+    // version 36: someone a walk already stopped for lately doesn't stop the next one (a walk that met the same pedlar
+    // every time it set out went back and forth past them all morning)
+    if (person && c.version >= PASS_V) {
+      const sf = c.player.stoppedFor;
+      if (sf && sf[0] === who!.id && c.player.turn - sf[1] < PASS_TURNS) person = false;
+      else if (far && !(nx === tx && ny === ty)) c.player.stoppedFor = [who!.id, c.player.turn];
+    }
     if (person || beast || intoTown || darkNow) {
       if (far && !(nx === tx && ny === ty)) why = beast ? told('walk.stop.beast', { it: an(beast.def.word) }) : intoTown ? told('walk.stop.town', { town: rm.settlement!.name }) : darkNow ? told('walk.stop.dark') : told('walk.stop.person', { who: who!.name });
       break;

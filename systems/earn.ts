@@ -25,6 +25,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
+import { walkHooks } from '../engine/game.js';
 import type { Entry, Resolved } from '../engine/packs.js';
 import type { CreatureDef, GenreDef, KindDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
@@ -41,7 +42,10 @@ import { recordDeed } from '../engine/rumours.js';
 import { an, compass, distWord, fill, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
-import { cashHooks, wantHooks } from './town.js';
+import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
+import { backWay, call, dangerHooks, offerToward } from '../engine/next.js';
+import { isIn, whereabouts } from '../engine/schedule.js';
+import { opinion } from '../engine/opinion.js';
 
 export const EARN_V = 9;
 /** How far from a settlement's square a bounty's lair may be (rooms). */
@@ -91,6 +95,94 @@ export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | 
   return b;
 }
 
+/** Version 36: the bounty a player was last told of, noted on them: its lair, and who pays it and where. */
+export const HUNT_V = 36;
+export interface Hunt { s: string; week: number; lair: string; word: string; x: number; y: number; at: string; who: string }
+type Hunter = GameContext['player'] & { hunt?: Hunt };
+
+/** The bounty you were told of, while it can still be paid (this week or last): whether its quarry is dead, and
+ * whether it was paid. Reads only. */
+export function huntNow(c: GameContext): { h: Hunt; b: Bounty; killed: boolean; paid: boolean; alive: Creature[] } | null {
+  const h = (c.player as Hunter).hunt;
+  if (!h || c.version < HUNT_V || h.week < Math.floor(today(c) / 7) - 1) return null;
+  const S = c.world.places.settlement(...c.world.regionCoords(...(h.at.split(',').map(Number) as [number, number])));
+  const b = S && S.id === h.s ? bountyOf(c, S, h.week) : null;
+  if (!b) return null;
+  return { h, b, killed: killedFor(c, b), paid: !!c.store.paidOnce('faucet:bounty', playerAccount(c.player.id), whyOf(b)), alive: quarry(c, b) };
+}
+
+/** Version 36: a bounty poster here and this week's bounty: whether it is still open to you. Reads only. */
+export function bountyHere(c: GameContext): { b: Bounty; killed: boolean; paid: boolean; alive: Creature[]; told: boolean } | null {
+  if (c.version < HUNT_V) return null;
+  const P = poster(c);
+  if (!P) return null;
+  const week = Math.floor(today(c) / 7);
+  for (const w of [week, week - 1]) {
+    if (w < 0) continue;
+    const b = bountyOf(c, P.s, w);
+    if (!b) continue;
+    const paid = !!c.store.paidOnce('faucet:bounty', playerAccount(c.player.id), whyOf(b)), killed = killedFor(c, b);
+    if (w !== week && (paid || !killed)) continue;
+    const h = (c.player as Hunter).hunt;
+    return { b, killed, paid, alive: quarry(c, b), told: !!h && h.s === P.s.id && h.week === w };
+  }
+  return null;
+}
+
+/** Version 36: very hungry: something carried to eat; below ground, the way up; else food a shop here sells that you
+ * can pay for, a forage in this country (once a day), or the nearest town you know, where food is sold. */
+export const HUNGER_AT = 70;
+dangerHooks.push((c) => {
+  const b = c.player.body;
+  if (c.version < HUNT_V || !b || c.player.ended || b.hunger < HUNGER_AT) return null;
+  const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
+  const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags));
+  if (food) return { cmd: 'eat ' + call(c, food), keep: true };
+  const [x, y, z] = c.pos();
+  if (z < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
+  const a = c.actorHere(), S = a && shopOf(c, a);
+  if (a && S && whereabouts(c.registry, a.person, c.phase()) === 'work' && opinion(c, a.id) > -40) {
+    const cur = localCurrency(c, a.genre);
+    const o = stock(c, a, S).filter((f) => isFood(f.K, f.tags) && !!tenderFor(c, f.price, cur)).sort((p, q) => p.price - q.price)[0];
+    if (o) { const cmd = 'buy ' + o.name.replace(/^(?:an?|some) /, ''); return { cmd, keep: true, say: 'You are starving, and ' + a.name.split(/[ ,]/)[0] + ' sells ' + o.name + ' for ' + money(o.price, cur) + '. You could try: ' + cmd + '.' }; }
+  }
+  if (forageHere(c).length) {
+    const [rx, ry] = c.world.regionCoords(x, y);
+    if (c.store.prop('region:' + rx + ',' + ry, 'foraged:' + c.player.id) !== today(c)) return { cmd: 'search', keep: true, say: 'You are starving. The country here might give you something to eat. You could try: search.' };
+  }
+  // in town: the nearest shop at work here that sells food you can pay for
+  if (c.world.room(x, y, z).settlement) {
+    const st = c.world.places.settlementAt(x, y)?.s;
+    let best: { a: Actor; d: number; cx: number; cy: number } | null = null;
+    for (const cell of st?.cells ?? []) {
+      const [cx, cy] = cell.split(',').map(Number) as [number, number];
+      const d = Math.abs(cx - x) + Math.abs(cy - y), rm = c.world.room(cx, cy, 0), p = rm.actor;
+      if (!p?.person || d === 0 || (best && d >= best.d) || !isIn(c.registry, p, c.phase(), rm.v, c.version)) continue;
+      const P = shopOf(c, p);
+      if (!P || whereabouts(c.registry, p.person, c.phase()) !== 'work' || opinion(c, p.id) <= -40) continue;
+      const cur = localCurrency(c, p.genre);
+      if (stock(c, p, P).some((f) => isFood(f.K, f.tags) && !!tenderFor(c, f.price, cur))) best = { a: p, d, cx, cy };
+    }
+    return best ? offerToward(c, { id: 'person:' + best.a.id, name: best.a.name, x: best.cx, y: best.cy, type: 'person' }, 'You are starving, and ' + best.a.name.split(/[ ,]/)[0] + ' sells food.') : null;
+  }
+  const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.d > 0 && p.d <= 24 && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && c.world.room(p.x, p.y, 0).exists);
+  return e ? offerToward(c, e, 'You are starving, and food is sold in ' + e.name + '.') : null;
+});
+
+/** A bounty's quarry alive now, where each is this hour (it may roam from its lair). */
+function quarry(c: GameContext, b: Bounty): Creature[] {
+  const now = c.clock.now(), lk = b.x + ',' + b.y + ',0';
+  return c.creatures.individuals(b.lair, b.creature, now).map((id) => ({ id, lair: b.lair, def: b.creature, hp: (c.store.prop(id, 'hp') as number | undefined) ?? b.creature.hp, at: c.creatures.positionOf(id, lk, b.creature, now) }));
+}
+
+walkHooks.push((c) => {
+  const n = huntNow(c);
+  if (!n || n.paid) return [];
+  if (n.killed) return [{ name: n.h.who, at: n.h.at }];
+  const k = n.alive[0];
+  return k ? [{ name: 'the ' + n.h.word, at: k.at }] : [];
+});
+
 /** The person here who posts bounties, their kind of bounty and their settlement. */
 function poster(c: GameContext): { a: Actor; B: Resolved<BountyDef>; s: Settlement } | null {
   const a = c.actorHere();
@@ -122,7 +214,11 @@ function bounties(c: GameContext): Line[] {
   const out: Line[] = [{ t: 'npc', s: fill(B.notice, { name: a.name, quarry: an(b.creature.word), where, reward: money(b.reward, cur) }) }];
   if (killedFor(c, b)) out.push({ t: 'dim', s: 'You have already killed it. Type collect bounty.' });
   else if (!c.creatures.individuals(b.lair, b.creature, c.clock.now()).length) out.push({ t: 'dim', s: 'It seems someone has already dealt with it. There will be another next week.' });
-  else out.push({ t: 'dim', s: 'Kill it, come back here and type collect bounty.' });
+  else {
+    out.push({ t: 'dim', s: 'Kill it, come back here and type collect bounty.' });
+    // version 36: what you were told is noted on you, so travel can take you to the lair and back again
+    if (c.version >= HUNT_V) (c.player as Hunter).hunt = { s: s.id, week, lair: b.lair, word: b.creature.word, x: b.x, y: b.y, at: c.key(), who: a.name };
+  }
   return out;
 }
 

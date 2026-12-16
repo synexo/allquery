@@ -565,6 +565,31 @@ Read it all before changing anything. When you learn something the next session 
   is offered as a hunt only when it is surely yours. Neither changes any other creature (Nemesis rules hold).
 - The review's `no-tap` check holds every turn to this; the `just-tapping` sample plays only taps.
 
+## How the world works (stage 36, generator v36: staying alive, and every destiny in reach)
+
+- **Version gates** as before: games at `version >= 36` (`PERIL_V` in engine/next.ts, `FAR_WAY_V` in engine/game.ts,
+  `WAKE_V` in engine/life.ts, `OUT_V` and `DRINK_V` in systems/survival.ts, `HIRE_V` in systems/society.ts, `HUNT_V` in
+  systems/earn.ts, `RENOWN_V` in systems/destiny.ts). Nothing new is generated; only offers, ways and goals change.
+- **Danger first**: `dangerHooks` (engine/next.ts) are offered before anything else a turn offers or says to try, as
+  the newest offer: a fight going badly, a hazard's way out (`wayOut`), thirst (a drink, the way to water, or up toward
+  daylight when below ground), hunger (`HUNGER_AT` in systems/earn.ts: eat, then buy from a keeper here, forage, the
+  nearest food seller in town, or the way to a town), and wounds (`mending`: rest or sleep from a third of health until two thirds). A flight remembers the room fled
+  (`player.fled`, `FLED_TURNS`), and `perilHooks` mark rooms not to step into (combat: a predator or territorial
+  creature with odds under 0.3). Add a danger hook for anything new that can kill a player who only taps.
+- **Ways that find their way**: `wayFor(version, ...)` is the one way-finder (wayFar from v36: a search over the 3x3
+  regions with a node cap; the rim nearest the target when it can't be reached). With `avoid`, a target in reach only
+  through what is avoided gives undefined, so callers try again without avoiding (a walk never circles a hazard).
+- **Below ground**: `backWay` searches for the nearest way up (not just the room you came from); a tapper gone round the
+  same ten rooms for thirty steps parks the trouble below and heads up and out.
+- **Walks**: someone a walk stopped for doesn't stop another for a day (`PASS_V`, `PASS_TURNS` in systems/transport.ts,
+  `player.stoppedFor`).
+- **Waking**: the healers bring a player back at the first wake place with no perilous creature in it or next to it.
+- **Bounties as a way to wealth**: `bounties` notes the quarry on the player (`player.hunt`); a walk hook offers
+  `travel to the <creature>` and, once it is dead, back to whoever pays (`huntNow`, `bountyHere`).
+- **Destiny goals in reach** (`stepsFor(version)`): renown asks for four different deeds sung of, wealth for 100 coin
+  besides a home and a mount. Destiny offers wait while thirst, hunger or fatigue need seeing to; skill, wealth and
+  artistry walk to a teacher, a house or a town with work.
+
 ## How the world works (stage 35, generator v35: destinies made possible)
 
 - **Version gates** as before: games at `version >= 35` (`COIN_V` in engine/economy.ts, `LESSON_V` in systems/town.ts,
@@ -803,6 +828,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A tap after every turn: what is offered, when it stops, ways that avoid harm (version 33) | `tests/round33.test.ts` | you add a `nextHooks` or `dangerHooks` entry, or anything a player could be offered to do next |
 | Destinies: choosing, steps for all six, offers (never the verb), the round tool | `tests/destiny.test.ts` | you add a destiny or a step, or change what a destiny offers or how rounds are counted |
 | Destinies made possible: coin across currencies, lessons, seasonal choosings, royal weddings, death's cost, households, quality (version 35) | `tests/round35.test.ts` | you change money across currencies, lessons, how rulers are chosen or wed, what death takes, households or quality |
+| Staying alive and destinies in reach: danger offers, ways round, drinking, waking safe, bounty hunts, goals (version 36) | `tests/safety36.test.ts` | you add something that can kill a player who only taps, change how ways are found, or change a destiny's goal |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |

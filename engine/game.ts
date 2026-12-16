@@ -86,6 +86,10 @@ export interface Player extends Life {
   aimed?: [string, number];
   /** Version 33: a trouble's place found too hard for now, and the turn (systems/quests.ts PARK_TURNS). */
   parked?: [string, number];
+  /** Version 36: the room last fled from, and the turn, so no tap leads straight back into it. */
+  fled?: [string, number];
+  /** Version 36: the person a walk last stopped for, and the turn (they don't stop the next walks that day). */
+  stoppedFor?: [string, number];
   /** Version 33: ways from a room that refused a step just now (first letters of directions). */
   shut?: [string, string[]];
   /** Version 32: the world day this player last worked for a wage (one day's work a day). */
@@ -152,6 +156,55 @@ export function wayToward(world: World, x: number, y: number, z: number, tx: num
     }
   }
   return best || undefined;
+}
+
+/** Version 36: the way toward a place is searched over this region and the ones around it, and a place it can't reach
+ * is headed for by the open edge of that search nearest it, never a dead-end pocket that only happens to lie closer. */
+export const FAR_WAY_V = 36;
+
+/**
+ * Version 36: the first step of the best way from (x, y, z) toward (tx, ty), over the rooms of this region and the
+ * eight around it. When (tx, ty) is in reach, the shortest way there; when it isn't, the way to the room on the
+ * search's outer edge nearest it (a room past which the land goes on), so a walk never ends in a pocket. Reads only
+ * rooms of those nine regions, which a walk already reads. Undefined when nothing in reach leads anywhere closer.
+ */
+export function wayFar(world: World, x: number, y: number, z: number, tx: number, ty: number, skip: (dir: string, to: [number, number, number]) => boolean = () => false, avoid?: (to: [number, number, number]) => boolean): string | undefined {
+  const rx = Math.floor(x / REGION_SIZE), ry = Math.floor(y / REGION_SIZE);
+  const x0 = (rx - 1) * REGION_SIZE, x1 = (rx + 2) * REGION_SIZE - 1, y0 = (ry - 1) * REGION_SIZE, y1 = (ry + 2) * REGION_SIZE - 1;
+  const inside = (a: number, b: number) => a >= x0 && a <= x1 && b >= y0 && b <= y1;
+  const rim = (a: number, b: number) => a === x0 || a === x1 || b === y0 || b === y1;
+  const dist = (a: number, b: number) => Math.abs(tx - a) + Math.abs(ty - b);
+  const first = new Map<string, string>(), depth = new Map<string, number>(), q: [number, number, number][] = [[x, y, z]];
+  first.set(x + ',' + y + ',' + z, ''); depth.set(x + ',' + y + ',' + z, 0);
+  let near = '', nearD = dist(x, y), nearN = 0, edge = '', edgeD = Infinity, edgeN = 0;
+  for (let i = 0; i < q.length && i < 3000; i++) {
+    const [cx, cy, cz] = q[i]!, ck = cx + ',' + cy + ',' + cz, ex = world.exits(cx, cy, cz);
+    for (const d of ['n', 'e', 's', 'w']) {
+      const to = ex[d]?.to;
+      if (!to || ex[d]!.blocked || to[2] !== z || !inside(to[0], to[1])) continue;
+      const k = to.join(',');
+      if (first.has(k) || (i === 0 && skip(d, to))) continue;
+      const there = to[0] === tx && to[1] === ty;
+      if (avoid && !there && avoid(to as [number, number, number])) continue;
+      const f = i === 0 ? d : first.get(ck)!, n = depth.get(ck)! + 1;
+      first.set(k, f); depth.set(k, n);
+      if (there) return f;
+      const dd = dist(to[0], to[1]);
+      if (dd < nearD || dd === nearD && near && n < nearN) { near = f; nearD = dd; nearN = n; }
+      // the rim of the search: the land goes on past it, so it is a way on, not a pocket
+      if (rim(to[0], to[1])) { if (dd < edgeD || dd === edgeD && n < edgeN) { edge = f; edgeD = dd; edgeN = n; } continue; }
+      q.push(to as [number, number, number]);
+    }
+  }
+  // a target in reach only through what is to be avoided: no way here, so the caller can try without avoiding
+  if (avoid && inside(tx, ty)) return undefined;
+  // the target out of reach: the rim nearest it (the way on goes past it); else the nearest room found
+  return edge || near || undefined;
+}
+
+/** The way-finder for a game's version: wayFar from version 36, wayToward before. */
+export function wayFor(version: number, world: World, x: number, y: number, z: number, tx: number, ty: number, skip?: (dir: string, to: [number, number, number]) => boolean, avoid?: (to: [number, number, number]) => boolean): string | undefined {
+  return version >= FAR_WAY_V ? wayFar(world, x, y, z, tx, ty, skip, avoid) : wayToward(world, x, y, z, tx, ty, skip, avoid);
 }
 
 export const moveHooks: {

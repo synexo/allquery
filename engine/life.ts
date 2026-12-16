@@ -16,6 +16,7 @@ import type { BundleDef, DeathDef, KindDef, MilestoneDef, VowDef, GenreDef } fro
 import { freshBody, statsOf, maxHp, maxStamina, maxFocus, selfTags, type Body } from './body.js';
 import { pick } from './streams.js';
 import { fill } from './text.js';
+import { perilHooks } from './next.js';
 import type { CounterDef, CurseDef } from './powers.js';
 import { drawLook, LOOKS_V, raceOf } from './looks.js';
 import { currencyOf, localCurrency, pay, playerAccount, START_PURSE, money } from './economy.js';
@@ -142,9 +143,21 @@ export function hurt(c: GameContext, n: number, cause: string): Line[] {
 }
 
 /** The nearest place of a kind to wake at: a site word, or a settlement square, within a few regions. */
+/** Version 36: the healers bring you back where nothing that would likely kill you is in the room or next to it
+ * (a town overrun by hungry wolves is no place to wake, again and again). */
+export const WAKE_V = 36;
+
 function wakePlace(c: GameContext, wake: string): [number, number, number] {
   const [x, y] = c.pos();
   const W = c.world;
+  if (c.version >= WAKE_V) {
+    const all: [number, number, number][] = [];
+    if (wake !== 'start' && wake !== 'settlement') { const f = W.findSite(x, y, wake, 3); if (f) all.push([f.x, f.y, 0]); }
+    if (wake !== 'start') for (const e of W.places.near(x, y, 3)) if (e.type === 'settlement') all.push([e.x, e.y, 0]);
+    all.push(W.start());
+    const near = (p: [number, number, number]): [number, number, number][] => [p, [p[0] + 1, p[1], 0], [p[0] - 1, p[1], 0], [p[0], p[1] + 1, 0], [p[0], p[1] - 1, 0]];
+    return all.find((p) => !near(p).some((q) => perilHooks.some((h) => h(c, q)))) ?? all[0]!;
+  }
   if (wake !== 'start' && wake !== 'settlement') {
     const f = W.findSite(x, y, wake, 3);
     if (f) return [f.x, f.y, 0];

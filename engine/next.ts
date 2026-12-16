@@ -18,7 +18,7 @@
  * an adventurer (it offers no fight but an easy hunt of a creature), and it points only at places the index names, as
  * the guide does.
  */
-import { wayToward, type GameContext } from './game.js';
+import { wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
 import { cap, compass, fill, step } from './text.js';
@@ -41,6 +41,11 @@ export interface Offer { cmd: string; say?: string; note?: string; about?: strin
 
 /** A system offers a natural next move here (step 2), given the last thing done. Must read only. */
 /** Offers that come before everything else: getting out of a fight going badly. */
+/** Version 36: a step offered keeps out of rooms a hook calls perilous (a creature there that would likely kill you), and
+ * out of the room just fled from for FLED_TURNS, while another way is open. A hook must only read. */
+export const PERIL_V = 36, FLED_TURNS = 30;
+export const perilHooks: ((c: GameContext, to: [number, number, number]) => boolean)[] = [];
+
 export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 
@@ -87,7 +92,11 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   if (c.version < NEXT_V || !c.player.pos) return;
   const trail = (c.player.trail ??= []);
   const moved = trail[trail.length - 1] !== c.key();
-  if (moved) { trail.push(c.key()); if (trail.length > TRAIL) trail.shift(); }
+  if (moved) {
+    // version 36: a flight remembers where it fled from
+    if (c.version >= PERIL_V && last?.verb === 'flee' && trail.length) c.player.fled = [trail[trail.length - 1]!, c.player.turn];
+    trail.push(c.key()); if (trail.length > TRAIL) trail.shift();
+  }
   // a way that just refused a step (a locked door, a cliff) is not offered again from here
   if (!moved && last?.verb === 'go' && last.object[0]) {
     const d = last.object[0]!.charAt(0);
@@ -98,6 +107,15 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   const path = (c.player.path ??= []);
   if (path[path.length - 1] !== c.key()) {
     if (path[path.length - 2] === c.key()) path.pop(); else { path.push(c.key()); if (path.length > 40) path.shift(); }
+  }
+  // version 36: something that could kill you now (a fight going badly, a hazard, thirst, wounds) comes before what
+  // the turn already offered or said to try, as the newest offer
+  if (c.version >= PERIL_V && !c.player.ended) {
+    const d = danger(c, last);
+    if (d) {
+      if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd }), opts: [d.cmd] }); }
+      return;
+    }
   }
   if (out.some((l) => l.opts?.length)) return;
   // 1. what the game just said to try
@@ -124,9 +142,26 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   out.push({ t: 'suggest', s: say || fill(ph, { cmd: o.cmd + (o.note ? ' (' + o.note + ')' : '') }), opts: [o.cmd] });
 }
 
-function pick(c: GameContext, last: Intent | null): Offer | null {
-  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd);
+/** Version 36: a step back into the room just left, when the last turns have gone only between those two rooms. Such a
+ * step is no way on, whatever offered it (a hazard's or a fight's way out comes from dangerHooks, which this doesn't touch). */
+function bounce(c: GameContext, cmd: string): boolean {
+  if (c.version < PERIL_V || !/^go (north|south|east|west|up|down)$/.test(cmd)) return false;
+  const trail = c.player.trail ?? [], last = trail.slice(-6);
+  if (last.length < 6 || new Set(last).size > 2) return false;
+  const ex = c.world.exits(...c.pos()), to = ex[cmd.charAt(3)]?.to;
+  return !!to && to.join(',') === trail[trail.length - 2];
+}
+
+/** The first offer a danger hook makes that would parse. */
+function danger(c: GameContext, last: Intent | null): Offer | null {
   for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
+  return null;
+}
+
+function pick(c: GameContext, last: Intent | null): Offer | null {
+  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd);
+  const d = danger(c, last);
+  if (d) return d;
   // below ground in the dark with nothing to light: back the way you came, toward daylight
   if (c.pos()[2] < 0 && c.lightHere() === 'dark') {
     const back = backWay(c);
@@ -278,7 +313,12 @@ function safer(c: GameContext, ex: ReturnType<GameContext['world']['exits']>, op
   const ok = open.filter((d) => !c.player.signs?.[ex[d]!.to!.join(',')]);
   // and out of a hazard's ground (a killing wind, grave-cold air) rather than on through it
   const clear = ok.filter((d) => { const t = ex[d]!.to!; return !c.calendar.hazardAt(t[0], t[1], t[2]); });
-  return clear.length ? clear : ok.length ? ok : open;
+  const best = clear.length ? clear : ok.length ? ok : open;
+  if (c.version < PERIL_V) return best;
+  // version 36: and not into a creature that would likely kill you, or back where you just fled from
+  const fled = c.player.fled && c.player.turn - c.player.fled[1] < FLED_TURNS ? c.player.fled[0] : null;
+  const safe = best.filter((d) => { const t = ex[d]!.to!; return t.join(',') !== fled && !perilHooks.some((h) => h(c, t)); });
+  return safe.length ? safe : best;
 }
 
 function way(c: GameContext, dx: number, dy: number): string | null {
@@ -287,7 +327,7 @@ function way(c: GameContext, dx: number, dy: number): string | null {
   if (!open.length) return null;
   const name = (d: string) => ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   // the way travel would walk, round a coast or a thicket, so the offers never lead back and forth
-  const [x, y, z] = c.pos(), w = wayToward(c.world, x, y, z, x + dx, y + dy);
+  const [x, y, z] = c.pos(), w = wayFor(c.version, c.world, x, y, z, x + dx, y + dy);
   if (w && open.includes(w)) return name(w);
   const want = step(dx, dy);
   if (open.some((d) => name(d) === want)) return want;
@@ -301,7 +341,7 @@ const WALK_REACH = 24;
 function walkable(c: GameContext, e: { id: string; x: number; y: number; d: number }): boolean {
   const [x, y, z] = c.pos();
   // (a walk looks for places in this region and the next ones only, as travel to does)
-  return z === 0 && e.d <= WALK_REACH && c.world.places.near(x, y, 1).some((p) => p.id === e.id) && (!!c.player.known?.[e.id] || !!c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists && !!wayToward(c.world, x, y, z, e.x, e.y);
+  return z === 0 && e.d <= WALK_REACH && c.world.places.near(x, y, 1).some((p) => p.id === e.id) && (!!c.player.known?.[e.id] || !!c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists && !!wayFor(c.version, c.world, x, y, z, e.x, e.y);
 }
 
 /** Version 34: going round the same few rooms above ground: a journey to a known place out of them, the nearest first. */
@@ -326,6 +366,14 @@ export function carriesLight(c: GameContext): boolean {
   return inv.some((o) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire') || (o.tags.includes('torch') && fire));
 }
 
+/** Gone round the same rooms below ground: the trouble below (this region's first) is left a while. */
+function parkBelow(c: GameContext, x: number, y: number): void {
+  const sunkAll = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < 0);
+  const inHere = (q: { target?: string }) => c.world.regionCoords(...(q.target!.split(',').map(Number) as [number, number])).join(',') === c.world.regionCoords(x, y).join(',');
+  const sunk = c.version >= TRAVEL_V ? sunkAll.find(inHere) ?? sunkAll[0] : sunkAll[0];
+  if (sunk && !(c.player.parked?.[0] === sunk.target && c.player.turn - c.player.parked![1] < PARK)) c.player.parked = [sunk.target!, c.player.turn];
+}
+
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 function wander(c: GameContext): Offer | null {
   const out = outOfRound(c);
@@ -335,22 +383,26 @@ function wander(c: GameContext): Offer | null {
   const raw = Object.keys(named).filter((d) => ex[d]?.to && !ex[d]!.blocked && !shutHere(c, d));
   let open = safer(c, ex, raw);
   if (!open.length) return null;
+  // version 36: not back into the room just left, when the last turns went only between the two
+  if (open.length > 1 && open.some((d) => bounce(c, 'go ' + named[d]!))) open = open.filter((d) => !bounce(c, 'go ' + named[d]!));
   // version 34: below ground, when the only ways not warned of lead back the way you came, the way on past the warning is
   // offered (walking in on your guard, you will most likely see what is there in time)
   if (c.version >= TRAVEL_V && z < 0) {
     const back = (c.player.trail ?? []).slice(-4);
     // (and when the last turns have gone round the same few rooms, the way past a warning, or else back out; a warned
     // way that is itself part of the round is no way out of it)
-    const last = (c.player.trail ?? []).slice(-16), round = last.length >= 16 && new Set(last).size <= 6 || last.length >= 5 && new Set(last.slice(-5)).size <= 2;
+    const last = (c.player.trail ?? []).slice(-16), long = (c.player.trail ?? []).slice(-TRAIL);
+    // (version 36: and a wider ring, thirty steps round no more than ten rooms)
+    const round = last.length >= 16 && new Set(last).size <= 6 || last.length >= 5 && new Set(last.slice(-5)).size <= 2
+      || c.version >= PERIL_V && long.length >= TRAIL && new Set(long).size <= 10;
     const signed = raw.filter((d) => !open.includes(d) && c.player.signs?.[ex[d]!.to!.join(',')] && !c.calendar.hazardAt(...ex[d]!.to!) && !(round && last.includes(ex[d]!.to!.join(','))));
     if (signed.length && (round || open.every((d) => back.includes(ex[d]!.to!.join(','))))) open = signed;
-    if (round) {
-      // (the trouble below in this region, the one being gone round for, first)
-      const sunkAll = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < 0);
-      const inHere = (q: { target?: string }) => c.world.regionCoords(...(q.target!.split(',').map(Number) as [number, number])).join(',') === c.world.regionCoords(x, y).join(',');
-      const sunk = c.version >= TRAVEL_V ? sunkAll.find(inHere) ?? sunkAll[0] : sunkAll[0];
-      if (sunk && !(c.player.parked?.[0] === sunk.target && c.player.turn - c.player.parked![1] < PARK)) c.player.parked = [sunk.target!, c.player.turn];
+    // version 36: gone round the same rooms with no warned way to try: back up and out (the trouble below is parked)
+    else if (round && c.version >= PERIL_V) {
+      const up = upStep(c);
+      if (up) { parkBelow(c, x, y); return { cmd: 'go ' + up, keep: true, say: phrase(c, 'next.try')?.replace('{cmd}', 'go ' + up) }; }
     }
+    if (round) parkBelow(c, x, y);
   }
   // a way down into the dark is taken when there is a reason to (a trouble below), not on a stroll
   // (version 34: a trouble below in this region; one far off under some other ground is no reason to go down here)
@@ -431,8 +483,39 @@ function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
 }
 
 /** Below ground in the dark: the step back toward where you came in (version 33). */
-function backWay(c: GameContext): Offer | null {
+/** The first step of the shortest way, below ground, to a room with a way up (a refused step here is left out). */
+function upStep(c: GameContext): string | null {
+  const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
+  const start = c.pos(), seen = new Set([start.join(',')]);
+  let frontier: { at: [number, number, number]; first: string }[] = [{ at: start, first: '' }];
+  for (let n = 0; frontier.length && n < 2000;) {
+    const next: typeof frontier = [];
+    for (const f of frontier) {
+      const ex = c.world.exits(...f.at), here = f.first === '';
+      for (const d of ['u', 'n', 's', 'e', 'w']) {
+        const e = ex[d];
+        if (!e?.to || e.blocked || (here && shutHere(c, d))) continue;
+        const first = here ? named[d]! : f.first;
+        if (d === 'u') return first;
+        const k = e.to.join(',');
+        if (seen.has(k)) continue;
+        seen.add(k); n++;
+        next.push({ at: e.to as [number, number, number], first });
+      }
+    }
+    frontier = next;
+  }
+  return null;
+}
+
+/** The way back up toward daylight from below ground: up if it is here, else (v36) the shortest way to a way up, else the room you came from. */
+export function backWay(c: GameContext): Offer | null {
   const ex = c.world.exits(...c.pos());
+  if (c.version >= PERIL_V && c.pos()[2] < 0) {
+    // (round 12: the room you came from, step after step, walked a ring of a mine level for ever; search for the way up)
+    const step = upStep(c);
+    if (step) return { cmd: 'go ' + step, say: phrase(c, 'next.dark')?.replace('{cmd}', 'go ' + step) };
+  }
   if (ex.u?.to && !ex.u.blocked && !shutHere(c, 'u')) return { cmd: 'go up', say: phrase(c, 'next.dark')?.replace('{cmd}', 'go up') };
   const prev = (c.player.path ?? [])[(c.player.path ?? []).length - 2];
   if (!prev) return null;

@@ -196,6 +196,9 @@ export interface JobDef { id: string; people: string[]; word: string; line: stri
  * Version 32: in a town, the nearest person who takes on hands by the day, with the way there.
  * Null outside a settlement or where nobody hires.
  */
+/** Version 36: the way to an employer is offered only toward someone at work now. */
+export const HIRE_V = 36;
+
 export function hireWay(c: GameContext, not: Actor | null): Line | null {
   if (c.version < WAY_ON_V || c.player.workedOn === today(c)) return null;
   const [x, y, z] = c.pos(), st = z === 0 && c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
@@ -206,6 +209,8 @@ export function hireWay(c: GameContext, not: Actor | null): Line | null {
     const [cx, cy] = cell.split(',').map(Number) as [number, number];
     const a = c.world.room(cx, cy, 0).actor;
     if (!a?.person || a.id === not?.id || !jobs.some((j) => j.people.includes(a.person!))) continue;
+    // version 36: only someone at work now (sent to a sleeping baker, the player only walks back and forth)
+    if (c.version >= HIRE_V && whereabouts(c.registry, a.person, c.phase()) !== 'work') continue;
     const d = Math.abs(cx - x) + Math.abs(cy - y);
     if (d > 0 && (!best || d < best.d)) best = { a, d, cx, cy };
   }

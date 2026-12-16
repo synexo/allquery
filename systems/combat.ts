@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { NEXT_V, dangerHooks, nextHooks } from '../engine/next.js';
+import { NEXT_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -409,6 +409,12 @@ dangerHooks.push((c) => {
     if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: oddsNote(c, w) };
   }
   return null;
+});
+
+// version 36: a room with a creature in it that would turn on you and likely kill you is no place to step into
+perilHooks.push((c, to) => {
+  if (c.version < PERIL_V || !c.player.body) return false;
+  return c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => (k.def.behaviour === 'predator' || k.def.behaviour === 'territorial') && (odds(c, k) ?? 1) < 0.3);
 });
 
 nextHooks.push((c) => {

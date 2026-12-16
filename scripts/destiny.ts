@@ -28,7 +28,8 @@ if (args[0] === '--worker') {
   const round = Number(opt('round', '11')), runs = Number(opt('runs', '20')), turns = Number(opt('turns', '5000'));
   const jobs = Math.max(1, Number(opt('jobs', String(Math.max(1, cpus().length - 1)))));
   const out = resolve(opt('out', join(process.cwd(), 'rounds', 'round-' + round + '.json')));
-  const all = plan(round, runs);
+  const only = opt('only', '');
+  const all = plan(round, runs).filter((r) => !only || only.split(',').includes(r.destiny));
   const slices: (typeof all)[] = Array.from({ length: jobs }, () => []);
   all.forEach((r, i) => slices[i % jobs]!.push(r));
   const t0 = Date.now();
