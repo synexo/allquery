@@ -137,6 +137,12 @@ describe('packs only add', () => {
 describe('versions', () => {
   it('CHANGELOG.md has an entry for every generator version', () => {
     const log = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
-    for (let v = 1; v <= currentVersion(coreRegistry()); v++) expect(log, 'CHANGELOG.md needs "## Generator v' + v + '"').toMatch(new RegExp('^## Generator v' + v + '\\b', 'm'));
+    // the open version (one above the newest heading) is written up as fragments in changes/ until a test pass releases it
+    const cur = currentVersion(coreRegistry()), dir = join(ROOT, 'changes');
+    const open = existsSync(dir) && readdirSync(dir).some((f) => f.endsWith('.md') && f !== 'README.md');
+    for (let v = 1; v <= cur; v++) {
+      if (v === cur && open && !new RegExp('^## Generator v' + v + '\\b', 'm').test(log)) continue;
+      expect(log, 'CHANGELOG.md needs "## Generator v' + v + '"').toMatch(new RegExp('^## Generator v' + v + '\\b', 'm'));
+    }
   });
 });

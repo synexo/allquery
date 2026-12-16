@@ -1013,9 +1013,20 @@ improve them when you find a gap.
 
 ## Every change
 
-1. Follow the recipe. 2. New content in a new pack file with `since` = current version + 1 (only if it changes
-generation). 3. `npm run lock` and `npm run wiki`. 4. `npm run check`. 5. After a version bump, `npm run snapshots:add`.
-6. CHANGELOG.md entry. 7. Remove what you finished from GAPS.md; add what you found.
+1. Follow the recipe. 2. Gate what changes play or generation at the **open version**: one above the newest
+`## Generator vN` heading in CHANGELOG.md (all fixes between two test passes share it; never bump past it, and never
+pick "current version + 1" from the packs, which a fix already merged may have raised). New content goes in a new pack
+file with `since` = the open version (only if it changes generation). 3. `npm run lock` and `npm run wiki`.
+4. `npm run check`. 5. Don't run `npm run snapshots:add` and don't edit CHANGELOG.md: add a fragment,
+`changes/<branch>.md` (see changes/README.md), naming the issues it closes. 6. Remove what you finished from GAPS.md;
+add what you found.
+
+**At the start of each test pass** (the tester only): `npm run release -- "<one line>"` folds the fragments into
+CHANGELOG.md under the open version's heading (adding a one-phrase pack at that `since` if no fix added one, so the
+gates take effect), then `npm run lock`, `npm run wiki`, `npm run snapshots:add`, and test that commit.
+
+**CI**: pull requests run the Linux tests and the browser hash check only; the Windows tests run after a merge to main,
+and a failure there is filed as an issue. Fix pull requests use auto-merge and move on.
 
 ## Research must-haves (from the research doc): where they stand
 

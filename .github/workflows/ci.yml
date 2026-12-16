@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   test:
@@ -15,7 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # pull requests run Linux only, to keep fixes quick; Windows runs once a change is on main, and a failure there
+        # is filed as an issue (the last step)
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
     env:
       ALLQUERY_SWEEP: '150'
       ALLQUERY_SIM_TURNS: '800'
@@ -42,6 +45,15 @@ jobs:
           cat server.log
       - name: Load test, many players across many regions on region shards (stage 8 gate)
         run: npm run load -- --players 120 --turns 30 --shards 2 --p95 4000
+      - name: File a Windows failure on main as an issue
+        if: failure() && runner.os == 'Windows' && github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/issues -f title="Windows tests fail on main at ${GITHUB_SHA::7}" \
+            -f body="The Windows tests failed after a merge to main: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -f "labels[]=kind:bug" -f "labels[]=p1"
 
   golden-browsers:
     name: Same hashes in Chromium, Firefox and WebKit
