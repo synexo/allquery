@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 152 entries. [All kinds](README.md).
+Kind `phrases`: 155 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `phrases`: 152 entries. [All kinds](README.md).
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
+| `packs/text/fines-v44.json` | v44 | 3 | Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
@@ -128,6 +129,9 @@ Kind `phrases`: 152 entries. [All kinds](README.md).
 | [kit.take](phrases.md#kit-take) |  | v38 |
 | [kit.wear](phrases.md#kit-wear) |  | v38 |
 | [kit.wield](phrases.md#kit-wield) |  | v38 |
+| [law.curfew.warn](phrases.md#law-curfew-warn) |  | v44 |
+| [law.weapon.drawn](phrases.md#law-weapon-drawn) |  | v44 |
+| [law.weapon.slung](phrases.md#law-weapon-slung) |  | v44 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
 | [looks.near](phrases.md#looks-near) |  | v23 |
@@ -833,6 +837,30 @@ Since v38. Pack **core** (`packs/text/dire-v38.json`).
 Since v38. Pack **core** (`packs/text/dire-v38.json`).
 
 - **options**: You carry {it}, a better weapon than what's in your hand. You could try: {cmd}.
+
+<a id="law-curfew-warn"></a>
+
+### law.curfew.warn
+
+Since v44. Pack **core** (`packs/text/fines-v44.json`).
+
+- **options**: The watch is about. After dark this town wants you indoors or carrying a light, and anyone still walking its streets without one is fined.
+
+<a id="law-weapon-drawn"></a>
+
+### law.weapon.drawn
+
+Since v44. Pack **core** (`packs/text/fines-v44.json`).
+
+- **options**: You take {it} in hand again.
+
+<a id="law-weapon-slung"></a>
+
+### law.weapon.slung
+
+Since v44. Pack **core** (`packs/text/fines-v44.json`).
+
+- **options**: You sling {it}, as the law here asks of blades and guns in town.
 
 <a id="looks-left"></a>
 

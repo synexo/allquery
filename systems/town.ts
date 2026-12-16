@@ -28,7 +28,7 @@ export { EXCHANGE };
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, list, step } from '../engine/text.js';
-import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, tariff } from './society.js';
+import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
 import { v3 } from './survival.js';
 import { carriesLight, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
 
@@ -150,7 +150,7 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
   if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
   if (c.version >= 4) {
     const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
-    if (c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0) return say(a.name + ' won\'t deal with you until you have paid your fine. Type pay fine.');
+    if (c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0) { const on = settleWay(c, R.faction); return [{ t: 'text', s: a.name + ' won\'t deal with you until you have paid your fine.' + (on.length ? '' : ' Type pay fine.') }, ...on]; }
   }
   ensureLife(c);
   reveal(c);

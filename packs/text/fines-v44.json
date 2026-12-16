@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving.",
+  "entries": [
+    { "id": "law.curfew.warn", "options": ["The watch is about. After dark this town wants you indoors or carrying a light, and anyone still walking its streets without one is fined."] },
+    { "id": "law.weapon.slung", "options": ["You sling {it}, as the law here asks of blades and guns in town."] },
+    { "id": "law.weapon.drawn", "options": ["You take {it} in hand again."] }
+  ]
+}

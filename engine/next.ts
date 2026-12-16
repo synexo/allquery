@@ -57,6 +57,8 @@ export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[
  * a choosing to stand at): offered before someone new to talk to (round 12: the court was offered at turn 39 and taken
  * at 561, side errands winning every time). Must read only. */
 export const READY_V = 37;
+/** Version 44: anything that says a weapon should stay slung here (a town's law), so it isn't offered in passing. Must only read. */
+export const holsterHooks: ((c: GameContext) => boolean)[] = [];
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 43 (systems/quests.ts): a thing carried that a job is waiting for (a stolen heirloom brought back, the meat
  * asked for) is never offered to eat or sell (round 17: quest meat was offered to eat beside the one who asked for it).
@@ -259,7 +261,7 @@ function kit(c: GameContext): Offer | null {
   const melee = (o: { kind: string }) => { const w = K(o).weapon; return w && !w.ranged ? w.damage : 0; };
   const wielded = g.weapon ? melee(g.weapon) : 0;
   const best = inv.filter((o) => melee(o) > 0).sort((a, b) => melee(b) - melee(a))[0];
-  if (best && melee(best) > wielded && best.id !== g.weapon?.id) return { cmd: 'wield ' + call(c, best), say: fill(phrase(c, 'kit.wield') ?? 'You could try: {cmd}.', { cmd: 'wield ' + call(c, best), it: 'the ' + best.name }) };
+  if (best && melee(best) > wielded && best.id !== g.weapon?.id && !holsterHooks.some((h) => h(c))) return { cmd: 'wield ' + call(c, best), say: fill(phrase(c, 'kit.wield') ?? 'You could try: {cmd}.', { cmd: 'wield ' + call(c, best), it: 'the ' + best.name }) };
   const arm = inv.find((o) => K(o).armour && !g.worn.some((w) => w.id === o.id || w.kind === o.kind));
   if (arm) return { cmd: 'wear ' + call(c, arm), say: fill(phrase(c, 'kit.wear') ?? 'You could try: {cmd}.', { cmd: 'wear ' + call(c, arm), it: 'the ' + arm.name }) };
   const [x, y, z] = c.pos();
