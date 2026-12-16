@@ -17,6 +17,7 @@ import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed }
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { cap, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
+import { call, nextHooks, NEXT_V } from '../engine/next.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
@@ -183,15 +184,38 @@ export function eat(c: GameContext, i: Intent): Line[] {
   return say('You eat the ' + o.name + '.' + (healed ? ' You feel stronger for it.' : '') + (b.hunger < 20 ? ' You are full.' : '') + (cured ? ' ' + cured : ''));
 }
 
+/** Is there water to drink in this room (the biome, a site, a well or a pump)? Reads only. */
+function waterHere(c: GameContext): boolean {
+  const [x, y, z] = c.pos();
+  const rm = c.world.room(x, y, z), B = c.world.biomeDef(rm.biome);
+  return !!(B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source')) || c.version >= 6 && waterHooks.some((h) => h(c)));
+}
+
+// version 33: what the body asks for is a natural next move (engine/next.ts)
+nextHooks.push((c) => {
+  if (c.version < NEXT_V || !c.player.body) return null;
+  const b = c.player.body, inv = c.inventory();
+  if (b.thirst >= 50) {
+    if (waterHere(c) || inv.some((o) => (o.tags.includes('vessel') && o.tags.includes('water-source')) || c.world.kindDef(o.kind).nourish?.thirst)) return { cmd: 'drink' };
+    if (b.thirst >= 60) return { cmd: 'where is water' };
+  }
+  const food = inv.find((o) => o.tags.includes('food') || c.world.kindDef(o.kind).nourish?.hunger);
+  if (b.hunger >= 50 && food) return { cmd: 'eat ' + call(c, food) };
+  if (c.lightHere() === 'dark') {
+    const lamp = inv.find((o) => (o.tags.includes('light-source') || o.tags.includes('torch')) && !o.tags.includes('fire') && !o.tags.includes('lit'));
+    if (lamp && inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'))) return { cmd: 'light ' + call(c, lamp) };
+  }
+  if (b.fatigue >= 70) return { cmd: 'sleep' };
+  return null;
+});
+
 export function drink(c: GameContext, _i: Intent): Line[] {
   if (c.version >= 5 && _i.text) {
     const words = _i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
     const o = brewHooks.find?.(c, words);
     if (o) return eat(c, { verb: 'eat', object: words, text: _i.text, raw: 'drink ' + _i.text });
   }
-  const [x, y, z] = c.pos();
-  const rm = c.world.room(x, y, z), B = c.world.biomeDef(rm.biome);
-  const fromRoom = B.water || (rm.site && rm.site.water && z === 0) || c.roomThings(c.key()).some((o) => o.tags.includes('water-source')) || c.version >= 6 && waterHooks.some((h) => h(c));
+  const fromRoom = waterHere(c);
   if (!v3(c)) {
     if (fromRoom) return say('You drink. The water is cold and clean.');
     return say('There is no water here.');

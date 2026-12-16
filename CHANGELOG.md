@@ -3,6 +3,32 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v33
+
+Always a tap (sample review, round 9): Joseph's principle that a player could play the whole game by tapping one
+reasonable offer each turn.
+
+- **A tap after every turn** (engine/next.ts, `NEXT_V`): when nothing else offers one, the game adds one reasonable next
+  step: get clear of a fight you are losing, back out of the dark, take what you just examined, read what has writing,
+  talk to someone you haven't, a system's next step (drink, eat, light a lamp, sleep, take on a trouble, see wares,
+  pray, travel to a trouble or back to the one who asked), examine something new, head toward a person or a place,
+  else a way not yet walked. Offers never repeat what was just done, stop after being passed over or shown often, and
+  say their reason at most twice.
+- **Ways that make sense**: no step back into a locked door, a warned trap or a hazard's ground while another way is
+  open; below ground, the way to the stairs already found when a trouble lies deeper, and back out when not; a trouble
+  the player fled from is left for a while (`PARK_TURNS`); a walk stopped by something ahead offers the next step on.
+- **Troubles first**: the way to a trouble taken on comes before landmarks; investigate and negotiate lead back to the
+  one who asked; a trouble below ground says a light is needed first, and isn't walked to without one.
+- **After dark**: with no light, no climbing a tower up and down, no walk out to a sight, the lit streets kept to in a
+  town and the way to a known town offered in the wild. A fight you can win offers the next blow; easy game is offered
+  as a hunt. A town's rides are mentioned in its first shop, not in every one. "A arcology" reads "an arcology".
+- **Pictures**: 23 creatures that were drawn as a stand-in or a borrowed shape get their own (packs/parts/v33-creatures.json).
+- **The review** gains `no-tap`, a By sample table, and fairer checks: a bare tap the player took isn't a nag, a shape
+  another creature no longer uses isn't shared, gulls a step from water are near water, and "more of" a town on the
+  map line matches the map's settlement mark. A `tapper` bot and the
+  Just tapping sample play by taps alone; heeding bots take general offers less often, take on troubles they are
+  offered, go round warned traps, and don't retry a walk that stopped before its first step.
+
 ## Generator v32
 
 What an outside read of A working life and Gods and spells caught (sample review, round 8).

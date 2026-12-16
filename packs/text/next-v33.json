@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 33,
+  "description": "Version 33 (review round 9): the line that offers a next move, so there is always one to tap.",
+  "entries": [
+    {
+      "id": "next.try",
+      "options": [
+        "You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "next.town",
+      "options": [
+        "The way to {place} is to the {dir}. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "next.place",
+      "options": [
+        "The way to {place} is to the {dir}. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "next.unseen",
+      "options": [
+        "You haven't been {dir} from here yet. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "next.person",
+      "options": [
+        "{who} is to the {dir}, someone you haven't spoken to. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "next.dark",
+      "options": [
+        "Without a light there is little to do down here but go back the way you came. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "next.round",
+      "options": [
+        "{place} lies to the {dir}, but the way there goes {step} from here. You could try: {cmd}."
+      ]
+    }
+  ]
+}

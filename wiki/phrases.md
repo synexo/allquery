@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 86 entries. [All kinds](README.md).
+Kind `phrases`: 93 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `phrases`: 86 entries. [All kinds](README.md).
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
@@ -87,6 +88,13 @@ Kind `phrases`: 86 entries. [All kinds](README.md).
 | [looks.remind](phrases.md#looks-remind) |  | v23 |
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
+| [next.dark](phrases.md#next-dark) |  | v33 |
+| [next.person](phrases.md#next-person) |  | v33 |
+| [next.place](phrases.md#next-place) |  | v33 |
+| [next.round](phrases.md#next-round) |  | v33 |
+| [next.town](phrases.md#next-town) |  | v33 |
+| [next.try](phrases.md#next-try) |  | v33 |
+| [next.unseen](phrases.md#next-unseen) |  | v33 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
@@ -558,6 +566,62 @@ Since v23. Pack **core** (`packs/text/looks-v23.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: a spiral, three short lines, an eye, a crescent, a branching tree, two linked rings, a hand, a wave
+
+<a id="next-dark"></a>
+
+### next.dark
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: Without a light there is little to do down here but go back the way you came. You could try: {cmd}.
+
+<a id="next-person"></a>
+
+### next.person
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: {who} is to the {dir}, someone you haven't spoken to. You could try: {cmd}.
+
+<a id="next-place"></a>
+
+### next.place
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: The way to {place} is to the {dir}. You could try: {cmd}.
+
+<a id="next-round"></a>
+
+### next.round
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: {place} lies to the {dir}, but the way there goes {step} from here. You could try: {cmd}.
+
+<a id="next-town"></a>
+
+### next.town
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: The way to {place} is to the {dir}. You could try: {cmd}.
+
+<a id="next-try"></a>
+
+### next.try
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: You could try: {cmd}.
+
+<a id="next-unseen"></a>
+
+### next.unseen
+
+Since v33. Pack **core** (`packs/text/next-v33.json`).
+
+- **options**: You haven't been {dir} from here yet. You could try: {cmd}.
 
 <a id="note-lastwords"></a>
 

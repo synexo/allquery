@@ -541,6 +541,30 @@ Read it all before changing anything. When you learn something the next session 
 - **Fit**: `fit.coast` (by water, here or a step away), `fit.green` (not on cold or dry ground) and `fit.autumn` phrases
   join the fit lists; `tidyText` mends "an useful" and "driftwoods" in what is said and in the picture in words.
 
+## How the world works (stage 33, generator v33: always a tap)
+
+- **Version gates** as before: games at `version >= 33` (`NEXT_V` in engine/next.ts). The new creature pictures
+  (packs/parts/v33-creatures.json) draw only in regions at v33 or later.
+- **Always a tap** (`offerNext` in engine/next.ts, called after every turn): if no line already has `opts`, it attaches
+  one to a tip that names a command, or adds a `suggest` line with one reasonable next step: getting clear when losing
+  (`dangerHooks`, run first), back out of the dark, take what was just examined, read what has writing, talk to someone
+  here not yet spoken to, a system's `nextHooks` (drink, eat, light, sleep, accept, wares, pray, a trouble's next step),
+  examine something new, toward a person, landmark or town, else a way not yet walked. One tap, never more.
+- **What an offer must be**: it parses here; it isn't what was just done (`player.recent`) unless the hook marks it
+  `keep` (a trouble's own work, a fight); an offer passed over three times in a hundred turns, or shown four times, stops
+  (`player.offered`); a reason said twice lately is not said again (`player.lines`). A hook that spends, steals or fights
+  must say so in its `note`. Never offer what a page or another player asked for.
+- **Ways**: a stroll leaves out ways that just refused a step (`player.shut`), ways the game warned of (a trap's sign,
+  `player.signs`) and a hazard's ground, while another way is open; it takes the way stood in longest ago
+  (`player.trail`), never down without a trouble below, and below ground heads for stairs it has seen (`stairsWay`).
+- **Too hard for now**: a trouble the player fled from, or whose way is shut, is `player.parked` for `PARK_TURNS`
+  (systems/quests.ts): its way is still said but not offered.
+- **After dark** with no light of your own on the surface: no climb up a tower, no walk to a sight; in a town the
+  stroll keeps to the lamp-lit streets, and out in the wild the tap is the way to a town you know (systems/transport.ts).
+- **Fights**: a fight still going against something you can beat offers the next blow (`keep`); game that runs (wary)
+  is offered as a hunt only when it is surely yours. Neither changes any other creature (Nemesis rules hold).
+- The review's `no-tap` check holds every turn to this; the `just-tapping` sample plays only taps.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -719,6 +743,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Words that hold, weather fronts, motifs, creatures seen as you strike, tips at most three times (version 30) | `tests/round30.test.ts` | you add a room line that holds only some of the time, anything drawn from the room's words, or a tip the game repeats |
 | Merchants' wares, a shop's way, taps to buy and load, dark pictures in words, no blanks (version 31) | `tests/round31.test.ts` | you add a list the player picks from, a merchant or shop rule, or a line that names a person who may be unknown |
 | Dead ends that point on, who hires, a quieter sky, words by water and in season (version 32) | `tests/round32.test.ts` | you add a refusal that can leave a player stuck, an ambient line, or a line that only holds in a season or by water |
+| A tap after every turn: what is offered, when it stops, ways that avoid harm (version 33) | `tests/round33.test.ts` | you add a `nextHooks` or `dangerHooks` entry, or anything a player could be offered to do next |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |

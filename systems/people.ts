@@ -7,6 +7,7 @@
  * genre's costumes. Answers come from the dialogue grammar (packs/text/dialogue).
  * A question nobody here could answer goes to the gap log.
  */
+import { NEXT_V } from '../engine/next.js';
 import { loreHooks, tongueHooks } from '../engine/lore.js';
 import type { Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
@@ -65,7 +66,11 @@ function answer(c: GameContext, a: Actor, topic: string[]): Line[] {
   }
   if (HOME.includes(w)) return reply(home ? say('dlg.home', { home: home.name }, w) : say('dlg.home.none', {}, w));
   if (HERE.includes(w) || w === W.regionOf(x, y).base.toLowerCase()) {
-    if (rm.settlement) return reply(say('dlg.here.settlement', { place: rm.settlement.name, word: rm.settlement.word, trade: rm.settlement.trade }, w));
+    if (rm.settlement) {
+      const line = say('dlg.here.settlement', { place: rm.settlement.name, word: rm.settlement.word, trade: rm.settlement.trade }, w);
+      // version 33: "a arcology" reads "an arcology"
+      return reply(c.version >= NEXT_V ? line.replace(/, a ([aeiou])/i, ', an $1') : line);
+    }
     return reply(say('dlg.here.region', { region: W.regionOf(x, y).name }, w));
   }
   if (ROAD.includes(w) && rm.road) {

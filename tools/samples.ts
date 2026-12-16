@@ -60,6 +60,8 @@ export const SAMPLES: SampleDef[] = [
     blurb: 'A would-be mage in the nuclear wastes, at nightfall, who learns spells, prays to the gods and casts.' },
   { slug: 'going-down', title: 'Going down', seed: 'copper', bot: 'delver', played: 400, shown: 100, hour: 15,
     blurb: 'A delver in a sword-and-sorcery land who asks the way to a dungeon, loots what they find and fights what they meet.' },
+  { slug: 'just-tapping', title: 'Just tapping', seed: 'moss', bot: 'tapper', played: 400, shown: 100, hour: 9,
+    blurb: 'A player who types nothing and only taps the command the game offers after every turn, to show how far that alone goes.' },
   { slug: 'court-and-companions', title: 'Court and companions', seed: 'beacon', bot: 'courtier', played: 100, shown: 100, hour: 17,
     blurb: 'A would-be courtier on a pirate coast who roams the harbour town and its wilds, learns the tongues there and tries brews.' },
 ];
