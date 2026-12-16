@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { NEXT_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
+import { DIRE_V, NEXT_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -356,6 +356,9 @@ function tick(c: GameContext): Line[] {
     else if (beh === 'territorial') fights = linger >= 1;
     if (!fights) continue;
     attacks++;
+    // version 38: a creature that falls on you unprovoked is fighting you, so getting away and the fight come first
+    // (in-fight state on the one that attacked, nothing else: Nemesis rule 1)
+    if (c.version >= DIRE_V && !angry) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
     out.push(...creatureHits(c, k));
   }
   return out;

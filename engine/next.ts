@@ -37,7 +37,9 @@ export const TOWARD_RAD = 2;
 
 /** One offer: the command, and the sentence it goes in (the command alone when none). `note` says what it risks, and an
  * offer to fight or spend is made only with one. */
-export interface Offer { cmd: string; say?: string; note?: string; about?: string; /** offered however often: the work of a trouble taken on */ keep?: boolean }
+export interface Offer { cmd: string; say?: string; note?: string; about?: string; /** offered however often: the work of a trouble taken on */ keep?: boolean;
+  /** Version 38, danger offers: about how many turns until this would kill (the soonest is offered first). */
+  soon?: number }
 
 /** A system offers a natural next move here (step 2), given the last thing done. Must read only. */
 /** Offers that come before everything else: getting out of a fight going badly. */
@@ -53,6 +55,43 @@ export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[
  * at 561, side errands winning every time). Must read only. */
 export const READY_V = 37;
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
+
+/** Version 38 (round 14): dire conditions. A danger offer says how soon it would kill (`soon`) and the soonest is
+ * offered first; a condition stays dire until well eased (each hook keeps `player.dire`), and an offer tapped that did
+ * nothing twice in a day (a walk that can't go on, a give of something not found) isn't offered again that day. Round 13:
+ * starving players walked between a shut food stall and a camp across a lake for hundreds of turns. */
+export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
+/** Is this need dire for the player now: from `start`, until it falls below `ease` (version 38). */
+export function dire(c: GameContext, need: string, value: number, start: number, ease: number): boolean {
+  if (c.version < DIRE_V) return value >= start;
+  const d = (c.player.dire ??= []), on = d.includes(need);
+  if (!on && value >= start) d.push(need);
+  else if (on && value < ease) d.splice(d.indexOf(need), 1);
+  return d.includes(need);
+}
+const before = new WeakMap<object, { log: number; at: string }>();
+/** The game calls this just before a command acts, so a tap that did nothing can be told (version 38). */
+export function noteBefore(c: GameContext): void {
+  if (c.version >= DIRE_V) before.set(c.player, { log: c.store.log.length, at: c.key() });
+}
+const REFUSED = /^(?:You (?:aren't|are not|don't|do not|can't|cannot|have no|see no|find no)\b|There(?:'s| is) no(?:body|thing| one)?\b|Nobody\b|No one\b)/;
+/** Version 38: the last command, if it was offered and did nothing: a walk stopped with no way on, or a refusal with
+ * nothing written and nowhere gone. */
+function noteFailed(c: GameContext, out: Line[]): void {
+  const b = before.get(c.player);
+  before.delete(c.player);
+  const cmd = (c.player.recent ?? []).slice(-1)[0];
+  if (!b || !cmd || /^go /.test(cmd) || !(c.player.offered ?? []).slice(-3).includes('+' + cmd)) return;
+  const said = out.filter((l) => typeof l.s === 'string').map((l) => l.s as string);
+  const stuck = /^travel to /.test(cmd) && said.some((s) => /The way on isn't clear from here|too dark to see the way on/.test(s));
+  const refused = c.store.log.length === b.log && c.key() === b.at && !!said[0] && REFUSED.test(said[0]);
+  if (!stuck && !refused) return;
+  const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
+  f.push([cmd, now]);
+  while (f.length && (f.length > 40 || now - f[0]![1] > FAIL_TURNS)) f.shift();
+}
+/** Offered and tried twice lately to no effect (version 38). */
+export const failed = (c: GameContext, cmd: string) => c.version >= DIRE_V && (c.player.failed ?? []).filter(([x, t]) => x === cmd && (c.player.turn ?? 0) - t <= FAIL_TURNS).length >= FAILS;
 
 const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
 const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish', 'destiny']);
@@ -95,6 +134,7 @@ function noteOffered(c: GameContext, cmd: string): void {
 /** Add a tap to the turn when it has none. */
 export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
   if (c.version < NEXT_V || !c.player.pos) return;
+  if (c.version >= DIRE_V) noteFailed(c, out);
   const trail = (c.player.trail ??= []);
   const moved = trail[trail.length - 1] !== c.key();
   if (moved) {
@@ -130,7 +170,7 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
       // a tip that names a command at its end: "See what you carry with inventory, or just i."
       ?? (l.t === 'hint' ? /\bwith ([a-z]+)(?=[.,])/.exec(l.s) : null);
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
-    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd)) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    if (cmd && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd)) { l.opts = [cmd]; noteOffered(c, cmd); return; }
   }
   const o = pick(c, last);
   if (!o) return;
@@ -159,12 +199,21 @@ function bounce(c: GameContext, cmd: string): boolean {
 
 /** The first offer a danger hook makes that would parse. */
 function danger(c: GameContext, last: Intent | null): Offer | null {
-  for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
-  return null;
+  if (c.version < DIRE_V) {
+    for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
+    return null;
+  }
+  // version 38: every danger is weighed, and the one that would kill soonest comes first (a fight before hunger)
+  let best: Offer | null = null;
+  for (const h of dangerHooks) {
+    const o = h(c, last);
+    if (o && parses(c, o.cmd, true) && !failed(c, o.cmd) && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
+  }
+  return best;
 }
 
 function pick(c: GameContext, last: Intent | null): Offer | null {
-  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd);
+  const ok = (o: Offer | null | undefined): o is Offer => !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd);
   const d = danger(c, last);
   if (d) return d;
   // below ground in the dark with nothing to light: back the way you came, toward daylight

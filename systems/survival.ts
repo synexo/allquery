@@ -17,7 +17,7 @@ import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed }
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, nextHooks, NEXT_V, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, nextHooks, NEXT_V, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
@@ -280,9 +280,17 @@ function waterWay(c: GameContext): Offer | null {
 }
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
-  if (c.player.body.thirst < THIRST_AT) return null;
+  // version 38: dire from THIRST_AT until drunk back below QUENCHED_AT, and weighed by how soon it would kill
+  const t = c.player.body.thirst, soon = c.version >= DIRE_V ? (NEED_MAX - t) * 5 + c.player.body.hp * 3 : undefined;
+  if (!dire(c, 'thirst', t, THIRST_AT, QUENCHED_AT)) return null;
   // version 37: not with something at you (the fight, or getting away, comes first)
   if (c.version >= SIP_V && beset(c)) return null;
+  const o = thirstStep(c);
+  return o && soon !== undefined ? { ...o, soon } : o;
+});
+/** Version 38: thirsty enough to be dire until drunk back down to this. */
+export const QUENCHED_AT = 25;
+function thirstStep(c: GameContext): Offer | null {
   if (canDrink(c)) return { cmd: 'drink', keep: true };
   // version 37: nothing to drink, but food that quenches: eat it, and say so
   const j = c.version >= SIP_V ? juicy(c) : undefined;
@@ -290,7 +298,7 @@ dangerHooks.push((c) => {
   // below ground there is no water to walk to: back up toward daylight first
   if (c.pos()[2] < 0) { const up = backWay(c); return up ? { ...up, keep: true, say: undefined } : null; }
   return waterWay(c);
-});
+}
 
 /** Version 36: badly hurt (a third of your health or less) with nothing at you, the tap is to rest (or sleep, when tired)
  * until you are two thirds well again. */
@@ -301,7 +309,7 @@ dangerHooks.push((c) => {
   if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
   const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
-  return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd) };
+  return { cmd, keep: true, say: (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd), ...(c.version >= DIRE_V ? { soon: b.hp * 4 } : {}) };
 });
 
 // version 33: what the body asks for is a natural next move (engine/next.ts)

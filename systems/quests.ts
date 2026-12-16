@@ -12,7 +12,7 @@
  * the person thinks better of you. A need nobody meets fails when its days
  * run out, and that is remembered too.
  */
-import { NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
+import { call, DIRE_V, NEXT_V, TRAVEL_V, nextHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -454,7 +454,7 @@ function arrived(c: GameContext): Line[] {
     if (q.type !== 'negotiate' && !it) continue;
     const ph = c.registry.get<{ id: string; options: string[] }>('phrases', q.type === 'negotiate' ? 'arrive.talk' : 'arrive.give')?.options[0];
     if (!ph) continue;
-    const cmd = q.type === 'negotiate' ? 'talk to ' + who.toLowerCase() : 'give ' + it!.noun + ' to ' + who.toLowerCase();
+    const cmd = q.type === 'negotiate' ? 'talk to ' + who.toLowerCase() : 'give ' + (c.version >= DIRE_V ? call(c, it!) : it!.noun) + ' to ' + who.toLowerCase();
     out.push({ t: 'suggest', s: ph.replace(/\{who\}/g, who).replace('{thing}', 'the ' + it?.noun).replace('{cmd}', cmd), opts: [cmd] });
   }
   return out;

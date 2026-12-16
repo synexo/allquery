@@ -144,7 +144,19 @@ export const STEPS_37: typeof STEPS = {
   artistry: { goal: 'a named masterwork, and a master\'s hand', steps: [...STEPS_36.artistry.steps,
     { id: 'hand', word: 'a master\'s hand (craft ' + HAND_LEVEL + ')', test: (c, f) => has(f, 'masterwork') && skillLevel(c.registry, c.player, 'craft') >= HAND_LEVEL }] },
 };
-export const stepsFor = (v: number): typeof STEPS => (v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
+/** Version 38 (round 14): Skill (55% of runs) and Wealth (50%) came at the top edge of the aim, so a name in a trade
+ * asks one level more and wealth 150 coin besides; and every goal reads as something done ("you gain a home…"). */
+export const GOALS_V = 38;
+export const NAMED_LEVEL_38 = 9, RICH_38 = 150;
+export const STEPS_38: typeof STEPS = {
+  ...STEPS_37,
+  skill: { goal: STEPS_37.skill.goal, steps: STEPS_37.skill.steps.map((s) => (s.id === 'named'
+    ? { id: 'named', word: 'a name in your trade (level ' + NAMED_LEVEL_38 + ')', test: (c: GameContext, f: Facts) => f.trades >= 3 && tradeLevel(c) >= NAMED_LEVEL_38 } : s)) },
+  wealth: { goal: 'gain a home, a mount and ' + RICH_38 + ' coin besides', steps: STEPS_37.wealth.steps.map((s) => (s.id === 'rich'
+    ? { id: 'rich', word: RICH_38 + ' coin besides', test: (c: GameContext, f: Facts) => f.worth >= RICH_38 && !!me(c).marks.wealth?.mount && !!me(c).marks.wealth?.home } : s)) },
+  artistry: { goal: 'make a named masterwork with a master\'s hand', steps: STEPS_37.artistry.steps },
+};
+export const stepsFor = (v: number): typeof STEPS => (v >= GOALS_V ? STEPS_38 : v >= HARDER_V ? STEPS_37 : v >= RENOWN_V ? STEPS_36 : STEPS);
 
 /** The player's own deeds that people sing of (not in a mask or under another name). */
 function myDeeds(c: GameContext) {

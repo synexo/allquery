@@ -661,6 +661,17 @@ Read it all before changing anything. When you learn something the next session 
 - **Fewer repeats**: the journey line isn't pressed on a player stepping by hand; `status` is offered once after turn 15
   to a player who hasn't looked; a town's "this place stands out" is said on its square only.
 
+## How the world works (stage 38, generator v38: what's dire comes first)
+
+- **Dire** (`dire()` in engine/next.ts, `DIRE_V`): a danger hook asks `dire(c, need, value, start, ease)`, which stays
+  true from `start` until the value falls below `ease` (kept in `player.dire`). A danger offer may carry `soon` (turns
+  until it would kill); the soonest wins. A new dire condition should be a danger hook with a `soon`, and must always
+  offer something that works here and now (hunger's last resort is `rest`).
+- **Failed offers** (`noteBefore`/`noteFailed`/`failed`): an offered command that did nothing (a walk with no way on,
+  a refusal with no deltas and no move) is remembered in `player.failed`; twice within `FAIL_TURNS` and it isn't offered.
+  Name things in offers with `call(c, thing)`, never the bare noun.
+- **Attacked first**: an unprovoked attack sets `angry` on the attacker (in-fight state; Nemesis rule 1).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -846,6 +857,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Harder goals, drinks, beset, group odds, destiny when ready (version 37) | `tests/harder37.test.ts` | you change a destiny goal, what counts as a drink, or fight odds |
 | Fewer steps and loops for a player who only taps: journeys, loops closed, affordable buys, even fights (version 34) | `tests/round34.test.ts` | you change what a tapping player is offered to walk, buy or fight, or add a way a tap could loop |
 | Trap signs from the surface, walks that stop short, coins at shrines | `tests/signs29.test.ts` | you add anything that hurts on arrival, or change where a walk stops |
+| Dire conditions, failed offers, harder skill and wealth | `tests/dire38.test.ts` | you add a dire condition (a danger hook with `soon`) or change what's offered when one is dire |
 | Content wiki | `tests/wiki.test.ts` | automatic: it fails until you run `npm run wiki` after changing a pack; add a field-to-kind link in `FIELD_KINDS` when a new field names another kind |
 | An aim, trap signs, whole-word names (version 25) | `tests/aim.test.ts` | you change who points newcomers where, how traps warn, or how names resolve |
 | The way shown to someone or a trouble, sizing up creatures (version 26) | `tests/way.test.ts` | you change how people point the way, what a trouble shows on the road, or how a creature is sized up |

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 99 entries. [All kinds](README.md).
+Kind `phrases`: 100 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `phrases`: 99 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
+| `packs/text/dire-v38.json` | v38 | 1 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
@@ -95,6 +96,7 @@ Kind `phrases`: 99 entries. [All kinds](README.md).
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
 | [mend](phrases.md#mend) |  | v36 |
+| [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
 | [need.water](phrases.md#need-water) |  | v36 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
@@ -600,6 +602,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: You are badly hurt. You could try: {cmd}, and mend.
+
+<a id="need-cure"></a>
+
+### need.cure
+
+Since v38. Pack **core** (`packs/text/dire-v38.json`).
+
+- **options**: You are ill with {ill}, and you carry what cures it. You could try: {cmd}.
 
 <a id="need-juicy"></a>
 

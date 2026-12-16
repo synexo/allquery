@@ -3,6 +3,25 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v38
+
+What's dire comes first (round 14 of the destiny loop): in round 13 hunger was the biggest killer, not in fights but in
+a loop (a town whose food seller was shut for the night, then a walk somewhere else that never arrived), a letter was
+offered 204 times under a name the parser couldn't place, and a predator that attacked first wasn't counted as fighting.
+
+- **Dire conditions** (engine/next.ts, `DIRE_V`, `dire`): hunger, thirst, wounds, illness and a losing fight stay first
+  until well eased (hunger from 70 to below 30, `FED_AT`; thirst from 60 to below 25, `QUENCHED_AT`), and when several
+  are dire the one that would kill soonest comes first (an offer's `soon`, in turns).
+- **Always a step for hunger** (systems/earn.ts, `hungerElse`): when nothing here sells food now, rest until the town's
+  food seller opens, walk to wild country not foraged today, walk to another known town, or rest.
+- **Illness**: carrying what cures it, taking it is offered (`need.cure`).
+- **Failed offers** (`failed`): an offered walk that stopped with no way on, or an offered command refused with nothing
+  done, twice within a world day, is not offered again for a while; letters are given by a name the parser can place.
+- **Attacked first** (systems/combat.ts): a creature that falls on you unprovoked is angry at you, so getting away and
+  the fight are offered (in-fight state on that creature only).
+- **Destinies** (systems/destiny.ts, `GOALS_V`): a name in a trade asks level 9, wealth 150 coin besides, and every
+  goal reads as something done in the fulfilment line. Your own masterwork reads "Your masterwork stands here".
+
 ## Generator v37
 
 Harder goals and fewer slips (round 13 of the destiny loop): in round 12 skill, renown and artistry were reached too

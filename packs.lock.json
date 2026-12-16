@@ -1,5 +1,5 @@
 {
-  "version": 37,
+  "version": 38,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2155,6 +2155,7 @@
     "phrases/looks.warn": "96cdc8ce24ba0227",
     "phrases/marks": "172200e3cfb29a11",
     "phrases/mend": "7041ca7a17ad004a",
+    "phrases/need.cure": "612fef5a75f2c972",
     "phrases/need.juicy": "98fa8d8c2d8b7df0",
     "phrases/need.water": "ed3988ab25abd1a5",
     "phrases/next.dark": "b348ab046dde6f63",

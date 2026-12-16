@@ -165,7 +165,7 @@ const climb = (s: BotState): string => {
   }
   // food: pick up what grows or lies about, eat it when hungry, buy it in town
   const food = /\b(berries|apple|raw meat|meat|bread|cheese|potato|bean pod|salted fish|jerky|ration bar|ration pack|canned beans|honey|greens|algae cake|nutrient cube|pie slice)\b/.exec(low);
-  if (food && !/you take|you eat|not food/.test(low) && !/: \d+ /.test(text) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
+  if (food && !/you take|you eat|not food|you already have/.test(low) && !/: \d+ /.test(text) && s.r() < 0.6) return 'take ' + food[1]!.split(' ').pop();
   const taken = /you (?:take|buy) (?:the |an? |some )?([a-z -]+?)(?:\.| for)/i.exec(text);
   // a find from foraging goes straight into the pack
   const found = /you (?:find|gather) (?:an? |some )([a-z -]+)\. You put it in your pack/.exec(text);

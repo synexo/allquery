@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 38,
+  "description": "Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command).",
+  "entries": [
+    {
+      "id": "need.cure",
+      "options": [
+        "You are ill with {ill}, and you carry what cures it. You could try: {cmd}."
+      ]
+    }
+  ]
+}
