@@ -26,7 +26,7 @@ import type { DiseaseDef } from '../engine/chronicle.js';
 import type { LawDef } from '../engine/society.js';
 import type { TravellerDef, Traveller, Whereabouts, Journey } from '../engine/travellers.js';
 import { budget } from '../engine/travellers.js';
-import { ensureLife, hurt, journalAdd, stats } from '../engine/life.js';
+import { ensureLife, hurt, journalAdd, stats, REVIVE_V } from '../engine/life.js';
 import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.js';
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
@@ -788,6 +788,8 @@ export function hoardProvenance(c: GameContext, thingIds: string[]): Line[] {
 
 function curfewTick(c: GameContext, h: ReturnType<typeof here>): Line[] {
   if (!h.rm.settlement || h.z !== 0) return [];
+  // version 42: nobody is fined while being brought back from death (round 17: fined on the cot, at night, with no light)
+  if (c.version >= REVIVE_V && (c.player.grace ?? 0) > c.player.turn) return [];
   const out: Line[] = [];
   const day = today(c);
   const once = (what: string) => { const k = 'law:' + what + ':' + day + ':' + h.rm.settlement!.id; const b = c.player.body as unknown as { lawSeen?: string[] }; b.lawSeen ??= []; if (b.lawSeen.includes(k)) return false; b.lawSeen.push(k); if (b.lawSeen.length > 40) b.lawSeen.shift(); return true; };

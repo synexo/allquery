@@ -146,6 +146,10 @@ export function hurt(c: GameContext, n: number, cause: string): Line[] {
 /** Version 36: the healers bring you back where nothing that would likely kill you is in the room or next to it
  * (a town overrun by hungry wolves is no place to wake, again and again). */
 export const WAKE_V = 36;
+/** Version 42: a death ends the turn (nothing more of it is carried out, and no tap from before it stands); the healers
+ * wake you where no creature that fights is in the room, weighing the body you wake in, and for `GRACE_TURNS` nothing
+ * falls on you unprovoked; what you held ready went to the grave with everything else. */
+export const REVIVE_V = 42, GRACE_TURNS = 4;
 
 function wakePlace(c: GameContext, wake: string): [number, number, number] {
   const [x, y] = c.pos();
@@ -156,7 +160,9 @@ function wakePlace(c: GameContext, wake: string): [number, number, number] {
     if (wake !== 'start') for (const e of W.places.near(x, y, 3)) if (e.type === 'settlement') all.push([e.x, e.y, 0]);
     all.push(W.start());
     const near = (p: [number, number, number]): [number, number, number][] => [p, [p[0] + 1, p[1], 0], [p[0] - 1, p[1], 0], [p[0], p[1] + 1, 0], [p[0], p[1] - 1, 0]];
-    return all.find((p) => !near(p).some((q) => perilHooks.some((h) => h(c, q)))) ?? all[0]!;
+    // version 42: nothing that fights in the room itself, either (round 17 woke to a cyberpsycho on a town green)
+    const fights = (p: [number, number, number]) => c.version >= REVIVE_V && c.creatures.creaturesAt(p[0], p[1], p[2], c.clock.now()).some((k) => (k.def.behaviour === 'predator' || k.def.behaviour === 'territorial') && !c.store.prop(k.id, 'dead'));
+    return all.find((p) => !fights(p) && !near(p).some((q) => perilHooks.some((h) => h(c, q)))) ?? all.find((p) => !fights(p)) ?? all[0]!;
   }
   if (wake !== 'start' && wake !== 'settlement') {
     const f = W.findSite(x, y, wake, 3);
@@ -218,11 +224,14 @@ export function die(c: GameContext, cause: string): Line[] {
     if (took) out.push({ t: 'dim', s: 'Bringing you back cost a fifth of every purse you carried.' });
     if (rust) out.push({ t: 'dim', s: 'Some of what you had practised is gone from your hands.' });
   }
+  const s = statsOf(c.registry, p);
+  const woken = () => { p.body = { ...freshBody(s), hp: Math.max(1, Math.floor(maxHp(s) / 2)), hunger: 40, thirst: 40, stamina: Math.floor(maxStamina(s) / 2), focus: Math.floor(maxFocus(s) / 2) }; };
+  // version 42: where is safe is weighed for the body you wake in, not the one that just died (which no place is safe for)
+  if (c.version >= REVIVE_V) { woken(); p.equipped = {}; p.grace = p.turn + GRACE_TURNS; }
   const to = wakePlace(c, D.wake);
   p.pos = to;
   p.seen[to.join(',')] = 1;
-  const s = statsOf(c.registry, p);
-  p.body = { ...freshBody(s), hp: Math.max(1, Math.floor(maxHp(s) / 2)), hunger: 40, thirst: 40, stamina: Math.floor(maxStamina(s) / 2), focus: Math.floor(maxFocus(s) / 2) };
+  if (c.version < REVIVE_V) woken();
   const G = c.registry.get<GenreDef>('genres', genre);
   out.push({ t: 'event', s: fill(D.text, { healer: G?.costumes.healer ?? 'healer' }) });
   out.push(...c.describe(false));

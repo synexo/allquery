@@ -17,7 +17,7 @@ import type { AbilityDef, CreatureDef, DamageDef, PhraseDef } from '../engine/ty
 import type { Thing } from '../engine/world.js';
 import type { Creature } from '../engine/creatures.js';
 import { HOSTILE, WILDS_V } from '../engine/creatures.js';
-import { ensureLife, gear, hurt, heal, journalAdd, resistOf, stats, vowed, limits } from '../engine/life.js';
+import { ensureLife, gear, hurt, heal, journalAdd, resistOf, stats, vowed, limits, REVIVE_V } from '../engine/life.js';
 import { abilitiesOf, afterResist, check, practise, skillLevel } from '../engine/body.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
@@ -320,6 +320,7 @@ function flee(c: GameContext): Line[] {
   for (const k of angry.slice(0, 2)) {
     const r = check(c.world.S, c.player.id, 'flee:' + k.id, c.player.turn, st.reflex ?? 2, 4 + Math.floor(k.def.attack / 2));
     if (!r.ok) out.push(...creatureHits(c, k, 'as you turn to run'));
+    if (c.diedNow()) return out;
   }
   if (c.player.ended) return out;
   return out.concat(c.move(d));
@@ -350,12 +351,16 @@ function tick(c: GameContext): Line[] {
   b.linger = { at: c.key(), n: linger };
   const out: Line[] = [];
   let attacks = 0;
+  // version 42: just brought back from death, nothing falls on you unprovoked for a few turns
+  const graced = c.version >= REVIVE_V && (c.player.grace ?? 0) > c.player.turn;
   for (const k of here) {
-    if (c.player.ended || attacks >= 3) break;
+    // version 42: a death ends the turn: the others in the room where you fell don't go on striking the one brought back
+    if (c.player.ended || attacks >= 3 || c.diedNow()) break;
     const angry = c.store.prop(k.id, 'angry') === c.player.id;
     const beh = k.def.behaviour;
     let fights = false;
     if (unnoticed(c, k.id)) continue;
+    if (graced && !(c.player.recent ?? []).slice(-1)[0]?.startsWith('attack')) continue;
     // version 5: calmed by a spell, or shut down by a hacker, for a while
     if (c.version >= 5 && Math.max(Number(c.store.prop(k.id, 'off') ?? 0), Number(c.store.prop(k.id, 'calm') ?? 0)) > c.clock.now()) continue;
     if ((angry || angerHooks.some((h) => h(c, k))) && beh !== 'wary' && beh !== 'tame') fights = true;

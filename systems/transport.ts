@@ -290,6 +290,8 @@ function walk(c: GameContext, i: Intent): Line[] {
     }
     const before = c.key();
     const res = c.move(dir, true);
+    // version 42: a death on the way ends the walk where it is: what happened, and where you wake, and nothing more
+    if (c.diedNow()) return [{ t: 'dim', s: (c.world.phrases('walk.fell')[0] ?? 'You set off for {place}.').replace('{place}', t.name) } as Line, ...happened, ...res];
     if (c.key() === before) { happened.push(...res); break; }
     been.add(c.key());
     went.push(c.registry.require<{ name: string } & Entry>('directions', dir).name);

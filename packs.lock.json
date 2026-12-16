@@ -1,5 +1,5 @@
 {
-  "version": 41,
+  "version": 42,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2192,6 +2192,7 @@
     "phrases/trap.sign": "df926158040b9a83",
     "phrases/trap.sign2": "0bb9598346cb184c",
     "phrases/walk.ahead": "9ba88205558bb116",
+    "phrases/walk.fell": "70f9939ad1128f85",
     "phrases/walk.stop.beast": "9e7c8824a1e09451",
     "phrases/walk.stop.dark": "036de96e9d7d26c1",
     "phrases/walk.stop.far": "c8611b27178e2842",

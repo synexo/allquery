@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 111 entries. [All kinds](README.md).
+Kind `phrases`: 112 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -24,6 +24,7 @@ Kind `phrases`: 111 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
@@ -136,6 +137,7 @@ Kind `phrases`: 111 entries. [All kinds](README.md).
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
+| [walk.fell](phrases.md#walk-fell) |  | v42 |
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
@@ -912,6 +914,14 @@ Since v29. Pack **core** (`packs/text/signs-v29.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You stop: {it} is just ahead to the {dir}.
+
+<a id="walk-fell"></a>
+
+### walk.fell
+
+Since v42. Pack **core** (`packs/text/revive-v42.json`).
+
+- **options**: You set off for {place}.
 
 <a id="walk-stop-beast"></a>
 

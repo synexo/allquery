@@ -51,6 +51,8 @@ export interface Life {
   /** Version 5: blessings and curses on them: id to the world clock when it ends. */
   afflictions?: Record<string, number>;
   deaths?: number;
+  /** Version 42: until this turn, just brought back from death: nothing falls on you unprovoked. */
+  grace?: number;
   /** Version 6: race, skin and looks, drawn at birth and kept or changed at the first reflection (engine/looks.ts). */
   look?: import('./looks.js').Look;
   /** Permadeath came: the character can only look. */

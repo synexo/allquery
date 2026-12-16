@@ -733,6 +733,19 @@ Read it all before changing anything. When you learn something the next session 
   land, and with no guns aboard `fire` isn't offered.
 - **Destiny steps** say how far (`2 of 5`) and the next step, and go in the journal (kind `destiny`).
 
+## How the world works (stage 42, generator v42: a death ends the turn)
+
+- **Version gate**: `REVIVE_V` (engine/life.ts); games at v42 or later. The pack is one phrase (`walk.fell`).
+- **A death ends the turn**: `c.diedNow()` is true once the player has died during the command being carried out. Then
+  `move` does nothing, the walk and `flee` stop, no system tick runs and no further typed command runs, and
+  `staleBeforeDeath` drops the taps shown before the death so `offerNext` offers a fresh one. Anything new that loops
+  over steps or blows in one command must stop on `c.diedNow()`.
+- **Waking**: the body is renewed before `wakePlace` weighs where is safe; no predator or territorial creature in the
+  room; `player.grace` (`GRACE_TURNS`) spares the player unprovoked attacks and fines; `equipped` is cleared (the gear
+  is in the grave).
+- **Pictures** (engine/session.ts): from v42 the scene goes before the last room title of the turn (the one followed by
+  ways out), the room the turn ends in.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -936,6 +949,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Sample play sessions | `tests/samples.test.ts` | you add a sample, change how pages are drawn, or add a biome or picture a page could show |
 | Smoother play: loops, live odds, hazard ways out, courtship | `tests/flow40.test.ts` | you add an offer that walks, or change how fights are weighed |
 | Tidier play: busy hands, fines, jobs, letters, boats, destiny steps | `tests/tidy41.test.ts` | you change how jobs are offered, warned or ended |
+| A death ends the turn: no move after it, stale taps dropped, safe waking, the turn's picture | `tests/revive42.test.ts` | you add anything that loops over steps or blows in one command, or change death or waking |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
 

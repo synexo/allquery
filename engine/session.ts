@@ -10,6 +10,7 @@ import type { System, Line } from './systems.js';
 import type { Message, Status, TurnResult } from './protocol.js';
 import type { Clock } from './clock.js';
 import { createSecrets, type SecretKey } from './secrets.js';
+import { REVIVE_V } from './life.js';
 
 export interface SaveStorage {
   load(seed: string): Save | null;
@@ -65,9 +66,14 @@ function sceneMessage(game: Game): Message {
 export function messagesFor(game: Game, lines: Line[]): { messages: Message[]; meta: Line[] } {
   const messages: Message[] = [], meta: Line[] = [];
   let pictured = false;
-  for (const l of lines) {
+  // version 42: the picture is of where the turn ends, so it goes before that room's words, the last ones in the turn
+  // (round 16: a death drew the town you woke in above the room you fell in)
+  // (a room's words end with its ways out, which tells a room's title from another kind, such as a realm's laws)
+  let at = -1;
+  if (game.version >= REVIVE_V) { const ex = lines.map((l) => l.t).lastIndexOf('exits'); for (let i = 0; i < ex; i++) if (lines[i]!.t === 'title') at = i; }
+  for (const [i, l] of lines.entries()) {
     if (l.t === 'meta') { meta.push(l); continue; }
-    if (l.t === 'title' && !pictured) { messages.push(sceneMessage(game)); pictured = true; }
+    if (l.t === 'title' && !pictured && (at < 0 || i === at)) { messages.push(sceneMessage(game)); pictured = true; }
     if (l.t === 'art' && l.art) { messages.push({ kind: 'art', art: l.art, alt: l.s }); continue; }
     messages.push(l.opts?.length ? { kind: 'text', style: l.t, text: l.s, options: l.opts } : { kind: 'text', style: l.t, text: l.s });
   }
