@@ -71,7 +71,7 @@ describe('version 34: less walking, fewer loops', () => {
   it('a pointer offers the journey first, and taking it gets you there', () => {
     const { game } = newGame('allquery-1', { startInTown: true });
     const out = play(game, ['look', 'talk']).join('\n');
-    const m = /You could travel to ([A-Z][a-z]+) in one go, or go [nsew] a step at a time\./.exec(out);
+    const m = /You could travel to ([A-Z][a-z]+) in one go, or go (?:north|south|east|west) a step at a time\./.exec(out);
     expect(m, out).not.toBeNull();
     // a journey stops when someone is met on the way; taking it again goes on
     let there = '';

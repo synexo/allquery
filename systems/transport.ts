@@ -33,7 +33,7 @@ import { list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
-import { DIRE_V, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
+import { DIRE_V, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
@@ -285,10 +285,12 @@ function walk(c: GameContext, i: Intent): Line[] {
           // version 34: when it is more than an even fight, the way around comes first
           // version 38: unless it is plainly a fight you'd win (round 14 walked into the same boar again and again)
           if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < (c.version >= DIRE_V ? 0.6 : 0.45)) {
-            happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: ['go ' + around, 'go ' + dir] });
+            happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: c.version >= WHY_V ? ['go ' + name(around), 'go ' + name(dir)] : ['go ' + around, 'go ' + dir] });
             return happened;
           }
-          const opts = ['go ' + dir, ...(around ? ['go ' + around] : [])];
+          // (version 44: the ways named in full on the taps, as in the words)
+          const full = (d: string) => (c.version >= WHY_V ? name(d) : d);
+          const opts = ['go ' + full(dir), ...(around ? ['go ' + full(around)] : [])];
           happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
         }
         return happened;

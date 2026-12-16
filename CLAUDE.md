@@ -831,6 +831,10 @@ Read it all before changing anything. When you learn something the next session 
 - **Real choices** (`CHOICE_V`, `choices` in engine/next.ts): in a town, the offer comes with up to `CHOICES` steps of
   other kinds beside it ("Or you could: ..."); a walk and a travel are one kind. Every one passes `acceptable`. A journey
   given up as lost isn't offered to break a round either (`outOfRound`).
+- **Said once in a while** (`ECHO_V`, `ECHO_TURNS` in engine/game.ts): society and ecology words about a place come
+  again only after a while or on a look, and no line is said twice in one turn. **Words that agree**: `agree` (`GRAMMAR_V`)
+  mends articles and verbs in what is said; a new plural or mass name that reads wrong gets a case there.
+- **Ways in full**: a tap to go says `go south`, never `go s`; a badly hurt player far from a town travels there in one go.
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1185,6 +1189,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | One line in a danger: no two suggestions pulling different ways | `tests/oneline44.test.ts` | you add a system line with taps, or change how danger offers are shown |
 | Every step says why: no bare compass taps | `tests/why44.test.ts` | you add an offer that steps somewhere |
 | Real choices in town: other kinds of step beside the offer | `tests/choice44.test.ts` | you add an offer a town could make, or change how offers are chosen |
+| Words said once, taps that work, words that agree, ways named in full | `tests/quiet44.test.ts` | you add ambient words a place says, a tip naming a command, or a name that may be plural or mass |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

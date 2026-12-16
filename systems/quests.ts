@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, nextHooks, promisedHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -585,6 +585,8 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
   // version 44: a step that leads away from where they lie says why (the way goes round), so the bearing can be trusted
   const why = roundWhy(c, who, tx, ty, dir);
   const pre = why ? why + ' ' : '';
+  // version 44: the way named in full ("go south", never "go s"), in the words and on the tap
+  if (c.version >= WHY_V) dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[dir] ?? dir;
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];
   // (a player stepping along toward it, step by step, is shown just the step, not the journey again and again)
