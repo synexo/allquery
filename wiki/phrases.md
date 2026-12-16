@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 157 entries. [All kinds](README.md).
+Kind `phrases`: 158 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -30,6 +30,7 @@ Kind `phrases`: 157 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
@@ -71,6 +72,7 @@ Kind `phrases`: 157 entries. [All kinds](README.md).
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
+| [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
@@ -368,6 +370,14 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v43. Pack **core** (`packs/text/return-v43.json`).
 
 - **options**: {who} is here, and you have what they asked for. You could try: {cmd}.
+
+<a id="bounty-any"></a>
+
+### bounty.any
+
+Since v44. Pack **core** (`packs/text/quarry-v44.json`).
+
+- **options**: Kill it, or any {creature} near where it lairs, then come back here and type collect bounty.
 
 <a id="court-far"></a>
 

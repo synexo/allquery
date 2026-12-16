@@ -845,6 +845,15 @@ Read it all before changing anything. When you learn something the next session 
 - **Words**: a hunger offer says "hungry" until `STARVING`, as the body does; a forage that finds nothing says so, even
   on a second search the same day.
 
+## How the world works (stage 44, generator v44: bounties that pay)
+
+- **Version gate**: `QUARRY_V` (systems/earn.ts); games at v44 or later. The pack is one phrase (`bounty.any`).
+- **Any of the kind**: a kill is noted on the player by kind and room (`player.slain`, up to `SLEW_LIMIT`); a bounty is
+  met by one of its kind killed within `QUARRY_NEAR` rooms of its lair on or after its week, and the kill that pays is
+  used up. Older games still want the one from the lair (`slew`).
+- **Kinds first**: a town in a region drawn at v44 or later picks a kind of quarry, then one of its lairs (the town's
+  version, not the player's, so everyone is told the same).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1072,6 +1081,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Group odds, the risk of fleeing, fights offered when badly hurt | `tests/stand44.test.ts` | you change how fights are weighed, how a flight picks its way, or what a fight offer says |
 | Slung weapons, the curfew's warning, a way to settle a fine | `tests/fines44.test.ts` | you add a law, a fine, or anything that refuses a player over one |
 | Food where you are: eating what lies here, gathering before searching, shut shops | `tests/feed45.test.ts` | you change what a hungry player is offered, or add a wild food or a way to find one |
+| Bounties met by any of the kind, kinds before lairs | `tests/quarry46.test.ts` | you change what a bounty asks, what counts as its kill, or how its quarry is picked |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

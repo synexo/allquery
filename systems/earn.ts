@@ -33,7 +33,7 @@ import type { CreatureDef, GenreDef, KindDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import type { Settlement } from '../engine/places.js';
 import type { Creature } from '../engine/creatures.js';
-import { HOSTILE } from '../engine/creatures.js';
+import { HOSTILE, ROAM_MAX } from '../engine/creatures.js';
 import { worldDay } from '../engine/calendar.js';
 import { draw, pick, pickWeighted, stream } from '../engine/streams.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
@@ -80,7 +80,10 @@ const memo = new WeakMap<object, Map<string, Bounty | null>>();
 export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | null {
   let m = memo.get(c.world);
   if (!m) memo.set(c.world, (m = new Map()));
-  const key = s.id + '@' + week;
+  // version 44 (round 17, #80): a town drawn at 44 or later picks a kind of quarry first, then one of its lairs, so a
+  // common beast doesn't take nearly every week. The town's version, not the player's, so everyone is told the same.
+  const kinds = c.world.regionOf(s.x, s.y).v >= QUARRY_V;
+  const key = s.id + '@' + week + (kinds ? '#k' : '');
   if (m.has(key)) return m.get(key)!;
   const found: { lair: string; def: Resolved<CreatureDef>; x: number; y: number }[] = [];
   for (let dy = -BOUNTY_RANGE; dy <= BOUNTY_RANGE; dy++) for (let dx = -BOUNTY_RANGE; dx <= BOUNTY_RANGE; dx++) {
@@ -92,11 +95,22 @@ export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | 
     }
   }
   const b = found.length ? (() => {
-    const f = pick(stream(c.world.S, 'bounty', s.id, 'week:' + week), found);
+    const r = stream(c.world.S, 'bounty', s.id, 'week:' + week);
+    const f = kinds ? (() => { const k = pick(r, [...new Set(found.map((o) => o.def.id))].sort()); return pick(r, found.filter((o) => o.def.id === k)); })() : pick(r, found);
     return { settlement: s.id, week, lair: f.lair, creature: f.def, x: f.x, y: f.y, reward: BOUNTY_BASE + BOUNTY_PER_DANGER * f.def.danger };
   })() : null;
   m.set(key, b);
   return b;
+}
+
+/** Version 44 (round 17, #80): a bounty is met by any of the named kind killed near its lair (within twice a creature's
+ * roam), on or after the bounty's week. Kills are kept on the player (`slain`), and the one that pays is used up. */
+export const QUARRY_V = 44, QUARRY_NEAR = 2 * ROAM_MAX;
+type Kill = [kind: string, x: number, y: number, day: number];
+type Slain = GameContext['player'] & { slain?: Kill[] };
+/** The kill that meets a bounty, as an index into `slain`, or -1. */
+function killFor(c: GameContext, b: Bounty): number {
+  return ((c.player as Slain).slain ?? []).findIndex(([k, x, y, d]) => k === b.creature.id && d >= b.week * 7 && Math.max(Math.abs(x - b.x), Math.abs(y - b.y)) <= QUARRY_NEAR);
 }
 
 /** Version 36: the bounty a player was last told of, noted on them: its lair, and who pays it and where. */
@@ -328,7 +342,7 @@ function poster(c: GameContext): { a: Actor; B: Resolved<BountyDef>; s: Settleme
 }
 
 const whyOf = (b: Bounty) => 'bounty ' + b.settlement + ' week ' + b.week;
-const killedFor = (c: GameContext, b: Bounty) => ((c.player as Slayer).slew?.[b.lair] ?? -Infinity) >= b.week * 7;
+const killedFor = (c: GameContext, b: Bounty) => c.version >= QUARRY_V ? killFor(c, b) >= 0 : ((c.player as Slayer).slew?.[b.lair] ?? -Infinity) >= b.week * 7;
 
 function bounties(c: GameContext): Line[] {
   if (!on(c)) return say('Nobody here is offering bounties.');
@@ -349,7 +363,7 @@ function bounties(c: GameContext): Line[] {
   if (killedFor(c, b)) out.push({ t: 'dim', s: 'You have already killed it. Type collect bounty.' });
   else if (!c.creatures.individuals(b.lair, b.creature, c.clock.now()).length) out.push({ t: 'dim', s: 'It seems someone has already dealt with it. There will be another next week.' });
   else {
-    out.push({ t: 'dim', s: 'Kill it, come back here and type collect bounty.' });
+    out.push({ t: 'dim', s: c.version >= QUARRY_V ? fill(phraseOf(c, 'bounty.any') ?? 'Kill it, come back here and type collect bounty.', { creature: b.creature.word }) : 'Kill it, come back here and type collect bounty.' });
     // version 36: what you were told is noted on you, so travel can take you to the lair and back again
     if (c.version >= HUNT_V) (c.player as Hunter).hunt = { s: s.id, week, lair: b.lair, word: b.creature.word, x: b.x, y: b.y, at: c.key(), who: a.name };
   }
@@ -369,6 +383,7 @@ function collect(c: GameContext): Line[] {
     if (!b || c.store.paidOnce('faucet:bounty', acct, whyOf(b))) continue;
     if (!killedFor(c, b)) { if (w === week) open = b; continue; }
     ensureLife(c);
+    if (c.version >= QUARRY_V) (c.player as Slain).slain!.splice(killFor(c, b), 1);
     pay(c, 'faucet:bounty', acct, b.reward, cur, whyOf(b), 'world');
     like(c, a.id, 3);
     recordDeed(c, 'bounty', b.creature.word);
@@ -389,6 +404,12 @@ function slewIt(c: GameContext, k: Creature): Line[] {
   slew[k.lair] = today(c);
   const keys = Object.keys(slew);
   if (keys.length > SLEW_LIMIT) for (const old of keys.slice(0, keys.length - SLEW_LIMIT)) delete slew[old];
+  if (c.version >= QUARRY_V && k.at) {
+    const [x, y] = k.at.split(',').map(Number) as [number, number];
+    const slain = ((p as Slain).slain ??= []);
+    slain.push([k.def.id, x, y, today(c)]);
+    if (slain.length > SLEW_LIMIT) slain.splice(0, slain.length - SLEW_LIMIT);
+  }
   return [];
 }
 killHooks.push(slewIt);
