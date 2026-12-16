@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 35,
+  "description": "Verbs of a household (generator v35): courting, marriage, children, foundlings and an heir.",
+  "entries": [
+    {
+      "id": "woo",
+      "words": [
+        "woo",
+        "flirt",
+        "flirt with",
+        "woo the",
+        "spend time with",
+        "go walking with",
+        "sweet talk"
+      ],
+      "args": "text",
+      "help": "woo (spend time with the person here; court them over a few days)"
+    },
+    {
+      "id": "marry",
+      "words": [
+        "marry",
+        "wed",
+        "marry me",
+        "ask to marry",
+        "ask for their hand",
+        "get married",
+        "propose marriage"
+      ],
+      "args": "text",
+      "help": "marry (ask the person here to marry you, once they like you and you have courted them)"
+    },
+    {
+      "id": "family",
+      "words": [
+        "family",
+        "household",
+        "my family",
+        "spouse",
+        "children",
+        "my children",
+        "kids"
+      ],
+      "args": "none",
+      "help": "family (who is in your household, and who is your heir)"
+    },
+    {
+      "id": "heir",
+      "words": [
+        "heir",
+        "name heir",
+        "name my heir",
+        "make heir",
+        "choose heir"
+      ],
+      "args": "text",
+      "help": "heir <child> (name the child who takes up your life at its end)"
+    },
+    {
+      "id": "adopt",
+      "words": [
+        "adopt",
+        "take in",
+        "adopt the child",
+        "take in the foundling",
+        "adopt foundling",
+        "foster"
+      ],
+      "args": "none",
+      "help": "adopt (take in a town's foundling, if you have a home or a spouse)"
+    }
+  ]
+}

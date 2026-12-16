@@ -157,6 +157,9 @@ function wakePlace(c: GameContext, wake: string): [number, number, number] {
 }
 
 /** Death: the place's genre picks the model; every model leaves a mark on the world. */
+/** Generator v35: what a death takes besides the grave: a share of every currency carried, and of practice. */
+export const DEATH_V = 35, DEATH_TOLL = 0.2, DEATH_RUST = 0.1;
+
 export function die(c: GameContext, cause: string): Line[] {
   const p = c.player, [x, y, z] = c.pos(), here = c.key();
   const genre = z === 0 ? c.world.room(x, y, z).genre ?? 'wild' : 'wild';
@@ -187,6 +190,20 @@ export function die(c: GameContext, cause: string): Line[] {
     const cur = localCurrency(c, genre), acct = playerAccount(p.id);
     const owed = Math.min(D.debt, c.store.balance(acct, cur));
     if (owed > 0 && pay(c, acct, 'sink:healers', owed, cur, 'healing after death')) out.push({ t: 'dim', s: 'The ' + (c.registry.get<GenreDef>('genres', genre)?.costumes.healer ?? 'healer') + ' took ' + money(owed, cur) + ' for bringing you back.' });
+  }
+  // generator v35: death costs more. The healers take a share of every coin you carry, and some of what you
+  // practised is gone from your hands (practice, never what your origin and way gave you).
+  if (c.version >= DEATH_V) {
+    const acct = playerAccount(p.id);
+    let took = 0;
+    for (const [k, v] of Object.entries(c.store.purse(acct))) {
+      const n = Math.floor(v * DEATH_TOLL);
+      if (n > 0 && pay(c, acct, 'sink:healers', n, k, 'healing after death')) took++;
+    }
+    let rust = 0;
+    for (const [k, v] of Object.entries(p.skills ?? {})) { const n = Math.floor(v * (1 - DEATH_RUST)); if (n < v) { p.skills![k] = n; rust++; } }
+    if (took) out.push({ t: 'dim', s: 'Bringing you back cost a fifth of every purse you carried.' });
+    if (rust) out.push({ t: 'dim', s: 'Some of what you had practised is gone from your hands.' });
   }
   const to = wakePlace(c, D.wake);
   p.pos = to;

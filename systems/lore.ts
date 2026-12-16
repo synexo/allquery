@@ -37,6 +37,8 @@ import { rulerNow, toppled } from './throne.js';
 import { worldDay } from '../engine/calendar.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import { journalAdd } from '../engine/life.js';
+import { practise as practiseSkill, skillLevel } from '../engine/body.js';
+import { QUALITY_V, qualityOf } from '../engine/quality.js';
 import { cap, compass, list } from '../engine/text.js';
 import { int, pick, stream } from '../engine/streams.js';
 
@@ -194,7 +196,7 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
 }
-interface Work { form: string; about: string; by: string; day: number }
+interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string }
 /** Works players made here (newest last). */
 const madeWorks = (c: GameContext, key: string) => c.store.propsOf('works:' + key).filter(([k]) => k.startsWith('w:')).map(([k, v]) => ({ id: k.slice(2), ...(v as Work) }));
 const defaced = (c: GameContext, key: string, id: string) => !!c.store.prop('works:' + key, 'defaced:' + id);
@@ -242,7 +244,9 @@ function present(c: GameContext): Line[] {
   if (h.rm.settlement?.square) {
     const w = townWork(c, h);
     if (w) out.push({ t: 'dim', s: defaced(c, h.rm.key, w.id) ? 'Someone has defaced the ' + w.form + ' here.' : w.line });
-    for (const m of madeWorks(c, h.rm.key).slice(-2)) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : cap(c.nameOfPlayer(m.by)) + ' made a ' + m.form + ' here about ' + m.about + '.' });
+    const made = madeWorks(c, h.rm.key);
+    // version 35: masterworks stay on show; other works, the newest two
+    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : (m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: a ' + m.form + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made a ' + m.form + ' here about ' + m.about + '.') });
     for (const f of feastsAt(c, h.rx, h.ry)) if (f.day === today(c) % LORE_YEAR) out.push({ t: 'event', s: 'Today is ' + f.name + '. ' + f.rite });
   }
   return out;
@@ -358,11 +362,33 @@ function compose(c: GameContext, i: Intent): Line[] {
   const about = (m?.[1] ?? 'your travels').trim();
   const chk = checkPlayerText(about, 'carve', c.registry);
   if (!chk.ok) return say(chk.reason);
+  // version 35: a work takes the day, it has a quality, and a masterwork has a name
+  const q35 = c.version >= QUALITY_V;
+  if (q35 && c.player.composedOn === today(c)) return say('You have made a work today already. Rest your hands and come back tomorrow.');
+  const called = q35 ? /\bcalled\s+(.+?)(?=\s+(?:about|of|for)\s|$)/i.exec(i.text)?.[1]?.trim() : undefined;
+  const nameChk = called ? checkPlayerText(called, 'carve', c.registry) : null;
+  if (nameChk && !nameChk.ok) return say(nameChk.reason);
   const n = madeWorks(c, h.rm.key).length;
-  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: 'w:' + c.player.id + ':' + n, value: { form, about: chk.text, by: c.player.id, day: today(c) } });
-  recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
+  const key = 'w:' + c.player.id + ':' + n;
+  const q = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, skillLevel(c.registry, c.player, 'craft')) : undefined;
+  const name = q === 3 ? (nameChk?.ok ? nameChk.text : 'The ' + cap(chk.text.replace(/^(the|a|an)\s+/i, ''))) : undefined;
+  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: key, value: { form, about: chk.text, by: c.player.id, day: today(c), ...(q !== undefined ? { quality: q } : {}), ...(name ? { name } : {}) } });
   c.player.turn += 1;
-  return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + ', and people stop to take it in.' }, ...journalAdd(c, 'art', 'Made a ' + form + ' about ' + chk.text + '.')];
+  if (!q35) {
+    recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
+    return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + ', and people stop to take it in.' }, ...journalAdd(c, 'art', 'Made a ' + form + ' about ' + chk.text + '.')];
+  }
+  c.player.composedOn = today(c);
+  const rose = practiseSkill(c.registry, c.player, 'craft', 2);
+  if (q === 3) {
+    recordDeed(c, 'masterwork', 'a ' + form + ' called ' + name);
+    return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + ', and it is a masterwork. People come from the next street to see it, and they call it ' + name + '.' },
+      ...journalAdd(c, 'masterwork', 'Made a masterwork ' + form + ', ' + name + ', in ' + h.rm.settlement!.name + '.')];
+  }
+  recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
+  return [{ t: 'event', s: 'You make a ' + form + ' about ' + chk.text + '. ' + (q === 2 ? 'It is fine work, and people stop to take it in.' : q === 1 ? 'People stop to take it in.' : 'It is rough, but people are kind about it.') },
+    ...(rose ? [{ t: 'dim' as const, s: 'Your hands are getting surer.' }] : []),
+    ...journalAdd(c, 'art', 'Made a ' + (q === 2 ? 'fine ' : '') + form + ' about ' + chk.text + '.')];
 }
 
 function deface(c: GameContext, i: Intent): Line[] {

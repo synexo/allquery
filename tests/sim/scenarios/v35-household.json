@@ -1,0 +1,13 @@
+{
+  "name": "v35-household",
+  "seed": "moss",
+  "steps": [
+    { "send": "look" },
+    { "send": "family", "expectNot": ["undefined", "{"] },
+    { "send": "woo", "expectNot": ["undefined", "{"] },
+    { "send": "marry", "expectNot": ["undefined", "{"] },
+    { "send": "adopt", "expectNot": ["undefined", "{"] },
+    { "send": "heir", "expectNot": ["undefined", "{"] },
+    { "send": "compose a song called The Long Road", "expectNot": ["undefined", "{"] }
+  ]
+}

@@ -35,6 +35,7 @@ import type { Resolved } from '../engine/packs.js';
 import type { Realm } from '../engine/society.js';
 import type { Actor } from '../engine/world.js';
 import type { SuccessionDef, ThroneStand, ThroneWed } from '../engine/chronicle.js';
+import { CROWN_V } from '../engine/chronicle.js';
 import { SEASON_DAYS, worldDay } from '../engine/calendar.js';
 import { draw } from '../engine/streams.js';
 import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
@@ -236,7 +237,9 @@ function propose(c: GameContext): Line[] {
   recordDeed(c, 'wed-heir', heir + ', heir of ' + R.name);
   return [
     { t: 'event', s: cap(heir) + ', heir to the throne of ' + R.name + ', takes your hands. The court cheers: there will be a wedding.' },
-    { t: 'dim', s: 'When ' + heir + ' is crowned, you will rule beside them as ' + (H.consort ?? 'consort') + '. ' + cap(r.name) + ' still holds the throne.' },
+    R.v >= CROWN_V
+      ? { t: 'dim', s: cap(r.name) + ' gives the crown to the newlyweds. ' + cap(heir) + ' will be crowned today, and you will rule beside them as ' + (H.consort ?? 'consort') + '.' }
+      : { t: 'dim', s: 'When ' + heir + ' is crowned, you will rule beside them as ' + (H.consort ?? 'consort') + '. ' + cap(r.name) + ' still holds the throne.' },
     ...journalAdd(c, 'wed', 'Wed ' + heir + ', heir to the throne of ' + R.name + '.'),
   ];
 }

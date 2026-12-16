@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 183 entries. [All kinds](README.md).
+Kind `paraphrases`: 188 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `paraphrases`: 183 entries. [All kinds](README.md).
 | `packs/paraphrases/v12-armies.json` | v12 | 2 | Paraphrases for armies that march (generator v12). |
 | `packs/paraphrases/v13-holdings.json` | v13 | 6 | Paraphrases for shared homes and freight (generator v13). |
 | `packs/paraphrases/v18-wild.json` | v18 | 1 | Paraphrases for living off the land (version 18). |
+| `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -48,6 +49,7 @@ Kind `paraphrases`: 183 entries. [All kinds](README.md).
 | [abdicate](paraphrases.md#abdicate) |  | v5 |
 | [accept](paraphrases.md#accept) |  | v4 |
 | [account](paraphrases.md#account) |  | v6 |
+| [adopt](paraphrases.md#adopt) |  | v35 |
 | [advance](paraphrases.md#advance) |  | v10 |
 | [age](paraphrases.md#age) |  | v6 |
 | [alias](paraphrases.md#alias) |  | v4 |
@@ -98,6 +100,7 @@ Kind `paraphrases`: 183 entries. [All kinds](README.md).
 | [enlist](paraphrases.md#enlist) |  | v6 |
 | [enter](paraphrases.md#enter) |  | v4 |
 | [examine](paraphrases.md#examine) |  | v4 |
+| [family](paraphrases.md#family) |  | v35 |
 | [feed](paraphrases.md#feed) |  | v5 |
 | [fellows](paraphrases.md#fellows) |  | v7 |
 | [fence](paraphrases.md#fence) |  | v6 |
@@ -118,6 +121,7 @@ Kind `paraphrases`: 183 entries. [All kinds](README.md).
 | [hack](paraphrases.md#hack) |  | v5 |
 | [handover](paraphrases.md#handover) |  | v13 |
 | [harvest](paraphrases.md#harvest) |  | v5 |
+| [heir](paraphrases.md#heir) |  | v35 |
 | [help](paraphrases.md#help) |  | v4 |
 | [hints](paraphrases.md#hints) |  | v4 |
 | [hire](paraphrases.md#hire) |  | v5 |
@@ -147,6 +151,7 @@ Kind `paraphrases`: 183 entries. [All kinds](README.md).
 | [make](paraphrases.md#make) |  | v4 |
 | [map](paraphrases.md#map) |  | v4 |
 | [march](paraphrases.md#march) |  | v12 |
+| [marry](paraphrases.md#marry) |  | v35 |
 | [name](paraphrases.md#name) |  | v4 |
 | [news](paraphrases.md#news) |  | v4 |
 | [offer](paraphrases.md#offer) |  | v5 |
@@ -226,6 +231,7 @@ Kind `paraphrases`: 183 entries. [All kinds](README.md).
 | [wield](paraphrases.md#wield) |  | v4 |
 | [wish](paraphrases.md#wish) |  | v5 |
 | [withdraw](paraphrases.md#withdraw) |  | v6 |
+| [woo](paraphrases.md#woo) |  | v35 |
 | [work](paraphrases.md#work) |  | v4 |
 | [yield](paraphrases.md#yield) |  | v7 |
 
@@ -255,6 +261,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-finance.json`).
 
 - **verb**: [account](verbs.md#account)
 - **phrases**: what do i have in the bank, check my savings, what is in my bank account, how much is my debt, show me my bank balance, how much do i owe the bank
+
+<a id="adopt"></a>
+
+### adopt
+
+Since v35. Pack **core** (`packs/paraphrases/v35-household.json`).
+
+- **verb**: [adopt](verbs.md#adopt)
+- **phrases**: give the orphan a home, take the orphan home, i will raise the child, adopt the orphan, look after the foundling
 
 <a id="advance"></a>
 
@@ -706,6 +721,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 - **verb**: [examine](verbs.md#examine)
 - **phrases**: look closely at the {thing}, inspect that {thing}, study the {thing} carefully, have a closer look at the {thing}, what is this {thing}, describe the {thing}, check out the {thing}, peer at the {thing}, eyeball the {thing}, what does the {thing} look like, tell me about the {thing}, scrutinise the {thing}, look over the {thing}
 
+<a id="family"></a>
+
+### family
+
+Since v35. Pack **core** (`packs/paraphrases/v35-household.json`).
+
+- **verb**: [family](verbs.md#family)
+- **phrases**: who is my family, how are my children, tell me about my spouse, who lives in my house, am i married, do i have kids
+
 <a id="feed"></a>
 
 ### feed
@@ -885,6 +909,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 
 - **verb**: [harvest](verbs.md#harvest)
 - **phrases**: harvest the crop, pick what i grew, bring in the wheat, dig up the potatoes, gather the harvest
+
+<a id="heir"></a>
+
+### heir
+
+Since v35. Pack **core** (`packs/paraphrases/v35-household.json`).
+
+- **verb**: [heir](verbs.md#heir)
+- **phrases**: who inherits, make my child my heir, leave everything to my son, leave everything to my daughter, who takes over when i die, pick an heir
 
 <a id="help"></a>
 
@@ -1146,6 +1179,15 @@ Since v12. Pack **armies** (`packs/paraphrases/v12-armies.json`).
 
 - **verb**: [march](verbs.md#march)
 - **phrases**: go with the soldiers, join the column, travel with the army to the battle, sign up and march with them, walk with the troops, i want to march to war
+
+<a id="marry"></a>
+
+### marry
+
+Since v35. Pack **core** (`packs/paraphrases/v35-household.json`).
+
+- **verb**: [marry](verbs.md#marry)
+- **phrases**: will you marry me, ask {person} to be my wife, ask {person} to be my husband, i want to marry {person}, let's get married, propose to {person}
 
 <a id="name"></a>
 
@@ -1857,6 +1899,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-finance.json`).
 
 - **verb**: [withdraw](verbs.md#withdraw)
 - **phrases**: get my money out of the bank, take my savings, take money out of the bank, collect what the bank holds, i want my coins back from the bank, take out my savings from the bank
+
+<a id="woo"></a>
+
+### woo
+
+Since v35. Pack **core** (`packs/paraphrases/v35-household.json`).
+
+- **verb**: [woo](verbs.md#woo)
+- **phrases**: court {person}, i want to court them, take them for a walk, charm {person}, try to win their heart, ask {person} out, spend the afternoon with {person}
 
 <a id="work"></a>
 

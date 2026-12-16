@@ -3,6 +3,27 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v35
+
+Destinies made possible (the step before round 11): each of the six destinies (Power, Skill, Lineage, Wealth, Renown,
+Artistry) worked out on paper against a week of play (~5,000 turns, ~35 game days), and the rules changed where one
+couldn't fit.
+
+- **Coin is coin** (engine/economy.ts, `COIN_V`): a player short of the local coin pays with the rest of their purse,
+  foreign coin changed at `EXCHANGE` (`sink:exchange`, `faucet:exchange`); never between players. `worthIn` counts it.
+- **One lesson a day** from each teacher (systems/town.ts, `LESSON_V`).
+- **Choosings every season and royal weddings that crown the heir** in realms drawn at v35 (engine/chronicle.ts,
+  `CROWN_V`): a chosen ruler's term is a season; `wed:<n>` ends reign n that day and crowns the heir with the player
+  as consort.
+- **Death costs more** (engine/life.ts, `DEATH_V`): besides the grave and the healer's fee, a fifth of every currency
+  carried and a tenth of practice.
+- **Households** (systems/household.ts): `woo`, `marry`, children born and grown in weeks, `adopt` a town's foundling,
+  `heir` names who takes up your life at its end (systems/aging.ts reads it); the spouse and children are props on the
+  person, seen by anyone who meets them; `marry` and `adopt` are deeds people talk about.
+- **Quality** (engine/quality.ts): made things and works of art come out rough, plain, fine or a masterwork from skill
+  and a roll; better things sell for more; a work of art takes the day and practises making; a masterwork in a town
+  square is named (`compose a statue called <name> about <topic>`), stays on show and is a `masterwork` deed.
+
 ## Generator v34
 
 Fewer steps, fewer loops (sample review, round 10): Joseph's first aim, less walking for a player who only taps, and

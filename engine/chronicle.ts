@@ -57,6 +57,11 @@ export interface ThroneWed { day: number; by: string }
 /** How a government chooses its ruler (the honours pack, generator v10). */
 export interface SuccessionDef { id: string; succession: 'heredity' | 'election' | 'council' | 'acclaim'; term?: number; [k: string]: unknown }
 /** What an incumbent brings to a choosing, before luck: 4 plus up to 8. */
+/**
+ * Generator v35, realms drawn at v35 or later: a chosen ruler's term is a season (a choosing every season), and a
+ * royal wedding crowns the heir that day, with the player who wed them ruling beside them.
+ */
+export const CROWN_V = 35;
 export const INCUMBENT_BASE = 4, INCUMBENT_SPREAD = 8, CANDIDATE_LUCK = 4;
 export interface Outbreak { id: string; disease: Resolved<DiseaseDef>; realm: string; origin: [number, number]; start: number }
 export interface HistoryEntry { realm: string; day: number; kind: 'crowned' | 'fell' | 'war' | 'peace' | 'outbreak'; text: string; key: string }
@@ -97,7 +102,8 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
   /** Days between choosings for a chosen ruler, or 0 for a hereditary throne. */
   function termDays(R: Realm): number {
     const H = successionOf(R);
-    return H && H.succession !== 'heredity' ? Math.max(1, H.term ?? 2) * YEAR_DAYS : 0;
+    if (!H || H.succession === 'heredity') return 0;
+    return R.v >= CROWN_V ? SEASON_DAYS : Math.max(1, H.term ?? 2) * YEAR_DAYS;
   }
   /** The day of choosing number k (k may be negative: those before the world's first day). */
   function electionDay(R: Realm, k: number): number {
@@ -171,6 +177,13 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
       if (w && !(fallsHere && f!.day < w.day)) {
         if (day < w.day) return { ...cur, to: w.day };
         cur = elected(cur.n + 1, w);
+        continue;
+      }
+      // version 35: a royal wedding crowns the heir that day (unless the reign fell first)
+      const wd = R.v >= CROWN_V ? ev.get('wed:' + cur.n) as ThroneWed | undefined : undefined;
+      if (wd && wd.day > cur.from && wd.day < cur.to && !(fallsHere && f!.day <= wd.day) && cur.how !== 'elected' && !cur.player) {
+        if (day < wd.day) return { ...cur, to: wd.day };
+        cur = { ...ruler(R, cur.n + 1, wd.day), how: 'heir', consort: wd.by };
         continue;
       }
       if (fallsHere && f) {

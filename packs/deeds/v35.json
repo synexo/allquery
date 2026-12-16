@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "core",
+  "kind": "deeds",
+  "since": 35,
+  "description": "Deeds of households and art (generator v35): people talk about weddings, children taken in and masterworks.",
+  "entries": [
+    {
+      "id": "marry",
+      "values": {
+        "loyalty": 1
+      },
+      "verbs": [
+        "married",
+        "wed"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}, and the feast lasted three days"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "adopt",
+      "values": {
+        "generosity": 1
+      },
+      "verbs": [
+        "took in",
+        "gave a home to"
+      ],
+      "sizes": [
+        "{what}, a foundling",
+        "{what}, a foundling nobody else would take"
+      ],
+      "spreads": true
+    },
+    {
+      "id": "masterwork",
+      "values": {
+        "generosity": 2
+      },
+      "verbs": [
+        "made",
+        "created"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}, the finest anyone has seen"
+      ],
+      "spreads": true
+    }
+  ]
+}

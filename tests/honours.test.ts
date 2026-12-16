@@ -27,7 +27,7 @@ type Me = { honours?: Record<string, number>; trades?: Record<string, number>; w
 /** Stand at the court of a realm whose government passes the throne the way asked, trying seeds until one has one. */
 function courtOf(want: (H: HonourDef) => boolean, ok: (c: Ctx, R: Realm) => boolean = () => true): { game: Game; clock: ReturnType<typeof newGame>['clock']; R: Realm; H: HonourDef } {
   for (let s = 0; s < 40; s++) {
-    const r = newGame('honours-' + s);
+    const r = newGame('honours-' + s, { fixedVersion: 34 }); // v35 makes choosings seasonal and a wedding crown at once (tests/round35.test.ts)
     play(r.game, ['look']);
     const g = r.game, c = ctxOf(g), W = g.world, [sx, sy] = W.start(), [rx, ry] = W.regionCoords(sx, sy);
     const R0 = W.society.realmOf(rx, ry);
@@ -146,8 +146,8 @@ describe('chosen rulers', () => {
     expect([r.player, r.how, r.from, r.to]).toEqual([c.player.id, 'elected', nx.day, c.chronicle.electionDay(R, nx.k + 1)]);
     expect(c.player.rules).toBe(R.id);
     expect(breakLaw(c, 'steal')).toEqual([]);
-    game.worldTick(true);
-    expect(c.chronicle.recorded(c.store, R.id).map((h) => h.text).join('\n')).toContain('was chosen');
+    // a game held at one version pins nothing, so read the chronicle's events (what the world tick writes) directly
+    expect(c.chronicle.events(R, nx.day, nx.day, c.store).map((h) => h.text).join('\n')).toContain('was chosen');
     // the term runs out at the next choosing
     clock.set(WORLD_EPOCH_MS + (c.chronicle.electionDay(R, nx.k + 1) + 1) * day());
     expect(play(game, ['wait']).join('\n')).toContain('Your time as ruler of ' + R.name + ' is over');

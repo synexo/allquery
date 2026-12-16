@@ -21,8 +21,10 @@ import type { Actor, Thing } from '../engine/world.js';
 import { ensureLife, journalAdd, vowed } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { worldDay } from '../engine/calendar.js';
+import { QUALITY_PRICE, QUALITY_V } from '../engine/quality.js';
 import { whereabouts } from '../engine/schedule.js';
-import { actorAccount, localCurrency, money, pay, playerAccount, prices, scarcity, worth } from '../engine/economy.js';
+import { actorAccount, COIN_V, EXCHANGE, localCurrency, money, pay, playerAccount, prices, scarcity, worth, worthIn } from '../engine/economy.js';
+export { EXCHANGE };
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, list, step } from '../engine/text.js';
@@ -53,6 +55,8 @@ export function provisionsOf(c: GameContext, genre: string | undefined, shop: st
 }
 export const TRAIN_FEE = 12;
 export const SKILL_FEE = 5;
+/** Generator v35: one lesson a day from each teacher. */
+export const LESSON_V = 35;
 
 export function shopOf(c: GameContext, a: Actor | null): ShopDef | null {
   if (!a?.person || !v3(c)) return null;
@@ -176,10 +180,11 @@ function wares(c: GameContext): Line[] {
 }
 
 /** Foreign money is taken at a loss: a quarter more of it than the local price. */
-export const EXCHANGE = 1.25;
 export function tenderFor(c: GameContext, price: number, cur: string): { amount: number; cur: string } | null {
   const purse = c.store.purse(playerAccount(c.player.id));
   if ((purse[cur] ?? 0) >= price) return { amount: price, cur };
+  // version 35: coin is coin; pay() changes the rest
+  if (c.version >= COIN_V) return worthIn(c, playerAccount(c.player.id), cur) >= price ? { amount: price, cur } : null;
   for (const [k, n] of Object.entries(purse).sort()) { const need = Math.ceil(price * EXCHANGE); if (k !== cur && n >= need) return { amount: need, cur: k }; }
   return null;
 }
@@ -244,7 +249,9 @@ function sell(c: GameContext, i: Intent): Line[] {
   }
   const bonus = skillLevel(c.registry, c.player, 'trade');
   const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
-  const price = Math.floor(full * margin);
+  // version 35: better made things fetch more (engine/quality.ts)
+  const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
+  const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
   if (price <= 0) return say(a.name + ' turns the ' + o.name + ' over. "Not worth anything to me."');
   if (till(c, a, S, cur) < price) return say(a.name + ' would buy it, but hasn\'t the money this week.');
   if (!c.transfer(o.id, c.invKey, 'shop:' + a.id)) return say('It is gone.');
@@ -311,9 +318,13 @@ function train(c: GameContext, i: Intent): Line[] {
   }
   const sk = skills.find((s) => s === w || c.registry.require<SkillDef>('skills', s).word.startsWith(w));
   if (!sk) return say(a.name + ' can\'t teach you that.');
+  // version 35: a lesson takes the afternoon, so one a day from each teacher
+  const day = Math.floor(worldDay(c.clock.now()));
+  if (c.version >= LESSON_V && (p.lessons ?? {})[a.id] === day) return say(a.name + ' has given you a lesson today. "Practise what I showed you, and come back tomorrow."', 'npc');
   const fee = tenderFor(c, SKILL_FEE, cur);
   if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'lesson ' + sk)) return say('A lesson costs ' + money(SKILL_FEE, cur) + ', and you haven\'t got it.');
   const rose = practise(c.registry, p, sk, 4);
+  if (c.version >= LESSON_V) (p.lessons ??= {})[a.id] = day;
   c.player.turn += 2;
   return say('You practise ' + c.registry.require<SkillDef>('skills', sk).word + ' with ' + a.name + '.' + (rose ? ' You feel the difference.' : ''));
 }

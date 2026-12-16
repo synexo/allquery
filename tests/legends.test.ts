@@ -105,12 +105,13 @@ describe('prophecy', () => {
         for (let h = 0; h < 8 && !c.actorHere(); h++) clock.advance(realMsFor(180));
         if (!c.actorHere()) continue;
         found = true;
-        const before = c.store.balance(playerAccount(game.player.id), 'coin');
+        const worth = () => Object.values(c.store.purse(playerAccount(game.player.id))).reduce((a, b) => a + b, 0);
+        const before = worth();
         const a = play(game, ['prophecy']);
         if (/holds out a hand/.test(a.join(' '))) break;
         expect(a.join('\n')).toMatch(/"/);
         expect(play(game, ['prophecy']).slice(1)).toEqual(a.slice(1));
-        expect(c.store.balance(playerAccount(game.player.id), 'coin')).toBeLessThan(before);
+        expect(worth()).toBeLessThan(before);
         break;
       }
     }
