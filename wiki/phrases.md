@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 158 entries. [All kinds](README.md).
+Kind `phrases`: 162 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -24,6 +24,7 @@ Kind `phrases`: 158 entries. [All kinds](README.md).
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
+| `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
@@ -52,6 +53,7 @@ Kind `phrases`: 158 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [affliction.passes](phrases.md#affliction-passes) |  | v44 |
 | [aim.dropped](phrases.md#aim-dropped) |  | v43 |
 | [aim.escort](phrases.md#aim-escort) |  | v27 |
 | [aim.home](phrases.md#aim-home) |  | v26 |
@@ -76,6 +78,7 @@ Kind `phrases`: 158 entries. [All kinds](README.md).
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [death.skill](phrases.md#death-skill) |  | v44 |
 | [destiny.other](phrases.md#destiny-other) |  | v44 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
@@ -117,6 +120,8 @@ Kind `phrases`: 158 entries. [All kinds](README.md).
 | [follow.light](phrases.md#follow-light) |  | v28 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
+| [grave.own](phrases.md#grave-own) |  | v44 |
+| [grave.yours](phrases.md#grave-yours) |  | v44 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
@@ -210,6 +215,14 @@ Kind `phrases`: 158 entries. [All kinds](README.md).
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
 | [wound.some](phrases.md#wound-some) |  | v27 |
+
+<a id="affliction-passes"></a>
+
+### affliction.passes
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: The {kind} of {word} will pass {when}.
 
 <a id="aim-dropped"></a>
 
@@ -402,6 +415,14 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="death-skill"></a>
+
+### death.skill
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: Your skill at {skill} falls to {n}.
 
 <a id="destiny-other"></a>
 
@@ -730,6 +751,22 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: You walk out from under the cloud, into open sky.
+
+<a id="grave-own"></a>
+
+### grave.own
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: It is your own grave, where you fell.
+
+<a id="grave-yours"></a>
+
+### grave.yours
+
+Since v44. Pack **core** (`packs/text/grave-v44.json`).
+
+- **options**: Your grave is here, with what you carried. You could try: {cmd}.
 
 <a id="greet-rank"></a>
 

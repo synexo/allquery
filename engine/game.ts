@@ -43,7 +43,7 @@ export const QUIET_V = 32;
 export const TIDY_V = 31;
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
-import { clampBody, limits, REVIVE_V, stats as lifeStats } from './life.js';
+import { clampBody, GRAVE_V, limits, ownGrave, REVIVE_V, stats as lifeStats } from './life.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -576,7 +576,7 @@ export function createGame(save: Save, opts: GameOptions) {
       const loose = version >= SCENERY_V ? objs.filter((o) => o.portable) : objs, fixed = version >= SCENERY_V ? objs.filter((o) => !o.portable) : [];
       if (loose.length) L.push({ t: 'text', s: 'You notice ' + things(loose) + '.' });
       if (fixed.length) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
-      for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: 'In the ' + o.name + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
+      for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: (version >= GRAVE_V && ownGrave(ctx, o) ? 'In your grave' : 'In the ' + o.name) + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
     }
     if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []));
     for (const c of store.carvings(k)) L.push({ t: 'dim', s: 'Carved here: "' + c.text + '"' + (c.by === player.id ? ' (your carving)' : '') });

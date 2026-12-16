@@ -13,7 +13,8 @@ import type { Thing } from './world.js';
 import type { CreatureDef } from './types.js';
 import type { CounterDef, CurseDef, SourceDef } from './powers.js';
 import { statsOf } from './body.js';
-import { clampBody, protections } from './life.js';
+import { clampBody, GRAVE_V, phraseOf, protections } from './life.js';
+import { fill } from './text.js';
 import { realMsFor } from './clock.js';
 
 export const v5 = (c: GameContext) => c.version >= 5;
@@ -112,6 +113,8 @@ export function afflict(c: GameContext, id: string): Line[] {
   if (!C) return [];
   (c.player.afflictions ??= {})[id] = c.clock.now() + realMsFor(C.days * 24 * 60);
   clampBody(c); // a curse that weakens lowers the most hp at once
+  // version 44 (round 17, #95): a blessing or curse says when it will pass, so a stat it raises isn't taken for good
+  if (c.version >= GRAVE_V) return [{ t: 'text', s: C.text }, { t: 'dim', s: fill(phraseOf(c, 'affliction.passes') ?? 'The {kind} of {word} will pass {when}.', { kind: C.kind === 'blessing' ? 'blessing' : 'curse', word: C.word, when: C.days <= 1 ? 'within a day' : 'in ' + Math.round(C.days) + ' days' }) }];
   return [{ t: 'text', s: C.text }];
 }
 

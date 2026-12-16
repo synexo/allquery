@@ -854,6 +854,16 @@ Read it all before changing anything. When you learn something the next session 
 - **Kinds first**: a town in a region drawn at v44 or later picks a kind of quarry, then one of its lairs (the town's
   version, not the player's, so everyone is told the same).
 
+## How the world works (stage 44, generator v44: what a death leaves)
+
+- **Version gate**: `GRAVE_V` (engine/life.ts); games at v44 or later. The pack is four phrases (`grave.yours`,
+  `grave.own`, `death.skill`, `affliction.passes`).
+- **Your grave** (`ownGrave`, by its `of` prop): the room says "In your grave", examine says it is yours, and a
+  `readyHooks` offer in systems/survival.ts takes back what is in it (`take all from grave`) while it holds anything.
+- **Taking from a container** (`take` in systems/core.ts): words after `from` name the container; only what is in it is
+  taken, and `take from X` with nothing before it takes all.
+- **What death took**: each skill whose level fell is said with its new level. A blessing or curse says when it passes.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1082,6 +1092,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Slung weapons, the curfew's warning, a way to settle a fine | `tests/fines44.test.ts` | you add a law, a fine, or anything that refuses a player over one |
 | Food where you are: eating what lies here, gathering before searching, shut shops | `tests/feed45.test.ts` | you change what a hungry player is offered, or add a wild food or a way to find one |
 | Bounties met by any of the kind, kinds before lairs | `tests/quarry46.test.ts` | you change what a bounty asks, what counts as its kill, or how its quarry is picked |
+| Your grave named and offered back, taking from a container, skills death took, blessings that pass | `tests/grave47.test.ts` | you change death, graves, taking from containers, or blessings and curses |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

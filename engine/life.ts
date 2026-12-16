@@ -13,7 +13,7 @@ import type { GameContext } from './game.js';
 import type { Line } from './systems.js';
 import type { Thing } from './world.js';
 import type { BundleDef, DeathDef, KindDef, MilestoneDef, VowDef, GenreDef } from './types.js';
-import { freshBody, statsOf, maxHp, maxStamina, maxFocus, selfTags, type Body } from './body.js';
+import { freshBody, statsOf, maxHp, maxStamina, maxFocus, selfTags, skillLevel, type Body } from './body.js';
 import { pick } from './streams.js';
 import { fill } from './text.js';
 import { perilHooks } from './next.js';
@@ -178,6 +178,12 @@ function wakePlace(c: GameContext, wake: string): [number, number, number] {
 /** Death: the place's genre picks the model; every model leaves a mark on the world. */
 /** Generator v35: what a death takes besides the grave: a share of every currency carried, and of practice. */
 export const DEATH_V = 35, DEATH_TOLL = 0.2, DEATH_RUST = 0.1;
+/** Version 44 (round 17, #94 and #95): what a death leaves is named. Your own grave is called yours and offered back
+ * when you stand at it, death says which skills it took and to what, and a blessing or curse says when it will pass. */
+export const GRAVE_V = 44;
+export const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
+/** The player's own grave, by its `of` prop. */
+export const ownGrave = (c: GameContext, o: { id: string; kind: string }) => o.kind === 'grave' && c.store.prop(o.id, 'of') === c.player.id;
 
 export function die(c: GameContext, cause: string): Line[] {
   const p = c.player, [x, y, z] = c.pos(), here = c.key();
@@ -220,9 +226,19 @@ export function die(c: GameContext, cause: string): Line[] {
       if (n > 0 && pay(c, acct, 'sink:healers', n, k, 'healing after death')) took++;
     }
     let rust = 0;
-    for (const [k, v] of Object.entries(p.skills ?? {})) { const n = Math.floor(v * (1 - DEATH_RUST)); if (n < v) { p.skills![k] = n; rust++; } }
+    const fell: string[] = [];
+    for (const [k, v] of Object.entries(p.skills ?? {})) {
+      const n = Math.floor(v * (1 - DEATH_RUST));
+      if (n >= v) continue;
+      const was = skillLevel(c.registry, p, k);
+      p.skills![k] = n; rust++;
+      const now = skillLevel(c.registry, p, k);
+      if (now < was) fell.push(fill(phraseOf(c, 'death.skill') ?? 'Your skill at {skill} falls to {n}.', { skill: c.registry.get<{ id: string; word?: string }>('skills', k)?.word ?? k, n: String(now) }));
+    }
     if (took) out.push({ t: 'dim', s: 'Bringing you back cost a fifth of every purse you carried.' });
-    if (rust) out.push({ t: 'dim', s: 'Some of what you had practised is gone from your hands.' });
+    // version 44: which skills fell, and to what (round 17: craft fell after nine deaths and was never shown)
+    if (rust && c.version >= GRAVE_V && fell.length) out.push({ t: 'dim', s: 'Some of what you had practised is gone from your hands. ' + fell.join(' ') });
+    else if (rust) out.push({ t: 'dim', s: 'Some of what you had practised is gone from your hands.' });
   }
   const s = statsOf(c.registry, p);
   const woken = () => { p.body = { ...freshBody(s), hp: Math.max(1, Math.floor(maxHp(s) / 2)), hunger: 40, thirst: 40, stamina: Math.floor(maxStamina(s) / 2), focus: Math.floor(maxFocus(s) / 2) }; };

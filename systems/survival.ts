@@ -13,9 +13,9 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { SeasonDef, HistoryDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
-import { ensureLife, hurt, heal, limits, protections, journalAdd, stats, vowed } from '../engine/life.js';
+import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
-import { an, cap, compass, list, theWord } from '../engine/text.js';
+import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, spare, type Offer } from '../engine/next.js';
 import { wayFor } from '../engine/game.js';
@@ -542,6 +542,15 @@ readyHooks.push((c) => {
   if (!dry) return null;
   const cmd = 'fill ' + call(c, dry);
   return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + dry.name).replace('{cmd}', cmd) };
+});
+
+// version 44 (round 17, #94): standing at your own grave with things still in it, take them back
+readyHooks.push((c) => {
+  if (c.version < GRAVE_V || beset(c)) return null;
+  const g = c.roomThings(c.key()).find((o) => ownGrave(c, o) && c.contentsOf(o).length);
+  if (!g) return null;
+  const cmd = 'take all from ' + call(c, g);
+  return { cmd, say: fill(phraseOf(c, 'grave.yours') ?? 'Your grave is here, with what you carried. You could try: {cmd}.', { cmd }) };
 });
 
 export { journalAdd };

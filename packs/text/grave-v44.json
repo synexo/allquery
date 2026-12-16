@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}).",
+  "entries": [
+    { "id": "grave.yours", "options": ["Your grave is here, with what you carried. You could try: {cmd}."] },
+    { "id": "grave.own", "options": ["It is your own grave, where you fell."] },
+    { "id": "death.skill", "options": ["Your skill at {skill} falls to {n}."] },
+    { "id": "affliction.passes", "options": ["The {kind} of {word} will pass {when}."] }
+  ]
+}

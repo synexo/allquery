@@ -12,6 +12,7 @@ import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.j
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { wayOn } from '../engine/guide.js';
 import { NEXT_V } from '../engine/next.js';
+import { GRAVE_V, ownGrave, phraseOf } from '../engine/life.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import type { ScopeItem } from '../engine/game.js';
 import type { Thing, Actor } from '../engine/world.js';
@@ -61,6 +62,7 @@ function examineThing(c: GameContext, words: string[]): Line[] {
       else t += ' It is closed.';
     }
     if (o.readable) t += ' There is writing on it.';
+    if (c.version >= GRAVE_V && ownGrave(c, o)) t += ' ' + (phraseOf(c, 'grave.own') ?? 'It is your own grave.');
     // version 35: how well it was made (engine/quality.ts)
     const qv = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
     if (qv !== undefined) t += qv === 3 ? ' It is a masterwork.' : qv === 2 ? ' It is fine work.' : qv === 0 ? ' It is rough work.' : ' It is plain, honest work.';
@@ -322,8 +324,21 @@ export const coreSystem: System = {
     climb: (c) => c.move('u'),
     enter: (c) => c.move('d'),
     take: (c, i) => {
-      const pool = c.scope().filter((s) => s.where !== 'inv');
-      const r = c.resolve(i.object, pool);
+      // version 44: "take all from grave" takes only what is in the grave (round 17: it took everything in the room)
+      const from = c.version >= GRAVE_V ? i.object.indexOf('from') : -1;
+      let pool = c.scope().filter((s) => s.where !== 'inv'), words = i.object;
+      if (from >= 0) {
+        const box = c.resolve(i.object.slice(from + 1), pool.filter((s) => s.o.container && s.where !== 'in'));
+        if ('err' in box) return say('text', box.err);
+        if (box.list.length !== 1) return say('text', 'Take from which: ' + things(box.list.map((s) => s.o)) + '?');
+        const b = box.list[0]!.o;
+        if (!c.isOpen(b)) return say('text', 'The ' + b.name + ' is closed.');
+        pool = pool.filter((s) => s.parent?.id === b.id);
+        words = i.object.slice(0, from);
+        if (!pool.length) return say('text', 'There is nothing in the ' + b.name + '.');
+        if (!words.length) words = ['all'];
+      }
+      const r = c.resolve(words, pool);
       if ('err' in r) {
         // version 28: what you already carry is said so, not "you see no"
         if (c.version >= 28 && !r.all && /^You see no /.test(r.err)) { const h = c.resolve(i.object, c.scope().filter((s) => s.where === 'inv')); if ('list' in h) return say('text', 'You already have the ' + h.list[0]!.o.name + '.'); }
