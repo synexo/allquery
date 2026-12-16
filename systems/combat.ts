@@ -404,9 +404,9 @@ dangerHooks.push((c) => {
     const at = c.store.prop(k.id, 'angry') === c.player.id;
     if (!at && !(hurt && k.def.behaviour === 'predator')) continue;
     const w = odds(c, k);
-    if (hurt || (w !== null && w < 0.6)) return { cmd: 'flee', keep: true, say: 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
+    if (hurt || (w !== null && w < (c.version >= EVEN_V ? 0.45 : 0.6))) return { cmd: 'flee', keep: true, say: 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
     // a fight you can win, still going: the tap is to keep at it, not to look at the flowers
-    if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: w >= 0.9 ? 'you should win' : 'a fair match, it could hurt you' };
+    if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: oddsNote(c, w) };
   }
   return null;
 });
@@ -417,16 +417,28 @@ nextHooks.push((c) => {
     if (k.def.behaviour === 'tame' || k.def.behaviour === 'curious') continue;
     const w = odds(c, k);
     // game that runs from you is a hunt, offered only when it is surely yours (food, and a hide to sell)
-    if (k.def.behaviour === 'wary') { if (w !== null && w >= 0.9) return { cmd: 'attack ' + k.def.word, note: 'you should win, if it doesn\'t run' }; continue; }
+    if (k.def.behaviour === 'wary') { if (w !== null && w >= (c.version >= EVEN_V ? 0.7 : 0.9)) return { cmd: 'attack ' + k.def.word, note: (w >= 0.9 ? 'you should win' : 'a fair match') + ', if it doesn\'t run' }; continue; }
     // a creature a trouble you took on is about (a cull, someone taken, a thing to recover) is worth a harder fight, said plainly
     const held = (c.player.quests ?? []).some((q) => q.state === 'open' && !q.following && q.creature === k.def.id);
     // too hard even for a trouble taken on: leave it be for a while, rather than be led back to it again and again
     if (held && w !== null && w < 0.3) c.player.parked = [c.key(), c.player.turn];
-    if (w === null || w < (held ? 0.3 : 0.6)) continue;
-    return { cmd: 'attack ' + k.def.word, keep: held, note: w >= 0.9 ? 'you should win' : w >= 0.6 ? 'a fair match, it could hurt you' : 'a hard fight, it could kill you' };
+    // version 34: a fight about even is offered too (Joseph: "suggest if not worse than 50/50"), and says so
+    if (w === null || w < (held ? 0.3 : c.version >= EVEN_V ? 0.5 : 0.6)) continue;
+    return { cmd: 'attack ' + k.def.word, keep: held, note: oddsNote(c, w) };
   }
   return null;
 });
+
+/** Version 34: fights about even are offered as taps too, and the player flees only when the odds are worse than that. */
+export const EVEN_V = 34;
+
+/** The risk said with an offer to fight, from the odds. */
+export function oddsNote(c: GameContext, w: number): string {
+  if (w >= 0.9) return 'you should win';
+  if (w >= 0.6) return 'a fair match, it could hurt you';
+  if (c.version >= EVEN_V && w >= 0.45) return c.world.phrases('fight.even')[0] ?? 'about even, it could go either way';
+  return 'a hard fight, it could kill you';
+}
 
 /** Version 32: "watches you from between the trees" out on open ground loses the trees. */
 function hereLine(c: GameContext, s: string): string {

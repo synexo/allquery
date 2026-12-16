@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 34,
+  "description": "Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so.",
+  "entries": [
+    {
+      "id": "fight.even",
+      "options": [
+        "about even, it could go either way"
+      ]
+    }
+  ]
+}

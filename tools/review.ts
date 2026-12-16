@@ -561,7 +561,8 @@ export const CHECKS: Check[] = [
       for (const t of s.turns) for (const m of t.result.messages) if (m.kind === 'text' && (m.style === 'hint' || m.style === 'suggest' || m.style === 'dim') && /\b(?:try|could|reflection|tip)\b/i.test(m.text) && !tookBare(t, m)) {
         const e = seen.get(m.text) ?? { n: 0, at: s.no(t) }; e.n++; seen.set(m.text, e);
       }
-      const worst = [...seen.entries()].filter(([x]) => !/^You could try: go (?:north|south|east|west|up|down|[nsewud])\b/.test(x)).sort((a, b) => b[1].n - a[1].n)[0];
+      // the way on (a step toward somewhere, or from version 34 the journey there) is a pointer shown where it applies, not a tip
+      const worst = [...seen.entries()].filter(([x]) => !/^You could try: go (?:north|south|east|west|up|down|[nsewud])\b|^You could (?:try: )?travel to /.test(x)).sort((a, b) => b[1].n - a[1].n)[0];
       return worst && worst[1].n > 4 ? [{ check: 'nag', owner: 'game', turn: worst[1].at, count: worst[1].n, say: `"${worst[0].slice(0, 70)}" shows ${worst[1].n} times.` }] : [];
     },
   },
@@ -735,6 +736,21 @@ export const CHECKS: Check[] = [
     },
   },
   {
+    id: 'refused-tap', since: 34, about: 'A command the game itself offered as a tap is never refused when the player taps it.',
+    run(s) {
+      const out: Finding[] = [];
+      for (let i = 1; i < s.turns.length; i++) {
+        const t = s.turns[i]!, offered = s.turns[i - 1]!.result.messages.flatMap((m) => (m.kind === 'text' && m.options ? m.options : [])).map(norm);
+        // (besides the usual fumbles: a purchase the player can't pay for, a journey that can't set off)
+        // (a walk that got some of the way and says why it stopped is a walk, not a refusal)
+        const travel = /^(?:travel|ride|sail|fly)\b/.test(norm(t.input)) && !s.texts(t).some((x) => /^You walk /.test(x));
+        const no = s.texts(t).find((x) => FUMBLE.test(x) || /and you haven't got it/.test(x) || travel && /^You could travel to (?!.* in one go)|^On foot, you can travel only|^The way on isn't clear|^You know of nowhere/.test(x));
+        if (no && offered.includes(norm(t.input))) out.push({ check: 'refused-tap', owner: 'game', turn: s.no(t), count: 1, say: `The game offered "${t.input}" as a tap, then refused it: ${no}` });
+      }
+      return out.length > 2 ? merge(out) : out;
+    },
+  },
+  {
     id: 'retry-refused', since: 8, about: 'A command the game refused is not tried again, word for word, a few turns later in the same place.',
     run(s) {
       let n = 0, at = 0;
@@ -751,7 +767,7 @@ export const CHECKS: Check[] = [
   },
 ];
 
-const WARNING = /[^.!?\n]*(?:You stop short|you step around|warning|careful|danger|bites to the bone|killing|hurts to breathe|skin prickles|radiation)[^.!?\n]*[.!?]?/i;
+const WARNING = /[^.!?\n]*(?:You stop short|you step around|warning|careful|danger|could go either way|could kill you|a fair match|bites to the bone|killing|hurts to breathe|skin prickles|radiation)[^.!?\n]*[.!?]?/i;
 
 /** Every time health falls by a quarter or more in one turn, and the warning, if any, in the two turns before. */
 function hurts(s: Sample): { turn: number; say: string; why: string; warned: string }[] {

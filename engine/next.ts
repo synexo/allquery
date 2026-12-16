@@ -28,6 +28,8 @@ import { isIn } from './schedule.js';
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
 export const NEXT_V = 33;
+/** Version 34: a place a few steps off is offered as one travel, not a step at a time. */
+export const TRAVEL_V = 34;
 /** How many recent commands count as just done. */
 export const RECENT = 6;
 /** Index regions searched for somewhere to head for. */
@@ -156,6 +158,12 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
       if (ok(o)) return o;
     }
   }
+  // version 34: once, a little way in, how the character is doing (health, needs, skills), if they haven't looked
+  if (c.version >= TRAVEL_V && (c.player.turn ?? 0) >= 15 && !(c.player.tally ??= {})['offered-status'] && !(c.player.recent ?? []).includes('status')) {
+    c.player.tally['offered-status'] = c.player.turn;
+    const o = { cmd: 'status', say: 'You haven\'t looked at how you are faring yet. You could try: status.' };
+    if (ok(o)) return o;
+  }
   for (const h of nextHooks) { const o = h(c, last); if (ok(o)) return o; }
   // 3. something here
   const seen = (c.player.looked ??= []);
@@ -236,6 +244,13 @@ function towardSomewhere(c: GameContext): Offer | null {
     const to = (x + D[dir]![0]) + ',' + (y + D[dir]![1]) + ',0';
     if (trail.slice(-6, -1).includes(to)) { gave.push(e.id); if (gave.length > 20) gave.shift(); continue; }
     c.learn([e.id]);
+    // version 34: a place a few steps off is walked to in one go (travel stops for anything worth stopping for), not step by step
+    // (only where a walk can set off toward it, and not again straight after a walk there that couldn't)
+    const tcmd = 'travel to ' + e.name.toLowerCase();
+    if (c.version >= TRAVEL_V && e.d >= 3 && walkable(c, e) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) {
+      const cmd = 'travel to ' + e.name.toLowerCase(), ph = phrase(c, e.type === 'settlement' ? 'next.town' : 'next.place');
+      return { cmd, about: e.id, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: dir, cmd })) : undefined };
+    }
     const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
     // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
     const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
@@ -267,21 +282,85 @@ function way(c: GameContext, dx: number, dy: number): string | null {
   return name(open.reduce((a, d) => (far(d) < far(a) ? d : a)));
 }
 
+/** Version 34: the most rooms a walk on foot looks for places to go (transport's WALK_REACH; engine can't import systems). */
+const WALK_REACH = 24;
+/** Version 34: a known place that travel to will walk toward from here (near enough, known, and a way sets off toward it). */
+function walkable(c: GameContext, e: { id: string; x: number; y: number; d: number }): boolean {
+  const [x, y, z] = c.pos();
+  // (a walk looks for places in this region and the next ones only, as travel to does)
+  return z === 0 && e.d <= WALK_REACH && c.world.places.near(x, y, 1).some((p) => p.id === e.id) && (!!c.player.known?.[e.id] || !!c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists && !!wayToward(c.world, x, y, z, e.x, e.y);
+}
+
+/** Version 34: going round the same few rooms above ground: a journey to a known place out of them, the nearest first. */
+function outOfRound(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos(), last = (c.player.trail ?? []).slice(-16);
+  if (c.version < TRAVEL_V || z !== 0 || last.length < 16 || new Set(last).size > 6) return null;
+  const town = c.world.room(x, y, 0).settlement?.id;
+  for (const e of c.world.places.near(x, y, 1)) {
+    if (!(e.type === 'settlement' || e.type === 'landmark') || e.d < 3 || last.includes(e.x + ',' + e.y + ',0')) continue;
+    if (town && e.type === 'settlement' && c.world.room(e.x, e.y, 0).settlement?.id === town) continue;
+    const cmd = 'travel to ' + e.name.toLowerCase();
+    if (!walkable(c, e) || !parses(c, cmd)) continue;
+    const ph = phrase(c, e.type === 'settlement' ? 'next.town' : 'next.place');
+    return { cmd, about: e.id, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: '', cmd })) : undefined };
+  }
+  return null;
+}
+
+/** Version 34: the player carries a light they can use below ground (a lamp, something lit, or a torch and a way to light it). */
+export function carriesLight(c: GameContext): boolean {
+  const inv = c.inventory(), fire = inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'));
+  return inv.some((o) => o.tags.includes('light-source') || o.tags.includes('lit') || o.tags.includes('fire') || (o.tags.includes('torch') && fire));
+}
+
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 function wander(c: GameContext): Offer | null {
+  const out = outOfRound(c);
+  if (out) return out;
   const [x, y, z] = c.pos(), ex = c.world.exits(x, y, z);
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
-  const open = safer(c, ex, Object.keys(named).filter((d) => ex[d]?.to && !ex[d]!.blocked && !shutHere(c, d)));
+  const raw = Object.keys(named).filter((d) => ex[d]?.to && !ex[d]!.blocked && !shutHere(c, d));
+  let open = safer(c, ex, raw);
   if (!open.length) return null;
+  // version 34: below ground, when the only ways not warned of lead back the way you came, the way on past the warning is
+  // offered (walking in on your guard, you will most likely see what is there in time)
+  if (c.version >= TRAVEL_V && z < 0) {
+    const back = (c.player.trail ?? []).slice(-4);
+    // (and when the last turns have gone round the same few rooms, the way past a warning, or else back out; a warned
+    // way that is itself part of the round is no way out of it)
+    const last = (c.player.trail ?? []).slice(-16), round = last.length >= 16 && new Set(last).size <= 6 || last.length >= 5 && new Set(last.slice(-5)).size <= 2;
+    const signed = raw.filter((d) => !open.includes(d) && c.player.signs?.[ex[d]!.to!.join(',')] && !c.calendar.hazardAt(...ex[d]!.to!) && !(round && last.includes(ex[d]!.to!.join(','))));
+    if (signed.length && (round || open.every((d) => back.includes(ex[d]!.to!.join(','))))) open = signed;
+    if (round) {
+      // (the trouble below in this region, the one being gone round for, first)
+      const sunkAll = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < 0);
+      const inHere = (q: { target?: string }) => c.world.regionCoords(...(q.target!.split(',').map(Number) as [number, number])).join(',') === c.world.regionCoords(x, y).join(',');
+      const sunk = c.version >= TRAVEL_V ? sunkAll.find(inHere) ?? sunkAll[0] : sunkAll[0];
+      if (sunk && !(c.player.parked?.[0] === sunk.target && c.player.turn - c.player.parked![1] < PARK)) c.player.parked = [sunk.target!, c.player.turn];
+    }
+  }
   // a way down into the dark is taken when there is a reason to (a trouble below), not on a stroll
-  const below = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < z);
+  // (version 34: a trouble below in this region; one far off under some other ground is no reason to go down here)
+  const here = c.world.regionCoords(x, y).join(',');
+  const below = (c.player.quests ?? []).filter((q) => q.state === 'open' && !!q.target && Number(q.target.split(',')[2]) < z
+    && (c.version < TRAVEL_V || c.world.regionCoords(...(q.target.split(',').map(Number) as [number, number])).join(',') === here));
   // driven back on the way down: too hard for now; leave it a while (as a trouble too hard to face is left)
   const flees = (c.player.recent ?? []).filter((r) => r === 'flee').length;
   const pk = c.player.parked;
   if (flees && below.length && !(pk && pk[0] === below[0]!.target && c.player.turn - pk[1] < PARK)) c.player.parked = [below[0]!.target!, c.player.turn];
-  const deeper = below.some((q) => { const p = c.player.parked; return !(p && p[0] === q.target && c.player.turn - p[1] < PARK); });
+  // version 34: and only with a light of your own: down in the dark without one the player is only sent back up
+  let deeper = below.some((q) => { const p = c.player.parked; return !(p && p[0] === q.target && c.player.turn - p[1] < PARK); }) && (c.version < TRAVEL_V || carriesLight(c));
+  // version 34: below ground, every way on toward it warned of and only the way back up open: leave it for a while
+  // (going up only to be sent straight back down is a loop, not a way)
+  if (c.version >= TRAVEL_V && z < 0 && deeper && open.length === 1 && open[0] === 'u') {
+    const q = below.find((b) => { const p = c.player.parked; return !(p && p[0] === b.target && c.player.turn - p[1] < PARK); });
+    if (q) { c.player.parked = [q.target!, c.player.turn]; deeper = false; }
+  }
   const fled = flees > 0;
-  if (deeper && !fled && open.includes('d')) return { cmd: 'go down', say: phrase(c, 'next.try')?.replace('{cmd}', 'go down') };
+  // version 34: a cave mouth just come back up from (nothing on but the way back) isn't offered again straight away
+  const justUp = c.version >= TRAVEL_V && z === 0 && open.includes('d') && (c.player.trail ?? []).slice(-10).includes(ex.d!.to!.join(','));
+  if (justUp && open.length > 1) open.splice(open.indexOf('d'), 1);
+  if (deeper && !fled && !justUp && open.includes('d')) return { cmd: 'go down', say: phrase(c, 'next.try')?.replace('{cmd}', 'go down') };
   if (!deeper && open.length > 1 && open.includes('d')) open.splice(open.indexOf('d'), 1);
   if (deeper && !fled) {
     // a trouble below: never back up and out, and head for stairs down already found on this level

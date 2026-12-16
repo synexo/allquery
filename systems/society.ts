@@ -40,6 +40,7 @@ import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '..
 import { rarityOf, rarityLine } from '../engine/rarity.js';
 import { bodyOf, type Art4 } from '../engine/art/scene.js';
 import { needOf } from './quests.js';
+import { nextHooks, TRAVEL_V } from '../engine/next.js';
 import { h32 } from '../engine/hash.js';
 import { localCurrency } from '../engine/economy.js';
 
@@ -342,6 +343,12 @@ export function trapSearch(c: GameContext): Line[] {
   (c.player.traps ??= {})[c.key()] = 1;
   return [{ t: 'text', s: 'You search carefully. ' + T.hidden + ' It is ' + an(T.word) + '.' }, { t: 'dim', s: 'Type disarm to deal with it.' }];
 }
+
+// version 34: a trap you have spotted here, not yet dealt with: making it safe is the next thing to do
+nextHooks.push((c) => {
+  if (c.version < TRAVEL_V || !c.player.traps?.[c.key()] || trapState(c, c.key()) || !trapAt(c, c.key())) return null;
+  return { cmd: 'disarm', keep: true, say: 'You could try: disarm.' };
+});
 
 function trapTick(c: GameContext): Line[] {
   const k = c.key();
@@ -836,7 +843,8 @@ function describe(c: GameContext): string[] {
     for (const e of c.chronicle.epidemicsAt(h.rx, h.ry, today(c)).slice(0, 1)) out.push(e.outbreak.disease.line);
   }
   const line = rarityLine(rarityOf(c.world, h.x, h.y, h.z, c.creatures));
-  if (line) out.push(line);
+  // version 34: in a town, what makes the place stand out is said on its square, not in every street
+  if (line && !(c.version >= TRAVEL_V && h.z === 0 && h.rm.settlement && !h.rm.settlement.square)) out.push(line);
   return out;
 }
 
