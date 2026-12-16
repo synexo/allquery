@@ -500,6 +500,17 @@ function arrived(c: GameContext): Line[] {
   return out;
 }
 
+/** Where a place a trouble leads to lies from here, in words. Version 44 (issue #86): a place below ground, seen from the
+ * surface, lies below its way in, and the words name that way, not the bearing of the room underground. */
+function aimWhere(c: GameContext, at: string): string {
+  const [ax, ay, az] = xyz(at);
+  if (c.version >= ROUTE_V && az < 0 && c.pos()[2] === 0) {
+    const D = c.world.dungeons.inRegion(...c.world.regionCoords(ax, ay));
+    if (D) { const w = where(c, c.key(), D.x + ',' + D.y + ',0'); return w === 'right here' ? 'below, down the way in here' : 'below ground, down a way in ' + w; }
+  }
+  return where(c, c.key(), at);
+}
+
 /** Version 26: with a trouble taken on, each place says which way it lies (or, once they follow you, which way home). */
 function questWay(c: GameContext): Line[] {
   const w = questAim(c);
@@ -512,8 +523,11 @@ function questWay(c: GameContext): Line[] {
   // version 43: a letter, a parcel or terms carried: the line names who they are for (it said "Ninko's trouble" while
   // carrying Ninko's letter to Reitoi)
   const carried = c.version >= RETURN_V && !lies && !q.following && !backHome(c, q) && CARRIED.has(q.type) && q.targetName ? (c.world.phrases('aim.way')[0] ?? '') : '';
-  const line: Line = { t: 'dim', s: carried ? carried.replace('{who}', q.targetName!.split('|')[0]!).replace('{where}', where(c, c.key(), at))
-    : ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) };
+  // version 44 (issue #86): a trouble below ground, seen from the surface, lies below its way in: the line names that
+  // way, not the bearing of the room underground (it said "close by to the southeast" standing at the way down)
+  const there = aimWhere(c, at);
+  const line: Line = { t: 'dim', s: carried ? carried.replace('{who}', q.targetName!.split('|')[0]!).replace('{where}', there)
+    : ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', there) };
   // version 33: once you have found someone held, or a thing kept, at a lair you couldn't clear, the way is still said
   // but no longer offered as the next step at every place, so a player can go and grow stronger
   if (c.version >= NEXT_V && q.progress && (q.type === 'rescue' || q.type === 'recover') && !backHome(c, q)) return [line];
@@ -561,7 +575,8 @@ walkHooks.push((c) => {
   const [tx, ty, tz] = xyz(w.at);
   if (c.version >= TRAVEL_V && tz < 0) {
     const D = c.world.dungeons.inRegion(...c.world.regionCoords(tx, ty));
-    if (D) return [{ name: w.label, at: D.x + ',' + D.y + ',0' }];
+    // (version 44, issue #86: a walk there comes to the way down, and says so)
+    if (D) return [{ name: w.label, at: D.x + ',' + D.y + ',0', ...(c.version >= ROUTE_V ? { arrive: 'the way down to ' + w.label } : {}) }];
   }
   return [{ name: w.label, at: w.at }];
 });
@@ -1121,7 +1136,7 @@ nextHooks.push((c) => {
   if (Number(w.at.split(',')[2]) < 0 && !lampIn(c)) return null;
   // version 34: and out in the dark of night too (a walk there stops at once); a lit town's own streets are fine
   if (c.version >= TRAVEL_V && nightOut(c, w.at)) return null;
-  return { cmd, about: 'quest:' + w.at, say: cap(w.label) + ' lies ' + where(c, c.key(), w.at) + '. You could try: ' + cmd + '.' };
+  return { cmd, about: 'quest:' + w.at, say: cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: ' + cmd + '.' };
 });
 
 nextHooks.push((c) => {
