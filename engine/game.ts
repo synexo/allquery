@@ -92,6 +92,14 @@ export interface Player extends Life {
   stoppedFor?: [string, number];
   /** Version 38: offers tapped that did nothing (a walk that couldn't go on, a give of something not found), with the turn. */
   failed?: [string, number][];
+  /** Version 44 (engine/route.ts): routes kept to places: the place (x,y,z), the turn it was searched, and its rooms in order. */
+  routes?: [string, number, string[]][];
+  /** Version 44: the last travels to a place that got no nearer: the place, the nearest it got, and how many tries since. */
+  goes?: [string, number, number];
+  /** Version 44: every tap the last turn offered, from any line (engine/next.ts: a tap that did nothing is known as one). */
+  shown?: string[];
+  /** Version 44: the room a step offered into hazardous ground set out from (a pocket ringed by it), and the turn. */
+  crossing?: [string, number];
   /** Version 38: dire conditions being seen to (sticky until well eased): need ids. */
   dire?: string[];
   /** Version 33: ways from a room that refused a step just now (first letters of directions). */
