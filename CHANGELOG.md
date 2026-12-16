@@ -17,6 +17,7 @@ often, an outside review found `drink` eating food, fights rated against one of 
 - **Group odds** (systems/combat.ts, `PACK_V`): a fight's odds count up to four other hostile creatures in the room.
 - **Destiny when ready** (engine/next.ts, `READY_V`, `readyHooks`): a destiny step that can be taken here comes before
   talk and wandering; at court after standing, work nearby is offered while the choosing is days off.
+- Round 13's results (`rounds/round-13.json`, `.md`); the results page shows turn shares to one decimal.
 
 ## Generator v36
 

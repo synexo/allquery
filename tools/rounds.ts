@@ -18,6 +18,9 @@ import { esc, page, messageHtml, type Pictures } from './samples.js';
 export interface RoundLink { href: string; title: string; blurb: string }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const pct = (x: number) => Math.round(x * 100) + '%';
+// Shares of turns move by tenths between rounds, so they keep one decimal (round 13's review read equal whole
+// percents as a copy bug).
+const pct1 = (x: number) => (Math.round(x * 1000) / 10).toFixed(1) + '%';
 /** A step's words as the round's games asked it (rounds before version 36 kept no version). */
 const stepWord = (d: string, s: string, v?: number) => stepsFor(v ?? 35)[d as keyof typeof STEPS]?.steps.find((x) => x.id === s)?.word ?? s;
 
@@ -51,7 +54,7 @@ function resultsPage(n: number, S: RoundSummary, prev: RoundSummary | null, note
     return `<tr><td><b>${cap(d)}</b><br>${esc(ST[d].goal)}</td><td>${x.reached}/${x.runs}<br><b>${pct(x.rate)}</b>, ${verdict}${esc(was)}</td><td>${steps}</td><td>${stalls}</td><td>${(x.deaths / Math.max(1, x.runs)).toFixed(1)}</td></tr>`;
   }).join('\n');
   const total = Object.values(S.kinds).reduce((a, b) => a + b, 0) || 1;
-  const kinds = [...KINDS.map(([k]) => k), 'other'].filter((k) => S.kinds[k]).map((k) => `<tr><td>${k}</td><td>${pct(S.kinds[k]! / total)}</td>${prev ? `<td>${prev.kinds[k] ? pct(prev.kinds[k]! / (Object.values(prev.kinds).reduce((a, b) => a + b, 0) || 1)) : '-'}</td>` : ''}</tr>`).join('');
+  const kinds = [...KINDS.map(([k]) => k), 'other'].filter((k) => S.kinds[k]).map((k) => `<tr><td>${k}</td><td>${pct1(S.kinds[k]! / total)}</td>${prev ? `<td>${prev.kinds[k] ? pct1(prev.kinds[k]! / (Object.values(prev.kinds).reduce((a, b) => a + b, 0) || 1)) : '-'}</td>` : ''}</tr>`).join('');
   return page('Round ' + n + ' results - Allquery destinies', `<header><p class="crumb"><a href="index.html">All sample sessions</a></p>
 <h1>Round ${n}: how often each destiny is reached</h1>
 <p class="blurb">${S.runs} runs by a player who only taps what the game offers, ${S.runs / DESTINIES.length} for each destiny, ${S.turns.toLocaleString('en')} turns each (about ${Math.round(S.turns * 10 / 1440)} days of the game's time). The aim is that each destiny is reached in more than 10% and fewer than 50% of runs.</p>
