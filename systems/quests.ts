@@ -377,6 +377,9 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
   if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : pointTo(c, a);
   if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + fillNeed(c, n.N.fail, n) + '"' }];
   if (mine(c).some((q) => q.id === questId(n))) return [];
+  // version 44: the same job as one already taken on (or done this week) for a neighbour: say so, and offer nothing
+  const same = sameJob(c, a, n);
+  if (same) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }) }];
   // version 41: with a full hand of jobs, say so, and leave taking on another to the player
   const open = mine(c).filter((q) => q.state === 'open').length;
   if (c.version >= TIDY_V && open >= BUSY) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open)) }];
@@ -385,7 +388,7 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
 /** Version 41: open jobs past which taking on another is no longer the first thing offered. */
 export const BUSY = 4;
 
-const questId = (n: Need) => n.N.id + '@' + keyOf(n.actor) + '@' + n.epoch;
+export const questId = (n: Need) => n.N.id + '@' + keyOf(n.actor) + '@' + n.epoch;
 
 /** Version 25: someone with nothing to ask of a newcomer points them to someone nearby who has, so the first hour has an aim. */
 export const AIM_V = 25;
@@ -403,7 +406,7 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
     const a = rm.actor;
     if (!a?.person || a.id === skip) continue;
     const n = needOf(c, a, now);
-    if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n))) continue;
+    if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n)) || sameJob(c, a, n)) continue;
     return { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
   }
   return null;
@@ -623,6 +626,8 @@ function accept(c: GameContext): Line[] {
   if (!n || n.met || n.failed || c.clock.now() >= n.ends) return say(a.name + ' has nothing for you just now.');
   const id = questId(n);
   if (mine(c).some((q) => q.id === id)) return say('You already said you would.');
+  const same = sameJob(c, a, n);
+  if (same) return say(phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }));
   const q: QuestRecord = { id, need: n.N.id, actor: a.id, actorName: a.name, home: keyOf(a), epoch: n.epoch, type: n.N.type, state: 'open', until: n.ends };
   if (n.target) q.target = n.target;
   if (n.targetName) q.targetName = n.targetName;
@@ -963,6 +968,14 @@ export const WATCH_V = 44;
 /** Version 44 (round 17, issue 90): a captive is held only while a guard is in the room; with the guards out, the
  * captive comes away at once. */
 export const CAPTIVE_V = 44;
+/** Version 44 (round 17, issue 92): neighbours who want the same thing done (the same need at the same place) share one
+ * job: once it is taken on, or done this week, for one of them, the others' is not taken on again. */
+export const SAME_JOB_V = 44;
+function sameJob(c: GameContext, a: Actor, n: Need): QuestRecord | undefined {
+  if (c.version < SAME_JOB_V || !n.target) return undefined;
+  const now = c.clock.now();
+  return mine(c).find((q) => q.actor !== a.id && q.need === n.N.id && q.target === n.target && (q.state === 'open' || q.state === 'done' && now < q.until));
+}
 function phraseOf(c: GameContext, id: string, vars: Record<string, string>): string {
   return (c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '').replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
 }

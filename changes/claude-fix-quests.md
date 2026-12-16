@@ -21,3 +21,8 @@ Closes #90.
 
 - **A captive whose guards are out comes away at once** (systems/quests.ts, `CAPTIVE_V`), instead of being "held by"
   creatures that aren't there while the job runs out.
+
+Closes #92.
+
+- **The same job twice** (systems/quests.ts, `SAME_JOB_V`): when two neighbours want the same thing done at the same
+  place, taking it on for one says so to the other and doesn't take it on again or pay twice; people don't point you to it.

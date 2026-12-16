@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 180 entries. [All kinds](README.md).
+Kind `phrases`: 182 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -40,6 +40,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
+| `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
@@ -145,6 +146,8 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
+| [job.done](phrases.md#job-done) |  | v44 |
+| [job.same](phrases.md#job-same) |  | v44 |
 | [kit.buy](phrases.md#kit-buy) |  | v38 |
 | [kit.fill](phrases.md#kit-fill) |  | v38 |
 | [kit.take](phrases.md#kit-take) |  | v38 |
@@ -927,6 +930,22 @@ Since v44. Pack **core** (`packs/text/feed-v44.json`).
 Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
+
+<a id="job-done"></a>
+
+### job.done
+
+Since v44. Pack **core** (`packs/text/samejob-v44.json`).
+
+- **options**: That is the same job you already did for {who} this week.
+
+<a id="job-same"></a>
+
+### job.same
+
+Since v44. Pack **core** (`packs/text/samejob-v44.json`).
+
+- **options**: That is the same job you are already doing for {who}.
 
 <a id="kit-buy"></a>
 
