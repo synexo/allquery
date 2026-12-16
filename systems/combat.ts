@@ -371,8 +371,16 @@ export function odds(c: GameContext, k: Creature): number | null {
   if (!b || k.def.behaviour === 'tame') return null;
   const st = stats(c), wpn = weaponFor(c, false)!;
   const f: Fighter = { body: st.body ?? 2, reflex: st.reflex ?? 2, hp: b.hp, melee: skillLevel(c.registry, c.player, 'melee'), weapon: wpn.w, armour: resistOf(c) };
-  return winRate(c.world.S, f, k.def, 40);
+  const one = winRate(c.world.S, f, k.def, 40);
+  // version 37: the others of its kind and other hostile things in the same room fight too, so the odds are of beating
+  // them all (round 12: three rogue drones were sized up as easy prey, one at a time, and the third one killed)
+  if (c.version < PACK_V || !HOSTILE.has(k.def.behaviour) || !k.at) return one;
+  const [x, y, z] = k.at.split(',').map(Number) as [number, number, number];
+  const rest = c.creatures.creaturesAt(x, y, z, c.clock.now()).filter((o) => o.id !== k.id && HOSTILE.has(o.def.behaviour) && !c.store.prop(o.id, 'dead')).slice(0, 4);
+  return rest.reduce((w, o) => w * winRate(c.world.S, f, o.def, 40), one);
 }
+/** Version 37: a fight is weighed against everything hostile in the room, not one creature of it. */
+export const PACK_V = 37;
 
 /** How a fight with this creature would likely go for the player as they are now: the same duel arithmetic every
  * fight uses (engine/power.ts), run a few times. It reads only the player and the creature's kind, never its past. */

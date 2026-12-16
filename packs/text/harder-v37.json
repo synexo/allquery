@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 37,
+  "description": "Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command).",
+  "entries": [
+    {
+      "id": "need.juicy",
+      "options": [
+        "You have nothing to drink, but {it} would quench you. You could try: {cmd}."
+      ]
+    }
+  ]
+}

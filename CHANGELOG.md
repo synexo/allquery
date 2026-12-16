@@ -3,6 +3,21 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v37
+
+Harder goals and fewer slips (round 13 of the destiny loop): in round 12 skill, renown and artistry were reached too
+often, an outside review found `drink` eating food, fights rated against one of three foes, and long waits at court.
+
+- **Harder goals** (systems/destiny.ts, `HARDER_V`): skill asks for a name in a trade (a job skill at level 8,
+  `NAMED_LEVEL`); lineage for an heir come of age (a child grown); renown for songs of five different deeds
+  (`SUNG_DEEDS`); artistry for a master's hand (craft 7, `HAND_LEVEL`). Power and wealth are unchanged.
+- **Drink drinks** (systems/survival.ts, `SIP_V`): `drink` takes only drinks, never food; food that quenches is offered
+  as `eat` when there is nothing to drink (`need.juicy`).
+- **No meal under attack**: thirst and hunger offers wait while something hostile here is angry at you (`beset`).
+- **Group odds** (systems/combat.ts, `PACK_V`): a fight's odds count up to four other hostile creatures in the room.
+- **Destiny when ready** (engine/next.ts, `READY_V`, `readyHooks`): a destiny step that can be taken here comes before
+  talk and wandering; at court after standing, work nearby is offered while the choosing is days off.
+
 ## Generator v36
 
 Staying alive, and every destiny in reach (round 12 of the destiny loop): a player who only taps died about eleven

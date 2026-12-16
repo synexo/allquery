@@ -48,6 +48,11 @@ export const perilHooks: ((c: GameContext, to: [number, number, number]) => bool
 
 export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
+/** Version 37: a step toward what the player has set their heart on that can be taken now (a rank the court would give,
+ * a choosing to stand at): offered before someone new to talk to (round 12: the court was offered at turn 39 and taken
+ * at 561, side errands winning every time). Must read only. */
+export const READY_V = 37;
+export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
 
 const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
 const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish', 'destiny']);
@@ -184,6 +189,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
       if (ok(o)) return o;
     }
   }
+  if (c.version >= READY_V && !dark) for (const h of readyHooks) { const o = h(c); if (o && ok(o)) return o; }
   // someone here not yet spoken to comes first: a person who was sent to them, or just met them, says hello
   if (!dark) {
     const a = c.actorHere();

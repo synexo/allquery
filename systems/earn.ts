@@ -23,6 +23,7 @@
  *   each region, likelier with survival skill. Drawn on the `forage` stream for
  *   the player, the region and the day; spawned once by key.
  */
+import { beset, SIP_V } from './survival.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { walkHooks } from '../engine/game.js';
@@ -135,6 +136,8 @@ export const HUNGER_AT = 70;
 dangerHooks.push((c) => {
   const b = c.player.body;
   if (c.version < HUNT_V || !b || c.player.ended || b.hunger < HUNGER_AT) return null;
+  // version 37: not with something at you (the fight, or getting away, comes first)
+  if (c.version >= SIP_V && beset(c)) return null;
   const isFood = (K: KindDef, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
   const food = c.inventory().find((o) => isFood(c.world.kindDef(o.kind), o.tags));
   if (food) return { cmd: 'eat ' + call(c, food), keep: true };
