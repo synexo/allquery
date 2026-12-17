@@ -3,6 +3,186 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v44
+
+Playtest pass 18: survival, destinies and quest fixes from round 17
+
+Art made with what you carry (closes #109).
+
+- **More forms**: besides songs, murals and statues, a mosaic, a carving, a mask, a weaving and a garland, each made with
+  something picked up in the wild (shells, bone or driftwood, feathers, reeds, flowers).
+- **What you carry goes into the work**: a thing that suits the form (a reed to play a song on, berries for a mural's
+  colours, stone for a statue) is used up in it and makes it finer; `with <thing>` picks which. The square shows it:
+  "a mosaic set with a spiral shell".
+- **Offers that go round**: the artist is offered a form that uses something carried, and otherwise the next form in
+  turn; the subject goes round the town, the season and whoever is in the square.
+- **What would make the next one finer**: after a work that isn't a masterwork, a line says so (a surer hand, or
+  something to work with).
+- **Masterworks echo**: townsfolk speak of a masterwork in their square, now and then.
+
+A trade you can follow, a destiny that ends well, a household you come home to (closes #105, #111, #112, #113, #118, #127).
+
+- **The skill destiny names its trade** (#111): steps read "a name in shooting (level 8)" and "master a second trade,
+  healing (level 6)", and the trade's level is told as it rises ("Your shooting rises to 7 of 8 for a name in your
+  trade."). It keeps to one trade (#112): the way learned, then the trade a rank was earned in; work and lessons are
+  offered in that trade, and a name is made in a trade held at a master's rank, not whichever skill has most practice.
+- **A destiny fulfilled ends well** (#105): the last step is said with the fulfilment, offers toward it stop, and the
+  line names the destinies still open.
+- **Signs and maps in a town leave that town out** (#118), and names keep their own case in a list.
+- **Word from home** (#113): a child born or come of age while you are away sends word, the way home is shown, and you
+  meet them at the door; Lineage's heir counts once you have met them at home.
+- **A town house you can keep** (#127): its upkeep is told the week it falls due, with the squatters' deadline, and the
+  way back and `pay upkeep` are offered before it is lost.
+
+Destinies you can follow (closes #81, #82, #83, #102, #103, #104, #108, #110, #114; #118 in part).
+
+- **Power seeks one court** (#81): the court that would raise you, or take your name for a choosing, is named with its
+  town and walked to with `travel to the court of <realm>`, kept until reached, and given up (`court.far`) after
+  journeys that bring it no nearer. Standing is read as the seat sees it. Nobody who rules is summoned.
+- **Steps are told on the turn** (#102): destiny steps are checked every turn, and a step line says what brought it
+  and what the next step asks (a court's terms, craft as "N of 6").
+- **Renown counts kinds of deed** (#82, #103): one step per kind sung, one to six, each told with its song; `destiny`
+  lists the deeds sung. A law broken unawares isn't counted. A finished need is told as what it was, of the one it
+  was done for (#108: "found Briis", "kept watch for Mibpe", packs/deeds/v44-forms.json), and each form is a kind of
+  its own; offers point to someone in town whose need is a kind not yet sung.
+- **Artistry's road** (#83, #110): craft is told whenever it rises or falls; a square with a work of yours is never
+  offered again; the way leads to a teacher of making here or in a town you know, a square with no work of yours,
+  something to make from what you carry, and work to pay for lessons.
+- **Wealth** (#104, #114): the mount step counts only something that carries you over land or air, the destiny never
+  buys a boat, and its three goals are three steps; a boat dragged over land is said on a full look only.
+- **Names as written** (#118, in part): works and their songs name towns with a capital, and a grant's quote starts
+  with one ("Deputy, congratulations.").
+
+Closes #70, closes #89.
+
+- **Warned a day ahead** (systems/quests.ts, `DEADLINE_V`): a job about to run out is warned a world day before, with
+  the time left and where it lies; several at once share one line. The job list says how long each has left.
+- **The job that runs out first is shown first**, however far it lies, after anything ready to hand in.
+
+Closes #71.
+
+- **A locked door below that stands between you and a job** (systems/dungeons.ts, `KEY_DOOR_V`): with its key, `unlock`
+  is offered at the door (and the way to the door elsewhere on the level); without it, the way back to where the key
+  lies, then `take` it there. With no key to be had, the jobs below wait a while instead of leading into the door.
+
+Closes #91, closes #120.
+
+- **One wait keeps the watch** (systems/quests.ts, `WATCH_V`): standing watch at a house is one `wait` to the end, not
+  thirty; halfway, what the watch is about comes close, sees you and goes.
+- **A watch ends when its count does**, and pays even if the one who asked is out.
+- **No watch over a house that is itself the lair.**
+
+Closes #90.
+
+- **A captive whose guards are out comes away at once** (systems/quests.ts, `CAPTIVE_V`), instead of being "held by"
+  creatures that aren't there while the job runs out.
+
+Closes #92.
+
+- **The same job twice** (systems/quests.ts, `SAME_JOB_V`): when two neighbours want the same thing done at the same
+  place, taking it on for one says so to the other and doesn't take it on again or pay twice; people don't point you to it.
+
+Closes #121, closes #122, closes #123, closes #124.
+
+- **An answer as they go out** (systems/quests.ts, `HERE_V`): `accept` right after talking with someone reaches them even
+  when the hour has just sent them out to work.
+- **Thanks from afar**: a letter delivered far from its sender no longer has the sender speak; word reaches them and they
+  send the pay.
+- **A returning hand**: someone you took on work for greets you as such, not as a stranger.
+- **Shops shut, not gone** (systems/town.ts, `OPEN_V`): a shopkeeper home for the night is said to be here but not
+  trading, and `wares` isn't offered until they open.
+
+Part of #117.
+
+- **Names that aren't words** (engine/society.ts, `PLAIN_NAME_V`): people in places drawn from now on are never named
+  with a common word ("To", "Not"), so "talk to to" can't happen.
+
+- **Process** (no generator change): fixes describe themselves in `changes/<branch>.md` and gate at the open version;
+  the tester releases a version at the start of each test pass (`npm run release`). Pull requests run Linux tests and
+  the browser hash check; Windows runs after merging, and its failures are filed as issues.
+
+Ruling is something to do (closes #107).
+
+- **A campaign counts**: a name put forward for a choosing is offered again at court once you stand better with the
+  realm, so what you do in the weeks before the count goes into it.
+- **A crowning**: chosen away from court, you hear that the court waits to crown you and where, are shown the way, and
+  are crowned in the hall when you come.
+- **Holding court**: once a day at the seat of your realm, `hold court` hears a petition from a town of the realm (a
+  well, a road toll, a roof, the street lights, a crossing); `grant the petition` pays for it from your own purse and is
+  news across the realm, `refuse the petition` costs nothing.
+- **Greeted by title**: people of the realm you rule greet you by your title, and someone of rank by their rank, not as a
+  lost stranger.
+- **The end of a term is told**: a few days before the choosing that ends it, with the way back to court to stand again.
+
+The wealth destiny no longer walks back and forth between two employers in one town (reported by the suggestions fixer
+from a playtest): too tired for the work here, the player isn't sent to the next employer, who would refuse too.
+
+Food where you are (round 17 playtest issue #79).
+
+- **Eat what is here**: a hungry player out of town is offered food lying in the room before anything else, then
+  `gather` where something grows today, and only then a search to forage.
+- **No waiting at a shut door for ever**: a shop that is shut is waited at for a few turns, then the next way to food
+  is offered.
+- **Plain words**: the offer says you are hungry, not starving, until you are; a forage that finds nothing says so
+  every time.
+
+Fights weighed as they are fought (round 17 playtest issues #72, #73 and #74).
+
+- **The whole room at once**: a fight is weighed against everything in the room that fights, all striking each round,
+  at the health you have now, not one creature after another from full health. A room of drones each "no match for
+  you" no longer kills in a turn.
+- **Never "you should win" when badly hurt**: a fight still going at a third of your health or less says it is nearly
+  beaten, or that it is a risk.
+- **Fleeing**: a flight goes the way you came if that is clear, else where nothing that fights waits, never into a
+  room the game warns would kill you, and rather into a hazard than into something that fights. When turning to run would more likely kill you than fighting on (a free blow
+  would finish you, or the foe is nearly beaten), the tap is to fight on, and says why.
+
+The town warns before it fines (round 17 playtest issues #78, #96, #97 and #106).
+
+- **Blades slung in town**: a weapon in hand is slung on coming into a town whose law wants blades sheathed, with a word
+  and no fine, and taken in hand again on leaving. Nothing offers to wield it there. Taking it in hand again in that
+  town the same day is still fined.
+- **The curfew warns first**: after dark without a light, the watch says so; only someone still walking the dark
+  streets a while later is fined, once a night. Resting, eating or standing still isn't fined. In the dark outdoors, the
+  way offered to a town you know is to one without a curfew where there is one.
+- **A way to settle**: a fine, and a trader who won't deal over one, come with a `pay fine` tap when you can pay it
+  all, or the way to someone who hires by the day when you can't.
+
+Only the fight or the way out while something is at you (round 17 playtest issue #77).
+
+- **Mid-fight**: while something that fights is at you, the taps are only to fight on, flee, step away, or take up a
+  weapon or armour. Rest, talk, disarming and drinking wait until it is over.
+- **Beside one not yet at you**: rest and sleep, which it wouldn't allow, aren't offered.
+
+What a death leaves (round 17 playtest issues #94 and #95).
+
+- **Your grave**: standing where you fell, the grave is called yours and `take all from grave` is offered while it
+  holds anything. Taking from a container now takes only what is in it (before, it took everything in the room).
+- **What death took**: each skill a death lowered is said with its new level ("Your skill at making falls to 4").
+- **Blessings pass**: a blessing or curse says when it will pass, so a stat it raises isn't taken for good.
+
+Bounties that pay (round 17 playtest issue #80).
+
+- **Any of the kind**: a bounty is met by any of the named creature killed near where it lairs, not only the one from
+  that lair, and the notice says so. Fourteen drones killed for a drone bounty never paid before.
+- **More than boars**: a town drawn at v44 picks the kind of creature first and then one of its lairs, so the common
+  beast near a town no longer takes nearly every week.
+
+Rest that says how you are (round 17 playtest issue #98).
+
+- **Health after rest**: resting and sleeping end with your health, and waking still badly hurt says so instead of
+  "You wake rested". The offer to mend says how hurt you are.
+- **A cure for a sickness**: sick, you are offered the cure you carry, or one sold where you stand that you can pay for,
+  not only rest.
+
+Fights that name who is fighting (round 17 playtest issue #93).
+
+- **Seen before it strikes**: a creature that comes into the room and strikes is described first, so nothing hits you
+  from nowhere.
+- **Another**: a second creature of the same kind, or one striking just after its fellow fell, is "another boar", not
+  "the boar" that just died.
+- **No blood in machines or spirits**: a drone sparks and a ghost wavers; neither bleeds.
+
 ## Generator v43
 
 Back to the one who asked (round 17 playtests, issues #68 and #69).
