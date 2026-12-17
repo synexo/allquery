@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for.",
+  "entries": [
+    {
+      "id": "job.same",
+      "options": [
+        "That is the same job you are already doing for {who}."
+      ]
+    },
+    {
+      "id": "job.done",
+      "options": [
+        "That is the same job you already did for {who} this week."
+      ]
+    }
+  ]
+}
