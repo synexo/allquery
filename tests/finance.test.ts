@@ -118,7 +118,7 @@ describe('black markets and tolls', () => {
     expect(c.store.locationOf(k)).toBe('fence:' + R.id);
     expect(c.store.log.some((d) => d.op === 'deed' && (d as { act: string }).act === 'smuggle')).toBe(true);
     give(game, 'spear');
-    expect(play(game, ['fence']).join(' ')).toMatch(/weapon is outlawed/);
+    expect(play(game, ['fence']).join(' ')).toMatch(/weapons? (is|are) outlawed/);
   });
 
   it('crossing into a realm on its roads takes the toll once a day, and guards may seize outlawed goods', () => {

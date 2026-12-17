@@ -34,6 +34,13 @@ import { holderOf } from '../engine/war.js';
 import { draw } from '../engine/streams.js';
 import { journalAdd } from '../engine/life.js';
 import { sellHooks } from './town.js';
+import { GRAMMAR_V } from '../engine/game.js';
+
+/** What is outlawed, in words: from version 44 "strong drink is outlawed", not "anything drink is outlawed". */
+function outlawed(c: GameContext, tag: string): string {
+  return (c.version >= GRAMMAR_V && c.world.phrases('outlawed.' + tag)[0]) || 'anything ' + tag + ' is outlawed';
+}
+const capFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const FINANCE_V = 6;
 /** What a realm's bank starts with to lend, paid once from faucet:bank. */
@@ -182,11 +189,11 @@ function fence(c: GameContext, i: Intent): Line[] {
   const banned = contrabandOf(c, h.R, h.C);
   if (!banned) return say('Nothing is outlawed in ' + h.R.name + ', so nobody here pays extra for anything.');
   const words = i.text.toLowerCase().split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
-  if (!words.length) return say('In ' + h.R.name + ' anything ' + banned + ' is outlawed, and someone in town pays well for it. Fence what?');
+  if (!words.length) return say('In ' + h.R.name + ' ' + outlawed(c, banned) + ', and someone in town pays well for it. Fence what?');
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return say('You aren\'t carrying that.');
   const o = r.list[0]!.o;
-  if (!o.tags.includes(banned)) return say('"That\'s not worth the risk to me. Bring me something ' + banned + '."', 'npc');
+  if (!o.tags.includes(banned)) return say((c.version >= GRAMMAR_V && c.world.phrases('outlawed.bring')[0]) || '"That\'s not worth the risk to me. Bring me something ' + banned + '."', 'npc');
   const cur = localCurrency(c), acct = 'actor:fence:' + h.R.id;
   if (!c.store.paidOnce('faucet:float', acct, 'fence')) pay(c, 'faucet:float', acct, 200, cur, 'fence', 'world');
   const price = worth(c.registry, c.world.kindDef(o.kind), o.tags) * FENCE_MULT;
@@ -221,7 +228,7 @@ export function border(c: GameContext, from: [number, number, number]): Line[] {
   if (goods.length && draw(c.world.S, 'finance', c.player.id, 'search:' + c.player.turn) < to.C.search) {
     for (const o of goods) c.transfer(o.id, c.invKey, 'seized:' + to.R.id);
     recordDeed(c, 'smuggle', 'goods into ' + to.R.name);
-    out.push({ t: 'npc', s: 'Guards search your pack at the border. "Anything ' + banned + ' is outlawed in ' + to.R.name + '." They take ' + goods.map((o) => 'the ' + o.name).join(' and ') + '.' });
+    out.push({ t: 'npc', s: 'Guards search your pack at the border. "' + capFirst(outlawed(c, banned!)) + ' in ' + to.R.name + '." They take ' + goods.map((o) => 'the ' + o.name).join(' and ') + '.' });
   }
   return out;
 }
@@ -236,5 +243,5 @@ moveHooks.after.push((c, _d, from) => border(c, from));
 sellHooks.push((c, o) => {
   const h = charterHere(c);
   if (!h || !isContraband(c, o, h.R, h.C)) return null;
-  return say('"I can\'t take that. Anything ' + contrabandOf(c, h.R, h.C) + ' is outlawed in ' + h.R.name + '."', 'npc');
+  return say('"I can\'t take that. ' + capFirst(outlawed(c, contrabandOf(c, h.R, h.C)!)) + ' in ' + h.R.name + '."', 'npc');
 });

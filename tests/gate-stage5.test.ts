@@ -67,7 +67,8 @@ describe.each(SEEDS)('stage 5 gate, seed %s', (seed) => {
     const far = W.room(x, y, 0);
     expect(far.genre).toBe('cyberpunk');
     // the far place reads as itself the moment you land: its genre's own air
-    const air = c.registry.require<GenreDef>('genres', 'cyberpunk').air;
+    // (from version 44, a genre whose own lines need houses has lines for the open country too)
+    const air = [...c.registry.require<GenreDef>('genres', 'cyberpunk').air, ...(c.registry.get<{ options: string[] } & import('../engine/packs.js').Entry>('phrases', 'air.wild.cyberpunk')?.options ?? [])];
     expect(air.some((a) => step.includes(a)) || (!!far.air && step.includes(far.air)), 'cyberpunk air on arrival').toBe(true);
     // ...and its realm keeps a cyberpunk court
     const Rfar = W.society.realmOf(...W.regionCoords(x, y));
