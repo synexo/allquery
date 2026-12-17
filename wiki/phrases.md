@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 184 entries. [All kinds](README.md).
+Kind `phrases`: 185 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -50,6 +50,7 @@ Kind `phrases`: 184 entries. [All kinds](README.md).
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
+| `packs/text/woke-v44.json` | v44 | 1 | Version 44: woken after a death somewhere other than the place the death's own words name. death.elsewhere: true wherever you wake; the room's words that follow say where. |
 
 ## Fields
 
@@ -87,6 +88,7 @@ Kind `phrases`: 184 entries. [All kinds](README.md).
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [death.elsewhere](phrases.md#death-elsewhere) |  | v44 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
 | [destiny.other](phrases.md#destiny-other) |  | v44 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
@@ -453,6 +455,14 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="death-elsewhere"></a>
+
+### death.elsewhere
+
+Since v44. Pack **core** (`packs/text/woke-v44.json`).
+
+- **options**: Darkness, then cold air on your face. You come back to life alone, on bare ground, with nothing in your hands.
 
 <a id="death-skill"></a>
 
