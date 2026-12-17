@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 180 entries. [All kinds](README.md).
+Kind `phrases`: 182 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -44,6 +44,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
+| `packs/text/trade-v44.json` | v44 | 2 | Version 44: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
@@ -212,6 +213,8 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
 | [town.music](phrases.md#town-music) |  | v28 |
+| [trade.refused.own](phrases.md#trade-refused-own) |  | v44 |
+| [trade.refused.word](phrases.md#trade-refused-word) |  | v44 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
@@ -1463,6 +1466,22 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: As the light goes, you hear {music}.
+
+<a id="trade-refused-own"></a>
+
+### trade.refused.own
+
+Since v44. Pack **core** (`packs/text/trade-v44.json`).
+
+- **options**: {name} won't deal with you after how you treated them. A gift might change their mind.
+
+<a id="trade-refused-word"></a>
+
+### trade.refused.word
+
+Since v44. Pack **core** (`packs/text/trade-v44.json`).
+
+- **options**: {name} won't deal with you: word of what you have done has reached them here. A gift might change their mind.
 
 <a id="trap-sign"></a>
 
