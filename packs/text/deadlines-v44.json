@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies.",
+  "entries": [
+    { "id": "quest.warn", "options": ["{who} needs your help with {job} within {left}. It lies {where}."] },
+    { "id": "quest.warns", "options": ["{who} need your help within {left}. {first}'s job lies nearest, {where}."] }
+  ]
+}
