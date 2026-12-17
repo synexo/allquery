@@ -14,7 +14,7 @@ import { wayOn } from '../engine/guide.js';
 import { NEXT_V } from '../engine/next.js';
 import { GRAVE_V, ownGrave, phraseOf } from '../engine/life.js';
 import { checkPlayerText } from '../engine/moderation.js';
-import { ECHO_V, type ScopeItem } from '../engine/game.js';
+import { ECHO_V, GRAMMAR_V, type ScopeItem } from '../engine/game.js';
 import type { Thing, Actor } from '../engine/world.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
@@ -528,7 +528,15 @@ export const talkHooks: ((c: GameContext, a: Actor) => Line[])[] = [];
 /** Version 44: how a person greets the player in place of their trait's words (a ruler by title, not as a stranger).
  * The first hook that answers speaks. Must read only. */
 export const greetHooks: ((c: GameContext, a: Actor) => string | null)[] = [];
-const greetOf = (c: GameContext, a: Actor, t: TraitDef) => { for (const h of greetHooks) { const g = h(c, a); if (g) return g; } return t.greet; };
+const greetOf = (c: GameContext, a: Actor, t: TraitDef) => { for (const h of greetHooks) { const g = h(c, a); if (g) return g; } return byFire(c, t.greet); };
+/** Version 44 (issue #87): "Come, sit by the fire" only where there is a fire; elsewhere the greeting stops before it. */
+function byFire(c: GameContext, g: string): string {
+  if (c.version < GRAMMAR_V) return g;
+  const fire = c.world.phrases('greet.fire'), said = (s: string) => fire.some((p) => s.toLowerCase().includes(p));
+  if (!said(g) || c.roomThings(c.key()).some((o) => o.tags.includes('fire') || o.tags.includes('hearth'))) return g;
+  const kept = (g.match(/[^.!?]+[.!?]+\s*/g) ?? [g]).filter((s) => !said(s)).join('').trim();
+  return kept || g;
+}
 export const findHooks: ((c: GameContext, again: boolean) => Line[] | null)[] = [];
 const found = (c: GameContext, fallback: string, again = false): Line[] => {
   for (const h of findHooks) { const r = h(c, again); if (r) return r; }

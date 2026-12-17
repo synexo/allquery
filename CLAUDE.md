@@ -840,6 +840,10 @@ Read it all before changing anything. When you learn something the next session 
 - **The middle game** (`MIDDLE_V`, `MIDDLE_TURNS`): after the opening, examine is offered only for things `worthALook`, a
   sight first only with someone there (`newFace`), and a town with people not yet met before a sight; a new filler offer
   should point at people, work or a job before scenery.
+- **Lines that keep to the place** (`GRAMMAR_V`): `fit.town.44` and `fit.coast.44` (packs/text/fit-v44.json) join the fit
+  lists; a greeting naming the fire (`greet.fire`) stops before it where there is none; a genre with no air line that holds in the open
+  country gets `air.wild.<genre>`; contraband is said by
+  `outlawed.<tag>`. A new genre `air` line that needs houses or water needs its phrase in one of those lists.
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1197,6 +1201,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Words said once, taps that work, words that agree, ways named in full | `tests/quiet44.test.ts` | you add ambient words a place says, a tip naming a command, or a name that may be plural or mass |
 | A trouble below lies below: the way on and a walk there name the way down | `tests/below44.test.ts` | you change how a trouble below ground is pointed to from the surface |
 | The middle game: people before sights, examine only what is worth a look | `tests/middle44.test.ts` | you add a filler offer (somewhere to go, something to look at) |
+| Genre lines that keep to the place, greetings by the fire, what is outlawed | `tests/genre44.test.ts` | you add a genre `air` line, a greeting or a contraband tag |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

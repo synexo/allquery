@@ -543,6 +543,7 @@ export function createGame(save: Save, opts: GameOptions) {
       sentence = sn;
       return fails('fit.day', lit) || fails('fit.sun', open) || fails('fit.town', !!rm.settlement) || fails('fit.road', !!rm.settlement || !!rm.road) || fails('fit.trees', TREES.has(rm.biome))
         || version >= DARK_ALT_V && fails('fit.warm', !chilly())
+        || version >= GRAMMAR_V && (fails('fit.town.44', !!rm.settlement) || fails('fit.coast.44', !!rm.settlement || wet()))
         || version >= QUIET_V && (fails('fit.autumn', calendar.season(clock.now())?.id === 'autumn') || fails('fit.coast', wet()) || fails('fit.green', !W.biomeDef(rm.biome).tags?.some((t) => t === 'cold' || t === 'dry')));
     };
     // a sentence that fails keeps what comes before its last comma, if that holds alone ("You are among trees, light falling in patches.")
@@ -656,7 +657,9 @@ export function createGame(save: Save, opts: GameOptions) {
     if (rm.air) {
       // version 30: an air line that can't hold here (a billboard out in the wild) gives way to one of the genre's that can
       let air = rm.air;
-      if (version >= FIT_V && !fitted(air, rm)) air = (G.air ?? []).map((a) => fitted(a, rm)).find((a) => a === a.trim() && a.length > 0 && (G.air ?? []).includes(a)) ?? air;
+      // (version 44: with the genre's open-country lines too, for a genre whose own lines all need houses or water)
+      const lines = [...(G.air ?? []), ...(version >= GRAMMAR_V ? reg.get<{ options: string[] } & import('./packs.js').Entry>('phrases', 'air.wild.' + rm.genre)?.options ?? [] : [])];
+      if (version >= FIT_V && !fitted(air, rm)) air = lines.map((a) => fitted(a, rm)).find((a) => a === a.trim() && a.length > 0 && lines.includes(a)) ?? air;
       t += ' ' + air;
     }
     return t;

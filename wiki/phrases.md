@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 194 entries. [All kinds](README.md).
+Kind `phrases`: 205 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,7 @@ Kind `phrases`: 194 entries. [All kinds](README.md).
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
+| `packs/text/fit-v44.json` | v44 | 11 | Version 44: more lines that hold only some of the time (neon ads, noodle stalls and loudspeakers belong in town, a sea shanty by the water), a greeting by the fire only where there is a fire, an air line for the open country where a genre's own all need houses or water, and what a realm outlaws said in words that read right. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
@@ -73,6 +74,8 @@ Kind `phrases`: 194 entries. [All kinds](README.md).
 | [aim.travel](phrases.md#aim-travel) |  | v34 |
 | [aim.walk](phrases.md#aim-walk) |  | v28 |
 | [aim.way](phrases.md#aim-way) |  | v26 |
+| [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v44 |
+| [air.wild.pirates](phrases.md#air-wild-pirates) |  | v44 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [art.echo.1](phrases.md#art-echo-1) |  | v44 |
@@ -125,11 +128,13 @@ Kind `phrases`: 194 entries. [All kinds](README.md).
 | [fight.turned](phrases.md#fight-turned) |  | v40 |
 | [fit.autumn](phrases.md#fit-autumn) |  | v32 |
 | [fit.coast](phrases.md#fit-coast) |  | v32 |
+| [fit.coast.44](phrases.md#fit-coast-44) |  | v44 |
 | [fit.day](phrases.md#fit-day) |  | v30 |
 | [fit.green](phrases.md#fit-green) |  | v32 |
 | [fit.road](phrases.md#fit-road) |  | v30 |
 | [fit.sun](phrases.md#fit-sun) |  | v30 |
 | [fit.town](phrases.md#fit-town) |  | v30 |
+| [fit.town.44](phrases.md#fit-town-44) |  | v44 |
 | [fit.trees](phrases.md#fit-trees) |  | v30 |
 | [fit.warm](phrases.md#fit-warm) |  | v31 |
 | [follow.light](phrases.md#follow-light) |  | v28 |
@@ -137,6 +142,7 @@ Kind `phrases`: 194 entries. [All kinds](README.md).
 | [front.out](phrases.md#front-out) |  | v30 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
+| [greet.fire](phrases.md#greet-fire) |  | v44 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
@@ -190,6 +196,12 @@ Kind `phrases`: 194 entries. [All kinds](README.md).
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
+| [outlawed.bring](phrases.md#outlawed-bring) |  | v44 |
+| [outlawed.drink](phrases.md#outlawed-drink) |  | v44 |
+| [outlawed.holy](phrases.md#outlawed-holy) |  | v44 |
+| [outlawed.magic](phrases.md#outlawed-magic) |  | v44 |
+| [outlawed.tech](phrases.md#outlawed-tech) |  | v44 |
+| [outlawed.weapon](phrases.md#outlawed-weapon) |  | v44 |
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
@@ -337,6 +349,22 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 - **options**: On your way: {who} is {where}.
+
+<a id="air-wild-cyberpunk"></a>
+
+### air.wild.cyberpunk
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: A drone buzzes overhead, its red eye sweeping the ground., Far off, the towers of the sprawl glow against the sky., A scrap of a holo-ad tumbles past on the wind, still flickering., The air tastes faintly of ozone.
+
+<a id="air-wild-pirates"></a>
+
+### air.wild.pirates
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: A torn sail flaps from a dead tree, a crude flag tied above it., Far off, a cannon booms once, and then nothing., Someone dug here once and filled it in again in a hurry.
 
 <a id="arrive-give"></a>
 
@@ -754,6 +782,14 @@ Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: gulls, salt wind, the tideline, salt spray
 
+<a id="fit-coast-44"></a>
+
+### fit.coast.44
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: sea shanty, a ship's sail
+
 <a id="fit-day"></a>
 
 ### fit.day
@@ -793,6 +829,14 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: even on the roofs, sweeping the street, a billboard flickers, pod cars glide, a calm voice reminds everyone
+
+<a id="fit-town-44"></a>
+
+### fit.town.44
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: hot neon, an ad sings, frying noodles, singing while they work, a loudspeaker, metal plates that ring
 
 <a id="fit-trees"></a>
 
@@ -849,6 +893,14 @@ Since v44. Pack **core** (`packs/text/grave-v44.json`).
 Since v44. Pack **core** (`packs/text/grave-v44.json`).
 
 - **options**: Your grave is here, with what you carried. You could try: {cmd}.
+
+<a id="greet-fire"></a>
+
+### greet.fire
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: by the fire
 
 <a id="greet-rank"></a>
 
@@ -1273,6 +1325,54 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: {it} here will kill you if you stay. You could try: go {dir}, out of it.
+
+<a id="outlawed-bring"></a>
+
+### outlawed.bring
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: "That's not worth the risk to me. Bring me what's outlawed here."
+
+<a id="outlawed-drink"></a>
+
+### outlawed.drink
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: strong drink is outlawed
+
+<a id="outlawed-holy"></a>
+
+### outlawed.holy
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: anything holy is outlawed
+
+<a id="outlawed-magic"></a>
+
+### outlawed.magic
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: anything magic is outlawed
+
+<a id="outlawed-tech"></a>
+
+### outlawed.tech
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: tech of any kind is outlawed
+
+<a id="outlawed-weapon"></a>
+
+### outlawed.weapon
+
+Since v44. Pack **core** (`packs/text/fit-v44.json`).
+
+- **options**: weapons are outlawed
 
 <a id="phase-dawn"></a>
 
