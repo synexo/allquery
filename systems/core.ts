@@ -19,8 +19,8 @@ import type { Thing, Actor } from '../engine/world.js';
 import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
-import { questTalk } from './quests.js';
-import { shopOf } from './town.js';
+import { questTalk, workedFor } from './quests.js';
+import { shopOpen } from './town.js';
 import { recall } from '../engine/tiers.js';
 import { artKit } from '../engine/art/kit.js';
 import { mapAt, localMap, type Zoom } from '../engine/art/maps.js';
@@ -260,7 +260,7 @@ function helpHere(c: GameContext): string[] {
   const out: string[] = [];
   const a = c.actorHere();
   if (a?.person) out.push('talk');
-  if (a && shopOf(c, a)) out.push('wares');
+  if (a && shopOpen(c, a)) out.push('wares');
   const thing = c.lightHere() !== 'dark' ? c.roomThings(c.key()).find((o) => o.portable) ?? c.roomThings(c.key())[0] : undefined;
   if (thing) out.push('examine the ' + thing.name);
   if (!out.length) out.push('map');
@@ -395,8 +395,10 @@ export const coreSystem: System = {
       const t = c.registry.require<TraitDef>('traits', p.trait);
       if (p.person && c.version >= 3) {
         const need = questTalk(c, p);
-        const shop = shopOf(c, p);
-        const known = recall(c, p);
+        const shop = shopOpen(c, p);
+        // version 44: someone you have taken on work for knows you, and says so
+        const back = workedFor(c, p.id) ? c.registry.get<{ id: string; options: string[] }>('phrases', 'greet.back')?.options : undefined;
+        const known = recall(c, p) ?? (back?.length ? p.name + ' looks up. "' + back[(c.player.turn ?? 0) % back.length] + '"' : undefined);
         const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
         // version 26: when the need lines already suggest a step (toward someone with a trouble), that is the suggestion
         const stepped = c.version >= 26 && need.some((l) => l.t === 'suggest');

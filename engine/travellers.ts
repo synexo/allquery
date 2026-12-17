@@ -90,7 +90,7 @@ export function createTravellers(W: World, reg: Registry, store: DeltaStore) {
       for (let i = 0; i < n; i++) {
         const id = 'trav:' + rx + ',' + ry + ':' + i;
         const C = W.society.cultureFor(rx, ry, stream(S, 'traveller', id, 'culture'));
-        out.push({ id, name: W.society.personName(C, stream(S, 'traveller', id, 'name')), def: pickWeighted(stream(S, 'traveller', id, 'kind'), defs), home: st, culture: C.id });
+        out.push({ id, name: W.society.personName(C, stream(S, 'traveller', id, 'name'), v), def: pickWeighted(stream(S, 'traveller', id, 'kind'), defs), home: st, culture: C.id });
       }
       return out;
     });

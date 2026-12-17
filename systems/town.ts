@@ -141,12 +141,25 @@ function shopWay(c: GameContext): Line[] {
       : [{ t: 'suggest' as const, s: 'You could try: go ' + way.split(/\s|-/)[0] + '.', opts: ['go ' + way.split(/\s|-/)[0]] }])];
 }
 
+/** Version 44: a shopkeeper who is here but not at work (home for the night) is said to be here, not trading. */
+export const OPEN_V = 44;
+/** A shop kept by this person, open now (from version 44; before it, any shop they keep). */
+export function shopOpen(c: GameContext, a: Actor | null): ShopDef | null {
+  const S = shopOf(c, a);
+  if (!S || !a || c.version < OPEN_V) return S;
+  return whereabouts(c.registry, a.person, c.phase()) === 'work' ? S : null;
+}
+
 function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] {
   if (!v3(c)) return say('There is nobody here to trade with.');
   const a = c.actorHere();
   const S = shopOf(c, a);
   if (!a || !S) return c.version >= MERCHANT_V ? shopWay(c) : say('There is nobody here to trade with.');
-  if (whereabouts(c.registry, a.person, c.phase()) !== 'work') return say(S.lines.closed.replace('{name}', a.name));
+  if (whereabouts(c.registry, a.person, c.phase()) !== 'work') {
+    // version 44: they are here, just not trading now
+    const shut = c.version >= OPEN_V ? c.registry.get<{ id: string; options: string[] }>('phrases', 'shop.shut')?.options[0] : undefined;
+    return say((shut ?? S.lines.closed).replace('{name}', a.name));
+  }
   if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
   if (c.version >= 4) {
     const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
@@ -359,5 +372,5 @@ nextHooks.push((c) => {
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const a = c.actorHere();
-  return a && shopOf(c, a) ? { cmd: 'wares' } : null;
+  return a && shopOpen(c, a) ? { cmd: 'wares' } : null;
 });

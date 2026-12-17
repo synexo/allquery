@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 180 entries. [All kinds](README.md).
+Kind `phrases`: 186 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -30,8 +30,10 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
+| `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
@@ -40,6 +42,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
+| `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
@@ -133,6 +136,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [front.out](phrases.md#front-out) |  | v30 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
+| [greet.back](phrases.md#greet-back) |  | v44 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
@@ -145,6 +149,8 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
+| [job.done](phrases.md#job-done) |  | v44 |
+| [job.same](phrases.md#job-same) |  | v44 |
 | [kit.buy](phrases.md#kit-buy) |  | v38 |
 | [kit.fill](phrases.md#kit-fill) |  | v38 |
 | [kit.take](phrases.md#kit-take) |  | v38 |
@@ -163,6 +169,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [mend](phrases.md#mend) |  | v36 |
 | [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
+| [name.shun](phrases.md#name-shun) |  | v44 |
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
@@ -184,6 +191,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
+| [quest.word](phrases.md#quest-word) |  | v44 |
 | [rule.again](phrases.md#rule-again) |  | v44 |
 | [rule.await](phrases.md#rule-await) |  | v44 |
 | [rule.chosen](phrases.md#rule-chosen) |  | v44 |
@@ -202,6 +210,7 @@ Kind `phrases`: 180 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
@@ -832,6 +841,14 @@ Since v44. Pack **core** (`packs/text/grave-v44.json`).
 
 - **options**: Your grave is here, with what you carried. You could try: {cmd}.
 
+<a id="greet-back"></a>
+
+### greet.back
+
+Since v44. Pack **core** (`packs/text/here-v44.json`).
+
+- **options**: You're back. Good to see you., Ah, it's you again. Good., There you are. I was hoping you'd come by.
+
 <a id="greet-rank"></a>
 
 ### greet.rank
@@ -927,6 +944,22 @@ Since v44. Pack **core** (`packs/text/feed-v44.json`).
 Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
+
+<a id="job-done"></a>
+
+### job.done
+
+Since v44. Pack **core** (`packs/text/samejob-v44.json`).
+
+- **options**: That is the same job you already did for {who} this week.
+
+<a id="job-same"></a>
+
+### job.same
+
+Since v44. Pack **core** (`packs/text/samejob-v44.json`).
+
+- **options**: That is the same job you are already doing for {who}.
 
 <a id="kit-buy"></a>
 
@@ -1071,6 +1104,14 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v39. Pack **core** (`packs/text/wilds-v39.json`).
 
 - **options**: You are badly hurt, and it isn't safe to rest here. {place} is to the {where}. You could try: {cmd}.
+
+<a id="name-shun"></a>
+
+### name.shun
+
+Since v44. Pack **core** (`packs/text/names-v44.json`).
+
+- **options**: a, all, also, am, an, and, any, are, as, ask, at, back, bad, be, big, but, buy, by, can, close, come, do, done, door, down, drink, drop, east, eat, far, few, fill, for, from, get, give, go, good, got, had, he, help, her, here, him, his, hit, if, in, into, is, it, just, kill, let, look, man, may, me, men, more, most, my, new, no, nor, north, not, now, of, off, old, on, one, only, open, or, our, out, over, own, pay, put, read, rest, run, say, see, sell, set, she, sit, sleep, so, some, south, take, talk, that, the, them, then, there, they, this, to, too, try, two, up, us, use, very, wait, wall, was, way, we, went, west, what, when, where, which, who, why, will, with, work, yes, yet, you, your
 
 <a id="need-buydrink"></a>
 
@@ -1240,6 +1281,14 @@ Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
 
 - **options**: {who} need your help within {left}. {first}'s job lies nearest, {where}.
 
+<a id="quest-word"></a>
+
+### quest.word
+
+Since v44. Pack **core** (`packs/text/here-v44.json`).
+
+- **options**: Word of it reaches {who}, who sends what was promised.
+
 <a id="rule-again"></a>
 
 ### rule.again
@@ -1383,6 +1432,14 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
+
+<a id="shop-shut"></a>
+
+### shop.shut
+
+Since v44. Pack **core** (`packs/text/here-v44.json`).
+
+- **options**: {name} is here, but isn't trading at this hour.
 
 <a id="sick-carried"></a>
 

@@ -923,6 +923,31 @@ Read it all before changing anything. When you learn something the next session 
 - **Captives**: someone held at a lair is held only while one of its creatures is in the room now (`creaturesAt`); with
   them all out, the captive comes away at once. Nothing about the creatures changes (Nemesis rules hold).
 
+## How the world works (generator v44: one job for neighbours who want the same)
+
+- **Version gate**: `SAME_JOB_V` (systems/quests.ts); games at v44 or later. The pack is phrases only.
+- **Same job** (`sameJob`): a need with the same id and target as a job the player has open, or did this week, for
+  someone else is not taken on again, not offered (`Type accept`), and not pointed to (`needNear`).
+
+## How the world works (generator v44: words with whoever is here)
+
+- **Version gates**: `HERE_V` (systems/quests.ts) and `OPEN_V` (systems/town.ts); games at v44 or later. The pack is
+  phrases only.
+- **Someone just spoken with** (`justSpoken`): when the last command was talking with the person whose room this is,
+  `accept` reaches them even if the hour has just sent them out. Read from `player.recent` only (no memory on the actor).
+- **Thanks from afar**: a job finished where its asker isn't (a letter delivered) says word reaches them (`quest.word`);
+  only someone here speaks.
+- **A returning hand** (`workedFor`): someone you took on work for greets you with `greet.back`, never as a stranger.
+- **Shops shut, not gone** (`shopOpen`): a shopkeeper home for the night is said to be here and not trading
+  (`shop.shut`); `wares` is offered only while the shop is open. Use `shopOpen` for any new offer to trade.
+
+## How the world works (generator v44: names that aren't words)
+
+- **Version gate**: `PLAIN_NAME_V` (engine/society.ts); people in places (and realms) drawn at v44 or later. Callers of
+  `personName` pass the version of the place the person belongs to; a name that is a word of `name.shun` ("To", "Not")
+  is drawn again from the same stream. Older places keep their names. Add a word to `name.shun` in a new pack entry
+  only with a new version.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1159,6 +1184,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Keys at their doors: unlock with the key, fetch the key, park a job past a door with no key (version 44) | `tests/doors44.test.ts` | you change dungeon doors or keys, or how a job below is led to |
 | A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
+| One job for neighbours who want the same (version 44) | `tests/samejob44.test.ts` | you change how jobs are taken on or pointed to |
+| Words with whoever is here: an answer as they go out, thanks from afar, greeting a returning hand, shops shut (version 44) | `tests/here44.test.ts` | you change who is here to talk, trade or thank |
+| Names that are not common words (version 44) | `tests/names44.test.ts` | you change how people are named |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

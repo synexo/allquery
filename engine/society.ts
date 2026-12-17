@@ -75,6 +75,9 @@ export interface RegionSociety {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Version 44: names that are common words are drawn again (issue 117). */
+export const PLAIN_NAME_V = 44;
+
 export function createSociety(S: number, reg: Registry, genres: Genres, regionSize: number, realmVersion: (bx: number, by: number) => number = () => SOCIETY_V) {
   const memo = new Map<string, unknown>();
   function cached<T>(k: string, fn: () => T): T {
@@ -98,9 +101,16 @@ export function createSociety(S: number, reg: Registry, genres: Genres, regionSi
     const base = word(C, r);
     return cap(chance(r, 0.55) ? base + pick(r, C.sounds.place) : base);
   }
-  /** A person's name in a culture's sounds. */
-  function personName(C: CultureDef, r: Rng): string {
-    return cap(word(C, r) + pick(r, C.sounds.person));
+  /** A person's name in a culture's sounds. From version 44 (`PLAIN_NAME_V`), drawn for people in places drawn at v44 or
+   * later, a name that is a common word (`name.shun`: "To", "Not") is drawn again from the same stream, so it never reads
+   * as part of a command; `v` is the version of the place or realm the person belongs to. */
+  function personName(C: CultureDef, r: Rng, v = 0): string {
+    const once = () => cap(word(C, r) + pick(r, C.sounds.person));
+    let name = once();
+    if (v < PLAIN_NAME_V) return name;
+    const shun = new Set(reg.get<{ id: string; options: string[] }>('phrases', 'name.shun')?.options ?? []);
+    for (let i = 0; i < 8 && name.toLowerCase().split(/[ ,'-]+/).some((w) => shun.has(w)); i++) name = once();
+    return name;
   }
 
   const weightFor = (gw: Record<string, number>, blend: { id: string; w: number }[]) => blend.reduce((a, b) => a + (gw[b.id] ?? 0) * b.w, 0);

@@ -77,6 +77,26 @@ Closes #90.
 - **A captive whose guards are out comes away at once** (systems/quests.ts, `CAPTIVE_V`), instead of being "held by"
   creatures that aren't there while the job runs out.
 
+Closes #92.
+
+- **The same job twice** (systems/quests.ts, `SAME_JOB_V`): when two neighbours want the same thing done at the same
+  place, taking it on for one says so to the other and doesn't take it on again or pay twice; people don't point you to it.
+
+Closes #121, closes #122, closes #123, closes #124.
+
+- **An answer as they go out** (systems/quests.ts, `HERE_V`): `accept` right after talking with someone reaches them even
+  when the hour has just sent them out to work.
+- **Thanks from afar**: a letter delivered far from its sender no longer has the sender speak; word reaches them and they
+  send the pay.
+- **A returning hand**: someone you took on work for greets you as such, not as a stranger.
+- **Shops shut, not gone** (systems/town.ts, `OPEN_V`): a shopkeeper home for the night is said to be here but not
+  trading, and `wares` isn't offered until they open.
+
+Part of #117.
+
+- **Names that aren't words** (engine/society.ts, `PLAIN_NAME_V`): people in places drawn from now on are never named
+  with a common word ("To", "Not"), so "talk to to" can't happen.
+
 - **Process** (no generator change): fixes describe themselves in `changes/<branch>.md` and gate at the open version;
   the tester releases a version at the start of each test pass (`npm run release`). Pull requests run Linux tests and
   the browser hash check; Windows runs after merging, and its failures are filed as issues.

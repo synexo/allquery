@@ -414,7 +414,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
     const culture = v >= 4 ? society.cultureFor(...regionCoords(x, y), stream(S, 'actor', key, 'culture')) : null;
     return {
       id: 'actor@' + key,
-      name: culture ? society.personName(culture, nr) : nameFrom('person', nr),
+      name: culture ? society.personName(culture, nr, v) : nameFrom('person', nr),
       ...(culture ? { culture: culture.id } : {}),
       role: P.role,
       trait: pick(stream(S, 'actor', key, 'trait'), reg.at<TraitDef>('traits', versionAt(x, y))).id,

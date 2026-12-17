@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper.",
+  "entries": [
+    {
+      "id": "quest.word",
+      "options": [
+        "Word of it reaches {who}, who sends what was promised."
+      ]
+    },
+    {
+      "id": "greet.back",
+      "options": [
+        "You're back. Good to see you.",
+        "Ah, it's you again. Good.",
+        "There you are. I was hoping you'd come by."
+      ]
+    },
+    {
+      "id": "shop.shut",
+      "options": [
+        "{name} is here, but isn't trading at this hour."
+      ]
+    }
+  ]
+}
