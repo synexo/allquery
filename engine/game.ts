@@ -44,6 +44,7 @@ export const TIDY_V = 31;
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
 import { clampBody, GRAVE_V, limits, ownGrave, REVIVE_V, stats as lifeStats } from './life.js';
+import { playerAccount, purseTold, PURSE_V } from './economy.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -804,6 +805,8 @@ export function createGame(save: Save, opts: GameOptions) {
       if (p.meta) { out.push({ t: 'meta', s: p.verb, arg: p.text.trim().split(/\s+/).join('-') }); continue; }
       const hp0 = player.body?.hp;
       const self0 = version >= FIT_V && player.body ? selfNow() : null;
+      // version 44: the purse, to say it when the turn changes it
+      const purse0 = version >= PURSE_V ? JSON.stringify(ctx.store.purse(playerAccount(player.id))) : null;
       noteBefore(ctx);
       deaths0 = player.deaths ?? 0;
       const res = act(p);
@@ -824,6 +827,8 @@ export function createGame(save: Save, opts: GameOptions) {
       if (hp0 !== undefined && hp1 !== undefined && hp1 < hp0 && hp1 > 0 && !out.some((l) => /\bHealth \d+ of \d+/.test(l.s))) out.push({ t: 'dim', s: 'Health ' + hp1 + ' of ' + limits(ctx).hp + (hp1 * 4 <= limits(ctx).hp ? '. You are badly hurt: rest, eat or find healing.' : '.') });
       // version 30: a stat or the most health you hold never changes without a word
       if (self0 && player.body) out.push(...selfChanged(self0, selfNow(), out));
+      // version 44 (round 17, #100): a purse that changed is said, as one sum (round 17 showed it on turn 13 and never again)
+      if (purse0 !== null && purse0 !== JSON.stringify(ctx.store.purse(playerAccount(player.id))) && !out.some((l) => /\ball told\b/.test(String(l.s ?? '')))) out.push({ t: 'dim', s: purseTold(ctx) });
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
       // version 42: nothing typed after a death in the same go is carried out, and no tap offered before it stands
       if (diedNow()) { staleBeforeDeath(out); break; }

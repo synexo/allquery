@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 182 entries. [All kinds](README.md).
+Kind `phrases`: 184 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -34,6 +34,7 @@ Kind `phrases`: 182 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/purse-v44.json` | v44 | 2 | Version 44: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
@@ -181,6 +182,8 @@ Kind `phrases`: 182 entries. [All kinds](README.md).
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
+| [purse.status](phrases.md#purse-status) |  | v44 |
+| [purse.told](phrases.md#purse-told) |  | v44 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
@@ -1210,6 +1213,22 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: It is night, and no stars show through the cloud.
+
+<a id="purse-status"></a>
+
+### purse.status
+
+Since v44. Pack **core** (`packs/text/purse-v44.json`).
+
+- **options**: Purse: {money} all told, other coin counted at what a changer here gives ({coins}).
+
+<a id="purse-told"></a>
+
+### purse.told
+
+Since v44. Pack **core** (`packs/text/purse-v44.json`).
+
+- **options**: Your purse comes to {money} all told.
 
 <a id="quest-busy"></a>
 

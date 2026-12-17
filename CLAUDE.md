@@ -930,6 +930,13 @@ Read it all before changing anything. When you learn something the next session 
 - **`canTrade(c, a)`** (town.ts) is the one test of whether a keeper would trade now (at work, opinion above -40, no fine
   owed here). Anything that offers `wares` or a buy at a keeper must ask it; it only reads.
 
+## How the world works (stage 44, generator v44: the purse said after each payment)
+
+- **Version gate**: `PURSE_V` (engine/economy.ts); games at v44 or later. The pack is two phrases (`purse.told`,
+  `purse.status`).
+- **One sum**: `purseTold(c)` is `worthIn` in the local coin, the same sum destinies count. engine/game.ts says it after
+  any turn whose purse changed (unless a line already says "all told"); status uses it with more than one kind of coin.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1167,6 +1174,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
 | Wares only where a keeper would trade, and why one won't | `tests/trade44.test.ts` | you add a reason a keeper won't trade, or anything that offers wares |
+| The purse after a payment and in status | `tests/purse44.test.ts` | you change how money is said |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
