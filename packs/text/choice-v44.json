@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (playtest issue #67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or').",
+  "entries": [
+    { "id": "next.or", "options": ["Or you could: {cmd}."] }
+  ]
+}

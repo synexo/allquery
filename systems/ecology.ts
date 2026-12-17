@@ -25,6 +25,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { journalAdd } from '../engine/life.js';
 import { compass, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
+import { ECHO_V } from '../engine/game.js';
 import { killHooks } from './combat.js';
 
 export interface FoodwebDef extends Entry { eats: string[]; word: string }
@@ -106,7 +107,10 @@ export const ecologySystem: System = {
     if (!v5(c)) return [];
     // arriving where a disaster struck finds what it left (saved once)
     const out: Line[] = aftermath(c);
-    for (const h of hungryHere(c)) out.push({ t: 'dim', s: 'People in ' + h.town + ' keep their doors shut: hungry ' + h.word + ' have come down to the town since the game was hunted out.' });
+    const hungry = hungryHere(c);
+    // version 44 (issue #88): one line for every hungry beast, not a line each
+    if (c.version >= ECHO_V && hungry.length > 1) out.push({ t: 'dim', s: 'People in ' + hungry[0]!.town + ' keep their doors shut: hungry ' + list(hungry.map((h) => h.word)) + ' have come down to the town since the game was hunted out.' });
+    else for (const h of hungry) out.push({ t: 'dim', s: 'People in ' + h.town + ' keep their doors shut: hungry ' + h.word + ' have come down to the town since the game was hunted out.' });
     const [x, y] = c.pos(), [rx, ry] = c.world.regionCoords(x, y);
     for (const D of disastersHere(c)) {
       if (D.origin[0] === rx && D.origin[1] === ry) out.push({ t: 'text', s: D.def.impact });
