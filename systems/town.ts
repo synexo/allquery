@@ -30,7 +30,7 @@ import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, fill, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
 import { v3 } from './survival.js';
-import { carriesLight, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
+import { call, carriesLight, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
@@ -375,6 +375,54 @@ nextHooks.push((c) => {
   // (the price is said, as on a list of wares, so the tap is the player's own choice to spend)
   const cmd = 'buy ' + o.name.replace(/^(?:an?|some) /, '');
   return { cmd, keep: true, say: a.name.split(/[ ,]/)[0] + ' sells ' + o.name + ' for ' + money(o.price, cur) + ', and you have no light of your own after dark. You could try: ' + cmd + '.' };
+});
+
+/** Version 44 (round 17, #101): beside a keeper who would buy something carried that the player has no use for (loot:
+ * a hide, a servo, a watch), selling it is offered, the best price first (round 17 sold nothing in 5,000 turns). */
+export const SELL_V = 44, SELL_MIN = 3;
+/** What the keeper here would pay for a thing now, or null if they wouldn't buy it. Reads only. */
+export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): number | null {
+  if (c.version >= 6 && sellHooks.some((h) => h(c, o))) return null;
+  if (o.tags.includes('currency')) return null;
+  const never = (t: string) => NEVER_SOLD.has(t) && !(t === 'remains' && c.version >= 9 && S.buys.includes('remains'));
+  if (o.tags.some(never)) return null;
+  let margin = 1;
+  if (!o.tags.some((t) => S.buys.includes(t))) {
+    let m: number | null = null;
+    if (c.version >= 9) for (const h of wantHooks) if ((m = h(c, a, o)) !== null) break;
+    if (m === null) return null;
+    margin = m;
+  }
+  const K = c.world.kindDef(o.kind), bonus = skillLevel(c.registry, c.player, 'trade');
+  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
+  const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
+  const cur = localCurrency(c, a.genre), acct = actorAccount(a.id);
+  const till = c.store.balance(acct, cur) + (c.store.paidOnce('faucet:float', acct, 'float week ' + weekOf(c)) ? 0 : S.float);
+  return price > 0 && price <= till ? price : null;
+}
+/** Loot: carried, not worn or wielded, and nothing a player keeps for use (food, drink, a light, a cure, a tool, a weapon
+ * or armour, something with writing, a key, freight). */
+function loot(c: GameContext, o: Thing): boolean {
+  const K = c.world.kindDef(o.kind), e = c.player.equipped;
+  if (e?.wield === o.id || e?.worn?.includes(o.id)) return false;
+  if (K.nourish || K.weapon || K.armour || K.lock || K.writing) return false;
+  return !o.tags.some((t) => ['food', 'drink', 'light-source', 'torch', 'cure', 'medicine', 'tool', 'key', 'freight', 'vessel', 'container', 'quest', 'mount'].includes(t));
+}
+nextHooks.push((c) => {
+  if (c.version < SELL_V) return null;
+  const a = c.actorHere(), S = a && shopOf(c, a);
+  if (!a || !S || !canTrade(c, a)) return null;
+  let best: { o: Thing; p: number } | null = null;
+  // (a name the words of another verb take, "sell crate", is not offered as a sale)
+  const asSale = (cmd: string) => { const p = c.parser.parse(cmd)[0]; return !!p && !('error' in p) && p.verb === 'sell'; };
+  for (const o of c.inventory()) {
+    if (!loot(c, o) || !asSale('sell ' + call(c, o))) continue;
+    const p = sellPrice(c, a, S, o);
+    if (p !== null && p >= SELL_MIN && (!best || p > best.p)) best = { o, p };
+  }
+  if (!best) return null;
+  return { cmd: 'sell ' + call(c, best.o), note: 'for ' + money(best.p, localCurrency(c, a.genre)) };
 });
 
 // version 33: someone who keeps a shop: seeing the wares is a natural next move (engine/next.ts)
