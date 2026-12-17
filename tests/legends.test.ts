@@ -110,7 +110,9 @@ describe('prophecy', () => {
         const a = play(game, ['prophecy']);
         if (/holds out a hand/.test(a.join(' '))) break;
         expect(a.join('\n')).toMatch(/"/);
-        expect(play(game, ['prophecy']).slice(1)).toEqual(a.slice(1));
+        // version 44: the purse is said after the fee, and it differs once the second fee is paid
+        const told = (ls: string[]) => ls.slice(1).filter((l) => !/ all told\.$/.test(l));
+        expect(told(play(game, ['prophecy']))).toEqual(told(a));
         expect(worth()).toBeLessThan(before);
         break;
       }

@@ -33,9 +33,12 @@ import { worldDay } from '../engine/calendar.js';
 import { holderOf } from '../engine/war.js';
 import { draw } from '../engine/streams.js';
 import { journalAdd } from '../engine/life.js';
+import { things } from '../engine/text.js';
 import { sellHooks } from './town.js';
 
 export const FINANCE_V = 6;
+/** Version 44 (round 16, #126): what guards take at a border is counted ("two bottles of grog"), not listed twice. */
+export const SEIZED_V = 44;
 /** What a realm's bank starts with to lend, paid once from faucet:bank. */
 export const BANK_CAPITAL = 400;
 /** The most one player may owe a bank at once. */
@@ -221,7 +224,9 @@ export function border(c: GameContext, from: [number, number, number]): Line[] {
   if (goods.length && draw(c.world.S, 'finance', c.player.id, 'search:' + c.player.turn) < to.C.search) {
     for (const o of goods) c.transfer(o.id, c.invKey, 'seized:' + to.R.id);
     recordDeed(c, 'smuggle', 'goods into ' + to.R.name);
-    out.push({ t: 'npc', s: 'Guards search your pack at the border. "Anything ' + banned + ' is outlawed in ' + to.R.name + '." They take ' + goods.map((o) => 'the ' + o.name).join(' and ') + '.' });
+    // version 44 (round 16, #126): alike things are counted, not listed again and again
+    const took = c.version >= SEIZED_V ? things(goods) : goods.map((o) => 'the ' + o.name).join(' and ');
+    out.push({ t: 'npc', s: 'Guards search your pack at the border. "Anything ' + banned + ' is outlawed in ' + to.R.name + '." They take ' + took + '.' });
   }
   return out;
 }

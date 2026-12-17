@@ -20,7 +20,7 @@ import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
 import { questTalk } from './quests.js';
-import { shopOf } from './town.js';
+import { canTrade, shopOf, TRADE_V } from './town.js';
 import { recall } from '../engine/tiers.js';
 import { artKit } from '../engine/art/kit.js';
 import { mapAt, localMap, type Zoom } from '../engine/art/maps.js';
@@ -260,7 +260,7 @@ function helpHere(c: GameContext): string[] {
   const out: string[] = [];
   const a = c.actorHere();
   if (a?.person) out.push('talk');
-  if (a && shopOf(c, a)) out.push('wares');
+  if (a && shopOf(c, a) && (c.version < TRADE_V || canTrade(c, a))) out.push('wares');
   const thing = c.lightHere() !== 'dark' ? c.roomThings(c.key()).find((o) => o.portable) ?? c.roomThings(c.key())[0] : undefined;
   if (thing) out.push('examine the ' + thing.name);
   if (!out.length) out.push('map');
@@ -395,7 +395,8 @@ export const coreSystem: System = {
       const t = c.registry.require<TraitDef>('traits', p.trait);
       if (p.person && c.version >= 3) {
         const need = questTalk(c, p);
-        const shop = shopOf(c, p);
+        // version 44: wares only where the keeper would trade now
+        const shop = shopOf(c, p) && (c.version < TRADE_V || canTrade(c, p));
         const known = recall(c, p);
         const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
         // version 26: when the need lines already suggest a step (toward someone with a trouble), that is the suggestion

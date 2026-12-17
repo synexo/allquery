@@ -923,6 +923,40 @@ Read it all before changing anything. When you learn something the next session 
 - **Captives**: someone held at a lair is held only while one of its creatures is in the room now (`creaturesAt`); with
   them all out, the captive comes away at once. Nothing about the creatures changes (Nemesis rules hold).
 
+## How the world works (stage 44, generator v44: wares only where trade can happen)
+
+- **Version gate**: `TRADE_V` (systems/town.ts), `PASSING_V` (systems/society.ts); games at v44 or later. The pack is
+  two phrases (`trade.refused.own`, `trade.refused.word`).
+- **`canTrade(c, a)`** (town.ts) is the one test of whether a keeper would trade now (at work, opinion above -40, no fine
+  owed here). Anything that offers `wares` or a buy at a keeper must ask it; it only reads.
+
+## How the world works (stage 44, generator v44: the purse said after each payment)
+
+- **Version gate**: `PURSE_V` (engine/economy.ts); games at v44 or later. The pack is two phrases (`purse.told`,
+  `purse.status`).
+- **One sum**: `purseTold(c)` is `worthIn` in the local coin, the same sum destinies count. engine/game.ts says it after
+  any turn whose purse changed (unless a line already says "all told"); status uses it with more than one kind of coin.
+
+## How the world works (stage 44, generator v44: loot offered for sale)
+
+- **Version gate**: `SELL_V` (systems/town.ts); games at v44 or later. No pack of its own.
+- **`sellPrice(c, a, S, o)`** is what `sell` would pay, read only (the week's float is counted without paying it). The
+  offer (a `nextHooks` entry before `wares`) takes loot only (`loot`: not equipped, nothing kept for use) worth
+  `SELL_MIN` or more, and only a name that parses as `sell` ("sell crate" is `unload`).
+
+## How the world works (stage 44, generator v44: border searches and quarantines said plainly)
+
+- **Version gates**: `SEIZED_V` (systems/finance.ts) counts what guards take at a border with `things` ("two long
+  spears"); `KEPT_OUT_V` (systems/alchemy.ts) says plainly that a player seen slipping into a quarantined town is in,
+  and fined. No pack of its own.
+
+## How the world works (stage 44, generator v44: pictures and words agree at death and arrival)
+
+- **Version gates**: `WOKE_V` (engine/life.ts): woken somewhere other than the place a death's words name (a shrine
+  model with no shrine near, a town model with no town), the words are `death.elsewhere` (packs/text/woke-v44.json).
+  `JOINED_V` (engine/game.ts): `joinHooks` name who began walking with the player this turn (quests: `met` on the
+  record); the picture's words say they are here, since the words that find them come after the picture.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1159,6 +1193,11 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Keys at their doors: unlock with the key, fetch the key, park a job past a door with no key (version 44) | `tests/doors44.test.ts` | you change dungeon doors or keys, or how a job below is led to |
 | A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
 | Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
+| Wares only where a keeper would trade, and why one won't | `tests/trade44.test.ts` | you add a reason a keeper won't trade, or anything that offers wares |
+| The purse after a payment and in status | `tests/purse44.test.ts` | you change how money is said |
+| Loot offered for sale beside a keeper who buys it | `tests/sell44.test.ts` | you change what a shop buys, or what counts as kept for use |
+| Border seizures counted, a quarantined town said plainly | `tests/border44.test.ts` | you change what a border search or a quarantine says |
+| Death words and the picture's words agree with where you are | `tests/woke44.test.ts` | you add a death model, a follower, or change where the dead wake |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

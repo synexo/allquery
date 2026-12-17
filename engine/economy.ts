@@ -85,6 +85,15 @@ export function prices(base: number, scarce: number, opinion: number): { sell: n
 export const EXCHANGE = 1.25;
 /** Generator v35: coin is coin. A price can be paid from every currency in the purse together, foreign ones changed at EXCHANGE. */
 export const COIN_V = 35;
+/** Version 44 (round 17, #100): the purse is said after any turn that changed it, and in status, as one sum in the coin
+ * of where you stand, other coin counted at the changer's rate (`worthIn`, the sum destinies count). */
+export const PURSE_V = 44;
+/** The purse as one sum here, as a sentence ("Your purse comes to 64 chits all told."). */
+export function purseTold(c: GameContext, id = 'purse.told'): string {
+  const cur = localCurrency(c), n = worthIn(c, playerAccount(c.player.id), cur);
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? 'Your purse comes to {money} all told.';
+  return ph.replace('{money}', money(n, cur));
+}
 
 /** Everything in a purse, in one currency: its own coin, and foreign coin as the changer would count it. Reads only. */
 export function worthIn(c: GameContext, acct: string, cur: string): number {
