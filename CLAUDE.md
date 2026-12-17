@@ -944,6 +944,12 @@ Read it all before changing anything. When you learn something the next session 
   offer (a `nextHooks` entry before `wares`) takes loot only (`loot`: not equipped, nothing kept for use) worth
   `SELL_MIN` or more, and only a name that parses as `sell` ("sell crate" is `unload`).
 
+## How the world works (stage 44, generator v44: border searches and quarantines said plainly)
+
+- **Version gates**: `SEIZED_V` (systems/finance.ts) counts what guards take at a border with `things` ("two long
+  spears"); `KEPT_OUT_V` (systems/alchemy.ts) says plainly that a player seen slipping into a quarantined town is in,
+  and fined. No pack of its own.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1183,6 +1189,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Wares only where a keeper would trade, and why one won't | `tests/trade44.test.ts` | you add a reason a keeper won't trade, or anything that offers wares |
 | The purse after a payment and in status | `tests/purse44.test.ts` | you change how money is said |
 | Loot offered for sale beside a keeper who buys it | `tests/sell44.test.ts` | you change what a shop buys, or what counts as kept for use |
+| Border seizures counted, a quarantined town said plainly | `tests/border44.test.ts` | you change what a border search or a quarantine says |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

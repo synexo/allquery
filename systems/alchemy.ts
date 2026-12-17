@@ -337,6 +337,8 @@ export function quarantineAt(c: GameContext, rx: number, ry: number, d: number) 
   return c.chronicle.epidemicsAt(sx, sy, d).find((e) => e.outbreak.realm === R.id && d >= e.since + QUARANTINE_AFTER) ?? null;
 }
 const sickNow = (c: GameContext) => !!playerIllness(c);
+/** Version 44 (round 16, #126): coming into a town under quarantine while sick says plainly that you are in, and fined. */
+export const KEPT_OUT_V = 44;
 
 function quarantineExit(c: GameContext, _dir: string, e: import('../engine/world.js').Exit | undefined) {
   if (!e?.to || !sickNow(c) || e.to[2] !== 0) return null;
@@ -357,6 +359,8 @@ function quarantineAfter(c: GameContext, _dir: string, from: [number, number, nu
   if (!q) return [];
   const r = check(c.world.S, c.player.id, 'quarantine:' + rm.settlement.id, c.player.turn, skillLevel(c.registry, c.player, 'stealth'), 6);
   if (r.ok) return [{ t: 'dim', s: 'You slip past the guards into ' + rm.settlement.name + ' unseen.' }];
+  // version 44 (round 16, #126): said plainly that you are in, and fined for it
+  if (c.version >= KEPT_OUT_V) return levyFine(c, QUARANTINE_FINE, 'break-quarantine', 'the quarantine', 'Guards see you come into ' + rm.settlement.name + ' sick. You may stay, but the town is shut to the sick while the ' + q.outbreak.disease.word + ' rages.');
   return levyFine(c, QUARANTINE_FINE, 'break-quarantine', 'the quarantine', 'The sick are kept out of town while the ' + q.outbreak.disease.word + ' rages.');
 }
 function quarantineLaws(c: GameContext): Line[] {
