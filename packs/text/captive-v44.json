@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards.",
+  "entries": [
+    { "id": "captive.away", "options": ["You find {who}, bound, with the {them} out. \"Quick, before they come back!\" They come with you."] }
+  ]
+}

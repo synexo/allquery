@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered.",
+  "entries": [
+    { "id": "watch.keep", "options": ["You are standing watch over {who}'s house. Keep it till it is done: {cmd}."] },
+    { "id": "watch.near", "options": ["The hours pass. Then {creature} comes close to the house, sees you standing watch, and goes back the way it came."] },
+    { "id": "watch.away", "options": ["Your watch is over, and nothing got past you. {who} is out, but left your pay where you would find it."] }
+  ]
+}
