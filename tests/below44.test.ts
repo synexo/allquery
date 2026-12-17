@@ -24,13 +24,16 @@ function run(seed: string, version?: number) {
 }
 
 describe('version 44: a trouble below lies below', () => {
-  it('a walk to a trouble below comes to the way down, and the way on says it lies below', () => {
-    let wrong = 0, down = 0, before = 0;
-    for (const seed of ['allquery-1', 'lantern', 'copper', 'moss']) {
+  // One test per seed, so each stays well inside the time limit on a slow runner.
+  let seen = 0;
+  for (const seed of ['allquery-1', 'lantern', 'copper', 'moss']) {
+    it(`a walk to a trouble below comes to the way down, and the way on says it lies below (${seed})`, () => {
       const r = run(seed), o = run(seed, ROUTE_V - 1);
-      wrong += r.wrong; down += r.down; before += o.wrong;
-    }
-    expect(wrong).toBe(0);
-    expect(before + down).toBeGreaterThan(0);
+      expect(r.wrong).toBe(0);
+      seen += o.wrong + r.down;
+    });
+  }
+  it('the seeds above meet a trouble below at all', () => {
+    expect(seen).toBeGreaterThan(0);
   });
 });
