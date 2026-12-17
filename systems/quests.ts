@@ -169,6 +169,8 @@ function makeReal8(c: GameContext, a: Actor, N: NeedDef, e: number, need: Need):
     case 'guard': {
       const L = hostileNear(c, a, N);
       if (!L) return null;
+      // version 44: a house that is itself the lair has nothing to keep out (round 17: the boar laired in the house)
+      if (c.version >= WATCH_V && L.at === keyOf(a)) return null;
       need.creature = L.C.id; need.target = L.at;
       return need;
     }
@@ -319,13 +321,14 @@ function gift(c: GameContext, q: QuestRecord, N: NeedDef): Line[] {
 }
 
 /** A need is met: the world remembers, the person pays and thinks better of you. */
-function complete(c: GameContext, q: QuestRecord, extra = 0): Line[] {
+function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line[] {
   const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
   q.state = 'done';
   const out: Line[] = [];
   const N = c.registry.require<NeedDef>('needs', q.need);
   if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { done: c.player.id } });
-  out.push({ t: 'npc', s: q.actorName + ': "' + fillNeed(c, N.thanks, { N, ...q }) + '"' });
+  // version 44: someone who isn't in leaves their thanks with the pay
+  if (!away) out.push({ t: 'npc', s: q.actorName + ': "' + fillNeed(c, N.thanks, { N, ...q }) + '"' });
   if (N.type === 'cull') {
     const [x, y] = xyz(q.home), [rx, ry] = c.world.regionCoords(x, y);
     for (const cr of N.creatures ?? []) c.record({ op: 'set', id: 'region:' + rx + ',' + ry, prop: 'culled:' + cr, value: c.clock.now() + realMsFor(N.days * 1440 * 2) });
@@ -844,11 +847,15 @@ function tick(c: GameContext): Line[] {
         // someone held at a lair comes away only once the lair is clear
         const n = q.type === 'rescue' ? needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(now, q.until - 1)) : null;
         const C = q.creature ? c.registry.get<CreatureDef>('creatures', q.creature) : undefined;
-        if (n?.lair && C && c.creatures.individuals(n.lair, C, now).length) {
-          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C.plural ?? C.word + 's') + '. You will have to deal with them first.' }); }
+        // version 44: held only while a guard is in the room; with them all out, the captive slips away with you
+        const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
+        const away = guarded && c.version >= CAPTIVE_V && !c.creatures.creaturesAt(...c.pos(), now).some((k) => k.def.id === C!.id);
+        if (guarded && !away) {
+          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
         } else {
           q.following = true;
-          out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
+          if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
+          else out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
         }
       } else if (q.following && q.home === c.key()) {
         const a = c.actorHere();
@@ -865,10 +872,20 @@ function tick(c: GameContext): Line[] {
       out.push({ t: 'hint', s: 'This is ' + q.targetName + '. You have seen what ' + q.actorName + ' wanted to know about; go back and tell them.' });
     }
     if (q.type === 'guard' && q.home === c.key()) {
-      q.progress = (q.progress ?? 0) + 1;
-      if (q.progress >= (q.turns ?? 30)) {
+      const turns = q.turns ?? 30, was = q.progress ?? 0;
+      // version 44: a wait at the house keeps the watch to its end, in one go
+      const kept = c.version >= WATCH_V && /^(?:wait|z)$/.test((c.player.recent ?? []).slice(-1)[0] ?? '');
+      q.progress = kept ? Math.max(turns, was + 1) : was + 1;
+      // version 44: halfway through, what the watch is about comes close, sees you, and goes (nothing else changes)
+      if (c.version >= WATCH_V && was < turns / 2 && q.progress >= turns / 2 && q.creature) {
+        const C = c.registry.get<CreatureDef>('creatures', q.creature);
+        if (C) out.push({ t: 'event', s: phraseOf(c, 'watch.near', { creature: an(C.word) }) });
+      }
+      if (q.progress >= turns) {
         const a = c.actorHere();
         if (a && a.id === q.actor) { out.push({ t: 'text', s: 'Your watch is over, and nothing got past you.' }); out.push(...complete(c, q)); }
+        // version 44: the watch ends when its count does, whether or not they are in (round 17: it stuck at one more turn)
+        else if (c.version >= WATCH_V) { out.push({ t: 'text', s: phraseOf(c, 'watch.away', { who: q.actorName.split(/[ ,]/)[0]! }) }); out.push(...complete(c, q, 0, true)); }
       }
     }
     if (q.type === 'lost-animal') {
@@ -940,6 +957,15 @@ const told = (q: QuestRecord) => (q.type === 'investigate' || q.type === 'negoti
  * back for, and one that is gone for good ends the job, saying so. Round 17: a chip in the pack was pointed back at its
  * dungeon 101 times, meat was offered to eat beside the one who asked for it, a cleared lair was walked to twelve times. */
 export const RETURN_V = 43;
+/** Version 44 (round 17, issues 91 and 120): a watch is kept in one wait at the house, what it is about comes close and
+ * goes, it ends when its count does whether or not the one who asked is in, and a house that is a lair has no watch. */
+export const WATCH_V = 44;
+/** Version 44 (round 17, issue 90): a captive is held only while a guard is in the room; with the guards out, the
+ * captive comes away at once. */
+export const CAPTIVE_V = 44;
+function phraseOf(c: GameContext, id: string, vars: Record<string, string>): string {
+  return (c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '').replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
+}
 /** Jobs done by giving something with these tags (the need's `wants`). */
 const WANTS = new Set(['fetch', 'repair']);
 /** Version 43: what the player carries that would finish this job, given to the one who asked. Reads only. */
@@ -1037,6 +1063,7 @@ nextHooks.push((c) => {
   if (!q) return null;
   const left = Math.max(0, (q.turns ?? 30) - (q.progress ?? 0));
   if (!left) return null;
+  if (c.version >= WATCH_V) return { cmd: 'wait', keep: true, say: phraseOf(c, 'watch.keep', { who: q.actorName.split(/[ ,]/)[0]!, cmd: 'wait' }) };
   return { cmd: 'wait', keep: true, say: 'You are standing watch over ' + q.actorName.split(/[ ,]/)[0] + '\'s house: ' + left + ' turn' + (left === 1 ? '' : 's') + ' more. You could try: wait.' };
 });
 

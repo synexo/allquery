@@ -902,6 +902,27 @@ Read it all before changing anything. When you learn something the next session 
 - **What comes first** (`questAim`): a job ready to hand in, then a dropped thing, then a warned job (shown however far,
   and never set aside as parked), then the rest; within each, the one that runs out soonest. Per-job ways are `aimFor`.
 
+## How the world works (generator v44: keys at their doors)
+
+- **Version gate**: `KEY_DOOR_V` (systems/dungeons.ts); games at v44 or later. The pack is phrases only.
+- **A locked door between the player and a job below** (a `readyHooks` step): on the door's near side (`sideOf`, the
+  level's links without the door), with the key, `unlock` at the door or the way to it; without it, the way to where the
+  key lies on this side and `take` there; with no key to be had, every job below that region is parked (`below:`).
+
+## How the world works (generator v44: a watch kept in one go)
+
+- **Version gate**: `WATCH_V` (systems/quests.ts); games at v44 or later. The pack is phrases only.
+- **Watches**: a `wait` at the house keeps the watch to its end (the tick reads the command just done from
+  `player.recent`); halfway, what the watch is about comes close and goes (`watch.near`, words only: no creature changes);
+  the watch ends when its count does, and someone who is out leaves the pay (`complete(..., away)`, `watch.away`).
+  A house that is itself the lair gets no watch (`needOf`).
+
+## How the world works (generator v44: captives held only while guarded)
+
+- **Version gate**: `CAPTIVE_V` (systems/quests.ts); games at v44 or later. The pack is one phrase (`captive.away`).
+- **Captives**: someone held at a lair is held only while one of its creatures is in the room now (`creaturesAt`); with
+  them all out, the captive comes away at once. Nothing about the creatures changes (Nemesis rules hold).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1135,6 +1156,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Creatures shown before they strike, "another", wounds without blood | `tests/shown49.test.ts` | you change what a fight says about who strikes or how a creature is hurt |
 | Only the fight or the way out while a foe is at you | `tests/foes44.test.ts` | you add an offer that could come mid-fight |
 | Deadlines warned a day ahead, the job that runs out first shown first (version 44) | `tests/return43.test.ts` | you change how jobs are warned or which job's way is shown |
+| Keys at their doors: unlock with the key, fetch the key, park a job past a door with no key (version 44) | `tests/doors44.test.ts` | you change dungeon doors or keys, or how a job below is led to |
+| A watch kept in one go: one wait, the visitor, ending with the asker away, no watch at a lair (version 44) | `tests/watch44.test.ts` | you change how a watch is kept, counted or paid |
+| Captives held only while a guard is in the room (version 44) | `tests/captive44.test.ts` | you change how a captive is held or freed |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

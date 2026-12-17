@@ -59,6 +59,24 @@ Closes #70, closes #89.
   the time left and where it lies; several at once share one line. The job list says how long each has left.
 - **The job that runs out first is shown first**, however far it lies, after anything ready to hand in.
 
+Closes #71.
+
+- **A locked door below that stands between you and a job** (systems/dungeons.ts, `KEY_DOOR_V`): with its key, `unlock`
+  is offered at the door (and the way to the door elsewhere on the level); without it, the way back to where the key
+  lies, then `take` it there. With no key to be had, the jobs below wait a while instead of leading into the door.
+
+Closes #91, closes #120.
+
+- **One wait keeps the watch** (systems/quests.ts, `WATCH_V`): standing watch at a house is one `wait` to the end, not
+  thirty; halfway, what the watch is about comes close, sees you and goes.
+- **A watch ends when its count does**, and pays even if the one who asked is out.
+- **No watch over a house that is itself the lair.**
+
+Closes #90.
+
+- **A captive whose guards are out comes away at once** (systems/quests.ts, `CAPTIVE_V`), instead of being "held by"
+  creatures that aren't there while the job runs out.
+
 - **Process** (no generator change): fixes describe themselves in `changes/<branch>.md` and gate at the open version;
   the tester releases a version at the start of each test pass (`npm run release`). Pull requests run Linux tests and
   the browser hash check; Windows runs after merging, and its failures are filed as issues.

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 172 entries. [All kinds](README.md).
+Kind `phrases`: 180 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,12 +11,14 @@ Kind `phrases`: 172 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
+| `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
+| `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
@@ -44,6 +46,7 @@ Kind `phrases`: 172 entries. [All kinds](README.md).
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
+| `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
 
 ## Fields
@@ -78,6 +81,7 @@ Kind `phrases`: 172 entries. [All kinds](README.md).
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
+| [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
@@ -103,6 +107,10 @@ Kind `phrases`: 172 entries. [All kinds](README.md).
 | [dlg.unknown](phrases.md#dlg-unknown) |  | v2 |
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
+| [door.fetch](phrases.md#door-fetch) |  | v44 |
+| [door.take](phrases.md#door-take) |  | v44 |
+| [door.toward](phrases.md#door-toward) |  | v44 |
+| [door.unlock](phrases.md#door-unlock) |  | v44 |
 | [fight.ambush](phrases.md#fight-ambush) |  | v39 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.hurt.near](phrases.md#fight-hurt-near) |  | v44 |
@@ -213,6 +221,9 @@ Kind `phrases`: 172 entries. [All kinds](README.md).
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
 | [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
+| [watch.away](phrases.md#watch-away) |  | v44 |
+| [watch.keep](phrases.md#watch-keep) |  | v44 |
+| [watch.near](phrases.md#watch-near) |  | v44 |
 | [way.down](phrases.md#way-down) |  | v30 |
 | [way.down.words](phrases.md#way-down-words) |  | v30 |
 | [way.hello](phrases.md#way-hello) |  | v32 |
@@ -404,6 +415,14 @@ Since v43. Pack **core** (`packs/text/return-v43.json`).
 Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 
 - **options**: Kill it, or any {creature} near where it lairs, then come back here and type collect bounty.
+
+<a id="captive-away"></a>
+
+### captive.away
+
+Since v44. Pack **core** (`packs/text/captive-v44.json`).
+
+- **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
 
 <a id="court-far"></a>
 
@@ -604,6 +623,38 @@ Since v2. Pack **core** (`packs/text/dialogue.json`).
 Since v2. Pack **core** (`packs/text/dialogue.json`).
 
 - **options**: Water? The {water} is just to the {dir}., There is the {water}, just to the {dir}. Drink your fill.
+
+<a id="door-fetch"></a>
+
+### door.fetch
+
+Since v44. Pack **core** (`packs/text/doors-v44.json`).
+
+- **options**: The {door} on this level is locked, and its key lies back this way. You could try: {cmd}.
+
+<a id="door-take"></a>
+
+### door.take
+
+Since v44. Pack **core** (`packs/text/doors-v44.json`).
+
+- **options**: Here lies the {key} that opens the {door}. You could try: {cmd}.
+
+<a id="door-toward"></a>
+
+### door.toward
+
+Since v44. Pack **core** (`packs/text/doors-v44.json`).
+
+- **options**: The way on goes through the locked {door}, and you have its key. You could try: {cmd}.
+
+<a id="door-unlock"></a>
+
+### door.unlock
+
+Since v44. Pack **core** (`packs/text/doors-v44.json`).
+
+- **options**: You have the key to the {door}. You could try: {cmd}.
 
 <a id="fight-ambush"></a>
 
@@ -1484,6 +1535,30 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: You stop as you come into {town}.
+
+<a id="watch-away"></a>
+
+### watch.away
+
+Since v44. Pack **core** (`packs/text/watch-v44.json`).
+
+- **options**: Your watch is over, and nothing got past you. {who} is out, but left your pay where you would find it.
+
+<a id="watch-keep"></a>
+
+### watch.keep
+
+Since v44. Pack **core** (`packs/text/watch-v44.json`).
+
+- **options**: You are standing watch over {who}'s house. Keep it till it is done: {cmd}.
+
+<a id="watch-near"></a>
+
+### watch.near
+
+Since v44. Pack **core** (`packs/text/watch-v44.json`).
+
+- **options**: The hours pass. Then {creature} comes close to the house, sees you standing watch, and goes back the way it came.
 
 <a id="way-down"></a>
 

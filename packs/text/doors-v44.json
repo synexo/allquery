@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 44,
+  "description": "Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered.",
+  "entries": [
+    {
+      "id": "door.unlock",
+      "options": [
+        "You have the key to the {door}. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "door.toward",
+      "options": [
+        "The way on goes through the locked {door}, and you have its key. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "door.take",
+      "options": [
+        "Here lies the {key} that opens the {door}. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "door.fetch",
+      "options": [
+        "The {door} on this level is locked, and its key lies back this way. You could try: {cmd}."
+      ]
+    }
+  ]
+}

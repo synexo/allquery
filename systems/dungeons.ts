@@ -17,7 +17,9 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { moveHooks } from '../engine/game.js';
+import { moveHooks, wayFor } from '../engine/game.js';
+import { readyHooks, isParked, call } from '../engine/next.js';
+import type { DungeonLevel as Level } from '../engine/dungeons.js';
 import type { Exit } from '../engine/world.js';
 import { DUNGEON_V, linkKey } from '../engine/dungeons.js';
 import { recordDeed } from '../engine/rumours.js';
@@ -95,6 +97,88 @@ function dungeonCache(c: GameContext): { chance: number; kinds: string[] } | nul
   const tier = Math.min(loot.length - 1, Math.floor(((dg.L.n - 1) * loot.length) / dg.D.depth));
   return { chance: DUNGEON_CACHE_CHANCE + 0.03 * dg.L.n, kinds: loot[tier] ?? [] };
 }
+
+/**
+ * Version 44: a level's locked door that stands between the player and a job below is met with its key: at the door
+ * with its key, `unlock` it; with the key and away from it, the way to it; without the key, the way to where the key
+ * lies on this side, and `take` it there; with no key to be had, the job below is left for a while.
+ */
+export const KEY_DOOR_V = 44;
+const DIRWORD: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
+
+/** The cells of a level reachable from `from` along its links without going through its door. */
+function sideOf(L: Level, from: string): Set<string> {
+  const skip = L.door ? linkKey(L.door[0], L.door[1]) : '';
+  const out = new Set([from]), q = [from];
+  for (let i = 0; i < q.length; i++) {
+    const [x, y] = q[i]!.split(',').map(Number) as [number, number];
+    for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]] as const) {
+      const t = (x + dx) + ',' + (y + dy), k = linkKey(q[i]!, t);
+      if (!L.cells.has(t) || !L.links.has(k) || k === skip || out.has(t)) continue;
+      out.add(t); q.push(t);
+    }
+  }
+  return out;
+}
+
+function phrase(c: GameContext, id: string, vars: Record<string, string>): string {
+  const s = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '';
+  return s.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
+}
+
+readyHooks.push((c) => {
+  if (c.version < KEY_DOOR_V) return null;
+  const [x, y, z] = c.pos();
+  if (z >= 0) return null;
+  const dg = c.world.dungeons.at(x, y, z);
+  if (!dg?.L.door) return null;
+  const [a, b] = dg.L.door;
+  const door = c.world.object(a + ',' + z + '#dd');
+  if (!door || !isLocked(c, door)) return null;
+  const here = x + ',' + y, side = sideOf(dg.L, here);
+  // past the door already, or not on its near side
+  if (!side.has(a) || side.has(b)) return null;
+  // a reason to go on: a job in this dungeon that lies past the door (on this level, or below when the way down is past it)
+  const [rx, ry] = c.world.regionCoords(x, y);
+  const want = (c.player.quests ?? []).some((q) => {
+    if (q.state !== 'open' || !q.target || isParked(c, q.target)) return false;
+    const [tx, ty, tz] = q.target.split(',').map(Number) as [number, number, number];
+    if (tz > z || c.world.regionCoords(tx, ty).join(',') !== rx + ',' + ry) return false;
+    return tz === z ? !side.has(tx + ',' + ty) : !(dg.L.down && side.has(dg.L.down));
+  });
+  if (!want) return null;
+  const tag = c.world.kindDef(door.kind).lock?.key;
+  const held = tag ? c.inventory().find((t) => t.tags.includes(tag)) : undefined;
+  const step = (cell: string) => {
+    const [tx, ty] = cell.split(',').map(Number) as [number, number];
+    const d = wayFor(c.version, c.world, x, y, z, tx, ty);
+    return d ? 'go ' + DIRWORD[d] : null;
+  };
+  if (held) {
+    if (here === a) {
+      const cmd = 'unlock ' + call(c, door);
+      return { cmd, keep: true, say: phrase(c, 'door.unlock', { door: door.name, cmd }) };
+    }
+    const cmd = step(a);
+    return cmd ? { cmd, keep: true, say: phrase(c, 'door.toward', { door: door.name, cmd }) } : null;
+  }
+  // the key: where it lies now (where it was drawn, unless it has been moved)
+  const kid = dg.L.key ? dg.L.key + ',' + z + '#dk' : null;
+  const key = kid ? c.world.object(kid) : undefined;
+  const at = kid ? c.store.locationOf(kid) ?? dg.L.key + ',' + z : undefined;
+  const [kx, ky, kz] = (at ?? '').split(',').map(Number);
+  if (key && at && kz === z && side.has(kx + ',' + ky)) {
+    if (at === c.key()) {
+      const cmd = 'take ' + call(c, key);
+      return { cmd, keep: true, say: phrase(c, 'door.take', { door: door.name, key: key.name, cmd }) };
+    }
+    const cmd = step(kx + ',' + ky);
+    if (cmd) return { cmd, keep: true, say: phrase(c, 'door.fetch', { door: door.name, cmd }) };
+  }
+  // no key to be had: every job below this region waits a while, and the player is led on to other things
+  c.player.parked = ['below:' + rx + ',' + ry, c.player.turn];
+  return null;
+});
 
 moveHooks.exit.push(exitHook);
 moveHooks.after.push((c) => afterHook(c));
