@@ -16,7 +16,6 @@ import type { Thing } from '../engine/world.js';
 import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
-import { savingFor } from './town.js';
 import { WAY_ON_V } from '../engine/guide.js';
 import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, type Offer } from '../engine/next.js';
 import { ROUTE_V, routeStep } from '../engine/route.js';
@@ -24,13 +23,23 @@ import { ECHO_V, wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
-import { currencyOf, playerAccount, money, purseTold, PURSE_V } from '../engine/economy.js';
+import { currencyOf, playerAccount, money, purseTold, PURSE_V, worthIn } from '../engine/economy.js';
 import { HOSTILE, ROAM_MAX, WILDS_V } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
 import { worldMinutes } from '../engine/clock.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 export const v3 = (c: GameContext) => c.version >= 3;
+/** Version 46 (#101). Kept here, not in town.ts (which re-exports it), so survival.ts never imports town.ts: that
+ * cycle left finance.ts's sellHooks uninitialised when survival loaded first.
+ * Version 46 (#101): a lasting thing worth SAVE_MIN or more, seen in a shop and not yet affordable, is remembered
+ * (`player.saving`); status says how far off it is, and back at that shop with enough, buying it is offered. */
+export const SAVE_V = 46, SAVE_MIN = 40;
+/** The thing saved for and how much of its price the player has, or null. Reads only. */
+export function savingFor(c: GameContext): { name: string; price: number; cur: string; have: number; at: string; who: string } | null {
+  const s = c.version >= SAVE_V ? c.player.saving : undefined;
+  return s ? { ...s, have: worthIn(c, playerAccount(c.player.id), s.cur) } : null;
+}
 /** Version 14: a need rises no faster than its pace (packs/paces), however many actions a player takes. */
 export const PACE_V = 14;
 /** Version 15: cold creeps in by the clock too, and a warning comes before it hurts. */
