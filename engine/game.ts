@@ -120,6 +120,8 @@ export interface Player extends Life {
   aimed?: [string, number];
   /** Version 33: a trouble's place found too hard for now, and the turn (systems/quests.ts PARK_TURNS). */
   parked?: [string, number];
+  /** Version 47 (#210): every place parked lately, by the turn it was (the one `parked` slot is often taken by another). */
+  parks?: Record<string, number>;
   /** Version 46: who asked which need in which wording lately (actor, need, wording), so wordings don't repeat. */
   asked?: [string, string, number][];
   /** Version 47 (#223): the world day each of a region's cast last spoke of their ties to the player. */

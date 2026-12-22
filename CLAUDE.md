@@ -1165,6 +1165,9 @@ Read it all before changing anything. When you learn something the next session 
 - **Given up** (`lostWay`): once a walk to a job's place has given up (`player.goes` at `GIVE_UP`), `questAim` passes over
   that job, even one about to run out, until a walk from elsewhere tries it again; and a journey to someone that just
   stopped short offers the step on, not the same journey again (`stepTo`).
+- **Parks kept** (`PARKS_V`, `keepParks`, `player.parks`): every place parked is kept on its own for `PARK_TURNS`, so a
+  later park in the one `parked` slot (a creature left be, another job) doesn't bring back a trouble below given up for
+  going round. Read a job's park through `parked` (`jobParked`) in systems/quests.ts.
 
 ## Adventurers and watch mode (no new generator version)
 

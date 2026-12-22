@@ -10,3 +10,7 @@ No issues closed (a first step toward #223).
 Closes #214.
 
 - A job the walk has just given up on is left (said once, by the walk), not stepped toward a room at a time until it runs out, even when it is about to run out; a journey that just stopped short offers the step on, not the same journey again.
+
+Closes #210.
+
+- A trouble below set aside for going round stays set aside from the surface too, though something else is set aside after it (a creature left be, another job): each place set aside is kept on its own a while.

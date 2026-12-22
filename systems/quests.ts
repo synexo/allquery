@@ -997,6 +997,7 @@ export function questKill(c: GameContext, lairId: string): Line[] {
 }
 
 function tick(c: GameContext): Line[] {
+  keepParks(c);
   if (!v3(c) || !c.player.quests?.length) return [];
   const out: Line[] = [];
   const now = c.clock.now(), warned: QuestRecord[] = [];
@@ -1284,7 +1285,26 @@ function warning(c: GameContext, qs: QuestRecord[]): Line {
 }
 /** Version 41: world minutes before a trouble runs out that the player is warned (once). */
 export const WARN_MIN = 360;
-const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS);
+const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS) || parkedBefore(c, at);
+/** Whether a job's place is parked (set aside a while) now. Reads only. */
+export const jobParked = parked;
+/** Version 47 (#210): what was parked is kept a while on its own, so a later park (a creature left be, another job)
+ * doesn't bring back at once a trouble below given up for going round. */
+export const PARKS_V = 47;
+function keepParks(c: GameContext): void {
+  if (c.version < PARKS_V || !c.player.parked) return;
+  const ps = (c.player.parks ??= {}), [k, t] = c.player.parked, now = c.player.turn;
+  if ((ps[k] ?? -1) < t) ps[k] = t;
+  for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS) delete ps[x];
+}
+function parkedBefore(c: GameContext, at?: string): boolean {
+  const ps = c.player.parks;
+  if (c.version < PARKS_V || !at || !ps) return false;
+  const live = (k: string) => ps[k] !== undefined && c.player.turn - ps[k]! < PARK_TURNS;
+  if (live(at)) return true;
+  const [x, y, z] = xyz(at);
+  return z < 0 && live('below:' + c.world.regionCoords(x, y).join(','));
+}
 
 // version 41: standing watch at the house: wait there until the watch is done (it counts turns spent here)
 nextHooks.push((c) => {

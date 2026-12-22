@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { needOf, STOPPED_V } from '../systems/quests.js';
+import { jobParked, needOf, STOPPED_V } from '../systems/quests.js';
 import { GIVE_UP } from '../engine/route.js';
 import { realMsFor } from '../engine/clock.js';
 import { ensureLife } from '../engine/life.js';
@@ -60,5 +60,20 @@ describe('version 47: a way given up on is left', () => {
     ensureLife(c).hp = 9999;
     game.player.goes = [q.target!, 5, GIVE_UP];
     expect(toward(game.command('wait').lines as Line[])).toBe(true);
+  });
+});
+
+describe('version 47: a trouble below parked for going round stays parked from the surface (#210)', () => {
+  for (const v of [undefined, 46]) it(v ? 'before 47, another park brings it back' : 'another park after it doesn\'t bring it back', () => {
+    const { game } = newGame('lantern', v ? { fixedVersion: v } : {});
+    play(game, ['look', 'hints off']);
+    const c = ctxOf(game), [sx, sy] = c.world.start();
+    const at = sx + ',' + sy + ',-1';
+    game.player.parked = ['below:' + c.world.regionCoords(sx, sy).join(','), game.player.turn];
+    game.command('wait');
+    expect(jobParked(c, at)).toBe(true);
+    game.player.parked = ['0,0,0', game.player.turn];
+    game.command('wait');
+    expect(jobParked(c, at)).toBe(!v);
   });
 });
