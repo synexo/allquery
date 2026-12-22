@@ -854,6 +854,18 @@ Read it all before changing anything. When you learn something the next session 
   Once the chosen destiny is reached, every offer, ladder and step line reads `aimOf(c)`, never `me(c).id`; choosing a
   destiny with `destiny <name>` still decides, and the road is never offered as the `destiny` verb.
 
+## How the world works (generator v45: fewer lines read again)
+
+- **Version gate**: `BRIEF_V` (engine/game.ts); games at v45 or later. The pack is one phrase (packs/text/brief-v45.json).
+- **Brief rooms** (`describedLately`, `player.described`): a room described in the last `BRIEF_TURNS` turns, stepped into
+  again, shows its title, people, creatures, loose things, systems' `present` lines and exits, but not its prose, the
+  systems' `describe` words or what is fixed in place; a look is always full. The exits line stays (bots read it).
+- **Said when it changes**: a status line that a system adds on every step (what you ride, who walks with you, the way
+  to a trouble) is said on a look, when its words change, or after a while. Add the same care to a new per-step line.
+- **Rest away** (`restAway` in engine/next.ts): when rest or sleep is the offer but something that fights is here and not
+  at you, the offer is a step to a quiet room next door, to rest there.
+- Measure repeats with `npm run playtest -- --turns 1000 --only <destiny>` and the `(N lines as before)` counts.
+
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
 - **Version gate**: `STAND_V` (systems/combat.ts); games at v44 or later. The pack is three phrases (`fight.stand`,
@@ -1244,6 +1256,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The middle game: people before sights, examine only what is worth a look | `tests/middle44.test.ts` | you add a filler offer (somewhere to go, something to look at) |
 | Genre lines that keep to the place, greetings by the fire, what is outlawed | `tests/genre44.test.ts` | you add a genre `air` line, a greeting or a contraband tag |
 | A destiny fulfilled: the scene, the road it opens, pointing along it | `tests/road45.test.ts` | you change what follows a fulfilled destiny, or add a destiny (give it a scene) |
+| Fewer lines read again: brief rooms, lines said when they change, rest away from a creature | `tests/brief45.test.ts` | you add a line said on every step, or change how a room is described |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

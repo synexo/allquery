@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 222 entries. [All kinds](README.md).
+Kind `phrases`: 223 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `phrases`: 222 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
+| `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
@@ -207,6 +208,7 @@ Kind `phrases`: 222 entries. [All kinds](README.md).
 | [next.people](phrases.md#next-people) |  | v45 |
 | [next.person](phrases.md#next-person) |  | v33 |
 | [next.place](phrases.md#next-place) |  | v33 |
+| [next.rest.away](phrases.md#next-rest-away) |  | v45 |
 | [next.road](phrases.md#next-road) |  | v45 |
 | [next.round](phrases.md#next-round) |  | v33 |
 | [next.toward](phrases.md#next-toward) |  | v45 |
@@ -1402,6 +1404,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: The way to {place} is to the {dir}. You could try: {cmd}.
+
+<a id="next-rest-away"></a>
+
+### next.rest.away
+
+Since v45. Pack **core** (`packs/text/brief-v45.json`).
+
+- **options**: You can't {rest} with the {who} here. You could try: {cmd}, and {rest} there.
 
 <a id="next-road"></a>
 

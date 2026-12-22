@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 45,
+  "description": "Version 45 (#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here).",
+  "entries": [
+    { "id": "next.rest.away", "options": ["You can't {rest} with the {who} here. You could try: {cmd}, and {rest} there."] }
+  ]
+}
