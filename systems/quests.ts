@@ -17,7 +17,7 @@ import { call, DIRE_V, isParked, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
-import { FOLLOW_V, followHooks, WALK_V, wayFor, walkHooks, type GameContext } from '../engine/game.js';
+import { BRIEF_V, FOLLOW_V, followHooks, WALK_V, wayFor, walkHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
@@ -946,12 +946,27 @@ function present(c: GameContext): Line[] {
   const out: Line[] = [];
   // version 28: someone walking with you carries a light, and says so when it is dark without one of your own
   const lit = c.version >= FOLLOW_V && c.lightHere(true) === 'dark' ? c.registry.get<{ id: string; options: string[] }>('phrases', 'follow.light')?.options : undefined;
-  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && q.who) out.push({ t: 'npc', s: lit ? lit[0]!.replace('{who}', q.who) : q.who + ' is with you.' });
+  // version 45 (#185): someone walking with you is said on a look, when they light the way, and once in a while, not on
+  // every step of the road
+  const withSaid = ((c.player as { withSaid?: Record<string, number> }).withSaid ??= {}), turn = c.player.turn ?? 0;
+  for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && q.who) {
+    if (c.version >= BRIEF_V && !lit && !c.looking && turn - (withSaid[q.who] ?? -99) < 20) continue;
+    withSaid[q.who] = turn;
+    out.push({ t: 'npc', s: lit ? lit[0]!.replace('{who}', q.who) : q.who + ' is with you.' });
+  }
   for (const q of c.player.quests ?? []) if (q.state === 'open' && q.following && !q.who) {
     const C = c.registry.get<CreatureDef>('creatures', q.creature ?? '');
     out.push({ t: 'npc', s: 'The ' + (C?.word ?? 'animal') + ' plods behind you on its rope.' });
   }
-  out.push(...wayOn(c), ...arrived(c));
+  // version 45 (#185): the same "on your way" words are said once, and again only when they change or after a while
+  // (round 23 said them on every step of a long walk, beside a step that names the same place)
+  const told = c.player as { wayTold?: [string, number] }, nowT = c.player.turn ?? 0;
+  out.push(...wayOn(c).filter((l) => {
+    if (c.version < BRIEF_V || c.looking || l.t !== 'dim' || typeof l.s !== 'string' || !l.s.startsWith('On your way')) return true;
+    if (told.wayTold && told.wayTold[0] === l.s && nowT - told.wayTold[1] < 12) return false;
+    told.wayTold = [l.s, nowT];
+    return true;
+  }), ...arrived(c));
   // version 43: back home with what they asked for: the hand-over, offered as a tap
   const h = handOver(c) ?? tellBack(c);
   if (h) out.push({ t: 'suggest', s: h.say, opts: [h.cmd] });

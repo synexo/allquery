@@ -47,6 +47,9 @@ export const TIDY_V = 31;
 export const ECHO_V = 45, ECHO_TURNS = 40;
 /** Version 44 (issue #116): articles and verbs that agree with plural and mass nouns. */
 export const GRAMMAR_V = 45;
+/** Version 45 (#185): a room described in the last `BRIEF_TURNS` turns is shown briefly when stepped into again: its
+ * title, who and what is here, and the ways on, without the words about the place a player has just read. */
+export const BRIEF_V = 45, BRIEF_TURNS = 30;
 /** Systems whose words about a place are ambient: said once in a while, not on every step. */
 const ECHOED = new Set(['society', 'ecology']);
 
@@ -87,6 +90,8 @@ export interface Player extends Life {
   heard?: Record<string, 1>;
   /** Version 44: ambient words lately said (a hash of the words, and the turn), newest last. */
   echo?: [string, number][];
+  /** Version 45: rooms lately described (room key and turn), newest last, so a step back shows the room briefly. */
+  described?: [string, number][];
   /** Stage 7 (shared worlds): players whose talk and letters this player doesn't want, by id. */
   ignores?: string[];
   /** Stage 7: who last spoke to this player privately (for `reply`). */
@@ -557,8 +562,20 @@ export function createGame(save: Save, opts: GameOptions) {
     return (text.match(/[^.!?]+(?:[.!?]+["')]*\s*|$)/g) ?? [text]).map(fit).join('').trim();
   }
 
-  function describe(full: boolean): Line[] {
+  /** Version 45: was this room described lately? Notes it as described now either way. */
+  function describedLately(k: string): boolean {
+    const now = player.turn, d = (player.described ??= []);
+    const i = d.findIndex(([r]) => r === k), lately = i >= 0 && now - d[i]![1] <= BRIEF_TURNS;
+    if (i >= 0) d.splice(i, 1);
+    d.push([k, now]);
+    while (d.length > 30 || (d.length && now - d[0]![1] > BRIEF_TURNS)) d.shift();
+    return lately;
+  }
+
+  function describe(full: boolean, brief = false): Line[] {
     const [x, y, z] = pos(), rm = W.room(x, y, z), R = W.regionOf(x, y), k = key();
+    if (version >= BRIEF_V) { const lately = describedLately(k); brief = brief && lately && !full; }
+    else brief = false;
     q('describe(room ' + k + ')');
     const L: Line[] = [];
     const B = W.biomeDef(rm.biome);
@@ -582,11 +599,11 @@ export function createGame(save: Save, opts: GameOptions) {
     // so the place itself reads in a glance on a phone
     const added: string[] = [];
     ctx.looking = full;
-    if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (!full && ECHOED.has(sys.id) && echoed(s)) continue; if (version >= PARA_V) added.push(s); else text += ' ' + s; }
-    L.push({ t: 'text', s: text });
-    if (added.length) { const a = version >= FIT_V ? fitted(added.join(' '), rm) : added.join(' '); if (a) L.push({ t: 'text', s: a }); }
+    if (version >= 3 && !brief) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (!full && ECHOED.has(sys.id) && echoed(s)) continue; if (version >= PARA_V) added.push(s); else text += ' ' + s; }
+    if (!brief) L.push({ t: 'text', s: text });
+    if (added.length && !brief) { const a = version >= FIT_V ? fitted(added.join(' '), rm) : added.join(' '); if (a) L.push({ t: 'text', s: a }); }
     const dark = lightHere() === 'dark';
-    if (z === 1) {
+    if (z === 1 && !brief) {
       const sights: string[] = [];
       for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]] as const) sights.push(W.region(R.rx + dx, R.ry + dy).name + ' to the ' + compass(dx, dy));
       const lm = W.findSite(x, y, 'stones', 2) || W.findSite(x, y, 'tower', 2) || W.findSite(x, y, 'shrine', 2);
@@ -611,7 +628,7 @@ export function createGame(save: Save, opts: GameOptions) {
       // version 22: what you can carry, then what stands here, so nobody tries to take a brick terrace
       const loose = version >= SCENERY_V ? objs.filter((o) => o.portable) : objs, fixed = version >= SCENERY_V ? objs.filter((o) => !o.portable) : [];
       if (loose.length) L.push({ t: 'text', s: 'You notice ' + things(loose) + '.' });
-      if (fixed.length) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
+      if (fixed.length && !brief) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
       for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); if (c.length || full || version < ECHO_V) L.push({ t: 'dim', s: (version >= GRAVE_V && ownGrave(ctx, o) ? 'In your grave' : 'In the ' + o.name) + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
     }
     if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []).filter((l) => full || !ECHOED.has(sys.id) || l.t !== 'dim' || typeof l.s !== 'string' || !echoed(l.s)));
@@ -687,7 +704,7 @@ export function createGame(save: Save, opts: GameOptions) {
       const was = covered(from[0], from[1]), now = covered(player.pos[0], player.pos[1]);
       if (was !== now) extra.push({ t: 'text', s: W.phrases(now ? 'front.in' : 'front.out')[0]! });
     }
-    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, quiet ? [] : describe(false));
+    return [{ t: 'dim', s: 'You go ' + dname + '.' + (again ? ' This place is familiar.' : '') } as Line].concat(extra, quiet ? [] : describe(false, again));
   }
 
   // ---- world events: the only way new content reaches places already seen ----
