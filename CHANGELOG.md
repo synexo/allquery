@@ -3,6 +3,98 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v46
+
+The fun batch: the hand-in first, needs in their askers' words, power in one realm, a ruler's day, the artist's choice, shops that trade, the purse, loot to sell and saving
+
+Closes #165.
+
+- **The artist chooses the work** (`CHOOSE_V`, systems/lore.ts): a bare `compose` in a square offers up to three works
+  to choose from (`workChoices`: one made with something carried, then other forms, the subjects going round), and the
+  artistry offer is that choice. Nothing a player needs is picked to make a work with unless named: food, drink, a cure,
+  something to carry water or things in, a light, armour, a weapon, money or something warm (the flask had gone into one
+  mosaic after another). Anyone who has made a work before is offered one in a square with none of theirs, so works go
+  on after craft 6. In the playtest's artistry run (2,000 turns), works came in seven forms and went on after the destiny
+  was fulfilled.
+
+Closes #198.
+
+- **The way back to the one courted, in legs** (`LEGS_V`, systems/destiny.ts): while a courtship is under way, the one
+  courted's town is a place to travel to however far (a walk hook), and from three rooms off the offer is
+  `travel to <town>`, saying how far it is (`court.way`); more than `COURT_NEAR` rooms off, it calls the player back
+  even on a day already spent with them. In the playtest's lineage run (1,000 turns), bare steps toward the town went
+  from 147 to 4 and the wedding came at turn 299 (was 427).
+
+Closes #152.
+
+- **A ruler's day comes first** (`REIGN_V`, systems/honours.ts): the crowning still to come, standing again before the
+  term ends and holding court are kept (offered however often) and taken before strangers and sights; away from court by
+  day with the day's court not held, the way back is offered ("Petitioners wait in the hall"). The way to a court that
+  can raise the player is kept too (systems/destiny.ts). In the playtest's power run (2,000 turns), the crowning came at
+  turn 530 (it never came) and court was held seven times (never).
+
+Closes #187, closes #182.
+
+- **Needs asked in their askers' own words** (systems/quests.ts, `ASK_V`): each need has several wordings; two
+  neighbours with the same trouble ask it differently, the same person always the same way, and some begin with their
+  trade or their town.
+- **Power keeps to one realm** (`POWER_V`): seeking power, the realm where most of your jobs were done comes first when
+  someone points you to work, its people's work is offered when you have nothing taken on, and each job done says how
+  many more its court asks before it will hear you.
+
+Closes #177, #197.
+
+- Home with what someone asked for, and them here, the hand-in is the one offer: no other job's way is shown or offered
+  beside it (round 25 offered the way to another trouble first, and it was taken).
+- While someone walks with you, no sight or journey elsewhere is offered (round 21 walked an escort thirteen rooms the
+  wrong way to an abandoned cabin), and the dark doesn't stop their way: they carry a light, and the offer says so.
+
+Border searches and quarantines said plainly (round 16 and 17 playtest issue #126).
+
+- **Border searches**: what the guards take is counted ("They take two long spears") instead of naming the same thing
+  again and again.
+- **Quarantines**: a player seen slipping into a town shut against the sick is told plainly that they are in and may
+  stay, and fined for it.
+
+One rest mends (round 21 playtest issue #178).
+
+- **Rest**: hurt, one rest mends until you are whole (up to twelve rests' worth), costing a little hunger and thirst, and
+  stops when hunger or thirst grows pressing, saying which. The health is said once at the end, not after every point.
+
+The purse said after each payment (round 17 playtest issue #100).
+
+- **After a payment**: any turn that changes your purse (a buy, a wage, a fine, a death) ends with what it comes to all
+  told, in the coin of where you stand, other coin counted at what a changer here gives (the sum destinies count).
+- **In status**: more than one kind of coin is given as that one sum, with the largest three kinds it is made of.
+
+Something to save for (round 17 playtest issue #101, the part about big purchases).
+
+- **Saving**: a shop's cheapest lasting thing that you can't pay for yet (worth 40 or more) is remembered and said, with
+  how much more it would take. `status` says how far off it is, and back at that shop with enough, buying it is the
+  tap.
+
+Loot offered for sale (round 17 playtest issue #101, the part about selling).
+
+- **Selling**: beside a keeper at work who would buy something you carry and have no use for (a hide, a venom sac, a
+  servo, a watch), the tap is to sell it, the best price first, with what it would fetch. Food, drink, lights, cures,
+  tools, weapons and armour, keys, writing and freight are never offered.
+
+Wares offered only where trade can happen (round 17 playtest issue #99).
+
+- **Only where they would trade**: `wares` is offered only beside a keeper at work who will deal with you and while you
+  owe no fine here, not at a shop shut for the night or a keeper who won't trade.
+- **Saying why**: a keeper who won't deal says whether it is how you treated them or word of your deeds, and that a
+  gift might change their mind.
+- **Passing through**: a merchant's goods are said as theirs, passing through, after the keeper's refusal, so they
+  aren't taken for the keeper's.
+
+Pictures and words agree at death and arrival (round 16 playtest issue #125).
+
+- **Waking**: brought back somewhere other than the place a death's words name (no shrine near, no town), the words no
+  longer claim a shrine or a healer's cot; the room's own words say where you are.
+- **Someone found**: the picture's words say a person you have just found is here, not that they already walk beside
+  you before the words that find them.
+
 ## Generator v45
 
 Fun fixes: fewer repeats, real choices, destinies that go on, skill work, households and courtships, jobs out of reach (lean passes 19 to 24)
