@@ -1022,6 +1022,12 @@ Read it all before changing anything. When you learn something the next session 
 - **Households** (`HEARTH_V` in systems/household.ts): word from home every `VISIT_DAYS` away is a `visit` call (the
   same call, walk hook and offer as a birth); `cameHome` plays it as a scene, and so does coming home after `SCENE_DAYS`.
   Courting reads `regard` (the person's own feeling, never lowered by the realm's view of deeds), never `opinion`.
+- **Courtship in legs** (`LEGS_V`, generator v46): `courtedTown` is a walk hook while a courtship is under way, and
+  `toCourted` offers `travel to <town>` from afar (more than `COURT_NEAR` rooms off, on any day).
+- **A ruler's day** (`REIGN_V` in systems/honours.ts, generator v46): `rulersDay` is a `readyHooks` offer, kept; `toCourt`
+  in destiny.ts is kept too. A new step a ruler or a candidate must take should go there, not in `nextHooks`.
+- **Works chosen** (`CHOOSE_V` in systems/lore.ts, generator v46): a bare `compose` is a choice (`workChoices`), and
+  `materialFor` never picks what a player needs (`needed`). A new thing players carry for use should be kept out there.
 
 ## How the world works (generator v45: jobs out of reach, carried jobs shown)
 

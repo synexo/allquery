@@ -38,13 +38,13 @@ import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
-import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, tradeRank } from './honours.js';
+import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
-import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, workOffer } from './lore.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS } from './quests.js';
-import { forSale } from './transport.js';
+import { forSale, WALK_REACH } from './transport.js';
 import { plan } from './craft.js';
 import type { RecipeDef } from '../engine/types.js';
 import { spouseOf, WOO_DAYS, MARRY_OPINION, HOME_V, HEARTH_V, regard, homeCall, untilAge, type Household } from './household.js';
@@ -595,11 +595,18 @@ function toCourted(c: GameContext, id: string, w: { days: number; last: number; 
   const rm = c.world.room(x, y, z), a = rm.actor;
   if (!a || a.id !== id || !wooable(c, a)) return null;
   const ready = w.days >= WOO_DAYS && regard(c, id) >= MARRY_OPINION;
-  if (!ready && w.last === today(c)) return null;
-  const first = cap(a.name.split(/[ ,]/)[0]!), st = c.world.places.settlementAt(x, y)?.s;
+  const [px, py, pz] = c.pos(), here = c.world.places.settlementAt(px, py)?.s, st = c.world.places.settlementAt(x, y)?.s;
+  const far = Math.max(Math.abs(x - px), Math.abs(y - py));
+  // version 46 (#198): on a day already spent with them, the courtship still calls back a player who has wandered far
+  if (!ready && w.last === today(c) && !(c.version >= LEGS_V && st && here?.id !== st.id && far > COURT_NEAR)) return null;
+  const first = cap(a.name.split(/[ ,]/)[0]!);
   const why = first + (ready ? ' would say yes if you asked.' : ' would be glad to see you again.') + (st ? ' They live in ' + st.name + '.' : '');
+  // version 46: from afar, a journey to their town in legs (the walk takes it as far as it goes), saying how far
+  if (c.version >= LEGS_V && st && here?.id !== st.id && pz === 0 && Math.abs(x - px) + Math.abs(y - py) >= 3) {
+    const cmd = 'travel to ' + st.name.toLowerCase();
+    if ((c.player.recent ?? []).slice(-1)[0] !== cmd || far > WALK_REACH) return { cmd, about: st.id, to: st.name, say: why + ' ' + phraseOf(c, 'court.way', { place: st.name, far: distWord(far), dir: compass(x - px, y - py) }) + ' You could try: ' + cmd + '.' };
+  }
   // away from their town: travel to the town; in it: to their door, when they are in
-  const [px, py] = c.pos(), here = c.world.places.settlementAt(px, py)?.s;
   if (st && here?.id !== st.id) return offerToward(c, { id: st.id, name: st.name, x, y, type: 'settlement' }, why);
   if (!isIn(c.registry, a, c.phase(), rm.v, c.version)) return null;
   return offerToward(c, { id: 'person:' + a.id, name: a.name, x, y, type: 'person' }, why);
@@ -671,6 +678,11 @@ function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['societ
 }
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
+  const o = toCourt44(c, a, why);
+  // version 46 (#152): the way to court is kept, so a walk cut short is taken up again rather than given up for sights
+  return o && c.version >= REIGN_V ? { ...o, keep: true } : o;
+}
+function toCourt44(c: GameContext, a: CourtAim, why: string): Offer | null {
   const [x, y, z] = c.pos();
   if (z !== 0) return null;
   const d = Math.abs(a.x - x) + Math.abs(a.y - y), name = 'the court of ' + a.name;
@@ -680,6 +692,23 @@ function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
   if (d >= 3 && ((c.player.recent ?? []).slice(-1)[0] !== cmd || a.tried === 0)) return { cmd, say: why + where + ' You could try: ' + cmd + '.' };
   return offerToward(c, { id: 'court:' + a.realm, name, x: a.x, y: a.y, type: 'settlement' }, why);
 }
+/** Version 46 (round 25, #198): the way back to the one courted was 170 bare steps from 70 rooms off. Their town is a
+ * place to travel to while a courtship is under way, however far (in legs), and a player more than COURT_NEAR rooms off
+ * is called back even on a day already spent with them. */
+export const LEGS_V = 46, COURT_NEAR = 24;
+/** A phrase, filled ({key} for each value). */
+const phraseOf = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
+/** The town of the courtship under way (the one courted on most days, where they were courted), if any. */
+function courtedTown(c: GameContext): { name: string; at: string } | null {
+  const h = (c.player as { household?: Household }).household;
+  if (c.version < LEGS_V || !h || h.spouse) return null;
+  const fav = Object.entries(h.wooed ?? {}).sort((x, y) => y[1].days - x[1].days)[0];
+  if (!fav?.[1].at) return null;
+  const [x, y] = fav[1].at.split(',').map(Number) as [number, number];
+  const st = c.world.places.settlementAt(x, y)?.s;
+  return st ? { name: st.name, at: fav[1].at } : null;
+}
+walkHooks.push((c) => { const t = courtedTown(c); return t ? [t] : []; });
 walkHooks.push((c) => {
   const a = c.version >= COURT_V && (c.version >= ROAD_V ? aimOf(c) : me(c).id) === 'power' ? (c.player as Courting).court : undefined;
   return a ? [{ name: 'the court of ' + a.name, at: a.x + ',' + a.y + ',0' }] : [];
@@ -1003,6 +1032,10 @@ nextHooks.unshift((c) => {
   if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   return id ? OFFERS[id](c) : null;
 });
+
+// version 46 (#165): anyone who has made a work before is offered one in a square with none of theirs, with or without a
+// destiny (craft 6 used to end the offers)
+nextHooks.push((c) => (c.version >= CHOOSE_V && ((c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0)) > 0 ? workOffer(c) : null));
 
 /** What a destiny offers toward its next step now (for tests). */
 export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);

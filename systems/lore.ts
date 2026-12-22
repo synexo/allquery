@@ -366,7 +366,13 @@ export interface ArtFormDef extends Entry { word: string; kinds?: string[]; tags
 export const artForms = (c: GameContext) => c.registry.all<ArtFormDef>('artforms').filter((f) => (f.since ?? 0) <= c.version);
 const suits = (f: ArtFormDef, t: Thing) => (f.kinds ?? []).includes(t.kind) || (f.tags ?? []).some((g) => t.tags.includes(g));
 /** A carried thing this form could be made with (never one a job waits for). */
-export const materialFor = (c: GameContext, f: ArtFormDef): Thing | undefined => c.inventory().find((t) => suits(f, t) && spare(c, t));
+/** Version 46 (round 18, #165): each work was one offered tap, the flask that carried the player's water went into one
+ * mosaic after another, and armour into a mask. Now a bare `compose` in a square offers a choice of works (forms and
+ * subjects), and what a player needs (food, drink, a cure, something to carry things in, a light, armour or a weapon) is
+ * never picked to make one with, unless named; nor is money or something warm. */
+export const CHOOSE_V = 46, CHOICES_ART = 3;
+const needed = (c: GameContext, t: Thing) => { const K = c.world.kindDef(t.kind) as { armour?: unknown; weapon?: unknown; nourish?: unknown; container?: unknown }; return !!K.armour || !!K.weapon || !!K.nourish || !!K.container || ['vessel', 'container', 'light-source', 'torch', 'cure', 'food', 'drink', 'currency', 'warm'].some((g) => t.tags.includes(g)); };
+export const materialFor = (c: GameContext, f: ArtFormDef): Thing | undefined => c.inventory().find((t) => suits(f, t) && spare(c, t) && !(c.version >= CHOOSE_V && needed(c, t)));
 /** What a form could be made with, in words ("a shell, glass or stone"). */
 const suitWords = (f: ArtFormDef) => { const ws = [...(f.kinds ?? []), ...(f.tags ?? [])].map((w, k) => k ? w : an(w)); return ws.length > 1 ? ws.slice(0, -1).join(', ') + ' or ' + ws[ws.length - 1] : ws[0] ?? ''; };
 const artPhrase = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
@@ -376,7 +382,28 @@ export const formsLeft = (c: GameContext, key: string) => { const made = new Set
 /** Version 44: the work to offer in this square, if any: a form that uses something carried (and not made here yet),
  * else (where the square has no work of the player's) a form in turn; the subject goes round the town, the season and
  * whoever is here. Reads only. */
+/** Version 46: up to CHOICES_ART works that could be made here now, each a different form, the subjects going round. */
+export function workChoices(c: GameContext): string[] {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (!rm.settlement?.square || c.player.composedOn === today(c)) return [];
+  const left = formsLeft(c, rm.key), n = (c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0);
+  const season = seasonOfDay(c.registry, today(c), c.version)?.word, a = c.actorHere();
+  const subjects = [rm.settlement.name, ...(season ? ['the ' + season + ' in ' + rm.settlement.name] : []), ...(a ? [a.name] : [])];
+  const out: string[] = [];
+  const add = (f: ArtFormDef, t?: Thing) => { if (out.length < CHOICES_ART) out.push('compose ' + an(f.word) + ' about ' + subjects[(n + out.length) % subjects.length]! + (t ? ' with ' + call(c, t) : '')); };
+  // one made with something carried, then plain forms, going round from the last made
+  const withStuff = left.map((f) => ({ f, t: (f.kinds?.length || f.tags?.length) ? materialFor(c, f) : undefined })).find((x) => x.t);
+  if (withStuff) add(withStuff.f, withStuff.t);
+  const plain = left.filter((f) => !f.needs && f !== withStuff?.f);
+  for (let i = 0; i < plain.length && out.length < CHOICES_ART; i++) add(plain[(n + i) % plain.length]!);
+  return out;
+}
 export function workOffer(c: GameContext): { cmd: string; say: string } | null {
+  if (c.version >= CHOOSE_V) {
+    const [x, y, z] = c.pos(), rm = c.world.room(x, y, z), ch = workChoices(c);
+    if (!ch.length || (madeWorks(c, rm.key).some((w) => w.by === c.player.id) && !ch.some((k) => / with /.test(k)))) return null;
+    return { cmd: 'compose', say: artPhrase(c, 'art.room', {}) };
+  }
   const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
   if (!rm.settlement?.square || c.player.composedOn === today(c)) return null;
   const left = formsLeft(c, rm.key), n = (c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0);
@@ -413,6 +440,12 @@ function compose(c: GameContext, i: Intent): Line[] {
   if (!h || !h.rm.settlement?.square) return say('Make art where people will see it: in a town square.');
   const t = (i.verb === 'compose' ? i.raw : i.raw).toLowerCase();
   const w44 = c.version >= WORKS_V;
+  // version 46: a bare compose is a choice of works
+  if (c.version >= CHOOSE_V && !i.text.trim()) {
+    if (c.player.composedOn === today(c)) return say('You have made a work today already. Rest your hands and come back tomorrow.');
+    const ch = workChoices(c);
+    if (ch.length) return [{ t: 'text', s: artPhrase(c, 'art.choose', {}) }, { t: 'suggest', s: 'You could try: ' + ch.join(', or ') + '.', opts: ch }];
+  }
   const kinds = w44 ? artForms(c) : [];
   const named = w44 ? kinds.find((f) => new RegExp('\\b' + f.word + '\\b').test(t)) : undefined;
   const form = named?.word ?? FORMS.find((f) => t.includes(f)) ?? (/\bpaint/.test(t) ? 'painting' : /\bsculpt/.test(t) ? 'statue' : /\bperform/.test(t) ? 'play' : 'song');

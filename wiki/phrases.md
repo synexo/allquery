@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 233 entries. [All kinds](README.md).
+Kind `phrases`: 236 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,6 +19,7 @@ Kind `phrases`: 233 entries. [All kinds](README.md).
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
+| `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -86,11 +87,13 @@ Kind `phrases`: 233 entries. [All kinds](README.md).
 | [air.wild.pirates](phrases.md#air-wild-pirates) |  | v45 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
+| [art.choose](phrases.md#art-choose) |  | v46 |
 | [art.echo.1](phrases.md#art-echo-1) |  | v44 |
 | [art.echo.2](phrases.md#art-echo-2) |  | v44 |
 | [art.echo.3](phrases.md#art-echo-3) |  | v44 |
 | [art.hand](phrases.md#art-hand) |  | v44 |
 | [art.needs](phrases.md#art-needs) |  | v44 |
+| [art.room](phrases.md#art-room) |  | v46 |
 | [art.stuff](phrases.md#art-stuff) |  | v44 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
@@ -98,6 +101,7 @@ Kind `phrases`: 233 entries. [All kinds](README.md).
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
+| [court.way](phrases.md#court-way) |  | v46 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
@@ -418,6 +422,14 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: {who} is here. You could try: {cmd}, to talk terms.
 
+<a id="art-choose"></a>
+
+### art.choose
+
+Since v46. Pack **core** (`packs/text/destiny-v46.json`).
+
+- **options**: What will you make here?
+
 <a id="art-echo-1"></a>
 
 ### art.echo.1
@@ -457,6 +469,14 @@ Since v44. Pack **core** (`packs/text/art-v44.json`).
 Since v44. Pack **core** (`packs/text/art-v44.json`).
 
 - **options**: A {form} needs something to make it with: {things}.
+
+<a id="art-room"></a>
+
+### art.room
+
+Since v46. Pack **core** (`packs/text/destiny-v46.json`).
+
+- **options**: The square has room for a work of yours, and what to make is yours to choose.
 
 <a id="art-stuff"></a>
 
@@ -513,6 +533,14 @@ Since v44. Pack **core** (`packs/text/captive-v44.json`).
 Since v44. Pack **core** (`packs/text/destiny-v44.json`).
 
 - **options**: The way to the court of {realm} isn't getting any shorter from here, so I'll stop pointing you there for now. Needs met nearby still count as service.
+
+<a id="court-way"></a>
+
+### court.way
+
+Since v46. Pack **core** (`packs/text/destiny-v46.json`).
+
+- **options**: It is {far} to the {dir}.
 
 <a id="dark-shapes"></a>
 

@@ -46,7 +46,7 @@ import { cap, compass, distWord, fill } from '../engine/text.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { fineHooks, workHooks } from './society.js';
 import { greetHooks, talkHooks } from './core.js';
-import { nextHooks, offerToward, type Offer } from '../engine/next.js';
+import { nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
 import { walkHooks } from '../engine/game.js';
 
 export const HONOURS_V = 10;
@@ -324,6 +324,10 @@ function present(c: GameContext): Line[] {
  * news across the realm; refusing costs nothing), is greeted by title, and is told before the choosing that ends the
  * term, with the way back to stand again. Nothing here reads a fight. */
 export const RULE_V = 44;
+/** Version 46 (round 18, #152): the crowning waited at court while each walk there was cut short by sights, and hold
+ * court never came. A ruler's day (the crowning, standing again, holding court) is now kept (offered however often) and
+ * taken before strangers and sights. */
+export const REIGN_V = 46;
 /** Days before the choosing that ends a term when the ruler is told, and the way to stand again is offered. */
 export const TERM_WARN_DAYS = 4;
 /** Petitions a court hears (phrases rule.petition.<n>), and what granting one costs: a base and a step per petition. */
@@ -427,7 +431,7 @@ function audience(c: GameContext, i: Intent): Line[] {
 }
 
 // a ruler's day: to court for a crowning or to stand again before the term ends, and at court, to hold it
-nextHooks.push((c) => {
+function rulersDay(c: GameContext): Offer | null {
   if (c.version < RULE_V) return null;
   const g = reign(c), p = me(c);
   if (!g) return null;
@@ -439,8 +443,12 @@ nextHooks.push((c) => {
   }
   if (p.crown) return toOwnCourt(c, g.R, phrase(c, 'rule.await', { realm: g.R.name }));
   if (here && p.courtDay !== today(c)) return { cmd: 'hold court', keep: true, say: phrase(c, 'rule.offer', { realm: g.R.name }) + ' You could try: hold court.' };
+  // version 46: away from court by day, with the day's court not yet held, the way back to hear the petitioners
+  if (c.version >= REIGN_V && !here && p.courtDay !== today(c) && c.phase() !== 'night') return toOwnCourt(c, g.R, phrase(c, 'rule.offer', { realm: g.R.name }));
   return null;
-});
+}
+nextHooks.push((c) => (c.version >= REIGN_V ? null : rulersDay(c)));
+readyHooks.push((c) => { if (c.version < REIGN_V) return null; const o = rulersDay(c); return o ? { ...o, keep: true } : null; });
 
 // a ruler in their own realm is greeted by title, not as a stranger; someone of rank by their rank
 greetHooks.push((c, a) => {

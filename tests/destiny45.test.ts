@@ -116,3 +116,28 @@ describe('version 45: a courtship gone back to in time (#186)', () => {
     expect(r).toContain('If all goes well, a child will come in 6 days.');
   });
 });
+
+describe('version 46: the way back to the one courted, in legs (#198)', () => {
+  it('from far off, the courted town is a journey to travel, even on a day already spent with them', async () => {
+    const { LEGS_V, COURT_NEAR } = await import('../systems/destiny.js');
+    const { walkHooks } = await import('../engine/game.js');
+    expect(LEGS_V).toBe(46);
+    const { game } = newGame('d46-legs');
+    play(game, ['look', 'destiny lineage']);
+    const c = ctx(game), h = hh(c), [x, y] = c.pos();
+    expect(c.version).toBeGreaterThanOrEqual(LEGS_V);
+    const town = c.world.places.near(x, y, 1).filter((e) => e.type === 'settlement' && e.d >= 3).sort((a, b) => a.d - b.d)[0]!;
+    const st = c.world.places.settlementAt(town.x, town.y)!.s;
+    const cell = st.cells.map((k) => k.split(',').map(Number) as [number, number]).find(([cx, cy]) => { const a = c.world.room(cx, cy, 0).actor; return a?.person && (a.age ?? 18) >= 18; })!;
+    const a = c.world.room(cell[0], cell[1], 0).actor!;
+    h.wooed = { [a.id]: { days: 1, last: day(c), at: cell[0] + ',' + cell[1] + ',0' } };
+    expect(walkHooks.flatMap((w) => w(c)).some((w) => w.name === st.name)).toBe(true);
+    c.player.pos = [cell[0] + COURT_NEAR + 6, cell[1], 0];
+    const o = offerFor(c, 'lineage');
+    expect(o?.cmd).toBe('travel to ' + st.name.toLowerCase());
+    expect(o?.say).toMatch(/It is far off to the west\./);
+    // close by, on a day already spent with them, nothing calls the player back
+    c.player.pos = [cell[0] + 5, cell[1], 0];
+    expect(offerFor(c, 'lineage')).toBeNull();
+  });
+});

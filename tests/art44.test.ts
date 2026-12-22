@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import { realMsFor } from '../engine/clock.js';
 import { conservation } from '../engine/deltas.js';
-import { MATERIAL_BONUS, WORKS_V, madeWorks } from '../systems/lore.js';
+import { MATERIAL_BONUS, WORKS_V, CHOOSE_V, madeWorks } from '../systems/lore.js';
 import { MASTER_SKILL } from '../engine/quality.js';
 import type { GameContext } from '../engine/game.js';
 
@@ -72,7 +72,7 @@ describe('version 44: works of art made with what you carry (#109)', () => {
   });
 
   it('the tap offers a form that uses what is carried, and the subject goes round', () => {
-    const { game, clock, c, town } = inSquare('art44-offer');
+    const { game, clock, c, town } = inSquare('art44-offer', 45);
     play(game, ['destiny artistry']);
     // whoever stands here is greeted first
     for (let i = 0; i < 3; i++) { const o = opts(game.command('wait')).find((x) => x.startsWith('talk to')); if (!o) break; game.command(o); }
@@ -119,5 +119,30 @@ describe('version 44: works of art made with what you carry (#109)', () => {
     const t = text(game.command('compose a mosaic about the sea with shell'));
     expect(t).not.toMatch(/set with/);
     expect(c.inventory().some((o) => o.kind === 'shell')).toBe(true);
+  });
+
+  it('version 46 (#165): a bare compose is a choice of works, what a player needs is never used, and works go on after craft 6', () => {
+    expect(CHOOSE_V).toBe(46);
+    const { game, clock, c } = inSquare('art46-choose');
+    expect(c.version).toBeGreaterThanOrEqual(CHOOSE_V);
+    give(c, 'flask'); give(c, 'shell');
+    const r = game.command('compose');
+    const ch = opts(r).filter((o) => o.startsWith('compose '));
+    expect(ch.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(ch.map((o) => o.split(' ')[2])).size).toBe(ch.length);
+    expect(ch.some((o) => / with [a-z ]*shell$/.test(o))).toBe(true);
+    expect(ch.some((o) => /flask/.test(o))).toBe(false);
+    game.command(ch[0]!);
+    // no destiny at all: once a work has been made, a square with none of yours offers one again
+    clock.advance(DAY);
+    const sq = c.world.places.settlementAt(...c.pos().slice(0, 2) as [number, number])!.s;
+    const other = sq.cells.map((k) => k.split(',').map(Number) as [number, number]).find(([x, y]) => c.world.room(x, y, 0).settlement?.square && x + ',' + y + ',0' !== c.key());
+    if (other) { game.player.pos = [other[0], other[1], 0]; expect(text(game.command('wait'))).toMatch(/what to make is yours to choose/); }
+    const fresh = inSquare('art46-again');
+    fresh.game.player.tally = { ...(fresh.game.player.tally ?? {}), art: 1 };
+    let said = '';
+    for (let i = 0; i < 4 && !/compose/.test(said); i++) { const r = fresh.game.command('wait'); said = text(r) + opts(r).join(' '); const t = opts(r).find((o) => o.startsWith('talk to')); if (t) fresh.game.command(t); }
+    expect(said).toMatch(/compose/);
+    expect(conservation(c.store.log).problems).toEqual([]);
   });
 });
