@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 223 entries. [All kinds](README.md).
+Kind `phrases`: 224 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -15,6 +15,7 @@ Kind `phrases`: 223 entries. [All kinds](README.md).
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
+| `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
@@ -228,6 +229,7 @@ Kind `phrases`: 223 entries. [All kinds](README.md).
 | [phase.night](phrases.md#phase-night) |  | v1 |
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
+| [quest.crowd](phrases.md#quest-crowd) |  | v45 |
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
@@ -1564,6 +1566,14 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v41. Pack **core** (`packs/text/tidy-v41.json`).
 
 - **options**: You already have {n} jobs on your hands. Type accept if you want this one too.
+
+<a id="quest-crowd"></a>
+
+### quest.crowd
+
+Since v45. Pack **core** (`packs/text/crowd-v45.json`).
+
+- **options**: You already have {n} jobs on your hands, and {who}'s would have to wait. Type accept if you want this one too.
 
 <a id="quest-gone"></a>
 

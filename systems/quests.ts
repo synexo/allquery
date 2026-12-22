@@ -384,12 +384,28 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
   const same = sameJob(c, a, n);
   if (same) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }) }];
   // version 41: with a full hand of jobs, say so, and leave taking on another to the player
-  const open = mine(c).filter((q) => q.state === 'open').length;
-  if (c.version >= TIDY_V && open >= BUSY) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open)) }];
+  const open = c.version >= CROWD_V ? inHandJobs(c) : mine(c).filter((q) => q.state === 'open');
+  if (c.version >= TIDY_V && open.length >= BUSY) {
+    // version 45: and which job taking this one on would leave waiting (the one that runs out last)
+    const last = c.version >= CROWD_V ? [...open].sort((x, y) => y.until - x.until)[0] : undefined;
+    const line = last ? phraseOf(c, 'quest.crowd', { n: String(open.length), who: last.actorName.split(/[ ,]/)[0]! }) : (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open.length));
+    return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: line }];
+  }
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
 }
 /** Version 41: open jobs past which taking on another is no longer the first thing offered. */
 export const BUSY = 4;
+/** Version 45 (round 19, issue 170): a job whose place was found out of reach (parked: a door with no key, a way that
+ * something blocks) no longer fills a hand of jobs, so someone offering work is still offered as before. */
+export const CROWD_V = 45;
+/** The open jobs that fill the player's hands: from version 45, not those found out of reach. Marks them as found. */
+function inHandJobs(c: GameContext): QuestRecord[] {
+  return mine(c).filter((q) => {
+    if (q.state !== 'open') return false;
+    if (!q.stuck && q.target && parked(c, q.target) && !backHome(c, q)) q.stuck = true;
+    return !q.stuck || backHome(c, q);
+  });
+}
 
 export const questId = (n: Need) => n.N.id + '@' + keyOf(n.actor) + '@' + n.epoch;
 
@@ -451,10 +467,13 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   return q ? aimFor(c, q) : null;
 }
 
+/** Version 45 (issue 172): a job only left to be taken home, or whose thing lies dropped, is shown however far off. */
+export const CARRY_V = 45;
 /** Where the way for this one job leads now, and what it is called, or null (nowhere to go, here already, too far). */
 function aimFor(c: GameContext, q: QuestRecord): { q: QuestRecord; escort: boolean; at: string; label: string } | null {
   // version 44: a job about to run out is shown however far off it is
-  const reach = (at: string) => { const [x, y] = xyz(c.key()), [tx, ty] = xyz(at); return (c.version >= DEADLINE_V && !!q.warned) || Math.max(Math.abs(tx - x), Math.abs(ty - y)) <= POINT_RANGE * 2; };
+  // version 45: so is one whose work is done or whose thing is carried (round 20: meat carried 346 turns unpointed)
+  const reach = (at: string) => { const [x, y] = xyz(c.key()), [tx, ty] = xyz(at); return (c.version >= DEADLINE_V && !!q.warned) || (c.version >= CARRY_V && (backHome(c, q) || !!dropped(c, q))) || Math.max(Math.abs(tx - x), Math.abs(ty - y)) <= POINT_RANGE * 2; };
   // version 43: the thing to carry lies where it was dropped: the way leads there first
   const lies = c.version >= RETURN_V ? dropped(c, q) : undefined;
   if (lies) {

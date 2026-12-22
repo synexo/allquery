@@ -152,6 +152,8 @@ export interface QuestRecord {
   epoch: number; type: string; state: 'open' | 'done' | 'failed';
   /** Version 41: told once that it will run out soon. */
   warned?: boolean;
+  /** Version 45: set once the job's place was found out of reach (parked), so it no longer fills a hand of jobs. */
+  stuck?: boolean;
   /** lost-animal: where the animal is; deliver: the room of the person to take it to. */
   target?: string; targetName?: string;
   /** cull: which creatures and how many; how many so far. */
