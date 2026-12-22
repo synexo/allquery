@@ -1294,7 +1294,7 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 Since v47. Pack **power** (`packs/paraphrases/v47-pledge.json`).
 
 - **verb**: [pledge](verbs.md#pledge)
-- **phrases**: pay for bread in the square, buy the people's favour, give coin to win the vote, spend coin on my campaign, feed the voters
+- **phrases**: pay for bread in the square, buy the people's favour, give coin to win the vote, make a gift to the people before the count, feed the voters
 
 <a id="post"></a>
 
