@@ -17,7 +17,7 @@ import { call, DIRE_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
-import { BRIEF_V, FOLLOW_V, followHooks, WALK_V, wayFor, walkHooks, type GameContext } from '../engine/game.js';
+import { BRIEF_V, FOLLOW_V, followHooks, joinHooks, JOINED_V, WALK_V, wayFor, walkHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
@@ -997,6 +997,7 @@ function tick(c: GameContext): Line[] {
           if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
         } else {
           q.following = true;
+          if (c.version >= JOINED_V) q.met = c.player.turn;
           if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
           else out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
         }
@@ -1048,6 +1049,8 @@ function tick(c: GameContext): Line[] {
 
 // version 28: the people walking with the player (escorts, the rescued, the found), for the picture and the light
 followHooks.push((c) => c.version >= FOLLOW_V ? (c.player.quests ?? []).filter((q) => q.state === 'open' && q.following && !!q.who).map((q) => q.who!) : []);
+// version 46: someone found this turn
+joinHooks.push((c) => (c.player.quests ?? []).filter((q) => q.state === 'open' && q.following && !!q.who && q.met === c.player.turn).map((q) => q.who!));
 
 /** What you see because of needs: the lost animal, the animal home again, one following you. */
 function present(c: GameContext): Line[] {

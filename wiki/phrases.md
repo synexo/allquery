@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 277 entries. [All kinds](README.md).
+Kind `phrases`: 278 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -66,6 +66,7 @@ Kind `phrases`: 277 entries. [All kinds](README.md).
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
+| `packs/text/woke-v46.json` | v46 | 1 | Version 46: woken after a death somewhere other than the place the death's own words name. death.elsewhere: true wherever you wake; the room's words that follow say where. |
 
 ## Fields
 
@@ -145,6 +146,7 @@ Kind `phrases`: 277 entries. [All kinds](README.md).
 | [court.work](phrases.md#court-work) |  | v46 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
 | [destiny.after](phrases.md#destiny-after) |  | v45 |
 | [destiny.all](phrases.md#destiny-all) |  | v45 |
@@ -898,6 +900,14 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="death-elsewhere"></a>
+
+### death.elsewhere
+
+Since v46. Pack **core** (`packs/text/woke-v46.json`).
+
+- **options**: Darkness, then cold air on your face. You come back to life alone, on bare ground, with nothing in your hands.
 
 <a id="death-skill"></a>
 

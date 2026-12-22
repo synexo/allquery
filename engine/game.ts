@@ -165,6 +165,10 @@ export const FOLLOW_V = 28;
 /** Names of the people walking with the player now. A hook must only read. */
 export const followHooks: ((c: GameContext) => string[])[] = [];
 const followersOf = (c: GameContext): string[] => followHooks.flatMap((h) => h(c));
+/** Version 46 (round 16, #125): people who began walking with the player this turn. The picture's words say they are
+ * here, not that they walk beside you, since the words that find them come after the picture. A hook must only read. */
+export const JOINED_V = 46;
+export const joinHooks: ((c: GameContext) => string[])[] = [];
 /** Version 28: on foot, travel to walks several steps toward a place in one go, stopping when something happens. */
 export const WALK_V = 28;
 /** Version 28: what systems add to a room's description is a second paragraph. */
@@ -993,7 +997,11 @@ export function createGame(save: Save, opts: GameOptions) {
     const others = version >= 7 ? opts.peers?.here() ?? [] : [];
     if (others.length) s += ' ' + list(others.map((p) => p.name)) + (others.length > 1 ? ' stand' : ' stands') + ' with you.';
     const walking = version >= FOLLOW_V && lightHere() !== 'dark' ? followersOf(ctx) : [];
-    if (walking.length) s += ' ' + list(walking) + (walking.length > 1 ? ' walk' : ' walks') + ' beside you.';
+    // version 46: someone found this turn is here; the words that find them come after the picture
+    const joined = version >= JOINED_V ? new Set(joinHooks.flatMap((h) => h(ctx))) : new Set<string>();
+    const met = walking.filter((n) => joined.has(n)), along = walking.filter((n) => !joined.has(n));
+    if (along.length) s += ' ' + list(along) + (along.length > 1 ? ' walk' : ' walks') + ' beside you.';
+    if (met.length) s += ' ' + list(met) + (met.length > 1 ? ' are' : ' is') + ' here.';
     // version 30: the creatures drawn are named too
     if (version >= FIT_V && rm.v >= 4 && lightHere() !== 'dark') {
       const cs = creatures.creaturesAt(x, y, z, clock.now()), ks = cs.map((k) => k.def.word);

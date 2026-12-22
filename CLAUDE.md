@@ -1078,6 +1078,13 @@ Read it all before changing anything. When you learn something the next session 
   spears"); `KEPT_OUT_V` (systems/alchemy.ts) says plainly that a player seen slipping into a quarantined town is in,
   and fined. No pack of its own.
 
+## How the world works (stage 46, generator v46: pictures and words agree at death and arrival)
+
+- **Version gates**: `WOKE_V` (engine/life.ts): woken somewhere other than the place a death's words name (a shrine
+  model with no shrine near, a town model with no town), the words are `death.elsewhere` (packs/text/woke-v46.json).
+  `JOINED_V` (engine/game.ts): `joinHooks` name who began walking with the player this turn (quests: `met` on the
+  record); the picture's words say they are here, since the words that find them come after the picture.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1341,6 +1348,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The purse after a payment and in status | `tests/purse46.test.ts` | you change how money is said |
 | Loot offered for sale beside a keeper who buys it | `tests/sell46.test.ts` | you change what a shop buys, or what counts as kept for use |
 | Border seizures counted, a quarantined town said plainly | `tests/border46.test.ts` | you change what a border search or a quarantine says |
+| Death words and the picture's words agree with where you are | `tests/woke46.test.ts` | you add a death model, a follower, or change where the dead wake |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

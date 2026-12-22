@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46: woken after a death somewhere other than the place the death's own words name. death.elsewhere: true wherever you wake; the room's words that follow say where.",
+  "entries": [
+    { "id": "death.elsewhere", "options": ["Darkness, then cold air on your face. You come back to life alone, on bare ground, with nothing in your hands."] }
+  ]
+}

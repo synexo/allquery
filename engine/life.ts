@@ -181,6 +181,9 @@ export const DEATH_V = 35, DEATH_TOLL = 0.2, DEATH_RUST = 0.1;
 /** Version 44 (round 17, #94 and #95): what a death leaves is named. Your own grave is called yours and offered back
  * when you stand at it, death says which skills it took and to what, and a blessing or curse says when it will pass. */
 export const GRAVE_V = 44;
+/** Version 46 (round 16, #125): woken somewhere other than the place a death's words name (no shrine near, no town),
+ * the words are `death.elsewhere`, true wherever you wake; the room's own words say where. */
+export const WOKE_V = 46;
 export const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
 /** The player's own grave, by its `of` prop. */
 export const ownGrave = (c: GameContext, o: { id: string; kind: string }) => o.kind === 'grave' && c.store.prop(o.id, 'of') === c.player.id;
@@ -244,12 +247,17 @@ export function die(c: GameContext, cause: string): Line[] {
   const woken = () => { p.body = { ...freshBody(s), hp: Math.max(1, Math.floor(maxHp(s) / 2)), hunger: 40, thirst: 40, stamina: Math.floor(maxStamina(s) / 2), focus: Math.floor(maxFocus(s) / 2) }; };
   // version 42: where is safe is weighed for the body you wake in, not the one that just died (which no place is safe for)
   if (c.version >= REVIVE_V) { woken(); p.equipped = {}; p.grace = p.turn + GRACE_TURNS; }
+  // version 46: the place the death's words name, if it is a kind of site (round 16 woke among a town's houses "beside an old shrine")
+  const site = c.version >= WOKE_V && D.wake !== 'start' && D.wake !== 'settlement' ? c.world.findSite(x, y, D.wake, 3) : null;
   const to = wakePlace(c, D.wake);
+  const named = D.wake === 'start' || (D.wake === 'settlement' ? !!c.world.room(...to).settlement : !!site && site.x === to[0] && site.y === to[1]);
   p.pos = to;
   p.seen[to.join(',')] = 1;
   if (c.version < REVIVE_V) woken();
   const G = c.registry.get<GenreDef>('genres', genre);
-  out.push({ t: 'event', s: fill(D.text, { healer: G?.costumes.healer ?? 'healer' }) });
+  // version 46 (round 16, #125): woken somewhere else than the death's words name, the words say only what is true anywhere
+  const told = c.version >= WOKE_V && !named ? phraseOf(c, 'death.elsewhere') : undefined;
+  out.push({ t: 'event', s: told ?? fill(D.text, { healer: G?.costumes.healer ?? 'healer' }) });
   out.push(...c.describe(false));
   return out;
 }
