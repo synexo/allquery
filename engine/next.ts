@@ -747,6 +747,8 @@ export function isParked(c: GameContext, at: string | undefined, window = PARK):
   const [x, y, z] = at.split(',').map(Number) as [number, number, number];
   return z < 0 && p[0] === 'below:' + c.world.regionCoords(x, y).join(',');
 }
+/** Version 47 (#218): turned back below ground by what lies ahead, the offer says so (not "nothing new down here"). */
+export const FEARED_V = 47;
 /** Gone round the same rooms below ground: the trouble below (this region's first) is left a while; from version 38,
  * every trouble below this region. */
 function parkBelow(c: GameContext, x: number, y: number): void {
@@ -828,9 +830,11 @@ function wander(c: GameContext): Offer | null {
   const unseen = open.filter((d) => !c.player.seen[ex[d]!.to!.join(',')]);
   // below ground with nothing to go deeper for and nothing new here: back up the way out, not round the maze again
   if (z < 0 && !deeper && !unseen.length) {
-    if (open.includes('u')) return { cmd: 'go up', say: why(c, 'next.below.up')?.replace('{cmd}', 'go up') };
+    // version 47 (#218): ways not yet seen left out only for what lies in them say so, not "nothing new"
+    const feared = c.version >= FEARED_V && raw.some((d) => !open.includes(d) && !c.player.seen[ex[d]!.to!.join(',')]);
+    if (open.includes('u')) return { cmd: 'go up', say: why(c, feared ? 'next.below.feared' : 'next.below.up')?.replace('{cmd}', 'go up') };
     const out = stairsWay(c, 'u');
-    if (out && open.includes(out)) return { cmd: 'go ' + named[out]!, say: why(c, 'next.below.out')?.replace('{cmd}', 'go ' + named[out]!) };
+    if (out && open.includes(out)) return { cmd: 'go ' + named[out]!, say: why(c, feared ? 'next.below.feared' : 'next.below.out')?.replace('{cmd}', 'go ' + named[out]!) };
   }
   // every way seen: the one stood in longest ago (or never lately), so a walk drifts on and works through a maze
   // rather than going back and forth

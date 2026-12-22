@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 370 entries. [All kinds](README.md).
+Kind `phrases`: 371 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,7 @@ Kind `phrases`: 370 entries. [All kinds](README.md).
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
+| `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
@@ -308,6 +309,7 @@ Kind `phrases`: 370 entries. [All kinds](README.md).
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
 | [need.water](phrases.md#need-water) |  | v36 |
 | [next.below.down](phrases.md#next-below-down) |  | v45 |
+| [next.below.feared](phrases.md#next-below-feared) |  | v47 |
 | [next.below.out](phrases.md#next-below-out) |  | v45 |
 | [next.below.round](phrases.md#next-below-round) |  | v45 |
 | [next.below.stairs](phrases.md#next-below-stairs) |  | v45 |
@@ -2232,6 +2234,14 @@ Since v36. Pack **core** (`packs/text/safe-v36.json`).
 Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: Your trouble lies further down. You could try: {cmd}.
+
+<a id="next-below-feared"></a>
+
+### next.below.feared
+
+Since v47. Pack **feared** (`packs/text/feared-v47.json`).
+
+- **options**: Something in the dark ahead would likely kill you as you are. You could try: {cmd}, back toward daylight.
 
 <a id="next-below-out"></a>
 

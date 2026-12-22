@@ -14,3 +14,7 @@ Closes #214.
 Closes #210.
 
 - A trouble below set aside for going round stays set aside from the surface too, though something else is set aside after it (a creature left be, another job): each place set aside is kept on its own a while.
+
+Closes #218.
+
+- Below ground, turned back by something ahead that would likely kill you, the way up says so, not that there is nothing new down here.

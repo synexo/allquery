@@ -1168,6 +1168,8 @@ Read it all before changing anything. When you learn something the next session 
 - **Parks kept** (`PARKS_V`, `keepParks`, `player.parks`): every place parked is kept on its own for `PARK_TURNS`, so a
   later park in the one `parked` slot (a creature left be, another job) doesn't bring back a trouble below given up for
   going round. Read a job's park through `parked` (`jobParked`) in systems/quests.ts.
+- **Turned back below** (`FEARED_V` in engine/next.ts): with every way not yet seen left out for what lies in it (a peril),
+  the way up says so (`next.below.feared`), not "nothing new down here".
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1441,6 +1443,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A captive held is a situation: ways in, seen or not, ransom, told differently (version 47) | `tests/situation47.test.ts` | you add a way into a situation, or change how a captive is freed or told |
 | A recurring cast: a few people a region with needs, pointed to first, tied to each other (version 47) | `tests/cast47.test.ts` | you change who in a region wants things, who is pointed to, or what the cast say of each other |
 | A way given up on is left, not stepped toward until the job runs out (version 47) | `tests/lost47.test.ts` | you change how a job's way is offered after a walk to it fails |
+| Turned back below by what lies ahead, said so (version 47) | `tests/feared47.test.ts` | you change why a player below ground is led back up |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
