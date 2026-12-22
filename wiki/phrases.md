@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 211 entries. [All kinds](README.md).
+Kind `phrases`: 222 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -43,6 +43,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
+| `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
@@ -96,7 +97,18 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
+| [destiny.after](phrases.md#destiny-after) |  | v45 |
+| [destiny.all](phrases.md#destiny-all) |  | v45 |
+| [destiny.choose](phrases.md#destiny-choose) |  | v45 |
 | [destiny.other](phrases.md#destiny-other) |  | v44 |
+| [destiny.road](phrases.md#destiny-road) |  | v45 |
+| [destiny.road.new](phrases.md#destiny-road-new) |  | v45 |
+| [destiny.scene.artistry](phrases.md#destiny-scene-artistry) |  | v45 |
+| [destiny.scene.lineage](phrases.md#destiny-scene-lineage) |  | v45 |
+| [destiny.scene.power](phrases.md#destiny-scene-power) |  | v45 |
+| [destiny.scene.renown](phrases.md#destiny-scene-renown) |  | v45 |
+| [destiny.scene.skill](phrases.md#destiny-scene-skill) |  | v45 |
+| [destiny.scene.wealth](phrases.md#destiny-scene-wealth) |  | v45 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
 | [dlg.costume.healer](phrases.md#dlg-costume-healer) |  | v2 |
@@ -511,6 +523,30 @@ Since v44. Pack **core** (`packs/text/grave-v44.json`).
 
 - **options**: Your skill at {skill} falls to {n}.
 
+<a id="destiny-after"></a>
+
+### destiny.after
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: The day goes on around you as if nothing has changed, and yet everything has., Nobody else seems to notice. You notice.
+
+<a id="destiny-all"></a>
+
+### destiny.all
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: Every destiny the world offers is yours now. What you do next is yours alone.
+
+<a id="destiny-choose"></a>
+
+### destiny.choose
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: Or set your heart on another: type destiny and one of {list}.
+
 <a id="destiny-other"></a>
 
 ### destiny.other
@@ -518,6 +554,70 @@ Since v44. Pack **core** (`packs/text/grave-v44.json`).
 Since v44. Pack **core** (`packs/text/destiny-fulfilled-v44.json`).
 
 - **options**: Another destiny could be yours: {list}. Type destiny and one of them to set your heart on it.
+
+<a id="destiny-road"></a>
+
+### destiny.road
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: What you have done has carried you partway along another road: {name}, to {goal} ({done} of {n} steps). Next: {next}. I'll point you that way now.
+
+<a id="destiny-road-new"></a>
+
+### destiny.road.new
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: Another road lies open: {name}, to {goal}. Its first step: {next}. I'll point you that way now.
+
+<a id="destiny-scene-artistry"></a>
+
+### destiny.scene.artistry
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: You step back from the work and the world goes quiet. People will stand where you are standing long after you are gone, and see what you saw., Your hand knows the way now. What you make will outlast the hand that made it.
+
+<a id="destiny-scene-lineage"></a>
+
+### destiny.scene.lineage
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: Your heir stands before you, grown, with your look about the eyes. Whatever becomes of you, something of you goes on., You count the faces at your table and find the count is right. A house is more than walls, and yours is full.
+
+<a id="destiny-scene-power"></a>
+
+### destiny.scene.power
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: For a moment the noise around you falls away. You hold what you set out to hold, and you feel its weight settle on your shoulders like a cloak., You stand a little straighter without meaning to. Doors that were shut to you will open now, and people will wait to hear what you say.
+
+<a id="destiny-scene-renown"></a>
+
+### destiny.scene.renown
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: Somewhere a stranger is singing about you, and getting half of it wrong. It doesn't matter. Your name has gone further than your feet ever will., Heads turn as you pass, and a child asks if it's really you. The songs have done their work.
+
+<a id="destiny-scene-skill"></a>
+
+### destiny.scene.skill
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: Your hands go on with the work before your mind catches up. When it does, you see it: nobody taught you this last part. It is yours., You set the tools down and look at what you have made of yourself. Years of small days add up to this one.
+
+<a id="destiny-scene-wealth"></a>
+
+### destiny.scene.wealth
+
+Since v45. Pack **core** (`packs/text/road-v45.json`).
+
+- **options**: You weigh your purse in your hand and laugh out loud. A roof of your own, a way to travel and coin to spare: nobody can send you hungry from a door again., You think of the day you had nothing but what you carried. That day is a long road behind you now.
 
 <a id="dlg-costume-currency"></a>
 

@@ -30,7 +30,7 @@ describe('version 44: a trade you can follow, and a destiny that ends well', () 
   });
 
   it('names the trade, shows its level rising, and says the last step with the fulfilment', () => {
-    const { game } = newGame('d43-skill');
+    const { game } = newGame('d43-skill', { fixedVersion: TRADE_V });
     play(game, ['look', 'destiny skill']);
     const c = ctx(game), p = c.player as P;
     const jobs = [...new Set(c.registry.all<JobDef>('jobs').map((j) => j.skill))];

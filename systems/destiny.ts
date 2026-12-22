@@ -55,7 +55,7 @@ const CHECK_TURNS = 6;
 
 export const DESTINIES = ['power', 'skill', 'lineage', 'wealth', 'renown', 'artistry'] as const;
 export type DestinyId = (typeof DESTINIES)[number];
-export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number; trade?: string }
+export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number; trade?: string; road?: DestinyId }
 
 interface Step { id: string; word: string; test: (c: GameContext, m: Facts) => boolean }
 interface Facts { worth: number; journal: { kind: string; text: string }[]; realms: () => number; h: Household; trades: number; ranks: number }
@@ -64,6 +64,22 @@ const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const on = (c: GameContext) => c.version >= DESTINY_V;
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const me = (c: GameContext): DestinyState => ((c.player as { destiny?: DestinyState }).destiny ??= { marks: {} });
+/** Version 45 (#150): a fulfilled destiny opens a road. The destiny whose steps the player's deeds have gone furthest along
+ * (of those not reached yet) is the one the game points toward next, until the player types destiny and chooses. */
+export const ROAD_V = 45;
+function road(c: GameContext): DestinyId | undefined {
+  const s = me(c), left = DESTINIES.filter((d) => s.reached?.[d] === undefined);
+  if (!left.length) return undefined;
+  const done = (d: DestinyId) => Object.keys(s.marks[d] ?? {}).length / stepsFor(c.version)[d].steps.length;
+  return left.reduce((a, b) => (done(b) > done(a) ? b : a));
+}
+/** The destiny the game offers steps toward: the one chosen, or, once it is fulfilled (version 45), the road it opened. */
+function aimOf(c: GameContext): DestinyId | undefined {
+  const s = me(c);
+  if (!s.id || c.version < ROAD_V || s.reached?.[s.id] === undefined) return s.id;
+  if (s.road && s.reached?.[s.road] === undefined) return s.road;
+  return (s.road = road(c));
+}
 const has = (f: Facts, kind: string, re?: RegExp) => f.journal.some((j) => j.kind === kind && (!re || re.test(j.text)));
 
 /** What each destiny asks, step by step; the last step is the destiny itself. */
@@ -270,6 +286,8 @@ function check(c: GameContext, force = false): Line[] {
   const songs = !s.songs || s.songs.day !== today(c);
   const f = facts(c, songs);
   const out: Line[] = [];
+  // version 45: steps are told for the road a fulfilled destiny opened, as for the one chosen
+  const aim0 = c.version >= ROAD_V ? aimOf(c) : s.id;
   for (const id of DESTINIES) {
     const m = (s.marks[id] ??= {});
     const { steps, goal, done: fulfilled } = stepsFor(c.version)[id];
@@ -278,9 +296,10 @@ function check(c: GameContext, force = false): Line[] {
       m[st.id] = t;
       const last = st === steps[steps.length - 1];
       if (last) (s.reached ??= {})[id] = t;
-      if (s.id !== id) continue;
+      if (s.id !== id && aim0 !== id) continue;
       const why = c.version >= SUNG_V ? stepWhy(c, id) : '';
       const g = c.version >= SUNG_V ? fulfilled ?? goal : goal;
+      if (last && c.version >= ROAD_V) { out.push(...fulfilled45(c, id, st, g, why)); continue; }
       if (last && c.version >= TRADE_V) {
         // version 44: the step that reached it, and where to turn next (the offers toward this one stop)
         const others = unreached(c);
@@ -300,9 +319,34 @@ function check(c: GameContext, force = false): Line[] {
       else out.push({ t: 'dim', s: 'A step toward your destiny: ' + st.word + '.' });
     }
   }
-  if (c.version >= ART_V && s.id === 'artistry') out.push(...craftLadder(c));
-  if (c.version >= TRADE_V && s.id === 'skill') out.push(...tradeLadder(c));
+  const aim = c.version >= ROAD_V ? aimOf(c) : s.id;
+  if (c.version >= ART_V && aim === 'artistry') out.push(...craftLadder(c));
+  if (c.version >= TRADE_V && aim === 'skill') out.push(...tradeLadder(c));
   s.seen = t;
+  return out;
+}
+
+/** Version 45 (#150): a destiny fulfilled is a scene, not one line: the moment, how the world takes it, and the road it
+ * opens (the destiny the player's deeds have gone furthest along), with the others named to choose instead. */
+function fulfilled45(c: GameContext, id: DestinyId, st: Step, g: string, why: string): Line[] {
+  const s = me(c), n = stepsFor(c.version)[id].steps.length;
+  const ph = (k: string) => c.registry.get<{ id: string; options: string[] }>('phrases', k)?.options ?? [];
+  const pick = (k: string) => { const o = ph(k); return o.length ? o[((c.player.turn ?? 0) + id.length) % o.length]! : ''; };
+  const out: Line[] = [{ t: 'event', s: 'Your destiny is fulfilled (' + n + ' of ' + n + '): ' + wordOf(c, id, st) + '. You ' + g + '.' + why }];
+  const scene = pick('destiny.scene.' + id);
+  if (scene) out.push({ t: 'text', s: scene });
+  const after = pick('destiny.after');
+  if (after) out.push({ t: 'text', s: after });
+  out.push(...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + g + '.'));
+  const next = (s.road = road(c));
+  if (!next) { const all = pick('destiny.all'); if (all) out.push({ t: 'event', s: all }); return out; }
+  const steps = stepsFor(c.version)[next].steps, m = s.marks[next] ?? {};
+  const done = steps.filter((x) => m[x.id] !== undefined).length, step = steps.find((x) => m[x.id] === undefined);
+  const others = DESTINIES.filter((d) => d !== next && s.reached?.[d] === undefined).map(cap);
+  out.push({ t: 'event', s: (pick(done ? 'destiny.road' : 'destiny.road.new') || '{name}')
+    .replace('{name}', cap(next)).replace('{goal}', stepsFor(c.version)[next].goal).replace('{done}', String(done)).replace('{n}', String(steps.length))
+    .replace('{next}', step ? wordOf(c, next, step) : '') });
+  if (others.length) out.push({ t: 'dim', s: (pick('destiny.choose') || '{list}').replace('{list}', list(others)) });
   return out;
 }
 
@@ -432,6 +476,8 @@ function destiny(c: GameContext, i: Intent): Line[] {
     if (k) out.push({ t: 'dim', s: k.name + ' comes of age ' + untilAge(c, k) + '.' });
   }
   if (c.version >= SUNG_V) { const sung = sungDeeds(c); if (sung.length) out.push({ t: 'dim', s: 'Songs are sung of how you ' + list(sung.map((d) => deedWords(c, d))) + '. Each kind of deed counts once toward Renown.' }); }
+  const rd = c.version >= ROAD_V ? aimOf(c) : undefined;
+  if (rd && rd !== s.id) out.push({ t: 'dim', s: cap(s.id!) + ' is fulfilled, and your deeds lead on toward ' + cap(rd) + ', so I point you that way.' });
   out.push({ t: 'dim', s: s.id ? 'Your heart is set on ' + cap(s.id) + '. Type destiny and another name to change it.' : 'Type destiny and a name to set your heart on one. Each only changes what I offer you to do.' });
   return out;
 }
@@ -597,7 +643,7 @@ function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
   return offerToward(c, { id: 'court:' + a.realm, name, x: a.x, y: a.y, type: 'settlement' }, why);
 }
 walkHooks.push((c) => {
-  const a = c.version >= COURT_V && me(c).id === 'power' ? (c.player as Courting).court : undefined;
+  const a = c.version >= COURT_V && (c.version >= ROAD_V ? aimOf(c) : me(c).id) === 'power' ? (c.player as Courting).court : undefined;
   return a ? [{ name: 'the court of ' + a.name, at: a.x + ',' + a.y + ',0' }] : [];
 });
 
@@ -890,7 +936,7 @@ readyHooks.push((c) => {
   if (!on(c) || c.version < HARDER_V) return null;
   const b = c.player.body;
   if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
-  const id = me(c).id;
+  const id = c.version >= ROAD_V ? aimOf(c) : me(c).id;
   if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   const o = id ? OFFERS[id](c) : null;
   return o && (READY.test(o.cmd) || (id === 'power' && /would hear you now|can raise you|will take your name/.test(o.say ?? ''))) ? o : null;
@@ -902,7 +948,7 @@ nextHooks.unshift((c) => {
   // version 36: the body first (thirst, hunger, sleep): a destiny waits for nothing more pressing
   const b = c.player.body;
   if (c.version >= RENOWN_V && b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return null;
-  const id = me(c).id;
+  const id = c.version >= ROAD_V ? aimOf(c) : me(c).id;
   // version 44: a destiny fulfilled offers no more steps (lessons were bought after a trade was already mastered)
   if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   return id ? OFFERS[id](c) : null;

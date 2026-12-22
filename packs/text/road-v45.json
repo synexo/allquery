@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 45,
+  "description": "Version 45 (#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}).",
+  "entries": [
+    { "id": "destiny.scene.power", "options": [
+      "For a moment the noise around you falls away. You hold what you set out to hold, and you feel its weight settle on your shoulders like a cloak.",
+      "You stand a little straighter without meaning to. Doors that were shut to you will open now, and people will wait to hear what you say." ] },
+    { "id": "destiny.scene.skill", "options": [
+      "Your hands go on with the work before your mind catches up. When it does, you see it: nobody taught you this last part. It is yours.",
+      "You set the tools down and look at what you have made of yourself. Years of small days add up to this one." ] },
+    { "id": "destiny.scene.lineage", "options": [
+      "Your heir stands before you, grown, with your look about the eyes. Whatever becomes of you, something of you goes on.",
+      "You count the faces at your table and find the count is right. A house is more than walls, and yours is full." ] },
+    { "id": "destiny.scene.wealth", "options": [
+      "You weigh your purse in your hand and laugh out loud. A roof of your own, a way to travel and coin to spare: nobody can send you hungry from a door again.",
+      "You think of the day you had nothing but what you carried. That day is a long road behind you now." ] },
+    { "id": "destiny.scene.renown", "options": [
+      "Somewhere a stranger is singing about you, and getting half of it wrong. It doesn't matter. Your name has gone further than your feet ever will.",
+      "Heads turn as you pass, and a child asks if it's really you. The songs have done their work." ] },
+    { "id": "destiny.scene.artistry", "options": [
+      "You step back from the work and the world goes quiet. People will stand where you are standing long after you are gone, and see what you saw.",
+      "Your hand knows the way now. What you make will outlast the hand that made it." ] },
+    { "id": "destiny.after", "options": [
+      "The day goes on around you as if nothing has changed, and yet everything has.",
+      "Nobody else seems to notice. You notice." ] },
+    { "id": "destiny.road", "options": [
+      "What you have done has carried you partway along another road: {name}, to {goal} ({done} of {n} steps). Next: {next}. I'll point you that way now." ] },
+    { "id": "destiny.road.new", "options": [
+      "Another road lies open: {name}, to {goal}. Its first step: {next}. I'll point you that way now." ] },
+    { "id": "destiny.choose", "options": [
+      "Or set your heart on another: type destiny and one of {list}." ] },
+    { "id": "destiny.all", "options": [
+      "Every destiny the world offers is yours now. What you do next is yours alone." ] }
+  ]
+}
