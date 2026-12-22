@@ -2,3 +2,7 @@ No issues closed (a first step toward #221).
 
 - A captive held at a lair is a situation, drawn on the job's own stream: a scene, and more than one way in. Cut them loose quietly (`free <who>`; you may be seen, and then the captors in the room turn on you), fight the captors, or, with captors who bargain, buy them back (`ransom <who>`, paid to `sink:ransom`). Each way is told differently in the news (deed forms `rescue-quiet`, `rescue-ransom`, and a `pay-ransom` deed of its own), and the one who asked says and feels it differently.
 - People are taken only by those who take people: from version 47 a rescue's captors are never wild beasts or insects.
+
+No issues closed (a first step toward #223).
+
+- A recurring cast: in each region a few people (drawn from its own people) want things far more often than the rest, are pointed to first when someone asks about work, and are tied to each other in pairs (one owes another, two want the same post, one has what another wants). Talking with one of them says one of their ties a day.

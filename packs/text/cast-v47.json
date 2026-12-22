@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "cast",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#223): a region's cast speak of their ties to each other. `.a` is the first of the pair, `.b` the second; {other} is the other's name and role.",
+  "entries": [
+    { "id": "cast.rival.a", "options": ["{other} and I are both after the same place on the council. Only one of us will get it.", "If {other} gets the post before me, I'll never hear the end of it."] },
+    { "id": "cast.rival.b", "options": ["{other} thinks the council seat is as good as theirs. We'll see.", "Everyone says {other} will get the post. Everyone hasn't asked me."] },
+    { "id": "cast.debt.a", "options": ["I still owe {other}, and I'd pay it if I could.", "Don't mention my name to {other}. I owe them more than I'd like."] },
+    { "id": "cast.debt.b", "options": ["{other} owes me, and has done since last season.", "If you see {other}, remind them what they owe me."] },
+    { "id": "cast.envy.a", "options": ["{other} has what I've wanted for years, and knows it.", "I'd give a lot for what {other} has."] },
+    { "id": "cast.envy.b", "options": ["{other} looks at my place like a hungry dog at a bone.", "{other} would have what's mine if they could, and I know it."] }
+  ]
+}

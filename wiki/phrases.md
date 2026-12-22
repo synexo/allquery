@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 364 entries. [All kinds](README.md).
+Kind `phrases`: 370 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `phrases`: 364 entries. [All kinds](README.md).
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
+| `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
@@ -158,6 +159,12 @@ Kind `phrases`: 364 entries. [All kinds](README.md).
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
+| [cast.debt.a](phrases.md#cast-debt-a) |  | v47 |
+| [cast.debt.b](phrases.md#cast-debt-b) |  | v47 |
+| [cast.envy.a](phrases.md#cast-envy-a) |  | v47 |
+| [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
+| [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
+| [cast.rival.b](phrases.md#cast-rival-b) |  | v47 |
 | [costly.apprentice](phrases.md#costly-apprentice) |  | v47 |
 | [costly.apprentice.offer](phrases.md#costly-apprentice-offer) |  | v47 |
 | [costly.master](phrases.md#costly-master) |  | v47 |
@@ -1033,6 +1040,54 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 Since v44. Pack **core** (`packs/text/captive-v44.json`).
 
 - **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
+
+<a id="cast-debt-a"></a>
+
+### cast.debt.a
+
+Since v47. Pack **cast** (`packs/text/cast-v47.json`).
+
+- **options**: I still owe {other}, and I'd pay it if I could., Don't mention my name to {other}. I owe them more than I'd like.
+
+<a id="cast-debt-b"></a>
+
+### cast.debt.b
+
+Since v47. Pack **cast** (`packs/text/cast-v47.json`).
+
+- **options**: {other} owes me, and has done since last season., If you see {other}, remind them what they owe me.
+
+<a id="cast-envy-a"></a>
+
+### cast.envy.a
+
+Since v47. Pack **cast** (`packs/text/cast-v47.json`).
+
+- **options**: {other} has what I've wanted for years, and knows it., I'd give a lot for what {other} has.
+
+<a id="cast-envy-b"></a>
+
+### cast.envy.b
+
+Since v47. Pack **cast** (`packs/text/cast-v47.json`).
+
+- **options**: {other} looks at my place like a hungry dog at a bone., {other} would have what's mine if they could, and I know it.
+
+<a id="cast-rival-a"></a>
+
+### cast.rival.a
+
+Since v47. Pack **cast** (`packs/text/cast-v47.json`).
+
+- **options**: {other} and I are both after the same place on the council. Only one of us will get it., If {other} gets the post before me, I'll never hear the end of it.
+
+<a id="cast-rival-b"></a>
+
+### cast.rival.b
+
+Since v47. Pack **cast** (`packs/text/cast-v47.json`).
+
+- **options**: {other} thinks the council seat is as good as theirs. We'll see., Everyone says {other} will get the post. Everyone hasn't asked me.
 
 <a id="costly-apprentice"></a>
 

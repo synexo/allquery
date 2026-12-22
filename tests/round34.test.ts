@@ -69,7 +69,8 @@ describe('version 34: less walking, fewer loops', () => {
   });
 
   it('a pointer offers the journey first, and taking it gets you there', () => {
-    const { game } = newGame('allquery-1', { startInTown: true });
+    // (pinned at 46: from 47 the one pointed to is one of the region's cast, and this seed's lies past danger)
+    const { game } = newGame('allquery-1', { startInTown: true, fixedVersion: 46 });
     const out = play(game, ['look', 'talk']).join('\n');
     const m = /You could travel to ([A-Z][a-z]+) in one go, or go (?:north|south|east|west) a step at a time\./.exec(out);
     expect(m, out).not.toBeNull();

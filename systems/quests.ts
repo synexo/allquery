@@ -33,6 +33,7 @@ import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../eng
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
 import { recordDeed, FORM_V, deedsOf, standings } from '../engine/rumours.js';
+import { REGION_SIZE } from '../engine/world.js';
 /** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { giveCure, personIll } from './society.js';
@@ -220,7 +221,7 @@ export function needOf(c: GameContext, a: Actor | null, now = c.clock.now(), onl
     if (N.jobs && !N.jobs.includes(a.person)) continue;
     if (N.genres && !(a.genre && N.genres.includes(a.genre))) continue;
     const e = Math.floor(day / N.days);
-    if (draw(c.world.S, 'need:' + N.id, a.id, 'epoch:' + e) >= N.chance) continue;
+    if (draw(c.world.S, 'need:' + N.id, a.id, 'epoch:' + e) >= (v >= CAST_V ? castChance(c, a, N.chance) : N.chance)) continue;
     // one need at a time: the first that comes up is theirs, and if it can't be made real they have none
     if (only && N.type !== only && !N.then) return null;
     let need = realNeed(c, a, N, e, epochEnds(N, e));
@@ -402,6 +403,9 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
 /** What a person says about their need when you talk to them (called by talk). */
 export function questTalk(c: GameContext, a: Actor): Line[] {
   if (!v3(c)) return [];
+  return [...castTalk(c, a), ...needTalk(c, a)];
+}
+function needTalk(c: GameContext, a: Actor): Line[] {
   ensureLife(c);
   const out: Line[] = [];
   // version 8: terms carried to someone elsewhere are talked through with them
@@ -526,6 +530,9 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
   // version 46: seeking power, someone in the realm served comes before anyone nearer outside it
   const keep = seeksPower(c) ? servedRealm(c) : undefined;
   let other: { a: Actor; n: Need; name: string } | null = null;
+  // version 47 (#223): one of a region's cast comes before a stranger in range
+  let stranger: { a: Actor; n: Need; name: string; out: boolean } | null = null;
+  const cast = c.version >= CAST_V;
   for (let d = 0; d <= POINT_RANGE; d++) for (let dx = -d; dx <= d; dx++) for (let dy = -d; dy <= d; dy++) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
     const rm = c.world.room(x + dx, y + dy, 0);
@@ -534,10 +541,12 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
     const n = needOf(c, a, now);
     if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n)) || sameJob(c, a, n)) continue;
     const found = { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
+    if (cast && !inCast(c, a)) { const out = !!keep && realmAt(c, keyOf(a)).id !== keep; if (!stranger || stranger.out && !out) stranger = { ...found, out }; continue; }
     if (keep && realmAt(c, keyOf(a)).id !== keep) { other ??= found; continue; }
     return found;
   }
-  return other;
+  if (stranger && !stranger.out) return stranger;
+  return other ?? stranger;
 }
 
 function pointTo(c: GameContext, a: Actor): Line[] {
@@ -747,12 +756,15 @@ function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] 
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];
   // (a player stepping along toward it, step by step, is shown just the step, not the journey again and again)
-  const stepping = /^go /.test((c.player.recent ?? []).slice(-1)[0] ?? '');
+  const last = (c.player.recent ?? []).slice(-1)[0] ?? '';
+  // (version 47: nor the journey again just after it stopped short: the step on, to meet what stopped it)
+  const stopped = c.version >= STOPPED_V && last === 'travel to ' + who.toLowerCase();
+  const stepping = /^go /.test(last) || stopped;
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
     return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
   }
-  const walks = c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
+  const walks = !stopped && c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
   const short = walks || c.version < TRAVEL_V ? step : c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0] ?? step;
   return [{ t: 'suggest', s: pre + short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
 }
@@ -1451,4 +1463,68 @@ function free(c: GameContext, i: Intent): Line[] {
   q.how = 'seen';
   for (const k of here) if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
   return [{ t: 'event', s: phraseOf(c, 'situation.seen', { who, them: them(C) }) }];
+}
+
+/** Version 47 (#223): a recurring cast. In each region a few people (`CAST`, drawn on the `cast` stream from the region's
+ * own people) want things far more often than the rest, are pointed to first, and are tied to each other in pairs: one
+ * owes another, two want the same post, one has what another wants. So the same few names come back, each time with
+ * something new. Ties are words only: nobody rises or falls by them, and none is ever about a fight (Nemesis rules 3, 4). */
+export const CAST_V = 47;
+/** Version 47: a journey to someone that just stopped short isn't offered again at once; the step on is. */
+export const STOPPED_V = 47;
+const CAST = 3, CAST_BOOST = 3, CAST_MAX = 0.6, CAST_DAMP = 0.5;
+const TIES = ['rival', 'debt', 'envy'];
+const casts = new WeakMap<object, Map<string, string[]>>();
+/** The ids of a region's cast (pure: the generated world and the seed; cached per world). */
+export function castOf(c: GameContext, rx: number, ry: number): string[] {
+  let m = casts.get(c.world);
+  if (!m) casts.set(c.world, m = new Map());
+  const k = rx + ',' + ry;
+  let ids = m.get(k);
+  if (!ids) {
+    const people: [number, string][] = [];
+    for (let x = rx * REGION_SIZE; x < (rx + 1) * REGION_SIZE; x++) for (let y = ry * REGION_SIZE; y < (ry + 1) * REGION_SIZE; y++) {
+      const a = c.world.room(x, y, 0).actor;
+      if (a?.person) people.push([draw(c.world.S, 'cast', a.id, 'pick:' + k), a.id]);
+    }
+    ids = people.sort((p, q) => p[0] - q[0]).slice(0, CAST).map((p) => p[1]);
+    m.set(k, ids);
+  }
+  return ids;
+}
+const regionOfActor = (c: GameContext, a: Actor) => { const [x, y] = xyz(keyOf(a)); return c.world.regionCoords(x, y); };
+export function inCast(c: GameContext, a: Actor): boolean {
+  if (c.world.regionOf(...xyz(keyOf(a)).slice(0, 2) as [number, number]).v < CAST_V) return false;
+  return castOf(c, ...regionOfActor(c, a)).includes(a.id);
+}
+function castChance(c: GameContext, a: Actor, p: number): number {
+  return inCast(c, a) ? Math.max(p, Math.min(CAST_MAX, p * CAST_BOOST)) : p * CAST_DAMP;
+}
+/** The ties of one of a region's cast: to the next in the cast and to the one before, each of a kind drawn per pair. */
+export function tiesOf(c: GameContext, a: Actor): { other: string; kind: string; first: boolean }[] {
+  const [rx, ry] = regionOfActor(c, a), ids = castOf(c, rx, ry), i = ids.indexOf(a.id);
+  if (i < 0 || ids.length < 2) return [];
+  const pair = (j: number, k: number) => ({ kind: TIES[int(stream(c.world.S, 'cast', ids[j]! + '|' + ids[k]!, 'tie'), 0, TIES.length - 1)]! });
+  const n = ids.length, out: { other: string; kind: string; first: boolean }[] = [];
+  out.push({ other: ids[(i + 1) % n]!, first: true, ...pair(i, (i + 1) % n) });
+  if (n > 2) out.push({ other: ids[(i + n - 1) % n]!, first: false, ...pair((i + n - 1) % n, i) });
+  return out;
+}
+// talking with one of the cast: once a world day, they speak of one of their ties, a different one each day
+function castTalk(c: GameContext, a: Actor): Line[] {
+  if (c.version < CAST_V || !a.person || !inCast(c, a)) return [];
+  const ties = tiesOf(c, a);
+  if (!ties.length) return [];
+  const day = worldDay(c.clock.now()), said = (c.player.castSaid ??= {});
+  if (said[a.id] === day) return [];
+  said[a.id] = day;
+  const T = ties[day % ties.length]!;
+  const [ox, oy] = xyz(T.other.slice('actor@'.length));
+  const o = c.world.room(ox, oy, 0).actor;
+  if (!o?.person) return [];
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'cast.' + T.kind + (T.first ? '.a' : '.b'))?.options;
+  if (!ph) return [];
+  const other = (c.version >= 6 ? personNow(c, o).name : o.name) + ' the ' + o.role;
+  const name = c.version >= 6 ? personNow(c, a).name : a.name;
+  return [{ t: 'npc', s: name + ': "' + pick(stream(c.world.S, 'cast', a.id, 'say:' + day), ph).replaceAll('{other}', other) + '"' }];
 }

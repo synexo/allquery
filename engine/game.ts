@@ -122,6 +122,8 @@ export interface Player extends Life {
   parked?: [string, number];
   /** Version 46: who asked which need in which wording lately (actor, need, wording), so wordings don't repeat. */
   asked?: [string, string, number][];
+  /** Version 47 (#223): the world day each of a region's cast last spoke of their ties to the player. */
+  castSaid?: Record<string, number>;
   /** Version 36: the room last fled from, and the turn, so no tap leads straight back into it. */
   fled?: [string, number];
   /** Version 36: the person a walk last stopped for, and the turn (they don't stop the next walks that day). */
