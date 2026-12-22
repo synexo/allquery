@@ -455,10 +455,20 @@ function servedRealm(c: GameContext): string | undefined {
   for (const [id, k] of n) if (k > most) { best = id; most = k; }
   return best;
 }
+/** Version 47 (round 26, #204): after a third rank, jobs were paid with word of other realms' courts, which can't make
+ * the player rule where they climb. The realm climbed is the one where the player holds their highest rank (else the
+ * one served most); the court line after a job speaks of it alone, and with nothing taken on, the way leads back to it. */
+export const CLIMB_V = 47;
+export function climbed(c: GameContext): string | undefined {
+  const ranks = (c.player as { honours?: Record<string, number> }).honours ?? {};
+  const top = Object.entries(ranks).filter(([, r]) => r > 0).sort((a, b) => b[1] - a[1])[0];
+  return top?.[0] ?? servedRealm(c);
+}
 /** After a job done for a player seeking power: how many more like it this realm's court asks, or that it will hear them. */
 function courtLine(c: GameContext): Line[] {
   if (!seeksPower(c) || c.pos()[2] !== 0) return [];
-  const R = realmAt(c, c.key());
+  const climb = c.version >= CLIMB_V ? climbed(c) : undefined;
+  const R = climb && climb !== realmAt(c, c.key()).id ? realmOfId(c, climb) : realmAt(c, c.key());
   const H = R.v >= 5 ? ranksOf(c, R) : undefined;
   if (!H) return [];
   const next = H.ranks[rankHeld(c, R)], w = H.serves['finish-need'] ?? 0;
@@ -470,6 +480,8 @@ function courtLine(c: GameContext): Line[] {
   }
   if (!w) return [];
   const k = Math.ceil(short / w);
+  // version 47: a job done outside the realm climbed doesn't count there, and is said so
+  if (climb && climb !== realmAt(c, c.key()).id) return [{ t: 'dim', s: phraseOf(c, 'court.elsewhere', { realm: R.name, n: String(k) }) }];
   return [{ t: 'dim', s: phraseOf(c, k === 1 ? 'court.one' : 'court.more', { realm: R.name, n: String(k) }) }];
 }
 /** Version 41: open jobs past which taking on another is no longer the first thing offered. */
@@ -1282,11 +1294,29 @@ nextHooks.push((c) => {
   return { cmd: 'go ' + dir, keep: true, say: cap(q.actorName.split(' ')[0]! + '\'s trouble') + ' lies ' + where(c, c.key(), q.target!) + '. You could try: go ' + dir + '.' };
 });
 
+/** A realm by its id ("bx,by"). */
+function realmOfId(c: GameContext, id: string): Realm {
+  const [bx, by] = id.split(',').map(Number) as [number, number];
+  return c.world.society.realmAt(bx, by);
+}
+/** Version 47: the nearest known town of a realm, and the way there, saying that service counts only there. */
+export function backToRealm(c: GameContext, id: string): ReturnType<typeof offerToward> {
+  const [x, y] = c.pos();
+  const R = realmOfId(c, id);
+  const t = c.world.places.near(x, y, 1).filter((p) => p.type === 'settlement' && p.d > 0 && (c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0']) && realmAt(c, p.x + ',' + p.y + ',0').id === id).sort((a, b) => a.d - b.d)[0];
+  if (!t) return null;
+  const why = phraseOf(c, 'court.back', { realm: R.name, town: t.name });
+  const cmd = 'travel to ' + t.name.toLowerCase();
+  if (Math.abs(t.x - x) + Math.abs(t.y - y) >= 3 && (c.player.recent ?? []).slice(-1)[0] !== cmd) return { cmd, about: t.id, to: t.name, say: why + ' You could try: ' + cmd + '.' };
+  return offerToward(c, t, why);
+}
 // version 46 (issue 182): seeking power with nothing taken on, the way to someone in the realm served who has work
 nextHooks.push((c) => {
   if (!seeksPower(c) || c.pos()[2] !== 0 || mine(c).some((q) => q.state === 'open')) return null;
-  const keep = servedRealm(c);
-  if (!keep || realmAt(c, c.key()).id !== keep) return null;
+  const keep = c.version >= CLIMB_V ? climbed(c) : servedRealm(c);
+  if (!keep) return null;
+  // version 47: out of the realm climbed, the way back to a town of it the player knows
+  if (realmAt(c, c.key()).id !== keep) return c.version >= CLIMB_V ? backToRealm(c, keep) : null;
   const o = needNear(c, c.key());
   if (!o || realmAt(c, keyOf(o.a)).id !== keep) return null;
   const [x, y] = xyz(keyOf(o.a));

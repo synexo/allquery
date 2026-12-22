@@ -238,6 +238,8 @@ export const FAR_WALK_V = 31;
 export const DRAG_V = 35;
 /** Version 44: a boat dragged over land isn't said on every step. */
 export const BOAT_V = 44;
+/** Version 47 (#195): travel to a place named in full goes there before any place whose name only holds the words. */
+export const WHOLE_PLACE_V = 47;
 
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
@@ -252,7 +254,9 @@ function walk(c: GameContext, i: Intent): Line[] {
   const ways = walkHooks.flatMap((h) => h(c)).filter((w) => w.at !== c.key());
   const all = [...ways, ...places];
   const fits = (n: string) => { const ws = n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean); return words.every((w) => ws.includes(w) || ws.some((v) => v.startsWith(w) && w.length >= 3)) || ws.every((w) => words.includes(w)); };
-  const t = words.length ? all.find((e) => fits(e.name)) : ways[0];
+  // version 47 (round 25, #195): a place named in full comes first ("home" is your own, never "Lelian's home")
+  const whole = (n: string) => n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean).join(' ') === words.join(' ');
+  const t = words.length ? (c.version >= WHOLE_PLACE_V ? all.find((e) => whole(e.name)) : undefined) ?? all.find((e) => fits(e.name)) : ways[0];
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
   const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [];

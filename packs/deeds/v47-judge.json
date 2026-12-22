@@ -1,0 +1,11 @@
+{
+  "pack": "deed-forms-judge",
+  "kind": "deeds",
+  "since": 47,
+  "description": "Version 47 (round 26, #225): a dispute settled by someone of rank is a need met, told as judging.",
+  "entries": [
+    { "id": "judge", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["settled a quarrel for", "settled a quarrel for", "judged fairly for", "was the justice of"],
+      "sizes": ["{what}", "{what} and their neighbour", "{what} before the whole street", "the whole realm"] }
+  ]
+}

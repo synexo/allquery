@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "power",
+  "kind": "paraphrases",
+  "since": 47,
+  "description": "Version 47: paraphrases for settling a dispute as someone of rank.",
+  "entries": [
+    {
+      "id": "judge",
+      "verb": "judge",
+      "phrases": ["what is the quarrel", "let me settle this", "i will decide between them", "who is in the right", "hear both sides", "find for one of them"]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 190 entries. [All kinds](README.md).
+Kind `paraphrases`: 191 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -17,6 +17,7 @@ Kind `paraphrases`: 190 entries. [All kinds](README.md).
 | `packs/paraphrases/v35-destiny.json` | v35 | 1 | Paraphrases for destinies (generator v35). |
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
+| `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -141,6 +142,7 @@ Kind `paraphrases`: 190 entries. [All kinds](README.md).
 | [invite](paraphrases.md#invite) |  | v7 |
 | [join](paraphrases.md#join) |  | v7 |
 | [journal](paraphrases.md#journal) |  | v4 |
+| [judge](paraphrases.md#judge) |  | v47 |
 | [keep](paraphrases.md#keep) |  | v6 |
 | [key](paraphrases.md#key) |  | v13 |
 | [laws](paraphrases.md#laws) |  | v4 |
@@ -1075,6 +1077,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [journal](verbs.md#journal)
 - **phrases**: read my journal, what have i done, show my story so far, open my diary, what happened to me, my adventures so far, recount my deeds
+
+<a id="judge"></a>
+
+### judge
+
+Since v47. Pack **power** (`packs/paraphrases/v47-judge.json`).
+
+- **verb**: [judge](verbs.md#judge)
+- **phrases**: what is the quarrel, let me settle this, i will decide between them, who is in the right, hear both sides, find for one of them
 
 <a id="keep"></a>
 

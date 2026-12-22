@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (round 26 #222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count.",
+  "entries": [
+    {
+      "id": "beat.asked",
+      "options": [
+        "{who} has heard that you mean to {goal}, and asks how it goes. Next for you: {next}.",
+        "{who} looks at you a while. \"They say you mean to {goal}. Is it true?\" Next for you: {next}.",
+        "{who} wishes you well in it, if you truly mean to {goal}. Next for you: {next}."
+      ]
+    },
+    {
+      "id": "beat.road",
+      "options": [
+        "Between one place and the next, you turn your aim over: to {goal}. Next: {next}.",
+        "You stop a moment and look back at how far you have come toward your aim, to {goal}. Next: {next}.",
+        "Your aim is still to {goal}. Next: {next}."
+      ]
+    },
+    {
+      "id": "beat.spouse",
+      "options": [
+        "You think of {spouse}, who would want to hear how it goes. Next: {next}."
+      ]
+    },
+    {
+      "id": "court.back",
+      "options": [
+        "Service to {realm} counts only in {realm}; {town} is one of its towns."
+      ]
+    },
+    {
+      "id": "court.elsewhere",
+      "options": [
+        "That was done outside {realm}, and its court doesn't count it: {n} more jobs like that in {realm}."
+      ]
+    },
+    {
+      "id": "judge.offer",
+      "options": [
+        "As {title} of {realm}, you are asked to settle a quarrel between {a} and {b}."
+      ]
+    },
+    {
+      "id": "judge.case.0",
+      "options": [
+        "{a} says {b}'s goats got into the beans. {b} says the fence was {a}'s to mend."
+      ]
+    },
+    {
+      "id": "judge.case.1",
+      "options": [
+        "{a} lent {b} a cart and wants it back. {b} says it was a gift, given in front of the whole street."
+      ]
+    },
+    {
+      "id": "judge.case.2",
+      "options": [
+        "{a} and {b} both claim the same strip of ground behind their houses, and neither will give an inch."
+      ]
+    },
+    {
+      "id": "judge.case.3",
+      "options": [
+        "{a} says {b} sold them bad grain. {b} says it was good when it left the store, and {a} kept it damp."
+      ]
+    },
+    {
+      "id": "judge.done",
+      "options": [
+        "You find for {win}. {win} thanks you warmly; {lose} goes off muttering, but the street says it was fairly judged."
+      ]
+    },
+    {
+      "id": "judge.again",
+      "options": [
+        "You have settled a quarrel in {realm} today already. There will be another tomorrow."
+      ]
+    },
+    {
+      "id": "judge.none",
+      "options": [
+        "Nobody here brings you a quarrel to settle. Those of rank are asked in the towns of their realm, by day."
+      ]
+    }
+  ]
+}

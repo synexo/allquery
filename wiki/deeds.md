@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 68 entries. [All kinds](README.md).
+Kind `deeds`: 69 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `deeds`: 68 entries. [All kinds](README.md).
 | `packs/deeds/v35.json` | v35 | 3 | Deeds of households and art (generator v35): people talk about weddings, children taken in and masterworks. |
 | `packs/deeds/v44-forms.json` | v44 | 5 | Version 44 (round 17): how a finished need is told, by what it was. Each is a form of the deed it names (\`deed\`): news, songs and renown tell it in these words, and everything else (laws, service, titles, standing) counts it as that deed. Forms never spread on their own and have no values. |
 | `packs/deeds/v44-rule.json` | v44 | 1 | Version 44 (\#107): a ruler's petition granted at court, told across the realm. |
+| `packs/deeds/v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): a dispute settled by someone of rank is a need met, told as judging. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -80,6 +81,7 @@ Kind `deeds`: 68 entries. [All kinds](README.md).
 | [haul](deeds.md#haul) |  | v13 |
 | [help](deeds.md#help) |  | v44 |
 | [honoured](deeds.md#honoured) |  | v10 |
+| [judge](deeds.md#judge) |  | v47 |
 | [keep-watch](deeds.md#keep-watch) |  | v44 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
@@ -447,7 +449,7 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
 - **spreads**: true
 
-**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [keep-watch (deeds)](deeds.md#keep-watch), [rescue (deeds)](deeds.md#rescue)
+**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [rescue (deeds)](deeds.md#rescue)
 
 <a id="found-guild"></a>
 
@@ -537,6 +539,18 @@ Since v10. Pack **power** (`packs/deeds/v10-power.json`).
 - **verbs**: was made, was raised to, was named
 - **sizes**: {what}, {what}, before the whole court
 - **spreads**: true
+
+<a id="judge"></a>
+
+### judge
+
+Since v47. Pack **deed-forms-judge** (`packs/deeds/v47-judge.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: settled a quarrel for, settled a quarrel for, judged fairly for, was the justice of
+- **sizes**: {what}, {what} and their neighbour, {what} before the whole street, the whole realm
 
 <a id="keep-watch"></a>
 

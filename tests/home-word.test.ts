@@ -141,4 +141,22 @@ describe('version 44: a household you come home to', () => {
     clock.advance(DAY * 7 * 3);
     expect(play(game, ['wait']).join('\n')).toMatch(/squatters have moved into your house/);
   });
+
+  it('version 47 (#195): travel to home goes to your own home, never to someone\'s home of the same word', () => {
+    const { game, C, home } = wedAway();
+    expect(C.version).toBeGreaterThanOrEqual(47);
+    (C.player as P).household!.call = { kind: 'visit', name: '' };
+    const [hx, hy] = home.split(',').map(Number) as [number, number];
+    const [x, y] = C.pos();
+    // someone else's home, the other way
+    const other = [x + (x - hx), y + (y - hy)] as [number, number];
+    const fake = () => [{ name: "Lelian's home", at: other[0] + ',' + other[1] + ',0' }];
+    walkHooks.unshift(fake);
+    try {
+      const d0 = Math.abs(x - hx) + Math.abs(y - hy);
+      game.command('travel to home');
+      const [x1, y1] = C.pos();
+      expect(Math.abs(x1 - hx) + Math.abs(y1 - hy)).toBeLessThan(d0);
+    } finally { walkHooks.splice(walkHooks.indexOf(fake), 1); }
+  });
 });

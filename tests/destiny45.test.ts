@@ -141,3 +141,73 @@ describe('version 46: the way back to the one courted, in legs (#198)', () => {
     expect(offerFor(c, 'lineage')).toBeNull();
   });
 });
+
+describe('version 47: a destiny spoken of between its steps, and one marriage (#222)', () => {
+  it('after a while with no step, the destiny comes up with its next step; and an heir\'s spouse courts nobody', async () => {
+    const { BEATS_V, BEAT_TURNS } = await import('../systems/destiny.js');
+    expect(BEATS_V).toBe(47);
+    const { game } = newGame('d47-beat');
+    play(game, ['look', 'hints off', 'destiny artistry']);
+    const c = ctx(game);
+    expect(c.version).toBeGreaterThanOrEqual(BEATS_V);
+    let said = '';
+    for (let i = 0; i < BEAT_TURNS + 5 && !said; i++) { const t = play(game, ['wait']).join('\n'); if (/(mean to|your aim)[^\n]*make a named masterwork[^\n]*Next/i.test(t)) said = t; }
+    expect(said).toMatch(/Next( for you)?: /);
+    // one marriage
+    (c.player as { wed?: unknown }).wed = { realm: 'x', n: 1 };
+    const { game: g2 } = newGame('d47-wed', { startInTown: true });
+    play(g2, ['look']);
+    const c2 = ctx(g2);
+    (c2.player as { wed?: unknown }).wed = { realm: 'x', n: 1 };
+    if (c2.actorHere()?.person) expect(play(g2, ['woo']).join('\n')).toContain('wed to an heir');
+  });
+});
+
+describe('version 47: power leads back to the realm climbed (#204)', () => {
+  it('the realm climbed is where the highest rank is held, and outside it the way back is offered', async () => {
+    const { climbed, backToRealm, CLIMB_V } = await import('../systems/quests.js');
+    expect(CLIMB_V).toBe(47);
+    const { game } = newGame('d47-climb');
+    play(game, ['look', 'hints off', 'destiny power']);
+    const c = ctx(game), [x, y] = c.pos();
+    const towns = c.world.places.near(x, y, 1).filter((e) => e.type === 'settlement' && e.d >= 3);
+    const realmOf = (e: { x: number; y: number }) => c.world.society.realmOf(...c.world.regionCoords(e.x, e.y));
+    const here = c.world.society.realmOf(...c.world.regionCoords(x, y));
+    const away = towns.find((e) => realmOf(e).id !== here.id);
+    if (!away) return;
+    const R = realmOf(away);
+    (c.player as { honours?: Record<string, number> }).honours = { [here.id]: 1, [R.id]: 3 };
+    expect(climbed(c)).toBe(R.id);
+    (c.player.known ??= {})[away.id] = 1;
+    const o = backToRealm(c, R.id);
+    expect(o?.say).toContain('Service to ' + R.name + ' counts only in ' + R.name);
+  });
+});
+
+describe('version 47: rank changes what you can do: judging a quarrel (#225)', () => {
+  it('someone of rank in a town of their realm is asked once a day to settle a quarrel, and judging is a need met', async () => {
+    const { JUDGE_V } = await import('../systems/destiny.js');
+    const { honourOf } = await import('../systems/honours.js');
+    const { deedsOf } = await import('../engine/rumours.js');
+    const { realMsFor } = await import('../engine/clock.js');
+    expect(JUDGE_V).toBe(47);
+    for (let s = 0; s < 12; s++) {
+      const { game, clock } = newGame('d47-judge-' + s, { startInTown: true });
+      play(game, ['look', 'hints off']);
+      const c = ctx(game), [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+      if (R.v < 5 || !honourOf(c, R)) continue;
+      if (c.phase() === 'night') clock.advance(realMsFor(10 * 60));
+      (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 1 };
+      const r = play(game, ['judge']).join('\n');
+      if (/Nobody here brings you a quarrel/.test(r)) continue;
+      const side = /judge for ([a-z]+)/.exec(r)?.[1];
+      expect(side).toBeTruthy();
+      const done = play(game, ['judge for ' + side]).join('\n');
+      expect(done).toMatch(/You find for/);
+      expect(deedsOf(c).some((d) => d.act === 'finish-need' && (d as { form?: string }).form === 'judge')).toBe(true);
+      expect(play(game, ['judge']).join('\n')).toMatch(/today already/);
+      return;
+    }
+    throw new Error('no town with a quarrel found');
+  });
+});
