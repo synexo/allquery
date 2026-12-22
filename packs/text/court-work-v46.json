@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}).",
+  "entries": [
+    { "id": "court.more", "options": ["{n} more jobs like that in {realm}, and its court will hear you."] },
+    { "id": "court.one", "options": ["One more job like that in {realm}, and its court will hear you."] },
+    { "id": "court.standing", "options": ["You have done enough for {realm}; its court waits only for its people to think better of you."] },
+    { "id": "court.ready", "options": ["The court of {realm} will hear you now."] },
+    { "id": "court.work", "options": ["{who} has work, and every job done in {realm} counts with its court."] }
+  ]
+}

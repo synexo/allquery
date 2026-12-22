@@ -1,0 +1,235 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town.",
+  "entries": [
+    {
+      "id": "ask.lost-ox",
+      "options": [
+        "Our ox pulled free of its post in the night. It won't have gone far. Bring it home and I'll pay what I can.",
+        "I've lost the ox. Broke its tether and off it went. Would you find it and lead it back?"
+      ]
+    },
+    {
+      "id": "ask.lost-goat",
+      "options": [
+        "A goat of mine slipped off up the hills with its rope still on. Would you fetch it back?",
+        "One goat's gone missing, trailing its rope behind it somewhere on the hills. Bring it home to me?"
+      ]
+    },
+    {
+      "id": "ask.need-meat",
+      "options": [
+        "The pot's been empty of meat for days. Bring me some, whatever you can get, and I'll see you right.",
+        "We could do with meat here, any kind at all. Bring me some and you'll not be sorry."
+      ]
+    },
+    {
+      "id": "ask.need-medicine",
+      "options": [
+        "There's sickness in the house and I've run out of anything to treat it. Bring me medicine, whatever heals.",
+        "Someone close to me is ill, and my remedies are gone. Could you find me anything that heals?"
+      ]
+    },
+    {
+      "id": "ask.need-hide",
+      "options": [
+        "My work wants a good hide, and no hunter's been by in a while. Could you bring me one?",
+        "I'm short of a hide for my trade. Bring me a good one and I'll pay for it."
+      ]
+    },
+    {
+      "id": "ask.deliver-letter",
+      "options": [
+        "Would you carry a letter for me to {target} in {place}? They'll understand it.",
+        "This letter has to reach {target} in {place}, and I can't take it myself. Will you?"
+      ]
+    },
+    {
+      "id": "ask.cull-wolves",
+      "options": [
+        "Our animals keep going missing. It's {creature}, with a lair {where}. Put an end to it and I'll pay.",
+        "There's {creature} lairing {where} and taking what we keep. Kill it, and you'll be paid."
+      ]
+    },
+    {
+      "id": "ask.cull-raiders",
+      "options": [
+        "There's {creature} dug in {where}. Clear it out and the holdfast will pay you.",
+        "The holdfast pays well for this: {creature} has set up {where}, and it needs clearing out."
+      ]
+    },
+    {
+      "id": "ask.cull-goblins",
+      "options": [
+        "Nobody dares the road now, not with {creature} {where}. Will you see to it?",
+        "With {creature} {where}, the road's too dangerous to use. Would you deal with it?"
+      ]
+    },
+    {
+      "id": "ask.lost-child",
+      "options": [
+        "{who}, my little one, hasn't come home from playing. They were last seen {where}. Please, find them.",
+        "My child {who} went out to play and never came back. Someone saw them {where}. Will you look?"
+      ]
+    },
+    {
+      "id": "ask.lost-apprentice",
+      "options": [
+        "{who}, my apprentice, went out scavenging and hasn't checked in since. The last signal came from {where}. Find them?",
+        "I sent my apprentice {who} out scavenging, and we lost them {where}. Bring them back?"
+      ]
+    },
+    {
+      "id": "ask.escort-traveller",
+      "options": [
+        "{who}, my cousin, needs to reach {target} in {place}, but the roads are dangerous. Would you go with them?",
+        "Could you see my cousin {who} safely to {target}, in {place}? I don't trust the roads."
+      ]
+    },
+    {
+      "id": "ask.escort-healer",
+      "options": [
+        "{place} needs a healer, and {who} is ready to go, but there's nobody to take them. Will you bring {who} to {target}?",
+        "Would you walk {who}, a healer, to {target} in {place}? I can't send anyone with them."
+      ]
+    },
+    {
+      "id": "ask.rescue-taken",
+      "options": [
+        "My brother {who} was taken! They hauled him off to a lair {where}. Bring him home alive, please.",
+        "Something took {who}, my brother, to a lair {where}. Get him back to me alive, I beg you."
+      ]
+    },
+    {
+      "id": "ask.rescue-crew",
+      "options": [
+        "{who}, one of our crew, has been taken. The tracker says a nest {where}. Get them out of there.",
+        "We lost {who} to a nest {where}. The tracker's sure of it. Will you bring them out?"
+      ]
+    },
+    {
+      "id": "ask.recover-heirloom",
+      "options": [
+        "Our family's {item} was carried off to a lair {where}. It was my mother's, and it's all I have of her. Will you get it back?",
+        "Something took my mother's {item} to its lair {where}. Please bring it back to me."
+      ]
+    },
+    {
+      "id": "ask.recover-cargo",
+      "options": [
+        "Raiders took a {item} from my stash and hauled it to a lair {where}. Get it back and you'll be paid well.",
+        "My stash was raided and a {item} dragged off to a lair {where}. Bring it home and I'll make it worth it."
+      ]
+    },
+    {
+      "id": "ask.retrieve-relic",
+      "options": [
+        "The last party into {target} lost our {item} on level {place}. Would you go down and bring it up?",
+        "Our {item} is still down in {target}, on level {place}, where the last party lost it. Will you fetch it?"
+      ]
+    },
+    {
+      "id": "ask.retrieve-data",
+      "options": [
+        "Somewhere on level {place} of {target} is the {item} we need. No one who went after it came back. Will you try?",
+        "We need the {item} from level {place} of {target}. Everyone who's gone for it is lost. Are you willing?"
+      ]
+    },
+    {
+      "id": "ask.investigate-lights",
+      "options": [
+        "Something's been showing lights at night by {target}, {where}. Would you go and look, and tell me what you find?",
+        "Lights keep showing after dark out at {target}, {where}. Go and see what it is, and come back and tell me?"
+      ]
+    },
+    {
+      "id": "ask.investigate-signal",
+      "options": [
+        "A signal's coming in from {target}, {where}. Go and find out what's sending it, and report back.",
+        "Our gear keeps catching a signal from {target}, {where}. Will you go and see, and tell us what's there?"
+      ]
+    },
+    {
+      "id": "ask.investigate-depths",
+      "options": [
+        "They say there's a way down into {target}, {where}. Go and see if it's so, and come back and tell me.",
+        "I've heard talk of a way down into {target}, {where}. Will you find out whether it's real, and let me know?"
+      ]
+    },
+    {
+      "id": "ask.clear-the-depths",
+      "options": [
+        "Now go down into {target}, to level {place}, and bring a {item} back up with you, to show it can be done.",
+        "Next, go as deep as level {place} of {target}, and bring me back a {item} from there as proof."
+      ]
+    },
+    {
+      "id": "ask.repair-roof",
+      "options": [
+        "Rain's coming through the roof and I've nothing to patch it with. Would you bring me some wood and help me fix it?",
+        "My roof leaks, and I'm out of wood to mend it. Bring me some and lend a hand?"
+      ]
+    },
+    {
+      "id": "ask.repair-machine",
+      "options": [
+        "My best machine has broken down, and I've no metal left for the part. Would you bring me some and help?",
+        "I need metal to make a part for my machine, and I've none. Bring me some and give me a hand fixing it?"
+      ]
+    },
+    {
+      "id": "ask.repair-circuit",
+      "options": [
+        "The house system's lost a board to a burnout. Bring me anything with working tech in it and help me fit it?",
+        "One of the boards in the house system has burned out. Find me something with working tech in it, and help me put it in?"
+      ]
+    },
+    {
+      "id": "ask.cure-illness",
+      "options": [
+        "I'm so ill I can barely stand. Find me something that cures this and I'll pay what I can.",
+        "This sickness has me on my knees. If you can find a cure for it, I'll pay what I have."
+      ]
+    },
+    {
+      "id": "ask.guard-home",
+      "options": [
+        "A {creature} from the lair {where} has been prowling round at night. Would you keep watch by my house a while?",
+        "Something's out there at night, a {creature} from the lair {where}. Will you stand guard by the house a while?"
+      ]
+    },
+    {
+      "id": "ask.negotiate-trade",
+      "options": [
+        "I need a good talker to take our terms to {target} in {place}. Bring them round, and come back with a yes.",
+        "Would you carry our terms to {target} in {place}? Talk them into it, and bring me back their yes."
+      ]
+    },
+    {
+      "id": "ask.negotiate-truce",
+      "options": [
+        "We're at odds with {place}. Would you go and make peace with {target}, and come back and tell me it'll hold?",
+        "Things are bad between us and {place}. Talk to {target} about peace, and come back when they've agreed to keep it."
+      ]
+    },
+    {
+      "id": "ask.smuggle-goods",
+      "options": [
+        "I need a parcel taken to {target} in {place}. It's forbidden there, so keep it out of sight at the border. The pay's good.",
+        "There's a parcel for {target} in {place}, and they don't allow it there. Get it past the border unseen and you'll be paid well."
+      ]
+    },
+    {
+      "id": "ask.lead",
+      "options": [
+        "I'm only a {role}, and this is past me.",
+        "Things haven't been easy in {town} lately.",
+        "Everyone in {town} knows me, but none of them can help with this.",
+        "You'll forgive a {role} for asking a stranger."
+      ]
+    }
+  ]
+}
