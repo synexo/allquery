@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { TRADE_V, NAMED_LEVEL_38, SECOND_LEVEL, keptTrade, toEmployer, type DestinyState } from '../systems/destiny.js';
+import { WORKED_V, TRADE_V, NAMED_LEVEL_38, SECOND_LEVEL, keptTrade, toEmployer, type DestinyState } from '../systems/destiny.js';
 import { skillLevel } from '../engine/body.js';
 import type { GameContext } from '../engine/game.js';
 import { hireWay, type JobDef } from '../systems/society.js';
@@ -85,7 +85,7 @@ describe('version 44: a trade you can follow, and a destiny that ends well', () 
     p.role = 'drifter';
     expect(keptTrade(c)).toBeNull();
     p.role = 'hunter';
-    expect(keptTrade(c)).toBe('ranged');
+    expect(keptTrade(c)).toBe(c.version >= WORKED_V ? 'survival' : 'ranged');
     p.role = 'tinker';
     expect(keptTrade(c)).toBe('craft');
     p.trades = { melee: 1 };
