@@ -3,6 +3,121 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v45
+
+Fun fixes: fewer repeats, real choices, destinies that go on, skill work, households and courtships, jobs out of reach (lean passes 19 to 24)
+
+No issues closed (playtest tooling).
+
+- Playtest checks score choice on every run (the share of turns offering two or more different taps that are not moves) and count folded repeats, with their longest stretches.
+
+Closes #159, #186.
+
+- **The household between its steps** (`HEARTH_V`, systems/household.ts): after `VISIT_DAYS` away, word comes from home
+  (in the spouse's words, or about the youngest child) and the way home is offered; coming home, with word or after
+  `SCENE_DAYS` away, is a small scene told by the youngest child's age. The wedding says when a child is due. News of a
+  birth or a child come of age makes the way home new again, though word to visit was passed over.
+- **Courtships carried through** (systems/destiny.ts): the way back to the one courted is kept (offered however often)
+  and taken before talking to strangers or sightseeing, once a day. The one courted goes by `regard`: what they feel
+  themselves, with a good report added but a realm's dislike of the player's deeds not taken off (in a governorate,
+  which frowns on generosity, helped neighbours had turned the one courted against the player). In the playtest's
+  lineage run, the wedding came at turn 427 (it never came in 1,500 turns) and a child at 1,261.
+
+Closes #156.
+
+- **The skill destiny keeps offering work** (`WORKED_V`, systems/destiny.ts): a way learned keeps to the job skill most
+  work is given in (a hunter's trade is survival, not shooting, which only a posse pays for); with no rank yet, any
+  day's work here or the next employer is offered, since a first rank makes a trade of it; in a town with no work in the
+  trade, the nearest known town where it is given (`tradeTown`); out in the wild by day, the way to a town. Over six
+  1,500-turn skill runs, journeyman came by a median of 312 turns (was 573) and a name in the trade in three runs (was
+  two).
+
+Closes #170, closes #172.
+
+- **Jobs out of reach leave room for more** (systems/quests.ts, `CROWD_V`): a job found out of reach (a door with no key,
+  a way something blocks) no longer fills a hand of jobs, so someone offering work still offers `accept`. A full hand of
+  jobs that can be done says whose job would have to wait.
+- **A carried job is pointed at from afar** (`CARRY_V`): with the thing a job wants in the pack, the way home is shown
+  however far off it is, not only on the job's last day.
+
+Closes #86.
+
+- **A trouble below lies below** (`ROUTE_V`, systems/quests.ts): seen from the surface, a trouble on a dungeon's level is
+  said to lie below, down its way in (here, or a walk off), not at the bearing of the room underground; a walk there
+  comes to "the way down to X's trouble" (`arrive` on a `walkHooks` entry).
+
+Closes #185.
+
+- A room described in the last 30 turns is shown briefly when stepped into again: its title, who and what is here and
+  the ways on, without the words about the place the player has just read (`look` still says it all).
+- What you ride is said on a look and when its strength or fuel falls by a quarter; a mount too tired to go on once in a
+  while; someone walking with you once in a while; the same "on your way" words only when they change.
+- Tired or hurt beside something that would fight but not yet at you, the game offers a step to a quiet room next door to
+  rest there (it offered nothing, and a run that only taps stood looking for a hundred turns).
+- In two 1,000-turn playtest runs (skill, wealth) the lines already read fell from 4,123 to 2,863 and 5,392 to 3,933.
+
+Closes #64, #67, #84.
+
+- **One line in a danger** (`ONE_LINE_V`, `oneLine` in engine/next.ts): when something could kill the player, its offer
+  is the only walk a turn offers (in a fight, the only tap); the other lines keep their words. In the round 18 playtests
+  turns with two walks pulling different ways went from 146 to 2.
+- **Every step says why** (`WHY_V`): a step offered names where it leads or why it is taken (a road, the way not walked
+  longest, the stairs, the way up); bare "You could try: go east." lines went from 2,022 to 87.
+- **Real choices** (`CHOICE_V`, `choices`): in a town the offer comes with up to two other kinds of next step ("Or you
+  could: ..."): someone to talk to, work, a job, a lesson. Offers with a real choice went from 426 to 1,705. A journey
+  given up as lost isn't offered again to break a round.
+
+Closes #87.
+
+- Genre lines keep to the place: a neon ad singing, frying noodles, someone singing at their work, a loudspeaker and
+  ringing metal plates are said only in town, and a sea shanty or a ship's sail only in town or by the water
+  (`fit.town.44`, `fit.coast.44`).
+- "Come, sit by the fire" is said only where there is a fire; elsewhere the greeting stops before it.
+- A genre whose own air lines all need houses or water (cyberpunk, pirates) has lines for the open country (`air.wild.<genre>`).
+- What a realm outlaws reads right: "strong drink is outlawed", "weapons are outlawed", not "anything drink is outlawed".
+
+Closes #85.
+
+- **The middle game** (`MIDDLE_V`, `MIDDLE_TURNS` in engine/next.ts): after the opening, only things worth a look
+  (writing, a box, something of use or of worth) are offered to examine; a sight is walked to first only when someone is
+  there; a town where someone in now hasn't been met is offered before a sight (`next.people`); and a journey comes
+  before a step toward somewhere too far for one. Tap-only play from turn 150 to 1,200 over four seeds: talks and asks
+  from 523 to 868, examine taps from 435 to 201, sightseeing trips from 192 to 141.
+- **Troubles out of reach** (systems/quests.ts): a trouble where something would likely kill the player as they are is
+  said, not pressed, for a while (round 18 went round a goblin's lair for a hundred turns).
+
+Closes #88, #115, #116, #119.
+
+- **Said once in a while** (`ECHO_V`, engine/game.ts): words about a place from society and ecology (how it stands out,
+  its customs, a quake, a swarm, hungry beasts in town) come again only after `ECHO_TURNS` turns or on a look; an empty
+  box is said only on a look; no line is said twice in one turn; hungry beasts in a town share one line; a thing
+  examined doesn't say its name twice; a dream of the past already dreamt gives way to a place not seen.
+- **Taps that work** (`HELP_TAP_V`, engine/next.ts): "Type map for the rooms around you" offers `map`; `pray` isn't
+  offered where the gods are too far away to hear.
+- **Words that agree** (`GRAMMAR_V`, `agree` in engine/game.ts): standing stones lie, 1 Tebin sovereign, a ladder leads
+  down, a raider has set up, a basket of greens, some sour berries, three glow roaches.
+- **Ways named in full** (`WHY_V`): a trouble's step and a walk stopped short tap `go south`, never `go s`.
+- **Mending in town in one go** (`ROUTE_V`, systems/survival.ts): badly hurt where it isn't safe, a town three or more
+  rooms off is offered as `travel to` it, and the steps follow one kept route.
+
+Closes #150.
+
+- A fulfilled destiny is a short scene (the moment, then how the day goes on), not one line in the middle of a chore.
+- It opens a road: the destiny the player's deeds have gone furthest along. The game names it with its next step and
+  then points that way, as it did for the one chosen, until the player types `destiny` and chooses another; the others
+  are named to choose from. `destiny` says which road it is pointing along.
+
+Closes #61, #62, #63, #65, #66.
+
+- **Ways that hold** (`ROUTE_V`, engine/route.ts): the way to a place is searched once and kept (`player.routes`), so a
+  walk or a trouble's way no longer changes as the search window moves. In the round 18 playtests (six runs of 2,000
+  turns) loops went from 229 turns to none, back-and-forth from 11 to none, and deaths from 17 to 10.
+- **Walks give up**: a travel that gets no nearer twice running says so (`walk.stop.lost`) and isn't offered again that
+  day.
+- **No steps into harm**: offers skip a hazard, the room just fled and a room with a fight you would likely lose
+  (`unsafe`, `riskHooks`); a hazard's way out goes on from where you stepped in (`player.crossing`).
+- **Turning aside says why**: a trouble's step that isn't the way the place lies says what it goes round (`roundWhy`).
+
 ## Generator v44
 
 Playtest pass 18: survival, destinies and quest fixes from round 17
