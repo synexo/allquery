@@ -23,9 +23,9 @@ function farRoom(c: GameContext): [number, number] | undefined {
   return undefined;
 }
 
-describe('version 44: ways that hold', () => {
-  it('gates at 44 and has its words', () => {
-    expect(ROUTE_V).toBe(44);
+describe('version 45: ways that hold', () => {
+  it('gates at 45 and has its words', () => {
+    expect(ROUTE_V).toBe(45);
     const { game } = newGame('route-1');
     play(game, ['look']);
     const c = ctx(game);

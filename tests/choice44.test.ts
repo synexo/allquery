@@ -29,9 +29,9 @@ function run(seed: string, version?: number): { real: number; same: number; most
   return { real, same, most };
 }
 
-describe('version 44: real choices in town', () => {
+describe('version 45: real choices in town', () => {
   it('offers other kinds of step beside the first, never two of a kind, never more than three', () => {
-    expect(CHOICE_V).toBe(44);
+    expect(CHOICE_V).toBe(45);
     let real = 0;
     for (const seed of ['moss', 'lantern']) {
       const r = run(seed);

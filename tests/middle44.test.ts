@@ -23,9 +23,9 @@ function tally(seed: string, turns: number) {
   return { n, people };
 }
 
-describe('version 44: the middle game', () => {
-  it('gates at 44 and has its words', () => {
-    expect(MIDDLE_V).toBe(44);
+describe('version 45: the middle game', () => {
+  it('gates at 45 and has its words', () => {
+    expect(MIDDLE_V).toBe(45);
     const { game } = newGame('allquery-1');
     expect((game as unknown as { ctx: { world: { phrases(id: string): string[] } } }).ctx.world.phrases('next.people').length).toBeGreaterThan(0);
   });

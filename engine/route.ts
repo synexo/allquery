@@ -15,7 +15,7 @@ import { wayFor, type GameContext } from './game.js';
 import { REGION_SIZE, type World } from './world.js';
 import { compass, fill } from './text.js';
 
-export const ROUTE_V = 44;
+export const ROUTE_V = 45;
 /** Routes kept at once (a trouble's way, a town, water...), and how many turns one is trusted before it is searched again. */
 export const ROUTES = 4, ROUTE_AGE = 300;
 /** Travels to one place that get it no nearer, after the first, before that travel is given up for now (systems/transport.ts). */

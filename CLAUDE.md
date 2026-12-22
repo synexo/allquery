@@ -809,9 +809,9 @@ Read it all before changing anything. When you learn something the next session 
   of the player's) the next form in turn; the subject goes round the town, the season and whoever is here.
 - **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
   townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
-## How the world works (generator v44: ways that hold)
+## How the world works (generator v45: ways that hold)
 
-- **Version gate**: `ROUTE_V` (engine/route.ts); games at v44 or later. The pack is four phrases (packs/text/route-v44.json).
+- **Version gate**: `ROUTE_V` (engine/route.ts); games at v45 or later. The pack is four phrases (packs/text/route-v45.json).
 - **Routes** (`routeStep`): the one way to take a step toward a place from v44. It keeps up to `ROUTES` routes on the
   player (`player.routes`: target, turn, rooms) and follows one while the player stands on it, so the way doesn't change
   as the 3x3-region search window moves. Use `routeStep` for anything new that steps toward a place, never `wayFor` per step.
@@ -840,7 +840,7 @@ Read it all before changing anything. When you learn something the next session 
 - **The middle game** (`MIDDLE_V`, `MIDDLE_TURNS`): after the opening, examine is offered only for things `worthALook`, a
   sight first only with someone there (`newFace`), and a town with people not yet met before a sight; a new filler offer
   should point at people, work or a job before scenery.
-- **Lines that keep to the place** (`GRAMMAR_V`): `fit.town.44` and `fit.coast.44` (packs/text/fit-v44.json) join the fit
+- **Lines that keep to the place** (`GRAMMAR_V`): `fit.town.44` and `fit.coast.44` (packs/text/fit-v45.json) join the fit
   lists; a greeting naming the fire (`greet.fire`) stops before it where there is none; a genre with no air line that holds in the open
   country gets `air.wild.<genre>`; contraband is said by
   `outlawed.<tag>`. A new genre `air` line that needs houses or water needs its phrase in one of those lists.

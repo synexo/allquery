@@ -23,7 +23,7 @@ function run(seed: string, version?: number) {
   return { wrong, down };
 }
 
-describe('version 44: a trouble below lies below', () => {
+describe('version 45: a trouble below lies below', () => {
   // One test per seed, so each stays well inside the time limit on a slow runner.
   let seen = 0;
   for (const seed of ['allquery-1', 'lantern', 'copper', 'moss']) {

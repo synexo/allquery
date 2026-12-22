@@ -95,7 +95,7 @@ export const spare = (c: GameContext, o: Thing): boolean => !promisedHooks.some(
  * starving players walked between a shut food stall and a camp across a lake for hundreds of turns. */
 export const DIRE_V = 38, FAIL_TURNS = 144, FAILS = 2;
 /** Version 44: a tip's command ends before "for" (issue #115), and pray is offered only where prayer is heard (#119). */
-export const HELP_TAP_V = 44;
+export const HELP_TAP_V = 45;
 /** Version 40 (round 15): the offers' loops are broken. Two offers that only walk the player back and forth between two
  * rooms (a way out of a hazard and a way back toward the stairs, two travels that each stop a step on) are both set
  * aside for the day, as offers that did nothing are; fights are weighed against what is left of a creature's health. */
@@ -222,11 +222,11 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
 }
 /** Version 44 (issue #84): every step offered says why (where it leads, or the reason for a stroll). */
-export const WHY_V = 44;
+export const WHY_V = 45;
 /** The phrase for a step's reason from WHY_V, else the bare "You could try". */
 function why(c: GameContext, id: string): string | undefined { return phrase(c, c.version >= WHY_V ? id : 'next.try'); }
 /** Version 44 (issue #64): a danger's offer is the only one shown. */
-export const ONE_LINE_V = 44;
+export const ONE_LINE_V = 45;
 /** Takes every walk (go, travel), or in a fight every tap, but `cmd` off the turn's lines, so no other line pulls the player another way; what the
  * lines say stays (where water is, a trouble's way), and a suggestion left with no tap is said as plain text. */
 export function oneLine(c: GameContext, out: Line[], cmd: string): void {
@@ -421,7 +421,7 @@ function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
 
 /** Version 44 (issue #67): in a town, beside the offer made, up to two more of other kinds (someone to talk to, work, a
  * job, a lesson, a trouble's way), so the player has a real choice. A walk and a travel are one kind. Reads only. */
-export const CHOICE_V = 44, CHOICES = 2;
+export const CHOICE_V = 45, CHOICES = 2;
 const kindOf = (cmd: string) => /^(?:go|travel to) /.test(cmd) ? 'walk' : cmd.split(' ')[0]!;
 function choices(c: GameContext, last: Intent | null, first: Offer): Offer[] {
   const [x, y, z] = c.pos();
@@ -652,7 +652,7 @@ function way(c: GameContext, dx: number, dy: number): string | null {
 
 /** Version 44 (issue #85): after the opening, the middle game. Only things worth a look are offered to examine, a sight
  * is walked to only when someone is there, and a town with people not yet met is offered instead. */
-export const MIDDLE_V = 44, MIDDLE_TURNS = 150, PEOPLE_AGAIN = 120;
+export const MIDDLE_V = 45, MIDDLE_TURNS = 150, PEOPLE_AGAIN = 120;
 const middle = (c: GameContext) => c.version >= MIDDLE_V && (c.player.turn ?? 0) >= MIDDLE_TURNS;
 /** A thing worth examining in the middle game: writing, a box, something of use or of worth. */
 function worthALook(c: GameContext, t: Thing): boolean {

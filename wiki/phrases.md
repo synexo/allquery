@@ -12,7 +12,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
-| `packs/text/choice-v44.json` | v44 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
+| `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
@@ -27,7 +27,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
-| `packs/text/fit-v44.json` | v44 | 11 | Version 44: more lines that hold only some of the time (neon ads, noodle stalls and loudspeakers belong in town, a sea shanty by the water), a greeting by the fire only where there is a fire, an air line for the open country where a genre's own all need houses or water, and what a realm outlaws said in words that read right. |
+| `packs/text/fit-v45.json` | v45 | 11 | Version 44: more lines that hold only some of the time (neon ads, noodle stalls and loudspeakers belong in town, a sea shanty by the water), a greeting by the fire only where there is a fire, an air line for the open country where a genre's own all need houses or water, and what a realm outlaws said in words that read right. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
@@ -35,7 +35,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
-| `packs/text/middle-v44.json` | v44 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
+| `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -43,7 +43,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
-| `packs/text/route-v44.json` | v44 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
+| `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
@@ -54,7 +54,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
-| `packs/text/why-v44.json` | v44 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
+| `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
 
 ## Fields
@@ -77,8 +77,8 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [aim.travel](phrases.md#aim-travel) |  | v34 |
 | [aim.walk](phrases.md#aim-walk) |  | v28 |
 | [aim.way](phrases.md#aim-way) |  | v26 |
-| [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v44 |
-| [air.wild.pirates](phrases.md#air-wild-pirates) |  | v44 |
+| [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v45 |
+| [air.wild.pirates](phrases.md#air-wild-pirates) |  | v45 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [art.echo.1](phrases.md#art-echo-1) |  | v44 |
@@ -131,13 +131,13 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [fight.turned](phrases.md#fight-turned) |  | v40 |
 | [fit.autumn](phrases.md#fit-autumn) |  | v32 |
 | [fit.coast](phrases.md#fit-coast) |  | v32 |
-| [fit.coast.44](phrases.md#fit-coast-44) |  | v44 |
+| [fit.coast.44](phrases.md#fit-coast-44) |  | v45 |
 | [fit.day](phrases.md#fit-day) |  | v30 |
 | [fit.green](phrases.md#fit-green) |  | v32 |
 | [fit.road](phrases.md#fit-road) |  | v30 |
 | [fit.sun](phrases.md#fit-sun) |  | v30 |
 | [fit.town](phrases.md#fit-town) |  | v30 |
-| [fit.town.44](phrases.md#fit-town-44) |  | v44 |
+| [fit.town.44](phrases.md#fit-town-44) |  | v45 |
 | [fit.trees](phrases.md#fit-trees) |  | v30 |
 | [fit.warm](phrases.md#fit-warm) |  | v31 |
 | [follow.light](phrases.md#follow-light) |  | v28 |
@@ -146,7 +146,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
 | [greet.back](phrases.md#greet-back) |  | v44 |
-| [greet.fire](phrases.md#greet-fire) |  | v44 |
+| [greet.fire](phrases.md#greet-fire) |  | v45 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
@@ -184,31 +184,31 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
 | [need.water](phrases.md#need-water) |  | v36 |
-| [next.below.down](phrases.md#next-below-down) |  | v44 |
-| [next.below.out](phrases.md#next-below-out) |  | v44 |
-| [next.below.round](phrases.md#next-below-round) |  | v44 |
-| [next.below.stairs](phrases.md#next-below-stairs) |  | v44 |
-| [next.below.up](phrases.md#next-below-up) |  | v44 |
+| [next.below.down](phrases.md#next-below-down) |  | v45 |
+| [next.below.out](phrases.md#next-below-out) |  | v45 |
+| [next.below.round](phrases.md#next-below-round) |  | v45 |
+| [next.below.stairs](phrases.md#next-below-stairs) |  | v45 |
+| [next.below.up](phrases.md#next-below-up) |  | v45 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
-| [next.longest](phrases.md#next-longest) |  | v44 |
-| [next.or](phrases.md#next-or) |  | v44 |
-| [next.people](phrases.md#next-people) |  | v44 |
+| [next.longest](phrases.md#next-longest) |  | v45 |
+| [next.or](phrases.md#next-or) |  | v45 |
+| [next.people](phrases.md#next-people) |  | v45 |
 | [next.person](phrases.md#next-person) |  | v33 |
 | [next.place](phrases.md#next-place) |  | v33 |
-| [next.road](phrases.md#next-road) |  | v44 |
+| [next.road](phrases.md#next-road) |  | v45 |
 | [next.round](phrases.md#next-round) |  | v33 |
-| [next.toward](phrases.md#next-toward) |  | v44 |
+| [next.toward](phrases.md#next-toward) |  | v45 |
 | [next.town](phrases.md#next-town) |  | v33 |
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
-| [outlawed.bring](phrases.md#outlawed-bring) |  | v44 |
-| [outlawed.drink](phrases.md#outlawed-drink) |  | v44 |
-| [outlawed.holy](phrases.md#outlawed-holy) |  | v44 |
-| [outlawed.magic](phrases.md#outlawed-magic) |  | v44 |
-| [outlawed.tech](phrases.md#outlawed-tech) |  | v44 |
-| [outlawed.weapon](phrases.md#outlawed-weapon) |  | v44 |
+| [outlawed.bring](phrases.md#outlawed-bring) |  | v45 |
+| [outlawed.drink](phrases.md#outlawed-drink) |  | v45 |
+| [outlawed.holy](phrases.md#outlawed-holy) |  | v45 |
+| [outlawed.magic](phrases.md#outlawed-magic) |  | v45 |
+| [outlawed.tech](phrases.md#outlawed-tech) |  | v45 |
+| [outlawed.weapon](phrases.md#outlawed-weapon) |  | v45 |
 | [phase.dawn](phrases.md#phase-dawn) |  | v1 |
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
@@ -218,9 +218,9 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
 | [quest.word](phrases.md#quest-word) |  | v44 |
-| [route.round](phrases.md#route-round) |  | v44 |
-| [route.why.hazard](phrases.md#route-why-hazard) |  | v44 |
-| [route.why.land](phrases.md#route-why-land) |  | v44 |
+| [route.round](phrases.md#route-round) |  | v45 |
+| [route.why.hazard](phrases.md#route-why-hazard) |  | v45 |
+| [route.why.land](phrases.md#route-why-land) |  | v45 |
 | [rule.again](phrases.md#rule-again) |  | v44 |
 | [rule.await](phrases.md#rule-await) |  | v44 |
 | [rule.chosen](phrases.md#rule-chosen) |  | v44 |
@@ -257,7 +257,7 @@ Kind `phrases`: 211 entries. [All kinds](README.md).
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
-| [walk.stop.lost](phrases.md#walk-stop-lost) |  | v44 |
+| [walk.stop.lost](phrases.md#walk-stop-lost) |  | v45 |
 | [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
 | [watch.away](phrases.md#watch-away) |  | v44 |
@@ -363,7 +363,7 @@ Since v26. Pack **core** (`packs/text/aim-v26.json`).
 
 ### air.wild.cyberpunk
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: A drone buzzes overhead, its red eye sweeping the ground., Far off, the towers of the sprawl glow against the sky., A scrap of a holo-ad tumbles past on the wind, still flickering., The air tastes faintly of ozone.
 
@@ -371,7 +371,7 @@ Since v44. Pack **core** (`packs/text/fit-v44.json`).
 
 ### air.wild.pirates
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: A torn sail flaps from a dead tree, a crude flag tied above it., Far off, a cannon booms once, and then nothing., Someone dug here once and filled it in again in a hurry.
 
@@ -795,7 +795,7 @@ Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 ### fit.coast.44
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: sea shanty, a ship's sail
 
@@ -843,7 +843,7 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 ### fit.town.44
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: hot neon, an ad sings, frying noodles, singing while they work, a loudspeaker, metal plates that ring
 
@@ -915,7 +915,7 @@ Since v44. Pack **core** (`packs/text/here-v44.json`).
 
 ### greet.fire
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: by the fire
 
@@ -1219,7 +1219,7 @@ Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 ### next.below.down
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: Your trouble lies further down. You could try: {cmd}.
 
@@ -1227,7 +1227,7 @@ Since v44. Pack **core** (`packs/text/why-v44.json`).
 
 ### next.below.out
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: There is nothing new down here. You could try: {cmd}, toward the way up you found.
 
@@ -1235,7 +1235,7 @@ Since v44. Pack **core** (`packs/text/why-v44.json`).
 
 ### next.below.round
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: You have gone round these rooms enough for now. You could try: {cmd}, toward the way out.
 
@@ -1243,7 +1243,7 @@ Since v44. Pack **core** (`packs/text/why-v44.json`).
 
 ### next.below.stairs
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: Your trouble lies further down. You could try: {cmd}, toward the way down you found.
 
@@ -1251,7 +1251,7 @@ Since v44. Pack **core** (`packs/text/why-v44.json`).
 
 ### next.below.up
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: There is nothing new down here. You could try: {cmd}, back toward daylight.
 
@@ -1267,7 +1267,7 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 ### next.longest
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: You have been every way from here; {dir} is the way you went longest ago. You could try: {cmd}.
 
@@ -1275,7 +1275,7 @@ Since v44. Pack **core** (`packs/text/why-v44.json`).
 
 ### next.or
 
-Since v44. Pack **core** (`packs/text/choice-v44.json`).
+Since v45. Pack **core** (`packs/text/choice-v45.json`).
 
 - **options**: Or you could: {cmd}.
 
@@ -1283,7 +1283,7 @@ Since v44. Pack **core** (`packs/text/choice-v44.json`).
 
 ### next.people
 
-Since v44. Pack **core** (`packs/text/middle-v44.json`).
+Since v45. Pack **core** (`packs/text/middle-v45.json`).
 
 - **options**: There are people in {place}, to the {dir}, that you haven't met yet, {who} among them. You could try: {cmd}.
 
@@ -1307,7 +1307,7 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 ### next.road
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: The road goes on {dir}. You could try: {cmd}.
 
@@ -1323,7 +1323,7 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 ### next.toward
 
-Since v44. Pack **core** (`packs/text/why-v44.json`).
+Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: You could try: {cmd}, toward {place}.
 
@@ -1371,7 +1371,7 @@ Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 ### outlawed.bring
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: "That's not worth the risk to me. Bring me what's outlawed here."
 
@@ -1379,7 +1379,7 @@ Since v44. Pack **core** (`packs/text/fit-v44.json`).
 
 ### outlawed.drink
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: strong drink is outlawed
 
@@ -1387,7 +1387,7 @@ Since v44. Pack **core** (`packs/text/fit-v44.json`).
 
 ### outlawed.holy
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: anything holy is outlawed
 
@@ -1395,7 +1395,7 @@ Since v44. Pack **core** (`packs/text/fit-v44.json`).
 
 ### outlawed.magic
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: anything magic is outlawed
 
@@ -1403,7 +1403,7 @@ Since v44. Pack **core** (`packs/text/fit-v44.json`).
 
 ### outlawed.tech
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: tech of any kind is outlawed
 
@@ -1411,7 +1411,7 @@ Since v44. Pack **core** (`packs/text/fit-v44.json`).
 
 ### outlawed.weapon
 
-Since v44. Pack **core** (`packs/text/fit-v44.json`).
+Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: weapons are outlawed
 
@@ -1491,7 +1491,7 @@ Since v44. Pack **core** (`packs/text/here-v44.json`).
 
 ### route.round
 
-Since v44. Pack **core** (`packs/text/route-v44.json`).
+Since v45. Pack **core** (`packs/text/route-v45.json`).
 
 - **options**: The way to {place} goes {step} from here, {why}.
 
@@ -1499,7 +1499,7 @@ Since v44. Pack **core** (`packs/text/route-v44.json`).
 
 ### route.why.hazard
 
-Since v44. Pack **core** (`packs/text/route-v44.json`).
+Since v45. Pack **core** (`packs/text/route-v45.json`).
 
 - **options**: around dangerous ground
 
@@ -1507,7 +1507,7 @@ Since v44. Pack **core** (`packs/text/route-v44.json`).
 
 ### route.why.land
 
-Since v44. Pack **core** (`packs/text/route-v44.json`).
+Since v45. Pack **core** (`packs/text/route-v45.json`).
 
 - **options**: around what blocks the way
 
@@ -1803,7 +1803,7 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 ### walk.stop.lost
 
-Since v44. Pack **core** (`packs/text/route-v44.json`).
+Since v45. Pack **core** (`packs/text/route-v45.json`).
 
 - **options**: You can't find a way on to {place} from here, not for now.
 

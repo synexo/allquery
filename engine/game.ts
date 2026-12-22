@@ -44,9 +44,9 @@ export const TIDY_V = 31;
 /** Version 44 (issue #88): words about the place (customs, how it stands out, news of a quake or a swarm) said in the
  * last ECHO_TURNS turns aren't said again until the player looks; an empty box is said only on a look; and no line is
  * said twice in one turn. */
-export const ECHO_V = 44, ECHO_TURNS = 40;
+export const ECHO_V = 45, ECHO_TURNS = 40;
 /** Version 44 (issue #116): articles and verbs that agree with plural and mass nouns. */
-export const GRAMMAR_V = 44;
+export const GRAMMAR_V = 45;
 /** Systems whose words about a place are ambient: said once in a while, not on every step. */
 const ECHOED = new Set(['society', 'ecology']);
 

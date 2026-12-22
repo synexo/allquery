@@ -19,9 +19,9 @@ function bare(seed: string, version?: number): number {
   return n;
 }
 
-describe('version 44: every step says why', () => {
-  it('gates at 44 and has its words', () => {
-    expect(WHY_V).toBe(44);
+describe('version 45: every step says why', () => {
+  it('gates at 45 and has its words', () => {
+    expect(WHY_V).toBe(45);
   });
 
   it('a player who only taps is told why each step, where older games said only the step', () => {

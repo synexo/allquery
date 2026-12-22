@@ -28,14 +28,14 @@ function sweep(seed: string, version: number, each: (text: string, rm: { settlem
   }
 }
 
-describe('genre lines keep to the place (version 44)', () => {
+describe('genre lines keep to the place (version 45)', () => {
   it('town lines only in town, sea lines only by the sea or in town', () => {
-    expect(GRAMMAR_V).toBe(44);
+    expect(GRAMMAR_V).toBe(45);
     const town = phrases('fit.town.44'), coast = phrases('fit.coast.44');
     let before = 0, after = 0, wild = 0;
     for (const seed of SEEDS) {
-      sweep(seed, 43, (text, rm) => { if (!rm.settlement && [...town, ...coast].some((p) => text.toLowerCase().includes(p))) before++; });
-      sweep(seed, 44, (text, rm) => {
+      sweep(seed, GRAMMAR_V - 1, (text, rm) => { if (!rm.settlement && [...town, ...coast].some((p) => text.toLowerCase().includes(p))) before++; });
+      sweep(seed, GRAMMAR_V, (text, rm) => {
         if (rm.settlement) return;
         wild++;
         if (town.some((p) => text.toLowerCase().includes(p))) after++;
@@ -49,8 +49,8 @@ describe('genre lines keep to the place (version 44)', () => {
   it('a greeting by the fire only where there is a fire', () => {
     let before = 0, after = 0, greets = 0;
     for (const seed of SEEDS) {
-      sweep(seed, 43, (_t, _rm, greet, fire) => { if (greet && !fire && /by the fire/.test(greet)) before++; });
-      sweep(seed, 44, (_t, _rm, greet, fire) => {
+      sweep(seed, GRAMMAR_V - 1, (_t, _rm, greet, fire) => { if (greet && !fire && /by the fire/.test(greet)) before++; });
+      sweep(seed, GRAMMAR_V, (_t, _rm, greet, fire) => {
         if (!greet) return;
         greets++;
         if (!fire && /by the fire/.test(greet)) after++;

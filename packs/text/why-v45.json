@@ -2,7 +2,7 @@
   "$schema": "../../schemas/phrases.schema.json",
   "pack": "core",
   "kind": "phrases",
-  "since": 44,
+  "since": 45,
   "description": "Version 44 (playtest issue #84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads.",
   "entries": [
     { "id": "next.toward", "options": ["You could try: {cmd}, toward {place}."] },

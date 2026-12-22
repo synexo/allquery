@@ -30,7 +30,7 @@ function run(seed: string, version: number) {
   return { stands, twice, doubled, empty };
 }
 
-describe('version 44: words said once', () => {
+describe('version 45: words said once', () => {
   it('says ambient words once in a while, nothing twice a turn, and no name twice', () => {
     let now = 0, before = 0;
     for (const seed of ['moss', 'lantern', 'copper']) {
@@ -45,7 +45,7 @@ describe('version 44: words said once', () => {
   });
 });
 
-describe('version 44: taps that work', () => {
+describe('version 45: taps that work', () => {
   it('the map tip offers map', () => {
     const { game } = newGame('moss', { fixedVersion: HELP_TAP_V });
     game.command('look');
@@ -70,9 +70,9 @@ describe('version 44: taps that work', () => {
   });
 });
 
-describe('version 44: words that agree', () => {
+describe('version 45: words that agree', () => {
   it('mends articles and verbs for plural and mass nouns, and leaves the rest alone', () => {
-    expect(GRAMMAR_V).toBe(44);
+    expect(GRAMMAR_V).toBe(45);
     const cases: [string, string][] = [
       ['There is a standing stones a short walk to the west.', 'There are standing stones a short walk to the west.'],
       ['The standing stones of Dunimere Crags lies to the west.', 'The standing stones of Dunimere Crags lie to the west.'],
@@ -88,7 +88,7 @@ describe('version 44: words that agree', () => {
   });
 });
 
-describe('version 44: ways named in full', () => {
+describe('version 45: ways named in full', () => {
   it('a tap to go names the way in full, and a hurt player far from town walks there in one go', () => {
     for (const seed of ['lantern', 'copper']) {
       const { game } = newGame(seed);

@@ -22,9 +22,9 @@ function clashes(seed: string, version?: number): number {
   return n;
 }
 
-describe('version 44: one line when it matters', () => {
+describe('version 45: one line when it matters', () => {
   it('takes every other walk off, keeps what the lines say, and a suggestion left with no tap is plain text', () => {
-    expect(ONE_LINE_V).toBe(44);
+    expect(ONE_LINE_V).toBe(45);
     const { game } = newGame('oneline-1');
     const c = ctx(game);
     const out: Line[] = [

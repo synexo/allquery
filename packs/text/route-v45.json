@@ -2,7 +2,7 @@
   "$schema": "../../schemas/phrases.schema.json",
   "pack": "core",
   "kind": "phrases",
-  "since": 44,
+  "since": 45,
   "description": "Version 44 (playtest issues #61, #63, #65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round).",
   "entries": [
     { "id": "walk.stop.lost", "options": ["You can't find a way on to {place} from here, not for now."] },
