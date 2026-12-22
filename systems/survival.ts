@@ -23,7 +23,7 @@ import { ECHO_V, wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
-import { currencyOf, playerAccount, money } from '../engine/economy.js';
+import { currencyOf, playerAccount, money, purseTold, PURSE_V } from '../engine/economy.js';
 import { HOSTILE, ROAM_MAX, WILDS_V } from '../engine/creatures.js';
 import { pick } from '../engine/streams.js';
 import { worldMinutes } from '../engine/clock.js';
@@ -540,7 +540,11 @@ export function status(c: GameContext): Line[] {
   if (sk.length) out.push({ t: 'dim', s: 'Skills: ' + list(sk.map((x) => (x.s as { word?: string }).word + ' ' + x.l)) + '.' });
   const purse = c.store.purse(playerAccount(p.id));
   const coins = Object.entries(purse).map(([cur, n]) => money(n, cur));
-  out.push({ t: 'dim', s: 'Purse: ' + (coins.length ? list(coins) : 'empty') + '.' });
+  // version 46 (#100): more than one kind of coin is one sum here, with the coin it is made of (the largest three)
+  if (c.version >= PURSE_V && coins.length > 1) {
+    const top = Object.entries(purse).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]), more = top.length - 3;
+    out.push({ t: 'dim', s: purseTold(c, 'purse.status').replace('{coins}', more > 0 ? top.slice(0, 3).map(([cur, n]) => money(n, cur)).join(', ') + ' and ' + more + ' other kinds of coin' : list(top.map(([cur, n]) => money(n, cur)))) });
+  } else out.push({ t: 'dim', s: 'Purse: ' + (coins.length ? list(coins) : 'empty') + '.' });
   if ((p.scars ?? []).length) out.push({ t: 'dim', s: 'Marked: ' + list(p.scars!) + '.' });
   void currencyOf;
   return out;
