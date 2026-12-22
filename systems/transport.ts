@@ -24,7 +24,7 @@ import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
 import type { Creature } from '../engine/creatures.js';
-import { moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
+import { BRIEF_TURNS, BRIEF_V, moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
@@ -134,7 +134,9 @@ function after(c: GameContext): Line[] {
   if (p) { pending.delete(c); out.push({ t: 'text', s: p }); return out; }
   const r = riding(c);
   if (r && r.T.ability.includes('land') && r.T.max && c.pos()[2] === 0) {
-    if (!burn(c, r.o, r.T, r.T.cost)) out.push({ t: 'dim', s: outOf(r.o) });
+    const p = c.player as { tired?: [string, number] }, t = c.player.turn ?? 0;
+    // version 45 (#185): a mount too tired to go on is said once in a while, not on every step it is led on
+    if (!burn(c, r.o, r.T, r.T.cost)) { if (c.version < BRIEF_V || !p.tired || p.tired[0] !== r.o.id || t - p.tired[1] >= BRIEF_TURNS) { out.push({ t: 'dim', s: outOf(r.o) }); p.tired = [r.o.id, t]; } }
   }
   return out;
 }
@@ -439,6 +441,12 @@ export const transportSystem: System = {
     // said on half of all turns, in mines and tombs)
     if (c.version >= BOAT_V && !r.T.ability.some((a) => a !== 'water') && !c.looking) return [];
     const n = fuelOf(c, r.o, r.T);
+    // version 45 (#185): what you ride is said on a look, on mounting, and when its strength or fuel falls by a quarter
+    if (c.version >= BRIEF_V && !c.looking && r.T.max) {
+      const p = c.player as { rideSaid?: string }, q = r.o.id + ':' + Math.ceil((n * 4) / r.T.max);
+      if (p.rideSaid === q) return [];
+      p.rideSaid = q;
+    } else if (c.version >= BRIEF_V && !c.looking && !r.T.max) return [];
     return [{ t: 'dim', s: 'You are riding your ' + r.o.name + (r.T.max ? (r.o.tags.includes('mount') ? ' (strength ' : ' (fuel ') + n + ' of ' + r.T.max + ').' : '.') }];
   },
   picture(c, art: Art4) {

@@ -18,7 +18,7 @@
  * an adventurer (it offers no fight but an easy hunt of a creature), and it points only at places the index names, as
  * the guide does.
  */
-import { wayFor, type GameContext } from './game.js';
+import { BRIEF_V, wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
 import { an, cap, compass, fill, step } from './text.js';
@@ -112,6 +112,23 @@ function foeHere(c: GameContext): 'on' | 'near' | null {
   if (c.version < FOE_V) return null;
   const ks = c.creatures.creaturesAt(...c.pos(), c.clock.now()).filter((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
   return !ks.length ? null : ks.some((k) => c.store.prop(k.id, 'angry') === c.player.id) ? 'on' : 'near';
+}
+/** Version 45 (#185): tired or hurt beside something that would fight, a step to a room next door with nothing that
+ * fights in it, to rest there (round 23 offered nothing at all, so a tapper stood looking for a hundred turns). */
+function restAway(c: GameContext, rest: string): Offer | null {
+  const names: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
+  const here = c.creatures.creaturesAt(...c.pos(), c.clock.now()).find((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
+  const ex = c.world.exits(...c.pos());
+  for (const d of ['n', 'e', 's', 'w']) {
+    const to = ex[d]?.to as [number, number, number] | undefined;
+    if (!to || ex[d]?.blocked || unsafe(c, to)) continue;
+    if (c.creatures.creaturesAt(...to, c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'))) continue;
+    const cmd = 'go ' + names[d];
+    if (failed(c, cmd)) continue;
+    const say = fill(phrase(c, 'next.rest.away') ?? "You can't {rest} with the {who} here. You could try: {cmd}, and {rest} there.", { cmd, rest, who: here?.def.word ?? 'creature' });
+    return { cmd, say, to: 'somewhere to ' + rest };
+  }
+  return null;
 }
 /** Whether an offer fits with a foe here (always, with none). */
 function fitsFoe(foe: 'on' | 'near' | null, cmd: string): boolean {
@@ -323,7 +340,8 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   }
   const p = pick(c, last);
   // version 44: with something at you and no fight or way out offered, the way out
-  const o = p && fitsFoe(foe, p.cmd) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer : null;
+  const o = p && fitsFoe(foe, p.cmd) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
+    : foe === 'near' && p && c.version >= BRIEF_V && /^(?:rest|sleep)\b/.test(p.cmd) ? restAway(c, p.cmd.split(' ')[0]!) : null;
   if (!o) return;
   noteOffered(c, o.cmd);
   const ph = phrase(c, 'next.try') ?? 'You could try: {cmd}.';
