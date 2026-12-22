@@ -49,19 +49,43 @@ export interface Household {
   children?: Child[];
   heir?: string;
   /** Version 44: word from home that waits for the player to come (a child born or come of age), by the child's name. */
-  call?: { kind: 'born' | 'grown'; name: string };
+  call?: { kind: 'born' | 'grown' | 'visit'; name: string };
+  /** Version 45: the last day the player was at home. */
+  home?: number;
 }
 
 /** Version 44 (round 17, #113): a child born or come of age sends word to come home, the way home is shown, and meeting
  * them there is a scene of its own (a grown child is met at home before an heir counts as come of age). */
 export const HOME_V = 44;
+/** Version 45 (round 18 #159, round 24 #186): the household between its steps. After VISIT_DAYS away, word comes from
+ * home (a `visit` call) and the way home is offered; coming home, with word or after SCENE_DAYS away, is a small scene
+ * of its own, told by the youngest child's age. The wedding says when a child is due. */
+export const HEARTH_V = 45, VISIT_DAYS = 3, SCENE_DAYS = 2;
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const phrase = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
 const on = (c: GameContext) => c.version >= HOUSEHOLD_V;
+/** A phrase's option for this day (so the scenes go round), filled. */
+const phraseOn = (c: GameContext, id: string, fill: Record<string, string>) => {
+  const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options ?? [''];
+  return Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), o[today(c) % o.length]!);
+};
+/** The youngest child not yet grown, and whether they are still a baby. */
+function youngest(c: GameContext): { k: Child; baby: boolean } | null {
+  const k = (me(c).children ?? []).filter((x) => !x.grown).sort((a, b) => b.born - a.born)[0];
+  return k ? { k, baby: today(c) - k.born < 4 } : null;
+}
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const me = (c: GameContext): Household => ((c.player as { household?: Household }).household ??= {});
 
+/** Version 45 (round 24, #186): how a person being courted feels about the player. Wooing and gifts build it; a good
+ * report adds to it, but a realm's dislike of the player's deeds doesn't take from it (in a governorate, which frowns on
+ * generosity, eleven helped neighbours turned the one courted against the player after three days together). */
+export function regard(c: GameContext, id: string): number {
+  if (c.version < HEARTH_V) return opinion(c, id);
+  const own = (c.store.prop(id, 'opinion:' + c.player.id) as number | undefined) ?? 0;
+  return Math.min(100, own + Math.max(0, opinion(c, id) - own));
+}
 /** The person standing here, as they are today, if they could be courted at all. */
 function personHere(c: GameContext): Actor | null {
   const a = c.actorHere();
@@ -90,7 +114,7 @@ function whyNot(c: GameContext, a: Actor): string | null {
   if (wed === c.player.id) return cap(a.name) + ' is your ' + 'spouse' + '.';
   const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
   if (c.version >= 5 && rulerNow(c, R).name === a.name) return cap(a.name) + ' rules here, and rulers marry for their realm.';
-  if (opinion(c, a.id) <= -5) return cap(a.name) + ' wants nothing to do with you.';
+  if (regard(c, a.id) <= -5) return cap(a.name) + ' wants nothing to do with you.';
   return null;
 }
 
@@ -113,7 +137,7 @@ function woo(c: GameContext): Line[] {
     cap(a.name) + ' walks with you a while, closer than before.',
   ];
   const out: Line[] = [{ t: 'npc', s: lines[Math.min(w.days, lines.length) - 1]! }];
-  const ready = w.days >= WOO_DAYS && opinion(c, a.id) >= MARRY_OPINION;
+  const ready = w.days >= WOO_DAYS && regard(c, a.id) >= MARRY_OPINION;
   out.push({ t: 'dim', s: ready ? cap(a.name) + ' would say yes if you asked them to marry you.' : 'You have courted ' + a.name + ' on ' + w.days + ' day' + (w.days === 1 ? '' : 's') + '.' + (op < MARRY_OPINION ? ' They like you better each time.' : '') });
   return out;
 }
@@ -127,7 +151,7 @@ function marry(c: GameContext): Line[] {
   if (no) return say(no);
   const w = me(c).wooed?.[a.id];
   if (!w || w.days < WOO_DAYS) return say(cap(a.name) + ' blinks. "We hardly know each other." Spend time with them first: woo them on ' + WOO_DAYS + ' days.', 'npc');
-  if (opinion(c, a.id) < MARRY_OPINION) return say(cap(a.name) + ' looks away. "I\'m fond of you, but not like that. Not yet."', 'npc');
+  if (regard(c, a.id) < MARRY_OPINION) return say(cap(a.name) + ' looks away. "I\'m fond of you, but not like that. Not yet."', 'npc');
   const day = today(c);
   c.record({ op: 'set', id: a.id, prop: 'spouse', value: { pid: c.player.id, day } });
   me(c).spouse = { actor: a.id, name: a.name, gen: a.gen ?? 0, day, at: c.key() };
@@ -135,7 +159,7 @@ function marry(c: GameContext): Line[] {
   c.player.turn += 2;
   return [
     { t: 'event', s: cap(a.name) + ' says yes. Half the street comes to the wedding, and the other half hears about it.' },
-    { t: 'dim', s: a.name + ' keeps their home here; it is yours too now.' },
+    { t: 'dim', s: a.name + ' keeps their home here; it is yours too now.' + (c.version >= HEARTH_V ? ' ' + phraseOn(c, 'home.due', { days: String(CHILD_DAYS) }) : '') },
     ...journalAdd(c, 'wed', 'Married ' + a.name + '.'),
   ];
 }
@@ -159,7 +183,7 @@ function family(c: GameContext): Line[] {
   const out: Line[] = [];
   out.push({ t: 'text', s: s ? 'You are married to ' + s.name + ', who keeps your home in ' + c.world.regionName(...c.world.regionCoords(...s.at.split(',').map(Number) as [number, number])) + '.' : h.spouse ? 'You were married to ' + h.spouse.name + ', who has died.' : 'You are not married.' });
   if (kids.length) out.push({ t: 'text', s: 'Your children: ' + list(kids.map((k) => k.name + (k.grown ? ' (grown)' : ' (' + ((d) => d <= 1 ? 'a day' : d + ' days')(today(c) - k.born) + ' old' + (c.version >= HOME_V ? ', of age ' + untilAge(c, k) : '') + ')') + (k.adopted ? ', taken in' : ''))) + '.' });
-  if (c.version >= HOME_V && h.call && s) out.push({ t: 'dim', s: phrase(c, 'home.way', { spouse: s.name, child: h.call.name }) });
+  if (c.version >= HOME_V && h.call && s) out.push({ t: 'dim', s: wayWords(c, s.name, h.call) });
   out.push({ t: 'dim', s: h.heir ? 'Your heir is ' + h.heir + '.' : kids.length ? 'You have named no heir. Type heir and a child\'s name.' : s ? 'A child should come ' + (CHILD_DAYS - (today(c) - s.day) > 0 ? 'in ' + (CHILD_DAYS - (today(c) - s.day)) + ' days' : 'soon') + '.' : 'Woo someone you like, then marry them.' });
   return out;
 }
@@ -217,7 +241,7 @@ function tick(c: GameContext): Line[] {
       (h.children ??= []).push({ name, born: due });
       c.record({ op: 'set', id: s.actor, prop: 'child:' + born, value: { name, born: due, of: c.player.id } });
       const home = c.version >= HOME_V && c.key() !== s.at;
-      if (home) h.call = { kind: 'born', name };
+      if (home) { h.call = { kind: 'born', name }; news(c); }
       out.push({ t: 'event', s: 'News from home: you and ' + s.name + ' have a child. You name them ' + name + '.' + (home ? ' ' + phrase(c, 'home.call.born', { spouse: s.name }) : '') }, ...journalAdd(c, 'child', 'A child, ' + name + ', born to me and ' + s.name + '.'));
     }
   }
@@ -226,7 +250,7 @@ function tick(c: GameContext): Line[] {
       k.grown = true;
       // version 44: word comes from home, and the child is met there; with nobody keeping a home, it is told as before
       if (c.version >= HOME_V && s && c.key() !== s.at) {
-        h.call = { kind: 'grown', name: k.name }; k.met = false;
+        h.call = { kind: 'grown', name: k.name }; k.met = false; news(c);
         out.push({ t: 'event', s: phrase(c, 'home.call.grown', { spouse: s.name, child: k.name }) }, ...journalAdd(c, 'grown', k.name + ' came of age.'));
         continue;
       }
@@ -234,8 +258,28 @@ function tick(c: GameContext): Line[] {
       out.push({ t: 'event', s: k.name + ' has come of age, and looks at the world the way you once did.' }, ...journalAdd(c, 'grown', k.name + ' came of age.'));
     }
   }
+  // version 45: word from home after some days away
+  if (c.version >= HEARTH_V && s && !h.call && c.key() !== s.at && today(c) - Math.max(h.home ?? s.day, s.day) >= VISIT_DAYS) {
+    const y = youngest(c);
+    h.call = { kind: 'visit', name: y?.k.name ?? '' };
+    out.push({ t: 'event', s: phraseOn(c, y ? (y.baby ? 'home.word.baby' : 'home.word.child') : 'home.word', { spouse: s.name, child: y?.k.name ?? '' }) });
+  }
   if (c.version >= HOME_V) out.push(...cameHome(c));
+  if (c.version >= HEARTH_V && s && c.key() === s.at && !h.call) {
+    // home again after some days, with no word waiting: the same small scene
+    if (today(c) - Math.max(h.home ?? s.day, s.day) >= SCENE_DAYS) { h.call = { kind: 'visit', name: '' }; out.push(...cameHome(c)); }
+    h.home = today(c);
+  }
   return out;
+}
+/** Version 45: news from home makes the way home new again, though word to visit was passed over before (an offer
+ * passed over three times is not made again for a while). */
+function news(c: GameContext): void {
+  if (c.version >= HEARTH_V && c.player.offered) c.player.offered = c.player.offered.filter((x) => x !== 'travel to home' && x !== '+travel to home');
+}
+/** The words for the way home while word waits there. */
+function wayWords(c: GameContext, spouse: string, call: NonNullable<Household['call']>): string {
+  return call.kind === 'visit' ? phrase(c, 'home.way.visit', { spouse }) : phrase(c, 'home.way', { spouse, child: call.name });
 }
 
 /** Version 44: home at last, with word waiting: the scene of meeting the child. */
@@ -244,6 +288,11 @@ function cameHome(c: GameContext): Line[] {
   if (!call || !s) { if (call && !s) delete h.call; return []; }
   if (c.key() !== s.at) return [];
   delete h.call;
+  if (c.version >= HEARTH_V) h.home = today(c);
+  if (call.kind === 'visit') {
+    const y = youngest(c);
+    return [{ t: 'npc', s: phraseOn(c, y ? (y.baby ? 'home.scene.baby' : 'home.scene.child') : 'home.scene.visit', { spouse: s.name, child: y?.k.name ?? '' }) }, ...journalAdd(c, 'home', 'Came home to ' + s.name + '.')];
+  }
   const k = (h.children ?? []).find((x) => x.name === call.name);
   if (!k) return [];
   if (call.kind === 'grown') {
@@ -260,7 +309,7 @@ export function homeCall(c: GameContext): Offer | null {
   const [x, y] = s.at.split(',').map(Number) as [number, number];
   const [px, py] = c.pos();
   if (px === x && py === y) return null;
-  const why = phrase(c, 'home.way', { spouse: s.name, child: h.call!.name });
+  const why = wayWords(c, s.name, h.call!);
   if (Math.abs(x - px) + Math.abs(y - py) >= 3) return { cmd: 'travel to home', about: 'home', keep: true, say: why + ' You could try: travel to home.' };
   return offerToward(c, { id: 'home', name: 'home', x, y, type: 'home' }, why);
 }

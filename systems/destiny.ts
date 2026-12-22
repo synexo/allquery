@@ -47,7 +47,7 @@ import { needOf, DEED_FORMS } from './quests.js';
 import { forSale } from './transport.js';
 import { plan } from './craft.js';
 import type { RecipeDef } from '../engine/types.js';
-import { spouseOf, WOO_DAYS, MARRY_OPINION, HOME_V, homeCall, untilAge, type Household } from './household.js';
+import { spouseOf, WOO_DAYS, MARRY_OPINION, HOME_V, HEARTH_V, regard, homeCall, untilAge, type Household } from './household.js';
 
 export const DESTINY_V = 35;
 /** Steps are looked at once a world hour (six turns), and songs once a world day. */
@@ -581,6 +581,12 @@ function towardPerson(c: GameContext, want: (a: Actor) => boolean, why: (a: Acto
   }
   return best ? offerToward(c, { id: 'person:' + best.a.id, name: best.a.name, x: best.cx, y: best.cy, type: 'person' }, why(best.a)) : null;
 }
+/** Version 45 (round 24, #186): the way back to the one courted was said 14 times in 684 turns, outranked by sights and
+ * dropped as offered too often, so the wedding came too late for a child. Now it is kept (offered however often) and
+ * taken before talking to strangers or sightseeing, once a day (a day already spent with them offers nothing). */
+function courting(c: GameContext, o: Offer | null): Offer | null {
+  return o && c.version >= HEARTH_V ? { ...o, keep: true, court: true } as Offer : o;
+}
 /** Version 40: back to the one being courted, where they were courted, on a day not spent with them yet (or any day,
  * once they would say yes). Null while they are out, or on a day already spent with them. */
 function toCourted(c: GameContext, id: string, w: { days: number; last: number; at?: string }): Offer | null {
@@ -588,7 +594,7 @@ function toCourted(c: GameContext, id: string, w: { days: number; last: number; 
   const [x, y, z] = w.at.split(',').map(Number) as [number, number, number];
   const rm = c.world.room(x, y, z), a = rm.actor;
   if (!a || a.id !== id || !wooable(c, a)) return null;
-  const ready = w.days >= WOO_DAYS && opinion(c, id) >= MARRY_OPINION;
+  const ready = w.days >= WOO_DAYS && regard(c, id) >= MARRY_OPINION;
   if (!ready && w.last === today(c)) return null;
   const first = cap(a.name.split(/[ ,]/)[0]!), st = c.world.places.settlementAt(x, y)?.s;
   const why = first + (ready ? ' would say yes if you asked.' : ' would be glad to see you again.') + (st ? ' They live in ' + st.name + '.' : '');
@@ -747,7 +753,7 @@ const jobSkills = (c: GameContext) => [...new Set(c.registry.all<JobDef>('jobs')
 
 const wooable = (c: GameContext, a: Actor) => {
   const p = personNow(c, a);
-  return (p.age ?? 18) >= 18 && !spouseOf(c, a.id) && opinion(c, a.id) > -5 && (c.version < 5 || rulerNow(c, c.world.society.realmOf(...c.world.regionCoords(c.pos()[0], c.pos()[1]))).name !== p.name);
+  return (p.age ?? 18) >= 18 && !spouseOf(c, a.id) && regard(c, a.id) > -5 && (c.version < 5 || rulerNow(c, c.world.society.realmOf(...c.world.regionCoords(c.pos()[0], c.pos()[1]))).name !== p.name);
 };
 
 const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
@@ -859,13 +865,14 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     // version 40: one courtship, carried through: once someone has been courted, the others met on the road are only
     // passed by, and the courtship goes back to them (round 15 courted about 200 people for a day each and never wed)
     const fav = Object.entries(h.wooed ?? {}).sort((x, y) => y[1].days - x[1].days)[0];
-    if (c.version >= FLOW_V && fav?.[1].at && a?.id !== fav[0]) return toCourted(c, fav[0], fav[1]);
+    if (c.version >= FLOW_V && fav?.[1].at && a?.id !== fav[0]) return courting(c, toCourted(c, fav[0], fav[1]));
     if (a?.person && wooable(c, a)) {
       const w = h.wooed?.[a.id];
-      if (w && w.days >= WOO_DAYS && opinion(c, a.id) >= MARRY_OPINION) return { cmd: 'marry', keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' would say yes. You could try: marry.' };
+      if (w && w.days >= WOO_DAYS && regard(c, a.id) >= MARRY_OPINION) return { cmd: 'marry', keep: true, say: cap(a.name.split(/[ ,]/)[0]!) + ' would say yes. You could try: marry.' };
       if (!w || w.last !== today(c)) return { cmd: 'woo', keep: true, say: 'You could spend some time with ' + a.name.split(/[ ,]/)[0] + '. You could try: woo.' };
     }
     // the one you have been courting, if they are in town; else anyone you might court
+    if (c.version >= HEARTH_V && fav) return courting(c, towardPerson(c, (b) => b.id === fav[0] && h.wooed?.[b.id]?.last !== today(c), (b) => cap(b.name.split(/[ ,]/)[0]!) + ' would be glad to see you again.'));
     return towardPerson(c, (b) => (fav ? b.id === fav[0] : wooable(c, b)) && h.wooed?.[b.id]?.last !== today(c), (b) => cap(b.name.split(/[ ,]/)[0]!) + (fav ? ' would be glad to see you again.' : ' is in town, and unwed.'));
   },
   renown: (c) => {
@@ -982,7 +989,7 @@ readyHooks.push((c) => {
   const id = c.version >= ROAD_V ? aimOf(c) : me(c).id;
   if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   const o = id ? OFFERS[id](c) : null;
-  return o && (READY.test(o.cmd) || (id === 'power' && /would hear you now|can raise you|will take your name/.test(o.say ?? ''))) ? o : null;
+  return o && (READY.test(o.cmd) || (o as { court?: boolean }).court || (id === 'power' && /would hear you now|can raise you|will take your name/.test(o.say ?? ''))) ? o : null;
 });
 const READY = /^(seek advancement|stand for election|propose|marry|buy house|heir |buy )/;
 

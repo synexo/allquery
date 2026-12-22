@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 224 entries. [All kinds](README.md).
+Kind `phrases`: 232 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -36,6 +36,7 @@ Kind `phrases`: 224 entries. [All kinds](README.md).
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
+| `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
@@ -166,10 +167,18 @@ Kind `phrases`: 224 entries. [All kinds](README.md).
 | [guide.back](phrases.md#guide-back) |  | v5 |
 | [home.call.born](phrases.md#home-call-born) |  | v44 |
 | [home.call.grown](phrases.md#home-call-grown) |  | v44 |
+| [home.due](phrases.md#home-due) |  | v45 |
 | [home.heir](phrases.md#home-heir) |  | v44 |
+| [home.scene.baby](phrases.md#home-scene-baby) |  | v45 |
 | [home.scene.born](phrases.md#home-scene-born) |  | v44 |
+| [home.scene.child](phrases.md#home-scene-child) |  | v45 |
 | [home.scene.grown](phrases.md#home-scene-grown) |  | v44 |
+| [home.scene.visit](phrases.md#home-scene-visit) |  | v45 |
 | [home.way](phrases.md#home-way) |  | v44 |
+| [home.way.visit](phrases.md#home-way-visit) |  | v45 |
+| [home.word](phrases.md#home-word) |  | v45 |
+| [home.word.baby](phrases.md#home-word-baby) |  | v45 |
+| [home.word.child](phrases.md#home-word-child) |  | v45 |
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
@@ -1063,6 +1072,14 @@ Since v44. Pack **core** (`packs/text/household-v44.json`).
 
 - **options**: News from home: {child} has come of age. {spouse} sends word that they are waiting to see you.
 
+<a id="home-due"></a>
+
+### home.due
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: If all goes well, a child will come in {days} days.
+
 <a id="home-heir"></a>
 
 ### home.heir
@@ -1070,6 +1087,14 @@ Since v44. Pack **core** (`packs/text/household-v44.json`).
 Since v44. Pack **core** (`packs/text/household-v44.json`).
 
 - **options**: {child} is home, and you have named no heir.
+
+<a id="home-scene-baby"></a>
+
+### home.scene.baby
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: {spouse} hands you {child}, warm and sleepy. You sit by the fire together until the little one dozes off., {child} is awake and fussing until you pick them up. {spouse} laughs: "They know you.", {spouse} shows you how {child} has learned to hold their head up. You both watch, as proud as if it were a feat of arms.
 
 <a id="home-scene-born"></a>
 
@@ -1079,6 +1104,14 @@ Since v44. Pack **core** (`packs/text/household-v44.json`).
 
 - **options**: {spouse} meets you at the door and puts {child} in your arms. The little one grips your finger and will not let go.
 
+<a id="home-scene-child"></a>
+
+### home.scene.child
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: {child} runs to the door, {spouse} close behind. You sit up late while {child} tells you everything that happened while you were away., {spouse} is mending by the fire while {child} sleeps. You watch them both a while before you sit down., {child} has grown since you left. {spouse} laughs at your face when you notice.
+
 <a id="home-scene-grown"></a>
 
 ### home.scene.grown
@@ -1087,6 +1120,14 @@ Since v44. Pack **core** (`packs/text/household-v44.json`).
 
 - **options**: {child} is at the door before {spouse} is, taller than you remember, and asks what you would have them do with the life ahead.
 
+<a id="home-scene-visit"></a>
+
+### home.scene.visit
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: {spouse} looks up from the hearth and smiles. You eat together and talk late into the night., {spouse} has kept your place at the table. The neighbours wave as you go in., {spouse} takes your hands at the door. "You came," they say, and the house feels like home again.
+
 <a id="home-way"></a>
 
 ### home.way
@@ -1094,6 +1135,38 @@ Since v44. Pack **core** (`packs/text/household-v44.json`).
 Since v44. Pack **core** (`packs/text/household-v44.json`).
 
 - **options**: {spouse} sent word to come home, and {child} is waiting there.
+
+<a id="home-way-visit"></a>
+
+### home.way.visit
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: {spouse} has sent word, and would be glad to see you home.
+
+<a id="home-word"></a>
+
+### home.word
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: Word from home: {spouse} hopes you will be back soon., A runner finds you with word from {spouse}: the house is quiet without you., {spouse} sends word: come home when you can, if only for a night.
+
+<a id="home-word-baby"></a>
+
+### home.word.baby
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: Word from home: {child} is growing fast, {spouse} says, and you are missing it., {spouse} sends word that {child} smiled for the first time today., A runner brings word from {spouse}: {child} sleeps better when you are home.
+
+<a id="home-word-child"></a>
+
+### home.word.child
+
+Since v45. Pack **core** (`packs/text/household-v45.json`).
+
+- **options**: Word from home: {child} asks after you every evening, {spouse} says., {spouse} sends word that {child} has made you something, and is waiting to give it to you., A runner brings word from {spouse}: {child} has been telling the neighbours about you.
 
 <a id="hunger-gather"></a>
 

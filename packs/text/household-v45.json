@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 45,
+  "description": "Version 45 (round 18 #159, round 24 #186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day.",
+  "entries": [
+    { "id": "home.due", "options": ["If all goes well, a child will come in {days} days."] },
+    { "id": "home.word", "options": ["Word from home: {spouse} hopes you will be back soon.", "A runner finds you with word from {spouse}: the house is quiet without you.", "{spouse} sends word: come home when you can, if only for a night."] },
+    { "id": "home.word.baby", "options": ["Word from home: {child} is growing fast, {spouse} says, and you are missing it.", "{spouse} sends word that {child} smiled for the first time today.", "A runner brings word from {spouse}: {child} sleeps better when you are home."] },
+    { "id": "home.word.child", "options": ["Word from home: {child} asks after you every evening, {spouse} says.", "{spouse} sends word that {child} has made you something, and is waiting to give it to you.", "A runner brings word from {spouse}: {child} has been telling the neighbours about you."] },
+    { "id": "home.way.visit", "options": ["{spouse} has sent word, and would be glad to see you home."] },
+    { "id": "home.scene.visit", "options": ["{spouse} looks up from the hearth and smiles. You eat together and talk late into the night.", "{spouse} has kept your place at the table. The neighbours wave as you go in.", "{spouse} takes your hands at the door. \"You came,\" they say, and the house feels like home again."] },
+    { "id": "home.scene.baby", "options": ["{spouse} hands you {child}, warm and sleepy. You sit by the fire together until the little one dozes off.", "{child} is awake and fussing until you pick them up. {spouse} laughs: \"They know you.\"", "{spouse} shows you how {child} has learned to hold their head up. You both watch, as proud as if it were a feat of arms."] },
+    { "id": "home.scene.child", "options": ["{child} runs to the door, {spouse} close behind. You sit up late while {child} tells you everything that happened while you were away.", "{spouse} is mending by the fire while {child} sleeps. You watch them both a while before you sit down.", "{child} has grown since you left. {spouse} laughs at your face when you notice."] }
+  ]
+}

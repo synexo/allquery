@@ -6,6 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import { WORKED_V, keptTrade, offerFor } from '../systems/destiny.js';
 import type { GameContext } from '../engine/game.js';
+import { HEARTH_V, VISIT_DAYS, homeCall, regard, type Household } from '../systems/household.js';
+import { worldDay } from '../engine/calendar.js';
+import { like } from '../engine/opinion.js';
 
 const ctx = (g: unknown) => (g as { ctx: GameContext }).ctx;
 type P = { role?: string; trades?: Record<string, number>; workedOn?: number; known?: Record<string, boolean> };
@@ -42,5 +45,74 @@ describe('version 45: the skill destiny always has a next thing to do (#156)', (
     const o = offerFor(c, 'skill');
     expect(o?.say ?? '').toMatch(/Work in survival is given in \w+\.|There is work and teaching in town\./);
     expect(o?.cmd).toMatch(/^(go|travel to) /);
+  });
+});
+
+const day = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
+const hh = (c: GameContext) => ((c.player as { household?: Household }).household ??= {});
+
+describe('version 45: the household between its steps (#159)', () => {
+  it('word comes from home after days away, the way home is offered, and coming home is a scene', () => {
+    expect(HEARTH_V).toBe(45);
+    const { game } = newGame('d45-home');
+    play(game, ['look', 'destiny lineage']);
+    const c = ctx(game), h = hh(c), [x, y] = c.pos();
+    const home = (x + 5) + ',' + y + ',0';
+    h.spouse = { actor: 'actor@nobody', name: 'Ilse', gen: 0, day: day(c) - VISIT_DAYS, at: home };
+    h.home = day(c) - VISIT_DAYS;
+    const r = play(game, ['wait']).join('\n');
+    expect(r).toMatch(/Ilse hopes you will be back soon|word from Ilse: the house is quiet|Ilse sends word: come home/);
+    expect(h.call?.kind).toBe('visit');
+    const o = homeCall(c);
+    expect(o?.cmd).toMatch(/^(go \w+|travel to home)$/);
+    expect(o?.say).toContain('Ilse has sent word, and would be glad to see you home.');
+    // home: the scene, once
+    h.spouse.at = c.key();
+    const r2 = play(game, ['wait']).join('\n');
+    expect(r2).toMatch(/Ilse (looks up from the hearth|has kept your place|takes your hands)/);
+    expect(h.call).toBeUndefined();
+    expect(h.home).toBe(day(c));
+    expect(play(game, ['wait']).join('\n')).not.toMatch(/Ilse (looks up from the hearth|has kept your place|takes your hands)/);
+  });
+
+  it('older games hear no word from home between a child\'s steps', () => {
+    const { game } = newGame('d45-home-old', { fixedVersion: 44 });
+    play(game, ['look', 'destiny lineage']);
+    const c = ctx(game), h = hh(c), [x, y] = c.pos();
+    h.spouse = { actor: 'actor@nobody', name: 'Ilse', gen: 0, day: day(c) - VISIT_DAYS, at: (x + 5) + ',' + y + ',0' };
+    expect(play(game, ['wait']).join('\n')).not.toContain('Ilse');
+    expect(h.call).toBeUndefined();
+  });
+});
+
+describe('version 45: a courtship gone back to in time (#186)', () => {
+  it('the way back to the one courted is kept and taken before strangers, and a bad name abroad doesn\'t undo it', () => {
+    const { game } = newGame('d45-court');
+    play(game, ['look', 'destiny lineage']);
+    const c = ctx(game), h = hh(c), [x, y] = c.pos();
+    // someone grown in the nearest town, courted there once
+    const town = c.world.places.near(x, y, 1).filter((e) => e.type === 'settlement' && e.d >= 3).sort((a, b) => a.d - b.d)[0]!;
+    const st = c.world.places.settlementAt(town.x, town.y)!.s;
+    const cell = st.cells.map((k) => k.split(',').map(Number) as [number, number]).find(([cx, cy]) => { const a = c.world.room(cx, cy, 0).actor; return a?.person && (a.age ?? 18) >= 18; })!;
+    const a = c.world.room(cell[0], cell[1], 0).actor!;
+    h.wooed = { [a.id]: { days: 1, last: day(c) - 1, at: cell[0] + ',' + cell[1] + ',0' } };
+    const o = offerFor(c, 'lineage') as ({ keep?: boolean; court?: boolean; say?: string } | null);
+    expect(o?.say).toContain('would be glad to see you again');
+    expect(o?.keep).toBe(true);
+    expect(o?.court).toBe(true);
+    // regard: what they feel themselves, never less for what the realm thinks
+    like(c, a.id, 15);
+    expect(regard(c, a.id)).toBeGreaterThanOrEqual(15);
+  });
+
+  it('the wedding says when a child is due', () => {
+    const { game } = newGame('d45-wed', { startInTown: true });
+    play(game, ['look', 'destiny lineage']);
+    const c = ctx(game), a = c.actorHere();
+    expect(a?.person).toBeTruthy();
+    hh(c).wooed = { [a!.id]: { days: 3, last: day(c) - 1, at: c.key() } };
+    like(c, a!.id, 40);
+    const r = play(game, ['marry']).join('\n');
+    expect(r).toContain('If all goes well, a child will come in 6 days.');
   });
 });
