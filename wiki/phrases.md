@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 290 entries. [All kinds](README.md).
+Kind `phrases`: 298 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 290 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 5 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 13 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -241,6 +241,14 @@ Kind `phrases`: 290 entries. [All kinds](README.md).
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.same](phrases.md#job-same) |  | v44 |
+| [judge.again](phrases.md#judge-again) |  | v47 |
+| [judge.case.0](phrases.md#judge-case-0) |  | v47 |
+| [judge.case.1](phrases.md#judge-case-1) |  | v47 |
+| [judge.case.2](phrases.md#judge-case-2) |  | v47 |
+| [judge.case.3](phrases.md#judge-case-3) |  | v47 |
+| [judge.done](phrases.md#judge-done) |  | v47 |
+| [judge.none](phrases.md#judge-none) |  | v47 |
+| [judge.offer](phrases.md#judge-offer) |  | v47 |
 | [kit.buy](phrases.md#kit-buy) |  | v38 |
 | [kit.fill](phrases.md#kit-fill) |  | v38 |
 | [kit.take](phrases.md#kit-take) |  | v38 |
@@ -1651,6 +1659,70 @@ Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you are already doing for {who}.
+
+<a id="judge-again"></a>
+
+### judge.again
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You have settled a quarrel in {realm} today already. There will be another tomorrow.
+
+<a id="judge-case-0"></a>
+
+### judge.case.0
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {a} says {b}'s goats got into the beans. {b} says the fence was {a}'s to mend.
+
+<a id="judge-case-1"></a>
+
+### judge.case.1
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {a} lent {b} a cart and wants it back. {b} says it was a gift, given in front of the whole street.
+
+<a id="judge-case-2"></a>
+
+### judge.case.2
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {a} and {b} both claim the same strip of ground behind their houses, and neither will give an inch.
+
+<a id="judge-case-3"></a>
+
+### judge.case.3
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {a} says {b} sold them bad grain. {b} says it was good when it left the store, and {a} kept it damp.
+
+<a id="judge-done"></a>
+
+### judge.done
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You find for {win}. {win} thanks you warmly; {lose} goes off muttering, but the street says it was fairly judged.
+
+<a id="judge-none"></a>
+
+### judge.none
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Nobody here brings you a quarrel to settle. Those of rank are asked in the towns of their realm, by day.
+
+<a id="judge-offer"></a>
+
+### judge.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: As {title} of {realm}, you are asked to settle a quarrel between {a} and {b}.
 
 <a id="kit-buy"></a>
 

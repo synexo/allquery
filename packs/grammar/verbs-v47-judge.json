@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "power",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 26, #225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk.",
+  "entries": [
+    {
+      "id": "judge",
+      "words": ["judge", "settle the dispute", "settle a dispute", "hear the dispute", "rule for", "side with"],
+      "args": "text",
+      "help": "judge (someone of rank, in a town of their realm, once a day: hear a dispute, then judge for one side)"
+    }
+  ]
+}

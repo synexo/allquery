@@ -26,12 +26,13 @@ import { YEAR_DAYS } from '../engine/chronicle.js';
 import { realMsFor } from '../engine/clock.js';
 import { journalAdd, ensureLife } from '../engine/life.js';
 import { skillLevel } from '../engine/body.js';
-import { deedsOf, standings, wordsOf, FORM_V, type DeedDef } from '../engine/rumours.js';
+import { deedsOf, standings, wordsOf, recordDeed, FORM_V, type DeedDef } from '../engine/rumours.js';
 import { RUMOUR_RANGE } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { REALM_SIZE } from '../engine/society.js';
 import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
-import { opinion } from '../engine/opinion.js';
+import { opinion, like } from '../engine/opinion.js';
+import { int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
@@ -928,7 +929,7 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
 // ------------------------------------------------------------------ version 44: renown's kinds of deed
 
 /** How a kind of deed is named in an offer ("No one sings yet of you finding someone lost"). */
-const KIND_WORDS: Record<string, string> = { 'find-lost': 'finding someone lost', rescue: 'rescuing someone', escort: 'seeing someone safely on their way', 'keep-watch': 'keeping watch for someone', help: 'helping someone in need', compose: 'making a song' };
+const KIND_WORDS: Record<string, string> = { judge: 'settling a quarrel', 'find-lost': 'finding someone lost', rescue: 'rescuing someone', escort: 'seeing someone safely on their way', 'keep-watch': 'keeping watch for someone', help: 'helping someone in need', compose: 'making a song' };
 /** Version 44 (round 17): a work of your own in the square while no song of one is sung; else someone in town whose need
  * is a kind of deed not yet sung of you, and the way to them. Needs here and bounties are offered anyway. */
 function renownKinds(c: GameContext): Offer | null {
@@ -1072,12 +1073,60 @@ function beat(c: GameContext): Line[] {
   return [{ t: 'event', s: said }];
 }
 
+/** Version 47 (round 26, #225): rank changes what can be done. Someone of rank in a realm is asked, once a day in its
+ * towns, to settle a quarrel between two townsfolk; judging is a need met (the `judge` form of finish-need), so it is
+ * service to the realm and a deed people tell of. The quarrel and who is in it are drawn on the `polity` stream by town
+ * and day, the same for anyone. Nothing about creatures or fights is read. */
+export const JUDGE_V = 47, CASES = 4;
+interface Dispute { realm: string; title: string; realmName: string; a: Actor; b: Actor; n: number }
+const phraseFill = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
+function disputeHere(c: GameContext): Dispute | null {
+  const [x, y, z] = c.pos();
+  if (c.version < JUDGE_V || z !== 0 || c.phase() === 'night') return null;
+  const st = c.world.places.settlementAt(x, y)?.s;
+  if (!st) return null;
+  const R = c.world.society.realmOf(...c.world.regionCoords(x, y)), H = R.v >= 5 ? honourOf(c, R) : undefined, rank = H ? rankIn(c, R) : 0;
+  if (!H || rank < 1 || ((c.player as { judged?: Record<string, number> }).judged ?? {})[R.id] === today(c)) return null;
+  const reg = c.world.regionCoords(x, y).join(',');
+  const folk = st.cells.map((k) => k.split(',').map(Number) as [number, number]).filter(([cx, cy]) => c.world.regionCoords(cx, cy).join(',') === reg)
+    .map(([cx, cy]) => c.world.room(cx, cy, 0).actor).filter((a): a is Actor => !!a?.person && (a.age ?? 18) >= 18);
+  if (folk.length < 2) return null;
+  const key = st.id + ':' + today(c), i = int(stream(c.world.S, 'polity', key, 'quarrel-a'), 0, folk.length - 1);
+  let j = int(stream(c.world.S, 'polity', key, 'quarrel-b'), 0, folk.length - 2);
+  if (j >= i) j++;
+  return { realm: R.id, realmName: R.name, title: H.ranks[rank - 1]!.title, a: folk[i]!, b: folk[j]!, n: int(stream(c.world.S, 'polity', key, 'quarrel'), 0, CASES - 1) };
+}
+const firstName = (a: Actor) => cap(a.name.split(/[ ,]/)[0]!);
+function judge(c: GameContext, i: Intent): Line[] {
+  const d = disputeHere(c);
+  if (!d) {
+    const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+    if (c.version >= JUDGE_V && ((c.player as { judged?: Record<string, number> }).judged ?? {})[R.id] === today(c)) return say(phraseFill(c, 'judge.again', { realm: R.name }));
+    return say(phraseFill(c, 'judge.none', {}));
+  }
+  const A = firstName(d.a), B = firstName(d.b), w = i.text.toLowerCase();
+  const pick = w.includes(A.toLowerCase()) ? 'a' : w.includes(B.toLowerCase()) ? 'b' : null;
+  if (!pick) return [{ t: 'text', s: phraseFill(c, 'judge.case.' + d.n, { a: A, b: B }) }, { t: 'suggest', s: 'You could try: judge for ' + A.toLowerCase() + ', or judge for ' + B.toLowerCase() + '.', opts: ['judge for ' + A.toLowerCase(), 'judge for ' + B.toLowerCase()] }];
+  const win = pick === 'a' ? d.a : d.b, lose = pick === 'a' ? d.b : d.a;
+  ((c.player as { judged?: Record<string, number> }).judged ??= {})[d.realm] = today(c);
+  like(c, win.id, 5); like(c, lose.id, -2);
+  recordDeed(c, 'finish-need', firstName(win), undefined, 'judge');
+  c.player.turn += 1;
+  return [{ t: 'event', s: phraseFill(c, 'judge.done', { win: firstName(win), lose: firstName(lose) }) }, ...journalAdd(c, 'judge', 'Settled a quarrel in ' + d.realmName + '.')];
+}
+/** The offer to settle today's quarrel, for anyone of rank in a town of their realm. */
+function judgeOffer(c: GameContext): Offer | null {
+  const d = disputeHere(c);
+  return d ? { cmd: 'judge', keep: true, say: phraseFill(c, 'judge.offer', { title: d.title, realm: d.realmName, a: firstName(d.a), b: firstName(d.b) }) + ' You could try: judge.' } : null;
+}
+readyHooks.push((c) => judgeOffer(c));
+
 /** What a destiny offers toward its next step now (for tests). */
 export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
 
 export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
-  actions: { destiny },
+  actions: { destiny, judge },
   tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : [])] : []),
 };

@@ -1032,6 +1032,8 @@ Read it all before changing anything. When you learn something the next session 
   turns. One marriage at a time (`ONE_WED_V` in systems/household.ts; honours' `propose` checks the household too).
 - **The realm climbed** (`CLIMB_V`, `climbed` and `backToRealm` in systems/quests.ts, generator v47): power's court line
   and its way back read the realm of the highest rank held, never the realm the player happens to stand in.
+- **Judging** (`JUDGE_V` in systems/destiny.ts, generator v47): `disputeHere` is pure (town and day on `polity`); a
+  judgement is `finish-need` with form `judge`. A new thing rank lets a player do should likewise be a deed that counts.
 
 ## How the world works (generator v45: jobs out of reach, carried jobs shown)
 

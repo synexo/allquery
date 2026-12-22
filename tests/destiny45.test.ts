@@ -183,3 +183,31 @@ describe('version 47: power leads back to the realm climbed (#204)', () => {
     expect(o?.say).toContain('Service to ' + R.name + ' counts only in ' + R.name);
   });
 });
+
+describe('version 47: rank changes what you can do: judging a quarrel (#225)', () => {
+  it('someone of rank in a town of their realm is asked once a day to settle a quarrel, and judging is a need met', async () => {
+    const { JUDGE_V } = await import('../systems/destiny.js');
+    const { honourOf } = await import('../systems/honours.js');
+    const { deedsOf } = await import('../engine/rumours.js');
+    const { realMsFor } = await import('../engine/clock.js');
+    expect(JUDGE_V).toBe(47);
+    for (let s = 0; s < 12; s++) {
+      const { game, clock } = newGame('d47-judge-' + s, { startInTown: true });
+      play(game, ['look', 'hints off']);
+      const c = ctx(game), [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+      if (R.v < 5 || !honourOf(c, R)) continue;
+      if (c.phase() === 'night') clock.advance(realMsFor(10 * 60));
+      (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 1 };
+      const r = play(game, ['judge']).join('\n');
+      if (/Nobody here brings you a quarrel/.test(r)) continue;
+      const side = /judge for ([a-z]+)/.exec(r)?.[1];
+      expect(side).toBeTruthy();
+      const done = play(game, ['judge for ' + side]).join('\n');
+      expect(done).toMatch(/You find for/);
+      expect(deedsOf(c).some((d) => d.act === 'finish-need' && (d as { form?: string }).form === 'judge')).toBe(true);
+      expect(play(game, ['judge']).join('\n')).toMatch(/today already/);
+      return;
+    }
+    throw new Error('no town with a quarrel found');
+  });
+});
