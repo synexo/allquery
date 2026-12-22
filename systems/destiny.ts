@@ -508,8 +508,40 @@ export function keptTrade(c: GameContext): string | null {
   const ranked = Object.entries((c.player as { trades?: Record<string, number> }).trades ?? {}).filter(([k, r]) => r > 0 && jobs.includes(k)).sort((a, b) => b[1] - a[1])[0];
   if (ranked) return ranked[0];
   const R = c.player.role && c.player.role !== 'drifter' ? c.registry.get<{ skills?: Record<string, number> } & import('../engine/packs.js').Entry>('roles', c.player.role) : undefined;
-  const fromWay = Object.entries(R?.skills ?? {}).filter(([k]) => jobs.includes(k)).sort((a, b) => b[1] - a[1])[0];
+  // (version 45, #156: of the way's skills, the one most work is given in, so a hunter's trade is fieldcraft and not
+  // shooting, which only a marshal's posse pays for)
+  const given = (k: string) => c.version >= WORKED_V ? c.registry.all<JobDef>('jobs').filter((j) => j.skill === k).length : 0;
+  const fromWay = Object.entries(R?.skills ?? {}).filter(([k]) => jobs.includes(k)).sort((a, b) => given(b[0]) - given(a[0]) || b[1] - a[1])[0];
   return fromWay?.[0] ?? null;
+}
+/** Version 45 (round 18, #156): the skill destiny went quiet after its first two steps; the way it learned chose a trade
+ * nobody in town paid for, and out of town nothing was offered. Now a first rank can come from any work, the nearest
+ * known town where the trade's work is given is offered, and out in the wild the way to a town. */
+export const WORKED_V = 45;
+/** Version 45: the nearest town seen, other than this one, where someone gives work in one of these skills. */
+function tradeTown(c: GameContext, skills: string[], why: (name: string) => string): Offer | null {
+  const [x, y, z] = c.pos();
+  if (z !== 0 || worked(c)) return null;
+  // (only rooms of the town's own region, which seeing the town has already drawn)
+  const gives = (st: import('../engine/places.js').Settlement, sx: number, sy: number) => {
+    const reg = c.world.regionCoords(sx, sy).join(',');
+    return st.cells.some((cell) => {
+      const [cx, cy] = cell.split(',').map(Number) as [number, number];
+      if (c.world.regionCoords(cx, cy).join(',') !== reg) return false;
+      const J = jobOf(c, c.world.room(cx, cy, 0).actor);
+      return !!J && skills.includes(J.skill);
+    });
+  };
+  // in a town where the trade's work is given (whether or not today), nowhere else is offered
+  const here = c.world.places.settlementAt(x, y)?.s;
+  if (here && gives(here, here.x, here.y)) return null;
+  let best: (import('../engine/places.js').IndexEntry & { d: number }) | null = null;
+  for (const p of c.world.places.near(x, y, 1)) {
+    if (p.type !== 'settlement' || p.d <= 0 || p.d > 24 || (best && p.d >= best.d) || !(c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0'])) continue;
+    const st = c.world.places.settlementAt(p.x, p.y)?.s;
+    if (st && st.id !== here?.id && gives(st, p.x, p.y)) best = p;
+  }
+  return best ? offerToward(c, best, why(best.name)) : null;
 }
 /** Version 44: the nearest person in town who gives work in one of these skills today. */
 function towardWork(c: GameContext, skills: string[], why: string): Offer | null {
@@ -720,6 +752,17 @@ const wooable = (c: GameContext, a: Actor) => {
 
 const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
   skill: (c) => {
+    if (c.version >= WORKED_V) {
+      const keep = keptTrade(c), want = keep ? [keep] : jobSkills(c), ranked = tradeRank(c) > 0;
+      const why = keep ? 'Your trade is ' + skillWord(c, keep) + '.' : 'A way of your own makes a trade come easier.';
+      return wayHere(c, want, 'A way of your own makes a trade come easier.') ?? workHere(c, 'A day\'s work in your trade keeps your hands learning.', keep ? want : undefined)
+        ?? lessonHere(c, keep ?? tradeSkill(c), 'Lessons make a master sooner.')
+        ?? (keep ? towardWork(c, want, why) ?? towardTeacher(c, want, 'Lessons make a master sooner.') : towardTeacher(c, want, why) ?? toEmployer(c))
+        // a first rank in any work makes a trade of it
+        ?? (!ranked ? workHere(c, 'Nobody here pays for ' + (keep ? skillWord(c, keep) : 'your trade') + ', but any day\'s work earns a first rank in a trade.') ?? toEmployer(c) : null)
+        ?? (keep ? tradeTown(c, want, (n) => 'Work in ' + skillWord(c, keep) + ' is given in ' + n + '.') : null)
+        ?? toTown(c, 'There is work and teaching in town.');
+    }
     if (c.version >= TRADE_V) {
       // version 44: one trade kept to (#112); a drifter first learns a way, which chooses it
       const keep = keptTrade(c), want = keep ? [keep] : jobSkills(c);
@@ -953,6 +996,9 @@ nextHooks.unshift((c) => {
   if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   return id ? OFFERS[id](c) : null;
 });
+
+/** What a destiny offers toward its next step now (for tests). */
+export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
 
 export const destinySystem: System = {
   id: 'destiny',

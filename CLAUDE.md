@@ -992,6 +992,14 @@ Read it all before changing anything. When you learn something the next session 
   is drawn again from the same stream. Older places keep their names. Add a word to `name.shun` in a new pack entry
   only with a new version.
 
+## How the world works (stage 45, generator v45: destinies that keep going)
+
+- **Version gate**: games at `version >= 45` (`WORKED_V` in systems/destiny.ts).
+- **Skill**: `keptTrade` prefers the way's job skill most jobs pay for; a skill destiny with no rank takes any work, then
+  `tradeTown` (the nearest seen town where the trade's work is given, reading only towns' own regions, which seeing them
+  drew), then `toTown`. Every stage of a destiny must have a next thing to offer somewhere: in town, in another town or
+  on the way to one.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1217,6 +1225,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Back to the one who asked: finished jobs lead home, hand-overs, promised things, dropped and lost things | `tests/return43.test.ts` | you add a job that ends by giving or telling, or an offer that eats, drinks or sells something carried |
 | Destinies you can follow: courts, renown kinds, deed forms, artistry's road, the mount | `tests/destiny44.test.ts` | you change how a destiny is offered, counted or told, or add a kind of finished need |
 | A trade you can follow, a destiny fulfilled, signs that leave out their own town | `tests/destiny-trade.test.ts` | you change how a skill step is named, what follows a fulfilled destiny, or what signs and maps show |
+| Destinies that keep going: work for the skill destiny anywhere, the household between steps, courtship in time | `tests/destiny45.test.ts` | you change what a destiny offers between its steps, or when a household is seen |
 | Word from home, the way home, children met at home | `tests/home-word.test.ts` | you change what a household sends word of, or when an heir counts |
 | Ruling: campaigns that count, the crowning, holding court, greetings by title, the end of a term | `tests/rule44.test.ts` | you change what a ruler or a candidate is offered, or how people greet someone of rank |
 | Art made with what you carry: forms, materials, offers, what makes the next finer, masterworks talked of | `tests/art44.test.ts` | you add an art form, a thing a work can be made with, or change what an artist is offered |
