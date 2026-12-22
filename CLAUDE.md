@@ -1159,6 +1159,13 @@ Read it all before changing anything. When you learn something the next session 
   pair), and talking with one says one tie a world day (`player.castSaid`). Ties are words only: nobody rises or falls by
   them and none is about a fight (Nemesis rules 3 and 4). A new kind of tie needs `cast.<kind>.a` and `.b` phrases.
 
+## How the world works (generator v47: ways given up on are left)
+
+- **Version gate**: `STOPPED_V` (systems/quests.ts); games at v47 or later. No pack of its own.
+- **Given up** (`lostWay`): once a walk to a job's place has given up (`player.goes` at `GIVE_UP`), `questAim` passes over
+  that job, even one about to run out, until a walk from elsewhere tries it again; and a journey to someone that just
+  stopped short offers the step on, not the same journey again (`stepTo`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1430,6 +1437,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A creature's next move shown, and dodge and brace | `tests/tell47.test.ts` | you add a move, a creature kind that fights, or an answer to a move |
 | A captive held is a situation: ways in, seen or not, ransom, told differently (version 47) | `tests/situation47.test.ts` | you add a way into a situation, or change how a captive is freed or told |
 | A recurring cast: a few people a region with needs, pointed to first, tied to each other (version 47) | `tests/cast47.test.ts` | you change who in a region wants things, who is pointed to, or what the cast say of each other |
+| A way given up on is left, not stepped toward until the job runs out (version 47) | `tests/lost47.test.ts` | you change how a job's way is offered after a walk to it fails |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

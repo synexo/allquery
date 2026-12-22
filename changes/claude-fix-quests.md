@@ -6,3 +6,7 @@ No issues closed (a first step toward #221).
 No issues closed (a first step toward #223).
 
 - A recurring cast: in each region a few people (drawn from its own people) want things far more often than the rest, are pointed to first when someone asks about work, and are tied to each other in pairs (one owes another, two want the same post, one has what another wants). Talking with one of them says one of their ties a day.
+
+Closes #214.
+
+- A job the walk has just given up on is left (said once, by the walk), not stepped toward a room at a time until it runs out, even when it is about to run out; a journey that just stopped short offers the step on, not the same journey again.

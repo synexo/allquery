@@ -22,7 +22,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { tierHooks } from '../engine/tiers.js';
-import { ROUTE_V, roundWhy, routeStep } from '../engine/route.js';
+import { GIVE_UP, ROUTE_V, roundWhy, routeStep } from '../engine/route.js';
 import type { QuestRecord } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
@@ -578,7 +578,9 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   if (c.version >= DEADLINE_V) {
     const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
     const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || a.until - b.until);
-    for (const r of order) { const w = aimFor(c, r); if (w) return w; }
+    // version 47 (#214): a job the walk has just given up on (no way nearer from here) is left, not stepped toward until
+    // it runs out, even when it is about to run out; another journey, from elsewhere, tries it again
+    for (const r of order) { const w = aimFor(c, r); if (w && !lostWay(c, w.at)) return w; }
     return null;
   }
   // version 43: a job whose work is done (a lair cleared, the thing asked for in the pack) is taken back first; a thing a
@@ -1472,6 +1474,11 @@ function free(c: GameContext, i: Intent): Line[] {
 export const CAST_V = 47;
 /** Version 47: a journey to someone that just stopped short isn't offered again at once; the step on is. */
 export const STOPPED_V = 47;
+/** Version 47 (#214): the last walk to this place gave up (it got no nearer, `GIVE_UP` times running). */
+function lostWay(c: GameContext, at: string): boolean {
+  const g = c.player.goes;
+  return c.version >= STOPPED_V && !!g && g[0] === at && g[2] >= GIVE_UP;
+}
 const CAST = 3, CAST_BOOST = 3, CAST_MAX = 0.6, CAST_DAMP = 0.5;
 const TIES = ['rival', 'debt', 'envy'];
 const casts = new WeakMap<object, Map<string, string[]>>();
