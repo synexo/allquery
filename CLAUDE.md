@@ -809,6 +809,41 @@ Read it all before changing anything. When you learn something the next session 
   of the player's) the next form in turn; the subject goes round the town, the season and whoever is here.
 - **Masterworks echo**: `masterworkTalk` (registered in legends.ts, since lore.ts loads while core.ts does) has
   townsfolk speak of a masterwork in their square one day in three, by person and day. It only reads.
+## How the world works (generator v45: ways that hold)
+
+- **Version gate**: `ROUTE_V` (engine/route.ts); games at v45 or later. The pack is four phrases (packs/text/route-v45.json).
+- **Routes** (`routeStep`): the one way to take a step toward a place from v44. It keeps up to `ROUTES` routes on the
+  player (`player.routes`: target, turn, rooms) and follows one while the player stands on it, so the way doesn't change
+  as the 3x3-region search window moves. Use `routeStep` for anything new that steps toward a place, never `wayFor` per step.
+- **Walks give up** after `GIVE_UP` tries that get no nearer (`player.goes`), saying `walk.stop.lost`; the travel then counts
+  as failed for the day.
+- **Unsafe rooms** (`unsafe` in engine/next.ts): a hazard (unless already in one), the room just fled, or a room where a
+  `riskHooks` entry gives odds under `RISK`. Step offers skip them; `dropFailed` takes failed or deadly steps off any
+  line's taps. A new kind of danger in a room should add a risk hook.
+- **Hazard crossings**: the room a player stepped from into a hazard is kept (`player.crossing`, `CROSS_TURNS`); the way
+  out goes on from there, not back.
+- **One line in a danger** (`ONE_LINE_V`, `oneLine`): a danger's offer takes every other walk (in a fight, every tap) off
+  the turn; a suggestion left with none is said as plain text (the adventurer's brain reads that text). A system's own
+  walk can't outvote a danger hook; give it one instead.
+- **Every step says why** (`WHY_V`): an offer that steps gives `to` (the place's name) beside its `say`; a step's reason is
+  never dropped as said before. A new `go` offer must say why, in words: never a bare "You could try: go east."
+- **Turning aside**: a trouble's step that isn't the way the place lies says why (`roundWhy`).
+- **Real choices** (`CHOICE_V`, `choices` in engine/next.ts): in a town, the offer comes with up to `CHOICES` steps of
+  other kinds beside it ("Or you could: ..."); a walk and a travel are one kind. Every one passes `acceptable`. A journey
+  given up as lost isn't offered to break a round either (`outOfRound`).
+- **Said once in a while** (`ECHO_V`, `ECHO_TURNS` in engine/game.ts): society and ecology words about a place come
+  again only after a while or on a look, and no line is said twice in one turn. **Words that agree**: `agree` (`GRAMMAR_V`)
+  mends articles and verbs in what is said; a new plural or mass name that reads wrong gets a case there.
+- **Ways in full**: a tap to go says `go south`, never `go s`; a badly hurt player far from a town travels there in one go.
+- **A trouble below lies below**: from the surface its way is said as below, down its way in; a `walkHooks` entry may
+  give `arrive`, the words a walk says on coming there ("the way down to X's trouble").
+- **The middle game** (`MIDDLE_V`, `MIDDLE_TURNS`): after the opening, examine is offered only for things `worthALook`, a
+  sight first only with someone there (`newFace`), and a town with people not yet met before a sight; a new filler offer
+  should point at people, work or a job before scenery.
+- **Lines that keep to the place** (`GRAMMAR_V`): `fit.town.44` and `fit.coast.44` (packs/text/fit-v45.json) join the fit
+  lists; a greeting naming the fire (`greet.fire`) stops before it where there is none; a genre with no air line that holds in the open
+  country gets `air.wild.<genre>`; contraband is said by
+  `outlawed.<tag>`. A new genre `air` line that needs houses or water needs its phrase in one of those lists.
 
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
@@ -1191,6 +1226,14 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | One job for neighbours who want the same (version 44) | `tests/samejob44.test.ts` | you change how jobs are taken on or pointed to |
 | Words with whoever is here: an answer as they go out, thanks from afar, greeting a returning hand, shops shut (version 44) | `tests/here44.test.ts` | you change who is here to talk, trade or thank |
 | Names that are not common words (version 44) | `tests/names44.test.ts` | you change how people are named |
+| Ways that hold: kept routes, walks that give up, unsafe steps, hazard ways on, turning aside | `tests/route44.test.ts` | you add anything that steps or walks toward a place, or a new danger a step could lead into |
+| One line in a danger: no two suggestions pulling different ways | `tests/oneline44.test.ts` | you add a system line with taps, or change how danger offers are shown |
+| Every step says why: no bare compass taps | `tests/why44.test.ts` | you add an offer that steps somewhere |
+| Real choices in town: other kinds of step beside the offer | `tests/choice44.test.ts` | you add an offer a town could make, or change how offers are chosen |
+| Words said once, taps that work, words that agree, ways named in full | `tests/quiet44.test.ts` | you add ambient words a place says, a tip naming a command, or a name that may be plural or mass |
+| A trouble below lies below: the way on and a walk there name the way down | `tests/below44.test.ts` | you change how a trouble below ground is pointed to from the surface |
+| The middle game: people before sights, examine only what is worth a look | `tests/middle44.test.ts` | you add a filler offer (somewhere to go, something to look at) |
+| Genre lines that keep to the place, greetings by the fire, what is outlawed | `tests/genre44.test.ts` | you add a genre `air` line, a greeting or a contraband tag |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

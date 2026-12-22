@@ -11,7 +11,7 @@
  * fight, wary ones run, and anything badly hurt tries to save itself.
  */
 import type { System, Line } from '../engine/systems.js';
-import { moveHooks, type GameContext } from '../engine/game.js';
+import { GRAMMAR_V, moveHooks, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { AbilityDef, CreatureDef, DamageDef, PhraseDef } from '../engine/types.js';
 import type { Thing } from '../engine/world.js';
@@ -21,7 +21,7 @@ import { ensureLife, gear, hurt, heal, journalAdd, resistOf, stats, vowed, limit
 import { abilitiesOf, afterResist, check, practise, skillLevel } from '../engine/body.js';
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
-import { cap, list } from '../engine/text.js';
+import { cap, list, plural as wordsOf } from '../engine/text.js';
 import { v3 } from './survival.js';
 import { blowOdds, creatureSwing, groupRate, playerSwing, winRate, type Fighter } from '../engine/power.js';
 import { questKill } from './quests.js';
@@ -30,7 +30,8 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, riskHooks, unsafe } from '../engine/next.js';
+import { ROUTE_V } from '../engine/route.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const UNARMED = { damage: 1, type: 'kinetic', stat: 'body' };
@@ -314,6 +315,8 @@ function flee(c: GameContext): Line[] {
     const safe = open.filter((d) => !c.calendar.hazardAt(...ex[d]!.to!));
     if (safe.length) open = safe;
   }
+  // version 44: not into something worse, nor back where you just fled from, while another way is open
+  if (c.version >= ROUTE_V) { const safe = open.filter((d) => !unsafe(c, ex[d]!.to! as [number, number, number])); if (safe.length) open = safe; }
   if (!open.length) return say('There is nowhere to run.');
   const angry = creaturesHere(c).filter((k) => c.store.prop(k.id, 'angry') === c.player.id || k.def.behaviour === 'predator');
   if (!creaturesHere(c).length) return say('There is nothing here to run from.');
@@ -487,6 +490,18 @@ perilHooks.push((c, to) => {
   return c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => (k.def.behaviour === 'predator' || k.def.behaviour === 'territorial') && (odds(c, k) ?? 1) < 0.3);
 });
 
+// version 44: the worst odds of a fight a room would bring, for the offers' safety check (engine/next.ts unsafe)
+riskHooks.push((c, to) => {
+  if (!c.player.body) return null;
+  let worst: number | null = null;
+  for (const k of c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now())) {
+    if (k.def.behaviour !== 'predator' && k.def.behaviour !== 'territorial') continue;
+    const w = odds(c, k) ?? 1;
+    if (worst === null || w < worst) worst = w;
+  }
+  return worst;
+});
+
 nextHooks.push((c) => {
   if (c.version < NEXT_V || c.lightHere() === 'dark') return null;
   for (const k of creaturesHere(c)) {
@@ -582,7 +597,8 @@ function present(c: GameContext): Line[] {
       for (const k of here) byDef.set(k.def.id, [...(byDef.get(k.def.id) ?? []), k]);
       if (c.version >= SHOWN_V) { const S = shownOf(c); for (const k of here) S.ids.add(k.id); }
       for (const ks of byDef.values()) {
-        out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + plural(ks[0]!.def) + '.' : '') });
+        // (version 44, issue #116: "3 glow roaches", not "3 glow roachs")
+        out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + (c.version >= GRAMMAR_V ? ks[0]!.def.plural ?? wordsOf(ks[0]!.def.word) : plural(ks[0]!.def)) + '.' : '') });
         // version 26: the player can tell at a glance whether a fight is one they could win
         const size = c.version >= SIZE_V ? sizeUp(c, ks[0]!) : null;
         if (size) out.push({ t: 'dim', s: size });

@@ -41,6 +41,29 @@ export const DARK_ALT_V = 31;
 export const QUIET_V = 32;
 /** Version 31: small slips in the words, fixed ("an arcology"). */
 export const TIDY_V = 31;
+/** Version 44 (issue #88): words about the place (customs, how it stands out, news of a quake or a swarm) said in the
+ * last ECHO_TURNS turns aren't said again until the player looks; an empty box is said only on a look; and no line is
+ * said twice in one turn. */
+export const ECHO_V = 45, ECHO_TURNS = 40;
+/** Version 44 (issue #116): articles and verbs that agree with plural and mass nouns. */
+export const GRAMMAR_V = 45;
+/** Systems whose words about a place are ambient: said once in a while, not on every step. */
+const ECHOED = new Set(['society', 'ecology']);
+
+/** Version 44 (issue #116): small agreements mended in what is said: "the standing stones lie", "1 Tebin sovereign",
+ * "a ladder leads down", "a raider has set up", "there is a basket of greens", "there are some berries". */
+export function agree(s: string): string {
+  return s
+    .replace(/\b(?:[Tt]here is) (?:an? )((?:[a-z-]+ )*stones)\b/g, 'There are $1')
+    .replace(/\b(with|beside|past|by) an? ((?:[a-z-]+ )*stones)\b/g, '$1 $2')
+    .replace(/\b[Aa]n? (standing stones)\b/g, 'the $1')
+    .replace(/\b(stones(?: of [A-Z][a-z]+(?: [A-Z][a-z]+)*)?) lies\b/g, '$1 lie')
+    .replace(/\b1 ((?:[A-Z][a-z]+ )+)([a-z]+?)(ies|s)\b/g, (_m, a: string, w: string, e: string) => '1 ' + a + w + (e === 'ies' ? 'y' : ''))
+    .replace(/\b(An? (?:[a-z-]+ )*[a-z-]+(?: [a-z]+ the [a-z]+)?) lead (down|up)\b/g, '$1 leads $2')
+    .replace(/\b(An? (?:[a-z-]+ )*[a-z-]+) have set up\b/g, '$1 has set up')
+    .replace(/\bThere are ([a-z]+[^s]) of\b/g, (_m, w: string) => 'There is ' + an(w) + ' of')
+    .replace(/\b([Tt]here) is (some|a|an) ((?:[a-z-]+ )*[a-z-]*[^s's]s) (here|lying)\b/g, '$1 are some $3 $4');
+}
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
 import { clampBody, GRAVE_V, limits, ownGrave, REVIVE_V, stats as lifeStats } from './life.js';
@@ -62,6 +85,8 @@ export interface Player extends Life {
   known?: Record<string, 1>;
   /** Live events (operator deltas) this player has already been shown. */
   heard?: Record<string, 1>;
+  /** Version 44: ambient words lately said (a hash of the words, and the turn), newest last. */
+  echo?: [string, number][];
   /** Stage 7 (shared worlds): players whose talk and letters this player doesn't want, by id. */
   ignores?: string[];
   /** Stage 7: who last spoke to this player privately (for `reply`). */
@@ -92,6 +117,16 @@ export interface Player extends Life {
   stoppedFor?: [string, number];
   /** Version 38: offers tapped that did nothing (a walk that couldn't go on, a give of something not found), with the turn. */
   failed?: [string, number][];
+  /** Version 44 (engine/route.ts): routes kept to places: the place (x,y,z), the turn it was searched, and its rooms in order. */
+  routes?: [string, number, string[]][];
+  /** Version 44: towns offered for the people in them (id: turn first offered, times offered since), so it isn't pressed. */
+  peopleOffered?: Record<string, [number, number]>;
+  /** Version 44: the last travels to a place that got no nearer: the place, the nearest it got, and how many tries since. */
+  goes?: [string, number, number];
+  /** Version 44: every tap the last turn offered, from any line (engine/next.ts: a tap that did nothing is known as one). */
+  shown?: string[];
+  /** Version 44: the room a step offered into hazardous ground set out from (a pocket ringed by it), and the turn. */
+  crossing?: [string, number];
   /** Version 38: dire conditions being seen to (sticky until well eased): need ids. */
   dire?: string[];
   /** Version 33: ways from a room that refused a step just now (first letters of directions). */
@@ -127,7 +162,7 @@ export const WALK_V = 28;
 /** Version 28: what systems add to a room's description is a second paragraph. */
 export const PARA_V = 28;
 /** Places the game is showing the way to now (a person you were sent to, a trouble), by the name it shows. A hook must only read. */
-export const walkHooks: ((c: GameContext) => { name: string; at: string }[])[] = [];
+export const walkHooks: ((c: GameContext) => { name: string; at: string; arrive?: string }[])[] = [];
 
 /**
  * Version 28: the first step of the best way from (x, y, z) toward (tx, ty), searched over the rooms of this region
@@ -508,6 +543,7 @@ export function createGame(save: Save, opts: GameOptions) {
       sentence = sn;
       return fails('fit.day', lit) || fails('fit.sun', open) || fails('fit.town', !!rm.settlement) || fails('fit.road', !!rm.settlement || !!rm.road) || fails('fit.trees', TREES.has(rm.biome))
         || version >= DARK_ALT_V && fails('fit.warm', !chilly())
+        || version >= GRAMMAR_V && (fails('fit.town.44', !!rm.settlement) || fails('fit.coast.44', !!rm.settlement || wet()))
         || version >= QUIET_V && (fails('fit.autumn', calendar.season(clock.now())?.id === 'autumn') || fails('fit.coast', wet()) || fails('fit.green', !W.biomeDef(rm.biome).tags?.some((t) => t === 'cold' || t === 'dry')));
     };
     // a sentence that fails keeps what comes before its last comma, if that holds alone ("You are among trees, light falling in patches.")
@@ -546,7 +582,7 @@ export function createGame(save: Save, opts: GameOptions) {
     // so the place itself reads in a glance on a phone
     const added: string[] = [];
     ctx.looking = full;
-    if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (version >= PARA_V) added.push(s); else text += ' ' + s; }
+    if (version >= 3) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (!full && ECHOED.has(sys.id) && echoed(s)) continue; if (version >= PARA_V) added.push(s); else text += ' ' + s; }
     L.push({ t: 'text', s: text });
     if (added.length) { const a = version >= FIT_V ? fitted(added.join(' '), rm) : added.join(' '); if (a) L.push({ t: 'text', s: a }); }
     const dark = lightHere() === 'dark';
@@ -576,9 +612,9 @@ export function createGame(save: Save, opts: GameOptions) {
       const loose = version >= SCENERY_V ? objs.filter((o) => o.portable) : objs, fixed = version >= SCENERY_V ? objs.filter((o) => !o.portable) : [];
       if (loose.length) L.push({ t: 'text', s: 'You notice ' + things(loose) + '.' });
       if (fixed.length) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
-      for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); L.push({ t: 'dim', s: (version >= GRAVE_V && ownGrave(ctx, o) ? 'In your grave' : 'In the ' + o.name) + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
+      for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); if (c.length || full || version < ECHO_V) L.push({ t: 'dim', s: (version >= GRAVE_V && ownGrave(ctx, o) ? 'In your grave' : 'In the ' + o.name) + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
     }
-    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []));
+    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []).filter((l) => full || !ECHOED.has(sys.id) || l.t !== 'dim' || typeof l.s !== 'string' || !echoed(l.s)));
     for (const c of store.carvings(k)) L.push({ t: 'dim', s: 'Carved here: "' + c.text + '"' + (c.by === player.id ? ' (your carving)' : '') });
     const ex = W.exits(x, y, z);
     q('exits(room ' + k + ')');
@@ -592,6 +628,18 @@ export function createGame(save: Save, opts: GameOptions) {
   }
 
   /** What version 2 adds to a room's description: settlement, road, force and air, all read from the room's facts. */
+  /** Version 44: these words were said lately (and are noted as said now, so they come again only after a while). */
+  function echoed(s: string): boolean {
+    if (version < ECHO_V) return false;
+    const h = h32(s, 0).toString(36), now = player.turn, e = (player.echo ??= []);
+    const i = e.findIndex(([x]) => x === h);
+    if (i >= 0 && now - e[i]![1] < ECHO_TURNS) return true;
+    if (i >= 0) e.splice(i, 1);
+    e.push([h, now]);
+    while (e.length > 40 || (e.length && now - e[0]![1] >= ECHO_TURNS)) e.shift();
+    return false;
+  }
+
   function describeV2(rm: ReturnType<World['room']>): string {
     let t = '';
     const G = rm.genre ? reg.require<GenreDef>('genres', rm.genre) : null;
@@ -609,7 +657,9 @@ export function createGame(save: Save, opts: GameOptions) {
     if (rm.air) {
       // version 30: an air line that can't hold here (a billboard out in the wild) gives way to one of the genre's that can
       let air = rm.air;
-      if (version >= FIT_V && !fitted(air, rm)) air = (G.air ?? []).map((a) => fitted(a, rm)).find((a) => a === a.trim() && a.length > 0 && (G.air ?? []).includes(a)) ?? air;
+      // (version 44: with the genre's open-country lines too, for a genre whose own lines all need houses or water)
+      const lines = [...(G.air ?? []), ...(version >= GRAMMAR_V ? reg.get<{ options: string[] } & import('./packs.js').Entry>('phrases', 'air.wild.' + rm.genre)?.options ?? [] : [])];
+      if (version >= FIT_V && !fitted(air, rm)) air = lines.map((a) => fitted(a, rm)).find((a) => a === a.trim() && a.length > 0 && lines.includes(a)) ?? air;
       t += ' ' + air;
     }
     return t;
@@ -761,6 +811,7 @@ export function createGame(save: Save, opts: GameOptions) {
     for (const l of out) if (typeof l.s === 'string') l.s = tidyText(l.s);
   }
   function tidyText(s: string): string {
+    if (version >= GRAMMAR_V) s = agree(s);
     return s.replace(/\b([Aa])n (us[eu]|uni(?:corn|form|on|que|t|vers)|eu)/g, '$1 $2').replace(/\b(\w+) (driftwood|firewood|kindling|deadwood)s\b/g, '$1 pieces of $2');
   }
   /** Version 42: the player died during the command now being carried out. */
@@ -835,6 +886,8 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 32: "a useful scrap", not "an useful scrap"
     // and "two pieces of driftwood", not "two driftwoods"
     tidy(out);
+    // version 44: a line said twice in one turn (five systems noting one quake, two looks in one go) is said once
+    if (version >= ECHO_V) { const said = new Set<string>(); out = out.filter((l) => typeof l.s !== 'string' || l.t === 'title' || l.t === 'exits' || l.t === 'art' || !!l.opts?.length ? true : said.has(l.s) ? false : (said.add(l.s), true)); }
     // version 33: always at least one tap
     offerNext(ctx, lastIntent, out);
     // version 30: a line of prose starts with a capital ("A rowboat costs …", not "a rowboat costs …")

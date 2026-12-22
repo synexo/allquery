@@ -1,0 +1,43 @@
+/**
+ * Version 44 (issue #85): after the opening, the middle game points at people rather than sights and pebbles. Only things
+ * worth a look (writing, a box, something of use or worth) are offered to examine; a sight is walked to first only when
+ * someone is there, a town with someone not yet met comes before a sight, and a journey comes before a step toward
+ * somewhere too far for one. A trouble where something would likely kill the player is said, not pressed, for a while.
+ */
+import { describe, expect, it } from 'vitest';
+import { newGame } from './lib/helpers.js';
+import { MIDDLE_TURNS, MIDDLE_V } from '../engine/next.js';
+import type { Line } from '../engine/systems.js';
+
+function tally(seed: string, turns: number) {
+  const { game } = newGame(seed);
+  let cmd = 'look', people = 0;
+  const n: Record<string, number> = {};
+  for (let i = 0; i < turns; i++) {
+    const lines = game.command(cmd).lines as Line[];
+    if (i >= MIDDLE_TURNS) n[cmd.split(' ')[0]!] = (n[cmd.split(' ')[0]!] ?? 0) + 1;
+    if (lines.some((l) => typeof l.s === 'string' && /that you haven't met yet/.test(l.s))) people++;
+    const w = lines.filter((l) => l.opts?.length);
+    cmd = w.length ? w[w.length - 1]!.opts![0]! : 'look';
+  }
+  return { n, people };
+}
+
+describe('version 45: the middle game', () => {
+  it('gates at 45 and has its words', () => {
+    expect(MIDDLE_V).toBe(45);
+    const { game } = newGame('allquery-1');
+    expect((game as unknown as { ctx: { world: { phrases(id: string): string[] } } }).ctx.world.phrases('next.people').length).toBeGreaterThan(0);
+  });
+
+  it('a player who only taps talks to people more than they examine things, and goes to meet people', () => {
+    let talk = 0, examine = 0, people = 0;
+    for (const seed of ['allquery-1', 'lantern', 'copper']) {
+      const r = tally(seed, 900);
+      talk += (r.n.talk ?? 0) + (r.n.ask ?? 0); examine += r.n.examine ?? 0; people += r.people;
+    }
+    // (round 17: 454 examines and 7 to 10 talks a thousand turns after the opening)
+    expect(talk).toBeGreaterThan(examine * 2);
+    expect(people).toBeGreaterThan(0);
+  });
+});

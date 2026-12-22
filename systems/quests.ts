@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, NEXT_V, TIDY_V, TRAVEL_V, nextHooks, promisedHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -22,6 +22,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { tierHooks } from '../engine/tiers.js';
+import { ROUTE_V, roundWhy, routeStep } from '../engine/route.js';
 import type { QuestRecord } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
@@ -504,6 +505,17 @@ function arrived(c: GameContext): Line[] {
   return out;
 }
 
+/** Where a place a trouble leads to lies from here, in words. Version 44 (issue #86): a place below ground, seen from the
+ * surface, lies below its way in, and the words name that way, not the bearing of the room underground. */
+function aimWhere(c: GameContext, at: string): string {
+  const [ax, ay, az] = xyz(at);
+  if (c.version >= ROUTE_V && az < 0 && c.pos()[2] === 0) {
+    const D = c.world.dungeons.inRegion(...c.world.regionCoords(ax, ay));
+    if (D) { const w = where(c, c.key(), D.x + ',' + D.y + ',0'); return w === 'right here' ? 'below, down the way in here' : 'below ground, down a way in ' + w; }
+  }
+  return where(c, c.key(), at);
+}
+
 /** Version 26: with a trouble taken on, each place says which way it lies (or, once they follow you, which way home). */
 function questWay(c: GameContext): Line[] {
   const w = questAim(c);
@@ -516,14 +528,20 @@ function questWay(c: GameContext): Line[] {
   // version 43: a letter, a parcel or terms carried: the line names who they are for (it said "Ninko's trouble" while
   // carrying Ninko's letter to Reitoi)
   const carried = c.version >= RETURN_V && !lies && !q.following && !backHome(c, q) && CARRIED.has(q.type) && q.targetName ? (c.world.phrases('aim.way')[0] ?? '') : '';
-  const line: Line = { t: 'dim', s: carried ? carried.replace('{who}', q.targetName!.split('|')[0]!).replace('{where}', where(c, c.key(), at))
-    : ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', where(c, c.key(), at)) };
+  // version 44 (issue #86): a trouble below ground, seen from the surface, lies below its way in: the line names that
+  // way, not the bearing of the room underground (it said "close by to the southeast" standing at the way down)
+  const there = aimWhere(c, at);
+  const line: Line = { t: 'dim', s: carried ? carried.replace('{who}', q.targetName!.split('|')[0]!).replace('{where}', there)
+    : ph.replace('{for}', q.actorName.split(' ')[0]!).replace('{who}', q.who ?? q.actorName.split(' ')[0]!).replace('{place}', place).replace('{where}', there) };
   // version 33: once you have found someone held, or a thing kept, at a lair you couldn't clear, the way is still said
   // but no longer offered as the next step at every place, so a player can go and grow stronger
   if (c.version >= NEXT_V && q.progress && (q.type === 'rescue' || q.type === 'recover') && !backHome(c, q)) return [line];
   // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
   if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
+  // version 44 (issue #85): what waits there would likely kill the player as they are: the way is said, not pressed,
+  // for a while (round 18 went round a goblin's lair for a hundred turns, the walk stopping short each time)
+  if (c.version >= MIDDLE_V && at === q.target && xyz(at)[2] === 0 && unsafe(c, xyz(at) as [number, number, number])) { c.player.parked = [at, c.player.turn]; return [line]; }
   // version 34: night outside with no light: the way is said, not offered as a step into the dark
   if (c.version >= TRAVEL_V && nightOut(c, at)) return [line];
   // version 33: the creature this trouble is about is right here: the next step is to deal with it, not to walk on
@@ -541,10 +559,10 @@ function questWay(c: GameContext): Line[] {
       // it is dark below: without a light of your own the way is said, but not offered as a step
       if (!lampIn(c)) return [line, { t: 'dim', s: 'It is ' + where(c, c.key(), D.x + ',' + D.y + ',0').replace(/^right here$/, 'below here') + ', down in the dark: you will want a light first. Outfitters in towns sell one.' }];
       if (x === D.x && y === D.y) return [line, { t: 'suggest', s: 'The way down is here. You could try: go down.', opts: ['go down'] }];
-      return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0')];
+      return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0', q.target ?? at)];
     }
   }
-  return [line, ...stepTo(c, w.label, at)];
+  return [line, ...stepTo(c, w.label, at, q.target ?? at)];
 }
 
 /** The person someone pointed you to, while the way to them is shown (version 26). Reads only. */
@@ -565,13 +583,14 @@ walkHooks.push((c) => {
   const [tx, ty, tz] = xyz(w.at);
   if (c.version >= TRAVEL_V && tz < 0) {
     const D = c.world.dungeons.inRegion(...c.world.regionCoords(tx, ty));
-    if (D) return [{ name: w.label, at: D.x + ',' + D.y + ',0' }];
+    // (version 44, issue #86: a walk there comes to the way down, and says so)
+    if (D) return [{ name: w.label, at: D.x + ',' + D.y + ',0', ...(c.version >= ROUTE_V ? { arrive: 'the way down to ' + w.label } : {}) }];
   }
   return [{ name: w.label, at: w.at }];
 });
 
 /** The first step from here toward a room, as a suggestion a player can tap (version 26). */
-function stepTo(c: GameContext, who: string, at: string): Line[] {
+function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] {
   const step = c.registry.get<{ id: string; options: string[] }>('phrases', c.version >= WALK_V ? 'aim.walk' : 'aim.step')?.options[0];
   const [x, y] = xyz(c.key()), [tx, ty] = xyz(at);
   if (!step || (tx === x && ty === y)) return [];
@@ -584,19 +603,27 @@ function stepTo(c: GameContext, who: string, at: string): Line[] {
     if (!open.includes(dir) && open.length) dir = open.reduce((a, d) => (far(d) < far(a) ? d : a));
     // version 28: the same way round a coast or a thicket that travel to walks
     // (version 39: and around a hazard, as every need's way goes; round 14 stepped back and forth into hot ground)
-    if (c.version >= WALK_V) dir = wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined) ?? dir;
+    // version 44 (issue #85): a trouble with no way to it from here is left a while, not stepped back and forth about
+    // (round 18 went between two rooms for a hundred turns beside a trouble across water)
+    if (c.version >= MIDDLE_V && park && !routeStep(c, tx, ty)) { c.player.parked = [park, c.player.turn]; return []; }
+    if (c.version >= WALK_V) dir = (c.version >= ROUTE_V ? routeStep(c, tx, ty) : wayFor(c.version, c.world, ...c.pos(), tx, ty, undefined, c.version >= WILDS_V ? (to) => !!c.calendar.hazardAt(to[0], to[1], to[2]) : undefined)) ?? dir;
   }
+  // version 44: a step that leads away from where they lie says why (the way goes round), so the bearing can be trusted
+  const why = roundWhy(c, who, tx, ty, dir);
+  const pre = why ? why + ' ' : '';
+  // version 44: the way named in full ("go south", never "go s"), in the words and on the tap
+  if (c.version >= WHY_V) dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[dir] ?? dir;
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];
   // (a player stepping along toward it, step by step, is shown just the step, not the journey again and again)
   const stepping = /^go /.test((c.player.recent ?? []).slice(-1)[0] ?? '');
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
-    return [{ t: 'suggest', s: long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
+    return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
   }
   const walks = c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
   const short = walks || c.version < TRAVEL_V ? step : c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0] ?? step;
-  return [{ t: 'suggest', s: short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
+  return [{ t: 'suggest', s: pre + short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
 }
 
 /** Version 26: on the way to someone a person sent you to, each place says which way they are, until you get there. */
@@ -1145,7 +1172,7 @@ nextHooks.push((c) => {
   if (Number(w.at.split(',')[2]) < 0 && !lampIn(c)) return null;
   // version 34: and out in the dark of night too (a walk there stops at once); a lit town's own streets are fine
   if (c.version >= TRAVEL_V && nightOut(c, w.at)) return null;
-  return { cmd, about: 'quest:' + w.at, say: cap(w.label) + ' lies ' + where(c, c.key(), w.at) + '. You could try: ' + cmd + '.' };
+  return { cmd, about: 'quest:' + w.at, say: cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: ' + cmd + '.' };
 });
 
 nextHooks.push((c) => {
