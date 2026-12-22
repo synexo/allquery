@@ -18,3 +18,7 @@ Closes #210.
 Closes #218.
 
 - Below ground, turned back by something ahead that would likely kill you, the way up says so, not that there is nothing new down here.
+
+Closes #215.
+
+- A bounty earned and not yet collected is gone for before another job's way is offered (a job about to run out, or only left to be told, still comes first).

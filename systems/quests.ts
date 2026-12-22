@@ -681,6 +681,8 @@ function questWay(c: GameContext): Line[] {
   // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
   if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
+  // version 47 (#215): with money owed to collect, the way is said, not pressed (the walk to collect comes first)
+  if (owedFirst(c) && !q.warned && !backHome(c, q)) return [line];
   // version 44 (issue #85): what waits there would likely kill the player as they are: the way is said, not pressed,
   // for a while (round 18 went round a goblin's lair for a hundred turns, the walk stopping short each time)
   if (c.version >= MIDDLE_V && at === q.target && xyz(at)[2] === 0 && unsafe(c, xyz(at) as [number, number, number])) { c.player.parked = [at, c.player.turn]; return [line]; }
@@ -1380,6 +1382,9 @@ nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const w = questAim(c);
   if (!w || parked(c, w.q.target)) return null;
+  // version 47 (#215): money owed (a bounty earned and not yet collected) is gone for first, unless this job is about to
+  // run out or is done and only to be told
+  if (owedFirst(c) && !w.q.warned && !backHome(c, w.q)) return null;
   const cmd = 'travel to ' + w.label.toLowerCase();
   // the walk just stopped short (something in the way): one step on toward it, so the player meets what stopped them
   if ((c.player.recent ?? []).slice(-1)[0] === cmd && w.at !== c.key()) {
@@ -1494,6 +1499,10 @@ function free(c: GameContext, i: Intent): Line[] {
 export const CAST_V = 47;
 /** Version 47: a journey to someone that just stopped short isn't offered again at once; the step on is. */
 export const STOPPED_V = 47;
+/** Version 47 (#215): money owed to the player that a walk can collect (a bounty earned); systems say so here. Read only. */
+export const owedHooks: ((c: GameContext) => boolean)[] = [];
+export const OWED_V = 47;
+const owedFirst = (c: GameContext) => c.version >= OWED_V && owedHooks.some((h) => h(c));
 /** Version 47 (#214): the last walk to this place gave up (it got no nearer, `GIVE_UP` times running). */
 function lostWay(c: GameContext, at: string): boolean {
   const g = c.player.goes;

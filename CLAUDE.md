@@ -1170,6 +1170,9 @@ Read it all before changing anything. When you learn something the next session 
   going round. Read a job's park through `parked` (`jobParked`) in systems/quests.ts.
 - **Turned back below** (`FEARED_V` in engine/next.ts): with every way not yet seen left out for what lies in it (a peril),
   the way up says so (`next.below.feared`), not "nothing new down here".
+- **Money owed first** (`OWED_V`, `owedHooks` in systems/quests.ts): while a system says money a walk can collect is
+  owed (earn.ts: a bounty earned and not yet collected), a job's way is said but not offered, unless the job is about to
+  run out or is only left to be told. A new kind of money owed to collect should push an owed hook (it must only read).
 
 ## Adventurers and watch mode (no new generator version)
 

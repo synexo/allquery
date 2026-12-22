@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { jobParked, needOf, STOPPED_V } from '../systems/quests.js';
+import { jobParked, needOf, owedHooks, STOPPED_V } from '../systems/quests.js';
 import { GIVE_UP } from '../engine/route.js';
 import { realMsFor } from '../engine/clock.js';
 import { ensureLife } from '../engine/life.js';
@@ -75,5 +75,22 @@ describe('version 47: a trouble below parked for going round stays parked from t
     game.player.parked = ['0,0,0', game.player.turn];
     game.command('wait');
     expect(jobParked(c, at)).toBe(!v);
+  });
+});
+
+describe('version 47: a bounty owed is collected before another job is walked to (#215)', () => {
+  for (const v of [undefined, 46]) it(v ? 'before 47 the job\'s way is still offered' : 'the job\'s way is said, not offered, while a bounty is owed', () => {
+    const { game, c, q } = taken('lantern', v);
+    ensureLife(c).hp = 9999;
+    expect(toward(game.command('wait').lines as Line[])).toBe(true);
+    const hook = () => true;
+    owedHooks.push(hook);
+    try {
+      const ls = game.command('wait').lines as Line[];
+      expect(toward(ls)).toBe(!!v);
+      // a job about to run out still comes first
+      q.warned = true;
+      expect(toward(game.command('wait').lines as Line[])).toBe(true);
+    } finally { owedHooks.splice(owedHooks.indexOf(hook), 1); }
   });
 });
