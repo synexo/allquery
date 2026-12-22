@@ -18,7 +18,7 @@
  * an adventurer (it offers no fight but an easy hunt of a creature), and it points only at places the index names, as
  * the guide does.
  */
-import { BRIEF_V, wayFor, type GameContext } from './game.js';
+import { BRIEF_V, followHooks, wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
 import { an, cap, compass, fill, step } from './text.js';
@@ -106,6 +106,9 @@ export const TIDY_V = 41;
  * offered rest, talk, disarm and a drink mid-fight, and some of those ended in death); with one here not yet at you,
  * rest and sleep (which it refuses) aren't offered. */
 export const FOE_V = 44;
+/** Version 46 (#177): while someone walks with you, a sight or a journey elsewhere waits: the way is theirs. */
+export const LED_V = 46;
+const led = (c: GameContext) => c.version >= LED_V && followHooks.some((h) => h(c).length > 0);
 const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear) ?/;
 /** 'on' while something that fights is at you here, 'near' while one is here but not at you yet. */
 function foeHere(c: GameContext): 'on' | 'near' | null {
@@ -485,7 +488,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   }
   // version 41: gone round the same few rooms above ground: somewhere else, before anything that would lead round again
   // (round 16: 2,570 turns round three rooms of one town, 1,036 between two rooms of a forest)
-  if (c.version >= TIDY_V) { const o = outOfRound(c); if (o && ok(o)) return o; }
+  if (c.version >= TIDY_V && !led(c)) { const o = outOfRound(c); if (o && ok(o)) return o; }
   // version 38: what anyone would do in passing: wield and wear the best carried, pick up what's useful and lacking
   if (c.version >= DIRE_V && !dark) { const o = kit(c); if (o && ok(o)) return o; }
   if (c.version >= READY_V && !dark) for (const h of readyHooks) { const o = h(c); if (o && ok(o)) return o; }
@@ -515,7 +518,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   }
   // 4. toward somewhere more interesting
   // (after dark with no light of your own, a sight is for the morning: not a walk out into the dark)
-  const toward = c.pos()[2] === 0 && c.lightHere(true) === 'dark' ? null : towardSomewhere(c);
+  const toward = c.pos()[2] === 0 && c.lightHere(true) === 'dark' || led(c) ? null : towardSomewhere(c);
   if (ok(toward)) return toward;
   // 5. a way not walked yet, else any open way
   return wander(c);

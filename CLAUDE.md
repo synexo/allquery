@@ -866,6 +866,14 @@ Read it all before changing anything. When you learn something the next session 
   at you, the offer is a step to a quiet room next door, to rest there.
 - Measure repeats with `npm run playtest -- --turns 1000 --only <destiny>` and the `(N lines as before)` counts.
 
+## How the world works (generator v46: the hand-in first, the way kept with company)
+
+- **Version gate**: `LED_V` (engine/next.ts); games at v46 or later. The pack is one phrase (packs/text/led-v46.json).
+- **Hand-in first** (`questAim`): with a job done or in hand and its asker here, no job's way is shown or offered; the
+  give or talk is the offer.
+- **Led** (`led` in engine/next.ts): while `followHooks` name anyone, `outOfRound` and `towardSomewhere` offer nothing,
+  and `nightOut` (systems/quests.ts) doesn't hold back the way, since followers light it (`follow.night`).
+
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
 - **Version gate**: `STAND_V` (systems/combat.ts); games at v44 or later. The pack is three phrases (`fight.stand`,
@@ -1279,6 +1287,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Genre lines that keep to the place, greetings by the fire, what is outlawed | `tests/genre44.test.ts` | you add a genre `air` line, a greeting or a contraband tag |
 | A destiny fulfilled: the scene, the road it opens, pointing along it | `tests/road45.test.ts` | you change what follows a fulfilled destiny, or add a destiny (give it a scene) |
 | Fewer lines read again: brief rooms, lines said when they change, rest away from a creature | `tests/brief45.test.ts` | you add a line said on every step, or change how a room is described |
+| The hand-in first, no sights while someone walks with you, their light after dark | `tests/led46.test.ts` | you add an offer that could pull away from a job here or an escort |
 | Jobs out of reach leave room for more, a full hand says whose job waits (version 45) | `tests/crowd45.test.ts` | you change how many jobs a player can hold, or what counts as one |
 | A carried job is pointed at from afar (version 45) | `tests/carry45.test.ts` | you change how far a job's way is shown |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
