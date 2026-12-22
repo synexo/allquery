@@ -21,16 +21,16 @@ import { odds } from './combat.js';
 import type { Creature } from '../engine/creatures.js';
 import type { Intent } from '../engine/grammar.js';
 import type { Actor } from '../engine/world.js';
-import { worldDay } from '../engine/calendar.js';
+import { SEASON_DAYS, worldDay } from '../engine/calendar.js';
 import { YEAR_DAYS } from '../engine/chronicle.js';
 import { realMsFor } from '../engine/clock.js';
 import { journalAdd, ensureLife } from '../engine/life.js';
 import { skillLevel } from '../engine/body.js';
-import { deedsOf, standings, wordsOf, recordDeed, FORM_V, type DeedDef } from '../engine/rumours.js';
+import { deedsOf, standings, wordsOf, recordDeed, rumoursAt, FORM_V, type DeedDef } from '../engine/rumours.js';
 import { RUMOUR_RANGE } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { REALM_SIZE } from '../engine/society.js';
-import { localCurrency, worthIn, playerAccount } from '../engine/economy.js';
+import { localCurrency, worthIn, playerAccount, priceHooks } from '../engine/economy.js';
 import { opinion, like } from '../engine/opinion.js';
 import { int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
@@ -1067,6 +1067,65 @@ export const BEATS_V = 47, BEAT_TURNS = 40;
 /** Version 47 (round 26, #212): wealth saves for the house first: a mount is bought before a home only while the house
  * stays in reach after it, and the way to work says how far the purse is from a house. */
 export const HOME_FIRST_V = 47;
+/**
+ * Version 47 (round 26, #222): setbacks drawn from the world, never from a fight, told once each to whoever is aiming at
+ * the destiny they touch. Lineage: the spouse falls ill in an outbreak at home (the chronicle's `illness`), and word comes
+ * to go home. Renown: the news of a deed of the player's reached here with the name lost in the telling (a rumour that
+ * says "a stranger"). Wealth and skill: an outbreak in the region here, during which food and cures cost SICK_PRICE times
+ * as much in its markets (a price hook anyone meets). All pure from the seed, the day and the deeds.
+ */
+export const SETBACK_V = 47, SICK_PRICE = 1.25, SETBACK_GAP = 300;
+const sickMemo = new Map<string, string | null>();
+/** The disease of an outbreak in a region today, if any (kept by region and day). */
+function outbreakIn(c: GameContext, rx: number, ry: number): string | null {
+  const day = today(c), k = rx + ',' + ry + ':' + day;
+  if (sickMemo.has(k)) return sickMemo.get(k)!;
+  const e = c.chronicle.epidemicsAt(rx, ry, day)[0];
+  const w = e ? e.outbreak.disease.word : null;
+  if (sickMemo.size > 256) sickMemo.clear();
+  sickMemo.set(k, w);
+  return w;
+}
+const outbreakId = (c: GameContext, rx: number, ry: number) => c.chronicle.epidemicsAt(rx, ry, today(c))[0]?.outbreak.id;
+priceHooks.push((c, K) => {
+  if (c.version < SETBACK_V || !(K.tags ?? []).some((t) => t === 'food' || t === 'cure')) return 1;
+  const [x, y] = c.pos(), [rx, ry] = c.world.regionCoords(x, y);
+  return outbreakIn(c, rx, ry) ? SICK_PRICE : 1;
+});
+function setbacks(c: GameContext): Line[] {
+  const s = me(c) as DestinyState & { setbacks?: string[]; setback?: number }, id = aimOf(c), t = c.player.turn ?? 0;
+  // one setback in SETBACK_GAP turns at most, so a setback stays an act of the story and not a refrain
+  if (!id || s.reached?.[id] !== undefined || t % 5 || t - (s.setback ?? -SETBACK_GAP) < SETBACK_GAP) return [];
+  const told = (s.setbacks ??= []), say = (key: string, phraseId: string, fill: Record<string, string>): Line[] => {
+    if (told.includes(key)) return [];
+    told.push(key);
+    s.setback = t;
+    if (told.length > 40) told.shift();
+    return [{ t: 'event', s: phraseOf(c, phraseId, fill) }];
+  };
+  const [x, y] = c.pos(), [rx, ry] = c.world.regionCoords(x, y);
+  if (id === 'lineage') {
+    const h = (c.player as { household?: Household }).household, sp = h?.spouse;
+    if (!sp) return [];
+    const [hx, hy] = sp.at.split(',').map(Number) as [number, number], [hrx, hry] = c.world.regionCoords(hx, hy);
+    const ill = c.chronicle.illness(sp.actor, hrx, hry, today(c));
+    if (!ill) return [];
+    const key = 'ill:' + sp.actor + ':' + ill.id + ':' + Math.floor(today(c) / SEASON_DAYS);
+    const out = say(key, 'setback.lineage', { spouse: sp.name, illness: ill.word, town: c.world.room(hx, hy, 0).settlement?.name ?? c.world.regionName(hrx, hry) });
+    if (out.length && !h!.call) h!.call = { kind: 'visit', name: sp.name };
+    return out;
+  }
+  if (id === 'renown') {
+    const r = rumoursAt(c, rx, ry).find((r) => r.deed.by === c.player.id && !r.deed.mask && !r.deed.as && counts(c, r.deed) && / a stranger /.test(r.text));
+    return r ? say('blur:' + r.deed.did, 'setback.renown', { region: c.world.regionName(rx, ry), tale: r.text }) : [];
+  }
+  if (id === 'wealth' || id === 'skill') {
+    const w = outbreakIn(c, rx, ry);
+    return w ? say('sick:' + outbreakId(c, rx, ry), 'setback.' + id, { illness: cap(w), region: c.world.regionName(rx, ry) }) : [];
+  }
+  return [];
+}
+
 function beat(c: GameContext): Line[] {
   const s = me(c) as DestinyState & { beat?: number; beats?: number }, id = aimOf(c), t = c.player.turn ?? 0;
   if (!id || s.reached?.[id] !== undefined) return [];
@@ -1147,5 +1206,5 @@ export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
   actions: { destiny, judge },
-  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : [])] : []),
+  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : []), ...(c.version >= SETBACK_V ? setbacks(c) : [])] : []),
 };

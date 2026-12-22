@@ -1038,6 +1038,8 @@ Read it all before changing anything. When you learn something the next session 
   price that a keeper asks or pays should add `fameOp(c)` to the opinion it reads.
 - **Weather on works** (`WEATHER_V` in systems/lore.ts, generator v47): `spoiledBy` is pure (the seed's weather after the
   day a work was made); a new outdoor art form that can't stand weather joins `WEATHERS`, a new harsh weather `HARSH`.
+- **Setbacks** (`SETBACK_V` in systems/destiny.ts, generator v47): drawn from the chronicle and the news, never a fight;
+  an outbreak raises food and cures in the region's markets (`SICK_PRICE`, a price hook). A new destiny needs one.
 - **Rivals and pledges** (`RIVAL_V` in systems/honours.ts, generator v47): a stand names the seat's side and how the name
   stands beside it; `pledge` adds a point to the stand itself (`pledged` on the stand prop), so the count stays pure.
 - **Judging** (`JUDGE_V` in systems/destiny.ts, generator v47): `disputeHere` is pure (town and day on `polity`); a

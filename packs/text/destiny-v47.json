@@ -148,6 +148,30 @@
       "options": [
         "The people of {town} pay you {coin} for it, as they promised."
       ]
+    },
+    {
+      "id": "setback.lineage",
+      "options": [
+        "Word comes from {town}: {spouse} has fallen ill with {illness}. Home is where you are wanted now."
+      ]
+    },
+    {
+      "id": "setback.renown",
+      "options": [
+        "In {region} they tell of something you did, but the name is lost in the telling: \"{tale}\" Nobody here knows it was you."
+      ]
+    },
+    {
+      "id": "setback.wealth",
+      "options": [
+        "{illness} has come to {region}. While it lasts, food and cures cost more in its markets, and your savings go less far."
+      ]
+    },
+    {
+      "id": "setback.skill",
+      "options": [
+        "{illness} has come to {region}. While it lasts, food and cures cost more here, and the coin you earn at your trade goes less far."
+      ]
     }
   ]
 }
