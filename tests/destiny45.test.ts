@@ -178,7 +178,7 @@ describe('version 47: power leads back to the realm climbed (#204)', () => {
     const R = realmOf(away);
     (c.player as { honours?: Record<string, number> }).honours = { [here.id]: 1, [R.id]: 3 };
     expect(climbed(c)).toBe(R.id);
-    (c.player.known ??= {})[away.id] = true;
+    (c.player.known ??= {})[away.id] = 1;
     const o = backToRealm(c, R.id);
     expect(o?.say).toContain('Service to ' + R.name + ' counts only in ' + R.name);
   });

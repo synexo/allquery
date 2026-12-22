@@ -19,7 +19,7 @@ import type { Intent } from '../engine/grammar.js';
 import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { ensureLife, journalAdd, phraseOf, vowed } from '../engine/life.js';
-import { practise, skillLevel } from '../engine/body.js';
+import { practise, skillLevel, SKILL_CAP } from '../engine/body.js';
 import { worldDay } from '../engine/calendar.js';
 import { QUALITY_PRICE, QUALITY_V } from '../engine/quality.js';
 import { whereabouts } from '../engine/schedule.js';
@@ -61,6 +61,8 @@ export const TRAIN_FEE = 12;
 export const SKILL_FEE = 5;
 /** Generator v35: one lesson a day from each teacher. */
 export const LESSON_V = 35;
+/** Version 47 (round 21, #175): a lesson goes about a third of the way to the next level, and says how far it is. */
+export const LESSON2_V = 47;
 
 export function shopOf(c: GameContext, a: Actor | null): ShopDef | null {
   if (!a?.person || !v3(c)) return null;
@@ -370,10 +372,17 @@ function train(c: GameContext, i: Intent): Line[] {
   if (c.version >= LESSON_V && (p.lessons ?? {})[a.id] === day) return say(a.name + ' has given you a lesson today. "Practise what I showed you, and come back tomorrow."', 'npc');
   const fee = tenderFor(c, SKILL_FEE, cur);
   if (!fee || !pay(c, playerAccount(p.id), actorAccount(a.id), fee.amount, fee.cur, 'lesson ' + sk)) return say('A lesson costs ' + money(SKILL_FEE, cur) + ', and you haven\'t got it.');
-  const rose = practise(c.registry, p, sk, 4);
+  // version 47 (round 21, #175): a lesson goes about a third of the way to the next level, however high, and says how far
+  const k = Math.floor(Math.sqrt(((p.skills ?? {})[sk] ?? 0) / 4)), step = c.version >= LESSON2_V ? Math.max(4, Math.ceil(4 * (2 * k + 1) / 3)) : 4;
+  const rose = practise(c.registry, p, sk, step);
   if (c.version >= LESSON_V) (p.lessons ??= {})[a.id] = day;
   c.player.turn += 2;
-  return say('You practise ' + c.registry.require<SkillDef>('skills', sk).word + ' with ' + a.name + '.' + (rose ? ' You feel the difference.' : ''));
+  const word = c.registry.require<SkillDef>('skills', sk).word;
+  if (c.version >= LESSON2_V) {
+    const lvl = skillLevel(c.registry, p, sk), pts = (p.skills ?? {})[sk] ?? 0, kk = Math.floor(Math.sqrt(pts / 4)), left = Math.ceil((4 * (kk + 1) * (kk + 1) - pts) / step);
+    return say('You practise ' + word + ' with ' + a.name + '.' + (rose ? ' Your ' + word + ' rises to ' + lvl + '.' : ' Your ' + word + ' is ' + lvl + (lvl < SKILL_CAP ? '; about ' + left + ' more lesson' + (left === 1 ? '' : 's') + ' like this to ' + (lvl + 1) : '') + '.'));
+  }
+  return say('You practise ' + word + ' with ' + a.name + '.' + (rose ? ' You feel the difference.' : ''));
 }
 
 export const townSystem: System = {

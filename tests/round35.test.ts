@@ -72,6 +72,21 @@ describe('version 35: destinies made possible', () => {
     expect(play(game, ['train ' + sk]).join(' ')).toMatch(/You practise/);
   });
 
+  it('version 47 (#175): a lesson goes a third of the way to the next level, however high, and says how far', () => {
+    const { game, clock, C } = withPerson('moss');
+    expect(C.version).toBeGreaterThanOrEqual(47);
+    C.record({ op: 'pay', from: 'faucet:test', to: playerAccount(C.player.id), amount: 500, cur: 'coin' });
+    const sk = /practice at ([a-z]+)/.exec(play(game, ['train']).join(' '))?.[1];
+    expect(sk).toBeTruthy();
+    const id = C.registry.all<{ id: string; word: string }>('skills').find((k) => k.word.startsWith(sk!))!.id;
+    (C.player.skills ??= {})[id] = 100;
+    const first = play(game, ['train ' + sk]).join(' ');
+    expect(first).toMatch(/more lessons? like this to|rises to/);
+    let rose = /rises to/.test(first);
+    for (let i = 0; i < 3 && !rose; i++) { clock.advance(DAY); rose = /rises to/.test(play(game, ['train ' + sk]).join(' ')); }
+    expect(rose).toBe(true);
+  });
+
   it('chosen rulers stand for a season in realms drawn at 35, and longer in older ones', () => {
     for (const fixedVersion of [34, 35]) {
       const { game } = newGame('allquery-1', { fixedVersion });
