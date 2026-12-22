@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 347 entries. [All kinds](README.md).
+Kind `phrases`: 364 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -63,6 +63,7 @@ Kind `phrases`: 347 entries. [All kinds](README.md).
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/shut-v47.json` | v47 | 1 | Version 47 (\#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
+| `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
@@ -383,6 +384,23 @@ Kind `phrases`: 347 entries. [All kinds](README.md).
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
+| [situation.busy](phrases.md#situation-busy) |  | v47 |
+| [situation.choose](phrases.md#situation-choose) |  | v47 |
+| [situation.fighting](phrases.md#situation-fighting) |  | v47 |
+| [situation.nobargain](phrases.md#situation-nobargain) |  | v47 |
+| [situation.nobody](phrases.md#situation-nobody) |  | v47 |
+| [situation.quiet](phrases.md#situation-quiet) |  | v47 |
+| [situation.ransom](phrases.md#situation-ransom) |  | v47 |
+| [situation.rescue](phrases.md#situation-rescue) |  | v47 |
+| [situation.seen](phrases.md#situation-seen) |  | v47 |
+| [situation.short](phrases.md#situation-short) |  | v47 |
+| [situation.thanks.fought](phrases.md#situation-thanks-fought) |  | v47 |
+| [situation.thanks.quiet](phrases.md#situation-thanks-quiet) |  | v47 |
+| [situation.thanks.ransom](phrases.md#situation-thanks-ransom) |  | v47 |
+| [situation.unguarded](phrases.md#situation-unguarded) |  | v47 |
+| [situation.way.fight](phrases.md#situation-way-fight) |  | v47 |
+| [situation.way.quiet](phrases.md#situation-way-quiet) |  | v47 |
+| [situation.way.ransom](phrases.md#situation-way-ransom) |  | v47 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
@@ -2823,6 +2841,142 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.
+
+<a id="situation-busy"></a>
+
+### situation.busy
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: Not while the {them} are at you.
+
+<a id="situation-choose"></a>
+
+### situation.choose
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: You could {ways}.
+
+<a id="situation-fighting"></a>
+
+### situation.fighting
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: {who} is here, bound, and the {them} are on you before you can reach them.
+
+<a id="situation-nobargain"></a>
+
+### situation.nobargain
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: The {them} don't bargain.
+
+<a id="situation-nobody"></a>
+
+### situation.nobody
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: There is nobody held here to free.
+
+<a id="situation-quiet"></a>
+
+### situation.quiet
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: You slip in, cut the ropes and lead {who} out, step by careful step. The {them} never look up.
+
+<a id="situation-ransom"></a>
+
+### situation.ransom
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: You hold out {price}. The {them} snatch the coin, argue over it, and push {who} toward you.
+
+<a id="situation-rescue"></a>
+
+### situation.rescue
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: {who} is bound by the far wall. One of the {them} dozes; another keeps an eye on the way in., {who} sits tied among what the {them} have dragged in. They are busy over something and haven't seen you yet., Through a gap you see {who}, roped to a post. The {them} are close by, restless, and the rope is old., {who} lies trussed in the shadows. The {them} have their backs to you, squabbling over a kill.
+
+<a id="situation-seen"></a>
+
+### situation.seen
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: A stone turns under your foot. The {them} whip round: you have been seen.
+
+<a id="situation-short"></a>
+
+### situation.short
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: The {them} want {price}, and you haven't that much.
+
+<a id="situation-thanks-fought"></a>
+
+### situation.thanks.fought
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: They'll think twice before they come near us again.
+
+<a id="situation-thanks-quiet"></a>
+
+### situation.thanks.quiet
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: And not a drop of blood spilt. I'll tell everyone how you did it.
+
+<a id="situation-thanks-ransom"></a>
+
+### situation.thanks.ransom
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: You paid them? Then they'll be back for more, and they'll know our door.
+
+<a id="situation-unguarded"></a>
+
+### situation.unguarded
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: You cut {who} loose. "Quick, before they come back!" They come with you.
+
+<a id="situation-way-fight"></a>
+
+### situation.way.fight
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: fight the {them}
+
+<a id="situation-way-quiet"></a>
+
+### situation.way.quiet
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: cut {who} loose quietly (they may see you)
+
+<a id="situation-way-ransom"></a>
+
+### situation.way.ransom
+
+Since v47. Pack **situations** (`packs/text/situations-v47.json`).
+
+- **options**: offer the {them} {price} for {who}
 
 <a id="size-deadly"></a>
 

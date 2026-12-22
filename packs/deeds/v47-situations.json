@@ -1,0 +1,18 @@
+{
+  "pack": "situation-deeds",
+  "kind": "deeds",
+  "since": 47,
+  "requires": ["deed-forms"],
+  "description": "Version 47 (#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own.",
+  "entries": [
+    { "id": "rescue-quiet", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["slipped", "spirited", "stole back", "was the shadow that freed"],
+      "sizes": ["{what} away from their captors", "{what} out from under their captors' noses", "{what} without a blow struck", "a whole band of captives"] },
+    { "id": "rescue-ransom", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["bought back", "ransomed", "paid for", "paid the price of"],
+      "sizes": ["{what}", "{what} from their captors", "{what} at a heavy price", "a whole band of captives"] },
+    { "id": "pay-ransom", "values": { "generosity": 1, "lawfulness": -1 }, "spreads": true,
+      "verbs": ["paid off captors for", "paid a ransom for", "filled raiders' purses for", "bankrolled a gang of kidnappers for"],
+      "sizes": ["{what}", "{what}", "{what}", "{what}"] }
+  ]
+}

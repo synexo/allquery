@@ -1138,6 +1138,17 @@ Read it all before changing anything. When you learn something the next session 
   an opening are the player's own in-fight state (`told`, `stance`, `opening`). The fight offer answers the move
   (`answerFor`). Nemesis rule 1 holds: nothing here reads a creature's past or changes another creature.
 
+## How the world works (generator v47: a captive held is a situation)
+
+- **Version gate**: `SITUATION_V` (systems/quests.ts); games at v47 or later. Packs: phrases (packs/text/situations-v47.json),
+  the `free` verb, its paraphrases, and deeds (packs/deeds/v47-situations.json).
+- **Situations** (`situationOf`, pure on the `situation` stream keyed by the job's id): a rescue held by captors in the room
+  shows a scene and its ways in as taps, the first one drawn (`lead`), each time the player comes back: `free <who>`
+  (quiet; seen by a per-turn draw, halved while sneaking: then only the captors in this room turn angry), `attack`, and
+  for humanoid captors `ransom <who>` (offered only when `worthIn` covers it). `q.how` records the way (quiet, seen,
+  fought, ransom); `complete` tells it by `HOWS` (form, liking, an extra deed). A new way in needs a `HOWS` entry, a form
+  and a thanks phrase. Captors who are animals or insects no longer take people (v47 rescues only).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1407,6 +1418,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A refused step is not offered again from that room (version 47) | `tests/shut47.test.ts` | you add anything that offers a step |
 | Travel as one journey | `tests/journey47.test.ts` | you change where a walk stops, how it routes or what it says |
 | A creature's next move shown, and dodge and brace | `tests/tell47.test.ts` | you add a move, a creature kind that fights, or an answer to a move |
+| A captive held is a situation: ways in, seen or not, ransom, told differently (version 47) | `tests/situation47.test.ts` | you add a way into a situation, or change how a captive is freed or told |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -166,6 +166,8 @@ export interface QuestRecord {
   met?: number;
   /** Version 8: the named person it is about (escort, rescue, lost-person), and turns needed (guard). */
   who?: string; turns?: number;
+  /** Version 47: how a captive was freed (quiet, seen, fought, ransom), and the turn the situation was last in view. */
+  how?: string; scene?: number;
   /** World clock when it fails if nobody finishes it. */
   until: number;
 }

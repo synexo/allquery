@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 200 entries. [All kinds](README.md).
+Kind `verbs`: 201 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -25,6 +25,7 @@ Kind `verbs`: 200 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-guards.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank, in a town of their realm, may call the guards once a day to drive off what is fighting them. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
 | `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
+| `packs/grammar/verbs-v47-situations.json` | v47 | 1 | Version 47 (\#221): freeing a captive held at a lair, quietly or for a ransom. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -126,6 +127,7 @@ Kind `verbs`: 200 entries. [All kinds](README.md).
 | [fill](verbs.md#fill) |  | v2 |
 | [fire](verbs.md#fire) |  | v6 |
 | [flee](verbs.md#flee) |  | v3 |
+| [free](verbs.md#free) |  | v47 |
 | [freight](verbs.md#freight) |  | v13 |
 | [gather](verbs.md#gather) |  | v18 |
 | [gclaim](verbs.md#gclaim) |  | v7 |
@@ -1063,6 +1065,18 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **help**: flee
 
 **Named by**: [hunt (guide)](guide.md#hunt), [flee (paraphrases)](paraphrases.md#flee)
+
+<a id="free"></a>
+
+### free
+
+Since v47. Pack **situations** (`packs/grammar/verbs-v47-situations.json`).
+
+- **words**: free, untie, cut loose, set free, ransom, buy back, bargain for
+- **args**: text
+- **help**: free \<who\> (cut a captive loose quietly; you may be seen) or ransom \<who\> (buy them back from captors who bargain)
+
+**Named by**: [free (paraphrases)](paraphrases.md#free)
 
 <a id="freight"></a>
 

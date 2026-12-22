@@ -28,8 +28,8 @@ import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
 import { realMsFor, WORLD_EPOCH_MS } from '../engine/clock.js';
 import { draw, int, stream } from '../engine/streams.js';
-import { cap, compass, distWord, fill, list } from '../engine/text.js';
-import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
+import { cap, compass, distWord, fill, list, plural } from '../engine/text.js';
+import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
 import { recordDeed, FORM_V, deedsOf, standings } from '../engine/rumours.js';
@@ -131,7 +131,8 @@ function makeReal8(c: GameContext, a: Actor, N: NeedDef, e: number, need: Need):
       return need;
     }
     case 'rescue': case 'recover': {
-      const L = hostileNear(c, a, N);
+      // version 47 (#221): people are taken by those who take people, never by wild beasts
+      const L = N.type === 'rescue' && c.version >= SITUATION_V ? lairNear(c, a, (C) => HOSTILE.has(C.behaviour) && C.danger >= 1 && !(C.tags ?? []).some((t) => t === 'animal' || t === 'insect')) : hostileNear(c, a, N);
       if (!L) return null;
       need.lair = L.lair; need.target = L.at; need.creature = L.C.id;
       if (N.type === 'rescue') need.who = who();
@@ -383,8 +384,15 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' + (held ? ' ' + phraseOf(c, 'quest.ranked', {}) : '') });
   out.push(...gift(c, q, N));
   like(c, q.actor, 20);
+  // version 47 (#221): how a captive was freed is heard of differently, and the one who asked feels it differently
+  const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : undefined;
+  if (how) {
+    if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, 'situation.thanks.' + q.how, { who: q.who ?? '' }) + '"' });
+    if (how.like) like(c, q.actor, how.like);
+    if (how.also) recordDeed(c, how.also, q.who ?? q.actorName);
+  }
   // version 44: told as what it was, of the one it was done for (the child found, not the parent who asked)
-  if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, f?.form ?? 'help'); }
+  if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, how?.form ?? f?.form ?? 'help'); }
   else recordDeed(c, 'finish-need', q.actorName);
   out.push(...courtLine(c));
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
@@ -962,6 +970,7 @@ export function give(c: GameContext, i: Intent): Line[] {
 export function questKill(c: GameContext, lairId: string): Line[] {
   const out: Line[] = [];
   for (const q of mine(c)) {
+    if (c.version >= SITUATION_V && q.state === 'open' && q.type === 'rescue' && !q.following && q.target === c.key() && (!q.how || q.how === 'seen')) q.how = 'fought';
     if (q.state !== 'open' || q.type !== 'cull' || !q.target) continue;
     const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
     if (!n || n.lair !== lairId) continue;
@@ -1013,10 +1022,14 @@ function tick(c: GameContext): Line[] {
         const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
         const away = guarded && c.version >= CAPTIVE_V && !c.creatures.creaturesAt(...c.pos(), now).some((k) => k.def.id === C!.id);
         if (guarded && !away) {
-          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
+          // version 47 (#221): a captive held is a situation, with more than one way in, shown each time you come back
+          if (c.version >= SITUATION_V) { if (q.scene !== c.player.turn - 1) { q.progress = 1; out.push(...situationLines(c, q, C!)); } q.scene = c.player.turn; }
+          else if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
         } else {
           q.following = true;
           if (c.version >= JOINED_V) q.met = c.player.turn;
+          // version 47: the captors gone from the room after a fight here: freed by force
+          if (c.version >= SITUATION_V && q.type === 'rescue' && !q.how && q.progress) q.how = 'fought';
           if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
           else out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
         }
@@ -1119,7 +1132,7 @@ function present(c: GameContext): Line[] {
 export const questsSystem: System = {
   id: 'quests',
   description: 'Quests from people\'s real needs: lost animals, things to fetch, letters to carry, lairs to clear (stage 3).',
-  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give },
+  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i) },
   tick,
   present,
 };
@@ -1363,3 +1376,79 @@ nextHooks.push((c) => {
   const C = c.registry.get<CreatureDef>('creatures', q.creature!);
   return { cmd: 'wait', keep: true, say: 'Nothing is at the lair just now; ' + (C ? (C.plural ?? C.word + 's') : 'whatever lives here') + ' will be back. You could try: wait.' };
 });
+
+/** Version 47 (#221): a captive held at a lair is a situation, not a walk there and back. What it looks like, how likely
+ * a quiet try is to be seen, and what the captors would take for them are drawn on the job's own stream (`situation`),
+ * so everyone who comes to the same job finds the same scene. There is more than one way in: cut them loose quietly
+ * (`free`, and you may be seen), fight, or (with captors who can bargain) buy them back. Each is told differently in
+ * the news (its own deed form), and the one who asked feels it differently. A fight here changes only the creatures
+ * fought (Nemesis rules hold); being seen only angers the captors in this room. */
+export const SITUATION_V = 47;
+/** How each way of freeing a captive is told and felt: the deed form, extra liking, and a deed of its own. */
+const HOWS: Record<string, { form: string; like?: number; also?: string }> = {
+  quiet: { form: 'rescue-quiet', like: 5 },
+  fought: { form: 'rescue' },
+  ransom: { form: 'rescue-ransom', like: -5, also: 'pay-ransom' },
+};
+/** The drawn scene of one captive's job (pure: the job's id and the captors' kind). */
+export function situationOf(c: GameContext, q: QuestRecord, C: CreatureDef): { scene: number; seen: number; price: number; talks: boolean; lead: string } {
+  const r = stream(c.world.S, 'situation', q.id, 'draw');
+  const scenes = c.registry.get<{ id: string; options: string[] }>('phrases', 'situation.rescue')?.options ?? [''];
+  const scene = int(r, 0, scenes.length - 1), seen = 0.25 + 0.35 * r();
+  const talks = (C.tags ?? []).includes('humanoid');
+  const price = 6 + 4 * (C.danger ?? 1) + int(r, 0, 6);
+  const leads = talks ? ['quiet', 'fight', 'ransom'] : ['quiet', 'fight'];
+  return { scene, seen, price, talks, lead: leads[int(r, 0, leads.length - 1)]! };
+}
+const orList = (w: string[]) => w.length < 2 ? w.join('') : w.slice(0, -1).join(', ') + ' or ' + w[w.length - 1];
+const them = (C: CreatureDef) => C.plural ?? (/[^aeiou]y$/.test(C.word) ? C.word.slice(0, -1) + 'ies' : plural(C.word));
+/** The captive's job here: open, at this lair, not yet following. */
+const heldHere = (c: GameContext) => mine(c).find((q) => q.state === 'open' && q.type === 'rescue' && !q.following && q.target === c.key());
+const captorsAt = (c: GameContext, C: CreatureDef) => c.creatures.creaturesAt(...c.pos(), c.clock.now()).filter((k) => k.def.id === C.id && !c.store.prop(k.id, 'dead'));
+function situationLines(c: GameContext, q: QuestRecord, C: CreatureDef): Line[] {
+  const S = situationOf(c, q, C), who = q.who ?? 'them';
+  // captors already at you leave no quiet way in: the scene is the fight
+  if (captorsAt(c, C).some((k) => c.store.prop(k.id, 'angry') === c.player.id)) return [{ t: 'text', s: phraseOf(c, 'situation.fighting', { who, them: them(C) }) }];
+  const scenes = c.registry.get<{ id: string; options: string[] }>('phrases', 'situation.rescue')?.options ?? [];
+  const out: Line[] = [{ t: 'text', s: (scenes[S.scene] ?? '{who} is here, held by the {them}.').replaceAll('{who}', who).replaceAll('{them}', them(C)) }];
+  const name = who.split(' ')[0]!.toLowerCase();
+  const ways: Record<string, { say: string; cmd: string }> = {
+    quiet: { say: phraseOf(c, 'situation.way.quiet', { who }), cmd: 'free ' + name },
+    fight: { say: phraseOf(c, 'situation.way.fight', { them: them(C) }), cmd: 'attack ' + C.word },
+  };
+  const [hx, hy] = xyz(q.home), cur = localCurrency(c, c.world.room(hx, hy, 0).actor?.genre, hx, hy);
+  if (S.talks && worthIn(c, playerAccount(c.player.id), cur) >= S.price) ways.ransom = { say: phraseOf(c, 'situation.way.ransom', { them: them(C), who, price: money(S.price, cur) }), cmd: 'ransom ' + name };
+  const order = [S.lead, ...Object.keys(ways).filter((k) => k !== S.lead)].filter((k) => ways[k]);
+  out.push({ t: 'suggest', s: phraseOf(c, 'situation.choose', { ways: orList(order.map((k) => ways[k]!.say)) }), opts: order.map((k) => ways[k]!.cmd) });
+  return out;
+}
+/** `free <who>` (or `ransom <who>`): cut a captive loose quietly, or buy them back from captors who bargain. */
+function free(c: GameContext, i: Intent): Line[] {
+  if (c.version < SITUATION_V) return [{ t: 'text', s: 'There is nobody here to free.' }];
+  const q = heldHere(c);
+  if (!q) return [{ t: 'text', s: phraseOf(c, 'situation.nobody', {}) }];
+  const C = c.registry.get<CreatureDef>('creatures', q.creature ?? '');
+  const here = C ? captorsAt(c, C) : [];
+  const who = q.who ?? 'them';
+  const comes = (how: string, s: string): Line[] => {
+    q.following = true; q.how = how;
+    if (c.version >= JOINED_V) q.met = c.player.turn;
+    return [{ t: 'text', s }];
+  };
+  if (!C || !here.length) return comes(q.how ?? 'quiet', phraseOf(c, 'situation.unguarded', { who }));
+  if (here.some((k) => c.store.prop(k.id, 'angry') === c.player.id)) return [{ t: 'text', s: phraseOf(c, 'situation.busy', { them: them(C) }) }];
+  const S = situationOf(c, q, C);
+  const words = (i.raw + ' ' + i.text).toLowerCase();
+  if (/ransom|buy|bargain|pay/.test(words)) {
+    if (!S.talks) return [{ t: 'text', s: phraseOf(c, 'situation.nobargain', { them: them(C) }) }];
+    const [hx, hy] = xyz(q.home), cur = localCurrency(c, c.world.room(hx, hy, 0).actor?.genre, hx, hy);
+    if (!pay(c, playerAccount(c.player.id), 'sink:ransom', S.price, cur, 'ransom ' + q.id)) return [{ t: 'text', s: phraseOf(c, 'situation.short', { them: them(C), price: money(S.price, cur) }) }];
+    return comes('ransom', phraseOf(c, 'situation.ransom', { who, them: them(C), price: money(S.price, cur) }));
+  }
+  // a quiet try: seen or not is drawn per turn on the job's stream (sneaking halves the chance of being seen)
+  const seen = (c.player.sneaking ? S.seen / 2 : S.seen) > stream(c.world.S, 'situation', q.id, 'try:' + c.player.turn)();
+  if (!seen) return comes('quiet', phraseOf(c, 'situation.quiet', { who, them: them(C) }));
+  q.how = 'seen';
+  for (const k of here) if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
+  return [{ t: 'event', s: phraseOf(c, 'situation.seen', { who, them: them(C) }) }];
+}
