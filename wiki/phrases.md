@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 236 entries. [All kinds](README.md).
+Kind `phrases`: 273 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,10 +11,12 @@ Kind `phrases`: 236 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
+| `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
+| `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
@@ -95,13 +97,50 @@ Kind `phrases`: 236 entries. [All kinds](README.md).
 | [art.needs](phrases.md#art-needs) |  | v44 |
 | [art.room](phrases.md#art-room) |  | v46 |
 | [art.stuff](phrases.md#art-stuff) |  | v44 |
+| [ask.clear-the-depths](phrases.md#ask-clear-the-depths) |  | v46 |
+| [ask.cull-goblins](phrases.md#ask-cull-goblins) |  | v46 |
+| [ask.cull-raiders](phrases.md#ask-cull-raiders) |  | v46 |
+| [ask.cull-wolves](phrases.md#ask-cull-wolves) |  | v46 |
+| [ask.cure-illness](phrases.md#ask-cure-illness) |  | v46 |
+| [ask.deliver-letter](phrases.md#ask-deliver-letter) |  | v46 |
+| [ask.escort-healer](phrases.md#ask-escort-healer) |  | v46 |
+| [ask.escort-traveller](phrases.md#ask-escort-traveller) |  | v46 |
+| [ask.guard-home](phrases.md#ask-guard-home) |  | v46 |
+| [ask.investigate-depths](phrases.md#ask-investigate-depths) |  | v46 |
+| [ask.investigate-lights](phrases.md#ask-investigate-lights) |  | v46 |
+| [ask.investigate-signal](phrases.md#ask-investigate-signal) |  | v46 |
+| [ask.lead](phrases.md#ask-lead) |  | v46 |
+| [ask.lost-apprentice](phrases.md#ask-lost-apprentice) |  | v46 |
+| [ask.lost-child](phrases.md#ask-lost-child) |  | v46 |
+| [ask.lost-goat](phrases.md#ask-lost-goat) |  | v46 |
+| [ask.lost-ox](phrases.md#ask-lost-ox) |  | v46 |
+| [ask.need-hide](phrases.md#ask-need-hide) |  | v46 |
+| [ask.need-meat](phrases.md#ask-need-meat) |  | v46 |
+| [ask.need-medicine](phrases.md#ask-need-medicine) |  | v46 |
+| [ask.negotiate-trade](phrases.md#ask-negotiate-trade) |  | v46 |
+| [ask.negotiate-truce](phrases.md#ask-negotiate-truce) |  | v46 |
+| [ask.recover-cargo](phrases.md#ask-recover-cargo) |  | v46 |
+| [ask.recover-heirloom](phrases.md#ask-recover-heirloom) |  | v46 |
+| [ask.repair-circuit](phrases.md#ask-repair-circuit) |  | v46 |
+| [ask.repair-machine](phrases.md#ask-repair-machine) |  | v46 |
+| [ask.repair-roof](phrases.md#ask-repair-roof) |  | v46 |
+| [ask.rescue-crew](phrases.md#ask-rescue-crew) |  | v46 |
+| [ask.rescue-taken](phrases.md#ask-rescue-taken) |  | v46 |
+| [ask.retrieve-data](phrases.md#ask-retrieve-data) |  | v46 |
+| [ask.retrieve-relic](phrases.md#ask-retrieve-relic) |  | v46 |
+| [ask.smuggle-goods](phrases.md#ask-smuggle-goods) |  | v46 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
+| [court.more](phrases.md#court-more) |  | v46 |
+| [court.one](phrases.md#court-one) |  | v46 |
+| [court.ready](phrases.md#court-ready) |  | v46 |
+| [court.standing](phrases.md#court-standing) |  | v46 |
 | [court.way](phrases.md#court-way) |  | v46 |
+| [court.work](phrases.md#court-work) |  | v46 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
@@ -486,6 +525,262 @@ Since v44. Pack **core** (`packs/text/art-v44.json`).
 
 - **options**: Something to work with would help too: {things} for a {form}.
 
+<a id="ask-clear-the-depths"></a>
+
+### ask.clear-the-depths
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Now go down into {target}, to level {place}, and bring a {item} back up with you, to show it can be done., Next, go as deep as level {place} of {target}, and bring me back a {item} from there as proof.
+
+<a id="ask-cull-goblins"></a>
+
+### ask.cull-goblins
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Nobody dares the road now, not with {creature} {where}. Will you see to it?, With {creature} {where}, the road's too dangerous to use. Would you deal with it?
+
+<a id="ask-cull-raiders"></a>
+
+### ask.cull-raiders
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: There's {creature} dug in {where}. Clear it out and the holdfast will pay you., The holdfast pays well for this: {creature} has set up {where}, and it needs clearing out.
+
+<a id="ask-cull-wolves"></a>
+
+### ask.cull-wolves
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Our animals keep going missing. It's {creature}, with a lair {where}. Put an end to it and I'll pay., There's {creature} lairing {where} and taking what we keep. Kill it, and you'll be paid.
+
+<a id="ask-cure-illness"></a>
+
+### ask.cure-illness
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: I'm so ill I can barely stand. Find me something that cures this and I'll pay what I can., This sickness has me on my knees. If you can find a cure for it, I'll pay what I have.
+
+<a id="ask-deliver-letter"></a>
+
+### ask.deliver-letter
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Would you carry a letter for me to {target} in {place}? They'll understand it., This letter has to reach {target} in {place}, and I can't take it myself. Will you?
+
+<a id="ask-escort-healer"></a>
+
+### ask.escort-healer
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: {place} needs a healer, and {who} is ready to go, but there's nobody to take them. Will you bring {who} to {target}?, Would you walk {who}, a healer, to {target} in {place}? I can't send anyone with them.
+
+<a id="ask-escort-traveller"></a>
+
+### ask.escort-traveller
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: {who}, my cousin, needs to reach {target} in {place}, but the roads are dangerous. Would you go with them?, Could you see my cousin {who} safely to {target}, in {place}? I don't trust the roads.
+
+<a id="ask-guard-home"></a>
+
+### ask.guard-home
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: A {creature} from the lair {where} has been prowling round at night. Would you keep watch by my house a while?, Something's out there at night, a {creature} from the lair {where}. Will you stand guard by the house a while?
+
+<a id="ask-investigate-depths"></a>
+
+### ask.investigate-depths
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: They say there's a way down into {target}, {where}. Go and see if it's so, and come back and tell me., I've heard talk of a way down into {target}, {where}. Will you find out whether it's real, and let me know?
+
+<a id="ask-investigate-lights"></a>
+
+### ask.investigate-lights
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Something's been showing lights at night by {target}, {where}. Would you go and look, and tell me what you find?, Lights keep showing after dark out at {target}, {where}. Go and see what it is, and come back and tell me?
+
+<a id="ask-investigate-signal"></a>
+
+### ask.investigate-signal
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: A signal's coming in from {target}, {where}. Go and find out what's sending it, and report back., Our gear keeps catching a signal from {target}, {where}. Will you go and see, and tell us what's there?
+
+<a id="ask-lead"></a>
+
+### ask.lead
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: I'm only a {role}, and this is past me., Things haven't been easy in {town} lately., Everyone in {town} knows me, but none of them can help with this., You'll forgive a {role} for asking a stranger.
+
+<a id="ask-lost-apprentice"></a>
+
+### ask.lost-apprentice
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: {who}, my apprentice, went out scavenging and hasn't checked in since. The last signal came from {where}. Find them?, I sent my apprentice {who} out scavenging, and we lost them {where}. Bring them back?
+
+<a id="ask-lost-child"></a>
+
+### ask.lost-child
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: {who}, my little one, hasn't come home from playing. They were last seen {where}. Please, find them., My child {who} went out to play and never came back. Someone saw them {where}. Will you look?
+
+<a id="ask-lost-goat"></a>
+
+### ask.lost-goat
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: A goat of mine slipped off up the hills with its rope still on. Would you fetch it back?, One goat's gone missing, trailing its rope behind it somewhere on the hills. Bring it home to me?
+
+<a id="ask-lost-ox"></a>
+
+### ask.lost-ox
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Our ox pulled free of its post in the night. It won't have gone far. Bring it home and I'll pay what I can., I've lost the ox. Broke its tether and off it went. Would you find it and lead it back?
+
+<a id="ask-need-hide"></a>
+
+### ask.need-hide
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: My work wants a good hide, and no hunter's been by in a while. Could you bring me one?, I'm short of a hide for my trade. Bring me a good one and I'll pay for it.
+
+<a id="ask-need-meat"></a>
+
+### ask.need-meat
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: The pot's been empty of meat for days. Bring me some, whatever you can get, and I'll see you right., We could do with meat here, any kind at all. Bring me some and you'll not be sorry.
+
+<a id="ask-need-medicine"></a>
+
+### ask.need-medicine
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: There's sickness in the house and I've run out of anything to treat it. Bring me medicine, whatever heals., Someone close to me is ill, and my remedies are gone. Could you find me anything that heals?
+
+<a id="ask-negotiate-trade"></a>
+
+### ask.negotiate-trade
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: I need a good talker to take our terms to {target} in {place}. Bring them round, and come back with a yes., Would you carry our terms to {target} in {place}? Talk them into it, and bring me back their yes.
+
+<a id="ask-negotiate-truce"></a>
+
+### ask.negotiate-truce
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: We're at odds with {place}. Would you go and make peace with {target}, and come back and tell me it'll hold?, Things are bad between us and {place}. Talk to {target} about peace, and come back when they've agreed to keep it.
+
+<a id="ask-recover-cargo"></a>
+
+### ask.recover-cargo
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Raiders took a {item} from my stash and hauled it to a lair {where}. Get it back and you'll be paid well., My stash was raided and a {item} dragged off to a lair {where}. Bring it home and I'll make it worth it.
+
+<a id="ask-recover-heirloom"></a>
+
+### ask.recover-heirloom
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Our family's {item} was carried off to a lair {where}. It was my mother's, and it's all I have of her. Will you get it back?, Something took my mother's {item} to its lair {where}. Please bring it back to me.
+
+<a id="ask-repair-circuit"></a>
+
+### ask.repair-circuit
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: The house system's lost a board to a burnout. Bring me anything with working tech in it and help me fit it?, One of the boards in the house system has burned out. Find me something with working tech in it, and help me put it in?
+
+<a id="ask-repair-machine"></a>
+
+### ask.repair-machine
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: My best machine has broken down, and I've no metal left for the part. Would you bring me some and help?, I need metal to make a part for my machine, and I've none. Bring me some and give me a hand fixing it?
+
+<a id="ask-repair-roof"></a>
+
+### ask.repair-roof
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Rain's coming through the roof and I've nothing to patch it with. Would you bring me some wood and help me fix it?, My roof leaks, and I'm out of wood to mend it. Bring me some and lend a hand?
+
+<a id="ask-rescue-crew"></a>
+
+### ask.rescue-crew
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: {who}, one of our crew, has been taken. The tracker says a nest {where}. Get them out of there., We lost {who} to a nest {where}. The tracker's sure of it. Will you bring them out?
+
+<a id="ask-rescue-taken"></a>
+
+### ask.rescue-taken
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: My brother {who} was taken! They hauled him off to a lair {where}. Bring him home alive, please., Something took {who}, my brother, to a lair {where}. Get him back to me alive, I beg you.
+
+<a id="ask-retrieve-data"></a>
+
+### ask.retrieve-data
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: Somewhere on level {place} of {target} is the {item} we need. No one who went after it came back. Will you try?, We need the {item} from level {place} of {target}. Everyone who's gone for it is lost. Are you willing?
+
+<a id="ask-retrieve-relic"></a>
+
+### ask.retrieve-relic
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: The last party into {target} lost our {item} on level {place}. Would you go down and bring it up?, Our {item} is still down in {target}, on level {place}, where the last party lost it. Will you fetch it?
+
+<a id="ask-smuggle-goods"></a>
+
+### ask.smuggle-goods
+
+Since v46. Pack **core** (`packs/text/asks-v46.json`).
+
+- **options**: I need a parcel taken to {target} in {place}. It's forbidden there, so keep it out of sight at the border. The pay's good., There's a parcel for {target} in {place}, and they don't allow it there. Get it past the border unseen and you'll be paid well.
+
 <a id="ask-unknown"></a>
 
 ### ask.unknown
@@ -534,6 +829,38 @@ Since v44. Pack **core** (`packs/text/destiny-v44.json`).
 
 - **options**: The way to the court of {realm} isn't getting any shorter from here, so I'll stop pointing you there for now. Needs met nearby still count as service.
 
+<a id="court-more"></a>
+
+### court.more
+
+Since v46. Pack **core** (`packs/text/court-work-v46.json`).
+
+- **options**: {n} more jobs like that in {realm}, and its court will hear you.
+
+<a id="court-one"></a>
+
+### court.one
+
+Since v46. Pack **core** (`packs/text/court-work-v46.json`).
+
+- **options**: One more job like that in {realm}, and its court will hear you.
+
+<a id="court-ready"></a>
+
+### court.ready
+
+Since v46. Pack **core** (`packs/text/court-work-v46.json`).
+
+- **options**: The court of {realm} will hear you now.
+
+<a id="court-standing"></a>
+
+### court.standing
+
+Since v46. Pack **core** (`packs/text/court-work-v46.json`).
+
+- **options**: You have done enough for {realm}; its court waits only for its people to think better of you.
+
 <a id="court-way"></a>
 
 ### court.way
@@ -541,6 +868,14 @@ Since v44. Pack **core** (`packs/text/destiny-v44.json`).
 Since v46. Pack **core** (`packs/text/destiny-v46.json`).
 
 - **options**: It is {far} to the {dir}.
+
+<a id="court-work"></a>
+
+### court.work
+
+Since v46. Pack **core** (`packs/text/court-work-v46.json`).
+
+- **options**: {who} has work, and every job done in {realm} counts with its court.
 
 <a id="dark-shapes"></a>
 

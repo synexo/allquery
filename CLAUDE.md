@@ -1039,6 +1039,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Carried jobs** (`aimFor`): a job only left to be taken home, or whose thing lies dropped, is shown however far off,
   as a warned job is.
 
+## How the world works (generator v46: needs asked in their askers' words, power kept to one realm)
+
+- **Version gates**: `ASK_V` and `POWER_V` (systems/quests.ts); games at v46 or later. The packs are phrases
+  (packs/text/asks-v46.json, packs/text/court-work-v46.json).
+- **Wordings** (`askWords`): a need is asked in its own `ask` or one of `ask.<need>`, drawn by the asker and kept from a
+  wording someone else used lately (`player.asked`); the same asker keeps theirs. Half the askers begin with `ask.lead`
+  ({role}, {town}). A new need should get an `ask.<id>` entry with the same placeholders.
+- **Power** (`seeksPower`, `servedRealm`): with power as the destiny (or the road after one), `needNear` points first to
+  someone in the realm where most of the player's jobs were done, a nextHooks entry offers the way to them when nothing
+  is taken on, and each job done says what the realm's court still asks (`court.*`). honours.ts loads after quests.ts,
+  so its numbers are read here directly from the honours pack, the deeds and the standings.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1296,6 +1308,8 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The hand-in first, no sights while someone walks with you, their light after dark | `tests/led46.test.ts` | you add an offer that could pull away from a job here or an escort |
 | Jobs out of reach leave room for more, a full hand says whose job waits (version 45) | `tests/crowd45.test.ts` | you change how many jobs a player can hold, or what counts as one |
 | A carried job is pointed at from afar (version 45) | `tests/carry45.test.ts` | you change how far a job's way is shown |
+| Needs asked in several wordings, the same asker keeping theirs (version 46) | `tests/asks46.test.ts` | you add a need or change how one is asked |
+| Power kept to one realm: work pointed to there, what its court still asks (version 46) | `tests/court46.test.ts` | you change where a power seeker is pointed for work, or what a job says about a court |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

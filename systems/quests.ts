@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -32,7 +32,7 @@ import { cap, compass, distWord, fill, list } from '../engine/text.js';
 import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
-import { recordDeed, FORM_V } from '../engine/rumours.js';
+import { recordDeed, FORM_V, deedsOf, standings } from '../engine/rumours.js';
 /** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { giveCure, personIll } from './society.js';
@@ -273,7 +273,36 @@ function where(c: GameContext, from: string, to: string): string {
 }
 
 function askText(c: GameContext, n: Need): string {
-  return fillNeed(c, n.N.ask, n, n.target ? where(c, keyOf(n.actor), n.target) : 'nearby');
+  const text = c.version >= ASK_V ? askWords(c, n) : n.N.ask;
+  return fillNeed(c, text, n, n.target ? where(c, keyOf(n.actor), n.target) : 'nearby');
+}
+/** Version 46 (round 24, issue 187): a need is asked in one of several wordings (`ask.<need>`, besides its own), drawn
+ * by the asker and kept from one another asked lately (`player.asked`), and sometimes begun with the asker's own trade
+ * or town (`ask.lead`). The same asker keeps the same words. */
+export const ASK_V = 46;
+const ASKED = 24;
+function askWords(c: GameContext, n: Need): string {
+  const alts = [n.N.ask, ...(c.registry.get<{ id: string; options: string[] }>('phrases', 'ask.' + n.N.id)?.options ?? [])];
+  const asked = (c.player.asked ??= []);
+  const mine = asked.find((x) => x[0] === n.actor.id && x[1] === n.N.id);
+  let k = mine ? mine[2] : -1;
+  if (k < 0 || k >= alts.length) {
+    const start = int(stream(c.world.S, 'ask', n.actor.id + '#' + n.epoch, 'words'), 0, alts.length - 1);
+    const used = new Set(asked.filter((x) => x[1] === n.N.id).map((x) => x[2]));
+    k = start;
+    for (let i = 0; i < alts.length; i++) { const j = (start + i) % alts.length; if (!used.has(j)) { k = j; break; } }
+    asked.push([n.actor.id, n.N.id, k]);
+    if (asked.length > ASKED) asked.splice(0, asked.length - ASKED);
+  }
+  const leads = c.registry.get<{ id: string; options: string[] }>('phrases', 'ask.lead')?.options ?? [];
+  const r = stream(c.world.S, 'ask', n.actor.id + '#' + n.epoch, 'lead');
+  if (!leads.length || r() >= 0.5) return alts[k]!;
+  const [x, y, z] = xyz(keyOf(n.actor));
+  const town = c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s.name : undefined;
+  const fits = leads.filter((l) => (!l.includes('{town}') || town) && (!l.includes('{role}') || n.actor.role));
+  if (!fits.length) return alts[k]!;
+  const lead = pick(r, fits).split('{town}').join(town ?? '').split('{role}').join(n.actor.role ?? '');
+  return lead + ' ' + alts[k]!;
 }
 /** A need's words with its facts put in: who, what, where, the creature, the place. */
 function fillNeed(c: GameContext, text: string, n: { N: NeedDef; creature?: string; targetName?: string; who?: string; item?: string }, whereWord = 'nearby'): string {
@@ -350,6 +379,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   // version 44: told as what it was, of the one it was done for (the child found, not the parent who asked)
   if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, f?.form ?? 'help'); }
   else recordDeed(c, 'finish-need', q.actorName);
+  out.push(...courtLine(c));
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
   return out;
 }
@@ -393,6 +423,53 @@ export function questTalk(c: GameContext, a: Actor): Line[] {
   }
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
 }
+/** Version 46 (round 22, issue 182): a player whose destiny is power keeps to the people of one realm. The realm served
+ * is the one where most of their jobs were done; neighbours there are pointed to first, and each job done there says
+ * how many more its court asks before it will hear them. */
+export const POWER_V = 46;
+function seeksPower(c: GameContext): boolean {
+  const d = (c.player as { destiny?: { id?: string; road?: string; reached?: Record<string, number> } }).destiny;
+  if (c.version < POWER_V || !d?.id) return false;
+  return d.reached?.[d.id] === undefined ? d.id === 'power' : d.road === 'power';
+}
+const realmAt = (c: GameContext, k: string) => { const [x, y] = xyz(k); return c.world.society.realmOf(...c.world.regionCoords(x, y)); };
+type Realm = ReturnType<typeof realmAt>;
+type Ranks = { standing: number; service: number }[];
+/** What honours.ts weighs, read here (honours.ts loads after this file): the ranks of a realm's government, the rank held,
+ * service by deeds done in the realm, and standing with its faction as its seat's people see it. */
+const ranksOf = (c: GameContext, R: Realm) => c.registry.get<{ id: string; ranks: Ranks; serves: Record<string, number> }>('honours', R.government.id);
+const rankHeld = (c: GameContext, R: Realm) => (c.player as { honours?: Record<string, number> }).honours?.[R.id] ?? 0;
+function serviceTo(c: GameContext, R: Realm, serves: Record<string, number>): number {
+  let n = 0;
+  for (const d of deedsOf(c)) if (d.who === c.player.id && serves[d.act] && realmAt(c, d.at).id === R.id) n += serves[d.act]!;
+  return Math.round(n * 10) / 10;
+}
+const standingWith = (c: GameContext, R: Realm) => { const [rx, ry] = c.world.regionCoords(...c.pos().slice(0, 2) as [number, number]); return standings(c, rx, ry).find((s) => s.id === R.faction)?.standing ?? 0; };
+/** The realm whose people the player has helped most (by where each job's asker lives), or undefined. */
+function servedRealm(c: GameContext): string | undefined {
+  const n = new Map<string, number>();
+  for (const q of mine(c)) if (q.state === 'done') { const id = realmAt(c, q.home).id; n.set(id, (n.get(id) ?? 0) + 1); }
+  let best: string | undefined, most = 0;
+  for (const [id, k] of n) if (k > most) { best = id; most = k; }
+  return best;
+}
+/** After a job done for a player seeking power: how many more like it this realm's court asks, or that it will hear them. */
+function courtLine(c: GameContext): Line[] {
+  if (!seeksPower(c) || c.pos()[2] !== 0) return [];
+  const R = realmAt(c, c.key());
+  const H = R.v >= 5 ? ranksOf(c, R) : undefined;
+  if (!H) return [];
+  const next = H.ranks[rankHeld(c, R)], w = H.serves['finish-need'] ?? 0;
+  if (!next) return [];
+  const short = next.service - serviceTo(c, R, H.serves);
+  if (short <= 0) {
+    if (standingWith(c, R) < next.standing) return [{ t: 'dim', s: phraseOf(c, 'court.standing', { realm: R.name }) }];
+    return [{ t: 'dim', s: phraseOf(c, 'court.ready', { realm: R.name }) }];
+  }
+  if (!w) return [];
+  const k = Math.ceil(short / w);
+  return [{ t: 'dim', s: phraseOf(c, k === 1 ? 'court.one' : 'court.more', { realm: R.name, n: String(k) }) }];
+}
 /** Version 41: open jobs past which taking on another is no longer the first thing offered. */
 export const BUSY = 4;
 /** Version 45 (round 19, issue 170): a job whose place was found out of reach (parked: a door with no key, a way that
@@ -419,6 +496,9 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
   const [x, y, z] = xyz(from);
   if (z !== 0) return null;
   const now = c.clock.now(), taken = new Set(mine(c).map((q) => q.id));
+  // version 46: seeking power, someone in the realm served comes before anyone nearer outside it
+  const keep = seeksPower(c) ? servedRealm(c) : undefined;
+  let other: { a: Actor; n: Need; name: string } | null = null;
   for (let d = 0; d <= POINT_RANGE; d++) for (let dx = -d; dx <= d; dx++) for (let dy = -d; dy <= d; dy++) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
     const rm = c.world.room(x + dx, y + dy, 0);
@@ -426,9 +506,11 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
     if (!a?.person || a.id === skip) continue;
     const n = needOf(c, a, now);
     if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n)) || sameJob(c, a, n)) continue;
-    return { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
+    const found = { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
+    if (keep && realmAt(c, keyOf(a)).id !== keep) { other ??= found; continue; }
+    return found;
   }
-  return null;
+  return other;
 }
 
 function pointTo(c: GameContext, a: Actor): Line[] {
@@ -1193,6 +1275,17 @@ nextHooks.push((c) => {
   if (!d) { c.player.parked = [q.target!, c.player.turn]; return null; }
   const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   return { cmd: 'go ' + dir, keep: true, say: cap(q.actorName.split(' ')[0]! + '\'s trouble') + ' lies ' + where(c, c.key(), q.target!) + '. You could try: go ' + dir + '.' };
+});
+
+// version 46 (issue 182): seeking power with nothing taken on, the way to someone in the realm served who has work
+nextHooks.push((c) => {
+  if (!seeksPower(c) || c.pos()[2] !== 0 || mine(c).some((q) => q.state === 'open')) return null;
+  const keep = servedRealm(c);
+  if (!keep || realmAt(c, c.key()).id !== keep) return null;
+  const o = needNear(c, c.key());
+  if (!o || realmAt(c, keyOf(o.a)).id !== keep) return null;
+  const [x, y] = xyz(keyOf(o.a));
+  return offerToward(c, { id: 'person:' + o.a.id, name: o.name, x, y, type: 'person' }, phraseOf(c, 'court.work', { who: o.name.split(/[ ,]/)[0]!, realm: realmAt(c, c.key()).name }));
 });
 
 // version 33: a trouble taken on comes before landmarks and wandering: the way to it, in one go

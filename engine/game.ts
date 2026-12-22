@@ -116,6 +116,8 @@ export interface Player extends Life {
   aimed?: [string, number];
   /** Version 33: a trouble's place found too hard for now, and the turn (systems/quests.ts PARK_TURNS). */
   parked?: [string, number];
+  /** Version 46: who asked which need in which wording lately (actor, need, wording), so wordings don't repeat. */
+  asked?: [string, string, number][];
   /** Version 36: the room last fled from, and the turn, so no tap leads straight back into it. */
   fled?: [string, number];
   /** Version 36: the person a walk last stopped for, and the turn (they don't stop the next walks that day). */
