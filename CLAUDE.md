@@ -1094,6 +1094,13 @@ Read it all before changing anything. When you learn something the next session 
   food or drink, not carried) the player can't pay for yet in `player.saving`; status says how far off it is
   (`savingFor`), and back at that keeper with enough, a `readyHooks` step offers to buy it. Buying it clears it.
 
+## How the world works (generator v47: a refused step stays refused)
+
+- **Version gate**: `SHUT_V` (engine/next.ts); games at v47 or later. The pack is one phrase (`out.again`).
+- **Shut ways** (`shutWay`): a way that refused a step from this room (`player.shut`) is offered by nothing from here:
+  not a danger hook (a hazard's way out skips it and says which way won't let you through), not a system's line
+  (`dropFailed`). A new way-finder that offers a first step should skip `shutWay` too.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1360,6 +1367,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Death words and the picture's words agree with where you are | `tests/woke46.test.ts` | you add a death model, a follower, or change where the dead wake |
 | One rest that mends until whole | `tests/mend46.test.ts` | you change what rest or sleep mends, or what stops a rest |
 | Something to save for in a shop | `tests/save46.test.ts` | you change what a shop offers, or what counts as worth saving for |
+| A refused step is not offered again from that room (version 47) | `tests/shut47.test.ts` | you add anything that offers a step |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

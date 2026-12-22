@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered).",
+  "entries": [
+    { "id": "out.again", "options": ["{it} here will kill you if you stay. The way {shut} won't let you through, so go {dir}, out of it."] }
+  ]
+}
