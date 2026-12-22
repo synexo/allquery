@@ -36,7 +36,7 @@ import { int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
-import { walkHooks } from '../engine/game.js';
+import { followHooks, walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
@@ -686,6 +686,8 @@ function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['societ
 }
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
+  // version 47 (#206): with someone walking with the player (an escort under way), the court waits until they are home
+  if (c.version >= COURT_TRUE_V && followHooks.some((h) => h(c).length > 0)) return null;
   const o = toCourt44(c, a, why);
   // version 46 (#152): the way to court is kept, so a walk cut short is taken up again rather than given up for sights
   return o && c.version >= REIGN_V ? { ...o, keep: true } : o;
