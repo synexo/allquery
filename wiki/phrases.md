@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 298 entries. [All kinds](README.md).
+Kind `phrases`: 299 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -60,6 +60,7 @@ Kind `phrases`: 298 entries. [All kinds](README.md).
 | `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
 | `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
+| `packs/text/shut-v47.json` | v47 | 1 | Version 47 (\#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
@@ -291,6 +292,7 @@ Kind `phrases`: 298 entries. [All kinds](README.md).
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
+| [out.again](phrases.md#out-again) |  | v47 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
 | [outlawed.bring](phrases.md#outlawed-bring) |  | v45 |
 | [outlawed.drink](phrases.md#outlawed-drink) |  | v45 |
@@ -2059,6 +2061,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: {name}, I waited as long as I could.
+
+<a id="out-again"></a>
+
+### out.again
+
+Since v47. Pack **core** (`packs/text/shut-v47.json`).
+
+- **options**: {it} here will kill you if you stay. The way {shut} won't let you through, so go {dir}, out of it.
 
 <a id="out-hazard"></a>
 

@@ -214,6 +214,12 @@ function parses(c: GameContext, cmd: string, risky = false): boolean {
 }
 
 const shutHere = (c: GameContext, d: string) => c.player.shut?.[0] === c.key() && c.player.shut[1].includes(d);
+/** Version 47 (issue #226): a way that refused a step from here (a locked door, a cliff) is never offered again from here,
+ * whoever offers it: a hazard's way out was offered into a locked door 32 times, until the player died. */
+export const SHUT_V = 47;
+/** Is `d` (n, s, e, w, u or d) a way that refused a step from this room (from SHUT_V)? */
+export const shutWay = (c: GameContext, d: string) => c.version >= SHUT_V && shutHere(c, d);
+const shutStep = (c: GameContext, cmd: string) => { const m = /^go (north|south|east|west|up|down)$/.exec(cmd); return !!m && shutWay(c, m[1]!.charAt(0)); };
 const fresh = (c: GameContext, cmd: string) => !(c.player.recent ?? []).includes(cmd) || /^go /.test(cmd);
 /** Turns a trouble too hard for now is left before it is offered again (as quests' PARK_TURNS). */
 const PARK = 40;
@@ -269,7 +275,7 @@ function dropFailed(c: GameContext, out: Line[]): void {
   for (let i = out.length - 1; i >= 0; i--) {
     const l = out[i]!;
     if (!l.opts?.length) continue;
-    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !(to && unsafe(c, to, DEADLY)); });
+    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !shutStep(c, o) && !(to && unsafe(c, to, DEADLY)); });
     if (keep.length === l.opts.length) continue;
     if (keep.length) {
       // the sentence said the taps taken off too: say just the one left
@@ -386,7 +392,7 @@ function danger(c: GameContext, last: Intent | null, foe: 'on' | 'near' | null =
   let best: Offer | null = null;
   for (const h of dangerHooks) {
     const o = h(c, last);
-    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd) && !failed(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd)))
+    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd) && !failed(c, o.cmd) && !shutStep(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd)))
       // version 44: no way out of one danger straight into a fight you would surely lose
       && !(c.version >= ROUTE_V && ((t) => !!t && unsafe(c, t, DEADLY))(stepInto(c, o.cmd)))
       && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;
