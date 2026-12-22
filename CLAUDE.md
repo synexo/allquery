@@ -999,6 +999,9 @@ Read it all before changing anything. When you learn something the next session 
   `tradeTown` (the nearest seen town where the trade's work is given, reading only towns' own regions, which seeing them
   drew), then `toTown`. Every stage of a destiny must have a next thing to offer somewhere: in town, in another town or
   on the way to one.
+- **Households** (`HEARTH_V` in systems/household.ts): word from home every `VISIT_DAYS` away is a `visit` call (the
+  same call, walk hook and offer as a birth); `cameHome` plays it as a scene, and so does coming home after `SCENE_DAYS`.
+  Courting reads `regard` (the person's own feeling, never lowered by the realm's view of deeds), never `opinion`.
 
 ## Adventurers and watch mode (no new generator version)
 
