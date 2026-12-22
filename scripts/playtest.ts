@@ -28,7 +28,7 @@ if (args[0] === '--worker') {
     writeFileSync(name + '-full.txt', full);
     writeFileSync(name + '.json', JSON.stringify(run, null, 1) + '\n');
     const turnsOf = parseRun(full);
-    writeFileSync(name + '-checks.md', report('round-' + round + '-' + job.destiny, turnsOf, checkRun(turnsOf)));
+    writeFileSync(name + '-checks.md', report('round-' + round + '-' + job.destiny, turnsOf, checkRun(turnsOf), text));
     process.stdout.write(name + ': ' + (run.reached !== null ? 'fulfilled on turn ' + run.reached : 'not fulfilled') + ', ' + run.deaths + ' deaths\n');
   }
 } else {

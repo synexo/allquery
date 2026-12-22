@@ -4,7 +4,7 @@
  *
  *   npm run runcheck -- reviews/round-17/round-17-power-full.txt [more files]
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { checkRun, parseRun, report } from '../tools/runcheck.js';
 
@@ -13,7 +13,8 @@ if (!files.length) { console.error('Usage: npm run runcheck -- <run>-full.txt [.
 for (const f of files) {
   const turns = parseRun(readFileSync(f, 'utf8')), found = checkRun(turns);
   const out = f.replace(/-full\.txt$|\.txt$/, '') + '-checks.md';
-  writeFileSync(out, report(basename(f).replace(/-full\.txt$/, ''), turns, found));
+  const fold = f.replace(/-full\.txt$/, '.txt');
+  writeFileSync(out, report(basename(f).replace(/-full\.txt$/, ''), turns, found, fold !== f && existsSync(fold) ? readFileSync(fold, 'utf8') : undefined));
   const n = (k: string) => found.filter((x) => x.kind === k).length;
   console.log(out + ': ' + n('loop') + ' loops, ' + n('ping-pong') + ' back-and-forth, ' + n('repeated tap') + ' repeated taps, ' + n('clashing advice') + ' clashing advice, ' + n('wrong direction') + ' wrong-direction hints, ' + n('doubled line') + ' doubled lines');
 }

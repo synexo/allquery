@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkRun, parseRun, report, LOOP_TURNS, TAP_MIN } from '../tools/runcheck.js';
+import { checkRun, choice, folds, parseRun, report, LOOP_TURNS, TAP_MIN } from '../tools/runcheck.js';
 
 /** A transcript made of turns: [command, room, lines]. */
 const tx = (turns: [string, string, string[]][]) => turns.map(([c, at, ls], i) => ['', '[' + (i + 1) + '] > ' + c + '  @' + at, ...ls].join('\n')).join('\n');
@@ -30,5 +30,23 @@ describe('automatic checks over a recorded run', () => {
     expect(f.find((x) => x.kind === 'clashing advice')?.what).toBe('eat bread / go south');
     expect(f.find((x) => x.kind === 'wrong direction')?.what).toBe('says north, taps go south');
     expect(report('test', parseRun(tx(turns)), f)).toContain('## repeated tap (1)');
+  });
+
+  it('scores choice: two or more different taps that are not moves', () => {
+    const t = parseRun(tx([
+      ['look', '0,0,0', ['Suggest: You could try: go north.  [go north | travel to the mill]']],
+      ['look', '0,0,0', ['Suggest: Pick one.  [talk to mira | wares]', 'Suggest: Or this.  [wares]']],
+      ['look', '0,0,0', ['Suggest: You could try: eat bread.  [eat bread]', 'Suggest: Or.  [attack the wolf | n]']],
+    ]));
+    expect(choice(t)).toEqual({ turns: 3, choices: 2, score: 2 / 3 });
+  });
+
+  it('counts folded repeats and finds long stretches of them', () => {
+    const lines = [];
+    for (let i = 1; i <= 30; i++) lines.push('[' + i + '] > wait', i > 5 ? '(2 lines as before)' : 'Time passes.');
+    const r = folds(lines.join('\n'));
+    expect([r.lines, r.turns]).toEqual([50, 25]);
+    expect(r.stretches).toEqual([{ from: 6, to: 30, lines: 50 }]);
+    expect(report('test', parseRun(lines.join('\n')), [], lines.join('\n'))).toContain('50 lines left out as already said, in 25 turns');
   });
 });

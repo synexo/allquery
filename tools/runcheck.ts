@@ -9,6 +9,10 @@
  * - **clashing advice**: two suggestions in one turn that tap different things, and a hint whose words name one direction
  *   while its tap goes another.
  *
+ * It also scores **choice** (`choice`: the share of turns that offer two or more real options, taps that are not a move
+ * and not the same as another) and counts **folded repeats** (`folds`: lines the folded transcript left out as already
+ * said, each one something a human player would have read again).
+ *
  * Rooms come from the `@x,y,z` the recorder puts after each command (older transcripts without it fall back to the
  * place line, the one with ` · `). Pure: text in, findings out.
  */
@@ -41,6 +45,41 @@ export function parseRun(text: string): Turn[] {
 }
 
 const tapsOf = (l: string) => /\s\s\[([^\]]*)\]$/.exec(l)?.[1]?.split(' | ') ?? [];
+
+/** Taps that only move the player: a step, a walk or a journey. */
+const MOVE = /^(?:go\b|travel\b|walk\b|climb\b|enter\b|leave\b|(?:north|south|east|west|northeast|northwest|southeast|southwest|up|down|n|s|e|w|ne|nw|se|sw|u|d)$)/;
+
+/**
+ * How much real choice a run offered: a turn counts when the taps it offers (every suggestion line's taps together) hold
+ * two or more different commands that are not moves.
+ */
+export function choice(turns: Turn[]): { turns: number; choices: number; score: number } {
+  let choices = 0;
+  for (const t of turns) {
+    const real = new Set<string>();
+    for (const l of t.lines) for (const tap of tapsOf(l)) { const c = tap.trim().toLowerCase(); if (c && !MOVE.test(c)) real.add(c); }
+    if (real.size >= 2) choices++;
+  }
+  return { turns: turns.length, choices, score: turns.length ? choices / turns.length : 0 };
+}
+
+/** Folded repeats in a folded transcript: lines left out as already said, by turn, with the longest runs of folding turns. */
+export function folds(folded: string): { lines: number; turns: number; stretches: { from: number; to: number; lines: number }[] } {
+  let lines = 0, turns = 0, n = 0;
+  const per: [number, number][] = [];
+  for (const l of folded.split(/\r?\n/)) {
+    const t = /^\[(\d+)\] > /.exec(l);
+    if (t) { n = Number(t[1]); continue; }
+    const f = /^\((\d+) lines? as before\)$/.exec(l);
+    if (f && n) { lines += Number(f[1]); turns++; per.push([n, Number(f[1])]); }
+  }
+  const stretches: { from: number; to: number; lines: number }[] = [];
+  for (const [t, k] of per) {
+    const last = stretches[stretches.length - 1];
+    if (last && t - last.to <= 2) { last.to = t; last.lines += k; } else stretches.push({ from: t, to: t, lines: k });
+  }
+  return { lines, turns, stretches: stretches.filter((s) => s.to - s.from >= 10).sort((a, b) => b.lines - a.lines).slice(0, 8) };
+}
 
 /** Every finding in one run, in order of where it starts. */
 export function checkRun(turns: Turn[]): Finding[] {
@@ -107,10 +146,18 @@ export function checkRun(turns: Turn[]): Finding[] {
 }
 
 /** The findings as a short markdown report, biggest first within each kind. */
-export function report(name: string, turns: Turn[], f: Finding[]): string {
+export function report(name: string, turns: Turn[], f: Finding[], folded?: string): string {
   const kinds: Finding['kind'][] = ['loop', 'ping-pong', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
   const lost = f.filter((x) => x.kind === 'loop').reduce((s, x) => s + x.to - x.from + 1, 0);
   const out = ['# Automatic checks: ' + name, '', turns.length + ' turns. Turns spent in loops: ' + lost + '.', ''];
+  const c = choice(turns);
+  out.push('## choice', '', 'Turns offering two or more real options (different taps that are not moves): ' + c.choices + ' of ' + c.turns + ' (' + Math.round(c.score * 1000) / 10 + '%).', '');
+  if (folded !== undefined) {
+    const r = folds(folded);
+    out.push('## folded repeats', '', r.lines + ' lines left out as already said, in ' + r.turns + ' turns. Long stretches of turns that repeat (10 turns or more):', '');
+    for (const x of r.stretches) out.push('- turns ' + x.from + '-' + x.to + ': ' + x.lines + ' lines repeated');
+    out.push('');
+  }
   for (const k of kinds) {
     const of = f.filter((x) => x.kind === k).sort((a, b) => (k === 'loop' || k === 'ping-pong' ? (b.to - b.from) - (a.to - a.from) : b.count - a.count));
     out.push('## ' + k + ' (' + of.length + ')', '');

@@ -979,7 +979,11 @@ Read it all before changing anything. When you learn something the next session 
   automatic checks (`-checks.md`). Keep them outside the repo (they are megabytes), in
   `/mnt/project-files/reviews/playtests/`. Repeats are folded (`fold`: a line shown earlier is left out and counted at
   the end); the full transcript is written beside it (`-full.txt`).
-- **Automatic checks** (`tools/runcheck.ts`, `npm run runcheck -- <run>-full.txt`): loops (a few rooms over many
+- **Lean passes** (Joseph, Dec 22): one destiny per pass, round-robin (or the one the latest fix should help most), at
+  `--turns 1000 --only <destiny>`. The reviewer reads the folded log and the checks, and scores fun as if every folded
+  line were read again: long folds count against fun.
+- **Automatic checks** (`tools/runcheck.ts`, `npm run runcheck -- <run>-full.txt`): a choice score (turns offering two
+  or more different taps that are not moves), folded repeats and their long stretches, loops (a few rooms over many
   turns), two rooms walked back and forth, repeated taps, lines said twice in one turn or most often, two suggestions
   that tap different things, and a hint that names one direction and taps another. Reviewers read these first and spend
   their reading on fun and choice. Add a check when a reviewer finds a kind of problem a script could have found.
