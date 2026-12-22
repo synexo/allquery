@@ -845,6 +845,15 @@ Read it all before changing anything. When you learn something the next session 
   country gets `air.wild.<genre>`; contraband is said by
   `outlawed.<tag>`. A new genre `air` line that needs houses or water needs its phrase in one of those lists.
 
+## How the world works (generator v45: a destiny fulfilled opens a road)
+
+- **Version gate**: `ROAD_V` (systems/destiny.ts); games at v45 or later. The pack is phrases (packs/text/road-v45.json).
+- **The scene** (`fulfilled45`): the fulfilment line, a scene line for that destiny (`destiny.scene.<id>`), how the day goes
+  on (`destiny.after`), then the road. A new destiny needs its scene phrase.
+- **The road** (`road`, `aimOf`): the unreached destiny with the largest share of its steps marked, kept as `destiny.road`.
+  Once the chosen destiny is reached, every offer, ladder and step line reads `aimOf(c)`, never `me(c).id`; choosing a
+  destiny with `destiny <name>` still decides, and the road is never offered as the `destiny` verb.
+
 ## How the world works (stage 44, generator v44: fights weighed as they are fought)
 
 - **Version gate**: `STAND_V` (systems/combat.ts); games at v44 or later. The pack is three phrases (`fight.stand`,
@@ -1234,6 +1243,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A trouble below lies below: the way on and a walk there name the way down | `tests/below44.test.ts` | you change how a trouble below ground is pointed to from the surface |
 | The middle game: people before sights, examine only what is worth a look | `tests/middle44.test.ts` | you add a filler offer (somewhere to go, something to look at) |
 | Genre lines that keep to the place, greetings by the fire, what is outlawed | `tests/genre44.test.ts` | you add a genre `air` line, a greeting or a contraband tag |
+| A destiny fulfilled: the scene, the road it opens, pointing along it | `tests/road45.test.ts` | you change what follows a fulfilled destiny, or add a destiny (give it a scene) |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
