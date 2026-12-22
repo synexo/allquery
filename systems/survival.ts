@@ -16,6 +16,7 @@ import type { Thing } from '../engine/world.js';
 import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protections, journalAdd, stats, vowed } from '../engine/life.js';
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
+import { savingFor } from './town.js';
 import { WAY_ON_V } from '../engine/guide.js';
 import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, type Offer } from '../engine/next.js';
 import { ROUTE_V, routeStep } from '../engine/route.js';
@@ -469,6 +470,9 @@ export function drink(c: GameContext, _i: Intent): Line[] {
 
 /** Version 44 (round 17, #98): rest and sleep say how you are after them, and the mend offer says how hurt you are. */
 export const REST_V = 44;
+/** Version 46 (round 21, #178): one rest mends until whole (at most MEND_ROUNDS rests' worth), stopping when hunger
+ * or thirst reaches MEND_NEED. */
+export const MEND_V = 46, MEND_ROUNDS = 12, MEND_NEED = 75;
 const healthLine = (c: GameContext): Line => { const b = ensureLife(c), m = limits(c).hp; return { t: 'dim', s: 'Health ' + b.hp + ' of ' + m + (b.hp >= m ? ', whole again.' : '.') }; };
 
 export function sleep(c: GameContext, deep: boolean): Line[] {
@@ -491,6 +495,22 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
     if (c.version >= REST_V) return [...out, { t: 'text', s: b.hp * 3 <= lim.hp ? phraseOf(c, 'sleep.hurt') ?? 'You wake rested, though still badly hurt.' : 'You wake rested.' }, healthLine(c)];
     out.push({ t: 'text', s: 'You wake rested.' });
     return out;
+  }
+  // version 46 (round 21, #178): hurt, one rest mends until whole, at most MEND_ROUNDS rests' worth, each costing its
+  // hunger and thirst, and stops early when either grows pressing; the health is said once at the end
+  if (c.version >= MEND_V && b.hp < lim.hp) {
+    let n = 0;
+    while (n < MEND_ROUNDS && b.hp < lim.hp && b.hunger < MEND_NEED && b.thirst < MEND_NEED) {
+      b.fatigue = Math.max(0, b.fatigue - 15);
+      b.stamina = Math.min(lim.stamina, b.stamina + 4);
+      heal(c, 1);
+      c.player.turn += 2;
+      if (++n % 3 === 0) { b.hunger = Math.min(NEED_MAX, b.hunger + 1); b.thirst = Math.min(NEED_MAX, b.thirst + 1); }
+    }
+    const why = b.hp >= lim.hp ? null : b.thirst >= MEND_NEED ? 'rest.thirst' : b.hunger >= MEND_NEED ? 'rest.hunger' : null;
+    const out: Line[] = [{ t: 'text', s: n > 1 ? phraseOf(c, 'rest.long') ?? 'You rest a good while.' : 'You rest a while.' }];
+    if (why) out.push({ t: 'dim', s: phraseOf(c, why) ?? 'You stop resting.' });
+    return [...out, healthLine(c)];
   }
   b.fatigue = Math.max(0, b.fatigue - 15);
   b.stamina = Math.min(lim.stamina, b.stamina + 4);
@@ -545,6 +565,9 @@ export function status(c: GameContext): Line[] {
     const top = Object.entries(purse).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]), more = top.length - 3;
     out.push({ t: 'dim', s: purseTold(c, 'purse.status').replace('{coins}', more > 0 ? top.slice(0, 3).map(([cur, n]) => money(n, cur)).join(', ') + ' and ' + more + ' other kinds of coin' : list(top.map(([cur, n]) => money(n, cur)))) });
   } else out.push({ t: 'dim', s: 'Purse: ' + (coins.length ? list(coins) : 'empty') + '.' });
+  // version 46 (#101): what you are saving for, and how far off it is
+  const sv = savingFor(c);
+  if (sv) out.push({ t: 'dim', s: fill(phraseOf(c, sv.have >= sv.price ? 'save.status.ready' : 'save.status') ?? 'Saving for the {name}: {have} of {price}.', { name: sv.name, have: money(Math.min(sv.have, sv.price), sv.cur), price: money(sv.price, sv.cur), who: sv.who }) });
   if ((p.scars ?? []).length) out.push({ t: 'dim', s: 'Marked: ' + list(p.scars!) + '.' });
   void currencyOf;
   return out;

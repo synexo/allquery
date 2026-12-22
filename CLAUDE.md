@@ -1085,6 +1085,15 @@ Read it all before changing anything. When you learn something the next session 
   `JOINED_V` (engine/game.ts): `joinHooks` name who began walking with the player this turn (quests: `met` on the
   record); the picture's words say they are here, since the words that find them come after the picture.
 
+## How the world works (stage 46, generator v46: one rest mends, and something to save for)
+
+- **Mending** (`MEND_V`, systems/survival.ts): hurt, one `rest` mends until whole, at most `MEND_ROUNDS` rests' worth
+  (each its fatigue, stamina, a point of health and two turns; a point of hunger and thirst every third), and stops
+  when hunger or thirst reaches `MEND_NEED`, saying why. The health is said once.
+- **Saving** (`SAVE_V`, systems/town.ts): `wares` remembers the cheapest lasting thing (worth `SAVE_MIN` or more, not
+  food or drink, not carried) the player can't pay for yet in `player.saving`; status says how far off it is
+  (`savingFor`), and back at that keeper with enough, a `readyHooks` step offers to buy it. Buying it clears it.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1349,6 +1358,8 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Loot offered for sale beside a keeper who buys it | `tests/sell46.test.ts` | you change what a shop buys, or what counts as kept for use |
 | Border seizures counted, a quarantined town said plainly | `tests/border46.test.ts` | you change what a border search or a quarantine says |
 | Death words and the picture's words agree with where you are | `tests/woke46.test.ts` | you add a death model, a follower, or change where the dead wake |
+| One rest that mends until whole | `tests/mend46.test.ts` | you change what rest or sleep mends, or what stops a rest |
+| Something to save for in a shop | `tests/save46.test.ts` | you change what a shop offers, or what counts as worth saving for |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

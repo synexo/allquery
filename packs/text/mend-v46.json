@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole.",
+  "entries": [
+    { "id": "rest.long", "options": ["You rest a good while, and your wounds begin to close."] },
+    { "id": "rest.hunger", "options": ["Hunger gets you up before you are whole."] },
+    { "id": "rest.thirst", "options": ["Thirst gets you up before you are whole."] }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 278 entries. [All kinds](README.md).
+Kind `phrases`: 285 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -42,6 +42,7 @@ Kind `phrases`: 278 entries. [All kinds](README.md).
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
@@ -56,6 +57,7 @@ Kind `phrases`: 278 entries. [All kinds](README.md).
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
+| `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
@@ -294,6 +296,9 @@ Kind `phrases`: 278 entries. [All kinds](README.md).
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
 | [quest.word](phrases.md#quest-word) |  | v44 |
+| [rest.hunger](phrases.md#rest-hunger) |  | v46 |
+| [rest.long](phrases.md#rest-long) |  | v46 |
+| [rest.thirst](phrases.md#rest-thirst) |  | v46 |
 | [route.round](phrases.md#route-round) |  | v45 |
 | [route.why.hazard](phrases.md#route-why-hazard) |  | v45 |
 | [route.why.land](phrases.md#route-why-land) |  | v45 |
@@ -315,6 +320,10 @@ Kind `phrases`: 278 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [save.for](phrases.md#save-for) |  | v46 |
+| [save.ready](phrases.md#save-ready) |  | v46 |
+| [save.status](phrases.md#save-status) |  | v46 |
+| [save.status.ready](phrases.md#save-status-ready) |  | v46 |
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
@@ -2085,6 +2094,30 @@ Since v44. Pack **core** (`packs/text/here-v44.json`).
 
 - **options**: Word of it reaches {who}, who sends what was promised.
 
+<a id="rest-hunger"></a>
+
+### rest.hunger
+
+Since v46. Pack **core** (`packs/text/mend-v46.json`).
+
+- **options**: Hunger gets you up before you are whole.
+
+<a id="rest-long"></a>
+
+### rest.long
+
+Since v46. Pack **core** (`packs/text/mend-v46.json`).
+
+- **options**: You rest a good while, and your wounds begin to close.
+
+<a id="rest-thirst"></a>
+
+### rest.thirst
+
+Since v46. Pack **core** (`packs/text/mend-v46.json`).
+
+- **options**: Thirst gets you up before you are whole.
+
 <a id="route-round"></a>
 
 ### route.round
@@ -2252,6 +2285,38 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
+
+<a id="save-for"></a>
+
+### save.for
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: The {name} is worth saving for: {left} more would buy it. Work, bounties and selling what you find all add up.
+
+<a id="save-ready"></a>
+
+### save.ready
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: you have saved enough for it
+
+<a id="save-status"></a>
+
+### save.status
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: Saving for the {name}: {have} of {price}.
+
+<a id="save-status-ready"></a>
+
+### save.status.ready
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: You have saved enough for the {name} ({price}). {who} sells it.
 
 <a id="shop-shut"></a>
 

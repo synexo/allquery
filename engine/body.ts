@@ -95,6 +95,8 @@ export interface Life {
   traps?: Record<string, 1>;
   /** Version 26: the person someone sent the player to (their name and room), shown as a way to go until they get there. */
   aim?: { name: string; at: string };
+  /** Version 46 (#101): a lasting thing seen in a shop and not yet affordable (its name, price, coin, the shop's room and keeper). */
+  saving?: { name: string; price: number; cur: string; at: string; who: string };
   /** Version 25: rooms the player saw a sign of a trap before entering (they are on their guard there). */
   signs?: Record<string, 1>;
   /** Facts of their own past they have discovered (backstory, home, kin). */

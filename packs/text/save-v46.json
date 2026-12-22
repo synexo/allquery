@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved.",
+  "entries": [
+    { "id": "save.for", "options": ["The {name} is worth saving for: {left} more would buy it. Work, bounties and selling what you find all add up."] },
+    { "id": "save.status", "options": ["Saving for the {name}: {have} of {price}."] },
+    { "id": "save.status.ready", "options": ["You have saved enough for the {name} ({price}). {who} sells it."] },
+    { "id": "save.ready", "options": ["you have saved enough for it"] }
+  ]
+}
