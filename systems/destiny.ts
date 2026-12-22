@@ -41,7 +41,7 @@ import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
-import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer } from './lore.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
@@ -953,7 +953,8 @@ function renownKinds(c: GameContext): Offer | null {
 // ------------------------------------------------------------------ version 44: artistry's road
 
 /** The player has a work of their own on this square. */
-const paintedHere = (c: GameContext, key: string) => madeWorks(c, key).some((w) => w.by === c.player.id);
+// version 47: a work the weather spoiled leaves room for another (#222)
+const paintedHere = (c: GameContext, key: string) => madeWorks(c, key).some((w) => w.by === c.player.id && !(c.version >= WEATHER_V && spoiledBy(c, key, w)));
 /** Kinds of thing kept back from making: what feeds, waters, lights, heals, arms or pays. */
 const KEEP = ['food', 'drink', 'light-source', 'weapon', 'armour', 'armor', 'cure', 'currency', 'container', 'vessel'];
 /** Settlements known or seen within a walk's reach (this region and the next), nearest first, but this one. */

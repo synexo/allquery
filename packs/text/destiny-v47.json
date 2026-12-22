@@ -116,6 +116,12 @@
       "options": [
         "You pledge {coin} to the people of {realm}: bread in the square on the day of the count. Your name carries further for it."
       ]
+    },
+    {
+      "id": "art.spoiled",
+      "options": [
+        "Word reaches you from {town}: the {weather} has spoiled the {form} you made there about {about}. Fine work stands up to the weather; a rough one does not."
+      ]
     }
   ]
 }

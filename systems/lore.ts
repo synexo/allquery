@@ -34,7 +34,8 @@ import { v5 } from '../engine/powerplay.js';
 import { recordDeed, rumoursAt } from '../engine/rumours.js';
 import { barrierHere, practise, recognised } from './identity.js';
 import { rulerNow, toppled } from './throne.js';
-import { seasonOfDay, worldDay } from '../engine/calendar.js';
+import { seasonOfDay, worldDay, WEATHER_BLOCK_MIN } from '../engine/calendar.js';
+import { realMsFor, worldMinutes } from '../engine/clock.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import { journalAdd } from '../engine/life.js';
 import { practise as practiseSkill, skillLevel } from '../engine/body.js';
@@ -199,7 +200,30 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
 }
-interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string; made?: string }
+interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string; made?: string; wv?: number }
+/**
+ * Version 47 (round 26, #222): the weather can spoil a work in the square. A mural, painting, garland or weaving that is
+ * neither fine nor named, made in a game at v47 or later (`wv` on the work), is spoiled by the first harsh weather over
+ * its region after the day it was made (a pure function of the seed's weather, the same for everyone who passes), and
+ * its maker hears of it wherever they are (`player.works`, told once). A setback drawn from the world, never a fight.
+ */
+export const WEATHER_V = 47, SPOIL_DAYS = 20;
+const WEATHERS = new Set(['mural', 'painting', 'garland', 'weaving']);
+const HARSH = new Set(['storm', 'dust-storm', 'squall', 'acid-drizzle', 'ashfall', 'omen-storm', 'sorcerous-gale', 'static-storm', 'glowstorm']);
+/** The weather that spoiled a work, and its day, if any has yet. */
+export function spoiledBy(c: GameContext, roomKey: string, w: Work): { weather: string; day: number } | undefined {
+  if (!w.wv || w.wv < WEATHER_V || w.name || (w.quality ?? 0) >= 2 || !WEATHERS.has(w.form)) return undefined;
+  const [x, y] = roomKey.split(',').map(Number) as [number, number], [rx, ry] = c.world.regionCoords(x, y);
+  const now = c.clock.now(), m0 = worldMinutes(now), last = Math.min(worldDay(now), w.day + SPOIL_DAYS);
+  for (let d = w.day + 1; d <= last; d++) for (let b = 0; b < 4; b++) {
+    const m = d * 1440 + b * WEATHER_BLOCK_MIN + 60;
+    if (m > m0) return undefined;
+    const W = c.calendar.weather(rx, ry, now + realMsFor(m - m0));
+    if (W && HARSH.has(W.id)) return { weather: W.id.replace(/-/g, ' '), day: d };
+  }
+  return undefined;
+}
+const spoiled = (c: GameContext, roomKey: string, w: Work) => c.version >= WEATHER_V && !!spoiledBy(c, roomKey, w);
 /** Works players made here (newest last). */
 export const madeWorks = (c: GameContext, key: string) => c.store.propsOf('works:' + key).filter(([k]) => k.startsWith('w:')).map(([k, v]) => ({ id: k.slice(2), ...(v as Work) }));
 const defaced = (c: GameContext, key: string, id: string) => !!c.store.prop('works:' + key, 'defaced:' + id);
@@ -251,7 +275,7 @@ function present(c: GameContext): Line[] {
     // version 44: what a work was made with ("a mosaic set with a shell")
     const of = (m: Work) => (c.version >= WORKS_V && m.made ? ' ' + m.made : '');
     // version 35: masterworks stay on show; other works, the newest two
-    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') });
+    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : spoiled(c, h.rm.key, m) ? (m.by === c.player.id ? 'The weather has spoiled the ' + m.form + ' you made here about ' + m.about + '.' : 'The weather has spoiled ' + c.nameOfPlayer(m.by) + '\'s ' + m.form + ' here.') : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') });
     for (const f of feastsAt(c, h.rx, h.ry)) if (f.day === today(c) % LORE_YEAR) out.push({ t: 'event', s: 'Today is ' + f.name + '. ' + f.rite });
   }
   return out;
@@ -483,7 +507,10 @@ function compose(c: GameContext, i: Intent): Line[] {
   const what = stuff ? (stuff.mass ? 'some ' : '') + stuff.name.replace(/^(the|a|an) /i, '') : undefined;
   if (stuff) c.transfer(stuff.id, c.invKey, 'works:' + h.rm.key + ':' + key);
   const madeOf = F?.made && what ? F.made.replace('{thing}', stuff!.mass ? what : an(what)) : undefined;
-  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: key, value: { form, about: chk.text, by: c.player.id, day: today(c), ...(q !== undefined ? { quality: q } : {}), ...(name ? { name } : {}), ...(madeOf ? { made: madeOf } : {}) } });
+  const wv = c.version >= WEATHER_V ? { wv: WEATHER_V } : {};
+  c.record({ op: 'set', id: 'works:' + h.rm.key, prop: key, value: { form, about: chk.text, by: c.player.id, day: today(c), ...(q !== undefined ? { quality: q } : {}), ...(name ? { name } : {}), ...(madeOf ? { made: madeOf } : {}), ...wv } });
+  // version 47: the maker keeps a note of where their works stand, to hear what the weather does to them
+  if (c.version >= WEATHER_V && WEATHERS.has(form) && !name && (q ?? 0) < 2) { const pw = ((c.player as { works?: string[][] }).works ??= []); pw.push([h.rm.key, key]); if (pw.length > 12) pw.shift(); }
   c.player.turn += 1;
   if (!q35) {
     recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
@@ -554,5 +581,24 @@ export const loreSystem: System = {
   actions: { legends, holidays: (c) => holidays(c), titles: (c) => titles(c), spread, compose, deface },
   present,
   picture,
+  tick: weatherTick,
 };
 void int;
+
+/** Version 47: word reaches the maker when the weather spoils a work of theirs (looked at every ten turns, told once). */
+function weatherTick(c: GameContext): Line[] {
+  const p = c.player as { works?: string[][] };
+  if (c.version < WEATHER_V || !p.works?.length || c.player.turn % 10) return [];
+  const out: Line[] = [];
+  p.works = p.works.filter(([room, key]) => {
+    const w = c.store.prop('works:' + room, key!) as Work | undefined;
+    if (!w) return false;
+    const by = spoiledBy(c, room!, w);
+    if (!by) return worldDay(c.clock.now()) <= w.day + SPOIL_DAYS;
+    const [x, y] = room!.split(',').map(Number) as [number, number], town = c.world.room(x, y, 0).settlement?.name ?? c.world.regionName(...c.world.regionCoords(x, y));
+    const words = c.registry.get<{ id: string; options: string[] }>('phrases', 'art.spoiled')?.options[0] ?? '';
+    out.push({ t: 'event', s: words.replace('{town}', town).replace('{weather}', by.weather).replace('{form}', w.form).replace('{about}', w.about) });
+    return false;
+  });
+  return out;
+}
