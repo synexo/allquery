@@ -677,8 +677,10 @@ export const CAMPAIGN_GAIN = 2;
 /** Version 44 (#107): how much more the player would bring to a choosing they stood at than the name they put forward
  * (0 when they haven't stood, or bring no more). Standing as the seat sees it unless given. */
 function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>, H: NonNullable<ReturnType<typeof honourOf>>, k: number, standing?: number): number {
-  const v = c.store.prop('throne:' + R.id, 'stand:' + k + ':' + c.player.id) as { score?: number } | undefined;
+  const v = c.store.prop('throne:' + R.id, 'stand:' + k + ':' + c.player.id) as { score?: number; pledged?: number } | undefined;
   if (!v) return 0;
+  // version 47: a pledge is not part of what the name brought (it is kept when the name goes forward again)
+  if (v.pledged) return Math.max(0, weightOf(c, R, H, standing ?? standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0) - (v.score ?? 0) + v.pledged);
   const now = weightOf(c, R, H, standing ?? standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0);
   return Math.max(0, now - (v.score ?? 0));
 }

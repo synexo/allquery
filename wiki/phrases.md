@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 299 entries. [All kinds](README.md).
+Kind `phrases`: 304 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 299 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 13 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 18 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -315,6 +315,11 @@ Kind `phrases`: 299 entries. [All kinds](README.md).
 | [rest.hunger](phrases.md#rest-hunger) |  | v46 |
 | [rest.long](phrases.md#rest-long) |  | v46 |
 | [rest.thirst](phrases.md#rest-thirst) |  | v46 |
+| [rival.close](phrases.md#rival-close) |  | v47 |
+| [rival.pledge](phrases.md#rival-pledge) |  | v47 |
+| [rival.pledged](phrases.md#rival-pledged) |  | v47 |
+| [rival.stronger](phrases.md#rival-stronger) |  | v47 |
+| [rival.weaker](phrases.md#rival-weaker) |  | v47 |
 | [route.round](phrases.md#route-round) |  | v45 |
 | [route.why.hazard](phrases.md#route-why-hazard) |  | v45 |
 | [route.why.land](phrases.md#route-why-land) |  | v45 |
@@ -2245,6 +2250,46 @@ Since v46. Pack **core** (`packs/text/mend-v46.json`).
 Since v46. Pack **core** (`packs/text/mend-v46.json`).
 
 - **options**: Thirst gets you up before you are whole.
+
+<a id="rival-close"></a>
+
+### rival.close
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {rival} stands against you, and it is close between you.
+
+<a id="rival-pledge"></a>
+
+### rival.pledge
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: A pledge of {coin} to the people of {realm} would add to your name, at a cost.
+
+<a id="rival-pledged"></a>
+
+### rival.pledged
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You pledge {coin} to the people of {realm}: bread in the square on the day of the count. Your name carries further for it.
+
+<a id="rival-stronger"></a>
+
+### rival.stronger
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {rival} stands against you, but your name carries more.
+
+<a id="rival-weaker"></a>
+
+### rival.weaker
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {rival} stands against you, and as things are the count would go their way.
 
 <a id="route-round"></a>
 
