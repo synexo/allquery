@@ -1032,6 +1032,8 @@ Read it all before changing anything. When you learn something the next session 
   turns. One marriage at a time (`ONE_WED_V` in systems/household.ts; honours' `propose` checks the household too).
 - **The realm climbed** (`CLIMB_V`, `climbed` and `backToRealm` in systems/quests.ts, generator v47): power's court line
   and its way back read the realm of the highest rank held, never the realm the player happens to stand in.
+- **Commissions** (`COMMISSION_V` in systems/lore.ts, generator v47): `commissionHere` is pure by town and day; the pay
+  is one-off by `commission <room> <day>`.
 - **Fame** (`FAME_V` in systems/identity.ts, generator v47): `fameHere` counts good deeds heard of and recognised here; a
   price that a keeper asks or pays should add `fameOp(c)` to the opinion it reads.
 - **Weather on works** (`WEATHER_V` in systems/lore.ts, generator v47): `spoiledBy` is pure (the seed's weather after the

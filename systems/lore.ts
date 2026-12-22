@@ -41,7 +41,8 @@ import { journalAdd } from '../engine/life.js';
 import { practise as practiseSkill, skillLevel } from '../engine/body.js';
 import { MASTER_SKILL, QUALITY_V, qualityOf } from '../engine/quality.js';
 import { an, cap, compass, list } from '../engine/text.js';
-import { call, spare } from '../engine/next.js';
+import { call, readyHooks, spare } from '../engine/next.js';
+import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
 import type { Actor, Thing } from '../engine/world.js';
 import type { Entry } from '../engine/packs.js';
 import { int, pick, stream } from '../engine/streams.js';
@@ -536,6 +537,44 @@ function compose(c: GameContext, i: Intent): Line[] {
     ...journalAdd(c, 'art', 'Made a ' + (q === 2 ? 'fine ' : '') + form + ' about ' + chk.text + '.')];
 }
 
+/**
+ * Version 47 (round 26, #225): craft brings commissions. Someone whose craft is COMMISSION_LEVEL or more, standing in a
+ * town square, is asked by the townsfolk for a work: the form is drawn by town and day (the `lore` stream, the same for
+ * everyone), and a work of that form made there that day is paid once (`faucet:commission`, more for a surer hand).
+ */
+export const COMMISSION_V = 47, COMMISSION_LEVEL = 3;
+export function commissionHere(c: GameContext): { form: string; about: string; coin: number; cur: string; why: string; town: string } | null {
+  if (c.version < COMMISSION_V) return null;
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (z !== 0 || !rm.settlement?.square || c.player.composedOn === today(c)) return null;
+  const level = skillLevel(c.registry, c.player, 'craft');
+  if (level < COMMISSION_LEVEL) return null;
+  const day = today(c), why = 'commission ' + rm.key + ' ' + day;
+  if (c.store.paidOnce('faucet:commission', playerAccount(c.player.id), why)) return null;
+  const forms = artForms(c).filter((f) => !f.needs);
+  if (!forms.length) return null;
+  const f = forms[int(stream(c.world.S, 'lore', rm.key, 'commission:' + day), 0, forms.length - 1)]!;
+  return { form: f.word, about: rm.settlement.name, coin: 6 + 4 * level, cur: localCurrency(c), why, town: rm.settlement.name };
+}
+/** compose, and the commission paid when the work made is the one asked for. */
+function composeFor(c: GameContext, i: Intent): Line[] {
+  const com = commissionHere(c), [x, y, z] = c.pos(), key = c.world.room(x, y, z).key, n = madeWorks(c, key).length;
+  const out = compose(c, i);
+  const w = com ? madeWorks(c, key) : [];
+  if (com && w.length > n && w[w.length - 1]!.form === com.form && w[w.length - 1]!.by === c.player.id) {
+    pay(c, 'faucet:commission', playerAccount(c.player.id), com.coin, com.cur, com.why, 'world');
+    out.push({ t: 'event', s: artPhrase(c, 'art.paid', { town: com.town, coin: money(com.coin, com.cur) }) });
+  }
+  return out;
+}
+// in a square, a commission asked of a sure hand is offered
+readyHooks.push((c) => {
+  const com = commissionHere(c);
+  if (!com) return null;
+  const cmd = 'compose ' + an(com.form) + ' about ' + com.about;
+  return { cmd, keep: true, say: artPhrase(c, 'art.commission', { town: com.town, coin: money(com.coin, com.cur), form: an(com.form), about: com.about }) + ' You could try: ' + cmd + '.' };
+});
+
 function deface(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('There is nothing here to deface.');
   const h = loreHere(c);
@@ -578,7 +617,7 @@ loreHooks.feast = isFeastOf;
 export const loreSystem: System = {
   id: 'lore',
   description: 'Named artifacts and their mysteries, legends and myths, first finders, planted rumours, art, feast days and titles (stage 5).',
-  actions: { legends, holidays: (c) => holidays(c), titles: (c) => titles(c), spread, compose, deface },
+  actions: { legends, holidays: (c) => holidays(c), titles: (c) => titles(c), spread, compose: composeFor, deface },
   present,
   picture,
   tick: weatherTick,

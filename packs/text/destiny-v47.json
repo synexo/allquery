@@ -136,6 +136,18 @@
       "options": [
         "{name} has heard what is said of you here, and asks less of you for it."
       ]
+    },
+    {
+      "id": "art.commission",
+      "options": [
+        "The people of {town} have heard of your hand, and would pay {coin} for {form} about {about} in their square today."
+      ]
+    },
+    {
+      "id": "art.paid",
+      "options": [
+        "The people of {town} pay you {coin} for it, as they promised."
+      ]
     }
   ]
 }

@@ -181,3 +181,27 @@ describe('version 47 (#222): the weather spoils a rough work, and its maker hear
     }
   });
 });
+
+describe('version 47 (#225): craft brings commissions', () => {
+  it('a sure hand in a square is asked for a work, the same for everyone that day, and paid once for making it', async () => {
+    const { COMMISSION_V, COMMISSION_LEVEL, commissionHere } = await import('../systems/lore.js');
+    const { readyHooks } = await import('../engine/next.js');
+    const { worthIn, localCurrency, playerAccount } = await import('../engine/economy.js');
+    expect(COMMISSION_V).toBe(47);
+    const { game, c } = inSquare('art47-commission');
+    if (c.version < COMMISSION_V) return;
+    expect(commissionHere(c)).toBeNull();
+    c.player.skills = { ...(c.player.skills ?? {}), craft: 4 * COMMISSION_LEVEL * COMMISSION_LEVEL };
+    const com = commissionHere(c)!;
+    expect(com).toBeTruthy();
+    const o = readyHooks.map((h) => h(c)).find((x) => x?.cmd.startsWith('compose'));
+    expect(o?.cmd).toBe('compose ' + (/^[aeiou]/.test(com.form) ? 'an ' : 'a ') + com.form + ' about ' + com.about);
+    const acct = playerAccount(c.player.id), cur = localCurrency(c), before = worthIn(c, acct, cur);
+    const t = text(game.command(o!.cmd));
+    expect(t).toContain('pay you');
+    expect(worthIn(c, acct, cur)).toBeGreaterThanOrEqual(before + com.coin);
+    expect(c.store.log.filter((d) => d.op === 'pay' && (d as { from?: string }).from === 'faucet:commission')).toHaveLength(1);
+    expect(commissionHere(c)).toBeNull();
+    expect(conservation(c.store.toJSON()).problems).toEqual([]);
+  });
+});
