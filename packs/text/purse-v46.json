@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held).",
+  "entries": [
+    { "id": "purse.told", "options": ["Your purse comes to {money} all told."] },
+    { "id": "purse.status", "options": ["Purse: {money} all told, other coin counted at what a changer here gives ({coins})."] }
+  ]
+}

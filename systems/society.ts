@@ -755,6 +755,8 @@ function faithOf(c: GameContext, home: { x: number; y: number }): string {
 export const MERCHANT_V = 31;
 const merchantPrice = (c: GameContext, goods: string): number => { const K = c.world.kindDef(goods); return Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 1.2)); };
 /** What the merchants here have left to sell, with the command to buy it (empty before version 31). */
+/** Version 46 (round 17, #99): a merchant's goods are said as theirs, passing through. */
+export const PASSING_V = 46;
 export function merchantWares(c: GameContext): Line[] {
   if (c.version < MERCHANT_V) return [];
   const out: Line[] = [], opts: string[] = [];
@@ -763,7 +765,8 @@ export function merchantWares(c: GameContext): Line[] {
     if (!j.goods || s.w.phase === 'robbed' || s.w.phase === 'home') continue;
     const left = c.travellers.goodsLeft(s.t, j.epoch);
     if (!left.length) continue;
-    out.push({ t: 'npc', s: s.t.name + ' has ' + left.length + ' ' + plural(j.goods, left.length) + ' to sell, at ' + money(merchantPrice(c, j.goods), localCurrency(c)) + ' each.' });
+    // version 46: said as someone passing through, so the goods aren't taken for a keeper's here
+    out.push({ t: 'npc', s: s.t.name + (c.version >= PASSING_V ? ', passing through,' : '') + ' has ' + left.length + ' ' + plural(j.goods, left.length) + ' to sell, at ' + money(merchantPrice(c, j.goods), localCurrency(c)) + ' each.' });
     opts.push('buy ' + j.goods);
   }
   if (opts.length) out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import type { GameContext } from '../engine/game.js';
 import { ensureLife, limits } from '../engine/life.js';
-import { REST_V } from '../systems/survival.js';
+import { MEND_V, REST_V } from '../systems/survival.js';
 import { CURE_V } from '../systems/earn.js';
 
 type G = ReturnType<typeof newGame>['game'];
@@ -25,7 +25,8 @@ describe('version 44: rest that says how you are', () => {
   it('gates at 44', () => { expect(REST_V).toBe(44); expect(CURE_V).toBe(44); });
 
   it('rest and sleep say your health, and a badly hurt waking says so', () => {
-    const { game, c, b } = start();
+    // version 46 mends in one rest (tests/mend46.test.ts); this is the one point a rest gave before it
+    const { game, c, b } = start(MEND_V - 1);
     b.hp = 2;
     expect(said(game, 'rest').map((l) => l.s).join(' ')).toMatch(/Health 3 of \d+\./);
     b.fatigue = 80; b.hp = 1;

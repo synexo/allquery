@@ -18,7 +18,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
-import { ensureLife, journalAdd, vowed } from '../engine/life.js';
+import { ensureLife, journalAdd, phraseOf, vowed } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { worldDay } from '../engine/calendar.js';
 import { QUALITY_PRICE, QUALITY_V } from '../engine/quality.js';
@@ -27,10 +27,10 @@ import { actorAccount, COIN_V, EXCHANGE, localCurrency, money, pay, playerAccoun
 export { EXCHANGE };
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
-import { cap, compass, list, step } from '../engine/text.js';
+import { cap, compass, fill, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
 import { v3 } from './survival.js';
-import { carriesLight, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
+import { call, carriesLight, nextHooks, NEXT_V, readyHooks, TRAVEL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
@@ -149,6 +149,22 @@ export function shopOpen(c: GameContext, a: Actor | null): ShopDef | null {
   if (!S || !a || c.version < OPEN_V) return S;
   return whereabouts(c.registry, a.person, c.phase()) === 'work' ? S : null;
 }
+/** Version 46 (round 17, #99): taps to see wares only where trade can happen (a keeper at work who will deal with you
+ * and no fine owed), and a keeper who won't deal says why. */
+export const TRADE_V = 46;
+/** Whether the person here keeps a shop and would trade with the player now. Reads only. */
+export function canTrade(c: GameContext, a: Actor | null): boolean {
+  if (!a || !shopOf(c, a) || whereabouts(c.registry, a.person, c.phase()) !== 'work' || opinion(c, a.id) <= -40) return false;
+  if (c.version < 4) return true;
+  const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+  return !(c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0);
+}
+/** Version 46: why someone won't deal with the player: their own feeling, or word of the player's deeds. */
+function wontDeal(c: GameContext, a: Actor): string {
+  if (c.version < TRADE_V) return a.name + ' won\'t deal with you.';
+  const own = (c.store.prop(a.id, 'opinion:' + c.player.id) as number | undefined) ?? 0;
+  return fill(phraseOf(c, own <= -20 ? 'trade.refused.own' : 'trade.refused.word') ?? '{name} won\'t deal with you.', { name: a.name });
+}
 
 function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] {
   if (!v3(c)) return say('There is nobody here to trade with.');
@@ -160,7 +176,7 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
     const shut = c.version >= OPEN_V ? c.registry.get<{ id: string; options: string[] }>('phrases', 'shop.shut')?.options[0] : undefined;
     return say((shut ?? S.lines.closed).replace('{name}', a.name));
   }
-  if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
+  if (opinion(c, a.id) <= -40) return say(wontDeal(c, a));
   if (c.version >= 4) {
     const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
     if (c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0) { const on = settleWay(c, R.faction); return [{ t: 'text', s: a.name + ' won\'t deal with you until you have paid your fine.' + (on.length ? '' : ' Type pay fine.') }, ...on]; }
@@ -174,7 +190,12 @@ function wares(c: GameContext): Line[] {
   const extra = c.version >= 5 ? buyHooks.flatMap((h) => h.wares?.(c) ?? []) : [];
   const at = atShop(c);
   // version 31: no shop, but a merchant selling here, or a stable: say so, without an "also" that follows nothing
-  if (Array.isArray(at) && c.version >= MERCHANT_V) { const m = merchantWares(c); return m.length || extra.length ? [...m, ...extra.map((l) => ({ ...l, s: l.s.replace(/ could also /, ' could ') }))] : at; }
+  if (Array.isArray(at) && c.version >= MERCHANT_V) {
+    const m = merchantWares(c);
+    // version 46: a keeper here who won't trade says so (and why) before what a merchant passing through sells
+    const keeper = c.version >= TRADE_V && !!shopOf(c, c.actorHere());
+    return m.length || extra.length ? [...(keeper ? at : []), ...m, ...extra.map((l) => ({ ...l, s: l.s.replace(/ could also /, ' could ') }))] : at;
+  }
   if (Array.isArray(at)) return extra.length ? extra : at;
   const { a, S, cur } = at;
   const offers = stock(c, a, S);
@@ -190,6 +211,13 @@ function wares(c: GameContext): Line[] {
     const have = new Set(c.inventory().map((o) => o.kind));
     const fit = (o: Offer) => c.version < TRAVEL_V || (!!tenderFor(c, o.price, cur) && !(have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')));
     const opts = [...(light ? [light] : []), ...[...offers].filter((o) => o !== light && fit(o)).sort((x, y) => x.price - y.price)].slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
+    // version 46 (#101): the cheapest lasting thing here not yet in reach is something to save for
+    const goal = c.version >= SAVE_V ? [...offers].filter((o) => o.price >= SAVE_MIN && !tenderFor(c, o.price, cur) && !have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')).sort((x, y) => x.price - y.price)[0] : undefined;
+    if (goal) {
+      const name = goal.name.replace(/^(?:an?|some) /, '');
+      c.player.saving = { name, price: goal.price, cur, at: c.key(), who: a.name };
+      out.push({ t: 'dim', s: fill(phraseOf(c, 'save.for') ?? 'The {name} would take {left} more.', { name, price: money(goal.price, cur), left: money(Math.max(1, goal.price - worthIn(c, playerAccount(c.player.id), cur)), cur) }) });
+    }
     if (opts.length) out.push({ t: 'suggest', s: 'You could try: ' + list(opts).replace(/ and ([^,]*)$/, ' or $1') + '.', opts });
   }
   return out.concat(extra);
@@ -236,6 +264,8 @@ function buy(c: GameContext, i: Intent): Line[] {
   const id = o.take();
   if (!id) { pay(c, actorAccount(a.id), playerAccount(c.player.id), tender.amount, tender.cur, 'refund ' + o.kind); return say('Someone else got there first.'); }
   c.player.last = id;
+  // version 46: the thing saved for, bought, is no longer saved for
+  if (c.player.saving && o.name.replace(/^(?:an?|some) /, '') === c.player.saving.name) delete c.player.saving;
   practise(c.registry, c.player, 'trade');
   if (opinion(c, a.id) < 20) like(c, a.id, 1);
   const tax = c.version >= 4 ? tariff(c, o.price, tender.cur) : 0;
@@ -368,9 +398,74 @@ nextHooks.push((c) => {
   return { cmd, keep: true, say: a.name.split(/[ ,]/)[0] + ' sells ' + o.name + ' for ' + money(o.price, cur) + ', and you have no light of your own after dark. You could try: ' + cmd + '.' };
 });
 
+/** Version 46 (round 17, #101): beside a keeper who would buy something carried that the player has no use for (loot:
+ * a hide, a servo, a watch), selling it is offered, the best price first (round 17 sold nothing in 5,000 turns). */
+export const SELL_V = 46, SELL_MIN = 3;
+/** Version 46 (#101): a lasting thing worth SAVE_MIN or more, seen in a shop and not yet affordable, is remembered
+ * (`player.saving`); status says how far off it is, and back at that shop with enough, buying it is offered. */
+export const SAVE_V = 46, SAVE_MIN = 40;
+/** The thing saved for and how much of its price the player has, or null. Reads only. */
+export function savingFor(c: GameContext): { name: string; price: number; cur: string; have: number; at: string; who: string } | null {
+  const s = c.version >= SAVE_V ? c.player.saving : undefined;
+  return s ? { ...s, have: worthIn(c, playerAccount(c.player.id), s.cur) } : null;
+}
+/** What the keeper here would pay for a thing now, or null if they wouldn't buy it. Reads only. */
+export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): number | null {
+  if (c.version >= 6 && sellHooks.some((h) => h(c, o))) return null;
+  if (o.tags.includes('currency')) return null;
+  const never = (t: string) => NEVER_SOLD.has(t) && !(t === 'remains' && c.version >= 9 && S.buys.includes('remains'));
+  if (o.tags.some(never)) return null;
+  let margin = 1;
+  if (!o.tags.some((t) => S.buys.includes(t))) {
+    let m: number | null = null;
+    if (c.version >= 9) for (const h of wantHooks) if ((m = h(c, a, o)) !== null) break;
+    if (m === null) return null;
+    margin = m;
+  }
+  const K = c.world.kindDef(o.kind), bonus = skillLevel(c.registry, c.player, 'trade');
+  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
+  const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
+  const cur = localCurrency(c, a.genre), acct = actorAccount(a.id);
+  const till = c.store.balance(acct, cur) + (c.store.paidOnce('faucet:float', acct, 'float week ' + weekOf(c)) ? 0 : S.float);
+  return price > 0 && price <= till ? price : null;
+}
+/** Loot: carried, not worn or wielded, and nothing a player keeps for use (food, drink, a light, a cure, a tool, a weapon
+ * or armour, something with writing, a key, freight). */
+function loot(c: GameContext, o: Thing): boolean {
+  const K = c.world.kindDef(o.kind), e = c.player.equipped;
+  if (e?.wield === o.id || e?.worn?.includes(o.id)) return false;
+  if (K.nourish || K.weapon || K.armour || K.lock || K.writing) return false;
+  return !o.tags.some((t) => ['food', 'drink', 'light-source', 'torch', 'cure', 'medicine', 'tool', 'key', 'freight', 'vessel', 'container', 'quest', 'mount'].includes(t));
+}
+nextHooks.push((c) => {
+  if (c.version < SELL_V) return null;
+  const a = c.actorHere(), S = a && shopOf(c, a);
+  if (!a || !S || !canTrade(c, a)) return null;
+  let best: { o: Thing; p: number } | null = null;
+  // (a name the words of another verb take, "sell crate", is not offered as a sale)
+  const asSale = (cmd: string) => { const p = c.parser.parse(cmd)[0]; return !!p && !('error' in p) && p.verb === 'sell'; };
+  for (const o of c.inventory()) {
+    if (!loot(c, o) || !asSale('sell ' + call(c, o))) continue;
+    const p = sellPrice(c, a, S, o);
+    if (p !== null && p >= SELL_MIN && (!best || p > best.p)) best = { o, p };
+  }
+  if (!best) return null;
+  return { cmd: 'sell ' + call(c, best.o), note: 'for ' + money(best.p, localCurrency(c, a.genre)) };
+});
+
 // version 33: someone who keeps a shop: seeing the wares is a natural next move (engine/next.ts)
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const a = c.actorHere();
-  return a && shopOpen(c, a) ? { cmd: 'wares' } : null;
+  // version 46: only where the keeper would trade now
+  return a && shopOf(c, a) && (c.version < TRADE_V || canTrade(c, a)) ? { cmd: 'wares' } : null;
+});
+
+// version 46 (#101): back at the shop with enough saved, the thing saved for is the next step
+readyHooks.push((c) => {
+  const s = savingFor(c);
+  if (!s || s.have < s.price || s.at !== c.key()) return null;
+  const a = c.actorHere();
+  return a && a.name === s.who && canTrade(c, a) ? { cmd: 'buy ' + s.name, note: phraseOf(c, 'save.ready') ?? 'you have saved enough' } : null;
 });

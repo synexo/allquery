@@ -70,6 +70,7 @@ export function agree(s: string): string {
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
 import { clampBody, GRAVE_V, limits, ownGrave, REVIVE_V, stats as lifeStats } from './life.js';
+import { playerAccount, purseTold, PURSE_V } from './economy.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -164,6 +165,10 @@ export const FOLLOW_V = 28;
 /** Names of the people walking with the player now. A hook must only read. */
 export const followHooks: ((c: GameContext) => string[])[] = [];
 const followersOf = (c: GameContext): string[] => followHooks.flatMap((h) => h(c));
+/** Version 46 (round 16, #125): people who began walking with the player this turn. The picture's words say they are
+ * here, not that they walk beside you, since the words that find them come after the picture. A hook must only read. */
+export const JOINED_V = 46;
+export const joinHooks: ((c: GameContext) => string[])[] = [];
 /** Version 28: on foot, travel to walks several steps toward a place in one go, stopping when something happens. */
 export const WALK_V = 28;
 /** Version 28: what systems add to a room's description is a second paragraph. */
@@ -874,6 +879,8 @@ export function createGame(save: Save, opts: GameOptions) {
       if (p.meta) { out.push({ t: 'meta', s: p.verb, arg: p.text.trim().split(/\s+/).join('-') }); continue; }
       const hp0 = player.body?.hp;
       const self0 = version >= FIT_V && player.body ? selfNow() : null;
+      // version 46: the purse, to say it when the turn changes it
+      const purse0 = version >= PURSE_V ? JSON.stringify(ctx.store.purse(playerAccount(player.id))) : null;
       noteBefore(ctx);
       deaths0 = player.deaths ?? 0;
       const res = act(p);
@@ -894,6 +901,8 @@ export function createGame(save: Save, opts: GameOptions) {
       if (hp0 !== undefined && hp1 !== undefined && hp1 < hp0 && hp1 > 0 && !out.some((l) => /\bHealth \d+ of \d+/.test(l.s))) out.push({ t: 'dim', s: 'Health ' + hp1 + ' of ' + limits(ctx).hp + (hp1 * 4 <= limits(ctx).hp ? '. You are badly hurt: rest, eat or find healing.' : '.') });
       // version 30: a stat or the most health you hold never changes without a word
       if (self0 && player.body) out.push(...selfChanged(self0, selfNow(), out));
+      // version 46 (round 17, #100): a purse that changed is said, as one sum (round 17 showed it on turn 13 and never again)
+      if (purse0 !== null && purse0 !== JSON.stringify(ctx.store.purse(playerAccount(player.id))) && !out.some((l) => /\ball told\b/.test(String(l.s ?? '')))) out.push({ t: 'dim', s: purseTold(ctx) });
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
       // version 42: nothing typed after a death in the same go is carried out, and no tap offered before it stands
       if (diedNow()) { staleBeforeDeath(out); break; }
@@ -988,7 +997,11 @@ export function createGame(save: Save, opts: GameOptions) {
     const others = version >= 7 ? opts.peers?.here() ?? [] : [];
     if (others.length) s += ' ' + list(others.map((p) => p.name)) + (others.length > 1 ? ' stand' : ' stands') + ' with you.';
     const walking = version >= FOLLOW_V && lightHere() !== 'dark' ? followersOf(ctx) : [];
-    if (walking.length) s += ' ' + list(walking) + (walking.length > 1 ? ' walk' : ' walks') + ' beside you.';
+    // version 46: someone found this turn is here; the words that find them come after the picture
+    const joined = version >= JOINED_V ? new Set(joinHooks.flatMap((h) => h(ctx))) : new Set<string>();
+    const met = walking.filter((n) => joined.has(n)), along = walking.filter((n) => !joined.has(n));
+    if (along.length) s += ' ' + list(along) + (along.length > 1 ? ' walk' : ' walks') + ' beside you.';
+    if (met.length) s += ' ' + list(met) + (met.length > 1 ? ' are' : ' is') + ' here.';
     // version 30: the creatures drawn are named too
     if (version >= FIT_V && rm.v >= 4 && lightHere() !== 'dark') {
       const cs = creatures.creaturesAt(x, y, z, clock.now()), ks = cs.map((k) => k.def.word);

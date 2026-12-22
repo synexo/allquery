@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 273 entries. [All kinds](README.md).
+Kind `phrases`: 285 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -42,10 +42,12 @@ Kind `phrases`: 273 entries. [All kinds](README.md).
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/purse-v46.json` | v46 | 2 | Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
@@ -55,15 +57,18 @@ Kind `phrases`: 273 entries. [All kinds](README.md).
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
+| `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
+| `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
+| `packs/text/woke-v46.json` | v46 | 1 | Version 46: woken after a death somewhere other than the place the death's own words name. death.elsewhere: true wherever you wake; the room's words that follow say where. |
 
 ## Fields
 
@@ -143,6 +148,7 @@ Kind `phrases`: 273 entries. [All kinds](README.md).
 | [court.work](phrases.md#court-work) |  | v46 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
 | [destiny.after](phrases.md#destiny-after) |  | v45 |
 | [destiny.all](phrases.md#destiny-all) |  | v45 |
@@ -282,12 +288,17 @@ Kind `phrases`: 273 entries. [All kinds](README.md).
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
+| [purse.status](phrases.md#purse-status) |  | v46 |
+| [purse.told](phrases.md#purse-told) |  | v46 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
 | [quest.crowd](phrases.md#quest-crowd) |  | v45 |
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
 | [quest.word](phrases.md#quest-word) |  | v44 |
+| [rest.hunger](phrases.md#rest-hunger) |  | v46 |
+| [rest.long](phrases.md#rest-long) |  | v46 |
+| [rest.thirst](phrases.md#rest-thirst) |  | v46 |
 | [route.round](phrases.md#route-round) |  | v45 |
 | [route.why.hazard](phrases.md#route-why-hazard) |  | v45 |
 | [route.why.land](phrases.md#route-why-land) |  | v45 |
@@ -309,6 +320,10 @@ Kind `phrases`: 273 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [save.for](phrases.md#save-for) |  | v46 |
+| [save.ready](phrases.md#save-ready) |  | v46 |
+| [save.status](phrases.md#save-status) |  | v46 |
+| [save.status.ready](phrases.md#save-status-ready) |  | v46 |
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
@@ -320,6 +335,8 @@ Kind `phrases`: 273 entries. [All kinds](README.md).
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
 | [town.music](phrases.md#town-music) |  | v28 |
+| [trade.refused.own](phrases.md#trade-refused-own) |  | v46 |
+| [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
@@ -892,6 +909,14 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="death-elsewhere"></a>
+
+### death.elsewhere
+
+Since v46. Pack **core** (`packs/text/woke-v46.json`).
+
+- **options**: Darkness, then cold air on your face. You come back to life alone, on bare ground, with nothing in your hands.
 
 <a id="death-skill"></a>
 
@@ -2005,6 +2030,22 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: It is night, and no stars show through the cloud.
 
+<a id="purse-status"></a>
+
+### purse.status
+
+Since v46. Pack **core** (`packs/text/purse-v46.json`).
+
+- **options**: Purse: {money} all told, other coin counted at what a changer here gives ({coins}).
+
+<a id="purse-told"></a>
+
+### purse.told
+
+Since v46. Pack **core** (`packs/text/purse-v46.json`).
+
+- **options**: Your purse comes to {money} all told.
+
 <a id="quest-busy"></a>
 
 ### quest.busy
@@ -2052,6 +2093,30 @@ Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
 Since v44. Pack **core** (`packs/text/here-v44.json`).
 
 - **options**: Word of it reaches {who}, who sends what was promised.
+
+<a id="rest-hunger"></a>
+
+### rest.hunger
+
+Since v46. Pack **core** (`packs/text/mend-v46.json`).
+
+- **options**: Hunger gets you up before you are whole.
+
+<a id="rest-long"></a>
+
+### rest.long
+
+Since v46. Pack **core** (`packs/text/mend-v46.json`).
+
+- **options**: You rest a good while, and your wounds begin to close.
+
+<a id="rest-thirst"></a>
+
+### rest.thirst
+
+Since v46. Pack **core** (`packs/text/mend-v46.json`).
+
+- **options**: Thirst gets you up before you are whole.
 
 <a id="route-round"></a>
 
@@ -2221,6 +2286,38 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
 
+<a id="save-for"></a>
+
+### save.for
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: The {name} is worth saving for: {left} more would buy it. Work, bounties and selling what you find all add up.
+
+<a id="save-ready"></a>
+
+### save.ready
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: you have saved enough for it
+
+<a id="save-status"></a>
+
+### save.status
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: Saving for the {name}: {have} of {price}.
+
+<a id="save-status-ready"></a>
+
+### save.status.ready
+
+Since v46. Pack **core** (`packs/text/save-v46.json`).
+
+- **options**: You have saved enough for the {name} ({price}). {who} sells it.
+
 <a id="shop-shut"></a>
 
 ### shop.shut
@@ -2308,6 +2405,22 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: As the light goes, you hear {music}.
+
+<a id="trade-refused-own"></a>
+
+### trade.refused.own
+
+Since v46. Pack **core** (`packs/text/trade-v46.json`).
+
+- **options**: {name} won't deal with you after how you treated them. A gift might change their mind.
+
+<a id="trade-refused-word"></a>
+
+### trade.refused.word
+
+Since v46. Pack **core** (`packs/text/trade-v46.json`).
+
+- **options**: {name} won't deal with you: word of what you have done has reached them here. A gift might change their mind.
 
 <a id="trap-sign"></a>
 
