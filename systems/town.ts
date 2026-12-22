@@ -26,6 +26,7 @@ import { whereabouts } from '../engine/schedule.js';
 import { actorAccount, COIN_V, EXCHANGE, localCurrency, money, pay, playerAccount, prices, scarcity, worth, worthIn } from '../engine/economy.js';
 export { EXCHANGE };
 import { like, opinion, opinionWord } from '../engine/opinion.js';
+import { fameOp } from './identity.js';
 import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, fill, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
@@ -85,7 +86,7 @@ interface Offer { kind: string; K: KindDef; tags: string[]; price: number; take:
 /** What the shop has for sale this week: its own stock, then what people sold it. */
 export function stock(c: GameContext, a: Actor, S: ShopDef): Offer[] {
   const [x, y] = a.id.slice(6).split(',').map(Number) as [number, number];
-  const v = c.world.regionOf(x, y).v, week = weekOf(c), op = opinion(c, a.id);
+  const v = c.world.regionOf(x, y).v, week = weekOf(c), op = opinion(c, a.id) + fameOp(c);
   // a shop keeps what belongs in its world: no gadgets in a fantasy town, no spells in the wasteland
   const shuns = a.genre === 'high-fantasy' ? ['tech'] : a.genre === 'post-apocalypse' ? ['magic'] : c.registry.get<GenreDef>('genres', a.genre ?? '')?.shuns ?? [];
   const sells = (K: KindDef) => K.portable && (K.tags ?? []).some((t) => S.sells.includes(t)) && !(K.tags ?? []).some((t) => NEVER_SOLD.has(t) || shuns.includes(t));
@@ -203,6 +204,8 @@ function wares(c: GameContext): Line[] {
   const { a, S, cur } = at;
   const offers = stock(c, a, S);
   const out: Line[] = [{ t: 'npc', s: S.lines.open.replace('{name}', a.name) }];
+  // version 47 (#225): a keeper who has heard of you asks less, and says why
+  if (fameOp(c)) { const f = c.registry.get<{ id: string; options: string[] }>('phrases', 'fame.price')?.options[0]; if (f) out.push({ t: 'dim', s: f.replace('{name}', a.name) }); }
   if (!offers.length) out.push({ t: 'text', s: 'The shelves are bare this week.' });
   for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
@@ -297,7 +300,7 @@ function sell(c: GameContext, i: Intent): Line[] {
     margin = m;
   }
   const bonus = skillLevel(c.registry, c.player, 'trade');
-  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2 + fameOp(c));
   // version 35: better made things fetch more (engine/quality.ts)
   const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
   const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
@@ -425,7 +428,7 @@ export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): numbe
     margin = m;
   }
   const K = c.world.kindDef(o.kind), bonus = skillLevel(c.registry, c.player, 'trade');
-  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2);
+  const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2 + fameOp(c));
   const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
   const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
   const cur = localCurrency(c, a.genre), acct = actorAccount(a.id);

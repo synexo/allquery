@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 305 entries. [All kinds](README.md).
+Kind `phrases`: 307 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 305 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 19 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 21 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -194,6 +194,8 @@ Kind `phrases`: 305 entries. [All kinds](README.md).
 | [door.take](phrases.md#door-take) |  | v44 |
 | [door.toward](phrases.md#door-toward) |  | v44 |
 | [door.unlock](phrases.md#door-unlock) |  | v44 |
+| [fame.greet](phrases.md#fame-greet) |  | v47 |
+| [fame.price](phrases.md#fame-price) |  | v47 |
 | [fight.ambush](phrases.md#fight-ambush) |  | v39 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.hurt.near](phrases.md#fight-hurt-near) |  | v44 |
@@ -1283,6 +1285,22 @@ Since v44. Pack **core** (`packs/text/doors-v44.json`).
 Since v44. Pack **core** (`packs/text/doors-v44.json`).
 
 - **options**: You have the key to the {door}. You could try: {cmd}.
+
+<a id="fame-greet"></a>
+
+### fame.greet
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: I know you by what they say of you here. Welcome, and sit., So you are the one people talk about. You are welcome here., We have heard what you did. Come in, come in.
+
+<a id="fame-price"></a>
+
+### fame.price
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {name} has heard what is said of you here, and asks less of you for it.
 
 <a id="fight-ambush"></a>
 
