@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 235 entries. [All kinds](README.md).
+Kind `phrases`: 236 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,7 @@ Kind `phrases`: 235 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
+| `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
@@ -160,6 +161,7 @@ Kind `phrases`: 235 entries. [All kinds](README.md).
 | [fit.trees](phrases.md#fit-trees) |  | v30 |
 | [fit.warm](phrases.md#fit-warm) |  | v31 |
 | [follow.light](phrases.md#follow-light) |  | v28 |
+| [follow.night](phrases.md#follow-night) |  | v46 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
@@ -1011,6 +1013,14 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: {who} is with you, holding up a lantern against the dark.
+
+<a id="follow-night"></a>
+
+### follow.night
+
+Since v46. Pack **core** (`packs/text/led-v46.json`).
+
+- **options**: {who} carries a light, so the dark needn't stop you.
 
 <a id="front-in"></a>
 
