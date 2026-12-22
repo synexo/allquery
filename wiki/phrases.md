@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 232 entries. [All kinds](README.md).
+Kind `phrases`: 233 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,6 +19,7 @@ Kind `phrases`: 232 entries. [All kinds](README.md).
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
+| `packs/text/destiny-v46.json` | v46 | 1 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -97,6 +98,7 @@ Kind `phrases`: 232 entries. [All kinds](README.md).
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
+| [court.way](phrases.md#court-way) |  | v46 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
@@ -511,6 +513,14 @@ Since v44. Pack **core** (`packs/text/captive-v44.json`).
 Since v44. Pack **core** (`packs/text/destiny-v44.json`).
 
 - **options**: The way to the court of {realm} isn't getting any shorter from here, so I'll stop pointing you there for now. Needs met nearby still count as service.
+
+<a id="court-way"></a>
+
+### court.way
+
+Since v46. Pack **core** (`packs/text/destiny-v46.json`).
+
+- **options**: It is {far} to the {dir}.
 
 <a id="dark-shapes"></a>
 

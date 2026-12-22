@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46 (round 25 #198, round 18 #152 and #165): how far the one courted is, and the words of power and artistry that keep their climbs going.",
+  "entries": [
+    { "id": "court.way", "options": ["It is {far} to the {dir}."] }
+  ]
+}

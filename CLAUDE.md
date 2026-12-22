@@ -1014,6 +1014,8 @@ Read it all before changing anything. When you learn something the next session 
 - **Households** (`HEARTH_V` in systems/household.ts): word from home every `VISIT_DAYS` away is a `visit` call (the
   same call, walk hook and offer as a birth); `cameHome` plays it as a scene, and so does coming home after `SCENE_DAYS`.
   Courting reads `regard` (the person's own feeling, never lowered by the realm's view of deeds), never `opinion`.
+- **Courtship in legs** (`LEGS_V`, generator v46): `courtedTown` is a walk hook while a courtship is under way, and
+  `toCourted` offers `travel to <town>` from afar (more than `COURT_NEAR` rooms off, on any day).
 
 ## How the world works (generator v45: jobs out of reach, carried jobs shown)
 
