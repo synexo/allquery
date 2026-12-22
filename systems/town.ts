@@ -29,7 +29,8 @@ import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
 import { cap, compass, fill, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
-import { v3 } from './survival.js';
+import { v3, savingFor, SAVE_V, SAVE_MIN } from './survival.js';
+export { savingFor, SAVE_V, SAVE_MIN };
 import { call, carriesLight, nextHooks, NEXT_V, readyHooks, TRAVEL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -401,14 +402,6 @@ nextHooks.push((c) => {
 /** Version 46 (round 17, #101): beside a keeper who would buy something carried that the player has no use for (loot:
  * a hide, a servo, a watch), selling it is offered, the best price first (round 17 sold nothing in 5,000 turns). */
 export const SELL_V = 46, SELL_MIN = 3;
-/** Version 46 (#101): a lasting thing worth SAVE_MIN or more, seen in a shop and not yet affordable, is remembered
- * (`player.saving`); status says how far off it is, and back at that shop with enough, buying it is offered. */
-export const SAVE_V = 46, SAVE_MIN = 40;
-/** The thing saved for and how much of its price the player has, or null. Reads only. */
-export function savingFor(c: GameContext): { name: string; price: number; cur: string; have: number; at: string; who: string } | null {
-  const s = c.version >= SAVE_V ? c.player.saving : undefined;
-  return s ? { ...s, have: worthIn(c, playerAccount(c.player.id), s.cur) } : null;
-}
 /** What the keeper here would pay for a thing now, or null if they wouldn't buy it. Reads only. */
 export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): number | null {
   if (c.version >= 6 && sellHooks.some((h) => h(c, o))) return null;
