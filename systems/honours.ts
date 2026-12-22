@@ -221,6 +221,8 @@ function propose(c: GameContext): Line[] {
   if (H.succession !== 'heredity') return say('Rulers of ' + R.name + ' are chosen, not born. Stand for election instead.');
   const p = me(c);
   if (p.wed) return say('You are already promised.');
+  // version 47 (#222): one marriage: someone married in a household is not free to wed an heir
+  if (c.version >= 47 && (c.player as { household?: { spouse?: unknown } }).household?.spouse) return say('You are married already. Your heart is spoken for.');
   const r = rulerNow(c, R);
   if (r.vacant) return say('The court is in mourning. Nobody will talk of weddings now.');
   if (r.player === c.player.id || r.consort === c.player.id) return say('You rule here already.');

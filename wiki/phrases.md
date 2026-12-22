@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 285 entries. [All kinds](README.md).
+Kind `phrases`: 288 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,6 +22,7 @@ Kind `phrases`: 285 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
+| `packs/text/destiny-v47.json` | v47 | 3 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -137,6 +138,9 @@ Kind `phrases`: 285 entries. [All kinds](README.md).
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
+| [beat.asked](phrases.md#beat-asked) |  | v47 |
+| [beat.road](phrases.md#beat-road) |  | v47 |
+| [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.far](phrases.md#court-far) |  | v44 |
@@ -821,6 +825,30 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v43. Pack **core** (`packs/text/return-v43.json`).
 
 - **options**: {who} is here, and you have what they asked for. You could try: {cmd}.
+
+<a id="beat-asked"></a>
+
+### beat.asked
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {who} has heard that you mean to {goal}, and asks how it goes. Next for you: {next}., {who} looks at you a while. "They say you mean to {goal}. Is it true?" Next for you: {next}., {who} wishes you well in it, if you truly mean to {goal}. Next for you: {next}.
+
+<a id="beat-road"></a>
+
+### beat.road
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Between one place and the next, you turn your aim over: to {goal}. Next: {next}., You stop a moment and look back at how far you have come toward your aim, to {goal}. Next: {next}., Your aim is still to {goal}. Next: {next}.
+
+<a id="beat-spouse"></a>
+
+### beat.spouse
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You think of {spouse}, who would want to hear how it goes. Next: {next}.
 
 <a id="bounty-any"></a>
 

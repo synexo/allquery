@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (round 26 #222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count.",
+  "entries": [
+    { "id": "beat.asked", "options": ["{who} has heard that you mean to {goal}, and asks how it goes. Next for you: {next}.", "{who} looks at you a while. \"They say you mean to {goal}. Is it true?\" Next for you: {next}.", "{who} wishes you well in it, if you truly mean to {goal}. Next for you: {next}."] },
+    { "id": "beat.road", "options": ["Between one place and the next, you turn your aim over: to {goal}. Next: {next}.", "You stop a moment and look back at how far you have come toward your aim, to {goal}. Next: {next}.", "Your aim is still to {goal}. Next: {next}."] },
+    { "id": "beat.spouse", "options": ["You think of {spouse}, who would want to hear how it goes. Next: {next}."] }
+  ]
+}

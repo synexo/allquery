@@ -141,3 +141,24 @@ describe('version 46: the way back to the one courted, in legs (#198)', () => {
     expect(offerFor(c, 'lineage')).toBeNull();
   });
 });
+
+describe('version 47: a destiny spoken of between its steps, and one marriage (#222)', () => {
+  it('after a while with no step, the destiny comes up with its next step; and an heir\'s spouse courts nobody', async () => {
+    const { BEATS_V, BEAT_TURNS } = await import('../systems/destiny.js');
+    expect(BEATS_V).toBe(47);
+    const { game } = newGame('d47-beat');
+    play(game, ['look', 'hints off', 'destiny artistry']);
+    const c = ctx(game);
+    expect(c.version).toBeGreaterThanOrEqual(BEATS_V);
+    let said = '';
+    for (let i = 0; i < BEAT_TURNS + 5 && !said; i++) { const t = play(game, ['wait']).join('\n'); if (/(mean to|your aim)[^\n]*make a named masterwork[^\n]*Next/i.test(t)) said = t; }
+    expect(said).toMatch(/Next( for you)?: /);
+    // one marriage
+    (c.player as { wed?: unknown }).wed = { realm: 'x', n: 1 };
+    const { game: g2 } = newGame('d47-wed', { startInTown: true });
+    play(g2, ['look']);
+    const c2 = ctx(g2);
+    (c2.player as { wed?: unknown }).wed = { realm: 'x', n: 1 };
+    if (c2.actorHere()?.person) expect(play(g2, ['woo']).join('\n')).toContain('wed to an heir');
+  });
+});

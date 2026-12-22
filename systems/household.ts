@@ -61,6 +61,8 @@ export const HOME_V = 44;
  * home (a `visit` call) and the way home is offered; coming home, with word or after SCENE_DAYS away, is a small scene
  * of its own, told by the youngest child's age. The wedding says when a child is due. */
 export const HEARTH_V = 45, VISIT_DAYS = 3, SCENE_DAYS = 2;
+/** Version 47 (round 26, #222): one marriage, so two destinies' facts never contradict (a royal consort married a priest). */
+export const ONE_WED_V = 47;
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const phrase = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
@@ -123,6 +125,8 @@ function woo(c: GameContext): Line[] {
   const a = personHere(c);
   if (!a) return say('There is nobody here to woo.');
   if (spouse(c)) return say('You are married. Your heart is spoken for.');
+  // version 47 (#222): one marriage, whichever way it was made: a player wed to a realm's heir courts nobody else
+  if (c.version >= ONE_WED_V && (c.player as { wed?: unknown }).wed) return say('You are wed to an heir to a throne. Your heart is spoken for.');
   const no = whyNot(c, a);
   if (no) return say(no);
   const h = me(c), w = ((h.wooed ??= {})[a.id] ??= { days: 0, last: -1 });
@@ -147,6 +151,7 @@ function marry(c: GameContext): Line[] {
   const a = personHere(c);
   if (!a) return say('There is nobody here to marry.');
   if (spouse(c)) return say('You are married already.');
+  if (c.version >= ONE_WED_V && (c.player as { wed?: unknown }).wed) return say('You are wed to an heir to a throne already.');
   const no = whyNot(c, a);
   if (no) return say(no);
   const w = me(c).wooed?.[a.id];

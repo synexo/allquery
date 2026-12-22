@@ -1037,6 +1037,33 @@ nextHooks.unshift((c) => {
 // destiny (craft 6 used to end the offers)
 nextHooks.push((c) => (c.version >= CHOOSE_V && ((c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0)) > 0 ? workOffer(c) : null));
 
+/** Version 47 (round 26, #222): a destiny went 437 turns between story beats. After BEAT_TURNS turns with no step and no
+ * beat, the destiny is spoken of: someone here asks about it, or the one you married comes to mind, or you turn it over
+ * on the road; each says the next step and what it asks, so the aim is never lost in the middle. */
+export const BEATS_V = 47, BEAT_TURNS = 40;
+function beat(c: GameContext): Line[] {
+  const s = me(c) as DestinyState & { beat?: number; beats?: number }, id = aimOf(c), t = c.player.turn ?? 0;
+  if (!id || s.reached?.[id] !== undefined) return [];
+  const { steps, goal } = stepsFor(c.version)[id], m = s.marks[id] ?? {};
+  const next = steps.find((x) => m[x.id] === undefined);
+  if (!next) return [];
+  const last = Math.max(s.chose ?? 0, s.beat ?? 0, ...Object.values(m));
+  if (t - last < BEAT_TURNS) return [];
+  const b = c.player.body;
+  if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return [];
+  s.beat = t; s.beats = (s.beats ?? 0) + 1;
+  const a = c.actorHere(), wed = (c.player as { household?: Household }).household?.spouse;
+  const what = wordOf(c, id, next) + nextAsk(c, id);
+  const pick = (k: string, fill: Record<string, string>) => {
+    const o = c.registry.get<{ id: string; options: string[] }>('phrases', k)?.options ?? [''];
+    return Object.entries(fill).reduce((x, [kk, v]) => x.split('{' + kk + '}').join(v), o[(s.beats ?? 0) % o.length]!);
+  };
+  const said = a?.person && c.lightHere() !== 'dark' ? pick('beat.asked', { who: cap(a.name.split(/[ ,]/)[0]!), goal, next: what })
+    : wed && (s.beats ?? 0) % 3 === 0 ? pick('beat.spouse', { spouse: wed.name, next: what })
+    : pick('beat.road', { goal, next: what });
+  return [{ t: 'event', s: said }];
+}
+
 /** What a destiny offers toward its next step now (for tests). */
 export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
 
@@ -1044,5 +1071,5 @@ export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
   actions: { destiny },
-  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : [])] : []),
+  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : [])] : []),
 };
