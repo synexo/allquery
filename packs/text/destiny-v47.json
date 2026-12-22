@@ -86,6 +86,36 @@
       "options": [
         "Nobody here brings you a quarrel to settle. Those of rank are asked in the towns of their realm, by day."
       ]
+    },
+    {
+      "id": "rival.stronger",
+      "options": [
+        "{rival} stands against you, but your name carries more."
+      ]
+    },
+    {
+      "id": "rival.close",
+      "options": [
+        "{rival} stands against you, and it is close between you."
+      ]
+    },
+    {
+      "id": "rival.weaker",
+      "options": [
+        "{rival} stands against you, and as things are the count would go their way."
+      ]
+    },
+    {
+      "id": "rival.pledge",
+      "options": [
+        "A pledge of {coin} to the people of {realm} would add to your name, at a cost."
+      ]
+    },
+    {
+      "id": "rival.pledged",
+      "options": [
+        "You pledge {coin} to the people of {realm}: bread in the square on the day of the count. Your name carries further for it."
+      ]
     }
   ]
 }

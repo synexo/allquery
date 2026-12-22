@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 191 entries. [All kinds](README.md).
+Kind `paraphrases`: 192 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `paraphrases`: 191 entries. [All kinds](README.md).
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
+| `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -165,6 +166,7 @@ Kind `paraphrases`: 191 entries. [All kinds](README.md).
 | [pay](paraphrases.md#pay) |  | v4 |
 | [petition](paraphrases.md#petition) |  | v7 |
 | [plant](paraphrases.md#plant) |  | v5 |
+| [pledge](paraphrases.md#pledge) |  | v47 |
 | [post](paraphrases.md#post) |  | v7 |
 | [power](paraphrases.md#power) |  | v6 |
 | [pray](paraphrases.md#pray) |  | v5 |
@@ -1284,6 +1286,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 
 - **verb**: [plant](verbs.md#plant)
 - **phrases**: plant the seed here, sow the wheat, put the potato in the ground, plant something, sow seeds in the field
+
+<a id="pledge"></a>
+
+### pledge
+
+Since v47. Pack **power** (`packs/paraphrases/v47-pledge.json`).
+
+- **verb**: [pledge](verbs.md#pledge)
+- **phrases**: pay for bread in the square, buy the people's favour, give coin to win the vote, make a gift to the people before the count, feed the voters
 
 <a id="post"></a>
 

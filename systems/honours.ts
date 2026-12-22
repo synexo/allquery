@@ -35,10 +35,10 @@ import type { Resolved } from '../engine/packs.js';
 import type { Realm } from '../engine/society.js';
 import type { Actor } from '../engine/world.js';
 import type { SuccessionDef, ThroneStand, ThroneWed } from '../engine/chronicle.js';
-import { CROWN_V } from '../engine/chronicle.js';
+import { CANDIDATE_LUCK, CROWN_V } from '../engine/chronicle.js';
 import { SEASON_DAYS, worldDay } from '../engine/calendar.js';
 import { draw } from '../engine/streams.js';
-import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
+import { localCurrency, money, pay, playerAccount, worthIn } from '../engine/economy.js';
 import { skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { deedsOf, recordDeed, standings } from '../engine/rumours.js';
@@ -197,18 +197,78 @@ function standFor(c: GameContext, i: Intent): Line[] {
   if (d > CAMPAIGN_DAYS) return say('The next choosing by ' + H.word + ' is in ' + d + ' days. Names go forward in the last ' + CAMPAIGN_DAYS + ' days before it.');
   const alt = R.government.rulerAlt !== R.government.ruler && i.text.toLowerCase().includes(R.government.rulerAlt.toLowerCase());
   const title = alt ? R.government.rulerAlt : R.government.ruler;
-  const score = weightOf(c, R, H);
   const key = 'stand:' + nx.k + ':' + c.player.id;
-  const again = !!c.store.prop('throne:' + R.id, key);
-  c.record({ op: 'set', id: 'throne:' + R.id, prop: key, value: { day: today(c), score, title } satisfies ThroneStand });
+  const was = c.store.prop('throne:' + R.id, key) as Pledged | undefined, again = !!was;
+  // version 47: a pledge made for this choosing still counts when the name goes forward again
+  const pledged = c.version >= RIVAL_V ? was?.pledged ?? 0 : 0;
+  const score = weightOf(c, R, H) + pledged;
+  c.record({ op: 'set', id: 'throne:' + R.id, prop: key, value: { day: today(c), score, title, ...(pledged ? { pledged } : {}) } satisfies Pledged });
   me(c).stood = { realm: R.id, k: nx.k };
   c.player.turn += 2;
   if (!again) recordDeed(c, 'stand', 'to be ' + title + ' of ' + R.name);
   return [
     { t: 'event', s: again ? 'You put your name forward again, with all you have done since.' : 'Your name goes forward to ' + H.word + ', to be ' + title + ' of ' + R.name + '.' },
     { t: 'dim', s: 'The choosing is ' + (d <= 1 ? 'tomorrow' : 'in ' + d + ' days') + '. What you bring now is what counts: standing, rank' + (H.vote.trade ? ' and your trade' : '') + '. You will hear the count wherever you are.' },
+    ...(c.version >= RIVAL_V ? rivalLines(c, R, nx.k, score, pledged) : []),
   ];
 }
+
+/**
+ * Version 47 (round 26, #222): a choosing has a rival, the side that holds the seat (its weight is the chronicle's
+ * `incumbentScore`, from the seed, the same for everyone), told when a name goes forward. And the last step can be
+ * brought nearer at a cost: a pledge of PLEDGE_COIN to the realm's people (`sink:largesse`) adds a point to the name
+ * already put forward, up to PLEDGE_MAX. The pledge is written into the stand itself, so `rulerAt` stays pure.
+ */
+export const RIVAL_V = 47, PLEDGE_COIN = 20, PLEDGE_MAX = 3;
+type Pledged = ThroneStand & { pledged?: number };
+/** Who holds the seat a choosing is against, and how the player's name stands beside it. */
+function rival(c: GameContext, R: Realm, k: number, score: number): { who: string; how: 'stronger' | 'close' | 'weaker' } {
+  const inc = c.chronicle.incumbentScore(R, k), r = rulerNow(c, R);
+  const who = r.vacant || r.player === c.player.id ? 'The court\'s own candidate' : cap(r.name) + ', who holds the seat,';
+  // the count adds luck of 0 to CANDIDATE_LUCK to each name, and must beat the seat's weight
+  return { who, how: score > inc ? 'stronger' : score + CANDIDATE_LUCK <= inc ? 'weaker' : 'close' };
+}
+function rivalLines(c: GameContext, R: Realm, k: number, score: number, pledged: number): Line[] {
+  const rv = rival(c, R, k, score), cur = localCurrency(c);
+  const out: Line[] = [{ t: 'dim', s: phrase(c, 'rival.' + rv.how, { rival: rv.who, realm: R.name }) }];
+  if (rv.how !== 'stronger' && pledged < PLEDGE_MAX && worthIn(c, playerAccount(c.player.id), cur) >= PLEDGE_COIN) {
+    out.push({ t: 'suggest', s: phrase(c, 'rival.pledge', { coin: money(PLEDGE_COIN, cur), realm: R.name }) + ' You could try: pledge.', opts: ['pledge'] });
+  }
+  return out;
+}
+/** The stand the player has put forward at this court for a choosing still to come. */
+function standHere(c: GameContext): { R: Realm; k: number; key: string; st: Pledged } | null {
+  const R = courtHere(c), p = me(c);
+  if (!R || p.stood?.realm !== R.id) return null;
+  const k = p.stood.k, key = 'stand:' + k + ':' + c.player.id, st = c.store.prop('throne:' + R.id, key) as Pledged | undefined;
+  return st && today(c) < c.chronicle.electionDay(R, k) ? { R, k, key, st } : null;
+}
+function pledge(c: GameContext): Line[] {
+  if (c.version < RIVAL_V || !on(c)) return say('There is nobody here to pledge anything to.');
+  if (!courtHere(c)) return say('Pledges are made at court, in the seat of a realm, by those who stand at a choosing.');
+  const h = standHere(c);
+  if (!h) return say('You have no name before a choosing here. Stand for election first.');
+  const done = h.st.pledged ?? 0;
+  if (done >= PLEDGE_MAX) return say('You have pledged all the court will take for this choosing.');
+  const cur = localCurrency(c);
+  if (!pay(c, playerAccount(c.player.id), 'sink:largesse', PLEDGE_COIN, cur, 'pledge ' + h.R.id + ' ' + h.k + ' ' + (done + 1))) return say('A pledge is ' + money(PLEDGE_COIN, cur) + ', and you can\'t pay it.');
+  const score = h.st.score + 1;
+  c.record({ op: 'set', id: 'throne:' + h.R.id, prop: h.key, value: { ...h.st, score, pledged: done + 1 } satisfies Pledged });
+  c.player.turn += 1;
+  return [{ t: 'event', s: phrase(c, 'rival.pledged', { coin: money(PLEDGE_COIN, cur), realm: h.R.name }) }, ...rivalLines(c, h.R, h.k, score, done + 1)];
+}
+// at court with a name forward that may not carry the day, the pledge is offered (once a turn, while it can be paid)
+readyHooks.push((c) => {
+  if (c.version < RIVAL_V) return null;
+  const h = standHere(c);
+  if (!h || (h.st.pledged ?? 0) >= PLEDGE_MAX) return null;
+  const rv = rival(c, h.R, h.k, h.st.score), cur = localCurrency(c);
+  if (rv.how === 'stronger' || worthIn(c, playerAccount(c.player.id), cur) < PLEDGE_COIN) return null;
+  // putting the name forward again is free when it would now bring two points more (destiny's CAMPAIGN_GAIN)
+  const H = honourOf(c, h.R);
+  if (H && weightOf(c, h.R, H) - (h.st.score - (h.st.pledged ?? 0)) >= 2) return null;
+  return { cmd: 'pledge', keep: true, say: phrase(c, 'rival.' + rv.how, { rival: rv.who, realm: h.R.name }) + ' ' + phrase(c, 'rival.pledge', { coin: money(PLEDGE_COIN, cur), realm: h.R.name }) + ' You could try: pledge.' };
+});
 
 // ------------------------------------------------------------------ marriage
 
@@ -502,7 +562,7 @@ workHooks.push((c, J, a, wage) => {
 export const honoursSystem: System = {
   id: 'honours',
   description: 'Peaceful roads to power: honours, trades, chosen rulers and royal marriage (stage 11).',
-  actions: { honours: (c) => honours(c), advance: (c) => advance(c), stand: (c, i) => standFor(c, i), propose: (c) => propose(c), audience },
+  actions: { honours: (c) => honours(c), advance: (c) => advance(c), stand: (c, i) => standFor(c, i), pledge: (c) => pledge(c), propose: (c) => propose(c), audience },
   present,
   tick,
 };

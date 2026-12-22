@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 192 entries. [All kinds](README.md).
+Kind `verbs`: 193 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -20,6 +20,7 @@ Kind `verbs`: 192 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
 | `packs/grammar/verbs-v44-rule.json` | v44 | 1 | Version 44 (round 17, \#107): a ruler holds court at the seat of their realm once a day and grants or refuses the petition heard there. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
+| `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -169,6 +170,7 @@ Kind `verbs`: 192 entries. [All kinds](README.md).
 | [pay](verbs.md#pay) |  | v4 |
 | [petition](verbs.md#petition) |  | v7 |
 | [plant](verbs.md#plant) |  | v5 |
+| [pledge](verbs.md#pledge) |  | v47 |
 | [post](verbs.md#post) |  | v7 |
 | [power](verbs.md#power) |  | v6 |
 | [pray](verbs.md#pray) |  | v5 |
@@ -1626,6 +1628,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
 - **help**: plant \<seed\> (sow a seed in the ground here)
 
 **Named by**: [plant (paraphrases)](paraphrases.md#plant)
+
+<a id="pledge"></a>
+
+### pledge
+
+Since v47. Pack **power** (`packs/grammar/verbs-v47-pledge.json`).
+
+- **words**: pledge, pledge coin, make a pledge, promise largesse
+- **args**: text
+- **help**: pledge (at court, with your name before a choosing: give coin to the realm's people, and your name carries further at the count)
+
+**Named by**: [pledge (paraphrases)](paraphrases.md#pledge)
 
 <a id="post"></a>
 

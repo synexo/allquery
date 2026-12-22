@@ -149,3 +149,34 @@ describe('version 44: ruling is something to do', () => {
     expect(ready()?.keep).toBe(true);
   });
 });
+
+describe('version 47 (#222): a rival at the choosing, and a pledge that costs', () => {
+  it('names the side that holds the seat, offers a pledge that adds to the name, and caps it', async () => {
+    const { RIVAL_V, PLEDGE_COIN, PLEDGE_MAX } = await import('../systems/honours.js');
+    expect(RIVAL_V).toBe(47);
+    const { game, clock, R } = chosenCourt();
+    const c = ctxOf(game);
+    if (c.version < RIVAL_V) return;
+    ensureLife(c);
+    (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 2 };
+    const cur = localCurrency(c);
+    pay(c, 'faucet:test', playerAccount(c.player.id), 200, cur, 'test');
+    const nx = c.chronicle.nextElection(R, worldDay(c.clock.now()) + 4)!;
+    clock.set(WORLD_EPOCH_MS + (nx.day - 3) * day());
+    const out = text(play(game, ['stand for election']));
+    expect(out).toContain('stands against you');
+    const key = 'stand:' + nx.k + ':' + c.player.id;
+    // a name that may lose (this seed's): the pledge is offered, paid and written into the stand
+    const st = c.store.prop('throne:' + R.id, key) as { score: number };
+    expect(readyHooks.map((h) => h(c)).some((o) => o?.cmd === 'pledge')).toBe(true);
+    for (let i = 0; i < PLEDGE_MAX; i++) expect(text(play(game, ['pledge']))).toContain('You pledge');
+    expect((c.store.prop('throne:' + R.id, key) as { score: number; pledged: number })).toMatchObject({ score: st.score + PLEDGE_MAX, pledged: PLEDGE_MAX });
+    expect(text(play(game, ['pledge']))).toContain('pledged all');
+    expect(readyHooks.map((h) => h(c)).some((o) => o?.cmd === 'pledge')).toBe(false);
+    expect(PLEDGE_COIN).toBeGreaterThan(0);
+    // the pledge stays when the name goes forward again
+    play(game, ['stand for election']);
+    expect((c.store.prop('throne:' + R.id, key) as { pledged: number }).pledged).toBe(PLEDGE_MAX);
+    expect(conservation(c.store.log).problems).toEqual([]);
+  });
+});

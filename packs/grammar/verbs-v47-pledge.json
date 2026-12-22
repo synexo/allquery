@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "power",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 26, #222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count.",
+  "entries": [
+    {
+      "id": "pledge",
+      "words": ["pledge", "pledge coin", "make a pledge", "promise largesse"],
+      "args": "text",
+      "help": "pledge (at court, with your name before a choosing: give coin to the realm's people, and your name carries further at the count)"
+    }
+  ]
+}
