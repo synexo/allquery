@@ -17,7 +17,7 @@ import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protection
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, shutWay, type Offer } from '../engine/next.js';
 import { ROUTE_V, routeStep } from '../engine/route.js';
 import { ECHO_V, wayFor } from '../engine/game.js';
 import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
@@ -272,7 +272,7 @@ function wayOutKept(c: GameContext): string | null {
         const t = ex[d]?.to;
         if (!t || ex[d]!.blocked) continue;
         const tk = t.join(',');
-        if (first.has(tk) || tk === no) continue;
+        if (first.has(tk) || tk === no || (i === 0 && shutWay(c, d))) continue;
         const f = i === 0 ? d : first.get(k)!;
         if (!c.calendar.hazardAt(t[0], t[1], t[2]) && !(careful && unsafe(c, t as [number, number, number], DEADLY))) return f;
         first.set(tk, f);
@@ -296,8 +296,12 @@ dangerHooks.push((c) => {
   const d = wayOut(c);
   if (!d) return null;
   const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' } as Record<string, string>)[d]!;
-  const ph = c.world.phrases('out.hazard')[0] ?? '{it} here will kill you if you stay. You could try: go {dir}, out of it.';
-  return { cmd: 'go ' + dir, keep: true, say: ph.replace('{it}', cap(theWord(hz.word))).replace('{dir}', dir) };
+  // version 47: a way that refused a step from here is said, so the different way out reads as a reason, not a whim
+  const NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
+  const shut = Object.keys(NAMES).filter((w) => shutWay(c, w)).map((w) => NAMES[w]!);
+  const again = shut.length ? c.world.phrases('out.again')[0] : undefined;
+  const ph = again ?? c.world.phrases('out.hazard')[0] ?? '{it} here will kill you if you stay. You could try: go {dir}, out of it.';
+  return { cmd: 'go ' + dir, keep: true, say: ph.replace('{it}', cap(theWord(hz.word))).replace('{shut}', shut.join(' or ')).replace('{dir}', dir) };
 });
 
 /** Version 36: badly thirsty, the tap is to drink, or the way toward the nearest water: water remembered, else water
