@@ -367,7 +367,9 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   }
   // the person's need now may be another kind than the one taken on (it moved on meanwhile): a reward that can't be
   // read from it is read from the quest's own kind, so a finished need never fails to pay
-  let base = n ? reward(c, n, q) : 10;
+  // (and one whose formula needs what this quest never had, such as a target, is read from the quest's own kind too)
+  let base: number;
+  try { base = n ? reward(c, n, q) : 10; } catch { base = NaN; }
   if (!Number.isFinite(base)) base = n ? reward(c, n, q, q.type) : 10;
   const amount = Math.max(1, Math.round(base)) + extra;
   const a = c.world.room(...xyz(q.home)).actor;
