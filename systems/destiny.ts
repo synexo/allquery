@@ -818,14 +818,18 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     if (m.mount === undefined) {
       // something that carries you over land first (a boat in a heath town only waits to be dragged), and only with
       // a day's money besides, so a purchase never leaves you unable to eat
-      const T = forSale(c).filter((t) => t.price + 20 <= f && (c.version < SUNG_V || t.ability.some((a) => a !== 'water'))).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
+      // (version 47, #212: with no home yet, only while the house stays in reach after it: the mount had eaten the savings)
+      const keep = c.version >= HOME_FIRST_V && m.home === undefined ? HOUSE_PRICE : 0;
+      const T = forSale(c).filter((t) => t.price + 20 + keep <= f && (c.version < SUNG_V || t.ability.some((a) => a !== 'water'))).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
       if (T) return { cmd: 'buy ' + T.id, note: 'it costs ' + T.price, keep: true, say: 'You can afford ' + (/^[aeiou]/.test(T.id) ? 'an ' : 'a ') + T.id + ' here for ' + T.price + '. You could try: buy ' + T.id + '.' };
     }
     if (m.home === undefined && f >= HOUSE_PRICE && c.roomThings(c.key()).some((o) => o.kind === 'empty house') && !c.store.prop(c.roomThings(c.key()).find((o) => o.kind === 'empty house')!.id, 'owner')) {
       return { cmd: 'buy house', note: 'it costs ' + HOUSE_PRICE, keep: true, say: 'This house stands empty, and you can afford it. You could try: buy house.' };
     }
     if (m.home === undefined && f >= HOUSE_PRICE) { const h = towardHouse(c, 'You could buy a house of your own now.'); if (h) return h; }
-    return bountyWay(c) ?? workHere(c, 'A day\'s wage adds up.') ?? toEmployer(c) ?? toTown(c, 'There is paid work in town.');
+    // version 47: how far the purse is from a house, while one is still to come
+    const saving = c.version >= HOME_FIRST_V && m.home === undefined && f < HOUSE_PRICE ? ' You have ' + f + ' of the ' + HOUSE_PRICE + ' a house costs.' : '';
+    return bountyWay(c) ?? workHere(c, 'A day\'s wage adds up.' + saving) ?? toEmployer(c) ?? toTown(c, 'There is paid work in town.' + saving);
   },
   power: (c) => {
     const R = courtHere(c);
@@ -1042,6 +1046,9 @@ nextHooks.push((c) => (c.version >= CHOOSE_V && ((c.player.tally?.art ?? 0) + (c
  * beat, the destiny is spoken of: someone here asks about it, or the one you married comes to mind, or you turn it over
  * on the road; each says the next step and what it asks, so the aim is never lost in the middle. */
 export const BEATS_V = 47, BEAT_TURNS = 40;
+/** Version 47 (round 26, #212): wealth saves for the house first: a mount is bought before a home only while the house
+ * stays in reach after it, and the way to work says how far the purse is from a house. */
+export const HOME_FIRST_V = 47;
 function beat(c: GameContext): Line[] {
   const s = me(c) as DestinyState & { beat?: number; beats?: number }, id = aimOf(c), t = c.player.turn ?? 0;
   if (!id || s.reached?.[id] !== undefined) return [];
