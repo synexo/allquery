@@ -43,7 +43,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
-import { needOf, DEED_FORMS } from './quests.js';
+import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
 import { forSale, WALK_REACH } from './transport.js';
 import { plan } from './craft.js';
 import type { RecipeDef } from '../engine/types.js';
@@ -873,7 +873,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
         const spot = courtSpot(c, R), d = Math.abs(spot.x - x) + Math.abs(spot.y - y);
         if (!best || d < best.d) best = { aim: { realm: R.id, name: R.name, town: spot.town, x: spot.x, y: spot.y, rank: rankIn(c, R), best: d, tried: 0 }, why, d };
       }
-      if (!best) return null;
+      // version 47 (#204): no court to seek yet: outside the realm climbed, the way back to it, where service counts
+      if (!best) { const k = c.version >= BEATS_V ? climbed(c) : undefined; return k && Rh.id !== k ? backToRealm(c, k) : null; }
       (c.player as Courting).court = best.aim;
       return toCourt(c, best.aim, best.why);
     }

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 288 entries. [All kinds](README.md).
+Kind `phrases`: 290 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 288 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 3 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 5 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -143,6 +143,8 @@ Kind `phrases`: 288 entries. [All kinds](README.md).
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
+| [court.back](phrases.md#court-back) |  | v47 |
+| [court.elsewhere](phrases.md#court-elsewhere) |  | v47 |
 | [court.far](phrases.md#court-far) |  | v44 |
 | [court.more](phrases.md#court-more) |  | v46 |
 | [court.one](phrases.md#court-one) |  | v46 |
@@ -865,6 +867,22 @@ Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 Since v44. Pack **core** (`packs/text/captive-v44.json`).
 
 - **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
+
+<a id="court-back"></a>
+
+### court.back
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Service to {realm} counts only in {realm}; {town} is one of its towns.
+
+<a id="court-elsewhere"></a>
+
+### court.elsewhere
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: That was done outside {realm}, and its court doesn't count it: {n} more jobs like that in {realm}.
 
 <a id="court-far"></a>
 

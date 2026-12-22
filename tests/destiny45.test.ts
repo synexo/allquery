@@ -162,3 +162,24 @@ describe('version 47: a destiny spoken of between its steps, and one marriage (#
     if (c2.actorHere()?.person) expect(play(g2, ['woo']).join('\n')).toContain('wed to an heir');
   });
 });
+
+describe('version 47: power leads back to the realm climbed (#204)', () => {
+  it('the realm climbed is where the highest rank is held, and outside it the way back is offered', async () => {
+    const { climbed, backToRealm, CLIMB_V } = await import('../systems/quests.js');
+    expect(CLIMB_V).toBe(47);
+    const { game } = newGame('d47-climb');
+    play(game, ['look', 'hints off', 'destiny power']);
+    const c = ctx(game), [x, y] = c.pos();
+    const towns = c.world.places.near(x, y, 1).filter((e) => e.type === 'settlement' && e.d >= 3);
+    const realmOf = (e: { x: number; y: number }) => c.world.society.realmOf(...c.world.regionCoords(e.x, e.y));
+    const here = c.world.society.realmOf(...c.world.regionCoords(x, y));
+    const away = towns.find((e) => realmOf(e).id !== here.id);
+    if (!away) return;
+    const R = realmOf(away);
+    (c.player as { honours?: Record<string, number> }).honours = { [here.id]: 1, [R.id]: 3 };
+    expect(climbed(c)).toBe(R.id);
+    (c.player.known ??= {})[away.id] = true;
+    const o = backToRealm(c, R.id);
+    expect(o?.say).toContain('Service to ' + R.name + ' counts only in ' + R.name);
+  });
+});
