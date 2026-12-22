@@ -18,7 +18,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
-import { ensureLife, journalAdd, vowed } from '../engine/life.js';
+import { ensureLife, journalAdd, phraseOf, vowed } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { worldDay } from '../engine/calendar.js';
 import { QUALITY_PRICE, QUALITY_V } from '../engine/quality.js';
@@ -27,7 +27,7 @@ import { actorAccount, COIN_V, EXCHANGE, localCurrency, money, pay, playerAccoun
 export { EXCHANGE };
 import { like, opinion, opinionWord } from '../engine/opinion.js';
 import { int, pick, stream } from '../engine/streams.js';
-import { cap, compass, list, step } from '../engine/text.js';
+import { cap, compass, fill, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
 import { v3 } from './survival.js';
 import { carriesLight, nextHooks, NEXT_V, TRAVEL_V } from '../engine/next.js';
@@ -149,6 +149,22 @@ export function shopOpen(c: GameContext, a: Actor | null): ShopDef | null {
   if (!S || !a || c.version < OPEN_V) return S;
   return whereabouts(c.registry, a.person, c.phase()) === 'work' ? S : null;
 }
+/** Version 46 (round 17, #99): taps to see wares only where trade can happen (a keeper at work who will deal with you
+ * and no fine owed), and a keeper who won't deal says why. */
+export const TRADE_V = 46;
+/** Whether the person here keeps a shop and would trade with the player now. Reads only. */
+export function canTrade(c: GameContext, a: Actor | null): boolean {
+  if (!a || !shopOf(c, a) || whereabouts(c.registry, a.person, c.phase()) !== 'work' || opinion(c, a.id) <= -40) return false;
+  if (c.version < 4) return true;
+  const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
+  return !(c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0);
+}
+/** Version 46: why someone won't deal with the player: their own feeling, or word of the player's deeds. */
+function wontDeal(c: GameContext, a: Actor): string {
+  if (c.version < TRADE_V) return a.name + ' won\'t deal with you.';
+  const own = (c.store.prop(a.id, 'opinion:' + c.player.id) as number | undefined) ?? 0;
+  return fill(phraseOf(c, own <= -20 ? 'trade.refused.own' : 'trade.refused.word') ?? '{name} won\'t deal with you.', { name: a.name });
+}
 
 function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] {
   if (!v3(c)) return say('There is nobody here to trade with.');
@@ -160,7 +176,7 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
     const shut = c.version >= OPEN_V ? c.registry.get<{ id: string; options: string[] }>('phrases', 'shop.shut')?.options[0] : undefined;
     return say((shut ?? S.lines.closed).replace('{name}', a.name));
   }
-  if (opinion(c, a.id) <= -40) return say(a.name + ' won\'t deal with you.');
+  if (opinion(c, a.id) <= -40) return say(wontDeal(c, a));
   if (c.version >= 4) {
     const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
     if (c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0) { const on = settleWay(c, R.faction); return [{ t: 'text', s: a.name + ' won\'t deal with you until you have paid your fine.' + (on.length ? '' : ' Type pay fine.') }, ...on]; }
@@ -174,7 +190,12 @@ function wares(c: GameContext): Line[] {
   const extra = c.version >= 5 ? buyHooks.flatMap((h) => h.wares?.(c) ?? []) : [];
   const at = atShop(c);
   // version 31: no shop, but a merchant selling here, or a stable: say so, without an "also" that follows nothing
-  if (Array.isArray(at) && c.version >= MERCHANT_V) { const m = merchantWares(c); return m.length || extra.length ? [...m, ...extra.map((l) => ({ ...l, s: l.s.replace(/ could also /, ' could ') }))] : at; }
+  if (Array.isArray(at) && c.version >= MERCHANT_V) {
+    const m = merchantWares(c);
+    // version 46: a keeper here who won't trade says so (and why) before what a merchant passing through sells
+    const keeper = c.version >= TRADE_V && !!shopOf(c, c.actorHere());
+    return m.length || extra.length ? [...(keeper ? at : []), ...m, ...extra.map((l) => ({ ...l, s: l.s.replace(/ could also /, ' could ') }))] : at;
+  }
   if (Array.isArray(at)) return extra.length ? extra : at;
   const { a, S, cur } = at;
   const offers = stock(c, a, S);
@@ -372,5 +393,6 @@ nextHooks.push((c) => {
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const a = c.actorHere();
-  return a && shopOpen(c, a) ? { cmd: 'wares' } : null;
+  // version 46: only where the keeper would trade now
+  return a && shopOf(c, a) && (c.version < TRADE_V || canTrade(c, a)) ? { cmd: 'wares' } : null;
 });

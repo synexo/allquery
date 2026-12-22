@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}).",
+  "entries": [
+    { "id": "trade.refused.own", "options": ["{name} won't deal with you after how you treated them. A gift might change their mind."] },
+    { "id": "trade.refused.word", "options": ["{name} won't deal with you: word of what you have done has reached them here. A gift might change their mind."] }
+  ]
+}

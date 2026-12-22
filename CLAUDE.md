@@ -1051,6 +1051,13 @@ Read it all before changing anything. When you learn something the next session 
   is taken on, and each job done says what the realm's court still asks (`court.*`). honours.ts loads after quests.ts,
   so its numbers are read here directly from the honours pack, the deeds and the standings.
 
+## How the world works (stage 46, generator v46: wares only where trade can happen)
+
+- **Version gate**: `TRADE_V` (systems/town.ts), `PASSING_V` (systems/society.ts); games at v46 or later. The pack is
+  two phrases (`trade.refused.own`, `trade.refused.word`).
+- **`canTrade(c, a)`** (town.ts) is the one test of whether a keeper would trade now (at work, opinion above -40, no fine
+  owed here). Anything that offers `wares` or a buy at a keeper must ask it; it only reads.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1310,6 +1317,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A carried job is pointed at from afar (version 45) | `tests/carry45.test.ts` | you change how far a job's way is shown |
 | Needs asked in several wordings, the same asker keeping theirs (version 46) | `tests/asks46.test.ts` | you add a need or change how one is asked |
 | Power kept to one realm: work pointed to there, what its court still asks (version 46) | `tests/court46.test.ts` | you change where a power seeker is pointed for work, or what a job says about a court |
+| Wares only where a keeper would trade, and why one won't | `tests/trade46.test.ts` | you add a reason a keeper won't trade, or anything that offers wares |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
