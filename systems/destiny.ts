@@ -948,7 +948,14 @@ function renownKinds(c: GameContext): Offer | null {
   const taken = new Set((c.player.quests ?? []).filter((q) => q.state === 'open').map((q) => q.actor));
   const fresh = (a: Actor) => { const n = needOf(c, a); const f = n && !n.met && !n.failed ? DEED_FORMS[n.N.type]?.form ?? 'help' : null; return f && !kinds.has(f) && !mine.has(f) && !taken.has(a.id) ? f : null; };
   const here = c.actorHere();
-  if (here && fresh(here)) return null;
+  if (here && fresh(here)) {
+    if (c.version < COURT_TRUE_V) return null;
+    // version 47 (#173): at their door, the lever ends in talking to them and taking the job on, not a walk elsewhere
+    const first = here.name.split(/[ ,]/)[0]!.toLowerCase(), talk = 'talk to ' + first;
+    const spoke = (c.player.recent ?? []).slice(-3).includes(talk);
+    const cmd = spoke ? 'accept' : talk;
+    return { cmd, keep: true, say: 'No one sings yet of you ' + (KIND_WORDS[fresh(here)!] ?? 'helping someone') + ', and ' + cap(first) + ' needs help. You could try: ' + cmd + '.' };
+  }
   return towardPerson(c, (a) => !!fresh(a), (a) => 'No one sings yet of you ' + (KIND_WORDS[fresh(a)!] ?? 'helping someone') + ': ' + cap(a.name.split(/[ ,]/)[0]!) + ' needs help.');
 }
 
