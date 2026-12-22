@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 46,
+  "description": "Version 46 (#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you).",
+  "entries": [
+    { "id": "follow.night", "options": ["{who} carries a light, so the dark needn't stop you."] }
+  ]
+}

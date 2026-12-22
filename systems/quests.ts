@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
+import { call, DIRE_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -454,6 +454,9 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   const open = [...mine(c)].reverse().filter((r) => r.state === 'open' && !(c.version >= TRAVEL_V && turnedDown(c, r)));
   // version 44: the first job with a way to show, in order: work done to take back, something dropped to go back for,
   // a job about to run out, then the soonest to run out (round 17: four jobs warned at once, and the way shown to none)
+  // version 46 (#197, #177): the one who asked is here and the job is done or in hand: the hand-in is the offer, and no
+  // other job's way is shown beside it (round 25 offered the way to another trouble first, and it was taken)
+  if (c.version >= LED_V && open.some((r) => backHome(c, r) && r.home === c.key() && c.actorHere()?.id === r.actor)) return null;
   if (c.version >= DEADLINE_V) {
     const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
     const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || a.until - b.until);
@@ -749,10 +752,15 @@ function quests(c: GameContext): Line[] {
 /** Version 34: it is dark out with no light of your own, and the way to `at` leaves the town you stand in (or isn't in one). */
 function nightOut(c: GameContext, at: string): boolean {
   if (c.pos()[2] !== 0 || lampIn(c) || !['dusk', 'night'].includes(c.phase())) return false;
+  // version 46 (#177): someone walking with you carries a light, so the dark doesn't stop the way (round 21 offered a
+  // sight far the other way instead, and the escort walked thirteen rooms off and back)
+  if (c.version >= LED_V && followers(c)) return false;
   const [tx, ty] = xyz(at), here = c.world.room(...c.pos()).settlement, there = c.world.room(tx, ty, 0).settlement;
   if (here && there && here.id === there.id) return false;
   return c.calendar.light(tx, ty, 0, c.clock.now(), false) === 'dark';
 }
+
+const followers = (c: GameContext) => (c.player.quests ?? []).some((q) => q.state === 'open' && q.following && !!q.who);
 
 /** Version 34: the person terms were carried to has already turned them down today. Reads only. */
 function turnedDown(c: GameContext, q: QuestRecord): boolean {
@@ -1206,7 +1214,10 @@ nextHooks.push((c) => {
   if (Number(w.at.split(',')[2]) < 0 && !lampIn(c)) return null;
   // version 34: and out in the dark of night too (a walk there stops at once); a lit town's own streets are fine
   if (c.version >= TRAVEL_V && nightOut(c, w.at)) return null;
-  return { cmd, about: 'quest:' + w.at, say: cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: ' + cmd + '.' };
+  // version 46: in the dark, the one walking with you lights the way, and the offer says so
+  const lit = c.version >= LED_V && followers(c) && c.pos()[2] === 0 && !lampIn(c) && ['dusk', 'night'].includes(c.phase())
+    ? phraseOf(c, 'follow.night', { who: (c.player.quests ?? []).find((q) => q.state === 'open' && q.following && q.who)!.who! }) + ' ' : '';
+  return { cmd, about: 'quest:' + w.at, say: lit + cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: ' + cmd + '.' };
 });
 
 nextHooks.push((c) => {

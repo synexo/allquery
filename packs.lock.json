@@ -1,5 +1,5 @@
 {
-  "version": 45,
+  "version": 46,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2202,6 +2202,7 @@
     "phrases/fit.trees": "d3d07696c3f328b6",
     "phrases/fit.warm": "9706ea744785c6d6",
     "phrases/follow.light": "d52a4d9916ede672",
+    "phrases/follow.night": "1acbf53736be9d56",
     "phrases/front.in": "77dab07a51e0cc13",
     "phrases/front.out": "42d4e65fe11dd6e5",
     "phrases/grave.own": "5e728607a687f915",
