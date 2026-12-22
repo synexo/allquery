@@ -659,8 +659,13 @@ function courtProgress(c: GameContext): Line[] {
  * choosing), or '' if it wouldn't. Standing is as the seat's own region sees it, wherever the player stands. */
 function courtWhy(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>, H: NonNullable<ReturnType<typeof honourOf>>): string {
   const rank = rankIn(c, R), next = H.ranks[rank], r = rulerNow(c, R);
-  const standing = standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0;
-  if (next && standing >= next.standing && serviceIn(c, R, H) >= next.service) return 'The court of ' + R.name + ' can raise you to ' + next.title + ' now.';
+  // version 47 (#154): standing as the court itself will weigh it (the court sits in a town, not always in the seat's
+  // region), and the fee paid, so a summons never leads to a court that then can't raise the player
+  const spot = c.version >= COURT_TRUE_V ? courtSpot(c, R) : undefined;
+  const [sx, sy] = spot ? c.world.regionCoords(spot.x, spot.y) : R.seat;
+  const standing = standings(c, sx, sy).find((f) => f.id === R.faction)?.standing ?? 0;
+  const fee = !spot || !next?.fee || !!tenderFor(c, next.fee, localCurrency(c));
+  if (next && standing >= next.standing && serviceIn(c, R, H) >= next.service && fee) return 'The court of ' + R.name + ' can raise you to ' + next.title + ' now.';
   const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
   const nx = H.succession !== 'heredity' && rank >= STAND_RANK && !r.vacant ? c.chronicle.nextElection(R, today(c) + 1) : null;
   if (nx && !(stood?.realm === R.id && stood.k === nx.k)) return 'The court of ' + R.name + ' will take your name for the next choosing.';
@@ -1078,6 +1083,8 @@ function beat(c: GameContext): Line[] {
  * service to the realm and a deed people tell of. The quarrel and who is in it are drawn on the `polity` stream by town
  * and day, the same for anyone. Nothing about creatures or fights is read. */
 export const JUDGE_V = 47, CASES = 4;
+/** Version 47 (round 18, #154): a court summons only when the court itself would raise the player. */
+export const COURT_TRUE_V = 47;
 interface Dispute { realm: string; title: string; realmName: string; a: Actor; b: Actor; n: number }
 const phraseFill = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
 function disputeHere(c: GameContext): Dispute | null {
