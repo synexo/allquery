@@ -44,7 +44,7 @@ describe('version 45: a destiny fulfilled opens a road', () => {
   it('is told as a scene, and names the road furthest along with its next step', () => {
     const { c, r } = fulfilSkill();
     expect(r).toContain('Your destiny is fulfilled (7 of 7)');
-    const scenes = c.registry.get<{ options: string[] }>('phrases', 'destiny.scene.skill')!.options;
+    const scenes = c.registry.get<{ id: string; options: string[] }>('phrases', 'destiny.scene.skill')!.options;
     expect(scenes.some((s) => r.includes(s))).toBe(true);
     expect(r).toMatch(/carried you partway along another road: Wealth, [^\n]*\(2 of \d steps\)\. Next: [^\n]+\. I'll point you that way now\./);
     expect(r).toMatch(/Or set your heart on another: type destiny and one of /);
