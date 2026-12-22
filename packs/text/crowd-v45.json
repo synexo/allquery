@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 45,
+  "description": "Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest).",
+  "entries": [
+    {
+      "id": "quest.crowd",
+      "options": [
+        "You already have {n} jobs on your hands, and {who}'s would have to wait. Type accept if you want this one too."
+      ]
+    }
+  ]
+}

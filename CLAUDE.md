@@ -1015,6 +1015,16 @@ Read it all before changing anything. When you learn something the next session 
   same call, walk hook and offer as a birth); `cameHome` plays it as a scene, and so does coming home after `SCENE_DAYS`.
   Courting reads `regard` (the person's own feeling, never lowered by the realm's view of deeds), never `opinion`.
 
+## How the world works (generator v45: jobs out of reach, carried jobs shown)
+
+- **Version gates**: `CROWD_V` and `CARRY_V` (systems/quests.ts); games at v45 or later. The pack is one phrase
+  (`quest.crowd`).
+- **Out of reach** (`inHandJobs`): a job whose place is found parked (a door with no key, a way something blocks) is
+  marked `stuck` on its record and no longer counts toward `BUSY`, so someone offering work is offered as usual; a full
+  hand of jobs that can be done says whose job would wait (the one that runs out last).
+- **Carried jobs** (`aimFor`): a job only left to be taken home, or whose thing lies dropped, is shown however far off,
+  as a warned job is.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1269,6 +1279,8 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Genre lines that keep to the place, greetings by the fire, what is outlawed | `tests/genre44.test.ts` | you add a genre `air` line, a greeting or a contraband tag |
 | A destiny fulfilled: the scene, the road it opens, pointing along it | `tests/road45.test.ts` | you change what follows a fulfilled destiny, or add a destiny (give it a scene) |
 | Fewer lines read again: brief rooms, lines said when they change, rest away from a creature | `tests/brief45.test.ts` | you add a line said on every step, or change how a room is described |
+| Jobs out of reach leave room for more, a full hand says whose job waits (version 45) | `tests/crowd45.test.ts` | you change how many jobs a player can hold, or what counts as one |
+| A carried job is pointed at from afar (version 45) | `tests/carry45.test.ts` | you change how far a job's way is shown |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
