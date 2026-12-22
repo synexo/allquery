@@ -1016,6 +1016,8 @@ Read it all before changing anything. When you learn something the next session 
   Courting reads `regard` (the person's own feeling, never lowered by the realm's view of deeds), never `opinion`.
 - **Courtship in legs** (`LEGS_V`, generator v46): `courtedTown` is a walk hook while a courtship is under way, and
   `toCourted` offers `travel to <town>` from afar (more than `COURT_NEAR` rooms off, on any day).
+- **A ruler's day** (`REIGN_V` in systems/honours.ts, generator v46): `rulersDay` is a `readyHooks` offer, kept; `toCourt`
+  in destiny.ts is kept too. A new step a ruler or a candidate must take should go there, not in `nextHooks`.
 
 ## How the world works (generator v45: jobs out of reach, carried jobs shown)
 

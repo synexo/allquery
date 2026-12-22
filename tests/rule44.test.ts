@@ -11,7 +11,8 @@ import { conservation } from '../engine/deltas.js';
 import { playerAccount, pay, localCurrency } from '../engine/economy.js';
 import { heartOf } from '../systems/lore.js';
 import { courtHere } from '../systems/throne.js';
-import { honourOf, RULE_V, TERM_WARN_DAYS, type HonourDef } from '../systems/honours.js';
+import { honourOf, RULE_V, REIGN_V, TERM_WARN_DAYS, type HonourDef } from '../systems/honours.js';
+import { readyHooks } from '../engine/next.js';
 import { greetHooks } from '../systems/core.js';
 import { deedsOf } from '../engine/rumours.js';
 import { ensureLife } from '../engine/life.js';
@@ -119,5 +120,32 @@ describe('version 44: ruling is something to do', () => {
     const { game } = newGame('rule44-old', { fixedVersion: 43 });
     play(game, ['look']);
     expect(text(play(game, ['hold court']))).not.toContain('petition');
+  });
+
+  it('version 46 (#152): the crowning and the day\'s court are kept and taken first, and court calls a ruler back by day', () => {
+    expect(REIGN_V).toBe(46);
+    const { game, clock, R } = chosenCourt();
+    const c = ctxOf(game);
+    ensureLife(c);
+    (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 2 };
+    const [hx, hy] = heartOf(c, ...R.seat);
+    const nx = c.chronicle.nextElection(R, worldDay(c.clock.now()) + 4)!;
+    clock.set(WORLD_EPOCH_MS + (nx.day - 3) * day());
+    play(game, ['stand for election']);
+    c.record({ op: 'set', id: 'throne:' + R.id, prop: 'stand:' + nx.k + ':' + c.player.id, value: { day: nx.day - 3, score: 999, title: R.government.ruler } });
+    at(game, hx + 9, hy + 9);
+    clock.set(WORLD_EPOCH_MS + nx.day * day() + realMsFor(60));
+    play(game, ['wait']);
+    const ready = () => readyHooks.map((h) => h(c)).find((o) => o && /court of /.test(o.cmd + ' ' + (o.say ?? '')));
+    expect(ready()?.say).toContain('waits to crown you');
+    expect(ready()?.keep).toBe(true);
+    at(game, hx, hy);
+    play(game, ['wait']);
+    expect(text(play(game, ['wait']))).toMatch(/hold court/);
+    // away again by day, the day's court not held: the way back
+    at(game, hx + 9, hy + 9);
+    if (c.phase() === 'night') clock.advance(realMsFor(10 * 60));
+    expect(ready()?.say).toContain('Petitioners wait in the hall');
+    expect(ready()?.keep).toBe(true);
   });
 });

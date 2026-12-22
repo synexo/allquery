@@ -38,7 +38,7 @@ import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
-import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, tradeRank } from './honours.js';
+import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, workOffer } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
@@ -678,6 +678,11 @@ function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['societ
 }
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
+  const o = toCourt44(c, a, why);
+  // version 46 (#152): the way to court is kept, so a walk cut short is taken up again rather than given up for sights
+  return o && c.version >= REIGN_V ? { ...o, keep: true } : o;
+}
+function toCourt44(c: GameContext, a: CourtAim, why: string): Offer | null {
   const [x, y, z] = c.pos();
   if (z !== 0) return null;
   const d = Math.abs(a.x - x) + Math.abs(a.y - y), name = 'the court of ' + a.name;
