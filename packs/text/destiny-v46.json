@@ -5,6 +5,23 @@
   "since": 46,
   "description": "Version 46 (round 25 #198, round 18 #152 and #165): how far the one courted is, and the words of power and artistry that keep their climbs going.",
   "entries": [
-    { "id": "court.way", "options": ["It is {far} to the {dir}."] }
+    {
+      "id": "court.way",
+      "options": [
+        "It is {far} to the {dir}."
+      ]
+    },
+    {
+      "id": "art.room",
+      "options": [
+        "The square has room for a work of yours, and what to make is yours to choose."
+      ]
+    },
+    {
+      "id": "art.choose",
+      "options": [
+        "What will you make here?"
+      ]
+    }
   ]
 }

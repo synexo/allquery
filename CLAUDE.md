@@ -1018,6 +1018,8 @@ Read it all before changing anything. When you learn something the next session 
   `toCourted` offers `travel to <town>` from afar (more than `COURT_NEAR` rooms off, on any day).
 - **A ruler's day** (`REIGN_V` in systems/honours.ts, generator v46): `rulersDay` is a `readyHooks` offer, kept; `toCourt`
   in destiny.ts is kept too. A new step a ruler or a candidate must take should go there, not in `nextHooks`.
+- **Works chosen** (`CHOOSE_V` in systems/lore.ts, generator v46): a bare `compose` is a choice (`workChoices`), and
+  `materialFor` never picks what a player needs (`needed`). A new thing players carry for use should be kept out there.
 
 ## How the world works (generator v45: jobs out of reach, carried jobs shown)
 

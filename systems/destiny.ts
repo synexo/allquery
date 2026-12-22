@@ -40,7 +40,7 @@ import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
-import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, workOffer } from './lore.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS } from './quests.js';
@@ -1032,6 +1032,10 @@ nextHooks.unshift((c) => {
   if (id && c.version >= TRADE_V && me(c).reached?.[id] !== undefined) return null;
   return id ? OFFERS[id](c) : null;
 });
+
+// version 46 (#165): anyone who has made a work before is offered one in a square with none of theirs, with or without a
+// destiny (craft 6 used to end the offers)
+nextHooks.push((c) => (c.version >= CHOOSE_V && ((c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0)) > 0 ? workOffer(c) : null));
 
 /** What a destiny offers toward its next step now (for tests). */
 export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
