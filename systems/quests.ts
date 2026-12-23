@@ -734,7 +734,17 @@ function questWay(c: GameContext): Line[] {
     if (D) {
       const [x, y] = xyz(c.key());
       // it is dark below: without a light of your own the way is said, but not offered as a step
-      if (!lampIn(c)) return [line, { t: 'dim', s: 'It is ' + where(c, c.key(), D.x + ',' + D.y + ',0').replace(/^right here$/, 'below here') + ', down in the dark: you will want a light first. Outfitters in towns sell one.' }];
+      if (!lampIn(c)) {
+        // version 48 (#166): a light sold here is the offer; else the warning comes once in a while, not every step
+        if (c.version >= LAMP_V) {
+          const buy = lightSold(c, q);
+          if (buy) return [line, buy];
+          const r = q as QuestRecord & { darkSaid?: number };
+          if (r.darkSaid !== undefined && c.player.turn - r.darkSaid < DARK_SAY) return [line];
+          r.darkSaid = c.player.turn;
+        }
+        return [line, { t: 'dim', s: 'It is ' + where(c, c.key(), D.x + ',' + D.y + ',0').replace(/^right here$/, 'below here') + ', down in the dark: you will want a light first. Outfitters in towns sell one.' }];
+      }
       if (x === D.x && y === D.y) return [line, { t: 'suggest', s: 'The way down is here. You could try: go down.', opts: ['go down'] }];
       return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0', q.target ?? at)];
     }
@@ -1309,6 +1319,22 @@ function jobWord(c: GameContext, q: QuestRecord, N: NeedDef = c.registry.require
   return !C || N.word.includes(C.word) ? N.word : them(C);
 }
 
+/** Version 48 (#188): below ground with a job's thing already in hand, the way along the level no longer leads back to
+ * where it lay (round 24 swung between two sea caves with the tech manual in its pack). */
+export const HELD_V = 48;
+/** Version 48 (#166): a trouble down in the dark with no light of your own: a keeper here who sells a light you can pay
+ * for is the offer, and otherwise the warning comes at most once every `DARK_SAY` turns (round 18 said it 14 times). */
+export const LAMP_V = 48, DARK_SAY = 40;
+function lightSold(c: GameContext, q: QuestRecord): Line | null {
+  const k = c.actorHere(), S = k ? shopOf(c, k) : null;
+  if (!k || !S || !canTrade(c, k)) return null;
+  const cur = localCurrency(c, k.genre);
+  const w = stock(c, k, S).filter((f) => f.tags.includes('light-source') && !!tenderFor(c, f.price, cur)).sort((a, b) => a.price - b.price)[0];
+  if (!w) return null;
+  const cmd = 'buy ' + w.name.replace(/^(?:an?|some) /, '');
+  return { t: 'suggest', s: phraseOf(c, 'job.light.buy', { who: k.name.split(/[ ,]/)[0]!, it: w.name, price: money(w.price, cur), for: first(q), cmd }), opts: [cmd] };
+}
+
 /** Version 48 (#176): a job ready to hand in to someone who is out (in the fields, at the square) until later isn't walked
  * back to their door until they are due, and at the door it is said once when they will be back. Round 21 walked back to
  * an empty house 18 times in 57 turns before its farmer came home at dusk. */
@@ -1537,7 +1563,8 @@ nextHooks.push((c) => {
   const [x, y, z] = c.pos();
   if (z >= 0) return null;
   const here = c.world.regionCoords(x, y).join(',');
-  const q = mine(c).find((r) => r.state === 'open' && !!r.target && xyz(r.target)[2] === z && !parked(c, r.target) && c.world.regionCoords(...(xyz(r.target).slice(0, 2) as [number, number])).join(',') === here);
+  // (version 48, #188: not a job whose thing is already in hand: that one leads up and home)
+  const q = mine(c).find((r) => r.state === 'open' && !!r.target && xyz(r.target)[2] === z && !parked(c, r.target) && c.world.regionCoords(...(xyz(r.target).slice(0, 2) as [number, number])).join(',') === here && !(c.version >= HELD_V && backHome(c, r)));
   if (!q || q.target === c.key()) return null;
   const [tx, ty] = xyz(q.target!), now = c.clock.now();
   const foe = (to: [number, number, number]) => c.creatures.creaturesAt(...to, now).some((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour));
