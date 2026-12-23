@@ -251,7 +251,8 @@ function tick(c: GameContext): Line[] {
     }
   }
   for (const k of h.children ?? []) {
-    if (!k.grown && today(c) >= k.born + GROW_DAYS) {
+    // version 47 (#222): a child sent to learn a trade comes home grown the day after
+    if (!k.grown && (today(c) >= k.born + GROW_DAYS || (c.version >= 47 && (k as { early?: number }).early !== undefined && today(c) > (k as { early?: number }).early!))) {
       k.grown = true;
       // version 44: word comes from home, and the child is met there; with nobody keeping a home, it is told as before
       if (c.version >= HOME_V && s && c.key() !== s.at) {

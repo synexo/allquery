@@ -100,7 +100,7 @@ export interface PlayerText { text: string; by: string; did: string }
 /** Deltas written once per key (stage 8 checks it when shards write at the same time): op -> key fields. */
 export const ONCE_KEYS: Partial<Record<string, string[]>> = { history: ['realm', 'key'], resolve: ['actor', 'epoch'] };
 /** Accounts whose payments are one-off by (from, to, why), as `paidOnce` guards them. Add any new one here. */
-export const ONCE_PAYS = new Set(['faucet:start', 'faucet:wage', 'faucet:bank', 'faucet:float', 'faucet:salvage', 'sink:toll', 'faucet:bounty', 'faucet:found', 'faucet:commission']);
+export const ONCE_PAYS = new Set(['faucet:start', 'faucet:wage', 'faucet:bank', 'faucet:float', 'faucet:salvage', 'sink:toll', 'faucet:bounty', 'faucet:found', 'faucet:commission', 'faucet:venture']);
 
 export class DeltaStore {
   readonly log: Delta[] = [];

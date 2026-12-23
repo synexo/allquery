@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 197 entries. [All kinds](README.md).
+Kind `verbs`: 200 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -20,6 +20,7 @@ Kind `verbs`: 197 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
 | `packs/grammar/verbs-v44-rule.json` | v44 | 1 | Version 44 (round 17, \#107): a ruler holds court at the seat of their realm once a day and grants or refuses the petition heard there. |
 | `packs/grammar/verbs-v47-alms.json` | v47 | 1 | Version 47 (round 26, \#222): coin given to a town's poor in its square, once a day, a deed people tell of. |
+| `packs/grammar/verbs-v47-costly.json` | v47 | 3 | Version 47 (round 26, \#222): costly choices anyone may make: a child sent away to learn a trade, a hard season under a master, coin put into a caravan. |
 | `packs/grammar/verbs-v47-fight.json` | v47 | 2 | Version 47 (\#224): answers to what a creature in a fight is about to do. dodge: get out of the way of a spring, charge or shot. brace: take a blow on your guard. |
 | `packs/grammar/verbs-v47-guards.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank, in a town of their realm, may call the guards once a day to drive off what is fighting them. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
@@ -67,6 +68,7 @@ Kind `verbs`: 197 entries. [All kinds](README.md).
 | [alias](verbs.md#alias) |  | v2 |
 | [alms](verbs.md#alms) |  | v47 |
 | [animate](verbs.md#animate) |  | v6 |
+| [apprentice](verbs.md#apprentice) |  | v47 |
 | [armies](verbs.md#armies) |  | v12 |
 | [ask](verbs.md#ask) |  | v1 |
 | [assassinate](verbs.md#assassinate) |  | v5 |
@@ -170,6 +172,7 @@ Kind `verbs`: 197 entries. [All kinds](README.md).
 | [map](verbs.md#map) |  | v1 |
 | [march](verbs.md#march) |  | v12 |
 | [marry](verbs.md#marry) |  | v35 |
+| [masterclass](verbs.md#masterclass) |  | v47 |
 | [name](verbs.md#name) |  | v1 |
 | [news](verbs.md#news) |  | v4 |
 | [offer](verbs.md#offer) |  | v5 |
@@ -241,6 +244,7 @@ Kind `verbs`: 197 entries. [All kinds](README.md).
 | [unload](verbs.md#unload) |  | v13 |
 | [unlock](verbs.md#unlock) |  | v3 |
 | [use](verbs.md#use) |  | v3 |
+| [venture](verbs.md#venture) |  | v47 |
 | [vow](verbs.md#vow) |  | v3 |
 | [wait](verbs.md#wait) |  | v1 |
 | [war](verbs.md#war) |  | v6 |
@@ -363,6 +367,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
 - **help**: animate \<construct\> (a creature made from materials you carry)
 
 **Named by**: [animate (paraphrases)](paraphrases.md#animate)
+
+<a id="apprentice"></a>
+
+### apprentice
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-costly.json`).
+
+- **words**: apprentice, send away to learn a trade, send to learn a trade
+- **args**: text
+- **help**: apprentice \<child\> (at home: send a child away to learn a trade, for coin; they come home grown)
+
+**Named by**: [apprentice (paraphrases)](paraphrases.md#apprentice)
 
 <a id="armies"></a>
 
@@ -1600,6 +1616,18 @@ Since v35. Pack **core** (`packs/grammar/verbs-v35-household.json`).
 
 **Named by**: [marry (paraphrases)](paraphrases.md#marry)
 
+<a id="masterclass"></a>
+
+### masterclass
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-costly.json`).
+
+- **words**: study under the master, study under a master, take a masterclass, serve a hard season
+- **args**: none
+- **help**: study under the master (with a teacher of your trade, once per skill, for coin: practice enough for a level)
+
+**Named by**: [masterclass (paraphrases)](paraphrases.md#masterclass)
+
 <a id="name"></a>
 
 ### name
@@ -2448,6 +2476,18 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **help**: use \<ability or thing\> \[on \<creature\>\]
 
 **Named by**: [use (paraphrases)](paraphrases.md#use), [healing (skills)](skills.md#healing), [power (skills)](skills.md#power)
+
+<a id="venture"></a>
+
+### venture
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-costly.json`).
+
+- **words**: venture, invest in a caravan, put coin into a caravan, invest
+- **args**: none
+- **help**: venture (with a trader at work: coin into a caravan, back more than twice over in two days, or lost)
+
+**Named by**: [venture (paraphrases)](paraphrases.md#venture)
 
 <a id="vow"></a>
 

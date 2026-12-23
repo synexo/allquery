@@ -1040,6 +1040,9 @@ Read it all before changing anything. When you learn something the next session 
   day a work was made); a new outdoor art form that can't stand weather joins `WEATHERS`, a new harsh weather `HARSH`.
 - **Setbacks** (`SETBACK_V` in systems/destiny.ts, generator v47): drawn from the chronicle and the news, never a fight;
   an outbreak raises food and cures in the region's markets (`SICK_PRICE`, a price hook). A new destiny needs one.
+- **Costly last choices** (`COSTLY_V`, `ALMS_V` in systems/destiny.ts, `RIVAL_V` in honours.ts, generator v47): each destiny's
+  last step has a dear way to it that anyone may take (pledge, a carried thing in a work, alms, apprentice, masterclass,
+  venture). A new destiny needs one, offered only while its last step is the one left.
 - **Guards and rank pay** (`GUARDS_V` in systems/honours.ts, `RANK_PAY_V` in systems/quests.ts, generator v47): the guards
   change only the fight's own creatures' in-fight state (`held`, `angry`); a job's pay grows by `RANK_PAY` a rank held.
 - **Rivals and pledges** (`RIVAL_V` in systems/honours.ts, generator v47): a stand names the seat's side and how the name
