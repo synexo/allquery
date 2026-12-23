@@ -1296,14 +1296,14 @@ export const PARKS_V = 47;
 function keepParks(c: GameContext): void {
   if (c.version < PARKS_V || !c.player.parked) return;
   const ps = (c.player.parks ??= {}), [k, t] = c.player.parked, now = c.player.turn;
-  if ((ps[k] ?? -1) < t) ps[k] = t;
+  // (only the depths of a region given up for going round: other parks keep their own shorter ways)
+  if (k.startsWith('below:') && (ps[k] ?? -1) < t) ps[k] = t;
   for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS) delete ps[x];
 }
 function parkedBefore(c: GameContext, at?: string): boolean {
   const ps = c.player.parks;
   if (c.version < PARKS_V || !at || !ps) return false;
   const live = (k: string) => ps[k] !== undefined && c.player.turn - ps[k]! < PARK_TURNS;
-  if (live(at)) return true;
   const [x, y, z] = xyz(at);
   return z < 0 && live('below:' + c.world.regionCoords(x, y).join(','));
 }

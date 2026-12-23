@@ -1167,7 +1167,7 @@ Read it all before changing anything. When you learn something the next session 
   stopped short offers the step on, not the same journey again (`stepTo`).
 - **Parks kept** (`PARKS_V`, `keepParks`, `player.parks`): every place parked is kept on its own for `PARK_TURNS`, so a
   later park in the one `parked` slot (a creature left be, another job) doesn't bring back a trouble below given up for
-  going round. Read a job's park through `parked` (`jobParked`) in systems/quests.ts.
+  going round (only `below:` parks are kept so). Read a job's park through `parked` (`jobParked`) in systems/quests.ts.
 - **Turned back below** (`FEARED_V` in engine/next.ts): with every way not yet seen left out for what lies in it (a peril),
   the way up says so (`next.below.feared`), not "nothing new down here".
 - **Money owed first** (`OWED_V`, `owedHooks` in systems/quests.ts): while a system says money a walk can collect is
