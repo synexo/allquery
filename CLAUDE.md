@@ -1264,6 +1264,12 @@ Read it all before changing anything. When you learn something the next session 
 - **Riding** (`RIDE_WAY_V`, systems/transport.ts): `travel to` a name that isn't a place the mount can ride to (a trouble,
   a quarry, someone owed or owing) walks there as on foot (`walk`), the mount along with you; a boat keeps to water.
 
+## How the world works (generator v48: the thing a job needs, taken first)
+
+- **Version gate**: `TAKE_V` (systems/quests.ts); games at v48 or later. The pack is one phrase (`job.take`).
+- **Taken first** (`takeHere`): a recover or retrieve job's thing lying in the room is a `present` suggestion to take it,
+  so it comes before anything but a danger (a fight's own filter still takes it off while something is at you).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1546,6 +1552,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A step that turns aside from where a place lies says so (version 47) | `tests/aside47.test.ts` | you add a suggestion that names where a place lies |
 | Words that agree: articles, plurals and mass names, in offers too (version 47) | `tests/agree47.test.ts` | you add a name that may be plural or mass, or a line built with an article |
 | CI's parts: every test file and item runs in exactly one part | `tests/part.test.ts` | you change how CI splits the tests, or rename a file in `SLOW` |
+| The thing a job needs, lying here, is taken first (version 48) | `tests/take48.test.ts` | you change what is offered beside a job's thing |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

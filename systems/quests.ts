@@ -1148,6 +1148,10 @@ function present(c: GameContext): Line[] {
     told.wayTold = [l.s, nowT];
     return true;
   }), ...arrived(c));
+  // version 48 (#252): the thing a job needs lies here: taking it is the offer (round 27 lost two heirloom jobs to `wait`
+  // and `read` at empty lairs where the stolen photographs lay)
+  const lying = takeHere(c);
+  if (lying) out.push(lying);
   // version 43: back home with what they asked for: the hand-over, offered as a tap
   const h = handOver(c) ?? tellBack(c);
   if (h) out.push({ t: 'suggest', s: h.say, opts: [h.cmd] });
@@ -1178,6 +1182,21 @@ export const questsSystem: System = {
 tierHooks.push((c, a) => needOf(c, a) !== null);
 
 // version 33: at the lair a trouble is about, with nothing there now, waiting for it to come back is the next move
+/** Version 48 (#252): the thing a job needs (a recover or retrieve job's stolen or lost thing) lying in this room is
+ * offered to take, before anything that isn't a danger. */
+export const TAKE_V = 48;
+function takeHere(c: GameContext): Line | null {
+  if (c.version < TAKE_V) return null;
+  for (const q of mine(c)) {
+    if (q.state !== 'open' || (q.type !== 'recover' && q.type !== 'retrieve') || !q.item || !c.store.spawn(q.item)) continue;
+    if ((c.store.locationOf(q.item) ?? c.store.spawn(q.item)!.at) !== c.key()) continue;
+    const o = c.world.object(q.item);
+    if (!o) continue;
+    const cmd = 'take ' + call(c, o);
+    return { t: 'suggest', s: phraseOf(c, 'job.take', { thing: cap('the ' + o.name), for: q.actorName.split(/[ ,]/)[0]!, cmd }), opts: [cmd] };
+  }
+  return null;
+}
 /** A need whose work is done where it was, and now only to be told back at home. */
 const told = (q: QuestRecord) => (q.type === 'investigate' || q.type === 'negotiate') && (q.progress ?? 0) >= 1;
 

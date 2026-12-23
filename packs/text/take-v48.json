@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "take-job",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command).",
+  "entries": [
+    { "id": "job.take", "options": ["{thing}, the one {for} wants back, lies here. You could try: {cmd}."] }
+  ]
+}
