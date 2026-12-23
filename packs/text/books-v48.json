@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (round 27, #259): a book of power carried and not yet learned from is offered to study ({book} the book).",
+  "entries": [
+    { "id": "book.study", "options": ["You carry {book} with a spell in it you haven't learned."] }
+  ]
+}

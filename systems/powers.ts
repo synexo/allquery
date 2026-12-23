@@ -32,7 +32,8 @@ import { pay, playerAccount, money, worth, localCurrency } from '../engine/econo
 /** Version 29: a coin from the purse can be offered at a shrine. */
 export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
-import { nextHooks, NEXT_V, HELP_TAP_V } from '../engine/next.js';
+import { nextHooks, NEXT_V, HELP_TAP_V, call } from '../engine/next.js';
+import { phraseOf } from '../engine/life.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NOT_YET = 'Nothing happens.';
@@ -441,6 +442,23 @@ function godFor(c: GameContext, words: string[]): Deity | null {
   const [rx, ry] = c.world.regionCoords(x, y);
   return P.patronAt(rx, ry);
 }
+
+/** Version 48 (round 27, #259): a book of power carried, with a spell in it not yet learned, is offered to study. */
+export const BOOK_V = 48;
+/** A spell this book could still teach the player, or undefined (a book already learned from teaches no more). */
+export function unlearned(c: GameContext, o: Thing): SpellDef | undefined {
+  const K = c.world.kindDef(o.kind);
+  if (!K.teaches || c.store.prop(o.id, 'studied:' + c.player.id)) return undefined;
+  const known = new Set(spellsOf(c).map((s) => s.id));
+  return c.registry.at<SpellDef>('spells', POWERS_V).find((s) => s.power === K.teaches && !known.has(s.id));
+}
+nextHooks.push((c) => {
+  if (c.version < BOOK_V || c.lightHere() === 'dark') return null;
+  const o = c.inventory().find((t) => !!unlearned(c, t));
+  if (!o) return null;
+  const cmd = 'learn from ' + call(c, o);
+  return { cmd, say: (phraseOf(c, 'book.study') ?? '').replace('{book}', an(o.name)) + ' You could try: ' + cmd + '.' };
+});
 
 // version 33: at a shrine, praying is a natural next move (engine/next.ts)
 nextHooks.push((c) => {

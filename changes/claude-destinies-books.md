@@ -1,0 +1,1 @@
+- A book of power carried with a spell still to learn is offered (`learn from <book>`), and is never used up as paper for a work while it can still teach (version 48). Part of #259: the give-first and cure-job parts are for quests.

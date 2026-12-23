@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 414 entries. [All kinds](README.md).
+Kind `phrases`: 415 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -13,6 +13,7 @@ Kind `phrases`: 414 entries. [All kinds](README.md).
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
+| `packs/text/books-v48.json` | v48 | 1 | Version 48 (round 27, \#259): a book of power carried and not yet learned from is offered to study ({book} the book). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -166,6 +167,7 @@ Kind `phrases`: 414 entries. [All kinds](README.md).
 | [beat.asked](phrases.md#beat-asked) |  | v47 |
 | [beat.road](phrases.md#beat-road) |  | v47 |
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
+| [book.study](phrases.md#book-study) |  | v48 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
@@ -1070,6 +1072,14 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: You think of {spouse}, who would want to hear how it goes. Next: {next}.
+
+<a id="book-study"></a>
+
+### book.study
+
+Since v48. Pack **core** (`packs/text/books-v48.json`).
+
+- **options**: You carry {book} with a spell in it you haven't learned.
 
 <a id="bounty-any"></a>
 

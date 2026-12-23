@@ -401,7 +401,9 @@ const suits = (f: ArtFormDef, t: Thing) => (f.kinds ?? []).includes(t.kind) || (
  * subjects), and what a player needs (food, drink, a cure, something to carry things in, a light, armour or a weapon) is
  * never picked to make one with, unless named; nor is money or something warm. */
 export const CHOOSE_V = 46, CHOICES_ART = 3;
-const needed = (c: GameContext, t: Thing) => { const K = c.world.kindDef(t.kind) as { armour?: unknown; weapon?: unknown; nourish?: unknown; container?: unknown }; return !!K.armour || !!K.weapon || !!K.nourish || !!K.container || ['vessel', 'container', 'light-source', 'torch', 'cure', 'food', 'drink', 'currency', 'warm'].some((g) => t.tags.includes(g)); };
+/** Version 48 (#259): a book of power not yet learned from is kept for study, never used as paper for a work. */
+export const BOOK_KEPT_V = 48;
+const needed = (c: GameContext, t: Thing) => { const K = c.world.kindDef(t.kind) as { armour?: unknown; weapon?: unknown; nourish?: unknown; container?: unknown; teaches?: string }; return !!K.armour || !!K.weapon || !!K.nourish || !!K.container || (c.version >= BOOK_KEPT_V && !!K.teaches && !c.store.prop(t.id, 'studied:' + c.player.id)) || ['vessel', 'container', 'light-source', 'torch', 'cure', 'food', 'drink', 'currency', 'warm'].some((g) => t.tags.includes(g)); };
 export const materialFor = (c: GameContext, f: ArtFormDef): Thing | undefined => c.inventory().find((t) => suits(f, t) && spare(c, t) && !(c.version >= CHOOSE_V && needed(c, t)));
 /** What a form could be made with, in words ("a shell, glass or stone"). */
 const suitWords = (f: ArtFormDef) => { const ws = [...(f.kinds ?? []), ...(f.tags ?? [])].map((w, k) => k ? w : an(w)); return ws.length > 1 ? ws.slice(0, -1).join(', ') + ' or ' + ws[ws.length - 1] : ws[0] ?? ''; };
