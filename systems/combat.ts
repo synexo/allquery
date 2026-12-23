@@ -386,7 +386,10 @@ function tick(c: GameContext): Line[] {
     attacks++;
     // version 38: a creature that falls on you unprovoked is fighting you, so getting away and the fight come first
     // (in-fight state on the one that attacked, nothing else: Nemesis rule 1)
-    if (c.version >= DIRE_V && !angry) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
+    // version 48 (#171): and stays here for the fight, as one you struck does, so the flee or fight offered next turn has
+    // something to answer (round 27: a boar fell on a player, roamed off on the hour, and "flee" was refused)
+    if (c.version >= HOLD_V && !angry) engage(c, k);
+    else if (c.version >= DIRE_V && !angry) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
     // version 39: one plain line says a fight has started, before the blow
     // version 44: one never shown is shown before it acts, and a second of a kind is "another"
     if (S && !S.ids.has(k.id) && c.lightHere() !== 'dark') { out.push({ t: 'npc', s: hereLine(c, k.def.lines.here) }); S.ids.add(k.id); }
@@ -401,6 +404,8 @@ function tick(c: GameContext): Line[] {
   return out;
 }
 
+/** Version 48 (#171): a creature that falls on you unprovoked is held here for the fight, as one you strike is. */
+export const HOLD_V = 48;
 /** Version 48 (#144): badly hurt, a creature that turns on you as you come in strikes from the next turn. */
 export const ARRIVE_V = 48;
 

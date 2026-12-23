@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { ARRIVE_V } from '../systems/combat.js';
+import { ARRIVE_V, HOLD_V } from '../systems/combat.js';
 import { limits } from '../engine/life.js';
 import type { GameContext } from '../engine/game.js';
 
@@ -43,5 +43,31 @@ describe('version 48: no blow on the turn a badly hurt player comes in', () => {
       if (tried >= 3) break;
     }
     expect(tried).toBeGreaterThan(0);
+  });
+
+  it('a creature that falls on you unprovoked is held where it struck, so the next turn\'s flee or fight has it to answer (#171)', () => {
+    expect(HOLD_V).toBe(48);
+    let seen = 0;
+    for (const seed of ['arrive-1', 'arrive-2', 'arrive-3', 'arrive-4']) {
+      const { game } = newGame(seed, { startInTown: false, fixedVersion: HOLD_V });
+      play(game, ['look', 'hints off']);
+      const c = ctx(game), [sx, sy] = c.pos();
+      for (let r = 2; r <= 30 && !seen; r++) for (let dx = -r; dx <= r && !seen; dx++) for (let dy = -r; dy <= r && !seen; dy++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const x = sx + dx, y = sy + dy;
+        if (c.world.lawAt(x, y) === 'sanctuary' || c.calendar.hazardAt(x, y, 0)) continue;
+        const k = c.creatures.creaturesAt(x, y, 0, c.clock.now()).find((k) => k.def.behaviour === 'predator');
+        if (!k) continue;
+        game.player.pos = [x, y, 0];
+        c.player.body!.hp = limits(c).hp;
+        for (let i = 0; i < 6 && c.store.prop(k.id, 'angry') !== c.player.id; i++) play(game, ['wait']);
+        if (c.store.prop(k.id, 'angry') !== c.player.id || c.player.ended) continue;
+        seen++;
+        const h = c.store.prop(k.id, 'held') as { at?: string } | undefined;
+        expect(h?.at, k.id).toBe(x + ',' + y + ',0');
+      }
+      if (seen) break;
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 });
