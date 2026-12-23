@@ -432,12 +432,17 @@ function stepWhy(c: GameContext, id: DestinyId): string {
   return '';
 }
 /** Version 44: what the next step asks, in numbers the player can watch (craft, a trade's level, a court's terms). */
-function nextAsk(c: GameContext, id: DestinyId): string {
+export function nextAsk(c: GameContext, id: DestinyId): string {
   if (id === 'power') {
     const [x, y, z] = c.pos();
     if (z !== 0) return '';
-    const R = c.world.society.realmOf(...c.world.regionCoords(x, y)), H = R.v >= 5 ? honourOf(c, R) : undefined, next = H?.ranks[rankIn(c, R)];
+    const here = c.world.society.realmOf(...c.world.regionCoords(x, y));
+    // version 49: the realm climbed (where the highest rank is held), with standing as its court weighs it
+    const k = c.version >= COURT_GAIN_V ? climbed(c) : undefined;
+    const R = k && k !== here.id ? (() => { const [bx, by] = k.split(',').map(Number) as [number, number]; return c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE); })() : here;
+    const H = R.v >= 5 ? honourOf(c, R) : undefined, next = H?.ranks[rankIn(c, R)];
     if (!H || !next) return '';
+    if (c.version >= COURT_GAIN_V) return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + courtStanding(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met ' + (R.id === here.id ? 'here' : 'in ' + R.name) + ' are service)';
     return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + standingIn(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met here are service)';
   }
   if (id === 'renown') return sungDeeds(c).length ? ' (a kind of deed not sung of yet: each kind counts once)' : '';
@@ -638,8 +643,15 @@ export const COURT_V = 44;
 /** Journeys toward a sought court that may fail to bring it nearer before it is given up as out of reach, and turns
  * before a court given up is sought again. */
 export const COURT_TRIES = 4, COURT_RETRY = 600;
-interface CourtAim { realm: string; name: string; town?: string; x: number; y: number; rank: number; best: number; tried: number }
-type Courting = { court?: CourtAim; courtsTried?: Record<string, number> };
+interface CourtAim { realm: string; name: string; town?: string; x: number; y: number; rank: number; best: number; tried: number; last?: number }
+type Courting = { court?: CourtAim; courtsTried?: Record<string, number>; courtFar?: Record<string, number> };
+/** Version 49 (round 28, #302): a journey toward the court counts as no nearer only when it gained nothing on the
+ * distance it set out from (not on the nearest the player ever stood, which a job far off can leave behind); a court
+ * given up is sought again once the player stands a good deal nearer than where it was given up (COURT_NEARER of that
+ * distance); a sought court is kept only while it would still see the player; and the next step's terms are told for
+ * the realm climbed, with standing as its court weighs it. */
+export const COURT_GAIN_V = 49;
+export const COURT_NEARER = 0.75;
 /** Where a realm's court sits: its seat town's square, or the heart of its seat region. */
 /** The court being sought (version 44); null once it is reached, the rank has come, or the player rules. */
 function soughtCourt(c: GameContext): CourtAim | null {
@@ -651,17 +663,27 @@ function soughtCourt(c: GameContext): CourtAim | null {
 }
 /** Version 44, each turn: a journey toward the sought court that brought it no nearer counts against it, and after
  * COURT_TRIES of them the court is given up for a while, and the player is told. */
-function courtProgress(c: GameContext): Line[] {
+export function courtProgress(c: GameContext): Line[] {
   const a = soughtCourt(c), p = c.player as Courting;
   if (!a || c.pos()[2] !== 0) return [];
   const [x, y] = c.pos(), d = Math.abs(a.x - x) + Math.abs(a.y - y);
+  const gain = c.version >= COURT_GAIN_V, from = a.last ?? a.best;
+  if (gain) a.last = d;
   if (d < a.best) { a.best = d; a.tried = 0; return []; }
   if ((c.player.recent ?? []).slice(-1)[0] !== 'travel to the court of ' + a.name.toLowerCase()) return [];
+  // version 49: a journey that closed in on the court is progress, however far off a job once took the player
+  if (gain && d < from) { a.tried = 0; return []; }
   if (++a.tried < COURT_TRIES) return [];
   (p.courtsTried ??= {})[a.realm] = c.player.turn ?? 0;
+  if (gain) (p.courtFar ??= {})[a.realm] = d;
   delete p.court;
   const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'court.far')?.options[0];
   return ph ? [{ t: 'dim', s: ph.replace('{realm}', a.name) }] : [];
+}
+/** Standing with a realm as its court weighs it: in the court's own region (version 47), else the seat's. */
+function courtStanding(c: GameContext, R: ReturnType<GameContext['world']['society']['realmOf']>, spot = c.version >= COURT_TRUE_V ? courtSpot(c, R) : undefined): number {
+  const [sx, sy] = spot ? c.world.regionCoords(spot.x, spot.y) : R.seat;
+  return standings(c, sx, sy).find((f) => f.id === R.faction)?.standing ?? 0;
 }
 /** Version 44: why a realm's court would see the player now (it would raise them, or take their name for the next
  * choosing), or '' if it wouldn't. Standing is as the seat's own region sees it, wherever the player stands. */
@@ -670,8 +692,7 @@ function courtWhy(c: GameContext, R: ReturnType<GameContext['world']['society'][
   // version 47 (#154): standing as the court itself will weigh it (the court sits in a town, not always in the seat's
   // region), and the fee paid, so a summons never leads to a court that then can't raise the player
   const spot = c.version >= COURT_TRUE_V ? courtSpot(c, R) : undefined;
-  const [sx, sy] = spot ? c.world.regionCoords(spot.x, spot.y) : R.seat;
-  const standing = standings(c, sx, sy).find((f) => f.id === R.faction)?.standing ?? 0;
+  const standing = courtStanding(c, R, spot);
   const fee = !spot || !next?.fee || !!tenderFor(c, next.fee, localCurrency(c));
   if (next && standing >= next.standing && serviceIn(c, R, H) >= next.service && fee) return 'The court of ' + R.name + ' can raise you to ' + next.title + ' now.';
   const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
@@ -899,7 +920,14 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       // version 44: one court, sought until reached; nobody who rules is summoned
       const a = soughtCourt(c);
       if (c.player.rules) return null;
-      if (a) return toCourt(c, a, 'The court of ' + a.name + ' can raise you now.');
+      if (a && c.version < COURT_GAIN_V) return toCourt(c, a, 'The court of ' + a.name + ' can raise you now.');
+      // version 49: the court sought is kept only while it would still see the player, and said as it would
+      if (a) {
+        const [bx, by] = a.realm.split(',').map(Number) as [number, number], RA = c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE);
+        const HA = RA.v >= 5 ? honourOf(c, RA) : undefined, why = HA ? courtWhy(c, RA, HA) : '';
+        if (why) return toCourt(c, a, why);
+        delete (c.player as Courting).court;
+      }
       // the realm to climb in: where the player already holds their highest rank (a first rank in a second realm is no
       // step), or, with none yet, the realm they stand in; the court is sought only when it would raise them or take
       // their name for a choosing
@@ -907,12 +935,16 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       const ranks = (c.player as { honours?: Record<string, number> }).honours ?? {}, top = Math.max(0, ...Object.values(ranks));
       const realms = top > 0 ? Object.keys(ranks).filter((id) => ranks[id] === top).map((id) => { const [bx, by] = id.split(',').map(Number) as [number, number]; return c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE); }) : H ? [Rh] : [];
       let best: { aim: CourtAim; why: string; d: number } | null = null;
+      const distTo = (p: { x: number; y: number }) => Math.abs(p.x - x) + Math.abs(p.y - y);
       for (const R of realms) {
         const HR = R.v >= 5 ? honourOf(c, R) : undefined;
-        if (!HR || R.id !== Rh.id && top === 0 || (tried[R.id] !== undefined && t - tried[R.id]! < COURT_RETRY)) continue;
+        if (!HR || R.id !== Rh.id && top === 0) continue;
+        // version 49: a court given up is sought again from a good deal nearer than where it was given up
+        const far = c.version >= COURT_GAIN_V ? (c.player as Courting).courtFar?.[R.id] : undefined;
+        if (tried[R.id] !== undefined && t - tried[R.id]! < COURT_RETRY && !(far !== undefined && distTo(courtSpot(c, R)) < far * COURT_NEARER)) continue;
         const why = courtWhy(c, R, HR);
         if (!why) continue;
-        const spot = courtSpot(c, R), d = Math.abs(spot.x - x) + Math.abs(spot.y - y);
+        const spot = courtSpot(c, R), d = distTo(spot);
         if (!best || d < best.d) best = { aim: { realm: R.id, name: R.name, town: spot.town, x: spot.x, y: spot.y, rank: rankIn(c, R), best: d, tried: 0 }, why, d };
       }
       // version 47 (#204): no court to seek yet: outside the realm climbed, the way back to it, where service counts
