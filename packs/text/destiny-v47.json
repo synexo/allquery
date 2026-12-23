@@ -190,6 +190,18 @@
       "options": [
         "This fight is going against you, and the town's guards answer to those of rank here."
       ]
+    },
+    {
+      "id": "alms.offer",
+      "options": [
+        "One more kind of deed would make your name. The poor of {town} gather in the square, and {coin} given here would be talked of, and cost you."
+      ]
+    },
+    {
+      "id": "alms.given",
+      "options": [
+        "You give {coin} to the poor of {town}. Word of it goes round the square before you have closed your purse."
+      ]
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 26, #222): coin given to a town's poor in its square, once a day, a deed people tell of.",
+  "entries": [
+    {
+      "id": "alms",
+      "words": ["give alms", "give to the poor", "give coin to the poor", "feed the poor"],
+      "args": "none",
+      "help": "give alms (in a town square, once a day: coin to the town's poor, a deed people tell of)"
+    }
+  ]
+}

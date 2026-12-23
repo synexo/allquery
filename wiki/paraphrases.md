@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 195 entries. [All kinds](README.md).
+Kind `paraphrases`: 196 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -17,6 +17,7 @@ Kind `paraphrases`: 195 entries. [All kinds](README.md).
 | `packs/paraphrases/v35-destiny.json` | v35 | 1 | Paraphrases for destinies (generator v35). |
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
+| `packs/paraphrases/v47-alms.json` | v47 | 1 | Version 47: paraphrases for giving alms in a town square. |
 | `packs/paraphrases/v47-fight.json` | v47 | 2 | Paraphrases for answering a creature in a fight (version 47). |
 | `packs/paraphrases/v47-guards.json` | v47 | 1 | Version 47: paraphrases for calling the guards as someone of rank. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
@@ -59,6 +60,7 @@ Kind `paraphrases`: 195 entries. [All kinds](README.md).
 | [advance](paraphrases.md#advance) |  | v10 |
 | [age](paraphrases.md#age) |  | v6 |
 | [alias](paraphrases.md#alias) |  | v4 |
+| [alms](paraphrases.md#alms) |  | v47 |
 | [animate](paraphrases.md#animate) |  | v6 |
 | [armies](paraphrases.md#armies) |  | v12 |
 | [ask](paraphrases.md#ask) |  | v4 |
@@ -310,6 +312,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [alias](verbs.md#alias)
 - **phrases**: make a shortcut, alias this command, define a shortcut word, create an alias
+
+<a id="alms"></a>
+
+### alms
+
+Since v47. Pack **core** (`packs/paraphrases/v47-alms.json`).
+
+- **verb**: [alms](verbs.md#alms)
+- **phrases**: help the poor, give money to the poor, coin for the poor, share my coin with the poor, feed the hungry poor
 
 <a id="animate"></a>
 

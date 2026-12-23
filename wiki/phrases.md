@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 337 entries. [All kinds](README.md).
+Kind `phrases`: 339 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 337 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 30 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 32 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -96,6 +96,8 @@ Kind `phrases`: 337 entries. [All kinds](README.md).
 | [aim.way](phrases.md#aim-way) |  | v26 |
 | [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v45 |
 | [air.wild.pirates](phrases.md#air-wild-pirates) |  | v45 |
+| [alms.given](phrases.md#alms-given) |  | v47 |
+| [alms.offer](phrases.md#alms-offer) |  | v47 |
 | [answer.braced](phrases.md#answer-braced) |  | v47 |
 | [answer.circled](phrases.md#answer-circled) |  | v47 |
 | [answer.dodged](phrases.md#answer-dodged) |  | v47 |
@@ -517,6 +519,22 @@ Since v45. Pack **core** (`packs/text/fit-v45.json`).
 Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: A torn sail flaps from a dead tree, a crude flag tied above it., Far off, a cannon booms once, and then nothing., Someone dug here once and filled it in again in a hurry.
+
+<a id="alms-given"></a>
+
+### alms.given
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You give {coin} to the poor of {town}. Word of it goes round the square before you have closed your purse.
+
+<a id="alms-offer"></a>
+
+### alms.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: One more kind of deed would make your name. The poor of {town} gather in the square, and {coin} given here would be talked of, and cost you.
 
 <a id="answer-braced"></a>
 

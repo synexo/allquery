@@ -1,0 +1,11 @@
+{
+  "pack": "deed-forms-alms",
+  "kind": "deeds",
+  "since": 47,
+  "description": "Version 47 (round 26, #222): coin given to a town's poor in its square, a costly way to a deed people sing of.",
+  "entries": [
+    { "id": "alms", "deed": "give", "values": {}, "spreads": true,
+      "verbs": ["gave alms to", "fed", "was open-handed with", "emptied a purse for"],
+      "sizes": ["{what}", "{what}", "every beggar in {what}", "the whole town"] }
+  ]
+}

@@ -205,3 +205,19 @@ describe('version 47 (#225): craft brings commissions', () => {
     expect(conservation(c.store.toJSON()).problems).toEqual([]);
   });
 });
+
+describe('version 47 (#222): alms, renown\'s costly last choice', () => {
+  it('give alms in a square costs coin, is a deed of its own kind, and once a day', async () => {
+    const { ALMS_V, ALMS_COIN } = await import('../systems/destiny.js');
+    const { pay, localCurrency, playerAccount } = await import('../engine/economy.js');
+    const { deedsOf } = await import('../engine/rumours.js');
+    const { game, c } = inSquare('art47-alms');
+    if (c.version < ALMS_V) return;
+    expect((c.parser.parse('give alms') as unknown as { verb: string }[])[0]!.verb).toBe('alms');
+    pay(c, 'faucet:test', playerAccount(c.player.id), ALMS_COIN * 3, localCurrency(c), 'test');
+    expect(text(game.command('give alms'))).toMatch(/You give .+ to the poor of/);
+    expect(deedsOf(c).some((d) => d.act === 'give' && (d as { form?: string }).form === 'alms')).toBe(true);
+    expect(text(game.command('give alms'))).toContain('today already');
+    expect(conservation(c.store.toJSON()).problems).toEqual([]);
+  });
+});

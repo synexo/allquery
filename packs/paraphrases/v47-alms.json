@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 47,
+  "description": "Version 47: paraphrases for giving alms in a town square.",
+  "entries": [
+    {
+      "id": "alms",
+      "verb": "alms",
+      "phrases": ["help the poor", "give money to the poor", "coin for the poor", "share my coin with the poor", "feed the hungry poor"]
+    }
+  ]
+}

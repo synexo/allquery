@@ -30,7 +30,7 @@ import { deedsOf, standings, wordsOf, recordDeed, rumoursAt, FORM_V, type DeedDe
 import { RUMOUR_RANGE } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { REALM_SIZE } from '../engine/society.js';
-import { localCurrency, worthIn, playerAccount, priceHooks } from '../engine/economy.js';
+import { localCurrency, money, pay, worthIn, playerAccount, priceHooks } from '../engine/economy.js';
 import { opinion, like } from '../engine/opinion.js';
 import { int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
@@ -1149,6 +1149,37 @@ function beat(c: GameContext): Line[] {
   return [{ t: 'event', s: said }];
 }
 
+/**
+ * Version 47 (round 26, #222): renown's costly last choice. In a town square, once a day, `give alms` gives ALMS_COIN to
+ * the town's poor (`sink:largesse`), told as the `alms` form of the `give` deed, a kind of deed sung of in its own right.
+ * Renown offers it (kept) when the last kind it asks for is still missing and nothing kinder is at hand. Anyone may give.
+ */
+export const ALMS_V = 47, ALMS_COIN = 15;
+function alms(c: GameContext): Line[] {
+  if (c.version < ALMS_V) return [{ t: 'text', s: 'There is nobody here to give to.' }];
+  const rm = c.world.room(...c.pos());
+  if (!rm.settlement?.square) return [{ t: 'text', s: 'Alms are given in a town square, where the poor gather.' }];
+  const p = c.player as { almsOn?: number };
+  if (p.almsOn === today(c)) return [{ t: 'text', s: 'You gave alms here today already; the poor of the town thank you still.' }];
+  const cur = localCurrency(c);
+  if (!pay(c, playerAccount(c.player.id), 'sink:largesse', ALMS_COIN, cur, 'alms ' + rm.key + ' ' + today(c))) return [{ t: 'text', s: 'Alms of ' + money(ALMS_COIN, cur) + ' are more than you have.' }];
+  p.almsOn = today(c);
+  c.player.turn += 1;
+  recordDeed(c, 'give', 'the poor of ' + rm.settlement.name, undefined, 'alms');
+  return [{ t: 'event', s: phraseFill(c, 'alms.given', { coin: money(ALMS_COIN, cur), town: rm.settlement.name }) }];
+}
+function almsOffer(c: GameContext): Offer | null {
+  if (c.version < ALMS_V || aimOf(c) !== 'renown' || me(c).reached?.renown !== undefined) return null;
+  const rm = c.world.room(...c.pos());
+  if (!rm.settlement?.square || (c.player as { almsOn?: number }).almsOn === today(c)) return null;
+  const { steps } = stepsFor(c.version).renown, m = me(c).marks.renown ?? {};
+  // only for the last step, and only while no song of alms is to come
+  if (steps.filter((x) => m[x.id] === undefined).length !== 1 || myDeeds(c).some((d) => kindOf(c, d) === 'alms')) return null;
+  if (worthIn(c, playerAccount(c.player.id), localCurrency(c)) < ALMS_COIN * 2) return null;
+  return { cmd: 'give alms', keep: true, say: phraseFill(c, 'alms.offer', { coin: money(ALMS_COIN, localCurrency(c)), town: rm.settlement.name }) + ' You could try: give alms.' };
+}
+readyHooks.push((c) => almsOffer(c));
+
 /** Version 47 (round 26, #225): rank changes what can be done. Someone of rank in a realm is asked, once a day in its
  * towns, to settle a quarrel between two townsfolk; judging is a need met (the `judge` form of finish-need), so it is
  * service to the realm and a deed people tell of. The quarrel and who is in it are drawn on the `polity` stream by town
@@ -1205,6 +1236,6 @@ export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
 export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
-  actions: { destiny, judge },
+  actions: { destiny, judge, alms: (c) => alms(c) },
   tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : []), ...(c.version >= SETBACK_V ? setbacks(c) : [])] : []),
 };

@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 69 entries. [All kinds](README.md).
+Kind `deeds`: 70 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `deeds`: 69 entries. [All kinds](README.md).
 | `packs/deeds/v35.json` | v35 | 3 | Deeds of households and art (generator v35): people talk about weddings, children taken in and masterworks. |
 | `packs/deeds/v44-forms.json` | v44 | 5 | Version 44 (round 17): how a finished need is told, by what it was. Each is a form of the deed it names (\`deed\`): news, songs and renown tell it in these words, and everything else (laws, service, titles, standing) counts it as that deed. Forms never spread on their own and have no values. |
 | `packs/deeds/v44-rule.json` | v44 | 1 | Version 44 (\#107): a ruler's petition granted at court, told across the realm. |
+| `packs/deeds/v47-alms.json` | v47 | 1 | Version 47 (round 26, \#222): coin given to a town's poor in its square, a costly way to a deed people sing of. |
 | `packs/deeds/v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): a dispute settled by someone of rank is a need met, told as judging. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
@@ -44,6 +45,7 @@ Kind `deeds`: 69 entries. [All kinds](README.md).
 | Id | Name | Since |
 | --- | --- | --- |
 | [adopt](deeds.md#adopt) |  | v35 |
+| [alms](deeds.md#alms) |  | v47 |
 | [animate](deeds.md#animate) |  | v6 |
 | [attack-person](deeds.md#attack-person) |  | v4 |
 | [attack-player](deeds.md#attack-player) |  | v7 |
@@ -123,6 +125,18 @@ Since v35. Pack **core** (`packs/deeds/v35.json`).
 - **verbs**: took in, gave a home to
 - **sizes**: {what}, a foundling, {what}, a foundling nobody else would take
 - **spreads**: true
+
+<a id="alms"></a>
+
+### alms
+
+Since v47. Pack **deed-forms-alms** (`packs/deeds/v47-alms.json`).
+
+- **deed**: [give](deeds.md#give)
+- **values**: none
+- **spreads**: true
+- **verbs**: gave alms to, fed, was open-handed with, emptied a purse for
+- **sizes**: {what}, {what}, every beggar in {what}, the whole town
 
 <a id="animate"></a>
 
@@ -472,6 +486,8 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: gave a gift to, was generous to, showered gifts on, gave everything to
 - **sizes**: {what}, {what}, {what} and all their kin, the whole town
 - **spreads**: true
+
+**Named by**: [alms (deeds)](deeds.md#alms)
 
 <a id="grant-petition"></a>
 
