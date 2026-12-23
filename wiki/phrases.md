@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 422 entries. [All kinds](README.md).
+Kind `phrases`: 453 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -10,6 +10,7 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
+| `packs/text/aims-v48.json` | v48 | 1 | Version 48 (\#251): after a journey stopped for something on the way and it was seen to, the journey goes on ({place}: where it was headed; {cmd}: the travel). |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
@@ -30,6 +31,7 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
+| `packs/text/due-v48.json` | v48 | 1 | Version 48 (\#176): the one a job is for is out until later ({who} them, {when} when they are back). |
 | `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
@@ -41,12 +43,14 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/fit-v45.json` | v45 | 11 | Version 44: more lines that hold only some of the time (neon ads, noodle stalls and loudspeakers belong in town, a sea shanty by the water), a greeting by the fire only where there is a fire, an air line for the open country where a genre's own all need houses or water, and what a realm outlaws said in words that read right. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
+| `packs/text/give-v48.json` | v48 | 2 | Version 48 (\#259): what is carried meets a need just stated, and a cure job's cure is bought where it is sold ({thing} what is carried, {who} the keeper, {it} the ware, {price} its price, {for} who it is for, {cmd} the command). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
+| `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
@@ -62,6 +66,7 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
+| `packs/text/ride-v48.json` | v48 | 1 | Version 48 (\#169): on mounting, the place it could take you first ({place}: where the game is showing the way, else the nearest place it can ride to; {cmd}: the travel). |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
@@ -84,6 +89,7 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
+| `packs/text/warned-v48.json` | v48 | 3 | Version 48 (\#255): every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win). Hurt, rest; else wait ({cmd}); with neither, the step says what it walks into ({dir}, {cmd}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
@@ -288,10 +294,36 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
+| [inquiry.back](phrases.md#inquiry-back) |  | v48 |
+| [inquiry.choose](phrases.md#inquiry-choose) |  | v48 |
+| [inquiry.closer](phrases.md#inquiry-closer) |  | v48 |
+| [inquiry.clue](phrases.md#inquiry-clue) |  | v48 |
+| [inquiry.glimpse](phrases.md#inquiry-glimpse) |  | v48 |
+| [inquiry.nothing](phrases.md#inquiry-nothing) |  | v48 |
+| [inquiry.paid](phrases.md#inquiry-paid) |  | v48 |
+| [inquiry.scene](phrases.md#inquiry-scene) |  | v48 |
+| [inquiry.scene.investigate-depths](phrases.md#inquiry-scene-investigate-depths) |  | v48 |
+| [inquiry.scene.investigate-lights](phrases.md#inquiry-scene-investigate-lights) |  | v48 |
+| [inquiry.scene.investigate-signal](phrases.md#inquiry-scene-investigate-signal) |  | v48 |
+| [inquiry.seen](phrases.md#inquiry-seen) |  | v48 |
+| [inquiry.thanks.closer](phrases.md#inquiry-thanks-closer) |  | v48 |
+| [inquiry.thanks.glimpse](phrases.md#inquiry-thanks-glimpse) |  | v48 |
+| [inquiry.thanks.seen](phrases.md#inquiry-thanks-seen) |  | v48 |
+| [inquiry.thanks.watched](phrases.md#inquiry-thanks-watched) |  | v48 |
+| [inquiry.truth](phrases.md#inquiry-truth) |  | v48 |
+| [inquiry.truth.investigate-depths](phrases.md#inquiry-truth-investigate-depths) |  | v48 |
+| [inquiry.truth.investigate-lights](phrases.md#inquiry-truth-investigate-lights) |  | v48 |
+| [inquiry.truth.investigate-signal](phrases.md#inquiry-truth-investigate-signal) |  | v48 |
+| [inquiry.watched](phrases.md#inquiry-watched) |  | v48 |
+| [inquiry.way.closer](phrases.md#inquiry-way-closer) |  | v48 |
+| [inquiry.way.watch](phrases.md#inquiry-way-watch) |  | v48 |
 | [job.abandon](phrases.md#job-abandon) |  | v48 |
+| [job.cure.buy](phrases.md#job-cure-buy) |  | v48 |
 | [job.done](phrases.md#job-done) |  | v44 |
+| [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
+| [job.out](phrases.md#job-out) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
@@ -336,6 +368,7 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | [next.below.up](phrases.md#next-below-up) |  | v45 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
 | [next.job](phrases.md#next-job) |  | v47 |
+| [next.journey.on](phrases.md#next-journey-on) |  | v48 |
 | [next.longest](phrases.md#next-longest) |  | v45 |
 | [next.or](phrases.md#next-or) |  | v45 |
 | [next.people](phrases.md#next-people) |  | v45 |
@@ -348,6 +381,9 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | [next.town](phrases.md#next-town) |  | v33 |
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
+| [next.warned.go](phrases.md#next-warned-go) |  | v48 |
+| [next.warned.rest](phrases.md#next-warned-rest) |  | v48 |
+| [next.warned.wait](phrases.md#next-warned-wait) |  | v48 |
 | [next.work](phrases.md#next-work) |  | v47 |
 | [next.work.town](phrases.md#next-work-town) |  | v47 |
 | [note.brace](phrases.md#note-brace) |  | v47 |
@@ -384,6 +420,7 @@ Kind `phrases`: 422 entries. [All kinds](README.md).
 | [rest.long](phrases.md#rest-long) |  | v46 |
 | [rest.thirst](phrases.md#rest-thirst) |  | v46 |
 | [ride.leave](phrases.md#ride-leave) |  | v48 |
+| [ride.where](phrases.md#ride-where) |  | v48 |
 | [rival.close](phrases.md#rival-close) |  | v47 |
 | [rival.pledge](phrases.md#rival-pledge) |  | v47 |
 | [rival.pledged](phrases.md#rival-pledged) |  | v47 |
@@ -2034,6 +2071,190 @@ Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
 
+<a id="inquiry-back"></a>
+
+### inquiry.back
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: Go back and tell {who}.
+
+<a id="inquiry-choose"></a>
+
+### inquiry.choose
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You could {ways}, or go back now with what little you have seen.
+
+<a id="inquiry-closer"></a>
+
+### inquiry.closer
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You creep closer and see it plain: {truth}. Close up you find more: {clue}.
+
+<a id="inquiry-clue"></a>
+
+### inquiry.clue
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: fresh footprints that lead back toward town, a dropped token with a mark on it that someone in town would know, a tally of days scratched into a stone, a scrap of a list, with names on it
+
+<a id="inquiry-glimpse"></a>
+
+### inquiry.glimpse
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You leave {place} having seen only a little of it. It will do to tell {who}.
+
+<a id="inquiry-nothing"></a>
+
+### inquiry.nothing
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: There is nothing here to look into.
+
+<a id="inquiry-paid"></a>
+
+### inquiry.paid
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: For what you found close up, you are paid {pay} more.
+
+<a id="inquiry-scene"></a>
+
+### inquiry.scene
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: {place} is quiet, but someone has been here lately., Something about {place} is not as it should be, though nothing moves yet.
+
+<a id="inquiry-scene-investigate-depths"></a>
+
+### inquiry.scene.investigate-depths
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: At {place} the ground opens on darkness, and cold air rises from below., {place} has a way down, half hidden, with the stones around it scuffed., The way down at {place} breathes cold, and there are marks at its edge.
+
+<a id="inquiry-scene-investigate-lights"></a>
+
+### inquiry.scene.investigate-lights
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: {place} lies quiet. There are the marks of a fire here, and far off something glimmers and is gone., At {place} the grass is trodden flat, and a faint light moves somewhere beyond it., {place} is dark and still, but you smell smoke, and once you think you hear a voice.
+
+<a id="inquiry-scene-investigate-signal"></a>
+
+### inquiry.scene.investigate-signal
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: At {place} the air hums faintly, and something somewhere is ticking., {place} looks empty, but a small light blinks low down, out of sight of the road., There is a whine at {place}, rising and falling, too even to be the wind.
+
+<a id="inquiry-seen"></a>
+
+### inquiry.seen
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You creep closer, but you are noticed, and whatever was there is gone before you see it well. You can only guess: {truth}.
+
+<a id="inquiry-thanks-closer"></a>
+
+### inquiry.thanks.closer
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: And you brought back something to show for it. That's good work.
+
+<a id="inquiry-thanks-glimpse"></a>
+
+### inquiry.thanks.glimpse
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: That's all you saw? Well, it's something.
+
+<a id="inquiry-thanks-seen"></a>
+
+### inquiry.thanks.seen
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: Seen, were you? Then they'll know someone's asking. Still, it's better than nothing.
+
+<a id="inquiry-thanks-watched"></a>
+
+### inquiry.thanks.watched
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You watched it through? Then I know just what it is. Thank you.
+
+<a id="inquiry-truth"></a>
+
+### inquiry.truth
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: someone has been coming here in secret
+
+<a id="inquiry-truth-investigate-depths"></a>
+
+### inquiry.truth.investigate-depths
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: a real way down, with marks of something that comes up at night, a real way down, with fresh tracks going in and none coming out, a real way down, dug out again lately, though nobody admits to it
+
+<a id="inquiry-truth-investigate-lights"></a>
+
+### inquiry.truth.investigate-lights
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: a lantern carried by someone who comes to dig here at night and fills the hole before dawn, the fire of a runaway who sleeps here by day and means to move on soon, lamps hung by people who meet here after dark, away from the town's eyes, a glow from something buried in the ground that nobody has dug up yet
+
+<a id="inquiry-truth-investigate-signal"></a>
+
+### inquiry.truth.investigate-signal
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: an old beacon, still running on the last of its power, a relay someone set up to listen in on the town, a call for help on a loop, years old, that nobody ever answered, a hidden sender that someone visits to pass word away
+
+<a id="inquiry-watched"></a>
+
+### inquiry.watched
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You keep still in cover and watch. In time it shows itself: {truth}.
+
+<a id="inquiry-way-closer"></a>
+
+### inquiry.way.closer
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: go closer and look (you may be seen)
+
+<a id="inquiry-way-watch"></a>
+
+### inquiry.way.watch
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: wait in cover and watch until it shows itself
+
 <a id="job-abandon"></a>
 
 ### job.abandon
@@ -2042,6 +2263,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: You give up {who}'s {job}. Word of it will get round, and {who} won't think the better of you.
 
+<a id="job-cure-buy"></a>
+
+### job.cure.buy
+
+Since v48. Pack **give-first** (`packs/text/give-v48.json`).
+
+- **options**: {who} sells {it} for {price}, which would cure {for}'s sickness. You could try: {cmd}.
+
 <a id="job-done"></a>
 
 ### job.done
@@ -2049,6 +2278,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you already did for {who} this week.
+
+<a id="job-have"></a>
+
+### job.have
+
+Since v48. Pack **give-first** (`packs/text/give-v48.json`).
+
+- **options**: You have {thing} with you, which would do. You could try: accept.
 
 <a id="job-instead"></a>
 
@@ -2065,6 +2302,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: You haven't taken on any job to give up.
+
+<a id="job-out"></a>
+
+### job.out
+
+Since v48. Pack **due-back** (`packs/text/due-v48.json`).
+
+- **options**: {who} won't be back until {when}. There's no need to wait at the door: come back then.
 
 <a id="job-same"></a>
 
@@ -2418,6 +2663,14 @@ Since v47. Pack **core** (`packs/text/earn-v47.json`).
 
 - **options**: {who} has a job going nearby that would pay.
 
+<a id="next-journey-on"></a>
+
+### next.journey.on
+
+Since v48. Pack **core** (`packs/text/aims-v48.json`).
+
+- **options**: You were on your way to {place}. You could try: {cmd}.
+
 <a id="next-longest"></a>
 
 ### next.longest
@@ -2513,6 +2766,30 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: You haven't been {dir} from here yet. You could try: {cmd}.
+
+<a id="next-warned-go"></a>
+
+### next.warned.go
+
+Since v48. Pack **core** (`packs/text/warned-v48.json`).
+
+- **options**: Every way from here is one you were warned of. If you go on, go carefully: {cmd}.
+
+<a id="next-warned-rest"></a>
+
+### next.warned.rest
+
+Since v48. Pack **core** (`packs/text/warned-v48.json`).
+
+- **options**: Every way from here is one you were warned of, and you are badly hurt. You could try: {cmd}, before you go on.
+
+<a id="next-warned-wait"></a>
+
+### next.warned.wait
+
+Since v48. Pack **core** (`packs/text/warned-v48.json`).
+
+- **options**: Every way from here is one you were warned of. You could try: {cmd}, and see whether the way clears.
 
 <a id="next-work"></a>
 
@@ -2801,6 +3078,14 @@ Since v46. Pack **core** (`packs/text/mend-v46.json`).
 Since v48. Pack **leave-v48** (`packs/text/leave-v48.json`).
 
 - **options**: The {it} can go no further ({why}), so you leave it here and go on foot.
+
+<a id="ride-where"></a>
+
+### ride.where
+
+Since v48. Pack **ride-v48** (`packs/text/ride-v48.json`).
+
+- **options**: It could take you to {place}: {cmd}.
 
 <a id="rival-close"></a>
 

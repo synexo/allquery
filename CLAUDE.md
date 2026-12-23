@@ -1299,6 +1299,52 @@ Read it all before changing anything. When you learn something the next session 
   `fail-need` deed at their home. It doesn't spread, so it is news only in their region and no song or renown counts it;
   keep it that way (a failure must never be sung).
 
+## How the world works (generator v48: a journey to an aim goes on)
+
+- **Version gate**: `AIM_V` (engine/next.ts); games at v48 or later. The pack is one phrase (packs/text/aims-v48.json).
+- **Going on** (`journeyOn`): a journey to a place a `walkHooks` entry names (a job, a teacher, a hand-in), stopped within
+  `ON_TURNS` for something on the way, is offered again before `nextHooks`, a sight or a day's work. A journey to a sight
+  is not: offering every stopped journey again made tap-only runs pace and nag.
+- **Warned ways** (`SIGNED_V`, `wander`): when every open way is one the game warned of (a sign, a hazard, `unsafe`), the
+  stroll offers `rest` (badly hurt) or `wait`, else the step with `next.warned.go`; below ground, badly hurt, the way past
+  a warning isn't taken (packs/text/warned-v48.json).
+- **Rounds broken** (`TIGHT_V`, `intoRound` in engine/next.ts): `TIGHT_STEPS` steps among three rooms or fewer, or a
+  full trail among `WIDE_ROOMS` rooms with no new room for `WIDE_TURNS` turns, is kept as `player.round`; for `TIGHT_TURNS`
+  no step from one of its rooms into another is offered by anyone (`dropFailed`, `acceptable`), and the stroll leaves it.
+  Routes (`routeStep`, `DETOUR_V`) go round a next room a `deadlyHooks` entry calls deadly, so lines don't point into a
+  room whose step every line then drops. Tap-only tests should check each seed on its own, not a sum.
+
+## How the world works (generator v48: something looked into is a situation)
+
+- **Version gate**: `INQUIRY_V` (systems/quests.ts); games at v48 or later. Packs: phrases (packs/text/inquiry-v48.json),
+  the `investigate` verb and its paraphrases, and four deed forms (packs/deeds/v48-inquiry.json).
+- **Ways in** (`inquiryOf`, pure on the `situation` stream keyed by the job's id; `inquiryTick`): coming to the place of an
+  investigate job shows a scene and the ways in as taps (the first one drawn): `wait` keeps watch from cover (`watched`,
+  liked more), `investigate` goes closer (`closer`, what is found is paid `INQUIRY_PAY` more, or `seen` by a draw halved
+  while sneaking, liked less), and leaving first is a glimpse (`glimpse`, the old way). `q.how` records it; `complete`
+  reads `LOOKS` beside `HOWS` (form, liking, pay) and thanks by `inquiry.thanks.<how>`. A new need to look into gets its
+  `inquiry.scene.<need>` and `inquiry.truth.<need>` phrases.
+
+## How the world works (generator v48: mounting names where to go)
+
+- **Version gate**: `RIDE_TAP_V` (systems/transport.ts); games at v48 or later. The pack is one phrase (`ride.where`).
+- **No bare travel** (`rideTo`): mounting says what the mount can do and names one place to travel to, the way a `walkHooks`
+  entry shows first, else the nearest of `destinations`, with `travel to` it as the tap. A line that says "type <verb> ..."
+  becomes a tap on its first words (engine/next.ts), so never word a tip "type travel to and the place".
+
+## How the world works (generator v48: what you carry meets a need)
+
+- **Version gate**: `GIVE_V` (systems/quests.ts); games at v48. The pack is phrases (packs/text/give-v48.json).
+- Something carried that would meet a need just stated (`wouldDo`) makes `accept` the tap, and accepting offers the
+  hand-over at once; a carried cure for an ill asker is in hand (`inHand`); a cure job not in hand shows the way to the
+  nearest shop seen selling one (`cureShop`, from `cureShops`) and there offers to buy it (`cureHere`).
+
+## How the world works (generator v48: someone out until later is not walked back to)
+
+- **Version gate**: `DUE_V` (systems/quests.ts); games at v48. The pack is one phrase (packs/text/due-v48.json).
+- A job ready to hand in to someone out now (`backAt`: the next phase they are home or at work) shows no way to their
+  door until then, unless it is about to run out; at the door `job.out` says once a visit when they will be back.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1587,6 +1633,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The thing a job needs, lying here, is taken first (version 48) | `tests/take48.test.ts` | you change what is offered beside a job's thing |
 | Of the jobs about to run out, the nearest is the one shown and tapped (version 48) | `tests/nearest48.test.ts` | you change which job's way is shown, or what the warning names |
 | A job taken on is a trade-off: whose job waits, giving one up, a job let down is news (version 48) | `tests/swap48.test.ts` | you change how many jobs a player holds, how one is given up, or what a failed job does |
+| Something looked into is a situation: watch, go closer, or glimpse, each told and thanked differently (version 48) | `tests/inquiry48.test.ts` | you add a need to look into, or change how one is looked into or told |
+| What you carry meets a need just stated; a cure job leads to a shop that sells one (version 48) | `tests/give48.test.ts` | you change what counts as meeting a need, or how a cure job is pointed |
+| Someone out until later is not walked back to; the door says when they are back (version 48) | `tests/due48.test.ts` | you change when a job's way leads home, or how people's hours are read |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

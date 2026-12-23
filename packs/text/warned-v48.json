@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#255): every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win). Hurt, rest; else wait ({cmd}); with neither, the step says what it walks into ({dir}, {cmd}).",
+  "entries": [
+    { "id": "next.warned.rest", "options": ["Every way from here is one you were warned of, and you are badly hurt. You could try: {cmd}, before you go on."] },
+    { "id": "next.warned.wait", "options": ["Every way from here is one you were warned of. You could try: {cmd}, and see whether the way clears."] },
+    { "id": "next.warned.go", "options": ["Every way from here is one you were warned of. If you go on, go carefully: {cmd}."] }
+  ]
+}

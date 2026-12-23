@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "ride-v48",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#169): on mounting, the place it could take you first ({place}: where the game is showing the way, else the nearest place it can ride to; {cmd}: the travel).",
+  "entries": [
+    {
+      "id": "ride.where",
+      "options": [
+        "It could take you to {place}: {cmd}."
+      ]
+    }
+  ]
+}

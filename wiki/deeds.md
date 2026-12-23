@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 78 entries. [All kinds](README.md).
+Kind `deeds`: 82 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -20,6 +20,7 @@ Kind `deeds`: 78 entries. [All kinds](README.md).
 | `packs/deeds/v47-side.json` | v47 | 1 | Version 47 (\#221): bringing home a captors' ledger, which names who buys from them. |
 | `packs/deeds/v47-situations.json` | v47 | 3 | Version 47 (\#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own. |
 | `packs/deeds/v48-fail.json` | v48 | 1 | Version 48 (\#264): a job given up or left to run out, talked of where the one who asked lives (it doesn't spread, so no song tells it). |
+| `packs/deeds/v48-inquiry.json` | v48 | 4 | Version 48 (\#221): how something looked into is told, by the way it was looked into. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -94,6 +95,10 @@ Kind `deeds`: 78 entries. [All kinds](README.md).
 | [keep-watch](deeds.md#keep-watch) |  | v44 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
+| [look-closer](deeds.md#look-closer) |  | v48 |
+| [look-glimpse](deeds.md#look-glimpse) |  | v48 |
+| [look-seen](deeds.md#look-seen) |  | v48 |
+| [look-watched](deeds.md#look-watched) |  | v48 |
 | [marry](deeds.md#marry) |  | v35 |
 | [masterwork](deeds.md#masterwork) |  | v35 |
 | [mend](deeds.md#mend) |  | v6 |
@@ -510,7 +515,7 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
 - **spreads**: true
 
-**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom)
+**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [look-closer (deeds)](deeds.md#look-closer), [look-glimpse (deeds)](deeds.md#look-glimpse), [look-seen (deeds)](deeds.md#look-seen), [look-watched (deeds)](deeds.md#look-watched), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom)
 
 <a id="found-guild"></a>
 
@@ -648,6 +653,54 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: killed, murdered, butchered, massacred
 - **sizes**: {what}, {what}, {what} and their family, a whole household
 - **spreads**: true
+
+<a id="look-closer"></a>
+
+### look-closer
+
+Since v48. Pack **inquiry-deeds** (`packs/deeds/v48-inquiry.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: got to the bottom of things for, crept close and learned the truth for, brought back proof for, uncovered the secret for
+- **sizes**: {what}, {what}, with something to show for it, {what} and the whole town, the whole town
+
+<a id="look-glimpse"></a>
+
+### look-glimpse
+
+Since v48. Pack **inquiry-deeds** (`packs/deeds/v48-inquiry.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: looked into things for, had a look for, went to see for, took a look around for
+- **sizes**: {what}, {what}, {what}, {what}
+
+<a id="look-seen"></a>
+
+### look-seen
+
+Since v48. Pack **inquiry-deeds** (`packs/deeds/v48-inquiry.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: went looking for answers for, blundered close for, tried to learn the truth for, was caught prying for
+- **sizes**: {what}, {what}, and was seen at it, {what}, and was seen at it, {what}
+
+<a id="look-watched"></a>
+
+### look-watched
+
+Since v48. Pack **inquiry-deeds** (`packs/deeds/v48-inquiry.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: kept watch for, watched the dark for, stood a long watch for, kept the long watch for
+- **sizes**: {what}, {what} until the truth came out, {what} through a whole night, the whole town
 
 <a id="marry"></a>
 

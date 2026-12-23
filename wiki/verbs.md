@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 206 entries. [All kinds](README.md).
+Kind `verbs`: 207 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -31,6 +31,7 @@ Kind `verbs`: 206 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-studies.json` | v47 | 1 | Version 47 (round 27, \#260): field studies, practised away from towns. |
 | `packs/grammar/verbs-v47-tales.json` | v47 | 1 | Version 47 (round 27, \#258): telling a deed of your own in a town, so its song begins there sooner. |
 | `packs/grammar/verbs-v48-abandon.json` | v48 | 1 | Version 48 (\#264): giving up a job taken on, to make room for another; it lets the one who asked down. |
+| `packs/grammar/verbs-v48-inquiry.json` | v48 | 1 | Version 48 (\#221): going closer to what a job asked you to look into, at the risk of being seen. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -163,6 +164,7 @@ Kind `verbs`: 206 entries. [All kinds](README.md).
 | [ignore](verbs.md#ignore) |  | v7 |
 | [insult](verbs.md#insult) |  | v5 |
 | [inventory](verbs.md#inventory) |  | v1 |
+| [investigate](verbs.md#investigate) |  | v48 |
 | [invite](verbs.md#invite) |  | v7 |
 | [join](verbs.md#join) |  | v7 |
 | [journal](verbs.md#journal) |  | v3 |
@@ -1447,6 +1449,18 @@ Since v1. Pack **core** (`packs/grammar/verbs.json`).
 - **help**: inventory
 
 **Named by**: [inventory (guide)](guide.md#inventory), [inventory (paraphrases)](paraphrases.md#inventory)
+
+<a id="investigate"></a>
+
+### investigate
+
+Since v48. Pack **inquiry** (`packs/grammar/verbs-v48-inquiry.json`).
+
+- **words**: investigate, go closer, creep closer, get closer
+- **args**: text
+- **help**: investigate (at a place a job asked you to look into, go closer; you may be seen)
+
+**Named by**: [investigate (paraphrases)](paraphrases.md#investigate)
 
 <a id="invite"></a>
 

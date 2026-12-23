@@ -161,7 +161,28 @@ function ride(c: GameContext, i: Intent): Line[] {
   c.player.riding = o.id;
   const T = defOf(c, o.kind)!;
   const what = T.ability.includes('space') ? 'Wherever you have been or been told of, it can take you: type travel to and the place.' : T.ability.includes('air') ? 'It flies over water and rock, and can take you to places you know: type travel to and the place.' : T.ability.includes('water') && !T.ability.includes('land') ? 'It takes you across deep water; on land you drag it along.' : 'It can take you to places you know nearby: type travel to and the place.';
-  return say((o.tags.includes('mount') ? 'You mount the ' : 'You climb aboard the ') + o.name + '. ' + what);
+  const on = (o.tags.includes('mount') ? 'You mount the ' : 'You climb aboard the ') + o.name + '. ';
+  // version 48 (#169): "type travel to and the place" was read as a tap on bare `travel` (a step with no way: "Go which
+  // way?"); the line now names a real place to go, the way the game is showing first, as its tap
+  if (c.version >= RIDE_TAP_V) {
+    const to = rideTo(c, T);
+    const plain = what.replace(/: type travel to and the place\.$/, '.');
+    if (!to) return say(on + plain);
+    const cmd = 'travel to ' + to.toLowerCase(), ph = c.world.phrases('ride.where')[0] ?? 'It could take you to {place}: {cmd}.';
+    return [{ t: 'text', s: on + plain }, { t: 'suggest', s: fill(ph, { place: to, cmd }), opts: [cmd] }];
+  }
+  return say(on + what);
+}
+
+/** Version 48 (#169): mounted, the line names a place to travel to (and taps it), never bare `travel`. */
+export const RIDE_TAP_V = 48;
+/** A place to name on mounting: where the game is showing the way, else the nearest place it can ride to. */
+function rideTo(c: GameContext, T: TransportDef): string | undefined {
+  if (T.ability.includes('water') && !T.ability.includes('land') && !T.ability.includes('air') && !T.ability.includes('space')) return undefined;
+  const way = walkHooks.flatMap((h) => h(c)).find((w) => w.at !== c.key());
+  const name = way?.name ?? destinations(c, T)[0]?.name;
+  const p = name ? c.parser.parse('travel to ' + name.toLowerCase())[0] : undefined;
+  return p && !('error' in p) && p.verb === 'travel' ? name : undefined;
 }
 
 function dismount(c: GameContext): Line[] {

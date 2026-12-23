@@ -121,7 +121,8 @@ describe('playing the new needs', () => {
     goTo(game, keyOf(a));
     say(game, ['talk', 'accept']);
     goTo(game, n.target!);
-    expect(say(game, ['wait'])).toContain('go back and tell them');
+    // (version 48: the place is a situation; a watch kept from cover looks into it)
+    expect(say(game, ['wait', 'wait'])).toMatch(/[Gg]o back and tell/);
     goTo(game, keyOf(a));
     expect(say(game, ['talk'])).toMatch(/paid/);
     const next = needOf(c, a)!;
