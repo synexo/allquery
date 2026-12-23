@@ -575,6 +575,9 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   // version 46 (#197, #177): the one who asked is here and the job is done or in hand: the hand-in is the offer, and no
   // other job's way is shown beside it (round 25 offered the way to another trouble first, and it was taken)
   if (c.version >= LED_V && open.some((r) => backHome(c, r) && r.home === c.key() && c.actorHere()?.id === r.actor)) return null;
+  // version 47 (#183): standing at the house of a watch not yet kept, the watch is the work here: no other job's way
+  // is shown or offered (round 22 stepped between the house and the next room 33 times while another job pulled away)
+  if (c.version >= WATCHED_V && open.some((r) => r.type === 'guard' && r.home === c.key() && (r.progress ?? 0) < (r.turns ?? 30))) return null;
   if (c.version >= DEADLINE_V) {
     const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
     const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || a.until - b.until);
@@ -1509,6 +1512,8 @@ export const STOPPED_V = 47;
 /** Version 47 (#215): money owed to the player that a walk can collect (a bounty earned); systems say so here. Read only. */
 export const owedHooks: ((c: GameContext) => boolean)[] = [];
 export const OWED_V = 47;
+/** Version 47 (#183): at a watch's house, the watch comes before any other job's way. */
+export const WATCHED_V = 47;
 const owedFirst = (c: GameContext) => c.version >= OWED_V && owedHooks.some((h) => h(c));
 /** Version 47 (#214): the last walk to this place gave up (it got no nearer, `GIVE_UP` times running). */
 function lostWay(c: GameContext, at: string): boolean {
