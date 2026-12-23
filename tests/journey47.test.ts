@@ -1,50 +1,81 @@
 /**
- * Version 47 (#220): travel is a journey. A walk goes round creatures that would fight when there is a way round, goes
- * on to the end, stops only for someone with a need, a creature in the way with no way round or one at you, and says
- * what it kept clear of.
+ * Version 47 (#220, #239): travel is a journey. One tap walks on toward the place, planned only on what the player could
+ * know, and stops on the way, each time with a choice, for what comes into view: a creature ahead (go round it or face
+ * it, going round first when it would likely win), someone in trouble, a find worth taking or a sight not seen before.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame } from './lib/helpers.js';
 import { JOURNEY_V } from '../systems/transport.js';
 
-/** Tap the game's own offer each turn; count travels, and travels that arrived. */
+type L = { s?: string; opts?: string[] };
+/** Tap the game's own offer each turn; record each travel's words and the choices it stopped with. */
 function trips(seed: string, turns: number, fixedVersion?: number) {
   const { game } = newGame(seed, fixedVersion ? { fixedVersion } : {});
-  let cmd = 'look', travels = 0, arrived = 0, skirted = 0;
+  let cmd = 'look';
+  const out: { cmd: string; text: string; opts: string[][] }[] = [];
   for (let i = 0; i < turns; i++) {
-    const lines = game.command(cmd).lines as { s?: string; opts?: string[] }[];
-    const text = lines.map((l) => l.s ?? '').join(' ');
-    if (/^travel to /.test(cmd)) { travels++; if (/come (?:at last )?to /.test(text)) arrived++; if (/keep clear of/.test(text)) skirted++; }
+    const lines = game.command(cmd).lines as L[];
+    if (/^travel to /.test(cmd)) out.push({ cmd, text: lines.map((l) => l.s ?? '').join(' '), opts: lines.filter((l) => l.opts?.length).map((l) => l.opts!) });
     const w = lines.filter((l) => l.opts?.length);
     cmd = w.length ? w[w.length - 1]!.opts![0]! : 'look';
   }
-  return { travels, arrived, skirted };
+  return out;
 }
 
-describe('version 47: travel is a journey', () => {
-  it('most travels arrive, and say what they kept clear of', () => {
-    for (const seed of ['lantern', 'copper']) {
-      const now = trips(seed, 250), before = trips(seed, 250, JOURNEY_V - 1);
-      expect(now.travels, seed).toBeGreaterThan(10);
-      expect(now.arrived / now.travels, seed).toBeGreaterThan(0.6);
-      expect(now.arrived / now.travels, seed).toBeGreaterThan(before.arrived / Math.max(1, before.travels));
-      expect(now.skirted, seed).toBeGreaterThan(0);
-      expect(before.skirted, seed).toBe(0);
+describe('version 47: travel is a journey with stops on the way', () => {
+  it('a journey stops on the way with a choice, and carries on in one tap', () => {
+    let stops = 0, onward = 0, travels = 0;
+    for (const seed of ['lantern', 'copper', 'moss']) {
+      const t = trips(seed, 300);
+      travels += t.length;
+      for (const x of t) {
+        const choice = x.opts.find((o) => o.length > 1);
+        if (!choice) continue;
+        stops++;
+        if (choice.some((o) => /^travel to /.test(o))) onward++;
+      }
+    }
+    expect(travels).toBeGreaterThan(20);
+    expect(stops).toBeGreaterThan(3);
+    expect(onward).toBeGreaterThan(0);
+  });
+
+  it('a foe ahead that would likely win is offered as going round first, with the size-up', () => {
+    for (const seed of ['lantern', 'copper', 'moss', 'allquery-1']) {
+      for (const x of trips(seed, 300)) {
+        if (!/would surely kill you|likely hurt you badly/.test(x.text)) continue;
+        const choice = x.opts.find((o) => o.some((c) => /^travel to .* around /.test(c)));
+        if (choice) expect(choice[0], seed).toMatch(/^travel to .* around /);
+      }
     }
   });
 
-  it('a creature in the way that would likely win is never offered as "face it" (#207)', () => {
+  it('going round walks round: never first into the room the journey stopped short of', () => {
+    let rounds = 0;
     for (const seed of ['lantern', 'copper', 'moss', 'allquery-1']) {
       const { game } = newGame(seed);
-      let cmd = 'look', bad = 0;
+      let cmd = 'look';
       for (let i = 0; i < 300; i++) {
-        const lines = game.command(cmd).lines as { s?: string; opts?: string[] }[];
-        const text = lines.map((l) => l.s ?? '').join(' ');
-        if (/surely kill you|likely hurt you badly/.test(text) && /to face it/.test(text)) bad++;
-        const w = lines.filter((l) => l.opts?.length);
+        const c = (game as unknown as { ctx: { player: { journey?: { avoid: string } }; key(): string; parser: { parse(s: string): { verb: string }[] } } }).ctx;
+        if (/^travel to .* around /.test(cmd)) {
+          rounds++;
+          expect(c.parser.parse(cmd)[0]!.verb, cmd).not.toBe('go');
+          const avoid = c.player.journey?.avoid, before = c.key();
+          const r = game.command(cmd).lines as L[];
+          if (c.key() !== before) expect(/You go /.test(r.map((l) => l.s ?? '').join(' ')) ? c.key() : '', cmd).not.toBe(avoid);
+          const w = r.filter((l) => l.opts?.length);
+          cmd = w.length ? w[w.length - 1]!.opts![0]! : 'look';
+          continue;
+        }
+        const w = (game.command(cmd).lines as L[]).filter((l) => l.opts?.length);
         cmd = w.length ? w[w.length - 1]!.opts![0]! : 'look';
       }
-      expect(bad, seed).toBe(0);
     }
+    expect(rounds).toBeGreaterThan(0);
+  });
+
+  it('older games walk as before', () => {
+    const t = trips('lantern', 200, JOURNEY_V - 1);
+    expect(t.some((x) => x.opts.some((o) => o.some((c) => /^travel to .* around /.test(c))))).toBe(false);
   });
 });

@@ -130,6 +130,8 @@ export interface Player extends Life {
   fled?: [string, number];
   /** Version 36: the person a walk last stopped for, and the turn (they don't stop the next walks that day). */
   stoppedFor?: [string, number];
+  /** Version 47 (#239): the last journey's stop for a creature ahead (the place, the room it waits in, the turn), and rooms a journey already stopped at for what was there. */
+  journey?: { to: string; avoid: string; turn: number; name?: string }; passed?: string[];
   /** Version 38: offers tapped that did nothing (a walk that couldn't go on, a give of something not found), with the turn. */
   failed?: [string, number][];
   /** Version 44 (engine/route.ts): routes kept to places: the place (x,y,z), the turn it was searched, and its rooms in order. */

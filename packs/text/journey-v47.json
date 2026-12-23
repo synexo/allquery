@@ -3,12 +3,69 @@
   "pack": "core",
   "kind": "phrases",
   "since": 47,
-  "description": "Version 47: travel as a journey. walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.skirted: what the walk kept clear of ({them}). walk.blocked: the same, when it would likely win (no face-it offered). walk.choice: stopped on the way by something in the way with no way round ({dir}).",
+  "description": "Version 47: travel as a journey (#220, #239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}).",
   "entries": [
-    { "id": "walk.journey", "options": ["You walk a long way toward {place}, and the rest of the way is still ahead."] },
-    { "id": "walk.journey.there", "options": ["You walk a long way, and come at last to {place}."] },
-    { "id": "walk.skirted", "options": ["On the way you keep clear of {them}."] },
-    { "id": "walk.blocked", "options": ["There is no way round it, and it is no fight for you as you are."] },
-    { "id": "walk.choice", "options": ["There is no way round it. You could go {dir} to face it."] }
+    {
+      "id": "walk.journey",
+      "options": [
+        "You walk a long way toward {place}, and the rest of the way is still ahead."
+      ]
+    },
+    {
+      "id": "walk.journey.there",
+      "options": [
+        "You walk a long way, and come at last to {place}."
+      ]
+    },
+    {
+      "id": "walk.skirted",
+      "options": [
+        "On the way you keep clear of {them}."
+      ],
+      "deprecated": 47
+    },
+    {
+      "id": "walk.blocked",
+      "options": [
+        "There is no way round it, and it is no fight for you as you are."
+      ],
+      "deprecated": 47
+    },
+    {
+      "id": "walk.choice",
+      "options": [
+        "There is no way round it. You could go {dir} to face it."
+      ]
+    },
+    {
+      "id": "walk.choice.both",
+      "options": [
+        "You could go {dir} to face it, or go round it and carry on."
+      ]
+    },
+    {
+      "id": "walk.choice.round",
+      "options": [
+        "You could go round it and carry on, or go {dir} to face it."
+      ]
+    },
+    {
+      "id": "walk.meet",
+      "options": [
+        "{who} is here, and looks to be in some trouble."
+      ]
+    },
+    {
+      "id": "walk.find",
+      "options": [
+        "You spot {it} by the way."
+      ]
+    },
+    {
+      "id": "walk.sight",
+      "options": [
+        "You come upon {it}."
+      ]
+    }
   ]
 }

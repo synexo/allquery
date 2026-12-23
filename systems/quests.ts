@@ -730,8 +730,15 @@ walkHooks.push((c) => {
     // (version 44, issue #86: a walk there comes to the way down, and says so)
     if (D) return [{ name: w.label, at: D.x + ',' + D.y + ',0', ...(c.version >= ROUTE_V ? { arrive: 'the way down to ' + w.label } : {}) }];
   }
-  return [{ name: w.label, at: w.at }];
+  // version 47: every other trouble with a way to show can be travelled to as well, so a way shown before the turn ended
+  // (a lost one found after it, who now leads elsewhere) is still one a tap can take
+  const more = c.version >= ALL_AIMS_V && c.pos()[2] === 0
+    ? mine(c).filter((r) => r.state === 'open' && r !== (w as { q?: QuestRecord }).q).map((r) => aimFor(c, r)).filter((a): a is NonNullable<typeof a> => !!a && a.at !== w.at && !lostWay(c, a.at)).map((a) => ({ name: a.label, at: a.at }))
+    : [];
+  return [{ name: w.label, at: w.at }, ...more];
 });
+/** Version 47: walks reach every trouble with a way to show, not only the first. */
+export const ALL_AIMS_V = 47;
 
 /** The first step from here toward a room, as a suggestion a player can tap (version 26). */
 function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] {

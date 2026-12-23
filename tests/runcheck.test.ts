@@ -50,3 +50,21 @@ describe('automatic checks over a recorded run', () => {
     expect(report('test', parseRun(lines.join('\n')), [], lines.join('\n'))).toContain('50 lines left out as already said, in 25 turns');
   });
 });
+
+describe('journeys (#239)', () => {
+  it('counts the stops on the way of trips of 20 rooms or more', async () => {
+    const { journeys } = await import('../tools/runcheck.js');
+    const run = parseRun([
+      '[1] > look @0,0,0', 'A field.',
+      '[2] > travel to oakham @8,0,0', 'You walk a long way toward Oakham.', 'A wolf is ahead.',
+      '[3] > travel to oakham around the wolf @15,0,0', 'You walk a long way toward Oakham.', 'You spot a lamp by the way.',
+      '[4] > take lamp @15,0,0', 'You take the lamp.',
+      '[5] > travel to oakham @24,0,0', 'You walk a long way, and come at last to Oakham.',
+      '[6] > travel to mill @26,0,0', 'You walk east twice and come to Mill.',
+    ].join('\n'));
+    const j = journeys(run);
+    expect(j.trips).toBe(2);
+    expect(j.long).toBe(1);
+    expect(j.stops).toBe(2);
+  });
+});
