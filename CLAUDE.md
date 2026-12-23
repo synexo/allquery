@@ -1122,6 +1122,15 @@ Read it all before changing anything. When you learn something the next session 
   the way it stops for someone with a need (`needOf`), a creature in the way with no way round (offering to face it), a
   creature at you, a town, the dark, or anything a move hook says. A long walk is told in one line, not step by step.
 
+## How the world works (stage 47, generator v47: fights as small puzzles)
+
+- **Moves shown** (`TELL_V`, systems/combat.ts): each round, a creature at the player shows its next move (`moveOf`: a
+  pure draw on the `tell` stream by creature and turn, from its kind only: a spring, charge or shot, circling, or a snap).
+  `dodge` meets a big move (no blow, and it is left open: `OPEN_BONUS` on the next strike), `brace` halves a blow, and a
+  big move not answered lands half again. A strike while it circles is open too. What was shown, the answer readied and
+  an opening are the player's own in-fight state (`told`, `stance`, `opening`). The fight offer answers the move
+  (`answerFor`). Nemesis rule 1 holds: nothing here reads a creature's past or changes another creature.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1390,6 +1399,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Something to save for in a shop | `tests/save46.test.ts` | you change what a shop offers, or what counts as worth saving for |
 | A refused step is not offered again from that room (version 47) | `tests/shut47.test.ts` | you add anything that offers a step |
 | Travel as one journey | `tests/journey47.test.ts` | you change where a walk stops, how it routes or what it says |
+| A creature's next move shown, and dodge and brace | `tests/tell47.test.ts` | you add a move, a creature kind that fights, or an answer to a move |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

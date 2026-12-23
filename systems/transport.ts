@@ -337,11 +337,13 @@ function walk(c: GameContext, i: Intent): Line[] {
     const [nx, ny, nz] = c.pos(), rm = c.world.room(nx, ny, nz);
     // version 47: a creature in the room stops a journey only when it is at you
     const who = c.actorHere(), beast = c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).find((k) => c.version < CLEAR_WALK_V || worthStopping(c, k) && (!journey || c.store.prop(k.id, 'angry') === c.player.id));
-    const intoTown = rm.settlement && !c.world.room(x, y, z).settlement && !(far && rm.settlement.name === t.name), darkNow = !darkAtStart && c.lightHere() === 'dark';
+    // version 47: a journey goes on through the towns on its way
+    const intoTown = !journey && rm.settlement && !c.world.room(x, y, z).settlement && !(far && rm.settlement.name === t.name), darkNow = !darkAtStart && c.lightHere() === 'dark';
     // version 31: the people of the town you set out from, or walk through, don't stop you; someone met in the wild does
     let person = who && (!far || !rm.settlement || rm.settlement.id !== startTown && !c.world.room(x, y, z).settlement);
     // version 47: on a journey, only someone with a need of their own is worth stopping for
-    if (person && journey && !needOf(c, who!)) person = false;
+    // (and not in the streets of the place you are going to, nearly there)
+    if (person && journey && (!needOf(c, who!) || rm.settlement?.name === t.name)) person = false;
     // version 36: someone a walk already stopped for lately doesn't stop the next one (a walk that met the same pedlar
     // every time it set out went back and forth past them all morning)
     if (person && c.version >= PASS_V) {

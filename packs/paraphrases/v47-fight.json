@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 47,
+  "description": "Paraphrases for answering a creature in a fight (version 47).",
+  "entries": [
+    { "id": "dodge", "verb": "dodge", "phrases": ["get out of the way", "throw myself aside", "roll away from it", "dive out of the way", "keep out of its reach this time"] },
+    { "id": "brace", "verb": "brace", "phrases": ["set my feet", "raise my guard", "take the hit on my shield", "plant my feet and hold", "ready myself for the blow"] }
+  ]
+}

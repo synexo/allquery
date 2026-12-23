@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 193 entries. [All kinds](README.md).
+Kind `verbs`: 195 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,6 +19,7 @@ Kind `verbs`: 193 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v35-household.json` | v35 | 5 | Verbs of a household (generator v35): courting, marriage, children, foundlings and an heir. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
 | `packs/grammar/verbs-v44-rule.json` | v44 | 1 | Version 44 (round 17, \#107): a ruler holds court at the seat of their realm once a day and grants or refuses the petition heard there. |
+| `packs/grammar/verbs-v47-fight.json` | v47 | 2 | Version 47 (\#224): answers to what a creature in a fight is about to do. dodge: get out of the way of a spring, charge or shot. brace: take a blow on your guard. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
 | `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
@@ -72,6 +73,7 @@ Kind `verbs`: 193 entries. [All kinds](README.md).
 | [body](verbs.md#body) |  | v5 |
 | [borrow](verbs.md#borrow) |  | v6 |
 | [bounties](verbs.md#bounties) |  | v9 |
+| [brace](verbs.md#brace) |  | v47 |
 | [break](verbs.md#break) |  | v2 |
 | [breed](verbs.md#breed) |  | v6 |
 | [brews](verbs.md#brews) |  | v5 |
@@ -100,6 +102,7 @@ Kind `verbs`: 193 entries. [All kinds](README.md).
 | [disguise](verbs.md#disguise) |  | v5 |
 | [dismiss](verbs.md#dismiss) |  | v5 |
 | [dismount](verbs.md#dismount) |  | v5 |
+| [dodge](verbs.md#dodge) |  | v47 |
 | [douse](verbs.md#douse) |  | v2 |
 | [draw](verbs.md#draw) |  | v7 |
 | [drink](verbs.md#drink) |  | v1 |
@@ -453,6 +456,18 @@ Since v9. Pack **core** (`packs/grammar/verbs-v9-earn.json`).
 
 **Named by**: [bounties (paraphrases)](paraphrases.md#bounties)
 
+<a id="brace"></a>
+
+### brace
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-fight.json`).
+
+- **words**: brace, brace yourself, guard yourself, take the blow, stand firm, hold your ground
+- **args**: none
+- **help**: brace (in a fight: set your feet and take its next blow on your guard, for half the hurt)
+
+**Named by**: [brace (paraphrases)](paraphrases.md#brace)
+
 <a id="break"></a>
 
 ### break
@@ -788,6 +803,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
 - **help**: dismount (get off and leave your transport here)
 
 **Named by**: [dismount (paraphrases)](paraphrases.md#dismount)
+
+<a id="dodge"></a>
+
+### dodge
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-fight.json`).
+
+- **words**: dodge, duck, sidestep, evade, jump aside, leap aside, step aside
+- **args**: none
+- **help**: dodge (in a fight: get out of the way of what the creature is about to do; it leaves it open)
+
+**Named by**: [dodge (paraphrases)](paraphrases.md#dodge)
 
 <a id="douse"></a>
 

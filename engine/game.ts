@@ -104,6 +104,9 @@ export interface Player extends Life {
   /** The guided first hour: goals done, hints shown, the turn of the last hint, and whether hints are off. */
   /** Version 33: the last few commands, and things examined (engine/next.ts: never offer what was just done). */
   recent?: string[];
+  /** Version 47 (#224), in-fight state of the player's own: the creature whose next move was shown and the turn of it,
+   * the answer readied this turn (dodge or brace) and a creature left open (after a dodge). */
+  told?: [string, number]; stance?: [string, number]; opening?: [string, number];
   looked?: string[];
   talked?: string[];
   /** The last rooms stood in, and places the offers gave up on (no way there from here). */

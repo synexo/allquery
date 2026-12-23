@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.*: the move shown. answer.*: how the answer went. note.*: the note on the offer.",
+  "entries": [
+    { "id": "tell.spring", "options": ["{it} drops low, ready to spring."] },
+    { "id": "tell.charge", "options": ["{it} lowers its head to charge."] },
+    { "id": "tell.aim", "options": ["{it} goes still and takes aim."] },
+    { "id": "tell.circle", "options": ["{it} circles, looking for a way in, and leaves its side open."] },
+    { "id": "tell.snap", "options": ["{it} feints and snaps, quick and close."] },
+    { "id": "answer.dodged", "options": ["You throw yourself aside, and {the} meets only air. It is open."] },
+    { "id": "answer.full", "options": ["You were not ready for it, and it lands full."] },
+    { "id": "answer.braced", "options": ["You take it on your guard."] },
+    { "id": "answer.circled", "options": ["{it} circles you, waiting."] },
+    { "id": "answer.open", "options": ["You catch it open."] },
+    { "id": "dodge.ready", "options": ["You keep light on your feet."] },
+    { "id": "brace.ready", "options": ["You set your feet and raise your guard."] },
+    { "id": "nothing.near", "options": ["Nothing here is fighting you."] },
+    { "id": "note.dodge", "options": ["it is about to {move}"] },
+    { "id": "note.open", "options": ["it has left itself open"] },
+    { "id": "note.brace", "options": ["you are badly hurt, and it is coming in close"] }
+  ]
+}
