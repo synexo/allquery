@@ -506,8 +506,20 @@ function provision(c: GameContext, want: (K: KindDef, tags: string[]) => boolean
 /** Version 44 (round 17, #98): sick, with a cure carried or sold here: take it (rest was the only advice for weeks of
  * fever). Offered behind anything that would kill sooner. */
 export const CURE_V = 44;
+/** Version 47 (#217): shops seen selling a cure are remembered (`cureShops`, at most CURE_SHOPS), and sick with no cure
+ * carried or sold here, the way to the nearest that sells one for this sickness is offered. */
+export const CURE_WAY_V = 47, CURE_SHOPS = 6;
+function noteCureShop(c: GameContext): void {
+  const sh = shopWares(c), rm = c.world.room(...c.pos()), town = rm.settlement?.name ?? '';
+  if (!sh) return;
+  const tags = [...new Set(sh.wares.flatMap((w) => (w.tags.includes('cure') || w.tags.includes('medicine') ? w.tags : [])))];
+  const list = (c.player.cureShops ??= []), at = c.key(), i = list.findIndex((e) => e.at === at);
+  if (i >= 0) list.splice(i, 1);
+  if (tags.length) { list.push({ at, town, who: sh.a.name.split(/[ ,]/)[0]!, tags }); if (list.length > CURE_SHOPS) list.shift(); }
+}
 dangerHooks.push((c) => {
   if (c.version < CURE_V || !c.player.body || beset(c)) return null;
+  if (c.version >= CURE_WAY_V) noteCureShop(c);
   const D = playerIllness(c);
   if (!D) return null;
   const edible = (K: KindDef, tags: string[]) => isFood(K, tags) || tags.includes('cure');
@@ -515,7 +527,21 @@ dangerHooks.push((c) => {
   const carried = c.inventory().find((o) => cures(c, o.tags, D) && edible(c.world.kindDef(o.kind), o.tags));
   if (carried) { const cmd = 'eat ' + call(c, carried); return { cmd, keep: true, soon, say: fill(phraseOf(c, 'sick.carried') ?? 'You are sick with {ill}, and {it} would ease it. You could try: {cmd}.', { ill: theWord(D.word), it: 'the ' + carried.name, cmd }) }; }
   const o = provision(c, (K, tags) => cures(c, tags, D) && edible(K, tags), 1, phraseOf(c, 'sick.sold') ?? 'You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.');
-  return o ? { ...o, keep: true, soon } : null;
+  if (o) return { ...o, keep: true, soon };
+  // version 47: none here, so the way to the nearest shop seen that sells a cure for it
+  if (c.version < CURE_WAY_V) return null;
+  const [x, y] = c.pos(), shops = (c.player.cureShops ?? []).filter((e) => e.at !== c.key() && cures(c, e.tags, D))
+    .map((e) => { const [ex, ey] = e.at.split(',').map(Number) as [number, number]; return { ...e, x: ex, y: ey, d: Math.abs(ex - x) + Math.abs(ey - y) }; }).sort((a, b) => a.d - b.d);
+  const e = shops[0];
+  if (!e) return null;
+  const told = e.town ? fill(phraseOf(c, 'sick.way') ?? 'You are sick with {ill}, and a shop in {town} sells a cure for it.', { ill: theWord(D.word), town: e.town })
+    : fill(phraseOf(c, 'sick.way.who') ?? 'You are sick with {ill}, and {who} sells a cure for it.', { ill: theWord(D.word), who: e.who });
+  // the town first (a journey), then within it the steps to the shop; never a long trudge one step at a time
+  const inTown = !!e.town && c.world.room(...c.pos()).settlement?.name === e.town;
+  const place = e.town && !inTown ? c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.name === e.town) : undefined;
+  const w = place ? offerToward(c, place, told) : offerToward(c, { id: 'cure:' + e.at, name: e.town || e.who, x: e.x, y: e.y, type: 'shop' }, told);
+  if (!w || /^go /.test(w.cmd) && !inTown && e.d >= 3) return null;
+  return { ...w, keep: true, soon };
 });
 
 // first of the ready steps: stocking up before the road comes before the next step toward a destiny

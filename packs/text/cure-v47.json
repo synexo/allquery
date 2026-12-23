@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it.",
+  "entries": [
+    { "id": "sick.way", "options": ["You are sick with {ill}, and a shop in {town} sells a cure for it."] },
+    { "id": "sick.way.who", "options": ["You are sick with {ill}, and {who} sells a cure for it."] }
+  ]
+}

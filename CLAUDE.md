@@ -1131,6 +1131,12 @@ Read it all before changing anything. When you learn something the next session 
   an opening are the player's own in-fight state (`told`, `stance`, `opening`). The fight offer answers the move
   (`answerFor`). Nemesis rule 1 holds: nothing here reads a creature's past or changes another creature.
 
+## How the world works (stage 47, generator v47: the way to a cure)
+
+- **Cures seen** (`CURE_WAY_V`, systems/earn.ts): a shop at work that sells something tagged `cure` or `medicine` is
+  remembered on the player (`cureShops`, at most `CURE_SHOPS`, with its cure tags). Sick, with no cure carried or sold
+  here, the danger offer is the way (`offerToward`) to the nearest one that sells a cure for this sickness.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1400,6 +1406,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A refused step is not offered again from that room (version 47) | `tests/shut47.test.ts` | you add anything that offers a step |
 | Travel as one journey | `tests/journey47.test.ts` | you change where a walk stops, how it routes or what it says |
 | A creature's next move shown, and dodge and brace | `tests/tell47.test.ts` | you add a move, a creature kind that fights, or an answer to a move |
+| The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
