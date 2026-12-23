@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "past-foe",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#158): the only way along a level to a job goes past something that would fight ({trouble} whose, {where} where it lies, {cmd} the step).",
+  "entries": [
+    { "id": "job.past", "options": ["{trouble} lies {where}, and the only way there goes past something that will fight. You could try: {cmd}."] }
+  ]
+}

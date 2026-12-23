@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 454 entries. [All kinds](README.md).
+Kind `phrases`: 455 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -62,6 +62,7 @@ Kind `phrases`: 454 entries. [All kinds](README.md).
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/past-v48.json` | v48 | 1 | Version 48 (\#158): the only way along a level to a job goes past something that would fight ({trouble} whose, {where} where it lies, {cmd} the step). |
 | `packs/text/purse-v46.json` | v46 | 2 | Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
@@ -326,6 +327,7 @@ Kind `phrases`: 454 entries. [All kinds](README.md).
 | [job.light.buy](phrases.md#job-light-buy) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
+| [job.past](phrases.md#job-past) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
@@ -2320,6 +2322,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **due-back** (`packs/text/due-v48.json`).
 
 - **options**: {who} won't be back until {when}. There's no need to wait at the door: come back then.
+
+<a id="job-past"></a>
+
+### job.past
+
+Since v48. Pack **past-foe** (`packs/text/past-v48.json`).
+
+- **options**: {trouble} lies {where}, and the only way there goes past something that will fight. You could try: {cmd}.
 
 <a id="job-same"></a>
 
