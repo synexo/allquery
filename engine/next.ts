@@ -76,6 +76,10 @@ function stepInto(c: GameContext, cmd: string): [number, number, number] | undef
   return m ? c.world.exits(...c.pos())[m[1]!.charAt(0)]?.to as [number, number, number] | undefined : undefined;
 }
 
+/** Version 49 (#143): a system that sized something up gives the line as it stands now, for a line it said earlier in
+ * the turn, or null when the line isn't one of its own. Must only read. */
+export const resizeHooks: ((c: GameContext, line: string) => string | null)[] = [];
+export const SIZE_NOW_V = 49;
 export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 /** Version 37: a step toward what the player has set their heart on that can be taken now (a rank the court would give,
@@ -394,6 +398,9 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
     if (path[path.length - 2] === c.key()) path.pop(); else { path.push(c.key()); if (path.length > 40) path.shift(); }
   }
   if (c.version >= ROUTE_V) dropFailed(c, out);
+  // version 49 (#143): a size-up said before the turn's blows is said as it stands at the end of the turn, so a creature
+  // is never "no match for you" and "too much for you" in one turn
+  if (c.version >= SIZE_NOW_V) for (const l of out) if (l.t === 'text' && typeof l.s === 'string') for (const h of resizeHooks) { const r = h(c, l.s); if (r) { l.s = r; break; } }
   // version 36: something that could kill you now (a fight going badly, a hazard, thirst, wounds) comes before what
   // the turn already offered or said to try, as the newest offer
   const foe = foeHere(c);

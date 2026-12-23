@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, riskHooks, unsafe } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, resizeHooks, riskHooks, unsafe } from '../engine/next.js';
 import { ROUTE_V } from '../engine/route.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -411,6 +411,21 @@ function tick(c: GameContext): Line[] {
 export const HOLD_V = 48;
 /** Version 48 (#144): badly hurt, a creature that turns on you as you come in strikes from the next turn. */
 export const ARRIVE_V = 48;
+
+// version 49 (#143): a size-up said earlier in the turn is said again as it stands now (after the turn's blows)
+resizeHooks.push((c, line) => {
+  const ids = ['size.easy', 'size.fair', 'size.hard', 'size.deadly'];
+  const opts = ids.flatMap((id) => c.registry.get<PhraseDef>('phrases', id)?.options ?? []);
+  for (const k of c.creatures.creaturesAt(...c.pos(), c.clock.now())) {
+    if (c.store.prop(k.id, 'dead')) continue;
+    const it = 'The ' + k.def.word;
+    if (!line.startsWith(it + ' ') || !opts.some((o) => line.startsWith(o.replace('{it}', it)))) continue;
+    const live = { ...k, hp: (c.store.prop(k.id, 'hp') as number | undefined) ?? k.def.hp };
+    const now = sizeUp(c, live);
+    return now && now !== line ? now : null;
+  }
+  return null;
+});
 
 /** From version 26, each kind of creature in view gets a line on how a fight with it would go. */
 export const SIZE_V = 26;
