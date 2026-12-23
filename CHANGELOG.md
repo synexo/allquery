@@ -169,6 +169,10 @@ Closes #245.
 
 - The stage 7 gate walks its two players together and sends again a step one of them was answered without taking, so a race between their steps no longer leaves them a room apart (a test fix only).
 
+No issues closed (Joseph asked for the Linux tests to be split).
+
+- CI runs the Linux tests in six parts side by side, with the server and load test in a seventh job, and one check, "Test on ubuntu-latest", that passes only when all of them do. Each test file runs in one part, and the snapshot and simulated-play checks are dealt across all six; a run with no part set still runs everything. Windows still runs everything in one job after a merge to main.
+
 Closes #211
 
 - More words agree: "an alderman", "some glittering shards", "some silver driftwood", "a rad rat has set up", "they could be useful" of something plural, "You have the torch; take it to them", and no "travel to Vehase, toward Vehase"; the turn's suggestions are mended too, not only what came before them (version 47). The vessel's gun line and "fuel and a can of fuel" are left for the vessels pass.
