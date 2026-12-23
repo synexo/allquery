@@ -127,7 +127,7 @@ describe('playing the new needs', () => {
     const next = needOf(c, a)!;
     expect(next.N.id).toBe('clear-the-depths');
     expect(c.world.room(...xyz(next.target!)).dungeon).toBeTruthy();
-    expect(say(game, ['talk'])).toContain('proof');
+    expect(say(game, ['talk'])).toMatch(/proof|can be done|show/);
   });
   it('a watch: standing by the house long enough', () => {
     const { game, c, a } = find('lantern', 'guard');

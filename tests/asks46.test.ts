@@ -35,7 +35,7 @@ function pair(seed: string, fixedVersion?: number) {
   throw new Error('no two people with the same need near the start of ' + seed);
 }
 const ask = (g: Game, a: Actor) => { goTo(g, keyOf(a)); return g.command('talk').lines.filter((l) => l.t === 'npc').map((l) => l.s).join(' '); };
-const words = (s: string) => s.replace(/^[^:]*: "/, '').replace(/"$/, '');
+const words = (s: string) => s.replace(/^[^:]*: "/, '').replace(/".*$/s, '');
 
 describe('version 46: needs asked in more than one wording', () => {
   it('gates at 46', () => expect(ASK_V).toBe(46));

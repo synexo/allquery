@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "situations",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#221): a captive held at a lair is a situation with more than one way in, each told and felt differently.",
+  "entries": [
+    {
+      "id": "situation.rescue",
+      "options": [
+        "{who} is bound by the far wall. One of the {them} dozes; another keeps an eye on the way in.",
+        "{who} sits tied among what the {them} have dragged in. They are busy over something and haven't seen you yet.",
+        "Through a gap you see {who}, roped to a post. The {them} are close by, restless, and the rope is old.",
+        "{who} lies trussed in the shadows. The {them} have their backs to you, squabbling over a kill."
+      ]
+    },
+    {
+      "id": "situation.fighting",
+      "options": [
+        "{who} is here, bound, and the {them} are on you before you can reach them."
+      ]
+    },
+    {
+      "id": "situation.choose",
+      "options": [
+        "You could {ways}."
+      ]
+    },
+    {
+      "id": "situation.way.quiet",
+      "options": [
+        "cut {who} loose quietly (they may see you)"
+      ]
+    },
+    {
+      "id": "situation.way.fight",
+      "options": [
+        "fight the {them}"
+      ]
+    },
+    {
+      "id": "situation.way.ransom",
+      "options": [
+        "offer the {them} {price} for {who}"
+      ]
+    },
+    {
+      "id": "situation.quiet",
+      "options": [
+        "You slip in, cut the ropes and lead {who} out, step by careful step. The {them} never look up."
+      ]
+    },
+    {
+      "id": "situation.seen",
+      "options": [
+        "A stone turns under your foot. The {them} whip round: you have been seen."
+      ]
+    },
+    {
+      "id": "situation.ransom",
+      "options": [
+        "You hold out {price}. The {them} snatch the coin, argue over it, and push {who} toward you."
+      ]
+    },
+    {
+      "id": "situation.unguarded",
+      "options": [
+        "You cut {who} loose. \"Quick, before they come back!\" They come with you."
+      ]
+    },
+    {
+      "id": "situation.busy",
+      "options": [
+        "Not while the {them} are at you."
+      ]
+    },
+    {
+      "id": "situation.nobargain",
+      "options": [
+        "The {them} don't bargain."
+      ]
+    },
+    {
+      "id": "situation.short",
+      "options": [
+        "The {them} want {price}, and you haven't that much."
+      ]
+    },
+    {
+      "id": "situation.nobody",
+      "options": [
+        "There is nobody held here to free."
+      ]
+    },
+    {
+      "id": "situation.thanks.quiet",
+      "options": [
+        "And not a drop of blood spilt. I'll tell everyone how you did it."
+      ]
+    },
+    {
+      "id": "situation.thanks.fought",
+      "options": [
+        "They'll think twice before they come near us again."
+      ]
+    },
+    {
+      "id": "situation.thanks.ransom",
+      "options": [
+        "You paid them? Then they'll be back for more, and they'll know our door."
+      ]
+    }
+  ]
+}

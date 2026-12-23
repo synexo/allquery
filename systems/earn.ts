@@ -47,6 +47,7 @@ import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
 import { cures, finesOwed, playerIllness } from './society.js';
+import { owedHooks } from './quests.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
 import { opinion } from '../engine/opinion.js';
@@ -322,6 +323,9 @@ function quarry(c: GameContext, b: Bounty): Creature[] {
   const now = c.clock.now(), lk = b.x + ',' + b.y + ',0';
   return c.creatures.individuals(b.lair, b.creature, now).map((id) => ({ id, lair: b.lair, def: b.creature, hp: (c.store.prop(id, 'hp') as number | undefined) ?? b.creature.hp, at: c.creatures.positionOf(id, lk, b.creature, now) }));
 }
+
+// version 47 (#215): a bounty earned and not yet collected comes before another job's way
+owedHooks.push((c) => { const n = huntNow(c); return !!n && n.killed && !n.paid; });
 
 walkHooks.push((c) => {
   const n = huntNow(c);

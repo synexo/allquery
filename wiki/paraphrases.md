@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 199 entries. [All kinds](README.md).
+Kind `paraphrases`: 200 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -23,6 +23,7 @@ Kind `paraphrases`: 199 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-guards.json` | v47 | 1 | Version 47: paraphrases for calling the guards as someone of rank. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
+| `packs/paraphrases/v47-situations.json` | v47 | 1 | Version 47: paraphrases for freeing a captive. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -121,6 +122,7 @@ Kind `paraphrases`: 199 entries. [All kinds](README.md).
 | [fill](paraphrases.md#fill) |  | v4 |
 | [fire](paraphrases.md#fire) |  | v6 |
 | [flee](paraphrases.md#flee) |  | v4 |
+| [free](paraphrases.md#free) |  | v47 |
 | [freight](paraphrases.md#freight) |  | v13 |
 | [gather](paraphrases.md#gather) |  | v18 |
 | [gclaim](paraphrases.md#gclaim) |  | v7 |
@@ -856,6 +858,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [flee](verbs.md#flee)
 - **phrases**: run away, get out of here, escape, retreat now, flee for my life, make a run for it, back off, bolt, get away from it, scarper
+
+<a id="free"></a>
+
+### free
+
+Since v47. Pack **situations** (`packs/paraphrases/v47-situations.json`).
+
+- **verb**: [free](verbs.md#free)
+- **phrases**: cut the ropes, let them go, get them out of here quietly, slip them out, pay them to let her go, rescue the prisoner
 
 <a id="freight"></a>
 

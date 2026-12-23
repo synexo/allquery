@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "feared",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#218): below ground, turned back by something ahead that would likely kill you.",
+  "entries": [
+    { "id": "next.below.feared", "options": ["Something in the dark ahead would likely kill you as you are. You could try: {cmd}, back toward daylight."] }
+  ]
+}

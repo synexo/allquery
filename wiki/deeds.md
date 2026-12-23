@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 70 entries. [All kinds](README.md).
+Kind `deeds`: 73 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `deeds`: 70 entries. [All kinds](README.md).
 | `packs/deeds/v44-rule.json` | v44 | 1 | Version 44 (\#107): a ruler's petition granted at court, told across the realm. |
 | `packs/deeds/v47-alms.json` | v47 | 1 | Version 47 (round 26, \#222): coin given to a town's poor in its square, a costly way to a deed people sing of. |
 | `packs/deeds/v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): a dispute settled by someone of rank is a need met, told as judging. |
+| `packs/deeds/v47-situations.json` | v47 | 3 | Version 47 (\#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -94,10 +95,13 @@ Kind `deeds`: 70 entries. [All kinds](README.md).
 | [open-home](deeds.md#open-home) |  | v5 |
 | [over-hunt](deeds.md#over-hunt) |  | v5 |
 | [pay-fine](deeds.md#pay-fine) |  | v4 |
+| [pay-ransom](deeds.md#pay-ransom) |  | v47 |
 | [plant](deeds.md#plant) |  | v5 |
 | [pray](deeds.md#pray) |  | v5 |
 | [regicide](deeds.md#regicide) |  | v5 |
 | [rescue](deeds.md#rescue) |  | v44 |
+| [rescue-quiet](deeds.md#rescue-quiet) |  | v47 |
+| [rescue-ransom](deeds.md#rescue-ransom) |  | v47 |
 | [rob-traveller](deeds.md#rob-traveller) |  | v4 |
 | [sabotage](deeds.md#sabotage) |  | v6 |
 | [slay-boss](deeds.md#slay-boss) |  | v4 |
@@ -463,7 +467,7 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
 - **spreads**: true
 
-**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [rescue (deeds)](deeds.md#rescue)
+**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom)
 
 <a id="found-guild"></a>
 
@@ -679,6 +683,17 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what}, {what}, {what}
 - **spreads**: false
 
+<a id="pay-ransom"></a>
+
+### pay-ransom
+
+Since v47. Pack **situation-deeds** (`packs/deeds/v47-situations.json`).
+
+- **values**: generosity 1, lawfulness -1
+- **spreads**: true
+- **verbs**: paid off captors for, paid a ransom for, filled raiders' purses for, bankrolled a gang of kidnappers for
+- **sizes**: {what}, {what}, {what}, {what}
+
 <a id="plant"></a>
 
 ### plant
@@ -725,6 +740,30 @@ Since v44. Pack **deed-forms** (`packs/deeds/v44-forms.json`).
 - **spreads**: false
 - **verbs**: rescued, rescued, freed, was the saviour of
 - **sizes**: {what}, {what} from their captors, {what} single-handed, a whole band of captives
+
+<a id="rescue-quiet"></a>
+
+### rescue-quiet
+
+Since v47. Pack **situation-deeds** (`packs/deeds/v47-situations.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: slipped, spirited, stole back, was the shadow that freed
+- **sizes**: {what} away from their captors, {what} out from under their captors' noses, {what} without a blow struck, a whole band of captives
+
+<a id="rescue-ransom"></a>
+
+### rescue-ransom
+
+Since v47. Pack **situation-deeds** (`packs/deeds/v47-situations.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: bought back, ransomed, paid for, paid the price of
+- **sizes**: {what}, {what} from their captors, {what} at a heavy price, a whole band of captives
 
 <a id="rob-traveller"></a>
 

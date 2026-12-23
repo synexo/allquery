@@ -22,17 +22,18 @@ import type { Intent } from '../engine/grammar.js';
 import type { CreatureDef, NeedDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { tierHooks } from '../engine/tiers.js';
-import { ROUTE_V, roundWhy, routeStep } from '../engine/route.js';
+import { GIVE_UP, ROUTE_V, roundWhy, routeStep } from '../engine/route.js';
 import type { QuestRecord } from '../engine/body.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { worldDay } from '../engine/calendar.js';
 import { realMsFor, WORLD_EPOCH_MS } from '../engine/clock.js';
 import { draw, int, stream } from '../engine/streams.js';
-import { cap, compass, distWord, fill, list } from '../engine/text.js';
-import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
+import { cap, compass, distWord, fill, list, plural } from '../engine/text.js';
+import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
 import { recordDeed, FORM_V, deedsOf, standings } from '../engine/rumours.js';
+import { REGION_SIZE } from '../engine/world.js';
 /** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { giveCure, personIll } from './society.js';
@@ -131,7 +132,8 @@ function makeReal8(c: GameContext, a: Actor, N: NeedDef, e: number, need: Need):
       return need;
     }
     case 'rescue': case 'recover': {
-      const L = hostileNear(c, a, N);
+      // version 47 (#221): people are taken by those who take people, never by wild beasts
+      const L = N.type === 'rescue' && c.version >= SITUATION_V ? lairNear(c, a, (C) => HOSTILE.has(C.behaviour) && C.danger >= 1 && !(C.tags ?? []).some((t) => t === 'animal' || t === 'insect')) : hostileNear(c, a, N);
       if (!L) return null;
       need.lair = L.lair; need.target = L.at; need.creature = L.C.id;
       if (N.type === 'rescue') need.who = who();
@@ -219,7 +221,7 @@ export function needOf(c: GameContext, a: Actor | null, now = c.clock.now(), onl
     if (N.jobs && !N.jobs.includes(a.person)) continue;
     if (N.genres && !(a.genre && N.genres.includes(a.genre))) continue;
     const e = Math.floor(day / N.days);
-    if (draw(c.world.S, 'need:' + N.id, a.id, 'epoch:' + e) >= N.chance) continue;
+    if (draw(c.world.S, 'need:' + N.id, a.id, 'epoch:' + e) >= (v >= CAST_V ? castChance(c, a, N.chance) : N.chance)) continue;
     // one need at a time: the first that comes up is theirs, and if it can't be made real they have none
     if (only && N.type !== only && !N.then) return null;
     let need = realNeed(c, a, N, e, epochEnds(N, e));
@@ -383,8 +385,15 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' + (held ? ' ' + phraseOf(c, 'quest.ranked', {}) : '') });
   out.push(...gift(c, q, N));
   like(c, q.actor, 20);
+  // version 47 (#221): how a captive was freed is heard of differently, and the one who asked feels it differently
+  const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : undefined;
+  if (how) {
+    if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, 'situation.thanks.' + q.how, { who: q.who ?? '' }) + '"' });
+    if (how.like) like(c, q.actor, how.like);
+    if (how.also) recordDeed(c, how.also, q.who ?? q.actorName);
+  }
   // version 44: told as what it was, of the one it was done for (the child found, not the parent who asked)
-  if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, f?.form ?? 'help'); }
+  if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, how?.form ?? f?.form ?? 'help'); }
   else recordDeed(c, 'finish-need', q.actorName);
   out.push(...courtLine(c));
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
@@ -394,6 +403,9 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
 /** What a person says about their need when you talk to them (called by talk). */
 export function questTalk(c: GameContext, a: Actor): Line[] {
   if (!v3(c)) return [];
+  return [...castTalk(c, a), ...needTalk(c, a)];
+}
+function needTalk(c: GameContext, a: Actor): Line[] {
   ensureLife(c);
   const out: Line[] = [];
   // version 8: terms carried to someone elsewhere are talked through with them
@@ -518,6 +530,9 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
   // version 46: seeking power, someone in the realm served comes before anyone nearer outside it
   const keep = seeksPower(c) ? servedRealm(c) : undefined;
   let other: { a: Actor; n: Need; name: string } | null = null;
+  // version 47 (#223): one of a region's cast comes before a stranger in range
+  let stranger: { a: Actor; n: Need; name: string; out: boolean } | null = null;
+  const cast = c.version >= CAST_V;
   for (let d = 0; d <= POINT_RANGE; d++) for (let dx = -d; dx <= d; dx++) for (let dy = -d; dy <= d; dy++) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
     const rm = c.world.room(x + dx, y + dy, 0);
@@ -526,10 +541,12 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
     const n = needOf(c, a, now);
     if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n)) || sameJob(c, a, n)) continue;
     const found = { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
+    if (cast && !inCast(c, a)) { const out = !!keep && realmAt(c, keyOf(a)).id !== keep; if (!stranger || stranger.out && !out) stranger = { ...found, out }; continue; }
     if (keep && realmAt(c, keyOf(a)).id !== keep) { other ??= found; continue; }
     return found;
   }
-  return other;
+  if (stranger && !stranger.out) return stranger;
+  return other ?? stranger;
 }
 
 function pointTo(c: GameContext, a: Actor): Line[] {
@@ -561,7 +578,9 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   if (c.version >= DEADLINE_V) {
     const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
     const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || a.until - b.until);
-    for (const r of order) { const w = aimFor(c, r); if (w) return w; }
+    // version 47 (#214): a job the walk has just given up on (no way nearer from here) is left, not stepped toward until
+    // it runs out, even when it is about to run out; another journey, from elsewhere, tries it again
+    for (const r of order) { const w = aimFor(c, r); if (w && !lostWay(c, w.at)) return w; }
     return null;
   }
   // version 43: a job whose work is done (a lair cleared, the thing asked for in the pack) is taken back first; a thing a
@@ -662,6 +681,8 @@ function questWay(c: GameContext): Line[] {
   // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
   if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
+  // version 47 (#215): with money owed to collect, the way is said, not pressed (the walk to collect comes first)
+  if (owedFirst(c) && !q.warned && !backHome(c, q)) return [line];
   // version 44 (issue #85): what waits there would likely kill the player as they are: the way is said, not pressed,
   // for a while (round 18 went round a goblin's lair for a hundred turns, the walk stopping short each time)
   if (c.version >= MIDDLE_V && at === q.target && xyz(at)[2] === 0 && unsafe(c, xyz(at) as [number, number, number])) { c.player.parked = [at, c.player.turn]; return [line]; }
@@ -739,12 +760,15 @@ function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] 
   // version 34: a long walk is offered first as one journey, so a player who only taps isn't walked a step at a time
   const long = c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel')?.options[0];
   // (a player stepping along toward it, step by step, is shown just the step, not the journey again and again)
-  const stepping = /^go /.test((c.player.recent ?? []).slice(-1)[0] ?? '');
+  const last = (c.player.recent ?? []).slice(-1)[0] ?? '';
+  // (version 47: nor the journey again just after it stopped short: the step on, to meet what stopped it)
+  const stopped = c.version >= STOPPED_V && last === 'travel to ' + who.toLowerCase();
+  const stepping = /^go /.test(last) || stopped;
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
     return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
   }
-  const walks = c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
+  const walks = !stopped && c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
   const short = walks || c.version < TRAVEL_V ? step : c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0] ?? step;
   return [{ t: 'suggest', s: pre + short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
 }
@@ -962,6 +986,7 @@ export function give(c: GameContext, i: Intent): Line[] {
 export function questKill(c: GameContext, lairId: string): Line[] {
   const out: Line[] = [];
   for (const q of mine(c)) {
+    if (c.version >= SITUATION_V && q.state === 'open' && q.type === 'rescue' && !q.following && q.target === c.key() && (!q.how || q.how === 'seen')) q.how = 'fought';
     if (q.state !== 'open' || q.type !== 'cull' || !q.target) continue;
     const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
     if (!n || n.lair !== lairId) continue;
@@ -974,6 +999,7 @@ export function questKill(c: GameContext, lairId: string): Line[] {
 }
 
 function tick(c: GameContext): Line[] {
+  keepParks(c);
   if (!v3(c) || !c.player.quests?.length) return [];
   const out: Line[] = [];
   const now = c.clock.now(), warned: QuestRecord[] = [];
@@ -1013,10 +1039,14 @@ function tick(c: GameContext): Line[] {
         const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
         const away = guarded && c.version >= CAPTIVE_V && !c.creatures.creaturesAt(...c.pos(), now).some((k) => k.def.id === C!.id);
         if (guarded && !away) {
-          if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
+          // version 47 (#221): a captive held is a situation, with more than one way in, shown each time you come back
+          if (c.version >= SITUATION_V) { if (q.scene !== c.player.turn - 1) { q.progress = 1; out.push(...situationLines(c, q, C!)); } q.scene = c.player.turn; }
+          else if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
         } else {
           q.following = true;
           if (c.version >= JOINED_V) q.met = c.player.turn;
+          // version 47: the captors gone from the room after a fight here: freed by force
+          if (c.version >= SITUATION_V && q.type === 'rescue' && !q.how && q.progress) q.how = 'fought';
           if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
           else out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
         }
@@ -1119,7 +1149,7 @@ function present(c: GameContext): Line[] {
 export const questsSystem: System = {
   id: 'quests',
   description: 'Quests from people\'s real needs: lost animals, things to fetch, letters to carry, lairs to clear (stage 3).',
-  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give },
+  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i) },
   tick,
   present,
 };
@@ -1257,7 +1287,26 @@ function warning(c: GameContext, qs: QuestRecord[]): Line {
 }
 /** Version 41: world minutes before a trouble runs out that the player is warned (once). */
 export const WARN_MIN = 360;
-const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS);
+const parked = (c: GameContext, at?: string) => isParked(c, at, PARK_TURNS) || parkedBefore(c, at);
+/** Whether a job's place is parked (set aside a while) now. Reads only. */
+export const jobParked = parked;
+/** Version 47 (#210): what was parked is kept a while on its own, so a later park (a creature left be, another job)
+ * doesn't bring back at once a trouble below given up for going round. */
+export const PARKS_V = 47;
+function keepParks(c: GameContext): void {
+  if (c.version < PARKS_V || !c.player.parked) return;
+  const ps = (c.player.parks ??= {}), [k, t] = c.player.parked, now = c.player.turn;
+  // (only the depths of a region given up for going round: other parks keep their own shorter ways)
+  if (k.startsWith('below:') && (ps[k] ?? -1) < t) ps[k] = t;
+  for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS) delete ps[x];
+}
+function parkedBefore(c: GameContext, at?: string): boolean {
+  const ps = c.player.parks;
+  if (c.version < PARKS_V || !at || !ps) return false;
+  const live = (k: string) => ps[k] !== undefined && c.player.turn - ps[k]! < PARK_TURNS;
+  const [x, y, z] = xyz(at);
+  return z < 0 && live('below:' + c.world.regionCoords(x, y).join(','));
+}
 
 // version 41: standing watch at the house: wait there until the watch is done (it counts turns spent here)
 nextHooks.push((c) => {
@@ -1333,6 +1382,9 @@ nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const w = questAim(c);
   if (!w || parked(c, w.q.target)) return null;
+  // version 47 (#215): money owed (a bounty earned and not yet collected) is gone for first, unless this job is about to
+  // run out or is done and only to be told
+  if (owedFirst(c) && !w.q.warned && !backHome(c, w.q)) return null;
   const cmd = 'travel to ' + w.label.toLowerCase();
   // the walk just stopped short (something in the way): one step on toward it, so the player meets what stopped them
   if ((c.player.recent ?? []).slice(-1)[0] === cmd && w.at !== c.key()) {
@@ -1363,3 +1415,152 @@ nextHooks.push((c) => {
   const C = c.registry.get<CreatureDef>('creatures', q.creature!);
   return { cmd: 'wait', keep: true, say: 'Nothing is at the lair just now; ' + (C ? (C.plural ?? C.word + 's') : 'whatever lives here') + ' will be back. You could try: wait.' };
 });
+
+/** Version 47 (#221): a captive held at a lair is a situation, not a walk there and back. What it looks like, how likely
+ * a quiet try is to be seen, and what the captors would take for them are drawn on the job's own stream (`situation`),
+ * so everyone who comes to the same job finds the same scene. There is more than one way in: cut them loose quietly
+ * (`free`, and you may be seen), fight, or (with captors who can bargain) buy them back. Each is told differently in
+ * the news (its own deed form), and the one who asked feels it differently. A fight here changes only the creatures
+ * fought (Nemesis rules hold); being seen only angers the captors in this room. */
+export const SITUATION_V = 47;
+/** How each way of freeing a captive is told and felt: the deed form, extra liking, and a deed of its own. */
+const HOWS: Record<string, { form: string; like?: number; also?: string }> = {
+  quiet: { form: 'rescue-quiet', like: 5 },
+  fought: { form: 'rescue' },
+  ransom: { form: 'rescue-ransom', like: -5, also: 'pay-ransom' },
+};
+/** The drawn scene of one captive's job (pure: the job's id and the captors' kind). */
+export function situationOf(c: GameContext, q: QuestRecord, C: CreatureDef): { scene: number; seen: number; price: number; talks: boolean; lead: string } {
+  const r = stream(c.world.S, 'situation', q.id, 'draw');
+  const scenes = c.registry.get<{ id: string; options: string[] }>('phrases', 'situation.rescue')?.options ?? [''];
+  const scene = int(r, 0, scenes.length - 1), seen = 0.25 + 0.35 * r();
+  const talks = (C.tags ?? []).includes('humanoid');
+  const price = 6 + 4 * (C.danger ?? 1) + int(r, 0, 6);
+  const leads = talks ? ['quiet', 'fight', 'ransom'] : ['quiet', 'fight'];
+  return { scene, seen, price, talks, lead: leads[int(r, 0, leads.length - 1)]! };
+}
+const orList = (w: string[]) => w.length < 2 ? w.join('') : w.slice(0, -1).join(', ') + ' or ' + w[w.length - 1];
+const them = (C: CreatureDef) => C.plural ?? (/[^aeiou]y$/.test(C.word) ? C.word.slice(0, -1) + 'ies' : plural(C.word));
+/** The captive's job here: open, at this lair, not yet following. */
+const heldHere = (c: GameContext) => mine(c).find((q) => q.state === 'open' && q.type === 'rescue' && !q.following && q.target === c.key());
+const captorsAt = (c: GameContext, C: CreatureDef) => c.creatures.creaturesAt(...c.pos(), c.clock.now()).filter((k) => k.def.id === C.id && !c.store.prop(k.id, 'dead'));
+function situationLines(c: GameContext, q: QuestRecord, C: CreatureDef): Line[] {
+  const S = situationOf(c, q, C), who = q.who ?? 'them';
+  // captors already at you leave no quiet way in: the scene is the fight
+  if (captorsAt(c, C).some((k) => c.store.prop(k.id, 'angry') === c.player.id)) return [{ t: 'text', s: phraseOf(c, 'situation.fighting', { who, them: them(C) }) }];
+  const scenes = c.registry.get<{ id: string; options: string[] }>('phrases', 'situation.rescue')?.options ?? [];
+  const out: Line[] = [{ t: 'text', s: (scenes[S.scene] ?? '{who} is here, held by the {them}.').replaceAll('{who}', who).replaceAll('{them}', them(C)) }];
+  const name = who.split(' ')[0]!.toLowerCase();
+  const ways: Record<string, { say: string; cmd: string }> = {
+    quiet: { say: phraseOf(c, 'situation.way.quiet', { who }), cmd: 'free ' + name },
+    fight: { say: phraseOf(c, 'situation.way.fight', { them: them(C) }), cmd: 'attack ' + C.word },
+  };
+  const [hx, hy] = xyz(q.home), cur = localCurrency(c, c.world.room(hx, hy, 0).actor?.genre, hx, hy);
+  if (S.talks && worthIn(c, playerAccount(c.player.id), cur) >= S.price) ways.ransom = { say: phraseOf(c, 'situation.way.ransom', { them: them(C), who, price: money(S.price, cur) }), cmd: 'ransom ' + name };
+  const order = [S.lead, ...Object.keys(ways).filter((k) => k !== S.lead)].filter((k) => ways[k]);
+  out.push({ t: 'suggest', s: phraseOf(c, 'situation.choose', { ways: orList(order.map((k) => ways[k]!.say)) }), opts: order.map((k) => ways[k]!.cmd) });
+  return out;
+}
+/** `free <who>` (or `ransom <who>`): cut a captive loose quietly, or buy them back from captors who bargain. */
+function free(c: GameContext, i: Intent): Line[] {
+  if (c.version < SITUATION_V) return [{ t: 'text', s: 'There is nobody here to free.' }];
+  const q = heldHere(c);
+  if (!q) return [{ t: 'text', s: phraseOf(c, 'situation.nobody', {}) }];
+  const C = c.registry.get<CreatureDef>('creatures', q.creature ?? '');
+  const here = C ? captorsAt(c, C) : [];
+  const who = q.who ?? 'them';
+  const comes = (how: string, s: string): Line[] => {
+    q.following = true; q.how = how;
+    if (c.version >= JOINED_V) q.met = c.player.turn;
+    return [{ t: 'text', s }];
+  };
+  if (!C || !here.length) return comes(q.how ?? 'quiet', phraseOf(c, 'situation.unguarded', { who }));
+  if (here.some((k) => c.store.prop(k.id, 'angry') === c.player.id)) return [{ t: 'text', s: phraseOf(c, 'situation.busy', { them: them(C) }) }];
+  const S = situationOf(c, q, C);
+  const words = (i.raw + ' ' + i.text).toLowerCase();
+  if (/ransom|buy|bargain|pay/.test(words)) {
+    if (!S.talks) return [{ t: 'text', s: phraseOf(c, 'situation.nobargain', { them: them(C) }) }];
+    const [hx, hy] = xyz(q.home), cur = localCurrency(c, c.world.room(hx, hy, 0).actor?.genre, hx, hy);
+    if (!pay(c, playerAccount(c.player.id), 'sink:ransom', S.price, cur, 'ransom ' + q.id)) return [{ t: 'text', s: phraseOf(c, 'situation.short', { them: them(C), price: money(S.price, cur) }) }];
+    return comes('ransom', phraseOf(c, 'situation.ransom', { who, them: them(C), price: money(S.price, cur) }));
+  }
+  // a quiet try: seen or not is drawn per turn on the job's stream (sneaking halves the chance of being seen)
+  const seen = (c.player.sneaking ? S.seen / 2 : S.seen) > stream(c.world.S, 'situation', q.id, 'try:' + c.player.turn)();
+  if (!seen) return comes('quiet', phraseOf(c, 'situation.quiet', { who, them: them(C) }));
+  q.how = 'seen';
+  for (const k of here) if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
+  return [{ t: 'event', s: phraseOf(c, 'situation.seen', { who, them: them(C) }) }];
+}
+
+/** Version 47 (#223): a recurring cast. In each region a few people (`CAST`, drawn on the `cast` stream from the region's
+ * own people) want things far more often than the rest, are pointed to first, and are tied to each other in pairs: one
+ * owes another, two want the same post, one has what another wants. So the same few names come back, each time with
+ * something new. Ties are words only: nobody rises or falls by them, and none is ever about a fight (Nemesis rules 3, 4). */
+export const CAST_V = 47;
+/** Version 47: a journey to someone that just stopped short isn't offered again at once; the step on is. */
+export const STOPPED_V = 47;
+/** Version 47 (#215): money owed to the player that a walk can collect (a bounty earned); systems say so here. Read only. */
+export const owedHooks: ((c: GameContext) => boolean)[] = [];
+export const OWED_V = 47;
+const owedFirst = (c: GameContext) => c.version >= OWED_V && owedHooks.some((h) => h(c));
+/** Version 47 (#214): the last walk to this place gave up (it got no nearer, `GIVE_UP` times running). */
+function lostWay(c: GameContext, at: string): boolean {
+  const g = c.player.goes;
+  return c.version >= STOPPED_V && !!g && g[0] === at && g[2] >= GIVE_UP;
+}
+const CAST = 3, CAST_BOOST = 3, CAST_MAX = 0.6, CAST_DAMP = 0.5;
+const TIES = ['rival', 'debt', 'envy'];
+const casts = new WeakMap<object, Map<string, string[]>>();
+/** The ids of a region's cast (pure: the generated world and the seed; cached per world). */
+export function castOf(c: GameContext, rx: number, ry: number): string[] {
+  let m = casts.get(c.world);
+  if (!m) casts.set(c.world, m = new Map());
+  const k = rx + ',' + ry;
+  let ids = m.get(k);
+  if (!ids) {
+    const people: [number, string][] = [];
+    for (let x = rx * REGION_SIZE; x < (rx + 1) * REGION_SIZE; x++) for (let y = ry * REGION_SIZE; y < (ry + 1) * REGION_SIZE; y++) {
+      const a = c.world.room(x, y, 0).actor;
+      if (a?.person) people.push([draw(c.world.S, 'cast', a.id, 'pick:' + k), a.id]);
+    }
+    ids = people.sort((p, q) => p[0] - q[0]).slice(0, CAST).map((p) => p[1]);
+    m.set(k, ids);
+  }
+  return ids;
+}
+const regionOfActor = (c: GameContext, a: Actor) => { const [x, y] = xyz(keyOf(a)); return c.world.regionCoords(x, y); };
+export function inCast(c: GameContext, a: Actor): boolean {
+  if (c.world.regionOf(...xyz(keyOf(a)).slice(0, 2) as [number, number]).v < CAST_V) return false;
+  return castOf(c, ...regionOfActor(c, a)).includes(a.id);
+}
+function castChance(c: GameContext, a: Actor, p: number): number {
+  return inCast(c, a) ? Math.max(p, Math.min(CAST_MAX, p * CAST_BOOST)) : p * CAST_DAMP;
+}
+/** The ties of one of a region's cast: to the next in the cast and to the one before, each of a kind drawn per pair. */
+export function tiesOf(c: GameContext, a: Actor): { other: string; kind: string; first: boolean }[] {
+  const [rx, ry] = regionOfActor(c, a), ids = castOf(c, rx, ry), i = ids.indexOf(a.id);
+  if (i < 0 || ids.length < 2) return [];
+  const pair = (j: number, k: number) => ({ kind: TIES[int(stream(c.world.S, 'cast', ids[j]! + '|' + ids[k]!, 'tie'), 0, TIES.length - 1)]! });
+  const n = ids.length, out: { other: string; kind: string; first: boolean }[] = [];
+  out.push({ other: ids[(i + 1) % n]!, first: true, ...pair(i, (i + 1) % n) });
+  if (n > 2) out.push({ other: ids[(i + n - 1) % n]!, first: false, ...pair((i + n - 1) % n, i) });
+  return out;
+}
+// talking with one of the cast: once a world day, they speak of one of their ties, a different one each day
+function castTalk(c: GameContext, a: Actor): Line[] {
+  if (c.version < CAST_V || !a.person || !inCast(c, a)) return [];
+  const ties = tiesOf(c, a);
+  if (!ties.length) return [];
+  const day = worldDay(c.clock.now()), said = (c.player.castSaid ??= {});
+  if (said[a.id] === day) return [];
+  said[a.id] = day;
+  const T = ties[day % ties.length]!;
+  const [ox, oy] = xyz(T.other.slice('actor@'.length));
+  const o = c.world.room(ox, oy, 0).actor;
+  if (!o?.person) return [];
+  const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'cast.' + T.kind + (T.first ? '.a' : '.b'))?.options;
+  if (!ph) return [];
+  const other = (c.version >= 6 ? personNow(c, o).name : o.name) + ' the ' + o.role;
+  const name = c.version >= 6 ? personNow(c, a).name : a.name;
+  return [{ t: 'npc', s: name + ': "' + pick(stream(c.world.S, 'cast', a.id, 'say:' + day), ph).replaceAll('{other}', other) + '"' }];
+}

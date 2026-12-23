@@ -39,7 +39,8 @@ describe('version 44: a watch kept in one go', () => {
   it('the version gate', () => expect(WATCH_V).toBe(44));
 
   it('one wait at the house keeps the watch to its end, and what it is about comes close and goes', () => {
-    const { game, c, a } = find('lantern');
+    // (pinned at 46: from 47 a region's cast changes who has which need, and this seed's watch is now a smuggler's)
+    const { game, c, a } = find('lantern', 46);
     goTo(game, keyOf(a));
     play(game, ['talk', 'accept']);
     const q = game.player.quests!.find((x) => x.type === 'guard')!;

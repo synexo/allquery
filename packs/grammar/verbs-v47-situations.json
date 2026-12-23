@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "situations",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (#221): freeing a captive held at a lair, quietly or for a ransom.",
+  "entries": [
+    {
+      "id": "free",
+      "words": ["free", "untie", "cut loose", "set free", "ransom", "buy back", "bargain for"],
+      "args": "text",
+      "help": "free <who> (cut a captive loose quietly; you may be seen) or ransom <who> (buy them back from captors who bargain)"
+    }
+  ]
+}

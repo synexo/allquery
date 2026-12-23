@@ -81,7 +81,8 @@ describe('version 43: back to the one who asked', () => {
   });
 
   it('a lair cleared leads home, and there the tap is to tell them', () => {
-    const { game, c, a } = find('lantern', 'cull');
+    // (pinned at 46: from 47 a region's cast changes who has which need, and this seed's cull moved)
+    const { game, c, a } = find('lantern', 'cull', 46);
     goTo(game, keyOf(a));
     play(game, ['talk', 'accept']);
     const q = game.player.quests!.find((x) => x.type === 'cull')!;
