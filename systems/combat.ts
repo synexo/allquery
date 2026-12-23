@@ -338,6 +338,8 @@ function flee(c: GameContext): Line[] {
 /** A creature attacks the player. */
 export function creatureHits(c: GameContext, k: Creature, when = '', another = false): Line[] {
   const st = stats(c);
+  // version 47: a blow that was shown coming is met by how the player answered it
+  if (c.version >= TELL_V && !when && !countersAgainst(c, k.def).shy) { const r = answered(c, k, st.reflex ?? 2, another); if (r) return r; }
   // version 5: some things a creature will not come near
   const shy = countersAgainst(c, k.def).shy;
   if (shy) return [{ t: 'dim', s: shy.line.replace('{creature}', nameOf(k.def)) }];
@@ -463,6 +465,9 @@ dangerHooks.push((c) => {
       return { cmd: 'flee', keep: true, say: ph ? ph.replace('{it}', 'The ' + nameOf(k.def)) : 'The ' + nameOf(k.def) + ' is too much for you as you are. You could try: flee.' };
     }
     // a fight you can win, still going: the tap is to keep at it, not to look at the flowers
+    // version 47: answering what it is about to do
+    const ans = at && w !== null ? answerFor(c, k) : null;
+    if (ans) return { cmd: ans.cmd, keep: true, note: ans.note };
     if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: c.version >= STAND_V && hurt ? hurtNote(c, k) : oddsNote(c, w) };
   }
   return null;
@@ -613,6 +618,72 @@ function present(c: GameContext): Line[] {
   return out;
 }
 
+/** Version 47 (#224): fights as small puzzles. Each round a creature in a fight with the player shows its next move, read
+ * from its kind alone (Nemesis rule 1: nothing about its past): a spring, charge or shot (BIG: dodge it and it is left
+ * open, brace and it is halved, stand in it and it lands half again), circling (no blow, and it is open to a strike) or a
+ * quick snap (brace halves it). The draw is pure (the `tell` stream, by creature and turn); what was shown is kept on
+ * the player (`told`), with the answer they readied (`stance`) and a creature left open (`opening`). */
+export const TELL_V = 47, OPEN_BONUS = 2;
+type Move = 'spring' | 'charge' | 'aim' | 'circle' | 'snap';
+const BIG = new Set<Move>(['spring', 'charge', 'aim']);
+/** The move a creature makes on a turn of a fight: from its kind and a pure draw. */
+export function moveOf(c: GameContext, k: Creature, turn: number): Move {
+  const big: Move = (k.def.tags ?? []).includes('machine') ? 'aim' : k.def.behaviour === 'territorial' ? 'charge' : 'spring';
+  const r = draw(c.world.S, 'tell', k.id, 'turn:' + turn);
+  return r < 0.35 ? big : r < 0.65 ? 'circle' : 'snap';
+}
+const told = (c: GameContext, k: Creature, turn: number) => !!c.player.told && c.player.told[0] === k.id && c.player.told[1] === turn;
+const tellWord = (c: GameContext, id: string, k: Creature) => (c.world.phrases(id)[0] ?? '').replace('{it}', 'The ' + nameOf(k.def)).replace('{the}', 'the ' + nameOf(k.def));
+function answered(c: GameContext, k: Creature, reflex: number, another: boolean): Line[] | null {
+  const turn = c.player.turn;
+  if (!told(c, k, turn)) return null;
+  const m = moveOf(c, k, turn), st = c.player.stance, did = st && st[1] === turn - 1 ? st[0] : '';
+  if (m === 'circle') return [{ t: 'dim', s: tellWord(c, 'answer.circled', k) }];
+  if (BIG.has(m) && did === 'dodge') { c.player.opening = [k.id, turn]; return [{ t: 'text', s: tellWord(c, 'answer.dodged', k) }]; }
+  const sw = creatureSwing(c.world.S, k.id, c.player.id, turn, k.def, reflex, resistOf(c));
+  if (!sw.hit) return [{ t: 'dim', s: (another ? 'Another ' : 'The ') + nameOf(k.def) + ' lunges, but you twist away.' }];
+  let dmg = sw.dmg, how = '';
+  if (did === 'brace') { dmg = Math.floor(dmg / 2); how = tellWord(c, 'answer.braced', k); }
+  else if (BIG.has(m)) { dmg = Math.ceil(dmg * 1.5); how = tellWord(c, 'answer.full', k); }
+  const out: Line[] = [{ t: 'text', s: (another ? k.def.lines.attack.replace(/^The /, 'Another ') : k.def.lines.attack) + (how ? ' ' + how : '') + (dmg <= 0 ? ' Your armour turns it.' : '') }];
+  return [...out, ...hurt(c, dmg, 'to ' + an(k.def.word))];
+}
+/** The one creature in a fight with the player here, if any (the first that is at them and alive). */
+function foeAtYou(c: GameContext): Creature | undefined {
+  return creaturesHere(c).find((k) => c.store.prop(k.id, 'angry') === c.player.id && !c.store.prop(k.id, 'dead'));
+}
+// a strike at one circling (shown last turn) or left open by a dodge lands easier
+swingHooks.push((c, k) => {
+  if (c.version < TELL_V) return { bonus: 0, lines: [] };
+  const o = c.player.opening, open = !!o && o[0] === k.id && o[1] >= c.player.turn - 1;
+  const circling = told(c, k, c.player.turn + 1) && moveOf(c, k, c.player.turn + 1) === 'circle';
+  if (o && open) delete c.player.opening;
+  return open || circling ? { bonus: OPEN_BONUS, lines: [{ t: 'dim', s: c.world.phrases('answer.open')[0] ?? 'You catch it open.' }] } : { bonus: 0, lines: [] };
+});
+/** Version 47: shows what the creature at the player will do next, after the turn's blows. */
+function tellNext(c: GameContext): Line[] {
+  if (c.version < TELL_V || c.player.ended || c.diedNow() || c.lightHere() === 'dark') return [];
+  const k = foeAtYou(c);
+  if (!k) return [];
+  const next = c.player.turn + 1;
+  c.player.told = [k.id, next];
+  return [{ t: 'text', s: tellWord(c, 'tell.' + moveOf(c, k, next), k) }];
+}
+/** Version 47: the offer in a fight that is going your way answers what was shown. */
+export function answerFor(c: GameContext, k: Creature): { cmd: string; note: string } | null {
+  if (c.version < TELL_V || !told(c, k, c.player.turn + 1)) return null;
+  const m = moveOf(c, k, c.player.turn + 1);
+  if (BIG.has(m)) return { cmd: 'dodge', note: (c.world.phrases('note.dodge')[0] ?? 'it is about to {move}').replace('{move}', m) };
+  if (m === 'circle') return { cmd: 'attack ' + k.def.word, note: c.world.phrases('note.open')[0] ?? 'it has left itself open' };
+  if (c.player.body && c.player.body.hp * 3 <= limits(c).hp) return { cmd: 'brace', note: c.world.phrases('note.brace')[0] ?? 'it is coming in close' };
+  return null;
+}
+function ready(c: GameContext, how: 'dodge' | 'brace'): Line[] {
+  if (!foeAtYou(c)) return say(c.world.phrases('nothing.near')[0] ?? 'Nothing here is fighting you.');
+  c.player.stance = [how, c.player.turn];
+  return say(c.world.phrases(how + '.ready')[0] ?? 'You get ready.');
+}
+
 export const combatSystem: System = {
   id: 'combat',
   description: 'Melee and ranged fighting, abilities with costs, and creatures that hunt, warn, flee or bargain (stage 3).',
@@ -621,8 +692,10 @@ export const combatSystem: System = {
     shoot: (c, i) => attack(c, i, true),
     use: (c, i) => useAbility(c, i),
     flee: (c) => flee(c),
+    dodge: (c) => ready(c, 'dodge'),
+    brace: (c) => ready(c, 'brace'),
   },
-  tick,
+  tick: (c) => { const out = tick(c); return [...out, ...tellNext(c)]; },
   present,
 };
 

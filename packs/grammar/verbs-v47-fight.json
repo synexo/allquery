@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (#224): answers to what a creature in a fight is about to do. dodge: get out of the way of a spring, charge or shot. brace: take a blow on your guard.",
+  "entries": [
+    { "id": "dodge", "words": ["dodge", "duck", "sidestep", "evade", "jump aside", "leap aside", "step aside"], "args": "none", "help": "dodge (in a fight: get out of the way of what the creature is about to do; it leaves it open)" },
+    { "id": "brace", "words": ["brace", "brace yourself", "guard yourself", "take the blow", "stand firm", "hold your ground"], "args": "none", "help": "brace (in a fight: set your feet and take its next blow on your guard, for half the hurt)" }
+  ]
+}

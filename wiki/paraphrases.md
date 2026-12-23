@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 192 entries. [All kinds](README.md).
+Kind `paraphrases`: 194 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -17,6 +17,7 @@ Kind `paraphrases`: 192 entries. [All kinds](README.md).
 | `packs/paraphrases/v35-destiny.json` | v35 | 1 | Paraphrases for destinies (generator v35). |
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
+| `packs/paraphrases/v47-fight.json` | v47 | 2 | Paraphrases for answering a creature in a fight (version 47). |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
@@ -67,6 +68,7 @@ Kind `paraphrases`: 192 entries. [All kinds](README.md).
 | [body](paraphrases.md#body) |  | v5 |
 | [borrow](paraphrases.md#borrow) |  | v6 |
 | [bounties](paraphrases.md#bounties) |  | v9 |
+| [brace](paraphrases.md#brace) |  | v47 |
 | [break](paraphrases.md#break) |  | v4 |
 | [breed](paraphrases.md#breed) |  | v6 |
 | [brews](paraphrases.md#brews) |  | v5 |
@@ -95,6 +97,7 @@ Kind `paraphrases`: 192 entries. [All kinds](README.md).
 | [disguise](paraphrases.md#disguise) |  | v5 |
 | [dismiss](paraphrases.md#dismiss) |  | v5 |
 | [dismount](paraphrases.md#dismount) |  | v5 |
+| [dodge](paraphrases.md#dodge) |  | v47 |
 | [douse](paraphrases.md#douse) |  | v4 |
 | [draw](paraphrases.md#draw) |  | v7 |
 | [drink](paraphrases.md#drink) |  | v4 |
@@ -396,6 +399,15 @@ Since v9. Pack **core** (`packs/paraphrases/v9-earn.json`).
 - **verb**: [bounties](verbs.md#bounties)
 - **phrases**: is there a bounty on anything, any work for a hunter, is there any bounty to hunt, read the bounty board, what will you pay me to kill, are there any monsters to hunt for money
 
+<a id="brace"></a>
+
+### brace
+
+Since v47. Pack **core** (`packs/paraphrases/v47-fight.json`).
+
+- **verb**: [brace](verbs.md#brace)
+- **phrases**: brace for the blow, brace myself for the hit, take the blow on my guard, raise my guard for the blow, keep my guard up, ready my guard for the hit
+
 <a id="break"></a>
 
 ### break
@@ -647,6 +659,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 
 - **verb**: [dismount](verbs.md#dismount)
 - **phrases**: get off the horse, climb out of the boat, leave the bike here, step down from the carpet, dismount here
+
+<a id="dodge"></a>
+
+### dodge
+
+Since v47. Pack **core** (`packs/paraphrases/v47-fight.json`).
+
+- **verb**: [dodge](verbs.md#dodge)
+- **phrases**: get out of the way, jump out of the way, dive out of the way of it, throw myself aside, leap aside out of the way, roll aside
 
 <a id="douse"></a>
 

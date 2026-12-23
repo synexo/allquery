@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 309 entries. [All kinds](README.md).
+Kind `phrases`: 330 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -41,6 +41,7 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
+| `packs/text/journey-v47.json` | v47 | 5 | Version 47: travel as a journey. walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.skirted: what the walk kept clear of ({them}). walk.blocked: the same, when it would likely win (no face-it offered). walk.choice: stopped on the way by something in the way with no way round ({dir}). |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
@@ -63,6 +64,7 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | `packs/text/shut-v47.json` | v47 | 1 | Version 47 (\#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered). |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
+| `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
@@ -94,6 +96,11 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | [aim.way](phrases.md#aim-way) |  | v26 |
 | [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v45 |
 | [air.wild.pirates](phrases.md#air-wild-pirates) |  | v45 |
+| [answer.braced](phrases.md#answer-braced) |  | v47 |
+| [answer.circled](phrases.md#answer-circled) |  | v47 |
+| [answer.dodged](phrases.md#answer-dodged) |  | v47 |
+| [answer.full](phrases.md#answer-full) |  | v47 |
+| [answer.open](phrases.md#answer-open) |  | v47 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [art.choose](phrases.md#art-choose) |  | v46 |
@@ -146,6 +153,7 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | [beat.road](phrases.md#beat-road) |  | v47 |
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
+| [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [court.back](phrases.md#court-back) |  | v47 |
 | [court.elsewhere](phrases.md#court-elsewhere) |  | v47 |
@@ -192,6 +200,7 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | [dlg.unknown](phrases.md#dlg-unknown) |  | v2 |
 | [dlg.water.here](phrases.md#dlg-water-here) |  | v2 |
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
+| [dodge.ready](phrases.md#dodge-ready) |  | v47 |
 | [door.fetch](phrases.md#door-fetch) |  | v44 |
 | [door.take](phrases.md#door-take) |  | v44 |
 | [door.toward](phrases.md#door-toward) |  | v44 |
@@ -296,7 +305,11 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | [next.town](phrases.md#next-town) |  | v33 |
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
+| [note.brace](phrases.md#note-brace) |  | v47 |
+| [note.dodge](phrases.md#note-dodge) |  | v47 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
+| [note.open](phrases.md#note-open) |  | v47 |
+| [nothing.near](phrases.md#nothing-near) |  | v47 |
 | [out.again](phrases.md#out-again) |  | v47 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
 | [outlawed.bring](phrases.md#outlawed-bring) |  | v45 |
@@ -360,13 +373,23 @@ Kind `phrases`: 309 entries. [All kinds](README.md).
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
+| [tell.aim](phrases.md#tell-aim) |  | v47 |
+| [tell.charge](phrases.md#tell-charge) |  | v47 |
+| [tell.circle](phrases.md#tell-circle) |  | v47 |
+| [tell.snap](phrases.md#tell-snap) |  | v47 |
+| [tell.spring](phrases.md#tell-spring) |  | v47 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trade.refused.own](phrases.md#trade-refused-own) |  | v46 |
 | [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
+| [walk.blocked](phrases.md#walk-blocked) |  | v47 |
+| [walk.choice](phrases.md#walk-choice) |  | v47 |
 | [walk.fell](phrases.md#walk-fell) |  | v42 |
+| [walk.journey](phrases.md#walk-journey) |  | v47 |
+| [walk.journey.there](phrases.md#walk-journey-there) |  | v47 |
+| [walk.skirted](phrases.md#walk-skirted) |  | v47 |
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
@@ -487,6 +510,46 @@ Since v45. Pack **core** (`packs/text/fit-v45.json`).
 Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: A torn sail flaps from a dead tree, a crude flag tied above it., Far off, a cannon booms once, and then nothing., Someone dug here once and filled it in again in a hurry.
+
+<a id="answer-braced"></a>
+
+### answer.braced
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: You take it on your guard.
+
+<a id="answer-circled"></a>
+
+### answer.circled
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: {it} circles you, waiting.
+
+<a id="answer-dodged"></a>
+
+### answer.dodged
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: You throw yourself aside, and {the} meets only air. It is open.
+
+<a id="answer-full"></a>
+
+### answer.full
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: You were not ready for it, and it lands full.
+
+<a id="answer-open"></a>
+
+### answer.open
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: You catch it open.
 
 <a id="arrive-give"></a>
 
@@ -904,6 +967,14 @@ Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 
 - **options**: Kill it, or any {creature} near where it lairs, then come back here and type collect bounty.
 
+<a id="brace-ready"></a>
+
+### brace.ready
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: You set your feet and raise your guard.
+
 <a id="captive-away"></a>
 
 ### captive.away
@@ -1271,6 +1342,14 @@ Since v2. Pack **core** (`packs/text/dialogue.json`).
 Since v2. Pack **core** (`packs/text/dialogue.json`).
 
 - **options**: Water? The {water} is just to the {dir}., There is the {water}, just to the {dir}. Drink your fill.
+
+<a id="dodge-ready"></a>
+
+### dodge.ready
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: You keep light on your feet.
 
 <a id="door-fetch"></a>
 
@@ -2104,6 +2183,22 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: You haven't been {dir} from here yet. You could try: {cmd}.
 
+<a id="note-brace"></a>
+
+### note.brace
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: you are badly hurt, and it is coming in close
+
+<a id="note-dodge"></a>
+
+### note.dodge
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: it is about to {move}
+
 <a id="note-lastwords"></a>
 
 ### note.lastwords
@@ -2111,6 +2206,22 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: {name}, I waited as long as I could.
+
+<a id="note-open"></a>
+
+### note.open
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: it has left itself open
+
+<a id="nothing-near"></a>
+
+### nothing.near
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: Nothing here is fighting you.
 
 <a id="out-again"></a>
 
@@ -2616,6 +2727,46 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You wake rested, though still badly hurt.
 
+<a id="tell-aim"></a>
+
+### tell.aim
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: {it} goes still and takes aim.
+
+<a id="tell-charge"></a>
+
+### tell.charge
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: {it} lowers its head to charge.
+
+<a id="tell-circle"></a>
+
+### tell.circle
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: {it} circles, looking for a way in, and leaves its side open.
+
+<a id="tell-snap"></a>
+
+### tell.snap
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: {it} feints and snaps, quick and close.
+
+<a id="tell-spring"></a>
+
+### tell.spring
+
+Since v47. Pack **core** (`packs/text/tell-v47.json`).
+
+- **options**: {it} drops low, ready to spring.
+
 <a id="town-music"></a>
 
 ### town.music
@@ -2664,6 +2815,22 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You stop: {it} is just ahead to the {dir}.
 
+<a id="walk-blocked"></a>
+
+### walk.blocked
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: There is no way round it, and it is no fight for you as you are.
+
+<a id="walk-choice"></a>
+
+### walk.choice
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: There is no way round it. You could go {dir} to face it.
+
 <a id="walk-fell"></a>
 
 ### walk.fell
@@ -2671,6 +2838,30 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 Since v42. Pack **core** (`packs/text/revive-v42.json`).
 
 - **options**: You set off for {place}.
+
+<a id="walk-journey"></a>
+
+### walk.journey
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: You walk a long way toward {place}, and the rest of the way is still ahead.
+
+<a id="walk-journey-there"></a>
+
+### walk.journey.there
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: You walk a long way, and come at last to {place}.
+
+<a id="walk-skirted"></a>
+
+### walk.skirted
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: On the way you keep clear of {them}.
 
 <a id="walk-stop-beast"></a>
 
