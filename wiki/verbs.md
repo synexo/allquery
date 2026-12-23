@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 205 entries. [All kinds](README.md).
+Kind `verbs`: 206 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -30,6 +30,7 @@ Kind `verbs`: 205 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-situations.json` | v47 | 1 | Version 47 (\#221): freeing a captive held at a lair, quietly or for a ransom. |
 | `packs/grammar/verbs-v47-studies.json` | v47 | 1 | Version 47 (round 27, \#260): field studies, practised away from towns. |
 | `packs/grammar/verbs-v47-tales.json` | v47 | 1 | Version 47 (round 27, \#258): telling a deed of your own in a town, so its song begins there sooner. |
+| `packs/grammar/verbs-v48-abandon.json` | v48 | 1 | Version 48 (\#264): giving up a job taken on, to make room for another; it lets the one who asked down. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -64,6 +65,7 @@ Kind `verbs`: 205 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [abandon](verbs.md#abandon) |  | v48 |
 | [abdicate](verbs.md#abdicate) |  | v5 |
 | [accept](verbs.md#accept) |  | v3 |
 | [account](verbs.md#account) |  | v6 |
@@ -269,6 +271,18 @@ Kind `verbs`: 205 entries. [All kinds](README.md).
 | [woo](verbs.md#woo) |  | v35 |
 | [work](verbs.md#work) |  | v4 |
 | [yield](verbs.md#yield) |  | v7 |
+
+<a id="abandon"></a>
+
+### abandon
+
+Since v48. Pack **abandon** (`packs/grammar/verbs-v48-abandon.json`).
+
+- **words**: abandon, forsake, drop job, give up job
+- **args**: text
+- **help**: abandon \<who\> (give up the job you took on for them; it lets them down)
+
+**Named by**: [abandon (paraphrases)](paraphrases.md#abandon)
 
 <a id="abdicate"></a>
 

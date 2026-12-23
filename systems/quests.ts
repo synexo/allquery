@@ -445,6 +445,12 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     // version 45: and which job taking this one on would leave waiting (the one that runs out last)
     const last = c.version >= CROWD_V ? [...open].sort((x, y) => y.until - x.until)[0] : undefined;
     const line = last ? phraseOf(c, 'quest.crowd', { n: String(open.length), who: last.actorName.split(/[ ,]/)[0]! }) : (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open.length));
+    // version 48 (#264): with one of them out of reach from here, giving it up for this one is offered
+    const swap = c.version >= SWAP_V ? outOfReach(c, open) : undefined;
+    if (swap) {
+      const who = first(swap), cmd = 'abandon ' + who.toLowerCase();
+      return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.swap', { n: String(open.length), who, cmd }), opts: [cmd] }];
+    }
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: line }];
   }
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
@@ -858,7 +864,11 @@ function accept(c: GameContext): Line[] {
     } else if (!c.store.spawn(item)) c.record({ op: 'spawn', id: item, kind: n.item, at: n.target!, v: c.version, source: 'quest' });
     q.item = item;
   }
+  // version 48 (#264): taken on beyond a full hand, the job that would wait (the one that runs out last) is said
+  const held = c.version >= SWAP_V ? inHandJobs(c) : [];
+  const waits = held.length >= BUSY ? [...held].sort((x, y) => y.until - x.until)[0] : undefined;
   mine(c).push(q);
+  if (waits) out.push({ t: 'dim', s: phraseOf(c, 'job.waits', { who: first(waits), job: c.registry.require<NeedDef>('needs', waits.need).word }) });
   out.push({ t: 'dim', s: 'Type quests to see what you have taken on.' });
   return out;
 }
@@ -1038,6 +1048,7 @@ function tick(c: GameContext): Line[] {
       // version 41: said plainly (it read "Riatan's a watch over the house is past helping")
       out.push({ t: 'dim', s: c.version >= TIDY_V ? 'Too late: ' + q.actorName + ' no longer needs your help with ' + N.word + '.' : 'Too late: ' + q.actorName + '\'s ' + N.word + ' is past helping.' });
       out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
+      letDown(c, q);
       continue;
     }
     // version 43: the thing this job hangs on is gone for good: the job ends, and says so
@@ -1047,6 +1058,7 @@ function tick(c: GameContext): Line[] {
       if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
       out.push({ t: 'dim', s: (c.world.phrases('quest.gone')[0] ?? '{thing} is gone, and with it the job for {who}.').replace('{thing}', cap(o ? 'the ' + o.name : 'what you carried')).replace('{who}', q.actorName.split(/[ ,]/)[0]!) });
       out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
+      letDown(c, q);
       continue;
     }
     // version 41: a day before a trouble runs out, once, a word that it will
@@ -1179,13 +1191,54 @@ function present(c: GameContext): Line[] {
 export const questsSystem: System = {
   id: 'quests',
   description: 'Quests from people\'s real needs: lost animals, things to fetch, letters to carry, lairs to clear (stage 3).',
-  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c) },
+  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c), abandon: (c, i) => abandon(c, i) },
   tick,
   present,
 };
 
 /** A person with an open need is caught up in the world's events (engine/tiers.ts). */
 tierHooks.push((c, a) => needOf(c, a) !== null);
+
+/** Version 48 (#264): taking on a job past a full hand says whose would wait; a full hand with a job out of reach from
+ * here offers to give that one up for the new one (`abandon`); a job given up or run out lets its asker down, in their
+ * opinion and as news in their region (the `fail-need` deed, which doesn't spread, so it is never sung or counted). */
+export const SWAP_V = 48;
+/** How much a job let down lowers its asker's opinion (a job done raises it by 20). */
+export const LET_DOWN = -20;
+const first = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
+/** Of the jobs in hand, one too far off for its way to be shown, or whose walk was given up: the one that runs out last. */
+function outOfReach(c: GameContext, open: QuestRecord[]): QuestRecord | undefined {
+  const [x, y] = xyz(c.key()), at = (q: QuestRecord) => q.target ?? q.home;
+  const away = (q: QuestRecord) => { const [tx, ty] = xyz(at(q)); return Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2; };
+  const far = open.filter((q) => !backHome(c, q) && !q.warned && (q.stuck || away(q) || lostWay(c, at(q))));
+  return far.sort((x, y) => y.until - x.until)[0];
+}
+function letDown(c: GameContext, q: QuestRecord): void {
+  if (c.version < SWAP_V) return;
+  like(c, q.actor, LET_DOWN);
+  const [x, y] = xyz(q.home);
+  c.record({ op: 'deed', act: 'fail-need', who: c.player.id, at: q.home, what: q.actorName, place: c.world.room(x, y, 0).settlement?.name ?? c.world.regionOf(x, y).name });
+}
+function abandon(c: GameContext, i: Intent): Line[] {
+  const open = mine(c).filter((q) => q.state === 'open');
+  if (c.version < SWAP_V || !open.length) return say(phraseOf(c, 'job.none', {}));
+  const words = (i.text ?? '').toLowerCase().split(/[^a-z']+/).filter((w) => w && w !== 'job' && w !== 'the' && w !== 'for');
+  const named = words.length ? open.filter((q) => q.actorName.toLowerCase().split(/[ ,]+/).some((w) => words.includes(w) || words.includes(w + "'s"))) : open;
+  if (named.length !== 1) {
+    const opts = (named.length ? named : open).map((q) => 'abandon ' + first(q).toLowerCase());
+    return [{ t: 'suggest', s: phraseOf(c, 'job.which', { who: list((named.length ? named : open).map(first)) }), opts }];
+  }
+  const q = named[0]!, N = c.registry.require<NeedDef>('needs', q.need);
+  q.state = 'failed';
+  if (q.following) q.following = false;
+  if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
+  letDown(c, q);
+  const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: N.word }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + N.word + '.')];
+  // the one asking here (the swap's other half) can now be taken on
+  const a = c.actorHere() ?? justSpoken(c), n = a ? needOf(c, a) : null;
+  if (a && n && !n.met && !n.failed && c.clock.now() < n.ends && !mine(c).some((r) => r.id === questId(n))) out.push({ t: 'suggest', s: phraseOf(c, 'job.instead', { who: a.name.split(/[ ,]/)[0]! }), opts: ['accept'] });
+  return out;
+}
 
 // version 33: at the lair a trouble is about, with nothing there now, waiting for it to come back is the next move
 /** Version 48 (#252): the thing a job needs (a recover or retrieve job's stolen or lost thing) lying in this room is
