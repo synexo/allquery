@@ -30,3 +30,7 @@ Closes #183.
 No issues closed (more of #221).
 
 - A side prize at a captors' camp: captors who keep records have a ledger naming who buys from them, which `rifle camp` takes first (they may see you). Brought home with the captive, it pays a little more and the news says the captors' trade was exposed.
+
+Closes #245.
+
+- The stage 7 gate walks its two players together and sends again a step one of them was answered without taking, so a race between their steps no longer leaves them a room apart (a test fix only).

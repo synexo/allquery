@@ -53,6 +53,28 @@ async function character(name: string, seed = 'gate-seven') {
   };
   return { token, id: c.id, seed, act, play: () => post('/api/play', { token, character: c.id, seed }) };
 }
+type Client = Awaited<ReturnType<typeof character>>;
+const at = (t: Turn) => [t.status.x, t.status.y, t.status.z].join(',');
+/**
+ * Both step the same way at once (issue #245). The two steps race on the server, and now and then one of them is
+ * answered without the step being taken (a creature or the hour can keep one player a moment), which left the two a
+ * room apart and the comparison below comparing two different rooms. A step not taken is sent again, a few times, so
+ * both end where they asked to go or the test says why one didn't.
+ */
+async function together(a: Client, b: Client, d: string): Promise<[Turn, Turn]> {
+  const [from] = await Promise.all([a.act('look')]);
+  const start = at(from);
+  let [ta, tb] = await Promise.all([a.act('go ' + d), b.act('go ' + d)]);
+  for (let i = 0; i < 3 && at(ta) !== at(tb); i++) {
+    // (said in the log, so a step the server keeps refusing can still be looked into)
+    console.warn('gate 7: a step ' + d + ' from ' + start + ' was not taken, sent again:\n' + words(at(ta) === start ? ta : tb));
+    if (at(ta) === start) ta = await a.act('go ' + d);
+    else if (at(tb) === start) tb = await b.act('go ' + d);
+    else break;
+  }
+  expect(at(ta), 'both step ' + d + ' from ' + start + '\n' + words(ta) + '\n---\n' + words(tb)).toBe(at(tb));
+  return [ta, tb];
+}
 /** A room as its scene shows it, without who is standing in it (that differs by who looks). */
 function room(t: Turn) {
   const s = t.messages.find((m) => m.kind === 'scene')?.scene;
@@ -85,7 +107,7 @@ describe('stage 7 gate', () => {
       const a = await ana.act('look');
       visited.add([a.status.x, a.status.y, a.status.z].join(','));
       const d = dirs[round % 4]!;
-      await Promise.all([ana.act('go ' + d), bo.act('go ' + d)]);
+      await together(ana, bo, d);
     }
     // now both walk back over every room and compare what they see
     const a0 = await ana.act('look'), b0 = await bo.act('look');
@@ -94,7 +116,7 @@ describe('stage 7 gate', () => {
     const sync2 = await (await fetch(base + '/api/sync?seed=gate-seven&since=0')).json();
     expect(sync1).toEqual(sync2);
     for (const d of ['s', 'w', 'n', 'e', 's', 'w']) {
-      const [a, b] = await Promise.all([ana.act('go ' + d), bo.act('go ' + d)]);
+      const [a, b] = await together(ana, bo, d);
       const ra = room(a), rb = room(b);
       if (ra && rb && a.status.x === b.status.x && a.status.y === b.status.y) expect(ra).toEqual(rb);
       const [la, lb] = await Promise.all([ana.act('look'), bo.act('look')]);
