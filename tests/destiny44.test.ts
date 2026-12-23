@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { COURT_V, SUNG_V, ART_V, COURT_TRIES, HAND_LEVEL_39, stepsFor, sungDeeds, sungActs, type DestinyState } from '../systems/destiny.js';
+import { COURT_V, COURT_GAIN_V, SUNG_V, ART_V, COURT_TRIES, HAND_LEVEL_39, stepsFor, sungDeeds, sungActs, type DestinyState } from '../systems/destiny.js';
 import { skillLevel } from '../engine/body.js';
 import { journalAdd } from '../engine/life.js';
 import { recordDeed, deedsOf, rumourAt } from '../engine/rumours.js';
@@ -28,7 +28,8 @@ type Me = { court?: { realm: string; name: string; x: number; y: number }; court
 /** A game at v44 in a realm with honours, standing a little way off its court (in the same realm), ready for a first rank. */
 function nearCourt() {
   for (let s = 0; s < 40; s++) {
-    const r = newGame('court42-' + s);
+    // the version 44 court as it was: from version 49 a court is sought only while it would see you (tests/court49.test.ts)
+    const r = newGame('court42-' + s, { fixedVersion: COURT_GAIN_V - 1 });
     play(r.game, ['look']);
     const g = r.game, c = ctx(g), [sx, sy] = c.world.start(), R = c.world.society.realmOf(...c.world.regionCoords(sx, sy)) as Realm;
     const H = honourOf(c, R);
