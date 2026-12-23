@@ -30,6 +30,8 @@ import { cap, list } from '../engine/text.js';
 import { rulerNow } from './throne.js';
 import { FLOW_V, nextHooks, offerToward, type Offer } from '../engine/next.js';
 import { walkHooks } from '../engine/game.js';
+import { greetHooks } from './core.js';
+import { pastOf } from './society.js';
 
 export const HOUSEHOLD_V = 35;
 /** Days of courting before a proposal is heard, and how much they must like you (opinion). */
@@ -353,3 +355,14 @@ export const householdSystem: System = {
   tick,
   present,
 };
+
+/** Version 48 (#265): kin found again at the old home greet the player as family, never as a stranger (round 27's
+ * sibling said "I know you by what they say of you here" a turn after the hug). The secret layer: read only through
+ * `pastOf`, which needs the server's key, and only once the player has found them. */
+export const KIN_V = 48;
+greetHooks.unshift((c, a) => {
+  if (c.version < KIN_V || !(c.player.past ?? []).includes('kin')) return null;
+  const P = pastOf(c);
+  if (!P || c.world.room(P.home.x, P.home.y, 0).actor?.id !== a.id) return null;
+  return (c.registry.get<{ id: string; options: string[] }>('phrases', 'greet.kin')?.options[0] ?? 'There you are again. It\'s good to have you home.');
+});

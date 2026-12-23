@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 452 entries. [All kinds](README.md).
+Kind `phrases`: 453 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -51,6 +51,7 @@ Kind `phrases`: 452 entries. [All kinds](README.md).
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
+| `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
@@ -270,6 +271,7 @@ Kind `phrases`: 452 entries. [All kinds](README.md).
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
 | [greet.back](phrases.md#greet-back) |  | v44 |
 | [greet.fire](phrases.md#greet-fire) |  | v45 |
+| [greet.kin](phrases.md#greet-kin) |  | v48 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guards.come](phrases.md#guards-come) |  | v47 |
@@ -1884,6 +1886,14 @@ Since v44. Pack **core** (`packs/text/here-v44.json`).
 Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: by the fire
+
+<a id="greet-kin"></a>
+
+### greet.kin
+
+Since v48. Pack **kin-greet** (`packs/text/kin-v48.json`).
+
+- **options**: There you are again. Come in, come in. It's good to have you home.
 
 <a id="greet-rank"></a>
 
