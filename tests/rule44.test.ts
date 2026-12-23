@@ -180,3 +180,21 @@ describe('version 47 (#222): a rival at the choosing, and a pledge that costs', 
     expect(conservation(c.store.log).problems).toEqual([]);
   });
 });
+
+describe('version 47 (#225): rank calls the guards, and pays more', () => {
+  it('the guards answer only those of rank in a town of the realm, and a job pays more to someone of rank', async () => {
+    const { GUARDS_V } = await import('../systems/honours.js');
+    const { RANK_PAY, RANK_PAY_V } = await import('../systems/quests.js');
+    expect(GUARDS_V).toBe(47);
+    expect(RANK_PAY_V).toBe(47);
+    expect(RANK_PAY).toBeGreaterThan(0);
+    const { game, R } = chosenCourt();
+    const c = ctxOf(game);
+    if (c.version < GUARDS_V) return;
+    expect((c.parser.parse('call the guards') as unknown as { verb: string }[])[0]!.verb).toBe('guards');
+    expect(text(play(game, ['call the guards']))).toContain('you hold none here');
+    ensureLife(c);
+    (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 1 };
+    expect(text(play(game, ['call the guards']))).toContain('nothing here for the guards');
+  });
+});

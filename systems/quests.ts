@@ -351,6 +351,9 @@ function gift(c: GameContext, q: QuestRecord, N: NeedDef): Line[] {
 }
 
 /** A need is met: the world remembers, the person pays and thinks better of you. */
+/** Version 47 (round 26, #225): rewards grow with standing. Each rank held in the realm a job is done for adds RANK_PAY
+ * of its pay (paid from `faucet:quest` as before). Read from the player's own ranks only. */
+export const RANK_PAY_V = 47, RANK_PAY = 0.25;
 function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line[] {
   const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
   q.state = 'done';
@@ -371,11 +374,13 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   let base: number;
   try { base = n ? reward(c, n, q) : 10; } catch { base = NaN; }
   if (!Number.isFinite(base)) base = n ? reward(c, n, q, q.type) : 10;
-  const amount = Math.max(1, Math.round(base)) + extra;
-  const a = c.world.room(...xyz(q.home)).actor;
   const [hx, hy] = xyz(q.home);
+  // version 47 (#225): someone of rank in the asker's realm is paid more for the same work, a quarter more a rank
+  const held = c.version >= RANK_PAY_V ? rankHeld(c, c.world.society.realmOf(...c.world.regionCoords(hx, hy))) : 0;
+  const amount = Math.max(1, Math.round(base * (1 + RANK_PAY * held))) + extra;
+  const a = c.world.room(...xyz(q.home)).actor;
   const cur = localCurrency(c, a?.genre, hx, hy);
-  if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' });
+  if (pay(c, 'faucet:quest', playerAccount(c.player.id), amount, cur, 'quest ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(amount, cur) + '.' + (held ? ' ' + phraseOf(c, 'quest.ranked', {}) : '') });
   out.push(...gift(c, q, N));
   like(c, q.actor, 20);
   // version 44: told as what it was, of the one it was done for (the child found, not the parent who asked)

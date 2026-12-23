@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 330 entries. [All kinds](README.md).
+Kind `phrases`: 339 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 330 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 23 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 32 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -96,6 +96,8 @@ Kind `phrases`: 330 entries. [All kinds](README.md).
 | [aim.way](phrases.md#aim-way) |  | v26 |
 | [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v45 |
 | [air.wild.pirates](phrases.md#air-wild-pirates) |  | v45 |
+| [alms.given](phrases.md#alms-given) |  | v47 |
+| [alms.offer](phrases.md#alms-offer) |  | v47 |
 | [answer.braced](phrases.md#answer-braced) |  | v47 |
 | [answer.circled](phrases.md#answer-circled) |  | v47 |
 | [answer.dodged](phrases.md#answer-dodged) |  | v47 |
@@ -236,6 +238,8 @@ Kind `phrases`: 330 entries. [All kinds](README.md).
 | [greet.fire](phrases.md#greet-fire) |  | v45 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
+| [guards.come](phrases.md#guards-come) |  | v47 |
+| [guards.offer](phrases.md#guards-offer) |  | v47 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
 | [home.call.born](phrases.md#home-call-born) |  | v44 |
 | [home.call.grown](phrases.md#home-call-grown) |  | v44 |
@@ -327,6 +331,7 @@ Kind `phrases`: 330 entries. [All kinds](README.md).
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
 | [quest.crowd](phrases.md#quest-crowd) |  | v45 |
 | [quest.gone](phrases.md#quest-gone) |  | v43 |
+| [quest.ranked](phrases.md#quest-ranked) |  | v47 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
 | [quest.word](phrases.md#quest-word) |  | v44 |
@@ -363,6 +368,10 @@ Kind `phrases`: 330 entries. [All kinds](README.md).
 | [save.ready](phrases.md#save-ready) |  | v46 |
 | [save.status](phrases.md#save-status) |  | v46 |
 | [save.status.ready](phrases.md#save-status-ready) |  | v46 |
+| [setback.lineage](phrases.md#setback-lineage) |  | v47 |
+| [setback.renown](phrases.md#setback-renown) |  | v47 |
+| [setback.skill](phrases.md#setback-skill) |  | v47 |
+| [setback.wealth](phrases.md#setback-wealth) |  | v47 |
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
@@ -510,6 +519,22 @@ Since v45. Pack **core** (`packs/text/fit-v45.json`).
 Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: A torn sail flaps from a dead tree, a crude flag tied above it., Far off, a cannon booms once, and then nothing., Someone dug here once and filled it in again in a hurry.
+
+<a id="alms-given"></a>
+
+### alms.given
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You give {coin} to the poor of {town}. Word of it goes round the square before you have closed your purse.
+
+<a id="alms-offer"></a>
+
+### alms.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: One more kind of deed would make your name. The poor of {town} gather in the square, and {coin} given here would be talked of, and cost you.
 
 <a id="answer-braced"></a>
 
@@ -1631,6 +1656,22 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Welcome, {title}. You honour us.
 
+<a id="guards-come"></a>
+
+### guards.come
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You call for the watch. Guards come at a run, as they would for any {title} of {realm}, and drive {foe} off.
+
+<a id="guards-offer"></a>
+
+### guards.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: This fight is going against you, and the town's guards answer to those of rank here.
+
 <a id="guide-back"></a>
 
 ### guide.back
@@ -2359,6 +2400,14 @@ Since v43. Pack **core** (`packs/text/return-v43.json`).
 
 - **options**: {thing} is gone, and with it the job for {who}.
 
+<a id="quest-ranked"></a>
+
+### quest.ranked
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Your rank in the realm counts: they pay more for it.
+
 <a id="quest-warn"></a>
 
 ### quest.warn
@@ -2646,6 +2695,38 @@ Since v46. Pack **core** (`packs/text/save-v46.json`).
 Since v46. Pack **core** (`packs/text/save-v46.json`).
 
 - **options**: You have saved enough for the {name} ({price}). {who} sells it.
+
+<a id="setback-lineage"></a>
+
+### setback.lineage
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Word comes from {town}: {spouse} has fallen ill with {illness}. Home is where you are wanted now.
+
+<a id="setback-renown"></a>
+
+### setback.renown
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: In {region} they tell of something you did, but the name is lost in the telling: "{tale}" Nobody here knows it was you.
+
+<a id="setback-skill"></a>
+
+### setback.skill
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {illness} has come to {region}. While it lasts, food and cures cost more here, and the coin you earn at your trade goes less far.
+
+<a id="setback-wealth"></a>
+
+### setback.wealth
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {illness} has come to {region}. While it lasts, food and cures cost more in its markets, and your savings go less far.
 
 <a id="shop-shut"></a>
 

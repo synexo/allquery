@@ -148,6 +148,60 @@
       "options": [
         "The people of {town} pay you {coin} for it, as they promised."
       ]
+    },
+    {
+      "id": "setback.lineage",
+      "options": [
+        "Word comes from {town}: {spouse} has fallen ill with {illness}. Home is where you are wanted now."
+      ]
+    },
+    {
+      "id": "setback.renown",
+      "options": [
+        "In {region} they tell of something you did, but the name is lost in the telling: \"{tale}\" Nobody here knows it was you."
+      ]
+    },
+    {
+      "id": "setback.wealth",
+      "options": [
+        "{illness} has come to {region}. While it lasts, food and cures cost more in its markets, and your savings go less far."
+      ]
+    },
+    {
+      "id": "setback.skill",
+      "options": [
+        "{illness} has come to {region}. While it lasts, food and cures cost more here, and the coin you earn at your trade goes less far."
+      ]
+    },
+    {
+      "id": "quest.ranked",
+      "options": [
+        "Your rank in the realm counts: they pay more for it."
+      ]
+    },
+    {
+      "id": "guards.come",
+      "options": [
+        "You call for the watch. Guards come at a run, as they would for any {title} of {realm}, and drive {foe} off."
+      ]
+    },
+    {
+      "id": "guards.offer",
+      "options": [
+        "This fight is going against you, and the town's guards answer to those of rank here."
+      ]
+    },
+    {
+      "id": "alms.offer",
+      "options": [
+        "One more kind of deed would make your name. The poor of {town} gather in the square, and {coin} given here would be talked of, and cost you."
+      ]
+    },
+    {
+      "id": "alms.given",
+      "options": [
+        "You give {coin} to the poor of {town}. Word of it goes round the square before you have closed your purse."
+      ]
     }
   ]
 }

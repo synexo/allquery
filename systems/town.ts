@@ -215,7 +215,10 @@ function wares(c: GameContext): Line[] {
     const light = c.version >= TRAVEL_V && !carriesLight(c) ? lightFor(c, offers, cur) : undefined;
     // version 34: and only what the player can pay for, and not another of a lasting thing they already carry
     const have = new Set(c.inventory().map((o) => o.kind));
-    const fit = (o: Offer) => c.version < TRAVEL_V || (!!tenderFor(c, o.price, cur) && !(have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')));
+    // version 47 (#212): coin a player is saving (a house to come) is kept: taps only for food, drink or what leaves it
+    const keep = keepCoin(c), purse = keep ? worthIn(c, playerAccount(c.player.id), cur) : 0;
+    const kept = (o: Offer) => !keep || o.tags.includes('food') || o.tags.includes('drink') || purse - o.price >= keep;
+    const fit = (o: Offer) => c.version < TRAVEL_V || (!!tenderFor(c, o.price, cur) && !(have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')) && kept(o));
     const opts = [...(light ? [light] : []), ...[...offers].filter((o) => o !== light && fit(o)).sort((x, y) => x.price - y.price)].slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
     // version 46 (#101): the cheapest lasting thing here not yet in reach is something to save for
     const goal = c.version >= SAVE_V ? [...offers].filter((o) => o.price >= SAVE_MIN && !tenderFor(c, o.price, cur) && !have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')).sort((x, y) => x.price - y.price)[0] : undefined;
@@ -468,9 +471,15 @@ nextHooks.push((c) => {
 });
 
 // version 46 (#101): back at the shop with enough saved, the thing saved for is the next step
+/** Version 47 (round 26, #212): coin a player is keeping for something larger (a destiny's house), which buy taps and
+ * the thing saved for leave alone. Each hook gives an amount to keep; the largest counts. Hooks only read. */
+export const KEEP_COIN_V = 47;
+export const keepCoinHooks: ((c: GameContext) => number)[] = [];
+export const keepCoin = (c: GameContext) => (c.version >= KEEP_COIN_V ? Math.max(0, ...keepCoinHooks.map((h) => h(c))) : 0);
 readyHooks.push((c) => {
   const s = savingFor(c);
   if (!s || s.have < s.price || s.at !== c.key()) return null;
+  if (keepCoin(c) && s.have - s.price < keepCoin(c)) return null;
   const a = c.actorHere();
   return a && a.name === s.who && canTrade(c, a) ? { cmd: 'buy ' + s.name, note: phraseOf(c, 'save.ready') ?? 'you have saved enough' } : null;
 });

@@ -211,3 +211,44 @@ describe('version 47: rank changes what you can do: judging a quarrel (#225)', (
     throw new Error('no town with a quarrel found');
   });
 });
+
+describe('version 47 (#222): setbacks drawn from the world', () => {
+  it('an outbreak where you stand raises food and cures, and is told once to whoever aims at wealth', async () => {
+    const { SETBACK_V, SICK_PRICE, SETBACK_GAP } = await import('../systems/destiny.js');
+    const { priceHooks } = await import('../engine/economy.js');
+    const { realMsFor } = await import('../engine/clock.js');
+    expect(SETBACK_V).toBe(47);
+    const { game, clock } = newGame('d47-setback');
+    play(game, ['look', 'hints off', 'destiny wealth']);
+    const c = ctx(game);
+    if (c.version < SETBACK_V) return;
+    const [x, y] = c.pos(), [rx, ry] = c.world.regionCoords(x, y);
+    let d = 0;
+    for (; d < 400 && !c.chronicle.epidemicsAt(rx, ry, worldDay(c.clock.now())).length; d++) clock.advance(realMsFor(1440));
+    expect(d).toBeLessThan(400);
+    const food = c.registry.all<{ id: string; tags?: string[] }>('kinds').find((k) => (k.tags ?? []).includes('food'))!;
+    expect(priceHooks.reduce((m, h) => m * h(c, food as never), 1)).toBeGreaterThanOrEqual(SICK_PRICE);
+    c.player.turn = SETBACK_GAP * 2;
+    let heard = '';
+    for (let i = 0; i < 6 && !/has come to/.test(heard); i++) heard = play(game, ['wait']).join('\n');
+    expect(heard).toMatch(/has come to .+ food and cures cost more/);
+    const again = [0, 1, 2, 3, 4, 5].map(() => play(game, ['wait']).join('\n')).join('\n');
+    expect(again).not.toMatch(/has come to/);
+  });
+});
+
+describe('version 47 (#212): the price of a house is kept for it', () => {
+  it('a wealth destiny with no home yet keeps a house\'s price from buy taps; others keep nothing', async () => {
+    const { keepCoin, KEEP_COIN_V } = await import('../systems/town.js');
+    expect(KEEP_COIN_V).toBe(47);
+    const { game } = newGame('d47-keep');
+    play(game, ['look', 'hints off']);
+    const c = ctx(game);
+    if (c.version < KEEP_COIN_V) return;
+    expect(keepCoin(c)).toBe(0);
+    play(game, ['destiny wealth']);
+    expect(keepCoin(c)).toBe(120);
+    play(game, ['destiny renown']);
+    expect(keepCoin(c)).toBe(0);
+  });
+});

@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 195 entries. [All kinds](README.md).
+Kind `verbs`: 197 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,7 +19,9 @@ Kind `verbs`: 195 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v35-household.json` | v35 | 5 | Verbs of a household (generator v35): courting, marriage, children, foundlings and an heir. |
 | `packs/grammar/verbs-v4.json` | v4 | 12 | Verbs of generator version 4: society, crime, work, property, stealth and traps. |
 | `packs/grammar/verbs-v44-rule.json` | v44 | 1 | Version 44 (round 17, \#107): a ruler holds court at the seat of their realm once a day and grants or refuses the petition heard there. |
+| `packs/grammar/verbs-v47-alms.json` | v47 | 1 | Version 47 (round 26, \#222): coin given to a town's poor in its square, once a day, a deed people tell of. |
 | `packs/grammar/verbs-v47-fight.json` | v47 | 2 | Version 47 (\#224): answers to what a creature in a fight is about to do. dodge: get out of the way of a spring, charge or shot. brace: take a blow on your guard. |
+| `packs/grammar/verbs-v47-guards.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank, in a town of their realm, may call the guards once a day to drive off what is fighting them. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
 | `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
@@ -63,6 +65,7 @@ Kind `verbs`: 195 entries. [All kinds](README.md).
 | [advance](verbs.md#advance) |  | v10 |
 | [age](verbs.md#age) |  | v6 |
 | [alias](verbs.md#alias) |  | v2 |
+| [alms](verbs.md#alms) |  | v47 |
 | [animate](verbs.md#animate) |  | v6 |
 | [armies](verbs.md#armies) |  | v12 |
 | [ask](verbs.md#ask) |  | v1 |
@@ -132,6 +135,7 @@ Kind `verbs`: 195 entries. [All kinds](README.md).
 | [goods](verbs.md#goods) |  | v6 |
 | [gsay](verbs.md#gsay) |  | v7 |
 | [guard](verbs.md#guard) |  | v11 |
+| [guards](verbs.md#guards) |  | v47 |
 | [hack](verbs.md#hack) |  | v5 |
 | [handover](verbs.md#handover) |  | v13 |
 | [harvest](verbs.md#harvest) |  | v5 |
@@ -335,6 +339,18 @@ Since v2. Pack **core** (`packs/grammar/verbs-v2.json`).
 - **help**: alias \<phrase\> = \<command\>
 
 **Named by**: [alias (paraphrases)](paraphrases.md#alias)
+
+<a id="alms"></a>
+
+### alms
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-alms.json`).
+
+- **words**: give alms, give to the poor, give coin to the poor, feed the poor
+- **args**: none
+- **help**: give alms (in a town square, once a day: coin to the town's poor, a deed people tell of)
+
+**Named by**: [alms (paraphrases)](paraphrases.md#alms)
 
 <a id="animate"></a>
 
@@ -1163,6 +1179,18 @@ Since v11. Pack **group** (`packs/grammar/verbs-v11-group.json`).
 - **help**: guard \<name\> (step in front of someone of your party here: attacks on them come to you for a few turns; guard nobody to stop)
 
 **Named by**: [guard (paraphrases)](paraphrases.md#guard)
+
+<a id="guards"></a>
+
+### guards
+
+Since v47. Pack **power** (`packs/grammar/verbs-v47-guards.json`).
+
+- **words**: call the guards, call guards, call for the guards, call the watch, summon the guards
+- **args**: none
+- **help**: call the guards (someone of rank, in a town of their realm, once a day: guards drive off what is fighting you)
+
+**Named by**: [guards (paraphrases)](paraphrases.md#guards)
 
 <a id="hack"></a>
 

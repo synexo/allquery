@@ -109,7 +109,7 @@ export const FOE_V = 44;
 /** Version 46 (#177): while someone walks with you, a sight or a journey elsewhere waits: the way is theirs. */
 export const LED_V = 46;
 const led = (c: GameContext) => c.version >= LED_V && followHooks.some((h) => h(c).length > 0);
-const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear) ?/;
+const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear|call the guards) ?/;
 /** 'on' while something that fights is at you here, 'near' while one is here but not at you yet. */
 function foeHere(c: GameContext): 'on' | 'near' | null {
   if (c.version < FOE_V) return null;
