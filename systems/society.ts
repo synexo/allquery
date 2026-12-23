@@ -217,6 +217,14 @@ export interface JobDef { id: string; people: string[]; word: string; line: stri
  */
 /** Version 36: the way to an employer is offered only toward someone at work now. */
 export const HIRE_V = 36;
+/** Version 49 (#299): someone said to take on hands is someone who would take this player on now. */
+export const HIRED_V = 49;
+/** Would this person give the player a day's work now: a trade by the day, at work, not set against them, and the
+ * player not too tired for it. The same test the offer to work here makes. */
+function wouldHire(c: GameContext, a: Actor): boolean {
+  const J = a.person ? c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!)) : undefined;
+  return !!J && whereabouts(c.registry, a.person!, c.phase()) === 'work' && opinion(c, a.id) > -25 && ensureLife(c).fatigue + J.fatigue <= NEED_MAX;
+}
 
 export function hireWay(c: GameContext, not: Actor | null): Line | null {
   if (c.version < WAY_ON_V || c.player.workedOn === today(c)) return null;
@@ -230,6 +238,9 @@ export function hireWay(c: GameContext, not: Actor | null): Line | null {
     if (!a?.person || a.id === not?.id || !jobs.some((j) => j.people.includes(a.person!))) continue;
     // version 36: only someone at work now (sent to a sleeping baker, the player only walks back and forth)
     if (c.version >= HIRE_V && whereabouts(c.registry, a.person, c.phase()) !== 'work') continue;
+    // version 49 (#299): only someone who would take the player on now (as the offer to work here asks), or a tapper is
+    // sent from one who won't to the next and back again
+    if (c.version >= HIRED_V && !wouldHire(c, a)) continue;
     const d = Math.abs(cx - x) + Math.abs(cy - y);
     if (d > 0 && (!best || d < best.d)) best = { a, d, cx, cy };
   }

@@ -1398,6 +1398,11 @@ Read it all before changing anything. When you learn something the next session 
 - At the door of the one terms were carried to (`termsLines`, shown on coming): talk them round (the chance in words) or
   `sweeten deal` (a price drawn on the job's `situation` stream, `sweetenerOf`, paid to `sink:sweetener`), offered again
   when talking fails that day. `q.how` is `talked` or `sweetened`; `complete` reads `TERMS` (form, liking).
+## How the world works (generator v49: hirers who would hire)
+
+- **Version gate**: `HIRED_V` (systems/society.ts); games at v49. No pack of its own.
+- `hireWay` names only someone `wouldHire` says would take the player on now (the same test as the offer to work here:
+  at work, opinion above -25, not too tired for the job). A new reason someone won't give work should go in `wouldHire`.
 
 ## How the world works (generator v49: on past a warning, not back)
 
