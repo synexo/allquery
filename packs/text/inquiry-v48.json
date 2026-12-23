@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "inquiry",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money).",
+  "entries": [
+    { "id": "inquiry.scene", "options": ["{place} is quiet, but someone has been here lately.", "Something about {place} is not as it should be, though nothing moves yet."] },
+    { "id": "inquiry.scene.investigate-lights", "options": [
+      "{place} lies quiet. There are the marks of a fire here, and far off something glimmers and is gone.",
+      "At {place} the grass is trodden flat, and a faint light moves somewhere beyond it.",
+      "{place} is dark and still, but you smell smoke, and once you think you hear a voice."
+    ] },
+    { "id": "inquiry.scene.investigate-signal", "options": [
+      "At {place} the air hums faintly, and something somewhere is ticking.",
+      "{place} looks empty, but a small light blinks low down, out of sight of the road.",
+      "There is a whine at {place}, rising and falling, too even to be the wind."
+    ] },
+    { "id": "inquiry.scene.investigate-depths", "options": [
+      "At {place} the ground opens on darkness, and cold air rises from below.",
+      "{place} has a way down, half hidden, with the stones around it scuffed.",
+      "The way down at {place} breathes cold, and there are marks at its edge."
+    ] },
+    { "id": "inquiry.truth", "options": ["someone has been coming here in secret"] },
+    { "id": "inquiry.truth.investigate-lights", "options": [
+      "a lantern carried by someone who comes to dig here at night and fills the hole before dawn",
+      "the fire of a runaway who sleeps here by day and means to move on soon",
+      "lamps hung by people who meet here after dark, away from the town's eyes",
+      "a glow from something buried in the ground that nobody has dug up yet"
+    ] },
+    { "id": "inquiry.truth.investigate-signal", "options": [
+      "an old beacon, still running on the last of its power",
+      "a relay someone set up to listen in on the town",
+      "a call for help on a loop, years old, that nobody ever answered",
+      "a hidden sender that someone visits to pass word away"
+    ] },
+    { "id": "inquiry.truth.investigate-depths", "options": [
+      "a real way down, with marks of something that comes up at night",
+      "a real way down, with fresh tracks going in and none coming out",
+      "a real way down, dug out again lately, though nobody admits to it"
+    ] },
+    { "id": "inquiry.clue", "options": [
+      "fresh footprints that lead back toward town",
+      "a dropped token with a mark on it that someone in town would know",
+      "a tally of days scratched into a stone",
+      "a scrap of a list, with names on it"
+    ] },
+    { "id": "inquiry.choose", "options": ["You could {ways}, or go back now with what little you have seen."] },
+    { "id": "inquiry.way.watch", "options": ["wait in cover and watch until it shows itself"] },
+    { "id": "inquiry.way.closer", "options": ["go closer and look (you may be seen)"] },
+    { "id": "inquiry.watched", "options": ["You keep still in cover and watch. In time it shows itself: {truth}."] },
+    { "id": "inquiry.closer", "options": ["You creep closer and see it plain: {truth}. Close up you find more: {clue}."] },
+    { "id": "inquiry.seen", "options": ["You creep closer, but you are noticed, and whatever was there is gone before you see it well. You can only guess: {truth}."] },
+    { "id": "inquiry.glimpse", "options": ["You leave {place} having seen only a little of it. It will do to tell {who}."] },
+    { "id": "inquiry.back", "options": ["Go back and tell {who}."] },
+    { "id": "inquiry.nothing", "options": ["There is nothing here to look into."] },
+    { "id": "inquiry.thanks.watched", "options": ["You watched it through? Then I know just what it is. Thank you."] },
+    { "id": "inquiry.thanks.closer", "options": ["And you brought back something to show for it. That's good work."] },
+    { "id": "inquiry.thanks.seen", "options": ["Seen, were you? Then they'll know someone's asking. Still, it's better than nothing."] },
+    { "id": "inquiry.thanks.glimpse", "options": ["That's all you saw? Well, it's something."] },
+    { "id": "inquiry.paid", "options": ["For what you found close up, you are paid {pay} more."] }
+  ]
+}

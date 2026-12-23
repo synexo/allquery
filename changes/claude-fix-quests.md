@@ -11,3 +11,8 @@ Closes #264.
 
 - Taking on a job past a full hand says whose job will have to wait; a full hand with a job out of reach offers to give that one up for the new one (`abandon <who>`).
 - A job given up or left to run out lowers its asker's opinion of you and is talked of where they live, never sung.
+
+
+Toward #221 (jobs to look into; rescues were made situations in v47).
+
+- A job to look into is no longer done by arriving: the place shows what is going on and offers to watch from cover, go closer (you may be seen, but what you find is paid for), or go back with a glimpse; each is told and thanked differently.

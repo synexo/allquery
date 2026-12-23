@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 205 entries. [All kinds](README.md).
+Kind `paraphrases`: 206 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -29,6 +29,7 @@ Kind `paraphrases`: 205 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-studies.json` | v47 | 1 | Version 47: paraphrases for field studies. |
 | `packs/paraphrases/v47-tales.json` | v47 | 1 | Version 47: paraphrases for telling your own deeds in a town. |
 | `packs/paraphrases/v48-abandon.json` | v48 | 1 | Version 48: paraphrases for giving up a job. |
+| `packs/paraphrases/v48-inquiry.json` | v48 | 1 | Version 48: paraphrases for going closer to what a job asked you to look into. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -158,6 +159,7 @@ Kind `paraphrases`: 205 entries. [All kinds](README.md).
 | [ignore](paraphrases.md#ignore) |  | v7 |
 | [insult](paraphrases.md#insult) |  | v5 |
 | [inventory](paraphrases.md#inventory) |  | v4 |
+| [investigate](paraphrases.md#investigate) |  | v48 |
 | [invite](paraphrases.md#invite) |  | v7 |
 | [join](paraphrases.md#join) |  | v7 |
 | [journal](paraphrases.md#journal) |  | v4 |
@@ -1147,6 +1149,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [inventory](verbs.md#inventory)
 - **phrases**: what am i carrying, what do i have, check my bag, show my things, list my stuff, what's in my pack, what have i got on me, look in my pockets, my belongings, show inventory, what am i holding
+
+<a id="investigate"></a>
+
+### investigate
+
+Since v48. Pack **inquiry** (`packs/paraphrases/v48-inquiry.json`).
+
+- **verb**: [investigate](verbs.md#investigate)
+- **phrases**: sneak up and have a proper look, get a closer look at it, move in to see what it is, find out what is going on there, creep up on the lights
 
 <a id="invite"></a>
 

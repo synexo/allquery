@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "inquiry",
+  "kind": "verbs",
+  "since": 48,
+  "description": "Version 48 (#221): going closer to what a job asked you to look into, at the risk of being seen.",
+  "entries": [
+    {
+      "id": "investigate",
+      "words": ["investigate", "go closer", "creep closer", "get closer"],
+      "args": "text",
+      "help": "investigate (at a place a job asked you to look into, go closer; you may be seen)"
+    }
+  ]
+}

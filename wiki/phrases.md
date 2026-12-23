@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 425 entries. [All kinds](README.md).
+Kind `phrases`: 448 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -47,6 +47,7 @@ Kind `phrases`: 425 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
+| `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
@@ -288,6 +289,29 @@ Kind `phrases`: 425 entries. [All kinds](README.md).
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
+| [inquiry.back](phrases.md#inquiry-back) |  | v48 |
+| [inquiry.choose](phrases.md#inquiry-choose) |  | v48 |
+| [inquiry.closer](phrases.md#inquiry-closer) |  | v48 |
+| [inquiry.clue](phrases.md#inquiry-clue) |  | v48 |
+| [inquiry.glimpse](phrases.md#inquiry-glimpse) |  | v48 |
+| [inquiry.nothing](phrases.md#inquiry-nothing) |  | v48 |
+| [inquiry.paid](phrases.md#inquiry-paid) |  | v48 |
+| [inquiry.scene](phrases.md#inquiry-scene) |  | v48 |
+| [inquiry.scene.investigate-depths](phrases.md#inquiry-scene-investigate-depths) |  | v48 |
+| [inquiry.scene.investigate-lights](phrases.md#inquiry-scene-investigate-lights) |  | v48 |
+| [inquiry.scene.investigate-signal](phrases.md#inquiry-scene-investigate-signal) |  | v48 |
+| [inquiry.seen](phrases.md#inquiry-seen) |  | v48 |
+| [inquiry.thanks.closer](phrases.md#inquiry-thanks-closer) |  | v48 |
+| [inquiry.thanks.glimpse](phrases.md#inquiry-thanks-glimpse) |  | v48 |
+| [inquiry.thanks.seen](phrases.md#inquiry-thanks-seen) |  | v48 |
+| [inquiry.thanks.watched](phrases.md#inquiry-thanks-watched) |  | v48 |
+| [inquiry.truth](phrases.md#inquiry-truth) |  | v48 |
+| [inquiry.truth.investigate-depths](phrases.md#inquiry-truth-investigate-depths) |  | v48 |
+| [inquiry.truth.investigate-lights](phrases.md#inquiry-truth-investigate-lights) |  | v48 |
+| [inquiry.truth.investigate-signal](phrases.md#inquiry-truth-investigate-signal) |  | v48 |
+| [inquiry.watched](phrases.md#inquiry-watched) |  | v48 |
+| [inquiry.way.closer](phrases.md#inquiry-way-closer) |  | v48 |
+| [inquiry.way.watch](phrases.md#inquiry-way-watch) |  | v48 |
 | [job.abandon](phrases.md#job-abandon) |  | v48 |
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
@@ -2029,6 +2053,190 @@ Since v44. Pack **core** (`packs/text/feed-v44.json`).
 Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
+
+<a id="inquiry-back"></a>
+
+### inquiry.back
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: Go back and tell {who}.
+
+<a id="inquiry-choose"></a>
+
+### inquiry.choose
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You could {ways}, or go back now with what little you have seen.
+
+<a id="inquiry-closer"></a>
+
+### inquiry.closer
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You creep closer and see it plain: {truth}. Close up you find more: {clue}.
+
+<a id="inquiry-clue"></a>
+
+### inquiry.clue
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: fresh footprints that lead back toward town, a dropped token with a mark on it that someone in town would know, a tally of days scratched into a stone, a scrap of a list, with names on it
+
+<a id="inquiry-glimpse"></a>
+
+### inquiry.glimpse
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You leave {place} having seen only a little of it. It will do to tell {who}.
+
+<a id="inquiry-nothing"></a>
+
+### inquiry.nothing
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: There is nothing here to look into.
+
+<a id="inquiry-paid"></a>
+
+### inquiry.paid
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: For what you found close up, you are paid {pay} more.
+
+<a id="inquiry-scene"></a>
+
+### inquiry.scene
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: {place} is quiet, but someone has been here lately., Something about {place} is not as it should be, though nothing moves yet.
+
+<a id="inquiry-scene-investigate-depths"></a>
+
+### inquiry.scene.investigate-depths
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: At {place} the ground opens on darkness, and cold air rises from below., {place} has a way down, half hidden, with the stones around it scuffed., The way down at {place} breathes cold, and there are marks at its edge.
+
+<a id="inquiry-scene-investigate-lights"></a>
+
+### inquiry.scene.investigate-lights
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: {place} lies quiet. There are the marks of a fire here, and far off something glimmers and is gone., At {place} the grass is trodden flat, and a faint light moves somewhere beyond it., {place} is dark and still, but you smell smoke, and once you think you hear a voice.
+
+<a id="inquiry-scene-investigate-signal"></a>
+
+### inquiry.scene.investigate-signal
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: At {place} the air hums faintly, and something somewhere is ticking., {place} looks empty, but a small light blinks low down, out of sight of the road., There is a whine at {place}, rising and falling, too even to be the wind.
+
+<a id="inquiry-seen"></a>
+
+### inquiry.seen
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You creep closer, but you are noticed, and whatever was there is gone before you see it well. You can only guess: {truth}.
+
+<a id="inquiry-thanks-closer"></a>
+
+### inquiry.thanks.closer
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: And you brought back something to show for it. That's good work.
+
+<a id="inquiry-thanks-glimpse"></a>
+
+### inquiry.thanks.glimpse
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: That's all you saw? Well, it's something.
+
+<a id="inquiry-thanks-seen"></a>
+
+### inquiry.thanks.seen
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: Seen, were you? Then they'll know someone's asking. Still, it's better than nothing.
+
+<a id="inquiry-thanks-watched"></a>
+
+### inquiry.thanks.watched
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You watched it through? Then I know just what it is. Thank you.
+
+<a id="inquiry-truth"></a>
+
+### inquiry.truth
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: someone has been coming here in secret
+
+<a id="inquiry-truth-investigate-depths"></a>
+
+### inquiry.truth.investigate-depths
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: a real way down, with marks of something that comes up at night, a real way down, with fresh tracks going in and none coming out, a real way down, dug out again lately, though nobody admits to it
+
+<a id="inquiry-truth-investigate-lights"></a>
+
+### inquiry.truth.investigate-lights
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: a lantern carried by someone who comes to dig here at night and fills the hole before dawn, the fire of a runaway who sleeps here by day and means to move on soon, lamps hung by people who meet here after dark, away from the town's eyes, a glow from something buried in the ground that nobody has dug up yet
+
+<a id="inquiry-truth-investigate-signal"></a>
+
+### inquiry.truth.investigate-signal
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: an old beacon, still running on the last of its power, a relay someone set up to listen in on the town, a call for help on a loop, years old, that nobody ever answered, a hidden sender that someone visits to pass word away
+
+<a id="inquiry-watched"></a>
+
+### inquiry.watched
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: You keep still in cover and watch. In time it shows itself: {truth}.
+
+<a id="inquiry-way-closer"></a>
+
+### inquiry.way.closer
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: go closer and look (you may be seen)
+
+<a id="inquiry-way-watch"></a>
+
+### inquiry.way.watch
+
+Since v48. Pack **inquiry** (`packs/text/inquiry-v48.json`).
+
+- **options**: wait in cover and watch until it shows itself
 
 <a id="job-abandon"></a>
 

@@ -1,0 +1,21 @@
+{
+  "pack": "inquiry-deeds",
+  "kind": "deeds",
+  "since": 48,
+  "requires": ["deed-forms"],
+  "description": "Version 48 (#221): how something looked into is told, by the way it was looked into.",
+  "entries": [
+    { "id": "look-watched", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["kept watch for", "watched the dark for", "stood a long watch for", "kept the long watch for"],
+      "sizes": ["{what}", "{what} until the truth came out", "{what} through a whole night", "the whole town"] },
+    { "id": "look-closer", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["got to the bottom of things for", "crept close and learned the truth for", "brought back proof for", "uncovered the secret for"],
+      "sizes": ["{what}", "{what}, with something to show for it", "{what} and the whole town", "the whole town"] },
+    { "id": "look-seen", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["went looking for answers for", "blundered close for", "tried to learn the truth for", "was caught prying for"],
+      "sizes": ["{what}", "{what}, and was seen at it", "{what}, and was seen at it", "{what}"] },
+    { "id": "look-glimpse", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["looked into things for", "had a look for", "went to see for", "took a look around for"],
+      "sizes": ["{what}", "{what}", "{what}", "{what}"] }
+  ]
+}
