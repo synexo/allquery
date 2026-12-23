@@ -939,7 +939,7 @@ Since v11. Pack **group** (`packs/paraphrases/v11-group.json`).
 Since v47. Pack **power** (`packs/paraphrases/v47-guards.json`).
 
 - **verb**: [guards](verbs.md#guards)
-- **phrases**: help guards, shout for help from the watch, get the guards here, send for the town watch, bring the soldiers
+- **phrases**: help guards, get the guards here, guards help me, send for the guards, bring the town guards, shout for the town watch
 
 <a id="hack"></a>
 
