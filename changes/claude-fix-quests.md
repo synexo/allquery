@@ -26,3 +26,9 @@ Toward #259 (the spellbook part is the destinies fixer's).
 Closes #176.
 
 - A job ready to hand in to someone who is out until later no longer walks you back to their empty door again and again; at the door you are told once when they will be back.
+
+
+Toward #265 (the pickup tap beside a hazard's way out is in engine/next.ts).
+
+- Your kin, found again at your old home, greet you as family rather than as a stranger.
+- A job to clear a troll lair is called "trolls" in the job list, its warnings and its end, not "goblins".

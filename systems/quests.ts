@@ -407,7 +407,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, how?.form ?? f?.form ?? 'help'); }
   else recordDeed(c, 'finish-need', q.actorName);
   out.push(...courtLine(c));
-  out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + N.word + '.'));
+  out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + jobWord(c, q, N) + '.'));
   return out;
 }
 
@@ -879,7 +879,7 @@ function accept(c: GameContext): Line[] {
   const held = c.version >= SWAP_V ? inHandJobs(c) : [];
   const waits = held.length >= BUSY ? [...held].sort((x, y) => y.until - x.until)[0] : undefined;
   mine(c).push(q);
-  if (waits) out.push({ t: 'dim', s: phraseOf(c, 'job.waits', { who: first(waits), job: c.registry.require<NeedDef>('needs', waits.need).word }) });
+  if (waits) out.push({ t: 'dim', s: phraseOf(c, 'job.waits', { who: first(waits), job: jobWord(c, waits) }) });
   // version 48 (#259): what they want is already in hand: the hand-over is the next tap
   const h = c.version >= GIVE_V ? handOver(c) : null;
   if (h) { out.push({ t: 'suggest', s: h.say, opts: [h.cmd] }); return out; }
@@ -898,7 +898,7 @@ function quests(c: GameContext): Line[] {
   const out: Line[] = [{ t: 'title', s: 'What you have taken on' }];
   for (const q of open) {
     const N = c.registry.require<NeedDef>('needs', q.need);
-    let s = cap(N.word) + ', for ' + q.actorName + ' (' + where(c, c.key(), q.home) + ').';
+    let s = cap(jobWord(c, q, N)) + ', for ' + q.actorName + ' (' + where(c, c.key(), q.home) + ').';
     if (q.type === 'lost-animal') s += q.following ? ' It follows you; take it home.' : ' It strayed ' + where(c, q.home, q.target!) + ' of home.';
     if (q.type === 'cull') s += (q.progress ?? 0) >= 1 ? ' Done; go back and say so.' : ' The lair is ' + where(c, c.key(), q.target!) + '.';
     if (q.type === 'deliver') s += ' Take the letter to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
@@ -914,7 +914,7 @@ function quests(c: GameContext): Line[] {
     if (q.type === 'guard') s += ' Stand watch by their home: ' + Math.max(0, (q.turns ?? 30) - (q.progress ?? 0)) + ' turns more.';
     if (q.type === 'negotiate') s += (q.progress ?? 0) >= 1 ? ' Agreed; go back and tell them.' : ' Talk terms with ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
     // version 43: what was asked for is in your pack, or lies where you dropped it
-    if (inHand(c, q)) s = cap(N.word) + ', for ' + q.actorName + '. You have ' + (c.version >= EARN_V ? 'the ' : '') + inHand(c, q)!.name + '; take it to them, ' + where(c, c.key(), q.home) + '.';
+    if (inHand(c, q)) s = cap(jobWord(c, q, N)) + ', for ' + q.actorName + '. You have ' + (c.version >= EARN_V ? 'the ' : '') + inHand(c, q)!.name + '; take it to them, ' + where(c, c.key(), q.home) + '.';
     else { const d = dropped(c, q); if (d) s += ' You dropped ' + d.o.name + ' ' + where(c, c.key(), d.at).replace(/^right here$/, 'here') + '.'; }
     if (q.type === 'smuggle') s += ' Get the parcel to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + ', past the guards.';
     // version 44: and how long it has left
@@ -1060,8 +1060,8 @@ function tick(c: GameContext): Line[] {
       const N = c.registry.require<NeedDef>('needs', q.need);
       if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
       // version 41: said plainly (it read "Riatan's a watch over the house is past helping")
-      out.push({ t: 'dim', s: c.version >= TIDY_V ? 'Too late: ' + q.actorName + ' no longer needs your help with ' + N.word + '.' : 'Too late: ' + q.actorName + '\'s ' + N.word + ' is past helping.' });
-      out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
+      out.push({ t: 'dim', s: c.version >= TIDY_V ? 'Too late: ' + q.actorName + ' no longer needs your help with ' + jobWord(c, q, N) + '.' : 'Too late: ' + q.actorName + '\'s ' + N.word + ' is past helping.' });
+      out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + jobWord(c, q, N) + '.'));
       letDown(c, q);
       continue;
     }
@@ -1071,7 +1071,7 @@ function tick(c: GameContext): Line[] {
       const N = c.registry.require<NeedDef>('needs', q.need), o = c.world.object(q.item!);
       if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
       out.push({ t: 'dim', s: (c.world.phrases('quest.gone')[0] ?? '{thing} is gone, and with it the job for {who}.').replace('{thing}', cap(o ? 'the ' + o.name : 'what you carried')).replace('{who}', q.actorName.split(/[ ,]/)[0]!) });
-      out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + N.word + '.'));
+      out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + jobWord(c, q, N) + '.'));
       letDown(c, q);
       continue;
     }
@@ -1080,7 +1080,7 @@ function tick(c: GameContext): Line[] {
     if (c.version >= DEADLINE_V && !q.warned && q.until - now <= realMsFor(WARN_DAY)) { q.warned = true; warned.push(q); }
     else if (c.version >= TIDY_V && !q.warned && q.until - now <= realMsFor(WARN_MIN)) {
       q.warned = true;
-      out.push({ t: 'dim', s: q.actorName.split(/[ ,]/)[0] + '\'s ' + c.registry.require<NeedDef>('needs', q.need).word + ' won\'t wait much longer: before the day is out.' });
+      out.push({ t: 'dim', s: q.actorName.split(/[ ,]/)[0] + '\'s ' + jobWord(c, q) + ' won\'t wait much longer: before the day is out.' });
     }
     if (q.type === 'lost-person' || q.type === 'rescue') {
       if (!q.following && q.target === c.key()) {
@@ -1250,7 +1250,7 @@ function abandon(c: GameContext, i: Intent): Line[] {
   if (q.following) q.following = false;
   if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
   letDown(c, q);
-  const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: N.word }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + N.word + '.')];
+  const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: jobWord(c, q, N) }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + jobWord(c, q, N) + '.')];
   // the one asking here (the swap's other half) can now be taken on
   const a = c.actorHere() ?? justSpoken(c), n = a ? needOf(c, a) : null;
   if (a && n && !n.met && !n.failed && c.clock.now() < n.ends && !mine(c).some((r) => r.id === questId(n))) out.push({ t: 'suggest', s: phraseOf(c, 'job.instead', { who: a.name.split(/[ ,]/)[0]! }), opts: ['accept'] });
@@ -1298,6 +1298,15 @@ function cureHere(c: GameContext): Line | null {
     return { t: 'suggest', s: phraseOf(c, 'job.cure.buy', { who: k.name.split(/[ ,]/)[0]!, it: w.name, price: money(w.price, cur), for: first(q), cmd }), opts: [cmd] };
   }
   return null;
+}
+
+/** Version 48 (#265): a job to clear a lair is called by the creature drawn for it (trolls), not the need's own word
+ * ("goblins"), wherever it is named: the job list, warnings, its end and the journal. */
+export const WORD_V = 48;
+function jobWord(c: GameContext, q: QuestRecord, N: NeedDef = c.registry.require<NeedDef>('needs', q.need)): string {
+  if (c.version < WORD_V || q.type !== 'cull' || !q.creature) return N.word;
+  const C = c.registry.get<CreatureDef>('creatures', q.creature);
+  return !C || N.word.includes(C.word) ? N.word : them(C);
 }
 
 /** Version 48 (#176): a job ready to hand in to someone who is out (in the fields, at the square) until later isn't walked
@@ -1473,7 +1482,7 @@ function warning(c: GameContext, qs: QuestRecord[]): Line {
   const near = [...qs].sort((a, b) => d(a) - d(b) || (c.version >= NEAREST_V ? a.until - b.until : 0))[0]!, who = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
   const N = c.registry.require<NeedDef>('needs', near.need);
   const ph = c.world.phrases(qs.length > 1 ? 'quest.warns' : 'quest.warn')[0] ?? '{who} needs your help with {job} within {left}. It is {where}.';
-  return { t: 'dim', s: fill(ph, { who: list(qs.map(who)), first: who(near), job: N.word, left: timeLeft(c, near.until), where: where(c, c.key(), at(near)) }) };
+  return { t: 'dim', s: fill(ph, { who: list(qs.map(who)), first: who(near), job: jobWord(c, near, N), left: timeLeft(c, near.until), where: where(c, c.key(), at(near)) }) };
 }
 /** Version 41: world minutes before a trouble runs out that the player is warned (once). */
 export const WARN_MIN = 360;
