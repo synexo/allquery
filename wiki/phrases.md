@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 339 entries. [All kinds](README.md).
+Kind `phrases`: 347 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,7 +22,7 @@ Kind `phrases`: 339 entries. [All kinds](README.md).
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
-| `packs/text/destiny-v47.json` | v47 | 32 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
+| `packs/text/destiny-v47.json` | v47 | 40 | Version 47 (round 26 \#222): small beats of a destiny between its steps ({who} someone here, {spouse} the one you married, {goal} the destiny's goal, {next} its next step and what it asks). An option is picked by the beat's count. |
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
@@ -157,6 +157,14 @@ Kind `phrases`: 339 entries. [All kinds](README.md).
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
+| [costly.apprentice](phrases.md#costly-apprentice) |  | v47 |
+| [costly.apprentice.offer](phrases.md#costly-apprentice-offer) |  | v47 |
+| [costly.master](phrases.md#costly-master) |  | v47 |
+| [costly.master.offer](phrases.md#costly-master-offer) |  | v47 |
+| [costly.venture](phrases.md#costly-venture) |  | v47 |
+| [costly.venture.back](phrases.md#costly-venture-back) |  | v47 |
+| [costly.venture.lost](phrases.md#costly-venture-lost) |  | v47 |
+| [costly.venture.offer](phrases.md#costly-venture-offer) |  | v47 |
 | [court.back](phrases.md#court-back) |  | v47 |
 | [court.elsewhere](phrases.md#court-elsewhere) |  | v47 |
 | [court.far](phrases.md#court-far) |  | v44 |
@@ -1007,6 +1015,70 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 Since v44. Pack **core** (`packs/text/captive-v44.json`).
 
 - **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
+
+<a id="costly-apprentice"></a>
+
+### costly.apprentice
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You and {spouse} send {child} off to learn a trade, with {coin} for their keep. The house is quieter. When next you see them, they will be grown.
+
+<a id="costly-apprentice-offer"></a>
+
+### costly.apprentice.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {child} could be sent away to learn a trade for {coin}, and would come home grown, but you would not see them grow.
+
+<a id="costly-master"></a>
+
+### costly.master
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You pay {who} {coin} and work under them for a hard season of {skill}. Your hands are sure now: {skill} {level}.
+
+<a id="costly-master-offer"></a>
+
+### costly.master.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {who} would take you on for a hard season of {skill}, for {coin}: more than any lesson, and dear.
+
+<a id="costly-venture"></a>
+
+### costly.venture
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: You put {coin} into {who}'s caravan. It is {days} days out and back, if it comes back.
+
+<a id="costly-venture-back"></a>
+
+### costly.venture.back
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Word comes from {who}: the caravan is home, and your share comes to {coin}.
+
+<a id="costly-venture-lost"></a>
+
+### costly.venture.lost
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: Word comes from {who}: the caravan was lost on the road, and your share with it.
+
+<a id="costly-venture-offer"></a>
+
+### costly.venture.offer
+
+Since v47. Pack **core** (`packs/text/destiny-v47.json`).
+
+- **options**: {who} is sending a caravan out and would take {coin} of yours into it. It could come back as {back}, or not at all.
 
 <a id="court-back"></a>
 

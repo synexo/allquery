@@ -25,14 +25,14 @@ import { SEASON_DAYS, worldDay } from '../engine/calendar.js';
 import { YEAR_DAYS } from '../engine/chronicle.js';
 import { realMsFor } from '../engine/clock.js';
 import { journalAdd, ensureLife } from '../engine/life.js';
-import { skillLevel } from '../engine/body.js';
+import { practise, skillLevel } from '../engine/body.js';
 import { deedsOf, standings, wordsOf, recordDeed, rumoursAt, FORM_V, type DeedDef } from '../engine/rumours.js';
 import { RUMOUR_RANGE } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { REALM_SIZE } from '../engine/society.js';
-import { localCurrency, money, pay, worthIn, playerAccount, priceHooks } from '../engine/economy.js';
+import { actorAccount, localCurrency, money, pay, worthIn, playerAccount, priceHooks } from '../engine/economy.js';
 import { opinion, like } from '../engine/opinion.js';
-import { int, stream } from '../engine/streams.js';
+import { draw, int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
@@ -42,7 +42,7 @@ import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V } from './lore.js';
-import { keepCoinHooks, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
+import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
 import { forSale, WALK_REACH } from './transport.js';
@@ -1200,6 +1200,100 @@ function almsOffer(c: GameContext): Offer | null {
 }
 readyHooks.push((c) => almsOffer(c));
 
+/**
+ * Version 47 (round 26, #222): the costly last choices of lineage, skill and wealth, each a world action anyone may take,
+ * offered (kept) only when its destiny's last step is the one left.
+ * - Lineage: `apprentice <child>` at home sends a child not yet grown away to learn a trade, for FOSTER_COIN; they come
+ *   home grown (`early` on the child, read by the household tick), and the childhood is given up.
+ * - Skill: `study under the master` with a teacher of the trade, once per skill, for MASTERCLASS_COIN: practice enough
+ *   for the next level.
+ * - Wealth: `venture` with a shopkeeper at work, once at a time: VENTURE_COIN goes into a caravan, and VENTURE_DAYS
+ *   later it comes back as VENTURE_BACK, or is lost (a draw on the `venture` stream by player and day, VENTURE_ODDS).
+ */
+export const COSTLY_V = 47, FOSTER_COIN = 40, MASTERCLASS_COIN = 60, VENTURE_COIN = 30, VENTURE_BACK = 70, VENTURE_DAYS = 2, VENTURE_ODDS = 0.7;
+const lastStep = (c: GameContext, id: DestinyId) => {
+  if (aimOf(c) !== id || me(c).reached?.[id] !== undefined) return false;
+  const m = me(c).marks[id] ?? {};
+  return stepsFor(c.version)[id].steps.filter((x) => m[x.id] === undefined).length === 1;
+};
+const purse = (c: GameContext) => worthIn(c, playerAccount(c.player.id), localCurrency(c));
+const say1 = (s: string): Line[] => [{ t: 'text', s }];
+function apprentice(c: GameContext, i: Intent): Line[] {
+  if (c.version < COSTLY_V) return say1('There is nobody here to take an apprentice.');
+  const h = (c.player as { household?: Household }).household;
+  const kids = (h?.children ?? []).filter((k) => !k.grown && !(k as { early?: number }).early);
+  if (!kids.length) return say1('You have no child still at home to send away to learn a trade.');
+  if (!h?.spouse || !atHome(c)) return say1('A child is sent off from home, with the one you married there to see them go.');
+  const w = i.text.toLowerCase(), k = kids.find((x) => w.includes(x.name.toLowerCase())) ?? kids.sort((a, b) => a.born - b.born)[0]!;
+  const cur = localCurrency(c);
+  if (!pay(c, playerAccount(c.player.id), 'sink:apprentice', FOSTER_COIN, cur, 'apprentice ' + k.name + ' ' + today(c))) return say1('Sending ' + k.name + ' to learn a trade costs ' + money(FOSTER_COIN, cur) + ', and you haven\'t got it.');
+  (k as { early?: number }).early = today(c);
+  c.player.turn += 1;
+  return [{ t: 'event', s: phraseFill(c, 'costly.apprentice', { child: k.name, spouse: h.spouse.name, coin: money(FOSTER_COIN, cur) }) }];
+}
+function masterclass(c: GameContext): Line[] {
+  if (c.version < COSTLY_V) return say1('There is nobody here to teach you.');
+  const a = c.actorHere(), aim = tradeAim(c);
+  if (!a || !aim) return say1('A master of your trade would have to be here to teach you.');
+  const [sk] = aim, roles = teaches(c, a);
+  if (!roles.some((R) => R.skills?.[sk] !== undefined)) return say1(a.name + ' does not teach ' + skillWord(c, sk) + '.');
+  const p = c.player as { mastered?: string[] };
+  if ((p.mastered ?? []).includes(sk)) return say1(a.name + ' has taught you all a master can in one season of ' + skillWord(c, sk) + '.');
+  const cur = localCurrency(c, a.genre);
+  if (!pay(c, playerAccount(c.player.id), actorAccount(a.id), MASTERCLASS_COIN, cur, 'masterclass ' + sk)) return say1(a.name + ' asks ' + money(MASTERCLASS_COIN, cur) + ' to take you on for a season, and you haven\'t got it.');
+  const before = skillLevel(c.registry, c.player, sk);
+  for (let n = 0; n < 400 && skillLevel(c.registry, c.player, sk) === before; n++) practise(c.registry, c.player, sk, 1);
+  (p.mastered ??= []).push(sk);
+  c.player.turn += 4;
+  return [{ t: 'event', s: phraseFill(c, 'costly.master', { who: firstName(a), skill: skillWord(c, sk), level: String(skillLevel(c.registry, c.player, sk)), coin: money(MASTERCLASS_COIN, cur) }) }];
+}
+interface Venture { day: number; cur: string; who: string }
+function venture(c: GameContext): Line[] {
+  if (c.version < COSTLY_V) return say1('Nobody here is sending out a caravan.');
+  const a = c.actorHere(), p = c.player as { venture?: Venture };
+  if (!a || !shopOf(c, a) || !canTrade(c, a)) return say1('A trader at work could take your coin into a caravan; there is none here.');
+  if (p.venture) return say1('Your coin is out with a caravan already; it comes back, or doesn\'t, before you send more.');
+  const cur = localCurrency(c, a.genre);
+  if (!pay(c, playerAccount(c.player.id), 'sink:venture', VENTURE_COIN, cur, 'venture ' + today(c))) return say1('A share in the caravan is ' + money(VENTURE_COIN, cur) + ', and you haven\'t got it.');
+  p.venture = { day: today(c), cur, who: firstName(a) };
+  c.player.turn += 1;
+  return [{ t: 'event', s: phraseFill(c, 'costly.venture', { who: firstName(a), coin: money(VENTURE_COIN, cur), days: String(VENTURE_DAYS) }) }];
+}
+/** A venture comes home, or is lost: a pure draw by player and the day it went out, paid once by key. */
+function ventureHome(c: GameContext): Line[] {
+  const p = c.player as { venture?: Venture }, v = p.venture;
+  if (c.version < COSTLY_V || !v || today(c) < v.day + VENTURE_DAYS) return [];
+  delete p.venture;
+  const why = 'venture ' + c.player.id + ' ' + v.day;
+  if (draw(c.world.S, 'venture', c.player.id, 'day:' + v.day) >= VENTURE_ODDS) return [{ t: 'event', s: phraseFill(c, 'costly.venture.lost', { who: v.who }) }];
+  if (c.store.paidOnce('faucet:venture', playerAccount(c.player.id), why)) return [];
+  pay(c, 'faucet:venture', playerAccount(c.player.id), VENTURE_BACK, v.cur, why, 'world');
+  return [{ t: 'event', s: phraseFill(c, 'costly.venture.back', { who: v.who, coin: money(VENTURE_BACK, v.cur) }) }];
+}
+/** Whether the player stands at their own home (where the one they married lives). */
+function atHome(c: GameContext): boolean {
+  const sp = (c.player as { household?: Household }).household?.spouse;
+  return !!sp && sp.at === c.key();
+}
+readyHooks.push((c) => {
+  if (c.version < COSTLY_V) return null;
+  if (lastStep(c, 'lineage') && atHome(c) && purse(c) >= FOSTER_COIN + 20) {
+    const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown && !(x as { early?: number }).early).sort((a, b) => a.born - b.born)[0];
+    if (k) return { cmd: 'apprentice ' + k.name.toLowerCase(), keep: true, say: phraseFill(c, 'costly.apprentice.offer', { child: k.name, coin: money(FOSTER_COIN, localCurrency(c)) }) + ' You could try: apprentice ' + k.name.toLowerCase() + '.' };
+  }
+  if (lastStep(c, 'skill') && purse(c) >= MASTERCLASS_COIN + 20) {
+    const a = c.actorHere(), aim = tradeAim(c);
+    if (a && aim && teaches(c, a).some((R) => R.skills?.[aim[0]] !== undefined) && !((c.player as { mastered?: string[] }).mastered ?? []).includes(aim[0])) {
+      return { cmd: 'study under the master', keep: true, say: phraseFill(c, 'costly.master.offer', { who: firstName(a), skill: skillWord(c, aim[0]), coin: money(MASTERCLASS_COIN, localCurrency(c)) }) + ' You could try: study under the master.' };
+    }
+  }
+  if (lastStep(c, 'wealth') && !(c.player as { venture?: Venture }).venture && purse(c) >= VENTURE_COIN + 20) {
+    const a = c.actorHere();
+    if (a && shopOf(c, a) && canTrade(c, a)) return { cmd: 'venture', keep: true, note: 'it costs ' + VENTURE_COIN, say: phraseFill(c, 'costly.venture.offer', { who: firstName(a), coin: money(VENTURE_COIN, localCurrency(c)), back: money(VENTURE_BACK, localCurrency(c)) }) + ' You could try: venture.' };
+  }
+  return null;
+});
+
 /** Version 47 (round 26, #225): rank changes what can be done. Someone of rank in a realm is asked, once a day in its
  * towns, to settle a quarrel between two townsfolk; judging is a need met (the `judge` form of finish-need), so it is
  * service to the realm and a deed people tell of. The quarrel and who is in it are drawn on the `polity` stream by town
@@ -1256,6 +1350,6 @@ export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
 export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
-  actions: { destiny, judge, alms: (c) => alms(c) },
-  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : []), ...(c.version >= SETBACK_V ? setbacks(c) : [])] : []),
+  actions: { destiny, judge, alms: (c) => alms(c), apprentice, masterclass: (c) => masterclass(c), venture: (c) => venture(c) },
+  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : []), ...(c.version >= SETBACK_V ? setbacks(c) : []), ...ventureHome(c)] : []),
 };

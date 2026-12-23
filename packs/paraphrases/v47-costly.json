@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 47,
+  "description": "Version 47: paraphrases for the costly choices.",
+  "entries": [
+    { "id": "apprentice", "verb": "apprentice", "phrases": ["send my child to learn a trade", "apprentice my child", "send the child to a trade", "let my child learn a trade away from home", "child learn a trade"] },
+    { "id": "masterclass", "verb": "masterclass", "phrases": ["learn from the master", "train hard under the master", "a hard season with the master", "pay the master to teach me", "study with the master"] },
+    { "id": "venture", "verb": "venture", "phrases": ["invest my coin", "put money into a caravan", "invest money with the trader", "risk my coin on a caravan", "money into the caravan"] }
+  ]
+}

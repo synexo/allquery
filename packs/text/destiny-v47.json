@@ -202,6 +202,54 @@
       "options": [
         "You give {coin} to the poor of {town}. Word of it goes round the square before you have closed your purse."
       ]
+    },
+    {
+      "id": "costly.apprentice.offer",
+      "options": [
+        "{child} could be sent away to learn a trade for {coin}, and would come home grown, but you would not see them grow."
+      ]
+    },
+    {
+      "id": "costly.apprentice",
+      "options": [
+        "You and {spouse} send {child} off to learn a trade, with {coin} for their keep. The house is quieter. When next you see them, they will be grown."
+      ]
+    },
+    {
+      "id": "costly.master.offer",
+      "options": [
+        "{who} would take you on for a hard season of {skill}, for {coin}: more than any lesson, and dear."
+      ]
+    },
+    {
+      "id": "costly.master",
+      "options": [
+        "You pay {who} {coin} and work under them for a hard season of {skill}. Your hands are sure now: {skill} {level}."
+      ]
+    },
+    {
+      "id": "costly.venture.offer",
+      "options": [
+        "{who} is sending a caravan out and would take {coin} of yours into it. It could come back as {back}, or not at all."
+      ]
+    },
+    {
+      "id": "costly.venture",
+      "options": [
+        "You put {coin} into {who}'s caravan. It is {days} days out and back, if it comes back."
+      ]
+    },
+    {
+      "id": "costly.venture.back",
+      "options": [
+        "Word comes from {who}: the caravan is home, and your share comes to {coin}."
+      ]
+    },
+    {
+      "id": "costly.venture.lost",
+      "options": [
+        "Word comes from {who}: the caravan was lost on the road, and your share with it."
+      ]
     }
   ]
 }

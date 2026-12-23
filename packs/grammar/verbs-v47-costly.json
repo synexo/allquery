@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 26, #222): costly choices anyone may make: a child sent away to learn a trade, a hard season under a master, coin put into a caravan.",
+  "entries": [
+    { "id": "apprentice", "words": ["apprentice", "send away to learn a trade", "send to learn a trade"], "args": "text",
+      "help": "apprentice <child> (at home: send a child away to learn a trade, for coin; they come home grown)" },
+    { "id": "masterclass", "words": ["study under the master", "study under a master", "take a masterclass", "serve a hard season"], "args": "none",
+      "help": "study under the master (with a teacher of your trade, once per skill, for coin: practice enough for a level)" },
+    { "id": "venture", "words": ["venture", "invest in a caravan", "put coin into a caravan", "invest"], "args": "none",
+      "help": "venture (with a trader at work: coin into a caravan, back more than twice over in two days, or lost)" }
+  ]
+}

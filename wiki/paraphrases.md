@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 196 entries. [All kinds](README.md).
+Kind `paraphrases`: 199 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `paraphrases`: 196 entries. [All kinds](README.md).
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
 | `packs/paraphrases/v47-alms.json` | v47 | 1 | Version 47: paraphrases for giving alms in a town square. |
+| `packs/paraphrases/v47-costly.json` | v47 | 3 | Version 47: paraphrases for the costly choices. |
 | `packs/paraphrases/v47-fight.json` | v47 | 2 | Paraphrases for answering a creature in a fight (version 47). |
 | `packs/paraphrases/v47-guards.json` | v47 | 1 | Version 47: paraphrases for calling the guards as someone of rank. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
@@ -62,6 +63,7 @@ Kind `paraphrases`: 196 entries. [All kinds](README.md).
 | [alias](paraphrases.md#alias) |  | v4 |
 | [alms](paraphrases.md#alms) |  | v47 |
 | [animate](paraphrases.md#animate) |  | v6 |
+| [apprentice](paraphrases.md#apprentice) |  | v47 |
 | [armies](paraphrases.md#armies) |  | v12 |
 | [ask](paraphrases.md#ask) |  | v4 |
 | [assassinate](paraphrases.md#assassinate) |  | v5 |
@@ -166,6 +168,7 @@ Kind `paraphrases`: 196 entries. [All kinds](README.md).
 | [map](paraphrases.md#map) |  | v4 |
 | [march](paraphrases.md#march) |  | v12 |
 | [marry](paraphrases.md#marry) |  | v35 |
+| [masterclass](paraphrases.md#masterclass) |  | v47 |
 | [name](paraphrases.md#name) |  | v4 |
 | [news](paraphrases.md#news) |  | v4 |
 | [offer](paraphrases.md#offer) |  | v5 |
@@ -235,6 +238,7 @@ Kind `paraphrases`: 196 entries. [All kinds](README.md).
 | [unload](paraphrases.md#unload) |  | v13 |
 | [unlock](paraphrases.md#unlock) |  | v4 |
 | [use](paraphrases.md#use) |  | v4 |
+| [venture](paraphrases.md#venture) |  | v47 |
 | [vow](paraphrases.md#vow) |  | v4 |
 | [wait](paraphrases.md#wait) |  | v4 |
 | [war](paraphrases.md#war) |  | v6 |
@@ -330,6 +334,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-bonds.json`).
 
 - **verb**: [animate](verbs.md#animate)
 - **phrases**: make a golem from these stones, animate a stone golem, build a clockwork dog, bring the golem to life, put together a clockwork hound, make a construct
+
+<a id="apprentice"></a>
+
+### apprentice
+
+Since v47. Pack **core** (`packs/paraphrases/v47-costly.json`).
+
+- **verb**: [apprentice](verbs.md#apprentice)
+- **phrases**: send my child to learn a trade, apprentice my child, send the child to a trade, let my child learn a trade away from home, child learn a trade
 
 <a id="armies"></a>
 
@@ -1267,6 +1280,15 @@ Since v35. Pack **core** (`packs/paraphrases/v35-household.json`).
 - **verb**: [marry](verbs.md#marry)
 - **phrases**: will you marry me, ask {person} to be my wife, ask {person} to be my husband, i want to marry {person}, let's get married, propose to {person}
 
+<a id="masterclass"></a>
+
+### masterclass
+
+Since v47. Pack **core** (`packs/paraphrases/v47-costly.json`).
+
+- **verb**: [masterclass](verbs.md#masterclass)
+- **phrases**: learn from the master, train hard under the master, a hard season with the master, pay the master to teach me, study with the master
+
 <a id="name"></a>
 
 ### name
@@ -1887,6 +1909,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [use](verbs.md#use)
 - **phrases**: use the {thing}, cast a spell, apply the {thing}, invoke the {thing}, make use of the {thing}, try the {thing}, operate the {thing}, activate the {thing}
+
+<a id="venture"></a>
+
+### venture
+
+Since v47. Pack **core** (`packs/paraphrases/v47-costly.json`).
+
+- **verb**: [venture](verbs.md#venture)
+- **phrases**: invest my coin, put money into a caravan, invest money with the trader, risk my coin on a caravan, money into the caravan
 
 <a id="vow"></a>
 

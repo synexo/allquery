@@ -67,3 +67,48 @@ describe('version 47: fame changes how strangers meet you (#225)', () => {
     expect(fameHere(c)).toBe(0);
   });
 });
+
+describe('version 47 (#222): costly last choices for wealth and lineage', () => {
+  it('a venture with a trader costs coin now and comes back more than twice over, or is lost, by a draw', async () => {
+    const { COSTLY_V, VENTURE_COIN, VENTURE_BACK, VENTURE_DAYS } = await import('../systems/destiny.js');
+    const { pay, localCurrency, playerAccount } = await import('../engine/economy.js');
+    const { conservation } = await import('../engine/deltas.js');
+    for (const seed of ['venture-1', 'venture-2', 'venture-3', 'venture-4']) {
+      const k = atKeeper(seed);
+      if (!k) continue;
+      const { game, clock, c } = k;
+      if (c.version < COSTLY_V) return;
+      pay(c, 'faucet:test', playerAccount(c.player.id), VENTURE_COIN * 2, localCurrency(c), 'test');
+      expect(text(play(game, ['venture']))).toContain('caravan');
+      expect(text(play(game, ['venture']))).toContain('already');
+      clock.advance(realMsFor((VENTURE_DAYS + 1) * 1440));
+      const back = text(play(game, ['wait']));
+      expect(back).toMatch(/caravan is home|caravan was lost/);
+      expect((c.player as { venture?: unknown }).venture).toBeUndefined();
+      const paid = c.store.log.filter((d) => d.op === 'pay' && (d as { from?: string }).from === 'faucet:venture');
+      expect(paid.length).toBe(/caravan is home/.test(back) ? 1 : 0);
+      if (paid.length) expect((paid[0] as { amount?: number }).amount).toBe(VENTURE_BACK);
+      expect(conservation(c.store.log).problems).toEqual([]);
+      return;
+    }
+    throw new Error('no keeper found');
+  });
+
+  it('a child sent away to learn a trade comes home grown, for coin', async () => {
+    const { COSTLY_V, FOSTER_COIN } = await import('../systems/destiny.js');
+    const { pay, localCurrency, playerAccount } = await import('../engine/economy.js');
+    const { worldDay } = await import('../engine/calendar.js');
+    const { game, clock } = newGame('apprentice-1');
+    play(game, ['look', 'hints off']);
+    const c = ctx(game);
+    if (c.version < COSTLY_V) return;
+    const day = worldDay(c.clock.now());
+    (c.player as { household?: unknown }).household = { spouse: { actor: 'actor:test', name: 'Mara', gen: 0, day, at: c.key() }, children: [{ name: 'Ama', born: day }], home: day };
+    pay(c, 'faucet:test', playerAccount(c.player.id), FOSTER_COIN * 2, localCurrency(c), 'test');
+    expect(text(play(game, ['apprentice ama']))).toContain('send Ama off to learn a trade');
+    clock.advance(realMsFor(2 * 1440));
+    play(game, ['wait']);
+    const h = (c.player as { household?: { children: { grown?: boolean }[] } }).household!;
+    expect(h.children[0]!.grown).toBe(true);
+  });
+});
