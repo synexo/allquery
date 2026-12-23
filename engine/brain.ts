@@ -38,7 +38,10 @@ export type Bot = (s: BotState) => string;
 const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
 /** One of `xs`, chosen with `r`. */
 export const choose = pick;
-export const lastText = (s: BotState, style?: string) => (s.last?.messages ?? []).filter((m) => m.kind === 'text' && (!style || m.style === style)).map((m) => (m as { text: string }).text);
+export const lastText = (s: BotState, style?: string) => (s.last?.messages ?? []).filter((m) => m.kind === 'text' && (!style || m.style === style)).map((m) => (m as { text: string }).text.replace(OTHER_WAYS, ''));
+/** The other ways on offered beside the game's step out of town (engine/next.ts, `menu.or`): the brain sets its own goals,
+ * so it reads past them. */
+const OTHER_WAYS = / Other ways on: .*$/;
 
 /** Follows a heading someone gave ("to the north-east"), or asks for the village now and then. */
 export function headTo(s: BotState, ask: string): string | null {

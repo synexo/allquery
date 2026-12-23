@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import { BOOK_V, unlearned } from '../systems/powers.js';
 import { materialFor, type ArtFormDef } from '../systems/lore.js';
-import { nextHooks } from '../engine/next.js';
+import { asideHooks } from '../engine/next.js';
 import type { GameContext } from '../engine/game.js';
 
 const ctx = (game: unknown) => (game as { ctx: GameContext }).ctx;
@@ -31,10 +31,10 @@ function inSquare(seed: string) {
   }
   throw new Error('no town square found');
 }
-const offers = (c: GameContext) => nextHooks.map((h) => h(c, null)).filter((o) => o).map((o) => o!.cmd);
+const offers = (c: GameContext) => asideHooks.map((h) => h(c)).filter((o) => o).map((o) => o!.cmd);
 
 describe('version 48: books of power are studied, not written over (#259)', () => {
-  it('a grimoire carried is offered to study, in a town, until it has taught what it can', () => {
+  it('a grimoire carried is offered beside the turn\'s offer, in the middle game, until it has taught what it can', () => {
     const { game, c } = inSquare('books-1');
     const id = give(c, 'grimoire');
     expect(offers(c)).not.toContain('learn from grimoire');

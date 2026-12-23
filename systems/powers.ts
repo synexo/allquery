@@ -32,8 +32,7 @@ import { pay, playerAccount, money, worth, localCurrency } from '../engine/econo
 /** Version 29: a coin from the purse can be offered at a shrine. */
 export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
-import { nextHooks, NEXT_V, HELP_TAP_V, MIDDLE_TURNS, call } from '../engine/next.js';
-import { phraseOf } from '../engine/life.js';
+import { nextHooks, asideHooks, NEXT_V, HELP_TAP_V, MIDDLE_TURNS, call } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NOT_YET = 'Nothing happens.';
@@ -454,16 +453,12 @@ export function unlearned(c: GameContext, o: Thing): SpellDef | undefined {
   const known = new Set(spellsOf(c).map((s) => s.id));
   return c.registry.at<SpellDef>('spells', POWERS_V).find((s) => s.power === K.teaches && !known.has(s.id));
 }
-nextHooks.push((c) => {
-  // in the middle game, somewhere settled enough to sit for hours over a book (a town, by light), and a kind of book
-  // pored over in vain isn't pressed again for a long while
+asideHooks.push((c) => {
+  // in the middle game, by light, beside whatever else is offered (never in its place), and a kind of book pored over in
+  // vain isn't offered again for a long while
   if (c.version < BOOK_V || c.player.turn < MIDDLE_TURNS || c.lightHere() === 'dark') return null;
-  const [x, y, z] = c.pos();
-  if (z !== 0 || !c.world.room(x, y, 0).settlement) return null;
   const o = c.inventory().find((t) => !!unlearned(c, t) && c.player.turn - (pored(c)[t.kind] ?? -Infinity) >= BOOK_AGAIN);
-  if (!o) return null;
-  const cmd = 'learn from ' + call(c, o);
-  return { cmd, say: (phraseOf(c, 'book.study') ?? '').replace('{book}', an(o.name)) + ' You could try: ' + cmd + '.' };
+  return o ? { cmd: 'learn from ' + call(c, o) } : null;
 });
 
 // version 33: at a shrine, praying is a natural next move (engine/next.ts)

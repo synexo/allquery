@@ -18,6 +18,7 @@
  * an adventurer (it offers no fight but an easy hunt of a creature), and it points only at places the index names, as
  * the guide does.
  */
+import { realMsFor } from './clock.js';
 import { BRIEF_V, followHooks, walkHooks, wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
@@ -100,6 +101,9 @@ export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
  * anything to look at or any sight to walk to, in the middle game (MIDDLE_TURNS on). Must read only. */
 export const EARN_V = 47;
 export const earnHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 48 (#219, #259): steps only ever offered beside the turn's offer, among the other ways on, never as the offer
+ * itself (a book of power to learn from). A hook must only read. */
+export const asideHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 43 (systems/quests.ts): a thing carried that a job is waiting for (a stolen heirloom brought back, the meat
  * asked for) is never offered to eat or sell (round 17: quest meat was offered to eat beside the one who asked for it).
  * A hook must only read, and says false in games before its version. */
@@ -417,8 +421,9 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   const toward = !say && c.version >= WHY_V && o.to && /^go /.test(o.cmd) ? phrase(c, 'next.toward') : undefined;
   const text = say || (toward ? fill(toward, { cmd: o.cmd + (o.note ? ' (' + o.note + ')' : ''), place: o.to! }) : fill(ph, { cmd: o.cmd + (o.note ? ' (' + o.note + ')' : '') }));
   // version 44 (issue #67): in town, other kinds of next step beside it
-  const alts = o.keep ? [] : choices(c, last, o), or = alts.length ? phrase(c, 'next.or') : undefined;
-  const more = or ? ' ' + fill(or, { cmd: alts.map((a) => a.cmd + (a.note ? ' (' + a.note + ')' : '')).join(', or ') }) : '';
+  const agenda = c.version >= AGENDA_V && !inTownNow(c);
+  const alts = o.keep ? [] : agenda ? (turning(c, o) ? untouched(c, () => choices(c, last, o)) : []) : choices(c, last, o), or = alts.length ? phrase(c, agenda ? 'menu.or' : 'next.or') : undefined;
+  const more = or ? ' ' + fill(or, { cmd: alts.map((a) => a.cmd + ((n) => n ? ' (' + n + ')' : '')(c.version >= AGENDA_V ? stakeOf(c, a) : a.note)).join(', or ') }) : '';
   out.push({ t: 'suggest', s: text + more, opts: [o.cmd, ...(or ? alts.map((a) => a.cmd) : [])] });
 }
 
@@ -500,9 +505,15 @@ function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
  * job, a lesson, a trouble's way), so the player has a real choice. A walk and a travel are one kind. Reads only. */
 export const CHOICE_V = 45, CHOICES = 2;
 const kindOf = (cmd: string) => /^(?:go|travel to) /.test(cmd) ? 'walk' : cmd.split(' ')[0]!;
+/** Version 48 (issue #219): out of town too, in the middle game, the offer comes with other kinds of step beside it, each
+ * with a few words on what it is for (`stakeOf`). Only beside the game's own offer, never beside a system's line, and the
+ * other steps are never noted as offered, so what is offered next doesn't change (both swung tap-only runs and the
+ * adventurer's brain when tried at v47). */
+export const AGENDA_V = 48;
 function choices(c: GameContext, last: Intent | null, first: Offer): Offer[] {
   const [x, y, z] = c.pos();
-  if (c.version < CHOICE_V || z !== 0 || !c.world.room(x, y, z).settlement || c.lightHere() === 'dark' || c.player.ended) return [];
+  const out48 = c.version >= AGENDA_V && middle(c);
+  if (c.version < CHOICE_V || z !== 0 || !(c.world.room(x, y, z).settlement || out48) || c.lightHere() === 'dark' || c.player.ended) return [];
   const kinds = new Set([kindOf(first.cmd)]), out: Offer[] = [];
   const add = (o: Offer | null | undefined) => {
     if (out.length >= CHOICES || !acceptable(c, o) || o.cmd === first.cmd || kinds.has(kindOf(o.cmd))) return;
@@ -510,10 +521,52 @@ function choices(c: GameContext, last: Intent | null, first: Offer): Offer[] {
   };
   const a = c.actorHere();
   if (a && !(c.player.talked ?? []).includes(a.id)) add({ cmd: 'talk to ' + a.name.split(/[ ,]/)[0]!.toLowerCase() });
+  if (c.version >= AGENDA_V) for (const h of asideHooks) add(h(c));
   for (const h of readyHooks) add(h(c));
   for (const h of nextHooks) add(h(c, last));
+  // version 48 (#219): a way to earn is one of the kinds of step
+  if (c.version >= AGENDA_V && middle(c)) for (const h of earnHooks) add(h(c));
   add(towardSomewhere(c));
   return out;
+}
+/** Version 48 (#219): looking for the other steps leaves the player as they were (some hooks keep notes as they look,
+ * and a note kept for a step not taken changed what was offered next). */
+/** Out of town the other ways on come at turning points only: the first turn of a day, or once `AGENDA_GAP` turns have
+ * gone by without them, and never beside a step on a way already chosen (a walk needs no question). Looking for them is
+ * as dear as the turn's own offer, so this keeps long walks quick. */
+export const AGENDA_GAP = 12;
+function turning(c: GameContext, o: Offer): boolean {
+  if (/^go /.test(o.cmd) || !middle(c)) return false;
+  const p = c.player as { agenda?: [number, number] }, now = c.player.turn ?? 0, day = Math.floor(c.clock.now() / realMsFor(1440));
+  const [at, d] = p.agenda ?? [-1e9, -1];
+  if (day === d && now - at < AGENDA_GAP) return false;
+  p.agenda = [now, day];
+  return true;
+}
+const inTownNow = (c: GameContext) => { const [x, y, z] = c.pos(); return z === 0 && !!c.world.room(x, y, z).settlement; };
+function untouched<T>(c: GameContext, f: () => T): T {
+  const kept = JSON.stringify(c.player);
+  try { return f(); } finally { restore(c.player as unknown as Record<string, unknown>, JSON.parse(kept) as Record<string, unknown>); }
+}
+/** Puts an object back as it was, in place, so anything holding a part of it still holds the same part. */
+function restore(to: Record<string, unknown> | unknown[], from: Record<string, unknown> | unknown[]): void {
+  const t = to as Record<string, unknown>, f = from as Record<string, unknown>;
+  if (Array.isArray(to) && Array.isArray(from)) to.length = from.length;
+  else for (const k of Object.keys(t)) if (!(k in f)) delete t[k];
+  for (const k of Object.keys(f)) {
+    const a = t[k], b = f[k];
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) restore(a as Record<string, unknown>, b as Record<string, unknown>);
+    else t[k] = b;
+  }
+}
+/** Version 48 (#219): a few words on what a step beside the offer is for: its own note (a risk, a cost), where it leads,
+ * or what its kind of step gets you (`menu.<verb>`). */
+function stakeOf(c: GameContext, o: Offer): string | undefined {
+  if (o.note) return o.note;
+  // a journey names its place already, so it says what kind of place: a job's, a town, a sight, a way below
+  if (/^travel /.test(o.cmd)) return o.about ? phrase(c, 'menu.at.' + o.about.split(':')[0]!) : /\bwork\b/.test(o.say ?? '') ? phrase(c, 'menu.work') : undefined;
+  if (o.to) return fill(phrase(c, 'menu.toward') ?? 'toward {place}', { place: o.to });
+  return phrase(c, 'menu.' + o.cmd.split(' ')[0]!);
 }
 /** Version 47: what the turn's offers say. */
 export const MENU_V = 47;
