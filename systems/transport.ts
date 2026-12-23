@@ -33,7 +33,7 @@ import { fill, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
-import { call, DIRE_V, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
+import { call, DIRE_V, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 import { needOf } from './quests.js';
 
@@ -266,13 +266,10 @@ function worthTaking(c: GameContext, o: Thing): boolean {
 export const FIND_WORTH = 5;
 
 
-/** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
- * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
- * or the dark. Each step is an ordinary move (its hooks and dangers all apply); only the description is kept for the end. */
-function walk(c: GameContext, i: Intent): Line[] {
-  if (c.pos()[2] !== 0) return say('Not from under the ground. Go one way at a time here.');
+/** Where `travel to <text>` would walk, and every place it could (reads only). */
+function walkTarget(c: GameContext, text: string): { t?: { name: string; at: string }; all: { name: string; at: string }[]; around?: string } {
   const [x0, y0] = c.pos();
-  const words = i.text.toLowerCase().replace(/^to\s+/, '').replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  const words = text.toLowerCase().replace(/^to\s+/, '').replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   // version 47 (#239): "travel to X around the wolf" carries on round the creature the journey last stopped for (X is a
   // word of the journey's place; the words after "around" name the creature)
   const around = c.version >= JOURNEY_V && words.includes('around') && c.player.journey ? (words.splice(0), c.player.journey.avoid) : undefined;
@@ -288,6 +285,16 @@ function walk(c: GameContext, i: Intent): Line[] {
   const jn = journey0(c);
   if (jn && !all.some((e) => e.at === jn.to)) all.push({ name: jn.name!, at: jn.to });
   const t = around ? all.find((e) => e.at === c.player.journey!.to) : words.length ? (c.version >= WHOLE_PLACE_V ? all.find((e) => whole(e.name)) : undefined) ?? all.find((e) => fits(e.name)) : ways[0];
+  return { t, all, around };
+}
+
+/** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
+ * and stops early when something is worth stopping for: a person, a creature, a town, something that happened on the way,
+ * or the dark. Each step is an ordinary move (its hooks and dangers all apply); only the description is kept for the end. */
+function walk(c: GameContext, i: Intent): Line[] {
+  if (c.pos()[2] !== 0) return say('Not from under the ground. Go one way at a time here.');
+  const [x0, y0] = c.pos();
+  const { t, all, around } = walkTarget(c, i.text);
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
   const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [];
@@ -465,6 +472,20 @@ function darkWay(c: GameContext): Line[] {
   }
   return [{ t: 'suggest', s: ph.replace('{town}', t.name), opts: ['travel to ' + t.name.toLowerCase()] }];
 }
+/** Version 47 (issue #205): would `travel to <text>` stop before its first step, for a creature just ahead that it stops
+ * for? Then it isn't offered (power walked into the same stop for a wild boar or a clockwork hound 34 times in a run).
+ * A journey round the creature (#239) is still offered. */
+haltHooks.push((c, cmd) => {
+  const m = /^travel (.+)$/.exec(cmd);
+  if (!m || c.pos()[2] !== 0 || / around /.test(cmd)) return false;
+  const { t } = walkTarget(c, m[1]!);
+  if (!t) return false;
+  const [tx, ty] = t.at.split(',').map(Number) as [number, number];
+  const dir = routeStep(c, tx, ty), next = dir ? c.world.exits(...c.pos())[dir]?.to : undefined;
+  if (!next || (next[0] === tx && next[1] === ty)) return false;
+  return c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k));
+});
+
 // version 33: out in the dark with nothing to light, the tap is the way to a lit town you know (rather than a step into the dark)
 nextHooks.push((c) => {
   if (c.version < NEXT_V || c.pos()[2] !== 0 || c.world.room(...c.pos()).settlement || c.lightHere() !== 'dark') return null;

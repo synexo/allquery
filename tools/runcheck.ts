@@ -137,7 +137,9 @@ export function checkRun(turns: Turn[]): Finding[] {
     for (const l of sug) {
       const tap = tapsOf(l)[0] ?? '', go = /^go (\w+)$/.exec(tap)?.[1];
       const said = /\bis (?:to the |)(north(?:east|west)?|south(?:east|west)?|east|west|up|down)\b/.exec(l.replace(/\s\s\[.*$/, ''))?.[1];
-      if (go && said && DIRS.includes(go) && said !== go) { const k = 'says ' + said + ', taps go ' + go; (wrong.get(k) ?? wrong.set(k, []).get(k)!).push(t.n); }
+      // (a diagonal that holds the step, "southeast" and go east, is the way; so is a line that says why it turns aside)
+      const why = /\bgoes (?:north|south|east|west) from here\b|\baround\b/.test(l);
+      if (go && said && DIRS.includes(go) && said !== go && !said.includes(go) && !why) { const k = 'says ' + said + ', taps go ' + go; (wrong.get(k) ?? wrong.set(k, []).get(k)!).push(t.n); }
     }
   }
   for (const [k, ns] of clash) out.push({ kind: 'clashing advice', from: ns[0]!, to: ns[ns.length - 1]!, count: ns.length, what: k });

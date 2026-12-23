@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}).",
+  "entries": [
+    { "id": "next.work", "options": ["{who} takes on hands by the day, and you haven't worked today. You could try: work, for a day's wage."] },
+    { "id": "next.work.town", "options": ["There is work by the day in {town}, to the {dir}, and you haven't worked today. You could try: {cmd}."] },
+    { "id": "next.job", "options": ["{who} has a job going nearby that would pay."] }
+  ]
+}

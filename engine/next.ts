@@ -27,7 +27,7 @@ import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { gear } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
-import { GIVE_UP, ROUTE_V, routeStep } from './route.js';
+import { GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
@@ -81,7 +81,23 @@ export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[
 export const READY_V = 37;
 /** Version 44: anything that says a weapon should stay slung here (a town's law), so it isn't offered in passing. Must only read. */
 export const holsterHooks: ((c: GameContext) => boolean)[] = [];
+/** Version 47: would this walk (a `travel to`) stop here before its first step? Then it isn't offered. Must only read. */
+export const haltHooks: ((c: GameContext, cmd: string) => boolean)[] = [];
+const haltSeen = new WeakMap<object, { turn: number; at: string; got: Map<string, boolean> }>();
+/** A walk offered from here that would stop at once (from SHUT_V), worked out once a turn. */
+function halts(c: GameContext, cmd: string): boolean {
+  if (c.version < SHUT_V || !/^travel to /.test(cmd)) return false;
+  let h = haltSeen.get(c.player);
+  if (!h || h.turn !== c.player.turn || h.at !== c.key()) haltSeen.set(c.player, h = { turn: c.player.turn, at: c.key(), got: new Map() });
+  let v = h.got.get(cmd);
+  if (v === undefined) h.got.set(cmd, v = haltHooks.some((f) => f(c, cmd)));
+  return v;
+}
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 47 (issue #213): a way to earn here and now (a day's work going, someone in town hiring), offered before
+ * anything to look at or any sight to walk to, in the middle game (MIDDLE_TURNS on). Must read only. */
+export const EARN_V = 47;
+export const earnHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 43 (systems/quests.ts): a thing carried that a job is waiting for (a stolen heirloom brought back, the meat
  * asked for) is never offered to eat or sell (round 17: quest meat was offered to eat beside the one who asked for it).
  * A hook must only read, and says false in games before its version. */
@@ -163,6 +179,12 @@ function noteFailed(c: GameContext, out: Line[]): void {
   // hundreds of turns because its taps were never known as offers)
   if (!b || !cmd || /^go /.test(cmd) || !((c.player.offered ?? []).slice(-3).includes('+' + cmd) || c.version >= ROUTE_V && (c.player.shown ?? []).includes(cmd))) return;
   const said = out.filter((l) => typeof l.s === 'string').map((l) => l.s as string);
+  // version 47 (issue #205): a walk that stopped here, for something ahead or with no way on, isn't offered again from here
+  // for a while: tapped again, it would stop on the same spot (a sabre cat ahead stopped one travel 30 times)
+  if (c.version >= SHUT_V && /^travel to /.test(cmd) && (c.key() === b.at || said.some((x) => /^You stop: (?:.+ is just ahead\b|it is too dark)/.test(x)))) {
+    const s = c.player.stuck, now = c.player.turn ?? 0, keep = s && s[0] === c.key() && now - s[2] <= STUCK_TURNS ? s[1] : [];
+    c.player.stuck = [c.key(), [...new Set([...keep, cmd])], now];
+  }
   // (version 40: or a travel that left the player where they stood, whatever stopped it: round 15 tapped a travel a
   // quarantine guard turned back 283 times)
   const stuck = /^travel to /.test(cmd) && (said.some((s) => /The way on isn't clear from here|too dark to see the way on/.test(s)) || (c.version >= FLOW_V && c.key() === b.at));
@@ -187,8 +209,12 @@ function noteLoop(c: GameContext): void {
   for (const cmd of new Set(cmds)) for (let i = 0; i < FAILS; i++) f.push([cmd, now]);
   while (f.length > 40) f.shift();
 }
-/** Offered and tried twice lately to no effect (version 38). */
-export const failed = (c: GameContext, cmd: string) => c.version >= DIRE_V && (c.player.failed ?? []).filter(([x, t]) => x === cmd && (c.player.turn ?? 0) - t <= FAIL_TURNS).length >= FAILS;
+/** Offered and tried twice lately to no effect (version 38); from SHUT_V, or a walk that stopped here for something ahead
+ * (or went nowhere) in the last STUCK_TURNS turns, while the player still stands here. */
+export const failed = (c: GameContext, cmd: string) => c.version >= DIRE_V && ((c.player.failed ?? []).filter(([x, t]) => x === cmd && (c.player.turn ?? 0) - t <= FAIL_TURNS).length >= FAILS || stuckHere(c, cmd));
+/** Version 47 (issue #205): turns a walk that stopped here is not offered again from here. */
+export const STUCK_TURNS = 12;
+const stuckHere = (c: GameContext, cmd: string) => { const s = c.player.stuck; return c.version >= SHUT_V && !!s && s[0] === c.key() && (c.player.turn ?? 0) - s[2] <= STUCK_TURNS && s[1].includes(cmd); };
 
 const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
 const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish', 'destiny']);
@@ -239,6 +265,7 @@ function noteOffered(c: GameContext, cmd: string): void {
 /** Add a tap to the turn when it has none. */
 export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
   offer(c, last, out);
+  if (c.version >= MENU_V) for (const l of out) turnAside(c, l);
   if (c.version < ROUTE_V || !c.player.pos) return;
   // version 44: what was offered, from every line, so a tap that did nothing is known next turn
   c.player.shown = [...new Set(out.flatMap((l) => l.opts ?? []))].slice(0, 12);
@@ -275,11 +302,11 @@ function dropFailed(c: GameContext, out: Line[]): void {
   for (let i = out.length - 1; i >= 0; i--) {
     const l = out[i]!;
     if (!l.opts?.length) continue;
-    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !shutStep(c, o) && !(to && unsafe(c, to, DEADLY)); });
+    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !shutStep(c, o) && !halts(c, o) && !(to && unsafe(c, to, DEADLY)); });
     if (keep.length === l.opts.length) continue;
     if (keep.length) {
       // the sentence said the taps taken off too: say just the one left
-      if (l.t === 'suggest' && typeof l.s === 'string' && keep.length === 1) { const to = /, toward ([^,.]+)/.exec(l.s)?.[1]; l.s = fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: keep[0]! + (to ? ', toward ' + to : '') }); }
+      if (l.t === 'suggest' && typeof l.s === 'string' && keep.length === 1) { const to = /, toward ([^,.]+)/.exec(l.s)?.[1]; l.s = fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: keep[0]! + (to && !(c.version >= MENU_V && keep[0]!.toLowerCase().includes(to.toLowerCase())) ? ', toward ' + to : '') }); }
       l.opts = keep;
     } else if (l.t === 'suggest') out.splice(i, 1);
     else delete l.opts;
@@ -345,7 +372,7 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
     // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
     // forth into scorched ground on the way to a trouble)
-    if (cmd && fitsFoe(foe, cmd) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    if (cmd && fitsFoe(foe, cmd) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
   }
   const p = pick(c, last);
   // version 44: with something at you and no fight or way out offered, the way out
@@ -441,7 +468,7 @@ function intoHazard(c: GameContext, cmd: string): boolean {
 
 /** An offer that may be made now: it parses, isn't stale, failed, a bounce or a step into harm. */
 function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
-  return !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
+  return !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
     // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
     && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)));
 }
@@ -464,6 +491,19 @@ function choices(c: GameContext, last: Intent | null, first: Offer): Offer[] {
   for (const h of nextHooks) add(h(c, last));
   add(towardSomewhere(c));
   return out;
+}
+/** Version 47: what the turn's offers say. */
+export const MENU_V = 47;
+/** Version 47 (issue #208): a suggestion whose words put a place one way ("Naenmi is to the north") and whose step goes
+ * another says the way there turns aside, so the step reads as the way and not a slip. */
+function turnAside(c: GameContext, l: Line): void {
+  if (l.t !== 'suggest' || typeof l.s !== 'string' || !l.opts?.length) return;
+  const go = /^go (north|south|east|west)$/.exec(l.opts[0]!)?.[1];
+  if (!go || /\bgoes (?:north|south|east|west)\b|\baround\b|\bthe way round\b/.test(l.s)) return;
+  const m = /([^.]*?\b(?:is|are|lies|lie)\b[^.]*?\bto the (north(?:east|west)?|south(?:east|west)?|east|west)\b[^.]*?)\./.exec(l.s);
+  if (!m || m[2]!.includes(go)) return;
+  const ph = phrase(c, 'route.turn');
+  if (ph) l.s = l.s.slice(0, m.index) + m[1] + fill(ph, { dir: go }) + '.' + l.s.slice(m.index + m[0].length);
 }
 
 function pick(c: GameContext, last: Intent | null): Offer | null {
@@ -514,6 +554,12 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
     if (ok(o)) return o;
   }
   for (const h of nextHooks) { const o = h(c, last); if (ok(o)) return o; }
+  // version 47: a way to earn comes before anything to look at or a sight (round 26: between jobs, a wealth run walked to
+  // shrines and cabins for 540 turns and earned 78 coin)
+  // (the sight is looked for first all the same: looking teaches the player the place, earning or not)
+  const towardNow = () => c.pos()[2] === 0 && c.lightHere(true) === 'dark' || led(c) ? null : towardSomewhere(c);
+  // (only when an earn hook offers something: a search for a sight every turn made tap-only runs three times as slow)
+  if (c.version >= EARN_V && !dark && middle(c)) for (const h of earnHooks) { const o = h(c); if (ok(o)) { towardNow(); return o; } }
   // 3. something here
   const seen = (c.player.looked ??= []);
   if (!dark) {
@@ -524,7 +570,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   }
   // 4. toward somewhere more interesting
   // (after dark with no light of your own, a sight is for the morning: not a walk out into the dark)
-  const toward = c.pos()[2] === 0 && c.lightHere(true) === 'dark' || led(c) ? null : towardSomewhere(c);
+  const toward = towardNow();
   if (ok(toward)) return toward;
   // 5. a way not walked yet, else any open way
   return wander(c);
@@ -646,7 +692,9 @@ export function offerToward(c: GameContext, e: { id: string; name: string; x: nu
   if (d >= 3 && walkable(c, { ...e, d }) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) return { cmd: tcmd, about: e.id, to: e.name, say: why + ' You could try: ' + tcmd + '.' };
   const dir = way(c, e.x - x, e.y - y);
   if (!dir) return null;
-  return { cmd: 'go ' + dir, about: e.id, to: e.name, say: why + ' It lies to the ' + compass(e.x - x, e.y - y) + '. You could try: go ' + dir + '.' };
+  // version 47: a step that isn't the way they lie says why (the way goes round), not "It lies to the west. go south"
+  const round = c.version >= EARN_V ? roundWhy(c, e.name, e.x, e.y, dir.charAt(0)) : null;
+  return { cmd: 'go ' + dir, about: e.id, to: e.name, say: why + (round ? ' ' + round : ' It lies to the ' + compass(e.x - x, e.y - y) + '.') + ' You could try: go ' + dir + '.' };
 }
 
 /** The open way that leads most toward (dx, dy), or null when every way is shut. */
@@ -704,7 +752,7 @@ function newFace(c: GameContext, x: number, y: number): string | undefined {
 /** Version 34: the most rooms a walk on foot looks for places to go (transport's WALK_REACH; engine can't import systems). */
 const WALK_REACH = 24;
 /** Version 34: a known place that travel to will walk toward from here (near enough, known, and a way sets off toward it). */
-function walkable(c: GameContext, e: { id: string; x: number; y: number; d: number }): boolean {
+export function walkable(c: GameContext, e: { id: string; x: number; y: number; d: number }): boolean {
   const [x, y, z] = c.pos();
   // (a walk looks for places in this region and the next ones only, as travel to does)
   return z === 0 && e.d <= WALK_REACH && c.world.places.near(x, y, 1).some((p) => p.id === e.id) && (!!c.player.known?.[e.id] || !!c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists && !!wayFor(c.version, c.world, x, y, z, e.x, e.y);

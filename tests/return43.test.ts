@@ -65,7 +65,7 @@ describe('version 43: back to the one who asked', () => {
       const look = lines(game, 'look');
       const first = a.name.split(/[ ,]/)[0]!;
       if (v >= RETURN_V) {
-        expect(log).toContain('You have ' + it.name);
+        expect(log).toContain('You have the ' + it.name);
         expect(text(look)).toContain(first + '\'s home');
         expect(text(look)).not.toContain(first + '\'s trouble');
       }

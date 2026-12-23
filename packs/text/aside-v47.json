@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes).",
+  "entries": [
+    {
+      "id": "route.turn",
+      "options": [
+        ", but the way there goes {dir} from here"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks } from '../engine/next.js';
+import { call, DIRE_V, earnHooks, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -780,7 +780,10 @@ function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] 
   const last = (c.player.recent ?? []).slice(-1)[0] ?? '';
   // (version 47: nor the journey again just after it stopped short: the step on, to meet what stopped it)
   const stopped = c.version >= STOPPED_V && last === 'travel to ' + who.toLowerCase();
-  const stepping = /^go /.test(last) || stopped;
+  // (version 47: one step on after a journey stopped short is enough: then the journey is offered again, so a tapper isn't
+  // walked the rest of the way a room at a time)
+  const onward = c.version >= EARN_V && /^go /.test(last) && (c.player.recent ?? []).slice(-2)[0] === 'travel to ' + who.toLowerCase();
+  const stepping = /^go /.test(last) && !onward || stopped;
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
     return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
@@ -881,7 +884,7 @@ function quests(c: GameContext): Line[] {
     if (q.type === 'guard') s += ' Stand watch by their home: ' + Math.max(0, (q.turns ?? 30) - (q.progress ?? 0)) + ' turns more.';
     if (q.type === 'negotiate') s += (q.progress ?? 0) >= 1 ? ' Agreed; go back and tell them.' : ' Talk terms with ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
     // version 43: what was asked for is in your pack, or lies where you dropped it
-    if (inHand(c, q)) s = cap(N.word) + ', for ' + q.actorName + '. You have ' + inHand(c, q)!.name + '; take it to them, ' + where(c, c.key(), q.home) + '.';
+    if (inHand(c, q)) s = cap(N.word) + ', for ' + q.actorName + '. You have ' + (c.version >= EARN_V ? 'the ' : '') + inHand(c, q)!.name + '; take it to them, ' + where(c, c.key(), q.home) + '.';
     else { const d = dropped(c, q); if (d) s += ' You dropped ' + d.o.name + ' ' + where(c, c.key(), d.at).replace(/^right here$/, 'here') + '.'; }
     if (q.type === 'smuggle') s += ' Get the parcel to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + ', past the guards.';
     // version 44: and how long it has left
@@ -1416,6 +1419,11 @@ nextHooks.push((c) => {
   if (Number(w.at.split(',')[2]) < 0 && !lampIn(c)) return null;
   // version 34: and out in the dark of night too (a walk there stops at once); a lit town's own streets are fine
   if (c.version >= TRAVEL_V && nightOut(c, w.at)) return null;
+  // version 47: a trouble below whose way in is here is gone down to, not walked to (a walk here goes nowhere)
+  if (c.version >= EARN_V && Number(w.at.split(',')[2]) < 0 && c.pos()[2] === 0) {
+    const [tx, ty] = xyz(w.at), D = c.world.dungeons.inRegion(...c.world.regionCoords(tx, ty));
+    if (D && D.x + ',' + D.y + ',0' === c.key() && c.world.exits(...c.pos()).d?.to) return { cmd: 'go down', keep: true, say: cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: go down.' };
+  }
   // version 46: in the dark, the one walking with you lights the way, and the offer says so
   const lit = c.version >= LED_V && followers(c) && c.pos()[2] === 0 && !lampIn(c) && ['dusk', 'night'].includes(c.phase())
     ? phraseOf(c, 'follow.night', { who: (c.player.quests ?? []).find((q) => q.state === 'open' && q.following && q.who)!.who! }) + ' ' : '';
@@ -1617,3 +1625,14 @@ function rifle(c: GameContext): Line[] {
   c.transfer(id, c.key(), c.invKey);
   return [{ t: 'text', s: phraseOf(c, town ? 'situation.ledger' : 'situation.ledger.none', { them: them(C), town }) }];
 }
+// version 47 (issue #213): with nothing taken on, the way to someone near who has work that pays, before any sight
+earnHooks.push((c) => {
+  if (c.version < EARN_V || c.pos()[2] !== 0 || mine(c).some((q) => q.state === 'open')) return null;
+  const o = needNear(c, c.key());
+  if (!o) return null;
+  const [x, y] = xyz(keyOf(o.a)), [hx, hy] = xyz(c.key());
+  const t = offerToward(c, { id: 'person:' + o.a.id, name: o.name, x, y, type: 'person' }, phraseOf(c, 'next.job', { who: o.name.split(/[ ,]/)[0]! }));
+  // (a journey there, or a step when they are close: never step after step toward someone far off, which tap-only runs
+  // walked a room at a time)
+  return t && /^go /.test(t.cmd) && Math.abs(x - hx) + Math.abs(y - hy) >= 3 ? null : t;
+});

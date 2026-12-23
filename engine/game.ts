@@ -52,6 +52,11 @@ export const GRAMMAR_V = 45;
 export const BRIEF_V = 45, BRIEF_TURNS = 30;
 /** Systems whose words about a place are ambient: said once in a while, not on every step. */
 const ECHOED = new Set(['society', 'ecology']);
+/** Version 47 (issue #227): a line about the area (a power that won't answer here, news of a fleet in the sky, a custom)
+ * is said on coming into the area and on a look; while it goes on being true it stays quiet, and it comes again only
+ * after AWAY_TURNS turns without it ("Fire behaves oddly here" was said 666 times in one run). Powers' words join. */
+export const PLACE_V = 47, AWAY_TURNS = 60;
+const ECHOED_47 = new Set([...ECHOED, 'powers']);
 
 /** Version 44 (issue #116): small agreements mended in what is said: "the standing stones lie", "1 Tebin sovereign",
  * "a ladder leads down", "a raider has set up", "there is a basket of greens", "there are some berries". */
@@ -66,6 +71,19 @@ export function agree(s: string): string {
     .replace(/\b(An? (?:[a-z-]+ )*[a-z-]+) have set up\b/g, '$1 has set up')
     .replace(/\bThere are ([a-z]+[^s]) of\b/g, (_m, w: string) => 'There is ' + an(w) + ' of')
     .replace(/\b([Tt]here) is (some|a|an) ((?:[a-z-]+ )*[a-z-]*[^s's]s) (here|lying)\b/g, '$1 are some $3 $4');
+}
+/** Version 47 (issue #211): more agreements: "an alderman", "some glittering shards", "a rad rat has set up", "they
+ * could be useful" of something plural, "some silver driftwood". */
+export const AGREE_V = 47;
+const PLURAL = 'shards|pills|berries|beans|seeds|nuts|leaves|scraps|coins|rags|bones|feathers|shells|herbs|mushrooms|roots|petals|beads|grains|crumbs|filings|embers';
+const MASS = 'driftwood|firewood|kindling|deadwood';
+export function agree47(s: string): string {
+  return s
+    .replace(new RegExp('\\b([Aa])n? ((?:(?!of\\b|and\\b|with\\b)[a-z-]+ ){0,3}(?:' + PLURAL + '))\\b', 'g'), (_m, a: string, w: string) => (a === 'A' ? 'Some ' : 'some ') + w)
+    .replace(new RegExp('\\b([Aa])n? ((?:(?!of\\b|and\\b|with\\b)[a-z-]+ ){0,3}(?:' + MASS + '))\\b', 'g'), (_m, a: string, w: string) => (a === 'A' ? 'Some ' : 'some ') + w)
+    .replace(/\b([Aa]) ((?:a|e|i|o)[a-z]+)\b/g, (m, a: string, w: string) => (/^one|^once/.test(w) ? m : a + 'n ' + w))
+    .replace(/\b(an? (?:[a-z-]+ )*[a-z-]+) have set up\b/g, '$1 has set up')
+    .replace(/\b(There are some [^,.]+? (?:here|lying)[^,.]*), and it could be useful\b/g, '$1, and they could be useful');
 }
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
@@ -152,6 +170,8 @@ export interface Player extends Life {
   dire?: string[];
   /** Version 33: ways from a room that refused a step just now (first letters of directions). */
   shut?: [string, string[]];
+  /** Version 47: walks (their commands) that stopped in this room, and when. */
+  stuck?: [string, string[], number];
   /** Version 32: the world day this player last worked for a wage (one day's work a day). */
   workedOn?: number;
   /** Version 35: the world day this player last made a work of art (one a day). */
@@ -619,7 +639,7 @@ export function createGame(save: Save, opts: GameOptions) {
     // so the place itself reads in a glance on a phone
     const added: string[] = [];
     ctx.looking = full;
-    if (version >= 3 && !brief) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (!full && ECHOED.has(sys.id) && echoed(s)) continue; if (version >= PARA_V) added.push(s); else text += ' ' + s; }
+    if (version >= 3 && !brief) for (const sys of opts.systems) for (const s of sys.describe?.(ctx) ?? []) { if (hush(sys.id, s, full)) continue; if (version >= PARA_V) added.push(s); else text += ' ' + s; }
     if (!brief) L.push({ t: 'text', s: text });
     if (added.length && !brief) { const a = version >= FIT_V ? fitted(added.join(' '), rm) : added.join(' '); if (a) L.push({ t: 'text', s: a }); }
     const dark = lightHere() === 'dark';
@@ -651,7 +671,7 @@ export function createGame(save: Save, opts: GameOptions) {
       if (fixed.length && !brief) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
       for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); if (c.length || full || version < ECHO_V) L.push({ t: 'dim', s: (version >= GRAVE_V && ownGrave(ctx, o) ? 'In your grave' : 'In the ' + o.name) + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
     }
-    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []).filter((l) => full || !ECHOED.has(sys.id) || l.t !== 'dim' || typeof l.s !== 'string' || !echoed(l.s)));
+    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []).filter((l) => l.t !== 'dim' || typeof l.s !== 'string' || !hush(sys.id, l.s, full)));
     for (const c of store.carvings(k)) L.push({ t: 'dim', s: 'Carved here: "' + c.text + '"' + (c.by === player.id ? ' (your carving)' : '') });
     const ex = W.exits(x, y, z);
     q('exits(room ' + k + ')');
@@ -669,11 +689,23 @@ export function createGame(save: Save, opts: GameOptions) {
   function echoed(s: string): boolean {
     if (version < ECHO_V) return false;
     const h = h32(s, 0).toString(36), now = player.turn, e = (player.echo ??= []);
-    const i = e.findIndex(([x]) => x === h);
-    if (i >= 0 && now - e[i]![1] < ECHO_TURNS) return true;
+    const i = e.findIndex(([x]) => x === h), gap = version >= PLACE_V ? AWAY_TURNS : ECHO_TURNS;
+    if (i >= 0 && now - e[i]![1] < gap) {
+      // version 47: still true here, so still quiet: the line is noted as seen now, and comes again only after a while away
+      if (version >= PLACE_V) { e.splice(i, 1); e.push([h, now]); }
+      return true;
+    }
     if (i >= 0) e.splice(i, 1);
     e.push([h, now]);
-    while (e.length > 40 || (e.length && now - e[0]![1] >= ECHO_TURNS)) e.shift();
+    while (e.length > 40 || (e.length && now - e[0]![1] >= gap)) e.shift();
+    return false;
+  }
+
+  /** Leave out this system's words about the place, said lately? A look says them all, and from PLACE_V notes them as said. */
+  function hush(sys: string, s: string, full: boolean): boolean {
+    if (!(version >= PLACE_V ? ECHOED_47 : ECHOED).has(sys)) return false;
+    if (!full) return echoed(s);
+    if (version >= PLACE_V) echoed(s);
     return false;
   }
 
@@ -849,6 +881,7 @@ export function createGame(save: Save, opts: GameOptions) {
   }
   function tidyText(s: string): string {
     if (version >= GRAMMAR_V) s = agree(s);
+    if (version >= AGREE_V) s = agree47(s);
     return s.replace(/\b([Aa])n (us[eu]|uni(?:corn|form|on|que|t|vers)|eu)/g, '$1 $2').replace(/\b(\w+) (driftwood|firewood|kindling|deadwood)s\b/g, '$1 pieces of $2');
   }
   /** Version 42: the player died during the command now being carried out. */
@@ -931,6 +964,8 @@ export function createGame(save: Save, opts: GameOptions) {
     if (version >= ECHO_V) { const said = new Set<string>(); out = out.filter((l) => typeof l.s !== 'string' || l.t === 'title' || l.t === 'exits' || l.t === 'art' || !!l.opts?.length ? true : said.has(l.s) ? false : (said.add(l.s), true)); }
     // version 33: always at least one tap
     offerNext(ctx, lastIntent, out);
+    // version 47: the turn's offers are mended too, not only what came before them
+    if (version >= AGREE_V) tidy(out);
     // version 30: a line of prose starts with a capital ("A rowboat costs …", not "a rowboat costs …")
     if (version >= FIT_V && !/^\s*(?:help|commands|\?)/i.test(input)) for (const l of out) if ((l.t === 'text' || l.t === 'dim' || l.t === 'hint' || l.t === 'event') && typeof l.s === 'string' && /^[a-z][^<]* [^<]*[.!?]$/.test(l.s)) l.s = cap(l.s);
     return { lines: out, queries: Q };

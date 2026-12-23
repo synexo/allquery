@@ -32,6 +32,14 @@ describe('automatic checks over a recorded run', () => {
     expect(report('test', parseRun(tx(turns)), f)).toContain('## repeated tap (1)');
   });
 
+  it('a diagonal that holds the step, or a line that says why it turns aside, is no wrong way', () => {
+    const f = checkRun(parseRun(tx([
+      ['look', '0,0,0', ['Suggest: Mira is to the southeast. You could try: go east.  [go east]']],
+      ['look', '0,1,0', ['Suggest: Mira is to the north, but the way there goes west from here. You could try: go west.  [go west]']],
+    ])));
+    expect(f.some((x) => x.kind === 'wrong direction')).toBe(false);
+  });
+
   it('scores choice: two or more different taps that are not moves', () => {
     const t = parseRun(tx([
       ['look', '0,0,0', ['Suggest: You could try: go north.  [go north | travel to the mill]']],
