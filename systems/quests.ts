@@ -587,7 +587,11 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   if (c.version >= WATCHED_V && open.some((r) => r.type === 'guard' && r.home === c.key() && (r.progress ?? 0) < (r.turns ?? 30))) return null;
   if (c.version >= DEADLINE_V) {
     const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
-    const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || a.until - b.until);
+    // version 48 (#253): among jobs about to run out, the nearest first, as the warning names it (round 27 named
+    // Vaenalaesae's job as nearest and tapped the way to Wetelan's, far off the other way, until all four ran out)
+    const [px, py] = xyz(c.key()), far = (r: QuestRecord) => { const [tx, ty] = xyz(aimFor(c, r)?.at ?? r.target ?? r.home); return Math.max(Math.abs(tx - px), Math.abs(ty - py)); };
+    const near = (a: QuestRecord, b: QuestRecord) => c.version >= NEAREST_V && rank(a) === 2 && rank(b) === 2 ? far(a) - far(b) : 0;
+    const order = open.filter((r) => rank(r) < 2 || !parked(c, r.target)).sort((a, b) => rank(a) - rank(b) || near(a, b) || a.until - b.until);
     // version 47 (#214): a job the walk has just given up on (no way nearer from here) is left, not stepped toward until
     // it runs out, even when it is about to run out; another journey, from elsewhere, tries it again
     for (const r of order) { const w = aimFor(c, r); if (w && !lostWay(c, w.at)) return w; }
@@ -600,6 +604,8 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   return q ? aimFor(c, q) : null;
 }
 
+/** Version 48 (#253): of the jobs about to run out, the way shown (and tapped) is to the nearest, the one the warning names. */
+export const NEAREST_V = 48;
 /** Version 45 (issue 172): a job only left to be taken home, or whose thing lies dropped, is shown however far off. */
 export const CARRY_V = 45;
 /** Where the way for this one job leads now, and what it is called, or null (nowhere to go, here already, too far). */
@@ -1319,7 +1325,7 @@ function timeLeft(c: GameContext, until: number): string {
 function warning(c: GameContext, qs: QuestRecord[]): Line {
   const at = (q: QuestRecord) => aimFor(c, q)?.at ?? q.target ?? q.home;
   const d = (q: QuestRecord) => { const [x, y] = xyz(c.key()), [tx, ty] = xyz(at(q)); return Math.max(Math.abs(tx - x), Math.abs(ty - y)); };
-  const near = [...qs].sort((a, b) => d(a) - d(b))[0]!, who = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
+  const near = [...qs].sort((a, b) => d(a) - d(b) || (c.version >= NEAREST_V ? a.until - b.until : 0))[0]!, who = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
   const N = c.registry.require<NeedDef>('needs', near.need);
   const ph = c.world.phrases(qs.length > 1 ? 'quest.warns' : 'quest.warn')[0] ?? '{who} needs your help with {job} within {left}. It is {where}.';
   return { t: 'dim', s: fill(ph, { who: list(qs.map(who)), first: who(near), job: N.word, left: timeLeft(c, near.until), where: where(c, c.key(), at(near)) }) };

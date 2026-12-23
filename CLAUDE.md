@@ -1280,6 +1280,12 @@ Read it all before changing anything. When you learn something the next session 
 - **The weapon law** (`SLING_V`, systems/society.ts): the weapon is slung each time you come into town from outside it
   (`player.trail`), so coming and going the same day is never fined.
 
+## How the world works (generator v48: the nearest job about to run out)
+
+- **Version gate**: `NEAREST_V` (systems/quests.ts); games at v48 or later. No pack of its own.
+- **Nearest first** (`questAim`): of the jobs warned as about to run out, the way shown and tapped is to the nearest, the
+  one the warning names (`warning` breaks a tie by the soonest to run out, as `questAim` does).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1565,6 +1571,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Words that agree: articles, plurals and mass names, in offers too (version 47) | `tests/agree47.test.ts` | you add a name that may be plural or mass, or a line built with an article |
 | CI's parts: every test file and item runs in exactly one part | `tests/part.test.ts` | you change how CI splits the tests, or rename a file in `SLOW` |
 | The thing a job needs, lying here, is taken first (version 48) | `tests/take48.test.ts` | you change what is offered beside a job's thing |
+| Of the jobs about to run out, the nearest is the one shown and tapped (version 48) | `tests/nearest48.test.ts` | you change which job's way is shown, or what the warning names |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
