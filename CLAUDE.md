@@ -1356,6 +1356,14 @@ Read it all before changing anything. When you learn something the next session 
 - Kin found again at the old home greet the player as family (a `greetHooks` entry, first, read through `pastOf`, so it
   stays in the secret layer). A cull is named by the creature drawn (`jobWord`) wherever a job's word is said.
 
+## How the world works (generator v48: words said once)
+
+- **Version gates**: `PLAIN_V` (engine/world.ts, places drawn at v48 or later), `KIT_NAME_V` (systems/survival.ts) and
+  `BROKE_V` (systems/combat.ts), games at v48. No pack of its own.
+- An adjective with a hyphened part that is a word of the kind's name is left out, as `NAME_V` does for a whole word. An
+  offer that names a thing beside its state ("is empty") names it without the state's word (`unstated`). Breaking off a
+  fight is said only for a creature that fights back (not wary or tame).
+
 ## How the world works (generator v48: jobs below and in the dark)
 
 - **Version gates**: `HELD_V`, `LAMP_V` (systems/quests.ts) and `HELD_KEY_V` (systems/dungeons.ts); games at v48. The

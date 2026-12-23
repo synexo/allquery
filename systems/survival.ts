@@ -634,6 +634,12 @@ export const survivalSystem: System = {
  * dry is offered a fill wherever there is water. Round 14's players set out with nothing to drink and died of thirst
  * walking to water they had passed. */
 export const FLASK_V = 38;
+/** Version 48 (#167): "the stoppered flask is empty", not "the empty stoppered flask is empty". */
+export const KIT_NAME_V = 48;
+function unstated(c: GameContext, o: Thing): string {
+  const w = c.registry.get<{ id: string; word?: string }>('states', String(c.store.prop(o.id, 'state') ?? ''))?.word;
+  return w && o.name.startsWith(w + ' ') ? o.name.slice(w.length + 1) : o.name;
+}
 function flaskAtStart(c: GameContext): Line[] {
   if (c.version < FLASK_V || (c.player.turn ?? 0) > 2 || !c.registry.get('kinds', 'flask')) return [];
   const id = 'flask:' + c.player.id;
@@ -648,7 +654,7 @@ readyHooks.push((c) => {
   const dry = c.inventory().find((o) => o.tags.includes('vessel') && !o.tags.includes('water-source') && !o.tags.includes('vessel-brew') && c.store.prop(o.id, 'state') !== 'full');
   if (!dry) return null;
   const cmd = 'fill ' + call(c, dry);
-  return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + dry.name).replace('{cmd}', cmd) };
+  return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + (c.version >= KIT_NAME_V ? unstated(c, dry) : dry.name)).replace('{cmd}', cmd) };
 });
 
 // version 44 (round 17, #94): standing at your own grave with things still in it, take them back
