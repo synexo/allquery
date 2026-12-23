@@ -26,7 +26,7 @@ import { an, cap, compass, fill, step } from './text.js';
 import type { Thing } from './world.js';
 import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
-import { gear, limits } from './life.js';
+import { FELL_NEAR, FELL_TURNS, FELL_V, gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
 import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
@@ -764,9 +764,17 @@ function towardSomewhere(c: GameContext): Offer | null {
 
 /** Version 35: an offer to head for a place the player wants to reach (a town, a court): travel there when a walk sets off
  * toward it, else a step its way. Used by systems that steer toward a goal (systems/destiny.ts). Reads only. */
+/** Version 48 (#184): a place within FELL_NEAR rooms of where you fell, a little while ago (not offered as a way). */
+export function nearFell(c: GameContext, x: number, y: number): boolean {
+  const f = c.player.fell;
+  if (c.version < FELL_V || !f || c.player.turn - f[1] > FELL_TURNS) return false;
+  const [fx, fy] = f[0].split(',').map(Number) as [number, number];
+  return Math.max(Math.abs(fx - x), Math.abs(fy - y)) <= FELL_NEAR;
+}
 export function offerToward(c: GameContext, e: { id: string; name: string; x: number; y: number; type: string }, why: string): Offer | null {
   const [x, y, z] = c.pos();
   if (z !== 0 || (e.x === x && e.y === y)) return null;
+  if (nearFell(c, e.x, e.y)) return null;
   const d = Math.abs(e.x - x) + Math.abs(e.y - y);
   const tcmd = 'travel to ' + e.name.toLowerCase();
   if (d >= 3 && walkable(c, { ...e, d }) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) return { cmd: tcmd, about: e.id, to: e.name, say: why + ' You could try: ' + tcmd + '.' };

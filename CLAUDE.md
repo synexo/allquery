@@ -1285,6 +1285,8 @@ Read it all before changing anything. When you learn something the next session 
   at the stable (a `buyHooks` entry), the first kind with the first tag the vehicle feeds on, never magic or a lamp; riding
   one at half fuel or less with nothing to feed it, a `nextHooks` entry offers to buy it. A new fuelled vehicle needs a
   fuel kind among its `feeds`.
+- **Where you fell** (`FELL_V`, engine/life.ts; `nearFell` in engine/next.ts): a death notes the room (`player.fell`), and
+  for `FELL_TURNS` no place within `FELL_NEAR` rooms of it is offered as a way (`offerToward`).
 
 ## How the world works (generator v48: the nearest job about to run out)
 
@@ -1666,6 +1668,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
+| After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
 | A vehicle that can go no further is left, travel goes on foot | `tests/leave48.test.ts` | you change what travel does with a broken or empty vehicle |
 | No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard48.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
 | Riding to a trouble, a quarry or a person | `tests/ride47.test.ts` | you change what travel does while riding |

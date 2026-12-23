@@ -150,6 +150,8 @@ export const WAKE_V = 36;
  * wake you where no creature that fights is in the room, weighing the body you wake in, and for `GRACE_TURNS` nothing
  * falls on you unprovoked; what you held ready went to the grave with everything else. */
 export const REVIVE_V = 42, GRACE_TURNS = 4;
+/** Version 48 (#184): for this many turns after a death, no place within FELL_NEAR rooms of where you fell is offered. */
+export const FELL_V = 48, FELL_TURNS = 80, FELL_NEAR = 3;
 
 function wakePlace(c: GameContext, wake: string): [number, number, number] {
   const [x, y] = c.pos();
@@ -246,6 +248,8 @@ export function die(c: GameContext, cause: string): Line[] {
   const s = statsOf(c.registry, p);
   const woken = () => { p.body = { ...freshBody(s), hp: Math.max(1, Math.floor(maxHp(s) / 2)), hunger: 40, thirst: 40, stamina: Math.floor(maxStamina(s) / 2), focus: Math.floor(maxFocus(s) / 2) }; };
   // version 42: where is safe is weighed for the body you wake in, not the one that just died (which no place is safe for)
+  // version 48 (#184): where you fell is noted, so the taps after waking don't lead straight back there
+  if (c.version >= FELL_V) p.fell = [here, p.turn];
   if (c.version >= REVIVE_V) { woken(); p.equipped = {}; p.grace = p.turn + GRACE_TURNS; }
   // version 46: the place the death's words name, if it is a kind of site (round 16 woke among a town's houses "beside an old shrine")
   const site = c.version >= WOKE_V && D.wake !== 'start' && D.wake !== 'settlement' ? c.world.findSite(x, y, D.wake, 3) : null;
