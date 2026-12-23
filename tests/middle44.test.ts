@@ -11,16 +11,18 @@ import type { Line } from '../engine/systems.js';
 
 function tally(seed: string, turns: number) {
   const { game } = newGame(seed);
+  const ctx = (game as unknown as { ctx: { key(): string } }).ctx;
   let cmd = 'look', people = 0;
-  const n: Record<string, number> = {};
+  const n: Record<string, number> = {}, late = new Set<string>();
   for (let i = 0; i < turns; i++) {
     const lines = game.command(cmd).lines as Line[];
     if (i >= MIDDLE_TURNS) n[cmd.split(' ')[0]!] = (n[cmd.split(' ')[0]!] ?? 0) + 1;
+    if (i >= turns - 300) late.add(ctx.key());
     if (lines.some((l) => typeof l.s === 'string' && /that you haven't met yet/.test(l.s))) people++;
     const w = lines.filter((l) => l.opts?.length);
     cmd = w.length ? w[w.length - 1]!.opts![0]! : 'look';
   }
-  return { n, people };
+  return { n, people, late: late.size };
 }
 
 describe('version 45: the middle game', () => {
@@ -36,7 +38,13 @@ describe('version 45: the middle game', () => {
     for (const seed of ['allquery-1', 'lantern', 'copper', 'playtest', 'moss']) {
       const r = tally(seed, 900);
       // (version 47: lending a hand in a town's event is time spent with its people too)
-      talk += (r.n.talk ?? 0) + (r.n.ask ?? 0) + (r.n.lend ?? 0); examine += r.n.examine ?? 0; people += r.people;
+      const t = (r.n.talk ?? 0) + (r.n.ask ?? 0) + (r.n.lend ?? 0);
+      talk += t; examine += r.n.examine ?? 0; people += r.people;
+      // (version 48: every seed on its own, so one stuck run isn't carried by the others: after #269 a tapper went 750
+      // turns among three rooms on the playtest seed, and the sum still passed)
+      expect([seed, t > (r.n.examine ?? 0)]).toEqual([seed, true]);
+      expect([seed, r.people > 0]).toEqual([seed, true]);
+      expect([seed, r.late > 40]).toEqual([seed, true]);
     }
     // (round 17: 454 examines and 7 to 10 talks a thousand turns after the opening)
     expect(talk).toBeGreaterThan(examine * 2);

@@ -16,6 +16,10 @@ import { REGION_SIZE, type World } from './world.js';
 import { compass, fill } from './text.js';
 
 export const ROUTE_V = 45;
+/** Version 48: a route's next step into a room a `deadlyHooks` entry calls deadly is gone round when it can be. */
+export const DETOUR_V = 48;
+/** Rooms where something would surely kill the player (engine/next.ts fills this; a hook must only read). */
+export const deadlyHooks: ((c: GameContext, to: Room) => boolean)[] = [];
 /** Routes kept at once (a trouble's way, a town, water...), and how many turns one is trusted before it is searched again. */
 export const ROUTES = 4, ROUTE_AGE = 300;
 /** Travels to one place that get it no nearer, after the first, before that travel is given up for now (systems/transport.ts). */
@@ -87,18 +91,28 @@ export function routeStep(c: GameContext, tx: number, ty: number, avoid?: (to: R
   const here = c.key(), to = tx + ',' + ty + ',' + z, now = c.player.turn ?? 0;
   const routes = (c.player.routes ??= []);
   const kept = routes.find((r) => r[0] === to);
+  // version 48: a next step where something would surely kill you (a risk hook says so) is gone round when there is a
+  // way round; the kept route led a tapper's escort into a deadly room that every line then took off, and the rooms
+  // around kept sending them back to it (750 turns among three rooms)
+  const deadly = (n: Room) => c.version >= DETOUR_V && !(n[0] === tx && n[1] === ty) && deadlyHooks.some((h) => h(c, n));
   if (kept && now - kept[1] < ROUTE_AGE) {
     const i = kept[2].indexOf(here);
     if (i >= 0 && i < kept[2].length - 1) {
       const next = kept[2][i + 1]!, d = stepBetween(c, here, next);
       const n = next.split(',').map(Number) as Room;
-      if (d && !(avoid && !(n[0] === tx && n[1] === ty) && avoid(n))) return d;
+      if (d && !(avoid && !(n[0] === tx && n[1] === ty) && avoid(n)) && !deadly(n)) return d;
     }
   }
   const hot = (r: Room) => !!c.calendar.hazardAt(r[0], r[1], r[2]);
-  const rooms = routeFar(c.world, x, y, z, tx, ty, (r) => hot(r) || !!avoid?.(r))
+  let rooms = routeFar(c.world, x, y, z, tx, ty, (r) => hot(r) || !!avoid?.(r))
     ?? (avoid ? routeFar(c.world, x, y, z, tx, ty, avoid) : routeFar(c.world, x, y, z, tx, ty));
   if (!rooms || rooms.length < 2) return undefined;
+  const n1 = rooms[1]!.split(',').map(Number) as Room;
+  if (deadly(n1)) {
+    const k1 = rooms[1]!;
+    const round = routeFar(c.world, x, y, z, tx, ty, (r) => r.join(',') === k1 || hot(r) || !!avoid?.(r));
+    if (round && round.length >= 2) rooms = round;
+  }
   const d = stepBetween(c, here, rooms[1]!);
   if (!d) return undefined;
   if (kept) routes.splice(routes.indexOf(kept), 1);

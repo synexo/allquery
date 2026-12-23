@@ -27,7 +27,7 @@ import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
-import { GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
+import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
@@ -67,6 +67,8 @@ export function unsafe(c: GameContext, to: [number, number, number], line = RISK
   if (fled === to.join(',')) return true;
   return riskHooks.some((h) => { const w = h(c, to); return w !== null && w < line; });
 }
+// version 48: routes go round a room where a line's step would be taken off as deadly (engine/route.ts)
+deadlyHooks.push((c, to) => unsafe(c, to, DEADLY));
 /** Version 44: the room a "go" command would step into from here, if it is a way. */
 function stepInto(c: GameContext, cmd: string): [number, number, number] | undefined {
   const m = /^go (north|south|east|west|up|down|n|s|e|w|u|d)$/.exec(cmd);
@@ -204,10 +206,31 @@ function noteLoop(c: GameContext): void {
   const trail = (c.player.trail ?? []).slice(-LOOP_STEPS), cmds = (c.player.recent ?? []).slice(-LOOP_STEPS);
   if (trail.length < LOOP_STEPS || cmds.length < LOOP_STEPS) return;
   const two = (xs: string[]) => new Set(xs).size === 2 && xs.every((x, i) => i < 2 || x === xs[i - 2]);
+  // version 48: twelve steps among three rooms or fewer (each room offering a way into the next): a tight round. Steps
+  // between its rooms aren't offered for a while, whoever offers them (a tapper's escort went 750 turns among three
+  // rooms, each pointing on to the next, the way out through a room a line took off as deadly)
+  if (c.version >= TIGHT_V) {
+    const t12 = (c.player.trail ?? []).slice(-TIGHT_STEPS);
+    // (or back and forth along a few more rooms with nothing new for a long while: a job's way that swung round a
+    // creature roaming the road, one way then the other, for 700 turns)
+    const t30 = (c.player.trail ?? []).slice(-TRAIL), now = c.player.turn ?? 0;
+    const wide = t30.length >= TRAIL && new Set(t30).size <= WIDE_ROOMS && now - (c.player.tally?.['new-room'] ?? now) >= WIDE_TURNS;
+    if (t12.length >= TIGHT_STEPS && new Set(t12).size <= 3) c.player.round = [[...new Set(t12)], now];
+    else if (wide) c.player.round = [[...new Set(t30)], now];
+  }
   if (!two(trail) || !two(cmds)) return;
   const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
   for (const cmd of new Set(cmds)) for (let i = 0; i < FAILS; i++) f.push([cmd, now]);
   while (f.length > 40) f.shift();
+}
+/** Version 48: a tight round (`TIGHT_STEPS` steps among three rooms or fewer) is broken: for `TIGHT_TURNS` no step from
+ * one of its rooms into another is offered. */
+export const TIGHT_V = 48, TIGHT_STEPS = 12, TIGHT_TURNS = 30, WIDE_ROOMS = 15, WIDE_TURNS = 40;
+export function intoRound(c: GameContext, cmd: string): boolean {
+  const r = c.player.round;
+  if (c.version < TIGHT_V || !r || (c.player.turn ?? 0) - r[1] > TIGHT_TURNS || !r[0].includes(c.key())) return false;
+  const to = stepInto(c, cmd);
+  return !!to && r[0].includes(to.join(','));
 }
 /** Offered and tried twice lately to no effect (version 38); from SHUT_V, or a walk that stopped here for something ahead
  * (or went nowhere) in the last STUCK_TURNS turns, while the player still stands here. */
@@ -302,7 +325,7 @@ function dropFailed(c: GameContext, out: Line[]): void {
   for (let i = out.length - 1; i >= 0; i--) {
     const l = out[i]!;
     if (!l.opts?.length) continue;
-    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !shutStep(c, o) && !halts(c, o) && !(to && unsafe(c, to, DEADLY)); });
+    const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !shutStep(c, o) && !halts(c, o) && !(to && unsafe(c, to, DEADLY)) && !intoRound(c, o); });
     if (keep.length === l.opts.length) continue;
     if (keep.length) {
       // the sentence said the taps taken off too: say just the one left
@@ -468,7 +491,7 @@ function intoHazard(c: GameContext, cmd: string): boolean {
 
 /** An offer that may be made now: it parses, isn't stale, failed, a bounce or a step into harm. */
 function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
-  return !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
+  return !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !intoRound(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
     // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
     && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)));
 }
@@ -852,6 +875,8 @@ export function wander(c: GameContext): Offer | null {
   }
   // version 36: not back into the room just left, when the last turns went only between the two
   if (open.length > 1 && open.some((d) => bounce(c, 'go ' + named[d]!))) open = open.filter((d) => !bounce(c, 'go ' + named[d]!));
+  // version 48: and out of a tight round, by a way that leaves it
+  if (open.some((d) => intoRound(c, 'go ' + named[d]!))) { const outWay = open.filter((d) => !intoRound(c, 'go ' + named[d]!)); if (outWay.length) open = outWay; }
   // version 34: below ground, when the only ways not warned of lead back the way you came, the way on past the warning is
   // offered (walking in on your guard, you will most likely see what is there in time)
   if (c.version >= TRAVEL_V && z < 0) {
