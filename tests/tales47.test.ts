@@ -58,6 +58,16 @@ describe('version 47: renown shows its tales and sings deeds by their size (#258
     expect(songAt(c, troll, rx, ry)).not.toBeNull();
   });
 
+  it('renown counts no song of a harmless kill', () => {
+    const { clock, c } = inTown('tales-4');
+    recordDeed(c, 'kill-creature', 'hare');
+    clock.advance((SONG_DAYS + 1) * DAY());
+    expect(sungActs(c)).toBe(0);
+    recordDeed(c, 'kill-creature', 'troll');
+    clock.advance((GREAT_DAYS + 0.1) * DAY());
+    expect(sungActs(c)).toBe(1);
+  });
+
   it('tales on their way are said, and boasting in a town starts the song there the next day', () => {
     const { game, clock, c } = inTown('tales-2');
     const [x, y] = c.pos() as unknown as [number, number];

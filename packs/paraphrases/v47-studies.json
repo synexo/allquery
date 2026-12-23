@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 47,
+  "description": "Version 47: paraphrases for field studies.",
+  "entries": [
+    { "id": "sketch", "verb": "sketch", "phrases": ["sketch what i see", "sketch the creature", "sketch the landscape here", "make a drawing of the landscape", "a quick sketch of the land"] }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 202 entries. [All kinds](README.md).
+Kind `paraphrases`: 203 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -25,6 +25,7 @@ Kind `paraphrases`: 202 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
 | `packs/paraphrases/v47-side.json` | v47 | 1 | Version 47: paraphrases for going through a captors' camp. |
 | `packs/paraphrases/v47-situations.json` | v47 | 1 | Version 47: paraphrases for freeing a captive. |
+| `packs/paraphrases/v47-studies.json` | v47 | 1 | Version 47: paraphrases for field studies. |
 | `packs/paraphrases/v47-tales.json` | v47 | 1 | Version 47: paraphrases for telling your own deeds in a town. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
@@ -214,6 +215,7 @@ Kind `paraphrases`: 202 entries. [All kinds](README.md).
 | [set](paraphrases.md#set) |  | v4 |
 | [shoot](paraphrases.md#shoot) |  | v4 |
 | [shout](paraphrases.md#shout) |  | v7 |
+| [sketch](paraphrases.md#sketch) |  | v47 |
 | [sleep](paraphrases.md#sleep) |  | v4 |
 | [sneak](paraphrases.md#sneak) |  | v4 |
 | [songs](paraphrases.md#songs) |  | v6 |
@@ -1672,6 +1674,15 @@ Since v7. Pack **core** (`packs/paraphrases/v7-talk.json`).
 
 - **verb**: [shout](verbs.md#shout)
 - **phrases**: shout for help, yell so everyone nearby hears, call out loudly to the others, raise my voice so they hear me far away, scream across the valley
+
+<a id="sketch"></a>
+
+### sketch
+
+Since v47. Pack **core** (`packs/paraphrases/v47-studies.json`).
+
+- **verb**: [sketch](verbs.md#sketch)
+- **phrases**: sketch what i see, sketch the creature, sketch the landscape here, make a drawing of the landscape, a quick sketch of the land
 
 <a id="sleep"></a>
 
