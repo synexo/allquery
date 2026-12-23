@@ -3,6 +3,111 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v49
+
+Fixes for fun round 28: the pacing director, journeys that stop only for real decisions, tired mounts led on foot, jobs that fit the time
+
+Toward #319 (step 2).
+
+- A destiny's beat acts as well as speaks, for power and renown: on its turn, a world event's role here is offered first
+  (relief after a disaster, tending the sick, a feast), and with no job taken on, someone near with work is pointed to,
+  said with what the work brings the aim (service a court counts, a tale people tell). The way to them stays shown, and
+  one journey takes the player there. A drift whose destiny has nothing to offer falls back on the same set piece.
+- A step a hook keeps offering (a job's way past something that fights) is no longer offered once it has refused from
+  that room: one 1,000-turn run tapped "go south" into a locked door 740 times.
+
+- A book of power carried with a spell still to learn is offered among the other ways on in the middle game (`learn from <book>`; a kind tried in vain isn't offered again for a long while), and is never used up as paper for a work while it can still teach (version 48). Part of #259: the give-first and cure-job parts are for quests.
+
+Closes #302 (in part: the way to court and the step's terms; the court line after a job is quests').
+
+- A power destiny gives up the way to a court only when journeys toward it gain nothing on where they set out from,
+  not on the nearest the player ever stood, so a job far off no longer makes every journey back count as no nearer
+  (`COURT_GAIN_V`). A court given up is sought again once the player stands a good deal nearer than where it was
+  given up (`COURT_NEARER`).
+- A court being sought is offered only while it would still see the player, in the words it would say, never "can
+  raise you now" when standing has fallen short.
+- The next step's terms ("a third rank: ... needs standing ... and service ...") name the realm climbed, where the
+  highest rank is held, with standing as its court weighs it, wherever the player stands.
+
+Toward #319 (step 1 of the pacing director).
+
+- **A pacing director**: after 80 turns in the middle game with no step toward the destiny aimed at, the destiny's own
+  offer is the turn's one tap, said with the aim ("It has been a while since anything brought you nearer to your aim,
+  to ..."), before the jobs' ways, sights and journeys the systems offer. It never takes over something to do here (a
+  find on the way, someone to talk to, a job to take, a fight), a fight or a hunt, someone hurt or ill, the dark, or
+  danger; and it presses at most 24 times in one drift before keeping quiet again. In 1,000-turn tap-only runs the skill
+  run took four steps instead of three (longest stretch with no step 511 turns, from 643), and the wealth run's longest
+  stretch fell from 548 to 341 turns; the other destinies were unchanged.
+
+Toward #319 (step 3).
+
+- Someone asking for help says how long the job has left ("It has to be done within about 3 days."). A job that would
+  run out before its place could be reached and its asker come back to says so ("too little time to get there and
+  back") and isn't offered as a tap; typed, `accept` still takes it on.
+
+- Out of town too, in the middle game, the game's offer comes with up to two other kinds of step beside it, each with a few words on what it is for ("travel to hock (a day's wage)", "wait (let time pass)"). Looking for them leaves the player's notes as they were, so a player who only taps goes the same way (version 48). Part of #219: taking the only sensible step without asking isn't done yet.
+
+Toward #221 (negotiations).
+
+- Terms carried to someone are a choice at their door: talk them round (the chance is said in words), or sweeten the deal with coin of your own, which is sure but costs you, is told as bought, and pleases the one who sent you less.
+
+
+Closes #296. Closes #300.
+
+- A job's own parcel is no longer offered for sale, nor offered to someone else as the thing their job wants, so a smuggling job is not lost by a tap.
+- Below ground with a job's thing in hand, the way up and home is the offer, said as such, instead of a stroll deeper with hints swinging between down and up.
+
+Toward #299 (the hirers next door; the cull at an empty lair is the quests fixer's, and the two-room rounds wait on engine/next.ts).
+
+- Someone said to take on hands by the day is someone who would take the player on now: at work, not set against them,
+  and the player not too tired for the work (games at version 49). Round 28 was sent from one hirer who wouldn't take
+  them to the one next door and back, eight times.
+
+Toward #299 (the two-room rounds below ground; the hirers next door come in their own fix).
+
+- With every way from a room one the game warned of, the step taken is the way on, toward the way up below ground, and
+  never back into the room just left (games at version 49). Main after round 28 sent a tapper "carefully" back the
+  way it came while the line that leads out sent it on, 213 steps between two rooms of a mine.
+
+Toward #299 (the checks only; the game's two-room rounds are left to a later fix).
+
+- The playtest checks find steps back and forth between two rooms with a talk or a look between them (six steps
+  within 20 turns), where the old check wanted ten turns of strict A, B, A, B and reported none in round 28.
+- A new check, "back again", finds one journey ending in the same room four times within 60 turns, with time spent
+  elsewhere between (a cull at an empty lair walked to and away from again and again).
+
+Ways round that go round (#298; version 49).
+
+- **Journeys**: no way round is offered for a creature in the very room the journey is going to (its lair, a bounty's
+  quarry), nor one whose first step is into the creature's room; with no way round from something that would likely
+  win, the stop offers no step into it. A walk that ended where it began no longer says it walked "a long way".
+
+Not straight back to where you fell (#184; version 48).
+
+- **After a death**: for 80 turns, no place within three rooms of where you fell is offered as a way to go (a sight, a
+  town, a trouble), so the first taps after waking lead elsewhere. It can still be walked to by hand.
+
+A tired mount is led, not refused (#305; version 49).
+
+- **Mounts** tire by every eight rooms ridden a step at a time, as a ride of eight rooms does, not by every room (round 28's
+  camel was spent six turns after it was bought, on a journey's steps).
+- **Too tired to carry you**, `travel` leads the mount on foot (`ride.lead`) while it rests, instead of refusing 86 times.
+
+Journeys stop only for real decisions (#257; Joseph: "only real decisions"; version 49).
+
+- **Finds** stop a journey only when taking them is a choice worth a stop: something the player lacks (a light, a cure
+  while sick, something to carry water in), a key, or something worth 10 or more that is not written (a book or a
+  data chip is picked up in passing and read). New sights and walking in or out from under a weather front no longer
+  stop it.
+- **No bearings line** ("You stop to get your bearings") where a stop's choice already says why the journey stopped.
+- **Turning back**: stopped by something that would likely win, with no way round (or already going round it), the
+  choice is to turn back the way you came, and the trip there is set aside for now instead of walking straight back.
+
+One rating a turn (#143; version 49).
+
+- **Sizing up**: a creature's size-up said earlier in a turn (as you came in) is said again as things stand at the end of
+  the turn, after its blows, so it is never "no match for you" and "too much for you" in the same turn.
+
 ## Generator v48
 
 Fun round 28: aims kept on journeys, situations to look into, fuel, tales, studies and the masterwork
