@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 512 entries. [All kinds](README.md).
+Kind `phrases`: 513 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -95,6 +95,7 @@ Kind `phrases`: 512 entries. [All kinds](README.md).
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
+| `packs/text/up-home-v49.json` | v49 | 1 | Version 49 (\#300): below ground with a job only left to hand over or tell at home, the way up ({who} the one who asked, {cmd} the step). |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/warned-v48.json` | v48 | 3 | Version 48 (\#255): every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win). Hurt, rest; else wait ({cmd}); with neither, the step says what it walks into ({dir}, {cmd}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
@@ -338,6 +339,7 @@ Kind `phrases`: 512 entries. [All kinds](README.md).
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
+| [job.up](phrases.md#job-up) |  | v49 |
 | [job.waits](phrases.md#job-waits) |  | v48 |
 | [job.which](phrases.md#job-which) |  | v48 |
 | [judge.again](phrases.md#judge-again) |  | v47 |
@@ -2432,6 +2434,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **take-job** (`packs/text/take-v48.json`).
 
 - **options**: {thing}, the one {for} wants back, lies here. You could try: {cmd}.
+
+<a id="job-up"></a>
+
+### job.up
+
+Since v49. Pack **up-home** (`packs/text/up-home-v49.json`).
+
+- **options**: You have what {who} wanted, so the way now is up and home. You could try: {cmd}.
 
 <a id="job-waits"></a>
 

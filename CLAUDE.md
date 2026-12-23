@@ -1437,6 +1437,15 @@ Read it all before changing anything. When you learn something the next session 
 - **One rating a turn** (`SIZE_NOW_V`, `resizeHooks` in engine/next.ts; combat.ts registers one): a size-up said earlier in
   the turn is said again as it stands at the turn's end. A hook must only read.
 
+## How the world works (generator v49: a job's thing kept, and the way up with it)
+
+- **Version gates**: `KEPT_V`, `UP_HOME_V` (systems/quests.ts) and `SPARE_V` (systems/town.ts); games at v49. The pack is
+  one phrase (`job.up`, packs/text/up-home-v49.json).
+- A job's own thing (a smuggled parcel, a letter) is never another job's hand-over (`inHand` skips `promisedElse`), and the
+  sell offer skips anything `spare` says a job waits for. A new offer that gives or sells something carried must ask `spare`.
+- Below ground with a job only left to hand over or tell at home (`backHome`), the way up (`backWay`) is the first next
+  step, before any stroll that would name the trouble below.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1737,6 +1746,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Jobs below and in the dark: in hand leads home, a light to buy, the dark warning once in a while (version 48) | `tests/dark48.test.ts` | you change how a job below is led to, or what a player with no light is told |
 | A way past something that fights to a job below (version 48) | `tests/past48.test.ts` | you change how a job below ground is led to past creatures |
 | Terms carried are a situation: talk them round or sweeten the deal (version 49) | `tests/terms49.test.ts` | you change how a negotiation is settled or told |
+| A job's thing kept: no sale, no wrong hand-over; once in hand below, the way up (version 49) | `tests/kept49.test.ts` | you add an offer that gives or sells something carried, or change how a job below leads home |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

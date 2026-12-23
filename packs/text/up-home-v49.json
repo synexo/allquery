@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "up-home",
+  "kind": "phrases",
+  "since": 49,
+  "description": "Version 49 (#300): below ground with a job only left to hand over or tell at home, the way up ({who} the one who asked, {cmd} the step).",
+  "entries": [
+    { "id": "job.up", "options": ["You have what {who} wanted, so the way now is up and home. You could try: {cmd}."] }
+  ]
+}

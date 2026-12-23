@@ -32,7 +32,7 @@ import { cap, compass, fill, list, step } from '../engine/text.js';
 import { buyHouse, finesOwed, merchantBuy, merchantWares, MERCHANT_V, reveal, settleWay, tariff } from './society.js';
 import { v3, savingFor, SAVE_V, SAVE_MIN } from './survival.js';
 export { savingFor, SAVE_V, SAVE_MIN };
-import { call, carriesLight, nextHooks, NEXT_V, readyHooks, TRAVEL_V } from '../engine/next.js';
+import { call, carriesLight, nextHooks, NEXT_V, readyHooks, spare, TRAVEL_V } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NEVER_SOLD = new Set(['quest', 'grave', 'remains', 'currency', 'container', 'fixture']);
@@ -417,6 +417,8 @@ nextHooks.push((c) => {
 /** Version 46 (round 17, #101): beside a keeper who would buy something carried that the player has no use for (loot:
  * a hide, a servo, a watch), selling it is offered, the best price first (round 17 sold nothing in 5,000 turns). */
 export const SELL_V = 46, SELL_MIN = 3;
+/** Version 49 (#296): the sell offer leaves alone what a job waits for (engine/next.ts `spare`). */
+export const SPARE_V = 49;
 /** Version 47 (round 26): something bought is never offered for sale. */
 export const BOUGHT_V = 47;
 /** What the keeper here would pay for a thing now, or null if they wouldn't buy it. Reads only. */
@@ -458,7 +460,8 @@ nextHooks.push((c) => {
   // (a name the words of another verb take, "sell crate", is not offered as a sale)
   const asSale = (cmd: string) => { const p = c.parser.parse(cmd)[0]; return !!p && !('error' in p) && p.verb === 'sell'; };
   for (const o of c.inventory()) {
-    if (!loot(c, o) || !asSale('sell ' + call(c, o))) continue;
+    // (version 49, #296: nothing a job waits for: selling a smuggled parcel ended the job)
+    if (!loot(c, o) || !asSale('sell ' + call(c, o)) || (c.version >= SPARE_V && !spare(c, o))) continue;
     const p = sellPrice(c, a, S, o);
     if (p !== null && p >= SELL_MIN && (!best || p > best.p)) best = { o, p };
   }

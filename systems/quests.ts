@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { call, DIRE_V, earnHooks, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks } from '../engine/next.js';
+import { backWay, call, DIRE_V, earnHooks, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -1281,6 +1281,8 @@ function cureCarried(c: GameContext, a: Actor | null | undefined): Thing | undef
   const D = a ? personIll(c, a) : null;
   return D ? c.inventory().find((o) => o.tags.includes('cure') && cures(c, o.tags, D) && !promisedElse(c, o.id)) : undefined;
 }
+/** Version 49 (#296): a job's own thing (a parcel, a letter) is never another job's hand-over, nor offered for sale. */
+export const KEPT_V = 49;
 /** Promised to an open job as its own thing (a letter, a parcel, what was brought back). */
 const promisedElse = (c: GameContext, id: string) => mine(c).some((q) => q.state === 'open' && q.item === id);
 /** What the player carries that would meet this need of this person, if anything. Reads only. */
@@ -1439,7 +1441,8 @@ function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
   if (q.type === 'cure') return c.version >= GIVE_V ? cureCarried(c, c.world.room(...xyz(q.home)).actor) : undefined;
   if (!WANTS.has(q.type)) return undefined;
   const w = c.registry.get<NeedDef>('needs', q.need)?.wants ?? [];
-  return w.length ? c.inventory().find((o) => w.every((t) => o.tags.includes(t))) : undefined;
+  // version 49 (#296): never another job's own thing (a smuggled parcel offered to a stranger for a repair)
+  return w.length ? c.inventory().find((o) => w.every((t) => o.tags.includes(t)) && !(c.version >= KEPT_V && promisedElse(c, o.id))) : undefined;
 }
 /** The job is done where it was, and now only to be told back or handed over at home. Reads only. */
 function backHome(c: GameContext, q: QuestRecord): boolean {
@@ -1561,6 +1564,17 @@ nextHooks.push((c) => {
   if (!a || !q) return null;
   const name = a.name.split(/[ ,]/)[0]!;
   return { cmd: 'talk to ' + name.toLowerCase(), keep: true, say: name + ' is waiting to hear what you found. You could try: talk to ' + name.toLowerCase() + '.' };
+});
+
+/** Version 49 (#300): below ground with a job only left to be handed over or told at home, the way up is the offer, before
+ * any stroll (round 28 went deeper with a pre-war chip in hand, and its hints swung between down and up). */
+export const UP_HOME_V = 49;
+nextHooks.unshift((c) => {
+  if (c.version < UP_HOME_V || c.pos()[2] >= 0) return null;
+  const q = mine(c).find((r) => r.state === 'open' && backHome(c, r));
+  const up = q && backWay(c);
+  if (!q || !up) return null;
+  return { cmd: up.cmd, keep: true, say: phraseOf(c, 'job.up', { who: first(q), cmd: up.cmd }) };
 });
 
 // version 34: down below, on the level where a trouble lies (in this region), the way along the level to it, keeping out of
