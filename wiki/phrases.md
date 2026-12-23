@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 449 entries. [All kinds](README.md).
+Kind `phrases`: 451 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -41,6 +41,7 @@ Kind `phrases`: 449 entries. [All kinds](README.md).
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/fit-v45.json` | v45 | 11 | Version 44: more lines that hold only some of the time (neon ads, noodle stalls and loudspeakers belong in town, a sea shanty by the water), a greeting by the fire only where there is a fire, an air line for the open country where a genre's own all need houses or water, and what a realm outlaws said in words that read right. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
+| `packs/text/give-v48.json` | v48 | 2 | Version 48 (\#259): what is carried meets a need just stated, and a cure job's cure is bought where it is sold ({thing} what is carried, {who} the keeper, {it} the ware, {price} its price, {for} who it is for, {cmd} the command). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
@@ -314,7 +315,9 @@ Kind `phrases`: 449 entries. [All kinds](README.md).
 | [inquiry.way.closer](phrases.md#inquiry-way-closer) |  | v48 |
 | [inquiry.way.watch](phrases.md#inquiry-way-watch) |  | v48 |
 | [job.abandon](phrases.md#job-abandon) |  | v48 |
+| [job.cure.buy](phrases.md#job-cure-buy) |  | v48 |
 | [job.done](phrases.md#job-done) |  | v44 |
+| [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
@@ -2248,6 +2251,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: You give up {who}'s {job}. Word of it will get round, and {who} won't think the better of you.
 
+<a id="job-cure-buy"></a>
+
+### job.cure.buy
+
+Since v48. Pack **give-first** (`packs/text/give-v48.json`).
+
+- **options**: {who} sells {it} for {price}, which would cure {for}'s sickness. You could try: {cmd}.
+
 <a id="job-done"></a>
 
 ### job.done
@@ -2255,6 +2266,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you already did for {who} this week.
+
+<a id="job-have"></a>
+
+### job.have
+
+Since v48. Pack **give-first** (`packs/text/give-v48.json`).
+
+- **options**: You have {thing} with you, which would do. You could try: accept.
 
 <a id="job-instead"></a>
 

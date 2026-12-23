@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "give-first",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#259): what is carried meets a need just stated, and a cure job's cure is bought where it is sold ({thing} what is carried, {who} the keeper, {it} the ware, {price} its price, {for} who it is for, {cmd} the command).",
+  "entries": [
+    { "id": "job.have", "options": ["You have {thing} with you, which would do. You could try: accept."] },
+    { "id": "job.cure.buy", "options": ["{who} sells {it} for {price}, which would cure {for}'s sickness. You could try: {cmd}."] }
+  ]
+}
