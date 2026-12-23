@@ -88,6 +88,17 @@ function withoutPlayers(v: unknown): unknown {
   // moment apart can fall either side of an hour
   return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'players' && k !== 'minute' && k !== 'hour').map(([k, x]) => [k, withoutPlayers(x)]));
 }
+/**
+ * The world clock runs on the server's real clock, so two looks a moment apart can still fall either side of dusk or an
+ * hour (issue #137): the phase, and with it the light and what can be seen, change between them. Two clients agree
+ * when they look at the same moment, so a pair of looks that straddles a change is taken again.
+ */
+const moment = (t: Turn) => { const s = t.messages.find((m) => m.kind === 'scene')?.scene; return s ? s.hour + ':' + s.phase : null; };
+async function bothLook(a: Client, b: Client): Promise<[Turn, Turn]> {
+  let pair = await Promise.all([a.act('look'), b.act('look')]);
+  for (let i = 0; i < 3 && moment(pair[0]) !== moment(pair[1]); i++) pair = await Promise.all([a.act('look'), b.act('look')]);
+  return pair;
+}
 
 describe('stage 7 gate', () => {
   it('two clients agree on every room after concurrent changes', async () => {
@@ -110,7 +121,7 @@ describe('stage 7 gate', () => {
       await together(ana, bo, d);
     }
     // now both walk back over every room and compare what they see
-    const a0 = await ana.act('look'), b0 = await bo.act('look');
+    const [a0, b0] = await bothLook(ana, bo);
     expect(room(a0)).toEqual(room(b0));
     const sync1 = await (await fetch(base + '/api/sync?seed=gate-seven&since=0')).json();
     const sync2 = await (await fetch(base + '/api/sync?seed=gate-seven&since=0')).json();
@@ -118,8 +129,8 @@ describe('stage 7 gate', () => {
     for (const d of ['s', 'w', 'n', 'e', 's', 'w']) {
       const [a, b] = await together(ana, bo, d);
       const ra = room(a), rb = room(b);
-      if (ra && rb && a.status.x === b.status.x && a.status.y === b.status.y) expect(ra).toEqual(rb);
-      const [la, lb] = await Promise.all([ana.act('look'), bo.act('look')]);
+      if (ra && rb && a.status.x === b.status.x && a.status.y === b.status.y && moment(a) === moment(b)) expect(ra).toEqual(rb);
+      const [la, lb] = await bothLook(ana, bo);
       expect([la.status.x, la.status.y]).toEqual([lb.status.x, lb.status.y]);
       expect(room(la)).toEqual(room(lb));
     }

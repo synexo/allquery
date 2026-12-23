@@ -27,13 +27,19 @@ export interface LoadReport {
 }
 
 const DIRS = ['north', 'east', 'south', 'west'];
+/** How long one call may keep being told to slow down before the load test gives up on it. */
+const THROTTLE_MS = 180_000;
 const REGION = 16;
 
 export async function runLoad(o: LoadOptions): Promise<LoadReport> {
   const errors: string[] = [], times: number[] = [];
   let throttled = 0, slowed = 0;
   async function post<T>(path: string, body: unknown): Promise<T> {
-    for (let i = 0; i < 100; i++) {
+    // New accounts all come from one address, so they share the server's anonymous rate limit (4 a second): with
+    // `concurrency` players asking at once, one of them could lose a hundred tries in a row now and then (issue #248).
+    // So the limit on waiting is time, not tries, and long enough for every player to get an account in turn.
+    const until = Date.now() + THROTTLE_MS;
+    while (Date.now() < until) {
       const r = await fetch(o.base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       if (r.status === 429) { throttled++; await sleep(250); continue; }
       const j = (await r.json()) as T & { error?: string };
