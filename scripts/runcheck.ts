@@ -16,5 +16,5 @@ for (const f of files) {
   const fold = f.replace(/-full\.txt$/, '.txt');
   writeFileSync(out, report(basename(f).replace(/-full\.txt$/, ''), turns, found, fold !== f && existsSync(fold) ? readFileSync(fold, 'utf8') : undefined));
   const n = (k: string) => found.filter((x) => x.kind === k).length;
-  console.log(out + ': ' + n('loop') + ' loops, ' + n('ping-pong') + ' back-and-forth, ' + n('repeated tap') + ' repeated taps, ' + n('clashing advice') + ' clashing advice, ' + n('wrong direction') + ' wrong-direction hints, ' + n('doubled line') + ' doubled lines');
+  console.log(out + ': ' + n('loop') + ' loops, ' + n('circle') + ' circles, ' + n('ping-pong') + ' back-and-forth, ' + n('repeated tap') + ' repeated taps, ' + n('clashing advice') + ' clashing advice, ' + n('wrong direction') + ' wrong-direction hints, ' + n('doubled line') + ' doubled lines');
 }

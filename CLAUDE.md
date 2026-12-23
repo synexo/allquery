@@ -1381,7 +1381,7 @@ Read it all before changing anything. When you learn something the next session 
   line were read again: long folds count against fun.
 - **Automatic checks** (`tools/runcheck.ts`, `npm run runcheck -- <run>-full.txt`): a choice score (turns offering two
   or more different taps that are not moves), folded repeats and their long stretches, loops (a few rooms over many
-  turns), two rooms walked back and forth, repeated taps, lines said twice in one turn or most often, two suggestions
+  turns, or the same round of three to six rooms three times running), two rooms walked back and forth, repeated taps, lines said twice in one turn or most often, two suggestions
   that tap different things, and a hint that names one direction and taps another. Reviewers read these first and spend
   their reading on fun and choice. Add a check when a reviewer finds a kind of problem a script could have found.
 - **The loop**: once at least 10 playtest issues have been closed by merged fixes since the last test (most of the open
