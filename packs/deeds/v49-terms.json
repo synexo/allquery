@@ -1,0 +1,15 @@
+{
+  "pack": "terms-deeds",
+  "kind": "deeds",
+  "since": 49,
+  "requires": ["deed-forms"],
+  "description": "Version 48 (#221): how terms carried are told, by the way they were settled.",
+  "entries": [
+    { "id": "terms-talked", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["talked round a hard bargain for", "won terms for", "argued the case of", "brokered a peace for"],
+      "sizes": ["{what}", "{what} with nothing but words", "{what} and both their towns", "the whole realm"] },
+    { "id": "terms-bought", "deed": "finish-need", "values": {}, "spreads": false,
+      "verbs": ["bought a bargain for", "paid to settle terms for", "sweetened a deal for", "bought peace for"],
+      "sizes": ["{what}", "{what} with coin of their own", "{what} at a price", "{what}"] }
+  ]
+}

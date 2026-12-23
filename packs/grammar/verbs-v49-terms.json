@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "terms",
+  "kind": "verbs",
+  "since": 49,
+  "description": "Version 48 (#221): settling terms carried to someone by paying a sweetener.",
+  "entries": [
+    {
+      "id": "sweeten",
+      "words": ["sweeten", "sweeten deal", "sweeten the deal", "pay to settle"],
+      "args": "text",
+      "help": "sweeten deal (where you carried terms, settle them with coin of your own)"
+    }
+  ]
+}

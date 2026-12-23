@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 496 entries. [All kinds](README.md).
+Kind `phrases`: 508 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -88,6 +88,7 @@ Kind `phrases`: 496 entries. [All kinds](README.md).
 | `packs/text/take-v48.json` | v48 | 1 | Version 48 (\#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command). |
 | `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
+| `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
@@ -563,6 +564,18 @@ Kind `phrases`: 496 entries. [All kinds](README.md).
 | [tell.circle](phrases.md#tell-circle) |  | v47 |
 | [tell.snap](phrases.md#tell-snap) |  | v47 |
 | [tell.spring](phrases.md#tell-spring) |  | v47 |
+| [terms.chance.fair](phrases.md#terms-chance-fair) |  | v49 |
+| [terms.chance.good](phrases.md#terms-chance-good) |  | v49 |
+| [terms.chance.long](phrases.md#terms-chance-long) |  | v49 |
+| [terms.nothing](phrases.md#terms-nothing) |  | v49 |
+| [terms.scene](phrases.md#terms-scene) |  | v49 |
+| [terms.short](phrases.md#terms-short) |  | v49 |
+| [terms.sweeten](phrases.md#terms-sweeten) |  | v49 |
+| [terms.sweetened](phrases.md#terms-sweetened) |  | v49 |
+| [terms.thanks.sweetened](phrases.md#terms-thanks-sweetened) |  | v49 |
+| [terms.thanks.talked](phrases.md#terms-thanks-talked) |  | v49 |
+| [terms.way.sweeten](phrases.md#terms-way-sweeten) |  | v49 |
+| [terms.way.talk](phrases.md#terms-way-talk) |  | v49 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trade.refused.own](phrases.md#trade-refused-own) |  | v46 |
 | [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
@@ -4244,6 +4257,102 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: {it} drops low, ready to spring.
+
+<a id="terms-chance-fair"></a>
+
+### terms.chance.fair
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: a fair chance
+
+<a id="terms-chance-good"></a>
+
+### terms.chance.good
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: a good chance
+
+<a id="terms-chance-long"></a>
+
+### terms.chance.long
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: a long shot
+
+<a id="terms-nothing"></a>
+
+### terms.nothing
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: There are no terms here for you to settle.
+
+<a id="terms-scene"></a>
+
+### terms.scene
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: {who} hears why you have come and folds their arms. A few others have stopped nearby to listen., {who} takes the terms and reads them twice, saying nothing., {who} laughs at the first line of the terms, then looks at you more carefully.
+
+<a id="terms-short"></a>
+
+### terms.short
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: You haven't {price} to put on the table.
+
+<a id="terms-sweeten"></a>
+
+### terms.sweeten
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: {who} might still agree today if the terms came with {price} of your own. You could try: sweeten deal.
+
+<a id="terms-sweetened"></a>
+
+### terms.sweetened
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: {who} weighs the {price}, then nods. "Tell {asker} we have a bargain."
+
+<a id="terms-thanks-sweetened"></a>
+
+### terms.thanks.sweetened
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: You paid them to agree? It's done, I suppose, but they'll expect it next time.
+
+<a id="terms-thanks-talked"></a>
+
+### terms.thanks.talked
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: You talked them round with words alone? Then the bargain will hold.
+
+<a id="terms-way-sweeten"></a>
+
+### terms.way.sweeten
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: sweeten the deal with coin of your own (sure, but it costs you, and it will be known)
+
+<a id="terms-way-talk"></a>
+
+### terms.way.talk
+
+Since v49. Pack **terms** (`packs/text/terms-v49.json`).
+
+- **options**: talk them round ({chance})
 
 <a id="town-music"></a>
 

@@ -388,7 +388,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   out.push(...gift(c, q, N));
   like(c, q.actor, 20);
   // version 47 (#221): how a captive was freed is heard of differently, and the one who asked feels it differently
-  const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : c.version >= INQUIRY_V && q.type === 'investigate' ? LOOKS[q.how ?? ''] : undefined;
+  const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : c.version >= INQUIRY_V && q.type === 'investigate' ? LOOKS[q.how ?? ''] : c.version >= TERMS_V && q.type === 'negotiate' ? TERMS[q.how ?? ''] : undefined;
   // version 47 (#221): the captors' ledger brought home with them: handed over, a little more is given, and it is told
   const ledger = c.version >= SIDE_V && q.type === 'rescue' ? c.inventory().find((o) => o.id === ledgerId(q)) : undefined;
   if (ledger && c.transfer(ledger.id, c.invKey, 'delivered')) {
@@ -397,7 +397,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
     recordDeed(c, 'expose-captors', q.who ?? q.actorName);
   }
   if (how) {
-    if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, (q.type === 'rescue' ? 'situation.thanks.' : 'inquiry.thanks.') + q.how, { who: q.who ?? '' }) + '"' });
+    if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, (q.type === 'rescue' ? 'situation.thanks.' : q.type === 'negotiate' ? 'terms.thanks.' : 'inquiry.thanks.') + q.how, { who: q.who ?? '' }) + '"' });
     if (how.like) like(c, q.actor, how.like);
     // version 48 (#221): what was found close up is handed over too, and paid for
     if (how.pay && pay(c, 'faucet:quest', playerAccount(c.player.id), how.pay, cur, 'found ' + q.id)) out.push({ t: 'text', s: phraseOf(c, 'inquiry.paid', { pay: money(how.pay, cur) }) });
@@ -962,9 +962,13 @@ function negotiate(c: GameContext, q: QuestRecord, a: Actor): Line[] {
   practise(c.registry, c.player, 'trade');
   if (!r.ok) {
     c.record({ op: 'set', id: q.actor, prop: 'talks:' + q.id + ':' + c.player.id, value: day });
-    return [{ t: 'npc', s: a.name + ' hears you out and shakes their head. "Not on those terms. Try me another day."' }];
+    const no: Line[] = [{ t: 'npc', s: a.name + ' hears you out and shakes their head. "Not on those terms. Try me another day."' }];
+    // version 48 (#221): turned down, a sweetener can still settle it today, at a price
+    const sw = c.version >= TERMS_V ? sweetenWay(c, q) : null;
+    return sw ? [...no, sw] : no;
   }
   q.progress = 1;
+  if (c.version >= TERMS_V) q.how = 'talked';
   return [{ t: 'npc', s: a.name + ' thinks it over, then nods. "Tell ' + q.actorName + ' we have a bargain."' }];
 }
 
@@ -1123,6 +1127,7 @@ function tick(c: GameContext): Line[] {
       continue;
     }
     // version 48 (#221): something looked into is a situation: watch it, go closer, or leave having glimpsed it
+    if (q.type === 'negotiate' && !q.progress && c.version >= TERMS_V && q.target === c.key()) { if (q.scene !== c.player.turn - 1) out.push(...termsLines(c, q)); q.scene = c.player.turn; }
     if (q.type === 'investigate' && !q.progress && c.version >= INQUIRY_V) out.push(...inquiryTick(c, q));
     else if (q.type === 'investigate' && !q.progress && q.target === c.key()) {
       q.progress = 1;
@@ -1218,7 +1223,7 @@ function present(c: GameContext): Line[] {
 export const questsSystem: System = {
   id: 'quests',
   description: 'Quests from people\'s real needs: lost animals, things to fetch, letters to carry, lairs to clear (stage 3).',
-  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c), abandon: (c, i) => abandon(c, i), investigate: (c) => investigate(c) },
+  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c), abandon: (c, i) => abandon(c, i), investigate: (c) => investigate(c), sweeten: (c) => sweeten(c) },
   tick,
   present,
 };
@@ -1787,6 +1792,52 @@ function investigate(c: GameContext): Line[] {
   const seen = (c.player.sneaking ? I.seen / 2 : I.seen) > stream(c.world.S, 'situation', q.id, 'closer')();
   q.progress = 1; q.how = seen ? 'seen' : 'closer'; q.scene = c.player.turn;
   return [{ t: 'event', s: phraseOf(c, seen ? 'inquiry.seen' : 'inquiry.closer', { truth: I.truth, clue: I.clue }) }, { t: 'hint', s: phraseOf(c, 'inquiry.back', { who: first(q) }) }];
+}
+
+/** Version 48 (#221): terms carried to someone are a situation too. At their door the scene and the ways in: talk them
+ * round (a test of presence and trade, said as a chance in words, tried once a day) or sweeten the deal (sure, but it
+ * costs a price drawn on the job's `situation` stream, paid to `sink:sweetener`, and the one who asked likes it less).
+ * Each is told by its own deed form. */
+export const TERMS_V = 49;
+const TERMS: Record<string, { form: string; like?: number; also?: string; pay?: number }> = {
+  talked: { form: 'terms-talked', like: 5 },
+  sweetened: { form: 'terms-bought', like: -5 },
+};
+/** The price of a sweetener for this job (pure: the job's id and the need's difficulty). */
+export function sweetenerOf(c: GameContext, q: QuestRecord): number {
+  const N = c.registry.require<NeedDef>('needs', q.need);
+  return 4 + Math.ceil((N.difficulty ?? 7) / 2) + int(stream(c.world.S, 'situation', q.id, 'terms'), 0, 6);
+}
+const termsWho = (q: QuestRecord) => (q.targetName ?? '').split('|')[0]!.split(' ')[0]!;
+function sweetenWay(c: GameContext, q: QuestRecord): Line | null {
+  const a = c.actorHere();
+  if (!a || a.id === q.actor) return null;
+  const [x, y] = c.pos(), cur = localCurrency(c, a.genre, x, y), price = sweetenerOf(c, q);
+  if (worthIn(c, playerAccount(c.player.id), cur) < price) return null;
+  return { t: 'suggest', s: phraseOf(c, 'terms.sweeten', { who: termsWho(q), price: money(price, cur) }), opts: ['sweeten deal'] };
+}
+function termsLines(c: GameContext, q: QuestRecord): Line[] {
+  const a = c.actorHere();
+  if (!a || a.id === q.actor || turnedDown(c, q)) return [];
+  const N = c.registry.require<NeedDef>('needs', q.need), st = stats(c);
+  const p = Math.max(0, Math.min(1, (11 - ((N.difficulty ?? 7) - (st.presence ?? 2) - skillLevel(c.registry, c.player, 'trade'))) / 10));
+  const chance = phraseOf(c, p >= 0.7 ? 'terms.chance.good' : p >= 0.4 ? 'terms.chance.fair' : 'terms.chance.long', {});
+  const scenes = optionsOf(c, 'terms.scene'), scene = scenes[int(stream(c.world.S, 'situation', q.id, 'scene'), 0, Math.max(0, scenes.length - 1))] ?? '';
+  const who = termsWho(q), sw = sweetenWay(c, q);
+  const ways = [phraseOf(c, 'terms.way.talk', { chance })];
+  const opts = ['talk to ' + who.toLowerCase()];
+  if (sw) { ways.push(phraseOf(c, 'terms.way.sweeten', {})); opts.push('sweeten deal'); }
+  return [{ t: 'text', s: fill(scene, { who }) }, { t: 'suggest', s: phraseOf(c, 'situation.choose', { ways: orList(ways) }), opts }];
+}
+/** `sweeten deal`: settle terms carried here by paying a sweetener. */
+function sweeten(c: GameContext): Line[] {
+  const q = mine(c).find((r) => r.state === 'open' && r.type === 'negotiate' && !r.progress && r.target === c.key());
+  const a = c.actorHere();
+  if (c.version < TERMS_V || !q || !a || a.id === q.actor) return say(phraseOf(c, 'terms.nothing', {}));
+  const [x, y] = c.pos(), cur = localCurrency(c, a.genre, x, y), price = sweetenerOf(c, q);
+  if (!pay(c, playerAccount(c.player.id), 'sink:sweetener', price, cur, 'sweetener ' + q.id)) return say(phraseOf(c, 'terms.short', { price: money(price, cur) }));
+  q.progress = 1; q.how = 'sweetened';
+  return [{ t: 'npc', s: phraseOf(c, 'terms.sweetened', { who: a.name.split(/[ ,]/)[0]!, asker: first(q), price: money(price, cur) }) }];
 }
 
 /** Version 47 (#223): a recurring cast. In each region a few people (`CAST`, drawn on the `cast` stream from the region's

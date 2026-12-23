@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 207 entries. [All kinds](README.md).
+Kind `verbs`: 208 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -32,6 +32,7 @@ Kind `verbs`: 207 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-tales.json` | v47 | 1 | Version 47 (round 27, \#258): telling a deed of your own in a town, so its song begins there sooner. |
 | `packs/grammar/verbs-v48-abandon.json` | v48 | 1 | Version 48 (\#264): giving up a job taken on, to make room for another; it lets the one who asked down. |
 | `packs/grammar/verbs-v48-inquiry.json` | v48 | 1 | Version 48 (\#221): going closer to what a job asked you to look into, at the risk of being seen. |
+| `packs/grammar/verbs-v49-terms.json` | v49 | 1 | Version 48 (\#221): settling terms carried to someone by paying a sweetener. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -239,6 +240,7 @@ Kind `verbs`: 207 entries. [All kinds](README.md).
 | [steal](verbs.md#steal) |  | v4 |
 | [study](verbs.md#study) |  | v5 |
 | [summon](verbs.md#summon) |  | v6 |
+| [sweeten](verbs.md#sweeten) |  | v49 |
 | [take](verbs.md#take) |  | v1 |
 | [talk](verbs.md#talk) |  | v1 |
 | [tame](verbs.md#tame) |  | v5 |
@@ -2347,6 +2349,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-bonds.json`).
 - **help**: summon \<spirit\> (a creature bound to you for a while, paid in power)
 
 **Named by**: [summon (paraphrases)](paraphrases.md#summon)
+
+<a id="sweeten"></a>
+
+### sweeten
+
+Since v49. Pack **terms** (`packs/grammar/verbs-v49-terms.json`).
+
+- **words**: sweeten, sweeten deal, sweeten the deal, pay to settle
+- **args**: text
+- **help**: sweeten deal (where you carried terms, settle them with coin of your own)
+
+**Named by**: [sweeten (paraphrases)](paraphrases.md#sweeten)
 
 <a id="take"></a>
 
