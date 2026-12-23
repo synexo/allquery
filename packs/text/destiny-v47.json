@@ -116,6 +116,38 @@
       "options": [
         "You pledge {coin} to the people of {realm}: bread in the square on the day of the count. Your name carries further for it."
       ]
+    },
+    {
+      "id": "art.spoiled",
+      "options": [
+        "Word reaches you from {town}: the {weather} has spoiled the {form} you made there about {about}. Fine work stands up to the weather; a rough one does not."
+      ]
+    },
+    {
+      "id": "fame.greet",
+      "options": [
+        "I know you by what they say of you here. Welcome, and sit.",
+        "So you are the one people talk about. You are welcome here.",
+        "We have heard what you did. Come in, come in."
+      ]
+    },
+    {
+      "id": "fame.price",
+      "options": [
+        "{name} has heard what is said of you here, and asks less of you for it."
+      ]
+    },
+    {
+      "id": "art.commission",
+      "options": [
+        "The people of {town} have heard of your hand, and would pay {coin} for {form} about {about} in their square today."
+      ]
+    },
+    {
+      "id": "art.paid",
+      "options": [
+        "The people of {town} pay you {coin} for it, as they promised."
+      ]
     }
   ]
 }

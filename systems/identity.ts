@@ -69,6 +69,33 @@ export function recogniseChance(c: GameContext, rx: number, ry: number): number 
 }
 
 /** Do people in this region pin this deed on the player as they look now? */
+/**
+ * Version 47 (round 26, #225): fame changes how strangers meet the player. Where news of FAMED or more of the player's
+ * good deeds (deeds whose values add up above nothing) has reached, and people here would know them by it (`recognised`:
+ * a disguise hides them), keepers ask less and buy for more (FAME_OP added to their opinion in prices) and strangers greet
+ * them by what they have heard. Read only from the public news (Nemesis rule 2: no actor remembers the player).
+ */
+export const FAME_V = 47, FAMED = 6, FAME_OP = 8;
+const fameMemo = new Map<string, number>();
+/** How many of the player's good deeds people in this region have heard of and know them by. */
+export function fameHere(c: GameContext): number {
+  if (c.version < FAME_V) return 0;
+  const [x, y] = c.pos(), [rx, ry] = c.world.regionCoords(x, y);
+  const k = c.player.id + ':' + rx + ',' + ry + ':' + c.player.turn + ':' + deedsOf(c).length;
+  const got = fameMemo.get(k);
+  if (got !== undefined) return got;
+  const good = new Set<string>();
+  for (const r of rumoursAt(c, rx, ry)) {
+    if (r.deed.by !== c.player.id || Object.values(r.def.values ?? {}).reduce((a, b) => a + b, 0) <= 0) continue;
+    if (recognised(c, r.deed, rx, ry)) good.add(r.deed.did);
+  }
+  if (fameMemo.size > 64) fameMemo.clear();
+  fameMemo.set(k, good.size);
+  return good.size;
+}
+/** What fame adds to a keeper's opinion when prices are asked (0 unless famed here). */
+export const fameOp = (c: GameContext) => (fameHere(c) >= FAMED ? FAME_OP : 0);
+
 export function recognised(c: GameContext, d: DeedDelta, rx: number, ry: number): boolean {
   if (!v5(c)) return true;
   const now = lookOf(c);

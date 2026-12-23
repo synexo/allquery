@@ -146,3 +146,62 @@ describe('version 44: works of art made with what you carry (#109)', () => {
     expect(conservation(c.store.log).problems).toEqual([]);
   });
 });
+
+describe('version 47 (#222): the weather spoils a rough work, and its maker hears of it', () => {
+  it('a mural that is neither fine nor named is spoiled by the first harsh weather, for everyone, and word reaches its maker', async () => {
+    const { WEATHER_V, SPOIL_DAYS, spoiledBy } = await import('../systems/lore.js');
+    expect(WEATHER_V).toBe(47);
+    for (let s = 0; s < 8; s++) {
+      const { game, clock, c, key } = inSquare('art47-weather-' + s);
+      if (c.version < WEATHER_V) return;
+      game.command('compose a mural about the river');
+      const w = madeWorks(c, key).pop()!;
+      expect(w).toMatchObject({ form: 'mural', wv: WEATHER_V });
+      if ((w.quality ?? 0) >= 2 || w.name) continue;
+      let by: ReturnType<typeof spoiledBy>;
+      for (let d = 0; d < SPOIL_DAYS && !(by = spoiledBy(c, key, w)); d++) clock.advance(DAY);
+      if (!by) continue;
+      expect(text(game.command('look'))).toContain('The weather has spoiled the mural you made here about the river');
+      game.player.pos = [game.player.pos![0] + 3, game.player.pos![1], 0];
+      let heard = '';
+      for (let t = 0; t < 12 && !heard.includes('has spoiled the mural'); t++) heard = text(game.command('wait'));
+      expect(heard).toMatch(/Word reaches you from .+: the .+ has spoiled the mural you made there about the river/);
+      expect((c.player as { works?: unknown[] }).works).toEqual([]);
+      return;
+    }
+    throw new Error('no harsh weather found');
+  });
+
+  it('a fine work, a named one or a song is never spoiled', async () => {
+    const { spoiledBy } = await import('../systems/lore.js');
+    const { clock, c, key } = inSquare('art47-fine');
+    clock.advance(30 * DAY);
+    for (const w of [{ form: 'mural', quality: 2 }, { form: 'mural', quality: 3, name: 'The River' }, { form: 'song', quality: 0 }, { form: 'statue', quality: 0 }]) {
+      expect(spoiledBy(c, key, { about: 'x', by: 'p', day: 0, wv: 47, ...w })).toBeUndefined();
+    }
+  });
+});
+
+describe('version 47 (#225): craft brings commissions', () => {
+  it('a sure hand in a square is asked for a work, the same for everyone that day, and paid once for making it', async () => {
+    const { COMMISSION_V, COMMISSION_LEVEL, commissionHere } = await import('../systems/lore.js');
+    const { readyHooks } = await import('../engine/next.js');
+    const { worthIn, localCurrency, playerAccount } = await import('../engine/economy.js');
+    expect(COMMISSION_V).toBe(47);
+    const { game, c } = inSquare('art47-commission');
+    if (c.version < COMMISSION_V) return;
+    expect(commissionHere(c)).toBeNull();
+    c.player.skills = { ...(c.player.skills ?? {}), craft: 4 * COMMISSION_LEVEL * COMMISSION_LEVEL };
+    const com = commissionHere(c)!;
+    expect(com).toBeTruthy();
+    const o = readyHooks.map((h) => h(c)).find((x) => x?.cmd.startsWith('compose'));
+    expect(o?.cmd).toBe('compose ' + (/^[aeiou]/.test(com.form) ? 'an ' : 'a ') + com.form + ' about ' + com.about);
+    const acct = playerAccount(c.player.id), cur = localCurrency(c), before = worthIn(c, acct, cur);
+    const t = text(game.command(o!.cmd));
+    expect(t).toContain('pay you');
+    expect(worthIn(c, acct, cur)).toBeGreaterThanOrEqual(before + com.coin);
+    expect(c.store.log.filter((d) => d.op === 'pay' && (d as { from?: string }).from === 'faucet:commission')).toHaveLength(1);
+    expect(commissionHere(c)).toBeNull();
+    expect(conservation(c.store.toJSON()).problems).toEqual([]);
+  });
+});

@@ -36,12 +36,12 @@ import { int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
-import { walkHooks } from '../engine/game.js';
+import { followHooks, walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
-import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer } from './lore.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V } from './lore.js';
 import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
@@ -686,6 +686,8 @@ function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['societ
 }
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
+  // version 47 (#206): with someone walking with the player (an escort under way), the court waits until they are home
+  if (c.version >= COURT_TRUE_V && followHooks.some((h) => h(c).length > 0)) return null;
   const o = toCourt44(c, a, why);
   // version 46 (#152): the way to court is kept, so a walk cut short is taken up again rather than given up for sights
   return o && c.version >= REIGN_V ? { ...o, keep: true } : o;
@@ -946,14 +948,22 @@ function renownKinds(c: GameContext): Offer | null {
   const taken = new Set((c.player.quests ?? []).filter((q) => q.state === 'open').map((q) => q.actor));
   const fresh = (a: Actor) => { const n = needOf(c, a); const f = n && !n.met && !n.failed ? DEED_FORMS[n.N.type]?.form ?? 'help' : null; return f && !kinds.has(f) && !mine.has(f) && !taken.has(a.id) ? f : null; };
   const here = c.actorHere();
-  if (here && fresh(here)) return null;
+  if (here && fresh(here)) {
+    if (c.version < COURT_TRUE_V) return null;
+    // version 47 (#173): at their door, the lever ends in talking to them and taking the job on, not a walk elsewhere
+    const first = here.name.split(/[ ,]/)[0]!.toLowerCase(), talk = 'talk to ' + first;
+    const spoke = (c.player.recent ?? []).slice(-3).includes(talk);
+    const cmd = spoke ? 'accept' : talk;
+    return { cmd, keep: true, say: 'No one sings yet of you ' + (KIND_WORDS[fresh(here)!] ?? 'helping someone') + ', and ' + cap(first) + ' needs help. You could try: ' + cmd + '.' };
+  }
   return towardPerson(c, (a) => !!fresh(a), (a) => 'No one sings yet of you ' + (KIND_WORDS[fresh(a)!] ?? 'helping someone') + ': ' + cap(a.name.split(/[ ,]/)[0]!) + ' needs help.');
 }
 
 // ------------------------------------------------------------------ version 44: artistry's road
 
 /** The player has a work of their own on this square. */
-const paintedHere = (c: GameContext, key: string) => madeWorks(c, key).some((w) => w.by === c.player.id);
+// version 47: a work the weather spoiled leaves room for another (#222)
+const paintedHere = (c: GameContext, key: string) => madeWorks(c, key).some((w) => w.by === c.player.id && !(c.version >= WEATHER_V && spoiledBy(c, key, w)));
 /** Kinds of thing kept back from making: what feeds, waters, lights, heals, arms or pays. */
 const KEEP = ['food', 'drink', 'light-source', 'weapon', 'armour', 'armor', 'cure', 'currency', 'container', 'vessel'];
 /** Settlements known or seen within a walk's reach (this region and the next), nearest first, but this one. */

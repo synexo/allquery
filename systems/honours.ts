@@ -46,6 +46,7 @@ import { cap, compass, distWord, fill } from '../engine/text.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { fineHooks, workHooks } from './society.js';
 import { greetHooks, talkHooks } from './core.js';
+import { FAME_V, FAMED, fameHere } from './identity.js';
 import { nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
 import { walkHooks } from '../engine/game.js';
 
@@ -512,6 +513,12 @@ function rulersDay(c: GameContext): Offer | null {
 nextHooks.push((c) => (c.version >= REIGN_V ? null : rulersDay(c)));
 readyHooks.push((c) => { if (c.version < REIGN_V) return null; const o = rulersDay(c); return o ? { ...o, keep: true } : null; });
 
+// version 47 (#225): a stranger who has heard of the player's good deeds greets them by it (after a title, which comes first)
+const fameGreet = (c: GameContext, a: Actor): string | null => {
+  if (c.version < FAME_V || !a.person || fameHere(c) < FAMED) return null;
+  const o = c.registry.get<{ id: string; options: string[] }>('phrases', 'fame.greet')?.options ?? [];
+  return o.length ? o[[...a.id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % o.length]! : null;
+};
 // a ruler in their own realm is greeted by title, not as a stranger; someone of rank by their rank
 greetHooks.push((c, a) => {
   if (c.version < RULE_V || !a.person) return null;
@@ -522,6 +529,7 @@ greetHooks.push((c, a) => {
   const H = honourOf(c, R), rank = rankIn(c, R);
   return H && rank ? phrase(c, 'greet.rank', { title: rankTitle(H, rank) }) : null;
 });
+greetHooks.push(fameGreet);
 
 // ------------------------------------------------------------------ hooks into other systems
 
