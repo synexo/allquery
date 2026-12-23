@@ -109,11 +109,14 @@ describe('stage 7 gate', () => {
     await cy.act('wait'); await dov.act('wait');
     const here = await dov.act('look');
     expect(here.status.law).toBe('sanctuary');
-    const before = words(await dov.act('health'));
+    // the health line only: an outbreak by the real clock can make anyone sick meanwhile, and a sickness is not a blow
+    const hp = (s: string) => /Health \d+ of \d+/.exec(s)?.[0];
+    const before = hp(words(await dov.act('health')));
+    expect(before).toBeTruthy();
     for (const how of ['attack Dovane', 'hit Dovane', 'shoot Dovane', 'pvp on', 'attack Dovane', 'kill Dovane']) await cy.act(how);
     await dov.act('pvp on');
     expect(words(await cy.act('attack Dovane'))).toMatch(/sanctuary ground/);
-    expect(words(await dov.act('health'))).toBe(before);
+    expect(hp(words(await dov.act('health')))).toBe(before);
   });
 });
 
