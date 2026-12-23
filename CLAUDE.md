@@ -1115,6 +1115,13 @@ Read it all before changing anything. When you learn something the next session 
   not a danger hook (a hazard's way out skips it and says which way won't let you through), not a system's line
   (`dropFailed`). A new way-finder that offers a first step should skip `shutWay` too.
 
+## How the world works (stage 47, generator v47: travel is a journey)
+
+- **Journeys** (`JOURNEY_V`, systems/transport.ts): `travel to` goes up to `JOURNEY_STEPS` steps, routed round rooms where
+  something that would fight waits when there is a way round (`routeStep`'s `avoid`), and names what it kept clear of. On
+  the way it stops for someone with a need (`needOf`), a creature in the way with no way round (offering to face it), a
+  creature at you, a town, the dark, or anything a move hook says. A long walk is told in one line, not step by step.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1382,6 +1389,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | One rest that mends until whole | `tests/mend46.test.ts` | you change what rest or sleep mends, or what stops a rest |
 | Something to save for in a shop | `tests/save46.test.ts` | you change what a shop offers, or what counts as worth saving for |
 | A refused step is not offered again from that room (version 47) | `tests/shut47.test.ts` | you add anything that offers a step |
+| Travel as one journey | `tests/journey47.test.ts` | you change where a walk stops, how it routes or what it says |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

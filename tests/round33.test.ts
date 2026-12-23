@@ -98,8 +98,9 @@ describe('version 33: always a tap', () => {
       // mended is one rest; from version 39 fights are common, and getting away from one is part of that fight)
       for (let at = 0; at + 100 <= offers.length; at += 50) {
         const counts = new Map<string, number>(), w = offers.slice(at, at + 100);
-        // (and standing watch for someone is one job, waited out turn by turn; from version 44 so is getting to a town to mend)
-        for (const [i, o] of w.entries()) if (!/^(?:go|attack) |^flee$/.test(o.cmd) && o.n === 1 && !(/^(?:rest|sleep)$/.test(o.cmd) && w[i - 1]?.cmd === o.cmd) && !(o.cmd === 'wait' && /standing watch/.test(o.line)) && !/badly hurt/.test(o.line)) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
+        // (and standing watch for someone is one job, waited out turn by turn; from version 44 so is getting to a town to mend;
+        // from version 47 a journey is one tap, so waiting at a cull job's empty lair comes round sooner: that is the job's own work)
+        for (const [i, o] of w.entries()) if (!/^(?:go|attack) |^flee$/.test(o.cmd) && o.n === 1 && !(/^(?:rest|sleep)$/.test(o.cmd) && w[i - 1]?.cmd === o.cmd) && !(o.cmd === 'wait' && /standing watch|Nothing is at the lair just now/.test(o.line)) && !/badly hurt/.test(o.line)) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
         for (const [cmd, n] of counts) expect(n, seed + ': ' + cmd).toBeLessThan(6);
       }
     }

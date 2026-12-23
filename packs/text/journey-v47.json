@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47: travel as a journey. walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.skirted: what the walk kept clear of ({them}). walk.choice: stopped on the way by something in the way with no way round ({dir}).",
+  "entries": [
+    { "id": "walk.journey", "options": ["You walk a long way toward {place}, and the rest of the way is still ahead."] },
+    { "id": "walk.journey.there", "options": ["You walk a long way, and come at last to {place}."] },
+    { "id": "walk.skirted", "options": ["On the way you keep clear of {them}."] },
+    { "id": "walk.choice", "options": ["There is no way round it. You could go {dir} to face it."] }
+  ]
+}
