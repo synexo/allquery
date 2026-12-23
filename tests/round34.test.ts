@@ -25,7 +25,8 @@ function tap(seed: string, turns: number, fixedVersion?: number) {
     const lines = r.lines as Line[];
     const text = lines.map((l) => l.s ?? '').join(' ');
     said.push(text);
-    if (/This place is familiar/.test(text)) worst = Math.max(worst, ++streak); else streak = 0;
+    // (a walk out of a dungeon after going round its rooms, "toward the way out", is the cure for pacing, not pacing)
+    if (/This place is familiar/.test(text) && !/toward the way out/.test(text)) worst = Math.max(worst, ++streak); else streak = 0;
     const with_ = lines.filter((l) => l.opts?.length);
     if (!with_.length) { none++; cmd = 'look'; continue; }
     cmd = with_[with_.length - 1]!.opts![0]!;

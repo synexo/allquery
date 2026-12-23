@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 511 entries. [All kinds](README.md).
+Kind `phrases`: 512 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -68,6 +68,7 @@ Kind `phrases`: 511 entries. [All kinds](README.md).
 | `packs/text/past-v48.json` | v48 | 1 | Version 48 (\#158): the only way along a level to a job goes past something that would fight ({trouble} whose, {where} where it lies, {cmd} the step). |
 | `packs/text/purse-v46.json` | v46 | 2 | Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
+| `packs/text/real-v49.json` | v49 | 1 | Version 49 (\#257): a journey stopped by something that would likely win, with no way round, offers to turn back. |
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
@@ -587,6 +588,7 @@ Kind `phrases`: 511 entries. [All kinds](README.md).
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
+| [walk.back](phrases.md#walk-back) |  | v49 |
 | [walk.blocked](phrases.md#walk-blocked) |  | v47, retired at v47 |
 | [walk.choice](phrases.md#walk-choice) |  | v47 |
 | [walk.choice.both](phrases.md#walk-choice-both) |  | v47 |
@@ -4430,6 +4432,14 @@ Since v29. Pack **core** (`packs/text/signs-v29.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You stop: {it} is just ahead to the {dir}.
+
+<a id="walk-back"></a>
+
+### walk.back
+
+Since v49. Pack **real-v49** (`packs/text/real-v49.json`).
+
+- **options**: You could turn back {dir} and leave it be.
 
 <a id="walk-blocked"></a>
 
