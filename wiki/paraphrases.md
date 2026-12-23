@@ -406,7 +406,7 @@ Since v9. Pack **core** (`packs/paraphrases/v9-earn.json`).
 Since v47. Pack **core** (`packs/paraphrases/v47-fight.json`).
 
 - **verb**: [brace](verbs.md#brace)
-- **phrases**: set my feet, raise my guard, take the hit on my shield, plant my feet and hold, ready myself for the blow
+- **phrases**: brace for the blow, brace myself for the hit, take the blow on my guard, raise my guard for the blow, keep my guard up, ready my guard for the hit
 
 <a id="break"></a>
 
@@ -667,7 +667,7 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 Since v47. Pack **core** (`packs/paraphrases/v47-fight.json`).
 
 - **verb**: [dodge](verbs.md#dodge)
-- **phrases**: get out of the way, throw myself aside, roll away from it, dive out of the way, keep out of its reach this time
+- **phrases**: get out of the way, jump out of the way, dive out of the way of it, throw myself aside, leap aside out of the way, roll aside
 
 <a id="douse"></a>
 

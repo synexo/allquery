@@ -5,7 +5,29 @@
   "since": 47,
   "description": "Paraphrases for answering a creature in a fight (version 47).",
   "entries": [
-    { "id": "dodge", "verb": "dodge", "phrases": ["get out of the way", "throw myself aside", "roll away from it", "dive out of the way", "keep out of its reach this time"] },
-    { "id": "brace", "verb": "brace", "phrases": ["set my feet", "raise my guard", "take the hit on my shield", "plant my feet and hold", "ready myself for the blow"] }
+    {
+      "id": "dodge",
+      "verb": "dodge",
+      "phrases": [
+        "get out of the way",
+        "jump out of the way",
+        "dive out of the way of it",
+        "throw myself aside",
+        "leap aside out of the way",
+        "roll aside"
+      ]
+    },
+    {
+      "id": "brace",
+      "verb": "brace",
+      "phrases": [
+        "brace for the blow",
+        "brace myself for the hit",
+        "take the blow on my guard",
+        "raise my guard for the blow",
+        "keep my guard up",
+        "ready my guard for the hit"
+      ]
+    }
   ]
 }
