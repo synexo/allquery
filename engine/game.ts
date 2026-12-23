@@ -129,6 +129,8 @@ export interface Player extends Life {
   talked?: string[];
   /** The last rooms stood in, and places the offers gave up on (no way there from here). */
   trail?: string[];
+  /** Version 48 (engine/next.ts): the rooms of a tight round and the turn it was seen. */
+  round?: [string[], number];
   gaveUp?: string[];
   path?: string[];
   /** Version 33: the commands offered in the last hundred turns (blank where taken), and the place the long way to was last said (with the turn). */

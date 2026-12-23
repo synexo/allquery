@@ -1308,6 +1308,11 @@ Read it all before changing anything. When you learn something the next session 
 - **Warned ways** (`SIGNED_V`, `wander`): when every open way is one the game warned of (a sign, a hazard, `unsafe`), the
   stroll offers `rest` (badly hurt) or `wait`, else the step with `next.warned.go`; below ground, badly hurt, the way past
   a warning isn't taken (packs/text/warned-v48.json).
+- **Rounds broken** (`TIGHT_V`, `intoRound` in engine/next.ts): `TIGHT_STEPS` steps among three rooms or fewer, or a
+  full trail among `WIDE_ROOMS` rooms with no new room for `WIDE_TURNS` turns, is kept as `player.round`; for `TIGHT_TURNS`
+  no step from one of its rooms into another is offered by anyone (`dropFailed`, `acceptable`), and the stroll leaves it.
+  Routes (`routeStep`, `DETOUR_V`) go round a next room a `deadlyHooks` entry calls deadly, so lines don't point into a
+  room whose step every line then drops. Tap-only tests should check each seed on its own, not a sum.
 
 ## How the world works (generator v48: something looked into is a situation)
 
