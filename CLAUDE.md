@@ -1040,6 +1040,8 @@ Read it all before changing anything. When you learn something the next session 
   day a work was made); a new outdoor art form that can't stand weather joins `WEATHERS`, a new harsh weather `HARSH`.
 - **Setbacks** (`SETBACK_V` in systems/destiny.ts, generator v47): drawn from the chronicle and the news, never a fight;
   an outbreak raises food and cures in the region's markets (`SICK_PRICE`, a price hook). A new destiny needs one.
+- **Guards and rank pay** (`GUARDS_V` in systems/honours.ts, `RANK_PAY_V` in systems/quests.ts, generator v47): the guards
+  change only the fight's own creatures' in-fight state (`held`, `angry`); a job's pay grows by `RANK_PAY` a rank held.
 - **Rivals and pledges** (`RIVAL_V` in systems/honours.ts, generator v47): a stand names the seat's side and how the name
   stands beside it; `pledge` adds a point to the stand itself (`pledged` on the stand prop), so the count stays pure.
 - **Judging** (`JUDGE_V` in systems/destiny.ts, generator v47): `disputeHere` is pure (town and day on `polity`); a

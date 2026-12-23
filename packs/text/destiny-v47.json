@@ -172,6 +172,24 @@
       "options": [
         "{illness} has come to {region}. While it lasts, food and cures cost more here, and the coin you earn at your trade goes less far."
       ]
+    },
+    {
+      "id": "quest.ranked",
+      "options": [
+        "Your rank in the realm counts: they pay more for it."
+      ]
+    },
+    {
+      "id": "guards.come",
+      "options": [
+        "You call for the watch. Guards come at a run, as they would for any {title} of {realm}, and drive {foe} off."
+      ]
+    },
+    {
+      "id": "guards.offer",
+      "options": [
+        "This fight is going against you, and the town's guards answer to those of rank here."
+      ]
     }
   ]
 }

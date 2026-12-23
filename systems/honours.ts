@@ -47,7 +47,9 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { fineHooks, workHooks } from './society.js';
 import { greetHooks, talkHooks } from './core.js';
 import { FAME_V, FAMED, fameHere } from './identity.js';
-import { nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
+import { dangerHooks, nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
+import { creaturesHere, odds } from './combat.js';
+import { realMsFor } from '../engine/clock.js';
 import { walkHooks } from '../engine/game.js';
 
 export const HONOURS_V = 10;
@@ -66,7 +68,7 @@ interface TradeDef { id: string; level: number; rank: number; title: string; bon
 type Ranked = { honours?: Record<string, number>; trades?: Record<string, number>; stood?: { realm: string; k: number }; wed?: { realm: string; n: number } } & Ruling;
 /** Version 44: a crowning still to come at court, the day court was last held, today's petition, and the choosing whose
  * end of term was told. */
-type Ruling = { crown?: { realm: string; title: string }; courtDay?: number; petition?: { day: number; n: number; town: string; cost: number; cur: string }; termTold?: number };
+type Ruling = { guarded?: Record<string, number>; crown?: { realm: string; title: string }; courtDay?: number; petition?: { day: number; n: number; town: string; cost: number; cur: string }; termTold?: number };
 
 const on = (c: GameContext) => c.version >= HONOURS_V;
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -269,6 +271,53 @@ readyHooks.push((c) => {
   const H = honourOf(c, h.R);
   if (H && weightOf(c, h.R, H) - (h.st.score - (h.st.pledged ?? 0)) >= 2) return null;
   return { cmd: 'pledge', keep: true, say: phrase(c, 'rival.' + rv.how, { rival: rv.who, realm: h.R.name }) + ' ' + phrase(c, 'rival.pledge', { coin: money(PLEDGE_COIN, cur), realm: h.R.name }) + ' You could try: pledge.' };
+});
+
+// ------------------------------------------------------------------ guards (version 47)
+
+/**
+ * Version 47 (round 26, #225): rank lets the player call on the town's guards. In a town of a realm where they hold a
+ * rank, once a day in that realm, `call the guards` drives off whatever is fighting them there: each creature at them
+ * goes back to its lair for a while (`held`, the same in-fight state a creature that flees gets) and is no longer at
+ * them. Nothing else about any creature changes (Nemesis rule 1), and the guards are not told of any fight but this one.
+ */
+export const GUARDS_V = 47, GUARD_MIN = 60;
+function guardsHere(c: GameContext): Realm | null {
+  if (c.version < GUARDS_V || !on(c)) return null;
+  const [x, y, z] = c.pos();
+  if (z !== 0 || !(c.world.room(x, y, z).settlement || courtHere(c))) return null;
+  const R = realmHere(c);
+  if (!R || rankIn(c, R) < 1 || me(c).guarded?.[R.id] === today(c)) return null;
+  return R;
+}
+const atMe = (c: GameContext) => creaturesHere(c).filter((k) => !c.store.prop(k.id, 'dead') && c.store.prop(k.id, 'angry') === c.player.id);
+function callGuards(c: GameContext): Line[] {
+  if (c.version < GUARDS_V) return say('Nobody comes.');
+  const R = guardsHere(c);
+  if (!R) {
+    const Rh = realmHere(c);
+    return say(c.pos()[2] !== 0 || !(c.world.room(...c.pos()).settlement || courtHere(c)) ? 'There are no guards out here to call.'
+      : Rh && rankIn(c, Rh) > 0 ? 'The guards came once today already; they will not run for you again until tomorrow.'
+      : 'The guards here answer to those of rank in the realm, and you hold none here.');
+  }
+  const ks = atMe(c);
+  if (!ks.length) return say('There is nothing here for the guards to drive off.');
+  for (const k of ks) {
+    const lair = k.lair.slice(3).split(':')[0]!;
+    c.record({ op: 'set', id: k.id, prop: 'held', value: { at: lair !== c.key() ? lair : c.key(), until: c.clock.now() + realMsFor(GUARD_MIN) } });
+    c.record({ op: 'set', id: k.id, prop: 'angry', value: null });
+  }
+  (me(c).guarded ??= {})[R.id] = today(c);
+  c.player.turn += 1;
+  const H = honourOf(c, R), title = H ? rankTitle(H, rankIn(c, R)) : 'someone of rank';
+  return [{ t: 'event', s: phrase(c, 'guards.come', { title, realm: R.name, foe: ks.length > 1 ? 'them' : 'the ' + ks[0]!.def.name }) }];
+}
+// fighting at a losing count in a town where the guards answer the player, calling them is the danger offer
+dangerHooks.push((c) => {
+  if (!guardsHere(c) || !c.player.body) return null;
+  const ks = atMe(c);
+  if (!ks.length || !ks.some((k) => (odds(c, k) ?? 1) < 0.5)) return null;
+  return { cmd: 'call the guards', keep: true, soon: 1, say: phrase(c, 'guards.offer', {}) + ' You could try: call the guards.' };
 });
 
 // ------------------------------------------------------------------ marriage
@@ -570,7 +619,7 @@ workHooks.push((c, J, a, wage) => {
 export const honoursSystem: System = {
   id: 'honours',
   description: 'Peaceful roads to power: honours, trades, chosen rulers and royal marriage (stage 11).',
-  actions: { honours: (c) => honours(c), advance: (c) => advance(c), stand: (c, i) => standFor(c, i), pledge: (c) => pledge(c), propose: (c) => propose(c), audience },
+  actions: { honours: (c) => honours(c), advance: (c) => advance(c), stand: (c, i) => standFor(c, i), pledge: (c) => pledge(c), guards: (c) => callGuards(c), propose: (c) => propose(c), audience },
   present,
   tick,
 };

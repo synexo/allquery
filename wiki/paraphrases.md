@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 194 entries. [All kinds](README.md).
+Kind `paraphrases`: 195 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -18,6 +18,7 @@ Kind `paraphrases`: 194 entries. [All kinds](README.md).
 | `packs/paraphrases/v35-household.json` | v35 | 5 | Paraphrases for a household (generator v35). |
 | `packs/paraphrases/v44-rule.json` | v44 | 1 | Version 44: paraphrases for holding court as a ruler. |
 | `packs/paraphrases/v47-fight.json` | v47 | 2 | Paraphrases for answering a creature in a fight (version 47). |
+| `packs/paraphrases/v47-guards.json` | v47 | 1 | Version 47: paraphrases for calling the guards as someone of rank. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
@@ -127,6 +128,7 @@ Kind `paraphrases`: 194 entries. [All kinds](README.md).
 | [goods](paraphrases.md#goods) |  | v6 |
 | [gsay](paraphrases.md#gsay) |  | v7 |
 | [guard](paraphrases.md#guard) |  | v11 |
+| [guards](paraphrases.md#guards) |  | v47 |
 | [hack](paraphrases.md#hack) |  | v5 |
 | [handover](paraphrases.md#handover) |  | v13 |
 | [harvest](paraphrases.md#harvest) |  | v5 |
@@ -929,6 +931,15 @@ Since v11. Pack **group** (`packs/paraphrases/v11-group.json`).
 
 - **verb**: [guard](verbs.md#guard)
 - **phrases**: keep {person} safe from the beast, take the hits for {person}, keep {person} safe in the fight, stand in front of {person}, i will take the blows meant for {person}, keep them off {person}
+
+<a id="guards"></a>
+
+### guards
+
+Since v47. Pack **power** (`packs/paraphrases/v47-guards.json`).
+
+- **verb**: [guards](verbs.md#guards)
+- **phrases**: help guards, shout for help from the watch, get the guards here, send for the town watch, bring the soldiers
 
 <a id="hack"></a>
 

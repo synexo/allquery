@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "power",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 26, #225): someone of rank, in a town of their realm, may call the guards once a day to drive off what is fighting them.",
+  "entries": [
+    {
+      "id": "guards",
+      "words": ["call the guards", "call guards", "call for the guards", "call the watch", "summon the guards"],
+      "args": "none",
+      "help": "call the guards (someone of rank, in a town of their realm, once a day: guards drive off what is fighting you)"
+    }
+  ]
+}
