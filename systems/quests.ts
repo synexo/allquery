@@ -780,7 +780,10 @@ function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] 
   const last = (c.player.recent ?? []).slice(-1)[0] ?? '';
   // (version 47: nor the journey again just after it stopped short: the step on, to meet what stopped it)
   const stopped = c.version >= STOPPED_V && last === 'travel to ' + who.toLowerCase();
-  const stepping = /^go /.test(last) || stopped;
+  // (version 47: one step on after a journey stopped short is enough: then the journey is offered again, so a tapper isn't
+  // walked the rest of the way a room at a time)
+  const onward = c.version >= EARN_V && /^go /.test(last) && (c.player.recent ?? []).slice(-2)[0] === 'travel to ' + who.toLowerCase();
+  const stepping = /^go /.test(last) && !onward || stopped;
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
     return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
@@ -1627,6 +1630,9 @@ earnHooks.push((c) => {
   if (c.version < EARN_V || c.pos()[2] !== 0 || mine(c).some((q) => q.state === 'open')) return null;
   const o = needNear(c, c.key());
   if (!o) return null;
-  const [x, y] = xyz(keyOf(o.a));
-  return offerToward(c, { id: 'person:' + o.a.id, name: o.name, x, y, type: 'person' }, phraseOf(c, 'next.job', { who: o.name.split(/[ ,]/)[0]! }));
+  const [x, y] = xyz(keyOf(o.a)), [hx, hy] = xyz(c.key());
+  const t = offerToward(c, { id: 'person:' + o.a.id, name: o.name, x, y, type: 'person' }, phraseOf(c, 'next.job', { who: o.name.split(/[ ,]/)[0]! }));
+  // (a journey there, or a step when they are close: never step after step toward someone far off, which tap-only runs
+  // walked a room at a time)
+  return t && /^go /.test(t.cmd) && Math.abs(x - hx) + Math.abs(y - hy) >= 3 ? null : t;
 });

@@ -1122,8 +1122,8 @@ Read it all before changing anything. When you learn something the next session 
   not a danger hook (a hazard's way out skips it and says which way won't let you through), not a system's line
   (`dropFailed`). A new way-finder that offers a first step should skip `shutWay` too.
 - **Stopped walks** (`player.stuck`, `STUCK_TURNS`): a `travel to` that stopped here for a creature ahead or the dark, or
-  went nowhere, counts as `failed` from this room for a while (after a stop for something ahead, every walk does), so
-  no walk is offered to stop on the same spot and the way round comes first.
+  went nowhere, counts as `failed` from this room for a while, so it isn't offered to stop on the same spot again. Only
+  that walk: setting every walk aside fought the journeys' own choice to go round, and a tapper looped for hundreds of turns.
 - **Walks that would stop at once** (`haltHooks`, `halts`): a `travel to` whose first step is into a creature the walk
   stops for isn't offered at all (transport's hook, worked out once a turn). A hook must only read.
 

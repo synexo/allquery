@@ -78,7 +78,8 @@ describe('version 47: a walk that stopped here is not offered again from here', 
   it('stopped for a creature ahead, the same walk is set aside here, and offered again elsewhere or later', () => {
     const { c, cmd } = stopAt();
     expect(failed(c, cmd)).toBe(true);
-    expect(failed(c, 'travel to another place'), 'any walk from here').toBe(true);
+    // (only that walk: a walk elsewhere, or round the creature, is still offered, as journeys now stop with a choice)
+    expect(failed(c, 'travel to another place'), 'another walk from here').toBe(false);
     expect(failed(c, 'go west'), 'the way round').toBe(false);
     c.player.turn += STUCK_TURNS + 1;
     expect(failed(c, cmd)).toBe(false);

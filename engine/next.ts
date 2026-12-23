@@ -183,10 +183,7 @@ function noteFailed(c: GameContext, out: Line[]): void {
   // for a while: tapped again, it would stop on the same spot (a sabre cat ahead stopped one travel 30 times)
   if (c.version >= SHUT_V && /^travel to /.test(cmd) && (c.key() === b.at || said.some((x) => /^You stop: (?:.+ is just ahead\b|it is too dark)/.test(x)))) {
     const s = c.player.stuck, now = c.player.turn ?? 0, keep = s && s[0] === c.key() && now - s[2] <= STUCK_TURNS ? s[1] : [];
-    // (stopped for something ahead, every walk from here is set aside: the next one would mostly head the same way, past the
-    // same creature, so the way round comes first; a journey round it, #239, is still offered)
-    const ahead = said.some((x) => /^You stop: (?:.+ is just ahead\b|it is too dark)/.test(x));
-    c.player.stuck = [c.key(), [...new Set([...keep, cmd, ...(ahead ? ['*'] : [])])], now];
+    c.player.stuck = [c.key(), [...new Set([...keep, cmd])], now];
   }
   // (version 40: or a travel that left the player where they stood, whatever stopped it: round 15 tapped a travel a
   // quarantine guard turned back 283 times)
@@ -217,7 +214,7 @@ function noteLoop(c: GameContext): void {
 export const failed = (c: GameContext, cmd: string) => c.version >= DIRE_V && ((c.player.failed ?? []).filter(([x, t]) => x === cmd && (c.player.turn ?? 0) - t <= FAIL_TURNS).length >= FAILS || stuckHere(c, cmd));
 /** Version 47 (issue #205): turns a walk that stopped here is not offered again from here. */
 export const STUCK_TURNS = 12;
-const stuckHere = (c: GameContext, cmd: string) => { const s = c.player.stuck; return c.version >= SHUT_V && !!s && s[0] === c.key() && (c.player.turn ?? 0) - s[2] <= STUCK_TURNS && (s[1].includes(cmd) || s[1].includes('*') && /^travel to /.test(cmd) && !/ around /.test(cmd)); };
+const stuckHere = (c: GameContext, cmd: string) => { const s = c.player.stuck; return c.version >= SHUT_V && !!s && s[0] === c.key() && (c.player.turn ?? 0) - s[2] <= STUCK_TURNS && s[1].includes(cmd); };
 
 const DIRS: Record<string, [number, number]> = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] };
 const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve', 'name', 'alias', 'unalias', 'attack', 'shoot', 'steal', 'assassinate', 'sabotage', 'deface', 'insult', 'buy', 'pay', 'demolish', 'abdicate', 'wish', 'destiny']);
@@ -561,8 +558,8 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   // shrines and cabins for 540 turns and earned 78 coin)
   // (the sight is looked for first all the same: looking teaches the player the place, earning or not)
   const towardNow = () => c.pos()[2] === 0 && c.lightHere(true) === 'dark' || led(c) ? null : towardSomewhere(c);
-  const early = c.version >= EARN_V ? towardNow() : undefined;
-  if (c.version >= EARN_V && !dark && middle(c)) for (const h of earnHooks) { const o = h(c); if (ok(o)) return o; }
+  // (only when an earn hook offers something: a search for a sight every turn made tap-only runs three times as slow)
+  if (c.version >= EARN_V && !dark && middle(c)) for (const h of earnHooks) { const o = h(c); if (ok(o)) { towardNow(); return o; } }
   // 3. something here
   const seen = (c.player.looked ??= []);
   if (!dark) {
@@ -573,7 +570,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   }
   // 4. toward somewhere more interesting
   // (after dark with no light of your own, a sight is for the morning: not a walk out into the dark)
-  const toward = early !== undefined ? early : towardNow();
+  const toward = towardNow();
   if (ok(toward)) return toward;
   // 5. a way not walked yet, else any open way
   return wander(c);
