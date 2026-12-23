@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 329 entries. [All kinds](README.md).
+Kind `phrases`: 330 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -41,7 +41,7 @@ Kind `phrases`: 329 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
-| `packs/text/journey-v47.json` | v47 | 4 | Version 47: travel as a journey. walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.skirted: what the walk kept clear of ({them}). walk.choice: stopped on the way by something in the way with no way round ({dir}). |
+| `packs/text/journey-v47.json` | v47 | 5 | Version 47: travel as a journey. walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.skirted: what the walk kept clear of ({them}). walk.blocked: the same, when it would likely win (no face-it offered). walk.choice: stopped on the way by something in the way with no way round ({dir}). |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
@@ -384,6 +384,7 @@ Kind `phrases`: 329 entries. [All kinds](README.md).
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
+| [walk.blocked](phrases.md#walk-blocked) |  | v47 |
 | [walk.choice](phrases.md#walk-choice) |  | v47 |
 | [walk.fell](phrases.md#walk-fell) |  | v42 |
 | [walk.journey](phrases.md#walk-journey) |  | v47 |
@@ -2813,6 +2814,14 @@ Since v29. Pack **core** (`packs/text/signs-v29.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You stop: {it} is just ahead to the {dir}.
+
+<a id="walk-blocked"></a>
+
+### walk.blocked
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: There is no way round it, and it is no fight for you as you are.
 
 <a id="walk-choice"></a>
 

@@ -660,8 +660,14 @@ function safer(c: GameContext, ex: ReturnType<GameContext['world']['exits']>, op
   // version 36: and not into a creature that would likely kill you, or back where you just fled from
   const fled = c.player.fled && c.player.turn - c.player.fled[1] < FLED_TURNS ? c.player.fled[0] : null;
   const safe = best.filter((d) => { const t = ex[d]!.to!; return t.join(',') !== fled && !perilHooks.some((h) => h(c, t)) && !unsafe(c, t as [number, number, number]); });
-  return safe.length ? safe : best;
+  if (safe.length) return safe;
+  // version 47 (#196): with no way that is safe, still never straight back into the room just fled from
+  const away = c.version >= FLED_BACK_V ? best.filter((d) => ex[d]!.to!.join(',') !== fled) : [];
+  return away.length ? away : best;
 }
+
+/** Version 47 (#196): a stroll with no safe way left still doesn't lead back into the room just fled from. */
+export const FLED_BACK_V = 47;
 
 function way(c: GameContext, dx: number, dy: number): string | null {
   const ex = c.world.exits(...c.pos());

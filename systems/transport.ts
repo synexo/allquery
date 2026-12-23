@@ -292,8 +292,11 @@ function walk(c: GameContext, i: Intent): Line[] {
       const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;
       if (ph) { happened.push({ t: 'text', s: ph.replace('{it}', an(foe.def.word)).replace('{dir}', dname) }); const sz = sizeUp(c, foe); if (sz) happened.push({ t: 'text', s: sz }); }
       // version 47: stopped on the way by one in the way, the choice is to face it or wait for it to move on
+      // (version 47, #207: a fight it would likely lose is never offered as "face it")
+      const deadly = journey && (odds(c, foe) ?? 1) < 0.45;
       if (journey && went.length) {
         const name = c.registry.require<{ name: string } & Entry>('directions', dir).name;
+        if (deadly) { happened.push({ t: 'dim', s: told('walk.blocked') || 'There is no way round it, and it is no fight for you as you are.' }); break; }
         // (said, with no tap of its own: what to do next is the turn's one offer, which may be a trouble's way)
         happened.push({ t: 'dim', s: fill(told('walk.choice') || 'There is no way round it. You could go {dir} to face it.', { dir: name }) });
         break;
@@ -306,13 +309,15 @@ function walk(c: GameContext, i: Intent): Line[] {
           // version 34: when it is more than an even fight, the way around comes first
           // version 38: unless it is plainly a fight you'd win (round 14 walked into the same boar again and again)
           if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < (c.version >= DIRE_V ? 0.6 : 0.45)) {
-            happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: c.version >= WHY_V ? ['go ' + name(around), 'go ' + name(dir)] : ['go ' + around, 'go ' + dir] });
+            if (deadly) happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it.', opts: ['go ' + name(around)] });
+            else happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: c.version >= WHY_V ? ['go ' + name(around), 'go ' + name(dir)] : ['go ' + around, 'go ' + dir] });
             return happened;
           }
           // (version 44: the ways named in full on the taps, as in the words)
           const full = (d: string) => (c.version >= WHY_V ? name(d) : d);
           const opts = ['go ' + full(dir), ...(around ? ['go ' + full(around)] : [])];
-          happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
+          if (deadly) { if (around) happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it.', opts: ['go ' + full(around)] }); else happened.push({ t: 'dim', s: told('walk.blocked') || 'There is no way round it, and it is no fight for you as you are.' }); }
+          else happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
         }
         return happened;
       }

@@ -32,4 +32,19 @@ describe('version 47: travel is a journey', () => {
       expect(before.skirted, seed).toBe(0);
     }
   });
+
+  it('a creature in the way that would likely win is never offered as "face it" (#207)', () => {
+    for (const seed of ['lantern', 'copper', 'moss', 'allquery-1']) {
+      const { game } = newGame(seed);
+      let cmd = 'look', bad = 0;
+      for (let i = 0; i < 300; i++) {
+        const lines = game.command(cmd).lines as { s?: string; opts?: string[] }[];
+        const text = lines.map((l) => l.s ?? '').join(' ');
+        if (/surely kill you|likely hurt you badly/.test(text) && /to face it/.test(text)) bad++;
+        const w = lines.filter((l) => l.opts?.length);
+        cmd = w.length ? w[w.length - 1]!.opts![0]! : 'look';
+      }
+      expect(bad, seed).toBe(0);
+    }
+  });
 });
