@@ -1048,6 +1048,9 @@ Read it all before changing anything. When you learn something the next session 
   `player.studies` (a subject each) and `player.sketched` (rooms); a work whose subject names a study uses it up for
   `STUDY_BONUS`. `commissionHere(c, at?)` is pure by square and day; its pay reads `fameHere`. A new practice for artistry
   away from a square should, like a study, feed the square's works.
+- **The masterwork's plan** (`PLAN_V` in systems/lore.ts, generator v47): `masterworkPlan` is the four parts (hand, stuff,
+  study, fame); with all of them a work is a masterwork whatever the roll. Say the plan with `planWords`; a new way to a
+  masterwork should be a part of the plan the player can watch, never a hidden bonus.
 - **Costly last choices** (`COSTLY_V`, `ALMS_V` in systems/destiny.ts, `RIVAL_V` in honours.ts, generator v47): each destiny's
   last step has a dear way to it that anyone may take (pledge, a carried thing in a work, alms, apprentice, masterclass,
   venture). A new destiny needs one, offered only while its last step is the one left.

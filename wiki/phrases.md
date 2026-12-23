@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 400 entries. [All kinds](README.md).
+Kind `phrases`: 404 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -49,6 +49,7 @@ Kind `phrases`: 400 entries. [All kinds](README.md).
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
@@ -353,6 +354,10 @@ Kind `phrases`: 400 entries. [All kinds](README.md).
 | [phase.dusk](phrases.md#phase-dusk) |  | v1 |
 | [phase.night](phrases.md#phase-night) |  | v1 |
 | [phase.night.covered](phrases.md#phase-night-covered) |  | v30 |
+| [plan.left](phrases.md#plan-left) |  | v47 |
+| [plan.offer](phrases.md#plan-offer) |  | v47 |
+| [plan.ready](phrases.md#plan-ready) |  | v47 |
+| [plan.sitter](phrases.md#plan-sitter) |  | v47 |
 | [purse.status](phrases.md#purse-status) |  | v46 |
 | [purse.told](phrases.md#purse-told) |  | v46 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
@@ -2573,6 +2578,38 @@ Since v1. Pack **core** (`packs/text/core.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: It is night, and no stars show through the cloud.
+
+<a id="plan-left"></a>
+
+### plan.left
+
+Since v47. Pack **core** (`packs/text/masterwork-v47.json`).
+
+- **options**: A masterwork wants four things, and you have {have} of {all}: still {left}.
+
+<a id="plan-offer"></a>
+
+### plan.offer
+
+Since v47. Pack **core** (`packs/text/masterwork-v47.json`).
+
+- **options**: Everything a masterwork wants is in hand: {form} about {about} would be one.
+
+<a id="plan-ready"></a>
+
+### plan.ready
+
+Since v47. Pack **core** (`packs/text/masterwork-v47.json`).
+
+- **options**: You have all a masterwork wants: a sure hand, something fine to make it with, a study of its subject, and a town that knows your name.
+
+<a id="plan-sitter"></a>
+
+### plan.sitter
+
+Since v47. Pack **core** (`packs/text/masterwork-v47.json`).
+
+- **options**: {who} looks at the likeness a long while, and is pleased with it.
 
 <a id="purse-status"></a>
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (round 27, #261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows).",
+  "entries": [
+    { "id": "plan.left", "options": ["A masterwork wants four things, and you have {have} of {all}: still {left}."] },
+    { "id": "plan.ready", "options": ["You have all a masterwork wants: a sure hand, something fine to make it with, a study of its subject, and a town that knows your name."] },
+    { "id": "plan.offer", "options": ["Everything a masterwork wants is in hand: {form} about {about} would be one."] },
+    { "id": "plan.sitter", "options": ["{who} looks at the likeness a long while, and is pleased with it."] }
+  ]
+}
