@@ -101,6 +101,12 @@ export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
  * anything to look at or any sight to walk to, in the middle game (MIDDLE_TURNS on). Must read only. */
 export const EARN_V = 47;
 export const earnHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 49 (round 28, #319): the director. A hook names the one aim the run should be following now, when it has
+ * drifted from it (a destiny that has not moved in a while), with its reason. Its offer comes after danger and before
+ * the systems' own taps, which keep their words but are taken off, so the turn has one way on. A hook must only read
+ * what it doesn't keep for itself, and must stop pressing an aim that isn't coming nearer. */
+export const DIRECT_V = 49;
+export const aimHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 48 (#219, #259): steps only ever offered beside the turn's offer, among the other ways on, never as the offer
  * itself (a book of power to learn from). A hook must only read. */
 export const asideHooks: ((c: GameContext) => Offer | null)[] = [];
@@ -301,6 +307,29 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   const tap = [...out].reverse().find((l) => l.t === 'suggest' && l.opts?.length)?.opts?.[0], to = tap ? stepInto(c, tap) : undefined;
   if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
 }
+/** Version 49 (#319): the director's turn. When an aim hook names an aim the run has drifted from, and the turn offers
+ * nothing to do here (only walks elsewhere: a job's way, a sight, a journey on), the aim is the turn's one tap: the other
+ * lines keep their words and lose their taps. Anything to do here (a find on the way, someone to talk to, a job to take,
+ * a fight) is the turn's own choice, and the aim waits for it. Returns whether it took the turn. */
+export function direct(c: GameContext, out: Line[]): boolean {
+  if (c.player.ended || c.lightHere() === 'dark') return false;
+  const walk = (o: string) => /^(?:go|travel to) /.test(o);
+  if (out.some((l) => l.opts?.some((o) => !walk(o)))) return false;
+  for (const h of aimHooks) {
+    const o = h(c);
+    if (!acceptable(c, o)) continue;
+    for (let i = out.length - 1; i >= 0; i--) {
+      const l = out[i]!;
+      if (!l.opts?.length) continue;
+      delete l.opts;
+      if (l.t === 'suggest') l.t = 'dim';
+    }
+    noteOffered(c, o.cmd);
+    out.push({ t: 'suggest', s: o.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: o.cmd }), opts: [o.cmd] });
+    return true;
+  }
+  return false;
+}
 /** Version 44 (issue #84): every step offered says why (where it leads, or the reason for a stroll). */
 export const WHY_V = 45;
 /** The phrase for a step's reason from WHY_V, else the bare "You could try". */
@@ -388,6 +417,8 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
       return;
     }
   }
+  // version 49 (#319): an aim the run has drifted from comes before what the systems offer this turn
+  if (c.version >= DIRECT_V && !foe && direct(c, out)) return;
   if (out.some((l) => l.opts?.length)) return;
   // 1. what the game just said to try
   for (const l of out) {

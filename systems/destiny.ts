@@ -24,7 +24,7 @@ import type { Actor } from '../engine/world.js';
 import { SEASON_DAYS, worldDay } from '../engine/calendar.js';
 import { YEAR_DAYS } from '../engine/chronicle.js';
 import { realMsFor } from '../engine/clock.js';
-import { journalAdd, ensureLife } from '../engine/life.js';
+import { journalAdd, ensureLife, limits } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { deedsOf, standings, wordsOf, recordDeed, rumoursAt, FORM_V, type DeedDef, type DeedDelta } from '../engine/rumours.js';
 import { RUMOUR_RANGE } from '../engine/rumours.js';
@@ -34,7 +34,7 @@ import { actorAccount, localCurrency, money, pay, worthIn, playerAccount, priceH
 import { opinion, like } from '../engine/opinion.js';
 import { draw, int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
-import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
+import { FLOW_V, TIDY_V, MIDDLE_TURNS, aimHooks, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { followHooks, walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
@@ -43,7 +43,7 @@ import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
-import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
+import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
 import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
 import { forSale, WALK_REACH } from './transport.js';
 import { plan } from './craft.js';
@@ -1104,6 +1104,33 @@ readyHooks.push((c) => {
   return o && (READY.test(o.cmd) || (o as { court?: boolean }).court || (id === 'power' && /would hear you now|can raise you|will take your name/.test(o.say ?? ''))) ? o : null;
 });
 const READY = /^(seek advancement|stand for election|propose|marry|buy house|heir |buy )/;
+
+/** Version 49 (round 28, #319, step 1): one stated aim. In the middle game, after DRIFT_TURNS turns with no step toward
+ * the destiny aimed at, its offer is the turn's one way on, said with the goal and its reason, before the jobs, sights and
+ * journeys the systems offer. It presses at most PRESS_MAX times in one drift, then keeps quiet until a step comes or
+ * DRIFT_TURNS more have passed, so an aim that isn't coming nearer never takes over a run. */
+export const DRIFT_V = 49, DRIFT_TURNS = 80, PRESS_MAX = 24;
+type Pressed = { from: number; n: number };
+export function driftOffer(c: GameContext): Offer | null {
+  if (!on(c) || c.version < DRIFT_V || (c.player.turn ?? 0) < MIDDLE_TURNS) return null;
+  // the body first, and no aim pressed on someone hurt or ill (a hunt for a bounty would be a fight)
+  const b = c.player.body;
+  if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70 || b.hp * 3 < limits(c).hp * 2 || playerIllness(c))) return null;
+  const s = me(c) as DestinyState & { pressed?: Pressed }, id = aimOf(c), t = c.player.turn ?? 0;
+  if (!id || s.reached?.[id] !== undefined) return null;
+  const m = s.marks[id] ?? {}, last = Math.max(s.chose ?? 0, ...Object.values(m));
+  let p = s.pressed;
+  if (!p || p.from < last) p = s.pressed = { from: last, n: 0 };
+  if (t - p.from < DRIFT_TURNS) return null;
+  // pressed enough in this drift: quiet for a while, then a fresh drift is counted from here
+  if (p.n >= PRESS_MAX) { p.from = t; p.n = 0; return null; }
+  const o = OFFERS[id](c);
+  if (!o || o.note || /^(?:attack|hunt)\b/.test(o.cmd)) return null;
+  p.n++;
+  const lead = p.n === 1 ? 'It has been a while since anything brought you nearer to your aim, to ' + stepsFor(c.version)[id].goal + '. ' : '';
+  return { ...o, say: lead + (o.say ?? 'You could try: ' + o.cmd + '.') };
+}
+aimHooks.push(driftOffer);
 
 nextHooks.unshift((c) => {
   if (!on(c)) return null;
