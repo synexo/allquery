@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 453 entries. [All kinds](README.md).
+Kind `phrases`: 454 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,6 +22,7 @@ Kind `phrases`: 453 entries. [All kinds](README.md).
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
+| `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
@@ -322,6 +323,7 @@ Kind `phrases`: 453 entries. [All kinds](README.md).
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
+| [job.light.buy](phrases.md#job-light-buy) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
@@ -2294,6 +2296,14 @@ Since v48. Pack **give-first** (`packs/text/give-v48.json`).
 Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: {who} still needs a hand. You could try: accept.
+
+<a id="job-light-buy"></a>
+
+### job.light.buy
+
+Since v48. Pack **dark-job** (`packs/text/dark-job-v48.json`).
+
+- **options**: {for}'s trouble lies down in the dark, and {who} sells {it} for {price}. You could try: {cmd}.
 
 <a id="job-none"></a>
 

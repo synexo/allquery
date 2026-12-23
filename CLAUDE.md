@@ -1364,6 +1364,14 @@ Read it all before changing anything. When you learn something the next session 
   offer that names a thing beside its state ("is empty") names it without the state's word (`unstated`). Breaking off a
   fight is said only for a creature that fights back (not wary or tame).
 
+## How the world works (generator v48: jobs below and in the dark)
+
+- **Version gates**: `HELD_V`, `LAMP_V` (systems/quests.ts) and `HELD_KEY_V` (systems/dungeons.ts); games at v48. The
+  pack is one phrase (`job.light.buy`, packs/text/dark-job-v48.json).
+- A job whose thing is in hand (or whose lair is cleared) is no reason to go along a level or on past a door: it leads up
+  and home. A trouble down in the dark with no light of your own offers a light a keeper here sells (`lightSold`), and
+  otherwise the warning comes at most once every `DARK_SAY` turns.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1656,6 +1664,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | What you carry meets a need just stated; a cure job leads to a shop that sells one (version 48) | `tests/give48.test.ts` | you change what counts as meeting a need, or how a cure job is pointed |
 | Someone out until later is not walked back to; the door says when they are back (version 48) | `tests/due48.test.ts` | you change when a job's way leads home, or how people's hours are read |
 | Kin greet you as family; a troll lair's job is called trolls (version 48) | `tests/slips48.test.ts` | you change how kin greet the player, or how a job is named |
+| Jobs below and in the dark: in hand leads home, a light to buy, the dark warning once in a while (version 48) | `tests/dark48.test.ts` | you change how a job below is led to, or what a player with no light is told |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
