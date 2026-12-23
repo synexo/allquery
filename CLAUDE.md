@@ -1348,6 +1348,17 @@ Read it all before changing anything. When you learn something the next session 
 - **Version gate**: `DUE_V` (systems/quests.ts); games at v48. The pack is one phrase (packs/text/due-v48.json).
 - A job ready to hand in to someone out now (`backAt`: the next phase they are home or at work) shows no way to their
   door until then, unless it is about to run out; at the door `job.out` says once a visit when they will be back.
+## How the world works (generator v48: steps of other kinds out of town)
+
+- **Version gate**: `AGENDA_V` (engine/next.ts); games at v48 or later, in the middle game. The pack is phrases
+  (packs/text/menu-v48.json).
+- **Choices out of town** (`choices`, `stakeOf`): beside the game's own offer (never a system's line), up to `CHOICES` steps
+  of other kinds, earn hooks among them, each with a few words on what it is for (`menu.<verb>`, `menu.at.<aim kind>`). Out
+  of town the search runs `untouched` (the player's notes are put back), so the first tap and every later offer stay as
+  they were: tap-only runs go the same way. A new verb a menu could offer should get a `menu.<verb>` phrase.
+- **Aside hooks** (`asideHooks`): steps offered only among the other ways on, never as the turn's offer (a book of power
+  to `learn from`, `BOOK_V` in systems/powers.ts). Use one for something worth knowing about that a player who only taps
+  shouldn't be steered into: any new first tap shifts every tap-only test run.
 
 ## How the world works (generator v48: small slips)
 

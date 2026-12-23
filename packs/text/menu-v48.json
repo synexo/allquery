@@ -1,0 +1,255 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (playtest issue #219): a few words on what each step offered beside the first is for ({place}: where a step leads; menu.at.<kind>: what kind of place a journey goes to, by the start of its aim: quest, set, lm, dg).",
+  "entries": [
+    {
+      "id": "menu.or",
+      "options": [
+        "Other ways on: {cmd}."
+      ]
+    },
+    {
+      "id": "menu.toward",
+      "options": [
+        "toward {place}"
+      ]
+    },
+    {
+      "id": "menu.talk",
+      "options": [
+        "someone not yet met"
+      ]
+    },
+    {
+      "id": "menu.ask",
+      "options": [
+        "news of the place"
+      ]
+    },
+    {
+      "id": "menu.accept",
+      "options": [
+        "paid work"
+      ]
+    },
+    {
+      "id": "menu.work",
+      "options": [
+        "a day's wage"
+      ]
+    },
+    {
+      "id": "menu.wares",
+      "options": [
+        "see what they sell"
+      ]
+    },
+    {
+      "id": "menu.buy",
+      "options": [
+        "costs coin"
+      ]
+    },
+    {
+      "id": "menu.sell",
+      "options": [
+        "coin for it"
+      ]
+    },
+    {
+      "id": "menu.give",
+      "options": [
+        "what was asked for"
+      ]
+    },
+    {
+      "id": "menu.collect",
+      "options": [
+        "coin owed you"
+      ]
+    },
+    {
+      "id": "menu.compose",
+      "options": [
+        "a work for the square"
+      ]
+    },
+    {
+      "id": "menu.sketch",
+      "options": [
+        "a study for later"
+      ]
+    },
+    {
+      "id": "menu.learn",
+      "options": [
+        "a spell, if it comes clear"
+      ]
+    },
+    {
+      "id": "menu.lend",
+      "options": [
+        "a hand where it's needed"
+      ]
+    },
+    {
+      "id": "menu.boast",
+      "options": [
+        "your tale told"
+      ]
+    },
+    {
+      "id": "menu.pray",
+      "options": [
+        "faith restored"
+      ]
+    },
+    {
+      "id": "menu.rest",
+      "options": [
+        "mends you, takes time"
+      ]
+    },
+    {
+      "id": "menu.sleep",
+      "options": [
+        "mends you, takes time"
+      ]
+    },
+    {
+      "id": "menu.eat",
+      "options": [
+        "eases hunger"
+      ]
+    },
+    {
+      "id": "menu.drink",
+      "options": [
+        "eases thirst"
+      ]
+    },
+    {
+      "id": "menu.fill",
+      "options": [
+        "water for the road"
+      ]
+    },
+    {
+      "id": "menu.gather",
+      "options": [
+        "food from the wild"
+      ]
+    },
+    {
+      "id": "menu.search",
+      "options": [
+        "might turn something up"
+      ]
+    },
+    {
+      "id": "menu.take",
+      "options": [
+        "might be of use"
+      ]
+    },
+    {
+      "id": "menu.read",
+      "options": [
+        "might teach you the way"
+      ]
+    },
+    {
+      "id": "menu.examine",
+      "options": [
+        "a closer look"
+      ]
+    },
+    {
+      "id": "menu.wield",
+      "options": [
+        "readier for a fight"
+      ]
+    },
+    {
+      "id": "menu.wear",
+      "options": [
+        "better guarded"
+      ]
+    },
+    {
+      "id": "menu.quests",
+      "options": [
+        "your jobs in hand"
+      ]
+    },
+    {
+      "id": "menu.status",
+      "options": [
+        "how you are"
+      ]
+    },
+    {
+      "id": "menu.go",
+      "options": [
+        "somewhere new"
+      ]
+    },
+    {
+      "id": "menu.wait",
+      "options": [
+        "let time pass"
+      ]
+    },
+    {
+      "id": "menu.free",
+      "options": [
+        "quietly, if unseen"
+      ]
+    },
+    {
+      "id": "menu.ransom",
+      "options": [
+        "costs coin"
+      ]
+    },
+    {
+      "id": "menu.judge",
+      "options": [
+        "a judgement that counts"
+      ]
+    },
+    {
+      "id": "menu.at.quest",
+      "options": [
+        "a job of yours"
+      ]
+    },
+    {
+      "id": "menu.at.set",
+      "options": [
+        "a town"
+      ]
+    },
+    {
+      "id": "menu.at.lm",
+      "options": [
+        "a sight"
+      ]
+    },
+    {
+      "id": "menu.at.dg",
+      "options": [
+        "a way below, and danger"
+      ]
+    },
+    {
+      "id": "menu.at.person",
+      "options": [
+        "someone to see"
+      ]
+    }
+  ]
+}

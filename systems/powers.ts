@@ -32,7 +32,7 @@ import { pay, playerAccount, money, worth, localCurrency } from '../engine/econo
 /** Version 29: a coin from the purse can be offered at a shrine. */
 export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
-import { nextHooks, NEXT_V, HELP_TAP_V } from '../engine/next.js';
+import { nextHooks, asideHooks, NEXT_V, HELP_TAP_V, MIDDLE_TURNS, call } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const NOT_YET = 'Nothing happens.';
@@ -181,6 +181,7 @@ function study(c: GameContext, i: Intent): Line[] {
   const Sp = [...can].sort((a, b) => a.cost - b.cost || (a.id < b.id ? -1 : 1))[0]!;
   const st = stats(c);
   const roll = check(c.world.S, c.player.id, 'study:' + o.id, c.player.turn, (st.mind ?? 2) + skillLevel(c.registry, c.player, 'lore'), 4 + Sp.cost);
+  if (c.version >= BOOK_V) pored(c)[o.kind] = c.player.turn;
   c.player.turn += 3;
   practise(c.registry, c.player, 'lore');
   if (!roll.ok) return say('You pore over the ' + o.name + ' for hours, but ' + Sp.word + ' won\'t come clear. Perhaps another day.');
@@ -441,6 +442,24 @@ function godFor(c: GameContext, words: string[]): Deity | null {
   const [rx, ry] = c.world.regionCoords(x, y);
   return P.patronAt(rx, ry);
 }
+
+/** Version 48 (round 27, #259): a book of power carried, with a spell in it not yet learned, is offered to study. */
+export const BOOK_V = 48, BOOK_AGAIN = 1000;
+const pored = (c: GameContext): Record<string, number> => ((c.player as { pored?: Record<string, number> }).pored ??= {});
+/** A spell this book could still teach the player, or undefined (a book already learned from teaches no more). */
+export function unlearned(c: GameContext, o: Thing): SpellDef | undefined {
+  const K = c.world.kindDef(o.kind);
+  if (!K.teaches || c.store.prop(o.id, 'studied:' + c.player.id)) return undefined;
+  const known = new Set(spellsOf(c).map((s) => s.id));
+  return c.registry.at<SpellDef>('spells', POWERS_V).find((s) => s.power === K.teaches && !known.has(s.id));
+}
+asideHooks.push((c) => {
+  // in the middle game, by light, beside whatever else is offered (never in its place), and a kind of book pored over in
+  // vain isn't offered again for a long while
+  if (c.version < BOOK_V || c.player.turn < MIDDLE_TURNS || c.lightHere() === 'dark') return null;
+  const o = c.inventory().find((t) => !!unlearned(c, t) && c.player.turn - (pored(c)[t.kind] ?? -Infinity) >= BOOK_AGAIN);
+  return o ? { cmd: 'learn from ' + call(c, o) } : null;
+});
 
 // version 33: at a shrine, praying is a natural next move (engine/next.ts)
 nextHooks.push((c) => {

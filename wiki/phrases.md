@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 455 entries. [All kinds](README.md).
+Kind `phrases`: 496 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -58,6 +58,7 @@ Kind `phrases`: 455 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
+| `packs/text/menu-v48.json` | v48 | 41 | Version 48 (playtest issue \#219): a few words on what each step offered beside the first is for ({place}: where a step leads; menu.at.\<kind\>: what kind of place a journey goes to, by the start of its aim: quest, set, lm, dg). |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
@@ -359,6 +360,47 @@ Kind `phrases`: 455 entries. [All kinds](README.md).
 | [mend](phrases.md#mend) |  | v36 |
 | [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
+| [menu.accept](phrases.md#menu-accept) |  | v48 |
+| [menu.ask](phrases.md#menu-ask) |  | v48 |
+| [menu.at.dg](phrases.md#menu-at-dg) |  | v48 |
+| [menu.at.lm](phrases.md#menu-at-lm) |  | v48 |
+| [menu.at.person](phrases.md#menu-at-person) |  | v48 |
+| [menu.at.quest](phrases.md#menu-at-quest) |  | v48 |
+| [menu.at.set](phrases.md#menu-at-set) |  | v48 |
+| [menu.boast](phrases.md#menu-boast) |  | v48 |
+| [menu.buy](phrases.md#menu-buy) |  | v48 |
+| [menu.collect](phrases.md#menu-collect) |  | v48 |
+| [menu.compose](phrases.md#menu-compose) |  | v48 |
+| [menu.drink](phrases.md#menu-drink) |  | v48 |
+| [menu.eat](phrases.md#menu-eat) |  | v48 |
+| [menu.examine](phrases.md#menu-examine) |  | v48 |
+| [menu.fill](phrases.md#menu-fill) |  | v48 |
+| [menu.free](phrases.md#menu-free) |  | v48 |
+| [menu.gather](phrases.md#menu-gather) |  | v48 |
+| [menu.give](phrases.md#menu-give) |  | v48 |
+| [menu.go](phrases.md#menu-go) |  | v48 |
+| [menu.judge](phrases.md#menu-judge) |  | v48 |
+| [menu.learn](phrases.md#menu-learn) |  | v48 |
+| [menu.lend](phrases.md#menu-lend) |  | v48 |
+| [menu.or](phrases.md#menu-or) |  | v48 |
+| [menu.pray](phrases.md#menu-pray) |  | v48 |
+| [menu.quests](phrases.md#menu-quests) |  | v48 |
+| [menu.ransom](phrases.md#menu-ransom) |  | v48 |
+| [menu.read](phrases.md#menu-read) |  | v48 |
+| [menu.rest](phrases.md#menu-rest) |  | v48 |
+| [menu.search](phrases.md#menu-search) |  | v48 |
+| [menu.sell](phrases.md#menu-sell) |  | v48 |
+| [menu.sketch](phrases.md#menu-sketch) |  | v48 |
+| [menu.sleep](phrases.md#menu-sleep) |  | v48 |
+| [menu.status](phrases.md#menu-status) |  | v48 |
+| [menu.take](phrases.md#menu-take) |  | v48 |
+| [menu.talk](phrases.md#menu-talk) |  | v48 |
+| [menu.toward](phrases.md#menu-toward) |  | v48 |
+| [menu.wait](phrases.md#menu-wait) |  | v48 |
+| [menu.wares](phrases.md#menu-wares) |  | v48 |
+| [menu.wear](phrases.md#menu-wear) |  | v48 |
+| [menu.wield](phrases.md#menu-wield) |  | v48 |
+| [menu.work](phrases.md#menu-work) |  | v48 |
 | [name.shun](phrases.md#name-shun) |  | v44 |
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
@@ -2578,6 +2620,334 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v39. Pack **core** (`packs/text/wilds-v39.json`).
 
 - **options**: You are badly hurt, and it isn't safe to rest here. {place} is to the {where}. You could try: {cmd}.
+
+<a id="menu-accept"></a>
+
+### menu.accept
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: paid work
+
+<a id="menu-ask"></a>
+
+### menu.ask
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: news of the place
+
+<a id="menu-at-dg"></a>
+
+### menu.at.dg
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a way below, and danger
+
+<a id="menu-at-lm"></a>
+
+### menu.at.lm
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a sight
+
+<a id="menu-at-person"></a>
+
+### menu.at.person
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: someone to see
+
+<a id="menu-at-quest"></a>
+
+### menu.at.quest
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a job of yours
+
+<a id="menu-at-set"></a>
+
+### menu.at.set
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a town
+
+<a id="menu-boast"></a>
+
+### menu.boast
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: your tale told
+
+<a id="menu-buy"></a>
+
+### menu.buy
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: costs coin
+
+<a id="menu-collect"></a>
+
+### menu.collect
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: coin owed you
+
+<a id="menu-compose"></a>
+
+### menu.compose
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a work for the square
+
+<a id="menu-drink"></a>
+
+### menu.drink
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: eases thirst
+
+<a id="menu-eat"></a>
+
+### menu.eat
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: eases hunger
+
+<a id="menu-examine"></a>
+
+### menu.examine
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a closer look
+
+<a id="menu-fill"></a>
+
+### menu.fill
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: water for the road
+
+<a id="menu-free"></a>
+
+### menu.free
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: quietly, if unseen
+
+<a id="menu-gather"></a>
+
+### menu.gather
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: food from the wild
+
+<a id="menu-give"></a>
+
+### menu.give
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: what was asked for
+
+<a id="menu-go"></a>
+
+### menu.go
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: somewhere new
+
+<a id="menu-judge"></a>
+
+### menu.judge
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a judgement that counts
+
+<a id="menu-learn"></a>
+
+### menu.learn
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a spell, if it comes clear
+
+<a id="menu-lend"></a>
+
+### menu.lend
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a hand where it's needed
+
+<a id="menu-or"></a>
+
+### menu.or
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: Other ways on: {cmd}.
+
+<a id="menu-pray"></a>
+
+### menu.pray
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: faith restored
+
+<a id="menu-quests"></a>
+
+### menu.quests
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: your jobs in hand
+
+<a id="menu-ransom"></a>
+
+### menu.ransom
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: costs coin
+
+<a id="menu-read"></a>
+
+### menu.read
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: might teach you the way
+
+<a id="menu-rest"></a>
+
+### menu.rest
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: mends you, takes time
+
+<a id="menu-search"></a>
+
+### menu.search
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: might turn something up
+
+<a id="menu-sell"></a>
+
+### menu.sell
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: coin for it
+
+<a id="menu-sketch"></a>
+
+### menu.sketch
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a study for later
+
+<a id="menu-sleep"></a>
+
+### menu.sleep
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: mends you, takes time
+
+<a id="menu-status"></a>
+
+### menu.status
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: how you are
+
+<a id="menu-take"></a>
+
+### menu.take
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: might be of use
+
+<a id="menu-talk"></a>
+
+### menu.talk
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: someone not yet met
+
+<a id="menu-toward"></a>
+
+### menu.toward
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: toward {place}
+
+<a id="menu-wait"></a>
+
+### menu.wait
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: let time pass
+
+<a id="menu-wares"></a>
+
+### menu.wares
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: see what they sell
+
+<a id="menu-wear"></a>
+
+### menu.wear
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: better guarded
+
+<a id="menu-wield"></a>
+
+### menu.wield
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: readier for a fight
+
+<a id="menu-work"></a>
+
+### menu.work
+
+Since v48. Pack **core** (`packs/text/menu-v48.json`).
+
+- **options**: a day's wage
 
 <a id="name-shun"></a>
 
