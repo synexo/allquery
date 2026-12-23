@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 77 entries. [All kinds](README.md).
+Kind `deeds`: 78 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,6 +19,7 @@ Kind `deeds`: 77 entries. [All kinds](README.md).
 | `packs/deeds/v47-roles.json` | v47 | 3 | Version 47 (round 27, \#266): parts a player takes in world events, each told as a kind of deed of its own. |
 | `packs/deeds/v47-side.json` | v47 | 1 | Version 47 (\#221): bringing home a captors' ledger, which names who buys from them. |
 | `packs/deeds/v47-situations.json` | v47 | 3 | Version 47 (\#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own. |
+| `packs/deeds/v48-fail.json` | v48 | 1 | Version 48 (\#264): a job given up or left to run out, talked of where the one who asked lives (it doesn't spread, so no song tells it). |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -77,6 +78,7 @@ Kind `deeds`: 77 entries. [All kinds](README.md).
 | [escort](deeds.md#escort) |  | v44 |
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
 | [expose-captors](deeds.md#expose-captors) |  | v47 |
+| [fail-need](deeds.md#fail-need) |  | v48 |
 | [fight-war](deeds.md#fight-war) |  | v6 |
 | [find-lost](deeds.md#find-lost) |  | v44 |
 | [finish-need](deeds.md#finish-need) |  | v4 |
@@ -462,6 +464,17 @@ Since v47. Pack **situation-side-deeds** (`packs/deeds/v47-side.json`).
 - **spreads**: true
 - **verbs**: exposed the captors of, brought to light who bought, laid bare the trade in, broke the ring that took
 - **sizes**: {what}, {what}, {what} and many more, a whole trade in people
+
+<a id="fail-need"></a>
+
+### fail-need
+
+Since v48. Pack **fail-deeds** (`packs/deeds/v48-fail.json`).
+
+- **values**: loyalty -1
+- **spreads**: false
+- **verbs**: let down, failed, left in the lurch, broke their word to
+- **sizes**: {what}, {what}, {what}, {what}
 
 <a id="fight-war"></a>
 

@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 204 entries. [All kinds](README.md).
+Kind `paraphrases`: 205 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -28,6 +28,7 @@ Kind `paraphrases`: 204 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-situations.json` | v47 | 1 | Version 47: paraphrases for freeing a captive. |
 | `packs/paraphrases/v47-studies.json` | v47 | 1 | Version 47: paraphrases for field studies. |
 | `packs/paraphrases/v47-tales.json` | v47 | 1 | Version 47: paraphrases for telling your own deeds in a town. |
+| `packs/paraphrases/v48-abandon.json` | v48 | 1 | Version 48: paraphrases for giving up a job. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -59,6 +60,7 @@ Kind `paraphrases`: 204 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [abandon](paraphrases.md#abandon) |  | v48 |
 | [abdicate](paraphrases.md#abdicate) |  | v5 |
 | [accept](paraphrases.md#accept) |  | v4 |
 | [account](paraphrases.md#account) |  | v6 |
@@ -263,6 +265,15 @@ Kind `paraphrases`: 204 entries. [All kinds](README.md).
 | [woo](paraphrases.md#woo) |  | v35 |
 | [work](paraphrases.md#work) |  | v4 |
 | [yield](paraphrases.md#yield) |  | v7 |
+
+<a id="abandon"></a>
+
+### abandon
+
+Since v48. Pack **abandon** (`packs/paraphrases/v48-abandon.json`).
+
+- **verb**: [abandon](verbs.md#abandon)
+- **phrases**: give up on that job, i can't do their job any more, let that job go, drop the work i took on, stop working for {person}, back out of the job
 
 <a id="abdicate"></a>
 

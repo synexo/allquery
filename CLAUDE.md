@@ -1288,6 +1288,17 @@ Read it all before changing anything. When you learn something the next session 
 - **Nearest first** (`questAim`): of the jobs warned as about to run out, the way shown and tapped is to the nearest, the
   one the warning names (`warning` breaks a tie by the soonest to run out, as `questAim` does).
 
+## How the world works (generator v48: a job taken on is a trade-off)
+
+- **Version gate**: `SWAP_V` (systems/quests.ts); games at v48 or later. Packs: phrases (packs/text/swap-v48.json), the
+  `abandon` verb and its paraphrases, and the `fail-need` deed (packs/deeds/v48-fail.json).
+- **Past a full hand** (`BUSY`), accepting says whose job would wait (the one that runs out last, `job.waits`); a full hand
+  with a job too far off for its way to be shown, or whose walk was given up (`outOfReach`), offers `abandon <who>`, and
+  giving it up offers `accept` for the one asking here.
+- **Let down** (`letDown`): a job given up, run out or gone lowers its asker's opinion by `LET_DOWN` and writes the
+  `fail-need` deed at their home. It doesn't spread, so it is news only in their region and no song or renown counts it;
+  keep it that way (a failure must never be sung).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1575,6 +1586,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | CI's parts: every test file and item runs in exactly one part | `tests/part.test.ts` | you change how CI splits the tests, or rename a file in `SLOW` |
 | The thing a job needs, lying here, is taken first (version 48) | `tests/take48.test.ts` | you change what is offered beside a job's thing |
 | Of the jobs about to run out, the nearest is the one shown and tapped (version 48) | `tests/nearest48.test.ts` | you change which job's way is shown, or what the warning names |
+| A job taken on is a trade-off: whose job waits, giving one up, a job let down is news (version 48) | `tests/swap48.test.ts` | you change how many jobs a player holds, how one is given up, or what a failed job does |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
