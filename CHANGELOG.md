@@ -3,6 +3,256 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v47
+
+The design-review cycle: journeys, choices, a place's line said once, earning before sights, and the power and wealth fixes
+
+Part of #222.
+
+- **Alms, renown's costly last choice** (`ALMS_V` in systems/destiny.ts): in a town square, once a day, `give alms` gives
+  `ALMS_COIN` to the poor (`sink:largesse`), told as the `alms` form of the `give` deed (packs/deeds/v47-alms.json), a kind
+  of its own for renown; renown offers it when its last kind is still missing.
+
+Part of #222.
+
+- **A destiny spoken of between its steps** (`BEATS_V`, systems/destiny.ts): after `BEAT_TURNS` turns with no step and
+  no beat, someone here asks about it, the one you married comes to mind, or you turn it over on the road, saying the
+  next step and what it asks (`beat.*` phrases).
+- **One marriage** (`ONE_WED_V`, systems/household.ts): a player wed to a realm's heir courts and marries nobody else, and
+  someone married in a household doesn't ask for an heir's hand, so two destinies' facts never contradict.
+
+Closes #204.
+
+- **Power leads back to the realm climbed** (`CLIMB_V`, systems/quests.ts and systems/destiny.ts): the realm climbed is
+  where the player holds their highest rank (else the one served most). The court line after a job speaks only of it,
+  and a job done outside it says it doesn't count there (`court.elsewhere`); out of it, with no court to seek, the way
+  back to a known town of it is offered (`court.back`). In the playtest's power run (1,000 turns), other realms' courts
+  were no longer announced (they had been ten times) and the way back to Vevane was offered five times.
+
+Part of #225.
+
+- **Craft brings commissions** (`COMMISSION_V` in systems/lore.ts): someone with craft `COMMISSION_LEVEL` or more in a
+  town square is asked by the townsfolk for a work, its form drawn by town and day (the `lore` stream); making that form
+  there that day is paid once (`faucet:commission`, in `ONCE_PAYS`), more for a surer hand.
+
+Closes #222.
+
+- **Costly last choices for lineage, skill and wealth** (`COSTLY_V` in systems/destiny.ts), each a world action anyone may
+  take, offered (kept) only when its destiny's last step is the one left: `apprentice <child>` at home sends a child away
+  to learn a trade for `FOSTER_COIN`, and they come home grown (`early` on the child, read by the household tick);
+  `study under the master` with a teacher of the trade, once per skill, for `MASTERCLASS_COIN`, gives a level; `venture`
+  with a trader at work puts `VENTURE_COIN` into a caravan that comes back `VENTURE_DAYS` later as `VENTURE_BACK` or is
+  lost (a draw on the `venture` stream; `faucet:venture` is paid once by key). With power's pledge, artistry's material
+  and renown's alms, every destiny now has one. In the playtest, lineage reached its heir on turn 1267 this way.
+
+Closes #154.
+
+- **A court summons only when it would raise you** (`COURT_TRUE_V`, systems/destiny.ts): `courtWhy` weighs standing as the
+  court itself will (in the region of the town it sits in, not the seat's), and the rank's fee, so the way to court is
+  offered only when seeking advancement there will work.
+
+Closes #206.
+
+- **The court waits for an escort** (`COURT_TRUE_V` in systems/destiny.ts): while someone walks with the player (an escort
+  under way), the way to court is not offered, so the two no longer pull opposite ways.
+
+Part of #225.
+
+- **Fame changes how strangers meet you** (`FAME_V` in systems/identity.ts): where news of `FAMED` or more of the
+  player's good deeds has reached and people would know them by it (a disguise hides them), keepers ask less and pay
+  more (`FAME_OP` on their opinion in prices) and say why on their wares, and strangers greet the player by what they
+  have heard (a greeting hook in systems/honours.ts, after a title). Read only from the public news.
+
+Closes #225.
+
+- **Rank calls the guards** (`GUARDS_V` in systems/honours.ts): in a town of a realm where the player holds a rank, once a
+  day there, `call the guards` drives off whatever is fighting them (each goes back to its lair for a while, and is no
+  longer at them: in-fight state only); a losing fight there offers it as the danger tap (`call the guards` joins
+  `FIGHT_OR_FLIGHT` in engine/next.ts).
+- **Rank pays** (`RANK_PAY_V` in systems/quests.ts): each rank held in the realm a job is done for adds `RANK_PAY` of its
+  pay, and the payment says so.
+
+Part of #212.
+
+- **Wealth saves for the house first** (`HOME_FIRST_V`, systems/destiny.ts): with no home yet, a mount is offered only
+  while the house stays in reach after buying it (the mount had taken 80 of 116 saved), and the way to work says how far
+  the purse is from a house ("You have 86 of the 120 a house costs").
+
+Closes #212.
+
+- **The price of a house is kept for it** (`KEEP_COIN_V` and `keepCoinHooks` in systems/town.ts, `HOME_FIRST_V` in
+  systems/destiny.ts): with wealth aimed at and no home yet, a shop's buy taps and the thing saved for leave the price of a
+  house alone (food and drink still offered); the way to an empty house is kept, and with none in this town, the journey
+  to the nearest town seen that has one. In the playtest the home came at turn 686 (it had not come in 1,000 turns).
+
+Part of #225.
+
+- **Rank opens judging** (`JUDGE_V`, systems/destiny.ts): someone of rank in a realm is asked, once a day by day in its
+  towns, to settle a quarrel between two townsfolk drawn on the `polity` stream (`judge`, then `judge for <name>`). It is a
+  need met, told as judging (the `judge` form of finish-need), so it is service to the realm, a deed renown counts as its
+  own kind, and the one found for thinks better of the player.
+
+Closes #175, #195.
+
+- **Lessons that count** (`LESSON2_V`, systems/town.ts): a lesson goes about a third of the way to the next level,
+  however high, and says so: "Your making rises to 6", or how many more lessons like it the next level is. Artistry had
+  stalled at craft 5, since a lesson gave a fixed four points and the sixth level asks forty-four.
+- **Travel to home is home** (`WHOLE_PLACE_V`, systems/transport.ts): a place named in full comes before one whose name
+  only holds the words, so `travel to home` walks to your own household, not to a job-giver's "Lelian's home".
+
+Closes #173.
+
+- **Renown's lever ends at the door** (`COURT_TRUE_V` in systems/destiny.ts): standing with someone whose need is a kind of
+  deed not yet sung of the player, renown offers `talk to <them>`, then `accept`, instead of nothing (which let a walk
+  elsewhere take over).
+
+Part of #222.
+
+- **A rival at the choosing, and a pledge that costs** (`RIVAL_V` in systems/honours.ts): when a name goes forward, the
+  side that holds the seat is named and how the name stands beside it (stronger, close or weaker, from the chronicle's
+  `incumbentScore` and the count's luck). While it may not carry the day, `pledge` at court gives `PLEDGE_COIN` to the
+  realm's people (`sink:largesse`) for a point more at the count, up to `PLEDGE_MAX`; the pledge is written into the stand,
+  so `rulerAt` stays pure, and it is kept when the name goes forward again.
+
+Part of #222.
+
+- **Setbacks drawn from the world** (`SETBACK_V` in systems/destiny.ts), told once each, one in `SETBACK_GAP` turns at
+  most, to whoever aims at the destiny they touch: lineage, the spouse falls ill in an outbreak at home and word comes to
+  go home; renown, the news of a deed reached a region with the name lost in the telling; wealth and skill, an outbreak in
+  the region, during which food and cures cost `SICK_PRICE` times as much in its markets (a price hook anyone meets).
+
+Part of #222.
+
+- **The weather spoils a rough work** (`WEATHER_V` in systems/lore.ts): a mural, painting, garland or weaving that is
+  neither fine nor named, made at v47 or later (`wv` on the work), is spoiled by the first harsh weather over its region
+  within `SPOIL_DAYS` of being made (`spoiledBy`, a pure function of the seed's weather). The square says so to everyone;
+  word reaches the maker wherever they are (`player.works`, told once); the artistry road offers that square again.
+
+No issues closed (a crash in the playtest script).
+
+- `savingFor` lives in survival.ts (town.ts passes it on), so loading survival first no longer leaves finance's sell hooks half made: the playtest script works again.
+
+No issues closed (a first step toward #221).
+
+- A captive held at a lair is a situation, drawn on the job's own stream: a scene, and more than one way in. Cut them loose quietly (`free <who>`; you may be seen, and then the captors in the room turn on you), fight the captors, or, with captors who bargain, buy them back (`ransom <who>`, paid to `sink:ransom`). Each way is told differently in the news (deed forms `rescue-quiet`, `rescue-ransom`, and a `pay-ransom` deed of its own), and the one who asked says and feels it differently.
+- People are taken only by those who take people: from version 47 a rescue's captors are never wild beasts or insects.
+
+No issues closed (a first step toward #223).
+
+- A recurring cast: in each region a few people (drawn from its own people) want things far more often than the rest, are pointed to first when someone asks about work, and are tied to each other in pairs (one owes another, two want the same post, one has what another wants). Talking with one of them says one of their ties a day.
+
+Closes #214.
+
+- A job the walk has just given up on is left (said once, by the walk), not stepped toward a room at a time until it runs out, even when it is about to run out; a journey that just stopped short offers the step on, not the same journey again.
+
+Closes #210.
+
+- A trouble below set aside for going round stays set aside from the surface too, though something else is set aside after it (a creature left be, another job): each place set aside is kept on its own a while.
+
+Closes #218.
+
+- Below ground, turned back by something ahead that would likely kill you, the way up says so, not that there is nothing new down here.
+
+Closes #215.
+
+- A bounty earned and not yet collected is gone for before another job's way is offered (a job about to run out, or only left to be told, still comes first).
+
+Closes #183.
+
+- At the house of a watch not yet kept, the watch (`wait`) is offered, not the way to another job.
+
+No issues closed (more of #221).
+
+- A side prize at a captors' camp: captors who keep records have a ledger naming who buys from them, which `rifle camp` takes first (they may see you). Brought home with the captive, it pays a little more and the news says the captors' trade was exposed.
+
+Closes #245.
+
+- The stage 7 gate walks its two players together and sends again a step one of them was answered without taking, so a race between their steps no longer leaves them a room apart (a test fix only).
+
+No issues closed (Joseph asked for the Linux tests to be split).
+
+- CI runs the Linux tests in six parts side by side, with the server and load test in a seventh job, and one check, "Test on ubuntu-latest", that passes only when all of them do. Each test file runs in one part, and the snapshot and simulated-play checks are dealt across all six; a run with no part set still runs everything. Windows still runs everything in one job after a merge to main.
+
+Closes #211
+
+- More words agree: "an alderman", "some glittering shards", "some silver driftwood", "a rad rat has set up", "they could be useful" of something plural, "You have the torch; take it to them", and no "travel to Vehase, toward Vehase"; the turn's suggestions are mended too, not only what came before them (version 47). The vessel's gun line and "fuel and a can of fuel" are left for the vessels pass.
+
+Closes #208
+
+- A suggestion whose words put a place one way and whose step goes another says the way there turns aside ("Naenmi is to the north, but the way there goes west from here"); the run checks no longer count a diagonal that holds the step, or such a line, as the wrong way (version 47).
+
+Toward #208
+
+- A trouble below whose way in is where you stand is offered as going down, not a walk that goes nowhere; and on a journey stopped by a hard fight with no way round, the walk says it is no fight for you rather than offering to face it (version 47).
+
+Toward #213 (left open)
+
+- In the middle game, a way to earn comes before anything to look at or a sight: a day's work with someone at work here, someone near with a job, someone in town hiring, or a known town nearby where someone hires (version 47). A step toward someone that isn't the way they lie says why. Someone far off with a job is offered as a journey, not step by step, and after a journey stops short one step on is offered, then the journey again.
+
+Closes #227
+
+- A line about the area (a power that won't answer here, a shrine's god, news in the sky, a custom) is said on a look and on coming into the area, stays quiet while it goes on being true, and comes again only after a while away (version 47).
+
+Closes #226
+
+- A way that refused a step from a room (a locked door, a cliff) is never offered again from that room: a hazard's way out takes the next way and says which way won't let you through, and no other line offers it either (version 47).
+
+Closes #205
+
+- A walk that stopped for a creature ahead (or the dark), or went nowhere, isn't offered again from the same room for a while, and a walk whose first step would stop for a creature isn't offered at all (version 47). In a power playtest, travels that went nowhere fell from 34 to 1.
+
+Nothing bought is sold back (round 26 wealth review).
+
+- **Selling**: a thing bought from a shop is never offered for sale (a sack of grain bought for 7 was offered at 3 the
+  next turn).
+
+The way to a cure (round 26 playtest issue #217).
+
+- **Remembered shops**: a shop seen selling a cure is remembered, and sick with no cure carried or sold where you stand,
+  the tap is the way to the nearest one that sells a cure for that sickness: when it is near, not while badly hurt, and
+  let be for a day after thirty turns without getting there.
+
+Journeys with encounters (Joseph's issue #239, on #220).
+
+- **No knowing what can't be known**: a journey plans only on the ground and its hazards, not round creatures nobody
+  has seen.
+- **Stops with a choice**: when a creature that would fight comes into view in the next room, the journey stops and
+  shows it, with its size-up: go round it (and carry on in one tap) or face it. When it would likely hurt you badly or
+  worse, going round comes first. It also stops for someone in trouble, a find worth taking or a sight not seen
+  before, each with a choice, and carries on in one tap.
+- **Playtest checks** count the stops on each journey of 20 rooms or more.
+- **Going round**: the tap to go round reads `travel to <place> around the <creature>`; the old words ended with a way
+  ("to the south"), so they were taken as a step that way, straight into the creature.
+- **Mending in town** sets off again as a journey after one stopped short on the way.
+- **Troubles**: a walk reaches every trouble with a way to show, so a way shown before a lost one was found is still a
+  tap that works (quests.ts, one walk hook).
+
+Travel is a journey (design review issue #220, with #205, #209 and #214).
+
+- **One tap per trip**: `travel to` goes all the way (up to 72 steps), round creatures that would fight when there is a
+  way round, and says what it kept clear of ("On the way you keep clear of a wolf and a cave spider.").
+- **Stops that matter**: on the way it stops for someone with a need, a creature in the way with no way round (and then
+  offers to face it), something at you, a town or the dark; not for every pedlar or creature in sight.
+- **Told once**: a long walk is one line, not a list of steps.
+
+Riding goes where walking goes (round 26 wealth review, #169).
+
+- **Riding**: `travel to` a trouble, a quarry or someone you are going back to walks there with the mount, as on foot.
+  Before, every such tap was refused once a mount was bought ("You could travel to ..."), so after the mount a wealth
+  run went a step at a time for hundreds of turns.
+
+Fights as small puzzles (design review issue #224, a first step).
+
+- **The next move shown**: each round a creature at you shows what it will do, from its kind: a wolf drops low to
+  spring, a boar lowers its head to charge, a drone takes aim, or it circles, or snaps.
+- **Answers that matter**: `dodge` meets a spring, charge or shot and leaves it open; `brace` takes a blow on your guard
+  for half; a big move not answered lands half again; a strike while it circles lands easier. The fight's tap answers
+  what was shown.
+- **No face-it toward a deadly foe** (#207): a creature in the way of a walk that would likely win is offered only as a
+  way round, never as "face it"; with no way round, the walk says so.
+- **Not back into what you fled** (#196): a stroll with no safe way left still never steps straight back into the room
+  just fled from.
+
 ## Generator v46
 
 The fun batch: the hand-in first, needs in their askers' words, power in one realm, a ruler's day, the artist's choice, shops that trade, the purse, loot to sell and saving
