@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "lead-v49",
+  "kind": "phrases",
+  "since": 49,
+  "description": "Version 49 (#305): a mount too tired to carry you is led on foot.",
+  "entries": [
+    {
+      "id": "ride.lead",
+      "options": [
+        "The {it} is too tired to carry you, so you lead it on foot."
+      ]
+    }
+  ]
+}
