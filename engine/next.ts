@@ -526,8 +526,11 @@ function intoHazard(c: GameContext, cmd: string): boolean {
 }
 
 /** An offer that may be made now: it parses, isn't stale, failed, a bounce or a step into harm. */
+/** Version 49 (#319): a hook's offer (a job's way past something that fights, kept) is never a step that just refused:
+ * the beat pointed a tapper at a job whose way went into a locked door, tapped 740 times. */
+export const SHUT_ALL_V = 49;
 function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
-  return !!o && parses(c, o.cmd, !!o.note) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !intoRound(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
+  return !!o && parses(c, o.cmd, !!o.note) && !(c.version >= SHUT_ALL_V && shutStep(c, o.cmd)) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !intoRound(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
     // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
     && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)));
 }

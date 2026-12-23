@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 508 entries. [All kinds](README.md).
+Kind `phrases`: 510 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `phrases`: 508 entries. [All kinds](README.md).
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
+| `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -177,6 +178,8 @@ Kind `phrases`: 508 entries. [All kinds](README.md).
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [beat.asked](phrases.md#beat-asked) |  | v47 |
+| [beat.piece.power](phrases.md#beat-piece-power) |  | v49 |
+| [beat.piece.renown](phrases.md#beat-piece-renown) |  | v49 |
 | [beat.road](phrases.md#beat-road) |  | v47 |
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
@@ -1161,6 +1164,22 @@ Since v43. Pack **core** (`packs/text/return-v43.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {who} has heard that you mean to {goal}, and asks how it goes. Next for you: {next}., {who} looks at you a while. "They say you mean to {goal}. Is it true?" Next for you: {next}., {who} wishes you well in it, if you truly mean to {goal}. Next for you: {next}.
+
+<a id="beat-piece-power"></a>
+
+### beat.piece.power
+
+Since v49. Pack **core** (`packs/text/beats-v49.json`).
+
+- **options**: {who} has trouble nearby, and help given to a realm's people is service its court counts.
+
+<a id="beat-piece-renown"></a>
+
+### beat.piece.renown
+
+Since v49. Pack **core** (`packs/text/beats-v49.json`).
+
+- **options**: {who} has trouble nearby, and help like that is the kind of thing people tell of.
 
 <a id="beat-road"></a>
 
