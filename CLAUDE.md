@@ -1411,6 +1411,15 @@ Read it all before changing anything. When you learn something the next session 
   the way up below ground (`upStep`), else one that isn't back into the room just left or into a round, so it agrees
   with the line that leads out.
 
+## How the world works (generator v49: a pacing director)
+
+- **Version gate**: `DIRECT_V` (engine/next.ts), `DRIFT_V` (systems/destiny.ts); games at v49. No pack of its own.
+- **The director** (`aimHooks`, `direct` in engine/next.ts; `driftOffer` in systems/destiny.ts): after `DRIFT_TURNS` with
+  no destiny step, the destiny's offer is the turn's one tap, over walks elsewhere only, never over something to do here.
+  It presses `PRESS_MAX` times a drift at most. The model is RimWorld's storyteller (Joseph): the director chooses what
+  happens when, from what the generators already make. Further steps are planned on #319; measure each with 1,000-turn
+  playtests of every destiny, by the longest stretch with no step.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
