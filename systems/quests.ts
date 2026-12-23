@@ -36,7 +36,8 @@ import { recordDeed, FORM_V, deedsOf, standings } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 /** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
-import { giveCure, personIll } from './society.js';
+import { cures, giveCure, personIll } from './society.js';
+import { canTrade, shopOf, stock, tenderFor } from './town.js';
 import { charterAt, contrabandOf } from './finance.js';
 import { check, practise, skillLevel } from '../engine/body.js';
 import { stats } from '../engine/life.js';
@@ -455,6 +456,9 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     }
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: line }];
   }
+  // version 48 (#259): with something carried that would do, taking it on (and then handing it over) is the tap
+  const have = c.version >= GIVE_V ? wouldDo(c, a, n.N) : undefined;
+  if (have) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.have', { thing: 'the ' + have.name }), opts: ['accept'] }];
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
 }
 /** Version 46 (round 22, issue 182): a player whose destiny is power keeps to the people of one realm. The realm served
@@ -633,6 +637,8 @@ function aimFor(c: GameContext, q: QuestRecord): { q: QuestRecord; escort: boole
     if (c.key() === q.home || !reach(q.home)) return null;
     return { q, escort: false, at: q.home, label: q.actorName.split(' ')[0]! + '\'s home' };
   }
+  // version 48 (#259): a cure not yet in hand: the way to the nearest shop seen that sells one for this sickness
+  if (c.version >= GIVE_V && q.type === 'cure') { const e = cureShop(c, q); return e && c.key() !== e.at && reach(e.at) ? { q, escort: false, at: e.at, label: e.who + '\'s shop' } : null; }
   if (!(q.following ? q.home : q.target)) return null;
   // version 27: someone you escort is taken where they are going (the target), not back home
   const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
@@ -871,6 +877,9 @@ function accept(c: GameContext): Line[] {
   const waits = held.length >= BUSY ? [...held].sort((x, y) => y.until - x.until)[0] : undefined;
   mine(c).push(q);
   if (waits) out.push({ t: 'dim', s: phraseOf(c, 'job.waits', { who: first(waits), job: c.registry.require<NeedDef>('needs', waits.need).word }) });
+  // version 48 (#259): what they want is already in hand: the hand-over is the next tap
+  const h = c.version >= GIVE_V ? handOver(c) : null;
+  if (h) { out.push({ t: 'suggest', s: h.say, opts: [h.cmd] }); return out; }
   out.push({ t: 'dim', s: 'Type quests to see what you have taken on.' });
   return out;
 }
@@ -1172,7 +1181,7 @@ function present(c: GameContext): Line[] {
   }), ...arrived(c));
   // version 48 (#252): the thing a job needs lies here: taking it is the offer (round 27 lost two heirloom jobs to `wait`
   // and `read` at empty lairs where the stolen photographs lay)
-  const lying = takeHere(c);
+  const lying = takeHere(c) ?? cureHere(c);
   if (lying) out.push(lying);
   // version 43: back home with what they asked for: the hand-over, offered as a tap
   const h = handOver(c) ?? tellBack(c);
@@ -1244,6 +1253,49 @@ function abandon(c: GameContext, i: Intent): Line[] {
   return out;
 }
 
+/** Version 48 (#259): what the player carries meets the needs people state. Someone asking for what is already in the
+ * pack (meat, medicine, a part, a cure for their sickness) is offered `accept`, then the hand-over at once; a cure job
+ * not yet in hand shows the way to the nearest shop seen selling one, and there offers to buy it. */
+export const GIVE_V = 48;
+/** A carried cure for this person's sickness (only one `give` takes: tagged a cure, and curing it). */
+function cureCarried(c: GameContext, a: Actor | null | undefined): Thing | undefined {
+  const D = a ? personIll(c, a) : null;
+  return D ? c.inventory().find((o) => o.tags.includes('cure') && cures(c, o.tags, D) && !promisedElse(c, o.id)) : undefined;
+}
+/** Promised to an open job as its own thing (a letter, a parcel, what was brought back). */
+const promisedElse = (c: GameContext, id: string) => mine(c).some((q) => q.state === 'open' && q.item === id);
+/** What the player carries that would meet this need of this person, if anything. Reads only. */
+function wouldDo(c: GameContext, a: Actor, N: NeedDef): Thing | undefined {
+  if (N.type === 'cure') return cureCarried(c, a);
+  if (!WANTS.has(N.type) || !N.wants?.length) return undefined;
+  return c.inventory().find((o) => N.wants!.every((t) => o.tags.includes(t)) && !promisedElse(c, o.id));
+}
+/** The nearest shop seen selling a cure for a cure job's sickness. Reads only. */
+function cureShop(c: GameContext, q: QuestRecord): { at: string; who: string } | undefined {
+  const a = c.world.room(...xyz(q.home)).actor, D = a ? personIll(c, a) : null;
+  if (!D) return undefined;
+  const [x, y] = xyz(c.key());
+  return (c.player.cureShops ?? []).filter((e) => e.tags.includes('cure') && cures(c, e.tags, D))
+    .map((e) => { const [ex, ey] = xyz(e.at); return { ...e, d: Math.max(Math.abs(ex - x), Math.abs(ey - y)) }; }).sort((p, r) => p.d - r.d)[0];
+}
+/** At a shop that sells a cure an open cure job needs, with none in hand: buying it is the offer. */
+function cureHere(c: GameContext): Line | null {
+  if (c.version < GIVE_V) return null;
+  const k = c.actorHere(), S = k ? shopOf(c, k) : null;
+  if (!k || !S || !canTrade(c, k)) return null;
+  for (const q of mine(c)) {
+    if (q.state !== 'open' || q.type !== 'cure' || inHand(c, q)) continue;
+    const a = c.world.room(...xyz(q.home)).actor, D = a ? personIll(c, a) : null;
+    if (!D) continue;
+    const cur = localCurrency(c, k.genre);
+    const w = stock(c, k, S).filter((f) => f.tags.includes('cure') && cures(c, f.tags, D) && !!tenderFor(c, f.price, cur)).sort((p, r) => p.price - r.price)[0];
+    if (!w) continue;
+    const cmd = 'buy ' + w.name.replace(/^(?:an?|some) /, '');
+    return { t: 'suggest', s: phraseOf(c, 'job.cure.buy', { who: k.name.split(/[ ,]/)[0]!, it: w.name, price: money(w.price, cur), for: first(q), cmd }), opts: [cmd] };
+  }
+  return null;
+}
+
 // version 33: at the lair a trouble is about, with nothing there now, waiting for it to come back is the next move
 /** Version 48 (#252): the thing a job needs (a recover or retrieve job's stolen or lost thing) lying in this room is
  * offered to take, before anything that isn't a danger. */
@@ -1307,6 +1359,8 @@ const WANTS = new Set(['fetch', 'repair']);
 function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
   if (c.version < RETURN_V || q.state !== 'open') return undefined;
   if (q.type === 'recover' || q.type === 'retrieve') return q.item ? c.inventory().find((o) => o.id === q.item) : undefined;
+  // version 48 (#259): a cure for the one who asked, carried, is in hand too
+  if (q.type === 'cure') return c.version >= GIVE_V ? cureCarried(c, c.world.room(...xyz(q.home)).actor) : undefined;
   if (!WANTS.has(q.type)) return undefined;
   const w = c.registry.get<NeedDef>('needs', q.need)?.wants ?? [];
   return w.length ? c.inventory().find((o) => w.every((t) => o.tags.includes(t))) : undefined;

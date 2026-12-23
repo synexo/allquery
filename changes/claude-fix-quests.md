@@ -16,3 +16,8 @@ Closes #264.
 Toward #221 (jobs to look into; rescues were made situations in v47).
 
 - A job to look into is no longer done by arriving: the place shows what is going on and offers to watch from cover, go closer (you may be seen, but what you find is paid for), or go back with a glimpse; each is told and thanked differently.
+
+
+Toward #259 (the spellbook part is the destinies fixer's).
+
+- Someone asking for what you already carry (medicine, meat, a part, a cure for their sickness) is offered `accept`, then the hand-over at once; a cure job not yet in hand shows the way to a shop you have seen selling one, and there offers to buy it.
