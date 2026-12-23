@@ -1320,6 +1320,13 @@ Read it all before changing anything. When you learn something the next session 
   reads `LOOKS` beside `HOWS` (form, liking, pay) and thanks by `inquiry.thanks.<how>`. A new need to look into gets its
   `inquiry.scene.<need>` and `inquiry.truth.<need>` phrases.
 
+## How the world works (generator v48: mounting names where to go)
+
+- **Version gate**: `RIDE_TAP_V` (systems/transport.ts); games at v48 or later. The pack is one phrase (`ride.where`).
+- **No bare travel** (`rideTo`): mounting says what the mount can do and names one place to travel to, the way a `walkHooks`
+  entry shows first, else the nearest of `destinations`, with `travel to` it as the tap. A line that says "type <verb> ..."
+  becomes a tap on its first words (engine/next.ts), so never word a tip "type travel to and the place".
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

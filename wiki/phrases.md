@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 448 entries. [All kinds](README.md).
+Kind `phrases`: 449 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -63,6 +63,7 @@ Kind `phrases`: 448 entries. [All kinds](README.md).
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
+| `packs/text/ride-v48.json` | v48 | 1 | Version 48 (\#169): on mounting, the place it could take you first ({place}: where the game is showing the way, else the nearest place it can ride to; {cmd}: the travel). |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
@@ -412,6 +413,7 @@ Kind `phrases`: 448 entries. [All kinds](README.md).
 | [rest.long](phrases.md#rest-long) |  | v46 |
 | [rest.thirst](phrases.md#rest-thirst) |  | v46 |
 | [ride.leave](phrases.md#ride-leave) |  | v48 |
+| [ride.where](phrases.md#ride-where) |  | v48 |
 | [rival.close](phrases.md#rival-close) |  | v47 |
 | [rival.pledge](phrases.md#rival-pledge) |  | v47 |
 | [rival.pledged](phrases.md#rival-pledged) |  | v47 |
@@ -3037,6 +3039,14 @@ Since v46. Pack **core** (`packs/text/mend-v46.json`).
 Since v48. Pack **leave-v48** (`packs/text/leave-v48.json`).
 
 - **options**: The {it} can go no further ({why}), so you leave it here and go on foot.
+
+<a id="ride-where"></a>
+
+### ride.where
+
+Since v48. Pack **ride-v48** (`packs/text/ride-v48.json`).
+
+- **options**: It could take you to {place}: {cmd}.
 
 <a id="rival-close"></a>
 
