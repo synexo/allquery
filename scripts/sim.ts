@@ -5,6 +5,7 @@ import { loadRegistry, ROOT } from '../tools/packs.js';
 import { systems } from '../systems/index.js';
 import { BOTS, runScenario, simulate, simulateCrowd, TURN_MINUTES, type Scenario } from '../tools/sim.js';
 import { realMsFor } from '../engine/clock.js';
+import { mine } from '../tools/part.js';
 
 const args = process.argv.slice(2);
 const opt = (n: string, d: string) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1]! : d; };
@@ -17,11 +18,14 @@ const out = opt('report', '');
 const step = realMsFor(Number(opt('minutes', String(TURN_MINUTES))));
 
 const registry = loadRegistry();
+// in CI each part (ALLQUERY_PART=<i>/<n>, tools/part.ts) plays its share of the scenarios, bots and crowds
+const take = mine();
 let failed = 0;
 const reports = [];
 if (!http) {
   const dir = join(ROOT, 'tests', 'sim', 'scenarios');
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    if (!take()) continue;
     const sc = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Scenario;
     const fails = runScenario(sc, registry, systems);
     console.log((fails.length ? 'FAIL ' : 'ok   ') + 'scenario ' + sc.name);
@@ -30,6 +34,7 @@ if (!http) {
   }
 }
 for (const seed of seeds) for (const bot of bots) {
+  if (!take()) continue;
   const t = Date.now();
   const r = await simulate({ registry, systems, seed, bot, turns, clockStep: step, ...(http ? { http } : {}) });
   reports.push(r);
@@ -45,6 +50,7 @@ for (const seed of seeds) for (const bot of bots) {
 // stage 7: a crowd of bots in one shared world per seed (in-process only); --crowd 0 skips it
 const crowd = Number(opt('crowd', '8'));
 if (!http && crowd > 0) for (const seed of seeds) {
+  if (!take()) continue;
   const t = Date.now();
   const kinds = ['social', 'duellist', 'trader', 'fighter', 'explorer', 'hoarder', 'thief', 'settler'];
   const r = simulateCrowd({ registry, systems, seed, bots: Array.from({ length: crowd }, (_, i) => kinds[i % kinds.length]!), turns: Math.ceil(turns / 2), clockStep: step });
