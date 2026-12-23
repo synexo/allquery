@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "real-v49",
+  "kind": "phrases",
+  "since": 49,
+  "description": "Version 49 (#257): a journey stopped by something that would likely win, with no way round, offers to turn back.",
+  "entries": [
+    {
+      "id": "walk.back",
+      "options": [
+        "You could turn back {dir} and leave it be."
+      ]
+    }
+  ]
+}

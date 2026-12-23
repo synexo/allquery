@@ -131,7 +131,8 @@ describe('version 31 (review round 7)', () => {
       const went = Math.abs(nx - x) + Math.abs(ny - y);
       expect(went).toBeLessThanOrEqual(WALK_REACH);
       const there = nx === town.x && ny === town.y || /come to /.test(out);
-      if (!there) expect(out).toMatch(/You stop/);
+      // (from version 49 a stop's own line says why: something spotted, someone in trouble, a creature ahead)
+      if (!there) expect(out, out.slice(0, 600)).toMatch(/You stop|You spot|could use a hand|You come upon/);
       if (went > WALK_STEPS) longer = true;
     }
     expect(longer).toBe(true);

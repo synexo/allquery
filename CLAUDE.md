@@ -1431,6 +1431,9 @@ Read it all before changing anything. When you learn something the next session 
   eats the player's food.
 - **Ways round** (`AROUND_V`, systems/transport.ts): never round a creature in the journey's own goal room or by a first
   step into its room; no step into one that would likely win; no "long way" for a walk that came back to where it began.
+- **Only real decisions** (`REAL_V`, `worthStop` in systems/transport.ts; Joseph): a journey stops for a find only when the
+  player lacks it or it is worth `REAL_WORTH`, never for a sight; no bearings line; with no way round something that would
+  likely win, it offers to turn back (`walk.back`) and sets the trip aside (`failed`).
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1711,6 +1714,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
+| Journeys stop only for real decisions | `tests/real49.test.ts` | you change what stops a journey |
 | A tired mount tires at a ride's pace and is led when spent | `tests/mount49.test.ts` | you change how mounts tire or what travel does with one |
 | A vehicle that can go no further is left, travel goes on foot | `tests/leave48.test.ts` | you change what travel does with a broken or empty vehicle |
 | No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard48.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
