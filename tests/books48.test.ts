@@ -17,17 +17,34 @@ function give(c: GameContext, kind: string): string {
   c.transfer(id, c.key(), c.invKey);
   return id;
 }
+/** A game standing in a town square (by daylight or lamplight). */
+function inSquare(seed: string) {
+  for (let s = 0; s < 20; s++) {
+    const { game } = newGame(seed + '-' + s, { startInTown: true, fixedVersion: BOOK_V });
+    const c = ctx(game), [x, y] = game.player.pos!, st = c.world.places.settlementAt(x, y)?.s;
+    if (!st?.cells[0]) continue;
+    const [sx, sy] = st.cells[0].split(',').map(Number) as [number, number];
+    game.player.pos = [sx, sy, 0];
+    play(game, ['hints off']);
+    if (c.lightHere() === 'dark') continue;
+    return { game, c };
+  }
+  throw new Error('no town square found');
+}
 const offers = (c: GameContext) => nextHooks.map((h) => h(c, null)).filter((o) => o).map((o) => o!.cmd);
 
 describe('version 48: books of power are studied, not written over (#259)', () => {
-  it('a grimoire carried is offered to study until it has taught what it can', () => {
-    const { game } = newGame('books-1', { fixedVersion: BOOK_V });
-    play(game, ['look', 'hints off']);
-    const c = ctx(game);
+  it('a grimoire carried is offered to study, in a town, until it has taught what it can', () => {
+    const { game, c } = inSquare('books-1');
     const id = give(c, 'grimoire');
+    expect(offers(c)).not.toContain('learn from grimoire');
+    c.player.turn = 200;
     expect(unlearned(c, c.inventory().find((o) => o.id === id)!)).toBeDefined();
     expect(offers(c)).toContain('learn from grimoire');
+    play(game, ['learn from grimoire']);
+    if (unlearned(c, c.inventory().find((o) => o.id === id)!)) expect(offers(c)).not.toContain('learn from grimoire');
     c.record({ op: 'set', id, prop: 'studied:' + c.player.id, value: true });
+    c.player.turn += 500;
     expect(offers(c)).not.toContain('learn from grimoire');
   });
 
@@ -49,6 +66,7 @@ describe('version 48: books of power are studied, not written over (#259)', () =
     play(game, ['look', 'hints off']);
     const c = ctx(game);
     give(c, 'grimoire');
+    c.player.turn = 200;
     expect(offers(c)).not.toContain('learn from grimoire');
   });
 });

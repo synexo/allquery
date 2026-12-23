@@ -32,7 +32,7 @@ import { pay, playerAccount, money, worth, localCurrency } from '../engine/econo
 /** Version 29: a coin from the purse can be offered at a shrine. */
 export const COIN_OFFER_V = 29;
 import { kindTags } from '../engine/world.js';
-import { nextHooks, NEXT_V, HELP_TAP_V, call } from '../engine/next.js';
+import { nextHooks, NEXT_V, HELP_TAP_V, MIDDLE_TURNS, call } from '../engine/next.js';
 import { phraseOf } from '../engine/life.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -182,6 +182,7 @@ function study(c: GameContext, i: Intent): Line[] {
   const Sp = [...can].sort((a, b) => a.cost - b.cost || (a.id < b.id ? -1 : 1))[0]!;
   const st = stats(c);
   const roll = check(c.world.S, c.player.id, 'study:' + o.id, c.player.turn, (st.mind ?? 2) + skillLevel(c.registry, c.player, 'lore'), 4 + Sp.cost);
+  if (c.version >= BOOK_V) pored(c)[o.kind] = c.player.turn;
   c.player.turn += 3;
   practise(c.registry, c.player, 'lore');
   if (!roll.ok) return say('You pore over the ' + o.name + ' for hours, but ' + Sp.word + ' won\'t come clear. Perhaps another day.');
@@ -444,7 +445,8 @@ function godFor(c: GameContext, words: string[]): Deity | null {
 }
 
 /** Version 48 (round 27, #259): a book of power carried, with a spell in it not yet learned, is offered to study. */
-export const BOOK_V = 48;
+export const BOOK_V = 48, BOOK_AGAIN = 1000;
+const pored = (c: GameContext): Record<string, number> => ((c.player as { pored?: Record<string, number> }).pored ??= {});
 /** A spell this book could still teach the player, or undefined (a book already learned from teaches no more). */
 export function unlearned(c: GameContext, o: Thing): SpellDef | undefined {
   const K = c.world.kindDef(o.kind);
@@ -453,8 +455,12 @@ export function unlearned(c: GameContext, o: Thing): SpellDef | undefined {
   return c.registry.at<SpellDef>('spells', POWERS_V).find((s) => s.power === K.teaches && !known.has(s.id));
 }
 nextHooks.push((c) => {
-  if (c.version < BOOK_V || c.lightHere() === 'dark') return null;
-  const o = c.inventory().find((t) => !!unlearned(c, t));
+  // in the middle game, somewhere settled enough to sit for hours over a book (a town, by light), and a kind of book
+  // pored over in vain isn't pressed again for a long while
+  if (c.version < BOOK_V || c.player.turn < MIDDLE_TURNS || c.lightHere() === 'dark') return null;
+  const [x, y, z] = c.pos();
+  if (z !== 0 || !c.world.room(x, y, 0).settlement) return null;
+  const o = c.inventory().find((t) => !!unlearned(c, t) && c.player.turn - (pored(c)[t.kind] ?? -Infinity) >= BOOK_AGAIN);
   if (!o) return null;
   const cmd = 'learn from ' + call(c, o);
   return { cmd, say: (phraseOf(c, 'book.study') ?? '').replace('{book}', an(o.name)) + ' You could try: ' + cmd + '.' };
