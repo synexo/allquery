@@ -1276,6 +1276,17 @@ Read it all before changing anything. When you learn something the next session 
   (`HAZARD_STOP_V`, systems/transport.ts).
 - **A turn to act** (`ARRIVE_V`, systems/combat.ts): badly hurt (a third or less), a creature that turns on you as you come
   in strikes from the next turn (`body.spared` keeps it to every pass of that turn's tick).
+  A creature that falls on you unprovoked is held there for the fight (`engage`, `HOLD_V`).
+- **The weapon law** (`SLING_V`, systems/society.ts): the weapon is slung each time you come into town from outside it
+  (`player.trail`), so coming and going the same day is never fined.
+- **Stranded vehicles** (`LEAVE_V`, systems/transport.ts): riding a vehicle that is broken or out of fuel with none carried,
+  `travel` leaves it where it stands and walks on (`ride.leave`); never a mount.
+
+## How the world works (generator v48: the nearest job about to run out)
+
+- **Version gate**: `NEAREST_V` (systems/quests.ts); games at v48 or later. No pack of its own.
+- **Nearest first** (`questAim`): of the jobs warned as about to run out, the way shown and tapped is to the nearest, the
+  one the warning names (`warning` breaks a tie by the soonest to run out, as `questAim` does).
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1552,7 +1563,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Turned back below by what lies ahead, said so (version 47) | `tests/feared47.test.ts` | you change why a player below ground is led back up |
 | At a watch's house the watch comes first, not another job's way (version 47) | `tests/watched47.test.ts` | you change what is offered at a job's house while other jobs are open |
 | The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
-| Badly hurt, no blow on the turn you come in | `tests/arrive48.test.ts` | you change when creatures strike first |
+| Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
+| In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
+| A vehicle that can go no further is left, travel goes on foot | `tests/leave48.test.ts` | you change what travel does with a broken or empty vehicle |
 | No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard48.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
 | Riding to a trouble, a quarry or a person | `tests/ride47.test.ts` | you change what travel does while riding |
 | A place's line said on coming into the area, not every step (version 47) | `tests/place47.test.ts` | you add a system line that is true of a whole area |
@@ -1561,6 +1574,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Words that agree: articles, plurals and mass names, in offers too (version 47) | `tests/agree47.test.ts` | you add a name that may be plural or mass, or a line built with an article |
 | CI's parts: every test file and item runs in exactly one part | `tests/part.test.ts` | you change how CI splits the tests, or rename a file in `SLOW` |
 | The thing a job needs, lying here, is taken first (version 48) | `tests/take48.test.ts` | you change what is offered beside a job's thing |
+| Of the jobs about to run out, the nearest is the one shown and tapped (version 48) | `tests/nearest48.test.ts` | you change which job's way is shown, or what the warning names |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

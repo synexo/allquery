@@ -106,6 +106,8 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
 /** Version 44 (round 17: "Type pay fine." with no tap, and fines that piled up unpaid): a fine, or a trader who won't
  * deal over one, comes with the way to settle it: `pay fine` in town when the purse holds it all, else who hires here. */
 export const FINE_V = 44, CURFEW_GRACE = 6;
+/** Version 48 (#149): the weapon is slung each time you come into town, not only the first time that day. */
+export const SLING_V = 48;
 const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
 export function settleWay(c: GameContext, faction: string): Line[] {
   if (c.version < FINE_V) return [];
@@ -841,7 +843,11 @@ function weaponLaw(c: GameContext, once: (what: string) => boolean): Line[] {
   const wid = c.player.equipped?.wield, o = wid ? c.thing(wid) : undefined;
   if (!o || !c.world.kindDef(o.kind)?.weapon || !lawsHere(c).some((l) => l.act === 'bare-weapon')) return [];
   if (c.version < FINE_V) return once('weapon') ? breakLaw(c, 'bare-weapon', 'the weapon law') : [];
-  if (once('weapon-slung')) {
+  // version 48 (#149): coming in from outside town, the weapon is slung again however often you come and go that day; a
+  // fine falls only on taking it in hand inside the town
+  const from = (c.player.trail ?? []).slice(-1)[0];
+  const cameIn = c.version >= SLING_V && !!from && from !== c.key() && (() => { const [fx, fy, fz] = from.split(',').map(Number) as [number, number, number]; return fz !== 0 || c.world.room(fx, fy, 0).settlement?.id !== c.world.room(...c.pos()).settlement?.id; })();
+  if (once('weapon-slung') || cameIn) {
     delete c.player.equipped!.wield;
     c.player.slung = o.id;
     return [{ t: 'event', s: fill(phraseOf(c, 'law.weapon.slung') ?? 'You sling {it}, as the law here asks.', { it: 'the ' + o.name }) }];

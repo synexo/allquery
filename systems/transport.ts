@@ -201,6 +201,8 @@ function destinations(c: GameContext, T: TransportDef) {
   return c.world.places.near(x, y, reach).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists);
 }
 
+/** Version 48 (#146): a vehicle that can't go is left where it stands, and travel goes on foot. */
+export const LEAVE_V = 48;
 /** Version 48 (#255): a journey never stops to ask on ground that hurts. */
 export const HAZARD_STOP_V = 48;
 /** Version 47: riding, `travel to` a trouble, a quarry or a person (not a place you know) walks there as on foot. */
@@ -215,6 +217,15 @@ function travel(c: GameContext, i: Intent): Line[] {
   if (!r) return say('On foot, you go one way at a time. Ride something to travel far.');
   if (c.pos()[2] !== 0) return say('Not from under the ground.');
   const why = unfit(c, r.o);
+  // version 48 (#146): a vehicle that can't go (broken, or out of fuel with none carried) is left where it stands, and the
+  // journey goes on foot; round 18 refused travel 285 times beside a holed steam carriage
+  const stuck = c.version >= LEAVE_V && !r.o.tags.includes('mount') && (why || (!!r.T.max && fuelOf(c, r.o, r.T) < r.T.cost && !c.inventory().some((o) => r.T.feeds.some((t) => o.tags.includes(t)))));
+  if (stuck) {
+    c.transfer(r.o.id, ridingKey(c), c.key());
+    delete c.player.riding;
+    const said = fill(c.world.phrases('ride.leave')[0] ?? 'The {it} can go no further ({why}), so you leave it here and go on foot.', { it: r.o.name, why: why || outOf(r.o).replace(/\.$/, '').toLowerCase() });
+    return [{ t: 'event', s: said }, ...walk(c, i)];
+  }
   if (why) return say('You can\'t: ' + why + '.');
   const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const all = destinations(c, r.T);
