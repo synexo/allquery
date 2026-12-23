@@ -71,3 +71,32 @@ describe('version 46: loot is offered for sale', () => {
     expect(offers(k.c)).toEqual([]);
   });
 });
+
+describe('version 47: nothing bought is offered for sale', () => {
+  it('a thing just bought from a keeper who buys its kind is not the sell tap', async () => {
+    const { BOUGHT_V, stock } = await import('../systems/town.js');
+    const { playerAccount, localCurrency } = await import('../engine/economy.js');
+    let tried = 0;
+    for (const seed of ['sell-1', 'sell-2', 'sell-3', 'sell-4', 'sell-5', 'sell-6', 'sell-7', 'sell-8']) {
+      const { game } = newGame(seed);
+      play(game, ['look', 'hints off']);
+      const c = (game as unknown as { ctx: GameContext }).ctx, [sx, sy] = c.pos();
+      expect(c.version).toBeGreaterThanOrEqual(BOUGHT_V);
+      for (let r = 0; r <= 10 && !tried; r++) for (let dx = -r; dx <= r && !tried; dx++) for (let dy = -r; dy <= r && !tried; dy++) {
+        const a = c.world.room(sx + dx, sy + dy, 0).actor, S = shopOf(c, a);
+        if (!a || !S || whereabouts(c.registry, a.person, c.phase()) !== 'work') continue;
+        game.player.pos = [sx + dx, sy + dy, 0];
+        const o = stock(c, a, S).find((w) => S.buys.some((t) => w.tags.includes(t)) && w.price >= 4 && !w.tags.some((t) => ['food', 'drink', 'cure', 'medicine', 'tool', 'vessel', 'light-source', 'torch', 'key', 'container'].includes(t)) && !c.world.kindDef(w.kind).weapon && !c.world.kindDef(w.kind).armour && !c.world.kindDef(w.kind).nourish);
+        if (!o) continue;
+        c.record({ op: 'pay', from: 'faucet:test', to: playerAccount(c.player.id), amount: o.price + 10, cur: localCurrency(c, a.genre), why: 'test' });
+        const said = play(game, ['buy ' + o.name.replace(/^(?:an?|some) /, '')]).join(' ');
+        if (!/You buy/.test(said)) continue;
+        tried++;
+        const offers = nextHooks.map((h) => h(c, null)?.cmd).filter(Boolean) as string[];
+        expect(offers.filter((x) => x.startsWith('sell ')), o.name).toEqual([]);
+      }
+      if (tried) break;
+    }
+    expect(tried).toBeGreaterThan(0);
+  });
+});

@@ -1191,6 +1191,12 @@ Read it all before changing anything. When you learn something the next session 
 - **Version gate**: `WATCHED_V` (systems/quests.ts); games at v47 or later. No pack of its own.
 - At the house of a watch not yet kept, `questAim` shows no job's way, so the watch's `wait` is the offer.
 
+## How the world works (stage 47, generator v47: the way to a cure)
+
+- **Cures seen** (`CURE_WAY_V`, systems/earn.ts): a shop at work that sells something tagged `cure` or `medicine` is
+  remembered on the player (`cureShops`, at most `CURE_SHOPS`, with its cure tags). Sick, with no cure carried or sold
+  here, the danger offer is the way (`offerToward`) to the nearest one that sells a cure for this sickness.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1465,6 +1471,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A way given up on is left, not stepped toward until the job runs out (version 47) | `tests/lost47.test.ts` | you change how a job's way is offered after a walk to it fails |
 | Turned back below by what lies ahead, said so (version 47) | `tests/feared47.test.ts` | you change why a player below ground is led back up |
 | At a watch's house the watch comes first, not another job's way (version 47) | `tests/watched47.test.ts` | you change what is offered at a job's house while other jobs are open |
+| The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
