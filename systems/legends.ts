@@ -92,7 +92,7 @@ export function songAt(c: GameContext, d: DeedDelta, rx: number, ry: number, now
  *   telling is a `told` prop on `tale:<deed>` (one telling a deed), so the song is still a pure function of the log.
  * - The songs a town sings come with the tales of yours still on their way there, and when they will arrive.
  */
-export const TALES_V = 47, GREAT_DANGER = 3, GREAT_DAYS = 2, TALE_COIN = 5;
+export const TALES_V = 48, GREAT_DANGER = 3, GREAT_DAYS = 2, TALE_COIN = 5;
 let dangerMemo: { reg: unknown; m: Map<string, number> } | null = null;
 /** How big a deed is for a song: 0 never sung, 1 as any deed, 2 a great deed. */
 export function deedSize(c: GameContext, d: DeedDelta): 0 | 1 | 2 {

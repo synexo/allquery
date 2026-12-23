@@ -1040,18 +1040,18 @@ Read it all before changing anything. When you learn something the next session 
   day a work was made); a new outdoor art form that can't stand weather joins `WEATHERS`, a new harsh weather `HARSH`.
 - **Setbacks** (`SETBACK_V` in systems/destiny.ts, generator v47): drawn from the chronicle and the news, never a fight;
   an outbreak raises food and cures in the region's markets (`SICK_PRICE`, a price hook). A new destiny needs one.
-- **Songs by size** (`TALES_V` in systems/legends.ts, generator v47): `songBegins` is the one test of when a deed's song
+- **Songs by size** (`TALES_V` in systems/legends.ts, generator v48): `songBegins` is the one test of when a deed's song
   starts in a region (Infinity if never): `deedSize` 0 (a harmless kill) is never sung or counted, 2 (danger
   `GREAT_DANGER` or a boss) is sung sooner and faster. `boast` writes `told` on `tale:<deed>`, a second place the song
   spreads from, so a song stays a pure function of the log. Anything that counts songs should read `songBegins`.
-- **Field studies and commissions** (`STUDY_V`, `COMMISSION_V` in systems/lore.ts, generator v47): `sketch` keeps
+- **Field studies and commissions** (`STUDY_V` in systems/lore.ts, generator v48; commissions for any hand and fame pay from it too): `sketch` keeps
   `player.studies` (a subject each) and `player.sketched` (rooms); a work whose subject names a study uses it up for
   `STUDY_BONUS`. `commissionHere(c, at?)` is pure by square and day; its pay reads `fameHere`. A new practice for artistry
   away from a square should, like a study, feed the square's works.
-- **The masterwork's plan** (`PLAN_V` in systems/lore.ts, generator v47): `masterworkPlan` is the four parts (hand, stuff,
+- **The masterwork's plan** (`PLAN_V` in systems/lore.ts, generator v48): `masterworkPlan` is the four parts (hand, stuff,
   study, fame); with all of them a work is a masterwork whatever the roll. Say the plan with `planWords`; a new way to a
   masterwork should be a part of the plan the player can watch, never a hidden bonus.
-- **Roles in world events** (`ROLE_V` in systems/events.ts, generator v47): `roleHere` reads the disasters, the
+- **Roles in world events** (`ROLE_V` in systems/events.ts, generator v48): `roleHere` reads the disasters, the
   chronicle's epidemics and `feastsAt` for the player's town and offers `lend a hand` once each (`player.roles`); each is a
   deed of its own kind (`relief`, `tend`, `celebrate`). It never changes the event. A new kind of world event should offer
   a role here too.
