@@ -33,6 +33,7 @@ import { loreHooks, LORE_YEAR } from '../engine/lore.js';
 import { v5 } from '../engine/powerplay.js';
 import { recordDeed, rumoursAt } from '../engine/rumours.js';
 import { barrierHere, fameHere, practise, recognised } from './identity.js';
+import { like } from '../engine/opinion.js';
 import { rulerNow, toppled } from './throne.js';
 import { seasonOfDay, worldDay, WEATHER_BLOCK_MIN } from '../engine/calendar.js';
 import { realMsFor, worldMinutes } from '../engine/clock.js';
@@ -506,7 +507,10 @@ function compose(c: GameContext, i: Intent): Line[] {
   const level = skillLevel(c.registry, c.player, 'craft');
   // version 47 (#260): a field study of the subject, worked up here, makes the work finer (and is used up)
   const study = c.version >= STUDY_V ? studyOf(c, chk.text) : -1;
-  const q = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, level, (stuff ? MATERIAL_BONUS : 0) + (study >= 0 ? STUDY_BONUS : 0)) : undefined;
+  const q0 = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, level, (stuff ? MATERIAL_BONUS : 0) + (study >= 0 ? STUDY_BONUS : 0)) : undefined;
+  // version 47 (#261): a masterwork is a project you can see coming: with all its plan holds, it is sure
+  const planned = c.version >= PLAN_V && q0 !== undefined && q0 < 3 && masterworkPlan(c, { stuff: !!stuff, study: study >= 0 }).every((n) => n.met);
+  const q = planned ? 3 : q0;
   if (study >= 0) studies(c).splice(study, 1);
   const name = q === 3 ? (nameChk?.ok ? nameChk.text : 'The ' + cap(chk.text.replace(/^(the|a|an)\s+/i, ''))) : undefined;
   // the thing goes into the work (it is moved, never destroyed: conservation holds)
@@ -533,12 +537,15 @@ function compose(c: GameContext, i: Intent): Line[] {
   recordDeed(c, 'compose', 'a ' + form + ' about ' + chk.text);
   // version 44: what would make the next one finer (a surer hand, something to work with)
   const better: Line[] = [];
+  // version 47 (#261): a work about someone here pleases its sitter (once each), and the plan is said in place of a hint
+  const sat = c.version >= PLAN_V ? sitter(c, chk.text) : [];
+  const plan: Line[] = c.version >= PLAN_V && !(c.player.tally?.masterwork ?? 0) ? [{ t: 'dim', s: planWords(c) }] : [];
   if (w44) {
     if (level < MASTER_SKILL) better.push({ t: 'dim', s: artPhrase(c, 'art.hand', { level: String(level), need: String(MASTER_SKILL) }) });
     if (!stuff) { const G = artForms(c).find((f) => f.word === form && (f.kinds?.length || f.tags?.length)); if (G) better.push({ t: 'dim', s: artPhrase(c, 'art.stuff', { form: G.word, things: suitWords(G) }) }); }
   }
   return [{ t: 'event', s: (w44 ? 'You make ' + an(whole) : 'You make a ' + form + ' about ' + chk.text) + '. ' + (q === 2 ? 'It is fine work, and people stop to take it in.' : q === 1 ? 'People stop to take it in.' : 'It is rough, but people are kind about it.') },
-    ...(rose ? [{ t: 'dim' as const, s: 'Your hands are getting surer.' }] : []), ...better.slice(0, 1),
+    ...(rose ? [{ t: 'dim' as const, s: 'Your hands are getting surer.' }] : []), ...(c.version >= PLAN_V ? sat : []), ...better.slice(0, 1), ...plan,
     ...journalAdd(c, 'art', 'Made a ' + (q === 2 ? 'fine ' : '') + form + ' about ' + chk.text + '.')];
 }
 
@@ -679,6 +686,57 @@ readyHooks.push((c) => {
   const about = sketchSubject(c);
   if (!about || sketchWhyNot(c)) return null;
   return { cmd: 'sketch', say: artPhrase(c, 'study.offer', { about }) + ' You could try: sketch.' };
+});
+
+/**
+ * Version 47 (round 27, #261): the masterwork is a project you can see coming, not a hidden roll. Its plan has four parts,
+ * each the player can watch and work toward: a sure hand (craft PLAN_CRAFT), something carried to make it with, a field
+ * study kept (systems/lore.ts `sketch`) and a town that knows your name (PLAN_FAME good deeds heard of here, `fameHere`).
+ * A work made with all four is a masterwork; without, the quality roll stands as before. The plan is said after each
+ * work, in `destiny` for artistry, and offered in a square once it is all there. A work about someone here pleases them
+ * (PORTRAIT_LIKE, once each: `sat:<pid>` on the person).
+ */
+export const PLAN_V = 47, PLAN_CRAFT = 4, PLAN_FAME = 2, PORTRAIT_LIKE = 10;
+export function masterworkPlan(c: GameContext, made?: { stuff: boolean; study: boolean }): { id: string; word: string; met: boolean }[] {
+  const level = skillLevel(c.registry, c.player, 'craft'), fame = fameHere(c);
+  const stuff = made ? made.stuff : artForms(c).some((f) => (f.kinds?.length || f.tags?.length) && !!materialFor(c, f));
+  const study = made ? made.study : studies(c).length > 0;
+  return [
+    { id: 'hand', word: 'a sure hand (craft ' + PLAN_CRAFT + ', yours is ' + level + ')', met: level >= PLAN_CRAFT },
+    { id: 'stuff', word: 'something fine to make it with', met: stuff },
+    { id: 'study', word: 'a field study of its subject', met: study },
+    { id: 'fame', word: 'a town that knows your name (' + Math.min(fame, PLAN_FAME) + ' of ' + PLAN_FAME + ' good deeds heard of here)', met: fame >= PLAN_FAME },
+  ];
+}
+/** The plan in one sentence: what a masterwork needs, and what is still missing. */
+export function planWords(c: GameContext): string {
+  const P = masterworkPlan(c), left = P.filter((n) => !n.met);
+  if (!left.length) return artPhrase(c, 'plan.ready', {});
+  return artPhrase(c, 'plan.left', { have: String(P.length - left.length), all: String(P.length), left: list(left.map((n) => n.word)) });
+}
+/** A work about someone here pleases them, once. */
+function sitter(c: GameContext, about: string): Line[] {
+  const a = c.actorHere();
+  if (!a?.person) return [];
+  const first = a.name.split(/[ ,]/)[0]!.toLowerCase();
+  if (!about.toLowerCase().split(/\W+/).includes(first) || c.store.prop(a.id, 'sat:' + c.player.id)) return [];
+  c.record({ op: 'set', id: a.id, prop: 'sat:' + c.player.id, value: today(c) });
+  like(c, a.id, PORTRAIT_LIKE);
+  return [{ t: 'npc', s: artPhrase(c, 'plan.sitter', { who: cap(first) }) }];
+}
+// in a square, once all a masterwork needs is in hand, it is offered (kept): a form made with what is carried, about the study
+readyHooks.push((c) => {
+  if (c.version < PLAN_V || c.player.composedOn === today(c)) return null;
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (z !== 0 || !rm.settlement?.square || !masterworkPlan(c).every((n) => n.met)) return null;
+  const st = studies(c)[studies(c).length - 1]!;
+  for (const f of artForms(c)) {
+    const t = (f.kinds?.length || f.tags?.length) ? materialFor(c, f) : undefined;
+    if (!t) continue;
+    const cmd = 'compose ' + an(f.word) + ' about ' + st.about + ' with ' + call(c, t);
+    return { cmd, keep: true, say: artPhrase(c, 'plan.offer', { form: an(f.word), about: st.about }) + ' You could try: ' + cmd + '.' };
+  }
+  return null;
 });
 
 function deface(c: GameContext, i: Intent): Line[] {

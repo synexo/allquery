@@ -41,7 +41,7 @@ import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, TALES_V, singable, songAt, songBegins } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
-import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V } from './lore.js';
+import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
@@ -448,6 +448,8 @@ function nextAsk(c: GameContext, id: DestinyId): string {
     return lvl >= aim[1] ? '' : '. Your ' + skillWord(c, aim[0]) + ' is ' + lvl + ' of ' + aim[1] + ': a day\'s work and lessons raise it';
   }
   if (id === 'artistry') {
+    // version 47 (#261): the masterwork's plan, while it is the step to come
+    if (c.version >= PLAN_V && me(c).marks.artistry?.masterwork === undefined) return '. ' + planWords(c).replace(/\.$/, '');
     const lvl = skillLevel(c.registry, c.player, 'craft');
     if (lvl >= HAND_LEVEL_39) return '';
     // a sentence of its own, after the step's word (which may itself say "(craft 4)")
