@@ -26,3 +26,20 @@ Toward #259 (the spellbook part is the destinies fixer's).
 Closes #176.
 
 - A job ready to hand in to someone who is out until later no longer walks you back to their empty door again and again; at the door you are told once when they will be back.
+
+
+Toward #265 (the pickup tap beside a hazard's way out is in engine/next.ts).
+
+- Your kin, found again at your old home, greet you as family rather than as a stranger.
+- A job to clear a troll lair is called "trolls" in the job list, its warnings and its end, not "goblins".
+
+
+Closes #188. Closes #166.
+
+- Below ground with a job's thing already in hand, the way no longer leads back along the level or to a locked door's key; it leads up and home.
+- A job down in the dark with no light of your own offers a light a keeper here sells, and the "you will want a light first" warning comes once in a while instead of on every step.
+
+
+Closes #158.
+
+- Below ground, when the only way to a job goes past something that will fight, the step on is offered and said, rather than the job dropped, unless it is a fight you would likely lose.

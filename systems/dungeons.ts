@@ -104,6 +104,8 @@ function dungeonCache(c: GameContext): { chance: number; kinds: string[] } | nul
  * lies on this side, and `take` it there; with no key to be had, the job below is left for a while.
  */
 export const KEY_DOOR_V = 44;
+/** Version 48 (#188): a job already in hand (its thing carried, its lair cleared) is no reason to go on past a door. */
+export const HELD_KEY_V = 48;
 const DIRWORD: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 
 /** The cells of a level reachable from `from` along its links without going through its door. */
@@ -142,6 +144,8 @@ readyHooks.push((c) => {
   const [rx, ry] = c.world.regionCoords(x, y);
   const want = (c.player.quests ?? []).some((q) => {
     if (q.state !== 'open' || !q.target || isParked(c, q.target)) return false;
+    // version 48 (#188): a job whose thing is already in hand, or whose lair is cleared, leads home, not on past the door
+    if (c.version >= HELD_KEY_V && ((!!q.item && c.inventory().some((o) => o.id === q.item)) || (q.type === 'cull' && (q.progress ?? 0) >= 1))) return false;
     const [tx, ty, tz] = q.target.split(',').map(Number) as [number, number, number];
     if (tz > z || c.world.regionCoords(tx, ty).join(',') !== rx + ',' + ry) return false;
     return tz === z ? !side.has(tx + ',' + ty) : !(dg.L.down && side.has(dg.L.down));

@@ -1281,6 +1281,10 @@ Read it all before changing anything. When you learn something the next session 
   (`player.trail`), so coming and going the same day is never fined.
 - **Stranded vehicles** (`LEAVE_V`, systems/transport.ts): riding a vehicle that is broken or out of fuel with none carried,
   `travel` leaves it where it stands and walks on (`ride.leave`); never a mount.
+- **Fuel for sale** (`FUEL_V`, `fuelFor` in systems/transport.ts): a town that sells a vehicle that burns fuel sells its fuel
+  at the stable (a `buyHooks` entry), the first kind with the first tag the vehicle feeds on, never magic or a lamp; riding
+  one at half fuel or less with nothing to feed it, a `nextHooks` entry offers to buy it. A new fuelled vehicle needs a
+  fuel kind among its `feeds`.
 
 ## How the world works (generator v48: the nearest job about to run out)
 
@@ -1356,6 +1360,35 @@ Read it all before changing anything. When you learn something the next session 
   to `learn from`, `BOOK_V` in systems/powers.ts). Use one for something worth knowing about that a player who only taps
   shouldn't be steered into: any new first tap shifts every tap-only test run.
 
+## How the world works (generator v48: small slips)
+
+- **Version gates**: `KIN_V` (systems/household.ts), `WORD_V` (systems/quests.ts); games at v48. The pack is one phrase
+  (`greet.kin`, packs/text/kin-v48.json).
+- Kin found again at the old home greet the player as family (a `greetHooks` entry, first, read through `pastOf`, so it
+  stays in the secret layer). A cull is named by the creature drawn (`jobWord`) wherever a job's word is said.
+
+## How the world works (generator v48: words said once)
+
+- **Version gates**: `PLAIN_V` (engine/world.ts, places drawn at v48 or later), `KIT_NAME_V` (systems/survival.ts) and
+  `BROKE_V` (systems/combat.ts), games at v48. No pack of its own.
+- An adjective with a hyphened part that is a word of the kind's name is left out, as `NAME_V` does for a whole word. An
+  offer that names a thing beside its state ("is empty") names it without the state's word (`unstated`). Breaking off a
+  fight is said only for a creature that fights back (not wary or tame).
+
+## How the world works (generator v48: jobs below and in the dark)
+
+- **Version gates**: `HELD_V`, `LAMP_V` (systems/quests.ts) and `HELD_KEY_V` (systems/dungeons.ts); games at v48. The
+  pack is one phrase (`job.light.buy`, packs/text/dark-job-v48.json).
+- A job whose thing is in hand (or whose lair is cleared) is no reason to go along a level or on past a door: it leads up
+  and home. A trouble down in the dark with no light of your own offers a light a keeper here sells (`lightSold`), and
+  otherwise the warning comes at most once every `DARK_SAY` turns.
+
+## How the world works (generator v48: a way past what fights, below)
+
+- **Version gate**: `PAST_V` (systems/quests.ts); games at v48. The pack is one phrase (`job.past`, packs/text/past-v48.json).
+- On a job's level, when the only way to it goes past something that would fight, the step on is offered and said
+  (`job.past`) while the room it leads into isn't `unsafe`; only then is the job parked.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1392,7 +1425,7 @@ Read it all before changing anything. When you learn something the next session 
   line were read again: long folds count against fun.
 - **Automatic checks** (`tools/runcheck.ts`, `npm run runcheck -- <run>-full.txt`): a choice score (turns offering two
   or more different taps that are not moves), folded repeats and their long stretches, loops (a few rooms over many
-  turns), two rooms walked back and forth, repeated taps, lines said twice in one turn or most often, two suggestions
+  turns, or the same round of three to six rooms three times running), two rooms walked back and forth, repeated taps, lines said twice in one turn or most often, two suggestions
   that tap different things, and a hint that names one direction and taps another. Reviewers read these first and spend
   their reading on fun and choice. Add a check when a reviewer finds a kind of problem a script could have found.
 - **The loop**: once at least 10 playtest issues have been closed by merged fixes since the last test (most of the open
@@ -1647,6 +1680,9 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Something looked into is a situation: watch, go closer, or glimpse, each told and thanked differently (version 48) | `tests/inquiry48.test.ts` | you add a need to look into, or change how one is looked into or told |
 | What you carry meets a need just stated; a cure job leads to a shop that sells one (version 48) | `tests/give48.test.ts` | you change what counts as meeting a need, or how a cure job is pointed |
 | Someone out until later is not walked back to; the door says when they are back (version 48) | `tests/due48.test.ts` | you change when a job's way leads home, or how people's hours are read |
+| Kin greet you as family; a troll lair's job is called trolls (version 48) | `tests/slips48.test.ts` | you change how kin greet the player, or how a job is named |
+| Jobs below and in the dark: in hand leads home, a light to buy, the dark warning once in a while (version 48) | `tests/dark48.test.ts` | you change how a job below is led to, or what a player with no light is told |
+| A way past something that fights to a job below (version 48) | `tests/past48.test.ts` | you change how a job below ground is led to past creatures |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

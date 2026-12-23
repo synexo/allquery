@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 493 entries. [All kinds](README.md).
+Kind `phrases`: 496 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,6 +22,7 @@ Kind `phrases`: 493 entries. [All kinds](README.md).
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
+| `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
@@ -51,6 +52,7 @@ Kind `phrases`: 493 entries. [All kinds](README.md).
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
+| `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
@@ -61,6 +63,7 @@ Kind `phrases`: 493 entries. [All kinds](README.md).
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/past-v48.json` | v48 | 1 | Version 48 (\#158): the only way along a level to a job goes past something that would fight ({trouble} whose, {where} where it lies, {cmd} the step). |
 | `packs/text/purse-v46.json` | v46 | 2 | Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
@@ -271,6 +274,7 @@ Kind `phrases`: 493 entries. [All kinds](README.md).
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
 | [greet.back](phrases.md#greet-back) |  | v44 |
 | [greet.fire](phrases.md#greet-fire) |  | v45 |
+| [greet.kin](phrases.md#greet-kin) |  | v48 |
 | [greet.rank](phrases.md#greet-rank) |  | v44 |
 | [greet.ruler](phrases.md#greet-ruler) |  | v44 |
 | [guards.come](phrases.md#guards-come) |  | v47 |
@@ -321,8 +325,10 @@ Kind `phrases`: 493 entries. [All kinds](README.md).
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
+| [job.light.buy](phrases.md#job-light-buy) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
+| [job.past](phrases.md#job-past) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
@@ -1927,6 +1933,14 @@ Since v45. Pack **core** (`packs/text/fit-v45.json`).
 
 - **options**: by the fire
 
+<a id="greet-kin"></a>
+
+### greet.kin
+
+Since v48. Pack **kin-greet** (`packs/text/kin-v48.json`).
+
+- **options**: There you are again. Come in, come in. It's good to have you home.
+
 <a id="greet-rank"></a>
 
 ### greet.rank
@@ -2327,6 +2341,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: {who} still needs a hand. You could try: accept.
 
+<a id="job-light-buy"></a>
+
+### job.light.buy
+
+Since v48. Pack **dark-job** (`packs/text/dark-job-v48.json`).
+
+- **options**: {for}'s trouble lies down in the dark, and {who} sells {it} for {price}. You could try: {cmd}.
+
 <a id="job-none"></a>
 
 ### job.none
@@ -2342,6 +2364,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **due-back** (`packs/text/due-v48.json`).
 
 - **options**: {who} won't be back until {when}. There's no need to wait at the door: come back then.
+
+<a id="job-past"></a>
+
+### job.past
+
+Since v48. Pack **past-foe** (`packs/text/past-v48.json`).
+
+- **options**: {trouble} lies {where}, and the only way there goes past something that will fight. You could try: {cmd}.
 
 <a id="job-same"></a>
 

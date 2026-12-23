@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "kin-greet",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#265): kin found again at the old home greet the player as family.",
+  "entries": [
+    { "id": "greet.kin", "options": ["There you are again. Come in, come in. It's good to have you home."] }
+  ]
+}
