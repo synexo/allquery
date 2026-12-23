@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "leave-v48",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot.",
+  "entries": [
+    {
+      "id": "ride.leave",
+      "options": [
+        "The {it} can go no further ({why}), so you leave it here and go on foot."
+      ]
+    }
+  ]
+}

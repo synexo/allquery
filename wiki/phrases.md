@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 414 entries. [All kinds](README.md).
+Kind `phrases`: 415 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -47,6 +47,7 @@ Kind `phrases`: 414 entries. [All kinds](README.md).
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
+| `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
@@ -373,6 +374,7 @@ Kind `phrases`: 414 entries. [All kinds](README.md).
 | [rest.hunger](phrases.md#rest-hunger) |  | v46 |
 | [rest.long](phrases.md#rest-long) |  | v46 |
 | [rest.thirst](phrases.md#rest-thirst) |  | v46 |
+| [ride.leave](phrases.md#ride-leave) |  | v48 |
 | [rival.close](phrases.md#rival-close) |  | v47 |
 | [rival.pledge](phrases.md#rival-pledge) |  | v47 |
 | [rival.pledged](phrases.md#rival-pledged) |  | v47 |
@@ -2726,6 +2728,14 @@ Since v46. Pack **core** (`packs/text/mend-v46.json`).
 Since v46. Pack **core** (`packs/text/mend-v46.json`).
 
 - **options**: Thirst gets you up before you are whole.
+
+<a id="ride-leave"></a>
+
+### ride.leave
+
+Since v48. Pack **leave-v48** (`packs/text/leave-v48.json`).
+
+- **options**: The {it} can go no further ({why}), so you leave it here and go on foot.
 
 <a id="rival-close"></a>
 
