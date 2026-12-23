@@ -3,6 +3,172 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v48
+
+Fun round 28: aims kept on journeys, situations to look into, fuel, tales, studies and the masterwork
+
+Closes #261.
+
+- The masterwork is a project you can see coming: it wants a sure hand (craft 4), something fine to make it with, a field
+  study of its subject and a town that knows your name, and a work made with all four is a masterwork. What is still
+  missing is said after each work and with the artistry step, and once it is all in hand the work is offered in a square.
+- A work about someone here pleases them, once each.
+
+Closes #266.
+
+- World events near the player offer a role: in a town touched by a disaster, an outbreak or a feast day, `lend a hand`
+  takes part in the clean-up, tends the sick (once a day) or joins the feast. Each is a deed told as its own kind, so news,
+  songs and renown hear of it, and it pleases whoever is there. On a feast day an artist in the square is offered a work
+  about it.
+
+- Making never uses up a thing a job waits for: a recipe passes over anything promised to someone, as eating and selling do (version 48). Closes #163.
+
+Closes #260.
+
+- Field studies: `sketch` away from towns, by daylight or your own light, once a room and up to three a day, makes a quick
+  study of what is here (a creature in view, a landmark, the land) and practises craft. A study kept and worked up in a
+  square makes a finer work, and is offered as the subject of a commission or a work there.
+- Commissions are asked of any hand (craft 1), pay more with fame where you stand, and a famous artist is asked for a work
+  made with something. Anywhere in a town, the way to a commission waiting in the square is offered.
+
+Closes #258.
+
+- Songs weigh a deed by its size: a kill of a harmless creature (a hare, a deer) is never sung and doesn't count toward
+  renown; a kill of something dangerous, or a lair's guardian, is sung after two days and travels a region a day.
+- The songs a town sings come with your tales still on their way there and when they arrive, and a renown seeker hears,
+  when a deed is done, where and when it will first be sung.
+- `boast`: in a town, to someone there, once a day, a round for the house tells your newest tale not sung there yet; its
+  song begins there the next day and spreads from there. Offered to a renown seeker for a kind of deed not sung yet.
+
+Closes #252.
+
+- The thing a job needs, lying in the room (a stolen heirloom at an empty lair), is offered to take before anything else that is not a danger, so it is no longer left behind while `wait` or `read` is offered.
+
+Toward #253 (the warned job's tap goes to the nearest; the issue stays open for journeys that circle).
+
+- Of the jobs about to run out, the way shown and tapped is now to the nearest, the one the warning names as nearest, not one far off the other way.
+
+
+Closes #264.
+
+- Taking on a job past a full hand says whose job will have to wait; a full hand with a job out of reach offers to give that one up for the new one (`abandon <who>`).
+- A job given up or left to run out lowers its asker's opinion of you and is talked of where they live, never sung.
+
+
+Toward #221 (jobs to look into; rescues were made situations in v47).
+
+- A job to look into is no longer done by arriving: the place shows what is going on and offers to watch from cover, go closer (you may be seen, but what you find is paid for), or go back with a glimpse; each is told and thanked differently.
+
+
+Toward #259 (the spellbook part is the destinies fixer's).
+
+- Someone asking for what you already carry (medicine, meat, a part, a cure for their sickness) is offered `accept`, then the hand-over at once; a cure job not yet in hand shows the way to a shop you have seen selling one, and there offers to buy it.
+
+
+Closes #176.
+
+- A job ready to hand in to someone who is out until later no longer walks you back to their empty door again and again; at the door you are told once when they will be back.
+
+
+Toward #265 (the pickup tap beside a hazard's way out is in engine/next.ts).
+
+- Your kin, found again at your old home, greet you as family rather than as a stranger.
+- A job to clear a troll lair is called "trolls" in the job list, its warnings and its end, not "goblins".
+
+
+Closes #188. Closes #166.
+
+- Below ground with a job's thing already in hand, the way no longer leads back along the level or to a locked door's key; it leads up and home.
+- A job down in the dark with no light of your own offers a light a keeper here sells, and the "you will want a light first" warning comes once in a while instead of on every step.
+
+
+Closes #158.
+
+- Below ground, when the only way to a job goes past something that will fight, the step on is offered and said, rather than the job dropped, unless it is a fight you would likely lose.
+
+Toward #251 (left open)
+
+- A journey to something the game is showing the way to (a job, a teacher, a hand-in) that stopped for something on the way, a find, someone or a sight, is offered to go on once that is seen to, before another job's way, a sight or a day's work elsewhere (version 48). A journey to a sight is left as before.
+
+Closes #137, closes #248.
+
+- The stage 7 gate compares two players' looks only when both were taken at the same hour and part of the day; a pair
+  that straddles dusk is taken again (the server's clock is real, so the phase could change between two looks).
+- The load test waits up to three minutes for a call the server keeps slowing down, instead of a hundred tries: new
+  accounts share one anonymous rate limit, and one player could lose a hundred tries in a row.
+
+Closes #179
+
+- The playtest checks (tools/runcheck.ts) find a circle: a round of three to six rooms walked three times running, too
+  short for the loop window, and count its turns among the turns spent in loops. No change to play.
+
+Toward #146 (left open: raiders and `fire` beside a dead vehicle)
+
+- A town that sells a vehicle that burns fuel sells its fuel too: coal for a steam carriage, a power cell for a
+  hoverbike (`FUEL_V`, `fuelFor` in systems/transport.ts). Riding one that runs low with nothing carried to feed it, in
+  such a town, buying its fuel is offered (version 48).
+
+Closes #167, closes #180.
+
+- A thing's adjective whose hyphened part is already a word of its kind's name is left out, so a door is a "barred door",
+  never an "iron-barred barred door" (places drawn at version 48 or later).
+- The offer to fill a vessel names it without its state word: "the stoppered flask is empty".
+- A note found by water says "There is water here", not "Water to the here" (places drawn at version 48 or later).
+- Walking away from a creature that never fights back (a deer that ran, a tame one) no longer says you break off a fight.
+
+Closes #169
+
+- Mounting no longer leaves a tap on bare `travel` ("Go which way?"): the line names a real place the mount could take you,
+  the way the game is showing first, else the nearest place it can reach, and taps `travel to` it (version 48).
+
+Closes #283
+
+- A player who only taps no longer goes round three rooms for hundreds of turns. A route's next step into a room where
+  something would surely kill you goes round it when it can (`DETOUR_V`, engine/route.ts). Twelve steps among three
+  rooms or fewer, or a long back-and-forth with no new room, is a round: for a while no step between its rooms is
+  offered, whoever offers it, and the stroll leaves it (`TIGHT_V`, engine/next.ts). middle44 now checks every seed on
+  its own (version 48).
+
+Closes #255
+
+- When every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win), the stroll no longer walks into it unsaid: badly hurt, it offers a rest; else a wait for the way to clear; and if neither will do, the step says what it walks into. Below ground, badly hurt, the way past a warning is no longer taken (version 48).
+
+No blow on the turn a badly hurt player comes in (#144; version 48).
+
+- **Fights**: at a third of health or less, a creature that turns on you as you step into its room says so, and strikes
+  from the next turn, so there is a turn to get away or stand (in-fight state only; Nemesis rule 1 holds).
+
+The way to a cure goes only to a cure there is (#254; version 48, since #271 landed after the v47 release).
+
+- **Cures seen**: a shop is remembered for a sickness only for what would be offered to take for it (something to eat,
+  or tagged a cure); a shop whose only medicine is a bandage is not (round 27 was sent back to one).
+- **Steps to the shop** keep to one route, so they no longer go back and forth between two rooms beside it.
+
+No tap into what the game warned of (#255; version 48).
+
+- **Ways out of a hazard** keep out of a room with a trap still set while there is another (round 27 fled bog gas down
+  into a cave ringed by traps, and died in one).
+- **Hurt beside warned rooms**: at half health or less, where every way on was warned of or hurts, the tap is to rest
+  first.
+- **Journeys** never stop to ask while standing on ground that hurts: not for a find, a sight or a person, and they go
+  round a creature ahead without asking when there is a way round. In two 1,000-turn playtest runs, "will kill you if
+  you stay" warnings fell from 24 and 20 to 5 and 7.
+
+A creature that falls on you stays for the fight (#171; version 48).
+
+- **Fights**: a creature that attacks you unprovoked is held where it struck for the fight, as one you strike is, so the
+  flee or the blow offered next turn isn't refused with "There is nothing here to run from".
+
+A vehicle that can go no further is left (#146; version 48).
+
+- **Travel**: riding a vehicle that is broken, or out of fuel with none carried, `travel to` leaves it where it stands and
+  goes on foot, saying so (`ride.leave`), instead of refusing again and again. A mount is never left this way.
+
+In and out of town with a blade, unfined (#149; version 48).
+
+- **The weapon law**: the weapon is slung each time you come into a town that wants blades sheathed, not only the first
+  time that day, so walking out and back in is never fined. A fine falls only on taking it in hand inside the town.
+
 ## Generator v47
 
 The design-review cycle: journeys, choices, a place's line said once, earning before sights, and the power and wealth fixes
