@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "due-back",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#176): the one a job is for is out until later ({who} them, {when} when they are back).",
+  "entries": [
+    { "id": "job.out", "options": ["{who} won't be back until {when}. There's no need to wait at the door: come back then."] }
+  ]
+}

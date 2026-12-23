@@ -38,6 +38,7 @@ import { REGION_SIZE } from '../engine/world.js';
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { cures, giveCure, personIll } from './society.js';
 import { canTrade, shopOf, stock, tenderFor } from './town.js';
+import { whereabouts } from '../engine/schedule.js';
 import { charterAt, contrabandOf } from './finance.js';
 import { check, practise, skillLevel } from '../engine/body.js';
 import { stats } from '../engine/life.js';
@@ -635,6 +636,8 @@ function aimFor(c: GameContext, q: QuestRecord): { q: QuestRecord; escort: boole
   // (version 43: so does a lair cleared, or the thing asked for carried)
   if (backHome(c, q)) {
     if (c.key() === q.home || !reach(q.home)) return null;
+    // version 48 (#176): the one who asked is out until later: no way back to their door until they are due
+    if (c.version >= DUE_V && !q.warned && backAt(c, q)) return null;
     return { q, escort: false, at: q.home, label: q.actorName.split(' ')[0]! + '\'s home' };
   }
   // version 48 (#259): a cure not yet in hand: the way to the nearest shop seen that sells one for this sickness
@@ -1186,6 +1189,7 @@ function present(c: GameContext): Line[] {
   // version 43: back home with what they asked for: the hand-over, offered as a tap
   const h = handOver(c) ?? tellBack(c);
   if (h) out.push({ t: 'suggest', s: h.say, opts: [h.cmd] });
+  else { const o = outLine(c); if (o) out.push(o); }
   // a lost animal is out here for anyone to find, until someone brings it home
   const [x, y, z] = c.pos();
   if (z !== 0) return out;
@@ -1292,6 +1296,36 @@ function cureHere(c: GameContext): Line | null {
     if (!w) continue;
     const cmd = 'buy ' + w.name.replace(/^(?:an?|some) /, '');
     return { t: 'suggest', s: phraseOf(c, 'job.cure.buy', { who: k.name.split(/[ ,]/)[0]!, it: w.name, price: money(w.price, cur), for: first(q), cmd }), opts: [cmd] };
+  }
+  return null;
+}
+
+/** Version 48 (#176): a job ready to hand in to someone who is out (in the fields, at the square) until later isn't walked
+ * back to their door until they are due, and at the door it is said once when they will be back. Round 21 walked back to
+ * an empty house 18 times in 57 turns before its farmer came home at dusk. */
+export const DUE_V = 48;
+const PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
+/** When the one who asked will be in again, if they are out now (the next phase they are home or at work). Reads only. */
+function backAt(c: GameContext, q: QuestRecord): (typeof PHASES)[number] | undefined {
+  const a = c.world.room(...xyz(q.home)).actor;
+  if (!a?.person || c.world.room(...xyz(q.home)).v < 3) return undefined;
+  const now = c.phase(), i = PHASES.indexOf(now as (typeof PHASES)[number]);
+  const isIn = (p: (typeof PHASES)[number]) => { const w = whereabouts(c.registry, a.person, p); return w === 'home' || w === 'work'; };
+  if (i < 0 || isIn(PHASES[i]!)) return undefined;
+  for (let k = 1; k < 4; k++) { const p = PHASES[(i + k) % 4]!; if (isIn(p)) return p; }
+  return undefined;
+}
+/** At the door of someone out with a job ready for them: when they will be back, once a visit. */
+function outLine(c: GameContext): Line | null {
+  if (c.version < DUE_V) return null;
+  for (const q of mine(c)) {
+    if (q.state !== 'open' || q.home !== c.key() || !backHome(c, q)) continue;
+    const when = backAt(c, q), r = q as QuestRecord & { outSaid?: number };
+    if (!when) continue;
+    const fresh = r.outSaid !== c.player.turn - 1;
+    r.outSaid = c.player.turn;
+    if (!fresh) return null;
+    return { t: 'dim', s: phraseOf(c, 'job.out', { who: first(q), when: when === 'day' ? 'morning' : when === 'night' ? 'dark' : when }) };
   }
   return null;
 }
