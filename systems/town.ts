@@ -417,6 +417,8 @@ nextHooks.push((c) => {
 /** Version 46 (round 17, #101): beside a keeper who would buy something carried that the player has no use for (loot:
  * a hide, a servo, a watch), selling it is offered, the best price first (round 17 sold nothing in 5,000 turns). */
 export const SELL_V = 46, SELL_MIN = 3;
+/** Version 47 (round 26): something bought is never offered for sale. */
+export const BOUGHT_V = 47;
 /** What the keeper here would pay for a thing now, or null if they wouldn't buy it. Reads only. */
 export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): number | null {
   if (c.version >= 6 && sellHooks.some((h) => h(c, o))) return null;
@@ -444,6 +446,8 @@ function loot(c: GameContext, o: Thing): boolean {
   const K = c.world.kindDef(o.kind), e = c.player.equipped;
   if (e?.wield === o.id || e?.worn?.includes(o.id)) return false;
   if (K.nourish || K.weapon || K.armour || K.lock || K.writing) return false;
+  // version 47 (round 26): never what was bought (a sack of grain bought for 7 was offered for sale at 3 the next turn)
+  if (c.version >= BOUGHT_V && o.id.startsWith('buy:')) return false;
   return !o.tags.some((t) => ['food', 'drink', 'light-source', 'torch', 'cure', 'medicine', 'tool', 'key', 'freight', 'vessel', 'container', 'quest', 'mount'].includes(t));
 }
 nextHooks.push((c) => {

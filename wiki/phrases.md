@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 381 entries. [All kinds](README.md).
+Kind `phrases`: 383 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,6 +19,7 @@ Kind `phrases`: 381 entries. [All kinds](README.md).
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
+| `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
@@ -394,6 +395,8 @@ Kind `phrases`: 381 entries. [All kinds](README.md).
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
+| [sick.way](phrases.md#sick-way) |  | v47 |
+| [sick.way.who](phrases.md#sick-way-who) |  | v47 |
 | [situation.busy](phrases.md#situation-busy) |  | v47 |
 | [situation.choose](phrases.md#situation-choose) |  | v47 |
 | [situation.fighting](phrases.md#situation-fighting) |  | v47 |
@@ -2917,6 +2920,22 @@ Since v44. Pack **core** (`packs/text/rest-v44.json`).
 Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You are sick, and {who} sells {it} for {price}, which would ease it. You could try: {cmd}.
+
+<a id="sick-way"></a>
+
+### sick.way
+
+Since v47. Pack **core** (`packs/text/cure-v47.json`).
+
+- **options**: You are sick with {ill}, and a shop in {town} sells a cure for it.
+
+<a id="sick-way-who"></a>
+
+### sick.way.who
+
+Since v47. Pack **core** (`packs/text/cure-v47.json`).
+
+- **options**: You are sick with {ill}, and {who} sells a cure for it.
 
 <a id="situation-busy"></a>
 

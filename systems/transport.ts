@@ -201,6 +201,9 @@ function destinations(c: GameContext, T: TransportDef) {
   return c.world.places.near(x, y, reach).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists);
 }
 
+/** Version 47: riding, `travel to` a trouble, a quarry or a person (not a place you know) walks there as on foot. */
+export const RIDE_WAY_V = 47;
+
 function travel(c: GameContext, i: Intent): Line[] {
   if (!v5(c)) return say('You go on foot.');
   const r = riding(c);
@@ -213,8 +216,12 @@ function travel(c: GameContext, i: Intent): Line[] {
   if (why) return say('You can\'t: ' + why + '.');
   const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const all = destinations(c, r.T);
+  const ride0 = words.length ? all.find((k) => words.every((w) => k.words.includes(w) || k.name.toLowerCase().includes(w))) : undefined;
+  // version 47 (round 26, #169): riding, a trouble, a quarry or someone you are going back to (the walk's ways, not a
+  // place you know) is gone to as on foot, the mount along with you; after a mount was bought every such tap was refused
+  if (!ride0 && c.version >= RIDE_WAY_V && words.length && r.T.ability.some((a) => a !== 'water')) return walk(c, i);
   if (!all.length) return say(r.T.ability.some((a) => a !== 'water') ? 'You know of nowhere near enough to travel to. Find places, or ask people about them.' : 'A boat only takes you across water.');
-  const e = words.length ? all.find((k) => words.every((w) => k.words.includes(w) || k.name.toLowerCase().includes(w))) : undefined;
+  const e = ride0;
   if (!e) return say('You could travel to ' + list(all.slice(0, 5).map((k) => k.name)) + '.');
   const cost = r.T.cost * Math.max(1, Math.ceil(e.d / 8));
   if (!burn(c, r.o, r.T, cost)) return say(outOf(r.o));
