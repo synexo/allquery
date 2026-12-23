@@ -357,7 +357,9 @@ function tick(c: GameContext): Line[] {
   if (!v3(c) || c.player.ended) return [];
   const here = creaturesHere(c);
   if (!here.length) { const b = c.player.body as unknown as { linger?: { at: string; n: number } }; if (b) b.linger = undefined; return []; }
-  const b = ensureLife(c) as unknown as { linger?: { at: string; n: number } };
+  const b = ensureLife(c) as unknown as { linger?: { at: string; n: number }; spared?: { turn: number; ids: string[] } };
+  if (b.spared?.turn !== c.player.turn) b.spared = { turn: c.player.turn, ids: [] };
+  const spare = b.spared!;
   const linger = b.linger && b.linger.at === c.key() ? b.linger.n + 1 : 0;
   b.linger = { at: c.key(), n: linger };
   const out: Line[] = [];
@@ -373,6 +375,8 @@ function tick(c: GameContext): Line[] {
     let fights = false;
     if (unnoticed(c, k.id)) continue;
     if (graced && !(c.player.recent ?? []).slice(-1)[0]?.startsWith('attack')) continue;
+    // (version 48: spared this turn on coming in badly hurt, by every pass of the tick this turn)
+    if (c.version >= ARRIVE_V && spare.turn === c.player.turn && spare.ids.includes(k.id)) continue;
     // version 5: calmed by a spell, or shut down by a hacker, for a while
     if (c.version >= 5 && Math.max(Number(c.store.prop(k.id, 'off') ?? 0), Number(c.store.prop(k.id, 'calm') ?? 0)) > c.clock.now()) continue;
     if ((angry || angerHooks.some((h) => h(c, k))) && beh !== 'wary' && beh !== 'tame') fights = true;
@@ -389,10 +393,16 @@ function tick(c: GameContext): Line[] {
     const another = !!S && struck.has(k.def.word);
     if (S) struck.add(k.def.word);
     if (c.version >= WILDS_V && !angry) { const s = c.world.phrases('fight.ambush')[0]; if (s) out.push({ t: 'text', s: s.replace('{it}', (another ? 'Another ' : 'The ') + nameOf(k.def)) }); }
+    // version 48 (#144): badly hurt and just come into the room, the first blow waits a turn, so there is a chance to get
+    // away or stand (round 18 and 27: a foe fell on a player at 3 of 25 the turn they stepped in, and killed them)
+    if (c.version >= ARRIVE_V && !angry && linger === 0 && c.player.body && c.player.body.hp * 3 <= limits(c).hp) { spare.ids.push(k.id); continue; }
     out.push(...creatureHits(c, k, '', another));
   }
   return out;
 }
+
+/** Version 48 (#144): badly hurt, a creature that turns on you as you come in strikes from the next turn. */
+export const ARRIVE_V = 48;
 
 /** From version 26, each kind of creature in view gets a line on how a fight with it would go. */
 export const SIZE_V = 26;

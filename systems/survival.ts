@@ -269,8 +269,8 @@ function warnedAround(c: GameContext): boolean {
   const warned = to.filter((t) => c.player.signs?.[t.join(',')]);
   return warned.length > 0 && to.every((t) => c.player.signs?.[t.join(',')] || !!c.calendar.hazardAt(...t));
 }
-/** Version 47 (#255): a way out of a hazard keeps out of rooms with a trap still set while there is another. */
-export const TRAP_OUT_V = 47;
+/** Version 48 (#255): a way out of a hazard keeps out of rooms with a trap still set while there is another. */
+export const TRAP_OUT_V = 48;
 function wayOutKept(c: GameContext): string | null {
   const cr = c.player.crossing, from = cr && c.player.turn - cr[1] <= CROSS_TURNS ? cr[0] : undefined;
   const search = (no: string | undefined, careful: boolean): string | null => {
@@ -283,7 +283,7 @@ function wayOutKept(c: GameContext): string | null {
         const tk = t.join(',');
         if (first.has(tk) || tk === no || (i === 0 && shutWay(c, d))) continue;
         const f = i === 0 ? d : first.get(k)!;
-        // (version 47, #255: nor, while there is another, into a room with a trap still set; round 27 fled bog gas down
+        // (version 48, #255: nor, while there is another, into a room with a trap still set; round 27 fled bog gas down
         // into a cave ringed by traps and died in one)
         if (!c.calendar.hazardAt(t[0], t[1], t[2]) && !(careful && (unsafe(c, t as [number, number, number], DEADLY) || (c.version >= TRAP_OUT_V && armedTrapAt(c, tk))))) return f;
         first.set(tk, f);
@@ -442,7 +442,7 @@ export const MEND_GO_V = 47;
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
   const b = c.player.body, lim = limits(c), m = b as unknown as { mending?: boolean };
-  // version 47 (#255): hurt to half or less where every way on that isn't hazardous ground was warned of, mend before
+  // version 48 (#255): hurt to half or less where every way on that isn't hazardous ground was warned of, mend before
   // going on (round 27 strolled at 8 of 22 into a signed steam jet and died)
   const ringed = c.version >= TRAP_OUT_V && b.hp * 2 <= lim.hp && warnedAround(c);
   if (b.hp * 3 <= lim.hp || ringed) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
