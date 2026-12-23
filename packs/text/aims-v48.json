@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#251): after a journey stopped for something on the way and it was seen to, the journey goes on ({place}: where it was headed; {cmd}: the travel).",
+  "entries": [
+    { "id": "next.journey.on", "options": ["You were on your way to {place}. You could try: {cmd}."] }
+  ]
+}
