@@ -848,6 +848,9 @@ export function walkable(c: GameContext, e: { id: string; x: number; y: number; 
 
 /** Version 48 (#255): a stroll never walks into a way the game warned of without saying so. */
 export const SIGNED_V = 48;
+/** Version 49 (#299): with every way warned of, the step taken is the way on (toward the way up below ground), never
+ * back into the room just left. */
+export const ONWARD_V = 49;
 /** Version 48 (#251): a journey stopped short goes on. */
 export const AIM_V = 48, ON_TURNS = 4;
 /** The journey set out on in the last ON_TURNS turns, not yet at its end, as an offer to go on with it (read only). */
@@ -931,7 +934,17 @@ export function wander(c: GameContext): Offer | null {
     const hurt = (c.player.body?.hp ?? 1) * 2 <= limits(c).hp, cmd = hurt ? 'rest' : 'wait';
     const ph = phrase(c, hurt ? 'next.warned.rest' : 'next.warned.wait');
     if (!c.calendar.hazardAt(x, y, z) && parses(c, cmd) && fresh(c, cmd) && !failed(c, cmd)) return { cmd, say: ph ? fill(ph, { cmd }) : undefined };
-    const d = open[0]!, step = 'go ' + named[d]!, ph2 = phrase(c, 'next.warned.go');
+    // version 49 (#299): which warned way. Below ground, the way toward the way up, as the line that leads out says; else
+    // not back into the room just left, nor into a round: round 28 (and main after it) was led out one way and sent
+    // "carefully" back the other, 213 steps between two rooms of a mine
+    let d = open[0]!;
+    if (c.version >= ONWARD_V) {
+      const up = z < 0 ? upStep(c) : null, upD = up ? Object.keys(named).find((k) => named[k] === up) : undefined;
+      const back = (c.player.trail ?? [])[(c.player.trail ?? []).length - 2];
+      const onward = open.filter((k) => ex[k]!.to!.join(',') !== back && !intoRound(c, 'go ' + named[k]!));
+      d = upD && open.includes(upD) ? upD : onward[0] ?? d;
+    }
+    const step = 'go ' + named[d]!, ph2 = phrase(c, 'next.warned.go');
     return { cmd: step, say: ph2 ? fill(ph2, { dir: named[d]!, cmd: step }) : undefined };
   }
   // version 36: not back into the room just left, when the last turns went only between the two
