@@ -10,15 +10,72 @@ permissions:
   issues: write
 
 jobs:
-  test:
-    name: Test on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+  # Pull requests and main run the Linux tests in six parts side by side (tools/part.ts), then one check,
+  # "Test on ubuntu-latest", passes only when every part and the server job passed. Windows runs everything in one
+  # job once a change is on main, and a failure there is filed as an issue.
+  parts:
+    name: Tests, part ${{ matrix.part }} of 6
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # pull requests run Linux only, to keep fixes quick; Windows runs once a change is on main, and a failure there
-        # is filed as an issue (the last step)
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
+        part: [1, 2, 3, 4, 5, 6]
+    env:
+      ALLQUERY_SWEEP: '150'
+      ALLQUERY_SIM_TURNS: '800'
+      ALLQUERY_PART: ${{ matrix.part }}/6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Bot players (in-process)
+        run: npm run sim -- --turns 2000
+
+  server:
+    name: Typecheck, server and load test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Server smoke test and bots over HTTP
+        shell: bash
+        run: |
+          export ALLQUERY_DATA="$RUNNER_TEMP/allquery-data" PORT=8090
+          node dist/server/main.mjs > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8090/api/hello && break; sleep 1; done
+          curl -sf http://127.0.0.1:8090/ > /dev/null
+          npm run sim -- --http http://127.0.0.1:8090 --turns 40 --seeds allquery-1 --bots explorer
+          cat server.log
+      - name: Load test, many players across many regions on region shards (stage 8 gate)
+        run: npm run load -- --players 120 --turns 30 --shards 2 --p95 4000
+
+  test:
+    # the check that gates merges: keep this name
+    name: Test on ubuntu-latest
+    needs: [parts, server]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part and the server job passed
+        shell: bash
+        run: |
+          echo "parts: ${{ needs.parts.result }}, server: ${{ needs.server.result }}"
+          test "${{ needs.parts.result }}" = success && test "${{ needs.server.result }}" = success
+
+  windows:
+    name: Test on windows-latest
+    if: github.event_name == 'push'
+    runs-on: windows-latest
     env:
       ALLQUERY_SWEEP: '150'
       ALLQUERY_SIM_TURNS: '800'
@@ -46,7 +103,7 @@ jobs:
       - name: Load test, many players across many regions on region shards (stage 8 gate)
         run: npm run load -- --players 120 --turns 30 --shards 2 --p95 4000
       - name: File a Windows failure on main as an issue
-        if: failure() && runner.os == 'Windows' && github.event_name == 'push'
+        if: failure()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

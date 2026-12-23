@@ -10,9 +10,13 @@ import { ROOT } from '../tools/packs.js';
 import { observe, type Observation } from '../tools/observe.js';
 import { computeGolden } from '../tools/golden.js';
 import { coreRegistry, coreSystems, trialRegistry, trialSystems } from './lib/helpers.js';
+import { mine } from '../tools/part.js';
 
 const snapDir = join(ROOT, 'tests', 'snapshots');
-const files = readdirSync(snapDir).filter((f) => /^v\d+\.json$/.test(f));
+// in CI each part checks its share of the snapshots and golden files (tools/part.ts); a whole run checks them all
+const take = mine();
+const files = readdirSync(snapDir).filter((f) => /^v\d+\.json$/.test(f)).sort().filter(() => take());
+const goldens = readdirSync(join(ROOT, 'tests', 'golden')).filter((f) => /^v\d+\.json$/.test(f)).sort().filter(() => take());
 
 describe.each(files)('snapshots %s', (file) => {
   const data: { version: number; rooms: Record<string, Observation> } = JSON.parse(readFileSync(join(snapDir, file), 'utf8'));
@@ -30,8 +34,8 @@ describe.each(files)('snapshots %s', (file) => {
   }
 });
 
-describe('golden hashes', () => {
-  for (const file of readdirSync(join(ROOT, 'tests', 'golden')).filter((f) => /^v\d+\.json$/.test(f))) {
+if (goldens.length) describe('golden hashes', () => {
+  for (const file of goldens) {
     it(file + ' matches in Node, with and without the trial pack', () => {
       const want = JSON.parse(readFileSync(join(ROOT, 'tests', 'golden', file), 'utf8'));
       const core = computeGolden(coreRegistry(), coreSystems, want.v);
