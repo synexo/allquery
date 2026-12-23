@@ -357,6 +357,8 @@ export function trapAt(c: GameContext, key: string): Resolved<TrapDef> | null {
   return null;
 }
 const trapState = (c: GameContext, key: string) => c.store.prop('trap@' + key, 'state') as 'sprung' | 'disarmed' | undefined;
+/** A trap that is still set in this room (computed from the key, like the trap: never shown, only weighed). */
+export const armedTrapAt = (c: GameContext, key: string) => !!trapAt(c, key) && !trapState(c, key);
 
 /** SEARCH finds a trap before anything else (called by the core search). */
 export function trapSearch(c: GameContext): Line[] {

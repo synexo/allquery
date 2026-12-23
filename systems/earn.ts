@@ -41,6 +41,7 @@ import { like } from '../engine/opinion.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { ensureLife, journalAdd, limits } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
+import { routeStep } from '../engine/route.js';
 import { an, compass, distWord, fill, theWord, things } from '../engine/text.js';
 import { killHooks, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
@@ -512,11 +513,17 @@ function provision(c: GameContext, want: (K: KindDef, tags: string[]) => boolean
 export const CURE_V = 44;
 /** Version 47 (#217): shops seen selling a cure are remembered (`cureShops`, at most CURE_SHOPS), and sick with no cure
  * carried or sold here, the way to the nearest that sells one for this sickness is offered. */
+/** Version 47 (#254): a shop is remembered for what it sells that would be offered for a sickness, and the steps to it
+ * keep to one route. */
+export const CURE_KEPT_V = 47;
 export const CURE_WAY_V = 47, CURE_SHOPS = 6, CURE_REACH = 16, CURE_TRY = 30, CURE_REST = 144;
 function noteCureShop(c: GameContext): void {
   const sh = shopWares(c), rm = c.world.room(...c.pos()), town = rm.settlement?.name ?? '';
   if (!sh) return;
-  const tags = [...new Set(sh.wares.flatMap((w) => (w.tags.includes('cure') || w.tags.includes('medicine') ? w.tags : [])))];
+  // (from CURE_KEPT_V only what would be offered to take for it: something to eat or tagged a cure; round 27 was sent
+  // back to a shop whose only medicine was a bandage)
+  const kept = (w: { K: KindDef; tags: string[] }) => (w.tags.includes('cure') || w.tags.includes('medicine')) && (c.version < CURE_KEPT_V || isFood(w.K, w.tags) || w.tags.includes('cure'));
+  const tags = [...new Set(sh.wares.flatMap((w) => (kept(w) ? w.tags : [])))];
   const list = (c.player.cureShops ??= []), at = c.key(), i = list.findIndex((e) => e.at === at);
   if (i >= 0) list.splice(i, 1);
   if (tags.length) { list.push({ at, town, who: sh.a.name.split(/[ ,]/)[0]!, tags }); if (list.length > CURE_SHOPS) list.shift(); }
@@ -544,7 +551,13 @@ dangerHooks.push((c) => {
   // the town first (a journey), then within it the steps to the shop; never a long trudge one step at a time
   const inTown = !!e.town && c.world.room(...c.pos()).settlement?.name === e.town;
   const place = e.town && !inTown ? c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.name === e.town) : undefined;
-  const w = place ? offerToward(c, place, told) : offerToward(c, { id: 'cure:' + e.at, name: e.town || e.who, x: e.x, y: e.y, type: 'shop' }, told);
+  let w = place ? offerToward(c, place, told) : offerToward(c, { id: 'cure:' + e.at, name: e.town || e.who, x: e.x, y: e.y, type: 'shop' }, told);
+  // (steps to the shop keep to one route; round 27's went back and forth between two rooms beside it)
+  if (c.version >= CURE_KEPT_V && !place && w && /^go /.test(w.cmd)) {
+    const d = routeStep(c, e.x, e.y);
+    const name = d && ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d];
+    w = name ? { ...w, cmd: 'go ' + name, say: told + ' ' + e.who + ' is to the ' + compass(e.x - x, e.y - y) + '. You could try: go ' + name + '.' } : null;
+  }
   if (!w || /^go /.test(w.cmd) && !inTown && e.d >= 3) return null;
   // (offered for CURE_TRY turns without getting there, it is let be for a day: the way may be shut, or too hard)
   const tr = c.player.cureTry;
