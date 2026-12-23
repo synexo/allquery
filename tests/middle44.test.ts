@@ -32,7 +32,8 @@ describe('version 45: the middle game', () => {
 
   it('a player who only taps talks to people more than they examine things, and goes to meet people', () => {
     let talk = 0, examine = 0, people = 0;
-    for (const seed of ['allquery-1', 'lantern', 'copper']) {
+    // (five seeds, from version 48: on three, one run walking off to do a job underground could tip the count either way)
+    for (const seed of ['allquery-1', 'lantern', 'copper', 'playtest', 'moss']) {
       const r = tally(seed, 900);
       // (version 47: lending a hand in a town's event is time spent with its people too)
       talk += (r.n.talk ?? 0) + (r.n.ask ?? 0) + (r.n.lend ?? 0); examine += r.n.examine ?? 0; people += r.people;

@@ -42,7 +42,7 @@ export const SPLIT = ['snapshots.test.ts', 'sim.test.ts'];
 export const SLOW: Record<string, number> = {
   'below44.test.ts': 139, 'gate-stage6.test.ts': 138, 'quiet44.test.ts': 105, 'economy.test.ts': 61,
   'balance.test.ts': 50, 'journey47.test.ts': 49, 'gate-stage2.test.ts': 48, 'genre44.test.ts': 44,
-  'middle44.test.ts': 40, 'why44.test.ts': 36, 'gate-stage8.test.ts': 32, 'cluster.test.ts': 30,
+  'middle44.test.ts': 65, 'why44.test.ts': 36, 'gate-stage8.test.ts': 32, 'cluster.test.ts': 30,
   'oneline44.test.ts': 28, 'round34.test.ts': 28, 'destiny.test.ts': 24, 'choice44.test.ts': 20,
   'sweep.test.ts': 19, 'gate-stage7.test.ts': 17, 'needs8.test.ts': 17, 'situation47.test.ts': 17,
   'art.test.ts': 14, 'round30.test.ts': 12, 'round33.test.ts': 12, 'woke46.test.ts': 11, 'society.test.ts': 11,

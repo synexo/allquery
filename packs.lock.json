@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 48,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2331,6 +2331,7 @@
     "phrases/hunt.quick": "b68936470d1ff510",
     "phrases/job.done": "74577de0a4c3e298",
     "phrases/job.same": "106360ef1392faac",
+    "phrases/job.take": "abd86decfa34ce14",
     "phrases/judge.again": "5f834f2e5a969f6e",
     "phrases/judge.case.0": "9f73d029f0325877",
     "phrases/judge.case.1": "98d3c4cfa647d640",

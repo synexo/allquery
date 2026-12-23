@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 413 entries. [All kinds](README.md).
+Kind `phrases`: 414 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -74,6 +74,7 @@ Kind `phrases`: 413 entries. [All kinds](README.md).
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/studies-v47.json` | v47 | 8 | Version 47 (round 27, \#260): field studies away from towns, and the way to a commission ({about} what is drawn, {level} craft now, {town} a town, {coin} the pay, {form} the work asked for). |
+| `packs/text/take-v48.json` | v48 | 1 | Version 48 (\#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command). |
 | `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
@@ -285,6 +286,7 @@ Kind `phrases`: 413 entries. [All kinds](README.md).
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.same](phrases.md#job-same) |  | v44 |
+| [job.take](phrases.md#job-take) |  | v48 |
 | [judge.again](phrases.md#judge-again) |  | v47 |
 | [judge.case.0](phrases.md#judge-case-0) |  | v47 |
 | [judge.case.1](phrases.md#judge-case-1) |  | v47 |
@@ -2028,6 +2030,14 @@ Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you are already doing for {who}.
+
+<a id="job-take"></a>
+
+### job.take
+
+Since v48. Pack **take-job** (`packs/text/take-v48.json`).
+
+- **options**: {thing}, the one {for} wants back, lies here. You could try: {cmd}.
 
 <a id="judge-again"></a>
 
