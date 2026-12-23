@@ -1148,6 +1148,10 @@ Read it all before changing anything. When you learn something the next session 
   for humanoid captors `ransom <who>` (offered only when `worthIn` covers it). `q.how` records the way (quiet, seen,
   fought, ransom); `complete` tells it by `HOWS` (form, liking, an extra deed). A new way in needs a `HOWS` entry, a form
   and a thanks phrase. Captors who are animals or insects no longer take people (v47 rescues only).
+- **A side prize** (`SIDE_V`, `rifle`): humanoid captors have a ledger (`ledger:<job>`, source `situation`, kind `captors
+  ledger`) that `rifle camp` takes first, seen by the same chance as a quiet try; it names a buyer in a town near
+  (`buyer` prop). Brought home with the captive it goes to `delivered`, pays `LEDGER_PAY` more and is the
+  `expose-captors` deed.
 
 ## How the world works (generator v47: a recurring cast)
 

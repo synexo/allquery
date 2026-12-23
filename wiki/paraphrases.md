@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 200 entries. [All kinds](README.md).
+Kind `paraphrases`: 201 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -23,6 +23,7 @@ Kind `paraphrases`: 200 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-guards.json` | v47 | 1 | Version 47: paraphrases for calling the guards as someone of rank. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
+| `packs/paraphrases/v47-side.json` | v47 | 1 | Version 47: paraphrases for going through a captors' camp. |
 | `packs/paraphrases/v47-situations.json` | v47 | 1 | Version 47: paraphrases for freeing a captive. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
@@ -202,6 +203,7 @@ Kind `paraphrases`: 200 entries. [All kinds](README.md).
 | [report](paraphrases.md#report) |  | v4 |
 | [reshape](paraphrases.md#reshape) |  | v6 |
 | [ride](paraphrases.md#ride) |  | v5 |
+| [rifle](paraphrases.md#rifle) |  | v47 |
 | [sabotage](paraphrases.md#sabotage) |  | v6 |
 | [say](paraphrases.md#say) |  | v7 |
 | [scribe](paraphrases.md#scribe) |  | v5 |
@@ -1578,6 +1580,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-making.json`).
 
 - **verb**: [ride](verbs.md#ride)
 - **phrases**: ride the horse, get on the bike, board the boat, climb into the airship, mount up
+
+<a id="rifle"></a>
+
+### rifle
+
+Since v47. Pack **situation-side** (`packs/paraphrases/v47-side.json`).
+
+- **verb**: [rifle](verbs.md#rifle)
+- **phrases**: look through their stuff, snoop around the camp, check what they have stashed, dig through the bandits' gear, see what they keep in camp
 
 <a id="sabotage"></a>
 

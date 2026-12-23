@@ -387,6 +387,13 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   like(c, q.actor, 20);
   // version 47 (#221): how a captive was freed is heard of differently, and the one who asked feels it differently
   const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : undefined;
+  // version 47 (#221): the captors' ledger brought home with them: handed over, a little more is given, and it is told
+  const ledger = c.version >= SIDE_V && q.type === 'rescue' ? c.inventory().find((o) => o.id === ledgerId(q)) : undefined;
+  if (ledger && c.transfer(ledger.id, c.invKey, 'delivered')) {
+    out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, 'situation.thanks.ledger', { town: (c.store.prop(ledger.id, 'buyer') as string | undefined) ?? 'the next town' }) + '"' });
+    if (pay(c, 'faucet:quest', playerAccount(c.player.id), LEDGER_PAY, cur, 'ledger ' + q.id)) out.push({ t: 'text', s: 'You are paid ' + money(LEDGER_PAY, cur) + ' more.' });
+    recordDeed(c, 'expose-captors', q.who ?? q.actorName);
+  }
   if (how) {
     if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, 'situation.thanks.' + q.how, { who: q.who ?? '' }) + '"' });
     if (how.like) like(c, q.actor, how.like);
@@ -1159,7 +1166,7 @@ function present(c: GameContext): Line[] {
 export const questsSystem: System = {
   id: 'quests',
   description: 'Quests from people\'s real needs: lost animals, things to fetch, letters to carry, lairs to clear (stage 3).',
-  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i) },
+  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c) },
   tick,
   present,
 };
@@ -1466,6 +1473,8 @@ function situationLines(c: GameContext, q: QuestRecord, C: CreatureDef): Line[] 
     fight: { say: phraseOf(c, 'situation.way.fight', { them: them(C) }), cmd: 'attack ' + C.word },
   };
   const [hx, hy] = xyz(q.home), cur = localCurrency(c, c.world.room(hx, hy, 0).actor?.genre, hx, hy);
+  // version 47 (#221): captors who keep records have something to take on the side, first (they may see you)
+  if (S.talks && c.version >= SIDE_V && !c.store.spawn(ledgerId(q))) ways.side = { say: phraseOf(c, 'situation.way.side', { them: them(C) }), cmd: 'rifle camp' };
   if (S.talks && worthIn(c, playerAccount(c.player.id), cur) >= S.price) ways.ransom = { say: phraseOf(c, 'situation.way.ransom', { them: them(C), who, price: money(S.price, cur) }), cmd: 'ransom ' + name };
   const order = [S.lead, ...Object.keys(ways).filter((k) => k !== S.lead)].filter((k) => ways[k]);
   out.push({ t: 'suggest', s: phraseOf(c, 'situation.choose', { ways: orList(order.map((k) => ways[k]!.say)) }), opts: order.map((k) => ways[k]!.cmd) });
@@ -1575,4 +1584,36 @@ function castTalk(c: GameContext, a: Actor): Line[] {
   const other = (c.version >= 6 ? personNow(c, o).name : o.name) + ' the ' + o.role;
   const name = c.version >= 6 ? personNow(c, a).name : a.name;
   return [{ t: 'npc', s: name + ': "' + pick(stream(c.world.S, 'cast', a.id, 'say:' + day), ph).replaceAll('{other}', other) + '"' }];
+}
+
+/** Version 47 (#221): a side prize. Captors who keep records (humanoid) have a ledger at their camp, naming who they sell
+ * to in a town near; `rifle camp` takes it first (seen by the same chance as a quiet try). Brought home with the
+ * captive, it is handed over for `LEDGER_PAY` more and told as a deed of its own (`expose-captors`). The ledger is
+ * spawned once by key (`ledger:<job>`, source `situation`). */
+export const SIDE_V = 47;
+const LEDGER_PAY = 6;
+const ledgerId = (q: QuestRecord) => 'ledger:' + q.id;
+function rifle(c: GameContext): Line[] {
+  if (c.version < SIDE_V) return [{ t: 'text', s: 'There is nothing here to go through.' }];
+  const q = heldHere(c);
+  const C = q ? c.registry.get<CreatureDef>('creatures', q.creature ?? '') : undefined;
+  if (!q || !C) return [{ t: 'text', s: phraseOf(c, 'situation.nothing', {}) }];
+  const S = situationOf(c, q, C), here = captorsAt(c, C);
+  if (!S.talks || c.store.spawn(ledgerId(q))) return [{ t: 'text', s: phraseOf(c, 'situation.nothing', {}) }];
+  if (here.some((k) => c.store.prop(k.id, 'angry') === c.player.id)) return [{ t: 'text', s: phraseOf(c, 'situation.busy', { them: them(C) }) }];
+  const seen = here.length > 0 && (c.player.sneaking ? S.seen / 2 : S.seen) > stream(c.world.S, 'situation', q.id, 'rifle:' + c.player.turn)();
+  if (seen) {
+    q.how = 'seen';
+    for (const k of here) if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
+    return [{ t: 'event', s: phraseOf(c, 'situation.seen', { who: q.who ?? 'them', them: them(C) }) }];
+  }
+  // who they sell to: a town near the lair, drawn on the job's stream
+  const [x, y] = c.pos(), r = stream(c.world.S, 'situation', q.id, 'buyer');
+  const towns = c.world.places.near(x, y, 1).filter((p) => p.type === 'settlement');
+  const town = towns.length ? towns[int(r, 0, towns.length - 1)]!.name : '';
+  const id = ledgerId(q);
+  c.record({ op: 'spawn', id, kind: 'captors ledger', at: c.key(), v: c.version, source: 'situation' });
+  if (town) c.record({ op: 'set', id, prop: 'buyer', value: town });
+  c.transfer(id, c.key(), c.invKey);
+  return [{ t: 'text', s: phraseOf(c, town ? 'situation.ledger' : 'situation.ledger.none', { them: them(C), town }) }];
 }

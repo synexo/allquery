@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "situation-side",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (#221): going through a captors' camp for something on the side.",
+  "entries": [
+    { "id": "rifle", "words": ["rifle", "rifle camp", "rifle the camp", "go through their things", "search their camp"], "args": "text", "help": "rifle camp (at a captors' camp, go through their things for something on the side; they may see you)" }
+  ]
+}

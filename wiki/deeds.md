@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 73 entries. [All kinds](README.md).
+Kind `deeds`: 74 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `deeds`: 73 entries. [All kinds](README.md).
 | `packs/deeds/v44-rule.json` | v44 | 1 | Version 44 (\#107): a ruler's petition granted at court, told across the realm. |
 | `packs/deeds/v47-alms.json` | v47 | 1 | Version 47 (round 26, \#222): coin given to a town's poor in its square, a costly way to a deed people sing of. |
 | `packs/deeds/v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): a dispute settled by someone of rank is a need met, told as judging. |
+| `packs/deeds/v47-side.json` | v47 | 1 | Version 47 (\#221): bringing home a captors' ledger, which names who buys from them. |
 | `packs/deeds/v47-situations.json` | v47 | 3 | Version 47 (\#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
@@ -73,6 +74,7 @@ Kind `deeds`: 73 entries. [All kinds](README.md).
 | [elected](deeds.md#elected) |  | v10 |
 | [escort](deeds.md#escort) |  | v44 |
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
+| [expose-captors](deeds.md#expose-captors) |  | v47 |
 | [fight-war](deeds.md#fight-war) |  | v6 |
 | [find-lost](deeds.md#find-lost) |  | v44 |
 | [finish-need](deeds.md#finish-need) |  | v4 |
@@ -432,6 +434,17 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: cheated the tax in, dodged the tax in, swindled the treasury of, bled dry the treasury of
 - **sizes**: {what}, {what}, {what}, {what}
 - **spreads**: false
+
+<a id="expose-captors"></a>
+
+### expose-captors
+
+Since v47. Pack **situation-side-deeds** (`packs/deeds/v47-side.json`).
+
+- **values**: lawfulness 1, honesty 1
+- **spreads**: true
+- **verbs**: exposed the captors of, brought to light who bought, laid bare the trade in, broke the ring that took
+- **sizes**: {what}, {what}, {what} and many more, a whole trade in people
 
 <a id="fight-war"></a>
 
