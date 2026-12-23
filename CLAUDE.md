@@ -1399,6 +1399,13 @@ Read it all before changing anything. When you learn something the next session 
   `sweeten deal` (a price drawn on the job's `situation` stream, `sweetenerOf`, paid to `sink:sweetener`), offered again
   when talking fails that day. `q.how` is `talked` or `sweetened`; `complete` reads `TERMS` (form, liking).
 
+## How the world works (generator v49: on past a warning, not back)
+
+- **Version gate**: `ONWARD_V` (engine/next.ts); games at v49. No pack of its own.
+- When every open way is one the game warned of and the stroll must take one (`next.warned.go`), it takes the way toward
+  the way up below ground (`upStep`), else one that isn't back into the room just left or into a round, so it agrees
+  with the line that leads out.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
