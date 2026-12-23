@@ -26,7 +26,7 @@ import { YEAR_DAYS } from '../engine/chronicle.js';
 import { realMsFor } from '../engine/clock.js';
 import { journalAdd, ensureLife } from '../engine/life.js';
 import { practise, skillLevel } from '../engine/body.js';
-import { deedsOf, standings, wordsOf, recordDeed, rumoursAt, FORM_V, type DeedDef } from '../engine/rumours.js';
+import { deedsOf, standings, wordsOf, recordDeed, rumoursAt, FORM_V, type DeedDef, type DeedDelta } from '../engine/rumours.js';
 import { RUMOUR_RANGE } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 import { REALM_SIZE } from '../engine/society.js';
@@ -38,7 +38,7 @@ import { FLOW_V, TIDY_V, nextHooks, offerToward, readyHooks, type Offer } from '
 import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { followHooks, walkHooks } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
-import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
+import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, TALES_V, singable, songAt, songBegins } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V } from './lore.js';
@@ -132,12 +132,18 @@ export const RENOWN_V = 36;
 const kindOf = (c: GameContext, d: { act: string; form?: string }) => (c.version >= FORM_V && d.form ? d.form : d.act);
 /** Version 44: a law broken unawares (a blade worn in town, out after curfew) is talked of, but renown doesn't count it. */
 const UNSUNG = new Set(['break-law']);
-const counts = (c: GameContext, d: { act: string }) => c.version < FORM_V || !UNSUNG.has(d.act);
+// version 47 (#258): a deed no song tells (a harmless kill) counts for nothing; a song's own start says when it is sung
+const counts = (c: GameContext, d: DeedDelta) => (c.version < FORM_V || !UNSUNG.has(d.act)) && (c.version < TALES_V || singable(c, d));
+const sungYet = (c: GameContext, d: DeedDelta, now: number) => {
+  if (c.version < TALES_V) return (now - d.t) / realMsFor(24 * 60) >= SONG_DAYS;
+  const [rx, ry] = c.world.regionCoords(...(d.at.split(',').map(Number) as [number, number]));
+  return songBegins(c, d, rx, ry, now) <= now;
+};
 /** The kinds of deed people sing of the player for (a song starts SONG_DAYS after the deed). */
 export function sungActs(c: GameContext): number {
   const now = c.clock.now(), DAY = realMsFor(24 * 60);
   // version 44: each form counts as a kind of its own (a rescue, a watch kept, a child found)
-  return new Set(myDeeds(c).filter((d) => (now - d.t) / DAY >= SONG_DAYS && counts(c, d)).map((d) => kindOf(c, d))).size;
+  return new Set(myDeeds(c).filter((d) => (c.version >= TALES_V ? sungYet(c, d, now) : (now - d.t) / DAY >= SONG_DAYS) && counts(c, d)).map((d) => kindOf(c, d))).size;
 }
 // (round 12: three kinds were sung of by about turn 1,000 in every run, and five by none in 5,000, so it asks for four; the step ids stay)
 export const STEPS_36: typeof STEPS = { ...STEPS, renown: { goal: 'be sung of for four different deeds', steps: [
@@ -401,7 +407,7 @@ const unreached = (c: GameContext) => DESTINIES.filter((d) => me(c).reached?.[d]
 /** Version 44: the player's deeds that are sung of, the first of each kind, oldest first. */
 export function sungDeeds(c: GameContext): ReturnType<typeof myDeeds> {
   const now = c.clock.now(), DAY = realMsFor(24 * 60), seen = new Set<string>(), out: ReturnType<typeof myDeeds> = [];
-  for (const d of [...myDeeds(c)].sort((a, b) => a.t - b.t)) if ((now - d.t) / DAY >= SONG_DAYS && counts(c, d) && !seen.has(kindOf(c, d))) { seen.add(kindOf(c, d)); out.push(d); }
+  for (const d of [...myDeeds(c)].sort((a, b) => a.t - b.t)) if ((c.version >= TALES_V ? sungYet(c, d, now) : (now - d.t) / DAY >= SONG_DAYS) && counts(c, d) && !seen.has(kindOf(c, d))) { seen.add(kindOf(c, d)); out.push(d); }
   return out;
 }
 /** A deed in a few words, as a song would first tell it ("rescued Belo", "killed a boar"). */

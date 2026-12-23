@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 387 entries. [All kinds](README.md).
+Kind `phrases`: 400 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -71,6 +71,8 @@ Kind `phrases`: 387 entries. [All kinds](README.md).
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
+| `packs/text/studies-v47.json` | v47 | 8 | Version 47 (round 27, \#260): field studies away from towns, and the way to a commission ({about} what is drawn, {level} craft now, {town} a town, {coin} the pay, {form} the work asked for). |
+| `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
@@ -432,6 +434,19 @@ Kind `phrases`: 387 entries. [All kinds](README.md).
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
+| [study.commission](phrases.md#study-commission) |  | v47 |
+| [study.kept](phrases.md#study-kept) |  | v47 |
+| [study.made](phrases.md#study-made) |  | v47 |
+| [study.none](phrases.md#study-none) |  | v47 |
+| [study.offer](phrases.md#study-offer) |  | v47 |
+| [study.rose](phrases.md#study-rose) |  | v47 |
+| [study.town](phrases.md#study-town) |  | v47 |
+| [study.work](phrases.md#study-work) |  | v47 |
+| [tale.after](phrases.md#tale-after) |  | v47 |
+| [tale.coming](phrases.md#tale-coming) |  | v47 |
+| [tale.great](phrases.md#tale-great) |  | v47 |
+| [tale.offer](phrases.md#tale-offer) |  | v47 |
+| [tale.told](phrases.md#tale-told) |  | v47 |
 | [tell.aim](phrases.md#tell-aim) |  | v47 |
 | [tell.charge](phrases.md#tell-charge) |  | v47 |
 | [tell.circle](phrases.md#tell-circle) |  | v47 |
@@ -3206,6 +3221,110 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You wake rested, though still badly hurt.
+
+<a id="study-commission"></a>
+
+### study.commission
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: They are asking for {form} in the square of {town}, for {coin}.
+
+<a id="study-kept"></a>
+
+### study.kept
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: You keep the study of {about}. Worked up in a town square, it would make a finer work.
+
+<a id="study-made"></a>
+
+### study.made
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: You sit a while and make a quick study of {about}, getting the lines of it down before the light changes.
+
+<a id="study-none"></a>
+
+### study.none
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: There is nothing here to draw from life.
+
+<a id="study-offer"></a>
+
+### study.offer
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: You could make a quick study of {about}; every study steadies the hand.
+
+<a id="study-rose"></a>
+
+### study.rose
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: Your hand is surer for it: your craft is {level} now. Worked up in a town square, a study of {about} would make a finer work.
+
+<a id="study-town"></a>
+
+### study.town
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: In town, people expect a finished work. Make one in the square, or go out and study the land.
+
+<a id="study-work"></a>
+
+### study.work
+
+Since v47. Pack **core** (`packs/text/studies-v47.json`).
+
+- **options**: You could work up your study of {about} here, and it would make a finer work for it.
+
+<a id="tale-after"></a>
+
+### tale.after
+
+Since v47. Pack **core** (`packs/text/tales-v47.json`).
+
+- **options**: They'll be singing of it in {town} by tomorrow, and it will spread from here.
+
+<a id="tale-coming"></a>
+
+### tale.coming
+
+Since v47. Pack **core** (`packs/text/tales-v47.json`).
+
+- **options**: Word of how you {deed} is going round. They'll begin singing of it in {region} {when}.
+
+<a id="tale-great"></a>
+
+### tale.great
+
+Since v47. Pack **core** (`packs/text/tales-v47.json`).
+
+- **options**: A deed like that will not stay quiet: they'll be singing of how you {deed} in {region} {when}, and it will travel fast.
+
+<a id="tale-offer"></a>
+
+### tale.offer
+
+Since v47. Pack **core** (`packs/text/tales-v47.json`).
+
+- **options**: No one in {town} sings yet of how you {deed}; a round for the house would get them started.
+
+<a id="tale-told"></a>
+
+### tale.told
+
+Since v47. Pack **core** (`packs/text/tales-v47.json`).
+
+- **options**: You buy a round for the house ({coin}), and with {who} listening you tell how you {deed}. By the end of it half of {town} is telling it back to you.
 
 <a id="tell-aim"></a>
 

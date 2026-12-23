@@ -1040,6 +1040,14 @@ Read it all before changing anything. When you learn something the next session 
   day a work was made); a new outdoor art form that can't stand weather joins `WEATHERS`, a new harsh weather `HARSH`.
 - **Setbacks** (`SETBACK_V` in systems/destiny.ts, generator v47): drawn from the chronicle and the news, never a fight;
   an outbreak raises food and cures in the region's markets (`SICK_PRICE`, a price hook). A new destiny needs one.
+- **Songs by size** (`TALES_V` in systems/legends.ts, generator v47): `songBegins` is the one test of when a deed's song
+  starts in a region (Infinity if never): `deedSize` 0 (a harmless kill) is never sung or counted, 2 (danger
+  `GREAT_DANGER` or a boss) is sung sooner and faster. `boast` writes `told` on `tale:<deed>`, a second place the song
+  spreads from, so a song stays a pure function of the log. Anything that counts songs should read `songBegins`.
+- **Field studies and commissions** (`STUDY_V`, `COMMISSION_V` in systems/lore.ts, generator v47): `sketch` keeps
+  `player.studies` (a subject each) and `player.sketched` (rooms); a work whose subject names a study uses it up for
+  `STUDY_BONUS`. `commissionHere(c, at?)` is pure by square and day; its pay reads `fameHere`. A new practice for artistry
+  away from a square should, like a study, feed the square's works.
 - **Costly last choices** (`COSTLY_V`, `ALMS_V` in systems/destiny.ts, `RIVAL_V` in honours.ts, generator v47): each destiny's
   last step has a dear way to it that anyone may take (pledge, a carried thing in a work, alms, apprentice, masterclass,
   venture). A new destiny needs one, offered only while its last step is the one left.

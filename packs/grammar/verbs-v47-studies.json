@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 27, #260): field studies, practised away from towns.",
+  "entries": [
+    { "id": "sketch", "words": ["sketch", "make a study", "make a sketch", "sketch the view", "study from life"], "args": "none",
+      "help": "sketch (away from towns, by daylight or your own light: a quick study of what is here, for craft and a finer work later)" }
+  ]
+}

@@ -32,7 +32,7 @@ import type { Art4 } from '../engine/art/scene.js';
 import { loreHooks, LORE_YEAR } from '../engine/lore.js';
 import { v5 } from '../engine/powerplay.js';
 import { recordDeed, rumoursAt } from '../engine/rumours.js';
-import { barrierHere, practise, recognised } from './identity.js';
+import { barrierHere, fameHere, practise, recognised } from './identity.js';
 import { rulerNow, toppled } from './throne.js';
 import { seasonOfDay, worldDay, WEATHER_BLOCK_MIN } from '../engine/calendar.js';
 import { realMsFor, worldMinutes } from '../engine/clock.js';
@@ -41,7 +41,7 @@ import { journalAdd } from '../engine/life.js';
 import { practise as practiseSkill, skillLevel } from '../engine/body.js';
 import { MASTER_SKILL, QUALITY_V, qualityOf } from '../engine/quality.js';
 import { an, cap, compass, list } from '../engine/text.js';
-import { call, readyHooks, spare } from '../engine/next.js';
+import { call, offerToward, readyHooks, spare, type Offer } from '../engine/next.js';
 import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
 import type { Actor, Thing } from '../engine/world.js';
 import type { Entry } from '../engine/packs.js';
@@ -197,10 +197,12 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
     about = r.vacant ? r.vacant.fallen + ', who ruled until lately' : r.player === c.player.id ? 'you, who rule as ' + r.title : r.name + ', who rules as ' + r.title;
     if (down && !r.vacant) return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') + ' Beside it, the likeness of ' + down + ' has been torn down.' };
   }
-  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant'); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
+  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant' && !(c.version >= 47 && harmless(c, x.deed))); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
 }
+/** Version 47 (#258, as legends.ts weighs a song): a kill of a harmless creature (danger 0) is no deed for a song. */
+const harmless = (c: GameContext, d: { act: string; what: string }) => d.act === 'kill-creature' && (c.registry.all<{ id: string; word?: string; danger?: number }>('creatures').find((k) => k.word === d.what)?.danger ?? 1) <= 0;
 interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string; made?: string; wv?: number }
 /**
  * Version 47 (round 26, #222): the weather can spoil a work in the square. A mural, painting, garland or weaving that is
@@ -502,7 +504,10 @@ function compose(c: GameContext, i: Intent): Line[] {
   const n = madeWorks(c, h.rm.key).length;
   const key = 'w:' + c.player.id + ':' + n;
   const level = skillLevel(c.registry, c.player, 'craft');
-  const q = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, level, stuff ? MATERIAL_BONUS : 0) : undefined;
+  // version 47 (#260): a field study of the subject, worked up here, makes the work finer (and is used up)
+  const study = c.version >= STUDY_V ? studyOf(c, chk.text) : -1;
+  const q = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, level, (stuff ? MATERIAL_BONUS : 0) + (study >= 0 ? STUDY_BONUS : 0)) : undefined;
+  if (study >= 0) studies(c).splice(study, 1);
   const name = q === 3 ? (nameChk?.ok ? nameChk.text : 'The ' + cap(chk.text.replace(/^(the|a|an)\s+/i, ''))) : undefined;
   // the thing goes into the work (it is moved, never destroyed: conservation holds)
   const what = stuff ? (stuff.mass ? 'some ' : '') + stuff.name.replace(/^(the|a|an) /i, '') : undefined;
@@ -542,19 +547,26 @@ function compose(c: GameContext, i: Intent): Line[] {
  * town square, is asked by the townsfolk for a work: the form is drawn by town and day (the `lore` stream, the same for
  * everyone), and a work of that form made there that day is paid once (`faucet:commission`, more for a surer hand).
  */
-export const COMMISSION_V = 47, COMMISSION_LEVEL = 3;
-export function commissionHere(c: GameContext): { form: string; about: string; coin: number; cur: string; why: string; town: string } | null {
+export const COMMISSION_V = 47, COMMISSION_LEVEL = 1;
+/** Version 47 (#260): commissions are artistry's backbone. Any hand from craft COMMISSION_LEVEL is asked; the pay grows with
+ * craft and with fame here (FAME_PAY a good deed heard of, up to FAME_PAY_MAX of them), and from AMBITION_FAME good deeds
+ * heard of the town asks for a work made with something (a form that `needs` a material), for AMBITION_PAY more. */
+export const FAME_PAY = 1, FAME_PAY_MAX = 10, AMBITION_FAME = 4, AMBITION_PAY = 8;
+export function commissionHere(c: GameContext, at?: string): { form: string; about: string; coin: number; cur: string; why: string; town: string; needs?: string } | null {
   if (c.version < COMMISSION_V) return null;
-  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  const [x, y, z] = at ? (at.split(',').map(Number) as [number, number, number]) : c.pos(), rm = c.world.room(x, y, z);
   if (z !== 0 || !rm.settlement?.square || c.player.composedOn === today(c)) return null;
   const level = skillLevel(c.registry, c.player, 'craft');
   if (level < COMMISSION_LEVEL) return null;
   const day = today(c), why = 'commission ' + rm.key + ' ' + day;
   if (c.store.paidOnce('faucet:commission', playerAccount(c.player.id), why)) return null;
-  const forms = artForms(c).filter((f) => !f.needs);
+  const fame = fameHere(c);
+  const grand = fame >= AMBITION_FAME ? artForms(c).filter((f) => f.needs && materialFor(c, f)) : [];
+  const forms = grand.length ? grand : artForms(c).filter((f) => !f.needs);
   if (!forms.length) return null;
   const f = forms[int(stream(c.world.S, 'lore', rm.key, 'commission:' + day), 0, forms.length - 1)]!;
-  return { form: f.word, about: rm.settlement.name, coin: 6 + 4 * level, cur: localCurrency(c), why, town: rm.settlement.name };
+  const coin = 6 + 4 * level + FAME_PAY * Math.min(FAME_PAY_MAX, fame) + (grand.length ? AMBITION_PAY : 0);
+  return { form: f.word, about: rm.settlement.name, coin, cur: localCurrency(c), why, town: rm.settlement.name, ...(grand.length ? { needs: suitWords(f) } : {}) };
 }
 /** compose, and the commission paid when the work made is the one asked for. */
 function composeFor(c: GameContext, i: Intent): Line[] {
@@ -570,9 +582,103 @@ function composeFor(c: GameContext, i: Intent): Line[] {
 // in a square, a commission asked of a sure hand is offered
 readyHooks.push((c) => {
   const com = commissionHere(c);
+  if (!com) return c.version >= STUDY_V ? toCommission(c) : null;
+  // version 47 (#260): a study kept is worked up into the work asked for (any subject meets a commission)
+  const st = c.version >= STUDY_V ? studies(c)[studies(c).length - 1] : undefined, about = st?.about ?? com.about;
+  const cmd = 'compose ' + an(com.form) + ' about ' + about;
+  return { cmd, keep: true, say: artPhrase(c, 'art.commission', { town: com.town, coin: money(com.coin, com.cur), form: an(com.form), about }) + ' You could try: ' + cmd + '.' };
+});
+
+/**
+ * Version 47 (round 27, #260): artistry is practised often, not only in a square with room for a work.
+ * - `sketch` outside towns, in daylight or by your own light, in a room not sketched in before (`player.sketched`, the last
+ *   SKETCHED_KEPT), up to STUDIES_A_DAY a day: a quick study of what is here (a creature in view, the place's landmark or
+ *   the land) practises craft by one and is kept (`player.studies`, the last STUDIES_KEPT). A work made in a square about a
+ *   study's subject uses the study up for STUDY_BONUS on the quality roll.
+ * - Anywhere in a town but its square, when a commission waits in the square, the way there is offered.
+ * - An artistry seeker out of town is offered a sketch every STUDY_GAP turns at most; one in a square with a study is
+ *   offered a work about it.
+ */
+export const STUDY_V = 47, STUDIES_A_DAY = 3, STUDIES_KEPT = 6, SKETCHED_KEPT = 40, STUDY_BONUS = 1, STUDY_GAP = 25;
+interface Study { about: string; day: number }
+const studies = (c: GameContext): Study[] => ((c.player as { studies?: Study[] }).studies ??= []);
+/** The study whose subject a work's subject names, or -1. */
+function studyOf(c: GameContext, about: string): number {
+  const a = about.toLowerCase().replace(/^(the|a|an)\s+/, '');
+  return studies(c).findIndex((st) => { const b = st.about.toLowerCase().replace(/^(the|a|an)\s+/, ''); return a.includes(b) || b.includes(a); });
+}
+/** What a sketch here would be of, or null where there is nothing to draw (in a town, below ground with no light, in the dark). */
+function sketchSubject(c: GameContext): string | null {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (rm.settlement || !rm.exists) return null;
+  const k = c.creatures.creaturesAt(x, y, z, c.clock.now()).find((k) => !c.store.prop(k.id, 'dead'));
+  if (k) return 'the ' + k.def.word;
+  if (rm.site) return rm.site.name.toLowerCase().startsWith('the ') ? rm.site.name : 'the ' + rm.site.name;
+  if (z !== 0) return null;
+  const b = c.registry.get<{ id: string; label: string }>('biomes', rm.biome);
+  const [rx, ry] = c.world.regionCoords(x, y);
+  return b ? 'the ' + b.label + ' near ' + c.world.regionName(rx, ry) : null;
+}
+function sketchWhyNot(c: GameContext): string | null {
+  const p = c.player as { sketched?: string[]; sketchDay?: [number, number] };
+  if (c.lightHere() === 'dark') return 'It is too dark to draw anything here.';
+  if ((p.sketched ?? []).includes(c.key())) return 'You have made a study here already. Somewhere new will teach your hand more.';
+  if (p.sketchDay?.[0] === today(c) && p.sketchDay[1] >= STUDIES_A_DAY) return 'Your hand is tired from the day\'s studies. Tomorrow.';
+  return null;
+}
+function sketch(c: GameContext): Line[] {
+  if (c.version < STUDY_V) return say('You trace a shape in the air with your finger.');
+  const [x, y, z] = c.pos();
+  if (c.world.room(x, y, z).settlement) return say(artPhrase(c, 'study.town', {}));
+  const about = sketchSubject(c);
+  if (!about) return say(artPhrase(c, 'study.none', {}));
+  const no = sketchWhyNot(c);
+  if (no) return say(no);
+  const p = c.player as { sketched?: string[]; sketchDay?: [number, number] };
+  p.sketched = [...(p.sketched ?? []).slice(-(SKETCHED_KEPT - 1)), c.key()];
+  p.sketchDay = p.sketchDay?.[0] === today(c) ? [today(c), p.sketchDay[1] + 1] : [today(c), 1];
+  const st = studies(c);
+  if (studyOf(c, about) < 0) { st.push({ about, day: today(c) }); if (st.length > STUDIES_KEPT) st.shift(); }
+  (c.player as { studiedTurn?: number }).studiedTurn = c.player.turn;
+  const rose = practiseSkill(c.registry, c.player, 'craft', 1);
+  c.player.turn += 1;
+  return [{ t: 'event', s: artPhrase(c, 'study.made', { about }) },
+    { t: 'dim', s: artPhrase(c, rose ? 'study.rose' : 'study.kept', { about, level: String(skillLevel(c.registry, c.player, 'craft')) }) }];
+}
+const aimsAtArt = (c: GameContext) => {
+  const s = (c.player as { destiny?: { id?: string; road?: string; reached?: Record<string, number> } }).destiny;
+  if (!s?.id) return false;
+  return s.reached?.[s.id] === undefined ? s.id === 'artistry' : s.road === 'artistry' && s.reached?.artistry === undefined;
+};
+/** In a town, away from its square, a commission waiting there: the way to it. */
+function toCommission(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (z !== 0 || !rm.settlement || rm.settlement.square) return null;
+  const st = c.world.places.settlementAt(x, y)?.s, sq = st?.cells[0];
+  if (!st || !sq) return null;
+  const com = commissionHere(c, sq + ',0');
   if (!com) return null;
-  const cmd = 'compose ' + an(com.form) + ' about ' + com.about;
-  return { cmd, keep: true, say: artPhrase(c, 'art.commission', { town: com.town, coin: money(com.coin, com.cur), form: an(com.form), about: com.about }) + ' You could try: ' + cmd + '.' };
+  const [sx, sy] = sq.split(',').map(Number) as [number, number];
+  return offerToward(c, { id: 'square:' + sq, name: 'the square of ' + st.name, x: sx, y: sy, type: 'settlement' }, artPhrase(c, 'study.commission', { town: st.name, coin: money(com.coin, com.cur), form: an(com.form) }));
+}
+readyHooks.push((c) => {
+  if (c.version < STUDY_V || !aimsAtArt(c)) return null;
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  // in a square: a work about a study kept
+  if (rm.settlement?.square) {
+    const st = studies(c)[studies(c).length - 1];
+    if (!st || c.player.composedOn === today(c) || commissionHere(c)) return null;
+    const f = artForms(c).filter((f) => !f.needs)[studies(c).length % Math.max(1, artForms(c).filter((f) => !f.needs).length)];
+    if (!f) return null;
+    const cmd = 'compose ' + an(f.word) + ' about ' + st.about;
+    return { cmd, say: artPhrase(c, 'study.work', { about: st.about }) + ' You could try: ' + cmd + '.' };
+  }
+  if (rm.settlement) return null;
+  const last = (c.player as { studiedTurn?: number }).studiedTurn;
+  if (last !== undefined && c.player.turn - last < STUDY_GAP) return null;
+  const about = sketchSubject(c);
+  if (!about || sketchWhyNot(c)) return null;
+  return { cmd: 'sketch', say: artPhrase(c, 'study.offer', { about }) + ' You could try: sketch.' };
 });
 
 function deface(c: GameContext, i: Intent): Line[] {
@@ -617,7 +723,7 @@ loreHooks.feast = isFeastOf;
 export const loreSystem: System = {
   id: 'lore',
   description: 'Named artifacts and their mysteries, legends and myths, first finders, planted rumours, art, feast days and titles (stage 5).',
-  actions: { legends, holidays: (c) => holidays(c), titles: (c) => titles(c), spread, compose: composeFor, deface },
+  actions: { legends, holidays: (c) => holidays(c), titles: (c) => titles(c), spread, compose: composeFor, deface, sketch: (c) => sketch(c) },
   present,
   picture,
   tick: weatherTick,

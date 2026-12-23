@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 202 entries. [All kinds](README.md).
+Kind `verbs`: 204 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,8 @@ Kind `verbs`: 202 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
 | `packs/grammar/verbs-v47-side.json` | v47 | 1 | Version 47 (\#221): going through a captors' camp for something on the side. |
 | `packs/grammar/verbs-v47-situations.json` | v47 | 1 | Version 47 (\#221): freeing a captive held at a lair, quietly or for a ransom. |
+| `packs/grammar/verbs-v47-studies.json` | v47 | 1 | Version 47 (round 27, \#260): field studies, practised away from towns. |
+| `packs/grammar/verbs-v47-tales.json` | v47 | 1 | Version 47 (round 27, \#258): telling a deed of your own in a town, so its song begins there sooner. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
 | `packs/grammar/verbs-v5-lore.json` | v5 | 6 | Verbs of lore (version 5): legends and artifacts, feast days, titles, planting rumours, making and defacing art. |
@@ -77,6 +79,7 @@ Kind `verbs`: 202 entries. [All kinds](README.md).
 | [attack](verbs.md#attack) |  | v3 |
 | [audience](verbs.md#audience) |  | v44 |
 | [augment](verbs.md#augment) |  | v5 |
+| [boast](verbs.md#boast) |  | v47 |
 | [body](verbs.md#body) |  | v5 |
 | [borrow](verbs.md#borrow) |  | v6 |
 | [bounties](verbs.md#bounties) |  | v9 |
@@ -218,6 +221,7 @@ Kind `verbs`: 202 entries. [All kinds](README.md).
 | [set](verbs.md#set) |  | v4 |
 | [shoot](verbs.md#shoot) |  | v3 |
 | [shout](verbs.md#shout) |  | v7 |
+| [sketch](verbs.md#sketch) |  | v47 |
 | [sleep](verbs.md#sleep) |  | v3 |
 | [sneak](verbs.md#sneak) |  | v4 |
 | [songs](verbs.md#songs) |  | v6 |
@@ -455,6 +459,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-changes.json`).
 - **help**: augment \<part\> (at a clinic that fits parts)
 
 **Named by**: [augment (paraphrases)](paraphrases.md#augment)
+
+<a id="boast"></a>
+
+### boast
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-tales.json`).
+
+- **words**: boast, boast of my deeds, recount my deeds, regale the town, buy a round and boast
+- **args**: none
+- **help**: boast (in a town, to someone there, for a round of drinks: the newest deed of yours not sung there yet is sung there from the next day)
+
+**Named by**: [boast (paraphrases)](paraphrases.md#boast)
 
 <a id="body"></a>
 
@@ -2145,6 +2161,18 @@ Since v7. Pack **core** (`packs/grammar/verbs-v7-talk.json`).
 - **help**: shout \<words\> (heard a few rooms away)
 
 **Named by**: [shout (paraphrases)](paraphrases.md#shout)
+
+<a id="sketch"></a>
+
+### sketch
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-studies.json`).
+
+- **words**: sketch, make a study, make a sketch, sketch the view, study from life
+- **args**: none
+- **help**: sketch (away from towns, by daylight or your own light: a quick study of what is here, for craft and a finer work later)
+
+**Named by**: [sketch (paraphrases)](paraphrases.md#sketch)
 
 <a id="sleep"></a>
 

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (round 27, #260): field studies away from towns, and the way to a commission ({about} what is drawn, {level} craft now, {town} a town, {coin} the pay, {form} the work asked for).",
+  "entries": [
+    { "id": "study.made", "options": ["You sit a while and make a quick study of {about}, getting the lines of it down before the light changes."] },
+    { "id": "study.rose", "options": ["Your hand is surer for it: your craft is {level} now. Worked up in a town square, a study of {about} would make a finer work."] },
+    { "id": "study.kept", "options": ["You keep the study of {about}. Worked up in a town square, it would make a finer work."] },
+    { "id": "study.none", "options": ["There is nothing here to draw from life."] },
+    { "id": "study.town", "options": ["In town, people expect a finished work. Make one in the square, or go out and study the land."] },
+    { "id": "study.offer", "options": ["You could make a quick study of {about}; every study steadies the hand."] },
+    { "id": "study.work", "options": ["You could work up your study of {about} here, and it would make a finer work for it."] },
+    { "id": "study.commission", "options": ["They are asking for {form} in the square of {town}, for {coin}."] }
+  ]
+}
