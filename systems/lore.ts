@@ -197,10 +197,12 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
     about = r.vacant ? r.vacant.fallen + ', who ruled until lately' : r.player === c.player.id ? 'you, who rule as ' + r.title : r.name + ', who rules as ' + r.title;
     if (down && !r.vacant) return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') + ' Beside it, the likeness of ' + down + ' has been torn down.' };
   }
-  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant'); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
+  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant' && !(c.version >= 47 && harmless(c, x.deed))); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
 }
+/** Version 47 (#258, as legends.ts weighs a song): a kill of a harmless creature (danger 0) is no deed for a song. */
+const harmless = (c: GameContext, d: { act: string; what: string }) => d.act === 'kill-creature' && (c.registry.all<{ id: string; word?: string; danger?: number }>('creatures').find((k) => k.word === d.what)?.danger ?? 1) <= 0;
 interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string; made?: string; wv?: number }
 /**
  * Version 47 (round 26, #222): the weather can spoil a work in the square. A mural, painting, garland or weaving that is

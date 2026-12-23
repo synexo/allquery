@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 201 entries. [All kinds](README.md).
+Kind `paraphrases`: 202 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -25,6 +25,7 @@ Kind `paraphrases`: 201 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
 | `packs/paraphrases/v47-side.json` | v47 | 1 | Version 47: paraphrases for going through a captors' camp. |
 | `packs/paraphrases/v47-situations.json` | v47 | 1 | Version 47: paraphrases for freeing a captive. |
+| `packs/paraphrases/v47-tales.json` | v47 | 1 | Version 47: paraphrases for telling your own deeds in a town. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -72,6 +73,7 @@ Kind `paraphrases`: 201 entries. [All kinds](README.md).
 | [attack](paraphrases.md#attack) |  | v4 |
 | [audience](paraphrases.md#audience) |  | v44 |
 | [augment](paraphrases.md#augment) |  | v5 |
+| [boast](paraphrases.md#boast) |  | v47 |
 | [body](paraphrases.md#body) |  | v5 |
 | [borrow](paraphrases.md#borrow) |  | v6 |
 | [bounties](paraphrases.md#bounties) |  | v9 |
@@ -401,6 +403,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-changes.json`).
 
 - **verb**: [augment](verbs.md#augment)
 - **phrases**: fit me with a cyber arm, i want optic implants, get the lingo chip installed, put dermal plating in me, augment my legs
+
+<a id="boast"></a>
+
+### boast
+
+Since v47. Pack **core** (`packs/paraphrases/v47-tales.json`).
+
+- **verb**: [boast](verbs.md#boast)
+- **phrases**: tell everyone what i did, brag about my deeds, tell them about my deeds, spread word of my deeds, let the town hear my deeds
 
 <a id="body"></a>
 

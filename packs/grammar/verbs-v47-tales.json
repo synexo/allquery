@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 27, #258): telling a deed of your own in a town, so its song begins there sooner.",
+  "entries": [
+    { "id": "boast", "words": ["boast", "boast of my deeds", "recount my deeds", "regale the town", "buy a round and boast"], "args": "none",
+      "help": "boast (in a town, to someone there, for a round of drinks: the newest deed of yours not sung there yet is sung there from the next day)" }
+  ]
+}
