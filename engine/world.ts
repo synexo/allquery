@@ -35,6 +35,9 @@ import type { GenreDef, MaterialDef, PersonDef } from './types.js';
 export const WRITING_V = 44;
 /** Version 23: a thing's adjective is left out when the kind's name already has that word. */
 export const NAME_V = 23;
+/** Version 48 (#167, #180): an adjective whose hyphened part is a word of the kind's name is left out too ("iron-barred
+ * barred door"), and a note found by water says the water is here. */
+export const PLAIN_V = 48;
 
 export const REGION_SIZE = 16;
 /** Regions around the start region that are always sanctuary. */
@@ -523,6 +526,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       if (K.mass) t.mass = true;
       // version 23: no "hand hand mirror"; an adjective that is already a word of the kind's name is left out
       if (v >= NAME_V && kind.split(' ').includes(adj)) { t.adj = ''; t.name = kind; }
+      else if (v >= PLAIN_V && adj.split('-').some((a) => kind.split(' ').includes(a))) { t.adj = ''; t.name = kind; }
       // a named artifact goes by its own name, and its examine tells its story
       const A = lore.artifactByThing(id);
       if (A) { t.adj = ''; t.name = A.name; t.examine = K.examine[0] + ' ' + lore.provenance(A); }
@@ -570,7 +574,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
       tpl.push('"The ' + L.def.name + ' at ' + Q.name + ' lies ' + compass(L.x - x, L.y - y) + ', ' + distWord(d) + '. Go by day."');
       tpl.push('"If you are reading this, you woke here too. Make for the ' + L.def.name + ', ' + distWord(d) + ' to the ' + compass(L.x - x, L.y - y) + '."');
     }
-    if (w) tpl.push('"Water to the ' + compass(w.x - x, w.y - y) + ', ' + distWord(w.d) + '. Do not drink from the black pools."');
+    if (w && w.d === 0 && versionAt(x, y) >= PLAIN_V) tpl.push('"There is water here. Do not drink from the black pools."');
+    else if (w) tpl.push('"Water to the ' + compass(w.x - x, w.y - y) + ', ' + distWord(w.d) + '. Do not drink from the black pools."');
     tpl.push('"' + fill(pick(r, phrases('note.lastwords')), { name: nameFrom('person', r) }) + '"');
     if (isStart && near.length > 1) return 'It reads: ' + tpl[1];
     return 'It reads: ' + pick(r, tpl);

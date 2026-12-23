@@ -56,12 +56,15 @@ export function findCreature(c: GameContext, words: string[], among?: Creature[]
 
 /** From version 28, walking out of a fight says so, so a fight never just stops with nothing said. */
 export const BREAK_V = 28;
+/** Version 48 (#180): a creature that never fights back (wary, tame) is not a fight to break off, even when it ran. */
+export const BROKE_V = 48;
 moveHooks.after.push((c, _d, from) => {
   if (c.version < BREAK_V) return [];
   const now = c.clock.now(), at = from.join(',');
   const left = c.creatures.creaturesAt(from[0], from[1], from[2], now).filter((k) => {
     const h = c.store.prop(k.id, 'held') as { at?: string; until?: number } | undefined;
-    return h?.at === at && (h.until ?? 0) > now && c.store.prop(k.id, 'angry') === c.player.id && !c.store.prop(k.id, 'dead');
+    return h?.at === at && (h.until ?? 0) > now && c.store.prop(k.id, 'angry') === c.player.id && !c.store.prop(k.id, 'dead')
+      && (c.version < BROKE_V || (k.def.behaviour !== 'wary' && k.def.behaviour !== 'tame'));
   });
   const ph = left.length ? c.registry.get<PhraseDef>('phrases', 'fight.leave')?.options : undefined;
   return ph ? [{ t: 'dim', s: pick(c.world.streamFor('fight', left[0]!.def.id, 'leave'), ph).replace('{it}', 'the ' + left[0]!.def.word) }] : [];
