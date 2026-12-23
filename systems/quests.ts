@@ -1319,6 +1319,8 @@ function jobWord(c: GameContext, q: QuestRecord, N: NeedDef = c.registry.require
   return !C || N.word.includes(C.word) ? N.word : them(C);
 }
 
+/** Version 48 (#158): on a job's level, a way past something that would fight is offered rather than the job dropped. */
+export const PAST_V = 48;
 /** Version 48 (#188): below ground with a job's thing already in hand, the way along the level no longer leads back to
  * where it lay (round 24 swung between two sea caves with the tech manual in its pack). */
 export const HELD_V = 48;
@@ -1569,7 +1571,17 @@ nextHooks.push((c) => {
   const [tx, ty] = xyz(q.target!), now = c.clock.now();
   const foe = (to: [number, number, number]) => c.creatures.creaturesAt(...to, now).some((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour));
   const d = wayFor(c.version, c.world, x, y, z, tx, ty, () => false, foe);
-  if (!d) { c.player.parked = [q.target!, c.player.turn]; return null; }
+  if (!d) {
+    // version 48 (#158): the only way along the level goes past something that would fight: the step on, saying so,
+    // while the room it leads into isn't one you would likely lose in (round 18 dropped every job past a bat swarm)
+    const on = c.version >= PAST_V ? wayFor(c.version, c.world, x, y, z, tx, ty) : undefined;
+    const [dx, dy] = on ? ({ n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] } as Record<string, [number, number]>)[on]! : [0, 0];
+    if (on && !unsafe(c, [x + dx, y + dy, z])) {
+      const go = 'go ' + ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[on]!;
+      return { cmd: go, keep: true, say: phraseOf(c, 'job.past', { trouble: cap(q.actorName.split(' ')[0]! + '\'s trouble'), where: where(c, c.key(), q.target!), cmd: go }) };
+    }
+    c.player.parked = [q.target!, c.player.turn]; return null;
+  }
   const dir = ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   return { cmd: 'go ' + dir, keep: true, say: cap(q.actorName.split(' ')[0]! + '\'s trouble') + ' lies ' + where(c, c.key(), q.target!) + '. You could try: go ' + dir + '.' };
 });

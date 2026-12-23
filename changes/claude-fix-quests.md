@@ -38,3 +38,8 @@ Closes #188. Closes #166.
 
 - Below ground with a job's thing already in hand, the way no longer leads back along the level or to a locked door's key; it leads up and home.
 - A job down in the dark with no light of your own offers a light a keeper here sells, and the "you will want a light first" warning comes once in a while instead of on every step.
+
+
+Closes #158.
+
+- Below ground, when the only way to a job goes past something that will fight, the step on is offered and said, rather than the job dropped, unless it is a fight you would likely lose.
