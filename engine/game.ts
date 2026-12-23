@@ -150,6 +150,8 @@ export interface Player extends Life {
   fled?: [string, number];
   /** Version 36: the person a walk last stopped for, and the turn (they don't stop the next walks that day). */
   stoppedFor?: [string, number];
+  /** Version 48 (#184): where the player last fell (the room) and the turn. */
+  fell?: [string, number];
   /** Version 47 (#239): the last journey's stop for a creature ahead (the place, the room it waits in, the turn), and rooms a journey already stopped at for what was there. */
   journey?: { to: string; avoid: string; turn: number; name?: string }; passed?: string[];
   /** Version 47 (#217): shops seen selling a cure (room, town, the cure tags on sale), newest last. */
