@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 3328 entries in 113 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 3322 entries in 113 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -96,7 +96,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Armies](armies.md) | 19 | Armies that march (version 12): one for each government, raised when its realm goes to war. |
 | [Laws](laws.md) | 6 | Laws a government may make. |
 | [Factions](factions.md) | 18 | Canon-level factions: groups with goals and a table of relations, each weighing deeds by its own values. |
-| [Deeds](deeds.md) | 78 | Deeds: what a character does that others hear about. |
+| [Deeds](deeds.md) | 77 | Deeds: what a character does that others hear about. |
 | [Rumour distortions](rumours.md) | 4 | How rumours distort as they are retold, one chance per town they pass through. |
 | [Travellers](travellers.md) | 6 | Near-player travellers who live in settlements and make journeys between them. |
 | [Shops](shops.md) | 44 | Shops as actors (generator version 3): which jobs keep a shop, what they sell and buy by tag, what they make (cheaper there), and their weekly float of money. |
@@ -151,12 +151,12 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Verbs](verbs.md) | 206 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
+| [Verbs](verbs.md) | 205 | Verbs of peaceful roads to power (generator v10): honours, choosings and royal marriage. |
 | [Directions](directions.md) | 6 | Directions of movement. |
 | [Filler words](filler.md) | 1 | Words the parser drops. |
-| [Paraphrases](paraphrases.md) | 205 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
+| [Paraphrases](paraphrases.md) | 204 | Ways people say each command, for the intent model behind the did-you-mean advisor (engine/intent.ts). |
 | [Paraphrase slot words](paraphrase-slots.md) | 3 | Words that fill the {dir}, {person} and {topic} slots of paraphrases when the intent model trains. |
-| [Phrases](phrases.md) | 421 | Version 25: something to do and fair warning. |
+| [Phrases](phrases.md) | 418 | Version 25: something to do and fair warning. |
 | [Guided first hour](guide.md) | 12 | The guided first hour: goals in order, each with a hint. |
 
 ## Art

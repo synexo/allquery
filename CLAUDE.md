@@ -1305,6 +1305,9 @@ Read it all before changing anything. When you learn something the next session 
 - **Going on** (`journeyOn`): a journey to a place a `walkHooks` entry names (a job, a teacher, a hand-in), stopped within
   `ON_TURNS` for something on the way, is offered again before `nextHooks`, a sight or a day's work. A journey to a sight
   is not: offering every stopped journey again made tap-only runs pace and nag.
+- **Warned ways** (`SIGNED_V`, `wander`): when every open way is one the game warned of (a sign, a hazard, `unsafe`), the
+  stroll offers `rest` (badly hurt) or `wait`, else the step with `next.warned.go`; below ground, badly hurt, the way past
+  a warning isn't taken (packs/text/warned-v48.json).
 
 ## Adventurers and watch mode (no new generator version)
 

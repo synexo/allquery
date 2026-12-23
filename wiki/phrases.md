@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 421 entries. [All kinds](README.md).
+Kind `phrases`: 418 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -76,7 +76,6 @@ Kind `phrases`: 421 entries. [All kinds](README.md).
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/studies-v47.json` | v47 | 8 | Version 47 (round 27, \#260): field studies away from towns, and the way to a commission ({about} what is drawn, {level} craft now, {town} a town, {coin} the pay, {form} the work asked for). |
-| `packs/text/swap-v48.json` | v48 | 6 | Version 48 (\#264): a full hand of jobs, whose would wait, giving one up ({who} the asker, {job} the need's word, {n} jobs held, {cmd} the command). |
 | `packs/text/take-v48.json` | v48 | 1 | Version 48 (\#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command). |
 | `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
@@ -84,6 +83,7 @@ Kind `phrases`: 421 entries. [All kinds](README.md).
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
+| `packs/text/warned-v48.json` | v48 | 3 | Version 48 (\#255): every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win). Hurt, rest; else wait ({cmd}); with neither, the step says what it walks into ({dir}, {cmd}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
 | `packs/text/wilds-v39.json` | v39 | 2 | Version 39 (round 14): more creatures that fight live in the wild, and when one turns on you unprovoked, a plain line says the fight has started ({it} is the creature); and badly hurt where something that fights lives close by, the way to a town near enough is offered for mending ({place} the town, {where} the direction, {cmd} the command). |
@@ -287,15 +287,9 @@ Kind `phrases`: 421 entries. [All kinds](README.md).
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
-| [job.abandon](phrases.md#job-abandon) |  | v48 |
 | [job.done](phrases.md#job-done) |  | v44 |
-| [job.instead](phrases.md#job-instead) |  | v48 |
-| [job.none](phrases.md#job-none) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
-| [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
-| [job.waits](phrases.md#job-waits) |  | v48 |
-| [job.which](phrases.md#job-which) |  | v48 |
 | [judge.again](phrases.md#judge-again) |  | v47 |
 | [judge.case.0](phrases.md#judge-case-0) |  | v47 |
 | [judge.case.1](phrases.md#judge-case-1) |  | v47 |
@@ -348,6 +342,9 @@ Kind `phrases`: 421 entries. [All kinds](README.md).
 | [next.town](phrases.md#next-town) |  | v33 |
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
+| [next.warned.go](phrases.md#next-warned-go) |  | v48 |
+| [next.warned.rest](phrases.md#next-warned-rest) |  | v48 |
+| [next.warned.wait](phrases.md#next-warned-wait) |  | v48 |
 | [next.work](phrases.md#next-work) |  | v47 |
 | [next.work.town](phrases.md#next-work-town) |  | v47 |
 | [note.brace](phrases.md#note-brace) |  | v47 |
@@ -2026,14 +2023,6 @@ Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: {It} would be no match for you, but {it} is quick to run; a snare or something thrown would do better than a blade.
 
-<a id="job-abandon"></a>
-
-### job.abandon
-
-Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
-
-- **options**: You give up {who}'s {job}. Word of it will get round, and {who} won't think the better of you.
-
 <a id="job-done"></a>
 
 ### job.done
@@ -2041,22 +2030,6 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you already did for {who} this week.
-
-<a id="job-instead"></a>
-
-### job.instead
-
-Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
-
-- **options**: {who} still needs a hand. You could try: accept.
-
-<a id="job-none"></a>
-
-### job.none
-
-Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
-
-- **options**: You haven't taken on any job to give up.
 
 <a id="job-same"></a>
 
@@ -2066,14 +2039,6 @@ Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you are already doing for {who}.
 
-<a id="job-swap"></a>
-
-### job.swap
-
-Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
-
-- **options**: You already have {n} jobs on your hands, and {who}'s is out of reach from here. Giving it up for this one would let {who} down. You could try: {cmd}.
-
 <a id="job-take"></a>
 
 ### job.take
@@ -2081,22 +2046,6 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **take-job** (`packs/text/take-v48.json`).
 
 - **options**: {thing}, the one {for} wants back, lies here. You could try: {cmd}.
-
-<a id="job-waits"></a>
-
-### job.waits
-
-Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
-
-- **options**: With this one on your hands, {who}'s {job} will have to wait.
-
-<a id="job-which"></a>
-
-### job.which
-
-Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
-
-- **options**: Whose job do you mean to give up: {who}?
 
 <a id="judge-again"></a>
 
@@ -2513,6 +2462,30 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: You haven't been {dir} from here yet. You could try: {cmd}.
+
+<a id="next-warned-go"></a>
+
+### next.warned.go
+
+Since v48. Pack **core** (`packs/text/warned-v48.json`).
+
+- **options**: Every way from here is one you were warned of. If you go on, go carefully: {cmd}.
+
+<a id="next-warned-rest"></a>
+
+### next.warned.rest
+
+Since v48. Pack **core** (`packs/text/warned-v48.json`).
+
+- **options**: Every way from here is one you were warned of, and you are badly hurt. You could try: {cmd}, before you go on.
+
+<a id="next-warned-wait"></a>
+
+### next.warned.wait
+
+Since v48. Pack **core** (`packs/text/warned-v48.json`).
+
+- **options**: Every way from here is one you were warned of. You could try: {cmd}, and see whether the way clears.
 
 <a id="next-work"></a>
 

@@ -25,7 +25,7 @@ import { an, cap, compass, fill, step } from './text.js';
 import type { Thing } from './world.js';
 import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
-import { gear } from './life.js';
+import { gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
 import { GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
@@ -762,6 +762,8 @@ export function walkable(c: GameContext, e: { id: string; x: number; y: number; 
   return z === 0 && e.d <= WALK_REACH && c.world.places.near(x, y, 1).some((p) => p.id === e.id) && (!!c.player.known?.[e.id] || !!c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists && !!wayFor(c.version, c.world, x, y, z, e.x, e.y);
 }
 
+/** Version 48 (#255): a stroll never walks into a way the game warned of without saying so. */
+export const SIGNED_V = 48;
 /** Version 48 (#251): a journey stopped short goes on. */
 export const AIM_V = 48, ON_TURNS = 4;
 /** The journey set out on in the last ON_TURNS turns, not yet at its end, as an offer to go on with it (read only). */
@@ -829,7 +831,7 @@ function parkBelow(c: GameContext, x: number, y: number): void {
 }
 
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
-function wander(c: GameContext): Offer | null {
+export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
   if (out) return out;
   const [x, y, z] = c.pos(), ex = c.world.exits(x, y, z);
@@ -837,6 +839,17 @@ function wander(c: GameContext): Offer | null {
   const raw = Object.keys(named).filter((d) => ex[d]?.to && !ex[d]!.blocked && !shutHere(c, d));
   let open = safer(c, ex, raw);
   if (!open.length) return null;
+  // version 48 (#255): every way left is one the game warned of (a trap's sign, a hazard, something that would likely
+  // win): not a stroll into it. Hurt, rest here; else wait for the way to clear; and if neither will do, the step is
+  // offered saying what it walks into (round 27: at 8 of 22 health, a stroll tap led into a signed steam jet)
+  const warned = (d: string) => { const t = ex[d]!.to!; return !!c.player.signs?.[t.join(',')] || !!c.calendar.hazardAt(t[0], t[1], t[2]) || unsafe(c, t as [number, number, number]); };
+  if (c.version >= SIGNED_V && open.every(warned)) {
+    const hurt = (c.player.body?.hp ?? 1) * 2 <= limits(c).hp, cmd = hurt ? 'rest' : 'wait';
+    const ph = phrase(c, hurt ? 'next.warned.rest' : 'next.warned.wait');
+    if (!c.calendar.hazardAt(x, y, z) && parses(c, cmd) && fresh(c, cmd) && !failed(c, cmd)) return { cmd, say: ph ? fill(ph, { cmd }) : undefined };
+    const d = open[0]!, step = 'go ' + named[d]!, ph2 = phrase(c, 'next.warned.go');
+    return { cmd: step, say: ph2 ? fill(ph2, { dir: named[d]!, cmd: step }) : undefined };
+  }
   // version 36: not back into the room just left, when the last turns went only between the two
   if (open.length > 1 && open.some((d) => bounce(c, 'go ' + named[d]!))) open = open.filter((d) => !bounce(c, 'go ' + named[d]!));
   // version 34: below ground, when the only ways not warned of lead back the way you came, the way on past the warning is
@@ -852,7 +865,9 @@ function wander(c: GameContext): Offer | null {
       // (version 38: or twelve steps below ground without a room not seen before: the level is done for now)
       || c.version >= DIRE_V && z < 0 && c.player.turn - (c.player.tally?.['new-room'] ?? c.player.turn) >= ROUND_BELOW;
     const signed = raw.filter((d) => !open.includes(d) && c.player.signs?.[ex[d]!.to!.join(',')] && !c.calendar.hazardAt(...ex[d]!.to!) && !(round && last.includes(ex[d]!.to!.join(','))));
-    if (signed.length && (round || open.every((d) => back.includes(ex[d]!.to!.join(','))))) open = signed;
+    // (version 48, #255: never badly hurt: the way back, or a rest, comes first)
+    const weak = c.version >= SIGNED_V && (c.player.body?.hp ?? 1) * 2 <= limits(c).hp;
+    if (signed.length && !weak && (round || open.every((d) => back.includes(ex[d]!.to!.join(','))))) open = signed;
     // version 36: gone round the same rooms with no warned way to try: back up and out (the trouble below is parked)
     else if (round && c.version >= PERIL_V) {
       const up = upStep(c);
