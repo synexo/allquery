@@ -1524,6 +1524,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Earning before sights: work here, a job near, someone hiring (version 47) | `tests/earn47.test.ts` | you add a way to earn, or change what comes before a sight |
 | A step that turns aside from where a place lies says so (version 47) | `tests/aside47.test.ts` | you add a suggestion that names where a place lies |
 | Words that agree: articles, plurals and mass names, in offers too (version 47) | `tests/agree47.test.ts` | you add a name that may be plural or mass, or a line built with an article |
+| CI's parts: every test file and item runs in exactly one part | `tests/part.test.ts` | you change how CI splits the tests, or rename a file in `SLOW` |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
@@ -1575,6 +1576,11 @@ gates take effect), then `npm run lock`, `npm run wiki`, `npm run snapshots:add`
 
 **CI**: pull requests run the Linux tests and the browser hash check only; the Windows tests run after a merge to main,
 and a failure there is filed as an issue. Fix pull requests use auto-merge and move on.
+The Linux tests run in six parts side by side (`ALLQUERY_PART=<i>/<n>`, tools/part.ts): each test file runs in one part,
+placed by how long it took (`SLOW`; add a file there when it grows slow), and the files in `SPLIT` (snapshots, sim) run in
+every part and keep their share through `mine()`, as `npm run sim` does. The check that gates merges is still
+"Test on ubuntu-latest": it passes only when every part and the server job did. A new test that loops over many items
+in one file can take its share the same way. With no part set, everything runs.
 
 ## Research must-haves (from the research doc): where they stand
 
