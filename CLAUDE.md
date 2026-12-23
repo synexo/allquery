@@ -1051,6 +1051,10 @@ Read it all before changing anything. When you learn something the next session 
 - **The masterwork's plan** (`PLAN_V` in systems/lore.ts, generator v47): `masterworkPlan` is the four parts (hand, stuff,
   study, fame); with all of them a work is a masterwork whatever the roll. Say the plan with `planWords`; a new way to a
   masterwork should be a part of the plan the player can watch, never a hidden bonus.
+- **Roles in world events** (`ROLE_V` in systems/events.ts, generator v47): `roleHere` reads the disasters, the
+  chronicle's epidemics and `feastsAt` for the player's town and offers `lend a hand` once each (`player.roles`); each is a
+  deed of its own kind (`relief`, `tend`, `celebrate`). It never changes the event. A new kind of world event should offer
+  a role here too.
 - **Costly last choices** (`COSTLY_V`, `ALMS_V` in systems/destiny.ts, `RIVAL_V` in honours.ts, generator v47): each destiny's
   last step has a dear way to it that anyone may take (pledge, a carried thing in a work, alms, apprentice, masterclass,
   venture). A new destiny needs one, offered only while its last step is the one left.

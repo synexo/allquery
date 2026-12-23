@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "core",
+  "kind": "verbs",
+  "since": 47,
+  "description": "Version 47 (round 27, #266): taking part in a world event in a town: the clean-up after a disaster, tending the sick, joining a feast.",
+  "entries": [
+    { "id": "lend-hand", "words": ["lend a hand", "pitch in", "lend a hand here", "join the feast", "tend the sick", "help clear up"], "args": "none",
+      "help": "lend a hand (in a town touched by a disaster, an outbreak or a feast day: take part, once each)" }
+  ]
+}

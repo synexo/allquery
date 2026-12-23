@@ -29,6 +29,7 @@ import { machinesSystem } from './machines.js';
 import { financeSystem } from './finance.js';
 import { warSystem } from './war.js';
 import { legendsSystem } from './legends.js';
+import { eventsSystem } from './events.js';
 import { prophecySystem } from './prophecy.js';
 import { earnSystem } from './earn.js';
 import { honoursSystem } from './honours.js';
@@ -50,4 +51,4 @@ import { homesSystem } from './homes.js';
 import { freightSystem } from './freight.js';
 import { wildSystem } from './wild.js';
 
-export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem, machinesSystem, financeSystem, warSystem, vesselsSystem, breedingSystem, bindingsSystem, agingSystem, legendsSystem, prophecySystem, talkSystem, fellowshipSystem, pvpSystem, upkeepSystem, dungeonsSystem, earnSystem, honoursSystem, groupSystem, armiesSystem, homesSystem, freightSystem, wildSystem, householdSystem, destinySystem];
+export const systems: System[] = [coreSystem, actionsSystem, guideSystem, survivalSystem, combatSystem, gearSystem, craftSystem, townSystem, questsSystem, societySystem, powersSystem, loreSystem, identitySystem, bondsSystem, throneSystem, alchemySystem, changesSystem, buildingSystem, farmingSystem, transportSystem, ecologySystem, looksSystem, productionSystem, machinesSystem, financeSystem, warSystem, vesselsSystem, breedingSystem, bindingsSystem, agingSystem, legendsSystem, prophecySystem, talkSystem, fellowshipSystem, pvpSystem, upkeepSystem, dungeonsSystem, earnSystem, honoursSystem, groupSystem, armiesSystem, homesSystem, freightSystem, wildSystem, householdSystem, destinySystem, eventsSystem];

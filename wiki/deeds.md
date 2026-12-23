@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 74 entries. [All kinds](README.md).
+Kind `deeds`: 77 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `deeds`: 74 entries. [All kinds](README.md).
 | `packs/deeds/v44-rule.json` | v44 | 1 | Version 44 (\#107): a ruler's petition granted at court, told across the realm. |
 | `packs/deeds/v47-alms.json` | v47 | 1 | Version 47 (round 26, \#222): coin given to a town's poor in its square, a costly way to a deed people sing of. |
 | `packs/deeds/v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): a dispute settled by someone of rank is a need met, told as judging. |
+| `packs/deeds/v47-roles.json` | v47 | 3 | Version 47 (round 27, \#266): parts a player takes in world events, each told as a kind of deed of its own. |
 | `packs/deeds/v47-side.json` | v47 | 1 | Version 47 (\#221): bringing home a captors' ledger, which names who buys from them. |
 | `packs/deeds/v47-situations.json` | v47 | 3 | Version 47 (\#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
@@ -61,6 +62,7 @@ Kind `deeds`: 74 entries. [All kinds](README.md).
 | [breed](deeds.md#breed) |  | v6 |
 | [brew](deeds.md#brew) |  | v5 |
 | [build](deeds.md#build) |  | v5 |
+| [celebrate](deeds.md#celebrate) |  | v47 |
 | [claim-ruin](deeds.md#claim-ruin) |  | v5 |
 | [claim-throne](deeds.md#claim-throne) |  | v5 |
 | [clear-debt](deeds.md#clear-debt) |  | v6 |
@@ -101,6 +103,7 @@ Kind `deeds`: 74 entries. [All kinds](README.md).
 | [plant](deeds.md#plant) |  | v5 |
 | [pray](deeds.md#pray) |  | v5 |
 | [regicide](deeds.md#regicide) |  | v5 |
+| [relief](deeds.md#relief) |  | v47 |
 | [rescue](deeds.md#rescue) |  | v44 |
 | [rescue-quiet](deeds.md#rescue-quiet) |  | v47 |
 | [rescue-ransom](deeds.md#rescue-ransom) |  | v47 |
@@ -112,6 +115,7 @@ Kind `deeds`: 74 entries. [All kinds](README.md).
 | [steal](deeds.md#steal) |  | v4 |
 | [summon](deeds.md#summon) |  | v6 |
 | [tame](deeds.md#tame) |  | v5 |
+| [tend](deeds.md#tend) |  | v47 |
 | [throw-brew](deeds.md#throw-brew) |  | v5 |
 | [traverse](deeds.md#traverse) |  | v5 |
 | [unearth](deeds.md#unearth) |  | v5 |
@@ -289,6 +293,17 @@ Since v5. Pack **core** (`packs/deeds/v5-making.json`).
 - **sizes**: {what}
 - **spreads**: false
 
+<a id="celebrate"></a>
+
+### celebrate
+
+Since v47. Pack **deed-roles** (`packs/deeds/v47-roles.json`).
+
+- **values**: loyalty 1
+- **spreads**: true
+- **verbs**: kept, danced through, led the dancing at, was the life of
+- **sizes**: {what}, {what} till dawn, {what}, and three days after, the greatest feast in living memory
+
 <a id="claim-ruin"></a>
 
 ### claim-ruin
@@ -356,6 +371,8 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: tended, healed, cured, worked miracles for
 - **sizes**: {what}, {what}, the sick of {what}, a whole plague town
 - **spreads**: true
+
+**Named by**: [tend (deeds)](deeds.md#tend)
 
 <a id="deface"></a>
 
@@ -504,7 +521,7 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what}, {what} and all their kin, the whole town
 - **spreads**: true
 
-**Named by**: [alms (deeds)](deeds.md#alms)
+**Named by**: [alms (deeds)](deeds.md#alms), [relief (deeds)](deeds.md#relief)
 
 <a id="grant-petition"></a>
 
@@ -742,6 +759,18 @@ Since v5. Pack **core** (`packs/deeds/v5-people.json`).
 
 **Named by**: [unrest (regionals)](regionals.md#unrest)
 
+<a id="relief"></a>
+
+### relief
+
+Since v47. Pack **deed-roles** (`packs/deeds/v47-roles.json`).
+
+- **deed**: [give](deeds.md#give)
+- **values**: none
+- **spreads**: true
+- **verbs**: helped, laboured beside, dug out, stood by
+- **sizes**: {what} after the disaster, {what} through the worst of it, half the town of {what}, the whole country round
+
 <a id="rescue"></a>
 
 ### rescue
@@ -867,6 +896,18 @@ Since v5. Pack **core** (`packs/deeds/v5-people.json`).
 - **verbs**: tamed, won over
 - **sizes**: {what}, {what} that would kill a grown man
 - **spreads**: false
+
+<a id="tend"></a>
+
+### tend
+
+Since v47. Pack **deed-roles** (`packs/deeds/v47-roles.json`).
+
+- **deed**: [cure-sick](deeds.md#cure-sick)
+- **values**: none
+- **spreads**: true
+- **verbs**: tended, nursed, sat up nights with, walked among
+- **sizes**: {what}, {what} when nobody else would, a ward full of {what}, every fevered bed in the land
 
 <a id="throw-brew"></a>
 
