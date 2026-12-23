@@ -2137,16 +2137,13 @@
     "phrases/aim.way": "d163527fa434bcf5",
     "phrases/air.wild.cyberpunk": "a9c0ed76f4569994",
     "phrases/air.wild.pirates": "4b5e7ba50bffcf45",
-<<<<<<< HEAD
+    "phrases/alms.given": "eb167a946d117d08",
+    "phrases/alms.offer": "c5806036073402a2",
     "phrases/answer.braced": "0c0f7739c8735809",
     "phrases/answer.circled": "33d3e6563cc6ad0b",
     "phrases/answer.dodged": "81c7349b2e2df9c9",
     "phrases/answer.full": "50d3ddd3b4428ec5",
     "phrases/answer.open": "d9149d4ff72a1f8d",
-=======
-    "phrases/alms.given": "eb167a946d117d08",
-    "phrases/alms.offer": "c5806036073402a2",
->>>>>>> 1943b12 (Alms: renown's costly last choice)
     "phrases/arrive.give": "3b6fcda038ee3e0d",
     "phrases/arrive.talk": "84dd9f2786d91745",
     "phrases/art.choose": "1fb768d550e46a3f",
