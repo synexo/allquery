@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 49,
+  "description": "Version 49 (round 28 #319, step 3): a job is offered with the time it has left ({left}), and not offered when that is too little to get to its place and back.",
+  "entries": [
+    {
+      "id": "job.time",
+      "options": [
+        "It has to be done within {left}."
+      ]
+    },
+    {
+      "id": "job.late",
+      "options": [
+        "It has to be done within {left}, too little time to get there and back."
+      ]
+    }
+  ]
+}
