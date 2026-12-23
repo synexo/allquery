@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 451 entries. [All kinds](README.md).
+Kind `phrases`: 452 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -30,6 +30,7 @@ Kind `phrases`: 451 entries. [All kinds](README.md).
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
+| `packs/text/due-v48.json` | v48 | 1 | Version 48 (\#176): the one a job is for is out until later ({who} them, {when} when they are back). |
 | `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
@@ -320,6 +321,7 @@ Kind `phrases`: 451 entries. [All kinds](README.md).
 | [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
+| [job.out](phrases.md#job-out) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
@@ -2290,6 +2292,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: You haven't taken on any job to give up.
+
+<a id="job-out"></a>
+
+### job.out
+
+Since v48. Pack **due-back** (`packs/text/due-v48.json`).
+
+- **options**: {who} won't be back until {when}. There's no need to wait at the door: come back then.
 
 <a id="job-same"></a>
 

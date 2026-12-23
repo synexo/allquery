@@ -1334,6 +1334,12 @@ Read it all before changing anything. When you learn something the next session 
   hand-over at once; a carried cure for an ill asker is in hand (`inHand`); a cure job not in hand shows the way to the
   nearest shop seen selling one (`cureShop`, from `cureShops`) and there offers to buy it (`cureHere`).
 
+## How the world works (generator v48: someone out until later is not walked back to)
+
+- **Version gate**: `DUE_V` (systems/quests.ts); games at v48. The pack is one phrase (packs/text/due-v48.json).
+- A job ready to hand in to someone out now (`backAt`: the next phase they are home or at work) shows no way to their
+  door until then, unless it is about to run out; at the door `job.out` says once a visit when they will be back.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1624,6 +1630,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A job taken on is a trade-off: whose job waits, giving one up, a job let down is news (version 48) | `tests/swap48.test.ts` | you change how many jobs a player holds, how one is given up, or what a failed job does |
 | Something looked into is a situation: watch, go closer, or glimpse, each told and thanked differently (version 48) | `tests/inquiry48.test.ts` | you add a need to look into, or change how one is looked into or told |
 | What you carry meets a need just stated; a cure job leads to a shop that sells one (version 48) | `tests/give48.test.ts` | you change what counts as meeting a need, or how a cure job is pointed |
+| Someone out until later is not walked back to; the door says when they are back (version 48) | `tests/due48.test.ts` | you change when a job's way leads home, or how people's hours are read |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
