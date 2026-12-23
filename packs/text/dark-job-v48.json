@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "dark-job",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command).",
+  "entries": [
+    { "id": "job.light.buy", "options": ["{for}'s trouble lies down in the dark, and {who} sells {it} for {price}. You could try: {cmd}."] }
+  ]
+}
