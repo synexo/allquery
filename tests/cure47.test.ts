@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import { whereabouts } from '../engine/schedule.js';
 import { shopOf, stock } from '../systems/town.js';
-import { CURE_WAY_V } from '../systems/earn.js';
+import { CURE_KEPT_V, CURE_WAY_V } from '../systems/earn.js';
+const isFood = (K: { nourish?: { hunger?: number } }, tags: string[]) => !!K.nourish?.hunger || tags.includes('food');
 import type { GameContext } from '../engine/game.js';
 
 const ctx = (g: unknown) => (g as { ctx: GameContext }).ctx;
@@ -14,18 +15,18 @@ const ctx = (g: unknown) => (g as { ctx: GameContext }).ctx;
 describe('version 47: the way to a cure', () => {
   it('sick far from a shop seen selling its cure, the way there is offered', () => {
     let tried = false;
-    for (const seed of ['cure-1', 'cure-2', 'cure-3', 'cure-4', 'cure-5', 'cure-6']) {
+    for (const seed of Array.from({ length: 24 }, (_, i) => 'cure-' + (i + 1))) {
       const { game } = newGame(seed);
       play(game, ['look', 'hints off']);
       const c = ctx(game), [sx, sy] = c.pos();
       expect(c.version).toBeGreaterThanOrEqual(CURE_WAY_V);
       const diseases = c.registry.all<{ id: string; cure?: string[] } & import('../engine/packs.js').Entry>('diseases');
       let hit: { x: number; y: number; disease: string } | null = null;
-      for (let r = 0; r <= 10 && !hit; r++) for (let dx = -r; dx <= r && !hit; dx++) for (let dy = -r; dy <= r && !hit; dy++) {
+      for (let r = 0; r <= 16 && !hit; r++) for (let dx = -r; dx <= r && !hit; dx++) for (let dy = -r; dy <= r && !hit; dy++) {
         const rm0 = c.world.room(sx + dx, sy + dy, 0), a = rm0.actor, S = shopOf(c, a);
         if (!a || !S || !rm0.settlement || whereabouts(c.registry, a.person, c.phase()) !== 'work') continue;
         game.player.pos = [sx + dx, sy + dy, 0];
-        const tags = stock(c, a, S).flatMap((o) => o.tags.includes('cure') || o.tags.includes('medicine') ? o.tags : []);
+        const tags = stock(c, a, S).filter((o) => isFood(c.world.kindDef(o.kind), o.tags) || o.tags.includes('cure')).flatMap((o) => o.tags.includes('cure') || o.tags.includes('medicine') ? o.tags : []);
         const D = diseases.find((d) => (d.cure ?? []).some((t) => tags.includes(t)));
         if (D) hit = { x: sx + dx, y: sy + dy, disease: D.id };
       }
@@ -48,5 +49,27 @@ describe('version 47: the way to a cure', () => {
       break;
     }
     expect(tried).toBe(true);
+  });
+
+  it('a shop whose only medicine is not something to take (a bandage) is not remembered as selling a cure (#254)', () => {
+    expect(CURE_KEPT_V).toBe(47);
+    let tried = 0;
+    for (const seed of ['cure-1', 'cure-2', 'cure-3', 'cure-4', 'cure-5', 'cure-6', 'cure-7', 'cure-8']) {
+      const { game } = newGame(seed);
+      play(game, ['look', 'hints off']);
+      const c = ctx(game), [sx, sy] = c.pos();
+      for (let r = 0; r <= 12; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const rm0 = c.world.room(sx + dx, sy + dy, 0), a = rm0.actor, S = shopOf(c, a);
+        if (!a || !S || whereabouts(c.registry, a.person, c.phase()) !== 'work') continue;
+        game.player.pos = [sx + dx, sy + dy, 0];
+        const med = stock(c, a, S).filter((o) => o.tags.includes('cure') || o.tags.includes('medicine'));
+        if (!med.length || med.some((o) => isFood(c.world.kindDef(o.kind), o.tags) || o.tags.includes('cure'))) continue;
+        game.command('wait');
+        tried++;
+        expect(c.player.cureShops?.some((e) => e.at === c.key()) ?? false, med.map((o) => o.name).join(', ')).toBe(false);
+      }
+    }
+    expect(tried).toBeGreaterThan(0);
   });
 });

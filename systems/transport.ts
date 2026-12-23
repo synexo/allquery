@@ -320,11 +320,17 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47: round rooms where something that would fight waits, when there is a way round
     // version 47 (#239): planned only on what the player could know (the ground and its hazards); round the one creature
     // the last stop was for when the player chose to go round it
-    const dir = journey ? (around ? routeStep(c, tx, ty, (r) => r.join(',') === around) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    let dir = journey ? (around ? routeStep(c, tx, ty, (r) => r.join(',') === around) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
-    const next = ex[dir]!.to!;
-    const foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => worthStopping(c, k));
+    let next = ex[dir]!.to!;
+    let foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => worthStopping(c, k));
+    // (#255: standing on ground that hurts, a journey doesn't stop to ask; it goes round what waits ahead when it can)
+    if (foe && journey && c.version >= JOURNEY_V && c.calendar.hazardAt(x, y, z)) {
+      const key = next.join(','), round = routeStep(c, tx, ty, (r) => r.join(',') === key);
+      const to = round && ex[round]?.to;
+      if (to && !c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => worthStopping(c, k))) { dir = round; next = to; foe = undefined; }
+    }
     if (foe) {
       const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'walk.ahead')?.options[0];
       const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;
@@ -396,7 +402,8 @@ function walk(c: GameContext, i: Intent): Line[] {
     }
     // version 47 (#239): what the generators put on the way is a stop with a choice: someone with a need, a find worth
     // taking, a sight not seen before; each once (`passed`), never at the end of the journey
-    if (journey && !(nx === tx && ny === ty) && !beast && !darkNow && !(c.player.passed ?? []).includes(c.key())) {
+    // (#255: never in a hazard, where waiting to choose hurts: round 27 stopped for a thistle in wild magic)
+    if (journey && !(nx === tx && ny === ty) && !beast && !darkNow && !(c.version >= JOURNEY_V && c.calendar.hazardAt(...c.pos())) && !(c.player.passed ?? []).includes(c.key())) {
       const key = c.key(), first = (n: string) => n.split(/[ ,]/)[0]!.toLowerCase();
       if (person) { stopAt(key); happened.push({ t: 'suggest', s: fill(told('walk.meet') || '{who} is here, and could use a hand.', { who: who!.name }), opts: ['talk to ' + first(who!.name), onward] }); break; }
       const find = c.lightHere() !== 'dark' ? c.roomThings(key).find((o) => o.portable && worthTaking(c, o)) : undefined;

@@ -20,7 +20,7 @@ import { WAY_ON_V } from '../engine/guide.js';
 import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, shutWay, type Offer } from '../engine/next.js';
 import { ROUTE_V, routeStep } from '../engine/route.js';
 import { ECHO_V, wayFor } from '../engine/game.js';
-import { ownsHere, pastDream, takeCure, playerIllness } from './society.js';
+import { armedTrapAt, ownsHere, pastDream, takeCure, playerIllness } from './society.js';
 /** Version 31: status names an illness the player has, and what would ease it. */
 export const ILL_SHOWN_V = 31;
 import { currencyOf, playerAccount, money, purseTold, PURSE_V, worthIn } from '../engine/economy.js';
@@ -262,6 +262,15 @@ function wayOut3(c: GameContext): string | null {
  * another; crossing hazardous ground from a pocket ringed by it (engine/next.ts notes the crossing), the way on, not back
  * into the pocket. Round 17 went round four rooms of wild magic for 500 turns: each way out led into more of it, because
  * the room just left was always passed over. */
+/** Every open way from here leads to ground that hurts or a room the game warned of a trap in (at least one warned). */
+function warnedAround(c: GameContext): boolean {
+  const ex = c.world.exits(...c.pos());
+  const to = Object.values(ex).filter((e) => e?.to && !e.blocked).map((e) => e!.to!);
+  const warned = to.filter((t) => c.player.signs?.[t.join(',')]);
+  return warned.length > 0 && to.every((t) => c.player.signs?.[t.join(',')] || !!c.calendar.hazardAt(...t));
+}
+/** Version 47 (#255): a way out of a hazard keeps out of rooms with a trap still set while there is another. */
+export const TRAP_OUT_V = 47;
 function wayOutKept(c: GameContext): string | null {
   const cr = c.player.crossing, from = cr && c.player.turn - cr[1] <= CROSS_TURNS ? cr[0] : undefined;
   const search = (no: string | undefined, careful: boolean): string | null => {
@@ -274,7 +283,9 @@ function wayOutKept(c: GameContext): string | null {
         const tk = t.join(',');
         if (first.has(tk) || tk === no || (i === 0 && shutWay(c, d))) continue;
         const f = i === 0 ? d : first.get(k)!;
-        if (!c.calendar.hazardAt(t[0], t[1], t[2]) && !(careful && unsafe(c, t as [number, number, number], DEADLY))) return f;
+        // (version 47, #255: nor, while there is another, into a room with a trap still set; round 27 fled bog gas down
+        // into a cave ringed by traps and died in one)
+        if (!c.calendar.hazardAt(t[0], t[1], t[2]) && !(careful && (unsafe(c, t as [number, number, number], DEADLY) || (c.version >= TRAP_OUT_V && armedTrapAt(c, tk))))) return f;
         first.set(tk, f);
         queue.push(t as [number, number, number]);
       }
@@ -431,7 +442,10 @@ export const MEND_GO_V = 47;
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
   const b = c.player.body, lim = limits(c), m = b as unknown as { mending?: boolean };
-  if (b.hp * 3 <= lim.hp) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
+  // version 47 (#255): hurt to half or less where every way on that isn't hazardous ground was warned of, mend before
+  // going on (round 27 strolled at 8 of 22 into a signed steam jet and died)
+  const ringed = c.version >= TRAP_OUT_V && b.hp * 2 <= lim.hp && warnedAround(c);
+  if (b.hp * 3 <= lim.hp || ringed) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
   if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
   // version 39: something that fights lives within reach of here, and a town is near: mend there
