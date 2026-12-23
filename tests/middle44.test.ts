@@ -34,7 +34,8 @@ describe('version 45: the middle game', () => {
     let talk = 0, examine = 0, people = 0;
     for (const seed of ['allquery-1', 'lantern', 'copper']) {
       const r = tally(seed, 900);
-      talk += (r.n.talk ?? 0) + (r.n.ask ?? 0); examine += r.n.examine ?? 0; people += r.people;
+      // (version 47: lending a hand in a town's event is time spent with its people too)
+      talk += (r.n.talk ?? 0) + (r.n.ask ?? 0) + (r.n.lend ?? 0); examine += r.n.examine ?? 0; people += r.people;
     }
     // (round 17: 454 examines and 7 to 10 talks a thousand turns after the opening)
     expect(talk).toBeGreaterThan(examine * 2);

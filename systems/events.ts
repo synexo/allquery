@@ -14,7 +14,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { worldDay } from '../engine/calendar.js';
 import { LORE_YEAR } from '../engine/lore.js';
 import { like } from '../engine/opinion.js';
-import { readyHooks, type Offer } from '../engine/next.js';
+import { MIDDLE_TURNS, readyHooks, type Offer } from '../engine/next.js';
 import { feastsAt } from './lore.js';
 import { fill } from '../engine/text.js';
 
@@ -58,7 +58,9 @@ function lendHand(c: GameContext): Line[] {
 }
 
 // in a town touched by an event, the role is offered; an artist in the square on a feast day is offered a work about it
+// (not in the opening, which the guide leads: from MIDDLE_TURNS)
 readyHooks.push((c): Offer | null => {
+  if ((c.player.turn ?? 0) < MIDDLE_TURNS) return null;
   const r = roleHere(c);
   if (!r) return null;
   const [x, y, z] = c.pos(), sq = c.world.room(x, y, z).settlement?.square;

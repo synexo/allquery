@@ -7,6 +7,7 @@ import { newGame, play } from './lib/helpers.js';
 import { deedsOf } from '../engine/rumours.js';
 import { realMsFor } from '../engine/clock.js';
 import { ROLE_V, roleHere } from '../systems/events.js';
+import { MIDDLE_TURNS } from '../engine/next.js';
 import type { GameContext } from '../engine/game.js';
 
 const ctx = (game: unknown) => (game as { ctx: GameContext }).ctx;
@@ -50,6 +51,7 @@ describe('version 47: world events offer a role (#266)', () => {
   it('is offered as a tap where it can be taken', () => {
     const { game, c } = withRole('roles-2');
     const r = roleHere(c)!;
+    c.player.turn = Math.max(c.player.turn, MIDDLE_TURNS);
     const all = text(play(game, ['wait']));
     if (r.kind !== 'feast' || !(c.player.tally?.art)) expect(all).toMatch(/lend a hand|compose/);
     expect(text(play(game, ['lend a hand']))).not.toMatch(/Nobody here needs a hand/);
