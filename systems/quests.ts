@@ -450,7 +450,8 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     const last = c.version >= CROWD_V ? [...open].sort((x, y) => y.until - x.until)[0] : undefined;
     const line = last ? phraseOf(c, 'quest.crowd', { n: String(open.length), who: last.actorName.split(/[ ,]/)[0]! }) : (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open.length));
     // version 48 (#264): with one of them out of reach from here, giving it up for this one is offered
-    const swap = c.version >= SWAP_V ? outOfReach(c, open) : undefined;
+    // (version 49: never to give one up for a job that can't be done in time)
+    const swap = c.version >= SWAP_V && (c.version < FIT_JOB_V || jobFits(c, n).fits) ? outOfReach(c, open) : undefined;
     if (swap) {
       const who = first(swap), cmd = 'abandon ' + who.toLowerCase();
       return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.swap', { n: String(open.length), who, cmd }), opts: [cmd] }];
@@ -460,7 +461,24 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   // version 48 (#259): with something carried that would do, taking it on (and then handing it over) is the tap
   const have = c.version >= GIVE_V ? wouldDo(c, a, n.N) : undefined;
   if (have) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.have', { thing: 'the ' + have.name }), opts: ['accept'] }];
+  // version 49 (#319 step 3): with the time it has left, and with no way to take it on when that is too little
+  if (c.version >= FIT_JOB_V) {
+    const f = jobFits(c, n);
+    const when: Line = { t: 'dim', s: phraseOf(c, f.fits ? 'job.time' : 'job.late', { left: timeLeft(c, n.ends) }) };
+    return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, ...(f.fits ? [{ t: 'dim', s: 'Type accept to take it on.' } as Line] : [])];
+  }
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
+}
+/** Version 49 (round 28, #319, step 3): jobs that fit the time. Someone asking for help says how long the job has left,
+ * and a job that runs out before its place could be reached and its asker come back to (ROOM_MINUTES of world time a
+ * room, there and back) isn't offered: no tap, and a player who only taps passes it by. `accept` still takes it on.
+ * Round 28 took jobs met late in their week that ran out on the way. */
+export const FIT_JOB_V = 49, ROOM_MINUTES = 5;
+export function jobFits(c: GameContext, n: Need): { fits: boolean; minutes: number } {
+  const [x, y] = xyz(c.key()), [hx, hy] = xyz(keyOf(n.actor)), [tx, ty] = n.target ? xyz(n.target) : [hx, hy];
+  const rooms = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(hx - tx) + Math.abs(hy - ty);
+  const minutes = rooms * ROOM_MINUTES;
+  return { fits: minutes <= (n.ends - c.clock.now()) / realMsFor(1), minutes };
 }
 /** Version 46 (round 22, issue 182): a player whose destiny is power keeps to the people of one realm. The realm served
  * is the one where most of their jobs were done; neighbours there are pointed to first, and each job done there says
@@ -1268,7 +1286,7 @@ function abandon(c: GameContext, i: Intent): Line[] {
   const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: jobWord(c, q, N) }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + jobWord(c, q, N) + '.')];
   // the one asking here (the swap's other half) can now be taken on
   const a = c.actorHere() ?? justSpoken(c), n = a ? needOf(c, a) : null;
-  if (a && n && !n.met && !n.failed && c.clock.now() < n.ends && !mine(c).some((r) => r.id === questId(n))) out.push({ t: 'suggest', s: phraseOf(c, 'job.instead', { who: a.name.split(/[ ,]/)[0]! }), opts: ['accept'] });
+  if (a && n && !n.met && !n.failed && c.clock.now() < n.ends && !mine(c).some((r) => r.id === questId(n)) && (c.version < FIT_JOB_V || jobFits(c, n).fits)) out.push({ t: 'suggest', s: phraseOf(c, 'job.instead', { who: a.name.split(/[ ,]/)[0]! }), opts: ['accept'] });
   return out;
 }
 

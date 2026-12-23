@@ -1446,6 +1446,13 @@ Read it all before changing anything. When you learn something the next session 
 - Below ground with a job only left to hand over or tell at home (`backHome`), the way up (`backWay`) is the first next
   step, before any stroll that would name the trouble below.
 
+## How the world works (generator v49: jobs that fit the time)
+
+- **Version gate**: `FIT_JOB_V` (systems/quests.ts); games at v49. The pack is two phrases (packs/text/fit-job-v49.json).
+- Someone asking for help says how long the job has left (`job.time`). A job that would run out before its place could be
+  reached and its asker come back to (`jobFits`: rooms there and back at `ROOM_MINUTES` each) says so (`job.late`) and
+  offers no `accept` tap, so a player who only taps passes it by; typed, it is still taken on.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

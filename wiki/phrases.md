@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 513 entries. [All kinds](README.md).
+Kind `phrases`: 515 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -39,6 +39,7 @@ Kind `phrases`: 513 entries. [All kinds](README.md).
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fines-v44.json` | v44 | 3 | Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving. |
+| `packs/text/fit-job-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 3): a job is offered with the time it has left ({left}), and not offered when that is too little to get to its place and back. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
@@ -332,6 +333,7 @@ Kind `phrases`: 513 entries. [All kinds](README.md).
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
+| [job.late](phrases.md#job-late) |  | v49 |
 | [job.light.buy](phrases.md#job-light-buy) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
@@ -339,6 +341,7 @@ Kind `phrases`: 513 entries. [All kinds](README.md).
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
+| [job.time](phrases.md#job-time) |  | v49 |
 | [job.up](phrases.md#job-up) |  | v49 |
 | [job.waits](phrases.md#job-waits) |  | v48 |
 | [job.which](phrases.md#job-which) |  | v48 |
@@ -2379,6 +2382,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: {who} still needs a hand. You could try: accept.
 
+<a id="job-late"></a>
+
+### job.late
+
+Since v49. Pack **core** (`packs/text/fit-job-v49.json`).
+
+- **options**: It has to be done within {left}, too little time to get there and back.
+
 <a id="job-light-buy"></a>
 
 ### job.light.buy
@@ -2434,6 +2445,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **take-job** (`packs/text/take-v48.json`).
 
 - **options**: {thing}, the one {for} wants back, lies here. You could try: {cmd}.
+
+<a id="job-time"></a>
+
+### job.time
+
+Since v49. Pack **core** (`packs/text/fit-job-v49.json`).
+
+- **options**: It has to be done within {left}.
 
 <a id="job-up"></a>
 
