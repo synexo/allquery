@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 415 entries. [All kinds](README.md).
+Kind `phrases`: 416 entries. [All kinds](README.md).
 
 ## Packs
 
