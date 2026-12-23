@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (round 27, #266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here).",
+  "entries": [
+    { "id": "role.relief.offer", "options": ["{town} is still digging out after {what}, and every pair of hands helps."] },
+    { "id": "role.tend.offer", "options": ["The {what} has reached {town}, and the healers can't keep up with the sick."] },
+    { "id": "role.feast.offer", "options": ["Today is {what}, and {town} is keeping it; you could join in."] },
+    { "id": "role.feast.art", "options": ["Today is {what}: the square would welcome a work for the day."] },
+    { "id": "role.relief.done", "options": ["You spend hours hauling, clearing and mending with the people of {town} after {what}. By the end of it they know your face."] },
+    { "id": "role.tend.done", "options": ["You spend the day carrying water and broth to those laid low by the {what} in {town}, and sit with the worst of them."] },
+    { "id": "role.feast.done", "options": ["You keep {what} with the people of {town}: the food, the music, the old songs. You are one of them for a day."] },
+    { "id": "role.thanks", "options": ["{who} catches your eye and nods their thanks."] },
+    { "id": "role.none", "options": ["Nobody here needs a hand just now. When a disaster, a sickness or a feast day comes to a town, you could take part."] }
+  ]
+}

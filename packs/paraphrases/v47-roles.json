@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "core",
+  "kind": "paraphrases",
+  "since": 47,
+  "description": "Version 47: paraphrases for taking part in a world event.",
+  "entries": [
+    { "id": "lend-hand", "verb": "lend-hand", "phrases": ["help the town", "help with the clean up", "help the town with the clean up", "look after the sick people", "celebrate the festival with them"] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "pack": "deed-roles",
+  "kind": "deeds",
+  "since": 47,
+  "description": "Version 47 (round 27, #266): parts a player takes in world events, each told as a kind of deed of its own.",
+  "entries": [
+    { "id": "relief", "deed": "give", "values": {}, "spreads": true,
+      "verbs": ["helped", "laboured beside", "dug out", "stood by"],
+      "sizes": ["{what} after the disaster", "{what} through the worst of it", "half the town of {what}", "the whole country round"] },
+    { "id": "tend", "deed": "cure-sick", "values": {}, "spreads": true,
+      "verbs": ["tended", "nursed", "sat up nights with", "walked among"],
+      "sizes": ["{what}", "{what} when nobody else would", "a ward full of {what}", "every fevered bed in the land"] },
+    { "id": "celebrate", "values": { "loyalty": 1 }, "spreads": true,
+      "verbs": ["kept", "danced through", "led the dancing at", "was the life of"],
+      "sizes": ["{what}", "{what} till dawn", "{what}, and three days after", "the greatest feast in living memory"] }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 204 entries. [All kinds](README.md).
+Kind `verbs`: 205 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -25,6 +25,7 @@ Kind `verbs`: 204 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-guards.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank, in a town of their realm, may call the guards once a day to drive off what is fighting them. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
 | `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
+| `packs/grammar/verbs-v47-roles.json` | v47 | 1 | Version 47 (round 27, \#266): taking part in a world event in a town: the clean-up after a disaster, tending the sick, joining a feast. |
 | `packs/grammar/verbs-v47-side.json` | v47 | 1 | Version 47 (\#221): going through a captors' camp for something on the side. |
 | `packs/grammar/verbs-v47-situations.json` | v47 | 1 | Version 47 (\#221): freeing a captive held at a lair, quietly or for a ransom. |
 | `packs/grammar/verbs-v47-studies.json` | v47 | 1 | Version 47 (round 27, \#260): field studies, practised away from towns. |
@@ -168,6 +169,7 @@ Kind `verbs`: 204 entries. [All kinds](README.md).
 | [key](verbs.md#key) |  | v13 |
 | [laws](verbs.md#laws) |  | v4 |
 | [legends](verbs.md#legends) |  | v5 |
+| [lend-hand](verbs.md#lend-hand) |  | v47 |
 | [light](verbs.md#light) |  | v2 |
 | [load](verbs.md#load) |  | v13 |
 | [locate](verbs.md#locate) |  | v2 |
@@ -1527,6 +1529,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-lore.json`).
 - **help**: legends \| lore \<artifact\>
 
 **Named by**: [legends (paraphrases)](paraphrases.md#legends)
+
+<a id="lend-hand"></a>
+
+### lend-hand
+
+Since v47. Pack **core** (`packs/grammar/verbs-v47-roles.json`).
+
+- **words**: lend a hand, pitch in, lend a hand here, join the feast, tend the sick, help clear up
+- **args**: none
+- **help**: lend a hand (in a town touched by a disaster, an outbreak or a feast day: take part, once each)
+
+**Named by**: [lend-hand (paraphrases)](paraphrases.md#lend-hand)
 
 <a id="light"></a>
 

@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 203 entries. [All kinds](README.md).
+Kind `paraphrases`: 204 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -23,6 +23,7 @@ Kind `paraphrases`: 203 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-guards.json` | v47 | 1 | Version 47: paraphrases for calling the guards as someone of rank. |
 | `packs/paraphrases/v47-judge.json` | v47 | 1 | Version 47: paraphrases for settling a dispute as someone of rank. |
 | `packs/paraphrases/v47-pledge.json` | v47 | 1 | Version 47: paraphrases for pledging coin to a realm's people before a choosing. |
+| `packs/paraphrases/v47-roles.json` | v47 | 1 | Version 47: paraphrases for taking part in a world event. |
 | `packs/paraphrases/v47-side.json` | v47 | 1 | Version 47: paraphrases for going through a captors' camp. |
 | `packs/paraphrases/v47-situations.json` | v47 | 1 | Version 47: paraphrases for freeing a captive. |
 | `packs/paraphrases/v47-studies.json` | v47 | 1 | Version 47: paraphrases for field studies. |
@@ -164,6 +165,7 @@ Kind `paraphrases`: 203 entries. [All kinds](README.md).
 | [laws](paraphrases.md#laws) |  | v4 |
 | [laws-v7](paraphrases.md#laws-v7) |  | v7 |
 | [legends](paraphrases.md#legends) |  | v5 |
+| [lend-hand](paraphrases.md#lend-hand) |  | v47 |
 | [light](paraphrases.md#light) |  | v4 |
 | [load](paraphrases.md#load) |  | v13 |
 | [locate](paraphrases.md#locate) |  | v4 |
@@ -1215,6 +1217,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-lore.json`).
 
 - **verb**: [legends](verbs.md#legends)
 - **phrases**: what legends do people tell here, tell me an old story, are there any myths about this place, what is the story of the {thing}, what lore is there about that artifact, who made the {thing}
+
+<a id="lend-hand"></a>
+
+### lend-hand
+
+Since v47. Pack **core** (`packs/paraphrases/v47-roles.json`).
+
+- **verb**: [lend-hand](verbs.md#lend-hand)
+- **phrases**: help the town, help with the clean up, help the town with the clean up, look after the sick people, celebrate the festival with them
 
 <a id="light"></a>
 

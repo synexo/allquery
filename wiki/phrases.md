@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 404 entries. [All kinds](README.md).
+Kind `phrases`: 413 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -61,6 +61,7 @@ Kind `phrases`: 404 entries. [All kinds](README.md).
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
+| `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
@@ -375,6 +376,15 @@ Kind `phrases`: 404 entries. [All kinds](README.md).
 | [rival.pledged](phrases.md#rival-pledged) |  | v47 |
 | [rival.stronger](phrases.md#rival-stronger) |  | v47 |
 | [rival.weaker](phrases.md#rival-weaker) |  | v47 |
+| [role.feast.art](phrases.md#role-feast-art) |  | v47 |
+| [role.feast.done](phrases.md#role-feast-done) |  | v47 |
+| [role.feast.offer](phrases.md#role-feast-offer) |  | v47 |
+| [role.none](phrases.md#role-none) |  | v47 |
+| [role.relief.done](phrases.md#role-relief-done) |  | v47 |
+| [role.relief.offer](phrases.md#role-relief-offer) |  | v47 |
+| [role.tend.done](phrases.md#role-tend-done) |  | v47 |
+| [role.tend.offer](phrases.md#role-tend-offer) |  | v47 |
+| [role.thanks](phrases.md#role-thanks) |  | v47 |
 | [route.round](phrases.md#route-round) |  | v45 |
 | [route.turn](phrases.md#route-turn) |  | v47 |
 | [route.why.hazard](phrases.md#route-why-hazard) |  | v45 |
@@ -2746,6 +2756,78 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {rival} stands against you, and as things are the count would go their way.
+
+<a id="role-feast-art"></a>
+
+### role.feast.art
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: Today is {what}: the square would welcome a work for the day.
+
+<a id="role-feast-done"></a>
+
+### role.feast.done
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: You keep {what} with the people of {town}: the food, the music, the old songs. You are one of them for a day.
+
+<a id="role-feast-offer"></a>
+
+### role.feast.offer
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: Today is {what}, and {town} is keeping it; you could join in.
+
+<a id="role-none"></a>
+
+### role.none
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: Nobody here needs a hand just now. When a disaster, a sickness or a feast day comes to a town, you could take part.
+
+<a id="role-relief-done"></a>
+
+### role.relief.done
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: You spend hours hauling, clearing and mending with the people of {town} after {what}. By the end of it they know your face.
+
+<a id="role-relief-offer"></a>
+
+### role.relief.offer
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: {town} is still digging out after {what}, and every pair of hands helps.
+
+<a id="role-tend-done"></a>
+
+### role.tend.done
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: You spend the day carrying water and broth to those laid low by the {what} in {town}, and sit with the worst of them.
+
+<a id="role-tend-offer"></a>
+
+### role.tend.offer
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: The {what} has reached {town}, and the healers can't keep up with the sick.
+
+<a id="role-thanks"></a>
+
+### role.thanks
+
+Since v47. Pack **core** (`packs/text/roles-v47.json`).
+
+- **options**: {who} catches your eye and nods their thanks.
 
 <a id="route-round"></a>
 
