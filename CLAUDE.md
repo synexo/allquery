@@ -1299,6 +1299,13 @@ Read it all before changing anything. When you learn something the next session 
   `fail-need` deed at their home. It doesn't spread, so it is news only in their region and no song or renown counts it;
   keep it that way (a failure must never be sung).
 
+## How the world works (generator v48: a journey to an aim goes on)
+
+- **Version gate**: `AIM_V` (engine/next.ts); games at v48 or later. The pack is one phrase (packs/text/aims-v48.json).
+- **Going on** (`journeyOn`): a journey to a place a `walkHooks` entry names (a job, a teacher, a hand-in), stopped within
+  `ON_TURNS` for something on the way, is offered again before `nextHooks`, a sight or a day's work. A journey to a sight
+  is not: offering every stopped journey again made tap-only runs pace and nag.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

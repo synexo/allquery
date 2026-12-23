@@ -10,6 +10,7 @@ Kind `phrases`: 421 entries. [All kinds](README.md).
 | --- | --- | --- | --- |
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
+| `packs/text/aims-v48.json` | v48 | 1 | Version 48 (\#251): after a journey stopped for something on the way and it was seen to, the journey goes on ({place}: where it was headed; {cmd}: the travel). |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
@@ -334,6 +335,7 @@ Kind `phrases`: 421 entries. [All kinds](README.md).
 | [next.below.up](phrases.md#next-below-up) |  | v45 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
 | [next.job](phrases.md#next-job) |  | v47 |
+| [next.journey.on](phrases.md#next-journey-on) |  | v48 |
 | [next.longest](phrases.md#next-longest) |  | v45 |
 | [next.or](phrases.md#next-or) |  | v45 |
 | [next.people](phrases.md#next-people) |  | v45 |
@@ -2407,6 +2409,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v47. Pack **core** (`packs/text/earn-v47.json`).
 
 - **options**: {who} has a job going nearby that would pay.
+
+<a id="next-journey-on"></a>
+
+### next.journey.on
+
+Since v48. Pack **core** (`packs/text/aims-v48.json`).
+
+- **options**: You were on your way to {place}. You could try: {cmd}.
 
 <a id="next-longest"></a>
 
