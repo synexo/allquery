@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "inquiry",
+  "kind": "paraphrases",
+  "since": 48,
+  "description": "Version 48: paraphrases for going closer to what a job asked you to look into.",
+  "entries": [
+    { "id": "investigate", "verb": "investigate", "phrases": ["sneak up and have a proper look", "get a closer look at it", "move in to see what it is", "find out what is going on there", "creep up on the lights"] }
+  ]
+}

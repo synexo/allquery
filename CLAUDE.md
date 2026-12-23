@@ -1309,6 +1309,17 @@ Read it all before changing anything. When you learn something the next session 
   stroll offers `rest` (badly hurt) or `wait`, else the step with `next.warned.go`; below ground, badly hurt, the way past
   a warning isn't taken (packs/text/warned-v48.json).
 
+## How the world works (generator v48: something looked into is a situation)
+
+- **Version gate**: `INQUIRY_V` (systems/quests.ts); games at v48 or later. Packs: phrases (packs/text/inquiry-v48.json),
+  the `investigate` verb and its paraphrases, and four deed forms (packs/deeds/v48-inquiry.json).
+- **Ways in** (`inquiryOf`, pure on the `situation` stream keyed by the job's id; `inquiryTick`): coming to the place of an
+  investigate job shows a scene and the ways in as taps (the first one drawn): `wait` keeps watch from cover (`watched`,
+  liked more), `investigate` goes closer (`closer`, what is found is paid `INQUIRY_PAY` more, or `seen` by a draw halved
+  while sneaking, liked less), and leaving first is a glimpse (`glimpse`, the old way). `q.how` records it; `complete`
+  reads `LOOKS` beside `HOWS` (form, liking, pay) and thanks by `inquiry.thanks.<how>`. A new need to look into gets its
+  `inquiry.scene.<need>` and `inquiry.truth.<need>` phrases.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1597,6 +1608,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The thing a job needs, lying here, is taken first (version 48) | `tests/take48.test.ts` | you change what is offered beside a job's thing |
 | Of the jobs about to run out, the nearest is the one shown and tapped (version 48) | `tests/nearest48.test.ts` | you change which job's way is shown, or what the warning names |
 | A job taken on is a trade-off: whose job waits, giving one up, a job let down is news (version 48) | `tests/swap48.test.ts` | you change how many jobs a player holds, how one is given up, or what a failed job does |
+| Something looked into is a situation: watch, go closer, or glimpse, each told and thanked differently (version 48) | `tests/inquiry48.test.ts` | you add a need to look into, or change how one is looked into or told |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -386,7 +386,7 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   out.push(...gift(c, q, N));
   like(c, q.actor, 20);
   // version 47 (#221): how a captive was freed is heard of differently, and the one who asked feels it differently
-  const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : undefined;
+  const how = c.version >= SITUATION_V && q.type === 'rescue' ? HOWS[q.how ?? ''] : c.version >= INQUIRY_V && q.type === 'investigate' ? LOOKS[q.how ?? ''] : undefined;
   // version 47 (#221): the captors' ledger brought home with them: handed over, a little more is given, and it is told
   const ledger = c.version >= SIDE_V && q.type === 'rescue' ? c.inventory().find((o) => o.id === ledgerId(q)) : undefined;
   if (ledger && c.transfer(ledger.id, c.invKey, 'delivered')) {
@@ -395,8 +395,10 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
     recordDeed(c, 'expose-captors', q.who ?? q.actorName);
   }
   if (how) {
-    if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, 'situation.thanks.' + q.how, { who: q.who ?? '' }) + '"' });
+    if (!away && c.actorHere()?.id === q.actor) out.push({ t: 'npc', s: q.actorName.split(/[ ,]/)[0] + ': "' + phraseOf(c, (q.type === 'rescue' ? 'situation.thanks.' : 'inquiry.thanks.') + q.how, { who: q.who ?? '' }) + '"' });
     if (how.like) like(c, q.actor, how.like);
+    // version 48 (#221): what was found close up is handed over too, and paid for
+    if (how.pay && pay(c, 'faucet:quest', playerAccount(c.player.id), how.pay, cur, 'found ' + q.id)) out.push({ t: 'text', s: phraseOf(c, 'inquiry.paid', { pay: money(how.pay, cur) }) });
     if (how.also) recordDeed(c, how.also, q.who ?? q.actorName);
   }
   // version 44: told as what it was, of the one it was done for (the child found, not the parent who asked)
@@ -1098,7 +1100,9 @@ function tick(c: GameContext): Line[] {
       out.push(...complete(c, q));
       continue;
     }
-    if (q.type === 'investigate' && !q.progress && q.target === c.key()) {
+    // version 48 (#221): something looked into is a situation: watch it, go closer, or leave having glimpsed it
+    if (q.type === 'investigate' && !q.progress && c.version >= INQUIRY_V) out.push(...inquiryTick(c, q));
+    else if (q.type === 'investigate' && !q.progress && q.target === c.key()) {
       q.progress = 1;
       out.push({ t: 'hint', s: 'This is ' + q.targetName + '. You have seen what ' + q.actorName + ' wanted to know about; go back and tell them.' });
     }
@@ -1191,7 +1195,7 @@ function present(c: GameContext): Line[] {
 export const questsSystem: System = {
   id: 'quests',
   description: 'Quests from people\'s real needs: lost animals, things to fetch, letters to carry, lairs to clear (stage 3).',
-  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c), abandon: (c, i) => abandon(c, i) },
+  actions: { accept: (c) => accept(c), quests: (c) => quests(c), give, free: (c, i) => free(c, i), rifle: (c) => rifle(c), abandon: (c, i) => abandon(c, i), investigate: (c) => investigate(c) },
   tick,
   present,
 };
@@ -1527,7 +1531,7 @@ nextHooks.push((c) => {
  * fought (Nemesis rules hold); being seen only angers the captors in this room. */
 export const SITUATION_V = 47;
 /** How each way of freeing a captive is told and felt: the deed form, extra liking, and a deed of its own. */
-const HOWS: Record<string, { form: string; like?: number; also?: string }> = {
+const HOWS: Record<string, { form: string; like?: number; also?: string; pay?: number }> = {
   quiet: { form: 'rescue-quiet', like: 5 },
   fought: { form: 'rescue' },
   ransom: { form: 'rescue-ransom', like: -5, also: 'pay-ransom' },
@@ -1595,6 +1599,58 @@ function free(c: GameContext, i: Intent): Line[] {
   q.how = 'seen';
   for (const k of here) if (c.store.prop(k.id, 'angry') !== c.player.id) c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
   return [{ t: 'event', s: phraseOf(c, 'situation.seen', { who, them: them(C) }) }];
+}
+
+/** Version 48 (#221): something to look into is a situation too. Coming to the place shows a scene and the ways in:
+ * keep watch from cover (`wait`: it shows itself, and the one who asked is glad of the whole story), go closer (`investigate`:
+ * what is found close up is paid for, but you may be seen and learn less), or leave having glimpsed it (the old way). Each
+ * is told by its own deed form and felt differently. Pure on the job's `situation` stream; nothing here changes a creature. */
+export const INQUIRY_V = 48;
+/** What a closer look turns up is paid for at home, besides the job's pay. */
+export const INQUIRY_PAY = 4;
+const LOOKS: Record<string, { form: string; like?: number; also?: string; pay?: number }> = {
+  watched: { form: 'look-watched', like: 5 },
+  closer: { form: 'look-closer', pay: INQUIRY_PAY },
+  seen: { form: 'look-seen', like: -5 },
+  glimpse: { form: 'look-glimpse' },
+};
+const optionsOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options ?? [];
+/** The drawn scene of one job looked into (pure: the job's id): what is seen, what it is, what lies close up, the risk. */
+export function inquiryOf(c: GameContext, q: QuestRecord): { scene: string; truth: string; clue: string; seen: number; lead: 'watch' | 'closer' } {
+  const r = stream(c.world.S, 'situation', q.id, 'inquiry');
+  const of = (id: string) => { const o = optionsOf(c, id + '.' + q.need).length ? optionsOf(c, id + '.' + q.need) : optionsOf(c, id); return o[int(r, 0, Math.max(0, o.length - 1))] ?? ''; };
+  const scene = of('inquiry.scene'), truth = of('inquiry.truth'), clue = of('inquiry.clue'), seen = 0.25 + 0.3 * r();
+  return { scene, truth, clue, seen, lead: r() < 0.5 ? 'watch' : 'closer' };
+}
+function inquiryLines(c: GameContext, q: QuestRecord): Line[] {
+  const I = inquiryOf(c, q);
+  const ways = { watch: { say: phraseOf(c, 'inquiry.way.watch', {}), cmd: 'wait' }, closer: { say: phraseOf(c, 'inquiry.way.closer', {}), cmd: 'investigate' } };
+  const order = I.lead === 'watch' ? [ways.watch, ways.closer] : [ways.closer, ways.watch];
+  return [{ t: 'text', s: fill(I.scene, { place: q.targetName ?? 'this place' }) }, { t: 'suggest', s: phraseOf(c, 'inquiry.choose', { ways: orList(order.map((w) => w.say)) }), opts: order.map((w) => w.cmd) }];
+}
+/** Each turn of a job to look into, not yet looked into: the scene on coming, a watch kept, or a glimpse on leaving. */
+function inquiryTick(c: GameContext, q: QuestRecord): Line[] {
+  if (q.target === c.key()) {
+    const fresh = q.scene !== c.player.turn - 1, last = (c.player.recent ?? []).slice(-1)[0] ?? '';
+    q.scene = c.player.turn;
+    if (!fresh && /^(?:wait|z)$/.test(last)) {
+      q.progress = 1; q.how = 'watched';
+      return [{ t: 'event', s: phraseOf(c, 'inquiry.watched', { truth: inquiryOf(c, q).truth }) }, { t: 'hint', s: phraseOf(c, 'inquiry.back', { who: first(q) }) }];
+    }
+    return fresh ? inquiryLines(c, q) : [];
+  }
+  if (q.scene === undefined) return [];
+  q.progress = 1; q.how = 'glimpse';
+  return [{ t: 'dim', s: phraseOf(c, 'inquiry.glimpse', { place: q.targetName ?? 'the place', who: first(q) }) }];
+}
+/** `investigate`: go closer to what a job asked you to look into (you may be seen). */
+function investigate(c: GameContext): Line[] {
+  const q = mine(c).find((r) => r.state === 'open' && r.type === 'investigate' && !r.progress && r.target === c.key());
+  if (c.version < INQUIRY_V || !q) return say(phraseOf(c, 'inquiry.nothing', {}));
+  const I = inquiryOf(c, q);
+  const seen = (c.player.sneaking ? I.seen / 2 : I.seen) > stream(c.world.S, 'situation', q.id, 'closer')();
+  q.progress = 1; q.how = seen ? 'seen' : 'closer'; q.scene = c.player.turn;
+  return [{ t: 'event', s: phraseOf(c, seen ? 'inquiry.seen' : 'inquiry.closer', { truth: I.truth, clue: I.clue }) }, { t: 'hint', s: phraseOf(c, 'inquiry.back', { who: first(q) }) }];
 }
 
 /** Version 47 (#223): a recurring cast. In each region a few people (`CAST`, drawn on the `cast` stream from the region's
