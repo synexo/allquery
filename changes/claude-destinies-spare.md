@@ -1,1 +1,0 @@
-- Making never uses up a thing a job waits for: a recipe passes over anything promised to someone, as eating and selling do (version 48). Closes #163.
