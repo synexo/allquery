@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 206 entries. [All kinds](README.md).
+Kind `paraphrases`: 207 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -30,6 +30,7 @@ Kind `paraphrases`: 206 entries. [All kinds](README.md).
 | `packs/paraphrases/v47-tales.json` | v47 | 1 | Version 47: paraphrases for telling your own deeds in a town. |
 | `packs/paraphrases/v48-abandon.json` | v48 | 1 | Version 48: paraphrases for giving up a job. |
 | `packs/paraphrases/v48-inquiry.json` | v48 | 1 | Version 48: paraphrases for going closer to what a job asked you to look into. |
+| `packs/paraphrases/v49-terms.json` | v49 | 1 | Version 48: paraphrases for settling terms with a sweetener. |
 | `packs/paraphrases/v5-alchemy.json` | v5 | 3 | Paraphrases for the verbs of alchemy (version 5). |
 | `packs/paraphrases/v5-changes.json` | v5 | 2 | Paraphrases for the verbs of changed bodies (version 5). |
 | `packs/paraphrases/v5-lore.json` | v5 | 6 | Paraphrases for the verbs of lore (version 5). |
@@ -233,6 +234,7 @@ Kind `paraphrases`: 206 entries. [All kinds](README.md).
 | [steal](paraphrases.md#steal) |  | v4 |
 | [study](paraphrases.md#study) |  | v5 |
 | [summon](paraphrases.md#summon) |  | v6 |
+| [sweeten](paraphrases.md#sweeten) |  | v49 |
 | [take](paraphrases.md#take) |  | v4 |
 | [talk](paraphrases.md#talk) |  | v4 |
 | [tame](paraphrases.md#tame) |  | v5 |
@@ -1815,6 +1817,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-bonds.json`).
 
 - **verb**: [summon](verbs.md#summon)
 - **phrases**: summon a spirit wolf, conjure up a guardian, call a spirit to fight for me, summon something to help me, bring forth a spirit beast, summon a thought form
+
+<a id="sweeten"></a>
+
+### sweeten
+
+Since v49. Pack **terms** (`packs/paraphrases/v49-terms.json`).
+
+- **verb**: [sweeten](verbs.md#sweeten)
+- **phrases**: offer them something extra to agree, pay them to accept the terms, put some coin on the table, make it worth their while, grease the deal
 
 <a id="take"></a>
 

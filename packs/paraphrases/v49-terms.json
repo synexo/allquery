@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "terms",
+  "kind": "paraphrases",
+  "since": 49,
+  "description": "Version 48: paraphrases for settling terms with a sweetener.",
+  "entries": [
+    { "id": "sweeten", "verb": "sweeten", "phrases": ["offer them something extra to agree", "pay them to accept the terms", "put some coin on the table", "make it worth their while", "grease the deal"] }
+  ]
+}

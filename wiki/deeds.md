@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 82 entries. [All kinds](README.md).
+Kind `deeds`: 84 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -21,6 +21,7 @@ Kind `deeds`: 82 entries. [All kinds](README.md).
 | `packs/deeds/v47-situations.json` | v47 | 3 | Version 47 (\#221): how a captive freed is told, by the way they were freed, and paying their captors as a deed of its own. |
 | `packs/deeds/v48-fail.json` | v48 | 1 | Version 48 (\#264): a job given up or left to run out, talked of where the one who asked lives (it doesn't spread, so no song tells it). |
 | `packs/deeds/v48-inquiry.json` | v48 | 4 | Version 48 (\#221): how something looked into is told, by the way it was looked into. |
+| `packs/deeds/v49-terms.json` | v49 | 2 | Version 48 (\#221): how terms carried are told, by the way they were settled. |
 | `packs/deeds/v5-alchemy.json` | v5 | 3 | Deeds of alchemy and healing (version 5). |
 | `packs/deeds/v5-lore.json` | v5 | 5 | Deeds of lore (version 5): unearthing a lost artifact, first reaching the place an old story happened, making and defacing art, and planting a rumour. |
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
@@ -123,6 +124,8 @@ Kind `deeds`: 82 entries. [All kinds](README.md).
 | [summon](deeds.md#summon) |  | v6 |
 | [tame](deeds.md#tame) |  | v5 |
 | [tend](deeds.md#tend) |  | v47 |
+| [terms-bought](deeds.md#terms-bought) |  | v49 |
+| [terms-talked](deeds.md#terms-talked) |  | v49 |
 | [throw-brew](deeds.md#throw-brew) |  | v5 |
 | [traverse](deeds.md#traverse) |  | v5 |
 | [unearth](deeds.md#unearth) |  | v5 |
@@ -515,7 +518,7 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
 - **spreads**: true
 
-**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [look-closer (deeds)](deeds.md#look-closer), [look-glimpse (deeds)](deeds.md#look-glimpse), [look-seen (deeds)](deeds.md#look-seen), [look-watched (deeds)](deeds.md#look-watched), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom)
+**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [look-closer (deeds)](deeds.md#look-closer), [look-glimpse (deeds)](deeds.md#look-glimpse), [look-seen (deeds)](deeds.md#look-seen), [look-watched (deeds)](deeds.md#look-watched), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom), [terms-bought (deeds)](deeds.md#terms-bought), [terms-talked (deeds)](deeds.md#terms-talked)
 
 <a id="found-guild"></a>
 
@@ -974,6 +977,30 @@ Since v47. Pack **deed-roles** (`packs/deeds/v47-roles.json`).
 - **spreads**: true
 - **verbs**: tended, nursed, sat up nights with, walked among
 - **sizes**: {what}, {what} when nobody else would, a ward full of {what}, every fevered bed in the land
+
+<a id="terms-bought"></a>
+
+### terms-bought
+
+Since v49. Pack **terms-deeds** (`packs/deeds/v49-terms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: bought a bargain for, paid to settle terms for, sweetened a deal for, bought peace for
+- **sizes**: {what}, {what} with coin of their own, {what} at a price, {what}
+
+<a id="terms-talked"></a>
+
+### terms-talked
+
+Since v49. Pack **terms-deeds** (`packs/deeds/v49-terms.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: false
+- **verbs**: talked round a hard bargain for, won terms for, argued the case of, brokered a peace for
+- **sizes**: {what}, {what} with nothing but words, {what} and both their towns, the whole realm
 
 <a id="throw-brew"></a>
 

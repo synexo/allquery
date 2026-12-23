@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "terms",
+  "kind": "phrases",
+  "since": 49,
+  "description": "Version 48 (#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money).",
+  "entries": [
+    { "id": "terms.scene", "options": [
+      "{who} hears why you have come and folds their arms. A few others have stopped nearby to listen.",
+      "{who} takes the terms and reads them twice, saying nothing.",
+      "{who} laughs at the first line of the terms, then looks at you more carefully."
+    ] },
+    { "id": "terms.way.talk", "options": ["talk them round ({chance})"] },
+    { "id": "terms.way.sweeten", "options": ["sweeten the deal with coin of your own (sure, but it costs you, and it will be known)"] },
+    { "id": "terms.chance.good", "options": ["a good chance"] },
+    { "id": "terms.chance.fair", "options": ["a fair chance"] },
+    { "id": "terms.chance.long", "options": ["a long shot"] },
+    { "id": "terms.sweeten", "options": ["{who} might still agree today if the terms came with {price} of your own. You could try: sweeten deal."] },
+    { "id": "terms.sweetened", "options": ["{who} weighs the {price}, then nods. \"Tell {asker} we have a bargain.\""] },
+    { "id": "terms.short", "options": ["You haven't {price} to put on the table."] },
+    { "id": "terms.nothing", "options": ["There are no terms here for you to settle."] },
+    { "id": "terms.thanks.talked", "options": ["You talked them round with words alone? Then the bargain will hold."] },
+    { "id": "terms.thanks.sweetened", "options": ["You paid them to agree? It's done, I suppose, but they'll expect it next time."] }
+  ]
+}

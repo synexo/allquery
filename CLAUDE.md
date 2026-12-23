@@ -1389,6 +1389,14 @@ Read it all before changing anything. When you learn something the next session 
 - On a job's level, when the only way to it goes past something that would fight, the step on is offered and said
   (`job.past`) while the room it leads into isn't `unsafe`; only then is the job parked.
 
+## How the world works (generator v49: terms carried are a situation)
+
+- **Version gate**: `TERMS_V` (systems/quests.ts); games at v49. Packs: phrases (packs/text/terms-v49.json), the `sweeten`
+  verb and its paraphrases, and two deed forms (packs/deeds/v49-terms.json).
+- At the door of the one terms were carried to (`termsLines`, shown on coming): talk them round (the chance in words) or
+  `sweeten deal` (a price drawn on the job's `situation` stream, `sweetenerOf`, paid to `sink:sweetener`), offered again
+  when talking fails that day. `q.how` is `talked` or `sweetened`; `complete` reads `TERMS` (form, liking).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1683,6 +1691,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Kin greet you as family; a troll lair's job is called trolls (version 48) | `tests/slips48.test.ts` | you change how kin greet the player, or how a job is named |
 | Jobs below and in the dark: in hand leads home, a light to buy, the dark warning once in a while (version 48) | `tests/dark48.test.ts` | you change how a job below is led to, or what a player with no light is told |
 | A way past something that fights to a job below (version 48) | `tests/past48.test.ts` | you change how a job below ground is led to past creatures |
+| Terms carried are a situation: talk them round or sweeten the deal (version 49) | `tests/terms49.test.ts` | you change how a negotiation is settled or told |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
