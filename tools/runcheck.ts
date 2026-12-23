@@ -3,7 +3,7 @@
  * spend their reading on fun and choice. It finds:
  *
  * - **loops**: stretches where the player keeps to a few rooms (`LOOP_ROOMS` or fewer over `LOOP_TURNS` turns or more),
- *   and two rooms walked back and forth;
+ *   a round of three to six rooms walked three times running (a circle), and two rooms walked back and forth;
  * - **repeated taps**: one command tapped again and again within a short span;
  * - **repeated lines**: a line said twice in one turn, and the lines said most often in the run;
  * - **clashing advice**: two suggestions in one turn that tap different things, and a hint whose words name one direction
@@ -18,11 +18,14 @@
  */
 
 export interface Turn { n: number; cmd: string; at: string; lines: string[] }
-export interface Finding { kind: 'loop' | 'ping-pong' | 'repeated tap' | 'doubled line' | 'frequent line' | 'clashing advice' | 'wrong direction'; from: number; to: number; count: number; what: string }
+export interface Finding { kind: 'loop' | 'circle' | 'ping-pong' | 'repeated tap' | 'doubled line' | 'frequent line' | 'clashing advice' | 'wrong direction'; from: number; to: number; count: number; what: string }
 
 export const LOOP_TURNS = 30;
 export const LOOP_ROOMS = 4;
 export const PING_MIN = 10;
+/** A circle: the same round of CIRCLE_ROOMS_MIN to CIRCLE_ROOMS_MAX rooms walked CIRCLE_ROUNDS times running (#179: west,
+ * north, south, east round four rooms of a crypt, three times a visit, and the loop check saw nothing). */
+export const CIRCLE_ROOMS_MIN = 3, CIRCLE_ROOMS_MAX = 6, CIRCLE_ROUNDS = 3;
 export const TAP_SPAN = 60;
 export const TAP_MIN = 12;
 /** Taps that are fine to repeat (resting and waiting out a watch). */
@@ -95,6 +98,23 @@ export function checkRun(turns: Turn[]): Finding[] {
       out.push({ kind: 'loop', from: turns[i]!.n, to: turns[j - 1]!.n, count: moves(i, j), what: 'walked between ' + rooms(i, j).size + ' rooms: ' + [...rooms(i, j)].join(' / ') });
       i = j;
     } else i++;
+  }
+  // circles: a round of three to six rooms walked again and again (each turn's room the one a round before), shorter than
+  // a loop's window, so a few times round on a visit is still seen; a stretch inside a loop already found is left out
+  const inLoop = (n: number) => out.some((x) => x.kind === 'loop' && x.from <= n && n <= x.to);
+  for (let k = 0; k < turns.length;) {
+    let best: { p: number; end: number } | undefined;
+    for (let p = CIRCLE_ROOMS_MIN; p <= CIRCLE_ROOMS_MAX; p++) {
+      if (k + p >= turns.length || new Set(turns.slice(k, k + p).map((t) => t.at)).size !== p) continue;
+      let j = k + p;
+      while (j < turns.length && turns[j]!.at === turns[j - p]!.at) j++;
+      if (j - k >= p * CIRCLE_ROUNDS && (!best || j > best.end)) best = { p, end: j };
+    }
+    if (best && !inLoop(turns[k]!.n)) {
+      const round = turns.slice(k, k + best.p);
+      out.push({ kind: 'circle', from: turns[k]!.n, to: turns[best.end - 1]!.n, count: Math.floor((best.end - k) / best.p), what: 'round ' + best.p + ' rooms: ' + round.map((t) => t.at).join(' / ') + ' (' + round.map((t) => t.cmd).join(', ') + ')' });
+      k = best.end;
+    } else k++;
   }
   // ping-pong: A, B, A, B ... between two rooms
   for (let k = 2; k < turns.length;) {
@@ -173,8 +193,8 @@ export function journeys(turns: Turn[]): { trips: number; long: number; stops: n
 
 /** The findings as a short markdown report, biggest first within each kind. */
 export function report(name: string, turns: Turn[], f: Finding[], folded?: string): string {
-  const kinds: Finding['kind'][] = ['loop', 'ping-pong', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
-  const lost = f.filter((x) => x.kind === 'loop').reduce((s, x) => s + x.to - x.from + 1, 0);
+  const kinds: Finding['kind'][] = ['loop', 'circle', 'ping-pong', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
+  const lost = f.filter((x) => x.kind === 'loop' || x.kind === 'circle').reduce((s, x) => s + x.to - x.from + 1, 0);
   const out = ['# Automatic checks: ' + name, '', turns.length + ' turns. Turns spent in loops: ' + lost + '.', ''];
   const c = choice(turns);
   out.push('## choice', '', 'Turns offering two or more real options (different taps that are not moves): ' + c.choices + ' of ' + c.turns + ' (' + Math.round(c.score * 1000) / 10 + '%).', '');
@@ -187,7 +207,7 @@ export function report(name: string, turns: Turn[], f: Finding[], folded?: strin
     out.push('');
   }
   for (const k of kinds) {
-    const of = f.filter((x) => x.kind === k).sort((a, b) => (k === 'loop' || k === 'ping-pong' ? (b.to - b.from) - (a.to - a.from) : b.count - a.count));
+    const of = f.filter((x) => x.kind === k).sort((a, b) => (k === 'loop' || k === 'circle' || k === 'ping-pong' ? (b.to - b.from) - (a.to - a.from) : b.count - a.count));
     out.push('## ' + k + ' (' + of.length + ')', '');
     for (const x of of.slice(0, 20)) out.push('- turns ' + x.from + (x.to !== x.from ? '-' + x.to : '') + ', ' + x.count + ' times: ' + x.what.slice(0, 220));
     if (of.length > 20) out.push('- and ' + (of.length - 20) + ' more');

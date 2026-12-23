@@ -20,6 +20,24 @@ describe('automatic checks over a recorded run', () => {
     expect(f.some((x) => x.kind === 'ping-pong' && x.count >= 10)).toBe(true);
   });
 
+  it('finds a short circle round four rooms, walked three times on a visit (#179)', () => {
+    const rooms = ['0,0,-1', '-1,0,-1', '-1,1,-1', '0,1,-1'], dirs = ['go west', 'go north', 'go east', 'go south'], turns: [string, string, string[]][] = [];
+    for (let v = 0; v < 3; v++) {
+      for (let i = 0; i < 12; i++) turns.push([dirs[i % 4]!, rooms[i % 4]!, []]);
+      for (let i = 0; i < 20; i++) turns.push(['go east', (10 + v * 30 + i) + ',0,0', []]);
+    }
+    const t = parseRun(tx(turns)), f = checkRun(t);
+    const c = f.filter((x) => x.kind === 'circle');
+    expect(c.length).toBe(3);
+    expect(c[0]).toMatchObject({ from: 1, to: 12, count: 3 });
+    expect(c[0]!.what).toContain('round 4 rooms');
+    expect(f.some((x) => x.kind === 'loop')).toBe(false);
+    expect(report('test', t, f)).toContain('Turns spent in loops: 36.');
+    // twice round is not yet a circle, and a walk that only goes on is none
+    const twice = checkRun(parseRun(tx(turns.slice(0, 8).concat(turns.slice(12, 32)))));
+    expect(twice.some((x) => x.kind === 'circle')).toBe(false);
+  });
+
   it('finds repeated taps, doubled lines, clashing advice and a hint that taps the wrong way', () => {
     const turns: [string, string, string[]][] = [];
     for (let i = 0; i < TAP_MIN + 2; i++) turns.push(['buy bread', i + ',0,0', ['Nobody will trade with you.']]);
