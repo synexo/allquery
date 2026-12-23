@@ -24,10 +24,11 @@ import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
 import type { Creature } from '../engine/creatures.js';
+import type { KindDef } from '../engine/types.js';
 import { BRIEF_TURNS, BRIEF_V, moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
-import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
+import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
 import { realMsFor } from '../engine/clock.js';
 import { fill, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
@@ -571,6 +572,64 @@ buyHooks.push({
     if (c.version >= NEXT_V) { const tally = (c.player.tally ??= {}); if (c.player.turn - (tally.rideWares ?? -Infinity) < 50) return []; tally.rideWares = c.player.turn; }
     return [{ t: 'dim', s: 'In town you could also buy ' + list(ts.map((T) => an(T.id) + ' (' + money(T.price, cur) + ')')) + '.' }];
   },
+});
+/** Version 48 (#146): a town that sells a vehicle that burns fuel sells its fuel too; round 18 bought a steam carriage
+ * and found no fuel anywhere. The fuel is the first portable kind (by id) with the first tag the vehicle feeds on, in its
+ * own order (coal for a steam carriage, a power cell for a hoverbike), never a lamp, a book or anything magic. */
+export const FUEL_V = 48;
+const FUEL_TAGS = ['fuelled', 'charged', 'fuel'], NOT_FUEL = ['magic', 'light-source', 'readable', 'artifact', 'unique', 'quest'];
+export function fuelFor(c: GameContext, T: TransportDef): KindDef | undefined {
+  if (!T.max || !T.cost) return undefined;
+  const ks = c.registry.at<KindDef>('kinds', c.version).filter((K) => K.portable && !(K.tags ?? []).some((t) => NOT_FUEL.includes(t)));
+  for (const t of T.feeds) {
+    if (!FUEL_TAGS.includes(t)) continue;
+    const k = ks.filter((K) => (K.tags ?? []).includes(t)).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))[0];
+    if (k) return k;
+  }
+  return undefined;
+}
+/** Fuel sold in this town: for the vehicles sold here and the one ridden, with its price. */
+function fuelsHere(c: GameContext): { K: KindDef; price: number }[] {
+  if (c.version < FUEL_V) return [];
+  const sold = forSale(c);
+  if (!sold.length) return [];
+  const r = riding(c), out: { K: KindDef; price: number }[] = [];
+  for (const T of [...(r ? [r.T] : []), ...sold]) {
+    const K = fuelFor(c, T);
+    if (K && !out.some((x) => x.K.id === K.id)) out.push({ K, price: Math.max(2, Math.round(worth(c.registry, K, K.tags ?? []) * 3 / 2)) });
+  }
+  return out;
+}
+buyHooks.push({
+  buy(c, words) {
+    const f = fuelsHere(c).find((x) => x.K.id === words.join(' ') || words.every((w) => x.K.id.split(/[\s-]+/).some((p) => p.startsWith(w))));
+    if (!f) return null;
+    const cur = localCurrency(c);
+    if (!pay(c, playerAccount(c.player.id), 'sink:property', f.price, cur, 'fuel ' + f.K.id)) return say(an(f.K.id) + ' costs ' + money(f.price, cur) + '. You don\'t have enough.');
+    const n = (c.player.tally?.fuels ?? 0) + 1;
+    (c.player.tally ??= {}).fuels = n;
+    const id = 'fuel:' + c.player.id + ':' + n;
+    c.record({ op: 'spawn', id, kind: f.K.id, at: c.key(), v: c.version, source: 'stable' });
+    c.transfer(id, c.key(), c.invKey);
+    c.player.last = id;
+    const r = riding(c);
+    return [{ t: 'text', s: 'You pay ' + money(f.price, cur) + ' for ' + an(f.K.id) + '.' }, ...(r && fuelFor(c, r.T)?.id === f.K.id ? [{ t: 'suggest' as const, s: 'You could try: refuel.', opts: ['refuel'] }] : [])];
+  },
+  wares(c) {
+    const fs = fuelsHere(c);
+    if (!fs.length || (c.player.tally?.rideWares ?? -Infinity) !== c.player.turn) return [];
+    const cur = localCurrency(c);
+    return [{ t: 'dim', s: 'The stable sells fuel too: ' + list(fs.map((f) => an(f.K.id) + ' (' + money(f.price, cur) + ')')) + '.' }];
+  },
+});
+// riding a vehicle that is running low, with nothing carried to feed it, in a town that sells its fuel: buy some
+nextHooks.push((c) => {
+  if (c.version < FUEL_V) return null;
+  const r = riding(c);
+  if (!r || r.o.tags.includes('mount') || !r.T.max || fuelOf(c, r.o, r.T) * 2 > r.T.max || c.inventory().some((o) => r.T.feeds.some((t) => o.tags.includes(t)))) return null;
+  const K = fuelFor(c, r.T), f = K && fuelsHere(c).find((x) => x.K.id === K.id);
+  if (!f || worthIn(c, playerAccount(c.player.id), localCurrency(c)) < f.price) return null;
+  return { cmd: 'buy ' + f.K.id, note: 'it costs ' + money(f.price, localCurrency(c)), say: 'The ' + r.o.name + ' is running low, and the stable here sells fuel for it. You could try: buy ' + f.K.id + '.' };
 });
 moveHooks.exit.unshift((c, d, e) => (v5(c) ? crossing(c, d, e) : null));
 moveHooks.after.push((c) => (v5(c) ? after(c) : []));

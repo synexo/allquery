@@ -1281,6 +1281,10 @@ Read it all before changing anything. When you learn something the next session 
   (`player.trail`), so coming and going the same day is never fined.
 - **Stranded vehicles** (`LEAVE_V`, systems/transport.ts): riding a vehicle that is broken or out of fuel with none carried,
   `travel` leaves it where it stands and walks on (`ride.leave`); never a mount.
+- **Fuel for sale** (`FUEL_V`, `fuelFor` in systems/transport.ts): a town that sells a vehicle that burns fuel sells its fuel
+  at the stable (a `buyHooks` entry), the first kind with the first tag the vehicle feeds on, never magic or a lamp; riding
+  one at half fuel or less with nothing to feed it, a `nextHooks` entry offers to buy it. A new fuelled vehicle needs a
+  fuel kind among its `feeds`.
 
 ## How the world works (generator v48: the nearest job about to run out)
 
