@@ -36,7 +36,7 @@ import { draw, int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, MIDDLE_TURNS, aimHooks, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
-import { followHooks, walkHooks } from '../engine/game.js';
+import { followHooks, walkHooks, wayFor } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
 import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, TALES_V, singable, songAt, songBegins } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
@@ -44,7 +44,8 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
-import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
+import { needOf, needNear, DEED_FORMS, climbed, backToRealm } from './quests.js';
+import { roleHere } from './events.js';
 import { forSale, WALK_REACH } from './transport.js';
 import { plan } from './craft.js';
 import type { RecipeDef } from '../engine/types.js';
@@ -1124,13 +1125,68 @@ export function driftOffer(c: GameContext): Offer | null {
   if (t - p.from < DRIFT_TURNS) return null;
   // pressed enough in this drift: quiet for a while, then a fresh drift is counted from here
   if (p.n >= PRESS_MAX) { p.from = t; p.n = 0; return null; }
-  const o = OFFERS[id](c);
+  // version 49 (#319 step 2): with nothing the destiny itself can offer now, a set piece near that serves it
+  const o = OFFERS[id](c) ?? (c.version >= PIECE_V ? pieceFor(c, id) : null);
   if (!o || o.note || /^(?:attack|hunt)\b/.test(o.cmd)) return null;
   p.n++;
   const lead = p.n === 1 ? 'It has been a while since anything brought you nearer to your aim, to ' + stepsFor(c.version)[id].goal + '. ' : '';
   return { ...o, say: lead + (o.say ?? 'You could try: ' + o.cmd + '.') };
 }
 aimHooks.push(driftOffer);
+
+/** Version 49 (round 28, #319, step 2): beats that act. The beat (every BEAT_TURNS quiet turns) no longer only speaks of
+ * the aim: for power and renown, on its turn it offers one set piece the world already has here or near, before walks
+ * elsewhere. A world event's role here comes first (relief, the sick, a feast); then, with no job open, someone near with
+ * work (`needNear`): the beat points the player to them (`player.aim`, as someone who points the way does, so the way
+ * stays shown and a walk can reach them), said with what the work brings the aim (service, a tale told). A
+ * drift whose destiny has nothing to offer falls back on the same piece. Everything offered is open to anyone who comes
+ * by: nothing is made for the chooser. */
+export const PIECE_V = 49;
+// (only for the aims a set piece brings nearer: help told of, and service a court counts. A role or a job only delayed
+// skill's trade and wealth's purchases in 1,000-turn runs, and wealth's jobs are offered already, as work that pays)
+const PIECE_WHY: Partial<Record<DestinyId, string>> = { power: 'beat.piece.power', renown: 'beat.piece.renown' };
+const pieceKey = (a: Actor) => a.id.slice('actor@'.length);
+/** Someone near with work that would bring the aim nearer, if the player is free to take it on. Reads only. */
+function workNear(c: GameContext, id: DestinyId) {
+  if (!PIECE_WHY[id] || (c.player.quests ?? []).some((q) => q.state === 'open')) return null;
+  const n = needNear(c, c.key());
+  return n && pieceKey(n.a) !== c.key() ? n : null;
+}
+export function pieceFor(c: GameContext, id: DestinyId): Offer | null {
+  if (c.version < PIECE_V || !PIECE_WHY[id] || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
+  const r = roleHere(c);
+  if (r) return { cmd: 'lend a hand', say: phraseOf(c, 'role.' + r.kind + '.offer', { what: r.what, town: r.town }) + ' You could try: lend a hand.' };
+  const n = workNear(c, id);
+  if (!n) return null;
+  const at = pieceKey(n.a), [x, y] = at.split(',').map(Number) as [number, number], [hx, hy, hz] = c.pos();
+  const why = phraseOf(c, PIECE_WHY[id]!, { who: n.name.split(/[ ,]/)[0]! });
+  // pointed to them by the beat: one journey there, where a walk can find its way
+  const aim = c.player.aim, label = aim?.name.split(' ')[0];
+  if (aim?.at === at && label && Math.max(Math.abs(x - hx), Math.abs(y - hy)) >= 3 && wayFor(c.version, c.world, hx, hy, hz, x, y)) {
+    const cmd = 'travel to ' + label.toLowerCase();
+    return { cmd, about: 'person:' + n.a.id, to: n.name, say: why + ' You could try: ' + cmd + '.' };
+  }
+  const t = offerToward(c, { id: 'person:' + n.a.id, name: n.name, x, y, type: 'person' }, why);
+  // a step when they are close (never a room at a time toward someone far off)
+  return t && /^go /.test(t.cmd) && Math.abs(x - hx) + Math.abs(y - hy) >= 3 ? null : t;
+}
+/** The beat points the way to someone near with work (it writes, as being told the way does). */
+function pointPiece(c: GameContext, id: DestinyId): void {
+  if (c.version < PIECE_V || (c.player.turn ?? 0) < MIDDLE_TURNS || c.pos()[2] !== 0 || c.lightHere() === 'dark' || roleHere(c)) return;
+  const n = workNear(c, id);
+  if (n) c.player.aim = { name: n.name + ' the ' + n.a.role, at: pieceKey(n.a) };
+}
+/** On the beat's own turn, its set piece. */
+export function beatPiece(c: GameContext): Offer | null {
+  // (not in the opening, which the guide leads)
+  if (!on(c) || c.version < PIECE_V || (c.player.turn ?? 0) < MIDDLE_TURNS) return null;
+  const s = me(c) as DestinyState & { beat?: number }, id = aimOf(c);
+  if (!id || s.reached?.[id] !== undefined || s.beat !== c.player.turn) return null;
+  const b = c.player.body;
+  if (b && (b.hp * 3 < limits(c).hp * 2 || playerIllness(c))) return null;
+  return pieceFor(c, id);
+}
+aimHooks.push(beatPiece);
 
 nextHooks.unshift((c) => {
   if (!on(c)) return null;
@@ -1224,6 +1280,9 @@ function beat(c: GameContext): Line[] {
   const b = c.player.body;
   if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70)) return [];
   s.beat = t; s.beats = (s.beats ?? 0) + 1;
+  // version 49 (#319 step 2): and the beat acts: someone near with work that serves the aim is pointed to
+  const hurt = !!b && (b.hp * 3 < limits(c).hp * 2 || !!playerIllness(c));
+  if (!hurt) pointPiece(c, id);
   const a = c.actorHere(), wed = (c.player as { household?: Household }).household?.spouse;
   const what = wordOf(c, id, next) + nextAsk(c, id);
   const pick = (k: string, fill: Record<string, string>) => {

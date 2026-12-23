@@ -1419,6 +1419,11 @@ Read it all before changing anything. When you learn something the next session 
   It presses `PRESS_MAX` times a drift at most. The model is RimWorld's storyteller (Joseph): the director chooses what
   happens when, from what the generators already make. Further steps are planned on #319; measure each with 1,000-turn
   playtests of every destiny, by the longest stretch with no step.
+- **Beats that act** (`PIECE_V`, `pieceFor`, `beatPiece`, packs/text/beats-v49.json): on a beat's turn, and in a drift
+  whose destiny offers nothing, power and renown are offered one set piece the world already has: a world event's role
+  here (`roleHere`), else with no job open someone near with work, pointed to as `player.aim` (the beat writes it in the
+  tick; offers only read). A piece only delayed skill and wealth in playtests, so they get none. A new kind of set piece
+  goes in `pieceFor`, open to anyone, never made for the chooser. Hook offers never step a way that refused (`SHUT_ALL_V`).
 
 ## Adventurers and watch mode (no new generator version)
 

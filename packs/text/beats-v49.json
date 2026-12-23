@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 49,
+  "description": "Version 49 (round 28 #319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work).",
+  "entries": [
+    {
+      "id": "beat.piece.power",
+      "options": [
+        "{who} has trouble nearby, and help given to a realm's people is service its court counts."
+      ]
+    },
+    {
+      "id": "beat.piece.renown",
+      "options": [
+        "{who} has trouble nearby, and help like that is the kind of thing people tell of."
+      ]
+    }
+  ]
+}
