@@ -236,3 +236,19 @@ describe('version 47 (#222): setbacks drawn from the world', () => {
     expect(again).not.toMatch(/has come to/);
   });
 });
+
+describe('version 47 (#212): the price of a house is kept for it', () => {
+  it('a wealth destiny with no home yet keeps a house\'s price from buy taps; others keep nothing', async () => {
+    const { keepCoin, KEEP_COIN_V } = await import('../systems/town.js');
+    expect(KEEP_COIN_V).toBe(47);
+    const { game } = newGame('d47-keep');
+    play(game, ['look', 'hints off']);
+    const c = ctx(game);
+    if (c.version < KEEP_COIN_V) return;
+    expect(keepCoin(c)).toBe(0);
+    play(game, ['destiny wealth']);
+    expect(keepCoin(c)).toBe(120);
+    play(game, ['destiny renown']);
+    expect(keepCoin(c)).toBe(0);
+  });
+});

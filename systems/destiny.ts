@@ -42,7 +42,7 @@ import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, songAt } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V } from './lore.js';
-import { teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
+import { keepCoinHooks, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, type JobDef } from './society.js';
 import { needOf, DEED_FORMS, climbed, backToRealm } from './quests.js';
 import { forSale, WALK_REACH } from './transport.js';
@@ -756,6 +756,20 @@ function towardHouse(c: GameContext, why: string): Offer | null {
   }
   return best ? offerToward(c, { id: 'house:' + best.cx + ',' + best.cy, name: 'an empty house', x: best.cx, y: best.cy, type: 'house' }, why) : null;
 }
+/** Version 47 (#212): the nearest town seen, within a walk's reach, with an empty house nobody owns, as a journey. Reads
+ * only towns' own rooms, which seeing them drew. */
+function houseTown(c: GameContext): Offer | null {
+  for (const { e, s } of knownTowns(c).filter((t) => c.player.seen[t.e.x + ',' + t.e.y + ',0']).sort((a, b) => a.e.d - b.e.d)) {
+    const free = s.cells.some((cell) => c.roomThings(cell + ',0').some((o) => o.kind === 'empty house' && !c.store.prop(o.id, 'owner')));
+    if (!free) continue;
+    const cmd = 'travel to ' + e.name.toLowerCase();
+    return { cmd, keep: true, say: 'You could buy a house of your own now: ' + e.name + ' has one standing empty. You could try: ' + cmd + '.' };
+  }
+  return null;
+}
+// a wealth destiny with no home yet keeps the price of a house (taps to buy other things leave it alone)
+keepCoinHooks.push((c) => (c.version >= HOME_FIRST_V && on(c) && aimOf(c) === 'wealth' && me(c).marks.wealth?.home === undefined && me(c).reached?.wealth === undefined ? HOUSE_PRICE : 0));
+
 /** Version 36: a bounty as a way to wealth: collect one that is owed, go after one you were told of while the
  * fight is fair, back to whoever pays it once it is dead, or ask a poster here what this week's is. */
 function bountyWay(c: GameContext): Offer | null {
@@ -836,7 +850,13 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
     if (m.home === undefined && f >= HOUSE_PRICE && c.roomThings(c.key()).some((o) => o.kind === 'empty house') && !c.store.prop(c.roomThings(c.key()).find((o) => o.kind === 'empty house')!.id, 'owner')) {
       return { cmd: 'buy house', note: 'it costs ' + HOUSE_PRICE, keep: true, say: 'This house stands empty, and you can afford it. You could try: buy house.' };
     }
-    if (m.home === undefined && f >= HOUSE_PRICE) { const h = towardHouse(c, 'You could buy a house of your own now.'); if (h) return h; }
+    if (m.home === undefined && f >= HOUSE_PRICE) {
+      const h = towardHouse(c, 'You could buy a house of your own now.');
+      // version 47 (#212): the way to the house is kept, so a sight or a find doesn't take the purse elsewhere, and with
+      // no empty house in this town, the journey to the nearest town seen that has one
+      if (h) return c.version >= HOME_FIRST_V ? { ...h, keep: true } : h;
+      if (c.version >= HOME_FIRST_V) { const t = houseTown(c); if (t) return t; }
+    }
     // version 47: how far the purse is from a house, while one is still to come
     const saving = c.version >= HOME_FIRST_V && m.home === undefined && f < HOUSE_PRICE ? ' You have ' + f + ' of the ' + HOUSE_PRICE + ' a house costs.' : '';
     return bountyWay(c) ?? workHere(c, 'A day\'s wage adds up.' + saving) ?? toEmployer(c) ?? toTown(c, 'There is paid work in town.' + saving);
