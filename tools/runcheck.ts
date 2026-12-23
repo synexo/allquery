@@ -18,11 +18,16 @@
  */
 
 export interface Turn { n: number; cmd: string; at: string; lines: string[] }
-export interface Finding { kind: 'loop' | 'circle' | 'ping-pong' | 'repeated tap' | 'doubled line' | 'frequent line' | 'clashing advice' | 'wrong direction'; from: number; to: number; count: number; what: string }
+export interface Finding { kind: 'loop' | 'circle' | 'ping-pong' | 'back again' | 'repeated tap' | 'doubled line' | 'frequent line' | 'clashing advice' | 'wrong direction'; from: number; to: number; count: number; what: string }
 
 export const LOOP_TURNS = 30;
 export const LOOP_ROOMS = 4;
-export const PING_MIN = 10;
+/** Issue #299: steps between the same two rooms, PING_STEPS or more within PING_SPAN turns, even with a talk or a look
+ * between them (a strict A, B, A, B of ten turns missed six steps between two rooms, and eight with talks between). */
+export const PING_STEPS = 6, PING_SPAN = 20;
+/** Issue #299: the same journey ending in the same room BACK_MIN times within BACK_SPAN turns, having gone elsewhere
+ * between (a journey to a job's place, a wait, a journey away, and back again). */
+export const BACK_MIN = 4, BACK_SPAN = 60;
 /** A circle: the same round of CIRCLE_ROOMS_MIN to CIRCLE_ROOMS_MAX rooms walked CIRCLE_ROUNDS times running (#179: west,
  * north, south, east round four rooms of a crypt, three times a visit, and the loop check saw nothing). */
 export const CIRCLE_ROOMS_MIN = 3, CIRCLE_ROOMS_MAX = 6, CIRCLE_ROUNDS = 3;
@@ -116,12 +121,44 @@ export function checkRun(turns: Turn[]): Finding[] {
       k = best.end;
     } else k++;
   }
-  // ping-pong: A, B, A, B ... between two rooms
-  for (let k = 2; k < turns.length;) {
-    let j = k;
-    while (j < turns.length && turns[j]!.at === turns[j - 2]!.at && turns[j]!.at !== turns[j - 1]!.at) j++;
-    if (j - k + 2 >= PING_MIN) out.push({ kind: 'ping-pong', from: turns[k - 2]!.n, to: turns[j - 1]!.n, count: j - k + 2, what: 'back and forth: ' + turns[k - 2]!.at + ' / ' + turns[k - 1]!.at + ' (' + turns[k - 2]!.cmd + ', ' + turns[k - 1]!.cmd + ')' });
-    k = Math.max(j, k + 1);
+  // ping-pong: steps between the same two rooms again and again, whatever is done in either room between them
+  const steps = new Map<string, number[]>();
+  for (let k = 1; k < turns.length; k++) {
+    const a = turns[k - 1]!.at, b = turns[k]!.at;
+    // single steps only: a journey there and back again is 'back again'
+    const pa = a.split(',').map(Number), pb = b.split(',').map(Number);
+    if (a === b || pa.reduce((n, x, i) => n + Math.abs(x - pb[i]!), 0) !== 1) continue;
+    const pair = a < b ? a + ' / ' + b : b + ' / ' + a;
+    (steps.get(pair) ?? steps.set(pair, []).get(pair)!).push(k);
+  }
+  for (const [pair, ks] of steps) {
+    for (let i = 0; i < ks.length;) {
+      let e = i;
+      // a stretch: each step within PING_SPAN turns of the step PING_STEPS - 1 before it
+      while (e + 1 < ks.length && ks[e + 1]! - ks[Math.max(i, e + 2 - PING_STEPS)]! < PING_SPAN) e++;
+      if (e - i + 1 >= PING_STEPS && ks[i + PING_STEPS - 1]! - ks[i]! < PING_SPAN) {
+        const first = turns[ks[i]! - 1]!, last = turns[ks[e]!]!;
+        out.push({ kind: 'ping-pong', from: first.n, to: last.n, count: e - i + 1, what: 'back and forth: ' + pair + ' (' + turns[ks[i]!]!.cmd + ', ' + turns[ks[i + 1]!]!.cmd + ')' });
+        i = e + 1;
+      } else i++;
+    }
+  }
+  // back again: one journey ending in the same room again and again, with time spent elsewhere between
+  const ends = new Map<string, number[]>();
+  for (let k = 1; k < turns.length; k++) {
+    const t = turns[k]!;
+    if (!/^travel\b/.test(t.cmd) || t.at === turns[k - 1]!.at) continue;
+    const key = t.cmd + ' @' + t.at;
+    (ends.get(key) ?? ends.set(key, []).get(key)!).push(k);
+  }
+  for (const [key, ks] of ends) {
+    for (let i = 0; i + BACK_MIN - 1 < ks.length;) {
+      if (ks[i + BACK_MIN - 1]! - ks[i]! >= BACK_SPAN) { i++; continue; }
+      let e = i + BACK_MIN - 1;
+      while (e + 1 < ks.length && ks[e + 1]! - ks[e + 2 - BACK_MIN]! < BACK_SPAN) e++;
+      out.push({ kind: 'back again', from: turns[ks[i]!]!.n, to: turns[ks[e]!]!.n, count: e - i + 1, what: key });
+      i = e + 1;
+    }
   }
   // repeated taps: one command TAP_MIN times or more within TAP_SPAN turns
   const seen = new Map<string, number>();
@@ -193,7 +230,7 @@ export function journeys(turns: Turn[]): { trips: number; long: number; stops: n
 
 /** The findings as a short markdown report, biggest first within each kind. */
 export function report(name: string, turns: Turn[], f: Finding[], folded?: string): string {
-  const kinds: Finding['kind'][] = ['loop', 'circle', 'ping-pong', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
+  const kinds: Finding['kind'][] = ['loop', 'circle', 'ping-pong', 'back again', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
   const lost = f.filter((x) => x.kind === 'loop' || x.kind === 'circle').reduce((s, x) => s + x.to - x.from + 1, 0);
   const out = ['# Automatic checks: ' + name, '', turns.length + ' turns. Turns spent in loops: ' + lost + '.', ''];
   const c = choice(turns);
@@ -207,7 +244,7 @@ export function report(name: string, turns: Turn[], f: Finding[], folded?: strin
     out.push('');
   }
   for (const k of kinds) {
-    const of = f.filter((x) => x.kind === k).sort((a, b) => (k === 'loop' || k === 'circle' || k === 'ping-pong' ? (b.to - b.from) - (a.to - a.from) : b.count - a.count));
+    const of = f.filter((x) => x.kind === k).sort((a, b) => (k === 'loop' || k === 'circle' || k === 'ping-pong' || k === 'back again' ? (b.to - b.from) - (a.to - a.from) : b.count - a.count));
     out.push('## ' + k + ' (' + of.length + ')', '');
     for (const x of of.slice(0, 20)) out.push('- turns ' + x.from + (x.to !== x.from ? '-' + x.to : '') + ', ' + x.count + ' times: ' + x.what.slice(0, 220));
     if (of.length > 20) out.push('- and ' + (of.length - 20) + ' more');

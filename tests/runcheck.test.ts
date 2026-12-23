@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkRun, choice, folds, parseRun, report, LOOP_TURNS, TAP_MIN } from '../tools/runcheck.js';
+import { checkRun, choice, folds, parseRun, report, BACK_MIN, LOOP_TURNS, PING_STEPS, TAP_MIN } from '../tools/runcheck.js';
 
 /** A transcript made of turns: [command, room, lines]. */
 const tx = (turns: [string, string, string[]][]) => turns.map(([c, at, ls], i) => ['', '[' + (i + 1) + '] > ' + c + '  @' + at, ...ls].join('\n')).join('\n');
@@ -18,6 +18,23 @@ describe('automatic checks over a recorded run', () => {
     const f = checkRun(parseRun(tx(turns)));
     expect(f.some((x) => x.kind === 'loop' && x.from === 1)).toBe(true);
     expect(f.some((x) => x.kind === 'ping-pong' && x.count >= 10)).toBe(true);
+  });
+
+  it('finds steps back and forth with a talk between, and one journey back to the same room again and again (#299)', () => {
+    const turns: [string, string, string[]][] = [['look', '0,0,0', []]];
+    for (let i = 0; i < 4; i++) turns.push(['go north', '0,1,0', []], ['talk to mira', '0,1,0', []], ['go south', '0,0,0', []]);
+    for (let i = 0; i < 20; i++) turns.push(['go east', (i + 1) + ',0,0', []]);
+    for (let i = 0; i < BACK_MIN; i++) turns.push(['travel to the lair', '30,0,0', []], ['wait', '30,0,0', []], ['travel to hochiton', '35,0,0', []]);
+    const f = checkRun(parseRun(tx(turns)));
+    const p = f.filter((x) => x.kind === 'ping-pong');
+    expect(p.length).toBe(1);
+    expect(p[0]!.count).toBeGreaterThanOrEqual(PING_STEPS);
+    expect(f.find((x) => x.kind === 'back again')).toMatchObject({ count: BACK_MIN, what: 'travel to the lair @30,0,0' });
+    // there and back once, or a few steps apart and then on, is neither
+    const once: [string, string, string[]][] = [['look', '0,0,0', []], ['go north', '0,1,0', []], ['go south', '0,0,0', []], ['go north', '0,1,0', []]];
+    for (let i = 0; i < 30; i++) once.push(['go east', (i + 1) + ',1,0', []]);
+    once.push(['travel to the lair', '30,0,0', []], ['travel to hochiton', '35,0,0', []], ['travel to the lair', '30,0,0', []]);
+    expect(checkRun(parseRun(tx(once))).filter((x) => x.kind === 'ping-pong' || x.kind === 'back again')).toEqual([]);
   });
 
   it('finds a short circle round four rooms, walked three times on a visit (#179)', () => {
