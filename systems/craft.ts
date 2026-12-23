@@ -20,6 +20,7 @@ import { check, practise, skillLevel } from '../engine/body.js';
 import { QUALITY_V, qualityOf } from '../engine/quality.js';
 import { list } from '../engine/text.js';
 import { v3 } from './survival.js';
+import { spare } from '../engine/next.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
@@ -54,8 +55,10 @@ function wantedMany(tags: readonly string[], n: number): string {
 }
 
 /** What a recipe would use from what you carry, and what it still lacks. */
+/** Version 48 (#163): making never uses up a thing a job waits for (`spare`, as eating and selling do). */
+export const SPARE_MAKE_V = 48;
 export function plan(c: GameContext, R: RecipeDef): Plan {
-  const inv = c.inventory().filter((o) => c.player.equipped?.wield !== o.id && !(c.player.equipped?.worn ?? []).includes(o.id));
+  const inv = c.inventory().filter((o) => c.player.equipped?.wield !== o.id && !(c.player.equipped?.worn ?? []).includes(o.id) && (c.version < SPARE_MAKE_V || spare(c, o)));
   const used = new Set<string>();
   const inputs: Thing[] = [];
   const missing: string[] = [];
