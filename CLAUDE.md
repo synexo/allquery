@@ -1279,6 +1279,8 @@ Read it all before changing anything. When you learn something the next session 
   A creature that falls on you unprovoked is held there for the fight (`engage`, `HOLD_V`).
 - **The weapon law** (`SLING_V`, systems/society.ts): the weapon is slung each time you come into town from outside it
   (`player.trail`), so coming and going the same day is never fined.
+- **Stranded vehicles** (`LEAVE_V`, systems/transport.ts): riding a vehicle that is broken or out of fuel with none carried,
+  `travel` leaves it where it stands and walks on (`ride.leave`); never a mount.
 
 ## How the world works (generator v48: the nearest job about to run out)
 
@@ -1563,6 +1565,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
+| A vehicle that can go no further is left, travel goes on foot | `tests/leave48.test.ts` | you change what travel does with a broken or empty vehicle |
 | No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard48.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
 | Riding to a trouble, a quarry or a person | `tests/ride47.test.ts` | you change what travel does while riding |
 | A place's line said on coming into the area, not every step (version 47) | `tests/place47.test.ts` | you add a system line that is true of a whole area |
