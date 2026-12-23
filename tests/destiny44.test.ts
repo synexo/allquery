@@ -86,7 +86,7 @@ describe('version 44: destinies you can follow', () => {
     const r = g.command('wait');
     expect(opts(r)).toContain(cmd);
     expect(text(r)).toMatch(new RegExp('The court of ' + R.name + ' can raise you now\\. It (?:sits in [^,]+, |lies )a (?:long|short) walk to the '));
-    expect(text(g.command(cmd))).toMatch(/You walk .* (?:and come to|on your way to) the court of/);
+    expect(text(g.command(cmd))).toMatch(/You walk .* (?:and come to|and come at last to|on your way to) the court of/);
     expect(me.court === undefined || (me.court.x === hx && me.court.y === hy)).toBe(true);
   });
 

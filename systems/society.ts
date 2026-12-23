@@ -40,7 +40,7 @@ import { recordDeed, rumoursAt, standings, standingWord, reputationIn } from '..
 import { rarityOf, rarityLine } from '../engine/rarity.js';
 import { bodyOf, type Art4 } from '../engine/art/scene.js';
 import { needOf } from './quests.js';
-import { call, dangerHooks, DIRE_V, holsterHooks, nextHooks, TRAVEL_V } from '../engine/next.js';
+import { call, dangerHooks, DIRE_V, earnHooks, EARN_V, holsterHooks, nextHooks, TRAVEL_V, walkable } from '../engine/next.js';
 import { h32 } from '../engine/hash.js';
 import { localCurrency } from '../engine/economy.js';
 
@@ -1015,3 +1015,42 @@ export const societySystem: System = {
 
 /** A sick person is caught up in the world's events (engine/tiers.ts). */
 tierHooks.push((c, a) => personIll(c, a) !== null);
+
+/** Version 47 (issue #213): a day's work going here, or someone in this town hiring now, is offered before a sight. */
+// (first of all the ways to earn: work here and now)
+earnHooks.unshift((c) => {
+  if (c.version < EARN_V || c.player.workedOn === today(c) || c.pos()[2] !== 0 || !here(c).on) return null;
+  const a = c.actorHere(), J = a?.person ? c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!)) : undefined;
+  if (!a || !J || whereabouts(c.registry, a.person!, c.phase()) !== 'work' || opinion(c, a.id) <= -25 || ensureLife(c).fatigue + J.fatigue > NEED_MAX) return null;
+  const ph = c.world.phrases('next.work')[0] ?? '{who} takes on hands by the day. You could try: work.';
+  return { cmd: 'work', say: ph.replace('{who}', a.name) };
+});
+earnHooks.push((c) => {
+  if (c.version < EARN_V || c.player.workedOn === today(c) || c.pos()[2] !== 0 || !here(c).on) return null;
+  const a = c.actorHere();
+  const way = hireWay(c, a ?? null), cmd = way?.opts?.[0];
+  return way && cmd && typeof way.s === 'string' ? { cmd, say: way.s } : null;
+});
+
+/** Version 47: out in the open, not worked today, the nearest town you know where someone hires by the day and is at work
+ * now, within a walk: a journey there before a sight. */
+earnHooks.push((c) => {
+  const [x, y, z] = c.pos();
+  if (c.version < EARN_V || c.player.workedOn === today(c) || z !== 0 || c.world.room(x, y, z).settlement) return null;
+  const jobs = c.registry.all<JobDef>('jobs');
+  const towns = c.world.places.near(x, y, 1).filter((e) => e.type === 'settlement' && e.d >= 2).sort((a, b) => a.d - b.d);
+  for (const e of towns) {
+    if (!walkable(c, e)) continue;
+    const st = c.world.places.settlementAt(e.x, e.y)?.s;
+    const hires = st?.cells.some((cell) => {
+      const [cx, cy] = cell.split(',').map(Number) as [number, number];
+      const a = c.world.room(cx, cy, 0).actor;
+      return !!a?.person && jobs.some((j) => j.people.includes(a.person!)) && whereabouts(c.registry, a.person, c.phase()) === 'work';
+    });
+    if (!hires) continue;
+    const cmd = 'travel to ' + e.name.toLowerCase();
+    const ph = c.world.phrases('next.work.town')[0] ?? 'There is work by the day in {town}. You could try: {cmd}.';
+    return { cmd, to: e.name, say: ph.replace('{town}', e.name).replace('{dir}', compass(e.x - x, e.y - y)).replace('{cmd}', cmd) };
+  }
+  return null;
+});

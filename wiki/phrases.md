@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 383 entries. [All kinds](README.md).
+Kind `phrases`: 387 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `phrases`: 383 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
+| `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
@@ -28,6 +29,7 @@ Kind `phrases`: 383 entries. [All kinds](README.md).
 | `packs/text/dialogue.json` | v2 | 20 | Dialogue grammar of generator version 2: what people say when asked about places, history and themselves. Slots in braces are filled from real facts. |
 | `packs/text/dire-v38.json` | v38 | 8 | Version 38 (round 14): ill and carrying what cures it, taking it is offered ({ill} is the illness, {cmd} the command); and in passing, the best weapon carried is wielded, armour worn, and useful things picked up ({it} is the thing); and provisions: a shop that sells something to drink or eat offers it for the road ({who} the seller, {it} the ware, {price} its price), and offers a drink to a parched player; and an empty flask is offered a fill where there is water; and beside something that would likely win a fight, stepping back out is offered ({it} the creature). |
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
+| `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
@@ -317,6 +319,7 @@ Kind `phrases`: 383 entries. [All kinds](README.md).
 | [next.below.stairs](phrases.md#next-below-stairs) |  | v45 |
 | [next.below.up](phrases.md#next-below-up) |  | v45 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
+| [next.job](phrases.md#next-job) |  | v47 |
 | [next.longest](phrases.md#next-longest) |  | v45 |
 | [next.or](phrases.md#next-or) |  | v45 |
 | [next.people](phrases.md#next-people) |  | v45 |
@@ -329,6 +332,8 @@ Kind `phrases`: 383 entries. [All kinds](README.md).
 | [next.town](phrases.md#next-town) |  | v33 |
 | [next.try](phrases.md#next-try) |  | v33 |
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
+| [next.work](phrases.md#next-work) |  | v47 |
+| [next.work.town](phrases.md#next-work-town) |  | v47 |
 | [note.brace](phrases.md#note-brace) |  | v47 |
 | [note.dodge](phrases.md#note-dodge) |  | v47 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
@@ -364,6 +369,7 @@ Kind `phrases`: 383 entries. [All kinds](README.md).
 | [rival.stronger](phrases.md#rival-stronger) |  | v47 |
 | [rival.weaker](phrases.md#rival-weaker) |  | v47 |
 | [route.round](phrases.md#route-round) |  | v45 |
+| [route.turn](phrases.md#route-turn) |  | v47 |
 | [route.why.hazard](phrases.md#route-why-hazard) |  | v45 |
 | [route.why.land](phrases.md#route-why-land) |  | v45 |
 | [rule.again](phrases.md#rule-again) |  | v44 |
@@ -2297,6 +2303,14 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: Without a light there is little to do down here but go back the way you came. You could try: {cmd}.
 
+<a id="next-job"></a>
+
+### next.job
+
+Since v47. Pack **core** (`packs/text/earn-v47.json`).
+
+- **options**: {who} has a job going nearby that would pay.
+
 <a id="next-longest"></a>
 
 ### next.longest
@@ -2392,6 +2406,22 @@ Since v33. Pack **core** (`packs/text/next-v33.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: You haven't been {dir} from here yet. You could try: {cmd}.
+
+<a id="next-work"></a>
+
+### next.work
+
+Since v47. Pack **core** (`packs/text/earn-v47.json`).
+
+- **options**: {who} takes on hands by the day, and you haven't worked today. You could try: work, for a day's wage.
+
+<a id="next-work-town"></a>
+
+### next.work.town
+
+Since v47. Pack **core** (`packs/text/earn-v47.json`).
+
+- **options**: There is work by the day in {town}, to the {dir}, and you haven't worked today. You could try: {cmd}.
 
 <a id="note-brace"></a>
 
@@ -2672,6 +2702,14 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v45. Pack **core** (`packs/text/route-v45.json`).
 
 - **options**: The way to {place} goes {step} from here, {why}.
+
+<a id="route-turn"></a>
+
+### route.turn
+
+Since v47. Pack **core** (`packs/text/aside-v47.json`).
+
+- **options**: , but the way there goes {dir} from here
 
 <a id="route-why-hazard"></a>
 

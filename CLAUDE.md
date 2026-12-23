@@ -1121,6 +1121,11 @@ Read it all before changing anything. When you learn something the next session 
 - **Shut ways** (`shutWay`): a way that refused a step from this room (`player.shut`) is offered by nothing from here:
   not a danger hook (a hazard's way out skips it and says which way won't let you through), not a system's line
   (`dropFailed`). A new way-finder that offers a first step should skip `shutWay` too.
+- **Stopped walks** (`player.stuck`, `STUCK_TURNS`): a `travel to` that stopped here for a creature ahead or the dark, or
+  went nowhere, counts as `failed` from this room for a while (after a stop for something ahead, every walk does), so
+  no walk is offered to stop on the same spot and the way round comes first.
+- **Walks that would stop at once** (`haltHooks`, `halts`): a `travel to` whose first step is into a creature the walk
+  stops for isn't offered at all (transport's hook, worked out once a turn). A hook must only read.
 
 ## How the world works (stage 47, generator v47: travel is a journey)
 
@@ -1137,6 +1142,43 @@ Read it all before changing anything. When you learn something the next session 
   big move not answered lands half again. A strike while it circles is open too. What was shown, the answer readied and
   an opening are the player's own in-fight state (`told`, `stance`, `opening`). The fight offer answers the move
   (`answerFor`). Nemesis rule 1 holds: nothing here reads a creature's past or changes another creature.
+
+## How the world works (generator v47: a place's line said once)
+
+- **Version gate**: `PLACE_V` (engine/game.ts); games at v47 or later. No pack of its own.
+- **Area lines** (`hush`, `echoed`): a system's words about the place (society, ecology and now powers) are said on a
+  look and on coming into the area; while they go on being true they stay quiet (each sighting renews them), and they
+  come again only after `AWAY_TURNS` without them. A look notes them as said. A new system whose `describe` or `present`
+  says something true of a whole area should join `ECHOED_47`.
+
+## How the world works (generator v47: earning before sights)
+
+- **Version gate**: `EARN_V` (engine/next.ts); games at v47 or later, in the middle game. The pack is three phrases
+  (packs/text/earn-v47.json).
+- **earnHooks** (engine/next.ts): after `nextHooks` and before anything to examine or a sight, a way to earn here and now:
+  a day's work with someone at work here (society, first), someone near with a job (quests, `needNear`), someone hiring in
+  this town (`hireWay`), or a known town within a walk where someone hires (society). A hook must only read. A new way
+  to earn that a player can walk to should get one.
+- **offerToward** says why when its step isn't the way the place lies (`roundWhy`). The sight is still looked for before
+  the earn hooks run, since looking teaches the player the place (the server's adventurer died far more without it).
+
+## How the world works (generator v47: steps that say so, words that agree)
+
+- **Version gate**: `MENU_V` (engine/next.ts) and `AGREE_V` (engine/game.ts); games at v47 or later. The pack is one
+  phrase (`route.turn`, packs/text/aside-v47.json).
+- **Menus tried and set aside (issue #219)**: other kinds of step beside the offer out of town, with a few words of what
+  each is for, made tap-only tests and the server's adventurer swing wildly (noting alternatives as offered changed the
+  next offers; adding them beside systems' own lines changed what the adventurer's brain read). Try again behind a
+  measured playtest, not with one more threshold.
+- **A trouble below whose way in is here** is offered `go down`, not a walk (systems/quests.ts).
+- **Turning aside** (`turnAside`, `route.turn`): a suggestion that says a place lies one way and taps a step another
+  way gets ", but the way there goes <dir> from here". The runcheck's wrong-direction check accepts that and a diagonal
+  that holds the step.
+- **Bought things** (`BOUGHT_V` in systems/town.ts): a thing whose id starts `buy:` (bought from a shop) is never the
+  sell offer.
+- **Agreements** (`AGREE_V`, `agree47` in engine/game.ts): plural and mass names after a or an become some (`PLURAL`,
+  `MASS`), a before a vowel becomes an, and suggestions are mended after `offerNext` too. Add a plural or mass word that
+  reads wrong to those lists.
 
 ## How the world works (generator v47: a captive held is a situation)
 
@@ -1478,6 +1520,10 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | At a watch's house the watch comes first, not another job's way (version 47) | `tests/watched47.test.ts` | you change what is offered at a job's house while other jobs are open |
 | The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
 | Riding to a trouble, a quarry or a person | `tests/ride47.test.ts` | you change what travel does while riding |
+| A place's line said on coming into the area, not every step (version 47) | `tests/place47.test.ts` | you add a system line that is true of a whole area |
+| Earning before sights: work here, a job near, someone hiring (version 47) | `tests/earn47.test.ts` | you add a way to earn, or change what comes before a sight |
+| A step that turns aside from where a place lies says so (version 47) | `tests/aside47.test.ts` | you add a suggestion that names where a place lies |
+| Words that agree: articles, plurals and mass names, in offers too (version 47) | `tests/agree47.test.ts` | you add a name that may be plural or mass, or a line built with an article |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
