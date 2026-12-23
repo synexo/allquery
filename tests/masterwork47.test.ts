@@ -17,7 +17,7 @@ const text = (r: string[]) => r.join('\n');
 
 function atSquare(seed: string, person = false) {
   for (let i = 0; i < 8; i++) {
-    const { game, clock } = newGame(seed + '-' + i);
+    const { game, clock } = newGame(seed + '-' + i, { fixedVersion: 48 });
     play(game, ['look', 'hints off']);
     const c = ctx(game), [sx, sy] = c.pos();
     for (let r = 0; r <= 14; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {

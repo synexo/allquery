@@ -198,11 +198,13 @@ function townWork(c: GameContext, h: NonNullable<ReturnType<typeof loreHere>>): 
     about = r.vacant ? r.vacant.fallen + ', who ruled until lately' : r.player === c.player.id ? 'you, who rule as ' + r.title : r.name + ', who rules as ' + r.title;
     if (down && !r.vacant) return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') + ' Beside it, the likeness of ' + down + ' has been torn down.' };
   }
-  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant' && !(c.version >= 47 && harmless(c, x.deed))); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
+  else if (D.about === 'deed') { const r = rumoursAt(c, h.rx, h.ry).find((x) => x.def.id !== 'plant' && !(c.version >= TALES_48 && harmless(c, x.deed))); about = r ? r.text.replace(/^They say /, '').replace(/\.$/, '') : c.world.lore.legendsAt(h.rx, h.ry, c.version)[0]?.text.replace(/^[^,]*, /, '').replace(/\.$/, '') ?? null; }
   if (!about) return null;
   return { id: 'town', form: D.form, line: D.line.replace('{about}', about).replace(/,\s*(?=[.])/, '') };
 }
-/** Version 47 (#258, as legends.ts weighs a song): a kill of a harmless creature (danger 0) is no deed for a song. */
+/** Version 48 (#258, as legends.ts weighs a song; TALES_V there, read here as a number since legends.ts imports lore.ts) */
+const TALES_48 = 48;
+/** Version 48 (#258, as legends.ts weighs a song): a kill of a harmless creature (danger 0) is no deed for a song. */
 const harmless = (c: GameContext, d: { act: string; what: string }) => d.act === 'kill-creature' && (c.registry.all<{ id: string; word?: string; danger?: number }>('creatures').find((k) => k.word === d.what)?.danger ?? 1) <= 0;
 interface Work { form: string; about: string; by: string; day: number; quality?: number; name?: string; made?: string; wv?: number }
 /**
@@ -554,20 +556,20 @@ function compose(c: GameContext, i: Intent): Line[] {
  * town square, is asked by the townsfolk for a work: the form is drawn by town and day (the `lore` stream, the same for
  * everyone), and a work of that form made there that day is paid once (`faucet:commission`, more for a surer hand).
  */
-export const COMMISSION_V = 47, COMMISSION_LEVEL = 1;
-/** Version 47 (#260): commissions are artistry's backbone. Any hand from craft COMMISSION_LEVEL is asked; the pay grows with
+export const COMMISSION_V = 47, COMMISSION_LEVEL = 3;
+/** Version 48 (#260): commissions are artistry's backbone. Any hand from craft COMMISSION_LEVEL_48 is asked; the pay grows with
  * craft and with fame here (FAME_PAY a good deed heard of, up to FAME_PAY_MAX of them), and from AMBITION_FAME good deeds
  * heard of the town asks for a work made with something (a form that `needs` a material), for AMBITION_PAY more. */
-export const FAME_PAY = 1, FAME_PAY_MAX = 10, AMBITION_FAME = 4, AMBITION_PAY = 8;
+export const COMMISSION_LEVEL_48 = 1, FAME_PAY = 1, FAME_PAY_MAX = 10, AMBITION_FAME = 4, AMBITION_PAY = 8;
 export function commissionHere(c: GameContext, at?: string): { form: string; about: string; coin: number; cur: string; why: string; town: string; needs?: string } | null {
   if (c.version < COMMISSION_V) return null;
   const [x, y, z] = at ? (at.split(',').map(Number) as [number, number, number]) : c.pos(), rm = c.world.room(x, y, z);
   if (z !== 0 || !rm.settlement?.square || c.player.composedOn === today(c)) return null;
   const level = skillLevel(c.registry, c.player, 'craft');
-  if (level < COMMISSION_LEVEL) return null;
+  if (level < (c.version >= STUDY_V ? COMMISSION_LEVEL_48 : COMMISSION_LEVEL)) return null;
   const day = today(c), why = 'commission ' + rm.key + ' ' + day;
   if (c.store.paidOnce('faucet:commission', playerAccount(c.player.id), why)) return null;
-  const fame = fameHere(c);
+  const fame = c.version >= STUDY_V ? fameHere(c) : 0;
   const grand = fame >= AMBITION_FAME ? artForms(c).filter((f) => f.needs && materialFor(c, f)) : [];
   const forms = grand.length ? grand : artForms(c).filter((f) => !f.needs);
   if (!forms.length) return null;
@@ -606,7 +608,7 @@ readyHooks.push((c) => {
  * - An artistry seeker out of town is offered a sketch every STUDY_GAP turns at most; one in a square with a study is
  *   offered a work about it.
  */
-export const STUDY_V = 47, STUDIES_A_DAY = 3, STUDIES_KEPT = 6, SKETCHED_KEPT = 40, STUDY_BONUS = 1, STUDY_GAP = 25;
+export const STUDY_V = 48, STUDIES_A_DAY = 3, STUDIES_KEPT = 6, SKETCHED_KEPT = 40, STUDY_BONUS = 1, STUDY_GAP = 25;
 interface Study { about: string; day: number }
 const studies = (c: GameContext): Study[] => ((c.player as { studies?: Study[] }).studies ??= []);
 /** The study whose subject a work's subject names, or -1. */
@@ -696,7 +698,7 @@ readyHooks.push((c) => {
  * work, in `destiny` for artistry, and offered in a square once it is all there. A work about someone here pleases them
  * (PORTRAIT_LIKE, once each: `sat:<pid>` on the person).
  */
-export const PLAN_V = 47, PLAN_CRAFT = 4, PLAN_FAME = 2, PORTRAIT_LIKE = 10;
+export const PLAN_V = 48, PLAN_CRAFT = 4, PLAN_FAME = 2, PORTRAIT_LIKE = 10;
 export function masterworkPlan(c: GameContext, made?: { stuff: boolean; study: boolean }): { id: string; word: string; met: boolean }[] {
   const level = skillLevel(c.registry, c.player, 'craft'), fame = fameHere(c);
   const stuff = made ? made.stuff : artForms(c).some((f) => (f.kinds?.length || f.tags?.length) && !!materialFor(c, f));

@@ -18,7 +18,7 @@ import { MIDDLE_TURNS, readyHooks, type Offer } from '../engine/next.js';
 import { feastsAt } from './lore.js';
 import { fill } from '../engine/text.js';
 
-export const ROLE_V = 47, ROLE_TURNS = 3, ROLE_LIKE = 4, ROLES_KEPT = 30;
+export const ROLE_V = 48, ROLE_TURNS = 3, ROLE_LIKE = 4, ROLES_KEPT = 30;
 export interface Role { id: string; kind: 'relief' | 'tend' | 'feast'; what: string; town: string }
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const done = (c: GameContext) => ((c.player as { roles?: string[] }).roles ??= []);

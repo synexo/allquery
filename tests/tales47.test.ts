@@ -20,7 +20,7 @@ function inTown(seed: string) {
   throw new Error('no town found');
 }
 function tryTown(seed: string) {
-  const { game, clock } = newGame(seed);
+  const { game, clock } = newGame(seed, { fixedVersion: 48 });
   play(game, ['look', 'hints off']);
   const c = ctx(game), [sx, sy] = c.pos();
   for (let r = 0; r <= 12; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
