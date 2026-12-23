@@ -27,13 +27,13 @@ import type { Creature } from '../engine/creatures.js';
 import { BRIEF_TURNS, BRIEF_V, moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
 import { ensureLife, journalAdd } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
-import { localCurrency, money, pay, playerAccount } from '../engine/economy.js';
+import { localCurrency, money, pay, playerAccount, worth } from '../engine/economy.js';
 import { realMsFor } from '../engine/clock.js';
 import { fill, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
-import { DIRE_V, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
+import { call, DIRE_V, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 import { needOf } from './quests.js';
 
@@ -244,7 +244,19 @@ export const WHOLE_PLACE_V = 47;
 /** Version 47 (#220): travel is a journey. A walk keeps out of rooms where something that would fight waits when there is
  * a way round (and says what it skirted), goes on up to JOURNEY_STEPS steps, stops for a creature only when it is in the
  * way with no way round or is at you, and a walk stopped by one offers the choice of facing it or waiting. */
-export const JOURNEY_V = 47, JOURNEY_STEPS = 72;
+export const JOURNEY_V = 47, JOURNEY_STEPS = 72, PASSED = 30;
+/** The last word of a place's name that isn't a way to go, for a short "travel around" tap (a way in it would make the
+ * words a step that way). */
+const endWord = (n: string) => n.toLowerCase().replace(/'/g, '').split(/[^a-z0-9-]+/).filter((w) => w && !['north', 'south', 'east', 'west', 'up', 'down', 'northeast', 'northwest', 'southeast', 'southwest', 'n', 's', 'e', 'w', 'u', 'd', 'the', 'of'].includes(w)).pop() ?? 'it';
+/** The journey under way (set out within JOURNEY_KEEP turns), if any. */
+const journey0 = (c: GameContext) => { const j = c.player.journey; return c.version >= JOURNEY_V && j && c.player.turn - j.turn <= JOURNEY_KEEP && j.name ? j : undefined; };
+export const JOURNEY_KEEP = 40;
+/** Version 47 (#239): a find by the way worth stopping for: of use (light, cure, vessel) or worth something. */
+function worthTaking(c: GameContext, o: Thing): boolean {
+  if (o.tags.some((g) => ['light-source', 'torch', 'cure', 'medicine', 'vessel', 'key'].includes(g))) return true;
+  return worth(c.registry, c.world.kindDef(o.kind), o.tags) >= FIND_WORTH;
+}
+export const FIND_WORTH = 5;
 
 
 /** Version 28: on foot, travel to a place you know (or the one the game is showing you the way to) walks a few steps toward it,
@@ -254,6 +266,9 @@ function walk(c: GameContext, i: Intent): Line[] {
   if (c.pos()[2] !== 0) return say('Not from under the ground. Go one way at a time here.');
   const [x0, y0] = c.pos();
   const words = i.text.toLowerCase().replace(/^to\s+/, '').replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  // version 47 (#239): "travel to X around the wolf" carries on round the creature the journey last stopped for (X is a
+  // word of the journey's place; the words after "around" name the creature)
+  const around = c.version >= JOURNEY_V && words.includes('around') && c.player.journey ? (words.splice(0), c.player.journey.avoid) : undefined;
   const places = c.world.places.near(x0, y0, 1).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && e.d <= WALK_REACH && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists)
     .map((e) => ({ name: e.name, at: e.x + ',' + e.y + ',0' }));
   const ways = walkHooks.flatMap((h) => h(c)).filter((w) => w.at !== c.key());
@@ -261,7 +276,11 @@ function walk(c: GameContext, i: Intent): Line[] {
   const fits = (n: string) => { const ws = n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean); return words.every((w) => ws.includes(w) || ws.some((v) => v.startsWith(w) && w.length >= 3)) || ws.every((w) => words.includes(w)); };
   // version 47 (round 25, #195): a place named in full comes first ("home" is your own, never "Lelian's home")
   const whole = (n: string) => n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean).join(' ') === words.join(' ');
-  const t = words.length ? (c.version >= WHOLE_PLACE_V ? all.find((e) => whole(e.name)) : undefined) ?? all.find((e) => fits(e.name)) : ways[0];
+  // version 47: the place a journey set out for stays one to travel to while the trip goes on (a person the way was
+  // shown to may drop out of the ways once you are near)
+  const jn = journey0(c);
+  if (jn && !all.some((e) => e.at === jn.to)) all.push({ name: jn.name!, at: jn.to });
+  const t = around ? all.find((e) => e.at === c.player.journey!.to) : words.length ? (c.version >= WHOLE_PLACE_V ? all.find((e) => whole(e.name)) : undefined) ?? all.find((e) => fits(e.name)) : ways[0];
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
   const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [];
@@ -271,8 +290,11 @@ function walk(c: GameContext, i: Intent): Line[] {
   const told = (id: string, fill: Record<string, string> = {}) => { const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0]; return o ? Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), o) : ''; };
   const startTown = c.world.room(x0, y0, 0).settlement?.id;
   const passing = far ? ['front.in', 'front.out'].flatMap((id) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options ?? []) : [];
-  const journey = c.version >= JOURNEY_V, skirted: string[] = [];
-  const foeIn = (r: [number, number, number]) => c.creatures.creaturesAt(r[0], r[1], r[2], c.clock.now()).find((k) => worthStopping(c, k));
+  const journey = c.version >= JOURNEY_V;
+  if (journey) c.player.journey = { to: t.at, avoid: c.player.journey?.to === t.at ? c.player.journey.avoid : '', turn: c.player.turn, name: t.name };
+  // the tap that carries the journey on after a stop
+  const onward = 'travel to ' + t.name.toLowerCase();
+  const stopAt = (k: string) => { const p = (c.player.passed ??= []); p.push(k); if (p.length > PASSED) p.shift(); };
   for (let n = 0; n < (journey ? JOURNEY_STEPS : far ? WALK_REACH : WALK_STEPS); n++) {
     const [x, y, z] = c.pos();
     if (x === tx && y === ty) break;
@@ -282,7 +304,9 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 44: the route kept to the place, followed step by step, rather than a new search at every step (a walk
     // that searched afresh circled twenty rooms back to the town it set out from: issue #63)
     // version 47: round rooms where something that would fight waits, when there is a way round
-    const dir = journey ? routeStep(c, tx, ty, (r) => !(r[0] === tx && r[1] === ty) && !!foeIn(r)) ?? routeStep(c, tx, ty) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    // version 47 (#239): planned only on what the player could know (the ground and its hazards); round the one creature
+    // the last stop was for when the player chose to go round it
+    const dir = journey ? (around ? routeStep(c, tx, ty, (r) => r.join(',') === around) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
     const next = ex[dir]!.to!;
@@ -291,15 +315,19 @@ function walk(c: GameContext, i: Intent): Line[] {
       const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'walk.ahead')?.options[0];
       const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;
       if (ph) { happened.push({ t: 'text', s: ph.replace('{it}', an(foe.def.word)).replace('{dir}', dname) }); const sz = sizeUp(c, foe); if (sz) happened.push({ t: 'text', s: sz }); }
-      // version 47: stopped on the way by one in the way, the choice is to face it or wait for it to move on
-      // (version 47, #207: a fight it would likely lose is never offered as "face it")
-      const deadly = journey && (odds(c, foe) ?? 1) < 0.45;
-      if (journey && went.length) {
-        const name = c.registry.require<{ name: string } & Entry>('directions', dir).name;
-        if (deadly) { happened.push({ t: 'dim', s: told('walk.blocked') || 'There is no way round it, and it is no fight for you as you are.' }); break; }
-        // (said, with no tap of its own: what to do next is the turn's one offer, which may be a trouble's way)
-        happened.push({ t: 'dim', s: fill(told('walk.choice') || 'There is no way round it. You could go {dir} to face it.', { dir: name }) });
-        break;
+      // (likely to win or worse, as the size-up says it: from 0.6 down, "would likely hurt you badly")
+      const deadly = journey && (odds(c, foe) ?? 1) < 0.6;
+      // version 47 (#239): a creature come into view ahead stops the journey with a choice: go round it (when there is a
+      // way round, and first when it would likely win, the size-up saying so) or face it; going round carries on in one tap
+      if (journey) {
+        const key = next.join(','), name = dname;
+        c.player.journey = { to: t.at, avoid: key, turn: c.player.turn, name: t.name };
+        const round = routeStep(c, tx, ty, (r) => r.join(',') === key);
+        const face = 'go ' + name, roundCmd = 'travel to ' + endWord(t.name) + ' around the ' + foe.def.word;
+        const opts = round ? (deadly ? [roundCmd, face] : [face, roundCmd]) : [face];
+        happened.push({ t: 'suggest', s: fill(told(round ? (deadly ? 'walk.choice.round' : 'walk.choice.both') : 'walk.choice') || 'You could go {dir} to face it.', { dir: name }), opts });
+        if (went.length) break;
+        return happened;
       }
       if (!went.length) {
         // version 30: nothing moved, so say what can be done: step up to it, or a way round it
@@ -309,29 +337,25 @@ function walk(c: GameContext, i: Intent): Line[] {
           // version 34: when it is more than an even fight, the way around comes first
           // version 38: unless it is plainly a fight you'd win (round 14 walked into the same boar again and again)
           if (c.version >= TRAVEL_V && around && (odds(c, foe) ?? 1) < (c.version >= DIRE_V ? 0.6 : 0.45)) {
-            if (deadly) happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it.', opts: ['go ' + name(around)] });
-            else happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: c.version >= WHY_V ? ['go ' + name(around), 'go ' + name(dir)] : ['go ' + around, 'go ' + dir] });
+            happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it, or ' + name(dir) + ' to face it.', opts: c.version >= WHY_V ? ['go ' + name(around), 'go ' + name(dir)] : ['go ' + around, 'go ' + dir] });
             return happened;
           }
           // (version 44: the ways named in full on the taps, as in the words)
           const full = (d: string) => (c.version >= WHY_V ? name(d) : d);
           const opts = ['go ' + full(dir), ...(around ? ['go ' + full(around)] : [])];
-          if (deadly) { if (around) happened.push({ t: 'suggest', s: 'You could go ' + name(around) + ' to go around it.', opts: ['go ' + full(around)] }); else happened.push({ t: 'dim', s: told('walk.blocked') || 'There is no way round it, and it is no fight for you as you are.' }); }
-          else happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
+          happened.push({ t: 'suggest', s: 'You could go ' + name(dir) + ' to face it' + (around ? ', or ' + name(around) + ' to go around it.' : '.'), opts });
         }
         return happened;
       }
       break;
     }
-    const before = c.key();
+    const before = c.key(), wasNew = !c.player.seen[next.join(',')];
     const res = c.move(dir, true);
     // version 42: a death on the way ends the walk where it is: what happened, and where you wake, and nothing more
     if (c.diedNow()) return [{ t: 'dim', s: (c.world.phrases('walk.fell')[0] ?? 'You set off for {place}.').replace('{place}', t.name) } as Line, ...happened, ...res];
     if (c.key() === before) { happened.push(...res); break; }
     been.add(c.key());
     went.push(c.registry.require<{ name: string } & Entry>('directions', dir).name);
-    // version 47: what was walked round, beside the way, for the journey's words
-    if (journey) for (const d of Object.values(c.world.exits(...c.pos()))) { const k = d?.to && foeIn(d.to as [number, number, number]); if (k && !skirted.includes(k.def.word) && skirted.length < 3) skirted.push(k.def.word); }
     const extra = res.slice(1);
     // leaving an old fight behind is said, but it doesn't stop the walk
     const leave = (c.registry.get<{ id: string; options: string[] }>('phrases', 'fight.leave')?.options ?? []).map((o) => new RegExp('^' + o.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{it}', '.+') + '$'));
@@ -356,6 +380,17 @@ function walk(c: GameContext, i: Intent): Line[] {
       if (sf && sf[0] === who!.id && c.player.turn - sf[1] < PASS_TURNS) person = false;
       else if (far && !(nx === tx && ny === ty)) c.player.stoppedFor = [who!.id, c.player.turn];
     }
+    // version 47 (#239): what the generators put on the way is a stop with a choice: someone with a need, a find worth
+    // taking, a sight not seen before; each once (`passed`), never at the end of the journey
+    if (journey && !(nx === tx && ny === ty) && !beast && !darkNow && !(c.player.passed ?? []).includes(c.key())) {
+      const key = c.key(), first = (n: string) => n.split(/[ ,]/)[0]!.toLowerCase();
+      if (person) { stopAt(key); happened.push({ t: 'suggest', s: fill(told('walk.meet') || '{who} is here, and could use a hand.', { who: who!.name }), opts: ['talk to ' + first(who!.name), onward] }); break; }
+      const find = c.lightHere() !== 'dark' ? c.roomThings(key).find((o) => o.portable && worthTaking(c, o)) : undefined;
+      if (find) { stopAt(key); happened.push({ t: 'suggest', s: fill(told('walk.find') || 'You spot {it} by the way.', { it: an(find.name) }), opts: ['take ' + call(c, find), onward] }); break; }
+      const sight = rm.site && !rm.settlement && wasNew ? rm.site : undefined;
+      if (sight) { stopAt(key); happened.push({ t: 'suggest', s: fill(told('walk.sight') || 'You come upon {it}.', { it: an(sight.name) }), opts: [onward, 'search'] }); break; }
+    }
+    if (person && journey) person = false;
     if (person || beast || intoTown || darkNow) {
       if (far && !(nx === tx && ny === ty)) why = beast ? told('walk.stop.beast', { it: an(beast.def.word) }) : intoTown ? told('walk.stop.town', { town: rm.settlement!.name }) : darkNow ? told('walk.stop.dark') : told('walk.stop.person', { who: who!.name });
       break;
@@ -367,11 +402,10 @@ function walk(c: GameContext, i: Intent): Line[] {
   const runs: string[] = [], times = ['', '', ' twice', ' three times', ' four times', ' five times', ' six times'];
   for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
-  // version 47: a long walk is told as a journey, with what it went round, not as a list of steps
-  const skirt = skirted.length ? fill(told('walk.skirted') || 'On the way you keep clear of {them}.', { them: list(skirted.map((w) => an(w))) }) : '';
+  // version 47: a long walk is told as a journey, not as a list of steps
   const head = journey && went.length > 6
-    ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) }) + (skirt ? ' ' + skirt : '')
-    : 'You walk ' + path + (there ? ' and come to ' + (('arrive' in t && t.arrive) || t.name) + '.' : ', on your way to ' + t.name + '.') + (skirt ? ' ' + skirt : '');
+    ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) })
+    : 'You walk ' + path + (there ? ' and come to ' + (('arrive' in t && t.arrive) || t.name) + '.' : ', on your way to ' + t.name + '.');
   // version 31: a walk cut short says why
   if (far && !there && !why) why = told('walk.stop.far');
   // version 44: travels to one place that get it no nearer, three times running, are given up for now, and said so once
@@ -381,7 +415,14 @@ function walk(c: GameContext, i: Intent): Line[] {
     c.player.goes = g && g[0] === t.at ? (d < g[1] ? [t.at, d, 0] : [t.at, g[1], g[2] + 1]) : [t.at, d, 0];
     if (c.player.goes[2] >= GIVE_UP) why = told('walk.stop.lost', { place: t.name });
   } else if (c.version >= ROUTE_V) delete c.player.goes;
-  return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...c.describe(false)];
+  const desc = c.describe(false);
+  // version 47 (#239): a stop with a choice is the turn's one choice: the place's own lines don't offer another way to walk
+  if (journey && happened.some((l) => l.t === 'suggest' && l.opts?.length)) for (const l of desc) {
+    if (!l.opts?.length) continue;
+    const keep = l.opts.filter((o) => !/^(?:go|travel to) /.test(o));
+    if (keep.length) l.opts = keep; else { delete l.opts; if (l.t === 'suggest') l.t = 'dim'; }
+  }
+  return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...desc];
 }
 
 /** Whether a creature ahead stops a walk: one that would fight you; from version 29 any such, from version 30 only

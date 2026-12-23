@@ -1174,6 +1174,15 @@ Read it all before changing anything. When you learn something the next session 
   owed (earn.ts: a bounty earned and not yet collected), a job's way is said but not offered, unless the job is about to
   run out or is only left to be told. A new kind of money owed to collect should push an owed hook (it must only read).
 
+- **Journeys** (`JOURNEY_V`, systems/transport.ts): `travel to` goes up to `JOURNEY_STEPS` steps toward a place within
+  `WALK_REACH`, planned only on what the player could know (the ground and its hazards, never creatures out of sight).
+  It stops, each time with a choice, for what comes into view: a creature that would fight in the next room (go round
+  it, `travel to <a word of the place> around the <creature>` (never a way's word: "travel ... south" is a step), when there is a way round, first when the size-up says it would likely
+  hurt you badly or worse; or face it), someone with a need, a find worth taking (`worthTaking`) or a sight not seen
+  before; each room once (`passed`), never at the journey's end. There is no cap on stops: an eventful trip is the aim
+  (Joseph). A stop's choice is the turn's one choice (the place's own walk taps are taken off). `tools/runcheck.ts`
+  reports the stops on each trip of 20 rooms or more (`journeys`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

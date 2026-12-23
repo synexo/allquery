@@ -145,6 +145,30 @@ export function checkRun(turns: Turn[]): Finding[] {
   return out.sort((a, b) => a.from - b.from);
 }
 
+/**
+ * Journeys (#239): a trip is the travels toward one place, with at most three other turns between them (a stop's choice
+ * taken); its length is the distance from where it set out to where its last travel ended. For the trips of 20 rooms or
+ * more, how many stops each had on the way (travels that ended short of the place).
+ */
+export function journeys(turns: Turn[]): { trips: number; long: number; stops: number; mean: number } {
+  // ("travel to X around the wolf" carries on the trip before it)
+  let last: string | undefined;
+  const dest = (cmd: string) => (/^travel to \S+ around\b/.test(cmd) ? last : (last = /^travel to (.*)$/.exec(cmd)?.[1] ?? last, /^travel to /.test(cmd) ? last : undefined));
+  const at = (t: Turn | undefined) => (t?.at.match(/^(-?\d+),(-?\d+),/) ?? []).slice(1).map(Number);
+  let trips = 0, long = 0, stops = 0;
+  for (let i = 0; i < turns.length; i++) {
+    const d = dest(turns[i]!.cmd);
+    if (!d) continue;
+    let j = i, gap = 0, k = i + 1, stopped = 0;
+    for (; k < turns.length && gap <= 3; k++) { if (dest(turns[k]!.cmd) === d) { if (!/come (?:at last )?to /.test(turns[j]!.lines.join(' '))) stopped++; j = k; gap = 0; } else gap++; }
+    const a = at(turns[i - 1]), b = at(turns[j]);
+    trips++;
+    if (a.length === 2 && b.length === 2 && Math.abs(a[0]! - b[0]!) + Math.abs(a[1]! - b[1]!) >= 20) { long++; stops += stopped; }
+    i = j;
+  }
+  return { trips, long, stops, mean: long ? stops / long : 0 };
+}
+
 /** The findings as a short markdown report, biggest first within each kind. */
 export function report(name: string, turns: Turn[], f: Finding[], folded?: string): string {
   const kinds: Finding['kind'][] = ['loop', 'ping-pong', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
@@ -152,6 +176,8 @@ export function report(name: string, turns: Turn[], f: Finding[], folded?: strin
   const out = ['# Automatic checks: ' + name, '', turns.length + ' turns. Turns spent in loops: ' + lost + '.', ''];
   const c = choice(turns);
   out.push('## choice', '', 'Turns offering two or more real options (different taps that are not moves): ' + c.choices + ' of ' + c.turns + ' (' + Math.round(c.score * 1000) / 10 + '%).', '');
+  const j = journeys(turns);
+  out.push('## journeys', '', j.trips + ' trips; ' + j.long + ' of 20 rooms or more, with ' + Math.round(j.mean * 10) / 10 + ' stops on the way each (a few is the aim: never none, never a stop at every step).', '');
   if (folded !== undefined) {
     const r = folds(folded);
     out.push('## folded repeats', '', r.lines + ' lines left out as already said, in ' + r.turns + ' turns. Long stretches of turns that repeat (10 turns or more):', '');

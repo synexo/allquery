@@ -414,12 +414,17 @@ function townToMend(c: GameContext): Offer | null {
     const e = c.world.places.near(x, y, 1).find((p) => p.type === 'settlement' && p.name === best!.name);
     const go = e && 'travel to ' + e.name.toLowerCase();
     // (a walk just taken there and stopped short goes on a step at a time, so it isn't pressed again and again)
-    const just = (c.player.recent ?? []).slice(-3).includes(go ?? '');
+    // (version 47: a journey stops for what it meets on the way, so one stopped short is set off on again; a walk that
+    // got nowhere is failed, and that still holds it back)
+    const just = c.version < MEND_GO_V && (c.player.recent ?? []).slice(-3).includes(go ?? '');
     if (go && !just && !failed(c, go) && wayFor(c.version, c.world, x, y, z, e.x, e.y)) cmd = go;
   }
   const ph = c.world.phrases('mend.town')[0] ?? 'You are badly hurt, and it isn\'t safe to rest here. {place} is to the {where}. You could try: {cmd}.';
   return { cmd, keep: true, say: ph.replace('{place}', best.name).replace('{where}', compass(best.x - x, best.y - y)).replace('{cmd}', cmd) };
 }
+
+/** Version 47: the way to mend in town goes on as a journey after one stopped short. */
+export const MEND_GO_V = 47;
 
 /** Version 36: badly hurt (a third of your health or less) with nothing at you, the tap is to rest (or sleep, when tired)
  * until you are two thirds well again. */

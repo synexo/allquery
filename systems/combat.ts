@@ -467,7 +467,8 @@ dangerHooks.push((c) => {
     // a fight you can win, still going: the tap is to keep at it, not to look at the flowers
     // version 47: answering what it is about to do
     const ans = at && w !== null ? answerFor(c, k) : null;
-    if (ans) return { cmd: ans.cmd, keep: true, note: ans.note };
+    // (the risk said first, then what it is about to do)
+    if (ans) return { cmd: ans.cmd, keep: true, note: (c.version >= STAND_V && hurt ? hurtNote(c, k) : oddsNote(c, w!)) + '; ' + ans.note };
     if (at && w !== null) return { cmd: 'attack ' + k.def.word, keep: true, note: c.version >= STAND_V && hurt ? hurtNote(c, k) : oddsNote(c, w) };
   }
   return null;

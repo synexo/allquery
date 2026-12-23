@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 371 entries. [All kinds](README.md).
+Kind `phrases`: 376 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -43,7 +43,7 @@ Kind `phrases`: 371 entries. [All kinds](README.md).
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
-| `packs/text/journey-v47.json` | v47 | 5 | Version 47: travel as a journey. walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.skirted: what the walk kept clear of ({them}). walk.blocked: the same, when it would likely win (no face-it offered). walk.choice: stopped on the way by something in the way with no way round ({dir}). |
+| `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
@@ -428,12 +428,17 @@ Kind `phrases`: 371 entries. [All kinds](README.md).
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
-| [walk.blocked](phrases.md#walk-blocked) |  | v47 |
+| [walk.blocked](phrases.md#walk-blocked) |  | v47, retired at v47 |
 | [walk.choice](phrases.md#walk-choice) |  | v47 |
+| [walk.choice.both](phrases.md#walk-choice-both) |  | v47 |
+| [walk.choice.round](phrases.md#walk-choice-round) |  | v47 |
 | [walk.fell](phrases.md#walk-fell) |  | v42 |
+| [walk.find](phrases.md#walk-find) |  | v47 |
 | [walk.journey](phrases.md#walk-journey) |  | v47 |
 | [walk.journey.there](phrases.md#walk-journey-there) |  | v47 |
-| [walk.skirted](phrases.md#walk-skirted) |  | v47 |
+| [walk.meet](phrases.md#walk-meet) |  | v47 |
+| [walk.sight](phrases.md#walk-sight) |  | v47 |
+| [walk.skirted](phrases.md#walk-skirted) |  | v47, retired at v47 |
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
@@ -3191,7 +3196,7 @@ Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 ### walk.blocked
 
-Since v47. Pack **core** (`packs/text/journey-v47.json`).
+Since v47, no longer drawn from v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: There is no way round it, and it is no fight for you as you are.
 
@@ -3203,6 +3208,22 @@ Since v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: There is no way round it. You could go {dir} to face it.
 
+<a id="walk-choice-both"></a>
+
+### walk.choice.both
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: You could go {dir} to face it, or go round it and carry on.
+
+<a id="walk-choice-round"></a>
+
+### walk.choice.round
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: You could go round it and carry on, or go {dir} to face it.
+
 <a id="walk-fell"></a>
 
 ### walk.fell
@@ -3210,6 +3231,14 @@ Since v47. Pack **core** (`packs/text/journey-v47.json`).
 Since v42. Pack **core** (`packs/text/revive-v42.json`).
 
 - **options**: You set off for {place}.
+
+<a id="walk-find"></a>
+
+### walk.find
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: You spot {it} by the way.
 
 <a id="walk-journey"></a>
 
@@ -3227,11 +3256,27 @@ Since v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: You walk a long way, and come at last to {place}.
 
+<a id="walk-meet"></a>
+
+### walk.meet
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: {who} is here, and looks to be in some trouble.
+
+<a id="walk-sight"></a>
+
+### walk.sight
+
+Since v47. Pack **core** (`packs/text/journey-v47.json`).
+
+- **options**: You come upon {it}.
+
 <a id="walk-skirted"></a>
 
 ### walk.skirted
 
-Since v47. Pack **core** (`packs/text/journey-v47.json`).
+Since v47, no longer drawn from v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: On the way you keep clear of {them}.
 
