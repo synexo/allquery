@@ -1253,11 +1253,6 @@ Read it all before changing anything. When you learn something the next session 
 - **Cures seen** (`CURE_WAY_V`, systems/earn.ts): a shop at work that sells something tagged `cure` or `medicine` is
   remembered on the player (`cureShops`, at most `CURE_SHOPS`, with its cure tags). Sick, with no cure carried or sold
   here, the danger offer is the way (`offerToward`) to the nearest one that sells a cure for this sickness.
-  Only wares that would be offered count (something to eat, or tagged `cure`; `CURE_KEPT_V`), and steps to the shop
-  keep to one route (`routeStep`).
-- **No tap into what was warned of** (`TRAP_OUT_V`, systems/survival.ts): a way out of a hazard keeps out of rooms with a
-  trap still set (`armedTrapAt`, society.ts) while there is another; hurt to half beside rooms all warned of, mend first;
-  a journey never stops to ask on ground that hurts (it goes round a creature ahead when it can).
 
 ## How the world works (stage 47, generator v47: riding to a trouble)
 
@@ -1269,6 +1264,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Version gate**: `TAKE_V` (systems/quests.ts); games at v48 or later. The pack is one phrase (`job.take`).
 - **Taken first** (`takeHere`): a recover or retrieve job's thing lying in the room is a `present` suggestion to take it,
   so it comes before anything but a danger (a fight's own filter still takes it off while something is at you).
+
+## How the world works (stage 48, generator v48: no harm you weren't warned of)
+
+- **Version gates**: games at `version >= 48`.
+- **Cures seen** (`CURE_KEPT_V`, systems/earn.ts): only wares that would be offered count (something to eat, or tagged
+  `cure`), and steps to the shop keep to one route (`routeStep`).
+- **No tap into what was warned of** (`TRAP_OUT_V`, systems/survival.ts): a way out of a hazard keeps out of rooms with a
+  trap still set (`armedTrapAt`, society.ts) while there is another; hurt to half beside rooms all warned of, mend first.
+  A journey never stops to ask on ground that hurts, and goes round a creature ahead there when it can
+  (`HAZARD_STOP_V`, systems/transport.ts).
+- **A turn to act** (`ARRIVE_V`, systems/combat.ts): badly hurt (a third or less), a creature that turns on you as you come
+  in strikes from the next turn (`body.spared` keeps it to every pass of that turn's tick).
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1545,7 +1552,8 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Turned back below by what lies ahead, said so (version 47) | `tests/feared47.test.ts` | you change why a player below ground is led back up |
 | At a watch's house the watch comes first, not another job's way (version 47) | `tests/watched47.test.ts` | you change what is offered at a job's house while other jobs are open |
 | The way to a cure seen in a shop | `tests/cure47.test.ts` | you change how a sickness is offered its cure |
-| No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard255.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
+| Badly hurt, no blow on the turn you come in | `tests/arrive48.test.ts` | you change when creatures strike first |
+| No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard48.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
 | Riding to a trouble, a quarry or a person | `tests/ride47.test.ts` | you change what travel does while riding |
 | A place's line said on coming into the area, not every step (version 47) | `tests/place47.test.ts` | you add a system line that is true of a whole area |
 | Earning before sights: work here, a job near, someone hiring (version 47) | `tests/earn47.test.ts` | you add a way to earn, or change what comes before a sight |

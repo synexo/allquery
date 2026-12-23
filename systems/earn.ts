@@ -513,9 +513,9 @@ function provision(c: GameContext, want: (K: KindDef, tags: string[]) => boolean
 export const CURE_V = 44;
 /** Version 47 (#217): shops seen selling a cure are remembered (`cureShops`, at most CURE_SHOPS), and sick with no cure
  * carried or sold here, the way to the nearest that sells one for this sickness is offered. */
-/** Version 47 (#254): a shop is remembered for what it sells that would be offered for a sickness, and the steps to it
+/** Version 48 (#254): a shop is remembered for what it sells that would be offered for a sickness, and the steps to it
  * keep to one route. */
-export const CURE_KEPT_V = 47;
+export const CURE_KEPT_V = 48;
 export const CURE_WAY_V = 47, CURE_SHOPS = 6, CURE_REACH = 16, CURE_TRY = 30, CURE_REST = 144;
 function noteCureShop(c: GameContext): void {
   const sh = shopWares(c), rm = c.world.room(...c.pos()), town = rm.settlement?.name ?? '';

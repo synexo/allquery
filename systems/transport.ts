@@ -201,6 +201,8 @@ function destinations(c: GameContext, T: TransportDef) {
   return c.world.places.near(x, y, reach).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists);
 }
 
+/** Version 48 (#255): a journey never stops to ask on ground that hurts. */
+export const HAZARD_STOP_V = 48;
 /** Version 47: riding, `travel to` a trouble, a quarry or a person (not a place you know) walks there as on foot. */
 export const RIDE_WAY_V = 47;
 
@@ -326,7 +328,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     let next = ex[dir]!.to!;
     let foe = c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).find((k) => worthStopping(c, k));
     // (#255: standing on ground that hurts, a journey doesn't stop to ask; it goes round what waits ahead when it can)
-    if (foe && journey && c.version >= JOURNEY_V && c.calendar.hazardAt(x, y, z)) {
+    if (foe && journey && c.version >= HAZARD_STOP_V && c.calendar.hazardAt(x, y, z)) {
       const key = next.join(','), round = routeStep(c, tx, ty, (r) => r.join(',') === key);
       const to = round && ex[round]?.to;
       if (to && !c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => worthStopping(c, k))) { dir = round; next = to; foe = undefined; }
@@ -403,7 +405,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47 (#239): what the generators put on the way is a stop with a choice: someone with a need, a find worth
     // taking, a sight not seen before; each once (`passed`), never at the end of the journey
     // (#255: never in a hazard, where waiting to choose hurts: round 27 stopped for a thistle in wild magic)
-    if (journey && !(nx === tx && ny === ty) && !beast && !darkNow && !(c.version >= JOURNEY_V && c.calendar.hazardAt(...c.pos())) && !(c.player.passed ?? []).includes(c.key())) {
+    if (journey && !(nx === tx && ny === ty) && !beast && !darkNow && !(c.version >= HAZARD_STOP_V && c.calendar.hazardAt(...c.pos())) && !(c.player.passed ?? []).includes(c.key())) {
       const key = c.key(), first = (n: string) => n.split(/[ ,]/)[0]!.toLowerCase();
       if (person) { stopAt(key); happened.push({ t: 'suggest', s: fill(told('walk.meet') || '{who} is here, and could use a hand.', { who: who!.name }), opts: ['talk to ' + first(who!.name), onward] }); break; }
       const find = c.lightHere() !== 'dark' ? c.roomThings(key).find((o) => o.portable && worthTaking(c, o)) : undefined;

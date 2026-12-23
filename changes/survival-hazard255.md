@@ -1,4 +1,4 @@
-No tap into what the game warned of (#255).
+No tap into what the game warned of (#255; version 48).
 
 - **Ways out of a hazard** keep out of a room with a trap still set while there is another (round 27 fled bog gas down
   into a cave ringed by traps, and died in one).

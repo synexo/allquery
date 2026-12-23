@@ -51,11 +51,11 @@ describe('version 47: the way to a cure', () => {
     expect(tried).toBe(true);
   });
 
-  it('a shop whose only medicine is not something to take (a bandage) is not remembered as selling a cure (#254)', () => {
-    expect(CURE_KEPT_V).toBe(47);
+  it('version 48: a shop whose only medicine is not something to take (a bandage) is not remembered as selling a cure (#254)', () => {
+    expect(CURE_KEPT_V).toBe(48);
     let tried = 0;
     for (const seed of ['cure-1', 'cure-2', 'cure-3', 'cure-4', 'cure-5', 'cure-6', 'cure-7', 'cure-8']) {
-      const { game } = newGame(seed);
+      const { game } = newGame(seed, { fixedVersion: CURE_KEPT_V });
       play(game, ['look', 'hints off']);
       const c = ctx(game), [sx, sy] = c.pos();
       for (let r = 0; r <= 12; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
