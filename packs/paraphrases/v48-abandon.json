@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "abandon",
+  "kind": "paraphrases",
+  "since": 48,
+  "description": "Version 48: paraphrases for giving up a job.",
+  "entries": [
+    { "id": "abandon", "verb": "abandon", "phrases": ["give up on that job", "i can't do their job any more", "let that job go", "drop the work i took on", "stop working for {person}", "back out of the job"] }
+  ]
+}

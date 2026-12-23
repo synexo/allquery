@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "fail-deeds",
+  "kind": "deeds",
+  "since": 48,
+  "description": "Version 48 (#264): a job given up or left to run out, talked of where the one who asked lives (it doesn't spread, so no song tells it).",
+  "entries": [
+    { "id": "fail-need", "values": { "loyalty": -1 }, "spreads": false,
+      "verbs": ["let down", "failed", "left in the lurch", "broke their word to"],
+      "sizes": ["{what}", "{what}", "{what}", "{what}"] }
+  ]
+}

@@ -56,7 +56,8 @@ describe('version 45: jobs out of reach leave room for more', () => {
   });
 
   it('a full hand of jobs that can be done says whose would wait', () => {
-    const { game, c, a } = find('moss');
+    // (from version 48 jobs this far off offer to give one up: tests/swap48.test.ts)
+    const { game, c, a } = find('moss', 47);
     jobs(c, BUSY);
     goTo(game, keyOf(a));
     const s = game.command('talk').lines.map((l) => l.s).join(' ');

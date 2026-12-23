@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "abandon",
+  "kind": "verbs",
+  "since": 48,
+  "description": "Version 48 (#264): giving up a job taken on, to make room for another; it lets the one who asked down.",
+  "entries": [
+    {
+      "id": "abandon",
+      "words": ["abandon", "forsake", "drop job", "give up job"],
+      "args": "text",
+      "help": "abandon <who> (give up the job you took on for them; it lets them down)"
+    }
+  ]
+}

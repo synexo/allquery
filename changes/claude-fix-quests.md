@@ -5,3 +5,9 @@ Closes #252.
 Toward #253 (the warned job's tap goes to the nearest; the issue stays open for journeys that circle).
 
 - Of the jobs about to run out, the way shown and tapped is now to the nearest, the one the warning names as nearest, not one far off the other way.
+
+
+Closes #264.
+
+- Taking on a job past a full hand says whose job will have to wait; a full hand with a job out of reach offers to give that one up for the new one (`abandon <who>`).
+- A job given up or left to run out lowers its asker's opinion of you and is talked of where they live, never sung.

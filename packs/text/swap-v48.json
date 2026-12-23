@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "swap-job",
+  "kind": "phrases",
+  "since": 48,
+  "description": "Version 48 (#264): a full hand of jobs, whose would wait, giving one up ({who} the asker, {job} the need's word, {n} jobs held, {cmd} the command).",
+  "entries": [
+    { "id": "job.swap", "options": ["You already have {n} jobs on your hands, and {who}'s is out of reach from here. Giving it up for this one would let {who} down. You could try: {cmd}."] },
+    { "id": "job.waits", "options": ["With this one on your hands, {who}'s {job} will have to wait."] },
+    { "id": "job.abandon", "options": ["You give up {who}'s {job}. Word of it will get round, and {who} won't think the better of you."] },
+    { "id": "job.which", "options": ["Whose job do you mean to give up: {who}?"] },
+    { "id": "job.none", "options": ["You haven't taken on any job to give up."] },
+    { "id": "job.instead", "options": ["{who} still needs a hand. You could try: accept."] }
+  ]
+}
