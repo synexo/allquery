@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 510 entries. [All kinds](README.md).
+Kind `phrases`: 511 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -54,6 +54,7 @@ Kind `phrases`: 510 entries. [All kinds](README.md).
 | `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
+| `packs/text/lead-v49.json` | v49 | 1 | Version 49 (\#305): a mount too tired to carry you is led on foot. |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
@@ -469,6 +470,7 @@ Kind `phrases`: 510 entries. [All kinds](README.md).
 | [rest.hunger](phrases.md#rest-hunger) |  | v46 |
 | [rest.long](phrases.md#rest-long) |  | v46 |
 | [rest.thirst](phrases.md#rest-thirst) |  | v46 |
+| [ride.lead](phrases.md#ride-lead) |  | v49 |
 | [ride.leave](phrases.md#ride-leave) |  | v48 |
 | [ride.where](phrases.md#ride-where) |  | v48 |
 | [rival.close](phrases.md#rival-close) |  | v47 |
@@ -3492,6 +3494,14 @@ Since v46. Pack **core** (`packs/text/mend-v46.json`).
 Since v46. Pack **core** (`packs/text/mend-v46.json`).
 
 - **options**: Thirst gets you up before you are whole.
+
+<a id="ride-lead"></a>
+
+### ride.lead
+
+Since v49. Pack **lead-v49** (`packs/text/lead-v49.json`).
+
+- **options**: The {it} is too tired to carry you, so you lead it on foot.
 
 <a id="ride-leave"></a>
 

@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame } from './lib/helpers.js';
-import { JOURNEY_V } from '../systems/transport.js';
+import { AROUND_V, JOURNEY_V } from '../systems/transport.js';
 
 type L = { s?: string; opts?: string[] };
 /** Tap the game's own offer each turn; record each travel's words and the choices it stopped with. */
@@ -72,6 +72,21 @@ describe('version 47: travel is a journey with stops on the way', () => {
       }
     }
     expect(rounds).toBeGreaterThan(0);
+  });
+
+  it('version 49 (#298): a stop for something that would likely win never taps the step into it', () => {
+    expect(AROUND_V).toBe(49);
+    const D: Record<string, string> = { north: 'north', south: 'south', east: 'east', west: 'west' };
+    let seen = 0;
+    for (const seed of ['lantern', 'copper', 'moss', 'allquery-1']) {
+      for (const x of trips(seed, 300)) {
+        const m = /just ahead to the (north|south|east|west)\./.exec(x.text);
+        if (!m || !/would surely kill you|likely hurt you badly/.test(x.text)) continue;
+        seen++;
+        for (const o of x.opts) expect(o[0], seed + ': ' + x.text.slice(0, 200)).not.toBe('go ' + D[m[1]!]);
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   it('older games walk as before', () => {

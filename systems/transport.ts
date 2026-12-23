@@ -138,6 +138,11 @@ function after(c: GameContext): Line[] {
   if (r && r.T.ability.includes('land') && r.T.max && c.pos()[2] === 0) {
     const p = c.player as { tired?: [string, number] }, t = c.player.turn ?? 0;
     // version 45 (#185): a mount too tired to go on is said once in a while, not on every step it is led on
+    // version 49 (#305): a mount ridden a step at a time tires as a ride does, by every eight rooms, not by every room
+    // (round 28's camel was spent six turns after it was bought, on a journey's steps)
+    const pace = c.version >= MOUNT_PACE_V && r.o.tags.includes('mount');
+    const step = pace ? ((c.player.tally ??= {}).rideSteps = ((c.player.tally.rideSteps ?? 0) + 1) % 8) : 0;
+    if (pace && step !== 0) return out;
     if (!burn(c, r.o, r.T, r.T.cost)) { if (c.version < BRIEF_V || !p.tired || p.tired[0] !== r.o.id || t - p.tired[1] >= BRIEF_TURNS) { out.push({ t: 'dim', s: outOf(r.o) }); p.tired = [r.o.id, t]; } }
   }
   return out;
@@ -225,6 +230,12 @@ function destinations(c: GameContext, T: TransportDef) {
 
 /** Version 48 (#146): a vehicle that can't go is left where it stands, and travel goes on foot. */
 export const LEAVE_V = 48;
+/** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
+ * for a walk that ended where it began. */
+export const AROUND_V = 49;
+/** Version 49 (#305): a mount tires by every eight rooms led or ridden a step at a time, as a ride does; too tired to
+ * carry you, travel leads it on foot (it rests as time passes; feeding is never offered, since it eats your food). */
+export const MOUNT_PACE_V = 49;
 /** Version 48 (#255): a journey never stops to ask on ground that hurts. */
 export const HAZARD_STOP_V = 48;
 /** Version 47: riding, `travel to` a trouble, a quarry or a person (not a place you know) walks there as on foot. */
@@ -249,6 +260,11 @@ function travel(c: GameContext, i: Intent): Line[] {
     return [{ t: 'event', s: said }, ...walk(c, i)];
   }
   if (why) return say('You can\'t: ' + why + '.');
+  // version 49 (#305): a mount too tired to carry you is led on foot meanwhile (it rests as time passes), never a refusal
+  if (c.version >= MOUNT_PACE_V && r.o.tags.includes('mount') && !!r.T.max && fuelOf(c, r.o, r.T) < r.T.cost) {
+    const said = fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name });
+    return [{ t: 'dim', s: said }, ...walk(c, i)];
+  }
   const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const all = destinations(c, r.T);
   const ride0 = words.length ? all.find((k) => words.every((w) => k.words.includes(w) || k.name.toLowerCase().includes(w))) : undefined;
@@ -377,10 +393,14 @@ function walk(c: GameContext, i: Intent): Line[] {
       if (journey) {
         const key = next.join(','), name = dname;
         c.player.journey = { to: t.at, avoid: key, turn: c.player.turn, name: t.name };
-        const round = routeStep(c, tx, ty, (r) => r.join(',') === key);
+        let round = routeStep(c, tx, ty, (r) => r.join(',') === key);
+        // version 49 (#298): no way round a creature in the very room the journey is going to (its lair, the quarry), and
+        // none whose first step is into its room; with no way round from something that would likely win, no tap into it
+        const goal = next[0] === tx && next[1] === ty;
+        if (c.version >= AROUND_V && round && (goal || ex[round]?.to?.join(',') === key)) round = undefined;
         const face = 'go ' + name, roundCmd = 'travel to ' + endWord(t.name) + ' around the ' + foe.def.word;
-        const opts = round ? (deadly ? [roundCmd, face] : [face, roundCmd]) : [face];
-        happened.push({ t: 'suggest', s: fill(told(round ? (deadly ? 'walk.choice.round' : 'walk.choice.both') : 'walk.choice') || 'You could go {dir} to face it.', { dir: name }), opts });
+        const opts = round ? (deadly ? [roundCmd, face] : [face, roundCmd]) : c.version >= AROUND_V && deadly && !goal ? [] : [face];
+        if (opts.length) happened.push({ t: 'suggest', s: fill(told(round ? (deadly ? 'walk.choice.round' : 'walk.choice.both') : 'walk.choice') || 'You could go {dir} to face it.', { dir: name }), opts });
         if (went.length) break;
         return happened;
       }
@@ -459,7 +479,8 @@ function walk(c: GameContext, i: Intent): Line[] {
   for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   // version 47: a long walk is told as a journey, not as a list of steps
-  const head = journey && went.length > 6
+  const moved = !(c.pos()[0] === x0 && c.pos()[1] === y0);
+  const head = journey && went.length > 6 && (c.version < AROUND_V || moved)
     ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) })
     : 'You walk ' + path + (there ? ' and come to ' + (('arrive' in t && t.arrive) || t.name) + '.' : ', on your way to ' + t.name + '.');
   // version 31: a walk cut short says why

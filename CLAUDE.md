@@ -1424,6 +1424,13 @@ Read it all before changing anything. When you learn something the next session 
   here (`roleHere`), else with no job open someone near with work, pointed to as `player.aim` (the beat writes it in the
   tick; offers only read). A piece only delayed skill and wealth in playtests, so they get none. A new kind of set piece
   goes in `pieceFor`, open to anyone, never made for the chooser. Hook offers never step a way that refused (`SHUT_ALL_V`).
+## How the world works (generator v49: a tired mount is led)
+
+- **Mounts** (`MOUNT_PACE_V`, systems/transport.ts): ridden a step at a time, a mount tires by every eight rooms
+  (`tally.rideSteps`); too tired to carry you, `travel` leads it on foot (`ride.lead`). Feeding is never offered, since it
+  eats the player's food.
+- **Ways round** (`AROUND_V`, systems/transport.ts): never round a creature in the journey's own goal room or by a first
+  step into its room; no step into one that would likely win; no "long way" for a walk that came back to where it began.
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1704,6 +1711,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
+| A tired mount tires at a ride's pace and is led when spent | `tests/mount49.test.ts` | you change how mounts tire or what travel does with one |
 | A vehicle that can go no further is left, travel goes on foot | `tests/leave48.test.ts` | you change what travel does with a broken or empty vehicle |
 | No tap into a warned room or a trap, journeys never stop on ground that hurts | `tests/hazard48.test.ts` | you change ways out of hazards, where journeys stop, or when mending is offered |
 | Riding to a trouble, a quarry or a person | `tests/ride47.test.ts` | you change what travel does while riding |
