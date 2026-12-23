@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 376 entries. [All kinds](README.md).
+Kind `phrases`: 381 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -64,6 +64,7 @@ Kind `phrases`: 376 entries. [All kinds](README.md).
 | `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/shut-v47.json` | v47 | 1 | Version 47 (\#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered). |
+| `packs/text/side-v47.json` | v47 | 5 | Version 47 (\#221): a side prize at a captors' camp, their ledger, and what comes of bringing it home. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
@@ -396,20 +397,25 @@ Kind `phrases`: 376 entries. [All kinds](README.md).
 | [situation.busy](phrases.md#situation-busy) |  | v47 |
 | [situation.choose](phrases.md#situation-choose) |  | v47 |
 | [situation.fighting](phrases.md#situation-fighting) |  | v47 |
+| [situation.ledger](phrases.md#situation-ledger) |  | v47 |
+| [situation.ledger.none](phrases.md#situation-ledger-none) |  | v47 |
 | [situation.nobargain](phrases.md#situation-nobargain) |  | v47 |
 | [situation.nobody](phrases.md#situation-nobody) |  | v47 |
+| [situation.nothing](phrases.md#situation-nothing) |  | v47 |
 | [situation.quiet](phrases.md#situation-quiet) |  | v47 |
 | [situation.ransom](phrases.md#situation-ransom) |  | v47 |
 | [situation.rescue](phrases.md#situation-rescue) |  | v47 |
 | [situation.seen](phrases.md#situation-seen) |  | v47 |
 | [situation.short](phrases.md#situation-short) |  | v47 |
 | [situation.thanks.fought](phrases.md#situation-thanks-fought) |  | v47 |
+| [situation.thanks.ledger](phrases.md#situation-thanks-ledger) |  | v47 |
 | [situation.thanks.quiet](phrases.md#situation-thanks-quiet) |  | v47 |
 | [situation.thanks.ransom](phrases.md#situation-thanks-ransom) |  | v47 |
 | [situation.unguarded](phrases.md#situation-unguarded) |  | v47 |
 | [situation.way.fight](phrases.md#situation-way-fight) |  | v47 |
 | [situation.way.quiet](phrases.md#situation-way-quiet) |  | v47 |
 | [situation.way.ransom](phrases.md#situation-way-ransom) |  | v47 |
+| [situation.way.side](phrases.md#situation-way-side) |  | v47 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
@@ -2936,6 +2942,22 @@ Since v47. Pack **situations** (`packs/text/situations-v47.json`).
 
 - **options**: {who} is here, bound, and the {them} are on you before you can reach them.
 
+<a id="situation-ledger"></a>
+
+### situation.ledger
+
+Since v47. Pack **situation-side** (`packs/text/side-v47.json`).
+
+- **options**: While the {them} look the other way, you find a ledger of names and prices. It says who they sell to: a buyer in {town}.
+
+<a id="situation-ledger-none"></a>
+
+### situation.ledger.none
+
+Since v47. Pack **situation-side** (`packs/text/side-v47.json`).
+
+- **options**: While the {them} look the other way, you find a ledger of names and prices, and slip it into your pack.
+
 <a id="situation-nobargain"></a>
 
 ### situation.nobargain
@@ -2951,6 +2973,14 @@ Since v47. Pack **situations** (`packs/text/situations-v47.json`).
 Since v47. Pack **situations** (`packs/text/situations-v47.json`).
 
 - **options**: There is nobody held here to free.
+
+<a id="situation-nothing"></a>
+
+### situation.nothing
+
+Since v47. Pack **situation-side** (`packs/text/side-v47.json`).
+
+- **options**: There is nothing here worth going through.
 
 <a id="situation-quiet"></a>
 
@@ -3000,6 +3030,14 @@ Since v47. Pack **situations** (`packs/text/situations-v47.json`).
 
 - **options**: They'll think twice before they come near us again.
 
+<a id="situation-thanks-ledger"></a>
+
+### situation.thanks.ledger
+
+Since v47. Pack **situation-side** (`packs/text/side-v47.json`).
+
+- **options**: Their ledger? With this the watch can find who buys from them in {town}. Take this too, for that.
+
 <a id="situation-thanks-quiet"></a>
 
 ### situation.thanks.quiet
@@ -3047,6 +3085,14 @@ Since v47. Pack **situations** (`packs/text/situations-v47.json`).
 Since v47. Pack **situations** (`packs/text/situations-v47.json`).
 
 - **options**: offer the {them} {price} for {who}
+
+<a id="situation-way-side"></a>
+
+### situation.way.side
+
+Since v47. Pack **situation-side** (`packs/text/side-v47.json`).
+
+- **options**: go through the {them}'s things first (they may see you)
 
 <a id="size-deadly"></a>
 

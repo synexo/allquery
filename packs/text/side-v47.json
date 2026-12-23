@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "situation-side",
+  "kind": "phrases",
+  "since": 47,
+  "description": "Version 47 (#221): a side prize at a captors' camp, their ledger, and what comes of bringing it home.",
+  "entries": [
+    { "id": "situation.way.side", "options": ["go through the {them}'s things first (they may see you)"] },
+    { "id": "situation.ledger", "options": ["While the {them} look the other way, you find a ledger of names and prices. It says who they sell to: a buyer in {town}."] },
+    { "id": "situation.ledger.none", "options": ["While the {them} look the other way, you find a ledger of names and prices, and slip it into your pack."] },
+    { "id": "situation.nothing", "options": ["There is nothing here worth going through."] },
+    { "id": "situation.thanks.ledger", "options": ["Their ledger? With this the watch can find who buys from them in {town}. Take this too, for that."] }
+  ]
+}

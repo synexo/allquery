@@ -1,0 +1,9 @@
+{
+  "pack": "situation-kinds",
+  "kind": "kinds",
+  "since": 47,
+  "description": "Version 47 (#221): what can be taken on the side at a captors' camp.",
+  "entries": [
+    { "id": "captors ledger", "adjectives": ["greasy", "dog-eared", "stained"], "portable": true, "examine": ["A ledger of names, prices and dates: who was taken, and who paid for them."], "tags": ["paper", "small", "quest"] }
+  ]
+}

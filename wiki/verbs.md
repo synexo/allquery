@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 201 entries. [All kinds](README.md).
+Kind `verbs`: 202 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -25,6 +25,7 @@ Kind `verbs`: 201 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v47-guards.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank, in a town of their realm, may call the guards once a day to drive off what is fighting them. |
 | `packs/grammar/verbs-v47-judge.json` | v47 | 1 | Version 47 (round 26, \#225): someone of rank in a realm is asked, once a day in its towns, to settle a dispute between two townsfolk. |
 | `packs/grammar/verbs-v47-pledge.json` | v47 | 1 | Version 47 (round 26, \#222): someone who has stood at a choosing may pledge coin to the realm's people at court, which adds to their name at the count. |
+| `packs/grammar/verbs-v47-side.json` | v47 | 1 | Version 47 (\#221): going through a captors' camp for something on the side. |
 | `packs/grammar/verbs-v47-situations.json` | v47 | 1 | Version 47 (\#221): freeing a captive held at a lair, quietly or for a ransom. |
 | `packs/grammar/verbs-v5-alchemy.json` | v5 | 3 | Verbs of alchemy (version 5). Brewing itself is a kind of making: brew, mix and combine already make things. |
 | `packs/grammar/verbs-v5-changes.json` | v5 | 2 | Verbs of changed bodies (version 5). |
@@ -207,6 +208,7 @@ Kind `verbs`: 201 entries. [All kinds](README.md).
 | [reset](verbs.md#reset) |  | v1 |
 | [reshape](verbs.md#reshape) |  | v6 |
 | [ride](verbs.md#ride) |  | v5 |
+| [rifle](verbs.md#rifle) |  | v47 |
 | [sabotage](verbs.md#sabotage) |  | v6 |
 | [say](verbs.md#say) |  | v7 |
 | [scribe](verbs.md#scribe) |  | v5 |
@@ -2024,6 +2026,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-making.json`).
 - **help**: ride \<transport\> (get on a horse, boat or vehicle here)
 
 **Named by**: [ride (paraphrases)](paraphrases.md#ride)
+
+<a id="rifle"></a>
+
+### rifle
+
+Since v47. Pack **situation-side** (`packs/grammar/verbs-v47-side.json`).
+
+- **words**: rifle, rifle camp, rifle the camp, go through their things, search their camp
+- **args**: text
+- **help**: rifle camp (at a captors' camp, go through their things for something on the side; they may see you)
+
+**Named by**: [rifle (paraphrases)](paraphrases.md#rifle)
 
 <a id="sabotage"></a>
 

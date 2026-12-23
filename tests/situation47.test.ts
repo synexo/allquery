@@ -8,6 +8,7 @@ import { needOf, situationOf, SITUATION_V, type Need } from '../systems/quests.j
 import { ensureLife } from '../engine/life.js';
 import { realMsFor } from '../engine/clock.js';
 import { deedsOf } from '../engine/rumours.js';
+import { conservation } from '../engine/deltas.js';
 import { pay, playerAccount, localCurrency } from '../engine/economy.js';
 import type { Actor } from '../engine/world.js';
 import type { CreatureDef } from '../engine/types.js';
@@ -139,6 +140,32 @@ describe('version 47: a captive held is a situation with more than one way in', 
       return;
     }
     throw new Error('no captors who bargain were found');
+  });
+
+  it('a side prize: the captors\' ledger, taken first and brought home, pays more and is told', () => {
+    for (const seed of SEEDS) {
+      const r = atLair(seed, true);
+      if (!r || !/go through the .* things first/.test(r.out)) continue;
+      r.game.player.sneaking = true;
+      let out = '';
+      for (let t = 0; t < 6 && !r.c.inventory().some((o) => o.kind === 'captors ledger') && r.q.how !== 'seen'; t++) out = play(r.game, ['rifle camp']).join('\n');
+      if (r.q.how === 'seen') continue;
+      expect(out).toMatch(/ledger of names and prices/);
+      expect(r.c.inventory().some((o) => o.kind === 'captors ledger')).toBe(true);
+      // the ledger is taken once
+      expect(play(r.game, ['rifle camp']).join(' ')).toMatch(/nothing here worth/);
+      r.q.following = true; r.q.how = 'quiet';
+      goTo(r.game, r.q.home);
+      const home = play(r.game, ['talk']).join('\n');
+      expect(r.q.state).toBe('done');
+      expect(home).toMatch(/Their ledger\?/);
+      expect(home).toMatch(/more\./);
+      expect(deedsOf(r.c).some((d) => d.act === 'expose-captors')).toBe(true);
+      expect(r.c.inventory().some((o) => o.kind === 'captors ledger')).toBe(false);
+      expect(conservation(r.c.store.log).problems).toEqual([]);
+      return;
+    }
+    throw new Error('no ledger was taken unseen');
   });
 
   it('before 47 nothing changes', () => {

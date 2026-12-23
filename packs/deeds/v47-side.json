@@ -1,0 +1,28 @@
+{
+  "pack": "situation-side-deeds",
+  "kind": "deeds",
+  "since": 47,
+  "description": "Version 47 (#221): bringing home a captors' ledger, which names who buys from them.",
+  "entries": [
+    {
+      "id": "expose-captors",
+      "values": {
+        "lawfulness": 1,
+        "honesty": 1
+      },
+      "spreads": true,
+      "verbs": [
+        "exposed the captors of",
+        "brought to light who bought",
+        "laid bare the trade in",
+        "broke the ring that took"
+      ],
+      "sizes": [
+        "{what}",
+        "{what}",
+        "{what} and many more",
+        "a whole trade in people"
+      ]
+    }
+  ]
+}

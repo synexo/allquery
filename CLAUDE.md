@@ -1148,6 +1148,10 @@ Read it all before changing anything. When you learn something the next session 
   for humanoid captors `ransom <who>` (offered only when `worthIn` covers it). `q.how` records the way (quiet, seen,
   fought, ransom); `complete` tells it by `HOWS` (form, liking, an extra deed). A new way in needs a `HOWS` entry, a form
   and a thanks phrase. Captors who are animals or insects no longer take people (v47 rescues only).
+- **A side prize** (`SIDE_V`, `rifle`): humanoid captors have a ledger (`ledger:<job>`, source `situation`, kind `captors
+  ledger`) that `rifle camp` takes first, seen by the same chance as a quiet try; it names a buyer in a town near
+  (`buyer` prop). Brought home with the captive it goes to `delivered`, pays `LEDGER_PAY` more and is the
+  `expose-captors` deed.
 
 ## How the world works (generator v47: a recurring cast)
 
@@ -1182,6 +1186,10 @@ Read it all before changing anything. When you learn something the next session 
   before; each room once (`passed`), never at the journey's end. There is no cap on stops: an eventful trip is the aim
   (Joseph). A stop's choice is the turn's one choice (the place's own walk taps are taken off). `tools/runcheck.ts`
   reports the stops on each trip of 20 rooms or more (`journeys`).
+## How the world works (generator v47: the watch comes first at its house)
+
+- **Version gate**: `WATCHED_V` (systems/quests.ts); games at v47 or later. No pack of its own.
+- At the house of a watch not yet kept, `questAim` shows no job's way, so the watch's `wait` is the offer.
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1456,6 +1464,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A recurring cast: a few people a region with needs, pointed to first, tied to each other (version 47) | `tests/cast47.test.ts` | you change who in a region wants things, who is pointed to, or what the cast say of each other |
 | A way given up on is left, not stepped toward until the job runs out (version 47) | `tests/lost47.test.ts` | you change how a job's way is offered after a walk to it fails |
 | Turned back below by what lies ahead, said so (version 47) | `tests/feared47.test.ts` | you change why a player below ground is led back up |
+| At a watch's house the watch comes first, not another job's way (version 47) | `tests/watched47.test.ts` | you change what is offered at a job's house while other jobs are open |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

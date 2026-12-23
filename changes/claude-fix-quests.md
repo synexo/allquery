@@ -22,3 +22,11 @@ Closes #218.
 Closes #215.
 
 - A bounty earned and not yet collected is gone for before another job's way is offered (a job about to run out, or only left to be told, still comes first).
+
+Closes #183.
+
+- At the house of a watch not yet kept, the watch (`wait`) is offered, not the way to another job.
+
+No issues closed (more of #221).
+
+- A side prize at a captors' camp: captors who keep records have a ledger naming who buys from them, which `rifle camp` takes first (they may see you). Brought home with the captive, it pays a little more and the news says the captors' trade was exposed.

@@ -2,7 +2,7 @@
 
 # Kinds of thing
 
-Kind `kinds`: 470 entries. [All kinds](README.md).
+Kind `kinds`: 471 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `kinds`: 470 entries. [All kinds](README.md).
 | `packs/kinds/v20-provisions.json` | v20 | 2 | Provisions (generator v20): plain food and drink that every shop in old-world towns keeps for travellers (packs/provisions). |
 | `packs/kinds/v3.json` | v3 | 45 | Kinds of generator version 3: food, drink and medicine (nourish), weapons (weapon), armour and clothing (armour), locks and keys (lock), creature yields, graves and quest things. Worth comes from tags (packs/values) plus value. |
 | `packs/kinds/v4.json` | v4 | 15 | Things of generator version 4: boards, houses, trade goods, cures, hoards and snares. |
+| `packs/kinds/v47-situations.json` | v47 | 1 | Version 47 (\#221): what can be taken on the side at a captors' camp. |
 | `packs/kinds/v5-alchemy.json` | v5 | 70 | Ingredients, brews and recipe cards (version 5). Ingredients grow wild where their biome allows; each brew has a name for every style of world. |
 | `packs/kinds/v5-creatures.json` | v5 | 4 | What the stage 5 creatures leave behind. |
 | `packs/kinds/v5-forces.json` | v5 | 12 | Fixtures where forces show themselves. |
@@ -114,6 +115,7 @@ Kind `kinds`: 470 entries. [All kinds](README.md).
 | [campfire](kinds.md#campfire) |  | v1 |
 | [candle](kinds.md#candle) |  | v1 |
 | [canned beans](kinds.md#canned-beans) |  | v3 |
+| [captors ledger](kinds.md#captors-ledger) |  | v47 |
 | [carved lintel](kinds.md#carved-lintel) |  | v1 |
 | [cask of ale](kinds.md#cask-of-ale) |  | v4 |
 | [cask of rum](kinds.md#cask-of-rum) |  | v5 |
@@ -1485,6 +1487,17 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **mass**: true
 
 **Named by**: [bunker (dungeons)](dungeons.md#bunker), [ruins (forage)](forage.md#ruins), [overseers-office (setpieces)](setpieces.md#overseers-office)
+
+<a id="captors-ledger"></a>
+
+### captors ledger
+
+Since v47. Pack **situation-kinds** (`packs/kinds/v47-situations.json`).
+
+- **adjectives**: greasy, dog-eared, stained
+- **portable**: true
+- **examine**: A ledger of names, prices and dates: who was taken, and who paid for them.
+- **tags**: [paper](tags.md#paper), [small](tags.md#small), [quest](tags.md#quest)
 
 <a id="carved-lintel"></a>
 
