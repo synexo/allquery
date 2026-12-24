@@ -1580,7 +1580,7 @@ export const DEADLINE_V = 44;
 /** Version 44: world minutes before a job runs out that the player is warned (once). */
 export const WARN_DAY = 1440;
 /** How long is left, in plain words: "about 3 days", "about 5 hours", "less than an hour". */
-function timeLeft(c: GameContext, until: number): string {
+export function timeLeft(c: GameContext, until: number): string {
   const min = Math.max(0, (until - c.clock.now()) / realMsFor(1));
   if (min >= 1440 * 1.5) return 'about ' + Math.round(min / 1440) + ' days';
   if (min >= 1440 * 0.75) return 'about a day';

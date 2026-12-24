@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "sick-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#306): a sickness with no cure in reach is said, once a day, to pass on its own, and when.",
+  "entries": [
+    { "id": "sick.pass", "options": ["You are sick with {ill}, and you have no cure for it. It should pass on its own in {left}. You could try: {cmd}, and ease it."] }
+  ]
+}

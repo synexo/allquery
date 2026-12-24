@@ -164,7 +164,12 @@ function wakePlace(c: GameContext, wake: string): [number, number, number] {
     const near = (p: [number, number, number]): [number, number, number][] => [p, [p[0] + 1, p[1], 0], [p[0] - 1, p[1], 0], [p[0], p[1] + 1, 0], [p[0], p[1] - 1, 0]];
     // version 42: nothing that fights in the room itself, either (round 17 woke to a cyberpsycho on a town green)
     const fights = (p: [number, number, number]) => c.version >= REVIVE_V && c.creatures.creaturesAt(p[0], p[1], p[2], c.clock.now()).some((k) => (k.def.behaviour === 'predator' || k.def.behaviour === 'territorial') && !c.store.prop(k.id, 'dead'));
-    return all.find((p) => !fights(p) && !near(p).some((q) => perilHooks.some((h) => h(c, q)))) ?? all.find((p) => !fights(p)) ?? all[0]!;
+    // version 50: never a place with no way on (round 29's moss run woke in a town ringed by deep water and stood there
+    // the rest of the run)
+    const shut = (p: [number, number, number]) => c.version >= WAKE_OUT_V && !Object.values(W.exits(p[0], p[1], p[2])).some((e) => e?.to && !e.blocked);
+    const ok = all.filter((p) => !shut(p));
+    const pool = ok.length ? ok : all;
+    return pool.find((p) => !fights(p) && !near(p).some((q) => perilHooks.some((h) => h(c, q)))) ?? pool.find((p) => !fights(p)) ?? pool[0]!;
   }
   if (wake !== 'start' && wake !== 'settlement') {
     const f = W.findSite(x, y, wake, 3);
@@ -177,6 +182,8 @@ function wakePlace(c: GameContext, wake: string): [number, number, number] {
   return W.start();
 }
 
+/** Version 50: the healers never bring a player back somewhere with no way on. */
+export const WAKE_OUT_V = 50;
 /** Death: the place's genre picks the model; every model leaves a mark on the world. */
 /** Generator v35: what a death takes besides the grave: a share of every currency carried, and of practice. */
 export const DEATH_V = 35, DEATH_TOLL = 0.2, DEATH_RUST = 0.1;

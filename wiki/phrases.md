@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 531 entries. [All kinds](README.md).
+Kind `phrases`: 532 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -90,6 +90,7 @@ Kind `phrases`: 531 entries. [All kinds](README.md).
 | `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/shut-v47.json` | v47 | 1 | Version 47 (\#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered). |
+| `packs/text/sick-v50.json` | v50 | 1 | Version 50 (\#306): a sickness with no cure in reach is said, once a day, to pass on its own, and when. |
 | `packs/text/side-v47.json` | v47 | 5 | Version 47 (\#221): a side prize at a captors' camp, their ledger, and what comes of bringing it home. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
@@ -545,6 +546,7 @@ Kind `phrases`: 531 entries. [All kinds](README.md).
 | [setback.wealth](phrases.md#setback-wealth) |  | v47 |
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
+| [sick.pass](phrases.md#sick-pass) |  | v50 |
 | [sick.sold](phrases.md#sick-sold) |  | v44 |
 | [sick.way](phrases.md#sick-way) |  | v47 |
 | [sick.way.who](phrases.md#sick-way-who) |  | v47 |
@@ -4037,6 +4039,14 @@ Since v44. Pack **core** (`packs/text/here-v44.json`).
 Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You are sick with {ill}, and {it} would ease it. You could try: {cmd}.
+
+<a id="sick-pass"></a>
+
+### sick.pass
+
+Since v50. Pack **sick-v50** (`packs/text/sick-v50.json`).
+
+- **options**: You are sick with {ill}, and you have no cure for it. It should pass on its own in {left}. You could try: {cmd}, and ease it.
 
 <a id="sick-sold"></a>
 
