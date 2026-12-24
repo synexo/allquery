@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { backWay, call, DIRE_V, earnHooks, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks } from '../engine/next.js';
+import { backWay, call, DIRE_V, earnHooks, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -465,7 +465,10 @@ function needTalk(c: GameContext, a: Actor): Line[] {
       // (on a journey, keeping on is the first tap; with none, giving one up is said but not tapped)
       const who = first(swap), cmd = 'abandon ' + who.toLowerCase(), j = c.player.journey;
       // (never a journey already at its end: the town it was to is where the player stands)
-      const there = !!j && (c.key() === j.to || c.world.room(...c.pos()).settlement?.name === j.name);
+      // (version 50, #299: nor one that came to its end a turn or two ago and was stepped on from: round 29 went back and
+      // forth between Vivel's square and the street beside it, each time "keeping on" to Vivel)
+      const there = !!j && (c.key() === j.to || c.world.room(...c.pos()).settlement?.name === j.name
+        || (c.version >= STAIRS_BELOW_V && (c.player.trail ?? []).slice(-((c.player.turn ?? 0) - j.turn) - 1).includes(j.to)));
       // (and only while keeping on can be taken: a journey set aside would leave giving one up as the only tap)
       const go = j?.name ? 'travel to ' + j.name.toLowerCase() : '';
       const on = go && !there && (c.player.turn ?? 0) - j!.turn <= 3 && !failed(c, go) ? go : undefined;
