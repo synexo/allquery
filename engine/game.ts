@@ -36,6 +36,8 @@ import { MOTIF_V } from './art/motifs.js';
 /** Version 30: room words that can't hold here now are left out; a covered sky shows no stars (packs/text/fit-v30.json). */
 /** Version 50 (#160): a health line said during a turn is brought up to date when the turn ends. */
 export const HEALTH_NOW_V = 50;
+/** Version 50 (#347): of several things alike, the one whose whole name is the words is the one meant. */
+export const EXACT_V = 50;
 export const FIT_V = 30;
 /** Version 31: in the dark the picture in words names nothing the eyes can't see. */
 export const DARK_ALT_V = 31;
@@ -541,6 +543,12 @@ export function createGame(save: Save, opts: GameOptions) {
     if (!m.length) return { err: 'You see no ' + phrase + ' here.' };
     // a plural means them all ("take feathers")
     if (many) return { list: m };
+    // version 50 (#347): of several alike, the one whose whole name is the words ("sell rune blade" beside an old and a
+    // slender one) is the one meant, so a tap that names it plainly works
+    if (m.length > 1 && version >= EXACT_V) {
+      const exact = m.filter((s) => s.o.name.toLowerCase() === phrase || s.o.name.toLowerCase() === 'the ' + phrase);
+      if (exact.length && new Set(exact.map((s) => s.o.name)).size === 1) return { list: [exact[0]!] };
+    }
     if (m.length > 1) {
       const names = [...new Set(m.map((s) => s.o.name))];
       if (names.length > 1) return { err: 'Which ' + m[0]!.o.noun + ', the ' + list(names).replace(/, /g, ', the ').replace(' and ', ' or the ') + '?' };

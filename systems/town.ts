@@ -14,7 +14,7 @@
  * stats never rise past their cap.
  */
 import type { System, Line } from '../engine/systems.js';
-import type { GameContext } from '../engine/game.js';
+import { EXACT_V, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
@@ -472,6 +472,8 @@ nextHooks.push((c) => {
   for (const o of c.inventory()) {
     // (version 49, #296: nothing a job waits for: selling a smuggled parcel ended the job)
     if (!loot(c, o) || !asSale('sell ' + call(c, o)) || (c.version >= SPARE_V && !spare(c, o))) continue;
+    // (version 50, #347: only a name the sale will find: "sell rune blade" with three rune blades carried was refused)
+    if (c.version >= EXACT_V) { const r = c.resolve(call(c, o).split(' '), c.inventory().map((t) => ({ o: t, where: 'inv' as const }))); if ('err' in r || r.list[0]!.o.id !== o.id) continue; }
     const p = sellPrice(c, a, S, o);
     if (p !== null && p >= SELL_MIN && (!best || p > best.p)) best = { o, p };
   }

@@ -247,6 +247,15 @@ export const FULL_HAND_V = 50;
 /** Version 50 (#338): a journey never steps straight back into the room it just left, and one that ends where it began
  * is set aside as failed, not told as a walk. */
 export const BACKSTEP_V = 50;
+/** Version 50 (#347): a `travel to` whose place travel wouldn't find isn't offered. */
+export const FOUND_V = 50;
+/** Would what is ridden find this place among where it goes (as `travel to` does while riding)? Reads only. */
+function rideFinds(c: GameContext, text: string): boolean {
+  const r = riding(c);
+  if (!r) return false;
+  const words = text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
+  return !!words.length && destinations(c, r.T).some((k) => words.every((w) => k.words.includes(w) || k.name.toLowerCase().includes(w)));
+}
 /** Version 49 (#305): a mount tires by every eight rooms led or ridden a step at a time, as a ride does; too tired to
  * carry you, travel leads it on foot (it rests as time passes; feeding is never offered, since it eats your food). */
 export const MOUNT_PACE_V = 49;
@@ -647,7 +656,9 @@ haltHooks.push((c, cmd) => {
   const m = /^travel (.+)$/.exec(cmd);
   if (!m || c.pos()[2] !== 0 || / around /.test(cmd)) return false;
   const { t } = walkTarget(c, m[1]!);
-  if (!t) return false;
+  // version 50 (#347): a travel whose place it wouldn't find is never offered ("travel to risill (a town)" answered with a
+  // list of other places), unless what is ridden goes there
+  if (!t) return c.version >= FOUND_V && !rideFinds(c, m[1]!);
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
   const dir = routeStep(c, tx, ty), next = dir ? c.world.exits(...c.pos())[dir]?.to : undefined;
   if (!next || (next[0] === tx && next[1] === ty)) return false;
