@@ -233,6 +233,9 @@ export const LEAVE_V = 48;
 /** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
  * for a walk that ended where it began. */
 export const AROUND_V = 49;
+/** Version 50 (#338): a journey never steps straight back into the room it just left, and one that ends where it began
+ * is set aside as failed, not told as a walk. */
+export const BACKSTEP_V = 50;
 /** Version 49 (#305): a mount tires by every eight rooms led or ridden a step at a time, as a ride does; too tired to
  * carry you, travel leads it on foot (it rests as time passes; feeding is never offered, since it eats your food). */
 export const MOUNT_PACE_V = 49;
@@ -361,7 +364,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   const { t, all, around } = walkTarget(c, i.text);
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
-  const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [];
+  const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [], trail: string[] = [c.key()];
   const darkAtStart = c.lightHere() === 'dark';
   let why = '';
   const far = c.version >= FAR_WALK_V;
@@ -385,6 +388,14 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47 (#239): planned only on what the player could know (the ground and its hazards); round the one creature
     // the last stop was for when the player chose to go round it
     let dir = journey ? (around ? routeStep(c, tx, ty, (r) => r.join(',') === around) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    // version 50 (#338): a journey never steps straight back into the room it just left; another way on is taken, and
+    // with none it stops (round 29 walked west and east 72 times between a room and one beside a deadly one)
+    if (journey && dir && c.version >= BACKSTEP_V && trail.length >= 2 && ex[dir]?.to?.join(',') === trail[trail.length - 2]) {
+      const prev = trail[trail.length - 2]!;
+      dir = routeStep(c, tx, ty, (r) => r.join(',') === prev || (!!around && r.join(',') === around));
+      if (dir && ex[dir]?.to?.join(',') === prev) dir = undefined;
+      if (!dir) { why = told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.'; break; }
+    }
     if (!dir) { why = 'The way on isn\'t clear from here.'; break; }
     // a creature ahead that would fight and is more than a fair match: stop short, say so, and let the player choose
     let next = ex[dir]!.to!;
@@ -454,6 +465,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (c.diedNow()) return [{ t: 'dim', s: (c.world.phrases('walk.fell')[0] ?? 'You set off for {place}.').replace('{place}', t.name) } as Line, ...happened, ...res];
     if (c.key() === before) { happened.push(...res); break; }
     been.add(c.key());
+    trail.push(c.key());
     went.push(c.registry.require<{ name: string } & Entry>('directions', dir).name);
     const extra = res.slice(1);
     // leaving an old fight behind is said, but it doesn't stop the walk
@@ -509,6 +521,12 @@ function walk(c: GameContext, i: Intent): Line[] {
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   // version 47: a long walk is told as a journey, not as a list of steps
   const moved = !(c.pos()[0] === x0 && c.pos()[1] === y0);
+  // (version 50: a journey that came back to where it set out is set aside for now and said plainly, not as a walk)
+  if (journey && !moved && c.version >= BACKSTEP_V) {
+    const f = (c.player.failed ??= []);
+    for (const cmd of [onward, 'travel to ' + t.name.toLowerCase()]) f.push([cmd, c.player.turn], [cmd, c.player.turn]);
+    return [{ t: 'text', s: told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.' }, ...happened.filter((l) => l.t !== 'dim')];
+  }
   const head = journey && went.length > 6 && (c.version < AROUND_V || moved)
     ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) })
     : 'You walk ' + path + (there ? ' and come to ' + (('arrive' in t && t.arrive) || t.name) + '.' : ', on your way to ' + t.name + '.');

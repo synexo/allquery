@@ -1453,6 +1453,11 @@ Read it all before changing anything. When you learn something the next session 
   reached and its asker come back to (`jobFits`: rooms there and back at `ROOM_MINUTES` each) says so (`job.late`) and
   offers no `accept` tap, so a player who only taps passes it by; typed, it is still taken on.
 
+## How the world works (generator v50: journeys that don't double back)
+
+- **No doubling back** (`BACKSTEP_V`, systems/transport.ts): a journey never steps straight back into the room it just
+  left (`trail`); with no other way it stops (`walk.stop.lost`), and one that ends where it began is set aside (`failed`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1732,6 +1737,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
+| No journey back and forth | `tests/back50.test.ts` | you change how a journey picks its next step |
 | One rating a turn for a creature | `tests/size49.test.ts` | you change how creatures are sized up or when |
 | Journeys stop only for real decisions | `tests/real49.test.ts` | you change what stops a journey |
 | A tired mount tires at a ride's pace and is led when spent | `tests/mount49.test.ts` | you change how mounts tire or what travel does with one |
