@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 526 entries. [All kinds](README.md).
+Kind `phrases`: 528 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -21,6 +21,7 @@ Kind `phrases`: 526 entries. [All kinds](README.md).
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
+| `packs/text/count-v50.json` | v50 | 2 | After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (\#351). |
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
@@ -634,6 +635,8 @@ Kind `phrases`: 526 entries. [All kinds](README.md).
 | [way.hello](phrases.md#way-hello) |  | v32 |
 | [way.water](phrases.md#way-water) |  | v32 |
 | [way.work](phrases.md#way-work) |  | v32 |
+| [wealth.mount.count](phrases.md#wealth-mount-count) |  | v50 |
+| [wealth.mount.go](phrases.md#wealth-mount-go) |  | v50 |
 | [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
 | [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
@@ -4772,6 +4775,22 @@ Since v32. Pack **core** (`packs/text/fit-v32.json`).
 Since v32. Pack **core** (`packs/text/fit-v32.json`).
 
 - **options**: Work is found in a town. {town} is the nearest, to the {dir}.
+
+<a id="wealth-mount-count"></a>
+
+### wealth.mount.count
+
+Since v50. Pack **count-v50** (`packs/text/count-v50.json`).
+
+- **options**: You have {have} of the {want} a mount and {rich} besides would take.
+
+<a id="wealth-mount-go"></a>
+
+### wealth.mount.go
+
+Since v50. Pack **count-v50** (`packs/text/count-v50.json`).
+
+- **options**: You have enough for {mount} and {rich} besides, and {town} sells them.
 
 <a id="weather-cold-rain"></a>
 

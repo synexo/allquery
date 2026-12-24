@@ -1490,6 +1490,13 @@ Read it all before changing anything. When you learn something the next session 
   ways) was tried and dropped: the player strolled round home instead (round 29 follow-up, 1,000-turn runs).
 - **Journeys done** (`journeyOn`): a journey whose place is in the trail since it began is over.
 
+## How the world works (generator v50: counting toward a mount)
+
+- **Version gate**: `COUNT_V` (systems/destiny.ts); games at v50. The pack is two phrases (packs/text/count-v50.json).
+- After the house, `mountCount` (in `nextAsk`) and the wealth offer say how far the purse is from a mount and `RICH_38`
+  besides; the price is `stableOf`: the cheapest mount in a town seen (`stableTown`, read from the town's genre as
+  `forSale` does), noted by the tick (`noteStable`) so it holds still. With enough, `towardStable` is the offer.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1772,6 +1779,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A house to sleep and mend in, its first visit | `tests/house50.test.ts` | you change what a house gives or when it is offered |
 | Purchases change play: ride what you bought, what it saved | `tests/buys50.test.ts` | you change what a purchase offers next |
 | Lineage after the wedding: jobs near home, the way home, journeys done | `tests/family50.test.ts` | you change what a married player is offered, or when a journey is over |
+| Counting toward a mount and 100 besides after the house | `tests/count50.test.ts` | you change what the wealth destiny says or offers between the house and the mount |
 | A full hand passes people in trouble | `tests/hand50.test.ts` | you change when a journey stops for a person |
 | No journey back and forth | `tests/back50.test.ts` | you change how a journey picks its next step |
 | One rating a turn for a creature | `tests/size49.test.ts` | you change how creatures are sized up or when |
