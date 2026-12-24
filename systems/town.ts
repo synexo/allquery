@@ -399,8 +399,18 @@ export const townSystem: System = {
 
 /** Version 34: a light among a shop's offers that the player can pay for. Reads only. */
 function lightFor(c: GameContext, offers: Offer[], cur: string): Offer | undefined {
+  // version 50 (#350): carrying a torch with nothing to light it, something to light it with is the light to buy
+  if (c.version >= TORCH_FIRE_V) {
+    const inv = c.inventory();
+    if (inv.some((o) => o.tags.includes('torch')) && !inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'))) {
+      const f = offers.find((o) => o.tags.includes('fire-starter') && !!tenderFor(c, o.price, cur));
+      if (f) return f;
+    }
+  }
   return offers.find((o) => o.tags.includes('light-source') && !!tenderFor(c, o.price, cur));
 }
+/** Version 50 (#350): a torch with nothing to light it makes a tinderbox the light to buy. */
+export const TORCH_FIRE_V = 50;
 
 // version 34: after dark with no light of your own, a shop here that sells one you can pay for: buy it
 nextHooks.push((c) => {

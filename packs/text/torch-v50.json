@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "torch-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#350): after dark with no light, in a town with no lit street to go on to, the night is waited out.",
+  "entries": [
+    { "id": "next.night.stay", "options": ["The way on is dark, and you have no light of your own. You could try: {cmd}, and go on by day."] }
+  ]
+}

@@ -1294,6 +1294,8 @@ export const SWAP_V = 48;
 /** Version 50 (#339): at a full hand, leaving the new job is said first and giving one up is never the tap; a job taken
  * less than `SWAP_WAIT` turns ago is never offered to give up. */
 export const LEAVE_IT_V = 50;
+/** Version 50 (#350): a job is never offered the player's only light. */
+export const ONLY_LIGHT_V = 50;
 export const SWAP_WAIT = 20;
 /** How much a job let down lowers its asker's opinion (a job done raises it by 20). */
 export const LET_DOWN = -20;
@@ -1358,7 +1360,10 @@ const promisedElse = (c: GameContext, id: string) => mine(c).some((q) => q.state
 function wouldDo(c: GameContext, a: Actor, N: NeedDef): Thing | undefined {
   if (N.type === 'cure') return cureCarried(c, a);
   if (!WANTS.has(N.type) || !N.wants?.length) return undefined;
-  return c.inventory().find((o) => N.wants!.every((t) => o.tags.includes(t)) && !promisedElse(c, o.id));
+  // version 50 (#350): never the player's only light (round 29 gave its only lantern to a repair job, then went dark)
+  const light = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('torch') || o.tags.includes('lit');
+  const only = (o: Thing) => c.version >= ONLY_LIGHT_V && light(o) && c.inventory().filter(light).length === 1;
+  return c.inventory().find((o) => N.wants!.every((t) => o.tags.includes(t)) && !promisedElse(c, o.id) && !only(o));
 }
 /** The nearest shop seen selling a cure for a cure job's sickness. Reads only. */
 function cureShop(c: GameContext, q: QuestRecord): { at: string; who: string } | undefined {

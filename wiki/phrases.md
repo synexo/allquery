@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 529 entries. [All kinds](README.md).
+Kind `phrases`: 530 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -100,6 +100,7 @@ Kind `phrases`: 529 entries. [All kinds](README.md).
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
+| `packs/text/torch-v50.json` | v50 | 1 | Version 50 (\#350): after dark with no light, in a town with no lit street to go on to, the night is waited out. |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/up-home-v49.json` | v49 | 1 | Version 49 (\#300): below ground with a job only left to hand over or tell at home, the way up ({who} the one who asked, {cmd} the step). |
@@ -442,6 +443,7 @@ Kind `phrases`: 529 entries. [All kinds](README.md).
 | [next.job](phrases.md#next-job) |  | v47 |
 | [next.journey.on](phrases.md#next-journey-on) |  | v48 |
 | [next.longest](phrases.md#next-longest) |  | v45 |
+| [next.night.stay](phrases.md#next-night-stay) |  | v50 |
 | [next.or](phrases.md#next-or) |  | v45 |
 | [next.people](phrases.md#next-people) |  | v45 |
 | [next.person](phrases.md#next-person) |  | v33 |
@@ -3225,6 +3227,14 @@ Since v48. Pack **core** (`packs/text/aims-v48.json`).
 Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: You have been every way from here; {dir} is the way you went longest ago. You could try: {cmd}.
+
+<a id="next-night-stay"></a>
+
+### next.night.stay
+
+Since v50. Pack **torch-v50** (`packs/text/torch-v50.json`).
+
+- **options**: The way on is dark, and you have no light of your own. You could try: {cmd}, and go on by day.
 
 <a id="next-or"></a>
 
