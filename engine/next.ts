@@ -80,6 +80,8 @@ function stepInto(c: GameContext, cmd: string): [number, number, number] | undef
  * the turn, or null when the line isn't one of its own. Must only read. */
 export const resizeHooks: ((c: GameContext, line: string) => string | null)[] = [];
 export const SIZE_NOW_V = 49;
+/** Version 50 (#353): a size-up is said once in a turn, even after it is said again as it stands now. */
+export const SIZE_ONCE_V = 50;
 export const dangerHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 export const nextHooks: ((c: GameContext, last: Intent | null) => Offer | null)[] = [];
 /** Version 37: a step toward what the player has set their heart on that can be taken now (a rank the court would give,
@@ -421,7 +423,10 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   if (c.version >= ROUTE_V) dropFailed(c, out);
   // version 49 (#143): a size-up said before the turn's blows is said as it stands at the end of the turn, so a creature
   // is never "no match for you" and "too much for you" in one turn
-  if (c.version >= SIZE_NOW_V) for (const l of out) if (l.t === 'text' && typeof l.s === 'string') for (const h of resizeHooks) { const r = h(c, l.s); if (r) { l.s = r; break; } }
+  const redone: Line[] = [];
+  if (c.version >= SIZE_NOW_V) for (const l of out) if (l.t === 'text' && typeof l.s === 'string') for (const h of resizeHooks) { const r = h(c, l.s); if (r) { l.s = r; redone.push(l); break; } }
+  // version 50 (#353): a size-up said again as it stands now can match the room's own later in the turn: said once
+  if (c.version >= SIZE_ONCE_V) for (const l of redone) for (let i = out.length - 1; i > out.indexOf(l); i--) { const o = out[i]!; if (o.s === l.s && !o.opts?.length) out.splice(i, 1); }
   // version 36: something that could kill you now (a fight going badly, a hazard, thirst, wounds) comes before what
   // the turn already offered or said to try, as the newest offer
   const foe = foeHere(c);

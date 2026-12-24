@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "through",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#344): a long journey names the country it went through ({lands} one or two regions, {what} what it passed).",
+  "entries": [
+    { "id": "walk.through", "options": ["Your way goes through {lands}."] },
+    { "id": "walk.through.passed", "options": ["On the way through {lands} you pass {what}."] }
+  ]
+}
