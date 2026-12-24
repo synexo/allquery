@@ -1544,6 +1544,14 @@ Read it all before changing anything. When you learn something the next session 
 - At a full hand on a journey, keeping on is the only tap; giving one up stays in the words (toward #308). A job's word after a
   name drops its article (`ownWord`: "Naidai's parcel to smuggle").
 
+## How the world works (generator v50: ways in that are warned of)
+
+- **Version gates**: `HOT_WAY_V` (systems/quests.ts), `RINGED_V` (engine/next.ts); games at v50. The pack is two phrases
+  (packs/text/ringed-v50.json).
+- A trouble below whose way down lies in a hazard is parked (`below:<region>`) and said (`job.way.hot`), never walked into
+  and led out of again. Below ground with every way warned of, the way up is said as a way out (`next.warned.up`, never
+  "if you go on") and the trouble below that region is parked (`parkBelow`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1863,6 +1871,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The right thing for a need; accept takes the need just stated (version 50) | `tests/match50.test.ts` | you change what meets a fetch or repair, or how accept picks the need |
 | Jobs offered with time to spare beside the jobs already taken on (version 50) | `tests/tight50.test.ts` | you change when a job is offered, or how its time is weighed |
 | A cure job leads to a town that sells a cure, and isn't tapped when none is near (version 50) | `tests/curetown50.test.ts` | you change how a cure job is pointed or offered, or what shops sell cures |
+| A way in that lies in a hazard, or a level ringed by warnings, sets a trouble below aside (version 50) | `tests/ringed50.test.ts` | you change how a trouble below is led to, or what the warned way says |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -822,6 +822,13 @@ function questWay(c: GameContext): Line[] {
         }
         return [line, { t: 'dim', s: 'It is ' + where(c, c.key(), D.x + ',' + D.y + ',0').replace(/^right here$/, 'below here') + ', down in the dark: you will want a light first. Outfitters in towns sell one.' }];
       }
+      // version 50 (#307): the way in lies in a hazard: the trouble below is set aside a while, said once, not walked
+      // into and out of (round 28 travelled into wild magic, was led out, and was offered the walk in again, three times)
+      if (c.version >= HOT_WAY_V && !c.calendar.hazardAt(x, y, 0) && c.calendar.hazardAt(D.x, D.y, 0)) {
+        const k = 'below:' + c.world.regionCoords(D.x, D.y).join(',');
+        c.player.parked = [k, c.player.turn];
+        return [line, { t: 'dim', s: phraseOf(c, 'job.way.hot', { who: w.label }) }];
+      }
       if (x === D.x && y === D.y) return [line, { t: 'suggest', s: 'The way down is here. You could try: go down.', opts: ['go down'] }];
       return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0', q.target ?? at)];
     }
@@ -829,6 +836,8 @@ function questWay(c: GameContext): Line[] {
   return [line, ...stepTo(c, w.label, at, q.target ?? at)];
 }
 
+/** Version 50 (#307): a trouble below whose way in lies in a hazard is set aside a while, and said so. */
+export const HOT_WAY_V = 50;
 /** The person someone pointed you to, while the way to them is shown (version 26). Reads only. */
 function aimNow(c: GameContext): { label: string; at: string } | null {
   const aim = c.player.aim;
