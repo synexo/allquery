@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from './lib/helpers.js';
 import { CHOICE_V, CHOICES } from '../engine/next.js';
+import { CURATE_V } from '../engine/curator.js';
 import type { Line } from '../engine/systems.js';
 
 const kind = (o: string) => /^(?:go|travel to) /.test(o) ? 'walk' : o.split(' ')[0]!;
@@ -19,7 +20,9 @@ function run(seed: string, version?: number): { real: number; same: number; most
       if (l.t !== 'suggest' || !l.opts?.length || !/Or you could: /.test(l.s as string)) continue;
       const k = l.opts.map(kind);
       if (new Set(k).size > 1) real++;
-      if (new Set(k).size < k.length) same++;
+      // (version 51: two ways to go with purposes of their own may stand side by side when there is nothing else)
+      const k2 = (version ?? 99) >= CURATE_V ? k.filter((x) => x !== 'walk') : k;
+      if (new Set(k2).size < k2.length) same++;
       most = Math.max(most, l.opts.length);
     }
     const w = lines.filter((l) => l.opts?.length);

@@ -30,6 +30,7 @@ import { FELL_NEAR, FELL_TURNS, FELL_V, gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
 import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
+import { curate, CURATE_V, type Mode } from './curator.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -116,6 +117,14 @@ export const aimHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 48 (#219, #259): steps only ever offered beside the turn's offer, among the other ways on, never as the offer
  * itself (a book of power to learn from). A hook must only read. */
 export const asideHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 51 (the tap curator): where to head when nothing more pressing is on, before the old search for places not seen
+ * yet (systems/circuit.ts: work waiting in the home country, then its towns in turn). A hook must only read. */
+export const towardHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 51: false for a place the turn shouldn't lead to unasked (outside the home country, when no expedition is on).
+ * A hook must only read. */
+export const insideHooks: ((c: GameContext, x: number, y: number) => boolean)[] = [];
+/** Version 51: more offers for the curator to choose a second option from (the circuit's work and towns). Must only read. */
+export const poolHooks: ((c: GameContext) => (Offer | null)[])[] = [];
 /** Version 43 (systems/quests.ts): a thing carried that a job is waiting for (a stolen heirloom brought back, the meat
  * asked for) is never offered to eat or sell (round 17: quest meat was offered to eat beside the one who asked for it).
  * A hook must only read, and says false in games before its version. */
@@ -142,13 +151,13 @@ export const TIDY_V = 41;
 export const FOE_V = 44;
 /** Version 46 (#177): while someone walks with you, a sight or a journey elsewhere waits: the way is theirs. */
 export const LED_V = 46;
-const led = (c: GameContext) => c.version >= LED_V && followHooks.some((h) => h(c).length > 0);
+export const led = (c: GameContext) => c.version >= LED_V && followHooks.some((h) => h(c).length > 0);
 const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear|call the guards) ?/;
 /** Version 50 (#342): answering a creature's told move (`dodge`, `brace`) fits a fight too: the fight's own offer to dodge
  * a spring was taken off as not fight or flight, and `flee` offered in its place (round 29: 46 flees to 5 dodges). */
 export const ANSWER_V = 50;
 /** 'on' while something that fights is at you here, 'near' while one is here but not at you yet. */
-function foeHere(c: GameContext): 'on' | 'near' | null {
+export function foeHere(c: GameContext): 'on' | 'near' | null {
   if (c.version < FOE_V) return null;
   const ks = c.creatures.creaturesAt(...c.pos(), c.clock.now()).filter((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
   return !ks.length ? null : ks.some((k) => c.store.prop(k.id, 'angry') === c.player.id) ? 'on' : 'near';
@@ -171,7 +180,7 @@ function restAway(c: GameContext, rest: string): Offer | null {
   return null;
 }
 /** Whether an offer fits with a foe here (always, with none). */
-function fitsFoe(foe: 'on' | 'near' | null, cmd: string, v = 0): boolean {
+export function fitsFoe(foe: 'on' | 'near' | null, cmd: string, v = 0): boolean {
   return foe === 'on' ? FIGHT_OR_FLIGHT.test(cmd) || v >= ANSWER_V && /^(?:dodge|brace)$/.test(cmd) : foe === 'near' ? !/^(?:rest|sleep)\b/.test(cmd) : true;
 }
 /** Version 40: the steps (trail rooms, and commands) that make a back-and-forth loop. */
@@ -308,6 +317,37 @@ function noteOffered(c: GameContext, cmd: string): void {
   if (o.length > MEMORY) o.splice(0, o.length - MEMORY);
 }
 
+/** How the turn's offer was made, for the curator (version 51). */
+let turn: { mode: Mode; first: Offer | null } = { mode: 'none', first: null };
+/** Version 51: a command that would parse now (for the curator, engine/curator.ts). */
+export const parsesNow = (c: GameContext, cmd: string, risky = false) => parses(c, cmd, risky);
+/** Version 51: offers the turn could have made instead, for the curator to pick a second option from. With a foe here,
+ * only a fight's answers and the way out; in a danger, the other dangers' offers; else what the hooks would offer now,
+ * looked for as the turn's own offers are (the player is left as they were). */
+export function curationPool(c: GameContext, last: Intent | null, dangerOnly: boolean, foe: 'on' | 'near' | null): Offer[] {
+  return untouched(c, () => {
+    const out: Offer[] = [];
+    const add = (o: Offer | null | undefined) => { if (o && !out.some((x) => x.cmd === o.cmd)) out.push(o); };
+    if (c.version >= PERIL_V) for (const h of dangerHooks) add(h(c, last));
+    if (foe === 'on') { if (parses(c, 'flee') && !failed(c, 'flee')) add({ cmd: 'flee', note: phrase(c, 'menu.flee') }); return out; }
+    if (dangerOnly) return out;
+    const dark = c.lightHere() === 'dark';
+    if (!dark) {
+      const a = c.actorHere();
+      if (a && !(c.player.talked ?? []).includes(a.id)) add({ cmd: 'talk to ' + a.name.split(/[ ,]/)[0]!.toLowerCase() });
+      add(journeyOn(c));
+      add(kit(c));
+      for (const h of readyHooks) add(h(c));
+    }
+    for (const h of nextHooks) add(h(c, last));
+    if (!dark && middle(c)) for (const h of earnHooks) add(h(c));
+    if (!dark) for (const h of asideHooks) add(h(c));
+    if (!(c.pos()[2] === 0 && c.lightHere(true) === 'dark') && !led(c)) add(towardSomewhere(c));
+    if (!dark) for (const h of poolHooks) for (const o of h(c)) add(o);
+    return out;
+  });
+}
+
 /** Add a tap to the turn when it has none. */
 export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
   // version 50: a tap set as the turn's own (riding what was just bought) goes last, where it is taken, whatever else
@@ -318,7 +358,10 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
     const i = (c.player.turn ?? 0) - first[1] <= 1 ? out.findIndex((l) => l.opts?.includes(first[0])) : -1;
     if (i >= 0) { const [l] = out.splice(i, 1); l!.t = 'suggest'; l!.opts = [first[0], ...l!.opts!.filter((o) => o !== first[0])]; out.push(l!); }
   }
+  turn = { mode: 'none', first: null };
   offer(c, last, out);
+  // version 51: the curator looks over the turn's taps (engine/curator.ts)
+  if (c.version >= CURATE_V) curate(c, last, out, turn.mode, turn.first);
   if (c.version >= MENU_V) for (const l of out) turnAside(c, l);
   if (c.version < ROUTE_V || !c.player.pos) return;
   // version 44: what was offered, from every line, so a tap that did nothing is known next turn
@@ -452,12 +495,13 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
       // the danger stays dire it is held; once it eases, the rest come back.
       if (c.version >= ONE_LINE_V) oneLine(c, out, d.cmd);
       if (!out.some((l) => l.opts?.[0] === d.cmd)) { noteOffered(c, d.cmd); out.push({ t: 'suggest', s: d.say || fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: d.cmd + (c.version >= WILDS_V && d.note ? ' (' + d.note + ')' : '') }), opts: [d.cmd] }); }
+      turn = { mode: 'danger', first: d };
       return;
     }
   }
   // version 49 (#319): an aim the run has drifted from comes before what the systems offer this turn
-  if (c.version >= DIRECT_V && !foe && direct(c, out)) return;
-  if (out.some((l) => l.opts?.length)) return;
+  if (c.version >= DIRECT_V && !foe && direct(c, out)) { turn = { mode: 'direct', first: null }; return; }
+  if (out.some((l) => l.opts?.length)) { turn = { mode: 'lines', first: null }; return; }
   // 1. what the game just said to try
   for (const l of out) {
     if (!['hint', 'text', 'dim', 'suggest', 'npc'].includes(l.t) || typeof l.s !== 'string') continue;
@@ -468,13 +512,14 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
     // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
     // forth into scorched ground on the way to a trouble)
-    if (cmd && fitsFoe(foe, cmd, c.version) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    if (cmd && fitsFoe(foe, cmd, c.version) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); turn = { mode: 'tip', first: { cmd } }; return; }
   }
   const p = pick(c, last);
   // version 44: with something at you and no fight or way out offered, the way out
   const o = p && fitsFoe(foe, p.cmd, c.version) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
     : foe === 'near' && p && c.version >= BRIEF_V && /^(?:rest|sleep)\b/.test(p.cmd) ? restAway(c, p.cmd.split(' ')[0]!) : null;
   if (!o) return;
+  turn = { mode: 'pick', first: o };
   noteOffered(c, o.cmd);
   const ph = phrase(c, 'next.try') ?? 'You could try: {cmd}.';
   // the long way to a place is said once; while the player keeps on toward it, just the step
@@ -573,7 +618,7 @@ function intoHazard(c: GameContext, cmd: string): boolean {
 /** Version 49 (#319): a hook's offer (a job's way past something that fights, kept) is never a step that just refused:
  * the beat pointed a tapper at a job whose way went into a locked door, tapped 740 times. */
 export const SHUT_ALL_V = 49;
-function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
+export function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
   return !!o && parses(c, o.cmd, !!o.note) && !(c.version >= SHUT_ALL_V && shutStep(c, o.cmd)) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !intoRound(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
     // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
     && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)));
@@ -582,7 +627,7 @@ function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
 /** Version 44 (issue #67): in a town, beside the offer made, up to two more of other kinds (someone to talk to, work, a
  * job, a lesson, a trouble's way), so the player has a real choice. A walk and a travel are one kind. Reads only. */
 export const CHOICE_V = 45, CHOICES = 2;
-const kindOf = (cmd: string) => /^(?:go|travel to) /.test(cmd) ? 'walk' : cmd.split(' ')[0]!;
+export const kindOf = (cmd: string) => /^(?:go|travel to) /.test(cmd) ? 'walk' : cmd.split(' ')[0]!;
 /** Version 48 (issue #219): out of town too, in the middle game, the offer comes with other kinds of step beside it, each
  * with a few words on what it is for (`stakeOf`). Only beside the game's own offer, never beside a system's line, and the
  * other steps are never noted as offered, so what is offered next doesn't change (both swung tap-only runs and the
@@ -624,7 +669,7 @@ function turning(c: GameContext, o: Offer): boolean {
   return true;
 }
 const inTownNow = (c: GameContext) => { const [x, y, z] = c.pos(); return z === 0 && !!c.world.room(x, y, z).settlement; };
-function untouched<T>(c: GameContext, f: () => T): T {
+export function untouched<T>(c: GameContext, f: () => T): T {
   const kept = JSON.stringify(c.player);
   try { return f(); } finally { restore(c.player as unknown as Record<string, unknown>, JSON.parse(kept) as Record<string, unknown>); }
 }
@@ -641,7 +686,7 @@ function restore(to: Record<string, unknown> | unknown[], from: Record<string, u
 }
 /** Version 48 (#219): a few words on what a step beside the offer is for: its own note (a risk, a cost), where it leads,
  * or what its kind of step gets you (`menu.<verb>`). */
-function stakeOf(c: GameContext, o: Offer): string | undefined {
+export function stakeOf(c: GameContext, o: Offer): string | undefined {
   if (o.note) return o.note;
   // a journey names its place already, so it says what kind of place: a job's, a town, a sight, a way below
   if (/^travel /.test(o.cmd)) return o.about ? phrase(c, 'menu.at.' + o.about.split(':')[0]!) : /\bwork\b/.test(o.say ?? '') ? phrase(c, 'menu.work') : undefined;
@@ -792,6 +837,9 @@ function towardSomewhere(c: GameContext): Offer | null {
       return { cmd, about: 'person:' + best.name, to: best.name, say: ph ? cap(fill(ph, { who: best.name, place: best.name, dir: toward, step: dir, cmd })) : undefined };
     }
   }
+  // version 51: the home country first (systems/circuit.ts)
+  if (c.version >= CURATE_V) for (const h of towardHooks) { const o = h(c); if (o && acceptable(c, o)) return o; }
+  const inside = (e: { x: number; y: number }) => c.version < CURATE_V || insideHooks.every((h) => h(c, e.x, e.y));
   const seen = c.player.seen;
   const been = (e: { type: string; x: number; y: number }) => seen[e.x + ',' + e.y + ',0']
     || (e.type === 'settlement' && !!c.world.places.settlementAt(e.x, e.y)?.s.cells.some((k) => seen[k + ',0']));
@@ -799,7 +847,7 @@ function towardSomewhere(c: GameContext): Offer | null {
   const D: Record<string, [number, number]> = { north: [0, 1], south: [0, -1], east: [1, 0], west: [-1, 0] };
   const scan = (strict: boolean, walkOnly = false): Offer | null => {
     for (const e of c.world.places.near(x, y, TOWARD_RAD)) {
-      if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id)) continue;
+      if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id) || !inside(e)) continue;
       // version 44 (issue #85): in the middle game a sight is first worth the walk only with someone there
       if (strict && e.type === 'landmark' && !newFace(c, e.x, e.y)) continue;
       // version 50 (#311): nor a sight whose room hurts now (killing wind, bitter cold)
@@ -830,7 +878,7 @@ function towardSomewhere(c: GameContext): Offer | null {
   const people = (): Offer | null => {
     const here = inTown ? c.world.places.settlementAt(x, y)?.s.id : undefined;
     for (const e of c.world.places.near(x, y, 1)) {
-      if (e.type !== 'settlement' || e.d < 3 || gave.includes(e.id)) continue;
+      if (e.type !== 'settlement' || e.d < 3 || gave.includes(e.id) || !inside(e)) continue;
       const s2 = c.world.places.settlementAt(e.x, e.y)?.s;
       if (!s2 || s2.id === here) continue;
       const who = s2.cells.map((k) => k.split(',').map(Number) as [number, number]).map(([cx, cy]) => newFace(c, cx, cy)).find(Boolean);

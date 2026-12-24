@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 551 entries. [All kinds](README.md).
+Kind `phrases`: 650 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -24,6 +24,7 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 | `packs/text/count-v50.json` | v50 | 2 | After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (\#351). |
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
+| `packs/text/curator-v51.json` | v51 | 99 | Version 51 (docs/tap-curator.md): the tap curator's words: what an alternative is for, beside the turn's first offer. |
 | `packs/text/cure-town-v50.json` | v50 | 1 | Version 50 (\#157): a cure job asked for when no cure is carried, sold in a shop seen, or sold in a town known nearby ({left} the time it has left). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
@@ -134,6 +135,74 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 
 | Id | Name | Since |
 | --- | --- | --- |
+| [act.artistry.first](phrases.md#act-artistry-first) |  | v51 |
+| [act.artistry.first.piece](phrases.md#act-artistry-first-piece) |  | v51 |
+| [act.artistry.hand](phrases.md#act-artistry-hand) |  | v51 |
+| [act.artistry.hand.piece](phrases.md#act-artistry-hand-piece) |  | v51 |
+| [act.artistry.hand.setback](phrases.md#act-artistry-hand-setback) |  | v51 |
+| [act.artistry.masterwork](phrases.md#act-artistry-masterwork) |  | v51 |
+| [act.artistry.masterwork.piece](phrases.md#act-artistry-masterwork-piece) |  | v51 |
+| [act.artistry.masterwork.setback](phrases.md#act-artistry-masterwork-setback) |  | v51 |
+| [act.goal](phrases.md#act-goal) |  | v51 |
+| [act.goal.coin](phrases.md#act-goal-coin) |  | v51 |
+| [act.goal.craft](phrases.md#act-goal-craft) |  | v51 |
+| [act.goal.deeds](phrases.md#act-goal-deeds) |  | v51 |
+| [act.goal.nights](phrases.md#act-goal-nights) |  | v51 |
+| [act.goal.ranks](phrases.md#act-goal-ranks) |  | v51 |
+| [act.goal.service](phrases.md#act-goal-service) |  | v51 |
+| [act.goal.skill](phrases.md#act-goal-skill) |  | v51 |
+| [act.goal.towns](phrases.md#act-goal-towns) |  | v51 |
+| [act.lineage.courtship](phrases.md#act-lineage-courtship) |  | v51 |
+| [act.lineage.courtship.piece](phrases.md#act-lineage-courtship-piece) |  | v51 |
+| [act.lineage.courtship.setback](phrases.md#act-lineage-courtship-setback) |  | v51 |
+| [act.lineage.heir](phrases.md#act-lineage-heir) |  | v51 |
+| [act.lineage.heir.piece](phrases.md#act-lineage-heir-piece) |  | v51 |
+| [act.lineage.home](phrases.md#act-lineage-home) |  | v51 |
+| [act.lineage.household](phrases.md#act-lineage-household) |  | v51 |
+| [act.lineage.household.piece](phrases.md#act-lineage-household-piece) |  | v51 |
+| [act.lineage.household.setback](phrases.md#act-lineage-household-setback) |  | v51 |
+| [act.lineage.night](phrases.md#act-lineage-night) |  | v51 |
+| [act.lineage.slept](phrases.md#act-lineage-slept) |  | v51 |
+| [act.opens](phrases.md#act-opens) |  | v51 |
+| [act.power.campaign](phrases.md#act-power-campaign) |  | v51 |
+| [act.power.campaign.piece](phrases.md#act-power-campaign-piece) |  | v51 |
+| [act.power.campaign.setback](phrases.md#act-power-campaign-setback) |  | v51 |
+| [act.power.name](phrases.md#act-power-name) |  | v51 |
+| [act.power.name.piece](phrases.md#act-power-name-piece) |  | v51 |
+| [act.power.name.setback](phrases.md#act-power-name-setback) |  | v51 |
+| [act.power.rise](phrases.md#act-power-rise) |  | v51 |
+| [act.power.rise.piece](phrases.md#act-power-rise-piece) |  | v51 |
+| [act.power.rise.setback](phrases.md#act-power-rise-setback) |  | v51 |
+| [act.power.seat](phrases.md#act-power-seat) |  | v51 |
+| [act.power.seat.piece](phrases.md#act-power-seat-piece) |  | v51 |
+| [act.renown.abroad](phrases.md#act-renown-abroad) |  | v51 |
+| [act.renown.abroad.piece](phrases.md#act-renown-abroad-piece) |  | v51 |
+| [act.renown.abroad.setback](phrases.md#act-renown-abroad-setback) |  | v51 |
+| [act.renown.name](phrases.md#act-renown-name) |  | v51 |
+| [act.renown.name.piece](phrases.md#act-renown-name-piece) |  | v51 |
+| [act.renown.name.setback](phrases.md#act-renown-name-setback) |  | v51 |
+| [act.renown.tale](phrases.md#act-renown-tale) |  | v51 |
+| [act.renown.tale.piece](phrases.md#act-renown-tale-piece) |  | v51 |
+| [act.renown.tale.setback](phrases.md#act-renown-tale-setback) |  | v51 |
+| [act.road](phrases.md#act-road) |  | v51 |
+| [act.skill.bench](phrases.md#act-skill-bench) |  | v51 |
+| [act.skill.bench.piece](phrases.md#act-skill-bench-piece) |  | v51 |
+| [act.skill.bench.setback](phrases.md#act-skill-bench-setback) |  | v51 |
+| [act.skill.masterpiece](phrases.md#act-skill-masterpiece) |  | v51 |
+| [act.skill.masterpiece.piece](phrases.md#act-skill-masterpiece-piece) |  | v51 |
+| [act.skill.masterpiece.setback](phrases.md#act-skill-masterpiece-setback) |  | v51 |
+| [act.skill.taken](phrases.md#act-skill-taken) |  | v51 |
+| [act.skill.taken.piece](phrases.md#act-skill-taken-piece) |  | v51 |
+| [act.skill.taken.setback](phrases.md#act-skill-taken-setback) |  | v51 |
+| [act.wealth.fortune](phrases.md#act-wealth-fortune) |  | v51 |
+| [act.wealth.fortune.piece](phrases.md#act-wealth-fortune-piece) |  | v51 |
+| [act.wealth.fortune.setback](phrases.md#act-wealth-fortune-setback) |  | v51 |
+| [act.wealth.road](phrases.md#act-wealth-road) |  | v51 |
+| [act.wealth.road.piece](phrases.md#act-wealth-road-piece) |  | v51 |
+| [act.wealth.road.setback](phrases.md#act-wealth-road-setback) |  | v51 |
+| [act.wealth.roof](phrases.md#act-wealth-roof) |  | v51 |
+| [act.wealth.roof.piece](phrases.md#act-wealth-roof-piece) |  | v51 |
+| [act.wealth.roof.setback](phrases.md#act-wealth-roof-setback) |  | v51 |
 | [affliction.passes](phrases.md#affliction-passes) |  | v44 |
 | [aim.dropped](phrases.md#aim-dropped) |  | v43 |
 | [aim.escort](phrases.md#aim-escort) |  | v27 |
@@ -210,6 +279,16 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
+| [canvass.again](phrases.md#canvass-again) |  | v51 |
+| [canvass.done](phrases.md#canvass-done) |  | v51 |
+| [canvass.enough](phrases.md#canvass-enough) |  | v51 |
+| [canvass.full](phrases.md#canvass-full) |  | v51 |
+| [canvass.left](phrases.md#canvass-left) |  | v51 |
+| [canvass.none](phrases.md#canvass-none) |  | v51 |
+| [canvass.offer](phrases.md#canvass-offer) |  | v51 |
+| [canvass.realm](phrases.md#canvass-realm) |  | v51 |
+| [canvass.square](phrases.md#canvass-square) |  | v51 |
+| [canvass.toward](phrases.md#canvass-toward) |  | v51 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [cast.debt.a](phrases.md#cast-debt-a) |  | v47 |
 | [cast.debt.b](phrases.md#cast-debt-b) |  | v47 |
@@ -217,6 +296,15 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 | [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
 | [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
 | [cast.rival.b](phrases.md#cast-rival-b) |  | v47 |
+| [circuit.again](phrases.md#circuit-again) |  | v51 |
+| [circuit.back](phrases.md#circuit-back) |  | v51 |
+| [circuit.cast](phrases.md#circuit-cast) |  | v51 |
+| [circuit.cast.new](phrases.md#circuit-cast-new) |  | v51 |
+| [circuit.expedition](phrases.md#circuit-expedition) |  | v51 |
+| [circuit.rival](phrases.md#circuit-rival) |  | v51 |
+| [circuit.told](phrases.md#circuit-told) |  | v51 |
+| [circuit.town](phrases.md#circuit-town) |  | v51 |
+| [circuit.work](phrases.md#circuit-work) |  | v51 |
 | [costly.apprentice](phrases.md#costly-apprentice) |  | v47 |
 | [costly.apprentice.offer](phrases.md#costly-apprentice-offer) |  | v47 |
 | [costly.master](phrases.md#costly-master) |  | v47 |
@@ -423,25 +511,34 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 | [menu.at.quest](phrases.md#menu-at-quest) |  | v48 |
 | [menu.at.set](phrases.md#menu-at-set) |  | v48 |
 | [menu.boast](phrases.md#menu-boast) |  | v48 |
+| [menu.brace](phrases.md#menu-brace) |  | v51 |
 | [menu.buy](phrases.md#menu-buy) |  | v48 |
 | [menu.collect](phrases.md#menu-collect) |  | v48 |
 | [menu.compose](phrases.md#menu-compose) |  | v48 |
+| [menu.dodge](phrases.md#menu-dodge) |  | v51 |
 | [menu.drink](phrases.md#menu-drink) |  | v48 |
 | [menu.eat](phrases.md#menu-eat) |  | v48 |
 | [menu.examine](phrases.md#menu-examine) |  | v48 |
 | [menu.fill](phrases.md#menu-fill) |  | v48 |
+| [menu.flee](phrases.md#menu-flee) |  | v51 |
 | [menu.free](phrases.md#menu-free) |  | v48 |
 | [menu.gather](phrases.md#menu-gather) |  | v48 |
 | [menu.give](phrases.md#menu-give) |  | v48 |
 | [menu.go](phrases.md#menu-go) |  | v48 |
+| [menu.inventory](phrases.md#menu-inventory) |  | v51 |
+| [menu.journal](phrases.md#menu-journal) |  | v51 |
 | [menu.judge](phrases.md#menu-judge) |  | v48 |
 | [menu.learn](phrases.md#menu-learn) |  | v48 |
 | [menu.lend](phrases.md#menu-lend) |  | v48 |
+| [menu.look](phrases.md#menu-look) |  | v51 |
+| [menu.map](phrases.md#menu-map) |  | v51 |
+| [menu.news](phrases.md#menu-news) |  | v51 |
 | [menu.or](phrases.md#menu-or) |  | v48 |
 | [menu.pray](phrases.md#menu-pray) |  | v48 |
 | [menu.quests](phrases.md#menu-quests) |  | v48 |
 | [menu.ransom](phrases.md#menu-ransom) |  | v48 |
 | [menu.read](phrases.md#menu-read) |  | v48 |
+| [menu.recipes](phrases.md#menu-recipes) |  | v51 |
 | [menu.rest](phrases.md#menu-rest) |  | v48 |
 | [menu.search](phrases.md#menu-search) |  | v48 |
 | [menu.sell](phrases.md#menu-sell) |  | v48 |
@@ -450,10 +547,13 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 | [menu.status](phrases.md#menu-status) |  | v48 |
 | [menu.take](phrases.md#menu-take) |  | v48 |
 | [menu.talk](phrases.md#menu-talk) |  | v48 |
+| [menu.time](phrases.md#menu-time) |  | v51 |
 | [menu.toward](phrases.md#menu-toward) |  | v48 |
+| [menu.travel](phrases.md#menu-travel) |  | v51 |
 | [menu.wait](phrases.md#menu-wait) |  | v48 |
 | [menu.wares](phrases.md#menu-wares) |  | v48 |
 | [menu.wear](phrases.md#menu-wear) |  | v48 |
+| [menu.where](phrases.md#menu-where) |  | v51 |
 | [menu.wield](phrases.md#menu-wield) |  | v48 |
 | [menu.work](phrases.md#menu-work) |  | v48 |
 | [name.shun](phrases.md#name-shun) |  | v44 |
@@ -685,6 +785,550 @@ Kind `phrases`: 551 entries. [All kinds](README.md).
 | [wound.some](phrases.md#wound-some) |  | v27 |
 | [wound.some.machine](phrases.md#wound-some-machine) |  | v44 |
 | [wound.some.spirit](phrases.md#wound-some-spirit) |  | v44 |
+
+<a id="act-artistry-first"></a>
+
+### act.artistry.first
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The first work
+
+<a id="act-artistry-first-piece"></a>
+
+### act.artistry.first.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Every artist starts with something made with their own hands, and then something made well.
+
+<a id="act-artistry-hand"></a>
+
+### act.artistry.hand
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A sure hand
+
+<a id="act-artistry-hand-piece"></a>
+
+### act.artistry.hand.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Your works stand in the squares now. {rival} works the same squares, and a surer hand, from lessons and making, would set yours apart.
+
+<a id="act-artistry-hand-setback"></a>
+
+### act.artistry.hand.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} has put up a work in {town}'s square, and people stop to look at it.
+
+<a id="act-artistry-masterwork"></a>
+
+### act.artistry.masterwork
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The masterwork
+
+<a id="act-artistry-masterwork-piece"></a>
+
+### act.artistry.masterwork.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A masterwork takes a master's hand, fine stuff, a study made beforehand and a name people know. The plan is yours to follow.
+
+<a id="act-artistry-masterwork-setback"></a>
+
+### act.artistry.masterwork.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: People in {town} call {rival}'s latest work a masterwork. It isn't, quite; yours could be.
+
+<a id="act-goal"></a>
+
+### act.goal
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {title}: {n} of {of} {what}.
+
+<a id="act-goal-coin"></a>
+
+### act.goal.coin
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: coin toward a house
+
+<a id="act-goal-craft"></a>
+
+### act.goal.craft
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: in craft
+
+<a id="act-goal-deeds"></a>
+
+### act.goal.deeds
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: kinds of deed sung of you
+
+<a id="act-goal-nights"></a>
+
+### act.goal.nights
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: nights at home
+
+<a id="act-goal-ranks"></a>
+
+### act.goal.ranks
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: ranks of {realm}
+
+<a id="act-goal-service"></a>
+
+### act.goal.service
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: deeds of service {realm}'s court counts
+
+<a id="act-goal-skill"></a>
+
+### act.goal.skill
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: in your trade, as the next rank asks
+
+<a id="act-goal-towns"></a>
+
+### act.goal.towns
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: towns canvassed, {days} days before the count
+
+<a id="act-lineage-courtship"></a>
+
+### act.lineage.courtship
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Courtship
+
+<a id="act-lineage-courtship-piece"></a>
+
+### act.lineage.courtship.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A household begins with someone to share it. The towns round {home} are full of people you might court, and {rival} has an eye on the same door.
+
+<a id="act-lineage-courtship-setback"></a>
+
+### act.lineage.courtship.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} has been calling at the same door; you hear it from a neighbour.
+
+<a id="act-lineage-heir"></a>
+
+### act.lineage.heir
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The heir
+
+<a id="act-lineage-heir-piece"></a>
+
+### act.lineage.heir.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: There is a child in the house. One day someone will have to carry the household on, and you will name them.
+
+<a id="act-lineage-home"></a>
+
+### act.lineage.home
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Night is coming on, and {spouse} keeps the lamp lit at home.
+
+<a id="act-lineage-household"></a>
+
+### act.lineage.household
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The household
+
+<a id="act-lineage-household-piece"></a>
+
+### act.lineage.household.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You are married, and the house in {home} is home now. Nights spent there with {spouse} bring a child sooner.
+
+<a id="act-lineage-household-setback"></a>
+
+### act.lineage.household.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} says to anyone in {home} that you are never there. {spouse} has heard it too.
+
+<a id="act-lineage-night"></a>
+
+### act.lineage.night
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {spouse} is glad you came home tonight.
+
+<a id="act-lineage-slept"></a>
+
+### act.lineage.slept
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A night at home with {spouse}. The house feels fuller for it.
+
+<a id="act-opens"></a>
+
+### act.opens
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Act {n} of your story: {title}.
+
+<a id="act-power-campaign"></a>
+
+### act.power.campaign
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The campaign
+
+<a id="act-power-campaign-piece"></a>
+
+### act.power.campaign.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Your name is before the choosing, and {rival} means to be heard too. Each town of {realm} you speak in carries your name further at the count.
+
+<a id="act-power-campaign-setback"></a>
+
+### act.power.campaign.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} has been speaking in the squares of {realm}, and folk there talk of little else. You will need one town more to answer it.
+
+<a id="act-power-name"></a>
+
+### act.power.name
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A name at court
+
+<a id="act-power-name-piece"></a>
+
+### act.power.name.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {ruler} holds the seat of {realm}, and the court counts what is done for its people. {rival} of {home} is said to have the court's ear already.
+
+<a id="act-power-name-setback"></a>
+
+### act.power.name.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Word goes round {home} that {rival} has done the court another favour; they will not make it easy for a newcomer.
+
+<a id="act-power-rise"></a>
+
+### act.power.rise
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Rising
+
+<a id="act-power-rise-piece"></a>
+
+### act.power.rise.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A first rank opens doors in {realm}. Higher ranks, and a judgement or two in its towns, would let you stand at the next choosing.
+
+<a id="act-power-rise-setback"></a>
+
+### act.power.rise.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} is seen at court in {realm} more often than you; folk in {town} take note.
+
+<a id="act-power-seat"></a>
+
+### act.power.seat
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The seat
+
+<a id="act-power-seat-piece"></a>
+
+### act.power.seat.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The realm is yours to keep now. Hold court, grant what you can, and the towns of {home} will remember it.
+
+<a id="act-renown-abroad"></a>
+
+### act.renown.abroad
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Told abroad
+
+<a id="act-renown-abroad-piece"></a>
+
+### act.renown.abroad.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: One song is a start. Deeds of new kinds, each told where it was done, will carry your name through the towns of the home country.
+
+<a id="act-renown-abroad-setback"></a>
+
+### act.renown.abroad.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival}'s name comes up more in {town}'s songs than yours does; a new kind of deed would change that.
+
+<a id="act-renown-name"></a>
+
+### act.renown.name
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A name
+
+<a id="act-renown-name-piece"></a>
+
+### act.renown.name.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: People know your face now. A last few kinds of deed, and your name will be one the towns use.
+
+<a id="act-renown-name-setback"></a>
+
+### act.renown.name.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} gave alms in {town}'s square, and the poor sing of it.
+
+<a id="act-renown-tale"></a>
+
+### act.renown.tale
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A tale worth telling
+
+<a id="act-renown-tale-piece"></a>
+
+### act.renown.tale.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Nobody sings of a stranger. Do something the towns round {home} would talk about, then tell it in the square.
+
+<a id="act-renown-tale-setback"></a>
+
+### act.renown.tale.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: In {town} they sing of {rival}, not of you. Yet.
+
+<a id="act-road"></a>
+
+### act.road
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Your destiny is behind you, and two roads open from here: {list}. Which will you take?
+
+<a id="act-skill-bench"></a>
+
+### act.skill.bench
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The bench
+
+<a id="act-skill-bench-piece"></a>
+
+### act.skill.bench.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: An apprentice now, you work beside others of your trade. {rival} works the same trade across the square, and folk compare the two of you.
+
+<a id="act-skill-bench-setback"></a>
+
+### act.skill.bench.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} has been made journeyman before you, and says so to anyone who stops.
+
+<a id="act-skill-masterpiece"></a>
+
+### act.skill.masterpiece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The masterpiece
+
+<a id="act-skill-masterpiece-piece"></a>
+
+### act.skill.masterpiece.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A master is made by the days, and by one season under a master, if you can pay for it. {rival} wants the same name in the same towns.
+
+<a id="act-skill-masterpiece-setback"></a>
+
+### act.skill.masterpiece.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} has a commission from {town} that might have been yours. Better work is the only answer.
+
+<a id="act-skill-taken"></a>
+
+### act.skill.taken
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Taken on
+
+<a id="act-skill-taken-piece"></a>
+
+### act.skill.taken.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Every trade begins with days of work for someone who knows it. In {home} and {town} there are hands wanted, if you can find who pays for yours.
+
+<a id="act-skill-taken-setback"></a>
+
+### act.skill.taken.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} took the day's work you meant to ask for; there will be other days.
+
+<a id="act-wealth-fortune"></a>
+
+### act.wealth.fortune
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The fortune
+
+<a id="act-wealth-fortune-piece"></a>
+
+### act.wealth.fortune.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A roof, a mount, and now coin besides. Caravans, trade and work across the towns of {home} could make it a fortune.
+
+<a id="act-wealth-fortune-setback"></a>
+
+### act.wealth.fortune.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A caravan {rival} backed came home rich, and everyone in {town} is talking of ventures now.
+
+<a id="act-wealth-road"></a>
+
+### act.wealth.road
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The road
+
+<a id="act-wealth-road-piece"></a>
+
+### act.wealth.road.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: With a roof, what is wanted is a way to cover ground: a mount or a vehicle, and coin besides to keep it.
+
+<a id="act-wealth-road-setback"></a>
+
+### act.wealth.road.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} rides past on a new mount, and laughs about the price of feed.
+
+<a id="act-wealth-roof"></a>
+
+### act.wealth.roof
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A roof of your own
+
+<a id="act-wealth-roof-piece"></a>
+
+### act.wealth.roof.piece
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: A house in {home} or {town}, bought and yours, is the start of every fortune. Wages, jobs and a little luck will pay for it.
+
+<a id="act-wealth-roof-setback"></a>
+
+### act.wealth.roof.setback
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {rival} has bought a house in {town} before you, and the prices there rose for it.
 
 <a id="affliction-passes"></a>
 
@@ -1294,6 +1938,86 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: You set your feet and raise your guard.
 
+<a id="canvass-again"></a>
+
+### canvass.again
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You have spoken in {town} already for this choosing.
+
+<a id="canvass-done"></a>
+
+### canvass.done
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You speak in the square of {town} for your name at the choosing in {realm}. People stop to listen, and some of them nod.
+
+<a id="canvass-enough"></a>
+
+### canvass.enough
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You have spoken in as many towns as one choosing will hear of.
+
+<a id="canvass-full"></a>
+
+### canvass.full
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Your name has been carried as far as speeches can take it.
+
+<a id="canvass-left"></a>
+
+### canvass.left
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {n} more towns would carry it further still.
+
+<a id="canvass-none"></a>
+
+### canvass.none
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You have no name before a choosing to speak for. Stand for election first, at court.
+
+<a id="canvass-offer"></a>
+
+### canvass.offer
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: The people of {town} have a say in the choosing, and they are gathered in the square.
+
+<a id="canvass-realm"></a>
+
+### canvass.realm
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: This town is not in {realm}; its people have no say in that choosing.
+
+<a id="canvass-square"></a>
+
+### canvass.square
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You canvass in a town square, where people gather.
+
+<a id="canvass-toward"></a>
+
+### canvass.toward
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {town} has a say in the choosing in {realm}, and nobody there has heard you speak yet.
+
 <a id="captive-away"></a>
 
 ### captive.away
@@ -1349,6 +2073,78 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} thinks the council seat is as good as theirs. We'll see., Everyone says {other} will get the post. Everyone hasn't asked me.
+
+<a id="circuit-again"></a>
+
+### circuit.again
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You haven't been back to {town} in a while; it lies to the {dir}.
+
+<a id="circuit-back"></a>
+
+### circuit.back
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: You are out past the country you know. {town} lies to the {dir}.
+
+<a id="circuit-cast"></a>
+
+### circuit.cast
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {who} is one of the people of {town} you know by now, and there may be news since you last spoke.
+
+<a id="circuit-cast-new"></a>
+
+### circuit.cast.new
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {who} is one of the people of {town}, and you haven't spoken yet.
+
+<a id="circuit-expedition"></a>
+
+### circuit.expedition
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: An expedition, then: {place} lies beyond the country round {home}, and the way there and back will take a while.
+
+<a id="circuit-rival"></a>
+
+### circuit.rival
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {who} is here, who wants what you want and doesn't hide it. A word would tell you how they stand.
+
+<a id="circuit-told"></a>
+
+### circuit.told
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: Folk in {home} speak of the towns round about: {list}. Between them lies the country you call home.
+
+<a id="circuit-town"></a>
+
+### circuit.town
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {town}, one of the towns round about, lies to the {dir}, and you haven't been there yet.
+
+<a id="circuit-work"></a>
+
+### circuit.work
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: {who} in {town} has work that wants doing.
 
 <a id="costly-apprentice"></a>
 
@@ -2998,6 +3794,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: your tale told
 
+<a id="menu-brace"></a>
+
+### menu.brace
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: takes the blow half
+
 <a id="menu-buy"></a>
 
 ### menu.buy
@@ -3021,6 +3825,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: a work for the square
+
+<a id="menu-dodge"></a>
+
+### menu.dodge
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: meets a big move
 
 <a id="menu-drink"></a>
 
@@ -3054,6 +3866,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: water for the road
 
+<a id="menu-flee"></a>
+
+### menu.flee
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: to get clear
+
 <a id="menu-free"></a>
 
 ### menu.free
@@ -3086,6 +3906,22 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: somewhere new
 
+<a id="menu-inventory"></a>
+
+### menu.inventory
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: what you carry
+
+<a id="menu-journal"></a>
+
+### menu.journal
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: what you have done
+
 <a id="menu-judge"></a>
 
 ### menu.judge
@@ -3109,6 +3945,30 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: a hand where it's needed
+
+<a id="menu-look"></a>
+
+### menu.look
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: this place again
+
+<a id="menu-map"></a>
+
+### menu.map
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: the country around you
+
+<a id="menu-news"></a>
+
+### menu.news
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: what people are saying
 
 <a id="menu-or"></a>
 
@@ -3149,6 +4009,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: might teach you the way
+
+<a id="menu-recipes"></a>
+
+### menu.recipes
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: what you could make
 
 <a id="menu-rest"></a>
 
@@ -3214,6 +4082,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: someone not yet met
 
+<a id="menu-time"></a>
+
+### menu.time
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: the hour
+
 <a id="menu-toward"></a>
 
 ### menu.toward
@@ -3221,6 +4097,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: toward {place}
+
+<a id="menu-travel"></a>
+
+### menu.travel
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: a journey
 
 <a id="menu-wait"></a>
 
@@ -3245,6 +4129,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: better guarded
+
+<a id="menu-where"></a>
+
+### menu.where
+
+Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
+
+- **options**: where water lies
 
 <a id="menu-wield"></a>
 

@@ -64,11 +64,14 @@ describe('version 50: lineage after the wedding keeps near home', () => {
 
   it('not married, or another aim: nothing is kept near', () => {
     const { C, a, at } = nearNeed();
-    expect(anchorOf(C)).toBeUndefined();
+    // (from version 51 the home country keeps jobs near its home town for everyone: systems/circuit.ts)
+    const home = (C.player as { circuit?: { towns: { x: number; y: number }[] } }).circuit?.towns[0];
+    const none = home ? home.x + ',' + home.y + ',0' : undefined;
+    expect(anchorOf(C)?.at).toBe(none);
     wed(C, a, at);
     expect(anchorOf(C)?.at).toBe(at);
     (C.player as P).destiny!.id = 'wealth';
-    expect(anchorOf(C)).toBeUndefined();
+    expect(anchorOf(C)?.at).toBe(none);
   });
 
   it('far from home, the director\'s piece is the way home', () => {

@@ -204,8 +204,10 @@ function standFor(c: GameContext, i: Intent): Line[] {
   const was = c.store.prop('throne:' + R.id, key) as Pledged | undefined, again = !!was;
   // version 47: a pledge made for this choosing still counts when the name goes forward again
   const pledged = c.version >= RIVAL_V ? was?.pledged ?? 0 : 0;
-  const score = weightOf(c, R, H) + pledged;
-  c.record({ op: 'set', id: 'throne:' + R.id, prop: key, value: { day: today(c), score, title, ...(pledged ? { pledged } : {}) } satisfies Pledged });
+  // version 51 (systems/acts.ts): and the towns canvassed for it
+  const canvassed = c.version >= CANVASS_V ? (was as { canvassed?: string[] } | undefined)?.canvassed ?? [] : [];
+  const score = weightOf(c, R, H) + pledged + canvassed.length;
+  c.record({ op: 'set', id: 'throne:' + R.id, prop: key, value: { day: today(c), score, title, ...(pledged ? { pledged } : {}), ...(canvassed.length ? { canvassed } : {}) } satisfies Pledged & { canvassed?: string[] } });
   me(c).stood = { realm: R.id, k: nx.k };
   c.player.turn += 2;
   if (!again) recordDeed(c, 'stand', 'to be ' + title + ' of ' + R.name);
@@ -223,6 +225,8 @@ function standFor(c: GameContext, i: Intent): Line[] {
  * already put forward, up to PLEDGE_MAX. The pledge is written into the stand itself, so `rulerAt` stays pure.
  */
 export const RIVAL_V = 47, PLEDGE_COIN = 20, PLEDGE_MAX = 3;
+/** Version 51: towns canvassed for a choosing count in the stand (systems/acts.ts), and are kept when it is put forward again. */
+export const CANVASS_V = 51;
 type Pledged = ThroneStand & { pledged?: number };
 /** Who holds the seat a choosing is against, and how the player's name stands beside it. */
 function rival(c: GameContext, R: Realm, k: number, score: number): { who: string; how: 'stronger' | 'close' | 'weaker' } {

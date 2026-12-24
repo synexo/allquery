@@ -1,0 +1,236 @@
+/**
+ * The tap curator (generator v51, docs/tap-curator.md).
+ *
+ * The vast world and everything a typed command can do stay as they are. The curator only changes what a player who
+ * taps is offered: after `offerNext` has decided the turn's offer, it looks over every tap the turn holds and
+ *
+ * - puts them on one suggestion line, so two lines never pull different ways;
+ * - ranks them by what they risk or bring (`stake`): danger, then the act at hand, then something to do here, then a
+ *   journey with a purpose, then the home country, then filler (a bare step, a sight, something to examine);
+ * - makes sure the turn offers at least two taps of different kinds, the second a real alternative with its own stakes,
+ *   said with a few words on what it is for.
+ *
+ * A line that is already a decision (a danger's offer, a journey's stop, a situation's ways in) keeps its own order: the
+ * curator only adds to it. Nothing here writes a delta; what it remembers is on the player (`alts`), like every other
+ * note the offer system keeps.
+ */
+import type { GameContext } from './game.js';
+import type { Intent } from './grammar.js';
+import type { Line } from './systems.js';
+import { fill } from './text.js';
+import { limits } from './life.js';
+import { acceptable, curationPool, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
+
+/** Version 51: the curator. */
+export const CURATE_V = 51;
+/** At most this many taps on the turn's line. */
+export const TAPS = 3;
+/** An alternative must bring at least this much (filler below it is never the second option). */
+export const REAL = 20;
+/** Another way to go is an alternative only with a purpose of its own (a town of the home country or better). */
+export const WAY = 30;
+/** An alternative shown this often lately, and never taken, gives way to another (`player.alts`). */
+export const ALT_SHOWN = 3, ALT_WINDOW = 40;
+
+/** How the turn's offer was made (engine/next.ts sets it as it decides). */
+export type Mode = 'danger' | 'direct' | 'lines' | 'tip' | 'pick' | 'none';
+
+/** Commands that do something here and now, with stakes of their own: a job taken or handed in, a captive freed, a
+ * judgement, a role in an event, work, a step of a destiny. */
+const DOING = new Set(['accept', 'give', 'free', 'ransom', 'sweeten', 'investigate', 'rifle', 'judge', 'lend', 'hold', 'collect', 'unlock', 'disarm',
+  'stand', 'propose', 'marry', 'woo', 'court', 'seek', 'pledge', 'heir', 'canvass', 'boast', 'compose', 'sketch', 'apprentice', 'masterclass', 'venture',
+  'alms', 'grant', 'campaign', 'visit', 'answer']);
+const USEFUL = new Set(['eat', 'drink', 'fill', 'light', 'wield', 'wear', 'gather', 'search', 'cure']);
+const LOOKING = new Set(['examine', 'look', 'ask', 'read', 'status', 'quests', 'map', 'inventory', 'journal', 'pray', 'help']);
+/** Taps the curator never adds as an alternative (the destiny verb has its own place, at a fulfilment). */
+const NEVER = /^(?:abandon|destiny|attack|shoot|steal|quit|reset|wish|demolish|abdicate|insult)\b/;
+
+const hurt = (c: GameContext) => { const b = c.player.body; return !!b && b.hp * 3 < limits(c).hp * 2; };
+
+/** What a tap risks or brings, as a rank: higher first. Read only. */
+export function stake(c: GameContext, o: Offer): number {
+  const cmd = o.cmd, v = cmd.split(' ')[0]!, keep = o.keep ? 10 : 0;
+  if (o.soon !== undefined) return 100;
+  if (/^(?:attack|dodge|brace)\b/.test(cmd)) return foeHere(c) ? 95 : 40;
+  if (v === 'flee') return 90;
+  if (DOING.has(v)) return 80 + keep;
+  if (v === 'work' || v === 'train' || v === 'learn' || v === 'sell' || v === 'pay') return 70 + keep;
+  if (v === 'buy') return 60 + keep;
+  if (v === 'talk') return 55 + keep;
+  if (USEFUL.has(v)) return 45 + keep;
+  if (v === 'wares' || v === 'unload' || v === 'load' || v === 'ride' || v === 'mount') return 40 + keep;
+  if (v === 'rest' || v === 'sleep') return (hurt(c) ? 50 : 22) + keep;
+  if (v === 'wait') return o.keep ? 75 : 10;
+  if (v === 'travel') {
+    const a = o.about ?? '';
+    if (/^(?:quest|job)/.test(a) || /trouble|job|hand|owed/.test(o.say ?? '')) return 60 + keep;
+    if (a.startsWith('person:') || a === 'home' || a.startsWith('court')) return 55 + keep;
+    if (a.startsWith('dg:')) return 28 + keep;
+    if (a.startsWith('lm:')) return 18 + keep;
+    if (a.startsWith('set:')) return 32 + keep;
+    return 40 + keep;
+  }
+  if (v === 'go') {
+    const a = o.about ?? '';
+    if (o.keep || /^(?:quest|job|person:)/.test(a)) return 38 + keep;
+    if (a.startsWith('set:')) return 22;
+    if (a.startsWith('lm:') || a.startsWith('dg:')) return 14;
+    return o.to ? 18 : 8;
+  }
+  if (v === 'take') return o.say ? 30 : 18;
+  if (v === 'read') return 22;
+  // (status is offered once, to teach it)
+  if (LOOKING.has(v)) return v === 'examine' ? 12 : v === 'ask' ? 16 : v === 'status' ? 25 : 8;
+  return 30 + keep;
+}
+
+/** A tap from a system's own line, ranked without the offer it came from (its words say why). */
+function lineOffer(cmd: string, l: Line): Offer {
+  const s = typeof l.s === 'string' ? l.s : '';
+  const o: Offer = { cmd, say: s };
+  // a system line's step is a way with a reason (a job's, a person's), never a bare stroll
+  if (/^(?:go|travel to) /.test(cmd)) {
+    o.about = /trouble|job|work|way to|on your way|hand|owed|back to|home/i.test(s) ? 'quest:line' : 'line';
+    const to = /\btoward ([A-Z][^,.(]*[^,.( ])/.exec(s)?.[1];
+    if (to) o.to = to;
+  }
+  if (l.t === 'suggest' && /\bkeep\b|\bstanding watch\b/i.test(s)) o.keep = true;
+  return o;
+}
+
+const shownLately = (c: GameContext, cmd: string) => {
+  const t = c.player.turn ?? 0;
+  return ((c.player as { alts?: [string, number][] }).alts ?? []).filter(([x, at]) => x === cmd && t - at <= ALT_WINDOW).length;
+};
+function noteAlt(c: GameContext, cmd: string): void {
+  const p = c.player as { alts?: [string, number][] }, a = (p.alts ??= []);
+  a.push([cmd, c.player.turn ?? 0]);
+  if (a.length > 60) a.splice(0, a.length - 60);
+}
+
+/** Curate the turn's taps (see the top of this file). `first` is the offer the turn's own suggestion was made from, when
+ * `offerNext` made one. */
+export function curate(c: GameContext, last: Intent | null, out: Line[], mode: Mode, first?: Offer | null): void {
+  if (c.version < CURATE_V || !c.player.pos || c.player.ended) return;
+  noteTaught(c);
+  const foe = foeHere(c);
+  // the line the turn's taps end on: the last suggestion with taps, else the last line with any
+  let mi = -1;
+  for (let i = out.length - 1; i >= 0 && mi < 0; i--) if (out[i]!.t === 'suggest' && out[i]!.opts?.length) mi = i;
+  for (let i = out.length - 1; i >= 0 && mi < 0; i--) if (out[i]!.opts?.length) mi = i;
+  if (mi < 0) return;
+  const main = out[mi]!;
+  // every other line's taps join the pool; their lines keep their words
+  const others: Offer[] = [];
+  for (let i = out.length - 1; i >= 0; i--) {
+    const l = out[i]!;
+    // (a tip keeps its own tap: it teaches the command it names)
+    if (i === mi || !l.opts?.length || l.t === 'hint') continue;
+    for (const cmd of l.opts) if (!main.opts!.includes(cmd)) others.push(lineOffer(cmd, l));
+    delete l.opts;
+    if (l.t === 'suggest') l.t = 'dim';
+  }
+  const mainOffers: Offer[] = main.opts!.map((cmd, i) => (i === 0 && first?.cmd === cmd ? first : lineOffer(cmd, main)));
+  // a danger's offer, a system's answer to what was just done, and a tip the game teaches with keep their order: the curator
+  // only adds to them. What it may reorder is the turn's own filler, picked when nothing else was on.
+  const decision = mode === 'danger' || mode === 'lines' || mode === 'tip' || !!foe || !!first?.keep || !!mainOffers[0]?.keep;
+  const kinds = () => new Set(main.opts!.map(kindOf));
+
+  // the alternatives, looked for only when the turn needs them (as the turn's own offers would be: reads only)
+  let pool: Offer[] | null = null;
+  const alternatives = (): Offer[] => {
+    if (pool) return pool;
+    const found = [...others, ...curationPool(c, last, mode === 'danger', foe)];
+    const seen = new Set(main.opts);
+    pool = found.filter((o) => {
+      if (seen.has(o.cmd) || NEVER.test(o.cmd) && !(foe && /^attack\b/.test(o.cmd))) return false;
+      seen.add(o.cmd);
+      return fitsFoe(foe, o.cmd, c.version) && parsesNow(c, o.cmd, !!o.note);
+    }).sort((a, b) => stake(c, b) - stake(c, a));
+    return pool;
+  };
+
+  // stakes first: filler that spoke last gives way to something worth doing (never inside a decision)
+  const top = mainOffers[0]!;
+  if (!decision && mode !== 'direct' && stake(c, top) < REAL) {
+    const best = alternatives().find((o) => stake(c, o) >= WAY && (acceptable(c, o) || others.includes(o)));
+    if (best) {
+      const old = main.opts!.filter((x) => x !== best.cmd);
+      main.opts = [best.cmd, ...old.slice(0, TAPS - 1)];
+      main.s = (best.say && /\b(?:try|could|offer)\b/i.test(best.say) ? best.say : fill(phraseOf(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: best.cmd + (best.note ? ' (' + best.note + ')' : '') }));
+      if (old.length) main.s = joinOr(c, main.s, old.slice(0, TAPS - 1).map((cmd) => lineOffer(cmd, main)));
+      main.t = 'suggest';
+      pool = alternatives().filter((o) => o !== best);
+    }
+  }
+
+  // at least two real options, of different kinds
+  if (kinds().size < 2 && main.opts!.length < 2) {
+    const ks = kinds(), danger = mode === 'danger';
+    const fits = (o: Offer) => (danger || stake(c, o) >= REAL) && (stake(c, o) >= 60 || shownLately(c, o.cmd) < ALT_SHOWN) && (others.includes(o) || acceptable(c, o));
+    // another kind of step first; with none, another way to go that has a purpose of its own (a town of the home
+    // country, someone with work), never a second step the same way
+    const goes = (o: Offer) => /^(?:go|travel to) /.test(o.cmd) && stake(c, o) >= WAY && !main.opts!.some((m) => /^go /.test(m) && /^go /.test(o.cmd));
+    const alt = alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)));
+    // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
+    // answer may shape the next choice)
+    const shown = alt ?? (danger ? undefined : teach(c, main.opts!));
+    if (shown) {
+      const alt = shown;
+      main.opts = [...main.opts!, alt.cmd];
+      if (typeof main.s === 'string') main.s = joinOr(c, main.s, [alt]);
+      if (main.t !== 'suggest' && main.t !== 'npc') main.t = 'suggest';
+      noteAlt(c, alt.cmd);
+    }
+  }
+}
+
+/** A line with alternatives added: into its own "Or you could" when it has one, else as a sentence of their own. */
+function joinOr(c: GameContext, s: string, alts: Offer[]): string {
+  s = s.replace(/\s*$/, '');
+  const m = /(?:Or you could|Other ways on): [^]*\.$/.exec(s);
+  if (m) return s.slice(0, -1) + ', or ' + alts.map((a) => a.cmd + ((n) => (n ? ' (' + n + ')' : ''))(stakeOf(c, a))).join(', or ') + '.';
+  return s + ' ' + orLine(c, alts);
+}
+/** Commands a second tap can teach, each with when it fits the moment (most fitting first). */
+const TEACH: { cmd: string; fits: (c: GameContext, taps: string[]) => number }[] = [
+  { cmd: 'status', fits: (c) => { const b = c.player.body; return b && (hurt(c) || b.hunger >= 40 || b.thirst >= 40 || b.fatigue >= 50) ? 3 : 1; } },
+  { cmd: 'map', fits: (c, taps) => (c.pos()[2] === 0 && taps.some((t) => /^(?:go|travel to) /.test(t)) ? 3 : c.pos()[2] === 0 ? 1 : 0) },
+  { cmd: 'quests', fits: (c) => ((c.player.quests ?? []).some((q) => q.state === 'open') ? 2 : 0) },
+  { cmd: 'inventory', fits: (c) => (c.inventory().length >= 3 ? 1 : 0) },
+  { cmd: 'time', fits: (c) => (/dusk|night/.test(c.phase()) ? 2 : 0) },
+  { cmd: 'news', fits: (c) => (c.pos()[2] === 0 && c.world.room(...c.pos()).settlement ? 1 : 0) },
+  { cmd: 'journal', fits: (c) => ((c.player.journal ?? []).length >= 3 ? 1 : 0) },
+  { cmd: 'where is water', fits: (c) => { const b = c.player.body; return c.pos()[2] === 0 && !c.world.room(...c.pos()).settlement ? (b && b.thirst >= 25 ? 3 : 1) : 0; } },
+  { cmd: 'recipes', fits: (c) => (c.inventory().length >= 4 ? 1 : 0) },
+  { cmd: 'look', fits: () => 1 },
+];
+/** However often a command was used, it may be taught again after this many turns. */
+export const TEACH_MOST = 60, TEACH_AGAIN = 6;
+/** How often a taught command may come again: each use halves how often (a command used twice is taught rarely). */
+export const TEACH_GAP = 12;
+/** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
+function teach(c: GameContext, taps: string[]): Offer | undefined {
+  const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };
+  const shownAt = (p.taught ??= {}), used = (p.teachUsed ??= {});
+  const cands = TEACH.map((x) => ({ cmd: x.cmd, f: x.fits(c, taps), u: used[x.cmd] ?? 0, at: shownAt[x.cmd] ?? -1e9 }))
+    .filter((x) => x.f > 0 && !taps.includes(x.cmd) && parsesNow(c, x.cmd));
+  // what fits now and hasn't been taught for a while (less often the more it was used); else, so the turn still has two,
+  // whichever was taught longest ago, if not in the last few turns
+  const best = cands.filter((x) => t - x.at >= Math.min(TEACH_MOST, TEACH_GAP * (1 + x.u))).sort((a, b) => b.f - a.f || a.u - b.u || a.at - b.at)[0]
+    ?? cands.filter((x) => t - x.at >= TEACH_AGAIN).sort((a, b) => a.at - b.at)[0];
+  if (!best) return undefined;
+  shownAt[best.cmd] = t;
+  return { cmd: best.cmd };
+}
+/** A command taught here that the player then used is taught less often (counted once a turn, as the curator runs). */
+function noteTaught(c: GameContext): void {
+  const last = (c.player.recent ?? []).slice(-1)[0], p = c.player as { teachUsed?: Record<string, number> };
+  if (last && TEACH.some((x) => x.cmd === last)) (p.teachUsed ??= {})[last] = (p.teachUsed[last] ?? 0) + 1;
+}
+const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
+/** "Or you could: X (what it is for), or Y." */
+function orLine(c: GameContext, alts: Offer[]): string {
+  const or = phraseOf(c, 'next.or') ?? 'Or you could: {cmd}.';
+  return fill(or, { cmd: alts.map((a) => a.cmd + ((n) => (n ? ' (' + n + ')' : ''))(stakeOf(c, a))).join(', or ') });
+}

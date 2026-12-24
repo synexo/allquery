@@ -65,6 +65,7 @@ interface Facts { worth: number; journal: { kind: string; text: string }[]; real
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const on = (c: GameContext) => c.version >= DESTINY_V;
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
+export const destinyState = (c: GameContext): DestinyState => me(c);
 const me = (c: GameContext): DestinyState => ((c.player as { destiny?: DestinyState }).destiny ??= { marks: {} });
 /** Version 45 (#150): a fulfilled destiny opens a road. The destiny whose steps the player's deeds have gone furthest along
  * (of those not reached yet) is the one the game points toward next, until the player types destiny and chooses. */
@@ -76,7 +77,7 @@ function road(c: GameContext): DestinyId | undefined {
   return left.reduce((a, b) => (done(b) > done(a) ? b : a));
 }
 /** The destiny the game offers steps toward: the one chosen, or, once it is fulfilled (version 45), the road it opened. */
-function aimOf(c: GameContext): DestinyId | undefined {
+export function aimOf(c: GameContext): DestinyId | undefined {
   const s = me(c);
   if (!s.id || c.version < ROAD_V || s.reached?.[s.id] === undefined) return s.id;
   if (s.road && s.reached?.[s.road] === undefined) return s.road;
@@ -1452,7 +1453,7 @@ readyHooks.push((c) => almsOffer(c));
  *   later it comes back as VENTURE_BACK, or is lost (a draw on the `venture` stream by player and day, VENTURE_ODDS).
  */
 export const COSTLY_V = 47, FOSTER_COIN = 40, MASTERCLASS_COIN = 60, VENTURE_COIN = 30, VENTURE_BACK = 70, VENTURE_DAYS = 2, VENTURE_ODDS = 0.7;
-const lastStep = (c: GameContext, id: DestinyId) => {
+const lastStep0 = (c: GameContext, id: DestinyId) => {
   if (aimOf(c) !== id || me(c).reached?.[id] !== undefined) return false;
   const m = me(c).marks[id] ?? {};
   return stepsFor(c.version)[id].steps.filter((x) => m[x.id] === undefined).length === 1;
@@ -1516,8 +1517,10 @@ function atHome(c: GameContext): boolean {
   const sp = (c.player as { household?: Household }).household?.spouse;
   return !!sp && sp.at === c.key();
 }
-readyHooks.push((c) => {
+readyHooks.push((c) => costly(c, false));
+function costly(c: GameContext, early: boolean): Offer | null {
   if (c.version < COSTLY_V) return null;
+  const lastStep = (c: GameContext, id: DestinyId) => early ? aimOf(c) === id && me(c).reached?.[id] === undefined : lastStep0(c, id);
   if (lastStep(c, 'lineage') && atHome(c) && purse(c) >= FOSTER_COIN + 20) {
     const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown && !(x as { early?: number }).early).sort((a, b) => a.born - b.born)[0];
     if (k) return { cmd: 'apprentice ' + k.name.toLowerCase(), keep: true, say: phraseFill(c, 'costly.apprentice.offer', { child: k.name, coin: money(FOSTER_COIN, localCurrency(c)) }) + ' You could try: apprentice ' + k.name.toLowerCase() + '.' };
@@ -1533,7 +1536,7 @@ readyHooks.push((c) => {
     if (a && shopOf(c, a) && canTrade(c, a)) return { cmd: 'venture', keep: true, note: 'it costs ' + VENTURE_COIN, say: phraseFill(c, 'costly.venture.offer', { who: firstName(a), coin: money(VENTURE_COIN, localCurrency(c)), back: money(VENTURE_BACK, localCurrency(c)) }) + ' You could try: venture.' };
   }
   return null;
-});
+}
 
 /** Version 47 (round 26, #225): rank changes what can be done. Someone of rank in a realm is asked, once a day in its
  * towns, to settle a quarrel between two townsfolk; judging is a need met (the `judge` form of finish-need), so it is
@@ -1587,6 +1590,8 @@ readyHooks.push((c) => judgeOffer(c));
 
 /** What a destiny offers toward its next step now (for tests). */
 export const offerFor = (c: GameContext, id: DestinyId) => OFFERS[id](c);
+/** Version 51 (acts): the costly last choices, offered by the act they belong to (systems/acts.ts). */
+export const costlyOffer = (c: GameContext) => costly(c, true);
 
 export const destinySystem: System = {
   id: 'destiny',

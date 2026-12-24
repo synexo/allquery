@@ -237,6 +237,9 @@ export const WALK_V = 28;
 export const PARA_V = 28;
 /** Places the game is showing the way to now (a person you were sent to, a trouble), by the name it shows. A hook must only read. */
 export const walkHooks: ((c: GameContext) => { name: string; at: string; arrive?: string }[])[] = [];
+/** Version 51 (the tap curator): places a walk can set off for though they are further than a walk looks (the towns of
+ * the home country). They are not aims: nothing shows the way to them unless asked. A hook must only read. */
+export const placeHooks: ((c: GameContext) => { name: string; at: string }[])[] = [];
 
 /**
  * Version 28: the first step of the best way from (x, y, z) toward (tx, ty), searched over the rooms of this region
