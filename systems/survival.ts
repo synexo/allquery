@@ -448,6 +448,9 @@ dangerHooks.push((c) => {
   if (b.hp * 3 <= lim.hp || ringed) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
   if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
+  // version 50: a house of yours within a journey is the place to mend (a night there heals you whole)
+  const home = toHouse(c, 'mend');
+  if (home) return { ...home, soon: b.hp * 4 };
   // version 39: something that fights lives within reach of here, and a town is near: mend there
   if (c.version >= WILDS_V && exposed(c)) { const o = townToMend(c); if (o) return { ...o, soon: b.hp * 4 }; }
   const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
@@ -470,7 +473,7 @@ nextHooks.push((c) => {
     const lamp = inv.find((o) => (o.tags.includes('light-source') || o.tags.includes('torch')) && !o.tags.includes('fire') && !o.tags.includes('lit'));
     if (lamp && inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire'))) return { cmd: 'light ' + call(c, lamp) };
   }
-  if (b.fatigue >= 70) return { cmd: 'sleep' };
+  if (b.fatigue >= 70) return toHouse(c, 'sleep') ?? { cmd: 'sleep' };
   return null;
 });
 
@@ -507,6 +510,25 @@ export const REST_V = 44;
 export const MEND_V = 46, MEND_ROUNDS = 12, MEND_NEED = 75;
 const healthLine = (c: GameContext): Line => { const b = ensureLife(c), m = limits(c).hp; return { t: 'dim', s: 'Health ' + b.hp + ' of ' + m + (b.hp >= m ? ', whole again.' : '.') }; };
 
+/** Version 50 (purchases that change play): the nearest house of the player's (systems/homes.ts), to sleep and mend in. */
+export const houseHooks: ((c: GameContext) => { at: string; town: string; d: number } | null)[] = [];
+export const HOUSE_REST_V = 50;
+const houseOf = (c: GameContext) => { for (const h of houseHooks) { const r = h(c); if (r) return r; } return null; };
+/** The way to a house of yours within a journey, to sleep and mend in (version 50), when a walk can go there. */
+function toHouse(c: GameContext, why: 'mend' | 'sleep'): Offer | null {
+  if (c.version < HOUSE_REST_V || c.pos()[2] !== 0) return null;
+  const h = houseOf(c);
+  // (badly hurt, only as near as a town would be walked to, MEND_TOWN; tired, within a journey)
+  if (!h || h.d === 0 || h.d > (why === 'mend' ? MEND_TOWN : WALK_REACH_HOUSE)) return null;
+  const [x, y] = h.at.split(',').map(Number) as [number, number];
+  if (!routeStep(c, x, y) || failed(c, 'travel to my house')) return null;
+  const ph = c.world.phrases('house.' + why)[0] ?? 'Your house in {town} is {n} rooms off. You could try: travel to my house.';
+  return { cmd: 'travel to my house', keep: true, say: fill(ph, { town: h.town, n: String(h.d) }) };
+}
+/** How far (rooms) a house of yours may be to be offered to sleep or mend in. */
+export const WALK_REACH_HOUSE = 24;
+const atHouse = (c: GameContext) => c.version >= HOUSE_REST_V && houseOf(c)?.d === 0 && houseOf(c)?.at === c.key();
+
 export function sleep(c: GameContext, deep: boolean): Line[] {
   if (!v3(c)) return say('Time passes.');
   const b = ensureLife(c), lim = limits(c);
@@ -520,7 +542,10 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
     b.hunger = Math.min(NEED_MAX, b.hunger + 8);
     b.thirst = Math.min(NEED_MAX, b.thirst + 10);
     c.player.turn += 8;
-    const out: Line[] = [{ t: 'text', s: 'You sleep' + (outdoors ? ' rough, under the open sky' : '') + '.' }];
+    // version 50: a night in your own house heals you whole
+    const home = atHouse(c);
+    if (home) b.hp = lim.hp;
+    const out: Line[] = [{ t: 'text', s: home ? phraseOf(c, 'house.slept') ?? 'You sleep in your own bed.' : 'You sleep' + (outdoors ? ' rough, under the open sky' : '') + '.' }];
     const dream = (c.version >= 4 ? pastDream(c) : null) ?? dreamOf(c);
     if (dream) out.push({ t: 'dim', s: dream });
     // version 44 (round 17, #98): waking says how you are, and doesn't call a badly hurt body only rested

@@ -20,6 +20,7 @@ import type { Thing } from '../engine/world.js';
 import { journalAdd } from '../engine/life.js';
 import { list } from '../engine/text.js';
 import { homeGuestHooks } from './building.js';
+import { houseHooks } from './survival.js';
 import { RUIN_WEEKS, SQUAT_WEEKS, UPKEEP, weekOf, type HomeOwner } from './society.js';
 import { nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
 import { walkHooks } from '../engine/game.js';
@@ -119,7 +120,7 @@ function handover(c: GameContext, i: Intent): Line[] {
 /** Version 44 (round 17, #127): a town house bought is remembered: its upkeep is told when it falls due (once a week),
  * the way back to it is shown and offered before squatters would move in, and paying is offered at its door. */
 export const KEEP_V = 44;
-type Houses = { houses?: Record<string, string>; housesTold?: Record<string, number>; housesFound?: boolean };
+type Houses = { houses?: Record<string, string>; housesTold?: Record<string, number>; housesFound?: boolean; housesIn?: Record<string, number> };
 const kept = (c: GameContext) => c.player as typeof c.player & Houses;
 /** The player's town houses ({ house id: room key }), found once from the log and kept up as they are seen. */
 function housesOf(c: GameContext): Record<string, string> {
@@ -146,6 +147,13 @@ function owed(c: GameContext, id: string): number | null {
 const townOf = (c: GameContext, at: string) => { const [x, y] = at.split(',').map(Number) as [number, number]; return c.world.room(x, y, 0).settlement?.name ?? c.world.regionName(...c.world.regionCoords(x, y)); };
 function keepTick(c: GameContext): Line[] {
   const p = kept(c), out: Line[] = [];
+  // version 50: the first time you stand in a house of yours, it is a scene
+  const H = c.version >= HOUSE_V ? homeHere(c) : null;
+  if (H && !H.built && H.own.pid === c.player.id && !(p.housesIn ??= {})[H.o.id]) {
+    p.housesIn[H.o.id] = c.player.turn ?? 0;
+    const s = (c.world.phrases('house.first')[0] ?? 'You let yourself into your house in {town} for the first time.').replace('{town}', townOf(c, c.key()));
+    out.push({ t: 'event', s }, ...journalAdd(c, 'home', 'First night under my own roof in ' + townOf(c, c.key()) + '.'));
+  }
   for (const [id, at] of Object.entries(housesOf(c))) {
     const due = owed(c, id);
     if (due === null) {
@@ -168,7 +176,31 @@ function pressing(c: GameContext): [string, string, number] | null {
   for (const [id, at] of Object.entries(kept(c).houses ?? {})) { const d = owed(c, id); if (d && d >= SQUAT_WEEKS - 1 && (!best || d > best[2])) best = [id, at, d]; }
   return best;
 }
-walkHooks.push((c) => { if (c.version < KEEP_V) return []; const h = pressing(c); return h ? [{ name: 'my house', at: h[1] }] : []; });
+walkHooks.push((c) => {
+  if (c.version < KEEP_V) return [];
+  // version 50: the nearest of your houses can always be walked to (to sleep and mend there)
+  const h = c.version >= HOUSE_V ? nearestHouse(c) : pressing(c);
+  return h ? [{ name: 'my house', at: h[1] }] : [];
+});
+/** Version 50 (purchases that change play): a house of yours is a place to sleep and mend (a night there heals you
+ * whole, in systems/survival.ts), offered when you need one and it is within a journey, and its first visit is told. */
+export const HOUSE_V = 50;
+/** The nearest house of the player's still kept up: [id, room key, rooms off]. */
+export function nearestHouse(c: GameContext): [string, string, number] | null {
+  const [px, py] = c.pos();
+  let best: [string, string, number] | null = null;
+  for (const [id, at] of Object.entries(housesOf(c))) {
+    if (owed(c, id) === null) continue;
+    const [x, y] = at.split(',').map(Number) as [number, number], d = Math.max(Math.abs(x - px), Math.abs(y - py));
+    if (!best || d < best[2]) best = [id, at, d];
+  }
+  return best;
+}
+houseHooks.push((c) => {
+  if (c.version < HOUSE_V) return null;
+  const h = nearestHouse(c);
+  return h ? { at: h[1], town: townOf(c, h[1]), d: h[2] } : null;
+});
 // at the door with upkeep owed: paying is a step that can be taken now
 readyHooks.push((c): Offer | null => {
   if (c.version < KEEP_V) return null;
