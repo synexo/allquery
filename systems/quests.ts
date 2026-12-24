@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { backWay, call, DIRE_V, earnHooks, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V } from '../engine/next.js';
+import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -680,7 +680,8 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   // is shown or offered (round 22 stepped between the house and the next room 33 times while another job pulled away)
   if (c.version >= WATCHED_V && open.some((r) => r.type === 'guard' && r.home === c.key() && (r.progress ?? 0) < (r.turns ?? 30))) return null;
   if (c.version >= DEADLINE_V) {
-    const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
+    // (version 50, #301: someone walking with you comes straight after a hand-in)
+    const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : c.version >= LEAD_V && r.type === 'escort' && r.following ? 0.5 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
     // version 48 (#253): among jobs about to run out, the nearest first, as the warning names it (round 27 named
     // Vaenalaesae's job as nearest and tapped the way to Wetelan's, far off the other way, until all four ran out)
     const [px, py] = xyz(c.key()), far = (r: QuestRecord) => { const [tx, ty] = xyz(aimFor(c, r)?.at ?? r.target ?? r.home); return Math.max(Math.abs(tx - px), Math.abs(ty - py)); };
@@ -1861,7 +1862,19 @@ nextHooks.push((c) => {
 });
 
 // version 33: a trouble taken on comes before landmarks and wandering: the way to it, in one go
-nextHooks.push((c) => {
+nextHooks.push((c) => questGo(c));
+/** Version 50 (#301): someone walking with you to where they are going leads: their way comes before courting, a day's
+ * work, another job or a sight (round 29 took on two more jobs and strolled west with an escort to Vehase waiting). */
+export const LEAD_V = 50;
+const leading = (c: GameContext) => (c.player.quests ?? []).find((q) => q.state === 'open' && q.type === 'escort' && !!q.following && !!q.target);
+readyHooks.push((c) => {
+  if (c.version < LEAD_V || !leading(c)) return null;
+  const w = questAim(c);
+  if (!w || w.q.type !== 'escort' || !w.q.following) return null;
+  const o = questGo(c);
+  return o ? { ...o, keep: true } : null;
+});
+function questGo(c: GameContext): Offer | null {
   if (c.version < NEXT_V) return null;
   const w = questAim(c);
   if (!w || parked(c, w.q.target)) return null;
@@ -1891,7 +1904,7 @@ nextHooks.push((c) => {
   const lit = c.version >= LED_V && followers(c) && c.pos()[2] === 0 && !lampIn(c) && ['dusk', 'night'].includes(c.phase())
     ? phraseOf(c, 'follow.night', { who: (c.player.quests ?? []).find((q) => q.state === 'open' && q.following && q.who)!.who! }) + ' ' : '';
   return { cmd, about: 'quest:' + w.at, say: lit + cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: ' + cmd + '.' };
-});
+}
 
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
