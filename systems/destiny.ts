@@ -46,7 +46,7 @@ import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_F
 import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
 import { needOf, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks } from './quests.js';
 import { roleHere } from './events.js';
-import { forSale, WALK_REACH } from './transport.js';
+import { forSale, WALK_REACH, type TransportDef } from './transport.js';
 import { plan } from './craft.js';
 import type { RecipeDef } from '../engine/types.js';
 import { spouseOf, WOO_DAYS, MARRY_OPINION, HOME_V, HEARTH_V, regard, homeCall, untilAge, type Household } from './household.js';
@@ -446,6 +446,7 @@ export function nextAsk(c: GameContext, id: DestinyId): string {
     if (c.version >= COURT_GAIN_V) return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + courtStanding(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met ' + (R.id === here.id ? 'here' : 'in ' + R.name) + ' are service)';
     return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + standingIn(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met here are service)';
   }
+  if (id === 'wealth' && c.version >= COUNT_V) return mountCount(c);
   if (id === 'renown') return sungDeeds(c).length ? ' (a kind of deed not sung of yet: each kind counts once)' : '';
   if (id === 'skill' && c.version >= TRADE_V) {
     const aim = tradeAim(c);
@@ -797,6 +798,49 @@ function houseTown(c: GameContext): Offer | null {
   }
   return null;
 }
+/** Version 50 (#351): after the house, wealth says how far the purse is from a mount and RICH_38 besides (the cheapest
+ * mount sold in the nearest town seen that sells one), and once it is there, the way to that town. Reads only: a town's
+ * mounts come from its genre, as the stable's own `forSale` does. */
+export const COUNT_V = 50;
+function stableTown(c: GameContext): { name: string; x: number; y: number; price: number; mount: string } | null {
+  // (this town and the towns seen near: the cheapest mount, then the nearest town that sells it, so the sum holds still)
+  const [x, y] = c.pos(), rm = c.world.room(x, y, 0), here = rm.settlement && c.pos()[2] === 0 ? [{ name: rm.settlement.name, x, y, d: 0 }] : [];
+  let best: { name: string; x: number; y: number; price: number; mount: string; d: number } | null = null;
+  for (const e of [...here, ...knownTowns(c).filter((t) => c.player.seen[t.e.x + ',' + t.e.y + ',0']).map((t) => t.e)]) {
+    if (c.world.regionOf(e.x, e.y).v < 5) continue;
+    const g = c.world.room(e.x, e.y, 0).genre ?? 'wild';
+    const T = c.registry.all<TransportDef>('transports').filter((t) => t.genres.includes(g) && t.ability.some((a) => a !== 'water'))
+      .sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
+    if (T && (!best || T.price < best.price || T.price === best.price && e.d < best.d)) best = { name: e.name, x: e.x, y: e.y, price: T.price, mount: T.id, d: e.d };
+  }
+  return best;
+}
+type Stable = { name: string; x: number; y: number; price: number; mount: string };
+/** In a town that sells a mount, the cheapest one is noted (the tick writes; offers read), so the sum holds still as
+ * the player moves on: the nearest towns seen change, the town remembered doesn't. */
+function noteStable(c: GameContext): Line[] {
+  const s = me(c) as DestinyState & { stable?: Stable }, m = s.marks.wealth ?? {};
+  if (c.version < COUNT_V || aimOf(c) !== 'wealth' || m.home === undefined || m.mount !== undefined) return [];
+  const st = stableTown(c);
+  if (st && (!s.stable || st.price < s.stable.price)) s.stable = { name: st.name, x: st.x, y: st.y, price: st.price, mount: st.mount };
+  return [];
+}
+const stableOf = (c: GameContext): Stable | null => (me(c) as { stable?: Stable }).stable ?? stableTown(c);
+/** The count toward a mount and RICH_38 besides, said with a destiny's next step. */
+function mountCount(c: GameContext): string {
+  const m = me(c).marks.wealth ?? {};
+  if (c.version < COUNT_V || m.home === undefined || m.mount !== undefined) return '';
+  const st = stableOf(c);
+  if (!st) return '';
+  const f = worthIn(c, playerAccount(c.player.id), localCurrency(c)), want = st.price + RICH_38;
+  return f >= want ? '. ' + phraseOf(c, 'wealth.mount.go', { mount: an(st.mount), town: st.name, rich: String(RICH_38) }).replace(/\.$/, '')
+    : '. ' + phraseOf(c, 'wealth.mount.count', { have: String(f), want: String(want), rich: String(RICH_38) }).replace(/\.$/, '');
+}
+function towardStable(c: GameContext, st: Stable): Offer | null {
+  if (c.world.room(...c.pos()).settlement?.name === st.name) return null;
+  const o = offerToward(c, { id: 'stable:' + st.x + ',' + st.y, name: st.name, x: st.x, y: st.y, type: 'settlement' }, phraseOf(c, 'wealth.mount.go', { mount: an(st.mount), town: st.name, rich: String(RICH_38) }));
+  return o ? { ...o, keep: true } : null;
+}
 // a wealth destiny with no home yet keeps the price of a house (taps to buy other things leave it alone)
 keepCoinHooks.push((c) => (c.version >= HOME_FIRST_V && on(c) && aimOf(c) === 'wealth' && me(c).marks.wealth?.home === undefined && me(c).reached?.wealth === undefined ? HOUSE_PRICE : 0));
 
@@ -888,7 +932,19 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       if (c.version >= HOME_FIRST_V) { const t = houseTown(c); if (t) return t; }
     }
     // version 47: how far the purse is from a house, while one is still to come
-    const saving = c.version >= HOME_FIRST_V && m.home === undefined && f < HOUSE_PRICE ? ' You have ' + f + ' of the ' + HOUSE_PRICE + ' a house costs.' : '';
+    let saving = c.version >= HOME_FIRST_V && m.home === undefined && f < HOUSE_PRICE ? ' You have ' + f + ' of the ' + HOUSE_PRICE + ' a house costs.' : '';
+    // version 50 (#351): after the house, how far it is from a mount and RICH besides, and once it is there, the way to a
+    // town seen that sells one
+    if (c.version >= COUNT_V && m.home !== undefined && m.mount === undefined) {
+      const st = stableOf(c);
+      if (st) {
+        const want = st.price + RICH_38;
+        if (f >= want) {
+          const t = towardStable(c, st);
+          if (t) return t;
+        } else saving = ' ' + phraseOf(c, 'wealth.mount.count', { have: String(f), want: String(want), rich: String(RICH_38) });
+      }
+    }
     return bountyWay(c) ?? workHere(c, 'A day\'s wage adds up.' + saving) ?? toEmployer(c) ?? toTown(c, 'There is paid work in town.' + saving);
   },
   power: (c) => {
@@ -1534,5 +1590,5 @@ export const destinySystem: System = {
   id: 'destiny',
   description: 'Destinies: what a player has set their heart on, and the next step toward it (generator v35).',
   actions: { destiny, judge, alms: (c) => alms(c), apprentice, masterclass: (c) => masterclass(c), venture: (c) => venture(c) },
-  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : []), ...(c.version >= SETBACK_V ? setbacks(c) : []), ...ventureHome(c)] : []),
+  tick: (c) => (on(c) ? [...check(c), ...(c.version >= COURT_V ? courtProgress(c) : []), ...(c.version >= BEATS_V ? beat(c) : []), ...(c.version >= SETBACK_V ? setbacks(c) : []), ...ventureHome(c), ...noteStable(c)] : []),
 };

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "count-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (#351).",
+  "entries": [
+    { "id": "wealth.mount.count", "options": ["You have {have} of the {want} a mount and {rich} besides would take."] },
+    { "id": "wealth.mount.go", "options": ["You have enough for {mount} and {rich} besides, and {town} sells them."] }
+  ]
+}
