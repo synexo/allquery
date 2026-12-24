@@ -1460,6 +1460,13 @@ Read it all before changing anything. When you learn something the next session 
 - **A full hand** (`FULL_HAND_V`): with `BUSY` jobs open, a journey doesn't stop for people in trouble; an asker met then is
   one to leave first, and giving up a job is said but never tapped, nor for one taken under `SWAP_WAIT` turns ago (`LEAVE_IT_V`).
 
+## How the world works (generator v50: the director and a job take no turns)
+
+- **Version gates**: `TURNS_V` (engine/next.ts), `HOLD_AIM_V` (systems/destiny.ts); games at v50. No pack of its own.
+- Two commands taken in turn between two rooms are set aside after `LOOP_STEPS_50` steps (four), not six. The drift offer
+  holds one place (`pressed.to`) until the player stands in it, spending its presses while another place is offered, and
+  stands down at night and while a job is within a day of running out (`jobDue`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

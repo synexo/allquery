@@ -171,6 +171,9 @@ function fitsFoe(foe: 'on' | 'near' | null, cmd: string): boolean {
 }
 /** Version 40: the steps (trail rooms, and commands) that make a back-and-forth loop. */
 export const LOOP_STEPS = 6;
+/** Version 50 (#340): two offers taken in turn between two rooms are set aside after four steps, not six (the pacing
+ * director's way and a job's way took turns for six or seven steps at a time in round 29). */
+export const TURNS_V = 50, LOOP_STEPS_50 = 4;
 /** Is this need dire for the player now: from `start`, until it falls below `ease` (version 38). */
 export function dire(c: GameContext, need: string, value: number, start: number, ease: number): boolean {
   if (c.version < DIRE_V) return value >= start;
@@ -217,8 +220,9 @@ function noteFailed(c: GameContext, out: Line[]): void {
  * commands are set aside as failed, so whatever comes next is something else (round 15: a cure's two travels walked one
  * step each way between a town and a lakeshore 300 times, and the player starved on a street with shops). */
 function noteLoop(c: GameContext): void {
-  const trail = (c.player.trail ?? []).slice(-LOOP_STEPS), cmds = (c.player.recent ?? []).slice(-LOOP_STEPS);
-  if (trail.length < LOOP_STEPS || cmds.length < LOOP_STEPS) return;
+  const steps = c.version >= TURNS_V ? LOOP_STEPS_50 : LOOP_STEPS;
+  const trail = (c.player.trail ?? []).slice(-steps), cmds = (c.player.recent ?? []).slice(-steps);
+  if (trail.length < steps || cmds.length < steps) return;
   const two = (xs: string[]) => new Set(xs).size === 2 && xs.every((x, i) => i < 2 || x === xs[i - 2]);
   // version 48: twelve steps among three rooms or fewer (each room offering a way into the next): a tight round. Steps
   // between its rooms aren't offered for a while, whoever offers them (a tapper's escort went 750 turns among three
