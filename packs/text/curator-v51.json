@@ -1,0 +1,603 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "curator-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (docs/tap-curator.md): the tap curator's words: what an alternative is for, beside the turn's first offer.",
+  "entries": [
+    {
+      "id": "menu.flee",
+      "options": [
+        "to get clear"
+      ]
+    },
+    {
+      "id": "menu.dodge",
+      "options": [
+        "meets a big move"
+      ]
+    },
+    {
+      "id": "menu.brace",
+      "options": [
+        "takes the blow half"
+      ]
+    },
+    {
+      "id": "menu.travel",
+      "options": [
+        "a journey"
+      ]
+    },
+    {
+      "id": "circuit.told",
+      "options": [
+        "Folk in {home} speak of the towns round about: {list}. Between them lies the country you call home."
+      ]
+    },
+    {
+      "id": "circuit.work",
+      "options": [
+        "{who} in {town} has work that wants doing."
+      ]
+    },
+    {
+      "id": "circuit.town",
+      "options": [
+        "{town}, one of the towns round about, lies to the {dir}, and you haven't been there yet."
+      ]
+    },
+    {
+      "id": "circuit.again",
+      "options": [
+        "You haven't been back to {town} in a while; it lies to the {dir}."
+      ]
+    },
+    {
+      "id": "circuit.back",
+      "options": [
+        "You are out past the country you know. {town} lies to the {dir}."
+      ]
+    },
+    {
+      "id": "act.opens",
+      "options": [
+        "Act {n} of your story: {title}."
+      ]
+    },
+    {
+      "id": "act.goal",
+      "options": [
+        "{title}: {n} of {of} {what}."
+      ]
+    },
+    {
+      "id": "act.road",
+      "options": [
+        "Your destiny is behind you, and two roads open from here: {list}. Which will you take?"
+      ]
+    },
+    {
+      "id": "act.goal.service",
+      "options": [
+        "deeds of service {realm}'s court counts"
+      ]
+    },
+    {
+      "id": "act.goal.ranks",
+      "options": [
+        "ranks of {realm}"
+      ]
+    },
+    {
+      "id": "act.goal.towns",
+      "options": [
+        "towns canvassed, {days} days before the count"
+      ]
+    },
+    {
+      "id": "act.goal.skill",
+      "options": [
+        "in your trade, as the next rank asks"
+      ]
+    },
+    {
+      "id": "act.goal.nights",
+      "options": [
+        "nights at home"
+      ]
+    },
+    {
+      "id": "act.goal.coin",
+      "options": [
+        "coin toward a house"
+      ]
+    },
+    {
+      "id": "act.goal.deeds",
+      "options": [
+        "kinds of deed sung of you"
+      ]
+    },
+    {
+      "id": "act.goal.craft",
+      "options": [
+        "in craft"
+      ]
+    },
+    {
+      "id": "act.power.name",
+      "options": [
+        "A name at court"
+      ]
+    },
+    {
+      "id": "act.power.name.piece",
+      "options": [
+        "{ruler} holds the seat of {realm}, and the court counts what is done for its people. {rival} of {home} is said to have the court's ear already."
+      ]
+    },
+    {
+      "id": "act.power.name.setback",
+      "options": [
+        "Word goes round {home} that {rival} has done the court another favour; they will not make it easy for a newcomer."
+      ]
+    },
+    {
+      "id": "act.power.rise",
+      "options": [
+        "Rising"
+      ]
+    },
+    {
+      "id": "act.power.rise.piece",
+      "options": [
+        "A first rank opens doors in {realm}. Higher ranks, and a judgement or two in its towns, would let you stand at the next choosing."
+      ]
+    },
+    {
+      "id": "act.power.rise.setback",
+      "options": [
+        "{rival} is seen at court in {realm} more often than you; folk in {town} take note."
+      ]
+    },
+    {
+      "id": "act.power.campaign",
+      "options": [
+        "The campaign"
+      ]
+    },
+    {
+      "id": "act.power.campaign.piece",
+      "options": [
+        "Your name is before the choosing, and {rival} means to be heard too. Each town of {realm} you speak in carries your name further at the count."
+      ]
+    },
+    {
+      "id": "act.power.campaign.setback",
+      "options": [
+        "{rival} has been speaking in the squares of {realm}, and folk there talk of little else. You will need one town more to answer it."
+      ]
+    },
+    {
+      "id": "act.power.seat",
+      "options": [
+        "The seat"
+      ]
+    },
+    {
+      "id": "act.power.seat.piece",
+      "options": [
+        "The realm is yours to keep now. Hold court, grant what you can, and the towns of {home} will remember it."
+      ]
+    },
+    {
+      "id": "act.skill.taken",
+      "options": [
+        "Taken on"
+      ]
+    },
+    {
+      "id": "act.skill.taken.piece",
+      "options": [
+        "Every trade begins with days of work for someone who knows it. In {home} and {town} there are hands wanted, if you can find who pays for yours."
+      ]
+    },
+    {
+      "id": "act.skill.taken.setback",
+      "options": [
+        "{rival} took the day's work you meant to ask for; there will be other days."
+      ]
+    },
+    {
+      "id": "act.skill.bench",
+      "options": [
+        "The bench"
+      ]
+    },
+    {
+      "id": "act.skill.bench.piece",
+      "options": [
+        "An apprentice now, you work beside others of your trade. {rival} works the same trade across the square, and folk compare the two of you."
+      ]
+    },
+    {
+      "id": "act.skill.bench.setback",
+      "options": [
+        "{rival} has been made journeyman before you, and says so to anyone who stops."
+      ]
+    },
+    {
+      "id": "act.skill.masterpiece",
+      "options": [
+        "The masterpiece"
+      ]
+    },
+    {
+      "id": "act.skill.masterpiece.piece",
+      "options": [
+        "A master is made by the days, and by one season under a master, if you can pay for it. {rival} wants the same name in the same towns."
+      ]
+    },
+    {
+      "id": "act.skill.masterpiece.setback",
+      "options": [
+        "{rival} has a commission from {town} that might have been yours. Better work is the only answer."
+      ]
+    },
+    {
+      "id": "act.lineage.courtship",
+      "options": [
+        "Courtship"
+      ]
+    },
+    {
+      "id": "act.lineage.courtship.piece",
+      "options": [
+        "A household begins with someone to share it. The towns round {home} are full of people you might court, and {rival} has an eye on the same door."
+      ]
+    },
+    {
+      "id": "act.lineage.courtship.setback",
+      "options": [
+        "{rival} has been calling at the same door; you hear it from a neighbour."
+      ]
+    },
+    {
+      "id": "act.lineage.household",
+      "options": [
+        "The household"
+      ]
+    },
+    {
+      "id": "act.lineage.household.piece",
+      "options": [
+        "You are married, and the house in {home} is home now. Nights spent there with {spouse} bring a child sooner."
+      ]
+    },
+    {
+      "id": "act.lineage.household.setback",
+      "options": [
+        "{rival} says to anyone in {home} that you are never there. {spouse} has heard it too."
+      ]
+    },
+    {
+      "id": "act.lineage.home",
+      "options": [
+        "Night is coming on, and {spouse} keeps the lamp lit at home."
+      ]
+    },
+    {
+      "id": "act.lineage.night",
+      "options": [
+        "{spouse} is glad you came home tonight."
+      ]
+    },
+    {
+      "id": "act.lineage.slept",
+      "options": [
+        "A night at home with {spouse}. The house feels fuller for it."
+      ]
+    },
+    {
+      "id": "act.lineage.heir",
+      "options": [
+        "The heir"
+      ]
+    },
+    {
+      "id": "act.lineage.heir.piece",
+      "options": [
+        "There is a child in the house. One day someone will have to carry the household on, and you will name them."
+      ]
+    },
+    {
+      "id": "act.wealth.roof",
+      "options": [
+        "A roof of your own"
+      ]
+    },
+    {
+      "id": "act.wealth.roof.piece",
+      "options": [
+        "A house in {home} or {town}, bought and yours, is the start of every fortune. Wages, jobs and a little luck will pay for it."
+      ]
+    },
+    {
+      "id": "act.wealth.roof.setback",
+      "options": [
+        "{rival} has bought a house in {town} before you, and the prices there rose for it."
+      ]
+    },
+    {
+      "id": "act.wealth.road",
+      "options": [
+        "The road"
+      ]
+    },
+    {
+      "id": "act.wealth.road.piece",
+      "options": [
+        "With a roof, what is wanted is a way to cover ground: a mount or a vehicle, and coin besides to keep it."
+      ]
+    },
+    {
+      "id": "act.wealth.road.setback",
+      "options": [
+        "{rival} rides past on a new mount, and laughs about the price of feed."
+      ]
+    },
+    {
+      "id": "act.wealth.fortune",
+      "options": [
+        "The fortune"
+      ]
+    },
+    {
+      "id": "act.wealth.fortune.piece",
+      "options": [
+        "A roof, a mount, and now coin besides. Caravans, trade and work across the towns of {home} could make it a fortune."
+      ]
+    },
+    {
+      "id": "act.wealth.fortune.setback",
+      "options": [
+        "A caravan {rival} backed came home rich, and everyone in {town} is talking of ventures now."
+      ]
+    },
+    {
+      "id": "act.renown.tale",
+      "options": [
+        "A tale worth telling"
+      ]
+    },
+    {
+      "id": "act.renown.tale.piece",
+      "options": [
+        "Nobody sings of a stranger. Do something the towns round {home} would talk about, then tell it in the square."
+      ]
+    },
+    {
+      "id": "act.renown.tale.setback",
+      "options": [
+        "In {town} they sing of {rival}, not of you. Yet."
+      ]
+    },
+    {
+      "id": "act.renown.abroad",
+      "options": [
+        "Told abroad"
+      ]
+    },
+    {
+      "id": "act.renown.abroad.piece",
+      "options": [
+        "One song is a start. Deeds of new kinds, each told where it was done, will carry your name through the towns of the home country."
+      ]
+    },
+    {
+      "id": "act.renown.abroad.setback",
+      "options": [
+        "{rival}'s name comes up more in {town}'s songs than yours does; a new kind of deed would change that."
+      ]
+    },
+    {
+      "id": "act.renown.name",
+      "options": [
+        "A name"
+      ]
+    },
+    {
+      "id": "act.renown.name.piece",
+      "options": [
+        "People know your face now. A last few kinds of deed, and your name will be one the towns use."
+      ]
+    },
+    {
+      "id": "act.renown.name.setback",
+      "options": [
+        "{rival} gave alms in {town}'s square, and the poor sing of it."
+      ]
+    },
+    {
+      "id": "act.artistry.first",
+      "options": [
+        "The first work"
+      ]
+    },
+    {
+      "id": "act.artistry.first.piece",
+      "options": [
+        "Every artist starts with something made with their own hands, and then something made well."
+      ]
+    },
+    {
+      "id": "act.artistry.hand",
+      "options": [
+        "A sure hand"
+      ]
+    },
+    {
+      "id": "act.artistry.hand.piece",
+      "options": [
+        "Your works stand in the squares now. {rival} works the same squares, and a surer hand, from lessons and making, would set yours apart."
+      ]
+    },
+    {
+      "id": "act.artistry.hand.setback",
+      "options": [
+        "{rival} has put up a work in {town}'s square, and people stop to look at it."
+      ]
+    },
+    {
+      "id": "act.artistry.masterwork",
+      "options": [
+        "The masterwork"
+      ]
+    },
+    {
+      "id": "act.artistry.masterwork.piece",
+      "options": [
+        "A masterwork takes a master's hand, fine stuff, a study made beforehand and a name people know. The plan is yours to follow."
+      ]
+    },
+    {
+      "id": "act.artistry.masterwork.setback",
+      "options": [
+        "People in {town} call {rival}'s latest work a masterwork. It isn't, quite; yours could be."
+      ]
+    },
+    {
+      "id": "canvass.square",
+      "options": [
+        "You canvass in a town square, where people gather."
+      ]
+    },
+    {
+      "id": "canvass.none",
+      "options": [
+        "You have no name before a choosing to speak for. Stand for election first, at court."
+      ]
+    },
+    {
+      "id": "canvass.realm",
+      "options": [
+        "This town is not in {realm}; its people have no say in that choosing."
+      ]
+    },
+    {
+      "id": "canvass.again",
+      "options": [
+        "You have spoken in {town} already for this choosing."
+      ]
+    },
+    {
+      "id": "canvass.enough",
+      "options": [
+        "You have spoken in as many towns as one choosing will hear of."
+      ]
+    },
+    {
+      "id": "canvass.done",
+      "options": [
+        "You speak in the square of {town} for your name at the choosing in {realm}. People stop to listen, and some of them nod."
+      ]
+    },
+    {
+      "id": "canvass.left",
+      "options": [
+        "{n} more towns would carry it further still."
+      ]
+    },
+    {
+      "id": "canvass.full",
+      "options": [
+        "Your name has been carried as far as speeches can take it."
+      ]
+    },
+    {
+      "id": "canvass.offer",
+      "options": [
+        "The people of {town} have a say in the choosing, and they are gathered in the square."
+      ]
+    },
+    {
+      "id": "canvass.toward",
+      "options": [
+        "{town} has a say in the choosing in {realm}, and nobody there has heard you speak yet."
+      ]
+    },
+    {
+      "id": "circuit.expedition",
+      "options": [
+        "An expedition, then: {place} lies beyond the country round {home}, and the way there and back will take a while."
+      ]
+    },
+    {
+      "id": "menu.map",
+      "options": [
+        "the country around you"
+      ]
+    },
+    {
+      "id": "menu.news",
+      "options": [
+        "what people are saying"
+      ]
+    },
+    {
+      "id": "menu.journal",
+      "options": [
+        "what you have done"
+      ]
+    },
+    {
+      "id": "menu.time",
+      "options": [
+        "the hour"
+      ]
+    },
+    {
+      "id": "menu.inventory",
+      "options": [
+        "what you carry"
+      ]
+    },
+    {
+      "id": "menu.recipes",
+      "options": [
+        "what you could make"
+      ]
+    },
+    {
+      "id": "menu.look",
+      "options": [
+        "this place again"
+      ]
+    },
+    {
+      "id": "menu.where",
+      "options": [
+        "where water lies"
+      ]
+    },
+    {
+      "id": "circuit.cast",
+      "options": [
+        "{who} is one of the people of {town} you know by now, and there may be news since you last spoke."
+      ]
+    },
+    {
+      "id": "circuit.rival",
+      "options": [
+        "{who} is here, who wants what you want and doesn't hide it. A word would tell you how they stand."
+      ]
+    },
+    {
+      "id": "circuit.cast.new",
+      "options": [
+        "{who} is one of the people of {town}, and you haven't spoken yet."
+      ]
+    }
+  ]
+}

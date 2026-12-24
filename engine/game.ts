@@ -237,6 +237,9 @@ export const WALK_V = 28;
 export const PARA_V = 28;
 /** Places the game is showing the way to now (a person you were sent to, a trouble), by the name it shows. A hook must only read. */
 export const walkHooks: ((c: GameContext) => { name: string; at: string; arrive?: string }[])[] = [];
+/** Version 51 (the tap curator): places a walk can set off for though they are further than a walk looks (the towns of
+ * the home country). They are not aims: nothing shows the way to them unless asked. A hook must only read. */
+export const placeHooks: ((c: GameContext) => { name: string; at: string }[])[] = [];
 
 /**
  * Version 28: the first step of the best way from (x, y, z) toward (tx, ty), searched over the rooms of this region
@@ -327,6 +330,9 @@ export const moveHooks: {
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */
+let timeless = false;
+/** True while the offers after a timeless command (status, history...) are made: nothing new should be drawn then. */
+export const timelessTurn = (): boolean => timeless;
 const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull', 'age', 'songs', 'honours', 'armies', 'freight', 'say', 'shout', 'emote', 'tell', 'reply', 'who', 'ignore', 'unignore']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
@@ -1005,7 +1011,9 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 44: a line said twice in one turn (five systems noting one quake, two looks in one go) is said once
     if (version >= ECHO_V) { const said = new Set<string>(); out = out.filter((l) => typeof l.s !== 'string' || l.t === 'title' || l.t === 'exits' || l.t === 'art' || !!l.opts?.length ? true : said.has(l.s) ? false : (said.add(l.s), true)); }
     // version 33: always at least one tap
-    offerNext(ctx, lastIntent, out);
+    // (version 51: a timeless command's offers read only what is drawn already, so it never pins anything new)
+    timeless = !!lastIntent && TIMELESS.has(lastIntent.verb);
+    try { offerNext(ctx, lastIntent, out); } finally { timeless = false; }
     // version 47: the turn's offers are mended too, not only what came before them
     if (version >= AGREE_V) tidy(out);
     // version 30: a line of prose starts with a capital ("A rowboat costs …", not "a rowboat costs …")

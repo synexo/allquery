@@ -626,7 +626,8 @@ Read it all before changing anything. When you learn something the next session 
 - **Destinies** (systems/destiny.ts): `player.destiny` holds the chosen one and `marks[destiny][step]` (the turn each
   step was first seen, for all six); steps are checked every `CHECK_TURNS` turns from facts (purse, journal tallies,
   ranks, trades, household, realms a song reached). A destiny changes only what is offered, through `nextHooks`
-  (first): never add a step that only its chooser can take, and never offer `destiny` as a tap. Reaching one doesn't
+  (first): never add a step that only its chooser can take, and never offer `destiny` as a tap (from v51, only as the
+  choice of the next road at a fulfilment, systems/acts.ts). Reaching one doesn't
   end anything.
 - **Destiny rounds** (`npm run destiny -- --round N --runs 20`): runs go in `rounds/round-N.json` and notes in
   `rounds/round-N.md`; the site build makes `samples/round-N.html` and the `destiny-run` pages from them
@@ -1576,6 +1577,28 @@ Read it all before changing anything. When you learn something the next session 
   are looked for `untouched`, which can teach a place and then put it back, so a journey among them is checked again
   afterwards.
 
+## How the world works (generator v51: the tap curator)
+
+- **Design**: docs/tap-curator.md (Joseph, Dec 24: one holistic change to tap-through play; the world and typed play stay
+  as they are). Gates: `CURATE_V` (engine/curator.ts), `CIRCUIT_V` (systems/circuit.ts), `ACTS_V` (systems/acts.ts).
+- **Curated turns** (`curate`, called from `offerNext` with how the turn's offer was made): all taps on one suggestion
+  line (tips keep their own), ranked by `stake`; filler the turn picked itself gives way to something with stakes
+  (never a danger's offer, a system's answer to what was just done, a tip, or a kept offer); at least two taps, the
+  second a real alternative (`poolHooks`, `curationPool`, read inside `untouched`), else a command it teaches (`TEACH`:
+  map, status, quests, the hour..., less often once used). A new verb worth offering as a second option needs a `stake`
+  rank and a `menu.<verb>` phrase.
+- **The home circuit** (`player.circuit`, drawn once in the circuit tick on the first acting turn; it pins the regions it
+  reads, as any directions do): towns joined by road within `CIRCUIT_REACH`, a cast of townsfolk, a rival among them.
+  `towardHooks` lead to cast work and the towns in turn before old sights; `insideHooks` keep filler sights within
+  `SIGHT_RIM` of it unless it is `quiet`; the circuit is the job anchor (`anchorHooks`) except for an expedition now and
+  then; `placeHooks` let `travel to` reach its towns. The rival is never a foe (Nemesis rules).
+- **Acts** (`ACTS`, `player.acts`): three or four per destiny, framing the steps with goals that count, set pieces,
+  setbacks in the rival's name and costly choices (`costlyOffer`). `canvass` adds a point to a stand (kept in the stand
+  prop, so `rulerAt` stays pure). Nights at home are counted (`household.nights`). A fulfilled destiny ends on a choice of
+  the next road: from v51 `destiny <name>` is offered as a tap there, and only there.
+- **Measure** with `npm run playtest -- --turns 300 --only <two destinies>` and count single-tap turns, real choices and
+  moving turns (round 30: 70%, 12%, 50%).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1898,6 +1921,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A way in that lies in a hazard, or a level ringed by warnings, sets a trouble below aside (version 50) | `tests/ringed50.test.ts` | you change how a trouble below is led to, or what the warned way says |
 | Small slips in jobs: a watch warned at its house, the job count, a parcel sent back (version 50) | `tests/slips50.test.ts` | you change what happens to a job's carried thing when it ends, or how jobs are counted or warned |
 | The way to a locked door's key keeps to its side, and a guarded key sets the job aside (version 50) | `tests/keyway50.test.ts` | you change how a key or a locked door below is led to |
+| The tap curator: two taps a turn, stakes first, the home circuit, acts, canvassing, the next road (version 51) | `tests/curator51.test.ts` | you change what a tapper is offered, the circuit, an act or a destiny's road |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

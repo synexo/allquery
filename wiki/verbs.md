@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 208 entries. [All kinds](README.md).
+Kind `verbs`: 209 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -39,6 +39,7 @@ Kind `verbs`: 208 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v5-making.json` | v5 | 11 | Verbs of farming, travel and homes (version 5). Building is a kind of making: build and make already raise structures. |
 | `packs/grammar/verbs-v5-people.json` | v5 | 12 | Verbs of people (version 5): names and disguises, tongues, companions and pets, and thrones. |
 | `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
+| `packs/grammar/verbs-v51-canvass.json` | v51 | 1 | Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count. |
 | `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
 | `packs/grammar/verbs-v6-bonds.json` | v6 | 4 | Verbs of breeding, summons and constructs (version 6). |
 | `packs/grammar/verbs-v6-finance.json` | v6 | 6 | Verbs of banks and black markets (version 6). |
@@ -94,6 +95,7 @@ Kind `verbs`: 208 entries. [All kinds](README.md).
 | [brews](verbs.md#brews) |  | v5 |
 | [burn](verbs.md#burn) |  | v2 |
 | [buy](verbs.md#buy) |  | v3 |
+| [canvass](verbs.md#canvass) |  | v51 |
 | [carve](verbs.md#carve) |  | v1 |
 | [cast](verbs.md#cast) |  | v5 |
 | [claim](verbs.md#claim) |  | v5 |
@@ -599,6 +601,18 @@ Since v3. Pack **core** (`packs/grammar/verbs-v3.json`).
 - **help**: buy \<thing\>
 
 **Named by**: [buy (paraphrases)](paraphrases.md#buy), [trade (skills)](skills.md#trade)
+
+<a id="canvass"></a>
+
+### canvass
+
+Since v51. Pack **acts-v51** (`packs/grammar/verbs-v51-canvass.json`).
+
+- **words**: canvass, campaign, speak for my name, ask for votes, win support
+- **args**: text
+- **help**: canvass (in a town square of a realm where your name is before a choosing: speak for it, and it carries further at the count; once a town)
+
+**Named by**: [canvass (paraphrases)](paraphrases.md#canvass)
 
 <a id="carve"></a>
 

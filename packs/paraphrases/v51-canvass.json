@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "acts-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for canvassing a town before a choosing.",
+  "entries": [
+    {
+      "id": "canvass",
+      "verb": "canvass",
+      "phrases": ["speak in the square for the vote", "ask the town to back me", "go round the town for support", "win the people over before the count", "make my case to the town"]
+    }
+  ]
+}

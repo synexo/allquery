@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "acts-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count.",
+  "entries": [
+    {
+      "id": "canvass",
+      "words": ["canvass", "campaign", "speak for my name", "ask for votes", "win support"],
+      "args": "text",
+      "help": "canvass (in a town square of a realm where your name is before a choosing: speak for it, and it carries further at the count; once a town)"
+    }
+  ]
+}

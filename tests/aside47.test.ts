@@ -14,9 +14,10 @@ describe('version 47: a step that turns aside says so', () => {
     const c = ctx(game);
     const out: Line[] = [{ t: 'suggest', s: 'You are badly hurt. Naenmi is to the north. You could try: go west.', opts: ['go west'] }];
     offerNext(c, null, out);
-    expect(out[0]!.s).toBe('You are badly hurt. Naenmi is to the north, but the way there goes west from here. You could try: go west.');
+    // (version 51: the curator may add a second option after it)
+    expect(String(out[0]!.s).startsWith('You are badly hurt. Naenmi is to the north, but the way there goes west from here. You could try: go west.')).toBe(true);
     const diag: Line[] = [{ t: 'suggest', s: 'Naenmi is to the northwest. You could try: go west.', opts: ['go west'] }];
     offerNext(c, null, diag);
-    expect(diag[0]!.s).toBe('Naenmi is to the northwest. You could try: go west.');
+    expect(String(diag[0]!.s).startsWith('Naenmi is to the northwest. You could try: go west.')).toBe(true);
   });
 });

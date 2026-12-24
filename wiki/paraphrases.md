@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 207 entries. [All kinds](README.md).
+Kind `paraphrases`: 208 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -37,6 +37,7 @@ Kind `paraphrases`: 207 entries. [All kinds](README.md).
 | `packs/paraphrases/v5-making.json` | v5 | 11 | Paraphrases for farming, travel and homes (version 5). |
 | `packs/paraphrases/v5-people.json` | v5 | 12 | Paraphrases for the verbs of people (version 5). |
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
+| `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
 | `packs/paraphrases/v6-aging.json` | v6 | 1 | Paraphrases for aging (version 6). |
 | `packs/paraphrases/v6-bonds.json` | v6 | 4 | Paraphrases for breeding, summons and constructs (version 6). |
 | `packs/paraphrases/v6-finance.json` | v6 | 6 | Paraphrases for the verbs of banks and black markets (version 6). |
@@ -89,6 +90,7 @@ Kind `paraphrases`: 207 entries. [All kinds](README.md).
 | [brews](paraphrases.md#brews) |  | v5 |
 | [burn](paraphrases.md#burn) |  | v4 |
 | [buy](paraphrases.md#buy) |  | v4 |
+| [canvass](paraphrases.md#canvass) |  | v51 |
 | [carve](paraphrases.md#carve) |  | v4 |
 | [cast](paraphrases.md#cast) |  | v5 |
 | [claim](paraphrases.md#claim) |  | v5 |
@@ -512,6 +514,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [buy](verbs.md#buy)
 - **phrases**: buy a {ware}, purchase the {ware}, i want to buy {ware}, get me a {ware}, pay for a {ware}, shop for a {ware}, acquire a {ware}, i'll take a {ware}
+
+<a id="canvass"></a>
+
+### canvass
+
+Since v51. Pack **acts-v51** (`packs/paraphrases/v51-canvass.json`).
+
+- **verb**: [canvass](verbs.md#canvass)
+- **phrases**: speak in the square for the vote, ask the town to back me, go round the town for support, win the people over before the count, make my case to the town
 
 <a id="carve"></a>
 

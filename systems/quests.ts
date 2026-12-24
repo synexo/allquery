@@ -650,6 +650,14 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
   return other ?? stranger;
 }
 
+/** Version 51 (the tap curator): someone's need, when the player could take it on now (as `needNear` weighs it). Reads only. */
+export function takeableNeed(c: GameContext, a: Actor): Need | null {
+  const now = c.clock.now();
+  const n = a.person ? needOf(c, a, now) : null;
+  if (!n || n.met || n.failed || now >= n.ends || mine(c).some((q) => q.id === questId(n)) || sameJob(c, a, n) || farFromAnchor(c, n)) return null;
+  return n;
+}
+
 function pointTo(c: GameContext, a: Actor): Line[] {
   if (c.version < AIM_V || mine(c).some((q) => q.state === 'open')) return [];
   const o = needNear(c, keyOf(a), a.id);

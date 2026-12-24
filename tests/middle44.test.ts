@@ -10,7 +10,9 @@ import { MIDDLE_TURNS, MIDDLE_V } from '../engine/next.js';
 import type { Line } from '../engine/systems.js';
 
 function tally(seed: string, turns: number) {
-  const { game } = newGame(seed);
+  // (pinned at 50: from 51 the tap curator leads a tapper through the home circuit instead (tests/curator51.test.ts), and
+  // this test's clock stands still, so a circuit hemmed in by creatures never clears)
+  const { game } = newGame(seed, { fixedVersion: 50 });
   const ctx = (game as unknown as { ctx: { key(): string } }).ctx;
   let cmd = 'look', people = 0;
   const n: Record<string, number> = {}, late = new Set<string>(), met = new Set<string>();

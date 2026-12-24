@@ -25,7 +25,9 @@ import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
 import type { Creature } from '../engine/creatures.js';
 import type { KindDef } from '../engine/types.js';
-import { BRIEF_TURNS, BRIEF_V, moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
+import { BRIEF_TURNS, BRIEF_V, moveHooks, placeHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
+/** Version 51: places a walk can go to beyond its reach (`placeHooks`). */
+export const PLACES_V = 51;
 import { ensureLife, journalAdd, protections } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
@@ -377,6 +379,8 @@ function walkTarget(c: GameContext, text: string): { t?: { name: string; at: str
   const places = c.world.places.near(x0, y0, 1).filter((e) => (e.type === 'settlement' || e.type === 'landmark') && e.d > 0 && e.d <= WALK_REACH && (c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0']) && c.world.room(e.x, e.y, 0).exists)
     .map((e) => ({ name: e.name, at: e.x + ',' + e.y + ',0' }));
   const ways = walkHooks.flatMap((h) => h(c)).filter((w) => w.at !== c.key());
+  // version 51: and the towns of the home country, from anywhere in it (systems/circuit.ts)
+  if (c.version >= PLACES_V) for (const p of placeHooks.flatMap((h) => h(c))) if (p.at !== c.key() && !places.some((e) => e.at === p.at)) places.push(p);
   const all = [...ways, ...places];
   const fits = (n: string) => { const ws = n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean); return words.every((w) => ws.includes(w) || ws.some((v) => v.startsWith(w) && w.length >= 3)) || ws.every((w) => words.includes(w)); };
   // version 47 (round 25, #195): a place named in full comes first ("home" is your own, never "Lelian's home")
