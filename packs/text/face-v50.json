@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "face",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#348): come into the room of a creature a journey stopped for, to face it ({it} the creature, {cmd} the attack).",
+  "entries": [
+    { "id": "walk.faced", "options": ["You have come to face {it}. You could try: {cmd}."] }
+  ]
+}

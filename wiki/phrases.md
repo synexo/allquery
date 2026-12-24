@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 548 entries. [All kinds](README.md).
+Kind `phrases`: 549 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,7 @@ Kind `phrases`: 548 entries. [All kinds](README.md).
 | `packs/text/due-v48.json` | v48 | 1 | Version 48 (\#176): the one a job is for is out until later ({who} them, {when} when they are back). |
 | `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
 | `packs/text/empty-v50.json` | v50 | 4 | Version 50 (\#221): a captive found with the captors out is a choice: go now, or go through their things first ({who} the captive, {them} the captors). |
+| `packs/text/face-v50.json` | v50 | 1 | Version 50 (\#348): come into the room of a creature a journey stopped for, to face it ({it} the creature, {cmd} the attack). |
 | `packs/text/family-v50.json` | v50 | 4 | A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
@@ -645,6 +646,7 @@ Kind `phrases`: 548 entries. [All kinds](README.md).
 | [walk.choice](phrases.md#walk-choice) |  | v47 |
 | [walk.choice.both](phrases.md#walk-choice-both) |  | v47 |
 | [walk.choice.round](phrases.md#walk-choice-round) |  | v47 |
+| [walk.faced](phrases.md#walk-faced) |  | v50 |
 | [walk.fell](phrases.md#walk-fell) |  | v42 |
 | [walk.find](phrases.md#walk-find) |  | v47 |
 | [walk.journey](phrases.md#walk-journey) |  | v47 |
@@ -4784,6 +4786,14 @@ Since v47. Pack **core** (`packs/text/journey-v47.json`).
 Since v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: You could go round it and carry on, or go {dir} to face it.
+
+<a id="walk-faced"></a>
+
+### walk.faced
+
+Since v50. Pack **face** (`packs/text/face-v50.json`).
+
+- **options**: You have come to face {it}. You could try: {cmd}.
 
 <a id="walk-fell"></a>
 
