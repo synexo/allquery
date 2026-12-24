@@ -11,7 +11,7 @@ import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './delt
 import { worldClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
 import type { Secrets } from './secrets.js';
 import { createParser, isError, type Intent, type Parser } from './grammar.js';
-import type { Registry } from './packs.js';
+import type { Entry, Registry } from './packs.js';
 import { CODE_GENERATOR_VERSION } from './version.js';
 import { combineSystems, handlerFor, type Line, type System } from './systems.js';
 import { guideAfter } from './guide.js';
@@ -38,6 +38,8 @@ import { MOTIF_V } from './art/motifs.js';
 export const HEALTH_NOW_V = 50;
 /** Version 50 (#347): of several things alike, the one whose whole name is the words is the one meant. */
 export const EXACT_V = 50;
+/** Version 50 (#312): small words mended in what is said (`words50`). */
+export const WORDS50_V = 50;
 export const FIT_V = 30;
 /** Version 31: in the dark the picture in words names nothing the eyes can't see. */
 export const DARK_ALT_V = 31;
@@ -81,6 +83,20 @@ export function agree(s: string): string {
 export const AGREE_V = 47;
 const PLURAL = 'shards|pills|berries|beans|seeds|nuts|leaves|scraps|coins|rags|bones|feathers|shells|herbs|mushrooms|roots|petals|beads|grains|crumbs|filings|embers';
 const MASS = 'driftwood|firewood|kindling|deadwood';
+/** Things worn as a pair (version 50): "them", not "it". */
+const PAIRS = 'goggles|boots|gloves|gauntlets|trousers|breeches|sandals|shoes|greaves|spectacles|bracers|leggings|mittens';
+/** Version 50 (#312): home is gone to, not to home; one job, not 1 jobs; them for a pair; 1 coin, not 1 coins. */
+const coinsOf = new WeakMap<Registry, RegExp>();
+export function words50(reg: Registry, s: string): string {
+  let coins = coinsOf.get(reg);
+  if (!coins) coinsOf.set(reg, coins = new RegExp('\\b1 ((?:[A-Z][\\w\']* )*)(' + [...new Set([...reg.all<Entry & { currency?: string }>('governments').map((g) => g.currency), ...reg.all<GenreDef>('genres').map((g) => g.costumes?.currency)]
+    .filter((x): x is string => !!x && /s$/.test(x)))].sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g'));
+  return s
+    .replace(/\bcome at last to home\b/g, 'come home at last').replace(/\b(on your way|and come|You come) to home\b/g, '$1 home')
+    .replace(/\b1 more jobs\b/g, 'one more job')
+    .replace(new RegExp('\\b((?:' + PAIRS + ') and aren\'t wearing) it\\b', 'g'), '$1 them')
+    .replace(coins, (_m, realm: string, cur: string) => '1 ' + realm + cur.replace(/s$/, ''));
+}
 export function agree47(s: string): string {
   return s
     .replace(new RegExp('\\b([Aa])n? ((?:(?!of\\b|and\\b|with\\b)[a-z-]+ ){0,3}(?:' + PLURAL + '))\\b', 'g'), (_m, a: string, w: string) => (a === 'A' ? 'Some ' : 'some ') + w)
@@ -901,9 +917,10 @@ export function createGame(save: Save, opts: GameOptions) {
   function tidyText(s: string): string {
     if (version >= GRAMMAR_V) s = agree(s);
     if (version >= AGREE_V) s = agree47(s);
+    if (version >= WORDS50_V) s = words50(reg, s);
     return s.replace(/\b([Aa])n (us[eu]|uni(?:corn|form|on|que|t|vers)|eu)/g, '$1 $2').replace(/\b(\w+) (driftwood|firewood|kindling|deadwood)s\b/g, '$1 pieces of $2');
   }
-  /** Version 42: the player died during the command now being carried out. */
+  /** Version 42: the player died during the command now being carried out. */  /** Version 42: the player died during the command now being carried out. */
   let deaths0 = 0;
   function diedNow(): boolean { return version >= REVIVE_V && (player.deaths ?? 0) > deaths0; }
   function command(input: string): { lines: Line[]; queries: string[] } {

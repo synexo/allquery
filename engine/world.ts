@@ -38,6 +38,9 @@ export const NAME_V = 23;
 /** Version 48 (#167, #180): an adjective whose hyphened part is a word of the kind's name is left out too ("iron-barred
  * barred door"), and a note found by water says the water is here. */
 export const PLAIN_V = 48;
+/** Version 50 (#312): kinds marked as mass nouns that are counted, for things drawn at 50 or later. */
+export const COUNTED_V = 50;
+const COUNTED = new Set(['nutrient cube', 'ration pack', 'pie slice', 'strip of jerky', 'bowl of noodles']);
 
 export const REGION_SIZE = 16;
 /** Regions around the start region that are always sanctuary. */
@@ -523,7 +526,8 @@ export function createWorld(seedText: string, opts: WorldOptions) {
         contentKinds: [], contents: [],
       };
       if (material) t.material = material;
-      if (K.mass) t.mass = true;
+      // version 50 (#312): a few kinds marked as mass nouns are counted ("a pale nutrient cube", not "some pale nutrient cube")
+      if (K.mass && !(v >= COUNTED_V && COUNTED.has(kind))) t.mass = true;
       // version 23: no "hand hand mirror"; an adjective that is already a word of the kind's name is left out
       if (v >= NAME_V && kind.split(' ').includes(adj)) { t.adj = ''; t.name = kind; }
       else if (v >= PLAIN_V && adj.split('-').some((a) => kind.split(' ').includes(a))) { t.adj = ''; t.name = kind; }
