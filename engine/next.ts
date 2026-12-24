@@ -481,7 +481,11 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   const text = say || (toward ? fill(toward, { cmd: o.cmd + (o.note ? ' (' + o.note + ')' : ''), place: o.to! }) : fill(ph, { cmd: o.cmd + (o.note ? ' (' + o.note + ')' : '') }));
   // version 44 (issue #67): in town, other kinds of next step beside it
   const agenda = c.version >= AGENDA_V && !inTownNow(c);
-  const alts = o.keep ? [] : agenda ? (turning(c, o) ? untouched(c, () => choices(c, last, o)) : []) : choices(c, last, o), or = alts.length ? phrase(c, agenda ? 'menu.or' : 'next.or') : undefined;
+  let alts = o.keep ? [] : agenda ? (turning(c, o) ? untouched(c, () => choices(c, last, o)) : []) : choices(c, last, o);
+  // version 50 (#347): looking for the other ways on can teach a place (and is put back), so a journey there is checked
+  // again as the player is now: "travel to risill (a town)" was offered, and then travel knew of no Risill
+  if (agenda && c.version >= KNOWN_V && alts.some((a) => /^travel to /.test(a.cmd))) { haltSeen.delete(c.player); alts = alts.filter((a) => !halts(c, a.cmd)); }
+  const or = alts.length ? phrase(c, agenda ? 'menu.or' : 'next.or') : undefined;
   const more = or ? ' ' + fill(or, { cmd: alts.map((a) => a.cmd + ((n) => n ? ' (' + n + ')' : '')(c.version >= AGENDA_V ? stakeOf(c, a) : a.note)).join(', or ') }) : '';
   out.push({ t: 'suggest', s: text + more, opts: [o.cmd, ...(or ? alts.map((a) => a.cmd) : [])] });
 }
@@ -574,6 +578,8 @@ const kindOf = (cmd: string) => /^(?:go|travel to) /.test(cmd) ? 'walk' : cmd.sp
  * other steps are never noted as offered, so what is offered next doesn't change (both swung tap-only runs and the
  * adventurer's brain when tried at v47). */
 export const AGENDA_V = 48;
+/** Version 50 (#347): a journey among the other ways on goes to a place the player knows now, not one only the looking taught. */
+export const KNOWN_V = 50;
 function choices(c: GameContext, last: Intent | null, first: Offer): Offer[] {
   const [x, y, z] = c.pos();
   const out48 = c.version >= AGENDA_V && middle(c);

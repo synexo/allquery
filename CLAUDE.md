@@ -1567,6 +1567,15 @@ Read it all before changing anything. When you learn something the next session 
   is said but not stepped toward (`lockedAway`), so the door's offer leads. A key past a room you would likely lose in sets
   the jobs below aside (`keyGuard`), says why once (`door.guarded`), then offers only a safe way out (`safeOut`).
 
+## How the world works (generator v50: taps that are taken)
+
+- **Version gates**: `EXACT_V` (engine/game.ts), `KNOWN_V` (engine/next.ts), `FOUND_V` (systems/transport.ts); games at v50.
+- Of several things alike, the one whose whole name is the words is the one meant (`resolve`). An offer that names a
+  thing must name it so `resolve` finds that one (the sell offer checks).
+- A `travel to` that `walkTarget` (or what is ridden) wouldn't find halts, so it is never offered. The other ways on
+  are looked for `untouched`, which can teach a place and then put it back, so a journey among them is checked again
+  afterwards.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
