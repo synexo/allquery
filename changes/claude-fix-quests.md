@@ -23,3 +23,9 @@ Toward #308 (the artistry and renown parts).
 
 - With a full hand of jobs on a journey, keeping on is the only tap; taking a new job instead of one held is said with its cost but never left as the tap when the journey drops out.
 - A job named after someone's name loses its article: "You give up Naidai's parcel to smuggle."
+
+
+Closes #307.
+
+- A trouble below whose way down lies in dangerous ground is set aside for a while and said once, not walked into and led out of again.
+- Below ground with every way on warned of, the way up is said as a way out ("leave it for now"), never "if you go on, go carefully: go up", and the trouble below is set aside for a while.

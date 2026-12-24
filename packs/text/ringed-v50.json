@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "ringed",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#307): a trouble below whose way in lies in a hazard ({who} what the way leads to, as \"Hohall's trouble\"), and the way up out of a level ringed by warnings.",
+  "entries": [
+    { "id": "job.way.hot", "options": ["The way down to {who} lies in dangerous ground. You could leave it for now and come back when it clears."] },
+    { "id": "next.warned.up", "options": ["Every way on down here is one you were warned of. You could try: {cmd}, and leave it for now."] }
+  ]
+}

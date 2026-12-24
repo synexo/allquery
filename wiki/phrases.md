@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 541 entries. [All kinds](README.md).
+Kind `phrases`: 543 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -85,6 +85,7 @@ Kind `phrases`: 541 entries. [All kinds](README.md).
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/ride-v48.json` | v48 | 1 | Version 48 (\#169): on mounting, the place it could take you first ({place}: where the game is showing the way, else the nearest place it can ride to; {cmd}: the travel). |
+| `packs/text/ringed-v50.json` | v50 | 2 | Version 50 (\#307): a trouble below whose way in lies in a hazard ({who} what the way leads to, as "Hohall's trouble"), and the way up out of a level ringed by warnings. |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
@@ -374,6 +375,7 @@ Kind `phrases`: 541 entries. [All kinds](README.md).
 | [job.time](phrases.md#job-time) |  | v49 |
 | [job.up](phrases.md#job-up) |  | v49 |
 | [job.waits](phrases.md#job-waits) |  | v48 |
+| [job.way.hot](phrases.md#job-way-hot) |  | v50 |
 | [job.which](phrases.md#job-which) |  | v48 |
 | [judge.again](phrases.md#judge-again) |  | v47 |
 | [judge.case.0](phrases.md#judge-case-0) |  | v47 |
@@ -473,6 +475,7 @@ Kind `phrases`: 541 entries. [All kinds](README.md).
 | [next.unseen](phrases.md#next-unseen) |  | v33 |
 | [next.warned.go](phrases.md#next-warned-go) |  | v48 |
 | [next.warned.rest](phrases.md#next-warned-rest) |  | v48 |
+| [next.warned.up](phrases.md#next-warned-up) |  | v50 |
 | [next.warned.wait](phrases.md#next-warned-wait) |  | v48 |
 | [next.work](phrases.md#next-work) |  | v47 |
 | [next.work.town](phrases.md#next-work-town) |  | v47 |
@@ -2638,6 +2641,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 
 - **options**: With this one on your hands, {who}'s {job} will have to wait.
 
+<a id="job-way-hot"></a>
+
+### job.way.hot
+
+Since v50. Pack **ringed** (`packs/text/ringed-v50.json`).
+
+- **options**: The way down to {who} lies in dangerous ground. You could leave it for now and come back when it clears.
+
 <a id="job-which"></a>
 
 ### job.which
@@ -3429,6 +3440,14 @@ Since v48. Pack **core** (`packs/text/warned-v48.json`).
 Since v48. Pack **core** (`packs/text/warned-v48.json`).
 
 - **options**: Every way from here is one you were warned of, and you are badly hurt. You could try: {cmd}, before you go on.
+
+<a id="next-warned-up"></a>
+
+### next.warned.up
+
+Since v50. Pack **ringed** (`packs/text/ringed-v50.json`).
+
+- **options**: Every way on down here is one you were warned of. You could try: {cmd}, and leave it for now.
 
 <a id="next-warned-wait"></a>
 

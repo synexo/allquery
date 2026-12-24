@@ -992,6 +992,8 @@ function parkBelow(c: GameContext, x: number, y: number): void {
   if (sunk && !(c.player.parked?.[0] === sunk.target && c.player.turn - c.player.parked![1] < PARK)) c.player.parked = [sunk.target!, c.player.turn];
 }
 
+/** Version 50 (#307): ringed below by what you were warned of, the way up is said as a way out. */
+export const RINGED_V = 50;
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
@@ -1024,6 +1026,13 @@ export function wander(c: GameContext): Offer | null {
       const back = (c.player.trail ?? [])[(c.player.trail ?? []).length - 2];
       const onward = open.filter((k) => ex[k]!.to!.join(',') !== back && !intoRound(c, 'go ' + named[k]!));
       d = upD && open.includes(upD) ? upD : onward[0] ?? d;
+    }
+    // version 50 (#307): the way up out of a level ringed by warnings is a way out, not a way on: said so, and the
+    // trouble below set aside a while (round 28: "If you go on, go carefully: go up", then down and up again, three times)
+    if (c.version >= RINGED_V && z < 0 && d === 'u') {
+      parkBelow(c, x, y);
+      const ph3 = phrase(c, 'next.warned.up');
+      return { cmd: 'go up', say: ph3 ? fill(ph3, { cmd: 'go up' }) : undefined };
     }
     const step = 'go ' + named[d]!, ph2 = phrase(c, 'next.warned.go');
     return { cmd: step, say: ph2 ? fill(ph2, { dir: named[d]!, cmd: step }) : undefined };
