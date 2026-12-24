@@ -18,7 +18,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { moveHooks, wayFor } from '../engine/game.js';
-import { readyHooks, isParked, call } from '../engine/next.js';
+import { readyHooks, isParked, call, unsafe, backWay } from '../engine/next.js';
 import type { DungeonLevel as Level } from '../engine/dungeons.js';
 import type { Exit } from '../engine/world.js';
 import { DUNGEON_V, linkKey } from '../engine/dungeons.js';
@@ -123,6 +123,34 @@ function sideOf(L: Level, from: string): Set<string> {
   return out;
 }
 
+/** Version 50 (#256): the way out, unless its step goes into a room you would likely lose in. */
+function safeOut(c: GameContext): { cmd: string } | null {
+  const o = backWay(c), m = o ? /^go (north|south|east|west|up|down)$/.exec(o.cmd) : null;
+  if (!o || !m) return o;
+  const to = c.world.exits(...c.pos())[m[1]!.charAt(0)]?.to as [number, number, number] | undefined;
+  return to && unsafe(c, to) ? null : o;
+}
+/** Version 50 (#256): the first step from `from` to `to` along the level's own links, never through its door, or null.
+ * (The way-finder over the world's rooms led to the door itself and then back and forth: round 27, and main after it.) */
+export const KEY_WAY_V = 50;
+function stepAlong(L: Level, from: string, to: string): string | null {
+  if (from === to) return null;
+  const skip = L.door ? linkKey(L.door[0], L.door[1]) : '';
+  const first = new Map<string, string>([[from, '']]), q = [from];
+  const dirs = [[0, 1, 'n'], [0, -1, 's'], [1, 0, 'e'], [-1, 0, 'w']] as const;
+  for (let i = 0; i < q.length; i++) {
+    const [x, y] = q[i]!.split(',').map(Number) as [number, number];
+    for (const [dx, dy, d] of dirs) {
+      const t = (x + dx) + ',' + (y + dy), k = linkKey(q[i]!, t);
+      if (!L.cells.has(t) || !L.links.has(k) || k === skip || first.has(t)) continue;
+      const f = first.get(q[i]!) || d;
+      if (t === to) return f;
+      first.set(t, f); q.push(t);
+    }
+  }
+  return null;
+}
+
 function phrase(c: GameContext, id: string, vars: Record<string, string>): string {
   const s = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '';
   return s.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
@@ -150,12 +178,19 @@ readyHooks.push((c) => {
     if (tz > z || c.world.regionCoords(tx, ty).join(',') !== rx + ',' + ry) return false;
     return tz === z ? !side.has(tx + ',' + ty) : !(dg.L.down && side.has(dg.L.down));
   });
+  // version 50 (#256): set aside because the way to the key is guarded: the way out, saying why, until out of the level
+  // (the reason is said once; after it, just the way out)
+  const pl = c.player as typeof c.player & { keyGuard?: string };
+  if (c.version >= KEY_WAY_V && pl.keyGuard === rx + ',' + ry && c.player.parked?.[0] === 'below:' + rx + ',' + ry) {
+    const out = safeOut(c);
+    return out ? { cmd: out.cmd, keep: true, say: phrase(c, 'door.guarded.on', { cmd: out.cmd }) } : null;
+  }
   if (!want) return null;
   const tag = c.world.kindDef(door.kind).lock?.key;
   const held = tag ? c.inventory().find((t) => t.tags.includes(tag)) : undefined;
   const step = (cell: string) => {
     const [tx, ty] = cell.split(',').map(Number) as [number, number];
-    const d = wayFor(c.version, c.world, x, y, z, tx, ty);
+    const d = c.version >= KEY_WAY_V ? stepAlong(dg.L, here, cell) : wayFor(c.version, c.world, x, y, z, tx, ty);
     return d ? 'go ' + DIRWORD[d] : null;
   };
   if (held) {
@@ -177,6 +212,19 @@ readyHooks.push((c) => {
       return { cmd, keep: true, say: phrase(c, 'door.take', { door: door.name, key: key.name, cmd }) };
     }
     const cmd = step(kx + ',' + ky);
+    // version 50 (#256): the way to the key goes into a room you would likely lose in: the job below is set aside, and
+    // the way out says why (main, after #256's first fix: a drowned sailor by the key, and the door tried again and again)
+    if (cmd && c.version >= KEY_WAY_V) {
+      const d = cmd.split(' ')[1]![0]!, [dx, dy] = ({ n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] } as Record<string, [number, number]>)[d]!;
+      if (unsafe(c, [x + dx, y + dy, z])) {
+        c.player.parked = ['below:' + rx + ',' + ry, c.player.turn];
+        pl.keyGuard = rx + ',' + ry;
+        // (with no way out but past it, waiting for it to move on)
+        const out = safeOut(c);
+        return out ? { cmd: out.cmd, keep: true, say: phrase(c, 'door.guarded', { door: door.name, key: key.name, cmd: out.cmd }) }
+          : { cmd: 'wait', keep: true, say: phrase(c, 'door.guarded.wait', { door: door.name, key: key.name, cmd: 'wait' }) };
+      }
+    }
     if (cmd) return { cmd, keep: true, say: phrase(c, 'door.fetch', { door: door.name, cmd }) };
   }
   // no key to be had: every job below this region waits a while, and the player is led on to other things

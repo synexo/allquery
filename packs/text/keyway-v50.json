@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "keyway",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#256): the key to a level's locked door lies past something you would likely lose to ({door} the door, {key} its key, {cmd} the way out).",
+  "entries": [
+    { "id": "door.guarded", "options": ["The {door} on this level is locked, and the way to the {key} goes past something you would likely lose to. You could try: {cmd}, and come back for it later."] },
+    { "id": "door.guarded.wait", "options": ["The {door} on this level is locked, and the way to the {key} goes past something you would likely lose to. You could try: {cmd}, and see whether it moves on."] },
+    { "id": "door.guarded.on", "options": ["You could try: {cmd}, toward the way out."] }
+  ]
+}

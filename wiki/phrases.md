@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 544 entries. [All kinds](README.md).
+Kind `phrases`: 547 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -63,6 +63,7 @@ Kind `phrases`: 544 entries. [All kinds](README.md).
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
+| `packs/text/keyway-v50.json` | v50 | 3 | Version 50 (\#256): the key to a level's locked door lies past something you would likely lose to ({door} the door, {key} its key, {cmd} the way out). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
 | `packs/text/lead-v49.json` | v49 | 1 | Version 49 (\#305): a mount too tired to carry you is led on foot. |
 | `packs/text/leave-it-v50.json` | v50 | 1 | At a full hand, keeping on comes first, and taking a new job instead of one held is said with its cost (\#339). |
@@ -268,6 +269,9 @@ Kind `phrases`: 544 entries. [All kinds](README.md).
 | [dlg.water.near](phrases.md#dlg-water-near) |  | v2 |
 | [dodge.ready](phrases.md#dodge-ready) |  | v47 |
 | [door.fetch](phrases.md#door-fetch) |  | v44 |
+| [door.guarded](phrases.md#door-guarded) |  | v50 |
+| [door.guarded.on](phrases.md#door-guarded-on) |  | v50 |
+| [door.guarded.wait](phrases.md#door-guarded-wait) |  | v50 |
 | [door.take](phrases.md#door-take) |  | v44 |
 | [door.toward](phrases.md#door-toward) |  | v44 |
 | [door.unlock](phrases.md#door-unlock) |  | v44 |
@@ -1778,6 +1782,30 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 Since v44. Pack **core** (`packs/text/doors-v44.json`).
 
 - **options**: The {door} on this level is locked, and its key lies back this way. You could try: {cmd}.
+
+<a id="door-guarded"></a>
+
+### door.guarded
+
+Since v50. Pack **keyway** (`packs/text/keyway-v50.json`).
+
+- **options**: The {door} on this level is locked, and the way to the {key} goes past something you would likely lose to. You could try: {cmd}, and come back for it later.
+
+<a id="door-guarded-on"></a>
+
+### door.guarded.on
+
+Since v50. Pack **keyway** (`packs/text/keyway-v50.json`).
+
+- **options**: You could try: {cmd}, toward the way out.
+
+<a id="door-guarded-wait"></a>
+
+### door.guarded.wait
+
+Since v50. Pack **keyway** (`packs/text/keyway-v50.json`).
+
+- **options**: The {door} on this level is locked, and the way to the {key} goes past something you would likely lose to. You could try: {cmd}, and see whether it moves on.
 
 <a id="door-take"></a>
 
