@@ -1552,6 +1552,12 @@ Read it all before changing anything. When you learn something the next session 
   and led out of again. Below ground with every way warned of, the way up is said as a way out (`next.warned.up`, never
   "if you go on") and the trouble below that region is parked (`parkBelow`).
 
+## How the world works (generator v50: small slips in jobs)
+
+- **Version gate**: `SLIPS50_V` (systems/quests.ts); games at v50. The pack is one phrase (packs/text/handback-v50.json).
+- A watch's warning names the house; the number of jobs said is every job held (`held`); a parcel or letter carried for a
+  job that ends unfinished (given up or run out) goes back (`handBack`, moved to `delivered`) and is said so.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1872,6 +1878,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Jobs offered with time to spare beside the jobs already taken on (version 50) | `tests/tight50.test.ts` | you change when a job is offered, or how its time is weighed |
 | A cure job leads to a town that sells a cure, and isn't tapped when none is near (version 50) | `tests/curetown50.test.ts` | you change how a cure job is pointed or offered, or what shops sell cures |
 | A way in that lies in a hazard, or a level ringed by warnings, sets a trouble below aside (version 50) | `tests/ringed50.test.ts` | you change how a trouble below is led to, or what the warned way says |
+| Small slips in jobs: a watch warned at its house, the job count, a parcel sent back (version 50) | `tests/slips50.test.ts` | you change what happens to a job's carried thing when it ends, or how jobs are counted or warned |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

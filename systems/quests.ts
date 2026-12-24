@@ -449,11 +449,13 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   const far = farFromAnchor(c, n), homeLine = far ? phraseOf(c, 'job.home.far', { home: far }) : '';
   // version 41: with a full hand of jobs, say so, and leave taking on another to the player
   const open = c.version >= CROWD_V ? inHandJobs(c) : mine(c).filter((q) => q.state === 'open');
+  // (version 50, #355: the number said is every job held, as the job list shows them; "4 jobs" was said with 5 held)
+  const held = String(c.version >= SLIPS50_V ? mine(c).filter((q) => q.state === 'open').length : open.length);
   if (c.version >= TIDY_V && open.length >= BUSY) {
     // version 45: and which job taking this one on would leave waiting (the one that runs out last)
     const last = c.version >= CROWD_V ? [...open].sort((x, y) => y.until - x.until)[0] : undefined;
-    const line = last ? phraseOf(c, 'quest.crowd', { n: String(open.length), who: last.actorName.split(/[ ,]/)[0]! }) : (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open.length));
-    if (far) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: homeLine + ' ' + phraseOf(c, 'job.home.full', { n: String(open.length) }) }];
+    const line = last ? phraseOf(c, 'quest.crowd', { n: held, who: last.actorName.split(/[ ,]/)[0]! }) : (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', held);
+    if (far) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: homeLine + ' ' + phraseOf(c, 'job.home.full', { n: held }) }];
     // version 48 (#264): with one of them out of reach from here, giving it up for this one is offered
     // (version 49: never to give one up for a job that can't be done in time)
     const swap = c.version >= SWAP_V && (c.version < FIT_JOB_V || jobFits(c, n).fits) ? outOfReach(c, open) : undefined;
@@ -467,14 +469,14 @@ function needTalk(c: GameContext, a: Actor): Line[] {
       // (and only while keeping on can be taken: a journey set aside would leave giving one up as the only tap)
       const go = j?.name ? 'travel to ' + j.name.toLowerCase() : '';
       const on = go && !there && (c.player.turn ?? 0) - j!.turn <= 3 && !failed(c, go) ? go : undefined;
-      const line = phraseOf(c, 'job.leave', { n: String(open.length), who, cmd });
+      const line = phraseOf(c, 'job.leave', { n: held, who, cmd });
       // (#308: keeping on is the only tap; giving one up stays in the words, so a journey set aside later in the turn can't
       // leave it the lone tap: round 29 and main gave jobs up for strangers' this way)
       return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, on ? { t: 'suggest', s: line, opts: [on] } : { t: 'dim', s: line }];
     }
     if (swap) {
       const who = first(swap), cmd = 'abandon ' + who.toLowerCase();
-      return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.swap', { n: String(open.length), who, cmd }), opts: [cmd] }];
+      return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.swap', { n: held, who, cmd }), opts: [cmd] }];
     }
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: line }];
   }
@@ -1176,6 +1178,7 @@ function tick(c: GameContext): Line[] {
       out.push({ t: 'dim', s: c.version >= TIDY_V ? 'Too late: ' + q.actorName + ' no longer needs your help with ' + jobWord(c, q, N) + '.' : 'Too late: ' + q.actorName + '\'s ' + N.word + ' is past helping.' });
       out.push(...journalAdd(c, 'failed', 'Let ' + q.actorName + ' down over ' + jobWord(c, q, N) + '.'));
       letDown(c, q);
+      out.push(...handBack(c, q));
       continue;
     }
     // version 43: the thing this job hangs on is gone for good: the job ends, and says so
@@ -1361,6 +1364,16 @@ export function swapFor(c: GameContext, a: Actor): QuestRecord | undefined {
   const open = inHandJobs(c);
   return open.length >= BUSY && jobFits(c, n).fits ? outOfReach(c, open) : undefined;
 }
+/** Version 50 (#355): small slips in jobs. A watch's warning names the house; the number of jobs said is every job held;
+ * a parcel or letter carried for a job that ends unfinished goes back (`delivered`), and is said so, never left in the
+ * pack to be sold or given as a part. */
+export const SLIPS50_V = 50;
+function handBack(c: GameContext, q: QuestRecord): Line[] {
+  if (c.version < SLIPS50_V || !q.item || !/^(?:parcel|letter):/.test(q.item)) return [];
+  const o = c.inventory().find((t) => t.id === q.item);
+  if (!o || !c.transfer(o.id, c.invKey, 'delivered')) return [];
+  return [{ t: 'dim', s: phraseOf(c, 'job.handback', { thing: 'the ' + o.name, who: first(q) }) }];
+}
 function letDown(c: GameContext, q: QuestRecord): void {
   if (c.version < SWAP_V) return;
   like(c, q.actor, LET_DOWN);
@@ -1382,6 +1395,7 @@ function abandon(c: GameContext, i: Intent): Line[] {
   if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
   letDown(c, q);
   const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: ownWord(c, q, N) }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + ownWord(c, q, N) + '.')];
+  out.push(...handBack(c, q));
   // the one asking here (the swap's other half) can now be taken on
   const a = c.actorHere() ?? justSpoken(c), n = a ? needOf(c, a) : null;
   if (a && n && !n.met && !n.failed && c.clock.now() < n.ends && !mine(c).some((r) => r.id === questId(n)) && (c.version < FIT_JOB_V || jobFits(c, n).fits)) out.push({ t: 'suggest', s: phraseOf(c, 'job.instead', { who: a.name.split(/[ ,]/)[0]! }), opts: ['accept'] });
@@ -1682,7 +1696,8 @@ export function timeLeft(c: GameContext, until: number): string {
 }
 /** Version 44: one line for the jobs that are about to run out, naming each asker and where the nearest one lies. */
 function warning(c: GameContext, qs: QuestRecord[]): Line {
-  const at = (q: QuestRecord) => aimFor(c, q)?.at ?? q.target ?? q.home;
+  // (version 50, #355: a watch is kept at the house, so its warning names the house, not the lair's way)
+  const at = (q: QuestRecord) => aimFor(c, q)?.at ?? (c.version >= SLIPS50_V && q.type === 'guard' ? q.home : q.target ?? q.home);
   const d = (q: QuestRecord) => { const [x, y] = xyz(c.key()), [tx, ty] = xyz(at(q)); return Math.max(Math.abs(tx - x), Math.abs(ty - y)); };
   const near = [...qs].sort((a, b) => d(a) - d(b) || (c.version >= NEAREST_V ? a.until - b.until : 0))[0]!, who = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
   const N = c.registry.require<NeedDef>('needs', near.need);

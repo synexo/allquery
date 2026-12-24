@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 543 entries. [All kinds](README.md).
+Kind `phrases`: 544 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -54,6 +54,7 @@ Kind `phrases`: 543 entries. [All kinds](README.md).
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/grave-v50.json` | v50 | 1 | Version 50 (\#151): your grave a few rooms off, with things still in it, is offered the way back to. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
+| `packs/text/handback-v50.json` | v50 | 1 | Version 50 (\#355): a parcel or letter carried for a job that ends unfinished goes back to the one who gave it ({thing} it, {who} them). |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
 | `packs/text/hotend-v50.json` | v50 | 1 | Version 50 (\#311): a journey to a sight stops short of it while its room hurts. |
@@ -357,6 +358,7 @@ Kind `phrases`: 543 entries. [All kinds](README.md).
 | [job.abandon](phrases.md#job-abandon) |  | v48 |
 | [job.cure.buy](phrases.md#job-cure-buy) |  | v48 |
 | [job.done](phrases.md#job-done) |  | v44 |
+| [job.handback](phrases.md#job-handback) |  | v50 |
 | [job.have](phrases.md#job-have) |  | v48 |
 | [job.home.far](phrases.md#job-home-far) |  | v50 |
 | [job.home.full](phrases.md#job-home-full) |  | v50 |
@@ -2496,6 +2498,14 @@ Since v48. Pack **give-first** (`packs/text/give-v48.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you already did for {who} this week.
+
+<a id="job-handback"></a>
+
+### job.handback
+
+Since v50. Pack **handback** (`packs/text/handback-v50.json`).
+
+- **options**: You leave {thing} with the next courier going back to {who}. It isn't yours to keep.
 
 <a id="job-have"></a>
 
