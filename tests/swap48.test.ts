@@ -61,6 +61,26 @@ describe('version 48: a job taken on is a trade-off, and one let down matters', 
     expect(taps(ls)).not.toContain('abandon dov');
   });
 
+  it('version 50 (#308): on a journey, keeping on is the only tap, so giving one up is never left as one', () => {
+    const { game, c, a } = find('moss');
+    jobs(c, BUSY, (i) => (900 + i) + ',0,0');
+    goTo(game, keyOf(a));
+    const [x, y] = xyz(keyOf(a));
+    c.player.journey = { name: 'Farholm', to: (x + 30) + ',' + y + ',0', avoid: '', turn: c.player.turn ?? 0 };
+    const ls = game.command('talk').lines;
+    expect(text(ls)).toContain('abandon dov');
+    expect(taps(ls).some((t) => t.startsWith('abandon'))).toBe(false);
+  });
+
+  it('version 50 (#308): a job given up is named without its article after the asker\'s name', () => {
+    const { game, c } = find('moss');
+    const [j] = jobs(c, 1, () => '905,0,0');
+    j!.need = 'smuggle-goods'; j!.type = 'smuggle';
+    const out = text(game.command('abandon aru').lines);
+    expect(out).toContain('You give up Aru\'s parcel to smuggle.');
+    expect(out).not.toContain('Aru\'s a parcel');
+  });
+
   it('a full hand with a job out of reach offers to give it up, and the new one can then be taken', () => {
     const { game, c, a } = find('moss', LEAVE_IT_V - 1);
     jobs(c, BUSY, (i) => (900 + i) + ',0,0');

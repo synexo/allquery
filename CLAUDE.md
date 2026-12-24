@@ -1538,6 +1538,12 @@ Read it all before changing anything. When you learn something the next session 
   whose keepers sell a cure for the sickness (`cureTown`, read only from the town's own region). When none is carried,
   seen or known nearby, asking says so (`job.nocure`) and offers no `accept` tap.
 
+## How the world works (generator v50: giving up is never the tap)
+
+- **Version gate**: `OWN_V` (systems/quests.ts); games at v50. No pack of its own.
+- At a full hand on a journey, keeping on is the only tap; giving one up stays in the words (toward #308). A job's word after a
+  name drops its article (`ownWord`: "Naidai's parcel to smuggle").
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

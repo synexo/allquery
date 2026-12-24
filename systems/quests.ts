@@ -468,7 +468,9 @@ function needTalk(c: GameContext, a: Actor): Line[] {
       const go = j?.name ? 'travel to ' + j.name.toLowerCase() : '';
       const on = go && !there && (c.player.turn ?? 0) - j!.turn <= 3 && !failed(c, go) ? go : undefined;
       const line = phraseOf(c, 'job.leave', { n: String(open.length), who, cmd });
-      return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, on ? { t: 'suggest', s: line, opts: [on, cmd] } : { t: 'dim', s: line }];
+      // (#308: keeping on is the only tap; giving one up stays in the words, so a journey set aside later in the turn can't
+      // leave it the lone tap: round 29 and main gave jobs up for strangers' this way)
+      return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, on ? { t: 'suggest', s: line, opts: [on] } : { t: 'dim', s: line }];
     }
     if (swap) {
       const who = first(swap), cmd = 'abandon ' + who.toLowerCase();
@@ -970,7 +972,7 @@ function accept(c: GameContext): Line[] {
   const held = c.version >= SWAP_V ? inHandJobs(c) : [];
   const waits = held.length >= BUSY ? [...held].sort((x, y) => y.until - x.until)[0] : undefined;
   mine(c).push(q);
-  if (waits) out.push({ t: 'dim', s: phraseOf(c, 'job.waits', { who: first(waits), job: jobWord(c, waits) }) });
+  if (waits) out.push({ t: 'dim', s: phraseOf(c, 'job.waits', { who: first(waits), job: ownWord(c, waits) }) });
   // version 48 (#259): what they want is already in hand: the hand-over is the next tap
   const h = c.version >= GIVE_V ? handOver(c) : null;
   if (h) { out.push({ t: 'suggest', s: h.say, opts: [h.cmd] }); return out; }
@@ -1182,7 +1184,7 @@ function tick(c: GameContext): Line[] {
     if (c.version >= DEADLINE_V && !q.warned && q.until - now <= realMsFor(WARN_DAY)) { q.warned = true; warned.push(q); }
     else if (c.version >= TIDY_V && !q.warned && q.until - now <= realMsFor(WARN_MIN)) {
       q.warned = true;
-      out.push({ t: 'dim', s: q.actorName.split(/[ ,]/)[0] + '\'s ' + jobWord(c, q) + ' won\'t wait much longer: before the day is out.' });
+      out.push({ t: 'dim', s: q.actorName.split(/[ ,]/)[0] + '\'s ' + ownWord(c, q) + ' won\'t wait much longer: before the day is out.' });
     }
     if (q.type === 'lost-person' || q.type === 'rescue') {
       if (!q.following && q.target === c.key()) {
@@ -1370,7 +1372,7 @@ function abandon(c: GameContext, i: Intent): Line[] {
   if (q.following) q.following = false;
   if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
   letDown(c, q);
-  const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: jobWord(c, q, N) }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + jobWord(c, q, N) + '.')];
+  const out: Line[] = [{ t: 'text', s: phraseOf(c, 'job.abandon', { who: first(q), job: ownWord(c, q, N) }) }, ...journalAdd(c, 'failed', 'Gave up ' + q.actorName + '\'s ' + ownWord(c, q, N) + '.')];
   // the one asking here (the swap's other half) can now be taken on
   const a = c.actorHere() ?? justSpoken(c), n = a ? needOf(c, a) : null;
   if (a && n && !n.met && !n.failed && c.clock.now() < n.ends && !mine(c).some((r) => r.id === questId(n)) && (c.version < FIT_JOB_V || jobFits(c, n).fits)) out.push({ t: 'suggest', s: phraseOf(c, 'job.instead', { who: a.name.split(/[ ,]/)[0]! }), opts: ['accept'] });
@@ -1471,6 +1473,13 @@ function cureHere(c: GameContext): Line | null {
 /** Version 48 (#265): a job to clear a lair is called by the creature drawn for it (trolls), not the need's own word
  * ("goblins"), wherever it is named: the job list, warnings, its end and the journal. */
 export const WORD_V = 48;
+/** Version 50 (#308): a job's word after someone's name, without its article ("Naidai's parcel to smuggle", not
+ * "Naidai's a parcel to smuggle"). */
+export const OWN_V = 50;
+function ownWord(c: GameContext, q: QuestRecord, N?: NeedDef): string {
+  const w = jobWord(c, q, N);
+  return c.version >= OWN_V ? w.replace(/^(?:an?|some|the) /, '') : w;
+}
 function jobWord(c: GameContext, q: QuestRecord, N: NeedDef = c.registry.require<NeedDef>('needs', q.need)): string {
   if (c.version < WORD_V || q.type !== 'cull' || !q.creature) return N.word;
   const C = c.registry.get<CreatureDef>('creatures', q.creature);
