@@ -34,7 +34,7 @@ import { fill, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
-import { call, DIRE_V, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
+import { call, DIRE_V, failed, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 import { BUSY, needOf, swapFor } from './quests.js';
 
@@ -233,6 +233,9 @@ export const LEAVE_V = 48;
 /** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
  * for a walk that ended where it began. */
 export const AROUND_V = 49;
+/** Version 50 (#351): riding a mount just bought is the turn's tap, a mount of yours here is offered before a long
+ * journey on foot, and the first ride on it says what it saved. */
+export const RIDE_NOW_V = 50, RIDE_FAR = 8;
 /** Version 50 (#339): with a full hand, a journey doesn't stop for people in trouble. */
 export const FULL_HAND_V = 50;
 /** Version 50 (#338): a journey never steps straight back into the room it just left, and one that ends where it began
@@ -284,8 +287,12 @@ function travel(c: GameContext, i: Intent): Line[] {
   c.player.pos = [e.x, e.y, 0];
   c.player.seen[c.key()] = 1;
   c.player.turn += Math.max(1, Math.ceil(e.d / 8));
+  // version 50 (#351): the first ride on what you bought says what it saved
+  const tally = (c.player.tally ??= {}), seenKey = 'saved:' + r.o.id;
+  const saved = c.version >= RIDE_NOW_V && !tally[seenKey] && e.d >= 4 ? fill(c.world.phrases('ride.saved')[0] ?? 'On foot that would have been {n} rooms of walking.', { n: String(e.d), it: r.o.name }) : undefined;
+  if (saved) tally[seenKey] = 1;
   const how = r.T.ability.includes('space') ? 'The ' + r.o.name + ' lifts, arcs over the world and sets you down at ' : r.T.ability.includes('air') ? 'You fly high over the land and come down at ' : 'You ride hard and come to ';
-  return [{ t: 'text', s: how + e.name + '.' }, ...journalAdd(c, 'travel', 'Travelled to ' + e.name + ' by ' + r.o.name + '.'), ...c.describe(true)];
+  return [{ t: 'text', s: how + e.name + '.' }, ...(saved ? [{ t: 'dim', s: saved } as Line] : []), ...journalAdd(c, 'travel', 'Travelled to ' + e.name + ' by ' + r.o.name + '.'), ...c.describe(true)];
 }
 
 /** Version 28: how far a walk looks for places you know (cells), and the most steps one travel on foot takes. */
@@ -377,6 +384,12 @@ function walk(c: GameContext, i: Intent): Line[] {
   if (journey) c.player.journey = { to: t.at, avoid: c.player.journey?.to === t.at ? c.player.journey.avoid : '', turn: c.player.turn, name: t.name };
   // the tap that carries the journey on after a stop
   const onward = 'travel to ' + t.name.toLowerCase();
+  // version 50 (#351): on foot beside a mount or land vehicle of your own that can go, before a long journey, riding it comes first
+  if (journey && c.version >= RIDE_NOW_V && !c.player.riding && Math.max(Math.abs(tx - x0), Math.abs(ty - y0)) >= RIDE_FAR) {
+    const mine = transportsHere(c).find((o) => c.store.prop(o.id, 'owner') === c.player.id && !!defOf(c, o.kind)?.ability.includes('land') && !unfit(c, o));
+    const ride = mine && 'ride ' + (defOf(c, mine.kind)?.id ?? mine.name);
+    if (ride && !failed(c, ride)) return [{ t: 'suggest', s: fill(told('ride.here') || 'Your {it} is here, and it is a long way to {place}.', { it: mine.name, place: t.name }), opts: [ride, onward] }];
+  }
   const stopAt = (k: string) => { const p = (c.player.passed ??= []); p.push(k); if (p.length > PASSED) p.shift(); };
   for (let n = 0; n < (journey ? JOURNEY_STEPS : far ? WALK_REACH : WALK_STEPS); n++) {
     const [x, y, z] = c.pos();
@@ -640,6 +653,11 @@ buyHooks.push({
     c.record({ op: 'spawn', id, kind: T.id, at: c.key(), v: c.version, source: 'stable' });
     c.record({ op: 'set', id, prop: 'owner', value: c.player.id });
     c.player.last = id;
+    // version 50 (#351): riding it is the turn's tap, whatever else the turn offers
+    if (c.version >= RIDE_NOW_V) {
+      c.player.tapFirst = ['ride ' + T.id, c.player.turn ?? 0];
+      return [{ t: 'suggest', s: 'You pay ' + money(T.price, cur) + ' and the ' + T.id + ' is yours. It waits here for you to ride it.', opts: ['ride ' + T.id] }, ...journalAdd(c, 'property', 'Bought ' + an(T.id) + '.')];
+    }
     return [{ t: 'text', s: 'You pay ' + money(T.price, cur) + ' and the ' + T.id + ' is yours. It waits here; type ride ' + T.id + '.' }, ...journalAdd(c, 'property', 'Bought ' + an(T.id) + '.')];
   },
   wares(c) {

@@ -308,6 +308,14 @@ function noteOffered(c: GameContext, cmd: string): void {
 
 /** Add a tap to the turn when it has none. */
 export function offerNext(c: GameContext, last: Intent | null, out: Line[]): void {
+  // version 50: a tap set as the turn's own (riding what was just bought) goes last, where it is taken, whatever else
+  // the turn offers (round 29's camel was bought as the destiny was fulfilled, and the road's step took the turn)
+  const first = c.player.tapFirst;
+  if (first && c.version >= FIRST_TAP_V) {
+    delete c.player.tapFirst;
+    const i = (c.player.turn ?? 0) - first[1] <= 1 ? out.findIndex((l) => l.opts?.includes(first[0])) : -1;
+    if (i >= 0) { const [l] = out.splice(i, 1); l!.t = 'suggest'; l!.opts = [first[0], ...l!.opts!.filter((o) => o !== first[0])]; out.push(l!); }
+  }
   offer(c, last, out);
   if (c.version >= MENU_V) for (const l of out) turnAside(c, l);
   if (c.version < ROUTE_V || !c.player.pos) return;
@@ -318,6 +326,8 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   const tap = [...out].reverse().find((l) => l.t === 'suggest' && l.opts?.length)?.opts?.[0], to = tap ? stepInto(c, tap) : undefined;
   if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
 }
+/** Version 50: a tap set as the turn's own (`player.tapFirst`) is the turn's tap. */
+export const FIRST_TAP_V = 50;
 /** Version 49 (#319): the director's turn. When an aim hook names an aim the run has drifted from, and the turn offers
  * nothing to do here (only walks elsewhere: a job's way, a sight, a journey on), the aim is the turn's one tap: the other
  * lines keep their words and lose their taps. Anything to do here (a find on the way, someone to talk to, a job to take,

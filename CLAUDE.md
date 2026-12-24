@@ -1457,6 +1457,9 @@ Read it all before changing anything. When you learn something the next session 
 
 - **No doubling back** (`BACKSTEP_V`, systems/transport.ts): a journey never steps straight back into the room it just
   left (`trail`); with no other way it stops (`walk.stop.lost`), and one that ends where it began is set aside (`failed`).
+- **Purchases change play** (`RIDE_NOW_V`, `FIRST_TAP_V`): riding what was just bought is the turn's tap
+  (`player.tapFirst`, moved last by `offerNext`); a land mount or vehicle of yours here is offered before a journey of
+  `RIDE_FAR` or more; the first ride on it says what it saved (`ride.saved`).
 - **A full hand** (`FULL_HAND_V`): with `BUSY` jobs open, a journey doesn't stop for people in trouble; an asker met then is
   one to leave first, and giving up a job is said but never tapped, nor for one taken under `SWAP_WAIT` turns ago (`LEAVE_IT_V`).
 
@@ -1752,6 +1755,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
+| Purchases change play: ride what you bought, what it saved | `tests/buys50.test.ts` | you change what a purchase offers next |
 | A full hand passes people in trouble | `tests/hand50.test.ts` | you change when a journey stops for a person |
 | No journey back and forth | `tests/back50.test.ts` | you change how a journey picks its next step |
 | One rating a turn for a creature | `tests/size49.test.ts` | you change how creatures are sized up or when |
