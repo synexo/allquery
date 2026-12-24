@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { backWay, call, DIRE_V, earnHooks, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V } from '../engine/next.js';
+import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -1861,9 +1861,24 @@ nextHooks.push((c) => {
 });
 
 // version 33: a trouble taken on comes before landmarks and wandering: the way to it, in one go
-nextHooks.push((c) => {
+nextHooks.push((c) => questGo(c));
+/** Version 50 (#301): someone walking with you to where they are going leads: their way comes before courting, a day's
+ * work, another job or a sight (round 29 took on two more jobs and strolled west with an escort to Vehase waiting). */
+export const LEAD_V = 50;
+const leading = (c: GameContext) => (c.player.quests ?? []).find((q) => q.state === 'open' && q.type === 'escort' && !!q.following && !!q.target);
+readyHooks.push((c) => {
+  // (straight after a journey, its own stop or the way on is the offer: a kept travel there was offered again as done)
+  if (c.version < LEAD_V || !leading(c) || /^travel /.test((c.player.recent ?? []).slice(-1)[0] ?? '')) return null;
+  // (a hand-in here comes first, as it does for every job's way)
+  if (mine(c).some((r) => r.state === 'open' && backHome(c, r) && r.home === c.key() && c.actorHere()?.id === r.actor)) return null;
+  const q = leading(c)!, w = aimFor(c, q);
+  if (!w || lostWay(c, w.at)) return null;
+  const o = questGo(c, w);
+  return o ? { ...o, keep: true } : null;
+});
+function questGo(c: GameContext, aim?: ReturnType<typeof questAim>): Offer | null {
   if (c.version < NEXT_V) return null;
-  const w = questAim(c);
+  const w = aim ?? questAim(c);
   if (!w || parked(c, w.q.target)) return null;
   // version 47 (#215): money owed (a bounty earned and not yet collected) is gone for first, unless this job is about to
   // run out or is done and only to be told
@@ -1891,7 +1906,7 @@ nextHooks.push((c) => {
   const lit = c.version >= LED_V && followers(c) && c.pos()[2] === 0 && !lampIn(c) && ['dusk', 'night'].includes(c.phase())
     ? phraseOf(c, 'follow.night', { who: (c.player.quests ?? []).find((q) => q.state === 'open' && q.following && q.who)!.who! }) + ' ' : '';
   return { cmd, about: 'quest:' + w.at, say: lit + cap(w.label) + ' lies ' + aimWhere(c, w.at) + '. You could try: ' + cmd + '.' };
-});
+}
 
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
