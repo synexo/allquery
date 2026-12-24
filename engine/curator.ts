@@ -33,7 +33,7 @@ export const WAY = 30;
 export const ALT_SHOWN = 3, ALT_WINDOW = 40;
 
 /** How the turn's offer was made (engine/next.ts sets it as it decides). */
-export type Mode = 'danger' | 'direct' | 'lines' | 'tip' | 'pick' | 'none';
+export type Mode = 'danger' | 'direct' | 'lines' | 'tip' | 'pick' | 'hook' | 'none';
 
 /** Commands that do something here and now, with stakes of their own: a job taken or handed in, a captive freed, a
  * judgement, a role in an event, work, a step of a destiny. */
@@ -152,7 +152,7 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
 
   // stakes first: filler that spoke last gives way to something worth doing (never inside a decision)
   const top = mainOffers[0]!;
-  if (!decision && mode !== 'direct' && stake(c, top) < REAL) {
+  if (!decision && mode !== 'direct' && mode !== 'hook' && stake(c, top) < REAL) {
     const best = alternatives().find((o) => stake(c, o) >= WAY && (acceptable(c, o) || others.includes(o)));
     if (best) {
       const old = main.opts!.filter((x) => x !== best.cmd);

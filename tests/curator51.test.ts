@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play, coreRegistry, coreSystems } from './lib/helpers.js';
 import { CURATE_V, stake } from '../engine/curator.js';
 import { CIRCUIT_REACH, CIRCUIT_TOWNS, CAST_SIZE, CIRCUIT_V, circuitOf, inCircuit } from '../systems/circuit.js';
-import { ACTS, ACTS_V, actNow, CANVASS_MAX } from '../systems/acts.js';
+import { ACTS, ACTS_V, actNow, CANVASS_MAX, nightsHome } from '../systems/acts.js';
+import { soonerHooks } from '../systems/household.js';
 import { playDestiny } from '../tools/destiny.js';
 import type { GameContext } from '../engine/game.js';
 import type { Line } from '../engine/systems.js';
@@ -169,5 +170,12 @@ describe('version 51: destinies as acts', () => {
       expect(CANVASS_MAX).toBeGreaterThan(1);
       return;
     }
+  });
+  it('nights slept at home bring the child sooner, three at most', () => {
+    const { game } = newGame('copper');
+    const c = (game as unknown as { ctx: GameContext }).ctx;
+    (c.player as { household?: unknown }).household = { nights: [1, 2, 3, 4, 5] };
+    expect(nightsHome(c)).toBe(3);
+    expect(Math.max(...soonerHooks.map((h) => h(c)))).toBe(3);
   });
 });

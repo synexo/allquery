@@ -30,7 +30,7 @@ import { circuitOf, inCircuit, type Circuit, type CircuitTown } from './circuit.
 import { HOUSE_PRICE } from './society.js';
 import { rulerNow } from './throne.js';
 import { honourOf, rankIn, serviceIn, STAND_RANK } from './honours.js';
-import type { Household } from './household.js';
+import { soonerHooks, type Household } from './household.js';
 import { climbed } from './quests.js';
 
 export const ACTS_V = 51;
@@ -141,6 +141,7 @@ function nightHome(c: GameContext): Offer | null {
 }
 /** Nights slept at home bring a child sooner (systems/household.ts reads `nights`). */
 export function nightsHome(c: GameContext): number { return on(c) ? Math.min(NIGHTS_MOST, (household(c)?.nights ?? []).length) : 0; }
+soonerHooks.push((c) => nightsHome(c));
 
 // ------------------------------------------------------------------ the acts
 

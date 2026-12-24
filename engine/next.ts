@@ -519,7 +519,7 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   const o = p && fitsFoe(foe, p.cmd, c.version) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
     : foe === 'near' && p && c.version >= BRIEF_V && /^(?:rest|sleep)\b/.test(p.cmd) ? restAway(c, p.cmd.split(' ')[0]!) : null;
   if (!o) return;
-  turn = { mode: 'pick', first: o };
+  turn = { mode: hooked ? 'hook' : 'pick', first: o };
   noteOffered(c, o.cmd);
   const ph = phrase(c, 'next.try') ?? 'You could try: {cmd}.';
   // the long way to a place is said once; while the player keeps on toward it, just the step
@@ -707,7 +707,14 @@ function turnAside(c: GameContext, l: Line): void {
   if (ph) l.s = l.s.slice(0, m.index) + m[1] + fill(ph, { dir: go }) + '.' + l.s.slice(m.index + m[0].length);
 }
 
+/** Whether the last pick came from a system's hook (a reason of its own), not the turn's filler (version 51). */
+let hooked = false;
 function pick(c: GameContext, last: Intent | null): Offer | null {
+  hooked = false;
+  const o = pickOne(c, last);
+  return o;
+}
+function pickOne(c: GameContext, last: Intent | null): Offer | null {
   const ok = (o: Offer | null | undefined): o is Offer => acceptable(c, o);
   const d = danger(c, last);
   if (d) return d;
@@ -744,7 +751,7 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   if (c.version >= TIDY_V && !led(c)) { const o = outOfRound(c); if (o && ok(o)) return o; }
   // version 38: what anyone would do in passing: wield and wear the best carried, pick up what's useful and lacking
   if (c.version >= DIRE_V && !dark) { const o = kit(c); if (o && ok(o)) return o; }
-  if (c.version >= READY_V && !dark) for (const h of readyHooks) { const o = h(c); if (o && ok(o)) return o; }
+  if (c.version >= READY_V && !dark) for (const h of readyHooks) { const o = h(c); if (o && ok(o)) { hooked = true; return o; } }
   // someone here not yet spoken to comes first: a person who was sent to them, or just met them, says hello
   if (!dark) {
     const a = c.actorHere();
@@ -763,14 +770,14 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   // version 48 (#251): a journey that stopped for something on the way (a find, someone, a sight) goes on once that is
   // seen to, before another job's way, a sight or work elsewhere (round 27: the way to a named teacher gave way to cabins and shrines,
   // and a job's journey to another job's or to a day's work)
-  if (c.version >= AIM_V && !dark) { const o = journeyOn(c); if (o && ok(o)) return o; }
-  for (const h of nextHooks) { const o = h(c, last); if (ok(o)) return o; }
+  if (c.version >= AIM_V && !dark) { const o = journeyOn(c); if (o && ok(o)) { hooked = true; return o; } }
+  for (const h of nextHooks) { const o = h(c, last); if (ok(o)) { hooked = true; return o; } }
   // version 47: a way to earn comes before anything to look at or a sight (round 26: between jobs, a wealth run walked to
   // shrines and cabins for 540 turns and earned 78 coin)
   // (the sight is looked for first all the same: looking teaches the player the place, earning or not)
   const towardNow = () => c.pos()[2] === 0 && c.lightHere(true) === 'dark' || led(c) ? null : towardSomewhere(c);
   // (only when an earn hook offers something: a search for a sight every turn made tap-only runs three times as slow)
-  if (c.version >= EARN_V && !dark && middle(c)) for (const h of earnHooks) { const o = h(c); if (ok(o)) { towardNow(); return o; } }
+  if (c.version >= EARN_V && !dark && middle(c)) for (const h of earnHooks) { const o = h(c); if (ok(o)) { towardNow(); hooked = true; return o; } }
   // 3. something here
   const seen = (c.player.looked ??= []);
   if (!dark) {

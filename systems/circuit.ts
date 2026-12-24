@@ -19,7 +19,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { placeHooks } from '../engine/game.js';
+import { placeHooks, timelessTurn } from '../engine/game.js';
 import { insideHooks, nextHooks, poolHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
@@ -71,7 +71,7 @@ const on = (c: GameContext) => c.version >= CIRCUIT_V;
 export function circuitOf(c: GameContext): Circuit | undefined {
   if (!on(c)) return undefined;
   const p = c.player as { circuit?: Circuit };
-  if (!p.circuit && c.player.pos) { const C = drawCircuit(c); if (C) p.circuit = C; }
+  if (!p.circuit && c.player.pos && !timelessTurn()) { const C = drawCircuit(c); if (C) p.circuit = C; }
   return p.circuit;
 }
 

@@ -37,6 +37,9 @@ export const HOUSEHOLD_V = 35;
 /** Days of courting before a proposal is heard, and how much they must like you (opinion). */
 export const WOO_DAYS = 3, MARRY_OPINION = 15, WOO_LIKE = 5;
 /** Days from the wedding to the first child, between children, the most children, and days for a child to come of age. */
+/** Days a later system brings a child sooner by (version 51: nights spent at home, systems/acts.ts). Must only read. */
+export const soonerHooks: Array<(c: GameContext) => number> = [];
+const sooner = (c: GameContext): number => Math.max(0, ...soonerHooks.map((h) => h(c)));
 export const CHILD_DAYS = 6, CHILD_GAP = 12, CHILD_MOST = 3, GROW_DAYS = 14;
 /** The chance a town has a foundling looking for a home this season. */
 export const FOUNDLING_CHANCE = 0.35;
@@ -191,7 +194,7 @@ function family(c: GameContext): Line[] {
   out.push({ t: 'text', s: s ? 'You are married to ' + s.name + ', who keeps your home in ' + c.world.regionName(...c.world.regionCoords(...s.at.split(',').map(Number) as [number, number])) + '.' : h.spouse ? 'You were married to ' + h.spouse.name + ', who has died.' : 'You are not married.' });
   if (kids.length) out.push({ t: 'text', s: 'Your children: ' + list(kids.map((k) => k.name + (k.grown ? ' (grown)' : ' (' + ((d) => d <= 1 ? 'a day' : d + ' days')(today(c) - k.born) + ' old' + (c.version >= HOME_V ? ', of age ' + untilAge(c, k) : '') + ')') + (k.adopted ? ', taken in' : ''))) + '.' });
   if (c.version >= HOME_V && h.call && s) out.push({ t: 'dim', s: wayWords(c, s.name, h.call) });
-  out.push({ t: 'dim', s: h.heir ? 'Your heir is ' + h.heir + '.' : kids.length ? 'You have named no heir. Type heir and a child\'s name.' : s ? 'A child should come ' + (CHILD_DAYS - (today(c) - s.day) > 0 ? 'in ' + (CHILD_DAYS - (today(c) - s.day)) + ' days' : 'soon') + '.' : 'Woo someone you like, then marry them.' });
+  out.push({ t: 'dim', s: h.heir ? 'Your heir is ' + h.heir + '.' : kids.length ? 'You have named no heir. Type heir and a child\'s name.' : s ? 'A child should come ' + (CHILD_DAYS - sooner(c) - (today(c) - s.day) > 0 ? 'in ' + (CHILD_DAYS - sooner(c) - (today(c) - s.day)) + ' days' : 'soon') + '.' : 'Woo someone you like, then marry them.' });
   return out;
 }
 
@@ -242,7 +245,7 @@ function tick(c: GameContext): Line[] {
   const s = spouse(c);
   if (s) {
     const born = (h.children ?? []).filter((k) => !k.adopted).length;
-    const due = s.day + CHILD_DAYS + born * CHILD_GAP;
+    const due = s.day + CHILD_DAYS - sooner(c) + born * CHILD_GAP;
     if (born < CHILD_MOST && today(c) >= due) {
       const name = childName(c, s.at, born, c.player.id + ':' + s.actor);
       (h.children ??= []).push({ name, born: due });
