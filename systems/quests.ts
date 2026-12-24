@@ -1656,6 +1656,10 @@ function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
   return w.length ? c.inventory().find((o) => meets(c, o, N!) && !(c.version >= KEPT_V && promisedElse(c, o.id))) : undefined;
 }
 /** The job is done where it was, and now only to be told back or handed over at home. Reads only. */
+/** Version 50 (#349): a job of the player's only left to be handed in or told at home (reads only). */
+export function handInDue(c: GameContext): boolean {
+  return mine(c).some((q) => q.state === 'open' && backHome(c, q));
+}
 function backHome(c: GameContext, q: QuestRecord): boolean {
   if (c.version >= NEXT_V && told(q)) return true;
   return c.version >= RETURN_V && ((q.type === 'cull' && (q.progress ?? 0) >= 1) || !!inHand(c, q));

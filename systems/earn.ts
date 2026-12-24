@@ -43,7 +43,7 @@ import { ensureLife, journalAdd, limits } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
 import { routeStep } from '../engine/route.js';
 import { an, compass, distWord, fill, theWord, things } from '../engine/text.js';
-import { killHooks, shareHooks } from './combat.js';
+import { killHooks, odds, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
@@ -326,13 +326,17 @@ function quarry(c: GameContext, b: Bounty): Creature[] {
 }
 
 // version 47 (#215): a bounty earned and not yet collected comes before another job's way
+/** Version 50 (#349): a quarry that would surely kill you (odds under 0.3) is told of, not walked to. */
+export const QUARRY_FAIR_V = 50;
 owedHooks.push((c) => { const n = huntNow(c); return !!n && n.killed && !n.paid; });
 
 walkHooks.push((c) => {
   const n = huntNow(c);
   if (!n || n.paid) return [];
   if (n.killed) return [{ name: n.h.who, at: n.h.at }];
-  const k = n.alive[0];
+  // version 50 (#349): a quarry that would surely kill you is told of, not walked to (round 29 was led to a drowned sailor
+  // that "would surely kill you", and its step flipped west and east)
+  const k = c.version >= QUARRY_FAIR_V ? n.alive.find((k) => (odds(c, k) ?? 1) >= 0.3) : n.alive[0];
   return k ? [{ name: 'the ' + n.h.word, at: k.at }] : [];
 });
 
