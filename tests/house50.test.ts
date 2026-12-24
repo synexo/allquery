@@ -24,7 +24,7 @@ function bought(fixedVersion?: number) {
       C.player.pos = [cx, cy, 0];
       C.record({ op: 'pay', from: 'faucet:test', to: playerAccount(C.player.id), amount: 400, cur: localCurrency(C) } as never);
       const said = play(game, ['buy house']).join('\n');
-      return { game, C, at: [cx, cy] as [number, number], said, S };
+      return { game, C, at: [cx, cy] as [number, number], said, S: S! };
     }
   }
   throw new Error('no house for sale');
