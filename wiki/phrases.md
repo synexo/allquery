@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 528 entries. [All kinds](README.md).
+Kind `phrases`: 529 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -63,6 +63,7 @@ Kind `phrases`: 528 entries. [All kinds](README.md).
 | `packs/text/leave-it-v50.json` | v50 | 1 | At a full hand, keeping on comes first, and taking a new job instead of one held is said with its cost (\#339). |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
+| `packs/text/log-v50.json` | v50 | 1 | Version 50: a long journey says in one line what it passed on the way, without stopping. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
@@ -619,6 +620,7 @@ Kind `phrases`: 528 entries. [All kinds](README.md).
 | [walk.journey](phrases.md#walk-journey) |  | v47 |
 | [walk.journey.there](phrases.md#walk-journey-there) |  | v47 |
 | [walk.meet](phrases.md#walk-meet) |  | v47 |
+| [walk.passed](phrases.md#walk-passed) |  | v50 |
 | [walk.sight](phrases.md#walk-sight) |  | v47 |
 | [walk.skirted](phrases.md#walk-skirted) |  | v47, retired at v47 |
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
@@ -4647,6 +4649,14 @@ Since v47. Pack **core** (`packs/text/journey-v47.json`).
 Since v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: {who} is here, and looks to be in some trouble.
+
+<a id="walk-passed"></a>
+
+### walk.passed
+
+Since v50. Pack **log-v50** (`packs/text/log-v50.json`).
+
+- **options**: On the way you pass {what}.
 
 <a id="walk-sight"></a>
 

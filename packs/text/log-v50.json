@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "log-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50: a long journey says in one line what it passed on the way, without stopping.",
+  "entries": [
+    { "id": "walk.passed", "options": ["On the way you pass {what}."] }
+  ]
+}
