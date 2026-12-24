@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 530 entries. [All kinds](README.md).
+Kind `phrases`: 531 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -53,6 +53,7 @@ Kind `phrases`: 530 entries. [All kinds](README.md).
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
+| `packs/text/hotend-v50.json` | v50 | 1 | Version 50 (\#311): a journey to a sight stops short of it while its room hurts. |
 | `packs/text/house-v50.json` | v50 | 4 | Version 50: a house of yours is a place to sleep and mend, offered when you need one, and its first visit is told. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
@@ -628,6 +629,7 @@ Kind `phrases`: 530 entries. [All kinds](README.md).
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
+| [walk.stop.hazard](phrases.md#walk-stop-hazard) |  | v50 |
 | [walk.stop.lost](phrases.md#walk-stop-lost) |  | v45 |
 | [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
@@ -4707,6 +4709,14 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: You stop to get your bearings. The rest of the way is still ahead.
+
+<a id="walk-stop-hazard"></a>
+
+### walk.stop.hazard
+
+Since v50. Pack **hotend-v50** (`packs/text/hotend-v50.json`).
+
+- **options**: {place} is just ahead, but the {hazard} there would hurt you, so you stop short of it.
 
 <a id="walk-stop-lost"></a>
 

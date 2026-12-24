@@ -26,7 +26,7 @@ import type { Art4 } from '../engine/art/scene.js';
 import type { Creature } from '../engine/creatures.js';
 import type { KindDef } from '../engine/types.js';
 import { BRIEF_TURNS, BRIEF_V, moveHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
-import { ensureLife, journalAdd } from '../engine/life.js';
+import { ensureLife, journalAdd, protections } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
 import { realMsFor } from '../engine/clock.js';
@@ -233,6 +233,8 @@ export const LEAVE_V = 48;
 /** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
  * for a walk that ended where it began. */
 export const AROUND_V = 49;
+/** Version 50 (#311): a journey to a sight stops short of it while its room hurts. */
+export const HOT_END_V = 50;
 /** Version 50: a journey doesn't stop for a find of a kind carried, a light with one carried, or a weapon no better. */
 export const HAVE_V = 50;
 /** Version 50: a long journey says in one line what it passed (towns gone through, sights by the way), at most LOG_MAX. */
@@ -415,6 +417,18 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47 (#239): planned only on what the player could know (the ground and its hazards); round the one creature
     // the last stop was for when the player chose to go round it
     let dir = journey ? (around ? routeStep(c, tx, ty, (r) => r.join(',') === around) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    // version 50 (#311): a sight whose room hurts now (killing wind, bitter cold) is stopped short of, from safe ground,
+    // and said so; not for a trouble's place or someone's home (round 28 walked eight journeys into such rooms)
+    if (journey && dir && c.version >= HOT_END_V && ex[dir]?.to && ex[dir]!.to![0] === tx && ex[dir]!.to![1] === ty && !c.calendar.hazardAt(x, y, z)) {
+      const n = ex[dir]!.to!, hz = c.calendar.hazardAt(n[0], n[1], n[2]), prot = protections(c);
+      const aim = walkHooks.some((h) => h(c).some((w) => w.at === t.at));
+      if (hz && !hz.protect.some((p) => prot.has(p)) && !aim) {
+        const f = (c.player.failed ??= []);
+        f.push([onward, c.player.turn], [onward, c.player.turn]);
+        why = fill(told('walk.stop.hazard') || '{place} is just ahead, but the {hazard} there would hurt you, so you stop short of it.', { place: t.name, hazard: hz.word });
+        break;
+      }
+    }
     // version 50 (#338): a journey never steps straight back into the room it just left; another way on is taken, and
     // with none it stops (round 29 walked west and east 72 times between a room and one beside a deadly one)
     if (journey && dir && c.version >= BACKSTEP_V && trail.length >= 2 && ex[dir]?.to?.join(',') === trail[trail.length - 2]) {
@@ -565,7 +579,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   if (journey && !moved && c.version >= BACKSTEP_V) {
     const f = (c.player.failed ??= []);
     for (const cmd of [onward, 'travel to ' + t.name.toLowerCase()]) f.push([cmd, c.player.turn], [cmd, c.player.turn]);
-    return [{ t: 'text', s: told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.' }, ...happened.filter((l) => l.t !== 'dim')];
+    return [{ t: 'text', s: why || told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.' }, ...happened.filter((l) => l.t !== 'dim')];
   }
   const head = journey && went.length > 6 && (c.version < AROUND_V || moved)
     ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) })
