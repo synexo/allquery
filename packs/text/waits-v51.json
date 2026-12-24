@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "waits-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, the fix before round 31: a trip to a town of the home country names who waits there.",
+  "entries": [
+    { "id": "circuit.waits", "options": ["{who} of {town} hasn't seen you today; {town} lies to the {dir}."] }
+  ]
+}

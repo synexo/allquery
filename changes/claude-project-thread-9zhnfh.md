@@ -12,3 +12,7 @@ Closes nothing by number: the tap curator (docs/tap-curator.md), one holistic ch
 - Tap play holds the way to one of the home country's people with work until they are reached, rather than the nearest
   each turn (it flipped between two towns). A place too far for one journey is no longer stepped toward room by room as
   filler: a journey to the home town stood in longest ago comes first, and only somewhere within six rooms is stepped to.
+- The short fix before round 31: lineage's household act counts nights slept at the spouse's home, names their town,
+  and offers the way home and sleep from dusk, ahead of a job's way. A command is taught as a second tap twice at most
+  (not again once used, unless the first hour's guide still waits for it); a closer look, or another way to go, is the
+  second tap first. A trip to a town of the home country already seen is offered only when someone of the cast waits there.

@@ -31,7 +31,8 @@ import { HOUSE_PRICE } from './society.js';
 import { rulerNow } from './throne.js';
 import { honourOf, rankIn, serviceIn, STAND_RANK } from './honours.js';
 import { soonerHooks, type Household } from './household.js';
-import { climbed } from './quests.js';
+import { climbed, owedHooks } from './quests.js';
+import { beset } from './survival.js';
 
 export const ACTS_V = 51;
 /** Turns in an act before its setback is told; turns between two words of how far the act has come. */
@@ -128,16 +129,29 @@ function canvassOffer(c: GameContext): Offer | null {
 // ------------------------------------------------------------------ lineage's household: nights at home
 
 const household = (c: GameContext) => (c.player as { household?: Household & { nights?: number[] } }).household;
-/** At night near home, married, with the child still to come: the way home, and sleep there. */
+/** The town the spouse lives in (version 51: home for lineage's household is theirs, not the circuit's first town). */
+function spouseTown(c: GameContext): string | undefined {
+  const s = household(c)?.spouse;
+  if (!s) return undefined;
+  const [x, y] = s.at.split(',').map(Number) as [number, number];
+  return c.world.places.settlementAt(x, y)?.s.name;
+}
+const evening = (c: GameContext) => c.phase() === 'night' || c.phase() === 'dusk';
+/** At dusk or night, married, with the child still to come and tonight not yet counted: the way home, and sleep there. */
 function nightHome(c: GameContext): Offer | null {
   const h = household(c), s = h?.spouse;
-  if (!s || (h.children ?? []).length || c.phase() !== 'night' || (h.nights ?? []).length >= NIGHTS_MOST) return null;
+  if (!s || (h.children ?? []).length || !evening(c) || (h.nights ?? []).length >= NIGHTS_MOST) return null;
   if ((h.nights ?? []).includes(today(c))) return null;
-  if (c.key() === s.at) return { cmd: 'sleep', keep: true, say: phraseOf(c, 'act.lineage.night', { spouse: s.name.split(/[ ,]/)[0]! }) + ' You could try: sleep.' };
-  const [x, y] = s.at.split(',').map(Number) as [number, number], [px, py, pz] = c.pos();
-  if (pz !== 0 || dist(x, y, px, py) > 24) return null;
+  const who = s.name.split(/[ ,]/)[0]!;
+  if (c.key() === s.at) return { cmd: 'sleep', keep: true, say: phraseOf(c, 'act.lineage.night', { spouse: who }) + ' You could try: sleep.' };
+  const [x, y] = s.at.split(',').map(Number) as [number, number], [, , pz] = c.pos();
+  if (pz !== 0) return null;
+  const why = phraseOf(c, 'act.lineage.home', { spouse: who });
   const cmd = 'travel to home';
-  return c.parser.parse(cmd).some((p) => !('error' in p) && p.verb === 'travel') ? { cmd, about: 'home', to: 'home', say: phraseOf(c, 'act.lineage.home', { spouse: s.name.split(/[ ,]/)[0]! }) + ' You could try: ' + cmd + '.' } : null;
+  if (dist(x, y, c.pos()[0], c.pos()[1]) <= 24 && c.parser.parse(cmd).some((p) => !('error' in p) && p.verb === 'travel')) return { cmd, about: 'home', to: 'home', keep: true, say: why + ' You could try: ' + cmd + '.' };
+  // (further off: the spouse's town as a journey if it can be walked to, else the way toward it)
+  const o = offerToward(c, { id: 'home', name: spouseTown(c) ?? 'home', x, y, type: 'home' }, why);
+  return o ? { ...o, keep: true } : null;
 }
 /** Nights slept at home bring a child sooner (systems/household.ts reads `nights`). */
 export function nightsHome(c: GameContext): number { return on(c) ? Math.min(NIGHTS_MOST, (household(c)?.nights ?? []).length) : 0; }
@@ -214,6 +228,8 @@ function pieceWords(c: GameContext, d: DestinyId): Record<string, string> {
   const C = circuitOf(c), home = C?.towns[0]?.name ?? 'home', other = C?.towns[1]?.name ?? home;
   const rival = nameOf(c, actorOf(c, C?.rival)), R = homeRealm(c);
   const wed = household(c)?.spouse?.name.split(/[ ,]/)[0] ?? '';
+  // (lineage's household is at the spouse's: their town is home once married)
+  if (d === 'lineage' && wed) { const st = spouseTown(c); if (st) return { home: st, town: other, rival, realm: R?.name ?? home, ruler: R ? cap(rulerNow(c, R).name ?? '') : '', spouse: wed, destiny: d }; }
   return { home, town: other, rival, realm: R?.name ?? home, ruler: R ? cap(rulerNow(c, R).name ?? '') : '', spouse: wed, destiny: d };
 }
 
@@ -288,6 +304,11 @@ function actOffer(c: GameContext): Offer | null {
 }
 nextHooks.unshift((c) => actOffer(c));
 readyHooks.push((c) => { const a = actNow(c); return a && (a.d === 'power' && a.act.id === 'campaign') ? canvassOffer(c) : null; });
+const homeTonight = (c: GameContext) => { const a = actNow(c); return !!a && a.d === 'lineage' && a.act.id === 'household' && aimOf(c) === 'lineage' && !beset(c) ? nightHome(c) : null; };
+// (at home of an evening, the night there comes before a job's way: the job is said, not offered, as for money owed)
+owedHooks.push((c) => homeTonight(c)?.cmd === 'sleep');
+// (lineage's evening: going home and sleeping there is the act's lever, so it comes before a stranger or a stroll)
+readyHooks.push((c) => homeTonight(c));
 poolHooks.push((c) => [actOffer(c)]);
 // (the destiny's own offer, as a second option beside the act's)
 poolHooks.push((c) => { const d = aimOf(c); return d && on(c) && destinyState(c).reached?.[d] === undefined ? [offerFor(c, d)] : []; });
