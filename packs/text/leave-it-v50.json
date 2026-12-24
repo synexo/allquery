@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "leave-it-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "At a full hand, keeping on comes first, and taking a new job instead of one held is said with its cost (#339).",
+  "entries": [
+    {
+      "id": "job.leave",
+      "options": [
+        "You already have {n} jobs on your hands. You could keep on and leave this one for someone else, or take it instead of {who}'s ({cmd}), though that would let {who} down."
+      ]
+    }
+  ]
+}

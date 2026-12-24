@@ -36,7 +36,7 @@ import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
 import { call, DIRE_V, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
-import { needOf } from './quests.js';
+import { BUSY, needOf, swapFor } from './quests.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
 export const PASS_V = 36, PASS_TURNS = 144;
@@ -233,6 +233,8 @@ export const LEAVE_V = 48;
 /** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
  * for a walk that ended where it began. */
 export const AROUND_V = 49;
+/** Version 50 (#339): with a full hand, a journey doesn't stop for people in trouble. */
+export const FULL_HAND_V = 50;
 /** Version 50 (#338): a journey never steps straight back into the room it just left, and one that ends where it began
  * is set aside as failed, not told as a walk. */
 export const BACKSTEP_V = 50;
@@ -434,6 +436,8 @@ function walk(c: GameContext, i: Intent): Line[] {
         const back = c.version >= REAL_V && !opts.length && went.length ? BACK[went[went.length - 1]!] : undefined;
         // (and the journey there is set aside for now, so the next tap doesn't walk straight back to it)
         if (back) { const f = (c.player.failed ??= []); for (const cmd of [onward, 'travel to ' + t.name.toLowerCase()]) f.push([cmd, c.player.turn], [cmd, c.player.turn]); }
+        // (version 50: and the step into it is set aside too, so no other way-shower taps it; round 29's escort way did)
+        if (c.version >= BACKSTEP_V && deadly && !round) { const f = (c.player.failed ??= []); f.push([face, c.player.turn], [face, c.player.turn]); }
         if (back) happened.push({ t: 'suggest', s: fill(told('walk.back') || 'You could turn back {dir} and leave it be.', { dir: back }), opts: ['go ' + back] });
         if (opts.length) happened.push({ t: 'suggest', s: fill(told(round ? (deadly ? 'walk.choice.round' : 'walk.choice.both') : 'walk.choice') || 'You could go {dir} to face it.', { dir: name }), opts });
         if (went.length) break;
@@ -487,6 +491,10 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47: on a journey, only someone with a need of their own is worth stopping for
     // (and not in the streets of the place you are going to, nearly there)
     if (person && journey && (!needOf(c, who!) || rm.settlement?.name === t.name)) person = false;
+    // version 50 (#339): with a full hand (BUSY jobs open), a journey passes people in trouble: stopping only led a player
+    // who taps to give up a job for the stranger's (round 29: 46 jobs given up across six runs); it stops only when theirs
+    // could be taken instead of one held, and the choice is then to keep on or to swap
+    if (person && journey && c.version >= FULL_HAND_V && (c.player.quests ?? []).filter((q) => q.state === 'open').length >= BUSY && !swapFor(c, who!)) person = false;
     // version 36: someone a walk already stopped for lately doesn't stop the next one (a walk that met the same pedlar
     // every time it set out went back and forth past them all morning)
     if (person && c.version >= PASS_V) {

@@ -1,5 +1,5 @@
 {
-  "version": 49,
+  "version": 50,
   "entries": {
     "abilities/aimed-shot": "842de132e9cb34a9",
     "abilities/fire-bolt": "bc821777d91a5300",
@@ -2371,6 +2371,7 @@
     "phrases/job.have": "016d70d5e91a3635",
     "phrases/job.instead": "3b731eaff42f959d",
     "phrases/job.late": "64d0b0af69eaa950",
+    "phrases/job.leave": "de96452af1957d17",
     "phrases/job.light.buy": "c0bd9ee3f88d24c6",
     "phrases/job.none": "07fed390761a7e5b",
     "phrases/job.out": "56538731822c2909",

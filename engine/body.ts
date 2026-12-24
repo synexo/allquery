@@ -170,6 +170,8 @@ export interface QuestRecord {
   how?: string; scene?: number;
   /** World clock when it fails if nobody finishes it. */
   until: number;
+  /** The turn it was taken on (version 50): a job is never given up for another within `SWAP_WAIT` turns of it. */
+  since?: number;
 }
 
 export function statsOf(reg: Registry, life: Life): Record<string, number> {
