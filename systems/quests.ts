@@ -42,7 +42,7 @@ import { whereabouts } from '../engine/schedule.js';
 import { charterAt, contrabandOf } from './finance.js';
 import { check, practise, skillLevel } from '../engine/body.js';
 import { stats } from '../engine/life.js';
-import { DUNGEON_V } from '../engine/dungeons.js';
+import { DUNGEON_V, linkKey } from '../engine/dungeons.js';
 import { pick } from '../engine/streams.js';
 
 /** Needs from generator version 8 (escorts, rescues, investigations ...) come only to people in regions first seen at 8 or later. */
@@ -835,7 +835,35 @@ function questWay(c: GameContext): Line[] {
       return [line, ...stepTo(c, w.label, D.x + ',' + D.y + ',0', q.target ?? at)];
     }
   }
+  // version 50 (#256): on a level whose locked door stands between the player and the place, with no key carried, the
+  // way is said but not stepped toward: the door's own offer leads to the key (the way along the level led back to the
+  // door, then away to the key, then back, for good)
+  if (c.version >= DOOR_WAY_V && lockedAway(c, at)) return [line];
   return [line, ...stepTo(c, w.label, at, q.target ?? at)];
+}
+/** Version 50 (#256): a job's way along a level waits while the level's locked door is between, and no key is carried. */
+export const DOOR_WAY_V = 50;
+function lockedAway(c: GameContext, at: string): boolean {
+  const [x, y, z] = c.pos(), [tx, ty, tz] = xyz(at);
+  if (z >= 0 || tz !== z) return false;
+  const dg = c.world.dungeons.at(x, y, z), L = dg?.L;
+  if (!L?.door) return false;
+  const door = c.world.object(L.door[0] + ',' + z + '#dd'), K = door ? c.world.kindDef(door.kind) : undefined;
+  if (!door || !K?.lock || door.v < 3) return false;
+  const set = c.store.prop(door.id, 'locked');
+  if (!(typeof set === 'boolean' ? set : draw(c.world.S, 'lock', door.id, 'locked') < (K.lock.chance ?? 1))) return false;
+  if (K.lock.key && c.inventory().some((t) => t.tags.includes(K.lock!.key!))) return false;
+  // the cells reachable from here along the level's links without going through the door
+  const skip = linkKey(L.door[0], L.door[1]), here = x + ',' + y, side = new Set([here]), q = [here];
+  for (let i = 0; i < q.length; i++) {
+    const [cx, cy] = q[i]!.split(',').map(Number) as [number, number];
+    for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]] as const) {
+      const t = (cx + dx) + ',' + (cy + dy), k = linkKey(q[i]!, t);
+      if (!L.cells.has(t) || !L.links.has(k) || k === skip || side.has(t)) continue;
+      side.add(t); q.push(t);
+    }
+  }
+  return !side.has(tx + ',' + ty);
 }
 
 /** Version 50 (#307): a trouble below whose way in lies in a hazard is set aside a while, and said so. */
@@ -1771,6 +1799,8 @@ nextHooks.push((c) => {
   // (version 48, #188: not a job whose thing is already in hand: that one leads up and home)
   const q = mine(c).find((r) => r.state === 'open' && !!r.target && xyz(r.target)[2] === z && !parked(c, r.target) && c.world.regionCoords(...(xyz(r.target).slice(0, 2) as [number, number])).join(',') === here && !(c.version >= HELD_V && backHome(c, r)));
   if (!q || q.target === c.key()) return null;
+  // (version 50, #256: past a locked door with no key, the door's own offer leads to the key)
+  if (c.version >= DOOR_WAY_V && lockedAway(c, q.target!)) return null;
   const [tx, ty] = xyz(q.target!), now = c.clock.now();
   const foe = (to: [number, number, number]) => c.creatures.creaturesAt(...to, now).some((k) => !['wary', 'curious', 'tame'].includes(k.def.behaviour));
   const d = wayFor(c.version, c.world, x, y, z, tx, ty, () => false, foe);

@@ -1558,6 +1558,15 @@ Read it all before changing anything. When you learn something the next session 
 - A watch's warning names the house; the number of jobs said is every job held (`held`); a parcel or letter carried for a
   job that ends unfinished (given up or run out) goes back (`handBack`, moved to `delivered`) and is said so.
 
+## How the world works (generator v50: the way to a key)
+
+- **Version gates**: `KEY_WAY_V` (systems/dungeons.ts), `DOOR_WAY_V` (systems/quests.ts); games at v50. The pack is three
+  phrases (packs/text/keyway-v50.json).
+- The way to a locked door's key, and to the door, is the first step along the level's own links on the near side
+  (`stepAlong`), never the world way-finder. While the door is locked and no key is carried, a job's way along the level
+  is said but not stepped toward (`lockedAway`), so the door's offer leads. A key past a room you would likely lose in sets
+  the jobs below aside (`keyGuard`), says why once (`door.guarded`), then offers only a safe way out (`safeOut`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1879,6 +1888,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A cure job leads to a town that sells a cure, and isn't tapped when none is near (version 50) | `tests/curetown50.test.ts` | you change how a cure job is pointed or offered, or what shops sell cures |
 | A way in that lies in a hazard, or a level ringed by warnings, sets a trouble below aside (version 50) | `tests/ringed50.test.ts` | you change how a trouble below is led to, or what the warned way says |
 | Small slips in jobs: a watch warned at its house, the job count, a parcel sent back (version 50) | `tests/slips50.test.ts` | you change what happens to a job's carried thing when it ends, or how jobs are counted or warned |
+| The way to a locked door's key keeps to its side, and a guarded key sets the job aside (version 50) | `tests/keyway50.test.ts` | you change how a key or a locked door below is led to |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

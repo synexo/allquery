@@ -36,3 +36,9 @@ Toward #355 (the quests slips).
 - A watch's warning given at the house says it lies right here, not the way to the lair.
 - "You already have N jobs on your hands" counts every job held, as the job list does.
 - A parcel or letter carried for a job that is given up or runs out goes back to the one who gave it, and is never left in the pack to be sold or used as a part.
+
+
+Closes #256.
+
+- The way to a locked door's key goes along the level on the near side of the door, never back to the door itself, and a job's way past the door waits while no key is carried.
+- A key that lies past something you would likely lose to sets the job below aside, says why once, and offers a safe way out.
