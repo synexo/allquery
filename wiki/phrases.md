@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 533 entries. [All kinds](README.md).
+Kind `phrases`: 537 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -36,6 +36,7 @@ Kind `phrases`: 533 entries. [All kinds](README.md).
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
 | `packs/text/due-v48.json` | v48 | 1 | Version 48 (\#176): the one a job is for is out until later ({who} them, {when} when they are back). |
 | `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
+| `packs/text/empty-v50.json` | v50 | 4 | Version 50 (\#221): a captive found with the captors out is a choice: go now, or go through their things first ({who} the captive, {them} the captors). |
 | `packs/text/family-v50.json` | v50 | 4 | A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
@@ -265,6 +266,10 @@ Kind `phrases`: 533 entries. [All kinds](README.md).
 | [door.take](phrases.md#door-take) |  | v44 |
 | [door.toward](phrases.md#door-toward) |  | v44 |
 | [door.unlock](phrases.md#door-unlock) |  | v44 |
+| [empty.cut](phrases.md#empty-cut) |  | v50 |
+| [empty.scene](phrases.md#empty-scene) |  | v50 |
+| [empty.way.go](phrases.md#empty-way-go) |  | v50 |
+| [empty.way.side](phrases.md#empty-way-side) |  | v50 |
 | [fame.greet](phrases.md#fame-greet) |  | v47 |
 | [fame.price](phrases.md#fame-price) |  | v47 |
 | [fight.ambush](phrases.md#fight-ambush) |  | v39 |
@@ -1785,6 +1790,38 @@ Since v44. Pack **core** (`packs/text/doors-v44.json`).
 Since v44. Pack **core** (`packs/text/doors-v44.json`).
 
 - **options**: You have the key to the {door}. You could try: {cmd}.
+
+<a id="empty-cut"></a>
+
+### empty.cut
+
+Since v50. Pack **empty-camp** (`packs/text/empty-v50.json`).
+
+- **options**: You are still going through the camp when you hear the {them} coming back. You cut {who} loose and go, empty-handed.
+
+<a id="empty-scene"></a>
+
+### empty.scene
+
+Since v50. Pack **empty-camp** (`packs/text/empty-v50.json`).
+
+- **options**: {who} is here, bound and alone: the {them} are out. They could be back at any time.
+
+<a id="empty-way-go"></a>
+
+### empty.way.go
+
+Since v50. Pack **empty-camp** (`packs/text/empty-v50.json`).
+
+- **options**: cut {who} loose and go now
+
+<a id="empty-way-side"></a>
+
+### empty.way.side
+
+Since v50. Pack **empty-camp** (`packs/text/empty-v50.json`).
+
+- **options**: go through the {them}'s things first, which takes a while
 
 <a id="fame-greet"></a>
 

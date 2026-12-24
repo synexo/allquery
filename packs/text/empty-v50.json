@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "empty-camp",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#221): a captive found with the captors out is a choice: go now, or go through their things first ({who} the captive, {them} the captors).",
+  "entries": [
+    { "id": "empty.scene", "options": ["{who} is here, bound and alone: the {them} are out. They could be back at any time."] },
+    { "id": "empty.way.go", "options": ["cut {who} loose and go now"] },
+    { "id": "empty.way.side", "options": ["go through the {them}'s things first, which takes a while"] },
+    { "id": "empty.cut", "options": ["You are still going through the camp when you hear the {them} coming back. You cut {who} loose and go, empty-handed."] }
+  ]
+}
