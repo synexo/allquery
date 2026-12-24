@@ -144,6 +144,9 @@ export interface Player extends Life {
   parked?: [string, number];
   /** Version 47 (#210): every place parked lately, by the turn it was (the one `parked` slot is often taken by another). */
   parks?: Record<string, number>;
+  /** Version 50 (#346): who last stated a need to the player, which (need and epoch) and on which turn, so `accept` takes
+   * only that need. */
+  stated?: [string, string, number, number];
   /** Version 46: who asked which need in which wording lately (actor, need, wording), so wordings don't repeat. */
   asked?: [string, string, number][];
   /** Version 47 (#223): the world day each of a region's cast last spoke of their ties to the player. */

@@ -437,6 +437,8 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   }
   const n = needOf(c, a);
   if (!n) return pointTo(c, a);
+  // version 50 (#346): the need stated now is the one `accept` takes, even if a new week has since begun
+  if (c.version >= MATCH_V && !n.met) c.player.stated = [a.id, n.N.id, n.epoch, c.player.turn ?? 0];
   if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : pointTo(c, a);
   if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + fillNeed(c, n.N.fail, n) + '"' }];
   if (mine(c).some((q) => q.id === questId(n))) return [];
@@ -907,6 +909,12 @@ function accept(c: GameContext): Line[] {
   const a = c.actorHere() ?? justSpoken(c);
   if (!a) return say('There is nobody here asking for anything.');
   const n = needOf(c, a);
+  // version 50 (#346): the need just stated, not one that a new week has put first since (round 29 heard a machine to
+  // mend and took on a lost child)
+  const st = c.version >= MATCH_V ? c.player.stated : undefined;
+  // (a need first in line now that isn't the one stated: say things have moved on, rather than take on a need never
+  // stated; talking again tells the new one)
+  if (st && st[0] === a.id && (c.player.turn ?? 0) - st[3] <= STATED_TURNS && (!n || n.N.id !== st[1] || n.epoch !== st[2])) return say(phraseOf(c, 'match.past', { who: a.name.split(/[ ,]/)[0]! }));
   if (!n || n.met || n.failed || c.clock.now() >= n.ends) return say(a.name + ' has nothing for you just now.');
   const id = questId(n);
   if (mine(c).some((q) => q.id === id)) return say('You already said you would.');
@@ -1081,7 +1089,9 @@ export function give(c: GameContext, i: Intent): Line[] {
   const mend = openWith(c, a.id).find((q) => q.type === 'repair');
   if (mend) {
     const N = c.registry.require<NeedDef>('needs', mend.need);
-    if ((N.wants ?? []).every((t) => o.tags.includes(t))) {
+    // version 50 (#346): tags alone don't do (a merit token for a circuit, a repair kit for the sick): said, and kept
+    if ((N.wants ?? []).every((t) => o.tags.includes(t)) && !meets(c, o, N)) return say(phraseOf(c, 'match.no', { who: a.name.split(/[ ,]/)[0]!, thing: o.name }));
+    if (meets(c, o, N)) {
       if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
       const rose = practise(c.registry, c.player, 'craft');
       const out: Line[] = [{ t: 'text', s: 'You and ' + a.name + ' set to work with the ' + o.name + ', and between you it is mended.' }];
@@ -1092,7 +1102,9 @@ export function give(c: GameContext, i: Intent): Line[] {
   const fetch = openWith(c, a.id).find((q) => q.type === 'fetch');
   if (fetch) {
     const N = c.registry.require<NeedDef>('needs', fetch.need);
-    if ((N.wants ?? []).every((t) => o.tags.includes(t))) {
+    // version 50 (#346): tags alone don't do (a merit token for a circuit, a repair kit for the sick): said, and kept
+    if ((N.wants ?? []).every((t) => o.tags.includes(t)) && !meets(c, o, N)) return say(phraseOf(c, 'match.no', { who: a.name.split(/[ ,]/)[0]!, thing: o.name }));
+    if (meets(c, o, N)) {
       if (!c.transfer(o.id, c.invKey, 'actor:' + a.id)) return say('It is gone.');
       return [{ t: 'text', s: 'You give ' + a.name + ' the ' + o.name + '.' }, ...complete(c, fetch, Math.ceil(worth(c.registry, c.world.kindDef(o.kind), o.tags) / 2))];
     }
@@ -1367,7 +1379,16 @@ function wouldDo(c: GameContext, a: Actor, N: NeedDef): Thing | undefined {
   // version 50 (#350): never the player's only light (round 29 gave its only lantern to a repair job, then went dark)
   const light = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('torch') || o.tags.includes('lit');
   const only = (o: Thing) => c.version >= ONLY_LIGHT_V && light(o) && c.inventory().filter(light).length === 1;
-  return c.inventory().find((o) => N.wants!.every((t) => o.tags.includes(t)) && !promisedElse(c, o.id) && !only(o));
+  return c.inventory().find((o) => meets(c, o, N) && !promisedElse(c, o.id) && !only(o));
+}
+/** Version 50 (#346): what meets a fetch or a repair: every tag it wants, and never coin, a tool kept for use, or (for a
+ * repair) something to eat or drink (round 29 mended a circuit with a merit token and healed the sick with a repair kit). */
+export const MATCH_V = 50, STATED_TURNS = 3;
+export function meets(c: GameContext, o: Thing, N: NeedDef): boolean {
+  if (!(N.wants ?? []).every((t) => o.tags.includes(t))) return false;
+  if (c.version < MATCH_V) return true;
+  if (o.tags.includes('currency') || o.tags.includes('tool')) return false;
+  return N.type !== 'repair' || !(c.world.kindDef(o.kind).nourish || o.tags.includes('food') || o.tags.includes('drink'));
 }
 /** The nearest shop seen selling a cure for a cure job's sickness. Reads only. */
 function cureShop(c: GameContext, q: QuestRecord): { at: string; who: string } | undefined {
@@ -1518,9 +1539,9 @@ function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
   // version 48 (#259): a cure for the one who asked, carried, is in hand too
   if (q.type === 'cure') return c.version >= GIVE_V ? cureCarried(c, c.world.room(...xyz(q.home)).actor) : undefined;
   if (!WANTS.has(q.type)) return undefined;
-  const w = c.registry.get<NeedDef>('needs', q.need)?.wants ?? [];
+  const N = c.registry.get<NeedDef>('needs', q.need), w = N?.wants ?? [];
   // version 49 (#296): never another job's own thing (a smuggled parcel offered to a stranger for a repair)
-  return w.length ? c.inventory().find((o) => w.every((t) => o.tags.includes(t)) && !(c.version >= KEPT_V && promisedElse(c, o.id))) : undefined;
+  return w.length ? c.inventory().find((o) => meets(c, o, N!) && !(c.version >= KEPT_V && promisedElse(c, o.id))) : undefined;
 }
 /** The job is done where it was, and now only to be told back or handed over at home. Reads only. */
 function backHome(c: GameContext, q: QuestRecord): boolean {

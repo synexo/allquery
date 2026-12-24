@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 537 entries. [All kinds](README.md).
+Kind `phrases`: 539 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -69,6 +69,7 @@ Kind `phrases`: 537 entries. [All kinds](README.md).
 | `packs/text/log-v50.json` | v50 | 1 | Version 50: a long journey says in one line what it passed on the way, without stopping. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
+| `packs/text/match-v50.json` | v50 | 2 | Version 50 (\#346): a need stated a moment ago that has since passed ({who}), and something offered for a fetch or a repair that has the right tags but won't do (coin, a tool kept for use, food for a repair) ({who} the one who asked, {thing} what was offered). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
 | `packs/text/menu-v48.json` | v48 | 41 | Version 48 (playtest issue \#219): a few words on what each step offered beside the first is for ({place}: where a step leads; menu.at.\<kind\>: what kind of place a journey goes to, by the start of its aim: quest, set, lm, dg). |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
@@ -393,6 +394,8 @@ Kind `phrases`: 537 entries. [All kinds](README.md).
 | [looks.remind](phrases.md#looks-remind) |  | v23 |
 | [looks.warn](phrases.md#looks-warn) |  | v23 |
 | [marks](phrases.md#marks) |  | v1 |
+| [match.no](phrases.md#match-no) |  | v50 |
+| [match.past](phrases.md#match-past) |  | v50 |
 | [mend](phrases.md#mend) |  | v36 |
 | [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
@@ -2806,6 +2809,22 @@ Since v23. Pack **core** (`packs/text/looks-v23.json`).
 Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: a spiral, three short lines, an eye, a crescent, a branching tree, two linked rings, a hand, a wave
+
+<a id="match-no"></a>
+
+### match.no
+
+Since v50. Pack **match** (`packs/text/match-v50.json`).
+
+- **options**: {who} turns the {thing} over and hands it back. "Kind of you, but that won't do for this."
+
+<a id="match-past"></a>
+
+### match.past
+
+Since v50. Pack **match** (`packs/text/match-v50.json`).
+
+- **options**: {who} shakes their head. "That's past now. Things have moved on since."
 
 <a id="mend"></a>
 

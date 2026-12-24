@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "match",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#346): a need stated a moment ago that has since passed ({who}), and something offered for a fetch or a repair that has the right tags but won't do (coin, a tool kept for use, food for a repair) ({who} the one who asked, {thing} what was offered).",
+  "entries": [
+    { "id": "match.past", "options": ["{who} shakes their head. \"That's past now. Things have moved on since.\""] },
+    { "id": "match.no", "options": ["{who} turns the {thing} over and hands it back. \"Kind of you, but that won't do for this.\""] }
+  ]
+}
