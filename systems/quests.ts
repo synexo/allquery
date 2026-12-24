@@ -452,6 +452,15 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     // version 48 (#264): with one of them out of reach from here, giving it up for this one is offered
     // (version 49: never to give one up for a job that can't be done in time)
     const swap = c.version >= SWAP_V && (c.version < FIT_JOB_V || jobFits(c, n).fits) ? outOfReach(c, open) : undefined;
+    if (swap && c.version >= LEAVE_IT_V) {
+      // version 50 (#339): leaving this one for someone else comes first, and giving one up is said with its cost but
+      // never tapped (round 29: a player who taps gave up 46 jobs for strangers', escorts minutes after taking them on)
+      // (on a journey, keeping on is the first tap; with none, giving one up is said but not tapped)
+      const who = first(swap), cmd = 'abandon ' + who.toLowerCase(), j = c.player.journey;
+      const on = j?.name && (c.player.turn ?? 0) - j.turn <= 3 ? 'travel to ' + j.name.toLowerCase() : undefined;
+      const line = phraseOf(c, 'job.leave', { n: String(open.length), who, cmd });
+      return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, on ? { t: 'suggest', s: line, opts: [on, cmd] } : { t: 'dim', s: line }];
+    }
     if (swap) {
       const who = first(swap), cmd = 'abandon ' + who.toLowerCase();
       return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.swap', { n: String(open.length), who, cmd }), opts: [cmd] }];
@@ -875,7 +884,7 @@ function accept(c: GameContext): Line[] {
   if (mine(c).some((q) => q.id === id)) return say('You already said you would.');
   const same = sameJob(c, a, n);
   if (same) return say(phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }));
-  const q: QuestRecord = { id, need: n.N.id, actor: a.id, actorName: a.name, home: keyOf(a), epoch: n.epoch, type: n.N.type, state: 'open', until: n.ends };
+  const q: QuestRecord = { id, need: n.N.id, actor: a.id, actorName: a.name, home: keyOf(a), epoch: n.epoch, type: n.N.type, state: 'open', until: n.ends, ...(c.version >= LEAVE_IT_V ? { since: c.player.turn ?? 0 } : {}) };
   if (n.target) q.target = n.target;
   if (n.targetName) q.targetName = n.targetName;
   if (n.creature) q.creature = n.creature;
@@ -1253,6 +1262,10 @@ tierHooks.push((c, a) => needOf(c, a) !== null);
  * here offers to give that one up for the new one (`abandon`); a job given up or run out lets its asker down, in their
  * opinion and as news in their region (the `fail-need` deed, which doesn't spread, so it is never sung or counted). */
 export const SWAP_V = 48;
+/** Version 50 (#339): at a full hand, leaving the new job is said first and giving one up is never the tap; a job taken
+ * less than `SWAP_WAIT` turns ago is never offered to give up. */
+export const LEAVE_IT_V = 50;
+export const SWAP_WAIT = 20;
 /** How much a job let down lowers its asker's opinion (a job done raises it by 20). */
 export const LET_DOWN = -20;
 const first = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
@@ -1260,8 +1273,17 @@ const first = (q: QuestRecord) => q.actorName.split(/[ ,]/)[0]!;
 function outOfReach(c: GameContext, open: QuestRecord[]): QuestRecord | undefined {
   const [x, y] = xyz(c.key()), at = (q: QuestRecord) => q.target ?? q.home;
   const away = (q: QuestRecord) => { const [tx, ty] = xyz(at(q)); return Math.max(Math.abs(tx - x), Math.abs(ty - y)) > POINT_RANGE * 2; };
-  const far = open.filter((q) => !backHome(c, q) && !q.warned && (q.stuck || away(q) || lostWay(c, at(q))));
+  const now = c.player.turn ?? 0;
+  const far = open.filter((q) => !(q.since !== undefined && now - q.since < SWAP_WAIT) && !backHome(c, q) && !q.warned && (q.stuck || away(q) || lostWay(c, at(q))));
   return far.sort((x, y) => y.until - x.until)[0];
+}
+/** Version 50 (#339): at a full hand, the job held that this person's could be taken instead of (one out of reach, not
+ * taken in the last `SWAP_WAIT` turns), when theirs can be done in time; a journey stops for them only then. */
+export function swapFor(c: GameContext, a: Actor): QuestRecord | undefined {
+  const n = needOf(c, a);
+  if (!n || n.met || n.failed || c.clock.now() >= n.ends || mine(c).some((q) => q.id === questId(n)) || sameJob(c, a, n)) return undefined;
+  const open = inHandJobs(c);
+  return open.length >= BUSY && jobFits(c, n).fits ? outOfReach(c, open) : undefined;
 }
 function letDown(c: GameContext, q: QuestRecord): void {
   if (c.version < SWAP_V) return;

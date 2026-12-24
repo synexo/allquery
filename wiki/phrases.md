@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 515 entries. [All kinds](README.md).
+Kind `phrases`: 516 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -56,6 +56,7 @@ Kind `phrases`: 515 entries. [All kinds](README.md).
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
 | `packs/text/lead-v49.json` | v49 | 1 | Version 49 (\#305): a mount too tired to carry you is led on foot. |
+| `packs/text/leave-it-v50.json` | v50 | 1 | At a full hand, keeping on comes first, and taking a new job instead of one held is said with its cost (\#339). |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
@@ -334,6 +335,7 @@ Kind `phrases`: 515 entries. [All kinds](README.md).
 | [job.have](phrases.md#job-have) |  | v48 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
 | [job.late](phrases.md#job-late) |  | v49 |
+| [job.leave](phrases.md#job-leave) |  | v50 |
 | [job.light.buy](phrases.md#job-light-buy) |  | v48 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
@@ -2389,6 +2391,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v49. Pack **core** (`packs/text/fit-job-v49.json`).
 
 - **options**: It has to be done within {left}, too little time to get there and back.
+
+<a id="job-leave"></a>
+
+### job.leave
+
+Since v50. Pack **leave-it-v50** (`packs/text/leave-it-v50.json`).
+
+- **options**: You already have {n} jobs on your hands. You could keep on and leave this one for someone else, or take it instead of {who}'s ({cmd}), though that would let {who} down.
 
 <a id="job-light-buy"></a>
 

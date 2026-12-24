@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { BUSY, LET_DOWN, SWAP_V, needOf } from '../systems/quests.js';
+import { BUSY, LET_DOWN, SWAP_V, needOf, LEAVE_IT_V } from '../systems/quests.js';
 import { opinion } from '../engine/opinion.js';
 import { deedsOf } from '../engine/rumours.js';
 import { singable } from '../systems/legends.js';
@@ -52,8 +52,17 @@ const failDeeds = (c: Ctx) => deedsOf(c).filter((d) => d.act === 'fail-need');
 describe('version 48: a job taken on is a trade-off, and one let down matters', () => {
   it('gates at 48', () => expect(SWAP_V).toBe(48));
 
-  it('a full hand with a job out of reach offers to give it up, and the new one can then be taken', () => {
+  it('version 50 (#339): at a full hand, leaving the new one comes first and giving one up is never the tap', () => {
     const { game, c, a } = find('moss');
+    jobs(c, BUSY, (i) => (900 + i) + ',0,0');
+    goTo(game, keyOf(a));
+    const ls = game.command('talk').lines;
+    expect(text(ls)).toContain('keep on and leave this one for someone else');
+    expect(taps(ls)).not.toContain('abandon dov');
+  });
+
+  it('a full hand with a job out of reach offers to give it up, and the new one can then be taken', () => {
+    const { game, c, a } = find('moss', LEAVE_IT_V - 1);
     jobs(c, BUSY, (i) => (900 + i) + ',0,0');
     goTo(game, keyOf(a));
     const ls = game.command('talk').lines;
