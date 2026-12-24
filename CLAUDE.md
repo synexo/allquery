@@ -1516,6 +1516,15 @@ Read it all before changing anything. When you learn something the next session 
   captors would be back by then (`backSoon`, read from where the world puts them ahead, never changed), the search is cut
   short and the captive is got away empty-handed (`empty.cut`).
 
+## How the world works (generator v50: the right thing for a need, and the need just stated)
+
+- **Version gate**: `MATCH_V` (systems/quests.ts); games at v50. The pack is two phrases (packs/text/match-v50.json).
+- `meets(c, o, N)` is the one test of what does for a fetch or a repair: every tag the need wants, never coin, never a
+  tool kept for use, and for a repair nothing to eat or drink. `wouldDo`, `inHand` and `give` all read it; a thing with
+  the tags that still won't do is handed back (`match.no`).
+- Talking keeps the need stated (`player.stated`: actor, need, epoch, turn); within `STATED_TURNS`, `accept` takes only that
+  need, and says things have moved on (`match.past`) when another now comes first.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1832,6 +1841,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Terms carried are a situation: talk them round or sweeten the deal (version 49) | `tests/terms49.test.ts` | you change how a negotiation is settled or told |
 | A job's thing kept: no sale, no wrong hand-over; once in hand below, the way up (version 49) | `tests/kept49.test.ts` | you add an offer that gives or sells something carried, or change how a job below leads home |
 | An empty camp is a choice: go now, or search it and maybe be cut short (version 50) | `tests/empty50.test.ts` | you change how a captive found unguarded is freed |
+| The right thing for a need; accept takes the need just stated (version 50) | `tests/match50.test.ts` | you change what meets a fetch or repair, or how accept picks the need |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

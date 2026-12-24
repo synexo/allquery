@@ -13,8 +13,12 @@ function tally(seed: string, turns: number) {
   const { game } = newGame(seed);
   const ctx = (game as unknown as { ctx: { key(): string } }).ctx;
   let cmd = 'look', people = 0;
-  const n: Record<string, number> = {}, late = new Set<string>();
+  const n: Record<string, number> = {}, late = new Set<string>(), met = new Set<string>();
   for (let i = 0; i < turns; i++) {
+    // (version 50: going to meet people also counts as tapping to talk to someone not yet spoken to; a run that roams
+    // from town to town may never be told of a town's people not yet met)
+    if (i >= MIDDLE_TURNS && /^talk to /.test(cmd) && !met.has(cmd)) people++;
+    if (/^talk to /.test(cmd)) met.add(cmd);
     const lines = game.command(cmd).lines as Line[];
     if (i >= MIDDLE_TURNS) n[cmd.split(' ')[0]!] = (n[cmd.split(' ')[0]!] ?? 0) + 1;
     if (i >= turns - 300) late.add(ctx.key());
