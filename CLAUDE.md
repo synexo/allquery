@@ -1508,6 +1508,14 @@ Read it all before changing anything. When you learn something the next session 
   besides; the price is `stableOf`: the cheapest mount in a town seen (`stableTown`, read from the town's genre as
   `forSale` does), noted by the tick (`noteStable`) so it holds still. With enough, `towardStable` is the offer.
 
+## How the world works (generator v50: an empty camp is a choice)
+
+- **Version gate**: `EMPTY_V` (systems/quests.ts); games at v50. The pack is phrases (packs/text/empty-v50.json).
+- A captive found with the captors out no longer comes away at once (`emptyLines`): `free <who>` goes now, and with
+  captors who keep records `rifle camp` goes through their things first, taking `SEARCH_MIN` world minutes; when the
+  captors would be back by then (`backSoon`, read from where the world puts them ahead, never changed), the search is cut
+  short and the captive is got away empty-handed (`empty.cut`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1823,6 +1831,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A way past something that fights to a job below (version 48) | `tests/past48.test.ts` | you change how a job below ground is led to past creatures |
 | Terms carried are a situation: talk them round or sweeten the deal (version 49) | `tests/terms49.test.ts` | you change how a negotiation is settled or told |
 | A job's thing kept: no sale, no wrong hand-over; once in hand below, the way up (version 49) | `tests/kept49.test.ts` | you add an offer that gives or sells something carried, or change how a job below leads home |
+| An empty camp is a choice: go now, or search it and maybe be cut short (version 50) | `tests/empty50.test.ts` | you change how a captive found unguarded is freed |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

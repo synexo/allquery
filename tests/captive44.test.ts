@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { needOf, CAPTIVE_V, type Need } from '../systems/quests.js';
+import { needOf, CAPTIVE_V, EMPTY_V, type Need } from '../systems/quests.js';
 import { ensureLife } from '../engine/life.js';
 import { realMsFor } from '../engine/clock.js';
 import type { Actor } from '../engine/world.js';
@@ -46,7 +46,8 @@ describe('version 44: captives held only while their guards are there', () => {
   it('the version gate', () => expect(CAPTIVE_V).toBe(44));
 
   for (const seed of ['lantern', 'moss', 'allquery-1']) it('with the guards out, the captive comes away at once (' + seed + ')', () => {
-    const { game, c, a, clock } = find(seed);
+    // (from version 50 an empty camp is a choice instead: tests/empty50.test.ts)
+    const { game, c, a, clock } = find(seed, EMPTY_V - 1);
     goTo(game, keyOf(a));
     play(game, ['talk', 'accept']);
     const q = game.player.quests!.find((x) => x.type === 'rescue');

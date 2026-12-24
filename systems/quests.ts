@@ -1162,7 +1162,9 @@ function tick(c: GameContext): Line[] {
         // version 44: held only while a guard is in the room; with them all out, the captive slips away with you
         const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
         const away = guarded && c.version >= CAPTIVE_V && !c.creatures.creaturesAt(...c.pos(), now).some((k) => k.def.id === C!.id);
-        if (guarded && !away) {
+        // version 50 (#221): an empty camp is a choice too: go now, or go through the captors' things first
+        if (away && c.version >= EMPTY_V) { if (q.scene !== c.player.turn - 1) out.push(...emptyLines(c, q, C!)); q.scene = c.player.turn; }
+        else if (guarded && !away) {
           // version 47 (#221): a captive held is a situation, with more than one way in, shown each time you come back
           if (c.version >= SITUATION_V) { if (q.scene !== c.player.turn - 1) { q.progress = 1; out.push(...situationLines(c, q, C!)); } q.scene = c.player.turn; }
           else if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
@@ -2019,6 +2021,13 @@ function rifle(c: GameContext): Line[] {
   if (!q || !C) return [{ t: 'text', s: phraseOf(c, 'situation.nothing', {}) }];
   const S = situationOf(c, q, C), here = captorsAt(c, C);
   if (!S.talks || c.store.spawn(ledgerId(q))) return [{ t: 'text', s: phraseOf(c, 'situation.nothing', {}) }];
+  // version 50 (#221): going through an empty camp takes a while; if the captors will be back by then (where they will
+  // be is the world's own, read ahead, never changed), the search is cut short and the captive is got away empty-handed
+  if (c.version >= EMPTY_V && !here.length && backSoon(c, C)) {
+    q.following = true; q.how = 'quiet';
+    if (c.version >= JOINED_V) q.met = c.player.turn;
+    return [{ t: 'event', s: phraseOf(c, 'empty.cut', { who: q.who ?? 'them', them: them(C) }) }];
+  }
   if (here.some((k) => c.store.prop(k.id, 'angry') === c.player.id)) return [{ t: 'text', s: phraseOf(c, 'situation.busy', { them: them(C) }) }];
   const seen = here.length > 0 && (c.player.sneaking ? S.seen / 2 : S.seen) > stream(c.world.S, 'situation', q.id, 'rifle:' + c.player.turn)();
   if (seen) {
@@ -2036,6 +2045,19 @@ function rifle(c: GameContext): Line[] {
   c.transfer(id, c.key(), c.invKey);
   return [{ t: 'text', s: phraseOf(c, town ? 'situation.ledger' : 'situation.ledger.none', { them: them(C), town }) }];
 }
+/** Version 50 (#221): a captive found with the captors out is a choice, not a walk away: cut them loose and go now (sure),
+ * or, with captors who keep records, go through their things first for the ledger, which takes `SEARCH_MIN` world
+ * minutes; if the captors would be back by then (`backSoon`, read from where the world puts them), the search is cut
+ * short. Nothing here moves or changes a creature (Nemesis rules hold). */
+export const EMPTY_V = 50, SEARCH_MIN = 30;
+const backSoon = (c: GameContext, C: CreatureDef) => c.creatures.creaturesAt(...c.pos(), c.clock.now() + realMsFor(SEARCH_MIN)).some((k) => k.def.id === C.id && !c.store.prop(k.id, 'dead'));
+function emptyLines(c: GameContext, q: QuestRecord, C: CreatureDef): Line[] {
+  const S = situationOf(c, q, C), who = q.who ?? 'them', name = who.split(' ')[0]!.toLowerCase();
+  const ways = [{ say: phraseOf(c, 'empty.way.go', { who }), cmd: 'free ' + name }];
+  if (S.talks && !c.store.spawn(ledgerId(q))) ways.push({ say: phraseOf(c, 'empty.way.side', { them: them(C) }), cmd: 'rifle camp' });
+  return [{ t: 'text', s: phraseOf(c, 'empty.scene', { who, them: them(C) }) }, { t: 'suggest', s: phraseOf(c, 'situation.choose', { ways: orList(ways.map((w) => w.say)) }), opts: ways.map((w) => w.cmd) }];
+}
+
 // version 47 (issue #213): with nothing taken on, the way to someone near who has work that pays, before any sight
 earnHooks.push((c) => {
   if (c.version < EARN_V || c.pos()[2] !== 0 || mine(c).some((q) => q.state === 'open')) return null;
