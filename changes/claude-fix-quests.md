@@ -12,3 +12,8 @@ Closes #346.
 Closes #345.
 
 - Someone asking for help offers the job as a tap only with time to spare: three times the way there and back, plus the trips for jobs already taken on that run out sooner. A job with time for the way but none to spare says so, and can still be taken on by typing accept.
+
+
+Closes #157.
+
+- A cure job with no cure in hand and no shop seen selling one shows the way to the nearest town you know of where a keeper sells a cure for the sickness. When nobody near does, the person asking says so and the job isn't offered as a tap.

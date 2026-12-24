@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "cure-town",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#157): a cure job asked for when no cure is carried, sold in a shop seen, or sold in a town known nearby ({left} the time it has left).",
+  "entries": [
+    { "id": "job.nocure", "options": ["It has to be done within {left}, and nobody you know of near here sells a cure for it."] }
+  ]
+}

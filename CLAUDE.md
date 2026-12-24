@@ -1531,6 +1531,13 @@ Read it all before changing anything. When you learn something the next session 
 - `jobFits` asks for the way there and back `TIME_SLACK` times over, plus the trips of open jobs that run out sooner (not
   ones only left to hand in). A job with time for the way but none to spare says so (`job.tight`) with no `accept` tap.
 
+## How the world works (generator v50: a cure job you can follow)
+
+- **Version gate**: `CURE_TOWN_V` (systems/quests.ts); games at v50. The pack is one phrase (packs/text/cure-town-v50.json).
+- A cure job with no cure carried and no shop seen selling one leads to the nearest town known within `CURE_TOWN_REACH`
+  whose keepers sell a cure for the sickness (`cureTown`, read only from the town's own region). When none is carried,
+  seen or known nearby, asking says so (`job.nocure`) and offers no `accept` tap.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1849,6 +1856,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | An empty camp is a choice: go now, or search it and maybe be cut short (version 50) | `tests/empty50.test.ts` | you change how a captive found unguarded is freed |
 | The right thing for a need; accept takes the need just stated (version 50) | `tests/match50.test.ts` | you change what meets a fetch or repair, or how accept picks the need |
 | Jobs offered with time to spare beside the jobs already taken on (version 50) | `tests/tight50.test.ts` | you change when a job is offered, or how its time is weighed |
+| A cure job leads to a town that sells a cure, and isn't tapped when none is near (version 50) | `tests/curetown50.test.ts` | you change how a cure job is pointed or offered, or what shops sell cures |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

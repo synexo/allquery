@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 540 entries. [All kinds](README.md).
+Kind `phrases`: 541 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -24,6 +24,7 @@ Kind `phrases`: 540 entries. [All kinds](README.md).
 | `packs/text/count-v50.json` | v50 | 2 | After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (\#351). |
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
 | `packs/text/crowd-v45.json` | v45 | 1 | Version 45 (round 19, issue 170): someone asks for help while the player's hands are full of jobs that can still be done ({n} is how many, {who} the one whose job would wait longest). |
+| `packs/text/cure-town-v50.json` | v50 | 1 | Version 50 (\#157): a cure job asked for when no cure is carried, sold in a shop seen, or sold in a town known nearby ({left} the time it has left). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
@@ -362,6 +363,7 @@ Kind `phrases`: 540 entries. [All kinds](README.md).
 | [job.late](phrases.md#job-late) |  | v49 |
 | [job.leave](phrases.md#job-leave) |  | v50 |
 | [job.light.buy](phrases.md#job-light-buy) |  | v48 |
+| [job.nocure](phrases.md#job-nocure) |  | v50 |
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
 | [job.past](phrases.md#job-past) |  | v48 |
@@ -2547,6 +2549,14 @@ Since v50. Pack **leave-it-v50** (`packs/text/leave-it-v50.json`).
 Since v48. Pack **dark-job** (`packs/text/dark-job-v48.json`).
 
 - **options**: {for}'s trouble lies down in the dark, and {who} sells {it} for {price}. You could try: {cmd}.
+
+<a id="job-nocure"></a>
+
+### job.nocure
+
+Since v50. Pack **cure-town** (`packs/text/cure-town-v50.json`).
+
+- **options**: It has to be done within {left}, and nobody you know of near here sells a cure for it.
 
 <a id="job-none"></a>
 
