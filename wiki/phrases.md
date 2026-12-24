@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 518 entries. [All kinds](README.md).
+Kind `phrases`: 522 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -51,6 +51,7 @@ Kind `phrases`: 518 entries. [All kinds](README.md).
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
+| `packs/text/house-v50.json` | v50 | 4 | Version 50: a house of yours is a place to sleep and mend, offered when you need one, and its first visit is told. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
 | `packs/text/household-v45.json` | v45 | 8 | Version 45 (round 18 \#159, round 24 \#186): word from home every few days away, the way home for a visit, the small scenes of coming home ({spouse} the one who keeps the home, {child} the youngest child not yet grown), and when a child is due ({days}). An option is picked by the day. |
 | `packs/text/inquiry-v48.json` | v48 | 23 | Version 48 (\#221): something a job asked you to look into, as a situation ({place} the place, {truth} what it is, {clue} what lies close up, {who} the one who asked, {ways} the ways in, {pay} money). |
@@ -304,6 +305,10 @@ Kind `phrases`: 518 entries. [All kinds](README.md).
 | [home.word](phrases.md#home-word) |  | v45 |
 | [home.word.baby](phrases.md#home-word-baby) |  | v45 |
 | [home.word.child](phrases.md#home-word-child) |  | v45 |
+| [house.first](phrases.md#house-first) |  | v50 |
+| [house.mend](phrases.md#house-mend) |  | v50 |
+| [house.sleep](phrases.md#house-sleep) |  | v50 |
+| [house.slept](phrases.md#house-slept) |  | v50 |
 | [hunger.gather](phrases.md#hunger-gather) |  | v44 |
 | [hunger.lying](phrases.md#hunger-lying) |  | v44 |
 | [hunt.quick](phrases.md#hunt-quick) |  | v32 |
@@ -2138,6 +2143,38 @@ Since v45. Pack **core** (`packs/text/household-v45.json`).
 Since v45. Pack **core** (`packs/text/household-v45.json`).
 
 - **options**: Word from home: {child} asks after you every evening, {spouse} says., {spouse} sends word that {child} has made you something, and is waiting to give it to you., A runner brings word from {spouse}: {child} has been telling the neighbours about you.
+
+<a id="house-first"></a>
+
+### house.first
+
+Since v50. Pack **house-v50** (`packs/text/house-v50.json`).
+
+- **options**: You let yourself into your house in {town} for the first time. The door shuts out the street, the boards are swept, and there is a bed against the wall that is yours. Whatever happens out there, you have somewhere to come back to.
+
+<a id="house-mend"></a>
+
+### house.mend
+
+Since v50. Pack **house-v50** (`packs/text/house-v50.json`).
+
+- **options**: You are badly hurt. Your house in {town} is {n} rooms off, and a night in your own bed would mend you. You could try: travel to my house.
+
+<a id="house-sleep"></a>
+
+### house.sleep
+
+Since v50. Pack **house-v50** (`packs/text/house-v50.json`).
+
+- **options**: You are tired. Your house in {town} is {n} rooms off, and a night in your own bed would see you whole. You could try: travel to my house.
+
+<a id="house-slept"></a>
+
+### house.slept
+
+Since v50. Pack **house-v50** (`packs/text/house-v50.json`).
+
+- **options**: You sleep in your own bed, safe behind your own door.
 
 <a id="hunger-gather"></a>
 
