@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 549 entries. [All kinds](README.md).
+Kind `phrases`: 551 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -109,6 +109,7 @@ Kind `phrases`: 549 entries. [All kinds](README.md).
 | `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
+| `packs/text/through-v50.json` | v50 | 2 | Version 50 (\#344): a long journey names the country it went through ({lands} one or two regions, {what} what it passed). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
 | `packs/text/tight-v50.json` | v50 | 1 | Version 50 (\#345): a job with time enough for the way there and back, but none to spare beside the jobs already taken on ({left} the time it has left). |
 | `packs/text/torch-v50.json` | v50 | 1 | Version 50 (\#350): after dark with no light, in a town with no lit street to go on to, the night is waited out. |
@@ -662,6 +663,8 @@ Kind `phrases`: 549 entries. [All kinds](README.md).
 | [walk.stop.lost](phrases.md#walk-stop-lost) |  | v45 |
 | [walk.stop.person](phrases.md#walk-stop-person) |  | v31 |
 | [walk.stop.town](phrases.md#walk-stop-town) |  | v31 |
+| [walk.through](phrases.md#walk-through) |  | v50 |
+| [walk.through.passed](phrases.md#walk-through-passed) |  | v50 |
 | [watch.away](phrases.md#watch-away) |  | v44 |
 | [watch.keep](phrases.md#watch-keep) |  | v44 |
 | [watch.near](phrases.md#watch-near) |  | v44 |
@@ -4914,6 +4917,22 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: You stop as you come into {town}.
+
+<a id="walk-through"></a>
+
+### walk.through
+
+Since v50. Pack **through** (`packs/text/through-v50.json`).
+
+- **options**: Your way goes through {lands}.
+
+<a id="walk-through-passed"></a>
+
+### walk.through.passed
+
+Since v50. Pack **through** (`packs/text/through-v50.json`).
+
+- **options**: On the way through {lands} you pass {what}.
 
 <a id="watch-away"></a>
 

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
 import { offerNext, resizeHooks, SIZE_ONCE_V } from '../engine/next.js';
 import type { GameContext } from '../engine/game.js';
-import type { Line } from '../engine/types.js';
+import type { Line } from '../engine/systems.js';
 
 const ctx = (game: unknown) => (game as { ctx: GameContext }).ctx;
 const LINE = 'The glow roach looks easy prey for you.';

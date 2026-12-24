@@ -239,6 +239,8 @@ export const HOT_END_V = 50;
 export const HAVE_V = 50;
 /** Version 50: a long journey says in one line what it passed (towns gone through, sights by the way), at most LOG_MAX. */
 export const LOG_V = 50, LOG_MAX = 3;
+/** Version 50 (#344): a journey of this many rooms or more names the country it went through. */
+export const ROAD_LOG_V = 50, ROAD_LOG_ROOMS = 20;
 /** Version 50 (#351): riding a mount just bought is the turn's tap, a mount of yours here is offered before a long
  * journey on foot, and the first ride on it says what it saved. */
 export const RIDE_NOW_V = 50, RIDE_FAR = 8;
@@ -397,6 +399,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
   const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [], trail: string[] = [c.key()], passedBy: string[] = [];
+  const crossed: string[] = [];
   const darkAtStart = c.lightHere() === 'dark';
   let why = '';
   const far = c.version >= FAR_WALK_V;
@@ -534,6 +537,8 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (journey && c.version >= LOG_V && !(nx === tx && ny === ty)) {
       const name = rm.settlement && rm.settlement.id !== startTown && rm.settlement.name !== t.name ? 'the streets of ' + rm.settlement.name : !rm.settlement && rm.site ? an(rm.site.name) : undefined;
       if (name && !passedBy.includes(name)) passedBy.push(name);
+      // (version 50, #344: and the country it crosses)
+      if (c.version >= ROAD_LOG_V) { const RN = c.world.regionOf(nx, ny).name; if (!crossed.includes(RN)) crossed.push(RN); }
     }
     // version 47: a creature in the room stops a journey only when it is at you
     const who = c.actorHere(), beast = c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).find((k) => c.version < CLEAR_WALK_V || worthStopping(c, k) && (!journey || c.store.prop(k.id, 'angry') === c.player.id));
@@ -612,7 +617,13 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (keep.length) l.opts = keep; else { delete l.opts; if (l.t === 'suggest') l.t = 'dim'; }
   }
   // (version 50: one line on what was passed, for a journey long enough to be told as one)
-  const log = journey && c.version >= LOG_V && went.length > 6 && passedBy.length ? fill(told('walk.passed') || 'On the way you pass {what}.', { what: list(passedBy.slice(0, LOG_MAX)) }) : '';
+  let log = journey && c.version >= LOG_V && went.length > 6 && passedBy.length ? fill(told('walk.passed') || 'On the way you pass {what}.', { what: list(passedBy.slice(0, LOG_MAX)) }) : '';
+  // version 50 (#344): a long journey names the country it went through, besides where it set out and where it ends
+  if (journey && c.version >= ROAD_LOG_V && went.length >= ROAD_LOG_ROOMS) {
+    const ends = new Set([c.world.regionOf(x0, y0).name, c.world.regionOf(...(c.pos().slice(0, 2) as [number, number])).name]);
+    const lands = crossed.filter((n) => !ends.has(n)).slice(0, 2);
+    if (lands.length) log = passedBy.length ? fill(told('walk.through.passed') || 'On the way through {lands} you pass {what}.', { lands: list(lands), what: list(passedBy.slice(0, LOG_MAX)) }) : fill(told('walk.through') || 'Your way goes through {lands}.', { lands: list(lands) });
+  }
   return [{ t: 'dim', s: head }, ...(log ? [{ t: 'dim', s: log } as Line] : []), ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...desc];
 }
 
