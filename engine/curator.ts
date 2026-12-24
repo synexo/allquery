@@ -19,6 +19,7 @@ import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
 import { fill } from './text.js';
 import { limits } from './life.js';
+import { guideSteps } from './guide.js';
 import { acceptable, curationPool, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
 
 /** Version 51: the curator. */
@@ -171,15 +172,20 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     // another kind of step first; with none, another way to go that has a purpose of its own (a town of the home
     // country, someone with work), never a second step the same way
     const goes = (o: Offer) => /^(?:go|travel to) /.test(o.cmd) && stake(c, o) >= WAY && !main.opts!.some((m) => /^go /.test(m) && /^go /.test(o.cmd));
-    const alt = alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)));
+    // (a lesser thing to do here, like a closer look, is still a choice beside a step: before any lesson in a command)
+    // (never beside a tip: a closer look named in a tip's sentence reads as the tip's own example)
+    const lesser = (o: Offer) => !danger && c.version >= ONCE_V && main.t !== 'hint' && !/^(?:go|travel to) /.test(o.cmd) && stake(c, o) >= LESSER && shownLately(c, o.cmd) < ALT_SHOWN && (others.includes(o) || acceptable(c, o));
+    const alt = alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
+      ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
     // answer may shape the next choice)
-    const shown = alt ?? (danger ? undefined : teach(c, main.opts!));
+    // (and with no lesson left, another way to go than the one offered: which way is the player's to choose)
+    const shown = alt ?? (danger ? undefined : teach(c, main.opts!)) ?? (danger || c.version < ONCE_V ? undefined : otherWay(c, main.opts!));
     if (shown) {
       const alt = shown;
       main.opts = [...main.opts!, alt.cmd];
       if (typeof main.s === 'string') main.s = joinOr(c, main.s, [alt]);
-      if (main.t !== 'suggest' && main.t !== 'npc') main.t = 'suggest';
+      if (main.t !== 'suggest' && main.t !== 'npc' && main.t !== 'hint') main.t = 'suggest';
       noteAlt(c, alt.cmd);
     }
   }
@@ -209,6 +215,9 @@ const TEACH: { cmd: string; fits: (c: GameContext, taps: string[]) => number }[]
 export const TEACH_MOST = 60, TEACH_AGAIN = 6;
 /** How often a taught command may come again: each use halves how often (a command used twice is taught rarely). */
 export const TEACH_GAP = 12;
+/** Each command is taught this many times at most (and not again once used), and a lesser thing to do here (a closer
+ * look, something to take) of at least this stake is a second tap before any lesson. */
+export const ONCE_V = 51, TEACH_TIMES = 2, LESSER = 12;
 /** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
 function teach(c: GameContext, taps: string[]): Offer | undefined {
   const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };
@@ -217,11 +226,32 @@ function teach(c: GameContext, taps: string[]): Offer | undefined {
     .filter((x) => x.f > 0 && !taps.includes(x.cmd) && parsesNow(c, x.cmd));
   // what fits now and hasn't been taught for a while (less often the more it was used); else, so the turn still has two,
   // whichever was taught longest ago, if not in the last few turns
-  const best = cands.filter((x) => t - x.at >= Math.min(TEACH_MOST, TEACH_GAP * (1 + x.u))).sort((a, b) => b.f - a.f || a.u - b.u || a.at - b.at)[0]
-    ?? cands.filter((x) => t - x.at >= TEACH_AGAIN).sort((a, b) => a.at - b.at)[0];
+  // (the fix before round 31: each command is taught twice at most, and not again once used, so lessons don't stand in
+  // for choices: the round 30 check's tapper was offered map, journal or recipes as the only second tap in 279 turns)
+  const times = ((p as { taughtN?: Record<string, number> }).taughtN ??= {});
+  const once = c.version >= ONCE_V;
+  const best = once
+    ? cands.filter((x) => ((times[x.cmd] ?? 0) < TEACH_TIMES && !x.u || guidePending(c, x.cmd)) && t - x.at >= TEACH_GAP).sort((a, b) => b.f - a.f || a.at - b.at)[0]
+    : cands.filter((x) => t - x.at >= Math.min(TEACH_MOST, TEACH_GAP * (1 + x.u))).sort((a, b) => b.f - a.f || a.u - b.u || a.at - b.at)[0]
+      ?? cands.filter((x) => t - x.at >= TEACH_AGAIN).sort((a, b) => a.at - b.at)[0];
   if (!best) return undefined;
   shownAt[best.cmd] = t;
+  times[best.cmd] = (times[best.cmd] ?? 0) + 1;
   return { cmd: best.cmd };
+}
+/** Another open way out of here than any the taps take, one not walked first (a step the stroll would also accept). */
+function otherWay(c: GameContext, taps: string[]): Offer | undefined {
+  if (c.pos()[2] !== 0 && c.lightHere() === 'dark') return undefined;
+  const ways = ['north', 'east', 'south', 'west'].map((d) => 'go ' + d).filter((cmd) => !taps.includes(cmd) && parsesNow(c, cmd) && acceptable(c, { cmd }));
+  const [x, y, z] = c.pos(), D: Record<string, [number, number, number]> = { north: [0, 1, 0], south: [0, -1, 0], east: [1, 0, 0], west: [-1, 0, 0], up: [0, 0, 1], down: [0, 0, -1] };
+  const fresh = ways.find((cmd) => { const d = D[cmd.slice(3)]!; return !c.player.seen[(x + d[0]) + ',' + (y + d[1]) + ',' + (z + d[2])]; });
+  const cmd = fresh ?? ways[0];
+  return cmd ? { cmd } : undefined;
+}
+/** A command the first hour's guide still waits for the player to use (taught as before until then). */
+function guidePending(c: GameContext, cmd: string): boolean {
+  const g = c.player.guide;
+  return !!g && !g.off && guideSteps(c).some((s) => s.verbs.includes(cmd) && !g.done.includes(s.id));
 }
 /** A command taught here that the player then used is taught less often (counted once a turn, as the curator runs). */
 function noteTaught(c: GameContext): void {

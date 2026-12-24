@@ -86,7 +86,7 @@ function creatureHere(c: GameContext) {
  * The steps in this game, in order. `order` is the registry's load order (it overwrites the field), so a later
  * step names the step it comes `after`; a step counts only in games at its pack's version or later.
  */
-function guideSteps(c: GameContext): GuideDef[] {
+export function guideSteps(c: GameContext): GuideDef[] {
   const all = [...c.registry.all<GuideDef>('guide')].filter((s) => ((s as { since?: number }).since ?? 0) <= c.version).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
   const out = all.filter((s) => !(s as { after?: string }).after);
   for (const s of all) {

@@ -70,8 +70,9 @@ describe('version 33: always a tap', () => {
         if (t) {
           const r = game.command('examine ' + t.noun);
           const opts = (r.lines as Line[]).flatMap((l) => l.opts ?? []);
-          if (opts.length === 1 && opts[0] === 'take ' + t.noun) found = true;
-          if (opts.length === 1) break;
+          // (from version 51 a second tap stands beside it: the first is still the take)
+          if (opts[0] === 'take ' + t.noun) found = true;
+          if (opts.length) break;
         }
         play(game, ['go ' + ['north', 'east', 'south', 'west'][k % 4]]);
       }

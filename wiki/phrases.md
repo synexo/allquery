@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 650 entries. [All kinds](README.md).
+Kind `phrases`: 651 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -118,6 +118,7 @@ Kind `phrases`: 650 entries. [All kinds](README.md).
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
 | `packs/text/up-home-v49.json` | v49 | 1 | Version 49 (\#300): below ground with a job only left to hand over or tell at home, the way up ({who} the one who asked, {cmd} the step). |
 | `packs/text/up-way-v50.json` | v50 | 1 | Version 50 (\#354): below ground with a job only left to hand over or tell, when the step toward the way up is along the level ({who} the one who asked, {dir} the way the step goes, {cmd} the step). |
+| `packs/text/waits-v51.json` | v51 | 1 | Version 51, the fix before round 31: a trip to a town of the home country names who waits there. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
 | `packs/text/warned-v48.json` | v48 | 3 | Version 48 (\#255): every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win). Hurt, rest; else wait ({cmd}); with neither, the step says what it walks into ({dir}, {cmd}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
@@ -304,6 +305,7 @@ Kind `phrases`: 650 entries. [All kinds](README.md).
 | [circuit.rival](phrases.md#circuit-rival) |  | v51 |
 | [circuit.told](phrases.md#circuit-told) |  | v51 |
 | [circuit.town](phrases.md#circuit-town) |  | v51 |
+| [circuit.waits](phrases.md#circuit-waits) |  | v51 |
 | [circuit.work](phrases.md#circuit-work) |  | v51 |
 | [costly.apprentice](phrases.md#costly-apprentice) |  | v47 |
 | [costly.apprentice.offer](phrases.md#costly-apprentice-offer) |  | v47 |
@@ -2137,6 +2139,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: {town}, one of the towns round about, lies to the {dir}, and you haven't been there yet.
+
+<a id="circuit-waits"></a>
+
+### circuit.waits
+
+Since v51. Pack **waits-v51** (`packs/text/waits-v51.json`).
+
+- **options**: {who} of {town} hasn't seen you today; {town} lies to the {dir}.
 
 <a id="circuit-work"></a>
 

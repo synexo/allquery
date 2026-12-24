@@ -204,4 +204,19 @@ describe('version 51: destinies as acts', () => {
     const o = roamHooks.map((h) => h(c)).find(Boolean);
     expect(o?.cmd).toMatch(/^travel to /);
   });
+  it('a command is taught twice at most, and a trip to a home town names who waits there', () => {
+    const { game } = newGame('playtest');
+    let cmd = 'look';
+    const seen: Record<string, number> = {};
+    for (let i = 0; i < 200; i++) {
+      const r = game.command(cmd);
+      const w = (r.lines as Line[]).filter((l) => l.opts?.length);
+      for (const o of w.at(-1)?.opts?.slice(1) ?? []) if (/^(?:journal|recipes|time|news)$/.test(o)) seen[o] = (seen[o] ?? 0) + 1;
+      cmd = w.length ? w.at(-1)!.opts![0]! : 'look';
+    }
+    for (const n of Object.values(seen)) expect(n).toBeLessThanOrEqual(2);
+    const c = (game as unknown as { ctx: GameContext }).ctx;
+    const o = roamHooks.map((h) => h(c)).find(Boolean);
+    if (o) expect(o.say).toMatch(/hasn't seen you today|has work that wants doing/);
+  });
 });

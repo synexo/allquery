@@ -171,6 +171,24 @@ function toWork(c: GameContext): Offer | null {
   return offerToward(c, { id: 'person:' + w.a.id, name, x: at[0], y: at[1], type: 'person' }, why) ?? null;
 }
 
+/** Someone of the cast who lives in town t and is in now, with work, or not spoken with today (the reason a trip there
+ * is worth it). Reads only. */
+function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; work: boolean } | null {
+  const today = Math.floor(worldDay(c.clock.now()));
+  let best: { who: string; work: boolean } | null = null;
+  for (const id of C.cast) {
+    const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
+    if (townAt(C, c, at[0], at[1])?.id !== t.id) continue;
+    const rm = c.world.room(at[0], at[1], 0), a = rm.actor;
+    if (!a || a.id !== id || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+    const work = !!takeableNeed(c, a);
+    if (work) return { who: first(a), work };
+    if ((C.met?.[id] ?? -1) !== today && !best) best = { who: first(a), work };
+  }
+  return best;
+}
+const WAITS_V = 51;
+
 /** The circuit town not stood in longest (never first), from here. Reads only. */
 function nextTown(c: GameContext): Offer | null {
   const C = circuitOf(c);
@@ -182,7 +200,12 @@ function nextTown(c: GameContext): Offer | null {
     const cmd = travel(c, t);
     if (!cmd) continue;
     const been = C.visits[t.id] !== undefined;
-    return { cmd, about: 'set:' + t.id, to: t.name, keep: true, say: phrase(c, been ? 'circuit.again' : 'circuit.town', { town: t.name, dir: compass(t.x - x, t.y - y) }) + ' You could try: ' + cmd + '.' };
+    // (a town already seen is worth the trip only with someone waiting there: round 30's check went back and forth
+    // between three towns where nothing was)
+    const w = been && c.version >= WAITS_V ? waitsIn(c, C, t) : null;
+    if (been && c.version >= WAITS_V && !w) continue;
+    const why = w ? phrase(c, w.work ? 'circuit.work' : 'circuit.waits', { who: w.who, town: t.name, dir: compass(t.x - x, t.y - y) }) : phrase(c, been ? 'circuit.again' : 'circuit.town', { town: t.name, dir: compass(t.x - x, t.y - y) });
+    return { cmd, about: 'set:' + t.id, to: t.name, keep: true, say: why + ' You could try: ' + cmd + '.' };
   }
   return null;
 }
@@ -195,8 +218,8 @@ function roamTown(c: GameContext): Offer | null {
   const cands = C.towns.filter((t) => t.id !== here?.id && dist(x, y, t.x, t.y) >= 3)
     .sort((a, b) => (C.visits[a.id] ?? -1e9) - (C.visits[b.id] ?? -1e9) || dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y));
   for (const t of cands) {
-    const cmd = travel(c, t);
-    if (cmd) return { cmd, about: 'set:' + t.id, to: t.name, say: phrase(c, 'circuit.again', { town: t.name, dir: compass(t.x - x, t.y - y) }) + ' You could try: ' + cmd + '.' };
+    const cmd = travel(c, t), w = waitsIn(c, C, t);
+    if (cmd && w) return { cmd, about: 'set:' + t.id, to: t.name, say: phrase(c, w.work ? 'circuit.work' : 'circuit.waits', { who: w.who, town: t.name, dir: compass(t.x - x, t.y - y) }) + ' You could try: ' + cmd + '.' };
   }
   return null;
 }
