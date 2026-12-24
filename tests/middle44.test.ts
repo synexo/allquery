@@ -32,22 +32,26 @@ describe('version 45: the middle game', () => {
     expect((game as unknown as { ctx: { world: { phrases(id: string): string[] } } }).ctx.world.phrases('next.people').length).toBeGreaterThan(0);
   });
 
-  it('a player who only taps talks to people more than they examine things, and goes to meet people', () => {
-    let talk = 0, examine = 0, people = 0;
-    // (five seeds, from version 48: on three, one run walking off to do a job underground could tip the count either way)
-    for (const seed of ['allquery-1', 'lantern', 'copper', 'playtest', 'moss']) {
+  // (one test per seed, each within its own time limit: five seeds of 900 turns in one test ran past two minutes on
+  // Windows on every merge)
+  const sums = { talk: 0, examine: 0, people: 0 };
+  // (five seeds, from version 48: on three, one run walking off to do a job underground could tip the count either way)
+  for (const seed of ['allquery-1', 'lantern', 'copper', 'playtest', 'moss']) {
+    it('a player who only taps talks to people more than they examine things, and goes to meet people: ' + seed, () => {
       const r = tally(seed, 900);
       // (version 47: lending a hand in a town's event is time spent with its people too)
       const t = (r.n.talk ?? 0) + (r.n.ask ?? 0) + (r.n.lend ?? 0);
-      talk += t; examine += r.n.examine ?? 0; people += r.people;
+      sums.talk += t; sums.examine += r.n.examine ?? 0; sums.people += r.people;
       // (version 48: every seed on its own, so one stuck run isn't carried by the others: after #269 a tapper went 750
       // turns among three rooms on the playtest seed, and the sum still passed)
-      expect([seed, t > (r.n.examine ?? 0)]).toEqual([seed, true]);
-      expect([seed, r.people > 0]).toEqual([seed, true]);
-      expect([seed, r.late > 40]).toEqual([seed, true]);
-    }
+      expect(t).toBeGreaterThan(r.n.examine ?? 0);
+      expect(r.people).toBeGreaterThan(0);
+      expect(r.late).toBeGreaterThan(40);
+    });
+  }
+  it('and over all five, talks at least twice as often as examines', () => {
     // (round 17: 454 examines and 7 to 10 talks a thousand turns after the opening)
-    expect(talk).toBeGreaterThan(examine * 2);
-    expect(people).toBeGreaterThan(0);
+    expect(sums.talk).toBeGreaterThan(sums.examine * 2);
+    expect(sums.people).toBeGreaterThan(0);
   });
 });
