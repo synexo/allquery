@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "scenes-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51, phase 2: choose answers a scene that is playing where you stand.",
+  "entries": [
+    {
+      "id": "choose",
+      "words": [
+        "choose",
+        "decide on",
+        "opt to"
+      ],
+      "args": "text",
+      "help": "choose <answer> (when a scene asks how you answer it)"
+    }
+  ]
+}

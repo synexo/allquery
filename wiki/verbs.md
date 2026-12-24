@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 209 entries. [All kinds](README.md).
+Kind `verbs`: 211 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -40,6 +40,8 @@ Kind `verbs`: 209 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v5-people.json` | v5 | 12 | Verbs of people (version 5): names and disguises, tongues, companions and pets, and thrones. |
 | `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
 | `packs/grammar/verbs-v51-canvass.json` | v51 | 1 | Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count. |
+| `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
+| `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
 | `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
 | `packs/grammar/verbs-v6-bonds.json` | v6 | 4 | Verbs of breeding, summons and constructs (version 6). |
 | `packs/grammar/verbs-v6-finance.json` | v6 | 6 | Verbs of banks and black markets (version 6). |
@@ -98,6 +100,7 @@ Kind `verbs`: 209 entries. [All kinds](README.md).
 | [canvass](verbs.md#canvass) |  | v51 |
 | [carve](verbs.md#carve) |  | v1 |
 | [cast](verbs.md#cast) |  | v5 |
+| [choose](verbs.md#choose) |  | v51 |
 | [claim](verbs.md#claim) |  | v5 |
 | [climb](verbs.md#climb) |  | v1 |
 | [close](verbs.md#close) |  | v1 |
@@ -191,6 +194,7 @@ Kind `verbs`: 209 entries. [All kinds](README.md).
 | [name](verbs.md#name) |  | v1 |
 | [news](verbs.md#news) |  | v4 |
 | [offer](verbs.md#offer) |  | v5 |
+| [onward](verbs.md#onward) |  | v51 |
 | [open](verbs.md#open) |  | v1 |
 | [pay](verbs.md#pay) |  | v4 |
 | [petition](verbs.md#petition) |  | v7 |
@@ -637,6 +641,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
 - **help**: cast \<spell\> \[at \<target\>\] (or channel \<spell\>)
 
 **Named by**: [cast (paraphrases)](paraphrases.md#cast)
+
+<a id="choose"></a>
+
+### choose
+
+Since v51. Pack **scenes-v51** (`packs/grammar/verbs-v51-scenes.json`).
+
+- **words**: choose, decide on, opt to
+- **args**: text
+- **help**: choose \<answer\> (when a scene asks how you answer it)
+
+**Named by**: [choose (paraphrases)](paraphrases.md#choose)
 
 <a id="claim"></a>
 
@@ -1753,6 +1769,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5.json`).
 - **help**: offer \<thing\>
 
 **Named by**: [offer (paraphrases)](paraphrases.md#offer)
+
+<a id="onward"></a>
+
+### onward
+
+Since v51. Pack **onward-v51** (`packs/grammar/verbs-v51-onward.json`).
+
+- **words**: press on, push on, onward, walk on
+- **args**: none
+- **help**: press on (take the way the game shows, step after step, until there is something to do or see)
+
+**Named by**: [onward (paraphrases)](paraphrases.md#onward)
 
 <a id="open"></a>
 

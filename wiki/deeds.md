@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 84 entries. [All kinds](README.md).
+Kind `deeds`: 85 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,7 @@ Kind `deeds`: 84 entries. [All kinds](README.md).
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
 | `packs/deeds/v5-people.json` | v5 | 3 | Deeds of people (version 5): killing a ruler, claiming a throne, and taming an animal. |
 | `packs/deeds/v5.json` | v5 | 6 | Deeds of version 5: prayer, offerings, blasphemy, hacking, wishing and crossing portals. Gods weigh these as factions do. |
+| `packs/deeds/v51-scenes.json` | v51 | 1 | Version 51, phase 2: what a household's want carried through is told as. |
 | `packs/deeds/v6-bonds.json` | v6 | 3 | Deeds of breeding, summons and constructs (version 6). |
 | `packs/deeds/v6-finance.json` | v6 | 3 | Deeds of banks and black markets (version 6). |
 | `packs/deeds/v6-machines.json` | v6 | 1 | Deeds of machines (version 6). |
@@ -96,6 +97,7 @@ Kind `deeds`: 84 entries. [All kinds](README.md).
 | [keep-watch](deeds.md#keep-watch) |  | v44 |
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
+| [kin](deeds.md#kin) |  | v51 |
 | [look-closer](deeds.md#look-closer) |  | v48 |
 | [look-glimpse](deeds.md#look-glimpse) |  | v48 |
 | [look-seen](deeds.md#look-seen) |  | v48 |
@@ -656,6 +658,17 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: killed, murdered, butchered, massacred
 - **sizes**: {what}, {what}, {what} and their family, a whole household
 - **spreads**: true
+
+<a id="kin"></a>
+
+### kin
+
+Since v51. Pack **deed-scenes** (`packs/deeds/v51-scenes.json`).
+
+- **values**: loyalty 1
+- **spreads**: true
+- **verbs**: stood by, spoke up for, did right by, carried the hopes of
+- **sizes**: {what}, {what} before the whole square, {what} and the household both, the whole town
 
 <a id="look-closer"></a>
 

@@ -92,7 +92,7 @@ describe('version 31 (review round 7)', () => {
         if (!/keeps the /.test(line)) continue;
         told++;
         expect(line).toMatch(/to the (?:north|south|east|west)/);
-        expect(r.lines.find((l) => l.t === 'suggest')?.opts?.[0]).toMatch(/^go (?:north|south|east|west)/);
+        expect(r.lines.find((l) => l.t === 'suggest')?.opts?.[0]).toMatch(/^(?:go (?:north|south|east|west)|press on$)/);
       }
     }
     expect(told).toBeGreaterThan(0);

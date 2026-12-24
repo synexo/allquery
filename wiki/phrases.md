@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 651 entries. [All kinds](README.md).
+Kind `phrases`: 722 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -97,6 +97,7 @@ Kind `phrases`: 651 entries. [All kinds](README.md).
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
 | `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
+| `packs/text/scenes-v51.json` | v51 | 71 | Version 51, phase 2 of the tap curator: scenes to play (homecomings, the spouse's want, the rival met) and pressing on. |
 | `packs/text/shown-v44.json` | v44 | 4 | Version 44: how a machine or a spirit is after a blow ({it} is the creature, 'The drone'), so nothing that has no blood bleeds. wound.some.machine, wound.bad.machine, wound.some.spirit, wound.bad.spirit; a little hurt reads as for any creature. |
 | `packs/text/shut-v47.json` | v47 | 1 | Version 47 (\#226): a hazard's way out when a way from here has refused a step ({it}: the hazard, {shut}: the way that won't let you through, {dir}: the way out offered). |
 | `packs/text/sick-v50.json` | v50 | 1 | Version 50 (\#306): a sickness with no cure in reach is said, once a day, to pass on its own, and when. |
@@ -596,6 +597,7 @@ Kind `phrases`: 651 entries. [All kinds](README.md).
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [note.open](phrases.md#note-open) |  | v47 |
 | [nothing.near](phrases.md#nothing-near) |  | v47 |
+| [onward.offer](phrases.md#onward-offer) |  | v51 |
 | [out.again](phrases.md#out-again) |  | v47 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
 | [outlawed.bring](phrases.md#outlawed-bring) |  | v45 |
@@ -669,6 +671,76 @@ Kind `phrases`: 651 entries. [All kinds](README.md).
 | [save.ready](phrases.md#save-ready) |  | v46 |
 | [save.status](phrases.md#save-status) |  | v46 |
 | [save.status.ready](phrases.md#save-status-ready) |  | v46 |
+| [scene.court.way](phrases.md#scene-court-way) |  | v51 |
+| [scene.home.0](phrases.md#scene-home-0) |  | v51 |
+| [scene.home.1](phrases.md#scene-home-1) |  | v51 |
+| [scene.home.2](phrases.md#scene-home-2) |  | v51 |
+| [scene.home.ask](phrases.md#scene-home-ask) |  | v51 |
+| [scene.home.listen](phrases.md#scene-home-listen) |  | v51 |
+| [scene.home.listen.feud](phrases.md#scene-home-listen-feud) |  | v51 |
+| [scene.home.listen.mill](phrases.md#scene-home-listen-mill) |  | v51 |
+| [scene.home.listen.plots](phrases.md#scene-home-listen-plots) |  | v51 |
+| [scene.home.neighbour](phrases.md#scene-home-neighbour) |  | v51 |
+| [scene.home.quiet](phrases.md#scene-home-quiet) |  | v51 |
+| [scene.home.sit](phrases.md#scene-home-sit) |  | v51 |
+| [scene.quarrel.ask](phrases.md#scene-quarrel-ask) |  | v51 |
+| [scene.quarrel.debt](phrases.md#scene-quarrel-debt) |  | v51 |
+| [scene.quarrel.envy](phrases.md#scene-quarrel-envy) |  | v51 |
+| [scene.quarrel.mended](phrases.md#scene-quarrel-mended) |  | v51 |
+| [scene.quarrel.rival](phrases.md#scene-quarrel-rival) |  | v51 |
+| [scene.quarrel.side](phrases.md#scene-quarrel-side) |  | v51 |
+| [scene.quarrel.worse](phrases.md#scene-quarrel-worse) |  | v51 |
+| [scene.rival.answered](phrases.md#scene-rival-answered) |  | v51 |
+| [scene.rival.any](phrases.md#scene-rival-any) |  | v51 |
+| [scene.rival.artistry](phrases.md#scene-rival-artistry) |  | v51 |
+| [scene.rival.ask](phrases.md#scene-rival-ask) |  | v51 |
+| [scene.rival.lineage](phrases.md#scene-rival-lineage) |  | v51 |
+| [scene.rival.outdo.any](phrases.md#scene-rival-outdo-any) |  | v51 |
+| [scene.rival.outdo.artistry](phrases.md#scene-rival-outdo-artistry) |  | v51 |
+| [scene.rival.outdo.lineage](phrases.md#scene-rival-outdo-lineage) |  | v51 |
+| [scene.rival.outdo.power](phrases.md#scene-rival-outdo-power) |  | v51 |
+| [scene.rival.outdo.renown](phrases.md#scene-rival-outdo-renown) |  | v51 |
+| [scene.rival.outdo.skill](phrases.md#scene-rival-outdo-skill) |  | v51 |
+| [scene.rival.outdo.wealth](phrases.md#scene-rival-outdo-wealth) |  | v51 |
+| [scene.rival.power](phrases.md#scene-rival-power) |  | v51 |
+| [scene.rival.renown](phrases.md#scene-rival-renown) |  | v51 |
+| [scene.rival.shrugged](phrases.md#scene-rival-shrugged) |  | v51 |
+| [scene.rival.skill](phrases.md#scene-rival-skill) |  | v51 |
+| [scene.rival.wealth](phrases.md#scene-rival-wealth) |  | v51 |
+| [scene.rivaljob](phrases.md#scene-rivaljob) |  | v51 |
+| [scene.rivaljob.ask](phrases.md#scene-rivaljob-ask) |  | v51 |
+| [scene.rivaljob.confront](phrases.md#scene-rivaljob-confront) |  | v51 |
+| [scene.rivaljob.help](phrases.md#scene-rivaljob-help) |  | v51 |
+| [scene.rivaljob.leave](phrases.md#scene-rivaljob-leave) |  | v51 |
+| [scene.taken](phrases.md#scene-taken) |  | v51 |
+| [scene.want.ask](phrases.md#scene-want-ask) |  | v51 |
+| [scene.want.ask.0](phrases.md#scene-want-ask-0) |  | v51 |
+| [scene.want.ask.1](phrases.md#scene-want-ask-1) |  | v51 |
+| [scene.want.ask.2](phrases.md#scene-want-ask-2) |  | v51 |
+| [scene.want.done](phrases.md#scene-want-done) |  | v51 |
+| [scene.want.feud.0](phrases.md#scene-want-feud-0) |  | v51 |
+| [scene.want.feud.1](phrases.md#scene-want-feud-1) |  | v51 |
+| [scene.want.feud.2](phrases.md#scene-want-feud-2) |  | v51 |
+| [scene.want.gift](phrases.md#scene-want-gift) |  | v51 |
+| [scene.want.lost](phrases.md#scene-want-lost) |  | v51 |
+| [scene.want.mill.0](phrases.md#scene-want-mill-0) |  | v51 |
+| [scene.want.mill.1](phrases.md#scene-want-mill-1) |  | v51 |
+| [scene.want.mill.2](phrases.md#scene-want-mill-2) |  | v51 |
+| [scene.want.no](phrases.md#scene-want-no) |  | v51 |
+| [scene.want.owe](phrases.md#scene-want-owe) |  | v51 |
+| [scene.want.plainly](phrases.md#scene-want-plainly) |  | v51 |
+| [scene.want.plots.0](phrases.md#scene-want-plots-0) |  | v51 |
+| [scene.want.plots.1](phrases.md#scene-want-plots-1) |  | v51 |
+| [scene.want.plots.2](phrases.md#scene-want-plots-2) |  | v51 |
+| [scene.want.poor](phrases.md#scene-want-poor) |  | v51 |
+| [scene.want.quiet](phrases.md#scene-want-quiet) |  | v51 |
+| [scene.want.stories](phrases.md#scene-want-stories) |  | v51 |
+| [scene.want.tell](phrases.md#scene-want-tell) |  | v51 |
+| [scene.want.trade](phrases.md#scene-want-trade) |  | v51 |
+| [scene.want.way.0](phrases.md#scene-want-way-0) |  | v51 |
+| [scene.want.way.1](phrases.md#scene-want-way-1) |  | v51 |
+| [scene.want.way.2](phrases.md#scene-want-way-2) |  | v51 |
+| [scene.which](phrases.md#scene-which) |  | v51 |
 | [setback.lineage](phrases.md#setback-lineage) |  | v47 |
 | [setback.renown](phrases.md#setback-renown) |  | v47 |
 | [setback.skill](phrases.md#setback-skill) |  | v47 |
@@ -4468,6 +4540,14 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: Nothing here is fighting you.
 
+<a id="onward-offer"></a>
+
+### onward.offer
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could press on, {dir} first.
+
 <a id="out-again"></a>
 
 ### out.again
@@ -5051,6 +5131,566 @@ Since v46. Pack **core** (`packs/text/save-v46.json`).
 Since v46. Pack **core** (`packs/text/save-v46.json`).
 
 - **options**: You have saved enough for the {name} ({price}). {who} sells it.
+
+<a id="scene-court-way"></a>
+
+### scene.court.way
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} will be wondering whether you mean to call today.
+
+<a id="scene-home-0"></a>
+
+### scene.home.0
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} looks up as you come in. The day has been long here too: the roof wants mending, and someone came asking for you.
+
+<a id="scene-home-1"></a>
+
+### scene.home.1
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} is at the table with the accounts spread out, and pushes them aside when you come in.
+
+<a id="scene-home-2"></a>
+
+### scene.home.2
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: The house smells of supper. {spouse} has kept a place for you, and has news to tell.
+
+<a id="scene-home-ask"></a>
+
+### scene.home.ask
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could sit with {spouse} a while (choose sit), listen to their day (choose listen), or ask after the neighbours (choose neighbours).
+
+<a id="scene-home-listen"></a>
+
+### scene.home.listen
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} talks of small things, and you listen. It does you both good.
+
+<a id="scene-home-listen-feud"></a>
+
+### scene.home.listen.feud
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} wants an old quarrel with {ally}'s family mended. Go to {ally}'s door, then speak for it in the square here.
+
+<a id="scene-home-listen-mill"></a>
+
+### scene.home.listen.mill
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} wants a share in the new mill for the household. {ally} holds the other shares; win their word, then put it to the square here.
+
+<a id="scene-home-listen-plots"></a>
+
+### scene.home.listen.plots
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} wants the town to give the old common to garden plots. {ally} has a say in it, in another town; win them round, then speak in the square here.
+
+<a id="scene-home-neighbour"></a>
+
+### scene.home.neighbour
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} says {them} could use a hand, and tells you where to find them.
+
+<a id="scene-home-quiet"></a>
+
+### scene.home.quiet
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} says the neighbours are well enough, and nobody needs anything this week.
+
+<a id="scene-home-sit"></a>
+
+### scene.home.sit
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You sit with {spouse} until the fire burns low. Neither of you says much; neither of you needs to.
+
+<a id="scene-quarrel-ask"></a>
+
+### scene.quarrel.ask
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could take {who}'s side (choose {who}), take {other}'s (choose {other}), or try to make peace (choose peace).
+
+<a id="scene-quarrel-debt"></a>
+
+### scene.quarrel.debt
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} and {other} are arguing in the square over money one owes the other.
+
+<a id="scene-quarrel-envy"></a>
+
+### scene.quarrel.envy
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} and {other} are bickering in the square; one has what the other wants, and neither will say so.
+
+<a id="scene-quarrel-mended"></a>
+
+### scene.quarrel.mended
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: It takes a while, but {who} and {other} shake on it in the end. The square is quieter for it, and both think better of you.
+
+<a id="scene-quarrel-rival"></a>
+
+### scene.quarrel.rival
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} and {other} are at it again in the square, each saying the other is after the same post.
+
+<a id="scene-quarrel-side"></a>
+
+### scene.quarrel.side
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You side with {who}. {who} is grateful; {other} won't forget it soon.
+
+<a id="scene-quarrel-worse"></a>
+
+### scene.quarrel.worse
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Your words only stir it up. {who} and {other} go off in opposite directions, both cross with you.
+
+<a id="scene-rival-answered"></a>
+
+### scene.rival.answered
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You answer {who} in front of the square. They have no reply, and the people listening think better of you.
+
+<a id="scene-rival-any"></a>
+
+### scene.rival.any
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is in the square, and has something to say about you.
+
+<a id="scene-rival-artistry"></a>
+
+### scene.rival.artistry
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} stands before the square's works, saying yours lack a master's hand.
+
+<a id="scene-rival-ask"></a>
+
+### scene.rival.ask
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could answer {who} before everyone (choose answer), shrug it off (choose shrug), or go and prove them wrong (choose outdo).
+
+<a id="scene-rival-lineage"></a>
+
+### scene.rival.lineage
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is in the square, telling anyone who listens that you are never at home.
+
+<a id="scene-rival-outdo-any"></a>
+
+### scene.rival.outdo.any
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it in what you do next.
+
+<a id="scene-rival-outdo-artistry"></a>
+
+### scene.rival.outdo.artistry
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it with your next work.
+
+<a id="scene-rival-outdo-lineage"></a>
+
+### scene.rival.outdo.lineage
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it at home: the household is what answers them.
+
+<a id="scene-rival-outdo-power"></a>
+
+### scene.rival.outdo.power
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it at court: what the court counts is service to its people.
+
+<a id="scene-rival-outdo-renown"></a>
+
+### scene.rival.outdo.renown
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it with a deed worth singing.
+
+<a id="scene-rival-outdo-skill"></a>
+
+### scene.rival.outdo.skill
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it at the bench: a better rank in your trade will answer them.
+
+<a id="scene-rival-outdo-wealth"></a>
+
+### scene.rival.outdo.wealth
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Prove it in coin: a good trade answers them best.
+
+<a id="scene-rival-power"></a>
+
+### scene.rival.power
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is holding forth in the square about who deserves the court's ear, and it isn't you.
+
+<a id="scene-rival-renown"></a>
+
+### scene.rival.renown
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is in the square, telling your deeds as if they were their own.
+
+<a id="scene-rival-shrugged"></a>
+
+### scene.rival.shrugged
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You let {who} talk. It's only talk.
+
+<a id="scene-rival-skill"></a>
+
+### scene.rival.skill
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is showing off their work in the square, and saying nobody round here could do better.
+
+<a id="scene-rival-wealth"></a>
+
+### scene.rival.wealth
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is in the square, boasting of a deal that should have been yours.
+
+<a id="scene-rivaljob"></a>
+
+### scene.rivaljob
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} is in the square, looking put out. {rival} took on their trouble before you came by, and from the look of it hasn't made a good job of it.
+
+<a id="scene-rivaljob-ask"></a>
+
+### scene.rivaljob.ask
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could offer {who} a hand anyway (choose help), have words with {rival} about it (choose confront), or leave it be (choose leave).
+
+<a id="scene-rivaljob-confront"></a>
+
+### scene.rivaljob.confront
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You tell {rival} plainly that {who} deserved better. {rival} has no answer, and {who} hears every word.
+
+<a id="scene-rivaljob-help"></a>
+
+### scene.rivaljob.help
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {who} brightens. "Next time I'll come to you first," they say, and mean it.
+
+<a id="scene-rivaljob-leave"></a>
+
+### scene.rivaljob.leave
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You leave it be. It's {rival}'s mess to mend.
+
+<a id="scene-taken"></a>
+
+### scene.taken
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {rival} said they would see to it before you came. You can only wish them luck.
+
+<a id="scene-want-ask"></a>
+
+### scene.want.ask
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} gives you their word. One step done.
+
+<a id="scene-want-ask-0"></a>
+
+### scene.want.ask.0
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could ask them plainly for their word (choose ask), or trade it for a promise of help (choose trade).
+
+<a id="scene-want-ask-1"></a>
+
+### scene.want.ask.1
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could speak plainly (choose plainly), win them with stories (choose stories), or bring a gift of five coin to the square (choose gift).
+
+<a id="scene-want-ask-2"></a>
+
+### scene.want.ask.2
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You could tell {spouse} all of it (choose tell), or let it come out quietly over supper (choose quiet).
+
+<a id="scene-want-done"></a>
+
+### scene.want.done
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: What {spouse} wanted is done. The household stands taller in the town for it, and the house feels ready for a child.
+
+<a id="scene-want-feud-0"></a>
+
+### scene.want.feud.0
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} opens the door warily. The old quarrel between your households is still sore.
+
+<a id="scene-want-feud-1"></a>
+
+### scene.want.feud.1
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: The square is busy. If the quarrel is to be laid down, it should be said here, before everyone.
+
+<a id="scene-want-feud-2"></a>
+
+### scene.want.feud.2
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You come home with word of the quarrel for {spouse}.
+
+<a id="scene-want-gift"></a>
+
+### scene.want.gift
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Five coin for the square's fund settles it. It is agreed.
+
+<a id="scene-want-lost"></a>
+
+### scene.want.lost
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: The square isn't won today. Try again another day.
+
+<a id="scene-want-mill-0"></a>
+
+### scene.want.mill.0
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} holds the other shares in the mill, and listens to what you would put to them.
+
+<a id="scene-want-mill-1"></a>
+
+### scene.want.mill.1
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: The square is busy. The mill's shares will be settled here, by whoever speaks well.
+
+<a id="scene-want-mill-2"></a>
+
+### scene.want.mill.2
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You come home with word of the mill for {spouse}.
+
+<a id="scene-want-no"></a>
+
+### scene.want.no
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} won't be hurried. Come back another day.
+
+<a id="scene-want-owe"></a>
+
+### scene.want.owe
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} has work that wants doing, and you have promised a hand.
+
+<a id="scene-want-plainly"></a>
+
+### scene.want.plainly
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You say your piece plainly, and the square hears you out. It is agreed.
+
+<a id="scene-want-plots-0"></a>
+
+### scene.want.plots.0
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} hears you out about the garden plots {spouse} wants, and waits to see what you offer.
+
+<a id="scene-want-plots-1"></a>
+
+### scene.want.plots.1
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: The square is busy. If the plots are to be given, it will be decided here, by whoever speaks well.
+
+<a id="scene-want-plots-2"></a>
+
+### scene.want.plots.2
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You come home with word of the plots for {spouse}.
+
+<a id="scene-want-poor"></a>
+
+### scene.want.poor
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You haven't got five coin to give.
+
+<a id="scene-want-quiet"></a>
+
+### scene.want.quiet
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: It comes out over supper, a piece at a time. {spouse} keeps smiling at you across the table.
+
+<a id="scene-want-stories"></a>
+
+### scene.want.stories
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You tell it well, and the square laughs in the right places. It is agreed.
+
+<a id="scene-want-tell"></a>
+
+### scene.want.tell
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: You tell {spouse} everything, from {ally}'s door to the square. They hold you a long time.
+
+<a id="scene-want-trade"></a>
+
+### scene.want.trade
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {ally} gives you their word, for a promise of help when they need it. One step done.
+
+<a id="scene-want-way-0"></a>
+
+### scene.want.way.0
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: {spouse} wants {who}'s word for the household.
+
+<a id="scene-want-way-1"></a>
+
+### scene.want.way.1
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: With {who}'s word won, what {spouse} wants is to be put to the square of home.
+
+<a id="scene-want-way-2"></a>
+
+### scene.want.way.2
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: It's done in the square; {spouse} is waiting to hear.
+
+<a id="scene-which"></a>
+
+### scene.which
+
+Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
+
+- **options**: Choose one: {list}.
 
 <a id="setback-lineage"></a>
 

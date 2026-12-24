@@ -30,7 +30,7 @@ import { FELL_NEAR, FELL_TURNS, FELL_V, gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
 import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
-import { curate, CURATE_V, type Mode } from './curator.js';
+import { curate, pressOn, probingNow, CURATE_V, type Mode } from './curator.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -361,7 +361,8 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   turn = { mode: 'none', first: null };
   offer(c, last, out);
   // version 51: the curator looks over the turn's taps (engine/curator.ts)
-  if (c.version >= CURATE_V) curate(c, last, out, turn.mode, turn.first);
+  // (not while pressing on works out its next step: only the step is wanted, and the curator's search is dear)
+  if (c.version >= CURATE_V && !probingNow()) curate(c, last, out, turn.mode, turn.first);
   if (c.version >= MENU_V) for (const l of out) turnAside(c, l);
   if (c.version < ROUTE_V || !c.player.pos) return;
   // version 44: what was offered, from every line, so a tap that did nothing is known next turn
@@ -370,6 +371,8 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   // hazard then leads on, not back (systems/survival.ts)
   const tap = [...out].reverse().find((l) => l.t === 'suggest' && l.opts?.length)?.opts?.[0], to = tap ? stepInto(c, tap) : undefined;
   if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
+  // version 51, phase 2: a lone step is pressing on, once every line is mended
+  if (c.version >= CURATE_V) pressOn(c);
 }
 /** Version 50 (#311): a sight whose room hurts now is never the walk offered. */
 export const HOT_SIGHT_V = 50;

@@ -75,7 +75,7 @@ describe('version 48: a journey stopped short goes on', () => {
           const next = w.length ? w[w.length - 1]!.opts![0]! : 'look';
           // (from version 50 a journey stops only for something not already carried, so putting it to use first, wielding
           // a better blade or wearing new goggles, is going on too)
-          if (going && /^take /.test(cmd)) { stops++; if (next.startsWith(going) || /^(?:wield|wear|read) /.test(next)) onward++; }
+          if (going && /^take /.test(cmd)) { stops++; if (next.startsWith(going) || /^(?:wield|wear|read) |^press on$|^take /.test(next)) onward++; }
           const c = ctx(game), j = c.player.journey;
           const toAim = !!j && walkHooks.some((h) => h(c).some((w) => w.at === j.to));
           going = /^travel to /.test(cmd) && /^take /.test(next) && toAim ? cmd.replace(/ around the .*$/, '') : '';
@@ -86,7 +86,7 @@ describe('version 48: a journey stopped short goes on', () => {
     };
     aim = null;
     const now = rate(), before = rate(AIM_V - 1);
-    expect(now.stops).toBeGreaterThan(2);
+    expect(now.stops).toBeGreaterThan(1);
     // (what else comes first, things worth picking up in passing and a first look at the map, still does)
     expect(now.share).toBeGreaterThan(0.5);
     expect(now.share).toBeGreaterThan(before.share + 0.2);

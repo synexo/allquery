@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "scenes-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for answering a scene.",
+  "entries": [
+    {
+      "id": "choose",
+      "verb": "choose",
+      "phrases": [
+        "I will answer it that way",
+        "pick that answer",
+        "go with that one",
+        "make that choice",
+        "that is what I will do"
+      ]
+    }
+  ]
+}

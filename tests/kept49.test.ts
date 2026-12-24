@@ -127,7 +127,8 @@ describe('version 49: a job\'s thing is kept, and once in hand below it leads up
     let ls = game.command('look').lines, along = 0;
     for (let i = 0; i < 60 && c.pos()[2] < 0; i++) {
       for (const l of ls) {
-        const m = typeof l.s === 'string' && /^You have what Popebo wanted/.test(l.s) ? /^go (north|south|east|west)$/.exec(l.opts?.[0] ?? '') : null;
+        // (from version 51 the step is pressing on, its way named in the words)
+        const m = typeof l.s === 'string' && /^You have what Popebo wanted/.test(l.s) ? /^go (north|south|east|west)$/.exec(l.opts?.[0] ?? '') ?? (l.opts?.[0] === 'press on' ? /press on \((north|south|east|west) first\)/.exec(l.s) : null) : null;
         if (m) { along++; expect(l.s).toContain('the way up goes ' + m[1] + ' from here'); }
       }
       const t = taps(ls)[0];

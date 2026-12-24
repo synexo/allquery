@@ -49,7 +49,7 @@ describe('version 33: always a tap', () => {
     for (const o of offers) {
       if (/^attack /.test(o.cmd)) expect(o.line).toMatch(/\((?:you should win|a fair match|about even|a hard fight|it is nearly beaten|a risk, badly hurt|turning to run)/);
       // (from version 50 answering a creature's move is part of the fight too)
-      if (/^(?:You could try: |You haven't been )/.test(o.line) && !/^(?:go|attack) |^(?:dodge|brace)$/.test(o.cmd) && o.cmd !== 'disarm') expect(o.before.slice(-1), o.cmd).not.toContain(o.cmd);
+      if (/^(?:You could try: |You haven't been )/.test(o.line) && !/^(?:go|attack) |^(?:dodge|brace|press on)$/.test(o.cmd) && o.cmd !== 'disarm') expect(o.before.slice(-1), o.cmd).not.toContain(o.cmd);
     }
   });
 

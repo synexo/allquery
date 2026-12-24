@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "onward-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for pressing on.",
+  "entries": [
+    { "id": "onward", "verb": "onward", "phrases": ["keep walking that way", "carry on along the way", "head on until something turns up", "walk on for a while", "go on until there is something to see"] }
+  ]
+}

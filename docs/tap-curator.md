@@ -174,3 +174,16 @@ ranks, purchases and works that make the steps are the same for everyone.
 3. Acts for all six destinies, and the road chosen after a fulfilment.
 
 Each stage merges to main when CI passes.
+
+## Phase 2 (after the fun checks)
+
+The first fun checks scored lineage 4 and then 3: the acts' set pieces and setbacks were sentences, and the household act a
+count. Phase 2 builds things to play, still only from what the world generates:
+
+1. **Press on.** A lone step is one tap that walks on until there is something to do (systems/onward.ts).
+2. **Scenes.** Setups with two or three answers, each changing something: homecomings, the spouse's three-step want,
+   quarrels among the cast, the rival met, a job the rival took (systems/scenes.ts).
+3. **The rival acts.** About one day in two the rival takes on one of the cast's needs while the player is elsewhere; it is
+   found on return, in the asker's words and as a scene in their square.
+
+Lessons stand in for a missing second option, always (Joseph). Measure with short runs: scenes played, moving turns.

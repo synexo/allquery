@@ -28,7 +28,7 @@ import { cap, compass, fill, list } from '../engine/text.js';
 import { isIn } from '../engine/schedule.js';
 import { personNow } from '../engine/generations.js';
 import type { Actor } from '../engine/world.js';
-import { anchorHooks, castOf, takeableNeed } from './quests.js';
+import { anchorHooks, castOf, offeredNeed, takeableNeed } from './quests.js';
 
 export const CIRCUIT_V = 51;
 /** How far from home the circuit's towns may lie, and how many it has (home among them). */
@@ -76,6 +76,9 @@ export function circuitOf(c: GameContext): Circuit | undefined {
   if (!p.circuit && c.player.pos && !timelessTurn()) { const C = drawCircuit(c); if (C) p.circuit = C; }
   return p.circuit;
 }
+
+/** The circuit if it has been drawn already (never draws it: for systems that only read it, such as scenes). */
+export function circuitDrawn(c: GameContext): Circuit | undefined { return on(c) ? (c.player as { circuit?: Circuit }).circuit : undefined; }
 
 /** Draws the circuit around the town the player stands in or nearest them (on the first turn it can). */
 function drawCircuit(c: GameContext): Circuit | undefined {
@@ -142,7 +145,9 @@ export function workInCircuit(c: GameContext, fresh = false): { a: Actor; town: 
     const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
     const a = c.world.room(at[0], at[1], 0).actor;
     if (!a || a.id !== id || a.id === c.actorHere()?.id) return null;
-    if (!isIn(c.registry, a, c.phase(), c.world.room(at[0], at[1], 0).v, c.version) || !takeableNeed(c, a)) return null;
+    if (!isIn(c.registry, a, c.phase(), c.world.room(at[0], at[1], 0).v, c.version) || !(c.version >= PHASE2_V ? offeredNeed(c, a) : takeableNeed(c, a))) return null;
+    // (phase 2: nor someone already spoken with today, whose work was passed by: the way back and forth to them was a loop)
+    if (c.version >= PHASE2_V && (C.met?.[id] ?? -1) === Math.floor(worldDay(c.clock.now()))) return null;
     const town = townAt(C, c, at[0], at[1]) ?? C.towns.reduce((p, q) => (dist(q.x, q.y, at[0], at[1]) < dist(p.x, p.y, at[0], at[1]) ? q : p));
     return { a, town, d: dist(x, y, at[0], at[1]) };
   };
@@ -181,13 +186,13 @@ function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; wor
     if (townAt(C, c, at[0], at[1])?.id !== t.id) continue;
     const rm = c.world.room(at[0], at[1], 0), a = rm.actor;
     if (!a || a.id !== id || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
-    const work = !!takeableNeed(c, a);
+    const work = !!(c.version >= PHASE2_V ? offeredNeed(c, a) : takeableNeed(c, a));
     if (work) return { who: first(a), work };
     if ((C.met?.[id] ?? -1) !== today && !best) best = { who: first(a), work };
   }
   return best;
 }
-const WAITS_V = 51;
+const WAITS_V = 51, PHASE2_V = 51;
 
 /** The circuit town not stood in longest (never first), from here. Reads only. */
 function nextTown(c: GameContext): Offer | null {

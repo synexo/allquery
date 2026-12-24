@@ -34,6 +34,10 @@ export const WAY = 30;
 export const ALT_SHOWN = 3, ALT_WINDOW = 40;
 
 /** How the turn's offer was made (engine/next.ts sets it as it decides). */
+/** True while a step is being worked out for pressing on (systems/onward.ts): the step itself is wanted then. */
+let probe = false;
+export function probing(on: boolean): void { probe = on; }
+export const probingNow = (): boolean => probe;
 export type Mode = 'danger' | 'direct' | 'lines' | 'tip' | 'pick' | 'hook' | 'none';
 
 /** Commands that do something here and now, with stakes of their own: a job taken or handed in, a captive freed, a
@@ -179,8 +183,7 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
       ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
     // answer may shape the next choice)
-    // (and with no lesson left, another way to go than the one offered: which way is the player's to choose)
-    const shown = alt ?? (danger ? undefined : teach(c, main.opts!)) ?? (danger || c.version < ONCE_V ? undefined : otherWay(c, main.opts!));
+    const shown = alt ?? (danger ? undefined : teach(c, main.opts!));
     if (shown) {
       const alt = shown;
       main.opts = [...main.opts!, alt.cmd];
@@ -188,6 +191,26 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
       if (main.t !== 'suggest' && main.t !== 'npc' && main.t !== 'hint') main.t = 'suggest';
       noteAlt(c, alt.cmd);
     }
+  }
+  // phase 2: a step that isn't part of a decision is a run of steps in one tap (press on), not a turn a room
+  const lead = main.opts?.[0], m = lead && /^go (north|south|east|west|up|down)$/.exec(lead);
+  // (a system's way shown is a step like any; never in a danger, a fight, a tip, or a choice at a creature in the way)
+  const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around/.test(main.s);
+  // (nor the advisor's answer to a word it didn't know: that step is what the player meant to type)
+  stepLine = m && !probe && mode !== 'danger' && mode !== 'tip' && !(mode === 'lines' && !last) && !foe && !choice && c.version >= ONWARD_V ? main : null;
+}
+let stepLine: Line | null = null;
+/** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
+ * still named in its words ("press on (west first)"). */
+export function pressOn(c: GameContext): void {
+  const main = stepLine;
+  stepLine = null;
+  const m = main?.opts?.[0] && /^go (north|south|east|west|up|down)$/.exec(main.opts[0]);
+  if (!main || !m || !parsesNow(c, 'press on')) return;
+  main.opts = ['press on', ...main.opts!.slice(1).filter((o) => o !== 'press on')];
+  if (typeof main.s === 'string') {
+    const said = main.s.replace(new RegExp('(try:? )go ' + m[1] + '\\b'), '$1press on (' + m[1] + ' first)');
+    main.s = said !== main.s ? said : main.s.replace(/\s*$/, '') + ' ' + (phraseOf(c, 'onward.offer') ?? 'You could press on, {dir} first.').replace('{dir}', m[1]!);
   }
 }
 
@@ -209,7 +232,10 @@ const TEACH: { cmd: string; fits: (c: GameContext, taps: string[]) => number }[]
   { cmd: 'journal', fits: (c) => ((c.player.journal ?? []).length >= 3 ? 1 : 0) },
   { cmd: 'where is water', fits: (c) => { const b = c.player.body; return c.pos()[2] === 0 && !c.world.room(...c.pos()).settlement ? (b && b.thirst >= 25 ? 3 : 1) : 0; } },
   { cmd: 'recipes', fits: (c) => (c.inventory().length >= 4 ? 1 : 0) },
+  { cmd: 'standing', fits: (c) => (c.pos()[2] === 0 && c.world.room(...c.pos()).settlement ? 1 : 0) },
+  { cmd: 'laws', fits: (c) => (c.pos()[2] === 0 && c.world.room(...c.pos()).settlement ? 1 : 0) },
   { cmd: 'look', fits: () => 1 },
+  { cmd: 'help', fits: () => 1 },
 ];
 /** However often a command was used, it may be taught again after this many turns. */
 export const TEACH_MOST = 60, TEACH_AGAIN = 6;
@@ -218,19 +244,24 @@ export const TEACH_GAP = 12;
 /** Each command is taught this many times at most (and not again once used), and a lesser thing to do here (a closer
  * look, something to take) of at least this stake is a second tap before any lesson. */
 export const ONCE_V = 51, TEACH_TIMES = 2, LESSER = 12;
+/** Phase 2 (Joseph): a lesson always stands in for a missing second option; no "another way" filler. */
+export const ALWAYS_V = 51;
+/** Phase 2: a lone step is offered as pressing on (systems/onward.ts). */
+export const ONWARD_V = 51;
 /** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
 function teach(c: GameContext, taps: string[]): Offer | undefined {
   const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };
   const shownAt = (p.taught ??= {}), used = (p.teachUsed ??= {});
   const cands = TEACH.map((x) => ({ cmd: x.cmd, f: x.fits(c, taps), u: used[x.cmd] ?? 0, at: shownAt[x.cmd] ?? -1e9 }))
     .filter((x) => x.f > 0 && !taps.includes(x.cmd) && parsesNow(c, x.cmd));
-  // what fits now and hasn't been taught for a while (less often the more it was used); else, so the turn still has two,
-  // whichever was taught longest ago, if not in the last few turns
-  // (the fix before round 31: each command is taught twice at most, and not again once used, so lessons don't stand in
-  // for choices: the round 30 check's tapper was offered map, journal or recipes as the only second tap in 279 turns)
+  // (Joseph, Dec 24: with no other viable second option, the second tap is always a lesson, fit to the moment, commands
+  // not yet used first. Round 31's short fix taught each twice at most and filled the rest with "go another way",
+  // and the fun check fell from 4 to 3: the lesson was never the problem, the empty steps were.)
   const times = ((p as { taughtN?: Record<string, number> }).taughtN ??= {});
-  const once = c.version >= ONCE_V;
-  const best = once
+  const best = c.version >= ALWAYS_V
+    ? cands.filter((x) => t - x.at >= 1).sort((a, b) => Math.sign(a.u) - Math.sign(b.u) || b.f - a.f || (times[a.cmd] ?? 0) - (times[b.cmd] ?? 0) || a.at - b.at)[0]
+      ?? cands.sort((a, b) => a.at - b.at)[0]
+    : c.version >= ONCE_V
     ? cands.filter((x) => ((times[x.cmd] ?? 0) < TEACH_TIMES && !x.u || guidePending(c, x.cmd)) && t - x.at >= TEACH_GAP).sort((a, b) => b.f - a.f || a.at - b.at)[0]
     : cands.filter((x) => t - x.at >= Math.min(TEACH_MOST, TEACH_GAP * (1 + x.u))).sort((a, b) => b.f - a.f || a.u - b.u || a.at - b.at)[0]
       ?? cands.filter((x) => t - x.at >= TEACH_AGAIN).sort((a, b) => a.at - b.at)[0];
@@ -238,15 +269,6 @@ function teach(c: GameContext, taps: string[]): Offer | undefined {
   shownAt[best.cmd] = t;
   times[best.cmd] = (times[best.cmd] ?? 0) + 1;
   return { cmd: best.cmd };
-}
-/** Another open way out of here than any the taps take, one not walked first (a step the stroll would also accept). */
-function otherWay(c: GameContext, taps: string[]): Offer | undefined {
-  if (c.pos()[2] !== 0 && c.lightHere() === 'dark') return undefined;
-  const ways = ['north', 'east', 'south', 'west'].map((d) => 'go ' + d).filter((cmd) => !taps.includes(cmd) && parsesNow(c, cmd) && acceptable(c, { cmd }));
-  const [x, y, z] = c.pos(), D: Record<string, [number, number, number]> = { north: [0, 1, 0], south: [0, -1, 0], east: [1, 0, 0], west: [-1, 0, 0], up: [0, 0, 1], down: [0, 0, -1] };
-  const fresh = ways.find((cmd) => { const d = D[cmd.slice(3)]!; return !c.player.seen[(x + d[0]) + ',' + (y + d[1]) + ',' + (z + d[2])]; });
-  const cmd = fresh ?? ways[0];
-  return cmd ? { cmd } : undefined;
 }
 /** A command the first hour's guide still waits for the player to use (taught as before until then). */
 function guidePending(c: GameContext, cmd: string): boolean {

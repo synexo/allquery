@@ -16,3 +16,11 @@ Closes nothing by number: the tap curator (docs/tap-curator.md), one holistic ch
   and offers the way home and sleep from dusk, ahead of a job's way. A command is taught as a second tap twice at most
   (not again once used, unless the first hour's guide still waits for it); a closer look, or another way to go, is the
   second tap first. A trip to a town of the home country already seen is offered only when someone of the cast waits there.
+- Tap play, phase 2 (Joseph, Dec 24): with no other viable second option the second tap is always a lesson in a command,
+  fit to the moment, unused commands first (the "another way" filler is gone). A lone step is `press on`: the steps the
+  game would offer, one after another, in one tap, until there is something to do. Scenes (systems/scenes.ts) play what the
+  world already has: a homecoming at the spouse's house, the spouse's want in three steps round the home country, two of the
+  cast at odds in a square, the rival met, and a job the rival took on while the player was away (the rival takes on one of
+  the cast's needs about one day in two, `rivalPlan`, so it is no longer there to take). Each answer is a `choose` tap that
+  changes someone's feelings, a night at home, a want carried forward or a deed told. Courtship leads to the door of the one
+  courted, and nights at home and a want done both bring the child sooner.
