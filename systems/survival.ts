@@ -17,7 +17,7 @@ import { ensureLife, GRAVE_V, hurt, heal, limits, ownGrave, phraseOf, protection
 import { practise, needWord, skillLevel, NEED_MAX } from '../engine/body.js';
 import { an, cap, compass, fill, list, theWord } from '../engine/text.js';
 import { WAY_ON_V } from '../engine/guide.js';
-import { backWay, call, dangerHooks, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, shutWay, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, offerToward, DEADLY, dire, DIRE_V, FLOW_V, nextHooks, NEXT_V, readyHooks, failed, spare, unsafe, CROSS_TURNS, shutWay, type Offer } from '../engine/next.js';
 import { ROUTE_V, routeStep } from '../engine/route.js';
 import { ECHO_V, wayFor } from '../engine/game.js';
 import { armedTrapAt, ownsHere, pastDream, takeCure, playerIllness } from './society.js';
@@ -695,6 +695,23 @@ readyHooks.push((c) => {
   const cmd = 'take all from ' + call(c, g);
   return { cmd, say: fill(phraseOf(c, 'grave.yours') ?? 'Your grave is here, with what you carried. You could try: {cmd}.', { cmd }) };
 });
+
+// version 50 (#151): your grave a few rooms off with things still in it: the way back to it (once the place you fell
+// is safe to go back to: offerToward keeps away from it for a while)
+nextHooks.push((c) => {
+  if (c.version < GRAVE_WAY_V || beset(c) || c.pos()[2] !== 0) return null;
+  const n = c.player.deaths ?? 0;
+  if (!n) return null;
+  const id = 'grave:' + c.player.id + ':' + n, at = c.store.spawn(id)?.at;
+  if (!at || at === c.key()) return null;
+  const [gx, gy, gz] = at.split(',').map(Number) as [number, number, number], [x, y] = c.pos();
+  if (gz !== 0 || Math.max(Math.abs(gx - x), Math.abs(gy - y)) > GRAVE_NEAR) return null;
+  const g = c.roomThings(at).find((o) => ownGrave(c, o));
+  if (!g || !c.contentsOf(g).length) return null;
+  return offerToward(c, { id: 'grave', name: 'your grave', x: gx, y: gy, type: 'grave' }, phraseOf(c, 'grave.near') ?? 'Your grave is near, with what you carried.');
+});
+/** Version 50 (#151): how near (rooms) your grave may be to be offered the way back to. */
+export const GRAVE_WAY_V = 50, GRAVE_NEAR = 8;
 
 export { journalAdd };
 export type { HistoryDef };

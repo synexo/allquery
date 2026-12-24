@@ -1462,6 +1462,7 @@ Read it all before changing anything. When you learn something the next session 
   `RIDE_FAR` or more; the first ride on it says what it saved (`ride.saved`).
 - **A sickness passes, and says when** (#306: `SICK_PASS_V`, `SICK_TELL` in systems/earn.ts): once a day, rest offered.
   Waking is never somewhere with no way on (`WAKE_OUT_V` in engine/life.ts).
+- **The way back to your grave** (#151: `GRAVE_WAY_V`, `GRAVE_NEAR` in systems/survival.ts), while it holds anything.
 - **No sight in a hazard** (#311: `HOT_SIGHT_V` in engine/next.ts, `HOT_END_V` in transport.ts): never offered, and a
   journey to one stops short on safe ground (`walk.stop.hazard`).
 - **A torch and the dark** (#350: `STAY_LIT_V` in engine/next.ts, `TORCH_FIRE_V` in town.ts, `ONLY_LIGHT_V` in quests.ts):
@@ -1787,6 +1788,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
 | Waking with a way on | `tests/wake50.test.ts` | you change where a player wakes |
 | A sickness with no cure says when it passes | `tests/sick50.test.ts` | you change what a sick player is offered |
+| The way back to your grave | `tests/grave50.test.ts` | you change what a death leaves or how it is offered back |
 | No journey into a hazard at a sight | `tests/hotend50.test.ts` | you change where a journey ends or which sights are offered |
 | A torch lit in the dark, the night waited out in a lone town | `tests/torch50.test.ts` | you change what is offered in the dark |
 | No journey stop for a find already carried | `tests/have50.test.ts` | you change which finds stop a journey |
