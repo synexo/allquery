@@ -273,11 +273,11 @@ function warnedAround(c: GameContext): boolean {
 export const TRAP_OUT_V = 48;
 function wayOutKept(c: GameContext): string | null {
   const cr = c.player.crossing, from = cr && c.player.turn - cr[1] <= CROSS_TURNS ? cr[0] : undefined;
-  const search = (no: string | undefined, careful: boolean): string | null => {
+  const search = (no: string | undefined, careful: boolean, level = false): string | null => {
     const start = c.pos(), first = new Map<string, string>([[start.join(','), '']]), queue: [number, number, number][] = [start];
     for (let i = 0; i < queue.length && i < 400; i++) {
       const at = queue[i]!, ex = c.world.exits(...at), k = at.join(',');
-      for (const d of ['n', 'e', 's', 'w', 'u', 'd']) {
+      for (const d of level ? ['n', 'e', 's', 'w'] : ['n', 'e', 's', 'w', 'u', 'd']) {
         const t = ex[d]?.to;
         if (!t || ex[d]!.blocked) continue;
         const tk = t.join(',');
@@ -292,8 +292,13 @@ function wayOutKept(c: GameContext): string | null {
     }
     return null;
   };
-  return (from ? search(from, true) ?? search(from, false) : null) ?? search(undefined, true) ?? search(undefined, false);
+  // version 50: on the surface, out across the surface first; a cave below is no way out of the cold, and round 29's
+  // tapper went down into one, was led up out of it and went down again for 300 turns
+  const level = c.version >= LEVEL_OUT_V && c.pos()[2] === 0 ? (from ? search(from, true, true) : null) ?? search(undefined, true, true) : null;
+  return level ?? (from ? search(from, true) ?? search(from, false) : null) ?? search(undefined, true) ?? search(undefined, false);
 }
+/** Version 50: a way out of a hazard on the surface keeps to the surface when it can. */
+export const LEVEL_OUT_V = 50;
 
 dangerHooks.push((c) => {
   if (c.version < OUT_V || !c.player.body || c.player.ended) return null;
