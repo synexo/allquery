@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from './lib/helpers.js';
 import type { GameContext } from '../engine/game.js';
-import { WAKE_OUT_V } from '../engine/life.js';
+import { WAKE_OUT_V, die } from '../engine/life.js';
 
 type L = { s?: string; opts?: string[] };
 const ctx = (g: unknown) => (g as { ctx: GameContext }).ctx;
@@ -21,6 +21,8 @@ describe('version 50: waking with a way on', () => {
       for (let i = 0; i < 600; i++) {
         const d0 = c.player.deaths ?? 0;
         const lines = game.command(cmd).lines as L[];
+        // (a death now and then, since a player who only taps may not die at all: since version 50 these seeds don't)
+        if (i % 150 === 149 && (c.player.deaths ?? 0) === d0) die(c, 'a fall');
         if ((c.player.deaths ?? 0) > d0) {
           wakes++;
           expect(Object.values(c.world.exits(...c.pos())).some((e) => e?.to && !e.blocked), seed + ' at ' + c.key()).toBe(true);
