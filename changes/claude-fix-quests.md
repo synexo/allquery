@@ -29,3 +29,10 @@ Closes #307.
 
 - A trouble below whose way down lies in dangerous ground is set aside for a while and said once, not walked into and led out of again.
 - Below ground with every way on warned of, the way up is said as a way out ("leave it for now"), never "if you go on, go carefully: go up", and the trouble below is set aside for a while.
+
+
+Toward #355 (the quests slips).
+
+- A watch's warning given at the house says it lies right here, not the way to the lair.
+- "You already have N jobs on your hands" counts every job held, as the job list does.
+- A parcel or letter carried for a job that is given up or runs out goes back to the one who gave it, and is never left in the pack to be sold or used as a part.

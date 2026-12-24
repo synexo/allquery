@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "handback",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#355): a parcel or letter carried for a job that ends unfinished goes back to the one who gave it ({thing} it, {who} them).",
+  "entries": [
+    { "id": "job.handback", "options": ["You leave {thing} with the next courier going back to {who}. It isn't yours to keep."] }
+  ]
+}
