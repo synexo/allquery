@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 516 entries. [All kinds](README.md).
+Kind `phrases`: 518 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `phrases`: 516 entries. [All kinds](README.md).
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
+| `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
@@ -478,8 +479,10 @@ Kind `phrases`: 516 entries. [All kinds](README.md).
 | [rest.hunger](phrases.md#rest-hunger) |  | v46 |
 | [rest.long](phrases.md#rest-long) |  | v46 |
 | [rest.thirst](phrases.md#rest-thirst) |  | v46 |
+| [ride.here](phrases.md#ride-here) |  | v50 |
 | [ride.lead](phrases.md#ride-lead) |  | v49 |
 | [ride.leave](phrases.md#ride-leave) |  | v48 |
+| [ride.saved](phrases.md#ride-saved) |  | v50 |
 | [ride.where](phrases.md#ride-where) |  | v48 |
 | [rival.close](phrases.md#rival-close) |  | v47 |
 | [rival.pledge](phrases.md#rival-pledge) |  | v47 |
@@ -3536,6 +3539,14 @@ Since v46. Pack **core** (`packs/text/mend-v46.json`).
 
 - **options**: Thirst gets you up before you are whole.
 
+<a id="ride-here"></a>
+
+### ride.here
+
+Since v50. Pack **buy-v50** (`packs/text/buy-v50.json`).
+
+- **options**: Your {it} is here, and it is a long way to {place}.
+
 <a id="ride-lead"></a>
 
 ### ride.lead
@@ -3551,6 +3562,14 @@ Since v49. Pack **lead-v49** (`packs/text/lead-v49.json`).
 Since v48. Pack **leave-v48** (`packs/text/leave-v48.json`).
 
 - **options**: The {it} can go no further ({why}), so you leave it here and go on foot.
+
+<a id="ride-saved"></a>
+
+### ride.saved
+
+Since v50. Pack **buy-v50** (`packs/text/buy-v50.json`).
+
+- **options**: On foot that would have been {n} rooms of walking, and the {it} carried you there in a fraction of the time.
 
 <a id="ride-where"></a>
 
