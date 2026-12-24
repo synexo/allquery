@@ -48,7 +48,8 @@ describe('version 33: always a tap', () => {
     const { offers } = tap('violet', 160);
     for (const o of offers) {
       if (/^attack /.test(o.cmd)) expect(o.line).toMatch(/\((?:you should win|a fair match|about even|a hard fight|it is nearly beaten|a risk, badly hurt|turning to run)/);
-      if (/^(?:You could try: |You haven't been )/.test(o.line) && !/^(?:go|attack) /.test(o.cmd) && o.cmd !== 'disarm') expect(o.before.slice(-1), o.cmd).not.toContain(o.cmd);
+      // (from version 50 answering a creature's move is part of the fight too)
+      if (/^(?:You could try: |You haven't been )/.test(o.line) && !/^(?:go|attack) |^(?:dodge|brace)$/.test(o.cmd) && o.cmd !== 'disarm') expect(o.before.slice(-1), o.cmd).not.toContain(o.cmd);
     }
   });
 
@@ -100,7 +101,7 @@ describe('version 33: always a tap', () => {
         const counts = new Map<string, number>(), w = offers.slice(at, at + 100);
         // (and standing watch for someone is one job, waited out turn by turn; from version 44 so is getting to a town to mend;
         // from version 47 a journey is one tap, so waiting at a cull job's empty lair comes round sooner: that is the job's own work)
-        for (const [i, o] of w.entries()) if (!/^(?:go|attack) |^flee$/.test(o.cmd) && o.n === 1 && !(/^(?:rest|sleep)$/.test(o.cmd) && w[i - 1]?.cmd === o.cmd) && !(o.cmd === 'wait' && /standing watch|Nothing is at the lair just now/.test(o.line)) && !/badly hurt/.test(o.line)) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
+        for (const [i, o] of w.entries()) if (!/^(?:go|attack) |^(?:flee|dodge|brace)$/.test(o.cmd) && o.n === 1 && !(/^(?:rest|sleep)$/.test(o.cmd) && w[i - 1]?.cmd === o.cmd) && !(o.cmd === 'wait' && /standing watch|Nothing is at the lair just now/.test(o.line)) && !/badly hurt/.test(o.line)) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
         for (const [cmd, n] of counts) expect(n, seed + ': ' + cmd).toBeLessThan(6);
       }
     }
