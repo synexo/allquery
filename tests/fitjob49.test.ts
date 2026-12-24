@@ -70,7 +70,8 @@ describe('version 49: jobs that fit the time', () => {
     expect(found).toBeDefined();
     const { a, m } = found!;
     const out = game.command('talk to ' + a.name.split(/[ ,]/)[0]!.toLowerCase()).lines;
-    expect(said(out)).toMatch(/too little time to get there and back/);
+    // (from version 50 a job with time for the way but none to spare is not offered either: tests/tight50.test.ts)
+    expect(said(out)).toMatch(/too little time to get there and back|no time to spare/);
     expect(said(out)).not.toMatch(/Type accept/);
     expect(taps(out)).not.toContain('accept');
     // typed, it can still be taken on

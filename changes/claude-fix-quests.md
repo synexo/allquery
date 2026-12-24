@@ -7,3 +7,8 @@ Closes #346.
 
 - Coin, a tool kept for use, or food is never offered as what meets a need: no repair kit for the sick, no merit token for a circuit, no ration pack for a machine. Offered by hand, it is handed back.
 - Accepting takes on the need just stated; if another has come up since, the asker says things have moved on instead of handing over a different job.
+
+
+Closes #345.
+
+- Someone asking for help offers the job as a tap only with time to spare: three times the way there and back, plus the trips for jobs already taken on that run out sooner. A job with time for the way but none to spare says so, and can still be taken on by typing accept.

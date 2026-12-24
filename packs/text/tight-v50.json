@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "tight-job",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#345): a job with time enough for the way there and back, but none to spare beside the jobs already taken on ({left} the time it has left).",
+  "entries": [
+    { "id": "job.tight", "options": ["It has to be done within {left}, which leaves no time to spare with the way there and back and the jobs you already have."] }
+  ]
+}
