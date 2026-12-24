@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "grave-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#151): your grave a few rooms off, with things still in it, is offered the way back to.",
+  "entries": [
+    { "id": "grave.near", "options": ["Your grave is near, with what you carried in it."] }
+  ]
+}

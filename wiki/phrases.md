@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 532 entries. [All kinds](README.md).
+Kind `phrases`: 533 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -50,6 +50,7 @@ Kind `phrases`: 532 entries. [All kinds](README.md).
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
 | `packs/text/give-v48.json` | v48 | 2 | Version 48 (\#259): what is carried meets a need just stated, and a cure job's cure is bought where it is sold ({thing} what is carried, {who} the keeper, {it} the ware, {price} its price, {for} who it is for, {cmd} the command). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
+| `packs/text/grave-v50.json` | v50 | 1 | Version 50 (\#151): your grave a few rooms off, with things still in it, is offered the way back to. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
@@ -289,6 +290,7 @@ Kind `phrases`: 532 entries. [All kinds](README.md).
 | [follow.night](phrases.md#follow-night) |  | v46 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
+| [grave.near](phrases.md#grave-near) |  | v50 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
 | [greet.back](phrases.md#greet-back) |  | v44 |
@@ -1983,6 +1985,14 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: You walk out from under the cloud, into open sky.
+
+<a id="grave-near"></a>
+
+### grave.near
+
+Since v50. Pack **grave-v50** (`packs/text/grave-v50.json`).
+
+- **options**: Your grave is near, with what you carried in it.
 
 <a id="grave-own"></a>
 
