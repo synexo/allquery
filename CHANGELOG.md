@@ -3,6 +3,238 @@
 Newest first. Every generator version gets a heading of the form `## Generator vN`; a test checks this.
 Engine changes that do not change what the world generates go under **Unreleased engine**.
 
+## Generator v50
+
+Fixes for fun round 29: journeys that get somewhere, swaps that wait, the director in step with jobs, lineage after the wedding, purchases, the travelogue
+
+Part of #351 (the count toward a mount; the ride after buying came with #362).
+
+- After the house, the wealth destiny says how far the purse is from a mount and 100 besides ("You have 70 of the 155
+  a mount and 100 besides would take"), with each "Next:" line and on the work offer, as the house's count does
+  before it. The price is the cheapest mount sold in a town seen, kept once noted so the sum holds still as you move.
+- Once the purse covers it, the way to that town is the offer ("You have enough for a camel and 100 besides, and
+  Haeheim sells them").
+
+Closes #342.
+
+- At a creature's told spring, charge or shot, a fight going your way offers `dodge` again (and `brace` where it is the
+  answer): the answer had been taken off the turn as not a fight move, and `flee` offered in its place. In 1,000-turn
+  tap-only runs of all six destinies, the player dodged 132 times (from 4) and fled 20 times (from 82); deaths fell from
+  3 to 0, power was fulfilled at turn 685 (from 959) and wealth at 630 (from 687), while renown came at 793 (from 733).
+- With a dodge or a brace offered in a fight, nothing else is offered beside it, as with an attack.
+- A storm's dark by day or at dawn holds back a trouble's way, as the night does, so the way to a lit town is the one
+  walk offered.
+- At a full hand, the tap to keep on with a journey is never one to the town the player already stands in.
+
+Round 29 lineage review (fun-wins queue 4): lineage after the wedding.
+
+- A married player whose aim is a household keeps near home. Someone asking for help whose job lies more than 32 rooms
+  from home says it would take you far from home, and taking it on is no longer the tap (`accept` still takes it on).
+  People point only to neighbours whose jobs lie near home, and a journey doesn't stop for someone whose job lies far
+  from it.
+- The pacing director gives a married lineage player a family aim: far from home, the way home ("Riatan is at home in
+  Sabawbrook, and a while there would do you both good"); near home, a world event in the home town or a neighbour with
+  work. Home is a place to travel to while it is the aim.
+- A person the director holds to is reached at their room, so the hold is let go there and not only when its presses run out.
+- A journey that came to its place isn't offered again after a step on ("You were on your way to home" just after
+  arriving).
+
+Closes #340.
+
+- The pacing director and a job's way no longer take turns between two rooms. Two steps taken in turn are set aside
+  after four steps, not six; the director holds one place until it is reached, and stands down at night (when work and
+  teaching are shut) and while a job is within a day of running out. In 1,000-turn tap-only runs, back-and-forth
+  stretches fell from 10 to 5 across the six destinies; artistry was fulfilled at turn 401 (from 832), wealth at 687
+  (from 907) and power at 959 (not fulfilled before), while renown came at 733 (from 612) and skill took one step fewer.
+
+Toward #221 (an empty camp).
+
+- A captive found with the captors out is a choice instead of a walk away: cut them loose and go now, or, with captors who keep records, go through their things first for the ledger, which takes a while and is cut short if the captors are on their way back.
+
+
+Closes #346.
+
+- Coin, a tool kept for use, or food is never offered as what meets a need: no repair kit for the sick, no merit token for a circuit, no ration pack for a machine. Offered by hand, it is handed back.
+- Accepting takes on the need just stated; if another has come up since, the asker says things have moved on instead of handing over a different job.
+
+
+Closes #345.
+
+- Someone asking for help offers the job as a tap only with time to spare: three times the way there and back, plus the trips for jobs already taken on that run out sooner. A job with time for the way but none to spare says so, and can still be taken on by typing accept.
+
+
+Closes #157.
+
+- A cure job with no cure in hand and no shop seen selling one shows the way to the nearest town you know of where a keeper sells a cure for the sickness. When nobody near does, the person asking says so and the job isn't offered as a tap.
+
+
+Toward #308 (the artistry and renown parts).
+
+- With a full hand of jobs on a journey, keeping on is the only tap; taking a new job instead of one held is said with its cost but never left as the tap when the journey drops out.
+- A job named after someone's name loses its article: "You give up Naidai's parcel to smuggle."
+
+
+Closes #307.
+
+- A trouble below whose way down lies in dangerous ground is set aside for a while and said once, not walked into and led out of again.
+- Below ground with every way on warned of, the way up is said as a way out ("leave it for now"), never "if you go on, go carefully: go up", and the trouble below is set aside for a while.
+
+
+Toward #355 (the quests slips).
+
+- A watch's warning given at the house says it lies right here, not the way to the lair.
+- "You already have N jobs on your hands" counts every job held, as the job list does.
+- A parcel or letter carried for a job that is given up or runs out goes back to the one who gave it, and is never left in the pack to be sold or used as a part.
+
+
+Closes #256.
+
+- The way to a locked door's key goes along the level on the near side of the door, never back to the door itself, and a job's way past the door waits while no key is carried.
+- A key that lies past something you would likely lose to sets the job below aside, says why once, and offers a safe way out.
+
+Closes #349.
+
+- A bounty's quarry that would surely kill the player is told of at the poster but not walked to, and the way goes to
+  one of its kind it is fair to fight, so the step no longer flips between two of them (`QUARRY_FAIR_V`). A job only
+  left to hand in comes before a bounty for the wealth destiny.
+
+Toward #297 and #299.
+
+- With every way from a room one the game warned of, the stroll goes "carefully" only into a room where nothing would
+  likely win (odds of 0.45 or more); with every way like that, it waits (`SAFEST_V`). Round 29 was sent south into a
+  bear's room, then told to step back out, again and again. A flight never runs into a room the game warned of a trap in.
+- On the surface, a cave mouth just come up from no longer sends the player to "the way down you found" next door, which
+  was the same one (`STAIRS_BELOW_V`; round 29 stepped south and north between them twelve times). And keeping on to a
+  journey's town isn't offered once the journey has come to it.
+
+Closes #348.
+
+- Stepping in to face a creature a journey stopped for makes the fight the offer, with its odds ("You have come to face
+  the clockwork hound. You could try: attack clockwork hound (you should win)."), never the way on past it (`FACE_V`).
+
+Toward #301 (an escort whose walk gave up is still left until a walk from elsewhere tries again).
+
+- Someone walking with you to where they are going leads. Their way is offered before courting, a day's work, another
+  job or a sight, and before a job that runs out sooner (`LEAD_V`). Round 29 took on two more jobs and strolled west with
+  an escort to Vehase waiting. In the same run on this branch, the escort is delivered at once.
+
+Toward #301 (a test only).
+
+- `tests/lead50.test.ts` checks that an escort whose way is parked doesn't hold up another job's way. A review of #391
+  found this case at an earlier commit of that PR; the code that merged doesn't have it, and the test keeps it that way.
+
+Closes #353.
+
+- A size-up said earlier in a turn, and said again as it stands now, is not said a second time when it comes out the same
+  as the room's own size-up later in the turn (`SIZE_ONCE_V`). Round 29 said "The goblin looks easy prey for you." twice
+  when a journey stopped for a creature.
+
+Closes #347.
+
+- A journey among the other ways on goes only to a place the player knows now. Looking for those ways can teach a place,
+  and that is put back afterwards, so round 29 offered "travel to risill (a town)" and travel then knew of no Risill. No
+  `travel to` that travel wouldn't find is offered at all (`FOUND_V`, `KNOWN_V`).
+- Of several things alike, the one whose whole name is the words is the one meant (`EXACT_V`), and a sale is offered only
+  by a name the sale finds: "sell rune blade" beside an old and a slender rune blade was refused three times.
+
+Closes #344.
+
+- A journey of 20 rooms or more names the country it went through, besides where it set out and where it ends: "On the
+  way through Corby Fen and Rosden Wood you pass a cave mouth." or "Your way goes through Vareby Downs." No stop and no
+  tap (`ROAD_LOG_V`).
+
+Closes #354.
+
+- Below ground with a job's thing in hand, a step along the level toward the way up says that the way up goes that way
+  ("the way up goes west from here"), so it never reads as a step the wrong way (`UP_WAY_V`). Round 29's checks counted
+  these as wrong ways in four of six runs.
+
+Toward #312 (the small slips in words; two suggestions that pull apart are left for a fix of their own).
+
+- Home is gone to, never "to home" ("come home at last", "on your way home"); "one more job", not "1 more jobs"; "them"
+  for a pair worn ("the goggles and aren't wearing them"); and one of a coin is singular ("a toll of 1 Nelelaeae time
+  credit") (`WORDS50_V`).
+- A nutrient cube, a ration pack, a pie slice, a strip of jerky and a bowl of noodles are counted, never "some pale
+  nutrient cube", for things drawn at 50 or later (`COUNTED_V`).
+
+No journey back and forth (#338; version 50).
+
+- **Journeys** never step straight back into the room they just left; another way on is taken, and with none the trip
+  stops and says so (round 29 walked west and east 72 times between a room and one beside a deadly one).
+- **A journey that comes back to where it set out** is set aside for now and said plainly ("You can't find a way on to
+  Vehase from here, not for now."), never told as a walk.
+
+Purchases change play, part one: what you ride (#351; version 50).
+
+- **A mount or vehicle just bought** is ridden at once: its tap is the turn's own, whatever else the turn offers
+  (round 29's camel was bought as the destiny was fulfilled, the road's step took the turn, and it was never ridden).
+- **A land mount or vehicle of yours here** is offered before a long journey on foot ("Your camel is here, and it is a
+  long way to Vehase.").
+- **The first ride on it** says what it saved ("On foot that would have been 14 rooms of walking...").
+
+Purchases change play, part two: the house (version 50).
+
+- **A house of yours** is a place to sleep and mend: a night in your own bed heals you whole.
+- **Tired** within a journey of it (24 rooms), or **badly hurt** within reach of it (12 rooms), the way there is offered
+  ("Your house in Xazaz is 9 rooms off, and a night in your own bed would mend you.").
+- **The first time you stand in it** is told as a scene, and goes in the journal.
+
+The way back to your grave (#151; version 50).
+
+- **Your grave a few rooms off** (up to 8) with things still in it is offered the way back to, not only on its own square
+  ("Your grave is near, with what you carried in it."), once the place you fell is safe to go back to.
+
+A full hand passes people in trouble (#339; version 50).
+
+- **Journeys** with four jobs or more already taken on don't stop for someone in trouble; stopping only led a player who
+  taps to give up a job for the stranger's (round 29: 46 jobs given up across six runs, against 14).
+- **An asker met with a full hand** is said to be one you could leave for someone else, first; giving up another job for
+  theirs is said with its cost ("abandon ...") but never offered as the tap, and a job taken less than 20 turns ago is
+  never the one named (`LEAVE_IT_V`, `SWAP_WAIT` in systems/quests.ts).
+- **A journey stopped by something deadly** with no way round sets the step into it aside, so no other way-shower taps it.
+
+No stop for what you already carry (version 50).
+
+- **A journey** no longer stops for a find of a kind already carried, a light when you carry one, or a weapon no better
+  than the best you carry (round 29 stopped for six rusty crude blades with one in hand, four lanterns after one was bought).
+- **A way out of a hazard on the surface** keeps to the surface when it can, instead of going down into a cave below
+  (a tapper went down out of the cold, was led up out of the cave, and went down again for 300 turns).
+
+The health line as the turn ends (#160; version 50).
+
+- **A health line said during a turn** (after a sleep or a rest) gives the health as the turn ends, so the mend offer
+  under it never names one more ("Health 14 of 28" and then "health 15 of 28" in round 29).
+
+No journey into a hazard at a sight (#311; version 50).
+
+- **A sight whose room hurts now** (killing wind, bitter cold, radiation) is never the walk offered.
+- **A journey to one** stops short of it on safe ground and says why ("The standing stones of Belanton Barrens is just
+  ahead, but the bitter cold there would hurt you, so you stop short of it."); a trouble's place or a home is still
+  walked into.
+- **At a full hand**, keeping on is offered beside giving a job up only while the journey can still be taken; a journey
+  set aside leaves the choice said but not tapped, so giving a job up is never the only tap (#339).
+
+Journeys that read like journeys (version 50).
+
+- **A long journey** says in one line what it passed, without stopping for any of it: "On the way you pass a cave mouth,
+  a great tree and the streets of Tokrikplex." (towns gone through and sights by the way, at most three).
+
+A sickness that passes on its own says so (#306; version 50).
+
+- **Sick with no cure in reach**, once a day it is said when the sickness should pass, with rest to ease it ("You are
+  sick with the grey cough, and you have no cure for it. It should pass on its own in about 4 days."). A cure carried,
+  sold here or sold in a town near still comes first.
+- **Waking**: the healers never bring a player back somewhere with no way on (a tapper woke in a town ringed by deep water
+  and stood there for the rest of the run).
+
+A torch and the dark (#350; version 50).
+
+- **In the dark** with something to light and a way to light it, lighting it is the first tap.
+- **A torch with nothing to light it** makes a tinderbox the light a shop offers you after dark.
+- **In a town after dark** with no light of your own and no lit street to go on to, the night is waited out there
+  (sleep, or wait), not walked out into and back from (round 29 did it seven times in a one-square town).
+- **A job is never offered your only light** (round 29 gave its only lantern to a repair job, then went dark).
+
 ## Generator v49
 
 Fixes for fun round 28: the pacing director, journeys that stop only for real decisions, tired mounts led on foot, jobs that fit the time
