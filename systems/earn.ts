@@ -48,7 +48,7 @@ import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
 import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
 import { cures, finesOwed, playerIllness } from './society.js';
-import { owedHooks } from './quests.js';
+import { owedHooks, timeLeft } from './quests.js';
 import { NEED_MAX } from '../engine/body.js';
 import { isIn, whereabouts } from '../engine/schedule.js';
 import { opinion } from '../engine/opinion.js';
@@ -528,6 +528,20 @@ function noteCureShop(c: GameContext): void {
   if (i >= 0) list.splice(i, 1);
   if (tags.length) { list.push({ at, town, who: sh.a.name.split(/[ ,]/)[0]!, tags }); if (list.length > CURE_SHOPS) list.shift(); }
 }
+// version 50 (#306): sick with no cure in reach, once a day it is said when the sickness should pass, with rest to ease
+// it (the cure offers above come first when they can be taken: they are sooner)
+dangerHooks.push((c) => {
+  if (c.version < SICK_PASS_V || !c.player.body || beset(c)) return null;
+  const D = playerIllness(c), s = c.player.sick;
+  if (!D || !s) return null;
+  const p = c.player as typeof c.player & { sickTold?: number }, now = c.player.turn ?? 0;
+  if (p.sickTold !== undefined && now - p.sickTold < SICK_TELL) return null;
+  p.sickTold = now;
+  const cmd = 'rest';
+  return { cmd, keep: true, soon: 100_000, say: fill(phraseOf(c, 'sick.pass') ?? 'You are sick with {ill}. It should pass on its own in {left}. You could try: {cmd}.', { ill: theWord(D.word), left: timeLeft(c, s.until), cmd }) };
+});
+/** Version 50 (#306): how often (turns) a sickness with no cure in reach is said to pass. */
+export const SICK_PASS_V = 50, SICK_TELL = 144;
 dangerHooks.push((c) => {
   if (c.version < CURE_V || !c.player.body || beset(c)) return null;
   if (c.version >= CURE_WAY_V) noteCureShop(c);
