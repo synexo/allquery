@@ -1,0 +1,435 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "scenes-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, phase 2 of the tap curator: scenes to play (homecomings, the spouse's want, the rival met) and pressing on.",
+  "entries": [
+    {
+      "id": "onward.offer",
+      "options": [
+        "You could press on, {dir} first."
+      ]
+    },
+    {
+      "id": "scene.home.0",
+      "options": [
+        "{spouse} looks up as you come in. The day has been long here too: the roof wants mending, and someone came asking for you."
+      ]
+    },
+    {
+      "id": "scene.home.1",
+      "options": [
+        "{spouse} is at the table with the accounts spread out, and pushes them aside when you come in."
+      ]
+    },
+    {
+      "id": "scene.home.2",
+      "options": [
+        "The house smells of supper. {spouse} has kept a place for you, and has news to tell."
+      ]
+    },
+    {
+      "id": "scene.home.ask",
+      "options": [
+        "You could sit with {spouse} a while (choose sit), listen to their day (choose listen), or ask after the neighbours (choose neighbours)."
+      ]
+    },
+    {
+      "id": "scene.home.sit",
+      "options": [
+        "You sit with {spouse} until the fire burns low. Neither of you says much; neither of you needs to."
+      ]
+    },
+    {
+      "id": "scene.home.listen",
+      "options": [
+        "{spouse} talks of small things, and you listen. It does you both good."
+      ]
+    },
+    {
+      "id": "scene.home.listen.plots",
+      "options": [
+        "{spouse} wants the town to give the old common to garden plots. {ally} has a say in it, in another town; win them round, then speak in the square here."
+      ]
+    },
+    {
+      "id": "scene.home.listen.feud",
+      "options": [
+        "{spouse} wants an old quarrel with {ally}'s family mended. Go to {ally}'s door, then speak for it in the square here."
+      ]
+    },
+    {
+      "id": "scene.home.listen.mill",
+      "options": [
+        "{spouse} wants a share in the new mill for the household. {ally} holds the other shares; win their word, then put it to the square here."
+      ]
+    },
+    {
+      "id": "scene.home.neighbour",
+      "options": [
+        "{spouse} says {them} could use a hand, and tells you where to find them."
+      ]
+    },
+    {
+      "id": "scene.home.quiet",
+      "options": [
+        "{spouse} says the neighbours are well enough, and nobody needs anything this week."
+      ]
+    },
+    {
+      "id": "scene.want.plots.0",
+      "options": [
+        "{ally} hears you out about the garden plots {spouse} wants, and waits to see what you offer."
+      ]
+    },
+    {
+      "id": "scene.want.plots.1",
+      "options": [
+        "The square is busy. If the plots are to be given, it will be decided here, by whoever speaks well."
+      ]
+    },
+    {
+      "id": "scene.want.plots.2",
+      "options": [
+        "You come home with word of the plots for {spouse}."
+      ]
+    },
+    {
+      "id": "scene.want.feud.0",
+      "options": [
+        "{ally} opens the door warily. The old quarrel between your households is still sore."
+      ]
+    },
+    {
+      "id": "scene.want.feud.1",
+      "options": [
+        "The square is busy. If the quarrel is to be laid down, it should be said here, before everyone."
+      ]
+    },
+    {
+      "id": "scene.want.feud.2",
+      "options": [
+        "You come home with word of the quarrel for {spouse}."
+      ]
+    },
+    {
+      "id": "scene.want.mill.0",
+      "options": [
+        "{ally} holds the other shares in the mill, and listens to what you would put to them."
+      ]
+    },
+    {
+      "id": "scene.want.mill.1",
+      "options": [
+        "The square is busy. The mill's shares will be settled here, by whoever speaks well."
+      ]
+    },
+    {
+      "id": "scene.want.mill.2",
+      "options": [
+        "You come home with word of the mill for {spouse}."
+      ]
+    },
+    {
+      "id": "scene.want.ask.0",
+      "options": [
+        "You could ask them plainly for their word (choose ask), or trade it for a promise of help (choose trade)."
+      ]
+    },
+    {
+      "id": "scene.want.ask.1",
+      "options": [
+        "You could speak plainly (choose plainly), win them with stories (choose stories), or bring a gift of five coin to the square (choose gift)."
+      ]
+    },
+    {
+      "id": "scene.want.ask.2",
+      "options": [
+        "You could tell {spouse} all of it (choose tell), or let it come out quietly over supper (choose quiet)."
+      ]
+    },
+    {
+      "id": "scene.want.ask",
+      "options": [
+        "{ally} gives you their word. One step done."
+      ]
+    },
+    {
+      "id": "scene.want.trade",
+      "options": [
+        "{ally} gives you their word, for a promise of help when they need it. One step done."
+      ]
+    },
+    {
+      "id": "scene.want.owe",
+      "options": [
+        "{ally} has work that wants doing, and you have promised a hand."
+      ]
+    },
+    {
+      "id": "scene.want.no",
+      "options": [
+        "{ally} won't be hurried. Come back another day."
+      ]
+    },
+    {
+      "id": "scene.want.plainly",
+      "options": [
+        "You say your piece plainly, and the square hears you out. It is agreed."
+      ]
+    },
+    {
+      "id": "scene.want.stories",
+      "options": [
+        "You tell it well, and the square laughs in the right places. It is agreed."
+      ]
+    },
+    {
+      "id": "scene.want.gift",
+      "options": [
+        "Five coin for the square's fund settles it. It is agreed."
+      ]
+    },
+    {
+      "id": "scene.want.poor",
+      "options": [
+        "You haven't got five coin to give."
+      ]
+    },
+    {
+      "id": "scene.want.lost",
+      "options": [
+        "The square isn't won today. Try again another day."
+      ]
+    },
+    {
+      "id": "scene.want.tell",
+      "options": [
+        "You tell {spouse} everything, from {ally}'s door to the square. They hold you a long time."
+      ]
+    },
+    {
+      "id": "scene.want.quiet",
+      "options": [
+        "It comes out over supper, a piece at a time. {spouse} keeps smiling at you across the table."
+      ]
+    },
+    {
+      "id": "scene.want.done",
+      "options": [
+        "What {spouse} wanted is done. The household stands taller in the town for it, and the house feels ready for a child."
+      ]
+    },
+    {
+      "id": "scene.want.way.0",
+      "options": [
+        "{spouse} wants {who}'s word for the household."
+      ]
+    },
+    {
+      "id": "scene.want.way.1",
+      "options": [
+        "With {who}'s word won, what {spouse} wants is to be put to the square of home."
+      ]
+    },
+    {
+      "id": "scene.want.way.2",
+      "options": [
+        "It's done in the square; {spouse} is waiting to hear."
+      ]
+    },
+    {
+      "id": "scene.rival.power",
+      "options": [
+        "{who} is holding forth in the square about who deserves the court's ear, and it isn't you."
+      ]
+    },
+    {
+      "id": "scene.rival.skill",
+      "options": [
+        "{who} is showing off their work in the square, and saying nobody round here could do better."
+      ]
+    },
+    {
+      "id": "scene.rival.lineage",
+      "options": [
+        "{who} is in the square, telling anyone who listens that you are never at home."
+      ]
+    },
+    {
+      "id": "scene.rival.wealth",
+      "options": [
+        "{who} is in the square, boasting of a deal that should have been yours."
+      ]
+    },
+    {
+      "id": "scene.rival.renown",
+      "options": [
+        "{who} is in the square, telling your deeds as if they were their own."
+      ]
+    },
+    {
+      "id": "scene.rival.artistry",
+      "options": [
+        "{who} stands before the square's works, saying yours lack a master's hand."
+      ]
+    },
+    {
+      "id": "scene.rival.any",
+      "options": [
+        "{who} is in the square, and has something to say about you."
+      ]
+    },
+    {
+      "id": "scene.rival.ask",
+      "options": [
+        "You could answer {who} before everyone (choose answer), shrug it off (choose shrug), or go and prove them wrong (choose outdo)."
+      ]
+    },
+    {
+      "id": "scene.rival.answered",
+      "options": [
+        "You answer {who} in front of the square. They have no reply, and the people listening think better of you."
+      ]
+    },
+    {
+      "id": "scene.rival.shrugged",
+      "options": [
+        "You let {who} talk. It's only talk."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.power",
+      "options": [
+        "Prove it at court: what the court counts is service to its people."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.skill",
+      "options": [
+        "Prove it at the bench: a better rank in your trade will answer them."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.lineage",
+      "options": [
+        "Prove it at home: the household is what answers them."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.wealth",
+      "options": [
+        "Prove it in coin: a good trade answers them best."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.renown",
+      "options": [
+        "Prove it with a deed worth singing."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.artistry",
+      "options": [
+        "Prove it with your next work."
+      ]
+    },
+    {
+      "id": "scene.rival.outdo.any",
+      "options": [
+        "Prove it in what you do next."
+      ]
+    },
+    {
+      "id": "scene.which",
+      "options": [
+        "Choose one: {list}."
+      ]
+    },
+    {
+      "id": "scene.taken",
+      "options": [
+        "{rival} said they would see to it before you came. You can only wish them luck."
+      ]
+    },
+    {
+      "id": "scene.rivaljob",
+      "options": [
+        "{who} is in the square, looking put out. {rival} took on their trouble before you came by, and from the look of it hasn't made a good job of it."
+      ]
+    },
+    {
+      "id": "scene.rivaljob.ask",
+      "options": [
+        "You could offer {who} a hand anyway (choose help), have words with {rival} about it (choose confront), or leave it be (choose leave)."
+      ]
+    },
+    {
+      "id": "scene.rivaljob.help",
+      "options": [
+        "{who} brightens. \"Next time I'll come to you first,\" they say, and mean it."
+      ]
+    },
+    {
+      "id": "scene.rivaljob.confront",
+      "options": [
+        "You tell {rival} plainly that {who} deserved better. {rival} has no answer, and {who} hears every word."
+      ]
+    },
+    {
+      "id": "scene.rivaljob.leave",
+      "options": [
+        "You leave it be. It's {rival}'s mess to mend."
+      ]
+    },
+    {
+      "id": "scene.quarrel.rival",
+      "options": [
+        "{who} and {other} are at it again in the square, each saying the other is after the same post."
+      ]
+    },
+    {
+      "id": "scene.quarrel.debt",
+      "options": [
+        "{who} and {other} are arguing in the square over money one owes the other."
+      ]
+    },
+    {
+      "id": "scene.quarrel.envy",
+      "options": [
+        "{who} and {other} are bickering in the square; one has what the other wants, and neither will say so."
+      ]
+    },
+    {
+      "id": "scene.quarrel.ask",
+      "options": [
+        "You could take {who}'s side (choose {who}), take {other}'s (choose {other}), or try to make peace (choose peace)."
+      ]
+    },
+    {
+      "id": "scene.quarrel.mended",
+      "options": [
+        "It takes a while, but {who} and {other} shake on it in the end. The square is quieter for it, and both think better of you."
+      ]
+    },
+    {
+      "id": "scene.quarrel.worse",
+      "options": [
+        "Your words only stir it up. {who} and {other} go off in opposite directions, both cross with you."
+      ]
+    },
+    {
+      "id": "scene.quarrel.side",
+      "options": [
+        "You side with {who}. {who} is grateful; {other} won't forget it soon."
+      ]
+    },
+    {
+      "id": "scene.court.way",
+      "options": [
+        "{who} will be wondering whether you mean to call today."
+      ]
+    }
+  ]
+}

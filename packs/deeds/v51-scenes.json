@@ -1,0 +1,27 @@
+{
+  "pack": "deed-scenes",
+  "kind": "deeds",
+  "since": 51,
+  "description": "Version 51, phase 2: what a household's want carried through is told as.",
+  "entries": [
+    {
+      "id": "kin",
+      "values": {
+        "loyalty": 1
+      },
+      "spreads": true,
+      "verbs": [
+        "stood by",
+        "spoke up for",
+        "did right by",
+        "carried the hopes of"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} before the whole square",
+        "{what} and the household both",
+        "the whole town"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 208 entries. [All kinds](README.md).
+Kind `paraphrases`: 210 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,8 @@ Kind `paraphrases`: 208 entries. [All kinds](README.md).
 | `packs/paraphrases/v5-people.json` | v5 | 12 | Paraphrases for the verbs of people (version 5). |
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
 | `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
+| `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
+| `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
 | `packs/paraphrases/v6-aging.json` | v6 | 1 | Paraphrases for aging (version 6). |
 | `packs/paraphrases/v6-bonds.json` | v6 | 4 | Paraphrases for breeding, summons and constructs (version 6). |
 | `packs/paraphrases/v6-finance.json` | v6 | 6 | Paraphrases for the verbs of banks and black markets (version 6). |
@@ -93,6 +95,7 @@ Kind `paraphrases`: 208 entries. [All kinds](README.md).
 | [canvass](paraphrases.md#canvass) |  | v51 |
 | [carve](paraphrases.md#carve) |  | v4 |
 | [cast](paraphrases.md#cast) |  | v5 |
+| [choose](paraphrases.md#choose) |  | v51 |
 | [claim](paraphrases.md#claim) |  | v5 |
 | [climb](paraphrases.md#climb) |  | v4 |
 | [close](paraphrases.md#close) |  | v4 |
@@ -187,6 +190,7 @@ Kind `paraphrases`: 208 entries. [All kinds](README.md).
 | [name](paraphrases.md#name) |  | v4 |
 | [news](paraphrases.md#news) |  | v4 |
 | [offer](paraphrases.md#offer) |  | v5 |
+| [onward](paraphrases.md#onward) |  | v51 |
 | [open](paraphrases.md#open) |  | v4 |
 | [pay](paraphrases.md#pay) |  | v4 |
 | [petition](paraphrases.md#petition) |  | v7 |
@@ -541,6 +545,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5.json`).
 
 - **verb**: [cast](verbs.md#cast)
 - **phrases**: cast a spell, channel flame dart at the {creature}, use magic on the {creature}, channel my power, cast a spell on the {creature}, spellcast at the {thing}
+
+<a id="choose"></a>
+
+### choose
+
+Since v51. Pack **scenes-v51** (`packs/paraphrases/v51-scenes.json`).
+
+- **verb**: [choose](verbs.md#choose)
+- **phrases**: I will answer it that way, pick that answer, go with that one, make that choice, that is what I will do
 
 <a id="claim"></a>
 
@@ -1387,6 +1400,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5.json`).
 
 - **verb**: [offer](verbs.md#offer)
 - **phrases**: sacrifice the {thing}, make an offering of the {thing}, leave an offering of the {thing}, offer up the {thing} to the gods, make an offering at the shrine
+
+<a id="onward"></a>
+
+### onward
+
+Since v51. Pack **onward-v51** (`packs/paraphrases/v51-onward.json`).
+
+- **verb**: [onward](verbs.md#onward)
+- **phrases**: keep walking that way, carry on along the way, head on until something turns up, walk on for a while, go on until there is something to see
 
 <a id="open"></a>
 

@@ -10,6 +10,7 @@ import { NEAR_STEP_V, STEP_NEAR, roamHooks } from '../engine/next.js';
 import { CIRCUIT_REACH, CIRCUIT_TOWNS, CAST_SIZE, CIRCUIT_V, circuitOf, inCircuit, workInCircuit, WORK_HOLD } from '../systems/circuit.js';
 import { ACTS, ACTS_V, actNow, CANVASS_MAX, nightsHome } from '../systems/acts.js';
 import { soonerHooks } from '../systems/household.js';
+import { scenesPlayed } from '../systems/scenes.js';
 import { playDestiny } from '../tools/destiny.js';
 import type { GameContext } from '../engine/game.js';
 import type { Line } from '../engine/systems.js';
@@ -204,19 +205,52 @@ describe('version 51: destinies as acts', () => {
     const o = roamHooks.map((h) => h(c)).find(Boolean);
     expect(o?.cmd).toMatch(/^travel to /);
   });
-  it('a command is taught twice at most, and a trip to a home town names who waits there', () => {
+  it('with no other second option the second tap is a lesson, unused commands first; a trip home names who waits', () => {
     const { game } = newGame('playtest');
-    let cmd = 'look';
-    const seen: Record<string, number> = {};
+    let cmd = 'look', single = 0, turns = 0;
+    const lessons: string[] = [];
     for (let i = 0; i < 200; i++) {
       const r = game.command(cmd);
       const w = (r.lines as Line[]).filter((l) => l.opts?.length);
-      for (const o of w.at(-1)?.opts?.slice(1) ?? []) if (/^(?:journal|recipes|time|news)$/.test(o)) seen[o] = (seen[o] ?? 0) + 1;
-      cmd = w.length ? w.at(-1)!.opts![0]! : 'look';
+      const opts = w.at(-1)?.opts ?? [];
+      turns++;
+      if (opts.length < 2) single++;
+      for (const o of opts.slice(1)) if (/^(?:journal|recipes|time|news|map|status|quests|inventory|standing|laws|help)$/.test(o) && !lessons.includes(o)) lessons.push(o);
+      cmd = opts[0] ?? 'look';
     }
-    for (const n of Object.values(seen)) expect(n).toBeLessThanOrEqual(2);
+    // (a tip or a danger may stand alone; nearly every other turn has two)
+    expect(single / turns).toBeLessThan(0.1);
+    expect(lessons.length).toBeGreaterThanOrEqual(3);
     const c = (game as unknown as { ctx: GameContext }).ctx;
     const o = roamHooks.map((h) => h(c)).find(Boolean);
     if (o) expect(o.say).toMatch(/hasn't seen you today|has work that wants doing/);
   });
+  it('a lone step is pressing on, which walks on in one tap until there is something to do', () => {
+    const { game } = newGame('playtest');
+    const c = (game as unknown as { ctx: GameContext }).ctx;
+    let cmd = 'look', pressed = 0, far = 0;
+    for (let i = 0; i < 150; i++) {
+      const before = c.pos();
+      const r = game.command(cmd);
+      if (cmd === 'press on') { pressed++; expect(String((r.lines as Line[])[0]?.s)).toMatch(/^You press on|^There is nowhere/); far = Math.max(far, Math.abs(c.pos()[0] - before[0]) + Math.abs(c.pos()[1] - before[1])); }
+      const w = (r.lines as Line[]).filter((l) => l.opts?.length);
+      cmd = w.at(-1)?.opts?.[0] ?? 'look';
+    }
+    expect(pressed).toBeGreaterThan(0);
+    expect(far).toBeGreaterThan(1);
+  }, 300_000);
+  it('scenes play in tap play: setups with answers, and each answer changes something', () => {
+    const { game } = newGame('playtest');
+    const c = (game as unknown as { ctx: GameContext }).ctx;
+    let cmd = 'look', offered = 0;
+    for (let i = 0; i < 300; i++) {
+      const r = game.command(cmd);
+      const w = (r.lines as Line[]).filter((l) => l.opts?.length);
+      const opts = w.at(-1)?.opts ?? [];
+      if (opts.every((o) => /^choose /.test(o)) && opts.length >= 2) offered++;
+      cmd = opts[0] ?? 'look';
+    }
+    expect(offered).toBeGreaterThan(2);
+    expect(scenesPlayed(c)).toBeGreaterThan(2);
+  }, 300_000);
 });

@@ -69,7 +69,7 @@ describe('version 32 (review round 8)', () => {
         const sug = r.lines.find((l) => l.t === 'suggest');
         if (!sug || !/takes on hands by the day/.test(sug.s)) continue;
         told++;
-        expect(sug.opts?.[0]).toMatch(/^go (?:north|south|east|west)$/);
+        expect(sug.opts?.[0]).toMatch(/^(?:go (?:north|south|east|west)|press on)$/);
       }
     }
     expect(told).toBeGreaterThan(0);

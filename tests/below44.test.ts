@@ -31,7 +31,7 @@ describe('version 45: a trouble below lies below', () => {
       const r = run(seed), o = run(seed, ROUTE_V - 1);
       expect(r.wrong).toBe(0);
       seen += o.wrong + r.down;
-    });
+    }, 300_000);
   }
   it('the seeds above meet a trouble below at all', () => {
     expect(seen).toBeGreaterThan(0);

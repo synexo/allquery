@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "onward-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do.",
+  "entries": [
+    {
+      "id": "onward",
+      "words": ["press on", "push on", "onward", "walk on"],
+      "args": "none",
+      "help": "press on (take the way the game shows, step after step, until there is something to do or see)"
+    }
+  ]
+}

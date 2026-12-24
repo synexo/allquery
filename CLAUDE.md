@@ -1599,6 +1599,21 @@ Read it all before changing anything. When you learn something the next session 
 - **Measure** with `npm run playtest -- --turns 300 --only <two destinies>` and count single-tap turns, real choices and
   moving turns (round 30: 70%, 12%, 50%).
 
+## How the world works (generator v51: tap play, phase 2)
+
+- **Lessons always** (`ALWAYS_V` in engine/curator.ts): with no other viable second option, the second tap is a lesson in a
+  command (`TEACH`), fit to the moment, unused commands first. Never fill it with another step.
+- **Press on** (systems/onward.ts, verb `onward`): a lone step offered outside a danger, a fight, a tip or a choice at a
+  creature becomes `press on` (`pressOn`, after the lines are mended). It takes the step a turn would offer (`nextStep`,
+  worked out `untouched` and without the curator: `probing`), up to `ONWARD_STEPS`, stopping for anything said on the way,
+  a foe, a room already passed or an offer that isn't a step. It plans nothing of its own.
+- **Scenes** (systems/scenes.ts, verb `choose`): a scene is a setup from the world's own parts and two or three `choose`
+  taps whose outcomes change something (`like`, a night counted, a want's step, an aim, a deed). Shown by `present` where the
+  player stands; one of each kind a day or a town gap. A new scene must have answers with different outcomes, never only words.
+- **The rival acts** (`rivalPlan`, pure by seed and day): about one day in two the rival takes on one of the cast's needs,
+  read through `takenHooks`/`takenWords` (systems/quests.ts), so it isn't offered and its asker says so. The rival is never a
+  foe and nothing here touches a creature (Nemesis rules).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1921,7 +1936,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A way in that lies in a hazard, or a level ringed by warnings, sets a trouble below aside (version 50) | `tests/ringed50.test.ts` | you change how a trouble below is led to, or what the warned way says |
 | Small slips in jobs: a watch warned at its house, the job count, a parcel sent back (version 50) | `tests/slips50.test.ts` | you change what happens to a job's carried thing when it ends, or how jobs are counted or warned |
 | The way to a locked door's key keeps to its side, and a guarded key sets the job aside (version 50) | `tests/keyway50.test.ts` | you change how a key or a locked door below is led to |
-| The tap curator: two taps a turn, stakes first, the home circuit, acts, canvassing, the next road (version 51) | `tests/curator51.test.ts` | you change what a tapper is offered, the circuit, an act or a destiny's road |
+| The tap curator: two taps a turn, stakes first, the home circuit, acts, canvassing, the next road, press on, scenes, the rival's doings (version 51) | `tests/curator51.test.ts` | you change what a tapper is offered, the circuit, an act, a scene or a destiny's road |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

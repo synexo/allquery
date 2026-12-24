@@ -15,9 +15,11 @@ describe('version 47: a step that turns aside says so', () => {
     const out: Line[] = [{ t: 'suggest', s: 'You are badly hurt. Naenmi is to the north. You could try: go west.', opts: ['go west'] }];
     offerNext(c, null, out);
     // (version 51: the curator may add a second option after it)
-    expect(String(out[0]!.s).startsWith('You are badly hurt. Naenmi is to the north, but the way there goes west from here. You could try: go west.')).toBe(true);
+    // (from version 51 the step is pressing on, its way named in the words)
+    const plain = (l: Line) => String(l.s).replace('press on (west first)', 'go west');
+    expect(plain(out[0]!).startsWith('You are badly hurt. Naenmi is to the north, but the way there goes west from here. You could try: go west.')).toBe(true);
     const diag: Line[] = [{ t: 'suggest', s: 'Naenmi is to the northwest. You could try: go west.', opts: ['go west'] }];
     offerNext(c, null, diag);
-    expect(String(diag[0]!.s).startsWith('Naenmi is to the northwest. You could try: go west.')).toBe(true);
+    expect(plain(diag[0]!).startsWith('Naenmi is to the northwest. You could try: go west.')).toBe(true);
   });
 });

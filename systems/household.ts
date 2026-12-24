@@ -39,7 +39,7 @@ export const WOO_DAYS = 3, MARRY_OPINION = 15, WOO_LIKE = 5;
 /** Days from the wedding to the first child, between children, the most children, and days for a child to come of age. */
 /** Days a later system brings a child sooner by (version 51: nights spent at home, systems/acts.ts). Must only read. */
 export const soonerHooks: Array<(c: GameContext) => number> = [];
-const sooner = (c: GameContext): number => Math.max(0, ...soonerHooks.map((h) => h(c)));
+const sooner = (c: GameContext): number => Math.min(CHILD_DAYS - 1, soonerHooks.reduce((t, h) => t + Math.max(0, h(c)), 0));
 export const CHILD_DAYS = 6, CHILD_GAP = 12, CHILD_MOST = 3, GROW_DAYS = 14;
 /** The chance a town has a foundling looking for a home this season. */
 export const FOUNDLING_CHANCE = 0.35;

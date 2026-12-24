@@ -442,6 +442,8 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   if (n.met) return n.N.type === 'lost-animal' ? [{ t: 'dim', s: a.name + ' seems easier this week.' }] : pointTo(c, a);
   if (n.failed || c.clock.now() >= n.ends) return [{ t: 'npc', s: a.name + ': "' + fillNeed(c, n.N.fail, n) + '"' }];
   if (mine(c).some((q) => q.id === questId(n))) return [];
+  // version 51 (phase 2): taken on by someone else (the rival): said, and nothing to accept
+  if (c.version >= TAKEN_V) { const by = takenBy(c, a, n); if (by) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: by }]; }
   // version 44: the same job as one already taken on (or done this week) for a neighbour: say so, and offer nothing
   const same = sameJob(c, a, n);
   if (same) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }) }];
@@ -655,6 +657,27 @@ export function takeableNeed(c: GameContext, a: Actor): Need | null {
   const now = c.clock.now();
   const n = a.person ? needOf(c, a, now) : null;
   if (!n || n.met || n.failed || now >= n.ends || mine(c).some((q) => q.id === questId(n)) || sameJob(c, a, n) || farFromAnchor(c, n)) return null;
+  if (c.version >= TAKEN_V && takenHooks.some((h) => h(c, a, n))) return null;
+  return n;
+}
+/** Version 51 (phase 2): someone else has taken this need on (systems/scenes.ts: the rival, on a day of theirs). A hook
+ * must be pure: the same for every reader, from the seed and the day. */
+export const takenHooks: ((c: GameContext, a: Actor, n: Need) => boolean)[] = [];
+export const TAKEN_V = 51;
+/** Who took it on, in words, if anyone did (the first hook's own words for it). */
+export const takenWords: ((c: GameContext, a: Actor, n: Need) => string | undefined)[] = [];
+function takenBy(c: GameContext, a: Actor, n: Need): string | undefined {
+  for (const h of takenWords) { const w = h(c, a, n); if (w) return w; }
+  return undefined;
+}
+
+/** Version 51 (phase 2): a need someone would be offered the `accept` tap for now (takeable, with time for it, and a cure
+ * to be had for a cure job): the only kind worth walking someone to. Reads only. */
+export function offeredNeed(c: GameContext, a: Actor): Need | null {
+  const n = takeableNeed(c, a);
+  if (!n || c.version < FIT_JOB_V) return n;
+  if (!jobFits(c, n).fits) return null;
+  if (c.version >= CURE_TOWN_V && n.N.type === 'cure' && !cureFound(c, n)) return null;
   return n;
 }
 
@@ -986,6 +1009,7 @@ function accept(c: GameContext): Line[] {
   // stated; talking again tells the new one)
   if (st && st[0] === a.id && (c.player.turn ?? 0) - st[3] <= STATED_TURNS && (!n || n.N.id !== st[1] || n.epoch !== st[2])) return say(phraseOf(c, 'match.past', { who: a.name.split(/[ ,]/)[0]! }));
   if (!n || n.met || n.failed || c.clock.now() >= n.ends) return say(a.name + ' has nothing for you just now.');
+  if (c.version >= TAKEN_V) { const by = takenBy(c, a, n); if (by) return say(by); }
   const id = questId(n);
   if (mine(c).some((q) => q.id === id)) return say('You already said you would.');
   const same = sameJob(c, a, n);
