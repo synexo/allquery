@@ -9,3 +9,6 @@ Closes nothing by number: the tap curator (docs/tap-curator.md), one holistic ch
   told in the rival's name, a costly choice and an offer of its own; a new act opens as one ends. Power's campaign adds
   `canvass` (a point at the count for each town of the realm spoken in). Nights at home bring lineage's child sooner.
   A fulfilled destiny ends on a choice of the next road, from two taps.
+- Tap play holds the way to one of the home country's people with work until they are reached, rather than the nearest
+  each turn (it flipped between two towns). A place too far for one journey is no longer stepped toward room by room as
+  filler: a journey to the home town stood in longest ago comes first, and only somewhere within six rooms is stepped to.

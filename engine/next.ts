@@ -852,7 +852,7 @@ function towardSomewhere(c: GameContext): Offer | null {
     || (e.type === 'settlement' && !!c.world.places.settlementAt(e.x, e.y)?.s.cells.some((k) => seen[k + ',0']));
   const gave = (c.player.gaveUp ??= []), trail = c.player.trail ?? [];
   const D: Record<string, [number, number]> = { north: [0, 1], south: [0, -1], east: [1, 0], west: [-1, 0] };
-  const scan = (strict: boolean, walkOnly = false): Offer | null => {
+  const scan = (strict: boolean, walkOnly = false, stepMax = Infinity): Offer | null => {
     for (const e of c.world.places.near(x, y, TOWARD_RAD)) {
       if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id) || !inside(e)) continue;
       // version 44 (issue #85): in the middle game a sight is first worth the walk only with someone there
@@ -873,7 +873,7 @@ function towardSomewhere(c: GameContext): Offer | null {
         return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: dir, cmd })) : undefined };
       }
       // (version 44: a journey somewhere is taken before a step toward somewhere too far for one)
-      if (walkOnly) continue;
+      if (walkOnly || e.d > stepMax) continue;
       const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
       // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
       const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
@@ -902,8 +902,19 @@ function towardSomewhere(c: GameContext): Offer | null {
     return null;
   };
   // (sights with no one there come after a town with people, and before wandering)
+  // version 51: a place too far for one journey isn't stepped toward room by room (round 30's tappers spent a third of
+  // their turns so); a town of the home country is travelled to instead, and only somewhere near is stepped to
+  if (c.version >= NEAR_STEP_V && middle(c)) {
+    const roam = (): Offer | null => { for (const h of roamHooks) { const o = h(c); if (o && acceptable(c, o)) return o; } return null; };
+    return scan(true, true) ?? people() ?? scan(false, true) ?? roam() ?? scan(true, false, STEP_NEAR) ?? scan(false, false, STEP_NEAR);
+  }
   return middle(c) ? scan(true, true) ?? people() ?? scan(false, true) ?? scan(true) ?? scan(false) : scan(false);
 }
+/** Version 51: filler steps go only toward places this near; beyond, a journey (`roamHooks`) or a wander. */
+export const NEAR_STEP_V = 51, STEP_NEAR = 6;
+/** Version 51: a journey somewhere worth going when nothing walkable is near (systems/circuit.ts: a town of the home
+ * country). Must only read. */
+export const roamHooks: Array<(c: GameContext) => Offer | null> = [];
 
 /** Version 35: an offer to head for a place the player wants to reach (a town, a court): travel there when a walk sets off
  * toward it, else a step its way. Used by systems that steer toward a goal (systems/destiny.ts). Reads only. */

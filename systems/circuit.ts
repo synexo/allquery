@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { placeHooks, timelessTurn } from '../engine/game.js';
-import { insideHooks, nextHooks, poolHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
+import { insideHooks, nextHooks, poolHooks, roamHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -63,6 +63,8 @@ export interface Circuit {
   met?: Record<string, number>;
   /** The turn the last expedition out of the home country began, and the job it was for. */
   expedition?: [number, string];
+  /** The one of the cast with work the way is being shown to, and since when (kept till reached, so the way holds). */
+  work?: [string, number];
 }
 
 const phrase = (c: GameContext, id: string, f: Record<string, string> = {}) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
@@ -122,7 +124,7 @@ export function inCircuit(c: GameContext, x: number, y: number, rim = 0): boolea
   return !C || (x >= C.box[0] - rim && x <= C.box[2] + rim && y >= C.box[1] - rim && y <= C.box[3] + rim);
 }
 /** Sights a little way past the home country may still be walked to when it has nothing else to offer. */
-export const SIGHT_RIM = 16;
+export const SIGHT_RIM = 16, WORK_HOLD = 80;
 const townAt = (C: Circuit, c: GameContext, x: number, y: number) => { const s = c.world.places.settlementAt(x, y)?.s; return s ? C.towns.find((t) => t.id === s.id) : undefined; };
 const dist = (ax: number, ay: number, bx: number, by: number) => Math.max(Math.abs(ax - bx), Math.abs(ay - by));
 const first = (a: Actor) => a.name.split(/[ ,]/)[0]!;
@@ -132,20 +134,22 @@ const travel = (c: GameContext, t: CircuitTown) => {
 };
 
 /** Someone of the home country with work the player could take on, nearest first (the cast first). Reads only. */
-export function workInCircuit(c: GameContext): { a: Actor; town: CircuitTown; d: number } | null {
+export function workInCircuit(c: GameContext, fresh = false): { a: Actor; town: CircuitTown; d: number } | null {
   const C = circuitOf(c);
   if (!C || c.pos()[2] !== 0 || (c.player.quests ?? []).filter((q) => q.state === 'open').length >= HANDS) return null;
   const [x, y] = c.pos();
-  let best: { a: Actor; town: CircuitTown; d: number } | null = null;
-  for (const id of C.cast) {
+  const one = (id: string): { a: Actor; town: CircuitTown; d: number } | null => {
     const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
     const a = c.world.room(at[0], at[1], 0).actor;
-    if (!a || a.id !== id || a.id === c.actorHere()?.id) continue;
-    if (!isIn(c.registry, a, c.phase(), c.world.room(at[0], at[1], 0).v, c.version) || !takeableNeed(c, a)) continue;
+    if (!a || a.id !== id || a.id === c.actorHere()?.id) return null;
+    if (!isIn(c.registry, a, c.phase(), c.world.room(at[0], at[1], 0).v, c.version) || !takeableNeed(c, a)) return null;
     const town = townAt(C, c, at[0], at[1]) ?? C.towns.reduce((p, q) => (dist(q.x, q.y, at[0], at[1]) < dist(p.x, p.y, at[0], at[1]) ? q : p));
-    const d = dist(x, y, at[0], at[1]);
-    if (!best || d < best.d) best = { a, town, d };
-  }
+    return { a, town, d: dist(x, y, at[0], at[1]) };
+  };
+  // (the one the way is already being shown to, while they still want help: nearest-first flipped between two towns)
+  if (!fresh && C.work) { const w = one(C.work[0]); if (w) return w; }
+  let best: { a: Actor; town: CircuitTown; d: number } | null = null;
+  for (const id of C.cast) { const w = one(id); if (w && (!best || w.d < best.d)) best = w; }
   return best;
 }
 
@@ -182,6 +186,21 @@ function nextTown(c: GameContext): Offer | null {
   }
   return null;
 }
+
+/** With nothing near worth a step: a journey to the town of the home country stood in longest ago (any while since). */
+function roamTown(c: GameContext): Offer | null {
+  const C = circuitOf(c);
+  if (!C || c.pos()[2] !== 0) return null;
+  const [x, y] = c.pos(), here = townAt(C, c, x, y);
+  const cands = C.towns.filter((t) => t.id !== here?.id && dist(x, y, t.x, t.y) >= 3)
+    .sort((a, b) => (C.visits[a.id] ?? -1e9) - (C.visits[b.id] ?? -1e9) || dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y));
+  for (const t of cands) {
+    const cmd = travel(c, t);
+    if (cmd) return { cmd, about: 'set:' + t.id, to: t.name, say: phrase(c, 'circuit.again', { town: t.name, dir: compass(t.x - x, t.y - y) }) + ' You could try: ' + cmd + '.' };
+  }
+  return null;
+}
+roamHooks.push((c) => roamTown(c));
 
 /** Outside the home country, with nothing to do here: the way back to its nearest town. Reads only. */
 function wayBack(c: GameContext): Offer | null {
@@ -263,6 +282,11 @@ export const circuitSystem: System = {
     if (!C) return out;
     const [x, y, z] = c.pos();
     if (z === 0) { const t = townAt(C, c, x, y); if (t) C.visits[t.id] = c.player.turn ?? 0; }
+    // the one with work the way is shown to is kept until reached, or for WORK_HOLD turns
+    const t0 = c.player.turn ?? 0;
+    if (C.work && (c.actorHere()?.id === C.work[0] || t0 - C.work[1] >= WORK_HOLD)) C.work = undefined;
+    const held = C.work ? workInCircuit(c) : null;
+    if (!C.work || held?.a.id !== C.work[0]) { const w = workInCircuit(c, true); C.work = w ? [w.a.id, t0] : undefined; }
     // a word with one of the cast is remembered for the day
     const a = c.actorHere(), lastCmd = (c.player.recent ?? []).slice(-1)[0] ?? '';
     if (a && C.cast.includes(a.id) && /^(?:talk|ask|accept|give)\b/.test(lastCmd)) (C.met ??= {})[a.id] = Math.floor(worldDay(c.clock.now()));
