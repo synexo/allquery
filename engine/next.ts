@@ -326,6 +326,8 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   const tap = [...out].reverse().find((l) => l.t === 'suggest' && l.opts?.length)?.opts?.[0], to = tap ? stepInto(c, tap) : undefined;
   if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
 }
+/** Version 50 (#350): after dark with no light, in a town with no lit street to go on to, the stroll stays. */
+export const STAY_LIT_V = 50;
 /** Version 50: a tap set as the turn's own (`player.tapFirst`) is the turn's tap. */
 export const FIRST_TAP_V = 50;
 /** Version 49 (#319): the director's turn. When an aim hook names an aim the run has drifted from, and the turn offers
@@ -646,6 +648,12 @@ function pick(c: GameContext, last: Intent | null): Offer | null {
   const ok = (o: Offer | null | undefined): o is Offer => acceptable(c, o);
   const d = danger(c, last);
   if (d) return d;
+  // version 50 (#350): in the dark with something to light and a way to light it, lighting it comes first
+  if (c.version >= STAY_LIT_V && c.lightHere() === 'dark') {
+    const inv = c.inventory();
+    const lamp = inv.find((o) => (o.tags.includes('light-source') || o.tags.includes('torch')) && !o.tags.includes('fire') && !o.tags.includes('lit'));
+    if (lamp && inv.some((o) => o.tags.includes('fire-starter') || o.tags.includes('fire')) && ok({ cmd: 'light ' + call(c, lamp), keep: true })) return { cmd: 'light ' + call(c, lamp), keep: true };
+  }
   // below ground in the dark with nothing to light: back the way you came, toward daylight
   if (c.pos()[2] < 0 && c.lightHere() === 'dark') {
     const back = backWay(c);
@@ -992,6 +1000,12 @@ export function wander(c: GameContext): Offer | null {
   // version 48 (#255): every way left is one the game warned of (a trap's sign, a hazard, something that would likely
   // win): not a stroll into it. Hurt, rest here; else wait for the way to clear; and if neither will do, the step is
   // offered saying what it walks into (round 27: at 8 of 22 health, a stroll tap led into a signed steam jet)
+  // version 50 (#350): in a town after dark with no light of your own and no lit street to go on to, the night is
+  // waited out here (round 29 stepped out of a one-square town into the dark and was brought back seven times), before any way out into the dark (warned of or not) is offered
+  if (c.version >= STAY_LIT_V && z === 0 && c.world.room(x, y, z).settlement && c.lightHere(true) === 'dark' && !open.some((d) => { const t = ex[d]!.to!; return t[2] === 0 && !!c.world.room(t[0], t[1], 0).settlement; })) {
+    const cmd = (c.player.body?.fatigue ?? 0) >= 25 ? 'sleep' : 'wait';
+    return { cmd, keep: true, say: fill(phrase(c, 'next.night.stay') ?? 'The way on is dark, and you have no light. You could try: {cmd}.', { cmd }) };
+  }
   const warned = (d: string) => { const t = ex[d]!.to!; return !!c.player.signs?.[t.join(',')] || !!c.calendar.hazardAt(t[0], t[1], t[2]) || unsafe(c, t as [number, number, number]); };
   if (c.version >= SIGNED_V && open.every(warned)) {
     const hurt = (c.player.body?.hp ?? 1) * 2 <= limits(c).hp, cmd = hurt ? 'rest' : 'wait';
