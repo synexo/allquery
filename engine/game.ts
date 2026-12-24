@@ -34,6 +34,8 @@ import { bodyOf, hueOf, HUE_V, STAGE_V, type Art4 } from './art/scene.js';
 import { MOTIF_V } from './art/motifs.js';
 
 /** Version 30: room words that can't hold here now are left out; a covered sky shows no stars (packs/text/fit-v30.json). */
+/** Version 50 (#160): a health line said during a turn is brought up to date when the turn ends. */
+export const HEALTH_NOW_V = 50;
 export const FIT_V = 30;
 /** Version 31: in the dark the picture in words names nothing the eyes can't see. */
 export const DARK_ALT_V = 31;
@@ -948,6 +950,12 @@ export function createGame(save: Save, opts: GameOptions) {
       // a tick can lower the most the body holds (a curse, thirst, a fading power): keep hp, stamina and focus within it
       if (version >= 3 && !TIMELESS.has(p.verb)) clampBody(ctx);
       out = out.concat(fireEvents());
+      // version 50 (#160): a health line said before the ticks (after a rest) says the health as the turn ends, so the
+      // mend offer below it never names one more
+      if (version >= HEALTH_NOW_V && player.body) for (const l of out) if (l.t === 'dim' && typeof l.s === 'string' && /^Health \d+ of \d+/.test(l.s)) {
+        const m = limits(ctx).hp, h = player.body.hp;
+        l.s = l.s.replace(/^Health \d+ of \d+(, whole again)?/, 'Health ' + h + ' of ' + m + (h >= m ? ', whole again' : ''));
+      }
       // harm is always followed by where it leaves you, so a trap or a bite is never only a sentence
       const hp1 = player.body?.hp;
       if (hp0 !== undefined && hp1 !== undefined && hp1 < hp0 && hp1 > 0 && !out.some((l) => /\bHealth \d+ of \d+/.test(l.s))) out.push({ t: 'dim', s: 'Health ' + hp1 + ' of ' + limits(ctx).hp + (hp1 * 4 <= limits(ctx).hp ? '. You are badly hurt: rest, eat or find healing.' : '.') });
