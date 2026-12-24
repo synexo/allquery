@@ -345,6 +345,8 @@ export function direct(c: GameContext, out: Line[]): boolean {
   for (const h of aimHooks) {
     const o = h(c);
     if (!acceptable(c, o)) continue;
+    // (version 50: never the journey just taken, kept or not: the journey's own stop or way on is the turn's offer)
+    if (c.version >= SAFEST_V && /^travel /.test(o.cmd) && (c.player.recent ?? []).slice(-1)[0] === o.cmd) continue;
     for (let i = out.length - 1; i >= 0; i--) {
       const l = out[i]!;
       if (!l.opts?.length) continue;
@@ -387,6 +389,9 @@ function dropFailed(c: GameContext, out: Line[]): void {
     if (!l.opts?.length) continue;
     const keep = l.opts.filter((o) => { const to = stepInto(c, o); return !failed(c, o) && !shutStep(c, o) && !halts(c, o) && !(to && unsafe(c, to, DEADLY)) && !intoRound(c, o); });
     if (keep.length === l.opts.length) continue;
+    // (version 50: a line left with only the journey just taken has nothing new to offer: round33's tapper was offered
+    // "travel to phaliia" straight after it, once the step beside it was taken off)
+    if (c.version >= SAFEST_V && keep.length === 1 && /^travel /.test(keep[0]!) && (c.player.recent ?? []).slice(-1)[0] === keep[0]) keep.length = 0;
     if (keep.length) {
       // the sentence said the taps taken off too: say just the one left
       if (l.t === 'suggest' && typeof l.s === 'string' && keep.length === 1) { const to = /, toward ([^,.]+)/.exec(l.s)?.[1]; l.s = fill(phrase(c, 'next.try') ?? 'You could try: {cmd}.', { cmd: keep[0]! + (to && !(c.version >= MENU_V && keep[0]!.toLowerCase().includes(to.toLowerCase())) ? ', toward ' + to : '') }); }

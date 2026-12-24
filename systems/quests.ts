@@ -680,8 +680,7 @@ function questAim(c: GameContext): { q: QuestRecord; escort: boolean; at: string
   // is shown or offered (round 22 stepped between the house and the next room 33 times while another job pulled away)
   if (c.version >= WATCHED_V && open.some((r) => r.type === 'guard' && r.home === c.key() && (r.progress ?? 0) < (r.turns ?? 30))) return null;
   if (c.version >= DEADLINE_V) {
-    // (version 50, #301: someone walking with you comes straight after a hand-in)
-    const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : c.version >= LEAD_V && r.type === 'escort' && r.following ? 0.5 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
+    const rank = (r: QuestRecord) => (backHome(c, r) ? 0 : dropped(c, r) ? 1 : r.warned ? 2 : 3);
     // version 48 (#253): among jobs about to run out, the nearest first, as the warning names it (round 27 named
     // Vaenalaesae's job as nearest and tapped the way to Wetelan's, far off the other way, until all four ran out)
     const [px, py] = xyz(c.key()), far = (r: QuestRecord) => { const [tx, ty] = xyz(aimFor(c, r)?.at ?? r.target ?? r.home); return Math.max(Math.abs(tx - px), Math.abs(ty - py)); };
@@ -1868,15 +1867,18 @@ nextHooks.push((c) => questGo(c));
 export const LEAD_V = 50;
 const leading = (c: GameContext) => (c.player.quests ?? []).find((q) => q.state === 'open' && q.type === 'escort' && !!q.following && !!q.target);
 readyHooks.push((c) => {
-  if (c.version < LEAD_V || !leading(c)) return null;
-  const w = questAim(c);
-  if (!w || w.q.type !== 'escort' || !w.q.following) return null;
-  const o = questGo(c);
+  // (straight after a journey, its own stop or the way on is the offer: a kept travel there was offered again as done)
+  if (c.version < LEAD_V || !leading(c) || /^travel /.test((c.player.recent ?? []).slice(-1)[0] ?? '')) return null;
+  // (a hand-in here comes first, as it does for every job's way)
+  if (mine(c).some((r) => r.state === 'open' && backHome(c, r) && r.home === c.key() && c.actorHere()?.id === r.actor)) return null;
+  const q = leading(c)!, w = aimFor(c, q);
+  if (!w || lostWay(c, w.at)) return null;
+  const o = questGo(c, w);
   return o ? { ...o, keep: true } : null;
 });
-function questGo(c: GameContext): Offer | null {
+function questGo(c: GameContext, aim?: ReturnType<typeof questAim>): Offer | null {
   if (c.version < NEXT_V) return null;
-  const w = questAim(c);
+  const w = aim ?? questAim(c);
   if (!w || parked(c, w.q.target)) return null;
   // version 47 (#215): money owed (a bounty earned and not yet collected) is gone for first, unless this job is about to
   // run out or is done and only to be told
