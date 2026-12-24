@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "hotend-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#311): a journey to a sight stops short of it while its room hurts.",
+  "entries": [
+    { "id": "walk.stop.hazard", "options": ["{place} is just ahead, but the {hazard} there would hurt you, so you stop short of it."] }
+  ]
+}

@@ -326,6 +326,8 @@ export function offerNext(c: GameContext, last: Intent | null, out: Line[]): voi
   const tap = [...out].reverse().find((l) => l.t === 'suggest' && l.opts?.length)?.opts?.[0], to = tap ? stepInto(c, tap) : undefined;
   if (to && !c.calendar.hazardAt(...c.pos()) && c.calendar.hazardAt(to[0], to[1], to[2])) c.player.crossing = [c.key(), c.player.turn];
 }
+/** Version 50 (#311): a sight whose room hurts now is never the walk offered. */
+export const HOT_SIGHT_V = 50;
 /** Version 50 (#350): after dark with no light, in a town with no lit street to go on to, the stroll stays. */
 export const STAY_LIT_V = 50;
 /** Version 50: a tap set as the turn's own (`player.tapFirst`) is the turn's tap. */
@@ -784,6 +786,8 @@ function towardSomewhere(c: GameContext): Offer | null {
       if (e.d === 0 || !(e.type === 'landmark' || (e.type === 'settlement' && !inTown)) || been(e) || gave.includes(e.id)) continue;
       // version 44 (issue #85): in the middle game a sight is first worth the walk only with someone there
       if (strict && e.type === 'landmark' && !newFace(c, e.x, e.y)) continue;
+      // version 50 (#311): nor a sight whose room hurts now (killing wind, bitter cold)
+      if (c.version >= HOT_SIGHT_V && e.type === 'landmark' && c.calendar.hazardAt(e.x, e.y, 0)) continue;
       const dir = way(c, e.x - x, e.y - y);
       if (!dir) continue;
       // the way leads back where we just were (water or rock between): give this place up and try the next
