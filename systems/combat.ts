@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, FLOW_V, NEXT_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, resizeHooks, riskHooks, unsafe } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, SAFEST_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, resizeHooks, riskHooks, unsafe } from '../engine/next.js';
 import { ROUTE_V } from '../engine/route.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -596,6 +596,8 @@ const bloodless = (d: CreatureDef) => (d.tags ?? []).find((t) => t === 'machine'
 /** Version 44: nothing that fights (and no hazard, and nothing the game warns would kill) in this room. */
 function clearOf(c: GameContext, to: [number, number, number], hazards = false): boolean {
   if (!hazards && c.calendar.hazardAt(...to)) return false;
+  // version 50 (#297): nor a room the game warned of a trap in (round 28 fled into one it had just named)
+  if (c.version >= SAFEST_V && c.player.signs?.[to.join(',')]) return false;
   if (c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((o) => HOSTILE.has(o.def.behaviour) && !c.store.prop(o.id, 'dead'))) return false;
   return !perilHooks.some((h) => h(c, to));
 }

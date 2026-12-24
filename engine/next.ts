@@ -934,6 +934,10 @@ export const SIGNED_V = 48;
 /** Version 49 (#299): with every way warned of, the step taken is the way on (toward the way up below ground), never
  * back into the room just left. */
 export const ONWARD_V = 49;
+/** Version 50 (#299): the way to stairs down already found is offered below ground only, never on the surface. */
+export const STAIRS_BELOW_V = 50;
+/** Version 50 (#297): a warned way is taken "carefully" only where nothing would likely win (odds of LIKELY_LOSE or more). */
+export const SAFEST_V = 50, LIKELY_LOSE = 0.45;
 /** Version 48 (#251): a journey stopped short goes on. */
 export const AIM_V = 48, ON_TURNS = 4;
 /** The journey set out on in the last ON_TURNS turns, not yet at its end, as an offer to go on with it (read only). */
@@ -1031,12 +1035,24 @@ export function wander(c: GameContext): Offer | null {
     // version 49 (#299): which warned way. Below ground, the way toward the way up, as the line that leads out says; else
     // not back into the room just left, nor into a round: round 28 (and main after it) was led out one way and sent
     // "carefully" back the other, 213 steps between two rooms of a mine
-    let d = open[0]!;
+    // version 50 (#297): never "carefully" into a room where something would likely win; with every way like that, the
+    // wait goes on (round 29 was sent south into a bear's room, then told to step back out, again and again)
+    let ways = open;
+    if (c.version >= SAFEST_V) {
+      const worst = (k: string) => { const t = ex[k]!.to! as [number, number, number]; let w = 1; for (const h of riskHooks) { const r = h(c, t); if (r !== null && r < w) w = r; } return w; };
+      ways = open.filter((k) => worst(k) >= LIKELY_LOSE);
+      if (!ways.length) {
+        const ph4 = phrase(c, hurt ? 'next.warned.rest' : 'next.warned.wait');
+        if (!c.calendar.hazardAt(x, y, z) && parses(c, cmd)) return { cmd, keep: true, say: ph4 ? fill(ph4, { cmd }) : undefined };
+        ways = open;
+      }
+    }
+    let d = ways[0]!;
     if (c.version >= ONWARD_V) {
       const up = z < 0 ? upStep(c) : null, upD = up ? Object.keys(named).find((k) => named[k] === up) : undefined;
       const back = (c.player.trail ?? [])[(c.player.trail ?? []).length - 2];
-      const onward = open.filter((k) => ex[k]!.to!.join(',') !== back && !intoRound(c, 'go ' + named[k]!));
-      d = upD && open.includes(upD) ? upD : onward[0] ?? d;
+      const onward = ways.filter((k) => ex[k]!.to!.join(',') !== back && !intoRound(c, 'go ' + named[k]!));
+      d = upD && ways.includes(upD) ? upD : onward[0] ?? d;
     }
     // version 50 (#307): the way up out of a level ringed by warnings is a way out, not a way on: said so, and the
     // trouble below set aside a while (round 28: "If you go on, go carefully: go up", then down and up again, three times)
@@ -1101,7 +1117,9 @@ export function wander(c: GameContext): Offer | null {
   if (deeper && !fled) {
     // a trouble below: never back up and out, and head for stairs down already found on this level
     if (open.length > 1 && open.includes('u')) open.splice(open.indexOf('u'), 1);
-    const toStairs = stairsWay(c);
+    // (version 50, #299: below ground only; on the surface, a cave mouth just come up from sent the player to "the way
+    // down you found" next door, which was this one: round 29 stepped south and north between them twelve times)
+    const toStairs = c.version >= STAIRS_BELOW_V && z === 0 ? null : stairsWay(c);
     if (toStairs && open.includes(toStairs)) return { cmd: 'go ' + named[toStairs]!, keep: true, say: why(c, 'next.below.stairs')?.replace('{cmd}', 'go ' + named[toStairs]!) };
   }
   // in a town after dark with no light of your own: keep to the lamp-lit streets (where a light can be bought), not the dark beyond

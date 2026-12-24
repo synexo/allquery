@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { ONWARD_V, wander } from '../engine/next.js';
+import { ONWARD_V, SAFEST_V, riskHooks, wander } from '../engine/next.js';
 import type { GameContext } from '../engine/game.js';
 
 const ctx = (game: unknown) => (game as { ctx: GameContext }).ctx;
@@ -55,5 +55,23 @@ describe('version 49: on past a warning, not back', () => {
     old.c.player.body!.hp = 999;
     (old.c.player.recent ??= []).push('wait');
     expect(wander(old.c)?.cmd).toBe('go ' + NAMES[old.ways[0]!]);
+  });
+
+  it('version 50 (#297): never "carefully" into a room where something would likely win; with every way so, it waits', () => {
+    expect(SAFEST_V).toBe(50);
+    const { c, back, ways, ex } = warnedEverywhere(SAFEST_V);
+    c.player.body!.hp = 999;
+    (c.player.recent ??= []).push('wait');
+    const onward = ways.filter((w) => ex[w]!.to!.join(',') !== back).map((w) => ex[w]!.to!.join(','));
+    const deadly = new Set(onward);
+    const hook = (_c: GameContext, to: [number, number, number]) => (deadly.has(to.join(',')) ? 0.2 : null);
+    riskHooks.unshift(hook);
+    try {
+      const o = wander(c);
+      const d = ways.find((w) => 'go ' + NAMES[w] === o?.cmd);
+      if (o?.cmd.startsWith('go ')) expect(deadly.has(ex[d!]!.to!.join(','))).toBe(false);
+      deadly.add(back);
+      expect(wander(c)?.cmd).toMatch(/^(?:wait|rest)$/);
+    } finally { riskHooks.splice(riskHooks.indexOf(hook), 1); }
   });
 });
