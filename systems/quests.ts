@@ -482,7 +482,7 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   // version 49 (#319 step 3): with the time it has left, and with no way to take it on when that is too little
   if (c.version >= FIT_JOB_V) {
     const f = jobFits(c, n);
-    const when: Line = { t: 'dim', s: phraseOf(c, f.fits ? 'job.time' : 'job.late', { left: timeLeft(c, n.ends) }) };
+    const when: Line = { t: 'dim', s: phraseOf(c, f.fits ? 'job.time' : f.tight ? 'job.tight' : 'job.late', { left: timeLeft(c, n.ends) }) };
     if (far) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, { t: 'dim', s: homeLine }];
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, ...(f.fits ? [{ t: 'dim', s: 'Type accept to take it on.' } as Line] : [])];
   }
@@ -493,12 +493,26 @@ function needTalk(c: GameContext, a: Actor): Line[] {
  * room, there and back) isn't offered: no tap, and a player who only taps passes it by. `accept` still takes it on.
  * Round 28 took jobs met late in their week that ran out on the way. */
 export const FIT_JOB_V = 49, ROOM_MINUTES = 5;
-export function jobFits(c: GameContext, n: Need): { fits: boolean; minutes: number } {
+export function jobFits(c: GameContext, n: Need): { fits: boolean; minutes: number; tight?: boolean } {
   const [x, y] = xyz(c.key()), [hx, hy] = xyz(keyOf(n.actor)), [tx, ty] = n.target ? xyz(n.target) : [hx, hy];
   const rooms = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(hx - tx) + Math.abs(hy - ty);
-  const minutes = rooms * ROOM_MINUTES;
-  return { fits: minutes <= (n.ends - c.clock.now()) / realMsFor(1), minutes };
+  const minutes = rooms * ROOM_MINUTES, left = (n.ends - c.clock.now()) / realMsFor(1);
+  if (c.version < TIGHT_JOB_V || minutes > left) return { fits: minutes <= left, minutes };
+  // version 50 (#345): with room to spare for the way (`TIME_SLACK`), and for the trips of jobs already taken on that run
+  // out sooner (round 29 took on a job with seven hours left beside five others, and it ran out on the way)
+  let need = minutes * TIME_SLACK;
+  for (const q of mine(c)) {
+    if (q.state !== 'open' || q.stuck || q.until > n.ends || backHome(c, q)) continue;
+    const [qx, qy] = xyz(q.target ?? q.home), [qh, qhy] = xyz(q.home);
+    const trip = (Math.abs(qx - x) + Math.abs(qy - y) + Math.abs(qh - qx) + Math.abs(qhy - qy)) * ROOM_MINUTES;
+    // (a job out of reach, or that can't be done in its own time anyway, won't take time from this one)
+    if (trip <= (q.until - c.clock.now()) / realMsFor(1)) need += trip;
+  }
+  return need <= left ? { fits: true, minutes } : { fits: false, minutes, tight: true };
 }
+/** Version 50 (#345): a job is offered only with time to spare: its way there and back `TIME_SLACK` times over (a
+ * journey stops, a day has other things in it), plus the trips of open jobs that run out before it. */
+export const TIGHT_JOB_V = 50, TIME_SLACK = 3;
 /** Version 46 (round 22, issue 182): a player whose destiny is power keeps to the people of one realm. The realm served
  * is the one where most of their jobs were done; neighbours there are pointed to first, and each job done there says
  * how many more its court asks before it will hear them. */

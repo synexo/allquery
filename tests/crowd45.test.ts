@@ -34,7 +34,7 @@ function find(seed: string, fixedVersion?: number) {
 function jobs(c: Ctx, k: number): QuestRecord[] {
   const out = Array.from({ length: k }, (_, i) => ({
     id: 'job' + i, need: 'cull', actor: 'actor@' + (900 + i) + ',0,0', actorName: ['Aru', 'Bel', 'Cim', 'Dov'][i]!, home: (900 + i) + ',0,0',
-    epoch: 0, type: 'cull', state: 'open', target: (900 + i) + ',0,-2', until: c.clock.now() + realMsFor((i + 2) * 24 * 60),
+    epoch: 0, type: 'cull', state: 'open', target: (900 + i) + ',0,-2', until: c.clock.now() + realMsFor((i + 8) * 24 * 60), // (from version 50, after the new job runs out: the trips of jobs that run out sooner are time it can't have, tests/tight50.test.ts)
   }) as QuestRecord);
   (c.player.quests ??= []).push(...out);
   return out;

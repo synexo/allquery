@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 539 entries. [All kinds](README.md).
+Kind `phrases`: 540 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -105,6 +105,7 @@ Kind `phrases`: 539 entries. [All kinds](README.md).
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
+| `packs/text/tight-v50.json` | v50 | 1 | Version 50 (\#345): a job with time enough for the way there and back, but none to spare beside the jobs already taken on ({left} the time it has left). |
 | `packs/text/torch-v50.json` | v50 | 1 | Version 50 (\#350): after dark with no light, in a town with no lit street to go on to, the night is waited out. |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
 | `packs/text/travel-v34.json` | v34 | 1 | Version 34 (review round 10): when the way shown is a long walk, the first thing offered is to travel there in one go. |
@@ -367,6 +368,7 @@ Kind `phrases`: 539 entries. [All kinds](README.md).
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
+| [job.tight](phrases.md#job-tight) |  | v50 |
 | [job.time](phrases.md#job-time) |  | v49 |
 | [job.up](phrases.md#job-up) |  | v49 |
 | [job.waits](phrases.md#job-waits) |  | v48 |
@@ -2593,6 +2595,14 @@ Since v48. Pack **swap-job** (`packs/text/swap-v48.json`).
 Since v48. Pack **take-job** (`packs/text/take-v48.json`).
 
 - **options**: {thing}, the one {for} wants back, lies here. You could try: {cmd}.
+
+<a id="job-tight"></a>
+
+### job.tight
+
+Since v50. Pack **tight-job** (`packs/text/tight-v50.json`).
+
+- **options**: It has to be done within {left}, which leaves no time to spare with the way there and back and the jobs you already have.
 
 <a id="job-time"></a>
 
