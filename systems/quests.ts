@@ -1781,11 +1781,16 @@ nextHooks.push((c) => {
 /** Version 49 (#300): below ground with a job only left to be handed over or told at home, the way up is the offer, before
  * any stroll (round 28 went deeper with a pre-war chip in hand, and its hints swung between down and up). */
 export const UP_HOME_V = 49;
+/** Version 50 (#354): a step along the level toward the way up says so. */
+export const UP_WAY_V = 50;
 nextHooks.unshift((c) => {
   if (c.version < UP_HOME_V || c.pos()[2] >= 0) return null;
   const q = mine(c).find((r) => r.state === 'open' && backHome(c, r));
   const up = q && backWay(c);
   if (!q || !up) return null;
+  // version 50 (#354): a step along the level says it is the way to the way up, not just "up"
+  const along = c.version >= UP_WAY_V ? /^go (north|south|east|west)$/.exec(up.cmd)?.[1] : undefined;
+  if (along) return { cmd: up.cmd, keep: true, say: phraseOf(c, 'job.up.way', { who: first(q), dir: along, cmd: up.cmd }) };
   return { cmd: up.cmd, keep: true, say: phraseOf(c, 'job.up', { who: first(q), cmd: up.cmd }) };
 });
 
