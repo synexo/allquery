@@ -233,6 +233,8 @@ export const LEAVE_V = 48;
 /** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
  * for a walk that ended where it began. */
 export const AROUND_V = 49;
+/** Version 50: a journey doesn't stop for a find of a kind carried, a light with one carried, or a weapon no better. */
+export const HAVE_V = 50;
 /** Version 50: a long journey says in one line what it passed (towns gone through, sights by the way), at most LOG_MAX. */
 export const LOG_V = 50, LOG_MAX = 3;
 /** Version 50 (#351): riding a mount just bought is the turn's tap, a mount of yours here is offered before a long
@@ -340,6 +342,14 @@ function worthStop(c: GameContext, o: Thing): boolean {
   if (o.tags.includes('vessel') && !has(['vessel'])) return true;
   // (something written is picked up in passing and read, not a choice: round 28's walks stopped for every data chip)
   if (c.world.kindDef(o.kind).writing || o.tags.includes('readable')) return false;
+  // version 50: nothing of a kind already carried, no light with one carried, and no weapon no better than the best
+  // carried (round 29 stopped for six rusty crude blades with one in hand, and four lanterns after one was bought)
+  if (c.version >= HAVE_V) {
+    const melee = (x: Thing) => { const w = c.world.kindDef(x.kind).weapon; return w && !w.ranged ? w.damage : 0; };
+    if (inv.some((x) => x.kind === o.kind)) return false;
+    if (o.tags.some((t) => t === 'light-source' || t === 'torch') && has(['light-source', 'torch'])) return false;
+    if (melee(o) && melee(o) <= Math.max(0, ...inv.map(melee))) return false;
+  }
   return worth(c.registry, c.world.kindDef(o.kind), o.tags) >= REAL_WORTH;
 }
 

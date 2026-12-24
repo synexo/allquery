@@ -1460,6 +1460,8 @@ Read it all before changing anything. When you learn something the next session 
 - **Purchases change play** (`RIDE_NOW_V`, `FIRST_TAP_V`): riding what was just bought is the turn's tap
   (`player.tapFirst`, moved last by `offerNext`); a land mount or vehicle of yours here is offered before a journey of
   `RIDE_FAR` or more; the first ride on it says what it saved (`ride.saved`).
+- **No stop for what you carry** (`HAVE_V`, `worthStop`): no find of a kind carried, no second light, no weapon no better.
+  A surface hazard's way out keeps to the surface when it can (`LEVEL_OUT_V`).
 - **A journey's passing line** (`LOG_V`, `LOG_MAX`): towns gone through and sights by the way, in one `walk.passed` line.
 - **A house to sleep and mend in** (`HOUSE_V` in systems/homes.ts, `HOUSE_REST_V` in survival.ts, `houseHooks`): a night
   there heals you whole; tired within `WALK_REACH_HOUSE` or badly hurt within `MEND_TOWN`, `travel to my house` is offered.
@@ -1777,6 +1779,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Badly hurt, no blow on the turn you come in; an attacker held for the fight | `tests/fights48.test.ts` | you change when creatures strike first or stay |
 | In and out of town with a blade, unfined | `tests/fines48.test.ts` | you change the weapon law |
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
+| No journey stop for a find already carried | `tests/have50.test.ts` | you change which finds stop a journey |
 | A journey says what it passed | `tests/log50.test.ts` | you change what a journey tells of its way |
 | A house to sleep and mend in, its first visit | `tests/house50.test.ts` | you change what a house gives or when it is offered |
 | Purchases change play: ride what you bought, what it saved | `tests/buys50.test.ts` | you change what a purchase offers next |
