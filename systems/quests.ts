@@ -457,7 +457,9 @@ function needTalk(c: GameContext, a: Actor): Line[] {
       // never tapped (round 29: a player who taps gave up 46 jobs for strangers', escorts minutes after taking them on)
       // (on a journey, keeping on is the first tap; with none, giving one up is said but not tapped)
       const who = first(swap), cmd = 'abandon ' + who.toLowerCase(), j = c.player.journey;
-      const on = j?.name && (c.player.turn ?? 0) - j.turn <= 3 ? 'travel to ' + j.name.toLowerCase() : undefined;
+      // (never a journey already at its end: the town it was to is where the player stands)
+      const there = !!j && (c.key() === j.to || c.world.room(...c.pos()).settlement?.name === j.name);
+      const on = j?.name && !there && (c.player.turn ?? 0) - j.turn <= 3 ? 'travel to ' + j.name.toLowerCase() : undefined;
       const line = phraseOf(c, 'job.leave', { n: String(open.length), who, cmd });
       return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, on ? { t: 'suggest', s: line, opts: [on, cmd] } : { t: 'dim', s: line }];
     }
@@ -962,8 +964,11 @@ function quests(c: GameContext): Line[] {
 }
 
 /** Version 34: it is dark out with no light of your own, and the way to `at` leaves the town you stand in (or isn't in one). */
+/** Version 50: a storm's dark at dawn or by day holds back a trouble's way too, as the night does (a walk stopped for the
+ * dark, and the trouble's way and the lit town's pulled two ways at once). */
+export const DARK_OUT_V = 50;
 function nightOut(c: GameContext, at: string): boolean {
-  if (c.pos()[2] !== 0 || lampIn(c) || !['dusk', 'night'].includes(c.phase())) return false;
+  if (c.pos()[2] !== 0 || lampIn(c) || !['dusk', 'night'].includes(c.phase()) && !(c.version >= DARK_OUT_V && c.lightHere() === 'dark')) return false;
   // version 46 (#177): someone walking with you carries a light, so the dark doesn't stop the way (round 21 offered a
   // sight far the other way instead, and the escort walked thirteen rooms off and back)
   if (c.version >= LED_V && followers(c)) return false;

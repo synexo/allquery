@@ -142,6 +142,9 @@ export const FOE_V = 44;
 export const LED_V = 46;
 const led = (c: GameContext) => c.version >= LED_V && followHooks.some((h) => h(c).length > 0);
 const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear|call the guards) ?/;
+/** Version 50 (#342): answering a creature's told move (`dodge`, `brace`) fits a fight too: the fight's own offer to dodge
+ * a spring was taken off as not fight or flight, and `flee` offered in its place (round 29: 46 flees to 5 dodges). */
+export const ANSWER_V = 50;
 /** 'on' while something that fights is at you here, 'near' while one is here but not at you yet. */
 function foeHere(c: GameContext): 'on' | 'near' | null {
   if (c.version < FOE_V) return null;
@@ -166,8 +169,8 @@ function restAway(c: GameContext, rest: string): Offer | null {
   return null;
 }
 /** Whether an offer fits with a foe here (always, with none). */
-function fitsFoe(foe: 'on' | 'near' | null, cmd: string): boolean {
-  return foe === 'on' ? FIGHT_OR_FLIGHT.test(cmd) : foe === 'near' ? !/^(?:rest|sleep)\b/.test(cmd) : true;
+function fitsFoe(foe: 'on' | 'near' | null, cmd: string, v = 0): boolean {
+  return foe === 'on' ? FIGHT_OR_FLIGHT.test(cmd) || v >= ANSWER_V && /^(?:dodge|brace)$/.test(cmd) : foe === 'near' ? !/^(?:rest|sleep)\b/.test(cmd) : true;
 }
 /** Version 40: the steps (trail rooms, and commands) that make a back-and-forth loop. */
 export const LOOP_STEPS = 6;
@@ -348,7 +351,7 @@ export const ONE_LINE_V = 45;
  * lines say stays (where water is, a trouble's way), and a suggestion left with no tap is said as plain text. */
 export function oneLine(c: GameContext, out: Line[], cmd: string): void {
   // (in a fight, nothing else: no talk or job while something is at you)
-  const fight = /^(?:attack|flee)\b/.test(cmd);
+  const fight = /^(?:attack|flee)\b/.test(cmd) || c.version >= ANSWER_V && /^(?:dodge|brace)$/.test(cmd);
   const walk = (o: string) => o !== cmd && (fight || /^(?:go|travel to) /.test(o));
   for (const l of out) {
     if (!l.opts?.some(walk)) continue;
@@ -413,7 +416,7 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
     for (let i = out.length - 1; i >= 0; i--) {
       const l = out[i]!;
       if (!l.opts?.length) continue;
-      l.opts = l.opts.filter((o) => fitsFoe(foe, o));
+      l.opts = l.opts.filter((o) => fitsFoe(foe, o, c.version));
       if (!l.opts.length) { if (l.t === 'suggest') out.splice(i, 1); else delete l.opts; }
     }
   }
@@ -441,11 +444,11 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
     // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
     // forth into scorched ground on the way to a trouble)
-    if (cmd && fitsFoe(foe, cmd) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
+    if (cmd && fitsFoe(foe, cmd, c.version) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); return; }
   }
   const p = pick(c, last);
   // version 44: with something at you and no fight or way out offered, the way out
-  const o = p && fitsFoe(foe, p.cmd) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
+  const o = p && fitsFoe(foe, p.cmd, c.version) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
     : foe === 'near' && p && c.version >= BRIEF_V && /^(?:rest|sleep)\b/.test(p.cmd) ? restAway(c, p.cmd.split(' ')[0]!) : null;
   if (!o) return;
   noteOffered(c, o.cmd);
@@ -489,7 +492,7 @@ function danger(c: GameContext, last: Intent | null, foe: 'on' | 'near' | null =
   let best: Offer | null = null;
   for (const h of dangerHooks) {
     const o = h(c, last);
-    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd) && !failed(c, o.cmd) && !shutStep(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd)))
+    if (o && parses(c, o.cmd, true) && fitsFoe(foe, o.cmd, c.version) && !failed(c, o.cmd) && !shutStep(c, o.cmd) && !(o.soon && (intoHazard(c, o.cmd) || bounce(c, o.cmd)))
       // version 44: no way out of one danger straight into a fight you would surely lose
       && !(c.version >= ROUTE_V && ((t) => !!t && unsafe(c, t, DEADLY))(stepInto(c, o.cmd)))
       && (!best || (o.soon ?? 0) < (best.soon ?? 0))) best = o;

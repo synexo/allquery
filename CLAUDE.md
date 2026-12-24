@@ -1467,6 +1467,12 @@ Read it all before changing anything. When you learn something the next session 
   holds one place (`pressed.to`) until the player stands in it, spending its presses while another place is offered, and
   stands down at night and while a job is within a day of running out (`jobDue`).
 
+## How the world works (generator v50: the answer to a told move)
+
+- **Version gate**: `ANSWER_V` (engine/next.ts); games at v50. No pack of its own.
+- With a foe at you, `dodge` and `brace` fit a fight as `attack` and `flee` do (`fitsFoe`), so the fight's own answer to a
+  told move is offered. A new move that answers a creature belongs in `fitsFoe` too.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
