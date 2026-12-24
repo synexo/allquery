@@ -443,12 +443,15 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   // version 44: the same job as one already taken on (or done this week) for a neighbour: say so, and offer nothing
   const same = sameJob(c, a, n);
   if (same) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }) }];
+  // version 50: kept near home, a job that lies far from it says so, and taking it on is never the tap
+  const far = farFromAnchor(c, n), homeLine = far ? phraseOf(c, 'job.home.far', { home: far }) : '';
   // version 41: with a full hand of jobs, say so, and leave taking on another to the player
   const open = c.version >= CROWD_V ? inHandJobs(c) : mine(c).filter((q) => q.state === 'open');
   if (c.version >= TIDY_V && open.length >= BUSY) {
     // version 45: and which job taking this one on would leave waiting (the one that runs out last)
     const last = c.version >= CROWD_V ? [...open].sort((x, y) => y.until - x.until)[0] : undefined;
     const line = last ? phraseOf(c, 'quest.crowd', { n: String(open.length), who: last.actorName.split(/[ ,]/)[0]! }) : (c.world.phrases('quest.busy')[0] ?? 'You already have {n} jobs on your hands. Type accept if you want this one too.').replace('{n}', String(open.length));
+    if (far) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: homeLine + ' ' + phraseOf(c, 'job.home.full', { n: String(open.length) }) }];
     // version 48 (#264): with one of them out of reach from here, giving it up for this one is offered
     // (version 49: never to give one up for a job that can't be done in time)
     const swap = c.version >= SWAP_V && (c.version < FIT_JOB_V || jobFits(c, n).fits) ? outOfReach(c, open) : undefined;
@@ -470,12 +473,13 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: line }];
   }
   // version 48 (#259): with something carried that would do, taking it on (and then handing it over) is the tap
-  const have = c.version >= GIVE_V ? wouldDo(c, a, n.N) : undefined;
+  const have = c.version >= GIVE_V && !far ? wouldDo(c, a, n.N) : undefined;
   if (have) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'suggest', s: phraseOf(c, 'job.have', { thing: 'the ' + have.name }), opts: ['accept'] }];
   // version 49 (#319 step 3): with the time it has left, and with no way to take it on when that is too little
   if (c.version >= FIT_JOB_V) {
     const f = jobFits(c, n);
     const when: Line = { t: 'dim', s: phraseOf(c, f.fits ? 'job.time' : 'job.late', { left: timeLeft(c, n.ends) }) };
+    if (far) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, { t: 'dim', s: homeLine }];
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, ...(f.fits ? [{ t: 'dim', s: 'Type accept to take it on.' } as Line] : [])];
   }
   return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: 'Type accept to take it on.' }];
@@ -552,6 +556,24 @@ function courtLine(c: GameContext): Line[] {
 }
 /** Version 41: open jobs past which taking on another is no longer the first thing offered. */
 export const BUSY = 4;
+/** Version 50 (round 29, lineage after the wedding): a place a player's jobs keep near (`anchorHooks`: a married lineage
+ * player's home). A job whose asker or place lies more than HOME_REACH rooms from it is not offered as a tap ("home is far
+ * behind you"; `accept` still takes it on), people pointed to are only those near it, and a journey doesn't stop for
+ * someone whose job lies far from it. A hook must only read. */
+export const ANCHOR_V = 50, HOME_REACH = 32;
+export const anchorHooks: ((c: GameContext) => { at: string; name: string } | undefined)[] = [];
+export function anchorOf(c: GameContext): { at: string; name: string } | undefined {
+  if (c.version < ANCHOR_V) return undefined;
+  for (const h of anchorHooks) { const a = h(c); if (a) return a; }
+  return undefined;
+}
+/** The anchor's name when this need's asker or place lies far from it. */
+export function farFromAnchor(c: GameContext, n: Need): string | undefined {
+  const h = anchorOf(c);
+  if (!h) return undefined;
+  const [ax, ay] = xyz(h.at), off = (k: string) => { const [x, y] = xyz(k); return Math.max(Math.abs(x - ax), Math.abs(y - ay)); };
+  return Math.max(off(keyOf(n.actor)), n.target ? off(n.target) : 0) > HOME_REACH ? h.name : undefined;
+}
 /** Version 45 (round 19, issue 170): a job whose place was found out of reach (parked: a door with no key, a way that
  * something blocks) no longer fills a hand of jobs, so someone offering work is still offered as before. */
 export const CROWD_V = 45;
@@ -589,6 +611,8 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
     if (!a?.person || a.id === skip) continue;
     const n = needOf(c, a, now);
     if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n)) || sameJob(c, a, n)) continue;
+    // version 50: kept near home, only someone whose job lies near it
+    if (farFromAnchor(c, n)) continue;
     const found = { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
     if (cast && !inCast(c, a)) { const out = !!keep && realmAt(c, keyOf(a)).id !== keep; if (!stranger || stranger.out && !out) stranger = { ...found, out }; continue; }
     if (keep && realmAt(c, keyOf(a)).id !== keep) { other ??= found; continue; }
@@ -1286,7 +1310,7 @@ function outOfReach(c: GameContext, open: QuestRecord[]): QuestRecord | undefine
  * taken in the last `SWAP_WAIT` turns), when theirs can be done in time; a journey stops for them only then. */
 export function swapFor(c: GameContext, a: Actor): QuestRecord | undefined {
   const n = needOf(c, a);
-  if (!n || n.met || n.failed || c.clock.now() >= n.ends || mine(c).some((q) => q.id === questId(n)) || sameJob(c, a, n)) return undefined;
+  if (!n || n.met || n.failed || c.clock.now() >= n.ends || mine(c).some((q) => q.id === questId(n)) || sameJob(c, a, n) || farFromAnchor(c, n)) return undefined;
   const open = inHandJobs(c);
   return open.length >= BUSY && jobFits(c, n).fits ? outOfReach(c, open) : undefined;
 }

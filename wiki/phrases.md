@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 522 entries. [All kinds](README.md).
+Kind `phrases`: 526 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -35,6 +35,7 @@ Kind `phrases`: 522 entries. [All kinds](README.md).
 | `packs/text/doors-v44.json` | v44 | 4 | Version 44 (round 17): a locked door below ground that stands between a player and a job is met with its key. {door} is the door's name, {key} the key's, {cmd} the step offered. |
 | `packs/text/due-v48.json` | v48 | 1 | Version 48 (\#176): the one a job is for is out until later ({who} them, {when} when they are back). |
 | `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
+| `packs/text/family-v50.json` | v50 | 4 | A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
@@ -185,6 +186,8 @@ Kind `phrases`: 522 entries. [All kinds](README.md).
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [beat.asked](phrases.md#beat-asked) |  | v47 |
+| [beat.piece.lineage](phrases.md#beat-piece-lineage) |  | v50 |
+| [beat.piece.lineage.home](phrases.md#beat-piece-lineage-home) |  | v50 |
 | [beat.piece.power](phrases.md#beat-piece-power) |  | v49 |
 | [beat.piece.renown](phrases.md#beat-piece-renown) |  | v49 |
 | [beat.road](phrases.md#beat-road) |  | v47 |
@@ -339,6 +342,8 @@ Kind `phrases`: 522 entries. [All kinds](README.md).
 | [job.cure.buy](phrases.md#job-cure-buy) |  | v48 |
 | [job.done](phrases.md#job-done) |  | v44 |
 | [job.have](phrases.md#job-have) |  | v48 |
+| [job.home.far](phrases.md#job-home-far) |  | v50 |
+| [job.home.full](phrases.md#job-home-full) |  | v50 |
 | [job.instead](phrases.md#job-instead) |  | v48 |
 | [job.late](phrases.md#job-late) |  | v49 |
 | [job.leave](phrases.md#job-leave) |  | v50 |
@@ -1183,6 +1188,22 @@ Since v43. Pack **core** (`packs/text/return-v43.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {who} has heard that you mean to {goal}, and asks how it goes. Next for you: {next}., {who} looks at you a while. "They say you mean to {goal}. Is it true?" Next for you: {next}., {who} wishes you well in it, if you truly mean to {goal}. Next for you: {next}.
+
+<a id="beat-piece-lineage"></a>
+
+### beat.piece.lineage
+
+Since v50. Pack **family-v50** (`packs/text/family-v50.json`).
+
+- **options**: {who} lives near home and could use a hand, and {spouse} would hear of it.
+
+<a id="beat-piece-lineage-home"></a>
+
+### beat.piece.lineage.home
+
+Since v50. Pack **family-v50** (`packs/text/family-v50.json`).
+
+- **options**: {spouse} is at home in {home}, and a while there would do you both good.
 
 <a id="beat-piece-power"></a>
 
@@ -2415,6 +2436,22 @@ Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 Since v48. Pack **give-first** (`packs/text/give-v48.json`).
 
 - **options**: You have {thing} with you, which would do. You could try: accept.
+
+<a id="job-home-far"></a>
+
+### job.home.far
+
+Since v50. Pack **family-v50** (`packs/text/family-v50.json`).
+
+- **options**: This would take you far from home in {home}.
+
+<a id="job-home-full"></a>
+
+### job.home.full
+
+Since v50. Pack **family-v50** (`packs/text/family-v50.json`).
+
+- **options**: You already have {n} jobs on your hands.
 
 <a id="job-instead"></a>
 

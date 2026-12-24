@@ -44,7 +44,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
-import { needOf, needNear, DEED_FORMS, climbed, backToRealm } from './quests.js';
+import { needOf, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks } from './quests.js';
 import { roleHere } from './events.js';
 import { forSale, WALK_REACH } from './transport.js';
 import { plan } from './craft.js';
@@ -1115,7 +1115,7 @@ export const DRIFT_V = 49, DRIFT_TURNS = 80, PRESS_MAX = 24;
  * within a day of running out (round 29: its way and a job's took turns between two rooms, named a new town each time,
  * and led to work at night and off a job about to run out). */
 export const HOLD_AIM_V = 50;
-type Pressed = { from: number; n: number; to?: string };
+type Pressed = { from: number; n: number; to?: string; at?: string };
 const jobDue = (c: GameContext) => (c.player.quests ?? []).some((q) => q.state === 'open' && (q.warned || q.until - c.clock.now() <= realMsFor(24 * 60)));
 export function driftOffer(c: GameContext): Offer | null {
   if (!on(c) || c.version < DRIFT_V || (c.player.turn ?? 0) < MIDDLE_TURNS) return null;
@@ -1131,17 +1131,18 @@ export function driftOffer(c: GameContext): Offer | null {
   if (!p || p.from < last) p = s.pressed = { from: last, n: 0 };
   if (t - p.from < DRIFT_TURNS) return null;
   // pressed enough in this drift: quiet for a while, then a fresh drift is counted from here
-  if (p.n >= PRESS_MAX) { p.from = t; p.n = 0; delete p.to; return null; }
+  if (p.n >= PRESS_MAX) { p.from = t; p.n = 0; delete p.to; delete p.at; return null; }
   // version 49 (#319 step 2): with nothing the destiny itself can offer now, a set piece near that serves it
   const o = OFFERS[id](c) ?? (c.version >= PIECE_V ? pieceFor(c, id) : null);
   if (!o || o.note || /^(?:attack|hunt)\b/.test(o.cmd)) return null;
   // version 50 (#340): one place held until it is reached: an offer toward somewhere else isn't pressed meanwhile
   if (c.version >= HOLD_AIM_V) {
     const here = c.world.room(...c.pos()).settlement?.name;
-    if (p.to && p.to === here) delete p.to;
+    // (version 50: a person held is reached at their room)
+    if (p.to && (p.to === here || p.at === c.key())) { delete p.to; delete p.at; }
     // (a held place spends the drift's presses while it waits, so a place never reached is let go with the drift)
     if (p.to && o.to && o.to !== p.to) { p.n++; return null; }
-    if (o.to && !p.to) p.to = o.to;
+    if (o.to && !p.to) { p.to = o.to; if (c.version >= FAMILY_V && o.about?.startsWith('person:actor@')) p.at = o.about.slice('person:actor@'.length); }
   }
   p.n++;
   const lead = p.n === 1 ? 'It has been a while since anything brought you nearer to your aim, to ' + stepsFor(c.version)[id].goal + '. ' : '';
@@ -1168,6 +1169,7 @@ function workNear(c: GameContext, id: DestinyId) {
   return n && pieceKey(n.a) !== c.key() ? n : null;
 }
 export function pieceFor(c: GameContext, id: DestinyId): Offer | null {
+  if (id === 'lineage' && c.version >= FAMILY_V) return familyPiece(c);
   if (c.version < PIECE_V || !PIECE_WHY[id] || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
   const r = roleHere(c);
   if (r) return { cmd: 'lend a hand', say: phraseOf(c, 'role.' + r.kind + '.offer', { what: r.what, town: r.town }) + ' You could try: lend a hand.' };
@@ -1188,7 +1190,7 @@ export function pieceFor(c: GameContext, id: DestinyId): Offer | null {
 /** The beat points the way to someone near with work (it writes, as being told the way does). */
 function pointPiece(c: GameContext, id: DestinyId): void {
   if (c.version < PIECE_V || (c.player.turn ?? 0) < MIDDLE_TURNS || c.pos()[2] !== 0 || c.lightHere() === 'dark' || roleHere(c)) return;
-  const n = workNear(c, id);
+  const n = id === 'lineage' && c.version >= FAMILY_V ? neighbourNear(c) : workNear(c, id);
   if (n) c.player.aim = { name: n.name + ' the ' + n.a.role, at: pieceKey(n.a) };
 }
 /** On the beat's own turn, its set piece. */
@@ -1202,6 +1204,46 @@ export function beatPiece(c: GameContext): Offer | null {
   return pieceFor(c, id);
 }
 aimHooks.push(beatPiece);
+
+/** Version 50 (round 29, lineage after the wedding): a married player whose aim is a household keeps near home. Their jobs
+ * keep near it (`anchorHooks` in systems/quests.ts), home is a place to travel to, and the director's piece is a family
+ * aim: the way home from afar; near home, a neighbour with work (the home region's cast first, as anyone's pointing is),
+ * else a role in a world event in the home town. Everything offered is open to anyone who comes by. Round 29: after the
+ * wedding at turn 255 the player drifted up to 134 rooms from home for 745 turns, and the director had nothing to offer. */
+export const FAMILY_V = 50, HOME_NEAR = 6;
+/** The home of a married player whose aim is a household, and its town's name. */
+function familyHome(c: GameContext): { at: string; name: string; spouse: string } | undefined {
+  if (!on(c) || c.version < FAMILY_V || aimOf(c) !== 'lineage' || me(c).reached?.lineage !== undefined) return undefined;
+  const s = (c.player as { household?: Household }).household?.spouse;
+  if (!s) return undefined;
+  const [x, y] = s.at.split(',').map(Number) as [number, number];
+  return { at: s.at, name: c.world.room(x, y, 0).settlement?.name ?? 'home', spouse: s.name.split(/[ ,]/)[0]! };
+}
+const homeOff = (c: GameContext, at: string) => { const [x, y] = at.split(',').map(Number) as [number, number], [px, py] = c.pos(); return Math.max(Math.abs(x - px), Math.abs(y - py)); };
+anchorHooks.push((c) => { const h = familyHome(c); return h ? { at: h.at, name: h.name } : undefined; });
+// (home is a place to travel to while it is the aim; word from home names it already)
+walkHooks.push((c) => { const h = familyHome(c); return h && !(c.player as { household?: Household }).household?.call ? [{ name: 'home', at: h.at }] : []; });
+/** A neighbour near home with work, while no job is open (reads only). */
+function neighbourNear(c: GameContext) {
+  const h = familyHome(c);
+  if (!h || homeOff(c, h.at) > HOME_NEAR || (c.player.quests ?? []).some((q) => q.state === 'open')) return null;
+  const n = needNear(c, h.at);
+  return n && pieceKey(n.a) !== c.key() ? n : null;
+}
+function familyPiece(c: GameContext): Offer | null {
+  const h = familyHome(c);
+  if (!h || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
+  if (homeOff(c, h.at) > HOME_NEAR) {
+    if (!c.parser.parse('travel to home').some((p) => !('error' in p) && p.verb === 'travel')) return null;
+    return { cmd: 'travel to home', about: 'home', to: h.name, say: phraseOf(c, 'beat.piece.lineage.home', { spouse: h.spouse, home: h.name }) + ' You could try: travel to home.' };
+  }
+  const r = roleHere(c);
+  if (r) return { cmd: 'lend a hand', say: phraseOf(c, 'role.' + r.kind + '.offer', { what: r.what, town: r.town }) + ' You could try: lend a hand.' };
+  const n = neighbourNear(c);
+  if (!n) return null;
+  const at = pieceKey(n.a), [x, y] = at.split(',').map(Number) as [number, number];
+  return offerToward(c, { id: 'person:' + n.a.id, name: n.name, x, y, type: 'person' }, phraseOf(c, 'beat.piece.lineage', { who: n.name.split(/[ ,]/)[0]!, spouse: h.spouse }));
+}
 
 nextHooks.unshift((c) => {
   if (!on(c)) return null;
