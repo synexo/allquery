@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { newGame, play, coreRegistry, coreSystems } from './lib/helpers.js';
 import { CURATE_V, stake } from '../engine/curator.js';
-import { CIRCUIT_REACH, CIRCUIT_TOWNS, CAST_SIZE, CIRCUIT_V, circuitOf, inCircuit } from '../systems/circuit.js';
+import { NEAR_STEP_V, STEP_NEAR, roamHooks } from '../engine/next.js';
+import { CIRCUIT_REACH, CIRCUIT_TOWNS, CAST_SIZE, CIRCUIT_V, circuitOf, inCircuit, workInCircuit, WORK_HOLD } from '../systems/circuit.js';
 import { ACTS, ACTS_V, actNow, CANVASS_MAX, nightsHome } from '../systems/acts.js';
 import { soonerHooks } from '../systems/household.js';
 import { playDestiny } from '../tools/destiny.js';
@@ -177,5 +178,30 @@ describe('version 51: destinies as acts', () => {
     (c.player as { household?: unknown }).household = { nights: [1, 2, 3, 4, 5] };
     expect(nightsHome(c)).toBe(3);
     expect(Math.max(...soonerHooks.map((h) => h(c)))).toBe(3);
+  });
+  it('the way to work holds to one of the cast until they are reached, not the nearest each turn', () => {
+    const { game } = newGame('playtest');
+    play(game, ['look', 'hints off', 'wait']);
+    const c = (game as unknown as { ctx: GameContext }).ctx, C = circuitOf(c)!;
+    const near = workInCircuit(c, true)!;
+    const far = C.cast.find((id) => id !== near.a.id && (C.work = [id, 0], workInCircuit(c)?.a.id === id));
+    expect(far).toBeDefined();
+    C.work = [far!, c.player.turn ?? 0];
+    play(game, ['wait']);
+    expect(C.work?.[0]).toBe(far);
+    expect(workInCircuit(c)?.a.id).toBe(far);
+    // after a long while it lets go, and the nearest is taken up again
+    C.work = [far!, (c.player.turn ?? 0) - WORK_HOLD];
+    play(game, ['wait']);
+    expect(C.work?.[0]).not.toBe(far);
+  });
+  it('filler steps go only toward places near; beyond, a journey to a home town', () => {
+    expect(NEAR_STEP_V).toBe(51);
+    expect(STEP_NEAR).toBeLessThanOrEqual(8);
+    const { game } = newGame('playtest');
+    play(game, ['look', 'hints off', 'wait']);
+    const c = (game as unknown as { ctx: GameContext }).ctx;
+    const o = roamHooks.map((h) => h(c)).find(Boolean);
+    expect(o?.cmd).toMatch(/^travel to /);
   });
 });
