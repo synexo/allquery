@@ -233,6 +233,8 @@ export const LEAVE_V = 48;
 /** Version 49 (#298): no way round a creature in the room a journey is going to or first step into it; no "long way"
  * for a walk that ended where it began. */
 export const AROUND_V = 49;
+/** Version 50: a long journey says in one line what it passed (towns gone through, sights by the way), at most LOG_MAX. */
+export const LOG_V = 50, LOG_MAX = 3;
 /** Version 50 (#351): riding a mount just bought is the turn's tap, a mount of yours here is offered before a long
  * journey on foot, and the first ride on it says what it saved. */
 export const RIDE_NOW_V = 50, RIDE_FAR = 8;
@@ -373,7 +375,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   const { t, all, around } = walkTarget(c, i.text);
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
-  const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [], trail: string[] = [c.key()];
+  const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [], trail: string[] = [c.key()], passedBy: string[] = [];
   const darkAtStart = c.lightHere() === 'dark';
   let why = '';
   const far = c.version >= FAR_WALK_V;
@@ -495,6 +497,11 @@ function walk(c: GameContext, i: Intent): Line[] {
     happened.push(...extra);
     if (halts.length) break;
     const [nx, ny, nz] = c.pos(), rm = c.world.room(nx, ny, nz);
+    // version 50: what a journey passes (the towns it goes through, the sights by the way) is told in one line at its end
+    if (journey && c.version >= LOG_V && !(nx === tx && ny === ty)) {
+      const name = rm.settlement && rm.settlement.id !== startTown && rm.settlement.name !== t.name ? 'the streets of ' + rm.settlement.name : !rm.settlement && rm.site ? an(rm.site.name) : undefined;
+      if (name && !passedBy.includes(name)) passedBy.push(name);
+    }
     // version 47: a creature in the room stops a journey only when it is at you
     const who = c.actorHere(), beast = c.creatures.creaturesAt(nx, ny, nz, c.clock.now()).find((k) => c.version < CLEAR_WALK_V || worthStopping(c, k) && (!journey || c.store.prop(k.id, 'angry') === c.player.id));
     // version 47: a journey goes on through the towns on its way
@@ -571,7 +578,9 @@ function walk(c: GameContext, i: Intent): Line[] {
     const keep = l.opts.filter((o) => !/^(?:go|travel to) /.test(o));
     if (keep.length) l.opts = keep; else { delete l.opts; if (l.t === 'suggest') l.t = 'dim'; }
   }
-  return [{ t: 'dim', s: head }, ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...desc];
+  // (version 50: one line on what was passed, for a journey long enough to be told as one)
+  const log = journey && c.version >= LOG_V && went.length > 6 && passedBy.length ? fill(told('walk.passed') || 'On the way you pass {what}.', { what: list(passedBy.slice(0, LOG_MAX)) }) : '';
+  return [{ t: 'dim', s: head }, ...(log ? [{ t: 'dim', s: log } as Line] : []), ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...desc];
 }
 
 /** Whether a creature ahead stops a walk: one that would fight you; from version 29 any such, from version 30 only
