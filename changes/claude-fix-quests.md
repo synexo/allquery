@@ -17,3 +17,9 @@ Closes #345.
 Closes #157.
 
 - A cure job with no cure in hand and no shop seen selling one shows the way to the nearest town you know of where a keeper sells a cure for the sickness. When nobody near does, the person asking says so and the job isn't offered as a tap.
+
+
+Toward #308 (the artistry and renown parts).
+
+- With a full hand of jobs on a journey, keeping on is the only tap; taking a new job instead of one held is said with its cost but never left as the tap when the journey drops out.
+- A job named after someone's name loses its article: "You give up Naidai's parcel to smuggle."
