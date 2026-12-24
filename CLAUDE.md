@@ -1478,6 +1478,18 @@ Read it all before changing anything. When you learn something the next session 
 - With a foe at you, `dodge` and `brace` fit a fight as `attack` and `flee` do (`fitsFoe`), so the fight's own answer to a
   told move is offered. A new move that answers a creature belongs in `fitsFoe` too.
 
+## How the world works (generator v50: a household you stay near)
+
+- **Version gates**: `FAMILY_V` (systems/destiny.ts), `ANCHOR_V` (systems/quests.ts), `ARRIVED_V` (engine/next.ts); games
+  at v50. The pack is phrases (packs/text/family-v50.json).
+- **Kept near home** (`anchorHooks`, `anchorOf`, `farFromAnchor` in systems/quests.ts): a married player whose aim is
+  lineage keeps their jobs within `HOME_REACH` rooms of home: a job further off says so (`job.home.far`) with no tap,
+  `needNear` points only to jobs near it, a journey doesn't stop for a far job's asker. A hook must only read.
+- **A family aim** (`familyPiece`): the director's piece for lineage is the way home from more than `HOME_NEAR` rooms
+  off, else a role in a world event or a neighbour with work. Keeping sights and towns near home too (a leash on filler
+  ways) was tried and dropped: the player strolled round home instead (round 29 follow-up, 1,000-turn runs).
+- **Journeys done** (`journeyOn`): a journey whose place is in the trail since it began is over.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1759,6 +1771,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | After a death, no way offered back to where you fell | `tests/fell48.test.ts` | you change what is offered after waking |
 | A house to sleep and mend in, its first visit | `tests/house50.test.ts` | you change what a house gives or when it is offered |
 | Purchases change play: ride what you bought, what it saved | `tests/buys50.test.ts` | you change what a purchase offers next |
+| Lineage after the wedding: jobs near home, the way home, journeys done | `tests/family50.test.ts` | you change what a married player is offered, or when a journey is over |
 | A full hand passes people in trouble | `tests/hand50.test.ts` | you change when a journey stops for a person |
 | No journey back and forth | `tests/back50.test.ts` | you change how a journey picks its next step |
 | One rating a turn for a creature | `tests/size49.test.ts` | you change how creatures are sized up or when |

@@ -493,6 +493,8 @@ function bounce(c: GameContext, cmd: string): boolean {
 }
 
 /** The first offer a danger hook makes that would parse. */
+/** Version 50: a journey that came to its place is over (`journeyOn`). */
+export const ARRIVED_V = 50;
 function danger(c: GameContext, last: Intent | null, foe: 'on' | 'near' | null = null): Offer | null {
   if (c.version < DIRE_V) {
     for (const h of dangerHooks) { const o = h(c, last); if (o && parses(c, o.cmd, true)) return o; }
@@ -915,6 +917,9 @@ export const AIM_V = 48, ON_TURNS = 4;
 export function journeyOn(c: GameContext): Offer | null {
   const j = c.player.journey, turn = c.player.turn ?? 0;
   if (!j?.name || c.pos()[2] !== 0 || c.key() === j.to || turn - j.turn > ON_TURNS) return null;
+  // version 50: a journey that came to its place is over, though the player has stepped on since (round 29 went home, took
+  // a step to a sight, and was offered the way home again: "You were on your way to home")
+  if (c.version >= ARRIVED_V && (c.player.trail ?? []).slice(-(turn - j.turn) - 1).includes(j.to)) return null;
   const recent = c.player.recent ?? [];
   // (stopped, and something else done since: a travel straight after is the walk going on already)
   if (/^travel to /.test(recent.slice(-1)[0] ?? '') || !recent.slice(-ON_TURNS).some((x) => /^travel to /.test(x))) return null;

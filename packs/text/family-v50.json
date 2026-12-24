@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "family-v50",
+  "kind": "phrases",
+  "since": 50,
+  "description": "A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding).",
+  "entries": [
+    { "id": "job.home.far", "options": ["This would take you far from home in {home}."] },
+    { "id": "job.home.full", "options": ["You already have {n} jobs on your hands."] },
+    { "id": "beat.piece.lineage.home", "options": ["{spouse} is at home in {home}, and a while there would do you both good."] },
+    { "id": "beat.piece.lineage", "options": ["{who} lives near home and could use a hand, and {spouse} would hear of it."] }
+  ]
+}

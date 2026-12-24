@@ -36,7 +36,7 @@ import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
 import { call, DIRE_V, failed, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
-import { BUSY, needOf, swapFor } from './quests.js';
+import { ANCHOR_V, BUSY, farFromAnchor, needOf, swapFor } from './quests.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
 export const PASS_V = 36, PASS_TURNS = 144;
@@ -504,6 +504,8 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47: on a journey, only someone with a need of their own is worth stopping for
     // (and not in the streets of the place you are going to, nearly there)
     if (person && journey && (!needOf(c, who!) || rm.settlement?.name === t.name)) person = false;
+    // version 50: kept near home (a married lineage player), not for someone whose job lies far from it
+    if (person && journey && c.version >= ANCHOR_V) { const n = needOf(c, who!); if (n && farFromAnchor(c, n)) person = false; }
     // version 50 (#339): with a full hand (BUSY jobs open), a journey passes people in trouble: stopping only led a player
     // who taps to give up a job for the stranger's (round 29: 46 jobs given up across six runs); it stops only when theirs
     // could be taken instead of one held, and the choice is then to keep on or to swap
