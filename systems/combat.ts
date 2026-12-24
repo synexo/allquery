@@ -507,6 +507,23 @@ dangerHooks.push((c) => {
   return null;
 });
 
+/** Version 50 (#348): having stepped in to face what a journey stopped for, the fight is the offer (round 29 tapped "go east
+ * to face it", met the clockwork hound, and was offered the way on past it). */
+export const FACE_V = 50;
+dangerHooks.push((c) => {
+  const j = c.player.journey;
+  if (c.version < FACE_V || !c.player.body || !j || j.avoid !== c.key() || (c.player.turn ?? 0) - j.turn > 2 || !/^go /.test((c.player.recent ?? []).slice(-1)[0] ?? '')) return null;
+  if (c.player.body.hp * 3 <= limits(c).hp) return null;
+  for (const k of creaturesHere(c)) {
+    if (k.def.behaviour !== 'predator' && k.def.behaviour !== 'territorial') continue;
+    const w = odds(c, k);
+    if (w === null || w < 0.3) continue;
+    const cmd = 'attack ' + k.def.word;
+    return { cmd, keep: true, note: oddsNote(c, w), say: (c.world.phrases('walk.faced')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + nameOf(k.def)).replace('{cmd}', cmd + ' (' + oddsNote(c, w) + ')') };
+  }
+  return null;
+});
+
 // version 38: something here that would turn on you and likely win, not at you yet: the offer is to step back out the
 // way you came (round 14 stopped to pick up a pinecone beside a boar, and a key beside a goblin, and was hurt each time)
 dangerHooks.push((c) => {

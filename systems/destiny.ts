@@ -16,7 +16,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { bountyHere, huntNow } from './earn.js';
+import { bountyHere, huntNow, QUARRY_FAIR_V } from './earn.js';
 import { odds } from './combat.js';
 import type { Creature } from '../engine/creatures.js';
 import type { Intent } from '../engine/grammar.js';
@@ -44,7 +44,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
-import { needOf, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks } from './quests.js';
+import { needOf, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue } from './quests.js';
 import { roleHere } from './events.js';
 import { forSale, WALK_REACH, type TransportDef } from './transport.js';
 import { plan } from './craft.js';
@@ -851,6 +851,8 @@ function bountyWay(c: GameContext): Offer | null {
   const here = bountyHere(c);
   if (here?.killed && !here.paid) return { cmd: 'collect bounty', keep: true, say: 'The bounty is yours to collect. You could try: collect bounty.' };
   const fair = (alive: Creature[]) => alive.some((k) => (odds(c, k) ?? 1) >= 0.5);
+  // version 50 (#349): a job only left to hand in comes before a bounty, and the way goes to a quarry it is fair to fight
+  if (c.version >= QUARRY_FAIR_V && handInDue(c)) return null;
   const n = huntNow(c);
   const go = (name: string, x: number, y: number, why: string): Offer | null => {
     const [px, py, pz] = c.pos();
@@ -861,7 +863,7 @@ function bountyWay(c: GameContext): Offer | null {
   };
   if (n && !n.paid) {
     if (n.killed) { const [hx, hy] = n.h.at.split(',').map(Number) as [number, number]; const o = go(n.h.who, hx, hy, n.h.who + ' owes you the bounty.'); if (o) return o; }
-    else if (fair(n.alive)) { const [kx, ky, kz] = n.alive[0]!.at.split(',').map(Number) as [number, number, number]; const o = kz === 0 ? go('the ' + n.h.word, kx, ky, 'The bounty is on the ' + n.h.word + '.') : null; if (o) return o; }
+    else if (fair(n.alive)) { const [kx, ky, kz] = (c.version >= QUARRY_FAIR_V ? n.alive.find((k) => (odds(c, k) ?? 1) >= 0.5)! : n.alive[0]!).at.split(',').map(Number) as [number, number, number]; const o = kz === 0 ? go('the ' + n.h.word, kx, ky, 'The bounty is on the ' + n.h.word + '.') : null; if (o) return o; }
   }
   if (here && !here.told && !here.paid && !here.killed && fair(here.alive)) return { cmd: 'bounties', say: 'There may be a bounty to earn here. You could try: bounties.' };
   return null;

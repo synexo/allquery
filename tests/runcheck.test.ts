@@ -71,6 +71,8 @@ describe('automatic checks over a recorded run', () => {
     const f = checkRun(parseRun(tx([
       ['look', '0,0,0', ['Suggest: Mira is to the southeast. You could try: go east.  [go east]']],
       ['look', '0,1,0', ['Suggest: Mira is to the north, but the way there goes west from here. You could try: go west.  [go west]']],
+      // (version 50, #354: the way up along the level)
+      ['look', '0,2,-1', ['Suggest: You have what Trak wanted, so the way now is up and home; the way up goes west from here. You could try: go west.  [go west]']],
     ])));
     expect(f.some((x) => x.kind === 'wrong direction')).toBe(false);
   });

@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
-import { KEPT_V, UP_HOME_V } from '../systems/quests.js';
+import { KEPT_V, UP_HOME_V, UP_WAY_V } from '../systems/quests.js';
 import { SPARE_V, sellPrice, shopOf } from '../systems/town.js';
 import { whereabouts } from '../engine/schedule.js';
 import { nextHooks } from '../engine/next.js';
@@ -119,5 +119,21 @@ describe('version 49: a job\'s thing is kept, and once in hand below it leads up
     const a = outOf(now.game, now.c), b = outOf(then.game, then.c);
     expect([a.said, a.z, b.said]).toEqual([true, 0, false]);
     expect(a.steps).toBeLessThan(b.steps);
+  });
+
+  it('version 50 (#354): a step along the level toward the way up says the way up goes that way', () => {
+    expect(UP_WAY_V).toBe(50);
+    const { game, c } = below();
+    let ls = game.command('look').lines, along = 0;
+    for (let i = 0; i < 60 && c.pos()[2] < 0; i++) {
+      for (const l of ls) {
+        const m = typeof l.s === 'string' && /^You have what Popebo wanted/.test(l.s) ? /^go (north|south|east|west)$/.exec(l.opts?.[0] ?? '') : null;
+        if (m) { along++; expect(l.s).toContain('the way up goes ' + m[1] + ' from here'); }
+      }
+      const t = taps(ls)[0];
+      if (!t) break;
+      ls = game.command(t).lines;
+    }
+    expect(along).toBeGreaterThan(0);
   });
 });

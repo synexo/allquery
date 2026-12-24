@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "up-way",
+  "kind": "phrases",
+  "since": 50,
+  "description": "Version 50 (#354): below ground with a job only left to hand over or tell, when the step toward the way up is along the level ({who} the one who asked, {dir} the way the step goes, {cmd} the step).",
+  "entries": [
+    { "id": "job.up.way", "options": ["You have what {who} wanted, so the way now is up and home; the way up goes {dir} from here. You could try: {cmd}."] }
+  ]
+}
