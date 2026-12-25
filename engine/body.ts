@@ -160,6 +160,8 @@ export interface QuestRecord {
   target?: string; targetName?: string;
   /** cull: which creatures and how many; how many so far. */
   creature?: string; count?: number; progress?: number;
+  /** Version 51: a cull's lair, and the kills of its kind near it so far (it is done at `count`). */
+  lair?: string; kills?: number;
   /** lost-animal: it follows you now. deliver: the letter's id. */
   following?: boolean; item?: string;
   /** Version 46: the turn this person was found and began to follow (the picture says they are here, not beside you). */

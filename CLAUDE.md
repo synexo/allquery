@@ -1645,6 +1645,17 @@ Read it all before changing anything. When you learn something the next session 
 - **Job sites** (`SITE_V`, `site.any`): at the place of an open job above ground, with nothing hostile here, a scene of its
   own by `SITE_TYPES` (not rescue, investigate, negotiate or guard, which have situations of their own).
 
+## How the world works (generator v51: the slips of check 51d)
+
+- **Gates**: `CULL_V`, `DEEP_V`, `FOUND_HOME_V` (systems/quests.ts), `MET_V` (engine/next.ts), `ONCE_TOWN_V` (systems/scenes.ts),
+  `HOME_FIRST_V` (systems/acts.ts), `DISTINCT_V` (systems/cast.ts); games at v51. The pack is packs/text/finish-v51.json.
+- **Culls** keep `lair` and `kills` on the record; `questKill(c, lair, k)` counts any of the kind killed within `CULL_NEAR`
+  rooms of the job's place, up to `CULL_MAX`, and says how many are left. Pass the creature from every kill site.
+- **Visitors** (`visitorFor`): only the town's own cast (`castTown`), `VISITS_51D` a stay, each again after `VISIT_AGAIN_51D`
+  turns; from elsewhere only someone collecting a job or the one courted. A visit or beat deck plays once a town
+  (`playedOut`, `townUsed`), or once in all when the deck is `once`. Want kinds go round a town's cast (`wantKind`).
+- **Home**: words name the spouse's town (`spouseTownName`); `homeTonight` is a ready hook at v51 (first of an evening).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1970,6 +1981,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The tap curator: two taps a turn, stakes first, the home circuit, acts, canvassing, the next road, press on, scenes, the rival's doings (version 51) | `tests/curator51.test.ts` | you change what a tapper is offered, the circuit, an act, a scene or a destiny's road |
 | Tap play, phase 3: journeys that stop once, delves, decks of scenes for every destiny, the cast's wants, arrivals with something waiting (version 51) | `tests/curator51-phase3.test.ts` | you add a deck, a kind of want, an encounter on the way, or change what a trip or a delve does |
 | Tap play, phase 3b: people who come to you in town, job sites, one journey to a job (version 51) | `tests/curator51-visits.test.ts` | you add a visit, a site scene, or change what a wait in town brings |
+| The slips of check 51d: culls counted, visitors of their own town, scenes once a town, home and the found led home first (version 51) | `tests/check51d.test.ts` | you change who visits, how a cull counts, or what an evening or a found person offers |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

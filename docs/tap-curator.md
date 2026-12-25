@@ -218,3 +218,10 @@ between the home country's towns, each already one tap: what is left is how much
 Measured (300 turns, twelve bot seeds per destiny): moving 8 to 14.6% in every destiny; a scene every 4 to 5 turns, under
 one alike a run; 97 to 100% of arrivals with something waiting. Over 1,000 turns moving is 16 to 21%: later on the player
 goes out past the home country and below ground more.
+
+## After check 51d (the lineage check after phase 3)
+
+The reviewer's three changes, as built: one visitor an arrival and two at most, only the town's own people unless someone
+has a reason to travel (a job to collect, the one courted); each visit or want kind plays once a town, a second neighbour
+bringing another; and what is started is finished (culls count kills near the lair and say how many are left, a found
+person or a night at home is the first tap, and deep jobs the player won't be led to aren't offered in tap play).

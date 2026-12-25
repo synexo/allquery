@@ -100,7 +100,7 @@ killHooks.push((c, k) => {
     if (!fought(c, k, a.id, S.minutes ?? 10)) continue;
     const lines: Line[] = [{ t: 'text', s: fill(S.line, { creature: k.def.word, killer }) }];
     lines.push(...journalAdd(a.ctx, 'kill', 'Killed ' + an(k.def.word) + ', with ' + killer + '.', k.def.danger));
-    lines.push(...questKill(a.ctx, k.lair));
+    lines.push(...questKill(a.ctx, k.lair, k));
     for (const h of shareHooks) lines.push(...h(a.ctx, k));
     c.peers!.send(a.id, lines);
   }

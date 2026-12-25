@@ -288,7 +288,9 @@ function tick(c: GameContext): Line[] {
   }
   // nights at home: a night slept under the family's roof is counted once a day
   const h = household(c);
-  if (h?.spouse && c.key() === h.spouse.at && /^sleep\b/.test((c.player.recent ?? []).slice(-1)[0] ?? '')) {
+  const atHome = !!h?.spouse && (c.key() === h.spouse.at || (c.version >= HOME_FIRST_V && c.pos()[2] === 0 && ((p, q) => Math.max(Math.abs(p[0]! - q[0]!), Math.abs(p[1]! - q[1]!)) <= 1)(c.pos(), h.spouse.at.split(',').map(Number))));
+  if (c.version >= HOME_FIRST_V && h?.spouse && c.key() === h.spouse.at) (h as { homeSeen?: number }).homeSeen = c.player.turn ?? 0;
+  if (h?.spouse && atHome && /^sleep\b/.test((c.player.recent ?? []).slice(-1)[0] ?? '')) {
     const n = (h.nights ??= []);
     if (!n.includes(today(c)) && n.length < NIGHTS_MOST) { n.push(today(c)); out.push({ t: 'dim', s: phraseOf(c, 'act.lineage.slept', { spouse: h.spouse.name.split(/[ ,]/)[0]! }) }); }
   }
@@ -306,11 +308,15 @@ function actOffer(c: GameContext): Offer | null {
 }
 nextHooks.unshift((c) => actOffer(c));
 readyHooks.push((c) => { const a = actNow(c); return a && (a.d === 'power' && a.act.id === 'campaign') ? canvassOffer(c) : null; });
-const homeTonight = (c: GameContext) => { const a = actNow(c); return !!a && a.d === 'lineage' && a.act.id === 'household' && aimOf(c) === 'lineage' && !beset(c) ? nightHome(c) : null; };
+/** Check 51d: the night at home comes first, and a night slept a step from the door counts. */
+export const HOME_FIRST_V = 51;
+export const homeTonight = (c: GameContext) => { const a = actNow(c); return !!a && a.d === 'lineage' && a.act.id === 'household' && aimOf(c) === 'lineage' && !beset(c) ? nightHome(c) : null; };
 // (at home of an evening, the night there comes before a job's way: the job is said, not offered, as for money owed)
 owedHooks.push((c) => homeTonight(c)?.cmd === 'sleep');
 // (lineage's evening: going home and sleeping there is the act's lever, so it comes before a stranger or a stroll)
-readyHooks.push((c) => homeTonight(c));
+// (check 51d: before any other ready step, a commission or a want: the night at home is the first tap)
+readyHooks.unshift((c) => (c.version >= HOME_FIRST_V ? homeTonight(c) : null));
+readyHooks.push((c) => (c.version < HOME_FIRST_V ? homeTonight(c) : null));
 poolHooks.push((c) => [actOffer(c)]);
 // (the destiny's own offer, as a second option beside the act's)
 poolHooks.push((c) => { const d = aimOf(c); return d && on(c) && destinyState(c).reached?.[d] === undefined ? [offerFor(c, d)] : []; });

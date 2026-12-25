@@ -432,6 +432,7 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     else if (q.type === 'guard') out.push({ t: 'npc', s: a.name + ': "Stay close by the house a while longer, please."' });
     else
     if (q.type === 'fetch') out.push({ t: 'npc', s: a.name + ': "Did you bring the ' + list(N.wants ?? []) + '? Give it here when you have it."' });
+    else if (q.type === 'cull' && q.kills !== undefined && q.creature) { const C = c.registry.require<CreatureDef>('creatures', q.creature), left = (q.count ?? 1) - q.kills; out.push({ t: 'npc', s: a.name + ': "Any luck?"' }, { t: 'dim', s: phraseOf(c, 'cull.ask', { n: numWord(left), them: left === 1 ? C.word : them(C) }) }); }
     else out.push({ t: 'npc', s: a.name + ': "Any luck?"' });
     return out;
   }
@@ -494,7 +495,11 @@ function needTalk(c: GameContext, a: Actor): Line[] {
     // version 50 (#157): a cure nobody you know of sells, and none carried, is said and not tapped
     const nocure = c.version >= CURE_TOWN_V && n.N.type === 'cure' && f.fits && !far && !cureFound(c, n);
     if (nocure) f = { ...f, fits: false };
-    const when: Line = { t: 'dim', s: phraseOf(c, nocure ? 'job.nocure' : f.fits ? 'job.time' : f.tight ? 'job.tight' : 'job.late', { left: timeLeft(c, n.ends) }) };
+    // check 51d: a job below ground the player won't be led to (no light of their own, or the way below set aside) is said,
+    // not tapped: two such jobs were taken on as filler and sat in the hand untouched
+    const deep = c.version >= DEEP_V && f.fits && !nocure && !far && !!n.target && Number(n.target.split(',')[2]) < 0 && (!lampIn(c) || parked(c, n.target));
+    if (deep) f = { ...f, fits: false };
+    const when: Line = { t: 'dim', s: phraseOf(c, deep ? (lampIn(c) ? 'job.deep.set' : 'job.deep') : nocure ? 'job.nocure' : f.fits ? 'job.time' : f.tight ? 'job.tight' : 'job.late', { left: timeLeft(c, n.ends) }) };
     if (far) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, { t: 'dim', s: homeLine }];
     return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, when, ...(f.fits ? [{ t: 'dim', s: 'Type accept to take it on.' } as Line] : [])];
   }
@@ -1024,6 +1029,12 @@ function accept(c: GameContext): Line[] {
   if (n.targetName) q.targetName = n.targetName;
   if (n.creature) q.creature = n.creature;
   if (n.lair) q.count = 1;
+  // version 51: a cull counts every one of its kind killed near the lair, as many as live there when it is taken on
+  if (n.lair && c.version >= CULL_V && n.creature) {
+    const C = c.registry.require<CreatureDef>('creatures', n.creature);
+    q.lair = n.lair; q.kills = 0;
+    q.count = Math.max(1, Math.min(CULL_MAX, c.creatures.individuals(n.lair, C, c.clock.now()).length));
+  }
   q.progress = 0;
   const out: Line[] = [{ t: 'npc', s: a.name + ': "Good. Thank you."' }];
   if (n.N.type === 'deliver') {
@@ -1072,7 +1083,7 @@ function quests(c: GameContext): Line[] {
     const N = c.registry.require<NeedDef>('needs', q.need);
     let s = cap(jobWord(c, q, N)) + ', for ' + q.actorName + ' (' + where(c, c.key(), q.home) + ').';
     if (q.type === 'lost-animal') s += q.following ? ' It follows you; take it home.' : ' It strayed ' + where(c, q.home, q.target!) + ' of home.';
-    if (q.type === 'cull') s += (q.progress ?? 0) >= 1 ? ' Done; go back and say so.' : ' The lair is ' + where(c, c.key(), q.target!) + '.';
+    if (q.type === 'cull') s += (q.progress ?? 0) >= 1 ? ' Done; go back and say so.' : ' The lair is ' + where(c, c.key(), q.target!) + '.' + (q.kills !== undefined && (q.count ?? 1) > 1 ? ' ' + cap(numWord((q.count ?? 1) - q.kills)) + ' of ' + numWord(q.count ?? 1) + ' still to go.' : '');
     if (q.type === 'deliver') s += ' Take the letter to ' + q.targetName!.split('|')[0] + ' in ' + q.targetName!.split('|')[1] + ', ' + where(c, c.key(), q.target!) + '.';
     if (q.type === 'fetch') s += ' Give them ' + list(N.wants ?? []) + '.';
     if (q.type === 'repair') s += ' Bring something ' + list(N.wants ?? []) + ' to mend it with.';
@@ -1216,11 +1227,23 @@ export function give(c: GameContext, i: Intent): Line[] {
 }
 
 /** A creature died: a cull may be done. */
-export function questKill(c: GameContext, lairId: string): Line[] {
+export function questKill(c: GameContext, lairId: string, k?: { def: { id: string; word: string } }): Line[] {
   const out: Line[] = [];
   for (const q of mine(c)) {
     if (c.version >= SITUATION_V && q.state === 'open' && q.type === 'rescue' && !q.following && q.target === c.key() && (!q.how || q.how === 'seen')) q.how = 'fought';
     if (q.state !== 'open' || q.type !== 'cull' || !q.target) continue;
+    // version 51: any of its kind killed at or near the lair counts, and the job says how many are left
+    if (q.lair && q.kills !== undefined && k) {
+      if (k.def.id !== q.creature || (q.progress ?? 0) >= 1) continue;
+      const [x, y] = c.pos(), [tx, ty] = xyz(q.target);
+      if (Math.max(Math.abs(x - tx), Math.abs(y - ty)) > CULL_NEAR) continue;
+      q.kills++;
+      const left = (q.count ?? 1) - q.kills, who = q.actorName.split(/[ ,]/)[0]!, C = c.registry.require<CreatureDef>('creatures', q.creature!);
+      if (left > 0) { out.push({ t: 'event', s: phraseOf(c, 'cull.left', { who, n: numWord(left), them: left === 1 ? C.word : them(C) }) }); continue; }
+      q.progress = 1;
+      out.push({ t: 'hint', s: phraseOf(c, 'cull.done', { who }) });
+      continue;
+    }
     const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
     if (!n || n.lair !== lairId) continue;
     const C = c.registry.require<CreatureDef>('creatures', q.creature!);
@@ -1903,6 +1926,16 @@ nextHooks.push((c) => {
 
 // version 33: a trouble taken on comes before landmarks and wandering: the way to it, in one go
 nextHooks.push((c) => questGo(c));
+/** Check 51d: someone found who walks with you home (a lost child, a captive, a stray) is taken home first: their way
+ * comes before any want, scene or sight (a found child walked round wells and doors for 32 turns). */
+export const FOUND_HOME_V = 51;
+readyHooks.unshift((c) => {
+  if (c.version < FOUND_HOME_V) return null;
+  const w = questAim(c);
+  if (!w || !w.q.following || !(w.q.type === 'lost-person' || w.q.type === 'rescue' || w.q.type === 'lost-animal') || w.at === c.key()) return null;
+  const o = questGo(c, w);
+  return o ? { ...o, keep: true } : null;
+});
 /** Version 50 (#301): someone walking with you to where they are going leads: their way comes before courting, a day's
  * work, another job or a sight (round 29 took on two more jobs and strolled west with an escort to Vehase waiting). */
 export const LEAD_V = 50;
@@ -2279,6 +2312,11 @@ earnHooks.push((c) => {
  * with the player, it is handed over where the player stands. Null for any other job. */
 /** Version 51, phase 3b: a long way to a job is one journey, not a journey beside a step the same way. */
 export const ONE_WAY_V = 51;
+/** Version 51 (check 51d): a cull counts the kills of its kind near its lair, as many as lived there, and says what is left. */
+export const CULL_V = 51, CULL_MAX = 3, CULL_NEAR = 3;
+/** Check 51d: a job below that won't be led to is not tapped. */
+export const DEEP_V = 51;
+const numWord = (n: number) => ['none', 'one', 'two', 'three'][n] ?? String(n);
 export const HANDIN_V = 51;
 export function handInAway(c: GameContext, q: QuestRecord): Line[] | null {
   if (c.version < HANDIN_V || q.state !== 'open') return null;

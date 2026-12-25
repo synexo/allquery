@@ -2758,6 +2758,206 @@
       ]
     },
     {
+      "id": "deck.visit.gift.a",
+      "options": [
+        "{who} brings round a basket of what came good this week, more than they can use.",
+        "{who} has baked too much again, and comes to press some on you.",
+        "{who} has a spare of something they made, and wants it to go to someone who will use it."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.a.ask",
+      "options": [
+        "You could take it gladly (choose accept), take it and pass half on to a neighbour who needs it (choose share), or say you could not (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.a.accept",
+      "options": [
+        "You take it gladly, and find a few coins tucked in with it. {who} will not hear of taking them back."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.a.share",
+      "options": [
+        "You take it, and carry half round to a house where it is needed more. {who} hears of it and is pleased."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.a.refuse",
+      "options": [
+        "{who} takes it home again, a little put out."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.after.accept",
+      "options": [
+        "{who} asks whether it was any good."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.after.share",
+      "options": [
+        "People in {town} say you passed {who}'s gift on to someone who needed it."
+      ]
+    },
+    {
+      "id": "deck.visit.gift.after.refuse",
+      "options": [
+        "{who} has not brought anything round since."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.a",
+      "options": [
+        "{who} is short this week, and asks whether you could lend a couple of coins until market day.",
+        "{who} needs a little to tide them over, and is plainly embarrassed to ask.",
+        "{who} has a bill due before the money comes in, and wonders if you could help."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.a.ask",
+      "options": [
+        "You could lend it (choose lend), tell them who in town gives fair credit (choose advise), or say you can't (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.a.lend",
+      "options": [
+        "You lend {who} the coins. They promise to have it back to you soon."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.a.advise",
+      "options": [
+        "You tell {who} where in {town} they might get fair credit. They thank you for it."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.a.refuse",
+      "options": [
+        "{who} nods, and does not ask again."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.after.lend",
+      "options": [
+        "{who} pays you back, with a little over for the trouble."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.after.advise",
+      "options": [
+        "{who} says the credit you pointed them to saw them through."
+      ]
+    },
+    {
+      "id": "deck.visit.lend.after.refuse",
+      "options": [
+        "{who} found the money somewhere else in the end."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.a",
+      "options": [
+        "{who} sits down beside you and starts on a tale of the old days in {town}.",
+        "{who} remembers something from long ago, and wants to tell someone who has not heard it.",
+        "{who} has a story about the country round {town} that nobody young will listen to."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.a.ask",
+      "options": [
+        "You could hear it out (choose listen), tell one of your own in return (choose tell), or excuse yourself (choose excuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.a.listen",
+      "options": [
+        "You hear it out. Somewhere in it is a place you did not know of, and {who} tells you how to find it."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.a.tell",
+      "options": [
+        "You tell {who} a tale of your own road. They laugh in the right places."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.a.excuse",
+      "options": [
+        "{who} saves the rest for someone else."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.after.listen",
+      "options": [
+        "{who} has another tale saved up for you."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.after.tell",
+      "options": [
+        "{who} has been telling your tale round {town}, and it has grown in the telling."
+      ]
+    },
+    {
+      "id": "deck.visit.tale.after.excuse",
+      "options": [
+        "{who} found someone else to tell it to."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.a",
+      "options": [
+        "{who} has a message to get to the other side of {town}, and their legs are not what they were.",
+        "{who} needs something fetched from the market, and cannot leave what they are doing.",
+        "{who} asks if you would take a parcel to a house a few doors down."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.a.ask",
+      "options": [
+        "You could run it for them (choose run), pay a child a coin to run it (choose pay), or say you are busy (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.a.run",
+      "options": [
+        "You run it for {who} and are back before they miss you. It moves their work along."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.a.pay",
+      "options": [
+        "You give a child a coin to run it. It gets there, more or less."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.a.refuse",
+      "options": [
+        "{who} sighs and goes to do it themselves."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.after.run",
+      "options": [
+        "{who} says the errand you ran made all the difference that day."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.after.pay",
+      "options": [
+        "{who} says the child you sent got there in the end."
+      ]
+    },
+    {
+      "id": "deck.visit.errand.after.refuse",
+      "options": [
+        "{who} is still doing their own errands."
+      ]
+    },
+    {
       "id": "deck.site.any.a",
       "options": [
         "There is more here than the job: the ground is trodden about, and something has been left behind.",
@@ -2880,7 +3080,7 @@
     {
       "id": "deck.site.any.after.keep",
       "options": [
-        "{who} asks whether you saw anything out there, and you say not much."
+        "{who} asks whether you saw anything out there. You think of what you pocketed, and say not much."
       ]
     },
     {

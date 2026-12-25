@@ -1274,6 +1274,8 @@ aimHooks.push(beatPiece);
  * else a role in a world event in the home town. Everything offered is open to anyone who comes by. Round 29: after the
  * wedding at turn 255 the player drifted up to 134 rooms from home for 745 turns, and the director had nothing to offer. */
 export const FAMILY_V = 50, HOME_NEAR = 6;
+/** Check 51d: home a while ago, the director doesn't pull the player home again by day (it pulled home, out and home). */
+export const BACK_HOME_V = 51, HOME_AGAIN = 60;
 /** The home of a married player whose aim is a household, and its town's name. */
 function familyHome(c: GameContext): { at: string; name: string; spouse: string } | undefined {
   if (!on(c) || c.version < FAMILY_V || aimOf(c) !== 'lineage' || me(c).reached?.lineage !== undefined) return undefined;
@@ -1296,7 +1298,8 @@ function neighbourNear(c: GameContext) {
 function familyPiece(c: GameContext): Offer | null {
   const h = familyHome(c);
   if (!h || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
-  if (homeOff(c, h.at) > HOME_NEAR) {
+  const seen = (c.player as { household?: { homeSeen?: number } }).household?.homeSeen;
+  if (homeOff(c, h.at) > HOME_NEAR && !(c.version >= BACK_HOME_V && seen !== undefined && (c.player.turn ?? 0) - seen < HOME_AGAIN)) {
     if (!c.parser.parse('travel to home').some((p) => !('error' in p) && p.verb === 'travel')) return null;
     return { cmd: 'travel to home', about: 'home', to: h.name, say: phraseOf(c, 'beat.piece.lineage.home', { spouse: h.spouse, home: h.name }) + ' You could try: travel to home.' };
   }

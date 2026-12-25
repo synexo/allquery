@@ -59,7 +59,19 @@ export function wantProgress(c: GameContext, id: string): number {
 /** Which of someone's wants this is (0, 1, ...). */
 export const wantRound = (c: GameContext, id: string) => Math.floor(wantProgress(c, id) / (STAGES + 1));
 /** Someone of the cast's want now: its kind (each want after the first is the next kind on from theirs). */
-export const wantKind = (c: GameContext, id: string) => KINDS[(Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length) + wantRound(c, id)) % KINDS.length]!;
+export const wantKind = (c: GameContext, id: string): string => {
+  // (check 51d: no two people of one town want the same kind of thing at once: kinds go round the town's people in
+  // turn, each want after the first moving on by as many kinds as the town has people)
+  const C = c.version >= DISTINCT_V ? circuitDrawn(c) : null, t = C ? castTown(c, C, id) : undefined;
+  if (C && t) {
+    const mates = C.cast.filter((x) => castTown(c, C, x)?.id === t.id).sort();
+    const base = Math.floor(draw(c.world.S, 'curator', c.player.id, 'want-town:' + t.id) * KINDS.length);
+    return KINDS[(base + mates.indexOf(id) + wantRound(c, id) * Math.max(1, mates.length)) % KINDS.length]!;
+  }
+  return KINDS[(Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length) + wantRound(c, id)) % KINDS.length]!;
+};
+/** Check 51d: two people of one town want different kinds of thing. */
+export const DISTINCT_V = 51;
 /** The stage someone's present want has reached (0 to STAGES). */
 export const wantStage = (c: GameContext, id: string) => wantProgress(c, id) % (STAGES + 1);
 /** The player helped someone of the cast (a job done for them, a scene that did them good): their want moves on. */

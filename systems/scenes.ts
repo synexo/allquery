@@ -44,7 +44,7 @@ import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, ti
 import { aimOf, costlyOffer, type DestinyId } from './destiny.js';
 import { practise } from '../engine/body.js';
 import { led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, towardHooks, type Offer } from '../engine/next.js';
-import { actNow, ACTS, pieceHooks, pieceWords, standingFor } from './acts.js';
+import { actNow, ACTS, homeTonight, pieceHooks, pieceWords, standingFor } from './acts.js';
 import { DECKS, deckOf, type Deck, type DOpt, type Eff } from './decks.js';
 import { encounterHooks, resumeTravel } from './transport.js';
 import { combatSystem } from './combat.js';
@@ -64,6 +64,8 @@ export const BEAT_GAP = 3, TOWN_BEAT = 6, AFTER_TURNS = 8, ACTIVE_TURNS = 20, RI
 /** Phase 3b: people come to the player who waits in a town of the home country, a visit every VISIT_GAP turns at most and
  * VISITS a stay; the place of a job has a scene of its own (SITE_TYPES: jobs whose place is not already a situation). */
 export const VISIT_V = 51, VISIT_GAP = 1, VISITS = 8, VISIT_AGAIN = 40, SITE_V = 51;
+/** Check 51d: one or two visitors a stay, from the town itself; a scene once a town. */
+export const ONCE_TOWN_V = 51, VISITS_51D = 2, VISIT_AGAIN_51D = 20;
 const SITE_TYPES: Record<string, string> = { 'lost-animal': 'lost', 'lost-person': 'lost', escort: 'escort', recover: 'recover', retrieve: 'retrieve', repair: 'repair', cure: 'cure', cull: 'cull', smuggle: 'smuggle', deliver: 'deliver', fetch: 'any' };
 /** Days sooner for lineage's child from scenes, at most. */
 export const SCENE_SOONER = 3;
@@ -80,7 +82,7 @@ interface Trav { at: string; turn: number; id: string; name: string; it: string;
 interface Word { from: string; to: string; town: string; turn: number }
 interface SceneState {
   taken?: Record<string, number>; town?: Record<string, number>; pending?: Pending; played?: Record<string, number>; want?: Want; lastHome?: number; count?: number; rivalDay?: number;
-  stay?: { town: string; turn: number; n: number }; visitAt?: number; visited?: Record<string, number>; visitedT?: Record<string, number>;
+  stay?: { town: string; turn: number; n: number }; visitAt?: number; visited?: Record<string, number>; visitedT?: Record<string, number>; townUsed?: Record<string, string[]>;
   inst?: Record<string, Inst>; queue?: string[]; used?: Record<string, string[]>; last?: number; beatTown?: Record<string, number>; log?: [string, string, number][];
   trav?: Trav; met?: string[]; word?: Word[]; undercut?: { town: string; day: number; clear?: boolean }; actKey?: string; setbackKey?: string; costlyAt?: number;
   quarrels?: Record<string, string>; times?: Record<string, number>; sooner?: number; rivalAct?: Record<string, number>;
@@ -186,9 +188,9 @@ function tick(c: GameContext): Line[] {
   for (const [id, I] of Object.entries(s.inst ?? {})) if (!I.done && (c.player.turn ?? 0) - I.turn > ACTIVE_TURNS) { if (I.deck.startsWith('costly')) delete s.inst![id]; else I.done = { w: 'left', ok: false, turn: c.player.turn ?? 0 }; I.shown = true; }
   if (s.trav && (c.player.turn ?? 0) - s.trav.turn > 3) delete s.trav;
   // (phase 3b: someone comes to the player who waited; the wait itself shows no room, so the visit is said here)
-  if (lastCmd(c) === 'wait' && c.version >= VISIT_V && on(c) && !led(c) && c.lightHere() !== 'dark' && !Object.values(s.inst ?? {}).some((I) => !I.done && I.at === c.key())) {
+  if (lastCmd(c) === 'wait' && c.version >= VISIT_V && on(c) && c.lightHere() !== 'dark' && !Object.values(s.inst ?? {}).some((I) => !I.done && I.at === c.key())) {
     const C = circuitOf(c), v = C ? visitorFor(c, C) : null;
-    if (v) { const p: Pending = { kind: 'deck', at: c.key(), who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; const id = started(c, p); const I = id ? s.inst?.[id] : undefined; if (id && I) { p.inst = id; s.pending = p; return deckLines(c, id, I); } }
+    if (v && (!led(c) || (c.version >= ONCE_TOWN_V && v.id.startsWith('collect:')))) { const p: Pending = { kind: 'deck', at: c.key(), who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; const id = started(c, p); const I = id ? s.inst?.[id] : undefined; if (id && I) { p.inst = id; s.pending = p; return deckLines(c, id, I); } }
   }
   return [];
 }
@@ -271,10 +273,18 @@ function wordsFor(c: GameContext, I: Inst): Record<string, string> {
   const act = I.deck.startsWith('piece.') || I.deck.startsWith('setback.') || I.deck.startsWith('costly.') ? pieceWords(c, aimOf(c) as DestinyId) : {};
   return {
     ...act,
-    who: nameOf(c, I.who), rival: nameOf(c, C?.rival, 'your rival'), town: town?.name ?? 'town', home: C?.towns[0]?.name ?? 'home', realm: R?.name ?? 'the realm',
+    who: nameOf(c, I.who), rival: nameOf(c, C?.rival, 'your rival'), town: town?.name ?? 'town', home: (c.version >= ONCE_TOWN_V ? act.home ?? spouseTownName(c) : undefined) ?? C?.towns[0]?.name ?? 'home', realm: R?.name ?? 'the realm',
     spouse: sp ? firstName(sp.name) : co?.name ?? 'them', courted: co?.name ?? (sp ? firstName(sp.name) : 'them'), dear: sp ? firstName(sp.name) : co?.name ?? 'someone',
     other: other ? firstName(other.name) : 'someone', town2: ot?.name ?? 'another town', skill: skillWord(c, skill ?? 'trade'),
+    here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? town?.name ?? 'town',
   };
+}
+/** Check 51d: home, once married, is the spouse's town. */
+function spouseTownName(c: GameContext): string | undefined {
+  const sp = hh(c)?.spouse;
+  if (!sp) return undefined;
+  const [x, y] = sp.at.split(',').map(Number) as [number, number];
+  return c.world.places.settlementAt(x, y)?.s.name;
 }
 const skillWord = (c: GameContext, id: string) => (c.registry.get<{ id: string; name?: string }>('skills', id)?.name ?? id).toLowerCase();
 /** The player's own trade (the job skill practised most), else trade. */
@@ -298,6 +308,12 @@ function decksFor(c: GameContext, role: Deck['role']): Deck[] {
   const d = aimOf(c), h = hh(c), wed = !!h?.spouse, kids = (h?.children ?? []).length > 0;
   return DECKS.filter((D) => D.role === role && (!D.d || D.d === d) && !(D.married && !wed) && !(D.unmarried && wed) && !(D.childless && kids));
 }
+/** Check 51d: a scene that comes round plays once a town (a second person there gets another), a `once` deck once in all. */
+function playedOut(c: GameContext, D: Deck, town: string): boolean {
+  if (c.version < ONCE_TOWN_V) return false;
+  const w = st(c).townUsed?.[D.id] ?? [];
+  return D.once ? w.length > 0 || (st(c).used?.[D.id] ?? []).length > 0 : w.includes(town);
+}
 /** Someone of the cast living in a town (not the rival, not the spouse), not yet played with in a deck. */
 function castIn(c: GameContext, C: Circuit, town: string, deck?: string): string[] {
   const used = deck ? st(c).used?.[deck] ?? [] : [], sp = hh(c)?.spouse?.actor;
@@ -309,6 +325,7 @@ function begin(c: GameContext, id: string, D: Deck, who: string, town: string, a
   (s.inst ??= {})[id] = I;
   const u = ((s.used ??= {})[D.id] ??= []);
   if (!u.includes(who)) u.push(who);
+  if (town) { const w = ((s.townUsed ??= {})[D.id] ??= []); if (!w.includes(town)) w.push(town); }
   return I;
 }
 /** A deck's scene to begin here, in a square of the home country: the act's queued scene first, then the rival's doing,
@@ -339,7 +356,7 @@ function deckHere(c: GameContext, C: Circuit): { id: string; D: Deck; who: strin
     if (f.length) return { id: D.id + ':' + d, D, who: f[pickOf(c, 'rwho', D.id + d, f.length)]!, town: town.id };
   }
   // a scene that comes round, with someone of this town not yet played with in it (the deck played least first)
-  const decks = decksFor(c, 'beat').filter((D) => folk(D.id).length && (D.id !== 'beat.any.favour' || C.towns.length > 1))
+  const decks = decksFor(c, 'beat').filter((D) => folk(D.id).length && !playedOut(c, D, town.id) && (D.id !== 'beat.any.favour' || C.towns.length > 1))
     .sort((a, b) => (s.used?.[a.id]?.length ?? 0) - (s.used?.[b.id]?.length ?? 0) || pickOf(c, 'deck', a.id + t, 100) - pickOf(c, 'deck', b.id + t, 100));
   const D = decks[0];
   if (!D) return null;
@@ -561,7 +578,8 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
   const [x, y] = c.pos(), here = c.world.places.settlementAt(x, y)?.s.id, town = C.towns.find((t) => t.id === here);
   if (!town) return null;
   const s = st(c), t = c.player.turn ?? 0, d = today(c), sp = hh(c)?.spouse?.actor;
-  if (t - (s.visitAt ?? -1e9) < VISIT_GAP || (s.stay?.town === town.id && s.stay.n >= VISITS)) return null;
+  const most = c.version >= ONCE_TOWN_V ? VISITS_51D : VISITS, full = s.stay?.town === town.id && s.stay.n >= most;
+  if (t - (s.visitAt ?? -1e9) < VISIT_GAP || (full && c.version < ONCE_TOWN_V)) return null;
   // (first, someone a job is done for, who lives in the home country: they come for it, and the walk back is saved)
   for (const q of c.player.quests ?? []) {
     if (!handInAble(c, q) || c.actorHere()?.id === q.actor || (s.visited?.[q.actor] ?? -1) === d || !actorAt(c, q.actor)) continue;
@@ -576,19 +594,21 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
     const ct = squareOf(c, ...(cw.at.split(',').map(Number) as [number, number]));
     if (ct && ct.id !== town.id) return { id: 'visit.court:' + cw.id + ':' + d, D: deckOf('visit.court')!, who: cw.id, town: ct.id };
   }
+  if (full) return null;
   const near = (id: string) => { const w = castTown(c, C, id); return w ? Math.max(Math.abs(w.x - x), Math.abs(w.y - y)) : 1e9; };
   const co = courtedOf(c)?.id;
-  const folk = C.cast.filter((id) => id !== C.rival && id !== sp && id !== co && actorAt(c, id) && castTown(c, C, id) && t - (s.visitedT?.[id] ?? -1e9) >= VISIT_AGAIN && c.actorHere()?.id !== id)
+  // (check 51d: only the town's own people come by; someone from another town comes only with a reason, as above)
+  const folk = C.cast.filter((id) => id !== C.rival && id !== sp && id !== co && actorAt(c, id) && castTown(c, C, id) && (c.version < ONCE_TOWN_V || castTown(c, C, id)!.id === town.id) && t - (s.visitedT?.[id] ?? -1e9) >= (c.version >= ONCE_TOWN_V ? VISIT_AGAIN_51D : VISIT_AGAIN) && c.actorHere()?.id !== id)
     .sort((a, b) => near(a) - near(b) || pickOf(c, 'visit', a + t, 100) - pickOf(c, 'visit', b + t, 100));
   const used = (D: Deck, who: string) => (s.used?.[D.id] ?? []).includes(who);
   for (const who of folk) {
     const wt = castTown(c, C, who)!.id;
     const n = wantStage(c, who), k = 'want:' + who + ':' + wantRound(c, who) + ':' + n;
     if (n < STAGES && !s.inst?.[k]) return { id: k, D: deckOf('beat.any.want')!, who, town: wt, act: String(n) };
-    const b = decksFor(c, 'beat').find((D) => D.id !== 'beat.any.favour' && !used(D, who));
+    const b = decksFor(c, 'beat').find((D) => D.id !== 'beat.any.favour' && !used(D, who) && !playedOut(c, D, town.id));
     if (b) return { id: b.id + ':' + who, D: b, who, town: wt };
     const a = actorAt(c, who)!;
-    const vs = decksFor(c, 'visit').filter((D) => D.id !== 'visit.collect' && D.id !== 'visit.court' && !s.inst?.[D.id + ':' + who + ':' + d] && (D.id !== 'visit.ask' || !!offeredNeed(c, a)));
+    const vs = decksFor(c, 'visit').filter((D) => D.id !== 'visit.collect' && D.id !== 'visit.court' && !s.inst?.[D.id + ':' + who + ':' + d] && (D.id === 'visit.ask' ? !!offeredNeed(c, a) : !playedOut(c, D, town.id)));
     const v = vs.find((D) => D.id === 'visit.ask') ?? vs[pickOf(c, 'vdeck', who + d, Math.max(1, vs.length))];
     if (v) return { id: v.id + ':' + who + ':' + d, D: v, who, town: wt };
   }
@@ -598,7 +618,7 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
  * before the way back to their door. */
 nextOffers.unshift((c): Offer | null => {
   const C = circuitOf(c);
-  if (!on(c) || !C || led(c) || c.lightHere() === 'dark') return null;
+  if (!on(c) || !C || (led(c) && c.version < ONCE_TOWN_V) || c.lightHere() === 'dark') return null;
   const v = visitorFor(c, C, true);
   if (!v) return null;
   const town = c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s;
@@ -607,8 +627,11 @@ nextOffers.unshift((c): Offer | null => {
 /** Phase 3b: waiting in a town of the home country brings someone to the player: before a walk elsewhere (a trip to another
  * of its towns, work or a bounty further off), not before a job about to run out or one to hand in here. */
 const visitWait = (c: GameContext): Offer | null => {
-  const C = circuitOf(c);
-  if (!on(c) || !C || led(c) || c.lightHere() === 'dark' || !visitorFor(c, C)) return null;
+  const C = circuitOf(c), v = C && on(c) ? visitorFor(c, C) : null;
+  // (check 51d: walking with someone found, the one waiting for them may come for them here: led, only that visitor)
+  if (!on(c) || !C || !v || (led(c) && !(c.version >= ONCE_TOWN_V && v.id.startsWith('collect:'))) || c.lightHere() === 'dark') return null;
+  // (check 51d: of an evening with a night at home to come, home comes first)
+  if (c.version >= ONCE_TOWN_V && homeTonight(c)) return null;
   if ((c.player.quests ?? []).some((q) => q.state === 'open' && (q.until - c.clock.now() < realMsFor(DAY_MIN) || q.home === c.key()))) return null;
   const town = c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s;
   return town ? { cmd: 'wait', keep: true, about: 'visit', say: phrase(c, 'visit.wait', { here: town.name }, pickOf(c, 'vw', String(c.player.turn ?? 0), 3)) + ' You could try: wait.' } : null;
@@ -622,14 +645,22 @@ const beforeWalk = (c: GameContext): Offer | null => {
   if (!v) return null;
   ahead = true;
   try {
-    for (const h of [...readyOffers, ...nextOffers]) { if (h === visitWait) continue; const o = h(c, null); if (o) { const C = circuitOf(c), court = !!C && !!visitorFor(c, C)?.id.startsWith('visit.court:'); return /^(travel|go |press on)/.test(o.cmd) && (!o.keep || court) ? v : null; } }
+    for (const h of [...readyOffers, ...nextOffers]) { if (h === visitWait) continue; const o = h(c, null); if (o) { const C = circuitOf(c), vid = C ? visitorFor(c, C)?.id ?? '' : '', court = vid.startsWith('visit.court:') || (c.version >= ONCE_TOWN_V && vid.startsWith('collect:')); return /^(travel|go |press on)/.test(o.cmd) && (!o.keep || court) ? v : null; } }
     return null;
   } finally { ahead = false; }
 };
 readyOffers.unshift(beforeWalk);
 
 /** The scene waiting where the player stands, if any (worked out each turn; nothing written). */
+/** Check 51d: the one courted, met on a day not yet spent with them, is wooed before any scene with them: a want at their
+ * door or the rival's doing took every visit to them, and the wedding came 130 turns later. */
 function sceneHere(c: GameContext): Pending | null {
+  const p = sceneHere0(c);
+  if (!p || c.version < ONCE_TOWN_V || aimOf(c) !== 'lineage') return p;
+  const co = courtedOf(c), w = co ? hh(c)?.wooed?.[co.id] : undefined;
+  return co && w && (p.who === co.id || p.other === co.id) && w.last !== today(c) && c.actorHere()?.id === co.id ? null : p;
+}
+function sceneHere0(c: GameContext): Pending | null {
   if (!on(c) || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
   const s = st(c), key = c.key(), d = today(c), t = c.player.turn ?? 0;
   if (s.trav && s.trav.at === key && !s.trav.done) return { kind: 'trav', at: key, who: s.trav.id, day: d, opts: [] };
@@ -733,7 +764,7 @@ function present(c: GameContext): Line[] {
   if (p.kind === 'home') { setup = phrase(c, 'scene.home.' + pickOf(c, 'home', String(p.day), 3), f); ask = phrase(c, 'scene.home.ask', f); }
   else if (p.kind === 'want') { const w = st(c).want!; const ally = actorAt(c, w.ally); setup = phrase(c, 'scene.want.' + w.kind + '.' + p.step, { ...f, ally: ally ? firstName(ally.name) : 'someone' }); ask = phrase(c, 'scene.want.ask.' + p.step, f); }
   else if (p.kind === 'rivaljob') { setup = phrase(c, 'scene.rivaljob', f); ask = phrase(c, 'scene.rivaljob.ask', f); }
-  else if (p.kind === 'quarrel') { const b = actorAt(c, p.other!); const g = { ...f, other: b ? firstName(b.name) : 'their neighbour' }; setup = phrase(c, 'scene.quarrel.' + (['rival', 'debt', 'envy'][p.step ?? 0] ?? 'rival'), g); ask = phrase(c, 'scene.quarrel.ask', g); }
+  else if (p.kind === 'quarrel') { const b = actorAt(c, p.other!); const g = { ...f, other: b ? firstName(b.name) : 'their neighbour' }; { const qk = 'scene.quarrel.' + (['rival', 'debt', 'envy'][p.step ?? 0] ?? 'rival'); setup = phrase(c, c.version >= ONCE_TOWN_V && has(c, qk + '.first') ? qk + '.first' : qk, g); } ask = phrase(c, 'scene.quarrel.ask', g); }
   else { setup = phrase(c, 'scene.rival.' + (aimOf(c) ?? 'any'), f, timesOf(c, 'rival')); ask = phrase(c, 'scene.rival.ask', f); }
   return [...after, { t: 'text', s: setup }, { t: 'suggest', s: ask, opts: p.opts.map((o) => 'choose ' + o) }];
 }
@@ -752,7 +783,9 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   const pid = D.role === 'piece' ? (has(c, 'deck.piece.' + D.d + '.' + I.act + '.' + word) ? 'deck.piece.' + D.d + '.' + I.act + '.' + word : 'deck.piece.' + D.d + '.' + word)
     : D.role === 'setback' ? (has(c, 'deck.setback.' + D.d + '.' + I.act + '.' + word) ? 'deck.setback.' + D.d + '.' + I.act + '.' + word : 'deck.setback.' + D.d + '.' + word)
     : D.role === 'costly' ? 'deck.costly.wait' : 'deck.' + D.id + '.' + I.beat + '.' + word + (ok ? '' : '.fail');
-  out.push({ t: 'text', s: phrase(c, pid, f, I.v) }, ...mid);
+  // (check 51d: once there is a child, words that look forward to one have words of their own)
+  const kid = c.version >= ONCE_TOWN_V && (hh(c)?.children ?? []).length > 0 && has(c, pid + '.kids');
+  out.push({ t: 'text', s: phrase(c, kid ? pid + '.kids' : pid, f, I.v) }, ...mid);
   noteScene(c, id, word);
   // (a want's last stage helped through ends on what they offer for it; the stages before go on as before)
   const ends = opt.next === 'c' && I.deck === 'beat.any.want' && id.startsWith('want:') && wantStage(c, I.who) < STAGES && String(wantRound(c, I.who)) === id.split(':')[2];
@@ -819,7 +852,7 @@ function choose(c: GameContext, i: Intent): Line[] {
     } else {
       w.done = p.day;
       like(c, p.who, word === 'tell' ? 8 : 5);
-      out.push(told(c, 'scene.want.' + word, g), told(c, 'scene.want.done', g));
+      out.push(told(c, 'scene.want.' + word, g), told(c, c.version >= ONCE_TOWN_V && (hh(c)?.children ?? []).length && has(c, 'scene.want.done.kids') ? 'scene.want.done.kids' : 'scene.want.done', g));
       recordDeed(c, 'kin', sp ? sp.name : who);
     }
     // (a step that didn't go today waits for tomorrow: home and a night's sleep are what is offered meanwhile)
@@ -848,6 +881,12 @@ function choose(c: GameContext, i: Intent): Line[] {
         like(c, side, 4); like(c, against, -2); helpCast(c, side, 'scene');
         const sa = actorAt(c, side), sb = actorAt(c, against);
         out.push(told(c, 'scene.quarrel.side', { who: sa ? firstName(sa.name) : '', other: sb ? firstName(sb.name) : '' }));
+        // (check 51d: siding with or against your own spouse, or the one you court, is felt at home)
+        const dear = c.version >= ONCE_TOWN_V ? hh(c)?.spouse?.actor ?? courtedOf(c)?.id : undefined;
+        if (dear && (dear === side || dear === against)) {
+          like(c, dear, dear === against ? -3 : 2);
+          out.push(told(c, dear === against ? 'scene.quarrel.dear.against' : 'scene.quarrel.dear.with', { dear: nameOf(c, dear), other: nameOf(c, dear === against ? side : against) }));
+        }
         (s.inst ??= {})['quarrel:' + p.who + ':' + p.other] = { deck: 'quarrel', who: side, other: against, town: p.town!, at: p.at, beat: 'a', v: 0, turn: c.player.turn ?? 0, day: p.day, done: { w: 'side', ok: true, turn: c.player.turn ?? 0 } };
       }
     }
@@ -892,7 +931,7 @@ nextHooks.unshift((c) => {
   const name = w.step === 1 ? 'the square of home' : a ? firstName(a.name) + "'s door" : '';
   if (!name) return null;
   const cmd = 'travel to ' + name.toLowerCase();
-  return c.parser.parse(cmd).some((x) => !('error' in x) && x.verb === 'travel') ? { cmd, keep: true, about: 'person:' + wp.who, to: name, say: phrase(c, 'scene.want.way.' + w.step, { spouse: firstName(sp.name), who: a ? firstName(a.name) : '' }) + ' You could try: ' + cmd + '.' } : null;
+  return c.parser.parse(cmd).some((x) => !('error' in x) && x.verb === 'travel') ? { cmd, keep: true, about: 'person:' + wp.who, to: name, say: phrase(c, 'scene.want.way.' + w.step, { spouse: firstName(sp.name), who: c.version >= ONCE_TOWN_V && w.step > 0 ? nameOf(c, w.ally) : a ? firstName(a.name) : '' }) + ' You could try: ' + cmd + '.' } : null;
 });
 /** Phase 2: the one being courted (the most days wooed), until married: their door is a place to travel to, offered once a
  * day, so a courtship isn't lost in the town's square (round 31's second check wooed three times in 360 turns). */

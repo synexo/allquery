@@ -696,8 +696,15 @@ export function stakeOf(c: GameContext, o: Offer): string | undefined {
   // a journey names its place already, so it says what kind of place: a job's, a town, a sight, a way below
   if (/^travel /.test(o.cmd)) return o.about ? phrase(c, 'menu.at.' + o.about.split(':')[0]!) : /\bwork\b/.test(o.say ?? '') ? phrase(c, 'menu.work') : undefined;
   if (o.to) return fill(phrase(c, 'menu.toward') ?? 'toward {place}', { place: o.to });
+  // (version 51, check 51d: someone already talked with is not "someone not yet met")
+  if (c.version >= MET_V && /^talk to /.test(o.cmd)) {
+    const a = c.actorHere(), who = o.cmd.slice('talk to '.length), circ = (c.player as { circuit?: { met?: Record<string, number> } }).circuit;
+    if (!a || (c.player.talked ?? []).includes(a.id) || circ?.met?.[a.id] !== undefined || (c.player.recent ?? []).includes('call on ' + who)) return phrase(c, 'menu.talk.known');
+  }
   return phrase(c, 'menu.' + o.cmd.split(' ')[0]!);
 }
+/** Version 51 (check 51d): the few words beside a talk say whether the person has been met. */
+export const MET_V = 51;
 /** Version 47: what the turn's offers say. */
 export const MENU_V = 47;
 /** Version 47 (issue #208): a suggestion whose words put a place one way ("Naenmi is to the north") and whose step goes
@@ -705,7 +712,9 @@ export const MENU_V = 47;
 function turnAside(c: GameContext, l: Line): void {
   if (l.t !== 'suggest' || typeof l.s !== 'string' || !l.opts?.length) return;
   const go = /^go (north|south|east|west)$/.exec(l.opts[0]!)?.[1];
-  if (!go || /\bgoes (?:north|south|east|west)\b|\baround\b|\bthe way round\b/.test(l.s)) return;
+  // (version 51: only the line's own words, not the second option's, which may say "the country around you")
+  const own = c.version >= MET_V ? l.s.split(' Or you could:')[0]! : l.s;
+  if (!go || /\bgoes (?:north|south|east|west)\b|\baround\b|\bthe way round\b/.test(own)) return;
   const m = /([^.]*?\b(?:is|are|lies|lie)\b[^.]*?\bto the (north(?:east|west)?|south(?:east|west)?|east|west)\b[^.]*?)\./.exec(l.s);
   if (!m || m[2]!.includes(go)) return;
   const ph = phrase(c, 'route.turn');
