@@ -70,7 +70,8 @@ export function stake(c: GameContext, o: Offer): number {
   if (v === 'wares' || v === 'unload' || v === 'load' || v === 'ride' || v === 'mount') return 40 + keep;
   if (v === 'rest' || v === 'sleep') return (hurt(c) ? 50 : 22) + keep;
   // (phase 3b: waiting for someone to come comes after a day's work, before a walk away)
-  if (v === 'wait') return o.about === 'visit' && c.version >= HERE_V ? 65 : o.keep ? 75 : 10;
+  // (check 51d: before a trip away that is pressed too, since two visitors a stay put it off a turn or two at most)
+  if (v === 'wait') return o.about === 'visit' && c.version >= HERE_V ? 71 : o.keep ? 75 : 10;
   if (v === 'travel') {
     const a = o.about ?? '';
     if (/^(?:quest|job)/.test(a) || /trouble|job|hand|owed/.test(o.say ?? '')) return 60 + keep;

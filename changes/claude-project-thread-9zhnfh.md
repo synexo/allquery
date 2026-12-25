@@ -79,3 +79,8 @@ Fixes from the lineage check after phase 3 (check 51d, Joseph: "Fix these first"
 - A first quarrel is never "at it again", and siding with or against your spouse is felt at home.
 - A job below ground, offered with no light of your own or past a way already turned back from, is said but not
   offered to take on.
+- More for a town's people to bring, each once a town: a letter to write, something to mend, a trip to market, a song,
+  and for wealth and lineage a load to carry, a tip, a match, a dance, a supper and a roof. A visitor comes before any
+  walk away, and someone with a reason of their own (a job to collect, the one courted) isn't one of a stay's two.
+- Below ground, with a locked door's key in hand, a way to the door past something you would likely lose to sets the
+  work below aside and leads out (a wealth run went to the door and back for twenty turns).

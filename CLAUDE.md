@@ -1639,7 +1639,7 @@ Read it all before changing anything. When you learn something the next session 
   from the tick (a plain wait describes no room, so `present` never sees it): `visitorFor` picks someone a job is done for
   (`visit.collect`, `handInAway` in systems/quests.ts hands it over there), the one courted (`visit.court`, lineage, a day of
   courting), else the nearest of the cast (a want's stage, a beat, a `visit.*` deck). Each of the cast comes again after `VISIT_AGAIN` turns (the collector and the courted once a day), `VISITS` a stay; a
-  visitor's wait ranks below a day's work (`stake`: `about: 'visit'`).
+  visitor's wait ranks below a day's work (`stake`: `about: 'visit'`; from check 51d above it, see below).
   The visitor's wait goes before a walk nothing presses (`beforeWalk`, a ready hook that only reads), and the curator's
   second tap beside something to do here is another thing to do here first (`HERE_V`).
 - **Job sites** (`SITE_V`, `site.any`): at the place of an open job above ground, with nothing hostile here, a scene of its
@@ -1655,6 +1655,11 @@ Read it all before changing anything. When you learn something the next session 
   turns; from elsewhere only someone collecting a job or the one courted. A visit or beat deck plays once a town
   (`playedOut`, `townUsed`), or once in all when the deck is `once`. Want kinds go round a town's cast (`wantKind`).
 - **Home**: words name the spouse's town (`spouseTownName`); `homeTonight` is a ready hook at v51 (first of an evening).
+- **Stays**: a visitor's wait ranks 71 (above a pressed trip, `stake` in engine/curator.ts) and comes before any walk away
+  (`beforeWalk`); a job to collect and the one courted don't count toward a stay's two. Beats at the square come every
+  `BEAT_GAP` turns. Home a while ago (`homeSeen`, `HOME_AGAIN`), the director doesn't pull home again by day (`BACK_HOME_V`).
+- **Doors**: with the key in hand, a way to the door past something you would likely lose to parks the jobs below
+  (`DOOR_GUARD_V` in systems/dungeons.ts), as a guarded key does.
 
 ## Adventurers and watch mode (no new generator version)
 
