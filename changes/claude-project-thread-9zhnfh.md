@@ -61,3 +61,20 @@ Closes nothing by number: the tap curator (docs/tap-curator.md), one holistic ch
     (round trips between two rooms of wild magic killed it four times in one run).
   - A beast beside the way is hunted with `choose hunt`: the step and the first blow in one tap. A delve keeps to a way a
     system's line gives (the way to a key, the way out), and never tries again a way that just refused it.
+
+Fixes from the lineage check after phase 3 (check 51d, Joseph: "Fix these first"):
+
+- A cull counts every one of its kind killed at or near the lair, says how many are still to go, and ends at the last.
+- Someone already talked with or called on is offered as a word with them, never as someone not yet met.
+- Only a town's own people come by when you wait there, one visitor an arrival and two at most a stay; someone from
+  another town comes only with a reason (a job done for them, the one courted).
+- Each visit and want plays once a town, and the town's people want different things, so a second neighbour brings
+  something else; a few once-only scenes (advice, the cradle, a neighbour's help) play once in all. Four new visits a
+  town's people come by with: a gift, a loan, a tale, an errand.
+- Home is the spouse's town, and the word won for the spouse's want names the ally who gave it.
+- Nothing looks forward to a child once one is born.
+- An evening at home offers the night at home first, and a night a step from home counts.
+- Someone found who walks with you is taken home before anything else.
+- A first quarrel is never "at it again", and siding with or against your spouse is felt at home.
+- A job below ground, offered with no light of your own or past a way already turned back from, is said but not
+  offered to take on.

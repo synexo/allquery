@@ -189,7 +189,9 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     const stay = c.version >= STAY_V && main.opts!.some((m) => moves({ cmd: m })) ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
     // (phase 3b: likewise beside something to do here, a second thing to do here comes before a walk away, when there is one)
     const here = !stay && c.version >= HERE_V ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
-    const alt = stay ?? here ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
+    // (check 51d: beside a way to go, another way to go is no second choice: something to do here, or a lesson)
+    const twoWays = c.version >= HERE_V && main.opts!.some((m) => moves({ cmd: m }));
+    const alt = stay ?? here ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o) && !(twoWays && moves(o))) ?? (danger || twoWays ? undefined : alternatives().find((o) => goes(o) && fits(o)))
       ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
     // answer may shape the next choice)

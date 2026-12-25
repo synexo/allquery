@@ -106,7 +106,7 @@ export function kill(c: GameContext, k: Creature): Line[] {
   }
   if (k.def.boss && k.def.yields?.length) out.push(...hoardProvenance(c, k.def.yields.map((_, n) => 'kill:' + k.id + ':' + n)));
   out.push(...journalAdd(c, 'kill', 'Killed ' + an(k.def.word) + '.', k.def.danger));
-  out.push(...questKill(c, k.lair));
+  out.push(...questKill(c, k.lair, k));
   if (c.version >= 5) for (const h of killHooks) out.push(...h(c, k));
   return out;
 }

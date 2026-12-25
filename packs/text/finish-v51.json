@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "finish-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped.",
+  "entries": [
+    {
+      "id": "cull.left",
+      "options": [
+        "That is one fewer for {who}: {n} {them} still to go."
+      ]
+    },
+    {
+      "id": "cull.done",
+      "options": [
+        "That was the last of what {who} wanted gone. Go back and tell them."
+      ]
+    },
+    {
+      "id": "cull.ask",
+      "options": [
+        "The lair still holds {n} {them} to deal with."
+      ]
+    },
+    {
+      "id": "menu.talk.known",
+      "options": [
+        "a word with them"
+      ]
+    },
+    {
+      "id": "scene.want.done.kids",
+      "options": [
+        "What {spouse} wanted is done. The household stands taller in the town for it, and the child will grow up with it."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.a.help.kids",
+      "options": [
+        "{who} comes and helps you mend the roof. The child sleeps through all the hammering."
+      ]
+    },
+    {
+      "id": "scene.quarrel.rival.first",
+      "options": [
+        "{who} and {other} are arguing in the square, each saying the other is after the same post."
+      ]
+    },
+    {
+      "id": "scene.quarrel.dear.against",
+      "options": [
+        "{dear} hears soon enough that you took {other}'s side against them, and is cool with you for it. It will take some mending."
+      ]
+    },
+    {
+      "id": "scene.quarrel.dear.with",
+      "options": [
+        "{dear} hears you stood up for them, and doesn't say anything, but is warmer with you for it."
+      ]
+    },
+    {
+      "id": "job.deep",
+      "options": [
+        "It lies down in the dark, and you have no light of your own to go down with; it has {left} left."
+      ]
+    },
+    {
+      "id": "job.deep.set",
+      "options": [
+        "It lies down below, the way you turned back from not long ago; it has {left} left."
+      ]
+    }
+  ]
+}

@@ -75,8 +75,9 @@ describe('version 48: a journey stopped short goes on', () => {
           const w = lines.filter((l) => l.opts?.length);
           const next = w.length ? w[w.length - 1]!.opts![0]! : 'look';
           // (from version 50 a journey stops only for something not already carried, so putting it to use first, wielding
-          // a better blade or wearing new goggles, is going on too)
-          if (going && /^take /.test(cmd)) { stops++; if (next.startsWith(going) || /^(?:wield|wear|read) |^press on$|^take /.test(next)) onward++; }
+          // a better blade or wearing new goggles, is going on too; and from 51 a first-hour tip on the map or the pack comes
+          // first, before the journey goes on)
+          if (going && /^take /.test(cmd)) { stops++; if (next.startsWith(going) || /^(?:wield|wear|read) |^press on$|^take |^(?:map|inventory)$/.test(next)) onward++; }
           const c = ctx(game), j = c.player.journey;
           const toAim = !!j && walkHooks.some((h) => h(c).some((w) => w.at === j.to));
           going = /^travel to /.test(cmd) && /^take /.test(next) && toAim ? cmd.replace(/ around the .*$/, '') : '';
