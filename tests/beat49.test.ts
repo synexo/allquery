@@ -80,6 +80,9 @@ describe('version 49: beats that act', () => {
       c.player.turn = 400; s.chose = 2; s.marks = {}; delete s.beat;
       // (not in a drift, where the destiny's own offer would come first)
       (s as { pressed?: unknown }).pressed = { from: 400, n: 0 };
+      // (and with nobody of the home country left to come by on a wait: version 51's visits would answer it first)
+      const here = c.world.places.settlementAt(c.pos()[0], c.pos()[1])?.s.id;
+      ((c.player as { scenes?: Record<string, unknown> }).scenes ??= {}).stay = { town: here, turn: 400, n: 99 };
       const out = game.command('wait').lines;
       if (!c.player.aim) continue;
       expect(s.beat).toBe(c.player.turn);

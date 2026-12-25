@@ -1,0 +1,70 @@
+{
+  "pack": "deed-decks",
+  "kind": "deeds",
+  "since": 51,
+  "description": "Version 51, phase 3: deeds the scenes of the home country are told as.",
+  "entries": [
+    {
+      "id": "speak-for",
+      "values": {
+        "loyalty": 1,
+        "lawfulness": 1
+      },
+      "spreads": true,
+      "verbs": [
+        "spoke up for",
+        "stood up for"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} before the whole square"
+      ]
+    },
+    {
+      "id": "tall-tale",
+      "values": {
+        "valour": 1
+      },
+      "spreads": true,
+      "verbs": [
+        "told the tale of",
+        "spun a yarn for"
+      ],
+      "sizes": [
+        "{what}",
+        "the whole square"
+      ]
+    },
+    {
+      "id": "feat",
+      "values": {
+        "valour": 1
+      },
+      "spreads": true,
+      "verbs": [
+        "won a dare against",
+        "outdid"
+      ],
+      "sizes": [
+        "{what}",
+        "{what} before the whole square"
+      ]
+    },
+    {
+      "id": "kindness",
+      "values": {
+        "mercy": 1,
+        "generosity": 1
+      },
+      "spreads": true,
+      "verbs": [
+        "helped",
+        "was kind to"
+      ],
+      "sizes": [
+        "a traveller, {what}",
+        "{what} on the road"
+      ]
+    }
+  ]
+}

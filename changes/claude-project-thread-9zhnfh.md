@@ -24,3 +24,40 @@ Closes nothing by number: the tap curator (docs/tap-curator.md), one holistic ch
   the cast's needs about one day in two, `rivalPlan`, so it is no longer there to take). Each answer is a `choose` tap that
   changes someone's feelings, a night at home, a want carried forward or a deed told. Courtship leads to the door of the one
   courted, and nights at home and a want done both bring the child sooner.
+- Tap play, phase 3 (Joseph, Dec 25: the three changes, built in full before a test):
+  - Journeys: a tapped trip is one `travel to` that tells the way in a line and stops at most once, for something drawn
+    from the way (a beast beside the road to hunt or leave, a traveller with a problem: lame, lost, thirsty, robbed, with
+    news). Three arrivals at the same place in a short while set the trip aside. Below ground, `press on` delves: past
+    empty passages to the nearest room with something in it (a creature that fights, something worth a look, the stairs a
+    job needs, the job itself), never back into a room already delved. In a town, a step toward someone is `call on`
+    them (new verb `meet`): the walk and the word in one tap.
+  - Scenes (systems/decks.ts, systems/scenes.ts): every destiny's set piece, setback and costly choice is a scene, with
+    two or more beats of its own, a rival scene and scenes any player meets (a want at someone's door, a favour). Every
+    answer changes something (how someone feels, a point at a count, coin, a want carried forward, a deed told), and what
+    came of it is shown on a later visit (an aftermath), so a scene never comes round with the same result.
+  - The cast (systems/cast.ts): the home country's dozen people want things (a mill, a roof, a boat, an orchard, a school, a
+    debt, a shop, a match) that move on a stage a day while the player is away, sooner for help (two stages a day at most),
+    and once one is done the next begins. Coming into a town of the home country says how its people's wants have gone,
+    and whether it was the player's doing or the rival's. The cast greet the player by what they did for them. The rival
+    courts the one courted, undercuts prices (a sale fetches less a day), spoils a work, outbids a deal, tells a better
+    tale or stands against the player, by destiny.
+  - Fold-ins: a step of the spouse's want tried today and not won waits for tomorrow, and says so; a trouble below that
+    turned the player back is set aside for good, not offered again.
+  - People come to you (phase 3b, Joseph: "Build both"): waiting in a town of the home country brings one of its people,
+    with the next stage of their want, work to ask about, trouble seen on the road, news, or, for someone whose job is done,
+    to collect it (what was found is handed over there, and the walk back is saved). For lineage, the one courted comes into
+    town to find you: a day of courting spent there, with a walk or the market, and a question on the way back. A day
+    already spent with them no longer calls the player back from another town. The wait comes before a walk elsewhere that
+    nothing presses, and beside something to do here the second tap is another thing to do here before a walk away.
+  - Fuller job sites: the place of a job has a scene of its own beside the job (search the ground and keep or return what
+    turns up, ask at the nearest door, set a mark for the next to come), drawn by the kind of job.
+  - Help that sees a want through to its end finishes on what they offer for it: a share of coin, or more of their good
+    will. Trouble looked into and a walk with the one courted have a second beat of their own.
+  - A long way to a job is one journey, not a journey beside a step the same way.
+  - Measured with `npm run tapstats` (300 turns, twelve bot seeds, six destinies): turns spent moving are 8 to 14.6% in
+    every destiny (from 44 to 50%), a scene every 4 to 5 turns, scenes alike under one a run, something waiting on 97 to
+    100% of arrivals in the home country. Over 1,000 turns moving rises to 16 to 21% (later turns go further afield).
+  - The server's adventurer steps out of a hazard the way the game says leads out, before going back the way it came
+    (round trips between two rooms of wild magic killed it four times in one run).
+  - A beast beside the way is hunted with `choose hunt`: the step and the first blow in one tap. A delve keeps to a way a
+    system's line gives (the way to a key, the way out), and never tries again a way that just refused it.

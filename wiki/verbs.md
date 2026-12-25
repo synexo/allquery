@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 211 entries. [All kinds](README.md).
+Kind `verbs`: 212 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -40,6 +40,7 @@ Kind `verbs`: 211 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v5-people.json` | v5 | 12 | Verbs of people (version 5): names and disguises, tongues, companions and pets, and thrones. |
 | `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
 | `packs/grammar/verbs-v51-canvass.json` | v51 | 1 | Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count. |
+| `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
 | `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
@@ -191,6 +192,7 @@ Kind `verbs`: 211 entries. [All kinds](README.md).
 | [march](verbs.md#march) |  | v12 |
 | [marry](verbs.md#marry) |  | v35 |
 | [masterclass](verbs.md#masterclass) |  | v47 |
+| [meet](verbs.md#meet) |  | v51 |
 | [name](verbs.md#name) |  | v1 |
 | [news](verbs.md#news) |  | v4 |
 | [offer](verbs.md#offer) |  | v5 |
@@ -1733,6 +1735,18 @@ Since v47. Pack **core** (`packs/grammar/verbs-v47-costly.json`).
 - **help**: study under the master (with a teacher of your trade, once per skill, for coin: practice enough for a level)
 
 **Named by**: [masterclass (paraphrases)](paraphrases.md#masterclass)
+
+<a id="meet"></a>
+
+### meet
+
+Since v51. Pack **meet-v51** (`packs/grammar/verbs-v51-meet.json`).
+
+- **words**: call on, go and see, go to see, drop in on
+- **args**: text
+- **help**: call on \<someone in this town\> (walk to them and talk, in one go)
+
+**Named by**: [meet (paraphrases)](paraphrases.md#meet)
 
 <a id="name"></a>
 

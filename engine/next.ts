@@ -23,7 +23,7 @@ import { BRIEF_V, followHooks, walkHooks, wayFor, type GameContext } from './gam
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
 import { an, cap, compass, fill, step } from './text.js';
-import type { Thing } from './world.js';
+import type { Actor, Thing } from './world.js';
 import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { FELL_NEAR, FELL_TURNS, FELL_V, gear, limits } from './life.js';
@@ -46,7 +46,9 @@ export const TOWARD_RAD = 2;
  * offer to fight or spend is made only with one. */
 export interface Offer { cmd: string; say?: string; note?: string; about?: string; /** version 44: the name of where a step leads, said when the reason isn't */ to?: string; /** offered however often: the work of a trouble taken on */ keep?: boolean;
   /** Version 38, danger offers: about how many turns until this would kill (the soonest is offered first). */
-  soon?: number }
+  soon?: number;
+  /** Version 51: where a step leads (the room it is a step toward), so pressing on can keep on toward it. */
+  at?: [number, number] }
 
 /** A system offers a natural next move here (step 2), given the last thing done. Must read only. */
 /** Offers that come before everything else: getting out of a fight going badly. */
@@ -794,6 +796,9 @@ function pickOne(c: GameContext, last: Intent | null): Offer | null {
   const toward = towardNow();
   if (ok(toward)) return toward;
   // 5. a way not walked yet, else any open way
+  // (version 51, phase 3: in the middle game in the home country, never a stroll: the day goes on in town, or the way to
+  // one of its towns)
+  if (c.version >= DWELL_V && !dark) for (const h of idleHooks) { const o = h(c); if (o && acceptable(c, o)) return o; }
   return wander(c);
 }
 
@@ -838,13 +843,16 @@ function towardSomewhere(c: GameContext): Offer | null {
       const d = Math.abs(cx - x) + Math.abs(cy - y);
       // only someone who is in now
       if (!a?.person || d === 0 || (c.player.talked ?? []).includes(a.id) || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+      // (version 51, phase 3: in the middle game, in the home country, only someone a step is worth: one of its people, or
+      // someone with work; a stranger met for a hello was a walk round every square)
+      if (c.version >= DWELL_V && middle(c) && meetHooks.some((h) => !h(c, a))) continue;
       if (!best || d < best.d) best = { name: a.name.split(',')[0]!, d, cx, cy };
     }
     const dir = best && way(c, best.cx - x, best.cy - y);
     if (best && dir) {
       const cmd = 'go ' + dir, toward = compass(best.cx - x, best.cy - y);
       const ph = phrase(c, toward.includes(dir) ? 'next.person' : 'next.round');
-      return { cmd, about: 'person:' + best.name, to: best.name, say: ph ? cap(fill(ph, { who: best.name, place: best.name, dir: toward, step: dir, cmd })) : undefined };
+      return { cmd, about: 'person:' + best.name, to: best.name, at: [best.cx, best.cy], say: ph ? cap(fill(ph, { who: best.name, place: best.name, dir: toward, step: dir, cmd })) : undefined };
     }
   }
   // version 51: the home country first (systems/circuit.ts)
@@ -880,7 +888,7 @@ function towardSomewhere(c: GameContext): Offer | null {
       const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
       // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
       const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
-      return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
+      return { cmd, about: e.id, to: e.name, at: [e.x, e.y], say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
     }
     return null;
   };
@@ -907,14 +915,27 @@ function towardSomewhere(c: GameContext): Offer | null {
   // (sights with no one there come after a town with people, and before wandering)
   // version 51: a place too far for one journey isn't stepped toward room by room (round 30's tappers spent a third of
   // their turns so); a town of the home country is travelled to instead, and only somewhere near is stepped to
-  if (c.version >= NEAR_STEP_V && middle(c)) {
+  if (c.version >= NEAR_STEP_V && (middle(c) || c.version >= DWELL_V && idleHooks.some((h) => !!h(c)))) {
     const roam = (): Offer | null => { for (const h of roamHooks) { const o = h(c); if (o && acceptable(c, o)) return o; } return null; };
+    // (phase 3: a town of the home country where something waits comes before any sight; a sight is scenery, not a reason)
+    if (c.version >= DWELL_V) {
+      // (sights are filler only when the home country has nothing at all: never in the middle game of tap play)
+      const sights = !idleHooks.some((h) => !!h(c)) && !sightHooks.some((h) => !h(c));
+      return roam() ?? people() ?? (sights ? scan(true, true) ?? scan(false, true) ?? scan(true, false, STEP_NEAR) ?? scan(false, false, STEP_NEAR) : idleHooks.map((h) => h(c)).find((o) => o && acceptable(c, o)) ?? null);
+    }
     return scan(true, true) ?? people() ?? scan(false, true) ?? roam() ?? scan(true, false, STEP_NEAR) ?? scan(false, false, STEP_NEAR);
   }
   return middle(c) ? scan(true, true) ?? people() ?? scan(false, true) ?? scan(true) ?? scan(false) : scan(false);
 }
 /** Version 51: filler steps go only toward places this near; beyond, a journey (`roamHooks`) or a wander. */
 export const NEAR_STEP_V = 51, STEP_NEAR = 6;
+/** Version 51, phase 3: a journey to the home country's people before a sight; in the home country, people worth a step
+ * (`meetHooks`), whether sights are filler at all (`sightHooks`), and what to do with nothing anywhere (`idleHooks`).
+ * Hooks must only read. */
+export const DWELL_V = 51;
+export const meetHooks: ((c: GameContext, a: Actor) => boolean)[] = [];
+export const sightHooks: ((c: GameContext) => boolean)[] = [];
+export const idleHooks: ((c: GameContext) => Offer | null)[] = [];
 /** Version 51: a journey somewhere worth going when nothing walkable is near (systems/circuit.ts: a town of the home
  * country). Must only read. */
 export const roamHooks: Array<(c: GameContext) => Offer | null> = [];
@@ -939,7 +960,7 @@ export function offerToward(c: GameContext, e: { id: string; name: string; x: nu
   if (!dir) return null;
   // version 47: a step that isn't the way they lie says why (the way goes round), not "It lies to the west. go south"
   const round = c.version >= EARN_V ? roundWhy(c, e.name, e.x, e.y, dir.charAt(0)) : null;
-  return { cmd: 'go ' + dir, about: e.id, to: e.name, say: why + (round ? ' ' + round : ' It lies to the ' + compass(e.x - x, e.y - y) + '.') + ' You could try: go ' + dir + '.' };
+  return { cmd: 'go ' + dir, about: e.id, to: e.name, at: [e.x, e.y], say: why + (round ? ' ' + round : ' It lies to the ' + compass(e.x - x, e.y - y) + '.') + ' You could try: go ' + dir + '.' };
 }
 
 /** The open way that leads most toward (dx, dy), or null when every way is shut. */

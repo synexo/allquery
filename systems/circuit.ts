@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { placeHooks, timelessTurn } from '../engine/game.js';
-import { insideHooks, nextHooks, poolHooks, roamHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
+import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -178,9 +178,12 @@ function toWork(c: GameContext): Offer | null {
 
 /** Someone of the cast who lives in town t and is in now, with work, or not spoken with today (the reason a trip there
  * is worth it). Reads only. */
-function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; work: boolean } | null {
+/** Version 51, phase 3: something waiting in a town of the home country besides work (news of someone's want, a scene's
+ * aftermath, word carried there): the name of whom it concerns. Must only read. */
+export const waitHooks: ((c: GameContext, t: CircuitTown) => string | null)[] = [];
+function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; work: boolean; news?: boolean } | null {
   const today = Math.floor(worldDay(c.clock.now()));
-  let best: { who: string; work: boolean } | null = null;
+  let best: { who: string; work: boolean; news?: boolean } | null = null;
   for (const id of C.cast) {
     const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
     if (townAt(C, c, at[0], at[1])?.id !== t.id) continue;
@@ -190,9 +193,10 @@ function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; wor
     if (work) return { who: first(a), work };
     if ((C.met?.[id] ?? -1) !== today && !best) best = { who: first(a), work };
   }
+  if (c.version >= NEWS_V) for (const h of waitHooks) { const who = h(c, t); if (who) return { who, work: false, news: true }; }
   return best;
 }
-const WAITS_V = 51, PHASE2_V = 51;
+const WAITS_V = 51, PHASE2_V = 51, NEWS_V = 51;
 
 /** The circuit town not stood in longest (never first), from here. Reads only. */
 function nextTown(c: GameContext): Offer | null {
@@ -209,7 +213,7 @@ function nextTown(c: GameContext): Offer | null {
     // between three towns where nothing was)
     const w = been && c.version >= WAITS_V ? waitsIn(c, C, t) : null;
     if (been && c.version >= WAITS_V && !w) continue;
-    const why = w ? phrase(c, w.work ? 'circuit.work' : 'circuit.waits', { who: w.who, town: t.name, dir: compass(t.x - x, t.y - y) }) : phrase(c, been ? 'circuit.again' : 'circuit.town', { town: t.name, dir: compass(t.x - x, t.y - y) });
+    const why = w ? phrase(c, w.work ? 'circuit.work' : w.news ? 'circuit.news' : 'circuit.waits', { who: w.who, town: t.name, dir: compass(t.x - x, t.y - y) }) : phrase(c, been ? 'circuit.again' : 'circuit.town', { town: t.name, dir: compass(t.x - x, t.y - y) });
     return { cmd, about: 'set:' + t.id, to: t.name, keep: true, say: why + ' You could try: ' + cmd + '.' };
   }
   return null;
@@ -224,7 +228,7 @@ function roamTown(c: GameContext): Offer | null {
     .sort((a, b) => (C.visits[a.id] ?? -1e9) - (C.visits[b.id] ?? -1e9) || dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y));
   for (const t of cands) {
     const cmd = travel(c, t), w = waitsIn(c, C, t);
-    if (cmd && w) return { cmd, about: 'set:' + t.id, to: t.name, say: phrase(c, w.work ? 'circuit.work' : 'circuit.waits', { who: w.who, town: t.name, dir: compass(t.x - x, t.y - y) }) + ' You could try: ' + cmd + '.' };
+    if (cmd && w) return { cmd, about: 'set:' + t.id, to: t.name, say: phrase(c, w.work ? 'circuit.work' : w.news ? 'circuit.news' : 'circuit.waits', { who: w.who, town: t.name, dir: compass(t.x - x, t.y - y) }) + ' You could try: ' + cmd + '.' };
   }
   return null;
 }
@@ -288,6 +292,47 @@ towardHooks.push((c) => toWork(c) ?? nextTown(c) ?? (quiet(c) ? null : wayBack(c
 insideHooks.push((c, x, y) => inCircuit(c, x, y, SIGHT_RIM) || quiet(c));
 poolHooks.push((c) => [castHere(c), toWork(c), nextTown(c), wayBack(c)]);
 placeHooks.push((c) => (circuitOf(c)?.towns ?? []).map((t) => ({ name: t.name, at: t.x + ',' + t.y + ',0' })));
+/** Phase 3: in a town of the home country, its people are seen before the next journey: someone of the cast who lives
+ * here and is in, not spoken with today, is called on (the walk to them and a word, in one tap). Reads only. */
+function dwell(c: GameContext): Offer | null {
+  const C = circuitOf(c), [x, y, z] = c.pos();
+  if (!C || z !== 0 || c.lightHere() === 'dark' || c.phase() === 'night') return null;
+  const t = townAt(C, c, x, y);
+  if (!t) return null;
+  const today = Math.floor(worldDay(c.clock.now()));
+  let best: { a: Actor; d: number } | null = null;
+  for (const id of C.cast) {
+    const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
+    if (townAt(C, c, at[0], at[1])?.id !== t.id || (C.met?.[id] ?? -1) === today) continue;
+    const rm = c.world.room(at[0], at[1], 0), a = rm.actor;
+    if (!a || a.id !== id || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+    const d = dist(x, y, at[0], at[1]);
+    if (!best || d < best.d) best = { a, d };
+  }
+  if (!best) return null;
+  const who = first(best.a), cmd = (best.d === 0 ? 'talk to ' : 'call on ') + who.toLowerCase();
+  if (!c.parser.parse(cmd).some((p) => !('error' in p))) return null;
+  return { cmd, keep: true, about: 'person:' + best.a.id, say: phrase(c, 'circuit.dwell', { who, town: t.name }) + ' You could try: ' + cmd + '.' };
+}
+readyHooks.push((c) => (c.version >= DWELL_CIRCUIT_V ? dwell(c) : null));
+const DWELL_CIRCUIT_V = 51;
+// phase 3: in a town of the home country, a step is worth it to one of its people or to someone with work
+meetHooks.push((c, a) => { const C = circuitOf(c); if (!C) return true; const [x, y] = c.pos(); return !townAt(C, c, x, y) || C.cast.includes(a.id) || !!offeredNeed(c, a); });
+// and sights are filler only when the home country has nothing to offer, or out past it
+sightHooks.push((c) => { const C = circuitOf(c); return !C || quiet(c) || !inCircuit(c, ...(c.pos().slice(0, 2) as [number, number])); });
+// with nothing anywhere: the day goes on in a town of the home country, and its people's wants with it
+idleHooks.push((c) => {
+  const C = circuitOf(c), [x, y, z] = c.pos();
+  if (!C || z !== 0 || c.lightHere() === 'dark') return null;
+  const t = townAt(C, c, x, y);
+  if (t) return { cmd: 'wait', say: phrase(c, 'circuit.idle', { town: t.name }) + ' You could try: wait.' };
+  // (out of town: the nearest town of the home country, in one journey; out past it, the nearest town known)
+  for (const n of C.towns.slice().sort((a, b) => dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y))) {
+    const cmd = travel(c, n), o: Offer | null = cmd ? { cmd, about: 'set:' + n.id, to: n.name, say: phrase(c, 'circuit.back', { town: n.name, dir: compass(n.x - x, n.y - y) }) + ' You could try: ' + cmd + '.' } : null;
+    if (acceptable(c, o)) return o;
+  }
+  return null;
+});
 
 export const circuitSystem: System = {
   id: 'circuit',

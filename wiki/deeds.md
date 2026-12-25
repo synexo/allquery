@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 85 entries. [All kinds](README.md).
+Kind `deeds`: 89 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -27,6 +27,7 @@ Kind `deeds`: 85 entries. [All kinds](README.md).
 | `packs/deeds/v5-making.json` | v5 | 5 | Deeds of building, farming and travel (version 5). |
 | `packs/deeds/v5-people.json` | v5 | 3 | Deeds of people (version 5): killing a ruler, claiming a throne, and taming an animal. |
 | `packs/deeds/v5.json` | v5 | 6 | Deeds of version 5: prayer, offerings, blasphemy, hacking, wishing and crossing portals. Gods weigh these as factions do. |
+| `packs/deeds/v51-decks.json` | v51 | 4 | Version 51, phase 3: deeds the scenes of the home country are told as. |
 | `packs/deeds/v51-scenes.json` | v51 | 1 | Version 51, phase 2: what a household's want carried through is told as. |
 | `packs/deeds/v6-bonds.json` | v6 | 3 | Deeds of breeding, summons and constructs (version 6). |
 | `packs/deeds/v6-finance.json` | v6 | 3 | Deeds of banks and black markets (version 6). |
@@ -82,6 +83,7 @@ Kind `deeds`: 85 entries. [All kinds](README.md).
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
 | [expose-captors](deeds.md#expose-captors) |  | v47 |
 | [fail-need](deeds.md#fail-need) |  | v48 |
+| [feat](deeds.md#feat) |  | v51 |
 | [fight-war](deeds.md#fight-war) |  | v6 |
 | [find-lost](deeds.md#find-lost) |  | v44 |
 | [finish-need](deeds.md#finish-need) |  | v4 |
@@ -98,6 +100,7 @@ Kind `deeds`: 85 entries. [All kinds](README.md).
 | [kill-creature](deeds.md#kill-creature) |  | v4 |
 | [kill-person](deeds.md#kill-person) |  | v4 |
 | [kin](deeds.md#kin) |  | v51 |
+| [kindness](deeds.md#kindness) |  | v51 |
 | [look-closer](deeds.md#look-closer) |  | v48 |
 | [look-glimpse](deeds.md#look-glimpse) |  | v48 |
 | [look-seen](deeds.md#look-seen) |  | v48 |
@@ -121,9 +124,11 @@ Kind `deeds`: 85 entries. [All kinds](README.md).
 | [sabotage](deeds.md#sabotage) |  | v6 |
 | [slay-boss](deeds.md#slay-boss) |  | v4 |
 | [smuggle](deeds.md#smuggle) |  | v6 |
+| [speak-for](deeds.md#speak-for) |  | v51 |
 | [stand](deeds.md#stand) |  | v10 |
 | [steal](deeds.md#steal) |  | v4 |
 | [summon](deeds.md#summon) |  | v6 |
+| [tall-tale](deeds.md#tall-tale) |  | v51 |
 | [tame](deeds.md#tame) |  | v5 |
 | [tend](deeds.md#tend) |  | v47 |
 | [terms-bought](deeds.md#terms-bought) |  | v49 |
@@ -486,6 +491,17 @@ Since v48. Pack **fail-deeds** (`packs/deeds/v48-fail.json`).
 - **verbs**: let down, failed, left in the lurch, broke their word to
 - **sizes**: {what}, {what}, {what}, {what}
 
+<a id="feat"></a>
+
+### feat
+
+Since v51. Pack **deed-decks** (`packs/deeds/v51-decks.json`).
+
+- **values**: valour 1
+- **spreads**: true
+- **verbs**: won a dare against, outdid
+- **sizes**: {what}, {what} before the whole square
+
 <a id="fight-war"></a>
 
 ### fight-war
@@ -669,6 +685,17 @@ Since v51. Pack **deed-scenes** (`packs/deeds/v51-scenes.json`).
 - **spreads**: true
 - **verbs**: stood by, spoke up for, did right by, carried the hopes of
 - **sizes**: {what}, {what} before the whole square, {what} and the household both, the whole town
+
+<a id="kindness"></a>
+
+### kindness
+
+Since v51. Pack **deed-decks** (`packs/deeds/v51-decks.json`).
+
+- **values**: mercy 1, generosity 1
+- **spreads**: true
+- **verbs**: helped, was kind to
+- **sizes**: a traveller, {what}, {what} on the road
 
 <a id="look-closer"></a>
 
@@ -935,6 +962,17 @@ Since v6. Pack **core** (`packs/deeds/v6-finance.json`).
 - **sizes**: {what}, {what} under the guards' noses
 - **spreads**: true
 
+<a id="speak-for"></a>
+
+### speak-for
+
+Since v51. Pack **deed-decks** (`packs/deeds/v51-decks.json`).
+
+- **values**: loyalty 1, lawfulness 1
+- **spreads**: true
+- **verbs**: spoke up for, stood up for
+- **sizes**: {what}, {what} before the whole square
+
 <a id="stand"></a>
 
 ### stand
@@ -967,6 +1005,17 @@ Since v6. Pack **core** (`packs/deeds/v6-bonds.json`).
 - **verbs**: summoned, called up
 - **sizes**: {what}, {what} out of thin air
 - **spreads**: true
+
+<a id="tall-tale"></a>
+
+### tall-tale
+
+Since v51. Pack **deed-decks** (`packs/deeds/v51-decks.json`).
+
+- **values**: valour 1
+- **spreads**: true
+- **verbs**: told the tale of, spun a yarn for
+- **sizes**: {what}, the whole square
 
 <a id="tame"></a>
 

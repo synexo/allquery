@@ -214,6 +214,8 @@ export const ACTS: Record<DestinyId, Act[]> = {
   ],
 };
 
+/** Version 51, phase 3: the act's set piece and setback are played as scenes (systems/scenes.ts), not told here. */
+export const pieceHooks: ((c: GameContext) => boolean)[] = [];
 const stateOf = (c: GameContext) => (c.player as { acts?: ActState }).acts;
 /** The act the player is in now, for the destiny the game is offering steps toward. */
 export function actNow(c: GameContext): { act: Act; st: ActState; d: DestinyId } | null {
@@ -224,13 +226,13 @@ export function actNow(c: GameContext): { act: Act; st: ActState; d: DestinyId }
 }
 
 /** The words a set piece is told in: the home town, the rival, a town of the circuit, the court. */
-function pieceWords(c: GameContext, d: DestinyId): Record<string, string> {
+export function pieceWords(c: GameContext, d: DestinyId): Record<string, string> {
   const C = circuitOf(c), home = C?.towns[0]?.name ?? 'home', other = C?.towns[1]?.name ?? home;
   const rival = nameOf(c, actorOf(c, C?.rival)), R = homeRealm(c);
   const wed = household(c)?.spouse?.name.split(/[ ,]/)[0] ?? '';
   // (lineage's household is at the spouse's: their town is home once married)
-  if (d === 'lineage' && wed) { const st = spouseTown(c); if (st) return { home: st, town: other, rival, realm: R?.name ?? home, ruler: R ? cap(rulerNow(c, R).name ?? '') : '', spouse: wed, destiny: d }; }
-  return { home, town: other, rival, realm: R?.name ?? home, ruler: R ? cap(rulerNow(c, R).name ?? '') : '', spouse: wed, destiny: d };
+  if (d === 'lineage' && wed) { const st = spouseTown(c); if (st) return { home: st, town: other, rival, realm: R?.name ?? home, ruler: (R && cap(rulerNow(c, R).name ?? '')) || 'A regent', spouse: wed, destiny: d }; }
+  return { home, town: other, rival, realm: R?.name ?? home, ruler: (R && cap(rulerNow(c, R).name ?? '')) || 'A regent', spouse: wed, destiny: d };
 }
 
 function tick(c: GameContext): Line[] {
@@ -261,7 +263,7 @@ function tick(c: GameContext): Line[] {
     if (opened && title) {
       out.push({ t: 'event', s: phraseOf(c, 'act.opens', { n: ['I', 'II', 'III', 'IV', 'V'][i]!, title }) });
       const piece = 'act.' + d + '.' + act.id + '.piece';
-      if (has(c, piece)) out.push({ t: 'text', s: cap(phraseOf(c, piece, w)) });
+      if (has(c, piece) && !pieceHooks.some((h) => h(c))) out.push({ t: 'text', s: cap(phraseOf(c, piece, w)) });
     }
   }
   const act = acts[st.i]!;
@@ -281,7 +283,7 @@ function tick(c: GameContext): Line[] {
     if (has(c, id) && circuitOf(c)?.rival) {
       st.setback = t;
       if (act.more) st.extra = 1;
-      out.push({ t: 'event', s: cap(phraseOf(c, id, pieceWords(c, d))) });
+      if (!pieceHooks.some((h) => h(c))) out.push({ t: 'event', s: cap(phraseOf(c, id, pieceWords(c, d))) });
     }
   }
   // nights at home: a night slept under the family's roof is counted once a day

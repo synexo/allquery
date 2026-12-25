@@ -969,10 +969,15 @@ function stepTo(c: GameContext, who: string, at: string, park?: string): Line[] 
   const stepping = /^go /.test(last) && !onward || stopped;
   // (and only where a walk can find its way from here: no journey offered that would be refused)
   if (c.version >= TRAVEL_V && long && !stepping && Math.max(Math.abs(tx - x), Math.abs(ty - y)) >= 3 && c.pos()[2] === 0 && wayFor(c.version, c.world, ...c.pos(), tx, ty)) {
+    // (version 51, phase 3b: one way to go, the journey; the second tap is the curator's, something to do instead)
+    const one = c.version >= ONE_WAY_V ? c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel.one')?.options[0] : undefined;
+    if (one) return [{ t: 'suggest', s: pre + one.replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase()] }];
     return [{ t: 'suggest', s: pre + long.replace('{dir}', dir).replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase(), 'go ' + dir] }];
   }
   const walks = !stopped && c.version >= WALK_V && (c.version < TRAVEL_V || c.pos()[2] === 0 && !!wayFor(c.version, c.world, ...c.pos(), tx, ty));
   const short = walks || c.version < TRAVEL_V ? step : c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.step')?.options[0] ?? step;
+  const one = walks && c.version >= ONE_WAY_V ? c.registry.get<{ id: string; options: string[] }>('phrases', 'aim.travel.one')?.options[0] : undefined;
+  if (one) return [{ t: 'suggest', s: pre + one.replaceAll('{who}', who), opts: ['travel to ' + who.toLowerCase()] }];
   return [{ t: 'suggest', s: pre + short.replace('{dir}', dir).replaceAll('{who}', who), opts: ['go ' + dir, ...(walks ? ['travel to ' + who.toLowerCase()] : [])] }];
 }
 
@@ -1695,7 +1700,7 @@ function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
 export function handInDue(c: GameContext): boolean {
   return mine(c).some((q) => q.state === 'open' && backHome(c, q));
 }
-function backHome(c: GameContext, q: QuestRecord): boolean {
+export function backHome(c: GameContext, q: QuestRecord): boolean {
   if (c.version >= NEXT_V && told(q)) return true;
   return c.version >= RETURN_V && ((q.type === 'cull' && (q.progress ?? 0) >= 1) || !!inHand(c, q));
 }
@@ -1784,12 +1789,16 @@ function keepParks(c: GameContext): void {
   const ps = (c.player.parks ??= {}), [k, t] = c.player.parked, now = c.player.turn;
   // (only the depths of a region given up for going round: other parks keep their own shorter ways)
   if (k.startsWith('below:') && (ps[k] ?? -1) < t) ps[k] = t;
-  for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS) delete ps[x];
+  // (version 51, phase 3: the depths of a region that turned the player back are left for good: its jobs below are no
+  // longer led to, and run out where they are)
+  for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS && !(c.version >= DROP_V && x.startsWith('below:'))) delete ps[x];
 }
+/** Version 51, phase 3: a job below ground that has turned the player back once is dropped from the ways offered. */
+export const DROP_V = 51;
 function parkedBefore(c: GameContext, at?: string): boolean {
   const ps = c.player.parks;
   if (c.version < PARKS_V || !at || !ps) return false;
-  const live = (k: string) => ps[k] !== undefined && c.player.turn - ps[k]! < PARK_TURNS;
+  const live = (k: string) => ps[k] !== undefined && (c.version >= DROP_V && k.startsWith('below:') || c.player.turn - ps[k]! < PARK_TURNS);
   const [x, y, z] = xyz(at);
   return z < 0 && live('below:' + c.world.regionCoords(x, y).join(','));
 }
@@ -2264,3 +2273,26 @@ earnHooks.push((c) => {
   // walked a room at a time)
   return t && /^go /.test(t.cmd) && Math.abs(x - hx) + Math.abs(y - hy) >= 3 ? null : t;
 });
+
+/** Version 51, phase 3b of the tap curator: the one who asked comes to the player for what is done (systems/scenes.ts
+ * plays the visit). For a job only left to be told, or a lost or stolen thing in hand, or someone found and walking
+ * with the player, it is handed over where the player stands. Null for any other job. */
+/** Version 51, phase 3b: a long way to a job is one journey, not a journey beside a step the same way. */
+export const ONE_WAY_V = 51;
+export const HANDIN_V = 51;
+export function handInAway(c: GameContext, q: QuestRecord): Line[] | null {
+  if (c.version < HANDIN_V || q.state !== 'open') return null;
+  if (told(q) || (q.type === 'cull' && (q.progress ?? 0) >= 1)) return complete(c, q);
+  if ((q.type === 'lost-person' || q.type === 'rescue' || q.type === 'lost-animal') && q.following) return complete(c, q);
+  if ((q.type === 'recover' || q.type === 'retrieve') && q.item && c.inventory().some((o) => o.id === q.item)) {
+    if (!c.transfer(q.item, c.invKey, 'actor:' + q.actor)) return null;
+    return complete(c, q);
+  }
+  return null;
+}
+/** Whether a job can be handed over that way (reads only). */
+export function handInAble(c: GameContext, q: QuestRecord): boolean {
+  if (c.version < HANDIN_V || q.state !== 'open') return false;
+  return told(q) || (q.type === 'cull' && (q.progress ?? 0) >= 1) || ((q.type === 'lost-person' || q.type === 'rescue' || q.type === 'lost-animal') && !!q.following)
+    || ((q.type === 'recover' || q.type === 'retrieve') && !!q.item && c.inventory().some((o) => o.id === q.item));
+}

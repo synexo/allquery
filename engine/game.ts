@@ -178,7 +178,7 @@ export interface Player extends Life {
   /** A tap that is the turn's own when a line offers it (version 50: riding what was just bought), and the turn it was set. */
   tapFirst?: [string, number];
   /** Version 47 (#239): the last journey's stop for a creature ahead (the place, the room it waits in, the turn), and rooms a journey already stopped at for what was there. */
-  journey?: { to: string; avoid: string; turn: number; name?: string }; passed?: string[];
+  journey?: { to: string; avoid: string; turn: number; name?: string; stopped?: string }; passed?: string[];
   /** Version 47 (#217): shops seen selling a cure (room, town, the cure tags on sale), newest last. */
   cureShops?: { at: string; town: string; who: string; tags: string[] }[];
   /** Version 47 (#217): the shop the way to a cure was first offered toward, and the turn. */

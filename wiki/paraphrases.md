@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 210 entries. [All kinds](README.md).
+Kind `paraphrases`: 211 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,7 @@ Kind `paraphrases`: 210 entries. [All kinds](README.md).
 | `packs/paraphrases/v5-people.json` | v5 | 12 | Paraphrases for the verbs of people (version 5). |
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
 | `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
+| `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
 | `packs/paraphrases/v6-aging.json` | v6 | 1 | Paraphrases for aging (version 6). |
@@ -187,6 +188,7 @@ Kind `paraphrases`: 210 entries. [All kinds](README.md).
 | [march](paraphrases.md#march) |  | v12 |
 | [marry](paraphrases.md#marry) |  | v35 |
 | [masterclass](paraphrases.md#masterclass) |  | v47 |
+| [meet](paraphrases.md#meet) |  | v51 |
 | [name](paraphrases.md#name) |  | v4 |
 | [news](paraphrases.md#news) |  | v4 |
 | [offer](paraphrases.md#offer) |  | v5 |
@@ -1373,6 +1375,15 @@ Since v47. Pack **core** (`packs/paraphrases/v47-costly.json`).
 
 - **verb**: [masterclass](verbs.md#masterclass)
 - **phrases**: learn from the master, train hard under the master, a hard season with the master, pay the master to teach me, study with the master
+
+<a id="meet"></a>
+
+### meet
+
+Since v51. Pack **meet-v51** (`packs/paraphrases/v51-meet.json`).
+
+- **verb**: [meet](verbs.md#meet)
+- **phrases**: walk over and talk to {person}, go and find {person} for a word, pay {person} a visit, head over to {person} and say hello, stop by {person}'s
 
 <a id="name"></a>
 

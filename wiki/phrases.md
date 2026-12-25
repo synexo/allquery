@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 722 entries. [All kinds](README.md).
+Kind `phrases`: 1194 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -29,6 +29,7 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
+| `packs/text/decks-v51.json` | v51 | 472 | Version 51, phase 3 of the tap curator: the words of every scene deck (set pieces, setbacks, dear ways, scenes that come round, the rival's doings), travellers on the road, the cast's wants and their news. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
@@ -213,6 +214,7 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [aim.quest](phrases.md#aim-quest) |  | v26 |
 | [aim.step](phrases.md#aim-step) |  | v26 |
 | [aim.travel](phrases.md#aim-travel) |  | v34 |
+| [aim.travel.one](phrases.md#aim-travel-one) |  | v51 |
 | [aim.walk](phrases.md#aim-walk) |  | v28 |
 | [aim.way](phrases.md#aim-way) |  | v26 |
 | [air.wild.cyberpunk](phrases.md#air-wild-cyberpunk) |  | v45 |
@@ -292,17 +294,57 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [canvass.square](phrases.md#canvass-square) |  | v51 |
 | [canvass.toward](phrases.md#canvass-toward) |  | v51 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
+| [cast.by.rival](phrases.md#cast-by-rival) |  | v51 |
+| [cast.by.you](phrases.md#cast-by-you) |  | v51 |
 | [cast.debt.a](phrases.md#cast-debt-a) |  | v47 |
 | [cast.debt.b](phrases.md#cast-debt-b) |  | v47 |
 | [cast.envy.a](phrases.md#cast-envy-a) |  | v47 |
 | [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
+| [cast.remember.job](phrases.md#cast-remember-job) |  | v51 |
+| [cast.remember.scene](phrases.md#cast-remember-scene) |  | v51 |
 | [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
 | [cast.rival.b](phrases.md#cast-rival-b) |  | v47 |
+| [cast.want.boat.0](phrases.md#cast-want-boat-0) |  | v51 |
+| [cast.want.boat.1](phrases.md#cast-want-boat-1) |  | v51 |
+| [cast.want.boat.2](phrases.md#cast-want-boat-2) |  | v51 |
+| [cast.want.boat.3](phrases.md#cast-want-boat-3) |  | v51 |
+| [cast.want.debt.0](phrases.md#cast-want-debt-0) |  | v51 |
+| [cast.want.debt.1](phrases.md#cast-want-debt-1) |  | v51 |
+| [cast.want.debt.2](phrases.md#cast-want-debt-2) |  | v51 |
+| [cast.want.debt.3](phrases.md#cast-want-debt-3) |  | v51 |
+| [cast.want.match.0](phrases.md#cast-want-match-0) |  | v51 |
+| [cast.want.match.1](phrases.md#cast-want-match-1) |  | v51 |
+| [cast.want.match.2](phrases.md#cast-want-match-2) |  | v51 |
+| [cast.want.match.3](phrases.md#cast-want-match-3) |  | v51 |
+| [cast.want.mill.0](phrases.md#cast-want-mill-0) |  | v51 |
+| [cast.want.mill.1](phrases.md#cast-want-mill-1) |  | v51 |
+| [cast.want.mill.2](phrases.md#cast-want-mill-2) |  | v51 |
+| [cast.want.mill.3](phrases.md#cast-want-mill-3) |  | v51 |
+| [cast.want.orchard.0](phrases.md#cast-want-orchard-0) |  | v51 |
+| [cast.want.orchard.1](phrases.md#cast-want-orchard-1) |  | v51 |
+| [cast.want.orchard.2](phrases.md#cast-want-orchard-2) |  | v51 |
+| [cast.want.orchard.3](phrases.md#cast-want-orchard-3) |  | v51 |
+| [cast.want.roof.0](phrases.md#cast-want-roof-0) |  | v51 |
+| [cast.want.roof.1](phrases.md#cast-want-roof-1) |  | v51 |
+| [cast.want.roof.2](phrases.md#cast-want-roof-2) |  | v51 |
+| [cast.want.roof.3](phrases.md#cast-want-roof-3) |  | v51 |
+| [cast.want.school.0](phrases.md#cast-want-school-0) |  | v51 |
+| [cast.want.school.1](phrases.md#cast-want-school-1) |  | v51 |
+| [cast.want.school.2](phrases.md#cast-want-school-2) |  | v51 |
+| [cast.want.school.3](phrases.md#cast-want-school-3) |  | v51 |
+| [cast.want.shop.0](phrases.md#cast-want-shop-0) |  | v51 |
+| [cast.want.shop.1](phrases.md#cast-want-shop-1) |  | v51 |
+| [cast.want.shop.2](phrases.md#cast-want-shop-2) |  | v51 |
+| [cast.want.shop.3](phrases.md#cast-want-shop-3) |  | v51 |
 | [circuit.again](phrases.md#circuit-again) |  | v51 |
 | [circuit.back](phrases.md#circuit-back) |  | v51 |
 | [circuit.cast](phrases.md#circuit-cast) |  | v51 |
 | [circuit.cast.new](phrases.md#circuit-cast-new) |  | v51 |
+| [circuit.dwell](phrases.md#circuit-dwell) |  | v51 |
 | [circuit.expedition](phrases.md#circuit-expedition) |  | v51 |
+| [circuit.idle](phrases.md#circuit-idle) |  | v51 |
+| [circuit.near](phrases.md#circuit-near) |  | v51 |
+| [circuit.news](phrases.md#circuit-news) |  | v51 |
 | [circuit.rival](phrases.md#circuit-rival) |  | v51 |
 | [circuit.told](phrases.md#circuit-told) |  | v51 |
 | [circuit.town](phrases.md#circuit-town) |  | v51 |
@@ -329,6 +371,396 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
+| [deck.beat.any.favour.a](phrases.md#deck-beat-any-favour-a) |  | v51 |
+| [deck.beat.any.favour.a.ask](phrases.md#deck-beat-any-favour-a-ask) |  | v51 |
+| [deck.beat.any.favour.a.carry](phrases.md#deck-beat-any-favour-a-carry) |  | v51 |
+| [deck.beat.any.favour.a.refuse](phrases.md#deck-beat-any-favour-a-refuse) |  | v51 |
+| [deck.beat.any.favour.after.carry](phrases.md#deck-beat-any-favour-after-carry) |  | v51 |
+| [deck.beat.any.favour.after.refuse](phrases.md#deck-beat-any-favour-after-refuse) |  | v51 |
+| [deck.beat.any.want.a.ask](phrases.md#deck-beat-any-want-a-ask) |  | v51 |
+| [deck.beat.any.want.a.help](phrases.md#deck-beat-any-want-a-help) |  | v51 |
+| [deck.beat.any.want.a.how](phrases.md#deck-beat-any-want-a-how) |  | v51 |
+| [deck.beat.any.want.a.later](phrases.md#deck-beat-any-want-a-later) |  | v51 |
+| [deck.beat.any.want.after.gift](phrases.md#deck-beat-any-want-after-gift) |  | v51 |
+| [deck.beat.any.want.after.help](phrases.md#deck-beat-any-want-after-help) |  | v51 |
+| [deck.beat.any.want.after.later](phrases.md#deck-beat-any-want-after-later) |  | v51 |
+| [deck.beat.any.want.after.promise.broken](phrases.md#deck-beat-any-want-after-promise-broken) |  | v51 |
+| [deck.beat.any.want.after.promise.kept](phrases.md#deck-beat-any-want-after-promise-kept) |  | v51 |
+| [deck.beat.any.want.after.share](phrases.md#deck-beat-any-want-after-share) |  | v51 |
+| [deck.beat.any.want.after.think](phrases.md#deck-beat-any-want-after-think) |  | v51 |
+| [deck.beat.any.want.b](phrases.md#deck-beat-any-want-b) |  | v51 |
+| [deck.beat.any.want.b.ask](phrases.md#deck-beat-any-want-b-ask) |  | v51 |
+| [deck.beat.any.want.b.promise](phrases.md#deck-beat-any-want-b-promise) |  | v51 |
+| [deck.beat.any.want.b.think](phrases.md#deck-beat-any-want-b-think) |  | v51 |
+| [deck.beat.any.want.c](phrases.md#deck-beat-any-want-c) |  | v51 |
+| [deck.beat.any.want.c.ask](phrases.md#deck-beat-any-want-c-ask) |  | v51 |
+| [deck.beat.any.want.c.gift](phrases.md#deck-beat-any-want-c-gift) |  | v51 |
+| [deck.beat.any.want.c.share](phrases.md#deck-beat-any-want-c-share) |  | v51 |
+| [deck.beat.artistry.critic.a](phrases.md#deck-beat-artistry-critic-a) |  | v51 |
+| [deck.beat.artistry.critic.a.argue](phrases.md#deck-beat-artistry-critic-a-argue) |  | v51 |
+| [deck.beat.artistry.critic.a.argue.fail](phrases.md#deck-beat-artistry-critic-a-argue-fail) |  | v51 |
+| [deck.beat.artistry.critic.a.ask](phrases.md#deck-beat-artistry-critic-a-ask) |  | v51 |
+| [deck.beat.artistry.critic.a.listen](phrases.md#deck-beat-artistry-critic-a-listen) |  | v51 |
+| [deck.beat.artistry.critic.a.thank](phrases.md#deck-beat-artistry-critic-a-thank) |  | v51 |
+| [deck.beat.artistry.critic.after.argue](phrases.md#deck-beat-artistry-critic-after-argue) |  | v51 |
+| [deck.beat.artistry.critic.after.argue.fail](phrases.md#deck-beat-artistry-critic-after-argue-fail) |  | v51 |
+| [deck.beat.artistry.critic.after.listen](phrases.md#deck-beat-artistry-critic-after-listen) |  | v51 |
+| [deck.beat.artistry.critic.after.thank](phrases.md#deck-beat-artistry-critic-after-thank) |  | v51 |
+| [deck.beat.artistry.subject.a](phrases.md#deck-beat-artistry-subject-a) |  | v51 |
+| [deck.beat.artistry.subject.a.ask](phrases.md#deck-beat-artistry-subject-a-ask) |  | v51 |
+| [deck.beat.artistry.subject.a.decline](phrases.md#deck-beat-artistry-subject-a-decline) |  | v51 |
+| [deck.beat.artistry.subject.a.promise](phrases.md#deck-beat-artistry-subject-a-promise) |  | v51 |
+| [deck.beat.artistry.subject.a.study](phrases.md#deck-beat-artistry-subject-a-study) |  | v51 |
+| [deck.beat.artistry.subject.after.decline](phrases.md#deck-beat-artistry-subject-after-decline) |  | v51 |
+| [deck.beat.artistry.subject.after.promise.broken](phrases.md#deck-beat-artistry-subject-after-promise-broken) |  | v51 |
+| [deck.beat.artistry.subject.after.promise.kept](phrases.md#deck-beat-artistry-subject-after-promise-kept) |  | v51 |
+| [deck.beat.artistry.subject.after.study](phrases.md#deck-beat-artistry-subject-after-study) |  | v51 |
+| [deck.beat.lineage.advice.a](phrases.md#deck-beat-lineage-advice-a) |  | v51 |
+| [deck.beat.lineage.advice.a.ask](phrases.md#deck-beat-lineage-advice-a-ask) |  | v51 |
+| [deck.beat.lineage.advice.a.laugh](phrases.md#deck-beat-lineage-advice-a-laugh) |  | v51 |
+| [deck.beat.lineage.advice.a.listen](phrases.md#deck-beat-lineage-advice-a-listen) |  | v51 |
+| [deck.beat.lineage.advice.a.mind](phrases.md#deck-beat-lineage-advice-a-mind) |  | v51 |
+| [deck.beat.lineage.advice.after.laugh](phrases.md#deck-beat-lineage-advice-after-laugh) |  | v51 |
+| [deck.beat.lineage.advice.after.listen](phrases.md#deck-beat-lineage-advice-after-listen) |  | v51 |
+| [deck.beat.lineage.advice.after.mind](phrases.md#deck-beat-lineage-advice-after-mind) |  | v51 |
+| [deck.beat.lineage.cradle.a](phrases.md#deck-beat-lineage-cradle-a) |  | v51 |
+| [deck.beat.lineage.cradle.a.ask](phrases.md#deck-beat-lineage-cradle-a-ask) |  | v51 |
+| [deck.beat.lineage.cradle.a.carry](phrases.md#deck-beat-lineage-cradle-a-carry) |  | v51 |
+| [deck.beat.lineage.cradle.a.pay](phrases.md#deck-beat-lineage-cradle-a-pay) |  | v51 |
+| [deck.beat.lineage.cradle.a.thank](phrases.md#deck-beat-lineage-cradle-a-thank) |  | v51 |
+| [deck.beat.lineage.cradle.after.carry](phrases.md#deck-beat-lineage-cradle-after-carry) |  | v51 |
+| [deck.beat.lineage.cradle.after.pay](phrases.md#deck-beat-lineage-cradle-after-pay) |  | v51 |
+| [deck.beat.lineage.cradle.after.thank](phrases.md#deck-beat-lineage-cradle-after-thank) |  | v51 |
+| [deck.beat.lineage.neighbour.a](phrases.md#deck-beat-lineage-neighbour-a) |  | v51 |
+| [deck.beat.lineage.neighbour.a.ask](phrases.md#deck-beat-lineage-neighbour-a-ask) |  | v51 |
+| [deck.beat.lineage.neighbour.a.help](phrases.md#deck-beat-lineage-neighbour-a-help) |  | v51 |
+| [deck.beat.lineage.neighbour.a.invite](phrases.md#deck-beat-lineage-neighbour-a-invite) |  | v51 |
+| [deck.beat.lineage.neighbour.a.well](phrases.md#deck-beat-lineage-neighbour-a-well) |  | v51 |
+| [deck.beat.lineage.neighbour.after.help](phrases.md#deck-beat-lineage-neighbour-after-help) |  | v51 |
+| [deck.beat.lineage.neighbour.after.invite](phrases.md#deck-beat-lineage-neighbour-after-invite) |  | v51 |
+| [deck.beat.lineage.neighbour.after.well](phrases.md#deck-beat-lineage-neighbour-after-well) |  | v51 |
+| [deck.beat.power.petition.a](phrases.md#deck-beat-power-petition-a) |  | v51 |
+| [deck.beat.power.petition.a.ask](phrases.md#deck-beat-power-petition-a-ask) |  | v51 |
+| [deck.beat.power.petition.a.promise](phrases.md#deck-beat-power-petition-a-promise) |  | v51 |
+| [deck.beat.power.petition.a.refuse](phrases.md#deck-beat-power-petition-a-refuse) |  | v51 |
+| [deck.beat.power.petition.a.speak](phrases.md#deck-beat-power-petition-a-speak) |  | v51 |
+| [deck.beat.power.petition.after.promise.broken](phrases.md#deck-beat-power-petition-after-promise-broken) |  | v51 |
+| [deck.beat.power.petition.after.promise.kept](phrases.md#deck-beat-power-petition-after-promise-kept) |  | v51 |
+| [deck.beat.power.petition.after.refuse](phrases.md#deck-beat-power-petition-after-refuse) |  | v51 |
+| [deck.beat.power.petition.after.speak](phrases.md#deck-beat-power-petition-after-speak) |  | v51 |
+| [deck.beat.power.rumour.a](phrases.md#deck-beat-power-rumour-a) |  | v51 |
+| [deck.beat.power.rumour.a.ask](phrases.md#deck-beat-power-rumour-a-ask) |  | v51 |
+| [deck.beat.power.rumour.a.keep](phrases.md#deck-beat-power-rumour-a-keep) |  | v51 |
+| [deck.beat.power.rumour.a.quash](phrases.md#deck-beat-power-rumour-a-quash) |  | v51 |
+| [deck.beat.power.rumour.a.spread](phrases.md#deck-beat-power-rumour-a-spread) |  | v51 |
+| [deck.beat.power.rumour.after.keep](phrases.md#deck-beat-power-rumour-after-keep) |  | v51 |
+| [deck.beat.power.rumour.after.quash](phrases.md#deck-beat-power-rumour-after-quash) |  | v51 |
+| [deck.beat.power.rumour.after.spread](phrases.md#deck-beat-power-rumour-after-spread) |  | v51 |
+| [deck.beat.renown.dare.a](phrases.md#deck-beat-renown-dare-a) |  | v51 |
+| [deck.beat.renown.dare.a.ask](phrases.md#deck-beat-renown-dare-a-ask) |  | v51 |
+| [deck.beat.renown.dare.a.laugh](phrases.md#deck-beat-renown-dare-a-laugh) |  | v51 |
+| [deck.beat.renown.dare.a.try](phrases.md#deck-beat-renown-dare-a-try) |  | v51 |
+| [deck.beat.renown.dare.a.try.fail](phrases.md#deck-beat-renown-dare-a-try-fail) |  | v51 |
+| [deck.beat.renown.dare.after.laugh](phrases.md#deck-beat-renown-dare-after-laugh) |  | v51 |
+| [deck.beat.renown.dare.after.try](phrases.md#deck-beat-renown-dare-after-try) |  | v51 |
+| [deck.beat.renown.dare.after.try.fail](phrases.md#deck-beat-renown-dare-after-try-fail) |  | v51 |
+| [deck.beat.renown.telling.a](phrases.md#deck-beat-renown-telling-a) |  | v51 |
+| [deck.beat.renown.telling.a.ask](phrases.md#deck-beat-renown-telling-a-ask) |  | v51 |
+| [deck.beat.renown.telling.a.modest](phrases.md#deck-beat-renown-telling-a-modest) |  | v51 |
+| [deck.beat.renown.telling.a.plain](phrases.md#deck-beat-renown-telling-a-plain) |  | v51 |
+| [deck.beat.renown.telling.a.tall](phrases.md#deck-beat-renown-telling-a-tall) |  | v51 |
+| [deck.beat.renown.telling.a.tall.fail](phrases.md#deck-beat-renown-telling-a-tall-fail) |  | v51 |
+| [deck.beat.renown.telling.after.modest](phrases.md#deck-beat-renown-telling-after-modest) |  | v51 |
+| [deck.beat.renown.telling.after.plain](phrases.md#deck-beat-renown-telling-after-plain) |  | v51 |
+| [deck.beat.renown.telling.after.tall](phrases.md#deck-beat-renown-telling-after-tall) |  | v51 |
+| [deck.beat.renown.telling.after.tall.fail](phrases.md#deck-beat-renown-telling-after-tall-fail) |  | v51 |
+| [deck.beat.skill.job.a](phrases.md#deck-beat-skill-job-a) |  | v51 |
+| [deck.beat.skill.job.a.ask](phrases.md#deck-beat-skill-job-a-ask) |  | v51 |
+| [deck.beat.skill.job.a.careful](phrases.md#deck-beat-skill-job-a-careful) |  | v51 |
+| [deck.beat.skill.job.a.decline](phrases.md#deck-beat-skill-job-a-decline) |  | v51 |
+| [deck.beat.skill.job.a.quick](phrases.md#deck-beat-skill-job-a-quick) |  | v51 |
+| [deck.beat.skill.job.after.careful](phrases.md#deck-beat-skill-job-after-careful) |  | v51 |
+| [deck.beat.skill.job.after.decline](phrases.md#deck-beat-skill-job-after-decline) |  | v51 |
+| [deck.beat.skill.job.after.quick](phrases.md#deck-beat-skill-job-after-quick) |  | v51 |
+| [deck.beat.skill.question.a](phrases.md#deck-beat-skill-question-a) |  | v51 |
+| [deck.beat.skill.question.a.advise](phrases.md#deck-beat-skill-question-a-advise) |  | v51 |
+| [deck.beat.skill.question.a.ask](phrases.md#deck-beat-skill-question-a-ask) |  | v51 |
+| [deck.beat.skill.question.a.show](phrases.md#deck-beat-skill-question-a-show) |  | v51 |
+| [deck.beat.skill.question.a.warn](phrases.md#deck-beat-skill-question-a-warn) |  | v51 |
+| [deck.beat.skill.question.after.advise](phrases.md#deck-beat-skill-question-after-advise) |  | v51 |
+| [deck.beat.skill.question.after.notyet](phrases.md#deck-beat-skill-question-after-notyet) |  | v51 |
+| [deck.beat.skill.question.after.warn](phrases.md#deck-beat-skill-question-after-warn) |  | v51 |
+| [deck.beat.skill.question.after.yes](phrases.md#deck-beat-skill-question-after-yes) |  | v51 |
+| [deck.beat.skill.question.b](phrases.md#deck-beat-skill-question-b) |  | v51 |
+| [deck.beat.skill.question.b.ask](phrases.md#deck-beat-skill-question-b-ask) |  | v51 |
+| [deck.beat.skill.question.b.notyet](phrases.md#deck-beat-skill-question-b-notyet) |  | v51 |
+| [deck.beat.skill.question.b.yes](phrases.md#deck-beat-skill-question-b-yes) |  | v51 |
+| [deck.beat.wealth.deal.a](phrases.md#deck-beat-wealth-deal-a) |  | v51 |
+| [deck.beat.wealth.deal.a.ask](phrases.md#deck-beat-wealth-deal-a-ask) |  | v51 |
+| [deck.beat.wealth.deal.a.buy](phrases.md#deck-beat-wealth-deal-a-buy) |  | v51 |
+| [deck.beat.wealth.deal.a.haggle](phrases.md#deck-beat-wealth-deal-a-haggle) |  | v51 |
+| [deck.beat.wealth.deal.a.haggle.fail](phrases.md#deck-beat-wealth-deal-a-haggle-fail) |  | v51 |
+| [deck.beat.wealth.deal.a.pass](phrases.md#deck-beat-wealth-deal-a-pass) |  | v51 |
+| [deck.beat.wealth.deal.after.buy](phrases.md#deck-beat-wealth-deal-after-buy) |  | v51 |
+| [deck.beat.wealth.deal.after.haggle](phrases.md#deck-beat-wealth-deal-after-haggle) |  | v51 |
+| [deck.beat.wealth.deal.after.haggle.fail](phrases.md#deck-beat-wealth-deal-after-haggle-fail) |  | v51 |
+| [deck.beat.wealth.deal.after.pass](phrases.md#deck-beat-wealth-deal-after-pass) |  | v51 |
+| [deck.beat.wealth.loan.a](phrases.md#deck-beat-wealth-loan-a) |  | v51 |
+| [deck.beat.wealth.loan.a.ask](phrases.md#deck-beat-wealth-loan-a-ask) |  | v51 |
+| [deck.beat.wealth.loan.a.give](phrases.md#deck-beat-wealth-loan-a-give) |  | v51 |
+| [deck.beat.wealth.loan.a.lend](phrases.md#deck-beat-wealth-loan-a-lend) |  | v51 |
+| [deck.beat.wealth.loan.a.refuse](phrases.md#deck-beat-wealth-loan-a-refuse) |  | v51 |
+| [deck.beat.wealth.loan.after.give](phrases.md#deck-beat-wealth-loan-after-give) |  | v51 |
+| [deck.beat.wealth.loan.after.lend](phrases.md#deck-beat-wealth-loan-after-lend) |  | v51 |
+| [deck.beat.wealth.loan.after.refuse](phrases.md#deck-beat-wealth-loan-after-refuse) |  | v51 |
+| [deck.costly.artistry](phrases.md#deck-costly-artistry) |  | v51 |
+| [deck.costly.ask](phrases.md#deck-costly-ask) |  | v51 |
+| [deck.costly.lineage](phrases.md#deck-costly-lineage) |  | v51 |
+| [deck.costly.power](phrases.md#deck-costly-power) |  | v51 |
+| [deck.costly.renown](phrases.md#deck-costly-renown) |  | v51 |
+| [deck.costly.skill](phrases.md#deck-costly-skill) |  | v51 |
+| [deck.costly.wait](phrases.md#deck-costly-wait) |  | v51 |
+| [deck.costly.wealth](phrases.md#deck-costly-wealth) |  | v51 |
+| [deck.elsewhere](phrases.md#deck-elsewhere) |  | v51 |
+| [deck.learned](phrases.md#deck-learned) |  | v51 |
+| [deck.piece.after.ask](phrases.md#deck-piece-after-ask) |  | v51 |
+| [deck.piece.artistry.after.sketch](phrases.md#deck-piece-artistry-after-sketch) |  | v51 |
+| [deck.piece.artistry.ask](phrases.md#deck-piece-artistry-ask) |  | v51 |
+| [deck.piece.artistry.first.ask](phrases.md#deck-piece-artistry-first-ask) |  | v51 |
+| [deck.piece.artistry.first.sketch](phrases.md#deck-piece-artistry-first-sketch) |  | v51 |
+| [deck.piece.artistry.hand.ask](phrases.md#deck-piece-artistry-hand-ask) |  | v51 |
+| [deck.piece.artistry.hand.sketch](phrases.md#deck-piece-artistry-hand-sketch) |  | v51 |
+| [deck.piece.artistry.masterwork.ask](phrases.md#deck-piece-artistry-masterwork-ask) |  | v51 |
+| [deck.piece.artistry.masterwork.sketch](phrases.md#deck-piece-artistry-masterwork-sketch) |  | v51 |
+| [deck.piece.lead](phrases.md#deck-piece-lead) |  | v51 |
+| [deck.piece.lineage.after.home](phrases.md#deck-piece-lineage-after-home) |  | v51 |
+| [deck.piece.lineage.ask](phrases.md#deck-piece-lineage-ask) |  | v51 |
+| [deck.piece.lineage.courtship.ask](phrases.md#deck-piece-lineage-courtship-ask) |  | v51 |
+| [deck.piece.lineage.courtship.home](phrases.md#deck-piece-lineage-courtship-home) |  | v51 |
+| [deck.piece.lineage.heir.ask](phrases.md#deck-piece-lineage-heir-ask) |  | v51 |
+| [deck.piece.lineage.heir.home](phrases.md#deck-piece-lineage-heir-home) |  | v51 |
+| [deck.piece.lineage.household.ask](phrases.md#deck-piece-lineage-household-ask) |  | v51 |
+| [deck.piece.lineage.household.home](phrases.md#deck-piece-lineage-household-home) |  | v51 |
+| [deck.piece.power.after.court](phrases.md#deck-piece-power-after-court) |  | v51 |
+| [deck.piece.power.ask](phrases.md#deck-piece-power-ask) |  | v51 |
+| [deck.piece.power.campaign.ask](phrases.md#deck-piece-power-campaign-ask) |  | v51 |
+| [deck.piece.power.campaign.court](phrases.md#deck-piece-power-campaign-court) |  | v51 |
+| [deck.piece.power.name.ask](phrases.md#deck-piece-power-name-ask) |  | v51 |
+| [deck.piece.power.name.court](phrases.md#deck-piece-power-name-court) |  | v51 |
+| [deck.piece.power.rise.ask](phrases.md#deck-piece-power-rise-ask) |  | v51 |
+| [deck.piece.power.rise.court](phrases.md#deck-piece-power-rise-court) |  | v51 |
+| [deck.piece.power.seat.ask](phrases.md#deck-piece-power-seat-ask) |  | v51 |
+| [deck.piece.power.seat.court](phrases.md#deck-piece-power-seat-court) |  | v51 |
+| [deck.piece.renown.abroad.ask](phrases.md#deck-piece-renown-abroad-ask) |  | v51 |
+| [deck.piece.renown.abroad.tell](phrases.md#deck-piece-renown-abroad-tell) |  | v51 |
+| [deck.piece.renown.after.tell](phrases.md#deck-piece-renown-after-tell) |  | v51 |
+| [deck.piece.renown.ask](phrases.md#deck-piece-renown-ask) |  | v51 |
+| [deck.piece.renown.name.ask](phrases.md#deck-piece-renown-name-ask) |  | v51 |
+| [deck.piece.renown.name.tell](phrases.md#deck-piece-renown-name-tell) |  | v51 |
+| [deck.piece.renown.tale.ask](phrases.md#deck-piece-renown-tale-ask) |  | v51 |
+| [deck.piece.renown.tale.tell](phrases.md#deck-piece-renown-tale-tell) |  | v51 |
+| [deck.piece.skill.after.practise](phrases.md#deck-piece-skill-after-practise) |  | v51 |
+| [deck.piece.skill.ask](phrases.md#deck-piece-skill-ask) |  | v51 |
+| [deck.piece.skill.bench.ask](phrases.md#deck-piece-skill-bench-ask) |  | v51 |
+| [deck.piece.skill.bench.practise](phrases.md#deck-piece-skill-bench-practise) |  | v51 |
+| [deck.piece.skill.masterpiece.ask](phrases.md#deck-piece-skill-masterpiece-ask) |  | v51 |
+| [deck.piece.skill.masterpiece.practise](phrases.md#deck-piece-skill-masterpiece-practise) |  | v51 |
+| [deck.piece.skill.taken.ask](phrases.md#deck-piece-skill-taken-ask) |  | v51 |
+| [deck.piece.skill.taken.practise](phrases.md#deck-piece-skill-taken-practise) |  | v51 |
+| [deck.piece.wealth.after.count](phrases.md#deck-piece-wealth-after-count) |  | v51 |
+| [deck.piece.wealth.ask](phrases.md#deck-piece-wealth-ask) |  | v51 |
+| [deck.piece.wealth.fortune.ask](phrases.md#deck-piece-wealth-fortune-ask) |  | v51 |
+| [deck.piece.wealth.fortune.count](phrases.md#deck-piece-wealth-fortune-count) |  | v51 |
+| [deck.piece.wealth.road.ask](phrases.md#deck-piece-wealth-road-ask) |  | v51 |
+| [deck.piece.wealth.road.count](phrases.md#deck-piece-wealth-road-count) |  | v51 |
+| [deck.piece.wealth.roof.ask](phrases.md#deck-piece-wealth-roof-ask) |  | v51 |
+| [deck.piece.wealth.roof.count](phrases.md#deck-piece-wealth-roof-count) |  | v51 |
+| [deck.pointed](phrases.md#deck-pointed) |  | v51 |
+| [deck.poor](phrases.md#deck-poor) |  | v51 |
+| [deck.quarrel.after.peace](phrases.md#deck-quarrel-after-peace) |  | v51 |
+| [deck.quarrel.after.peace.fail](phrases.md#deck-quarrel-after-peace-fail) |  | v51 |
+| [deck.quarrel.after.side](phrases.md#deck-quarrel-after-side) |  | v51 |
+| [deck.rival.artistry.a](phrases.md#deck-rival-artistry-a) |  | v51 |
+| [deck.rival.artistry.a.ask](phrases.md#deck-rival-artistry-a-ask) |  | v51 |
+| [deck.rival.artistry.a.confront](phrases.md#deck-rival-artistry-a-confront) |  | v51 |
+| [deck.rival.artistry.a.leave](phrases.md#deck-rival-artistry-a-leave) |  | v51 |
+| [deck.rival.artistry.a.uncover](phrases.md#deck-rival-artistry-a-uncover) |  | v51 |
+| [deck.rival.artistry.after.confront](phrases.md#deck-rival-artistry-after-confront) |  | v51 |
+| [deck.rival.artistry.after.leave](phrases.md#deck-rival-artistry-after-leave) |  | v51 |
+| [deck.rival.artistry.after.uncover](phrases.md#deck-rival-artistry-after-uncover) |  | v51 |
+| [deck.rival.lineage.a](phrases.md#deck-rival-lineage-a) |  | v51 |
+| [deck.rival.lineage.a.ask](phrases.md#deck-rival-lineage-a-ask) |  | v51 |
+| [deck.rival.lineage.a.let](phrases.md#deck-rival-lineage-a-let) |  | v51 |
+| [deck.rival.lineage.a.speak](phrases.md#deck-rival-lineage-a-speak) |  | v51 |
+| [deck.rival.lineage.after.let](phrases.md#deck-rival-lineage-after-let) |  | v51 |
+| [deck.rival.lineage.after.speak](phrases.md#deck-rival-lineage-after-speak) |  | v51 |
+| [deck.rival.lineage.after.woo](phrases.md#deck-rival-lineage-after-woo) |  | v51 |
+| [deck.rival.power.a](phrases.md#deck-rival-power-a) |  | v51 |
+| [deck.rival.power.a.ask](phrases.md#deck-rival-power-a-ask) |  | v51 |
+| [deck.rival.power.a.leave](phrases.md#deck-rival-power-a-leave) |  | v51 |
+| [deck.rival.power.a.question](phrases.md#deck-rival-power-a-question) |  | v51 |
+| [deck.rival.power.a.question.fail](phrases.md#deck-rival-power-a-question-fail) |  | v51 |
+| [deck.rival.power.a.speak](phrases.md#deck-rival-power-a-speak) |  | v51 |
+| [deck.rival.power.after.leave](phrases.md#deck-rival-power-after-leave) |  | v51 |
+| [deck.rival.power.after.question](phrases.md#deck-rival-power-after-question) |  | v51 |
+| [deck.rival.power.after.question.fail](phrases.md#deck-rival-power-after-question-fail) |  | v51 |
+| [deck.rival.power.after.speak](phrases.md#deck-rival-power-after-speak) |  | v51 |
+| [deck.rival.renown.a](phrases.md#deck-rival-renown-a) |  | v51 |
+| [deck.rival.renown.a.ask](phrases.md#deck-rival-renown-a-ask) |  | v51 |
+| [deck.rival.renown.a.laugh](phrases.md#deck-rival-renown-a-laugh) |  | v51 |
+| [deck.rival.renown.a.tell](phrases.md#deck-rival-renown-a-tell) |  | v51 |
+| [deck.rival.renown.a.walk](phrases.md#deck-rival-renown-a-walk) |  | v51 |
+| [deck.rival.renown.after.boast](phrases.md#deck-rival-renown-after-boast) |  | v51 |
+| [deck.rival.renown.after.laugh](phrases.md#deck-rival-renown-after-laugh) |  | v51 |
+| [deck.rival.renown.after.tell](phrases.md#deck-rival-renown-after-tell) |  | v51 |
+| [deck.rival.renown.after.walk](phrases.md#deck-rival-renown-after-walk) |  | v51 |
+| [deck.rival.skill.a](phrases.md#deck-rival-skill-a) |  | v51 |
+| [deck.rival.skill.a.ask](phrases.md#deck-rival-skill-a-ask) |  | v51 |
+| [deck.rival.skill.a.better](phrases.md#deck-rival-skill-a-better) |  | v51 |
+| [deck.rival.skill.a.cheaper](phrases.md#deck-rival-skill-a-cheaper) |  | v51 |
+| [deck.rival.skill.a.leave](phrases.md#deck-rival-skill-a-leave) |  | v51 |
+| [deck.rival.skill.after.better](phrases.md#deck-rival-skill-after-better) |  | v51 |
+| [deck.rival.skill.after.cheaper](phrases.md#deck-rival-skill-after-cheaper) |  | v51 |
+| [deck.rival.skill.after.leave](phrases.md#deck-rival-skill-after-leave) |  | v51 |
+| [deck.rival.wealth.a](phrases.md#deck-rival-wealth-a) |  | v51 |
+| [deck.rival.wealth.a.ask](phrases.md#deck-rival-wealth-a-ask) |  | v51 |
+| [deck.rival.wealth.a.elsewhere](phrases.md#deck-rival-wealth-a-elsewhere) |  | v51 |
+| [deck.rival.wealth.a.sell](phrases.md#deck-rival-wealth-a-sell) |  | v51 |
+| [deck.rival.wealth.a.talk](phrases.md#deck-rival-wealth-a-talk) |  | v51 |
+| [deck.rival.wealth.a.talk.fail](phrases.md#deck-rival-wealth-a-talk-fail) |  | v51 |
+| [deck.rival.wealth.after.elsewhere](phrases.md#deck-rival-wealth-after-elsewhere) |  | v51 |
+| [deck.rival.wealth.after.sell](phrases.md#deck-rival-wealth-after-sell) |  | v51 |
+| [deck.rival.wealth.after.talk](phrases.md#deck-rival-wealth-after-talk) |  | v51 |
+| [deck.rivaljob.after.confront](phrases.md#deck-rivaljob-after-confront) |  | v51 |
+| [deck.rivaljob.after.help](phrases.md#deck-rivaljob-after-help) |  | v51 |
+| [deck.rivaljob.after.leave](phrases.md#deck-rivaljob-after-leave) |  | v51 |
+| [deck.setback.after.answer](phrases.md#deck-setback-after-answer) |  | v51 |
+| [deck.setback.after.outdo](phrases.md#deck-setback-after-outdo) |  | v51 |
+| [deck.setback.after.shrug](phrases.md#deck-setback-after-shrug) |  | v51 |
+| [deck.setback.artistry.answer](phrases.md#deck-setback-artistry-answer) |  | v51 |
+| [deck.setback.artistry.outdo](phrases.md#deck-setback-artistry-outdo) |  | v51 |
+| [deck.setback.artistry.shrug](phrases.md#deck-setback-artistry-shrug) |  | v51 |
+| [deck.setback.ask](phrases.md#deck-setback-ask) |  | v51 |
+| [deck.setback.lineage.answer](phrases.md#deck-setback-lineage-answer) |  | v51 |
+| [deck.setback.lineage.outdo](phrases.md#deck-setback-lineage-outdo) |  | v51 |
+| [deck.setback.lineage.shrug](phrases.md#deck-setback-lineage-shrug) |  | v51 |
+| [deck.setback.power.answer](phrases.md#deck-setback-power-answer) |  | v51 |
+| [deck.setback.power.outdo](phrases.md#deck-setback-power-outdo) |  | v51 |
+| [deck.setback.power.shrug](phrases.md#deck-setback-power-shrug) |  | v51 |
+| [deck.setback.renown.answer](phrases.md#deck-setback-renown-answer) |  | v51 |
+| [deck.setback.renown.outdo](phrases.md#deck-setback-renown-outdo) |  | v51 |
+| [deck.setback.renown.shrug](phrases.md#deck-setback-renown-shrug) |  | v51 |
+| [deck.setback.skill.answer](phrases.md#deck-setback-skill-answer) |  | v51 |
+| [deck.setback.skill.outdo](phrases.md#deck-setback-skill-outdo) |  | v51 |
+| [deck.setback.skill.shrug](phrases.md#deck-setback-skill-shrug) |  | v51 |
+| [deck.setback.wealth.answer](phrases.md#deck-setback-wealth-answer) |  | v51 |
+| [deck.setback.wealth.outdo](phrases.md#deck-setback-wealth-outdo) |  | v51 |
+| [deck.setback.wealth.shrug](phrases.md#deck-setback-wealth-shrug) |  | v51 |
+| [deck.site.any.a](phrases.md#deck-site-any-a) |  | v51 |
+| [deck.site.any.a.ask](phrases.md#deck-site-any-a-ask) |  | v51 |
+| [deck.site.any.a.enquire](phrases.md#deck-site-any-a-enquire) |  | v51 |
+| [deck.site.any.a.mark](phrases.md#deck-site-any-a-mark) |  | v51 |
+| [deck.site.any.a.search](phrases.md#deck-site-any-a-search) |  | v51 |
+| [deck.site.any.after.enquire](phrases.md#deck-site-any-after-enquire) |  | v51 |
+| [deck.site.any.after.keep](phrases.md#deck-site-any-after-keep) |  | v51 |
+| [deck.site.any.after.mark](phrases.md#deck-site-any-after-mark) |  | v51 |
+| [deck.site.any.after.save](phrases.md#deck-site-any-after-save) |  | v51 |
+| [deck.site.any.b](phrases.md#deck-site-any-b) |  | v51 |
+| [deck.site.any.b.ask](phrases.md#deck-site-any-b-ask) |  | v51 |
+| [deck.site.any.b.keep](phrases.md#deck-site-any-b-keep) |  | v51 |
+| [deck.site.any.b.save](phrases.md#deck-site-any-b-save) |  | v51 |
+| [deck.site.cull.a](phrases.md#deck-site-cull-a) |  | v51 |
+| [deck.site.cure.a](phrases.md#deck-site-cure-a) |  | v51 |
+| [deck.site.deliver.a](phrases.md#deck-site-deliver-a) |  | v51 |
+| [deck.site.escort.a](phrases.md#deck-site-escort-a) |  | v51 |
+| [deck.site.lost.a](phrases.md#deck-site-lost-a) |  | v51 |
+| [deck.site.recover.a](phrases.md#deck-site-recover-a) |  | v51 |
+| [deck.site.repair.a](phrases.md#deck-site-repair-a) |  | v51 |
+| [deck.site.retrieve.a](phrases.md#deck-site-retrieve-a) |  | v51 |
+| [deck.site.smuggle.a](phrases.md#deck-site-smuggle-a) |  | v51 |
+| [deck.then.talk](phrases.md#deck-then-talk) |  | v51 |
+| [deck.visit.ask.a](phrases.md#deck-visit-ask-a) |  | v51 |
+| [deck.visit.ask.a.ask](phrases.md#deck-visit-ask-a-ask) |  | v51 |
+| [deck.visit.ask.a.decline](phrases.md#deck-visit-ask-a-decline) |  | v51 |
+| [deck.visit.ask.a.go](phrases.md#deck-visit-ask-a-go) |  | v51 |
+| [deck.visit.ask.a.send](phrases.md#deck-visit-ask-a-send) |  | v51 |
+| [deck.visit.ask.after.decline](phrases.md#deck-visit-ask-after-decline) |  | v51 |
+| [deck.visit.ask.after.go](phrases.md#deck-visit-ask-after-go) |  | v51 |
+| [deck.visit.ask.after.send.broken](phrases.md#deck-visit-ask-after-send-broken) |  | v51 |
+| [deck.visit.ask.after.send.kept](phrases.md#deck-visit-ask-after-send-kept) |  | v51 |
+| [deck.visit.collect.a](phrases.md#deck-visit-collect-a) |  | v51 |
+| [deck.visit.collect.a.ask](phrases.md#deck-visit-collect-a-ask) |  | v51 |
+| [deck.visit.collect.a.hand](phrases.md#deck-visit-collect-a-hand) |  | v51 |
+| [deck.visit.collect.a.walk](phrases.md#deck-visit-collect-a-walk) |  | v51 |
+| [deck.visit.collect.after.hand](phrases.md#deck-visit-collect-after-hand) |  | v51 |
+| [deck.visit.collect.after.walk](phrases.md#deck-visit-collect-after-walk) |  | v51 |
+| [deck.visit.court.a](phrases.md#deck-visit-court-a) |  | v51 |
+| [deck.visit.court.a.ask](phrases.md#deck-visit-court-a-ask) |  | v51 |
+| [deck.visit.court.a.busy](phrases.md#deck-visit-court-a-busy) |  | v51 |
+| [deck.visit.court.a.market](phrases.md#deck-visit-court-a-market) |  | v51 |
+| [deck.visit.court.a.walk](phrases.md#deck-visit-court-a-walk) |  | v51 |
+| [deck.visit.court.after.busy](phrases.md#deck-visit-court-after-busy) |  | v51 |
+| [deck.visit.court.after.market](phrases.md#deck-visit-court-after-market) |  | v51 |
+| [deck.visit.court.after.see](phrases.md#deck-visit-court-after-see) |  | v51 |
+| [deck.visit.court.after.stay](phrases.md#deck-visit-court-after-stay) |  | v51 |
+| [deck.visit.court.after.walk](phrases.md#deck-visit-court-after-walk) |  | v51 |
+| [deck.visit.court.b](phrases.md#deck-visit-court-b) |  | v51 |
+| [deck.visit.court.b.ask](phrases.md#deck-visit-court-b-ask) |  | v51 |
+| [deck.visit.court.b.see](phrases.md#deck-visit-court-b-see) |  | v51 |
+| [deck.visit.court.b.stay](phrases.md#deck-visit-court-b-stay) |  | v51 |
+| [deck.visit.lead](phrases.md#deck-visit-lead) |  | v51 |
+| [deck.visit.news.a](phrases.md#deck-visit-news-a) |  | v51 |
+| [deck.visit.news.a.ask](phrases.md#deck-visit-news-a-ask) |  | v51 |
+| [deck.visit.news.a.help](phrases.md#deck-visit-news-a-help) |  | v51 |
+| [deck.visit.news.a.listen](phrases.md#deck-visit-news-a-listen) |  | v51 |
+| [deck.visit.news.a.thank](phrases.md#deck-visit-news-a-thank) |  | v51 |
+| [deck.visit.news.after.gift](phrases.md#deck-visit-news-after-gift) |  | v51 |
+| [deck.visit.news.after.help](phrases.md#deck-visit-news-after-help) |  | v51 |
+| [deck.visit.news.after.listen](phrases.md#deck-visit-news-after-listen) |  | v51 |
+| [deck.visit.news.after.share](phrases.md#deck-visit-news-after-share) |  | v51 |
+| [deck.visit.news.after.thank](phrases.md#deck-visit-news-after-thank) |  | v51 |
+| [deck.visit.news.b](phrases.md#deck-visit-news-b) |  | v51 |
+| [deck.visit.news.b.ask](phrases.md#deck-visit-news-b-ask) |  | v51 |
+| [deck.visit.news.b.gift](phrases.md#deck-visit-news-b-gift) |  | v51 |
+| [deck.visit.news.b.share](phrases.md#deck-visit-news-b-share) |  | v51 |
+| [deck.visit.trouble.a](phrases.md#deck-visit-trouble-a) |  | v51 |
+| [deck.visit.trouble.a.ask](phrases.md#deck-visit-trouble-a-ask) |  | v51 |
+| [deck.visit.trouble.a.look](phrases.md#deck-visit-trouble-a-look) |  | v51 |
+| [deck.visit.trouble.a.shrug](phrases.md#deck-visit-trouble-a-shrug) |  | v51 |
+| [deck.visit.trouble.a.warn](phrases.md#deck-visit-trouble-a-warn) |  | v51 |
+| [deck.visit.trouble.after.look](phrases.md#deck-visit-trouble-after-look) |  | v51 |
+| [deck.visit.trouble.after.quiet](phrases.md#deck-visit-trouble-after-quiet) |  | v51 |
+| [deck.visit.trouble.after.shrug](phrases.md#deck-visit-trouble-after-shrug) |  | v51 |
+| [deck.visit.trouble.after.tell](phrases.md#deck-visit-trouble-after-tell) |  | v51 |
+| [deck.visit.trouble.after.warn](phrases.md#deck-visit-trouble-after-warn) |  | v51 |
+| [deck.visit.trouble.b](phrases.md#deck-visit-trouble-b) |  | v51 |
+| [deck.visit.trouble.b.ask](phrases.md#deck-visit-trouble-b-ask) |  | v51 |
+| [deck.visit.trouble.b.quiet](phrases.md#deck-visit-trouble-b-quiet) |  | v51 |
+| [deck.visit.trouble.b.tell](phrases.md#deck-visit-trouble-b-tell) |  | v51 |
+| [deck.want.boat.0](phrases.md#deck-want-boat-0) |  | v51 |
+| [deck.want.boat.1](phrases.md#deck-want-boat-1) |  | v51 |
+| [deck.want.boat.2](phrases.md#deck-want-boat-2) |  | v51 |
+| [deck.want.debt.0](phrases.md#deck-want-debt-0) |  | v51 |
+| [deck.want.debt.1](phrases.md#deck-want-debt-1) |  | v51 |
+| [deck.want.debt.2](phrases.md#deck-want-debt-2) |  | v51 |
+| [deck.want.match.0](phrases.md#deck-want-match-0) |  | v51 |
+| [deck.want.match.1](phrases.md#deck-want-match-1) |  | v51 |
+| [deck.want.match.2](phrases.md#deck-want-match-2) |  | v51 |
+| [deck.want.mill.0](phrases.md#deck-want-mill-0) |  | v51 |
+| [deck.want.mill.1](phrases.md#deck-want-mill-1) |  | v51 |
+| [deck.want.mill.2](phrases.md#deck-want-mill-2) |  | v51 |
+| [deck.want.orchard.0](phrases.md#deck-want-orchard-0) |  | v51 |
+| [deck.want.orchard.1](phrases.md#deck-want-orchard-1) |  | v51 |
+| [deck.want.orchard.2](phrases.md#deck-want-orchard-2) |  | v51 |
+| [deck.want.roof.0](phrases.md#deck-want-roof-0) |  | v51 |
+| [deck.want.roof.1](phrases.md#deck-want-roof-1) |  | v51 |
+| [deck.want.roof.2](phrases.md#deck-want-roof-2) |  | v51 |
+| [deck.want.school.0](phrases.md#deck-want-school-0) |  | v51 |
+| [deck.want.school.1](phrases.md#deck-want-school-1) |  | v51 |
+| [deck.want.school.2](phrases.md#deck-want-school-2) |  | v51 |
+| [deck.want.shop.0](phrases.md#deck-want-shop-0) |  | v51 |
+| [deck.want.shop.1](phrases.md#deck-want-shop-1) |  | v51 |
+| [deck.want.shop.2](phrases.md#deck-want-shop-2) |  | v51 |
 | [destiny.after](phrases.md#destiny-after) |  | v45 |
 | [destiny.all](phrases.md#destiny-all) |  | v45 |
 | [destiny.choose](phrases.md#destiny-choose) |  | v45 |
@@ -503,6 +935,7 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [marks](phrases.md#marks) |  | v1 |
 | [match.no](phrases.md#match-no) |  | v50 |
 | [match.past](phrases.md#match-past) |  | v50 |
+| [meet.found](phrases.md#meet-found) |  | v51 |
 | [mend](phrases.md#mend) |  | v36 |
 | [mend.health](phrases.md#mend-health) |  | v44 |
 | [mend.town](phrases.md#mend-town) |  | v39 |
@@ -597,6 +1030,7 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [note.open](phrases.md#note-open) |  | v47 |
 | [nothing.near](phrases.md#nothing-near) |  | v47 |
+| [onward.delve](phrases.md#onward-delve) |  | v51 |
 | [onward.offer](phrases.md#onward-offer) |  | v51 |
 | [out.again](phrases.md#out-again) |  | v47 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
@@ -679,10 +1113,13 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [scene.home.listen](phrases.md#scene-home-listen) |  | v51 |
 | [scene.home.listen.feud](phrases.md#scene-home-listen-feud) |  | v51 |
 | [scene.home.listen.mill](phrases.md#scene-home-listen-mill) |  | v51 |
+| [scene.home.listen.more](phrases.md#scene-home-listen-more) |  | v51 |
 | [scene.home.listen.plots](phrases.md#scene-home-listen-plots) |  | v51 |
 | [scene.home.neighbour](phrases.md#scene-home-neighbour) |  | v51 |
 | [scene.home.quiet](phrases.md#scene-home-quiet) |  | v51 |
+| [scene.home.quiet.more](phrases.md#scene-home-quiet-more) |  | v51 |
 | [scene.home.sit](phrases.md#scene-home-sit) |  | v51 |
+| [scene.home.sit.more](phrases.md#scene-home-sit-more) |  | v51 |
 | [scene.quarrel.ask](phrases.md#scene-quarrel-ask) |  | v51 |
 | [scene.quarrel.debt](phrases.md#scene-quarrel-debt) |  | v51 |
 | [scene.quarrel.envy](phrases.md#scene-quarrel-envy) |  | v51 |
@@ -691,10 +1128,13 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [scene.quarrel.side](phrases.md#scene-quarrel-side) |  | v51 |
 | [scene.quarrel.worse](phrases.md#scene-quarrel-worse) |  | v51 |
 | [scene.rival.answered](phrases.md#scene-rival-answered) |  | v51 |
+| [scene.rival.answered.more](phrases.md#scene-rival-answered-more) |  | v51 |
 | [scene.rival.any](phrases.md#scene-rival-any) |  | v51 |
 | [scene.rival.artistry](phrases.md#scene-rival-artistry) |  | v51 |
+| [scene.rival.artistry.more](phrases.md#scene-rival-artistry-more) |  | v51 |
 | [scene.rival.ask](phrases.md#scene-rival-ask) |  | v51 |
 | [scene.rival.lineage](phrases.md#scene-rival-lineage) |  | v51 |
+| [scene.rival.lineage.more](phrases.md#scene-rival-lineage-more) |  | v51 |
 | [scene.rival.outdo.any](phrases.md#scene-rival-outdo-any) |  | v51 |
 | [scene.rival.outdo.artistry](phrases.md#scene-rival-outdo-artistry) |  | v51 |
 | [scene.rival.outdo.lineage](phrases.md#scene-rival-outdo-lineage) |  | v51 |
@@ -703,10 +1143,15 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [scene.rival.outdo.skill](phrases.md#scene-rival-outdo-skill) |  | v51 |
 | [scene.rival.outdo.wealth](phrases.md#scene-rival-outdo-wealth) |  | v51 |
 | [scene.rival.power](phrases.md#scene-rival-power) |  | v51 |
+| [scene.rival.power.more](phrases.md#scene-rival-power-more) |  | v51 |
 | [scene.rival.renown](phrases.md#scene-rival-renown) |  | v51 |
+| [scene.rival.renown.more](phrases.md#scene-rival-renown-more) |  | v51 |
 | [scene.rival.shrugged](phrases.md#scene-rival-shrugged) |  | v51 |
+| [scene.rival.shrugged.more](phrases.md#scene-rival-shrugged-more) |  | v51 |
 | [scene.rival.skill](phrases.md#scene-rival-skill) |  | v51 |
+| [scene.rival.skill.more](phrases.md#scene-rival-skill-more) |  | v51 |
 | [scene.rival.wealth](phrases.md#scene-rival-wealth) |  | v51 |
+| [scene.rival.wealth.more](phrases.md#scene-rival-wealth-more) |  | v51 |
 | [scene.rivaljob](phrases.md#scene-rivaljob) |  | v51 |
 | [scene.rivaljob.ask](phrases.md#scene-rivaljob-ask) |  | v51 |
 | [scene.rivaljob.confront](phrases.md#scene-rivaljob-confront) |  | v51 |
@@ -736,6 +1181,7 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [scene.want.quiet](phrases.md#scene-want-quiet) |  | v51 |
 | [scene.want.stories](phrases.md#scene-want-stories) |  | v51 |
 | [scene.want.tell](phrases.md#scene-want-tell) |  | v51 |
+| [scene.want.tomorrow](phrases.md#scene-want-tomorrow) |  | v51 |
 | [scene.want.trade](phrases.md#scene-want-trade) |  | v51 |
 | [scene.want.way.0](phrases.md#scene-want-way-0) |  | v51 |
 | [scene.want.way.1](phrases.md#scene-want-way-1) |  | v51 |
@@ -815,6 +1261,33 @@ Kind `phrases`: 722 entries. [All kinds](README.md).
 | [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
+| [trav.lame](phrases.md#trav-lame) |  | v51 |
+| [trav.lame.ask](phrases.md#trav-lame-ask) |  | v51 |
+| [trav.lame.help](phrases.md#trav-lame-help) |  | v51 |
+| [trav.lost](phrases.md#trav-lost) |  | v51 |
+| [trav.lost.ask](phrases.md#trav-lost-ask) |  | v51 |
+| [trav.lost.tell](phrases.md#trav-lost-tell) |  | v51 |
+| [trav.news](phrases.md#trav-news) |  | v51 |
+| [trav.news.ask](phrases.md#trav-news-ask) |  | v51 |
+| [trav.news.listen](phrases.md#trav-news-listen) |  | v51 |
+| [trav.nodrink](phrases.md#trav-nodrink) |  | v51 |
+| [trav.on](phrases.md#trav-on) |  | v51 |
+| [trav.poor](phrases.md#trav-poor) |  | v51 |
+| [trav.robbed](phrases.md#trav-robbed) |  | v51 |
+| [trav.robbed.ask](phrases.md#trav-robbed-ask) |  | v51 |
+| [trav.robbed.give](phrases.md#trav-robbed-give) |  | v51 |
+| [trav.thirst](phrases.md#trav-thirst) |  | v51 |
+| [trav.thirst.ask](phrases.md#trav-thirst-ask) |  | v51 |
+| [trav.thirst.share](phrases.md#trav-thirst-share) |  | v51 |
+| [trav.thirst.tell](phrases.md#trav-thirst-tell) |  | v51 |
+| [trav.told](phrases.md#trav-told) |  | v51 |
+| [trip.beast](phrases.md#trip-beast) |  | v51 |
+| [trip.beast.choice](phrases.md#trip-beast-choice) |  | v51 |
+| [trip.beast.leave](phrases.md#trip-beast-leave) |  | v51 |
+| [trip.beast.left](phrases.md#trip-beast-left) |  | v51 |
+| [trip.beast.still](phrases.md#trip-beast-still) |  | v51 |
+| [visit.collect.wait](phrases.md#visit-collect-wait) |  | v51 |
+| [visit.wait](phrases.md#visit-wait) |  | v51 |
 | [walk.ahead](phrases.md#walk-ahead) |  | v28 |
 | [walk.back](phrases.md#walk-back) |  | v49 |
 | [walk.blocked](phrases.md#walk-blocked) |  | v47, retired at v47 |
@@ -1468,6 +1941,14 @@ Since v34. Pack **core** (`packs/text/travel-v34.json`).
 
 - **options**: You could travel to {who} in one go, or go {dir} a step at a time.
 
+<a id="aim-travel-one"></a>
+
+### aim.travel.one
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could travel to {who} in one go.
+
 <a id="aim-walk"></a>
 
 ### aim.walk
@@ -2100,6 +2581,22 @@ Since v44. Pack **core** (`packs/text/captive-v44.json`).
 
 - **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
 
+<a id="cast-by-rival"></a>
+
+### cast.by.rival
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: They say {rival} had a hand in it.
+
+<a id="cast-by-you"></a>
+
+### cast.by.you
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: They say it was your help that did it.
+
 <a id="cast-debt-a"></a>
 
 ### cast.debt.a
@@ -2132,6 +2629,22 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} looks at my place like a hungry dog at a bone., {other} would have what's mine if they could, and I know it.
 
+<a id="cast-remember-job"></a>
+
+### cast.remember.job
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Good to see you again. I haven't forgotten what you did for me.
+
+<a id="cast-remember-scene"></a>
+
+### cast.remember.scene
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: It's you again. I was hoping you would come by.
+
 <a id="cast-rival-a"></a>
 
 ### cast.rival.a
@@ -2147,6 +2660,262 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} thinks the council seat is as good as theirs. We'll see., Everyone says {other} will get the post. Everyone hasn't asked me.
+
+<a id="cast-want-boat-0"></a>
+
+### cast.want.boat.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is building a boat in the yard, and says it will be ready by spring.
+
+<a id="cast-want-boat-1"></a>
+
+### cast.want.boat.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the boat's ribs up.
+
+<a id="cast-want-boat-2"></a>
+
+### cast.want.boat.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the boat planked, and is caulking it.
+
+<a id="cast-want-boat-3"></a>
+
+### cast.want.boat.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has launched the boat, and the whole street came to watch.
+
+<a id="cast-want-debt-0"></a>
+
+### cast.want.debt.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} owes more than they can pay, and worries about it.
+
+<a id="cast-want-debt-1"></a>
+
+### cast.want.debt.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has paid off a part of what they owe.
+
+<a id="cast-want-debt-2"></a>
+
+### cast.want.debt.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has most of the debt paid now.
+
+<a id="cast-want-debt-3"></a>
+
+### cast.want.debt.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has paid off the last of the debt, and walks taller for it.
+
+<a id="cast-want-match-0"></a>
+
+### cast.want.match.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} hopes to see their eldest married, and is looking about.
+
+<a id="cast-want-match-1"></a>
+
+### cast.want.match.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has found a match for their eldest.
+
+<a id="cast-want-match-2"></a>
+
+### cast.want.match.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the wedding set for next month.
+
+<a id="cast-want-match-3"></a>
+
+### cast.want.match.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} saw their eldest married, and the town danced.
+
+<a id="cast-want-mill-0"></a>
+
+### cast.want.mill.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} talks of getting the old mill of the town turning again.
+
+<a id="cast-want-mill-1"></a>
+
+### cast.want.mill.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the mill race cleared at last.
+
+<a id="cast-want-mill-2"></a>
+
+### cast.want.mill.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the new millstone in, and is waiting on the wheel.
+
+<a id="cast-want-mill-3"></a>
+
+### cast.want.mill.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the mill turning; the whole town brings grain there now.
+
+<a id="cast-want-orchard-0"></a>
+
+### cast.want.orchard.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a mind to plant an orchard on the slope above the town.
+
+<a id="cast-want-orchard-1"></a>
+
+### cast.want.orchard.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the orchard dug and fenced.
+
+<a id="cast-want-orchard-2"></a>
+
+### cast.want.orchard.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the young trees in.
+
+<a id="cast-want-orchard-3"></a>
+
+### cast.want.orchard.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the orchard has taken, every tree of it.
+
+<a id="cast-want-roof-0"></a>
+
+### cast.want.roof.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the roof leaks every time it rains, and they mean to mend it.
+
+<a id="cast-want-roof-1"></a>
+
+### cast.want.roof.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the timbers in for the new roof.
+
+<a id="cast-want-roof-2"></a>
+
+### cast.want.roof.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has half the roof on, and sleeps dry on that side.
+
+<a id="cast-want-roof-3"></a>
+
+### cast.want.roof.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a new roof, and is proud of it.
+
+<a id="cast-want-school-0"></a>
+
+### cast.want.school.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} wants a school for the children of the town, and is asking around.
+
+<a id="cast-want-school-1"></a>
+
+### cast.want.school.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has found a room for the school.
+
+<a id="cast-want-school-2"></a>
+
+### cast.want.school.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a teacher for the school, at last.
+
+<a id="cast-want-school-3"></a>
+
+### cast.want.school.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the school open; the children go every morning.
+
+<a id="cast-want-shop-0"></a>
+
+### cast.want.shop.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} wants to open a shop of their own.
+
+<a id="cast-want-shop-1"></a>
+
+### cast.want.shop.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has found a place for the shop.
+
+<a id="cast-want-shop-2"></a>
+
+### cast.want.shop.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the shop stocked.
+
+<a id="cast-want-shop-3"></a>
+
+### cast.want.shop.3
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the shop open, and trade is good.
 
 <a id="circuit-again"></a>
 
@@ -2180,6 +2949,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: {who} is one of the people of {town}, and you haven't spoken yet.
 
+<a id="circuit-dwell"></a>
+
+### circuit.dwell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You haven't seen {who} of {town} today.
+
 <a id="circuit-expedition"></a>
 
 ### circuit.expedition
@@ -2187,6 +2964,30 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: An expedition, then: {place} lies beyond the country round {home}, and the way there and back will take a while.
+
+<a id="circuit-idle"></a>
+
+### circuit.idle
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Nobody in {town} needs you just now. The day goes on, and with it the news of the home country.
+
+<a id="circuit-near"></a>
+
+### circuit.near
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Nothing holds you here. {town} lies to the {dir}, a town you know.
+
+<a id="circuit-news"></a>
+
+### circuit.news
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: There is news of {who} in {town}, to the {dir}.
 
 <a id="circuit-rival"></a>
 
@@ -2395,6 +3196,3126 @@ Since v46. Pack **core** (`packs/text/woke-v46.json`).
 Since v44. Pack **core** (`packs/text/grave-v44.json`).
 
 - **options**: Your skill at {skill} falls to {n}.
+
+<a id="deck-beat-any-favour-a"></a>
+
+### deck.beat.any.favour.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks you to carry word to {other} in {town2} when you are next that way., {who} has a message for {other} in {town2}, and asks if you are going that way.
+
+<a id="deck-beat-any-favour-a-ask"></a>
+
+### deck.beat.any.favour.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could carry it (choose carry) or say you won't be going that way (choose refuse).
+
+<a id="deck-beat-any-favour-a-carry"></a>
+
+### deck.beat.any.favour.a.carry
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You promise to carry the word to {other}.
+
+<a id="deck-beat-any-favour-a-refuse"></a>
+
+### deck.beat.any.favour.a.refuse
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} sighs and says they will find someone else.
+
+<a id="deck-beat-any-favour-after-carry"></a>
+
+### deck.beat.any.favour.after.carry
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You give {other} the word from {who}. {other} is glad of it, and so will {who} be.
+
+<a id="deck-beat-any-favour-after-refuse"></a>
+
+### deck.beat.any.favour.after.refuse
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} found someone else to carry the word.
+
+<a id="deck-beat-any-want-a-ask"></a>
+
+### deck.beat.any.want.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could lend a hand (choose help), ask what is left to do (choose how), or wish them well and go (choose later).
+
+<a id="deck-beat-any-want-a-help"></a>
+
+### deck.beat.any.want.a.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You put your back into it with {who} for an hour. It goes faster with two., You work beside {who} until the job is done for the day. They thank you twice.
+
+<a id="deck-beat-any-want-a-how"></a>
+
+### deck.beat.any.want.a.how
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you what is left to do, and how long it has taken already.
+
+<a id="deck-beat-any-want-a-later"></a>
+
+### deck.beat.any.want.a.later
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You wish {who} well and leave them to it.
+
+<a id="deck-beat-any-want-after-gift"></a>
+
+### deck.beat.any.want.after.gift
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has been telling people you would not take a coin.
+
+<a id="deck-beat-any-want-after-help"></a>
+
+### deck.beat.any.want.after.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the work is further along for your help, and shows you.
+
+<a id="deck-beat-any-want-after-later"></a>
+
+### deck.beat.any.want.after.later
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is still at it, on their own.
+
+<a id="deck-beat-any-want-after-promise-broken"></a>
+
+### deck.beat.any.want.after.promise.broken
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks, half joking, when that help is coming.
+
+<a id="deck-beat-any-want-after-promise-kept"></a>
+
+### deck.beat.any.want.after.promise.kept
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says you kept your word, and they won't forget it.
+
+<a id="deck-beat-any-want-after-share"></a>
+
+### deck.beat.any.want.after.share
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the work is still going well.
+
+<a id="deck-beat-any-want-after-think"></a>
+
+### deck.beat.any.want.after.think
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether you thought it over.
+
+<a id="deck-beat-any-want-b"></a>
+
+### deck.beat.any.want.b
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says there is one more thing that would help: someone to vouch for them, or a little work done for them.
+
+<a id="deck-beat-any-want-b-ask"></a>
+
+### deck.beat.any.want.b.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could promise to help when you can (choose promise), or say you will think on it (choose think).
+
+<a id="deck-beat-any-want-b-promise"></a>
+
+### deck.beat.any.want.b.promise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You promise. {who} will hold you to it, cheerfully.
+
+<a id="deck-beat-any-want-b-think"></a>
+
+### deck.beat.any.want.b.think
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say you will think on it. {who} nods.
+
+<a id="deck-beat-any-want-c"></a>
+
+### deck.beat.any.want.c
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: By the end of it {who} is pleased with the day, and holds out a few coins for your trouble., {who} looks at what the two of you got done and wants to pay you something for it.
+
+<a id="deck-beat-any-want-c-ask"></a>
+
+### deck.beat.any.want.c.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could take a share (choose share), or tell {who} to keep it (choose gift).
+
+<a id="deck-beat-any-want-c-gift"></a>
+
+### deck.beat.any.want.c.gift
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You wave the coins away. {who} says they owe you one.
+
+<a id="deck-beat-any-want-c-share"></a>
+
+### deck.beat.any.want.c.share
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You take the coins. {who} says it was money well spent.
+
+<a id="deck-beat-artistry-critic-a"></a>
+
+### deck.beat.artistry.critic.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has been looking at the works in the square of {town} and has opinions about yours., {who} stops you to say what is wrong with the way people make things these days.
+
+<a id="deck-beat-artistry-critic-a-argue"></a>
+
+### deck.beat.artistry.critic.a.argue
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You argue it out, and in the end {who} sees what you were after.
+
+<a id="deck-beat-artistry-critic-a-argue-fail"></a>
+
+### deck.beat.artistry.critic.a.argue.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You argue, and neither of you gives an inch. {who} walks off.
+
+<a id="deck-beat-artistry-critic-a-ask"></a>
+
+### deck.beat.artistry.critic.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could listen (choose listen), argue the point (choose argue), or thank them and go (choose thank).
+
+<a id="deck-beat-artistry-critic-a-listen"></a>
+
+### deck.beat.artistry.critic.a.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a good eye. You learn something about your own work.
+
+<a id="deck-beat-artistry-critic-a-thank"></a>
+
+### deck.beat.artistry.critic.a.thank
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You thank {who} for looking. Most people don't.
+
+<a id="deck-beat-artistry-critic-after-argue"></a>
+
+### deck.beat.artistry.critic.after.argue
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still argues about art with you, and enjoys it.
+
+<a id="deck-beat-artistry-critic-after-argue-fail"></a>
+
+### deck.beat.artistry.critic.after.argue.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} hasn't changed their mind about your work.
+
+<a id="deck-beat-artistry-critic-after-listen"></a>
+
+### deck.beat.artistry.critic.after.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says your newer work shows you listened.
+
+<a id="deck-beat-artistry-critic-after-thank"></a>
+
+### deck.beat.artistry.critic.after.thank
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} looks at your works whenever they pass.
+
+<a id="deck-beat-artistry-subject-a"></a>
+
+### deck.beat.artistry.subject.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks if you would make something of the square of {town} for their mother, who can't walk out to see it any more., {who} wants a likeness of the old gate of {town} before it comes down.
+
+<a id="deck-beat-artistry-subject-a-ask"></a>
+
+### deck.beat.artistry.subject.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could make a study of it now (choose study), promise a finished work (choose promise), or say you can't (choose decline).
+
+<a id="deck-beat-artistry-subject-a-decline"></a>
+
+### deck.beat.artistry.subject.a.decline
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say you can't. {who} understands, or says so.
+
+<a id="deck-beat-artistry-subject-a-promise"></a>
+
+### deck.beat.artistry.subject.a.promise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You promise a finished work. {who} will hold you to it.
+
+<a id="deck-beat-artistry-subject-a-study"></a>
+
+### deck.beat.artistry.subject.a.study
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You make a careful study and give {who} a copy for their mother.
+
+<a id="deck-beat-artistry-subject-after-decline"></a>
+
+### deck.beat.artistry.subject.after.decline
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} found someone else to draw it for their mother.
+
+<a id="deck-beat-artistry-subject-after-promise-broken"></a>
+
+### deck.beat.artistry.subject.after.promise.broken
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks, quietly, whether you still mean to make that work.
+
+<a id="deck-beat-artistry-subject-after-promise-kept"></a>
+
+### deck.beat.artistry.subject.after.promise.kept
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says their mother wept to see your work, and thanks you.
+
+<a id="deck-beat-artistry-subject-after-study"></a>
+
+### deck.beat.artistry.subject.after.study
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says their mother keeps your study by her bed.
+
+<a id="deck-beat-lineage-advice-a"></a>
+
+### deck.beat.lineage.advice.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has seen you about {courted}'s door and has advice to give.
+
+<a id="deck-beat-lineage-advice-a-ask"></a>
+
+### deck.beat.lineage.advice.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could listen (choose listen), laugh it off (choose laugh), or ask them to mind their business (choose mind).
+
+<a id="deck-beat-lineage-advice-a-laugh"></a>
+
+### deck.beat.lineage.advice.a.laugh
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You laugh, and so does {who}. It is a small town.
+
+<a id="deck-beat-lineage-advice-a-listen"></a>
+
+### deck.beat.lineage.advice.a.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you what {courted} likes. Next time you call, you bring it.
+
+<a id="deck-beat-lineage-advice-a-mind"></a>
+
+### deck.beat.lineage.advice.a.mind
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} goes off muttering.
+
+<a id="deck-beat-lineage-advice-after-laugh"></a>
+
+### deck.beat.lineage.advice.after.laugh
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still teases you about {courted}.
+
+<a id="deck-beat-lineage-advice-after-listen"></a>
+
+### deck.beat.lineage.advice.after.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} heard {courted} liked what you brought.
+
+<a id="deck-beat-lineage-advice-after-mind"></a>
+
+### deck.beat.lineage.advice.after.mind
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has stopped giving you advice.
+
+<a id="deck-beat-lineage-cradle-a"></a>
+
+### deck.beat.lineage.cradle.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a cradle they no longer need, if you will carry it home.
+
+<a id="deck-beat-lineage-cradle-a-ask"></a>
+
+### deck.beat.lineage.cradle.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could carry it home (choose carry), pay to have it brought (choose pay), or thank them and leave it (choose thank).
+
+<a id="deck-beat-lineage-cradle-a-carry"></a>
+
+### deck.beat.lineage.cradle.a.carry
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You carry the cradle home on your back. {spouse} laughs to see it.
+
+<a id="deck-beat-lineage-cradle-a-pay"></a>
+
+### deck.beat.lineage.cradle.a.pay
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You pay {who} three coin to have it brought round.
+
+<a id="deck-beat-lineage-cradle-a-thank"></a>
+
+### deck.beat.lineage.cradle.a.thank
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You thank {who}, but leave the cradle for another family.
+
+<a id="deck-beat-lineage-cradle-after-carry"></a>
+
+### deck.beat.lineage.cradle.after.carry
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether the cradle has been used yet.
+
+<a id="deck-beat-lineage-cradle-after-pay"></a>
+
+### deck.beat.lineage.cradle.after.pay
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the cradle went round to your house the same day.
+
+<a id="deck-beat-lineage-cradle-after-thank"></a>
+
+### deck.beat.lineage.cradle.after.thank
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} gave the cradle to another family.
+
+<a id="deck-beat-lineage-neighbour-a"></a>
+
+### deck.beat.lineage.neighbour.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks after {spouse}, and whether the house needs anything.
+
+<a id="deck-beat-lineage-neighbour-a-ask"></a>
+
+### deck.beat.lineage.neighbour.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask them round (choose invite), ask for their help with the roof (choose help), or say all is well (choose well).
+
+<a id="deck-beat-lineage-neighbour-a-help"></a>
+
+### deck.beat.lineage.neighbour.a.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} comes and helps you mend the roof. The house is ready for a child.
+
+<a id="deck-beat-lineage-neighbour-a-invite"></a>
+
+### deck.beat.lineage.neighbour.a.invite
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} promises to call. {spouse} will like that.
+
+<a id="deck-beat-lineage-neighbour-a-well"></a>
+
+### deck.beat.lineage.neighbour.a.well
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say all is well. {who} is glad to hear it.
+
+<a id="deck-beat-lineage-neighbour-after-help"></a>
+
+### deck.beat.lineage.neighbour.after.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether the roof has held.
+
+<a id="deck-beat-lineage-neighbour-after-invite"></a>
+
+### deck.beat.lineage.neighbour.after.invite
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} came to supper with {spouse} while you were away, and they get on well.
+
+<a id="deck-beat-lineage-neighbour-after-well"></a>
+
+### deck.beat.lineage.neighbour.after.well
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks after {spouse} again, as they always do.
+
+<a id="deck-beat-power-petition-a"></a>
+
+### deck.beat.power.petition.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a grievance about the toll on the road out of {town}, and wants someone the court listens to., {who} says the well in {town} has been fouled for a month, and nobody at court will hear of it., {who} wants the market day in {town} moved, and needs someone of standing to ask.
+
+<a id="deck-beat-power-petition-a-ask"></a>
+
+### deck.beat.power.petition.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could promise to raise it (choose promise), speak for them now in the square (choose speak), or say it isn't yours to carry (choose refuse).
+
+<a id="deck-beat-power-petition-a-promise"></a>
+
+### deck.beat.power.petition.a.promise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You promise to raise it. {who} will hold you to that.
+
+<a id="deck-beat-power-petition-a-refuse"></a>
+
+### deck.beat.power.petition.a.refuse
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} nods stiffly and goes to find someone else.
+
+<a id="deck-beat-power-petition-a-speak"></a>
+
+### deck.beat.power.petition.a.speak
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You speak for {who} in the square. People stop to listen, and word goes up the road.
+
+<a id="deck-beat-power-petition-after-promise-broken"></a>
+
+### deck.beat.power.petition.after.promise.broken
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks, a little coolly, whether you ever raised their grievance.
+
+<a id="deck-beat-power-petition-after-promise-kept"></a>
+
+### deck.beat.power.petition.after.promise.kept
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} heard you have been working for the court's people, and counts that as a promise kept.
+
+<a id="deck-beat-power-petition-after-refuse"></a>
+
+### deck.beat.power.petition.after.refuse
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is civil to you, but no more.
+
+<a id="deck-beat-power-petition-after-speak"></a>
+
+### deck.beat.power.petition.after.speak
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says it was your words in the square that turned it.
+
+<a id="deck-beat-power-rumour-a"></a>
+
+### deck.beat.power.rumour.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} lowers their voice: people say {rival} has promised the court the grain store of {town}., {who} says {rival} has been dining with the court's steward, and asks if you know why.
+
+<a id="deck-beat-power-rumour-a-ask"></a>
+
+### deck.beat.power.rumour.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could put the rumour right (choose quash), help it along (choose spread), or keep out of it (choose keep).
+
+<a id="deck-beat-power-rumour-a-keep"></a>
+
+### deck.beat.power.rumour.a.keep
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say nothing either way. {who} respects that.
+
+<a id="deck-beat-power-rumour-a-quash"></a>
+
+### deck.beat.power.rumour.a.quash
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say what you know, which is that nobody knows. {who} looks relieved.
+
+<a id="deck-beat-power-rumour-a-spread"></a>
+
+### deck.beat.power.rumour.a.spread
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You pass the tale on. It will be all over {town} by evening, and {who} looks at you differently.
+
+<a id="deck-beat-power-rumour-after-keep"></a>
+
+### deck.beat.power.rumour.after.keep
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the rumour came to nothing in the end.
+
+<a id="deck-beat-power-rumour-after-quash"></a>
+
+### deck.beat.power.rumour.after.quash
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The rumour about {rival} has died down in {town}, and {who} gives you the credit.
+
+<a id="deck-beat-power-rumour-after-spread"></a>
+
+### deck.beat.power.rumour.after.spread
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Everyone in {town} has heard the tale about {rival}, and {who} still remembers where it came from.
+
+<a id="deck-beat-renown-dare-a"></a>
+
+### deck.beat.renown.dare.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} bets you can't climb the old bell tower of {town} before the bell stops ringing., {who} bets you can't carry the miller's sack across the square without setting it down.
+
+<a id="deck-beat-renown-dare-a-ask"></a>
+
+### deck.beat.renown.dare.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could try it (choose try) or laugh and buy them a drink instead (choose laugh).
+
+<a id="deck-beat-renown-dare-a-laugh"></a>
+
+### deck.beat.renown.dare.a.laugh
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You laugh and buy {who} a drink instead.
+
+<a id="deck-beat-renown-dare-a-try"></a>
+
+### deck.beat.renown.dare.a.try
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You make it with the last stroke of the bell. The square cheers.
+
+<a id="deck-beat-renown-dare-a-try-fail"></a>
+
+### deck.beat.renown.dare.a.try.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You are halfway when it is over. The square laughs, kindly enough.
+
+<a id="deck-beat-renown-dare-after-laugh"></a>
+
+### deck.beat.renown.dare.after.laugh
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} remembers the drink, if not the bet.
+
+<a id="deck-beat-renown-dare-after-try"></a>
+
+### deck.beat.renown.dare.after.try
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: People in {town} still point at you when you pass, and grin.
+
+<a id="deck-beat-renown-dare-after-try-fail"></a>
+
+### deck.beat.renown.dare.after.try.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says you should try again some day.
+
+<a id="deck-beat-renown-telling-a"></a>
+
+### deck.beat.renown.telling.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Folk in the square of {town} want a story, and {who} turns to you: "Tell them what you've done.", {who} has gathered a few people by the well and says you have a tale worth hearing.
+
+<a id="deck-beat-renown-telling-a-ask"></a>
+
+### deck.beat.renown.telling.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could tell it as it happened (choose plain), make it a better story (choose tall), or say others have done more (choose modest).
+
+<a id="deck-beat-renown-telling-a-modest"></a>
+
+### deck.beat.renown.telling.a.modest
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say others have done more. {who} likes you for it.
+
+<a id="deck-beat-renown-telling-a-plain"></a>
+
+### deck.beat.renown.telling.a.plain
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell it as it happened. It is a good story anyway.
+
+<a id="deck-beat-renown-telling-a-tall"></a>
+
+### deck.beat.renown.telling.a.tall
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You make the most of it, and the square loves it. By evening it is twice as tall.
+
+<a id="deck-beat-renown-telling-a-tall-fail"></a>
+
+### deck.beat.renown.telling.a.tall.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Someone in the square was there, and says so. The laughter is not with you.
+
+<a id="deck-beat-renown-telling-after-modest"></a>
+
+### deck.beat.renown.telling.after.modest
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the modest ones are the ones worth singing about.
+
+<a id="deck-beat-renown-telling-after-plain"></a>
+
+### deck.beat.renown.telling.after.plain
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has been telling your story too, just as you told it.
+
+<a id="deck-beat-renown-telling-after-tall"></a>
+
+### deck.beat.renown.telling.after.tall
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Your story has gone ahead of you, taller still.
+
+<a id="deck-beat-renown-telling-after-tall-fail"></a>
+
+### deck.beat.renown.telling.after.tall.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still teases you about the story that came apart.
+
+<a id="deck-beat-skill-job-a"></a>
+
+### deck.beat.skill.job.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} needs a hand of {skill} for an afternoon: a fence, a wheel, something the trade knows how to put right., {who} has a door that sticks and a shutter that won't close, and asks if you know {skill}.
+
+<a id="deck-beat-skill-job-a-ask"></a>
+
+### deck.beat.skill.job.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could do it carefully (choose careful), quickly for coin (choose quick), or say you're too busy (choose decline).
+
+<a id="deck-beat-skill-job-a-careful"></a>
+
+### deck.beat.skill.job.a.careful
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You take your time and do it properly. {who} runs a hand over it and is pleased.
+
+<a id="deck-beat-skill-job-a-decline"></a>
+
+### deck.beat.skill.job.a.decline
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} shrugs and asks someone else.
+
+<a id="deck-beat-skill-job-a-quick"></a>
+
+### deck.beat.skill.job.a.quick
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You do it fast, and {who} pays you three coin for it.
+
+<a id="deck-beat-skill-job-after-careful"></a>
+
+### deck.beat.skill.job.after.careful
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the work you did is still sound, and has shown it to the neighbours.
+
+<a id="deck-beat-skill-job-after-decline"></a>
+
+### deck.beat.skill.job.after.decline
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} got someone else in for the job in the end.
+
+<a id="deck-beat-skill-job-after-quick"></a>
+
+### deck.beat.skill.job.after.quick
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the quick job held, mostly.
+
+<a id="deck-beat-skill-question-a"></a>
+
+### deck.beat.skill.question.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}'s youngest wants to learn the trade of {skill} and asks you how you began.
+
+<a id="deck-beat-skill-question-a-advise"></a>
+
+### deck.beat.skill.question.a.advise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell the child to find a good master and work hard. It is what you were told.
+
+<a id="deck-beat-skill-question-a-ask"></a>
+
+### deck.beat.skill.question.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could show them a little now (choose show), give them advice (choose advise), or tell them it's a hard life (choose warn).
+
+<a id="deck-beat-skill-question-a-show"></a>
+
+### deck.beat.skill.question.a.show
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You show the child a few things, and teaching them teaches you.
+
+<a id="deck-beat-skill-question-a-warn"></a>
+
+### deck.beat.skill.question.a.warn
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell the child the truth: long days and sore hands. {who} isn't pleased.
+
+<a id="deck-beat-skill-question-after-advise"></a>
+
+### deck.beat.skill.question.after.advise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}'s youngest has found someone to learn from.
+
+<a id="deck-beat-skill-question-after-notyet"></a>
+
+### deck.beat.skill.question.after.notyet
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}'s youngest asks again whether they can watch you work.
+
+<a id="deck-beat-skill-question-after-warn"></a>
+
+### deck.beat.skill.question.after.warn
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}'s youngest has chosen another trade.
+
+<a id="deck-beat-skill-question-after-yes"></a>
+
+### deck.beat.skill.question.after.yes
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}'s youngest has been practising what you showed them, and wants you to see.
+
+<a id="deck-beat-skill-question-b"></a>
+
+### deck.beat.skill.question.b
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}'s youngest asks if they might watch you work some day.
+
+<a id="deck-beat-skill-question-b-ask"></a>
+
+### deck.beat.skill.question.b.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could say yes (choose yes) or not yet (choose notyet).
+
+<a id="deck-beat-skill-question-b-notyet"></a>
+
+### deck.beat.skill.question.b.notyet
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The child's face falls, but they nod.
+
+<a id="deck-beat-skill-question-b-yes"></a>
+
+### deck.beat.skill.question.b.yes
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The child runs off to tell everyone.
+
+<a id="deck-beat-wealth-deal-a"></a>
+
+### deck.beat.wealth.deal.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a cart of goods to sell cheap before the market closes, and will let it go for six coin., {who} has bolts of cloth nobody in {town} wants this week, six coin for the lot.
+
+<a id="deck-beat-wealth-deal-a-ask"></a>
+
+### deck.beat.wealth.deal.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could buy it (choose buy), haggle (choose haggle), or let it go (choose pass).
+
+<a id="deck-beat-wealth-deal-a-buy"></a>
+
+### deck.beat.wealth.deal.a.buy
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You buy the lot. It will fetch more in another town.
+
+<a id="deck-beat-wealth-deal-a-haggle"></a>
+
+### deck.beat.wealth.deal.a.haggle
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} lets you have it for four, grumbling.
+
+<a id="deck-beat-wealth-deal-a-haggle-fail"></a>
+
+### deck.beat.wealth.deal.a.haggle.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} won't come down, and sells it to someone else.
+
+<a id="deck-beat-wealth-deal-a-pass"></a>
+
+### deck.beat.wealth.deal.a.pass
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it go. Someone else buys it before you are out of the square.
+
+<a id="deck-beat-wealth-deal-after-buy"></a>
+
+### deck.beat.wealth.deal.after.buy
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The goods you bought from {who} sold well here; you are ten coin up for it.
+
+<a id="deck-beat-wealth-deal-after-haggle"></a>
+
+### deck.beat.wealth.deal.after.haggle
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The goods you haggled from {who} sold well here; you are seven coin up.
+
+<a id="deck-beat-wealth-deal-after-haggle-fail"></a>
+
+### deck.beat.wealth.deal.after.haggle.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You hear {who} still tells people about your haggling.
+
+<a id="deck-beat-wealth-deal-after-pass"></a>
+
+### deck.beat.wealth.deal.after.pass
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You hear the goods {who} sold fetched a good price for whoever bought them.
+
+<a id="deck-beat-wealth-loan-a"></a>
+
+### deck.beat.wealth.loan.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is short for the rent this week and asks to borrow five coin until the next market., {who} needs five coin for seed before the rain, and asks you for a loan.
+
+<a id="deck-beat-wealth-loan-a-ask"></a>
+
+### deck.beat.wealth.loan.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could lend it (choose lend), give three coin outright (choose give), or refuse (choose refuse).
+
+<a id="deck-beat-wealth-loan-a-give"></a>
+
+### deck.beat.wealth.loan.a.give
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You give {who} three coin and tell them to keep it. They won't forget it.
+
+<a id="deck-beat-wealth-loan-a-lend"></a>
+
+### deck.beat.wealth.loan.a.lend
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You count out five coin. {who} promises it back with something on top.
+
+<a id="deck-beat-wealth-loan-a-refuse"></a>
+
+### deck.beat.wealth.loan.a.refuse
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} nods and doesn't ask again.
+
+<a id="deck-beat-wealth-loan-after-give"></a>
+
+### deck.beat.wealth.loan.after.give
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells everyone in {town} that you helped when nobody else would.
+
+<a id="deck-beat-wealth-loan-after-lend"></a>
+
+### deck.beat.wealth.loan.after.lend
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} pays back the five coin, and two more for your trouble.
+
+<a id="deck-beat-wealth-loan-after-refuse"></a>
+
+### deck.beat.wealth.loan.after.refuse
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} found the coin somehow, and doesn't mention it.
+
+<a id="deck-costly-artistry"></a>
+
+### deck.costly.artistry
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the finest works are made of something you would rather keep. Making one now would use it.
+
+<a id="deck-costly-ask"></a>
+
+### deck.costly.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could pay the price now ({cmd}), or do it the slow way (choose wait).
+
+<a id="deck-costly-lineage"></a>
+
+### deck.costly.lineage
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says a child fostered with a good household learns the trade of the house sooner. It is dear.
+
+<a id="deck-costly-power"></a>
+
+### deck.costly.power
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says a purse for the people of {realm} on the day of the count would carry more weight than any speech. It is dear.
+
+<a id="deck-costly-renown"></a>
+
+### deck.costly.renown
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the poor of {town} would sing of whoever gave alms in the square today. It is dear.
+
+<a id="deck-costly-skill"></a>
+
+### deck.costly.skill
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says a season under a master of {skill} would do what years alone would not. It is dear.
+
+<a id="deck-costly-wait"></a>
+
+### deck.costly.wait
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You put it off. The slow way is slower, but you learn something on it., You decide to wait. {who} looks disappointed, but says the offer stands.
+
+<a id="deck-costly-wealth"></a>
+
+### deck.costly.wealth
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says a share in a caravan comes back with interest, if the road is kind. It is dear.
+
+<a id="deck-elsewhere"></a>
+
+### deck.elsewhere
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The keepers of {town2} pay fairly; you know the way.
+
+<a id="deck-learned"></a>
+
+### deck.learned
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You know of {place} now.
+
+<a id="deck-piece-after-ask"></a>
+
+### deck.piece.after.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} heard that you went where they pointed, and gives you a nod across the square., {who} says the one they sent you to still speaks well of you.
+
+<a id="deck-piece-artistry-after-sketch"></a>
+
+### deck.piece.artistry.after.sketch
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still talks about the study you made of the square.
+
+<a id="deck-piece-artistry-ask"></a>
+
+### deck.piece.artistry.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask {who} who wants something made (choose ask), or make a study of the square while the light is good (choose sketch).
+
+<a id="deck-piece-artistry-first-ask"></a>
+
+### deck.piece.artistry.first.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows someone who would pay for a little made thing, and tells you where.
+
+<a id="deck-piece-artistry-first-sketch"></a>
+
+### deck.piece.artistry.first.sketch
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You sketch the square of {town} while {who} watches. It is a start.
+
+<a id="deck-piece-artistry-hand-ask"></a>
+
+### deck.piece.artistry.hand.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows someone who wants a work made, and tells you who.
+
+<a id="deck-piece-artistry-hand-sketch"></a>
+
+### deck.piece.artistry.hand.sketch
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You make a careful study of the square of {town}, the way the light falls on it.
+
+<a id="deck-piece-artistry-masterwork-ask"></a>
+
+### deck.piece.artistry.masterwork.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} names a patron in the home country who could make a name.
+
+<a id="deck-piece-artistry-masterwork-sketch"></a>
+
+### deck.piece.artistry.masterwork.sketch
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You make the best study you have made yet of {town}, and {who} wants to keep it.
+
+<a id="deck-piece-lead"></a>
+
+### deck.piece.lead
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} finds you in the square of {town}.
+
+<a id="deck-piece-lineage-after-home"></a>
+
+### deck.piece.lineage.after.home
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks how things are at home, and smiles at the answer.
+
+<a id="deck-piece-lineage-ask"></a>
+
+### deck.piece.lineage.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask {who} who needs a hand (choose ask), or ask their advice about the household (choose home).
+
+<a id="deck-piece-lineage-courtship-ask"></a>
+
+### deck.piece.lineage.courtship.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the way to be thought well of is to be useful, and tells you who needs a hand.
+
+<a id="deck-piece-lineage-courtship-home"></a>
+
+### deck.piece.lineage.courtship.home
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you what {courted} likes, and you find a reason to pass that way.
+
+<a id="deck-piece-lineage-heir-ask"></a>
+
+### deck.piece.lineage.heir.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says a child learns by watching, and tells you who could use a hand.
+
+<a id="deck-piece-lineage-heir-home"></a>
+
+### deck.piece.lineage.heir.home
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you how their own heir was chosen, and you think of yours.
+
+<a id="deck-piece-lineage-household-ask"></a>
+
+### deck.piece.lineage.household.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says a household is known by its help to the neighbours, and names one who needs it.
+
+<a id="deck-piece-lineage-household-home"></a>
+
+### deck.piece.lineage.household.home
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You buy a small thing for {spouse} on {who}'s advice. It will be a good evening.
+
+<a id="deck-piece-power-after-court"></a>
+
+### deck.piece.power.after.court
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether the court has noticed you yet.
+
+<a id="deck-piece-power-ask"></a>
+
+### deck.piece.power.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask {who} who needs a hand (choose ask), or ask how the court reckons such things (choose court).
+
+<a id="deck-piece-power-campaign-ask"></a>
+
+### deck.piece.power.campaign.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows a household that would speak for you if you helped them first.
+
+<a id="deck-piece-power-campaign-court"></a>
+
+### deck.piece.power.campaign.court
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you which towns {rival} has spoken in, and which they haven't.
+
+<a id="deck-piece-power-name-ask"></a>
+
+### deck.piece.power.name.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you who in the home country needs a hand; the court counts such things.
+
+<a id="deck-piece-power-name-court"></a>
+
+### deck.piece.power.name.court
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you how the court of {realm} reckons service, and where else people take their troubles.
+
+<a id="deck-piece-power-rise-ask"></a>
+
+### deck.piece.power.rise.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows of work a ranked hand could take on, and tells you where.
+
+<a id="deck-piece-power-rise-court"></a>
+
+### deck.piece.power.rise.court
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} explains which judgements the towns remember, and names a place you hadn't heard of.
+
+<a id="deck-piece-power-seat-ask"></a>
+
+### deck.piece.power.seat.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has a petition for the new ruler already, and tells you whose it is.
+
+<a id="deck-piece-power-seat-court"></a>
+
+### deck.piece.power.seat.court
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you what the last ruler of {realm} was remembered for.
+
+<a id="deck-piece-renown-abroad-ask"></a>
+
+### deck.piece.renown.abroad.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows a kind of trouble you have never put right, and who has it.
+
+<a id="deck-piece-renown-abroad-tell"></a>
+
+### deck.piece.renown.abroad.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks what you have done so far, and repeats it to the next three people who pass.
+
+<a id="deck-piece-renown-after-tell"></a>
+
+### deck.piece.renown.after.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says your name came up again on market day.
+
+<a id="deck-piece-renown-ask"></a>
+
+### deck.piece.renown.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask {who} what the town is talking about (choose ask), or tell them what you have done so far (choose tell).
+
+<a id="deck-piece-renown-name-ask"></a>
+
+### deck.piece.renown.name.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the last songs come from deeds nobody else would take on, and names one.
+
+<a id="deck-piece-renown-name-tell"></a>
+
+### deck.piece.renown.name.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has heard your name in another town already, and tells you so.
+
+<a id="deck-piece-renown-tale-ask"></a>
+
+### deck.piece.renown.tale.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says nobody sings of a stranger, and tells you whose trouble the town is talking about.
+
+<a id="deck-piece-renown-tale-tell"></a>
+
+### deck.piece.renown.tale.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} promises to tell the square about you, if you give them something to tell.
+
+<a id="deck-piece-skill-after-practise"></a>
+
+### deck.piece.skill.after.practise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} looks at your hands and says the trade is getting into them.
+
+<a id="deck-piece-skill-ask"></a>
+
+### deck.piece.skill.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask {who} who wants work done (choose ask), or try your hand at {who}'s bench (choose practise).
+
+<a id="deck-piece-skill-bench-ask"></a>
+
+### deck.piece.skill.bench.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows a job that would test an apprentice of {skill}, and tells you who wants it done.
+
+<a id="deck-piece-skill-bench-practise"></a>
+
+### deck.piece.skill.bench.practise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You work beside {who} a while, and they show you a trick of the trade.
+
+<a id="deck-piece-skill-masterpiece-ask"></a>
+
+### deck.piece.skill.masterpiece.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} names someone who wants a piece only a near-master could make.
+
+<a id="deck-piece-skill-masterpiece-practise"></a>
+
+### deck.piece.skill.masterpiece.practise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} watches you work and says nothing, which from them is high praise.
+
+<a id="deck-piece-skill-taken-ask"></a>
+
+### deck.piece.skill.taken.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows someone who pays for a {skill} hand, and tells you where to find them.
+
+<a id="deck-piece-skill-taken-practise"></a>
+
+### deck.piece.skill.taken.practise
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You spend an hour with {who}'s tools, and your hands learn something.
+
+<a id="deck-piece-wealth-after-count"></a>
+
+### deck.piece.wealth.after.count
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether the sums came out as you reckoned.
+
+<a id="deck-piece-wealth-ask"></a>
+
+### deck.piece.wealth.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could ask {who} where the paying work is (choose ask), or go over the sums with them (choose count).
+
+<a id="deck-piece-wealth-fortune-ask"></a>
+
+### deck.piece.wealth.fortune.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows who in the home country has the best-paid work this season.
+
+<a id="deck-piece-wealth-fortune-count"></a>
+
+### deck.piece.wealth.fortune.count
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You and {who} reckon up what a caravan earns. The sums stay with you.
+
+<a id="deck-piece-wealth-road-ask"></a>
+
+### deck.piece.wealth.road.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows a job that pays enough for feed and harness, and tells you who offers it.
+
+<a id="deck-piece-wealth-road-count"></a>
+
+### deck.piece.wealth.road.count
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you what stables charge, and how to talk them down.
+
+<a id="deck-piece-wealth-roof-ask"></a>
+
+### deck.piece.wealth.roof.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows someone who pays well for work, and tells you where.
+
+<a id="deck-piece-wealth-roof-count"></a>
+
+### deck.piece.wealth.roof.count
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} goes over what houses fetch in {town} with you, and you learn how to haggle.
+
+<a id="deck-pointed"></a>
+
+### deck.pointed
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You know where to find {them} now.
+
+<a id="deck-poor"></a>
+
+### deck.poor
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You haven't the coin for that.
+
+<a id="deck-quarrel-after-peace"></a>
+
+### deck.quarrel.after.peace
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} and {other} are on speaking terms since you made peace between them.
+
+<a id="deck-quarrel-after-peace-fail"></a>
+
+### deck.quarrel.after.peace.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} and {other} still cross the street to avoid each other.
+
+<a id="deck-quarrel-after-side"></a>
+
+### deck.quarrel.after.side
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still thanks you for taking their side; {other} still doesn't.
+
+<a id="deck-rival-artistry-a"></a>
+
+### deck.rival.artistry.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Someone has hung a cloth over the works in the square of {town}, "to keep the rain off". {who} says it was {rival}., {who} says {rival} has been telling people in {town} that your work is copied from theirs.
+
+<a id="deck-rival-artistry-a-ask"></a>
+
+### deck.rival.artistry.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could set things right in the square (choose uncover), have it out with {rival} (choose confront), or leave it (choose leave).
+
+<a id="deck-rival-artistry-a-confront"></a>
+
+### deck.rival.artistry.a.confront
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell {rival} what you think of it, in front of everyone. {who} hears every word.
+
+<a id="deck-rival-artistry-a-leave"></a>
+
+### deck.rival.artistry.a.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You leave it. The talk goes on a while.
+
+<a id="deck-rival-artistry-a-uncover"></a>
+
+### deck.rival.artistry.a.uncover
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You put it right, and people stop to look again.
+
+<a id="deck-rival-artistry-after-confront"></a>
+
+### deck.rival.artistry.after.confront
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} hasn't tried it again.
+
+<a id="deck-rival-artistry-after-leave"></a>
+
+### deck.rival.artistry.after.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the talk about your work has faded.
+
+<a id="deck-rival-artistry-after-uncover"></a>
+
+### deck.rival.artistry.after.uncover
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says more people stop at the square's works than before.
+
+<a id="deck-rival-lineage-a"></a>
+
+### deck.rival.lineage.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You hear that {rival} was at {courted}'s door this morning, with flowers., {courted} mentions, a little too lightly, that {rival} called yesterday.
+
+<a id="deck-rival-lineage-a-ask"></a>
+
+### deck.rival.lineage.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could court {courted} yourself now (woo), speak to them about it (choose speak), or let it be (choose let).
+
+<a id="deck-rival-lineage-a-let"></a>
+
+### deck.rival.lineage.a.let
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it be. {courted} seems cooler with you today.
+
+<a id="deck-rival-lineage-a-speak"></a>
+
+### deck.rival.lineage.a.speak
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell {courted} plainly how you feel. {rival}'s flowers are forgotten.
+
+<a id="deck-rival-lineage-after-let"></a>
+
+### deck.rival.lineage.after.let
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You hear {rival} has been calling on {courted} more often.
+
+<a id="deck-rival-lineage-after-speak"></a>
+
+### deck.rival.lineage.after.speak
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {courted} says {rival} hasn't called again.
+
+<a id="deck-rival-lineage-after-woo"></a>
+
+### deck.rival.lineage.after.woo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {courted} says {rival} has stopped calling.
+
+<a id="deck-rival-power-a"></a>
+
+### deck.rival.power.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {rival} is speaking in the square of {town} about the choosing, and folk are listening., {who} says {rival} has been going door to door in {town} for the choosing.
+
+<a id="deck-rival-power-a-ask"></a>
+
+### deck.rival.power.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could speak after them (choose speak), ask them a hard question (choose question), or leave them to it (choose leave).
+
+<a id="deck-rival-power-a-leave"></a>
+
+### deck.rival.power.a.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You leave them to it.
+
+<a id="deck-rival-power-a-question"></a>
+
+### deck.rival.power.a.question
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You ask {rival} what they have done for {town}. They have no good answer.
+
+<a id="deck-rival-power-a-question-fail"></a>
+
+### deck.rival.power.a.question.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You ask a hard question, and {rival} has a good answer ready.
+
+<a id="deck-rival-power-a-speak"></a>
+
+### deck.rival.power.a.speak
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You speak after {rival}, and some of the crowd stays to hear you.
+
+<a id="deck-rival-power-after-leave"></a>
+
+### deck.rival.power.after.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} had the square to themselves.
+
+<a id="deck-rival-power-after-question"></a>
+
+### deck.rival.power.after.question
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} has stopped speaking in {town}.
+
+<a id="deck-rival-power-after-question-fail"></a>
+
+### deck.rival.power.after.question.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} tells the story of your question to anyone who listens.
+
+<a id="deck-rival-power-after-speak"></a>
+
+### deck.rival.power.after.speak
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says people in {town} remember both speeches, and yours better.
+
+<a id="deck-rival-renown-a"></a>
+
+### deck.rival.renown.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {rival} is telling a tale in the square of {town} bigger than any of yours, and the crowd is with them., {who} says {rival} claims to have done the very thing people sing of you.
+
+<a id="deck-rival-renown-a-ask"></a>
+
+### deck.rival.renown.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could tell one of your own (boast, or choose tell), laugh along (choose laugh), or walk on (choose walk).
+
+<a id="deck-rival-renown-a-laugh"></a>
+
+### deck.rival.renown.a.laugh
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You laugh along. {rival} looks put out that you aren't put out.
+
+<a id="deck-rival-renown-a-tell"></a>
+
+### deck.rival.renown.a.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell yours, and the crowd turns to listen.
+
+<a id="deck-rival-renown-a-walk"></a>
+
+### deck.rival.renown.a.walk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You walk on. {who} thinks you should have stayed.
+
+<a id="deck-rival-renown-after-boast"></a>
+
+### deck.rival.renown.after.boast
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says your tale is the one they still tell.
+
+<a id="deck-rival-renown-after-laugh"></a>
+
+### deck.rival.renown.after.laugh
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {rival} gives you a grudging nod these days.
+
+<a id="deck-rival-renown-after-tell"></a>
+
+### deck.rival.renown.after.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says people still argue whose tale was better, which is something.
+
+<a id="deck-rival-renown-after-walk"></a>
+
+### deck.rival.renown.after.walk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} told it again the next day.
+
+<a id="deck-rival-skill-a"></a>
+
+### deck.rival.skill.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {rival} has set up a stall in the square of {town}, doing {skill} work at half the usual price., {who} says {rival} has been taking the {skill} work in {town} for less than it is worth.
+
+<a id="deck-rival-skill-a-ask"></a>
+
+### deck.rival.skill.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could do better work beside them (choose better), take a few jobs at their price (choose cheaper), or leave them to it (choose leave).
+
+<a id="deck-rival-skill-a-better"></a>
+
+### deck.rival.skill.a.better
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You set up beside {rival} and take your time. People can see the difference.
+
+<a id="deck-rival-skill-a-cheaper"></a>
+
+### deck.rival.skill.a.cheaper
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You take a few small jobs at {rival}'s price, for two coin.
+
+<a id="deck-rival-skill-a-leave"></a>
+
+### deck.rival.skill.a.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You leave them to it.
+
+<a id="deck-rival-skill-after-better"></a>
+
+### deck.rival.skill.after.better
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says people in {town} come to you now for the work that matters.
+
+<a id="deck-rival-skill-after-cheaper"></a>
+
+### deck.rival.skill.after.cheaper
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} gave up the half-price stall.
+
+<a id="deck-rival-skill-after-leave"></a>
+
+### deck.rival.skill.after.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} still undercuts everyone.
+
+<a id="deck-rival-wealth-a"></a>
+
+### deck.rival.wealth.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {rival} is selling the same goods as everyone in {town} at a loss today, and {who} says the keepers here will pay less for anything you sell., {rival} has flooded the market of {town} this morning; {who} warns you the keepers are paying low today.
+
+<a id="deck-rival-wealth-a-ask"></a>
+
+### deck.rival.wealth.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could take your goods to another town (choose elsewhere), talk the keepers round (choose talk), or sell anyway (choose sell).
+
+<a id="deck-rival-wealth-a-elsewhere"></a>
+
+### deck.rival.wealth.a.elsewhere
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Better to sell somewhere else today.
+
+<a id="deck-rival-wealth-a-sell"></a>
+
+### deck.rival.wealth.a.sell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You will take what you can get today.
+
+<a id="deck-rival-wealth-a-talk"></a>
+
+### deck.rival.wealth.a.talk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You remind the keepers who will still be here next week. They come back to a fair price.
+
+<a id="deck-rival-wealth-a-talk-fail"></a>
+
+### deck.rival.wealth.a.talk.fail
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The keepers won't be talked round today.
+
+<a id="deck-rival-wealth-after-elsewhere"></a>
+
+### deck.rival.wealth.after.elsewhere
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} lost money on that day's selling.
+
+<a id="deck-rival-wealth-after-sell"></a>
+
+### deck.rival.wealth.after.sell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} has tried the trick again since.
+
+<a id="deck-rival-wealth-after-talk"></a>
+
+### deck.rival.wealth.after.talk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the keepers remember who stood up for the market.
+
+<a id="deck-rivaljob-after-confront"></a>
+
+### deck.rivaljob.after.confront
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} came back and finished the job properly, after what you said.
+
+<a id="deck-rivaljob-after-help"></a>
+
+### deck.rivaljob.after.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says your help put right what {rival} left undone.
+
+<a id="deck-rivaljob-after-leave"></a>
+
+### deck.rivaljob.after.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the trouble {rival} took on is still not mended.
+
+<a id="deck-setback-after-answer"></a>
+
+### deck.setback.after.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: People in {town} still talk about how you answered {rival}.
+
+<a id="deck-setback-after-outdo"></a>
+
+### deck.setback.after.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says {rival} has been quieter since you went and did better.
+
+<a id="deck-setback-after-shrug"></a>
+
+### deck.setback.after.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {rival} nods to you now, grudgingly. {who} hasn't forgotten you let it go.
+
+<a id="deck-setback-artistry-answer"></a>
+
+### deck.setback.artistry.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You ask the square to look at both works side by side. Opinions are divided, which is a start.
+
+<a id="deck-setback-artistry-outdo"></a>
+
+### deck.setback.artistry.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go back to your own work and set to it again until it is better.
+
+<a id="deck-setback-artistry-shrug"></a>
+
+### deck.setback.artistry.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something.
+
+<a id="deck-setback-ask"></a>
+
+### deck.setback.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could answer it before the square (choose answer), go and do better (choose outdo), or let it pass (choose shrug).
+
+<a id="deck-setback-lineage-answer"></a>
+
+### deck.setback.lineage.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell the square plainly how things stand with you. {rival}'s talk goes quiet after that.
+
+<a id="deck-setback-lineage-outdo"></a>
+
+### deck.setback.lineage.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You spend the rest of the day with {dear}. Let the talk say what it likes.
+
+<a id="deck-setback-lineage-shrug"></a>
+
+### deck.setback.lineage.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something.
+
+<a id="deck-setback-power-answer"></a>
+
+### deck.setback.power.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say in the square what you have done for the people of {realm}. Those who heard {rival} hear you too.
+
+<a id="deck-setback-power-outdo"></a>
+
+### deck.setback.power.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows who needs help most, and tells you where. That would answer {rival}.
+
+<a id="deck-setback-power-shrug"></a>
+
+### deck.setback.power.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something.
+
+<a id="deck-setback-renown-answer"></a>
+
+### deck.setback.renown.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell your own tale in the square, the true one. It goes down well.
+
+<a id="deck-setback-renown-outdo"></a>
+
+### deck.setback.renown.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you of a trouble that would make a better story than anything of {rival}'s.
+
+<a id="deck-setback-renown-shrug"></a>
+
+### deck.setback.renown.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something.
+
+<a id="deck-setback-skill-answer"></a>
+
+### deck.setback.skill.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You set your own work out in the square for anyone to judge. People look, and some nod.
+
+<a id="deck-setback-skill-outdo"></a>
+
+### deck.setback.skill.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go back to the work and keep at it until the light goes. Your hands are surer for it.
+
+<a id="deck-setback-skill-shrug"></a>
+
+### deck.setback.skill.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something.
+
+<a id="deck-setback-wealth-answer"></a>
+
+### deck.setback.wealth.answer
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You say in the square what {rival}'s deal cost the people who backed it. Some of them agree.
+
+<a id="deck-setback-wealth-outdo"></a>
+
+### deck.setback.wealth.outdo
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} knows of well-paid work in the home country, and tells you where.
+
+<a id="deck-setback-wealth-shrug"></a>
+
+### deck.setback.wealth.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something.
+
+<a id="deck-site-any-a"></a>
+
+### deck.site.any.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: There is more here than the job: the ground is trodden about, and something has been left behind., Before you go, you see that others have been this way, and not long ago.
+
+<a id="deck-site-any-a-ask"></a>
+
+### deck.site.any.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could search the place (choose search), ask about it at the nearest door (choose enquire), or set a mark for whoever comes after (choose mark).
+
+<a id="deck-site-any-a-enquire"></a>
+
+### deck.site.any.a.enquire
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: At the nearest door they tell you what they have seen of the place, and of the country round.
+
+<a id="deck-site-any-a-mark"></a>
+
+### deck.site.any.a.mark
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You set a mark where the next traveller will see it. Someone will be glad of it.
+
+<a id="deck-site-any-a-search"></a>
+
+### deck.site.any.a.search
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go over the ground carefully.
+
+<a id="deck-site-any-after-enquire"></a>
+
+### deck.site.any.after.enquire
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says you were asking after their trouble at the doors round about, and is touched.
+
+<a id="deck-site-any-after-keep"></a>
+
+### deck.site.any.after.keep
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether you saw anything out there, and you say not much.
+
+<a id="deck-site-any-after-mark"></a>
+
+### deck.site.any.after.mark
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Travellers say someone set a mark by the way near {who}'s trouble, and it saved them a wrong turning.
+
+<a id="deck-site-any-after-save"></a>
+
+### deck.site.any.after.save
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} turns the token over in their hands. It was their mother's, they say, and they thank you twice.
+
+<a id="deck-site-any-b"></a>
+
+### deck.site.any.b
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Among the stones you find a few coins and a small carved token., Under the leaves you find a purse with a little in it, and a token with {who}'s mark., You find a pouch someone dropped: a few coins, and something {who} would know.
+
+<a id="deck-site-any-b-ask"></a>
+
+### deck.site.any.b.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could keep what you found (choose keep), or keep it for {who} (choose save).
+
+<a id="deck-site-any-b-keep"></a>
+
+### deck.site.any.b.keep
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You pocket the coins. Nobody will miss them now.
+
+<a id="deck-site-any-b-save"></a>
+
+### deck.site.any.b.save
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You put it by for {who}. They will want to see it.
+
+<a id="deck-site-cull-a"></a>
+
+### deck.site.cull.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The beasts have been using this place: bones and torn ground, and something they dragged here., There is a den close by, and what the beasts carried off is scattered round it.
+
+<a id="deck-site-cure-a"></a>
+
+### deck.site.cure.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The sickness came this way: there are signs of it, and of what might help., Herbs grow here that a healer would know, and someone has been picking them.
+
+<a id="deck-site-deliver-a"></a>
+
+### deck.site.deliver.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The way here passes a shrine, and someone has left an offering that has fallen., There is a cairn here with a stone out of place, and something behind it.
+
+<a id="deck-site-escort-a"></a>
+
+### deck.site.escort.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The road here has seen trouble before: a broken wheel lies in the ditch, and there is something under it., There is a waymark here, half fallen, and something tucked behind it.
+
+<a id="deck-site-lost-a"></a>
+
+### deck.site.lost.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Whoever went missing came through here: there are marks in the ground, and something dropped., You can see where they stopped to rest. Something was left behind.
+
+<a id="deck-site-recover-a"></a>
+
+### deck.site.recover.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Whatever was lost lay here a while, and the place has other things in it besides., The ground is scattered with what fell when it was lost.
+
+<a id="deck-site-repair-a"></a>
+
+### deck.site.repair.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The damage is worse than {who} said, and the cause of it lies close by., Tools have been left lying about, as if someone meant to come back for them.
+
+<a id="deck-site-retrieve-a"></a>
+
+### deck.site.retrieve.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The place is old, and more than one thing was left here by whoever came before., There are older things here, half buried, beside what you came for.
+
+<a id="deck-site-smuggle-a"></a>
+
+### deck.site.smuggle.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The meeting place is quiet, but someone has hidden something here before you., There are marks of other loads that came through this way.
+
+<a id="deck-then-talk"></a>
+
+### deck.then.talk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could talk with {who} a while: talk to {who}.
+
+<a id="deck-visit-ask-a"></a>
+
+### deck.visit.ask.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has work that wants doing and comes to ask whether you are free., {who} catches your sleeve: they need a hand, and heard you might be the one., {who} has been looking for someone to help, and thinks you will do.
+
+<a id="deck-visit-ask-a-ask"></a>
+
+### deck.visit.ask.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could say you will come to them now (choose go), send word you will come when you can (choose send), or say you can't (choose decline).
+
+<a id="deck-visit-ask-a-decline"></a>
+
+### deck.visit.ask.a.decline
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} sighs and goes to ask someone else.
+
+<a id="deck-visit-ask-a-go"></a>
+
+### deck.visit.ask.a.go
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} brightens and tells you where to find them.
+
+<a id="deck-visit-ask-a-send"></a>
+
+### deck.visit.ask.a.send
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says they will hold you to it.
+
+<a id="deck-visit-ask-after-decline"></a>
+
+### deck.visit.ask.after.decline
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} found someone else in the end.
+
+<a id="deck-visit-ask-after-go"></a>
+
+### deck.visit.ask.after.go
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says it was good of you to come when you said you would.
+
+<a id="deck-visit-ask-after-send-broken"></a>
+
+### deck.visit.ask.after.send.broken
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks, a little coolly, whether you ever meant to come.
+
+<a id="deck-visit-ask-after-send-kept"></a>
+
+### deck.visit.ask.after.send.kept
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} heard you have been as good as your word, and says so.
+
+<a id="deck-visit-collect-a"></a>
+
+### deck.visit.collect.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has heard you are back, and comes to see how it went., {who} hurries over, hoping you have good news for them., {who} has been watching the road for you, and comes as soon as they see you.
+
+<a id="deck-visit-collect-a-ask"></a>
+
+### deck.visit.collect.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could tell {who} and hand over what is theirs here (choose hand), or walk home with them and tell it on the way (choose walk).
+
+<a id="deck-visit-collect-a-hand"></a>
+
+### deck.visit.collect.a.hand
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell {who} all of it here and now.
+
+<a id="deck-visit-collect-a-walk"></a>
+
+### deck.visit.collect.a.walk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You walk {who} back to their door and tell it on the way. They hang on every word.
+
+<a id="deck-visit-collect-after-hand"></a>
+
+### deck.visit.collect.after.hand
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still talks about the day you came back.
+
+<a id="deck-visit-collect-after-walk"></a>
+
+### deck.visit.collect.after.walk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says nobody else would have walked them home like that.
+
+<a id="deck-visit-court-a"></a>
+
+### deck.visit.court.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has come into {here} for the market, and it is plain they hoped to find you., {who} turns up in {here} on an errand that could have waited, and seems glad it brought them your way., {who} has walked over from {town} and says it was a fine day for it. It is not a short walk.
+
+<a id="deck-visit-court-a-ask"></a>
+
+### deck.visit.court.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could walk with {who} a while (choose walk), go round the market together (choose market), or say you are busy today (choose busy).
+
+<a id="deck-visit-court-a-busy"></a>
+
+### deck.visit.court.a.busy
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says of course, and goes back to {town} a little quieter than they came.
+
+<a id="deck-visit-court-a-market"></a>
+
+### deck.visit.court.a.market
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go round the stalls with {who}. You buy them something small, and they pretend it was not needed.
+
+<a id="deck-visit-court-a-walk"></a>
+
+### deck.visit.court.a.walk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You walk out past the last houses with {who} and back again, and neither of you hurries.
+
+<a id="deck-visit-court-after-busy"></a>
+
+### deck.visit.court.after.busy
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether you are less busy today.
+
+<a id="deck-visit-court-after-market"></a>
+
+### deck.visit.court.after.market
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} still has the thing you bought them at the market.
+
+<a id="deck-visit-court-after-see"></a>
+
+### deck.visit.court.after.see
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks, half joking, whether you have seen yet.
+
+<a id="deck-visit-court-after-stay"></a>
+
+### deck.visit.court.after.stay
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has told a friend what you said on that walk.
+
+<a id="deck-visit-court-after-walk"></a>
+
+### deck.visit.court.after.walk
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says they think about that walk more than they let on.
+
+<a id="deck-visit-court-b"></a>
+
+### deck.visit.court.b
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: On the way back, {who} asks, not quite looking at you, whether you mean to stay in these parts., As you come back in among the houses, {who} asks whether you think of settling somewhere.
+
+<a id="deck-visit-court-b-ask"></a>
+
+### deck.visit.court.b.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could say you mean to stay (choose stay), or laugh and say you will see (choose see).
+
+<a id="deck-visit-court-b-see"></a>
+
+### deck.visit.court.b.see
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} laughs too, and says they will wait and see as well.
+
+<a id="deck-visit-court-b-stay"></a>
+
+### deck.visit.court.b.stay
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} does not say anything, but walks a little closer the rest of the way.
+
+<a id="deck-visit-lead"></a>
+
+### deck.visit.lead
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} comes looking for you., You haven't waited long before {who} finds you., {who} spots you and comes over., Word that you are in {here} has got about, and {who} comes to find you.
+
+<a id="deck-visit-news-a"></a>
+
+### deck.visit.news.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} wants to tell you how things are going with what they have in hand., {who} comes to tell you their news, and is plainly pleased with it., {who} has news and nobody else to tell it to.
+
+<a id="deck-visit-news-a-ask"></a>
+
+### deck.visit.news.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could hear them out (choose listen), offer a hand with it (choose help), or thank them and go on with your day (choose thank).
+
+<a id="deck-visit-news-a-help"></a>
+
+### deck.visit.news.a.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go with {who} and put in an hour on it. It moves on.
+
+<a id="deck-visit-news-a-listen"></a>
+
+### deck.visit.news.a.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You listen. {who} talks for a while, and goes away lighter.
+
+<a id="deck-visit-news-a-thank"></a>
+
+### deck.visit.news.a.thank
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} smiles and goes on their way.
+
+<a id="deck-visit-news-after-gift"></a>
+
+### deck.visit.news.after.gift
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells people you would not take a coin for it.
+
+<a id="deck-visit-news-after-help"></a>
+
+### deck.visit.news.after.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the hour you gave made the difference.
+
+<a id="deck-visit-news-after-listen"></a>
+
+### deck.visit.news.after.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says it helped to have someone to tell.
+
+<a id="deck-visit-news-after-share"></a>
+
+### deck.visit.news.after.share
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the work you did still holds.
+
+<a id="deck-visit-news-after-thank"></a>
+
+### deck.visit.news.after.thank
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} waves to you across the way.
+
+<a id="deck-visit-news-b"></a>
+
+### deck.visit.news.b
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The work is done by the time the light changes. {who} counts out a few coins and holds them out to you., You finish it between you. {who} wants to pay you something for the hour.
+
+<a id="deck-visit-news-b-ask"></a>
+
+### deck.visit.news.b.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could take a share (choose share), or tell {who} to keep it (choose gift).
+
+<a id="deck-visit-news-b-gift"></a>
+
+### deck.visit.news.b.gift
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You push the coins back. {who} says they will not forget it.
+
+<a id="deck-visit-news-b-share"></a>
+
+### deck.visit.news.b.share
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You take the coins. {who} says it was cheap at the price.
+
+<a id="deck-visit-trouble-a"></a>
+
+### deck.visit.trouble.a
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} brings word of trouble on the road out of {town}: something has been seen near the fields., {who} says a cart overturned on the road to {town2}, and nobody has been to look., {who} says there were strangers camped by the water last night, and asks if you saw them.
+
+<a id="deck-visit-trouble-a-ask"></a>
+
+### deck.visit.trouble.a.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could warn the town (choose warn), go and look for yourself (choose look), or say it will sort itself out (choose shrug).
+
+<a id="deck-visit-trouble-a-look"></a>
+
+### deck.visit.trouble.a.look
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You ask {who} what they saw, and work out where it was.
+
+<a id="deck-visit-trouble-a-shrug"></a>
+
+### deck.visit.trouble.a.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} looks at you a moment and goes to tell someone else.
+
+<a id="deck-visit-trouble-a-warn"></a>
+
+### deck.visit.trouble.a.warn
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go round the doors with {who}. People are glad of the word.
+
+<a id="deck-visit-trouble-after-look"></a>
+
+### deck.visit.trouble.after.look
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether you ever found what was out there.
+
+<a id="deck-visit-trouble-after-quiet"></a>
+
+### deck.visit.trouble.after.quiet
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} asks whether anything ever came of what you found.
+
+<a id="deck-visit-trouble-after-shrug"></a>
+
+### deck.visit.trouble.after.shrug
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} says the trouble passed, no thanks to anyone.
+
+<a id="deck-visit-trouble-after-tell"></a>
+
+### deck.visit.trouble.after.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: People in {town} still say it was you who told them.
+
+<a id="deck-visit-trouble-after-warn"></a>
+
+### deck.visit.trouble.after.warn
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: People in {town} say it was you and {who} who put them on their guard.
+
+<a id="deck-visit-trouble-b"></a>
+
+### deck.visit.trouble.b
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go with {who} and find the place: the ground is trampled, and whatever it was went off toward the hills., You and {who} find where it happened. Nothing is there now, but it was not long ago.
+
+<a id="deck-visit-trouble-b-ask"></a>
+
+### deck.visit.trouble.b.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could tell the town what you found (choose tell), or keep it to yourself for now (choose quiet).
+
+<a id="deck-visit-trouble-b-quiet"></a>
+
+### deck.visit.trouble.b.quiet
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You keep it to yourself, and fix the place in your mind.
+
+<a id="deck-visit-trouble-b-tell"></a>
+
+### deck.visit.trouble.b.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You and {who} tell it round the doors. People thank you for the warning.
+
+<a id="deck-want-boat-0"></a>
+
+### deck.want.boat.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the yard with the plans for a boat spread on a barrel.
+
+<a id="deck-want-boat-1"></a>
+
+### deck.want.boat.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is bending a rib into the boat's frame and swearing at it.
+
+<a id="deck-want-boat-2"></a>
+
+### deck.want.boat.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is caulking the boat's seams and has tar to the elbows.
+
+<a id="deck-want-debt-0"></a>
+
+### deck.want.debt.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is going over what they owe, and the sums don't come out.
+
+<a id="deck-want-debt-1"></a>
+
+### deck.want.debt.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is counting coin into piles: what is paid, what isn't.
+
+<a id="deck-want-debt-2"></a>
+
+### deck.want.debt.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has the last of the debt nearly paid, and wants it done.
+
+<a id="deck-want-match-0"></a>
+
+### deck.want.match.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} wants their eldest married, and asks if you know anyone suitable.
+
+<a id="deck-want-match-1"></a>
+
+### deck.want.match.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has found a match for their eldest, and the families are talking terms.
+
+<a id="deck-want-match-2"></a>
+
+### deck.want.match.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is planning the wedding feast and has more guests than benches.
+
+<a id="deck-want-mill-0"></a>
+
+### deck.want.mill.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is clearing the old mill race of {town}, alone, with a spade and a bad back.
+
+<a id="deck-want-mill-1"></a>
+
+### deck.want.mill.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is trying to lever the new millstone into place.
+
+<a id="deck-want-mill-2"></a>
+
+### deck.want.mill.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is fitting paddles to the mill wheel and could use another pair of hands.
+
+<a id="deck-want-orchard-0"></a>
+
+### deck.want.orchard.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is pacing out the slope above the town where the orchard is to go.
+
+<a id="deck-want-orchard-1"></a>
+
+### deck.want.orchard.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is digging holes for young trees, one at a time.
+
+<a id="deck-want-orchard-2"></a>
+
+### deck.want.orchard.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is watering the young trees and counting which have taken.
+
+<a id="deck-want-roof-0"></a>
+
+### deck.want.roof.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is up a ladder looking at the holes in their roof, and doesn't like what they see.
+
+<a id="deck-want-roof-1"></a>
+
+### deck.want.roof.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} has timbers stacked against the wall, and nobody to help lift them.
+
+<a id="deck-want-roof-2"></a>
+
+### deck.want.roof.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is laying the last of the slates and running short of daylight.
+
+<a id="deck-want-school-0"></a>
+
+### deck.want.school.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is asking everyone in {town} whether they would send a child to a school.
+
+<a id="deck-want-school-1"></a>
+
+### deck.want.school.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is sweeping out the room they found for the school.
+
+<a id="deck-want-school-2"></a>
+
+### deck.want.school.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is waiting for the new teacher, who is late.
+
+<a id="deck-want-shop-0"></a>
+
+### deck.want.shop.0
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is looking at an empty front room and seeing a shop in it.
+
+<a id="deck-want-shop-1"></a>
+
+### deck.want.shop.1
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is putting up shelves in the new shop.
+
+<a id="deck-want-shop-2"></a>
+
+### deck.want.shop.2
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is stocking the shop and wondering what will sell.
 
 <a id="destiny-after"></a>
 
@@ -3788,6 +7709,14 @@ Since v50. Pack **match** (`packs/text/match-v50.json`).
 
 - **options**: {who} shakes their head. "That's past now. Things have moved on since."
 
+<a id="meet-found"></a>
+
+### meet.found
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go and find {who}.
+
 <a id="mend"></a>
 
 ### mend
@@ -4540,6 +8469,14 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: Nothing here is fighting you.
 
+<a id="onward-delve"></a>
+
+### onward.delve
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You go on past {n} empty passages to where there is something.
+
 <a id="onward-offer"></a>
 
 ### onward.offer
@@ -5196,6 +9133,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {spouse} wants a share in the new mill for the household. {ally} holds the other shares; win their word, then put it to the square here.
 
+<a id="scene-home-listen-more"></a>
+
+### scene.home.listen.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {spouse} tells you who came by and what they wanted. You laugh at the same things., {spouse} has news of the neighbours, and you hear all of it.
+
 <a id="scene-home-listen-plots"></a>
 
 ### scene.home.listen.plots
@@ -5220,6 +9165,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {spouse} says the neighbours are well enough, and nobody needs anything this week.
 
+<a id="scene-home-quiet-more"></a>
+
+### scene.home.quiet.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {spouse} says it has been a quiet week, which suits them., {spouse} says the neighbours are getting on without help, for once.
+
 <a id="scene-home-sit"></a>
 
 ### scene.home.sit
@@ -5227,6 +9180,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: You sit with {spouse} until the fire burns low. Neither of you says much; neither of you needs to.
+
+<a id="scene-home-sit-more"></a>
+
+### scene.home.sit.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You sit by the fire with {spouse} and talk of nothing. It is the best part of the day., {spouse} rests their head on your shoulder, and the house is quiet., You and {spouse} sit on the step and watch the street go by.
 
 <a id="scene-quarrel-ask"></a>
 
@@ -5292,6 +9253,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: You answer {who} in front of the square. They have no reply, and the people listening think better of you.
 
+<a id="scene-rival-answered-more"></a>
+
+### scene.rival.answered.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You answer {who} again, and this time the square laughs with you., {who} tries the same talk, and you have the answer ready.
+
 <a id="scene-rival-any"></a>
 
 ### scene.rival.any
@@ -5308,6 +9277,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {who} stands before the square's works, saying yours lack a master's hand.
 
+<a id="scene-rival-artistry-more"></a>
+
+### scene.rival.artistry.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the square again, saying the same things louder., {who} catches you in the square with a new story about you.
+
 <a id="scene-rival-ask"></a>
 
 ### scene.rival.ask
@@ -5323,6 +9300,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {who} is in the square, telling anyone who listens that you are never at home.
+
+<a id="scene-rival-lineage-more"></a>
+
+### scene.rival.lineage.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the square again, saying the same things louder., {who} catches you in the square with a new story about you.
 
 <a id="scene-rival-outdo-any"></a>
 
@@ -5388,6 +9373,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {who} is holding forth in the square about who deserves the court's ear, and it isn't you.
 
+<a id="scene-rival-power-more"></a>
+
+### scene.rival.power.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the square again, saying the same things louder., {who} catches you in the square with a new story about you.
+
 <a id="scene-rival-renown"></a>
 
 ### scene.rival.renown
@@ -5395,6 +9388,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {who} is in the square, telling your deeds as if they were their own.
+
+<a id="scene-rival-renown-more"></a>
+
+### scene.rival.renown.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the square again, saying the same things louder., {who} catches you in the square with a new story about you.
 
 <a id="scene-rival-shrugged"></a>
 
@@ -5404,6 +9405,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: You let {who} talk. It's only talk.
 
+<a id="scene-rival-shrugged-more"></a>
+
+### scene.rival.shrugged.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You let {who} talk again. Fewer people stop to listen this time., {who} runs out of things to say before you run out of patience.
+
 <a id="scene-rival-skill"></a>
 
 ### scene.rival.skill
@@ -5412,6 +9421,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {who} is showing off their work in the square, and saying nobody round here could do better.
 
+<a id="scene-rival-skill-more"></a>
+
+### scene.rival.skill.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the square again, saying the same things louder., {who} catches you in the square with a new story about you.
+
 <a id="scene-rival-wealth"></a>
 
 ### scene.rival.wealth
@@ -5419,6 +9436,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: {who} is in the square, boasting of a deal that should have been yours.
+
+<a id="scene-rival-wealth-more"></a>
+
+### scene.rival.wealth.more
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} is in the square again, saying the same things louder., {who} catches you in the square with a new story about you.
 
 <a id="scene-rivaljob"></a>
 
@@ -5651,6 +9676,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: You tell {spouse} everything, from {ally}'s door to the square. They hold you a long time.
+
+<a id="scene-want-tomorrow"></a>
+
+### scene.want.tomorrow
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: That waits for another day. {spouse} will be glad to see you home tonight.
 
 <a id="scene-want-trade"></a>
 
@@ -6283,6 +10316,222 @@ Since v25. Pack **core** (`packs/text/aim-v25.json`).
 Since v29. Pack **core** (`packs/text/signs-v29.json`).
 
 - **options**: Careful: the floor {dir} looks disturbed, as if something were set there., Careful: there are scuff marks and a glint of wire {dir}., Careful: something {dir} looks wrong. Go in slowly, or go another way.
+
+<a id="trav-lame"></a>
+
+### trav.lame
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}, a {it}, is stopped by the road with a beast gone lame and a load too heavy to carry alone.
+
+<a id="trav-lame-ask"></a>
+
+### trav.lame.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could help them shift the load (choose help), or go on your way ({cmd}).
+
+<a id="trav-lame-help"></a>
+
+### trav.lame.help
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Between you, you get the load onto your backs and the beast to the next good ground. {who} presses two coin on you.
+
+<a id="trav-lost"></a>
+
+### trav.lost
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}, a {it}, has lost the road and asks you the way.
+
+<a id="trav-lost-ask"></a>
+
+### trav.lost.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could set them right (choose tell), or go on your way ({cmd}).
+
+<a id="trav-lost-tell"></a>
+
+### trav.lost.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell {who} the way, and draw it in the dust for good measure.
+
+<a id="trav-news"></a>
+
+### trav.news
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}, a {it}, falls into step beside you, full of news from up the road.
+
+<a id="trav-news-ask"></a>
+
+### trav.news.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could listen a while (choose listen), or go on your way ({cmd}).
+
+<a id="trav-news-listen"></a>
+
+### trav.news.listen
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You walk and listen. {who} knows a great deal about the country round about.
+
+<a id="trav-nodrink"></a>
+
+### trav.nodrink
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You have nothing to drink to give.
+
+<a id="trav-on"></a>
+
+### trav.on
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could go on your way: {cmd}.
+
+<a id="trav-poor"></a>
+
+### trav.poor
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You haven't two coin to give.
+
+<a id="trav-robbed"></a>
+
+### trav.robbed
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}, a {it}, sits by the road with empty hands. Robbers took everything they had.
+
+<a id="trav-robbed-ask"></a>
+
+### trav.robbed.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could give them two coin to get home on (choose give), or go on your way ({cmd}).
+
+<a id="trav-robbed-give"></a>
+
+### trav.robbed.give
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You give {who} two coin. It is little enough, but they will get home on it.
+
+<a id="trav-thirst"></a>
+
+### trav.thirst
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who}, a {it}, sits by the road with an empty water skin.
+
+<a id="trav-thirst-ask"></a>
+
+### trav.thirst.ask
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could help them (choose share, or choose tell where water is), or go on your way ({cmd}).
+
+<a id="trav-thirst-share"></a>
+
+### trav.thirst.share
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You give {who} your {drink}. They drink it down and thank you twice.
+
+<a id="trav-thirst-tell"></a>
+
+### trav.thirst.tell
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You tell {who} where the nearest water is. They set off at once.
+
+<a id="trav-told"></a>
+
+### trav.told
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {who} tells you of {place}, which you hadn't heard of.
+
+<a id="trip-beast"></a>
+
+### trip.beast
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: {it} is in the {dir}, beside the way, and hasn't seen you yet.
+
+<a id="trip-beast-choice"></a>
+
+### trip.beast.choice
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You could leave it be and keep on to {place} (choose leave), or hunt the {it}, {dir} of here (choose hunt).
+
+<a id="trip-beast-leave"></a>
+
+### trip.beast.leave
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Better to leave the {it} be and keep on to {place} (choose leave).
+
+<a id="trip-beast-left"></a>
+
+### trip.beast.left
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: You leave the {it} be and keep to the way.
+
+<a id="trip-beast-still"></a>
+
+### trip.beast.still
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: The {it} is still beside the way. You could leave it be and go on (choose leave).
+
+<a id="visit-collect-wait"></a>
+
+### visit.collect.wait
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: Word that you are back in {here} will reach {who} soon enough. You could wait for them to come to you., {who} will hear you are in {here}; they can come to you here.
+
+<a id="visit-wait"></a>
+
+### visit.wait
+
+Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
+
+- **options**: People in {here} know you now. You could wait a while and see who comes looking for you., Word of you gets round {here}. If you wait, someone may come with news or a favour to ask., You could wait here in {here}; the town's people come and go, and some of them come to you.
 
 <a id="walk-ahead"></a>
 

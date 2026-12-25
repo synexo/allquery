@@ -20,12 +20,16 @@ import type { Line } from './systems.js';
 import { fill } from './text.js';
 import { limits } from './life.js';
 import { guideSteps } from './guide.js';
-import { acceptable, curationPool, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
+import { acceptable, curationPool, failed, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
 
 /** Version 51: the curator. */
 export const CURATE_V = 51;
 /** At most this many taps on the turn's line. */
 export const TAPS = 3;
+/** Phase 3b: beside something to do here, a second thing to do here before a walk away. */
+const HERE_V = 51;
+/** Phase 3: beside a scene's answers, the best thing with at least this stake the turn would offer. */
+export const BESIDE_V = 51, BESIDE = 60;
 /** An alternative must bring at least this much (filler below it is never the second option). */
 export const REAL = 20;
 /** Another way to go is an alternative only with a purpose of its own (a town of the home country or better). */
@@ -65,7 +69,8 @@ export function stake(c: GameContext, o: Offer): number {
   if (USEFUL.has(v)) return 45 + keep;
   if (v === 'wares' || v === 'unload' || v === 'load' || v === 'ride' || v === 'mount') return 40 + keep;
   if (v === 'rest' || v === 'sleep') return (hurt(c) ? 50 : 22) + keep;
-  if (v === 'wait') return o.keep ? 75 : 10;
+  // (phase 3b: waiting for someone to come comes after a day's work, before a walk away)
+  if (v === 'wait') return o.about === 'visit' && c.version >= HERE_V ? 65 : o.keep ? 75 : 10;
   if (v === 'travel') {
     const a = o.about ?? '';
     if (/^(?:quest|job)/.test(a) || /trouble|job|hand|owed/.test(o.say ?? '')) return 60 + keep;
@@ -179,7 +184,12 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     // (a lesser thing to do here, like a closer look, is still a choice beside a step: before any lesson in a command)
     // (never beside a tip: a closer look named in a tip's sentence reads as the tip's own example)
     const lesser = (o: Offer) => !danger && c.version >= ONCE_V && main.t !== 'hint' && !/^(?:go|travel to) /.test(o.cmd) && stake(c, o) >= LESSER && shownLately(c, o.cmd) < ALT_SHOWN && (others.includes(o) || acceptable(c, o));
-    const alt = alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
+    // (phase 3: something to do here before a way to go elsewhere, when the turn's own offer is already a way to go)
+    const moves = (o: Offer) => /^(?:go|travel to|press on) /.test(o.cmd + ' ');
+    const stay = c.version >= STAY_V && main.opts!.some((m) => moves({ cmd: m })) ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
+    // (phase 3b: likewise beside something to do here, a second thing to do here comes before a walk away, when there is one)
+    const here = !stay && c.version >= HERE_V ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
+    const alt = stay ?? here ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
       ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
     // answer may shape the next choice)
@@ -192,21 +202,52 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
       noteAlt(c, alt.cmd);
     }
   }
+  // (phase 3: a scene's answers are one choice; something with stakes the turn would have offered is still beside it,
+  // a scene never takes away a buy, a sale or a job's next step)
+  if (c.version >= BESIDE_V && !foe && mode !== 'danger' && main.opts!.length && main.opts!.every((o) => /^choose /.test(o))) {
+    // (not a word with the one the scene is with: answering it is that)
+    const here = c.actorHere()?.name.split(/[ ,]/)[0]!.toLowerCase();
+    const alt = alternatives().find((o) => stake(c, o) >= BESIDE && !/^(?:go|travel to|press on|choose) /.test(o.cmd + ' ') && !(here && /^(?:talk to|ask) /.test(o.cmd) && o.cmd.includes(here)) && (others.includes(o) || acceptable(c, o)));
+    // (three taps at most: the scene's last answer is still in its words, and can be typed)
+    if (alt) { main.opts = [...main.opts!.slice(0, TAPS - 1), alt.cmd]; if (typeof main.s === 'string') main.s = joinOr(c, main.s, [alt]); }
+  }
   // phase 2: a step that isn't part of a decision is a run of steps in one tap (press on), not a turn a room
   const lead = main.opts?.[0], m = lead && /^go (north|south|east|west|up|down)$/.exec(lead);
   // (a system's way shown is a step like any; never in a danger, a fight, a tip, or a choice at a creature in the way)
-  const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around/.test(main.s);
+  const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around the /.test(main.s);
   // (nor the advisor's answer to a word it didn't know: that step is what the player meant to type)
-  stepLine = m && !probe && mode !== 'danger' && mode !== 'tip' && !(mode === 'lines' && !last) && !foe && !choice && c.version >= ONWARD_V ? main : null;
+  // (below ground, from phase 3, any lone step on a level is a delve: the passages are the way, not a choice)
+  const below = c.version >= DELVE_STEP_V && c.pos()[2] < 0 && !!m && /^go (north|south|east|west)$/.test(lead!);
+  stepLine = m && !probe && mode !== 'danger' && !foe && !choice && c.version >= ONWARD_V && (below || mode !== 'tip' && !(mode === 'lines' && !last)) ? main : null;
+  // (and where it leads, when the offer knows: pressing on keeps on toward it, not toward whatever a later turn would offer)
+  stepAt = stepLine && first && first.cmd === lead ? first.at : undefined;
+  stepWho = stepLine && first && first.cmd === lead && first.about?.startsWith('person:') ? first.to : undefined;
+  // (a step a system's line or a hook gave has a purpose of its own: pressing on keeps to it, below ground too)
+  stepLed = !!stepLine && (mode === 'lines' || mode === 'hook' || mode === 'direct');
 }
-let stepLine: Line | null = null;
+let stepWho: string | undefined;
+let stepLine: Line | null = null, stepAt: [number, number] | undefined, stepLed = false;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
  * still named in its words ("press on (west first)"). */
 export function pressOn(c: GameContext): void {
-  const main = stepLine;
-  stepLine = null;
+  const main = stepLine, at = stepAt, who = stepWho, led = stepLed;
+  stepLine = null; stepAt = undefined; stepWho = undefined;
+  // (phase 3: a step toward someone in this town is calling on them: the walk there and the word with them, in one tap)
+  if (main && who && c.version >= MEET_V && main.opts?.[0] && /^go /.test(main.opts[0]) && c.world.room(...c.pos()).settlement) {
+    const cmd = 'call on ' + who.split(/[ ,]/)[0]!.toLowerCase();
+    if (parsesNow(c, cmd) && !failed(c, cmd)) {
+      const step = main.opts[0];
+      main.opts = [cmd, ...main.opts.slice(1).filter((o) => o !== cmd)];
+      if (typeof main.s === 'string') { const said = main.s.replace(new RegExp('(try:? )' + step + '\\b(?: \\([^)]*\\))?'), '$1' + cmd); main.s = said !== main.s ? said : main.s.replace(/\s*$/, '') + ' You could ' + cmd + '.'; }
+      return;
+    }
+  }
   const m = main?.opts?.[0] && /^go (north|south|east|west|up|down)$/.exec(main.opts[0]);
-  if (!main || !m || !parsesNow(c, 'press on')) return;
+  if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on') && !(c.version >= DELVE_STEP_V && c.pos()[2] < 0)) return;
+  // (the step itself and where it leads, kept for the tap: the turn that offered it can't be worked out again exactly)
+  // (below ground, a step offered toward the way out keeps to it: the delve then goes up, not on to the next thing)
+  const up = c.pos()[2] < 0 && typeof main.s === 'string' && /toward the way (?:out|up)|back toward daylight|the way up/.test(main.s);
+  (c.player as { onward?: Onward }).onward = { dir: m[1]!, from: c.key(), turn: c.player.turn ?? 0, ...(at ? { at } : {}), ...(up ? { up } : {}), ...(led ? { led } : {}) };
   main.opts = ['press on', ...main.opts!.slice(1).filter((o) => o !== 'press on')];
   if (typeof main.s === 'string') {
     const said = main.s.replace(new RegExp('(try:? )go ' + m[1] + '\\b'), '$1press on (' + m[1] + ' first)');
@@ -214,6 +255,8 @@ export function pressOn(c: GameContext): void {
   }
 }
 
+/** The step pressing on was offered with (systems/onward.ts). */
+export interface Onward { dir: string; from: string; turn: number; at?: [number, number]; up?: boolean; led?: boolean }
 /** A line with alternatives added: into its own "Or you could" when it has one, else as a sentence of their own. */
 function joinOr(c: GameContext, s: string, alts: Offer[]): string {
   s = s.replace(/\s*$/, '');
@@ -248,6 +291,12 @@ export const ONCE_V = 51, TEACH_TIMES = 2, LESSER = 12;
 export const ALWAYS_V = 51;
 /** Phase 2: a lone step is offered as pressing on (systems/onward.ts). */
 export const ONWARD_V = 51;
+/** Phase 3: beside a way to go, the second tap is something to do here first, when there is one. */
+export const STAY_V = 51;
+/** Phase 3: below ground, every lone step along a level is pressing on (a delve, systems/onward.ts). */
+export const DELVE_STEP_V = 51;
+/** Phase 3: a step toward someone in this town is calling on them (systems/onward.ts). */
+export const MEET_V = 51;
 /** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
 function teach(c: GameContext, taps: string[]): Offer | undefined {
   const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };

@@ -131,6 +131,8 @@ describe('version 46: the way back to the one courted, in legs (#198)', () => {
     const cell = st.cells.map((k) => k.split(',').map(Number) as [number, number]).find(([cx, cy]) => { const a = c.world.room(cx, cy, 0).actor; return a?.person && (a.age ?? 18) >= 18; })!;
     const a = c.world.room(cell[0], cell[1], 0).actor!;
     h.wooed = { [a.id]: { days: 1, last: day(c), at: cell[0] + ',' + cell[1] + ',0' } };
+    // (with no home country of towns: from version 51, with one, the one courted comes to find you instead)
+    delete (c.player as { circuit?: unknown }).circuit;
     expect(walkHooks.flatMap((w) => w(c)).some((w) => w.name === st.name)).toBe(true);
     c.player.pos = [cell[0] + COURT_NEAR + 6, cell[1], 0];
     const o = offerFor(c, 'lineage');

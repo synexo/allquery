@@ -223,13 +223,13 @@ describe('version 51: destinies as acts', () => {
     expect(lessons.length).toBeGreaterThanOrEqual(3);
     const c = (game as unknown as { ctx: GameContext }).ctx;
     const o = roamHooks.map((h) => h(c)).find(Boolean);
-    if (o) expect(o.say).toMatch(/hasn't seen you today|has work that wants doing/);
+    if (o) expect(o.say).toMatch(/hasn't seen you today|has work that wants doing|There is news of/);
   });
   it('a lone step is pressing on, which walks on in one tap until there is something to do', () => {
     const { game } = newGame('playtest');
     const c = (game as unknown as { ctx: GameContext }).ctx;
     let cmd = 'look', pressed = 0, far = 0;
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 300 && far <= 1; i++) {
       const before = c.pos();
       const r = game.command(cmd);
       if (cmd === 'press on') { pressed++; expect(String((r.lines as Line[])[0]?.s)).toMatch(/^You press on|^There is nowhere/); far = Math.max(far, Math.abs(c.pos()[0] - before[0]) + Math.abs(c.pos()[1] - before[1])); }

@@ -133,6 +133,9 @@ const climb = (s: BotState): string => {
   if (short$) { m.coin = String(Math.min(coin, Number(short$[1]) - 1)); m.broke = String(n); }
   // danger first: step back out of a hazard zone the way you came
   const back: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
+  // (the game's own way out first: it knows where the hazard ends, and going back can be more of it)
+  const out = s.hazards?.some((h) => text.includes(h)) && /will kill you if you stay\. You could try: go (north|south|east|west|up|down), out/.exec(text);
+  if (out) { const d = out[1]!.charAt(0); m.wander = '10'; m.wdir = d; m.flee = '1'; return 'go ' + out[1]; }
   if (s.hazards?.some((h) => text.includes(h)) && m.prev && back[m.prev] && s.exits.includes(back[m.prev]!)) { m.wander = '10'; m.wdir = back[m.prev]!; m.flee = '1'; return 'go ' + back[m.prev]; }
   // something moving close by in a dark cave, with no light to see it: climb back out before it strikes
   if (/too dark to make anything out/.test(low) && /something moves in the dark/.test(low) && s.exits.includes('up')) { m.flee = '1'; return 'go up'; }
