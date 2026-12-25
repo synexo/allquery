@@ -2328,6 +2328,12 @@
       "options": [
         "You go and find {who}."
       ]
+    },
+    {
+      "id": "circuit.dwell",
+      "options": [
+        "You haven't seen {who} of {town} today."
+      ]
     }
   ]
 }

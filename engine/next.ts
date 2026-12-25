@@ -915,11 +915,12 @@ function towardSomewhere(c: GameContext): Offer | null {
   // (sights with no one there come after a town with people, and before wandering)
   // version 51: a place too far for one journey isn't stepped toward room by room (round 30's tappers spent a third of
   // their turns so); a town of the home country is travelled to instead, and only somewhere near is stepped to
-  if (c.version >= NEAR_STEP_V && (middle(c) || c.version >= DWELL_V && sightHooks.length > 0 && !sightHooks.every((h) => h(c)))) {
+  if (c.version >= NEAR_STEP_V && (middle(c) || c.version >= DWELL_V && idleHooks.some((h) => !!h(c)))) {
     const roam = (): Offer | null => { for (const h of roamHooks) { const o = h(c); if (o && acceptable(c, o)) return o; } return null; };
     // (phase 3: a town of the home country where something waits comes before any sight; a sight is scenery, not a reason)
     if (c.version >= DWELL_V) {
-      const sights = !sightHooks.some((h) => !h(c));
+      // (sights are filler only when the home country has nothing at all: never in the middle game of tap play)
+      const sights = !idleHooks.some((h) => !!h(c)) && !sightHooks.some((h) => !h(c));
       return roam() ?? people() ?? (sights ? scan(true, true) ?? scan(false, true) ?? scan(true, false, STEP_NEAR) ?? scan(false, false, STEP_NEAR) : idleHooks.map((h) => h(c)).find((o) => o && acceptable(c, o)) ?? null);
     }
     return scan(true, true) ?? people() ?? scan(false, true) ?? roam() ?? scan(true, false, STEP_NEAR) ?? scan(false, false, STEP_NEAR);

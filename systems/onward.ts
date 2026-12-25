@@ -78,10 +78,13 @@ function delvePath(c: GameContext): string[] | null {
   return path;
 }
 
+const fresh0 = (c: GameContext) => { const o = (c.player as { onward?: Onward }).onward; return !!o && o.from === c.key() && (c.player.turn ?? 0) - o.turn <= 1; };
 function onward(c: GameContext): Line[] {
   if (c.version < ONWARD_V) return [{ t: 'text', s: 'Go one way at a time.' }];
   // (below ground, from version 51's third phase: the way to the next room that holds something, in one go)
-  const delve = c.version >= DELVE_V && c.pos()[2] < 0 ? delvePath(c) : null;
+  // (a way up or down offered is taken as it is: the delve is along a level)
+  const stairs = fresh0(c) && /^(?:up|down)$/.test((c.player as { onward?: Onward }).onward!.dir);
+  const delve = c.version >= DELVE_V && c.pos()[2] < 0 && !stairs ? delvePath(c) : null;
   const went: string[] = [], seen = new Set([c.key()]), happened: Line[] = [];
   // the step the tap was offered with, and where it leads (engine/curator.ts keeps them)
   const o = (c.player as { onward?: Onward }).onward;

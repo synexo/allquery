@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { placeHooks, timelessTurn } from '../engine/game.js';
-import { idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
+import { idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -292,6 +292,30 @@ towardHooks.push((c) => toWork(c) ?? nextTown(c) ?? (quiet(c) ? null : wayBack(c
 insideHooks.push((c, x, y) => inCircuit(c, x, y, SIGHT_RIM) || quiet(c));
 poolHooks.push((c) => [castHere(c), toWork(c), nextTown(c), wayBack(c)]);
 placeHooks.push((c) => (circuitOf(c)?.towns ?? []).map((t) => ({ name: t.name, at: t.x + ',' + t.y + ',0' })));
+/** Phase 3: in a town of the home country, its people are seen before the next journey: someone of the cast who lives
+ * here and is in, not spoken with today, is called on (the walk to them and a word, in one tap). Reads only. */
+function dwell(c: GameContext): Offer | null {
+  const C = circuitOf(c), [x, y, z] = c.pos();
+  if (!C || z !== 0 || c.lightHere() === 'dark' || c.phase() === 'night') return null;
+  const t = townAt(C, c, x, y);
+  if (!t) return null;
+  const today = Math.floor(worldDay(c.clock.now()));
+  let best: { a: Actor; d: number } | null = null;
+  for (const id of C.cast) {
+    const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
+    if (townAt(C, c, at[0], at[1])?.id !== t.id || (C.met?.[id] ?? -1) === today) continue;
+    const rm = c.world.room(at[0], at[1], 0), a = rm.actor;
+    if (!a || a.id !== id || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+    const d = dist(x, y, at[0], at[1]);
+    if (!best || d < best.d) best = { a, d };
+  }
+  if (!best) return null;
+  const who = first(best.a), cmd = (best.d === 0 ? 'talk to ' : 'call on ') + who.toLowerCase();
+  if (!c.parser.parse(cmd).some((p) => !('error' in p))) return null;
+  return { cmd, keep: true, about: 'person:' + best.a.id, say: phrase(c, 'circuit.dwell', { who, town: t.name }) + ' You could try: ' + cmd + '.' };
+}
+readyHooks.push((c) => (c.version >= DWELL_CIRCUIT_V ? dwell(c) : null));
+const DWELL_CIRCUIT_V = 51;
 // phase 3: in a town of the home country, a step is worth it to one of its people or to someone with work
 meetHooks.push((c, a) => { const C = circuitOf(c); if (!C) return true; const [x, y] = c.pos(); return !townAt(C, c, x, y) || C.cast.includes(a.id) || !!offeredNeed(c, a); });
 // and sights are filler only when the home country has nothing to offer, or out past it
