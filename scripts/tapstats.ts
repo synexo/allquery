@@ -25,7 +25,7 @@ for (const job of playtestPlan().filter((j) => !only || only.split(',').includes
   const pairs = new Map<string, number>();
   let chosen = 0, repeats = 0;
   for (let i = 1; i < lines.length; i++) {
-    if (!/^choose /.test(lines[i]!.cmd) || /^You leave the /.test(lines[i]!.out[0] ?? '')) continue;
+    if (!/^choose /.test(lines[i]!.cmd) || /^choose hunt\b/.test(lines[i]!.cmd) || /^You leave the /.test(lines[i]!.out[0] ?? '')) continue;
     chosen++;
     const prev = lines[i - 1]!.out, ask = prev.findIndex((l) => /\(choose /.test(l));
     const setup = ask > 0 ? prev[ask - 1] : prev[0];

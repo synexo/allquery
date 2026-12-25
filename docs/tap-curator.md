@@ -200,6 +200,6 @@ Lessons stand in for a missing second option, always (Joseph). Measure with shor
 3. **The cast.** The home country's people want things that move on while the player is away and remember what the player
    did; the rival courts, undercuts, spoils or outbids by destiny; every arrival in the home country has something waiting.
 
-Measured (`npm run tapstats`, 300 turns, three bot seeds per destiny): a scene every 6 to 8 turns, none twice alike; 97 to
-100% of arrivals with something waiting; moving 15 to 28% of turns (was 44 to 50%). The rest of the moving share is trips
+Measured (`npm run tapstats`, 300 turns, three bot seeds per destiny): a scene every 7 to 10 turns, none twice alike; 99 to
+100% of arrivals with something waiting; moving 13 to 23% of turns (was 44 to 50%). The rest of the moving share is trips
 between the home country's towns, each already one tap: what is left is how much there is to do on arriving, not the way.

@@ -217,13 +217,15 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   // (and where it leads, when the offer knows: pressing on keeps on toward it, not toward whatever a later turn would offer)
   stepAt = stepLine && first && first.cmd === lead ? first.at : undefined;
   stepWho = stepLine && first && first.cmd === lead && first.about?.startsWith('person:') ? first.to : undefined;
+  // (a step a system's line or a hook gave has a purpose of its own: pressing on keeps to it, below ground too)
+  stepLed = !!stepLine && (mode === 'lines' || mode === 'hook' || mode === 'direct');
 }
 let stepWho: string | undefined;
-let stepLine: Line | null = null, stepAt: [number, number] | undefined;
+let stepLine: Line | null = null, stepAt: [number, number] | undefined, stepLed = false;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
  * still named in its words ("press on (west first)"). */
 export function pressOn(c: GameContext): void {
-  const main = stepLine, at = stepAt, who = stepWho;
+  const main = stepLine, at = stepAt, who = stepWho, led = stepLed;
   stepLine = null; stepAt = undefined; stepWho = undefined;
   // (phase 3: a step toward someone in this town is calling on them: the walk there and the word with them, in one tap)
   if (main && who && c.version >= MEET_V && main.opts?.[0] && /^go /.test(main.opts[0]) && c.world.room(...c.pos()).settlement) {
@@ -238,7 +240,9 @@ export function pressOn(c: GameContext): void {
   const m = main?.opts?.[0] && /^go (north|south|east|west|up|down)$/.exec(main.opts[0]);
   if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on') && !(c.version >= DELVE_STEP_V && c.pos()[2] < 0)) return;
   // (the step itself and where it leads, kept for the tap: the turn that offered it can't be worked out again exactly)
-  (c.player as { onward?: Onward }).onward = { dir: m[1]!, from: c.key(), turn: c.player.turn ?? 0, ...(at ? { at } : {}) };
+  // (below ground, a step offered toward the way out keeps to it: the delve then goes up, not on to the next thing)
+  const up = c.pos()[2] < 0 && typeof main.s === 'string' && /toward the way (?:out|up)|back toward daylight|the way up/.test(main.s);
+  (c.player as { onward?: Onward }).onward = { dir: m[1]!, from: c.key(), turn: c.player.turn ?? 0, ...(at ? { at } : {}), ...(up ? { up } : {}), ...(led ? { led } : {}) };
   main.opts = ['press on', ...main.opts!.slice(1).filter((o) => o !== 'press on')];
   if (typeof main.s === 'string') {
     const said = main.s.replace(new RegExp('(try:? )go ' + m[1] + '\\b'), '$1press on (' + m[1] + ' first)');
@@ -247,7 +251,7 @@ export function pressOn(c: GameContext): void {
 }
 
 /** The step pressing on was offered with (systems/onward.ts). */
-export interface Onward { dir: string; from: string; turn: number; at?: [number, number] }
+export interface Onward { dir: string; from: string; turn: number; at?: [number, number]; up?: boolean; led?: boolean }
 /** A line with alternatives added: into its own "Or you could" when it has one, else as a sentence of their own. */
 function joinOr(c: GameContext, s: string, alts: Offer[]): string {
   s = s.replace(/\s*$/, '');

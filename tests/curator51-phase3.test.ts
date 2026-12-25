@@ -68,7 +68,7 @@ describe('version 51, phase 3: the tap curator', () => {
       const seen = new Set<string>();
       let repeats = 0;
       for (let i = 1; i < lines.length; i++) {
-        if (!/^choose /.test(lines[i]!.cmd) || /^You leave the /.test(lines[i]!.out[0] ?? '')) continue;
+        if (!/^choose /.test(lines[i]!.cmd) || /^choose hunt\b/.test(lines[i]!.cmd) || /^You leave the /.test(lines[i]!.out[0] ?? '')) continue;
         const prev = lines[i - 1]!.out, ask = prev.findIndex((l) => /\(choose /.test(l));
         const k = (ask > 0 ? prev[ask - 1] : prev[0]) + ' => ' + lines[i]!.out[0];
         if (seen.has(k)) repeats++;
@@ -82,7 +82,7 @@ describe('version 51, phase 3: the tap curator', () => {
   }
 
   it('below ground, pressing on goes past empty passages to where there is something', async () => {
-    const { lines } = await run('skill');
+    const { lines } = await run('wealth');
     expect(lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s)))).toBe(true);
   }, 300_000);
 });

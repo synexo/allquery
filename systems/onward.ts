@@ -15,7 +15,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import { coreSystem } from './core.js';
 import { backHome } from './quests.js';
-import { foeHere, noteDone, offerNext, unsafe, untouched, TRAIL } from '../engine/next.js';
+import { foeHere, noteDone, offerNext, shutWay, unsafe, untouched, TRAIL } from '../engine/next.js';
 import { worth } from '../engine/economy.js';
 import { probing, ONWARD_V, type Onward } from '../engine/curator.js';
 import { routeStep } from '../engine/route.js';
@@ -54,7 +54,8 @@ function delvePath(c: GameContext): string[] | null {
   const jobs = (c.player.quests ?? []).filter((q) => q.state === 'open' && q.target);
   const deeper = jobs.find((q) => Number(q.target!.split(',')[2]) < z0);
   const here = jobs.find((q) => Number(q.target!.split(',')[2]) === z0)?.target;
-  const homeward = (c.player.quests ?? []).some((q) => q.state === 'open' && backHome(c, q));
+  const o = (c.player as { onward?: Onward }).onward;
+  const homeward = (c.player.quests ?? []).some((q) => q.state === 'open' && backHome(c, q)) || !!o?.up && o.from === c.key();
   if (homeward && c.world.exits(x0, y0, z0).u?.to && !c.world.exits(x0, y0, z0).u!.blocked) return ['u'];
   const start = c.key(), prev = new Map<string, [string, string]>([[start, ['', '']]]), q: [number, number, number][] = [c.pos()];
   const seen = c.player.seen;
@@ -67,7 +68,7 @@ function delvePath(c: GameContext): string[] | null {
     const ex = c.world.exits(...k);
     for (const d of ['n', 's', 'e', 'w']) {
       const to = ex[d]?.to;
-      if (!to || ex[d]!.blocked || to[2] !== z0 || prev.has(to.join(','))) continue;
+      if (!to || ex[d]!.blocked || to[2] !== z0 || prev.has(to.join(',')) || i === 0 && shutWay(c, d)) continue;
       if (c.player.signs?.[to.join(',')] || unsafe(c, to as [number, number, number])) continue;
       prev.set(to.join(','), [key, d]); q.push(to as [number, number, number]);
     }
@@ -88,7 +89,8 @@ function onward(c: GameContext): Line[] {
   // (below ground, from version 51's third phase: the way to the next room that holds something, in one go)
   // (a way up or down offered is taken as it is: the delve is along a level)
   const stairs = fresh0(c) && /^(?:up|down)$/.test((c.player as { onward?: Onward }).onward!.dir);
-  const delve = c.version >= DELVE_V && c.pos()[2] < 0 && !stairs ? delvePath(c) : null;
+  const led0 = fresh0(c) && !!(c.player as { onward?: Onward }).onward!.led && !(c.player as { onward?: Onward }).onward!.up;
+  const delve = c.version >= DELVE_V && c.pos()[2] < 0 && !stairs && !led0 ? delvePath(c) : null;
   const went: string[] = [], seen = new Set([c.key()]), happened: Line[] = [];
   // the step the tap was offered with, and where it leads (engine/curator.ts keeps them)
   const o = (c.player as { onward?: Onward }).onward;

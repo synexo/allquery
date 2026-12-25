@@ -43,8 +43,10 @@ Closes nothing by number: the tap curator (docs/tap-curator.md), one holistic ch
     tale or stands against the player, by destiny.
   - Fold-ins: a step of the spouse's want tried today and not won waits for tomorrow, and says so; a trouble below that
     turned the player back is set aside for good, not offered again.
-  - Measured with `npm run tapstats` (300 turns, three bot seeds, six destinies): a scene every 6 to 8 turns, none twice
-    alike, something waiting on 97 to 100% of arrivals in the home country; turns spent moving are 15 to 28% (from 44 to
+  - Measured with `npm run tapstats` (300 turns, three bot seeds, six destinies): a scene every 7 to 10 turns, none twice
+    alike, something waiting on 99 to 100% of arrivals in the home country; turns spent moving are 13 to 23% (from 44 to
     50%), short of the 15% aimed for.
   - The server's adventurer steps out of a hazard the way the game says leads out, before going back the way it came
     (round trips between two rooms of wild magic killed it four times in one run).
+  - A beast beside the way is hunted with `choose hunt`: the step and the first blow in one tap. A delve keeps to a way a
+    system's line gives (the way to a key, the way out), and never tries again a way that just refused it.
