@@ -278,6 +278,17 @@ const SKIP = new Set(['help', 'hints', 'quit', 'reset', 'seed', 'report', 'carve
 
 const phrase = (c: GameContext, id: string): string | undefined => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
 
+/** Version 51 (Joseph: typed play meets what tap play meets): the verb of the last command done, however it was worded
+ * ("z" and "wait a while" are a wait as much as "wait"). */
+export const PARITY_V = 51;
+export function lastVerb(c: GameContext): string {
+  const raw = (c.player.recent ?? []).slice(-1)[0];
+  if (!raw) return '';
+  const p = c.parser.parse(raw).find((x) => !('error' in x)) as { verb?: string } | undefined;
+  return p?.verb ?? '';
+}
+/** Whether the last command was a plain wait (not a rest, which is a wait word that mends). */
+export const waited = (c: GameContext): boolean => lastVerb(c) === 'wait' && !/^rest\b/.test((c.player.recent ?? []).slice(-1)[0] ?? '');
 /** The commands just typed, newest last (recorded by the game at version 33). */
 export function noteDone(c: GameContext, raw: string): void {
   if (c.version < NEXT_V) return;

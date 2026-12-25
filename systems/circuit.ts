@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { placeHooks, timelessTurn } from '../engine/game.js';
-import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
+import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer, PARITY_V, lastVerb } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -362,7 +362,7 @@ export const circuitSystem: System = {
     if (!C.work || held?.a.id !== C.work[0]) { const w = workInCircuit(c, true); C.work = w ? [w.a.id, t0] : undefined; }
     // a word with one of the cast is remembered for the day
     const a = c.actorHere(), lastCmd = (c.player.recent ?? []).slice(-1)[0] ?? '';
-    if (a && C.cast.includes(a.id) && /^(?:talk|ask|accept|give)\b/.test(lastCmd)) (C.met ??= {})[a.id] = Math.floor(worldDay(c.clock.now()));
+    if (a && C.cast.includes(a.id) && (/^(?:talk|ask|accept|give)\b/.test(lastCmd) || (c.version >= PARITY_V && ['talk', 'ask', 'accept', 'give'].includes(lastVerb(c))))) (C.met ??= {})[a.id] = Math.floor(worldDay(c.clock.now()));
     // a job taken on that leads out of the home country is an expedition, said so once
     const far = (c.player.quests ?? []).find((q) => q.state === 'open' && q.id !== C.expedition?.[1] && (outside(c, q.target) || outside(c, q.home)));
     if (far && (far.since ?? 0) >= (c.player.turn ?? 0) - 1) {

@@ -1661,6 +1661,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Doors**: with the key in hand, a way to the door past something you would likely lose to parks the jobs below
   (`DOOR_GUARD_V` in systems/dungeons.ts), as a guarded key does.
 
+## How the world works (generator v51: visitors who travel, and typed play that meets the same)
+
+- **Visitors travel** (Joseph, Dec 25; `TRAVEL_VISIT_V`, `comingTick` in systems/scenes.ts): a wait in a town of the home
+  country asks someone (`visitorFor`, three a stay, `VISITS_51D`); they set out from where they live, take `ROOM_MINUTES` a
+  room (nobody further than `VISIT_FAR_MIN` is asked), find the player if they are still in the town, stay `STAY_MIN` at
+  most and walk home after the scene. Where they are is world props, so every player and shard sees the same: `away` on the
+  person ({from, back}) keeps them out of their own room, `guest` on a room ({id, from, until}) puts them in it
+  (`actorIn` in engine/game.ts, `GUEST_V`; `awayNow`). Never play a visit with someone who isn't there.
+- **Typed play** (`PARITY_V`, `lastVerb` and `waited` in engine/next.ts): the game can't tell a tap from typing, so a
+  rule that reads what was just done must read the verb, never the tapped words (`recent` holds the words as typed: "z"
+  is a wait). A scene's answer that is a real command counts however it is worded (`sameAct`).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1987,6 +1999,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Tap play, phase 3: journeys that stop once, delves, decks of scenes for every destiny, the cast's wants, arrivals with something waiting (version 51) | `tests/curator51-phase3.test.ts` | you add a deck, a kind of want, an encounter on the way, or change what a trip or a delve does |
 | Tap play, phase 3b: people who come to you in town, job sites, one journey to a job (version 51) | `tests/curator51-visits.test.ts` | you add a visit, a site scene, or change what a wait in town brings |
 | The slips of check 51d: culls counted, visitors of their own town, scenes once a town, home and the found led home first (version 51) | `tests/check51d.test.ts` | you change who visits, how a cull counts, or what an evening or a found person offers |
+| Visitors who travel and are never in two places; typed words that do what taps do (version 51) | `tests/visit51.test.ts` | you change how a visitor comes or goes, or add a rule that reads what the player just did |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

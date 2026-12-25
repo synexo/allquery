@@ -3,7 +3,7 @@
   "pack": "finish-v51",
   "kind": "phrases",
   "since": 51,
-  "description": "Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped.",
+  "description": "Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped. Visitors walk to the player and home again, taking the time the way takes.",
   "entries": [
     {
       "id": "cull.left",
@@ -81,6 +81,56 @@
       "id": "door.guarded.held.wait",
       "options": [
         "The way to the {door} goes past something you would likely lose to. You could try: {cmd}, and see whether it moves on."
+      ]
+    },
+    {
+      "id": "visit.setout",
+      "options": [
+        "Word that you are in {here} reaches {who} in {from}, and they set out to find you. It is {time} on foot.",
+        "{who} hears in {from} that you are in {here}, and starts out on the road. It is {time} on foot."
+      ]
+    },
+    {
+      "id": "visit.setout.near",
+      "options": [
+        "{who} hears you are about in {here}, and leaves what they are doing to come and find you. It is {time} away.",
+        "Someone tells {who} you are in {here}, and they set off to find you. It is {time} away."
+      ]
+    },
+    {
+      "id": "visit.time.moment",
+      "options": [
+        "a few minutes"
+      ]
+    },
+    {
+      "id": "visit.time.short",
+      "options": [
+        "a short walk"
+      ]
+    },
+    {
+      "id": "visit.time.half",
+      "options": [
+        "about half an hour"
+      ]
+    },
+    {
+      "id": "visit.time.hour",
+      "options": [
+        "about an hour"
+      ]
+    },
+    {
+      "id": "visit.time.more",
+      "options": [
+        "more than an hour"
+      ]
+    },
+    {
+      "id": "visit.coming",
+      "options": [
+        "{who} is on the way to find you, and should be here soon."
       ]
     }
   ]
