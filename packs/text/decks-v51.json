@@ -1,0 +1,2068 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "decks-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, phase 3 of the tap curator: the words of every scene deck (set pieces, setbacks, dear ways, scenes that come round, the rival's doings), travellers on the road, the cast's wants and their news.",
+  "entries": [
+    {
+      "id": "deck.piece.lead",
+      "options": [
+        "{who} finds you in the square of {town}."
+      ]
+    },
+    {
+      "id": "deck.pointed",
+      "options": [
+        "You know where to find {them} now."
+      ]
+    },
+    {
+      "id": "deck.learned",
+      "options": [
+        "You know of {place} now."
+      ]
+    },
+    {
+      "id": "deck.elsewhere",
+      "options": [
+        "The keepers of {town2} pay fairly; you know the way."
+      ]
+    },
+    {
+      "id": "deck.poor",
+      "options": [
+        "You haven't the coin for that."
+      ]
+    },
+    {
+      "id": "deck.piece.power.ask",
+      "options": [
+        "You could ask {who} who needs a hand (choose ask), or ask how the court reckons such things (choose court)."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.ask",
+      "options": [
+        "You could ask {who} who wants work done (choose ask), or try your hand at {who}'s bench (choose practise)."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.ask",
+      "options": [
+        "You could ask {who} who needs a hand (choose ask), or ask their advice about the household (choose home)."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.ask",
+      "options": [
+        "You could ask {who} where the paying work is (choose ask), or go over the sums with them (choose count)."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.ask",
+      "options": [
+        "You could ask {who} what the town is talking about (choose ask), or tell them what you have done so far (choose tell)."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.ask",
+      "options": [
+        "You could ask {who} who wants something made (choose ask), or make a study of the square while the light is good (choose sketch)."
+      ]
+    },
+    {
+      "id": "deck.piece.power.name.ask",
+      "options": [
+        "{who} tells you who in the home country needs a hand; the court counts such things."
+      ]
+    },
+    {
+      "id": "deck.piece.power.name.court",
+      "options": [
+        "{who} tells you how the court of {realm} reckons service, and where else people take their troubles."
+      ]
+    },
+    {
+      "id": "deck.piece.power.rise.ask",
+      "options": [
+        "{who} knows of work a ranked hand could take on, and tells you where."
+      ]
+    },
+    {
+      "id": "deck.piece.power.rise.court",
+      "options": [
+        "{who} explains which judgements the towns remember, and names a place you hadn't heard of."
+      ]
+    },
+    {
+      "id": "deck.piece.power.campaign.ask",
+      "options": [
+        "{who} knows a household that would speak for you if you helped them first."
+      ]
+    },
+    {
+      "id": "deck.piece.power.campaign.court",
+      "options": [
+        "{who} tells you which towns {rival} has spoken in, and which they haven't."
+      ]
+    },
+    {
+      "id": "deck.piece.power.seat.ask",
+      "options": [
+        "{who} has a petition for the new ruler already, and tells you whose it is."
+      ]
+    },
+    {
+      "id": "deck.piece.power.seat.court",
+      "options": [
+        "{who} tells you what the last ruler of {realm} was remembered for."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.taken.ask",
+      "options": [
+        "{who} knows someone who pays for a {skill} hand, and tells you where to find them."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.taken.practise",
+      "options": [
+        "You spend an hour with {who}'s tools, and your hands learn something."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.bench.ask",
+      "options": [
+        "{who} knows a job that would test an apprentice of {skill}, and tells you who wants it done."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.bench.practise",
+      "options": [
+        "You work beside {who} a while, and they show you a trick of the trade."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.masterpiece.ask",
+      "options": [
+        "{who} names someone who wants a piece only a near-master could make."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.masterpiece.practise",
+      "options": [
+        "{who} watches you work and says nothing, which from them is high praise."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.courtship.ask",
+      "options": [
+        "{who} says the way to be thought well of is to be useful, and tells you who needs a hand."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.courtship.home",
+      "options": [
+        "{who} tells you what {courted} likes, and you find a reason to pass that way."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.household.ask",
+      "options": [
+        "{who} says a household is known by its help to the neighbours, and names one who needs it."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.household.home",
+      "options": [
+        "You buy a small thing for {spouse} on {who}'s advice. It will be a good evening."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.heir.ask",
+      "options": [
+        "{who} says a child learns by watching, and tells you who could use a hand."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.heir.home",
+      "options": [
+        "{who} tells you how their own heir was chosen, and you think of yours."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.roof.ask",
+      "options": [
+        "{who} knows someone who pays well for work, and tells you where."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.roof.count",
+      "options": [
+        "{who} goes over what houses fetch in {town} with you, and you learn how to haggle."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.road.ask",
+      "options": [
+        "{who} knows a job that pays enough for feed and harness, and tells you who offers it."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.road.count",
+      "options": [
+        "{who} tells you what stables charge, and how to talk them down."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.fortune.ask",
+      "options": [
+        "{who} knows who in the home country has the best-paid work this season."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.fortune.count",
+      "options": [
+        "You and {who} reckon up what a caravan earns. The sums stay with you."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.tale.ask",
+      "options": [
+        "{who} says nobody sings of a stranger, and tells you whose trouble the town is talking about."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.tale.tell",
+      "options": [
+        "{who} promises to tell the square about you, if you give them something to tell."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.abroad.ask",
+      "options": [
+        "{who} knows a kind of trouble you have never put right, and who has it."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.abroad.tell",
+      "options": [
+        "{who} asks what you have done so far, and repeats it to the next three people who pass."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.name.ask",
+      "options": [
+        "{who} says the last songs come from deeds nobody else would take on, and names one."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.name.tell",
+      "options": [
+        "{who} has heard your name in another town already, and tells you so."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.first.ask",
+      "options": [
+        "{who} knows someone who would pay for a little made thing, and tells you where."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.first.sketch",
+      "options": [
+        "You sketch the square of {town} while {who} watches. It is a start."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.hand.ask",
+      "options": [
+        "{who} knows someone who wants a work made, and tells you who."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.hand.sketch",
+      "options": [
+        "You make a careful study of the square of {town}, the way the light falls on it."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.masterwork.ask",
+      "options": [
+        "{who} names a patron in the home country who could make a name."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.masterwork.sketch",
+      "options": [
+        "You make the best study you have made yet of {town}, and {who} wants to keep it."
+      ]
+    },
+    {
+      "id": "deck.piece.after.ask",
+      "options": [
+        "{who} heard that you went where they pointed, and gives you a nod across the square.",
+        "{who} says the one they sent you to still speaks well of you."
+      ]
+    },
+    {
+      "id": "deck.piece.power.after.court",
+      "options": [
+        "{who} asks whether the court has noticed you yet."
+      ]
+    },
+    {
+      "id": "deck.piece.skill.after.practise",
+      "options": [
+        "{who} looks at your hands and says the trade is getting into them."
+      ]
+    },
+    {
+      "id": "deck.piece.lineage.after.home",
+      "options": [
+        "{who} asks how things are at home, and smiles at the answer."
+      ]
+    },
+    {
+      "id": "deck.piece.wealth.after.count",
+      "options": [
+        "{who} asks whether the sums came out as you reckoned."
+      ]
+    },
+    {
+      "id": "deck.piece.renown.after.tell",
+      "options": [
+        "{who} says your name came up again on market day."
+      ]
+    },
+    {
+      "id": "deck.piece.artistry.after.sketch",
+      "options": [
+        "{who} still talks about the study you made of the square."
+      ]
+    },
+    {
+      "id": "deck.setback.ask",
+      "options": [
+        "You could answer it before the square (choose answer), go and do better (choose outdo), or let it pass (choose shrug)."
+      ]
+    },
+    {
+      "id": "deck.setback.power.answer",
+      "options": [
+        "You say in the square what you have done for the people of {realm}. Those who heard {rival} hear you too."
+      ]
+    },
+    {
+      "id": "deck.setback.power.outdo",
+      "options": [
+        "{who} knows who needs help most, and tells you where. That would answer {rival}."
+      ]
+    },
+    {
+      "id": "deck.setback.power.shrug",
+      "options": [
+        "You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something."
+      ]
+    },
+    {
+      "id": "deck.setback.skill.answer",
+      "options": [
+        "You set your own work out in the square for anyone to judge. People look, and some nod."
+      ]
+    },
+    {
+      "id": "deck.setback.skill.outdo",
+      "options": [
+        "You go back to the work and keep at it until the light goes. Your hands are surer for it."
+      ]
+    },
+    {
+      "id": "deck.setback.skill.shrug",
+      "options": [
+        "You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something."
+      ]
+    },
+    {
+      "id": "deck.setback.lineage.answer",
+      "options": [
+        "You tell the square plainly how things stand with you. {rival}'s talk goes quiet after that."
+      ]
+    },
+    {
+      "id": "deck.setback.lineage.outdo",
+      "options": [
+        "You spend the rest of the day with {dear}. Let the talk say what it likes."
+      ]
+    },
+    {
+      "id": "deck.setback.lineage.shrug",
+      "options": [
+        "You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something."
+      ]
+    },
+    {
+      "id": "deck.setback.wealth.answer",
+      "options": [
+        "You say in the square what {rival}'s deal cost the people who backed it. Some of them agree."
+      ]
+    },
+    {
+      "id": "deck.setback.wealth.outdo",
+      "options": [
+        "{who} knows of well-paid work in the home country, and tells you where."
+      ]
+    },
+    {
+      "id": "deck.setback.wealth.shrug",
+      "options": [
+        "You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something."
+      ]
+    },
+    {
+      "id": "deck.setback.renown.answer",
+      "options": [
+        "You tell your own tale in the square, the true one. It goes down well."
+      ]
+    },
+    {
+      "id": "deck.setback.renown.outdo",
+      "options": [
+        "{who} tells you of a trouble that would make a better story than anything of {rival}'s."
+      ]
+    },
+    {
+      "id": "deck.setback.renown.shrug",
+      "options": [
+        "You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something."
+      ]
+    },
+    {
+      "id": "deck.setback.artistry.answer",
+      "options": [
+        "You ask the square to look at both works side by side. Opinions are divided, which is a start."
+      ]
+    },
+    {
+      "id": "deck.setback.artistry.outdo",
+      "options": [
+        "You go back to your own work and set to it again until it is better."
+      ]
+    },
+    {
+      "id": "deck.setback.artistry.shrug",
+      "options": [
+        "You let it pass. {rival} looks almost disappointed, and {who} thinks you should have said something."
+      ]
+    },
+    {
+      "id": "deck.setback.after.answer",
+      "options": [
+        "People in {town} still talk about how you answered {rival}."
+      ]
+    },
+    {
+      "id": "deck.setback.after.outdo",
+      "options": [
+        "{who} says {rival} has been quieter since you went and did better."
+      ]
+    },
+    {
+      "id": "deck.setback.after.shrug",
+      "options": [
+        "{rival} nods to you now, grudgingly. {who} hasn't forgotten you let it go."
+      ]
+    },
+    {
+      "id": "deck.costly.ask",
+      "options": [
+        "You could pay the price now ({cmd}), or do it the slow way (choose wait)."
+      ]
+    },
+    {
+      "id": "deck.costly.wait",
+      "options": [
+        "You put it off. The slow way is slower, but you learn something on it.",
+        "You decide to wait. {who} looks disappointed, but says the offer stands."
+      ]
+    },
+    {
+      "id": "deck.costly.power",
+      "options": [
+        "{who} says a purse for the people of {realm} on the day of the count would carry more weight than any speech. It is dear."
+      ]
+    },
+    {
+      "id": "deck.costly.skill",
+      "options": [
+        "{who} says a season under a master of {skill} would do what years alone would not. It is dear."
+      ]
+    },
+    {
+      "id": "deck.costly.lineage",
+      "options": [
+        "{who} says a child fostered with a good household learns the trade of the house sooner. It is dear."
+      ]
+    },
+    {
+      "id": "deck.costly.wealth",
+      "options": [
+        "{who} says a share in a caravan comes back with interest, if the road is kind. It is dear."
+      ]
+    },
+    {
+      "id": "deck.costly.renown",
+      "options": [
+        "{who} says the poor of {town} would sing of whoever gave alms in the square today. It is dear."
+      ]
+    },
+    {
+      "id": "deck.costly.artistry",
+      "options": [
+        "{who} says the finest works are made of something you would rather keep. Making one now would use it."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.a",
+      "options": [
+        "{who} has a grievance about the toll on the road out of {town}, and wants someone the court listens to.",
+        "{who} says the well in {town} has been fouled for a month, and nobody at court will hear of it.",
+        "{who} wants the market day in {town} moved, and needs someone of standing to ask."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.a.ask",
+      "options": [
+        "You could promise to raise it (choose promise), speak for them now in the square (choose speak), or say it isn't yours to carry (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.a.promise",
+      "options": [
+        "You promise to raise it. {who} will hold you to that."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.a.speak",
+      "options": [
+        "You speak for {who} in the square. People stop to listen, and word goes up the road."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.a.refuse",
+      "options": [
+        "{who} nods stiffly and goes to find someone else."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.after.promise.kept",
+      "options": [
+        "{who} heard you have been working for the court's people, and counts that as a promise kept."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.after.promise.broken",
+      "options": [
+        "{who} asks, a little coolly, whether you ever raised their grievance."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.after.speak",
+      "options": [
+        "{who} says it was your words in the square that turned it."
+      ]
+    },
+    {
+      "id": "deck.beat.power.petition.after.refuse",
+      "options": [
+        "{who} is civil to you, but no more."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.a",
+      "options": [
+        "{who} lowers their voice: people say {rival} has promised the court the grain store of {town}.",
+        "{who} says {rival} has been dining with the court's steward, and asks if you know why."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.a.ask",
+      "options": [
+        "You could put the rumour right (choose quash), help it along (choose spread), or keep out of it (choose keep)."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.a.quash",
+      "options": [
+        "You say what you know, which is that nobody knows. {who} looks relieved."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.a.spread",
+      "options": [
+        "You pass the tale on. It will be all over {town} by evening, and {who} looks at you differently."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.a.keep",
+      "options": [
+        "You say nothing either way. {who} respects that."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.after.quash",
+      "options": [
+        "The rumour about {rival} has died down in {town}, and {who} gives you the credit."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.after.spread",
+      "options": [
+        "Everyone in {town} has heard the tale about {rival}, and {who} still remembers where it came from."
+      ]
+    },
+    {
+      "id": "deck.beat.power.rumour.after.keep",
+      "options": [
+        "{who} says the rumour came to nothing in the end."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.a",
+      "options": [
+        "{who} needs a hand of {skill} for an afternoon: a fence, a wheel, something the trade knows how to put right.",
+        "{who} has a door that sticks and a shutter that won't close, and asks if you know {skill}."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.a.ask",
+      "options": [
+        "You could do it carefully (choose careful), quickly for coin (choose quick), or say you're too busy (choose decline)."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.a.careful",
+      "options": [
+        "You take your time and do it properly. {who} runs a hand over it and is pleased."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.a.quick",
+      "options": [
+        "You do it fast, and {who} pays you three coin for it."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.a.decline",
+      "options": [
+        "{who} shrugs and asks someone else."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.after.careful",
+      "options": [
+        "{who} says the work you did is still sound, and has shown it to the neighbours."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.after.quick",
+      "options": [
+        "{who} says the quick job held, mostly."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.job.after.decline",
+      "options": [
+        "{who} got someone else in for the job in the end."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.a",
+      "options": [
+        "{who}'s youngest wants to learn the trade of {skill} and asks you how you began."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.a.ask",
+      "options": [
+        "You could show them a little now (choose show), give them advice (choose advise), or tell them it's a hard life (choose warn)."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.a.show",
+      "options": [
+        "You show the child a few things, and teaching them teaches you."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.a.advise",
+      "options": [
+        "You tell the child to find a good master and work hard. It is what you were told."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.a.warn",
+      "options": [
+        "You tell the child the truth: long days and sore hands. {who} isn't pleased."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.after.advise",
+      "options": [
+        "{who}'s youngest has found someone to learn from."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.after.warn",
+      "options": [
+        "{who}'s youngest has chosen another trade."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.b",
+      "options": [
+        "The child asks if they might watch you work some day."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.b.ask",
+      "options": [
+        "You could say yes (choose yes) or not yet (choose notyet)."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.b.yes",
+      "options": [
+        "The child runs off to tell everyone."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.b.notyet",
+      "options": [
+        "The child's face falls, but they nod."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.after.yes",
+      "options": [
+        "{who}'s youngest has been practising what you showed them, and wants you to see."
+      ]
+    },
+    {
+      "id": "deck.beat.skill.question.after.notyet",
+      "options": [
+        "{who}'s youngest asks again whether they can watch you work."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.a",
+      "options": [
+        "{who} has a cart of goods to sell cheap before the market closes, and will let it go for six coin.",
+        "{who} has bolts of cloth nobody in {town} wants this week, six coin for the lot."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.a.ask",
+      "options": [
+        "You could buy it (choose buy), haggle (choose haggle), or let it go (choose pass)."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.a.buy",
+      "options": [
+        "You buy the lot. It will fetch more in another town."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.a.haggle",
+      "options": [
+        "{who} lets you have it for four, grumbling."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.a.haggle.fail",
+      "options": [
+        "{who} won't come down, and sells it to someone else."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.a.pass",
+      "options": [
+        "You let it go. Someone else buys it before you are out of the square."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.after.buy",
+      "options": [
+        "The goods you bought from {who} sold well here; you are ten coin up for it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.after.haggle",
+      "options": [
+        "The goods you haggled from {who} sold well here; you are seven coin up."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.after.haggle.fail",
+      "options": [
+        "You hear {who} still tells people about your haggling."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.deal.after.pass",
+      "options": [
+        "You hear the goods {who} sold fetched a good price for whoever bought them."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.a",
+      "options": [
+        "{who} is short for the rent this week and asks to borrow five coin until the next market.",
+        "{who} needs five coin for seed before the rain, and asks you for a loan."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.a.ask",
+      "options": [
+        "You could lend it (choose lend), give three coin outright (choose give), or refuse (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.a.lend",
+      "options": [
+        "You count out five coin. {who} promises it back with something on top."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.a.give",
+      "options": [
+        "You give {who} three coin and tell them to keep it. They won't forget it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.a.refuse",
+      "options": [
+        "{who} nods and doesn't ask again."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.after.lend",
+      "options": [
+        "{who} pays back the five coin, and two more for your trouble."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.after.give",
+      "options": [
+        "{who} tells everyone in {town} that you helped when nobody else would."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.loan.after.refuse",
+      "options": [
+        "{who} found the coin somehow, and doesn't mention it."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.a",
+      "options": [
+        "Folk in the square of {town} want a story, and {who} turns to you: \"Tell them what you've done.\"",
+        "{who} has gathered a few people by the well and says you have a tale worth hearing."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.a.ask",
+      "options": [
+        "You could tell it as it happened (choose plain), make it a better story (choose tall), or say others have done more (choose modest)."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.a.plain",
+      "options": [
+        "You tell it as it happened. It is a good story anyway."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.a.tall",
+      "options": [
+        "You make the most of it, and the square loves it. By evening it is twice as tall."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.a.tall.fail",
+      "options": [
+        "Someone in the square was there, and says so. The laughter is not with you."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.a.modest",
+      "options": [
+        "You say others have done more. {who} likes you for it."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.after.plain",
+      "options": [
+        "{who} has been telling your story too, just as you told it."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.after.tall",
+      "options": [
+        "Your story has gone ahead of you, taller still."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.after.tall.fail",
+      "options": [
+        "{who} still teases you about the story that came apart."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.telling.after.modest",
+      "options": [
+        "{who} says the modest ones are the ones worth singing about."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.a",
+      "options": [
+        "{who} bets you can't climb the old bell tower of {town} before the bell stops ringing.",
+        "{who} bets you can't carry the miller's sack across the square without setting it down."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.a.ask",
+      "options": [
+        "You could try it (choose try) or laugh and buy them a drink instead (choose laugh)."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.a.try",
+      "options": [
+        "You make it with the last stroke of the bell. The square cheers."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.a.try.fail",
+      "options": [
+        "You are halfway when it is over. The square laughs, kindly enough."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.a.laugh",
+      "options": [
+        "You laugh and buy {who} a drink instead."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.after.try",
+      "options": [
+        "People in {town} still point at you when you pass, and grin."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.after.try.fail",
+      "options": [
+        "{who} says you should try again some day."
+      ]
+    },
+    {
+      "id": "deck.beat.renown.dare.after.laugh",
+      "options": [
+        "{who} remembers the drink, if not the bet."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.a",
+      "options": [
+        "{who} asks if you would make something of the square of {town} for their mother, who can't walk out to see it any more.",
+        "{who} wants a likeness of the old gate of {town} before it comes down."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.a.ask",
+      "options": [
+        "You could make a study of it now (choose study), promise a finished work (choose promise), or say you can't (choose decline)."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.a.study",
+      "options": [
+        "You make a careful study and give {who} a copy for their mother."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.a.promise",
+      "options": [
+        "You promise a finished work. {who} will hold you to it."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.a.decline",
+      "options": [
+        "You say you can't. {who} understands, or says so."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.after.study",
+      "options": [
+        "{who} says their mother keeps your study by her bed."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.after.promise.kept",
+      "options": [
+        "{who} says their mother wept to see your work, and thanks you."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.after.promise.broken",
+      "options": [
+        "{who} asks, quietly, whether you still mean to make that work."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.subject.after.decline",
+      "options": [
+        "{who} found someone else to draw it for their mother."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.a",
+      "options": [
+        "{who} has been looking at the works in the square of {town} and has opinions about yours.",
+        "{who} stops you to say what is wrong with the way people make things these days."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.a.ask",
+      "options": [
+        "You could listen (choose listen), argue the point (choose argue), or thank them and go (choose thank)."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.a.listen",
+      "options": [
+        "{who} has a good eye. You learn something about your own work."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.a.argue",
+      "options": [
+        "You argue it out, and in the end {who} sees what you were after."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.a.argue.fail",
+      "options": [
+        "You argue, and neither of you gives an inch. {who} walks off."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.a.thank",
+      "options": [
+        "You thank {who} for looking. Most people don't."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.after.listen",
+      "options": [
+        "{who} says your newer work shows you listened."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.after.argue",
+      "options": [
+        "{who} still argues about art with you, and enjoys it."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.after.argue.fail",
+      "options": [
+        "{who} hasn't changed their mind about your work."
+      ]
+    },
+    {
+      "id": "deck.beat.artistry.critic.after.thank",
+      "options": [
+        "{who} looks at your works whenever they pass."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.a",
+      "options": [
+        "{who} has seen you about {courted}'s door and has advice to give."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.a.ask",
+      "options": [
+        "You could listen (choose listen), laugh it off (choose laugh), or ask them to mind their business (choose mind)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.a.listen",
+      "options": [
+        "{who} tells you what {courted} likes. Next time you call, you bring it."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.a.laugh",
+      "options": [
+        "You laugh, and so does {who}. It is a small town."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.a.mind",
+      "options": [
+        "{who} goes off muttering."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.after.listen",
+      "options": [
+        "{who} heard {courted} liked what you brought."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.after.laugh",
+      "options": [
+        "{who} still teases you about {courted}."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.advice.after.mind",
+      "options": [
+        "{who} has stopped giving you advice."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.a",
+      "options": [
+        "{who} asks after {spouse}, and whether the house needs anything."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.a.ask",
+      "options": [
+        "You could ask them round (choose invite), ask for their help with the roof (choose help), or say all is well (choose well)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.a.invite",
+      "options": [
+        "{who} promises to call. {spouse} will like that."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.a.help",
+      "options": [
+        "{who} comes and helps you mend the roof. The house is ready for a child."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.a.well",
+      "options": [
+        "You say all is well. {who} is glad to hear it."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.after.invite",
+      "options": [
+        "{who} came to supper with {spouse} while you were away, and they get on well."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.after.help",
+      "options": [
+        "{who} asks whether the roof has held."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.neighbour.after.well",
+      "options": [
+        "{who} asks after {spouse} again, as they always do."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.a",
+      "options": [
+        "{who} has a cradle they no longer need, if you will carry it home."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.a.ask",
+      "options": [
+        "You could carry it home (choose carry), pay to have it brought (choose pay), or thank them and leave it (choose thank)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.a.carry",
+      "options": [
+        "You carry the cradle home on your back. {spouse} laughs to see it."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.a.pay",
+      "options": [
+        "You pay {who} three coin to have it brought round."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.a.thank",
+      "options": [
+        "You thank {who}, but leave the cradle for another family."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.after.carry",
+      "options": [
+        "{who} asks whether the cradle has been used yet."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.after.pay",
+      "options": [
+        "{who} says the cradle went round to your house the same day."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.cradle.after.thank",
+      "options": [
+        "{who} gave the cradle to another family."
+      ]
+    },
+    {
+      "id": "deck.beat.any.favour.a",
+      "options": [
+        "{who} asks you to carry word to {other} in {town2} when you are next that way.",
+        "{who} has a message for {other} in {town2}, and asks if you are going that way."
+      ]
+    },
+    {
+      "id": "deck.beat.any.favour.a.ask",
+      "options": [
+        "You could carry it (choose carry) or say you won't be going that way (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.beat.any.favour.a.carry",
+      "options": [
+        "You promise to carry the word to {other}."
+      ]
+    },
+    {
+      "id": "deck.beat.any.favour.a.refuse",
+      "options": [
+        "{who} sighs and says they will find someone else."
+      ]
+    },
+    {
+      "id": "deck.beat.any.favour.after.carry",
+      "options": [
+        "You give {other} the word from {who}. {other} is glad of it, and so will {who} be."
+      ]
+    },
+    {
+      "id": "deck.beat.any.favour.after.refuse",
+      "options": [
+        "{who} found someone else to carry the word."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.a",
+      "options": [
+        "You hear that {rival} was at {courted}'s door this morning, with flowers.",
+        "{courted} mentions, a little too lightly, that {rival} called yesterday."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.a.ask",
+      "options": [
+        "You could court {courted} yourself now (woo), speak to them about it (choose speak), or let it be (choose let)."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.a.speak",
+      "options": [
+        "You tell {courted} plainly how you feel. {rival}'s flowers are forgotten."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.a.let",
+      "options": [
+        "You let it be. {courted} seems cooler with you today."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.after.speak",
+      "options": [
+        "{courted} says {rival} hasn't called again."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.after.let",
+      "options": [
+        "You hear {rival} has been calling on {courted} more often."
+      ]
+    },
+    {
+      "id": "deck.rival.lineage.after.woo",
+      "options": [
+        "{courted} says {rival} has stopped calling."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.a",
+      "options": [
+        "{rival} is selling the same goods as everyone in {town} at a loss today, and {who} says the keepers here will pay less for anything you sell.",
+        "{rival} has flooded the market of {town} this morning; {who} warns you the keepers are paying low today."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.a.ask",
+      "options": [
+        "You could take your goods to another town (choose elsewhere), talk the keepers round (choose talk), or sell anyway (choose sell)."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.a.elsewhere",
+      "options": [
+        "Better to sell somewhere else today."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.a.talk",
+      "options": [
+        "You remind the keepers who will still be here next week. They come back to a fair price."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.a.talk.fail",
+      "options": [
+        "The keepers won't be talked round today."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.a.sell",
+      "options": [
+        "You will take what you can get today."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.after.elsewhere",
+      "options": [
+        "{who} says {rival} lost money on that day's selling."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.after.talk",
+      "options": [
+        "{who} says the keepers remember who stood up for the market."
+      ]
+    },
+    {
+      "id": "deck.rival.wealth.after.sell",
+      "options": [
+        "{who} says {rival} has tried the trick again since."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.a",
+      "options": [
+        "Someone has hung a cloth over the works in the square of {town}, \"to keep the rain off\". {who} says it was {rival}.",
+        "{who} says {rival} has been telling people in {town} that your work is copied from theirs."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.a.ask",
+      "options": [
+        "You could set things right in the square (choose uncover), have it out with {rival} (choose confront), or leave it (choose leave)."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.a.uncover",
+      "options": [
+        "You put it right, and people stop to look again."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.a.confront",
+      "options": [
+        "You tell {rival} what you think of it, in front of everyone. {who} hears every word."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.a.leave",
+      "options": [
+        "You leave it. The talk goes on a while."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.after.uncover",
+      "options": [
+        "{who} says more people stop at the square's works than before."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.after.confront",
+      "options": [
+        "{who} says {rival} hasn't tried it again."
+      ]
+    },
+    {
+      "id": "deck.rival.artistry.after.leave",
+      "options": [
+        "{who} says the talk about your work has faded."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.a",
+      "options": [
+        "{rival} is telling a tale in the square of {town} bigger than any of yours, and the crowd is with them.",
+        "{who} says {rival} claims to have done the very thing people sing of you."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.a.ask",
+      "options": [
+        "You could tell one of your own (boast, or choose tell), laugh along (choose laugh), or walk on (choose walk)."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.a.tell",
+      "options": [
+        "You tell yours, and the crowd turns to listen."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.a.laugh",
+      "options": [
+        "You laugh along. {rival} looks put out that you aren't put out."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.a.walk",
+      "options": [
+        "You walk on. {who} thinks you should have stayed."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.after.tell",
+      "options": [
+        "{who} says people still argue whose tale was better, which is something."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.after.laugh",
+      "options": [
+        "{rival} gives you a grudging nod these days."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.after.walk",
+      "options": [
+        "{who} says {rival} told it again the next day."
+      ]
+    },
+    {
+      "id": "deck.rival.renown.after.boast",
+      "options": [
+        "{who} says your tale is the one they still tell."
+      ]
+    },
+    {
+      "id": "deck.rival.power.a",
+      "options": [
+        "{rival} is speaking in the square of {town} about the choosing, and folk are listening.",
+        "{who} says {rival} has been going door to door in {town} for the choosing."
+      ]
+    },
+    {
+      "id": "deck.rival.power.a.ask",
+      "options": [
+        "You could speak after them (choose speak), ask them a hard question (choose question), or leave them to it (choose leave)."
+      ]
+    },
+    {
+      "id": "deck.rival.power.a.speak",
+      "options": [
+        "You speak after {rival}, and some of the crowd stays to hear you."
+      ]
+    },
+    {
+      "id": "deck.rival.power.a.question",
+      "options": [
+        "You ask {rival} what they have done for {town}. They have no good answer."
+      ]
+    },
+    {
+      "id": "deck.rival.power.a.question.fail",
+      "options": [
+        "You ask a hard question, and {rival} has a good answer ready."
+      ]
+    },
+    {
+      "id": "deck.rival.power.a.leave",
+      "options": [
+        "You leave them to it."
+      ]
+    },
+    {
+      "id": "deck.rival.power.after.speak",
+      "options": [
+        "{who} says people in {town} remember both speeches, and yours better."
+      ]
+    },
+    {
+      "id": "deck.rival.power.after.question",
+      "options": [
+        "{who} says {rival} has stopped speaking in {town}."
+      ]
+    },
+    {
+      "id": "deck.rival.power.after.question.fail",
+      "options": [
+        "{who} says {rival} tells the story of your question to anyone who listens."
+      ]
+    },
+    {
+      "id": "deck.rival.power.after.leave",
+      "options": [
+        "{who} says {rival} had the square to themselves."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.a",
+      "options": [
+        "{rival} has set up a stall in the square of {town}, doing {skill} work at half the usual price.",
+        "{who} says {rival} has been taking the {skill} work in {town} for less than it is worth."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.a.ask",
+      "options": [
+        "You could do better work beside them (choose better), take a few jobs at their price (choose cheaper), or leave them to it (choose leave)."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.a.better",
+      "options": [
+        "You set up beside {rival} and take your time. People can see the difference."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.a.cheaper",
+      "options": [
+        "You take a few small jobs at {rival}'s price, for two coin."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.a.leave",
+      "options": [
+        "You leave them to it."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.after.better",
+      "options": [
+        "{who} says people in {town} come to you now for the work that matters."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.after.cheaper",
+      "options": [
+        "{who} says {rival} gave up the half-price stall."
+      ]
+    },
+    {
+      "id": "deck.rival.skill.after.leave",
+      "options": [
+        "{who} says {rival} still undercuts everyone."
+      ]
+    },
+    {
+      "id": "deck.quarrel.after.peace",
+      "options": [
+        "{who} and {other} are on speaking terms since you made peace between them."
+      ]
+    },
+    {
+      "id": "deck.quarrel.after.peace.fail",
+      "options": [
+        "{who} and {other} still cross the street to avoid each other."
+      ]
+    },
+    {
+      "id": "deck.quarrel.after.side",
+      "options": [
+        "{who} still thanks you for taking their side; {other} still doesn't."
+      ]
+    },
+    {
+      "id": "deck.rivaljob.after.help",
+      "options": [
+        "{who} says your help put right what {rival} left undone."
+      ]
+    },
+    {
+      "id": "deck.rivaljob.after.confront",
+      "options": [
+        "{who} says {rival} came back and finished the job properly, after what you said."
+      ]
+    },
+    {
+      "id": "deck.rivaljob.after.leave",
+      "options": [
+        "{who} says the trouble {rival} took on is still not mended."
+      ]
+    },
+    {
+      "id": "trav.lame",
+      "options": [
+        "{who}, a {it}, is stopped by the road with a beast gone lame and a load too heavy to carry alone."
+      ]
+    },
+    {
+      "id": "trav.lame.ask",
+      "options": [
+        "You could help them shift the load (choose help), or go on your way ({cmd})."
+      ]
+    },
+    {
+      "id": "trav.lame.help",
+      "options": [
+        "Between you, you get the load onto your backs and the beast to the next good ground. {who} presses two coin on you."
+      ]
+    },
+    {
+      "id": "trav.lost",
+      "options": [
+        "{who}, a {it}, has lost the road and asks you the way."
+      ]
+    },
+    {
+      "id": "trav.lost.ask",
+      "options": [
+        "You could set them right (choose tell), or go on your way ({cmd})."
+      ]
+    },
+    {
+      "id": "trav.lost.tell",
+      "options": [
+        "You tell {who} the way, and draw it in the dust for good measure."
+      ]
+    },
+    {
+      "id": "trav.thirst",
+      "options": [
+        "{who}, a {it}, sits by the road with an empty water skin."
+      ]
+    },
+    {
+      "id": "trav.thirst.ask",
+      "options": [
+        "You could help them (choose share, or choose tell where water is), or go on your way ({cmd})."
+      ]
+    },
+    {
+      "id": "trav.thirst.share",
+      "options": [
+        "You give {who} your {drink}. They drink it down and thank you twice."
+      ]
+    },
+    {
+      "id": "trav.thirst.tell",
+      "options": [
+        "You tell {who} where the nearest water is. They set off at once."
+      ]
+    },
+    {
+      "id": "trav.news",
+      "options": [
+        "{who}, a {it}, falls into step beside you, full of news from up the road."
+      ]
+    },
+    {
+      "id": "trav.news.ask",
+      "options": [
+        "You could listen a while (choose listen), or go on your way ({cmd})."
+      ]
+    },
+    {
+      "id": "trav.news.listen",
+      "options": [
+        "You walk and listen. {who} knows a great deal about the country round about."
+      ]
+    },
+    {
+      "id": "trav.robbed",
+      "options": [
+        "{who}, a {it}, sits by the road with empty hands. Robbers took everything they had."
+      ]
+    },
+    {
+      "id": "trav.robbed.ask",
+      "options": [
+        "You could give them two coin to get home on (choose give), or go on your way ({cmd})."
+      ]
+    },
+    {
+      "id": "trav.robbed.give",
+      "options": [
+        "You give {who} two coin. It is little enough, but they will get home on it."
+      ]
+    },
+    {
+      "id": "trav.nodrink",
+      "options": [
+        "You have nothing to drink to give."
+      ]
+    },
+    {
+      "id": "trav.poor",
+      "options": [
+        "You haven't two coin to give."
+      ]
+    },
+    {
+      "id": "trav.told",
+      "options": [
+        "{who} tells you of {place}, which you hadn't heard of."
+      ]
+    },
+    {
+      "id": "trav.on",
+      "options": [
+        "You could go on your way: {cmd}."
+      ]
+    },
+    {
+      "id": "trip.beast",
+      "options": [
+        "{it} is in the {dir}, beside the way, and hasn't seen you yet."
+      ]
+    },
+    {
+      "id": "trip.beast.choice",
+      "options": [
+        "You could keep on to {place}, or go {dir} to hunt the {it}."
+      ]
+    },
+    {
+      "id": "trip.beast.leave",
+      "options": [
+        "Better to keep on to {place} and leave the {it} be."
+      ]
+    },
+    {
+      "id": "cast.want.mill.0",
+      "options": [
+        "{who} talks of getting the old mill of the town turning again."
+      ]
+    },
+    {
+      "id": "cast.want.mill.1",
+      "options": [
+        "{who} has the mill race cleared at last."
+      ]
+    },
+    {
+      "id": "cast.want.mill.2",
+      "options": [
+        "{who} has the new millstone in, and is waiting on the wheel."
+      ]
+    },
+    {
+      "id": "cast.want.mill.3",
+      "options": [
+        "{who} has the mill turning; the whole town brings grain there now."
+      ]
+    },
+    {
+      "id": "cast.want.roof.0",
+      "options": [
+        "{who} says the roof leaks every time it rains, and they mean to mend it."
+      ]
+    },
+    {
+      "id": "cast.want.roof.1",
+      "options": [
+        "{who} has the timbers in for the new roof."
+      ]
+    },
+    {
+      "id": "cast.want.roof.2",
+      "options": [
+        "{who} has half the roof on, and sleeps dry on that side."
+      ]
+    },
+    {
+      "id": "cast.want.roof.3",
+      "options": [
+        "{who} has a new roof, and is proud of it."
+      ]
+    },
+    {
+      "id": "cast.want.boat.0",
+      "options": [
+        "{who} is building a boat in the yard, and says it will be ready by spring."
+      ]
+    },
+    {
+      "id": "cast.want.boat.1",
+      "options": [
+        "{who} has the boat's ribs up."
+      ]
+    },
+    {
+      "id": "cast.want.boat.2",
+      "options": [
+        "{who} has the boat planked, and is caulking it."
+      ]
+    },
+    {
+      "id": "cast.want.boat.3",
+      "options": [
+        "{who} has launched the boat, and the whole street came to watch."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.0",
+      "options": [
+        "{who} has a mind to plant an orchard on the slope above the town."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.1",
+      "options": [
+        "{who} has the orchard dug and fenced."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.2",
+      "options": [
+        "{who} has the young trees in."
+      ]
+    },
+    {
+      "id": "cast.want.orchard.3",
+      "options": [
+        "{who} says the orchard has taken, every tree of it."
+      ]
+    },
+    {
+      "id": "cast.want.school.0",
+      "options": [
+        "{who} wants a school for the children of the town, and is asking around."
+      ]
+    },
+    {
+      "id": "cast.want.school.1",
+      "options": [
+        "{who} has found a room for the school."
+      ]
+    },
+    {
+      "id": "cast.want.school.2",
+      "options": [
+        "{who} has a teacher for the school, at last."
+      ]
+    },
+    {
+      "id": "cast.want.school.3",
+      "options": [
+        "{who} has the school open; the children go every morning."
+      ]
+    },
+    {
+      "id": "cast.want.debt.0",
+      "options": [
+        "{who} owes more than they can pay, and worries about it."
+      ]
+    },
+    {
+      "id": "cast.want.debt.1",
+      "options": [
+        "{who} has paid off a part of what they owe."
+      ]
+    },
+    {
+      "id": "cast.want.debt.2",
+      "options": [
+        "{who} has most of the debt paid now."
+      ]
+    },
+    {
+      "id": "cast.want.debt.3",
+      "options": [
+        "{who} has paid off the last of the debt, and walks taller for it."
+      ]
+    },
+    {
+      "id": "cast.want.shop.0",
+      "options": [
+        "{who} wants to open a shop of their own."
+      ]
+    },
+    {
+      "id": "cast.want.shop.1",
+      "options": [
+        "{who} has found a place for the shop."
+      ]
+    },
+    {
+      "id": "cast.want.shop.2",
+      "options": [
+        "{who} has the shop stocked."
+      ]
+    },
+    {
+      "id": "cast.want.shop.3",
+      "options": [
+        "{who} has the shop open, and trade is good."
+      ]
+    },
+    {
+      "id": "cast.want.match.0",
+      "options": [
+        "{who} hopes to see their eldest married, and is looking about."
+      ]
+    },
+    {
+      "id": "cast.want.match.1",
+      "options": [
+        "{who} has found a match for their eldest."
+      ]
+    },
+    {
+      "id": "cast.want.match.2",
+      "options": [
+        "{who} has the wedding set for next month."
+      ]
+    },
+    {
+      "id": "cast.want.match.3",
+      "options": [
+        "{who} saw their eldest married, and the town danced."
+      ]
+    },
+    {
+      "id": "cast.by.you",
+      "options": [
+        "They say it was your help that did it."
+      ]
+    },
+    {
+      "id": "cast.by.rival",
+      "options": [
+        "They say {rival} had a hand in it."
+      ]
+    },
+    {
+      "id": "cast.remember.job",
+      "options": [
+        "Good to see you again. I haven't forgotten what you did for me."
+      ]
+    },
+    {
+      "id": "cast.remember.scene",
+      "options": [
+        "It's you again. I was hoping you would come by."
+      ]
+    },
+    {
+      "id": "circuit.news",
+      "options": [
+        "There is news of {who} in {town}, to the {dir}."
+      ]
+    },
+    {
+      "id": "scene.want.tomorrow",
+      "options": [
+        "That waits for another day. {spouse} will be glad to see you home tonight."
+      ]
+    },
+    {
+      "id": "scene.home.sit.more",
+      "options": [
+        "You sit by the fire with {spouse} and talk of nothing. It is the best part of the day.",
+        "{spouse} rests their head on your shoulder, and the house is quiet.",
+        "You and {spouse} sit on the step and watch the street go by."
+      ]
+    },
+    {
+      "id": "scene.home.listen.more",
+      "options": [
+        "{spouse} tells you who came by and what they wanted. You laugh at the same things.",
+        "{spouse} has news of the neighbours, and you hear all of it."
+      ]
+    },
+    {
+      "id": "scene.home.quiet.more",
+      "options": [
+        "{spouse} says it has been a quiet week, which suits them.",
+        "{spouse} says the neighbours are getting on without help, for once."
+      ]
+    },
+    {
+      "id": "scene.rival.answered.more",
+      "options": [
+        "You answer {who} again, and this time the square laughs with you.",
+        "{who} tries the same talk, and you have the answer ready."
+      ]
+    },
+    {
+      "id": "scene.rival.shrugged.more",
+      "options": [
+        "You let {who} talk again. Fewer people stop to listen this time.",
+        "{who} runs out of things to say before you run out of patience."
+      ]
+    },
+    {
+      "id": "scene.rival.power.more",
+      "options": [
+        "{who} is in the square again, saying the same things louder.",
+        "{who} catches you in the square with a new story about you."
+      ]
+    },
+    {
+      "id": "scene.rival.skill.more",
+      "options": [
+        "{who} is in the square again, saying the same things louder.",
+        "{who} catches you in the square with a new story about you."
+      ]
+    },
+    {
+      "id": "scene.rival.lineage.more",
+      "options": [
+        "{who} is in the square again, saying the same things louder.",
+        "{who} catches you in the square with a new story about you."
+      ]
+    },
+    {
+      "id": "scene.rival.wealth.more",
+      "options": [
+        "{who} is in the square again, saying the same things louder.",
+        "{who} catches you in the square with a new story about you."
+      ]
+    },
+    {
+      "id": "scene.rival.renown.more",
+      "options": [
+        "{who} is in the square again, saying the same things louder.",
+        "{who} catches you in the square with a new story about you."
+      ]
+    },
+    {
+      "id": "scene.rival.artistry.more",
+      "options": [
+        "{who} is in the square again, saying the same things louder.",
+        "{who} catches you in the square with a new story about you."
+      ]
+    }
+  ]
+}

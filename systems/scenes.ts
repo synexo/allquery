@@ -82,7 +82,7 @@ const hh = (c: GameContext) => (c.player as { household?: Household & { nights?:
 const options = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options;
 const has = (c: GameContext, id: string) => !!options(c, id);
 /** A phrase, the n-th of its options (a scene that comes round is told a new way each time). */
-const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o = options(c, id); return cap(fill(o ? o[n % o.length]! : id, f)); };
+const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o0 = options(c, id), more = n > 0 ? options(c, id + '.more') : undefined; const o = o0 && more ? [...o0, ...more] : o0; return cap(fill(o ? o[n % o.length]! : id, f)); };
 const pickOf = (c: GameContext, key: string, id: string, n: number) => Math.floor(draw(c.world.S, 'scene', c.player.id, key + ':' + id) * n);
 const firstName = (s: string) => s.split(/[ ,]/)[0]!;
 const actorAt = (c: GameContext, id: string): Actor | null => {
@@ -386,7 +386,7 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
   return true;
 }
 /** Counts of what a promise is judged by. */
-const promised = (c: GameContext, what: string) => what === 'job' ? (c.player.quests ?? []).filter((q) => q.state === 'done').length : (c.player.tally?.['work-made'] ?? 0);
+const promised = (c: GameContext, what: string) => what === 'job' ? (c.player.quests ?? []).filter((q) => q.state === 'done').length : (c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0);
 /** What came of scenes played in this town (or, for goods sold on, any other), shown once, a while after. */
 function aftermaths(c: GameContext, C: Circuit): Line[] {
   const [x, y, z] = c.pos(), sq = z === 0 ? squareOf(c, x, y) : null;
@@ -402,7 +402,15 @@ function aftermaths(c: GameContext, C: Circuit): Line[] {
   for (const [id, I] of Object.entries(s.inst ?? {})) {
     if (out.length >= 2 || !I.done || I.shown || I.done.w === 'left' || t - I.done.turn < AFTER_TURNS) continue;
     const D = deckOf(I.deck);
-    if (!D || D.role === 'costly' || D.id === 'beat.any.favour' && I.done.w === 'carry') { if (!D || D.role === 'costly') I.shown = true; continue; }
+    // (a quarrel settled, a job the rival took: what came of it, told in the same town)
+    if (!D) {
+      if (sq.id !== I.town) continue;
+      I.shown = true;
+      const pid = 'deck.' + I.deck + '.after.' + I.done.w + (I.done.ok ? '' : '.fail');
+      if (has(c, pid)) out.push({ t: 'event', s: phrase(c, pid, wordsFor(c, I)) });
+      continue;
+    }
+    if (D.role === 'costly' || D.id === 'beat.any.favour' && I.done.w === 'carry') { if (D.role === 'costly') I.shown = true; continue; }
     if (D.elsewhere ? sq.id === I.town : sq.id !== I.town) continue;
     I.shown = true;
     let v = I.done.ok ? '' : '.fail';
@@ -743,7 +751,7 @@ function waitsFor(c: GameContext, town: string): string | null {
   const w = (s.word ?? []).find((x) => x.town === town);
   if (w) return nameOf(c, w.to);
   for (const I of Object.values(s.inst ?? {})) {
-    if (!I.done || I.shown || I.done.w === 'left' || t - I.done.turn < AFTER_TURNS) continue;
+    if (!I.done || I.shown || I.done.w === 'left' || t - I.done.turn < AFTER_TURNS || I.deck === 'beat.any.favour' && I.done.w === 'carry') continue;
     const D = deckOf(I.deck);
     if (D && D.role !== 'costly' && (D.elsewhere ? I.town !== town : I.town === town)) return nameOf(c, I.who);
   }

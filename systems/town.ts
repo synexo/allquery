@@ -306,7 +306,8 @@ function sell(c: GameContext, i: Intent): Line[] {
   const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2 + fameOp(c));
   // version 35: better made things fetch more (engine/quality.ts)
   const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
-  const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
+  const factor = c.version >= SELL_FACTOR_V ? sellFactorHooks.reduce((m, h) => m * h(c, a), 1) : 1;
+  const price = Math.floor(full * margin * factor * (q !== undefined ? QUALITY_PRICE[q]! : 1));
   if (price <= 0) return say(a.name + ' turns the ' + o.name + ' over. "Not worth anything to me."');
   if (till(c, a, S, cur) < price) return say(a.name + ' would buy it, but hasn\'t the money this week.');
   if (!c.transfer(o.id, c.invKey, 'shop:' + a.id)) return say('It is gone.');
@@ -432,6 +433,9 @@ export const SPARE_V = 49;
 /** Version 47 (round 26): something bought is never offered for sale. */
 export const BOUGHT_V = 47;
 /** What the keeper here would pay for a thing now, or null if they wouldn't buy it. Reads only. */
+/** Version 51: what keepers pay for what a player sells, scaled (the rival's undercut, systems/scenes.ts). Must only read. */
+export const SELL_FACTOR_V = 51;
+export const sellFactorHooks: ((c: GameContext, a: Actor) => number)[] = [];
 export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): number | null {
   if (c.version >= 6 && sellHooks.some((h) => h(c, o))) return null;
   if (o.tags.includes('currency')) return null;
@@ -447,7 +451,8 @@ export function sellPrice(c: GameContext, a: Actor, S: ShopDef, o: Thing): numbe
   const K = c.world.kindDef(o.kind), bonus = skillLevel(c.registry, c.player, 'trade');
   const { buy: full } = prices(worth(c.registry, K, o.tags), scarcity(c, a.id, K, S.made ?? []), opinion(c, a.id) + bonus * 2 + fameOp(c));
   const q = c.version >= QUALITY_V ? c.store.prop(o.id, 'quality') as number | undefined : undefined;
-  const price = Math.floor(full * margin * (q !== undefined ? QUALITY_PRICE[q]! : 1));
+  const factor = c.version >= SELL_FACTOR_V ? sellFactorHooks.reduce((m, h) => m * h(c, a), 1) : 1;
+  const price = Math.floor(full * margin * factor * (q !== undefined ? QUALITY_PRICE[q]! : 1));
   const cur = localCurrency(c, a.genre), acct = actorAccount(a.id);
   const till = c.store.balance(acct, cur) + (c.store.paidOnce('faucet:float', acct, 'float week ' + weekOf(c)) ? 0 : S.float);
   return price > 0 && price <= till ? price : null;
