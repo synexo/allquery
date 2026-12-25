@@ -3489,7 +3489,7 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
-- **options**: {who} says there is one more thing that would help: someone to vouch for them, or a little work done for them.
+- **options**: {who} says there is one more thing that would help: someone to vouch for them, or a little work done for them., {who} admits there is something else: a word put in for them, or a hand when it is next wanted., {who} says it would go easier with a friend to speak up for them, or to lend a hand another day., {who} hesitates, then asks whether you might help again before it is done.
 
 <a id="deck-beat-any-want-b-ask"></a>
 
@@ -3505,7 +3505,7 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
-- **options**: You promise. {who} will hold you to it, cheerfully.
+- **options**: You promise. {who} will hold you to it, cheerfully., You give your word. {who} looks easier for it., You say you will. {who} shakes your hand on it., You promise, and {who} says they will remember it.
 
 <a id="deck-beat-any-want-b-think"></a>
 
@@ -3521,7 +3521,7 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
-- **options**: By the end of it {who} is pleased with the day, and holds out a few coins for your trouble., {who} looks at what the two of you got done and wants to pay you something for it.
+- **options**: By the end of it {who} is pleased with the day, and holds out a few coins for your trouble., {who} looks at what the two of you got done and wants to pay you something for it., When the work is done, {who} presses a few coins into your hand and will not hear no., {who} sits back, tired and pleased, and fishes in a pocket for coin to pay you., It went better than {who} hoped, and they want to give you something for it.
 
 <a id="deck-beat-any-want-c-ask"></a>
 
@@ -3537,7 +3537,7 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
-- **options**: You wave the coins away. {who} says they owe you one.
+- **options**: You wave the coins away. {who} says they owe you one., You tell {who} to keep it. They say they will make it up to you., You push the coins back into their hand. {who} laughs and gives up.
 
 <a id="deck-beat-any-want-c-share"></a>
 
@@ -3545,7 +3545,7 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
-- **options**: You take the coins. {who} says it was money well spent.
+- **options**: You take the coins. {who} says it was money well spent., You take what {who} offers, and thank them., You pocket the coins. {who} looks glad you did., You take them, a little awkwardly. {who} says you earned them.
 
 <a id="deck-beat-artistry-critic-a"></a>
 
