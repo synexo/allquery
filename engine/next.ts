@@ -796,6 +796,9 @@ function pickOne(c: GameContext, last: Intent | null): Offer | null {
   const toward = towardNow();
   if (ok(toward)) return toward;
   // 5. a way not walked yet, else any open way
+  // (version 51, phase 3: in the middle game in the home country, never a stroll: the day goes on in town, or the way to
+  // one of its towns)
+  if (c.version >= DWELL_V && middle(c) && !dark) for (const h of idleHooks) { const o = h(c); if (o && acceptable(c, o)) return o; }
   return wander(c);
 }
 

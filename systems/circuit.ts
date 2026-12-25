@@ -297,7 +297,23 @@ meetHooks.push((c, a) => { const C = circuitOf(c); if (!C) return true; const [x
 // and sights are filler only when the home country has nothing to offer, or out past it
 sightHooks.push((c) => { const C = circuitOf(c); return !C || quiet(c) || !inCircuit(c, ...(c.pos().slice(0, 2) as [number, number])); });
 // with nothing anywhere: the day goes on in a town of the home country, and its people's wants with it
-idleHooks.push((c) => { const C = circuitOf(c), [x, y, z] = c.pos(); return C && z === 0 && townAt(C, c, x, y) && c.lightHere() !== 'dark' ? { cmd: 'wait', say: phrase(c, 'circuit.idle', { town: townAt(C, c, x, y)!.name }) + ' You could try: wait.' } : null; });
+idleHooks.push((c) => {
+  const C = circuitOf(c), [x, y, z] = c.pos();
+  if (!C || z !== 0 || c.lightHere() === 'dark') return null;
+  const t = townAt(C, c, x, y);
+  if (t) return { cmd: 'wait', say: phrase(c, 'circuit.idle', { town: t.name }) + ' You could try: wait.' };
+  // (out of town: the nearest town of the home country, in one journey; out past it, the nearest town known)
+  for (const n of C.towns.slice().sort((a, b) => dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y))) {
+    const cmd = travel(c, n);
+    if (cmd) return { cmd, about: 'set:' + n.id, to: n.name, say: phrase(c, 'circuit.back', { town: n.name, dir: compass(n.x - x, n.y - y) }) + ' You could try: ' + cmd + '.' };
+  }
+  for (const e of c.world.places.near(x, y, 1)) {
+    if (e.type !== 'settlement' || e.d < 2 || !(c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0'])) continue;
+    const cmd = 'travel to ' + e.name.toLowerCase();
+    if (c.parser.parse(cmd).some((p) => !('error' in p) && p.verb === 'travel')) return { cmd, about: 'set:' + e.id, to: e.name, say: phrase(c, 'circuit.near', { town: e.name, dir: compass(e.x - x, e.y - y) }) + ' You could try: ' + cmd + '.' };
+  }
+  return null;
+});
 
 export const circuitSystem: System = {
   id: 'circuit',

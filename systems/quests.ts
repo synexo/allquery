@@ -1784,12 +1784,16 @@ function keepParks(c: GameContext): void {
   const ps = (c.player.parks ??= {}), [k, t] = c.player.parked, now = c.player.turn;
   // (only the depths of a region given up for going round: other parks keep their own shorter ways)
   if (k.startsWith('below:') && (ps[k] ?? -1) < t) ps[k] = t;
-  for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS) delete ps[x];
+  // (version 51, phase 3: the depths of a region that turned the player back are left for good: its jobs below are no
+  // longer led to, and run out where they are)
+  for (const [x, u] of Object.entries(ps)) if (now - u >= PARK_TURNS && !(c.version >= DROP_V && x.startsWith('below:'))) delete ps[x];
 }
+/** Version 51, phase 3: a job below ground that has turned the player back once is dropped from the ways offered. */
+export const DROP_V = 51;
 function parkedBefore(c: GameContext, at?: string): boolean {
   const ps = c.player.parks;
   if (c.version < PARKS_V || !at || !ps) return false;
-  const live = (k: string) => ps[k] !== undefined && c.player.turn - ps[k]! < PARK_TURNS;
+  const live = (k: string) => ps[k] !== undefined && (c.version >= DROP_V && k.startsWith('below:') || c.player.turn - ps[k]! < PARK_TURNS);
   const [x, y, z] = xyz(at);
   return z < 0 && live('below:' + c.world.regionCoords(x, y).join(','));
 }

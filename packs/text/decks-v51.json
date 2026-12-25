@@ -2310,6 +2310,12 @@
       "options": [
         "Nobody in {town} needs you just now. The day goes on, and with it the news of the home country."
       ]
+    },
+    {
+      "id": "circuit.near",
+      "options": [
+        "Nothing holds you here. {town} lies to the {dir}, a town you know."
+      ]
     }
   ]
 }
