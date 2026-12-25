@@ -2316,6 +2316,12 @@
       "options": [
         "Nothing holds you here. {town} lies to the {dir}, a town you know."
       ]
+    },
+    {
+      "id": "onward.delve",
+      "options": [
+        "You go on past {n} empty passages to where there is something."
+      ]
     }
   ]
 }
