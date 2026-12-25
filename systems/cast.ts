@@ -29,7 +29,7 @@ export const CAST_V = 51;
 export const WANT_DAYS = 1, STAGES = 3;
 const KINDS = ['mill', 'roof', 'boat', 'orchard', 'school', 'debt', 'shop', 'match'];
 
-interface CastState { start?: number; heard?: Record<string, number>; helped?: Record<string, [string, number][]>; jobs?: string[]; town?: string; news?: number }
+interface CastState { start?: number; heard?: Record<string, number>; helped?: Record<string, [string, number][]>; helps?: Record<string, number>; jobs?: string[]; town?: string; news?: number }
 const on = (c: GameContext) => c.version >= CAST_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const st = (c: GameContext): CastState => ((c.player as { cast?: CastState }).cast ??= {});
@@ -47,23 +47,31 @@ export function castTown(c: GameContext, C: Circuit, id: string): CircuitTown | 
   return s ? C.towns.find((t) => t.id === s.id) : undefined;
 }
 
-/** Someone of the cast's want: its kind, and how many days into the circuit it began. */
-export const wantKind = (c: GameContext, id: string) => KINDS[Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length)]!;
+/** How far someone's wants have come: a stage a day from when the first began, and a stage sooner for each help. One want
+ *  takes STAGES + 1 of these (its last, done, lasts a day); then the next want begins, of another kind. */
 const wantFrom = (c: GameContext, id: string) => Math.floor(draw(c.world.S, 'curator', c.player.id, 'want-from:' + id) * 2 * WANT_DAYS);
-/** The stage someone's want has reached (0 to STAGES), as of today: by the days, and a stage sooner for each help. */
-export function wantStage(c: GameContext, id: string): number {
+export function wantProgress(c: GameContext, id: string): number {
   const s = st(c);
   if (s.start === undefined) return 0;
   const days = Math.max(0, Math.floor((today(c) - s.start - wantFrom(c, id)) / WANT_DAYS) + 1);
-  return Math.min(STAGES, days + Math.min(2, (s.helped?.[id] ?? []).length));
+  return days + (s.helps?.[id] ?? (s.helped?.[id] ?? []).length);
 }
+/** Which of someone's wants this is (0, 1, ...). */
+export const wantRound = (c: GameContext, id: string) => Math.floor(wantProgress(c, id) / (STAGES + 1));
+/** Someone of the cast's want now: its kind (each want after the first is the next kind on from theirs). */
+export const wantKind = (c: GameContext, id: string) => KINDS[(Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length) + wantRound(c, id)) % KINDS.length]!;
+/** The stage someone's present want has reached (0 to STAGES). */
+export const wantStage = (c: GameContext, id: string) => wantProgress(c, id) % (STAGES + 1);
 /** The player helped someone of the cast (a job done for them, a scene that did them good): their want moves on. */
 export function helpCast(c: GameContext, id: string, what: string): void {
   if (!on(c)) return;
   const C = circuitDrawn(c);
   if (!C?.cast.includes(id) || id === C.rival) return;
-  const h = ((st(c).helped ??= {})[id] ??= []);
-  if (h.length < 4) h.push([what, today(c)]);
+  const S = st(c), h = ((S.helped ??= {})[id] ??= []);
+  // (help a want at most two stages a day: the rest is remembered, not counted)
+  const n = (S.helps ??= {})[id] ?? h.length, todays = h.filter(([, d]) => d === today(c)).length;
+  if (todays < 2) S.helps[id] = n + 1;
+  h.push([what, today(c)]); if (h.length > 8) h.shift();
 }
 /** What the player did for someone, last first (read by greetings and scenes). */
 export const helpedBy = (c: GameContext, id: string) => (st(c).helped?.[id] ?? []).slice().reverse();
@@ -72,9 +80,9 @@ export const helpedBy = (c: GameContext, id: string) => (st(c).helped?.[id] ?? [
 function newsOf(c: GameContext, C: Circuit, id: string): string | null {
   const s = st(c), a = castActor(c, id);
   if (!a || id === C.rival) return null;
-  const n = wantStage(c, id), was = s.heard?.[id];
-  if (was !== undefined && n <= was) return null;
-  (s.heard ??= {})[id] = n;
+  const p = wantProgress(c, id), n = wantStage(c, id), was = s.heard?.[id];
+  if (was !== undefined && p <= was) return null;
+  (s.heard ??= {})[id] = p;
   const kind = wantKind(c, id), who = firstName(a.name);
   const rival = C.rival ? castActor(c, C.rival) : null;
   const took = ((c.player as { scenes?: { taken?: Record<string, number> } }).scenes?.taken ?? {})[id] !== undefined;
@@ -128,7 +136,7 @@ waitHooks.push((c, t) => {
   for (const id of C.cast) {
     if (id === C.rival || castTown(c, C, id)?.id !== t.id) continue;
     const a = castActor(c, id), was = st(c).heard?.[id];
-    if (a && (was === undefined || wantStage(c, id) > was)) return firstName(a.name);
+    if (a && (was === undefined || wantProgress(c, id) > was)) return firstName(a.name);
   }
   return null;
 });

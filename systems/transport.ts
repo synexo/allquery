@@ -36,7 +36,7 @@ import { cap, fill, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
-import { call, DIRE_V, failed, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
+import { call, DIRE_V, FAIL_TURNS, failed, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
 import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 import { ANCHOR_V, BUSY, farFromAnchor, needOf, swapFor } from './quests.js';
 
@@ -633,7 +633,8 @@ function walk(c: GameContext, i: Intent): Line[] {
   // a while: round 31's checks went back to one door twenty times with nothing to do there
   if (trip && there) {
     const a = ((c.player as { arrivals?: [string, number][] }).arrivals ??= []), now = c.player.turn;
-    if (a.filter(([k, n]) => k === t.at && now - n <= ARRIVE_SPAN).length >= 2) { const f = (c.player.failed ??= []); f.push([onward, now], [onward, now]); }
+    // (set aside for ARRIVE_REST turns only: entries are dated so that they fall out of the failed window then)
+    if (a.filter(([k, n]) => k === t.at && now - n <= ARRIVE_SPAN).length >= 2) { const f = (c.player.failed ??= []), at = now - (FAIL_TURNS - ARRIVE_REST); f.push([onward, at], [onward, at]); }
     a.push([t.at, now]); if (a.length > 12) a.shift();
   }
   const desc = c.describe(false);
@@ -657,7 +658,7 @@ function walk(c: GameContext, i: Intent): Line[] {
 /** Version 51 (phase 3 of the tap curator): a trip of TRIP_MIN rooms or more stops at most once for an encounter drawn
  * from what lies on its way, once TRIP_AT rooms are behind it; a journey that keeps ending at the same place, three times
  * within ARRIVE_SPAN turns, is set aside for a while. */
-export const TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60;
+export const TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
 const STEP_NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 /** An encounter here, on a trip (reads the world; the traveller's problem is a scene: systems/scenes.ts). */
 function encounter(c: GameContext, onward: string, place: string, tx: number, ty: number): Line[] {

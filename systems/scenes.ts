@@ -44,7 +44,7 @@ import { practise } from '../engine/body.js';
 import { parsesNow } from '../engine/next.js';
 import { actNow, ACTS, pieceHooks, standingFor } from './acts.js';
 import { DECKS, deckOf, type Deck, type DOpt, type Eff } from './decks.js';
-import { castTown, helpCast, waitingHooks, wantKind, wantStage, STAGES } from './cast.js';
+import { castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGES } from './cast.js';
 import { waitHooks } from './circuit.js';
 import { sellFactorHooks } from './town.js';
 import { isDrink } from './survival.js';
@@ -531,8 +531,8 @@ function sceneHere(c: GameContext): Pending | null {
   // someone of the cast at their own door, at work on what they want (once at each stage of it)
   const at = c.actorHere();
   if (C && at && C.cast.includes(at.id) && at.id !== C.rival && at.id !== sp?.actor && castTown(c, C, at.id)) {
-    const n = wantStage(c, at.id);
-    if (n < STAGES && !s.inst?.['want:' + at.id + ':' + n] && t - (s.last ?? -1e9) >= 1) return { kind: 'deck', at: key, who: at.id, day: d, opts: [], inst: 'new:want:' + at.id + ':' + n };
+    const n = wantStage(c, at.id), k = 'want:' + at.id + ':' + wantRound(c, at.id) + ':' + n;
+    if (n < STAGES && !s.inst?.[k] && t - (s.last ?? -1e9) >= 1) return { kind: 'deck', at: key, who: at.id, day: d, opts: [], inst: 'new:' + k };
   }
   // the rival at the door of the one being courted, a day in two
   const co = C?.rival && aimOf(c) === 'lineage' ? courtedOf(c) : null;
@@ -785,6 +785,9 @@ function waitsFor(c: GameContext, town: string): string | null {
     const D = deckOf(I.deck);
     if (D && D.role !== 'costly' && (D.elsewhere ? I.town !== town : I.town === town)) return nameOf(c, I.who);
   }
+  // someone of the cast at work on a want, at a stage not yet seen
+  const sp = hh(c)?.spouse?.actor;
+  for (const id of C.cast) if (id !== C.rival && id !== sp && castTown(c, C, id)?.id === town) { const n = wantStage(c, id); if (n < STAGES && !s.inst?.['want:' + id + ':' + wantRound(c, id) + ':' + n]) return nameOf(c, id); }
   const f = decksFor(c, 'beat').map((D) => castIn(c, C, town, D.id)).find((x) => x.length);
   return f && t - (s.beatTown?.[town] ?? -1e9) >= TOWN_BEAT ? nameOf(c, f[0]) : null;
 }

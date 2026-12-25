@@ -722,7 +722,7 @@
     {
       "id": "deck.beat.skill.question.b",
       "options": [
-        "The child asks if they might watch you work some day."
+        "{who}'s youngest asks if they might watch you work some day."
       ]
     },
     {

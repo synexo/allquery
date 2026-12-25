@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { placeHooks, timelessTurn } from '../engine/game.js';
-import { idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
+import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -328,13 +328,8 @@ idleHooks.push((c) => {
   if (t) return { cmd: 'wait', say: phrase(c, 'circuit.idle', { town: t.name }) + ' You could try: wait.' };
   // (out of town: the nearest town of the home country, in one journey; out past it, the nearest town known)
   for (const n of C.towns.slice().sort((a, b) => dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y))) {
-    const cmd = travel(c, n);
-    if (cmd) return { cmd, about: 'set:' + n.id, to: n.name, say: phrase(c, 'circuit.back', { town: n.name, dir: compass(n.x - x, n.y - y) }) + ' You could try: ' + cmd + '.' };
-  }
-  for (const e of c.world.places.near(x, y, 1)) {
-    if (e.type !== 'settlement' || e.d < 2 || !(c.player.known?.[e.id] || c.player.seen[e.x + ',' + e.y + ',0'])) continue;
-    const cmd = 'travel to ' + e.name.toLowerCase();
-    if (c.parser.parse(cmd).some((p) => !('error' in p) && p.verb === 'travel')) return { cmd, about: 'set:' + e.id, to: e.name, say: phrase(c, 'circuit.near', { town: e.name, dir: compass(e.x - x, e.y - y) }) + ' You could try: ' + cmd + '.' };
+    const cmd = travel(c, n), o: Offer | null = cmd ? { cmd, about: 'set:' + n.id, to: n.name, say: phrase(c, 'circuit.back', { town: n.name, dir: compass(n.x - x, n.y - y) }) + ' You could try: ' + cmd + '.' } : null;
+    if (acceptable(c, o)) return o;
   }
   return null;
 });
