@@ -73,7 +73,8 @@ Fixes from the lineage check after phase 3 (check 51d, Joseph: "Fix these first"
   town's people come by with: a gift, a loan, a tale, an errand.
 - Home is the spouse's town, and the word won for the spouse's want names the ally who gave it.
 - Nothing looks forward to a child once one is born.
-- An evening at home offers the night at home first, and a night a step from home counts.
+- An evening at home offers the night at home first, and a night a step from home counts. Home a while ago, the
+  game no longer pulls the player home again by day (it went home, out and home three times in one run).
 - Someone found who walks with you is taken home before anything else.
 - A first quarrel is never "at it again", and siding with or against your spouse is felt at home.
 - A job below ground, offered with no light of your own or past a way already turned back from, is said but not
