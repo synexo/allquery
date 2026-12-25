@@ -12,6 +12,8 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
+import type { Intent } from '../engine/grammar.js';
+import { coreSystem } from './core.js';
 import { foeHere, noteDone, offerNext, unsafe, untouched, TRAIL } from '../engine/next.js';
 import { worth } from '../engine/economy.js';
 import { probing, ONWARD_V, type Onward } from '../engine/curator.js';
@@ -38,7 +40,8 @@ export const DELVE_V = 51, DELVE_NODES = 600;
 const holds = (c: GameContext, k: [number, number, number], below: boolean, target: string | undefined): boolean => {
   const key = k.join(',');
   if (key === target) return true;
-  if (c.creatures.creaturesAt(k[0], k[1], k[2], c.clock.now()).some((x) => x.def.behaviour !== 'tame' && !c.store.prop(x.id, 'dead'))) return true;
+  if (((c.player as { delved?: string[] }).delved ?? []).includes(key)) return false;
+  if (c.creatures.creaturesAt(k[0], k[1], k[2], c.clock.now()).some((x) => ['predator', 'territorial'].includes(x.def.behaviour) && !c.store.prop(x.id, 'dead'))) return true;
   const looked = c.player.looked ?? [];
   if (c.roomThings(key).some((o) => o.portable && !looked.includes(o.kind) && (o.tags.some((g) => ['light-source', 'torch', 'cure', 'medicine', 'key', 'vessel', 'currency'].includes(g)) || worth(c.registry, c.world.kindDef(o.kind), o.tags) >= 5))) return true;
   const ex = c.world.exits(...k);
@@ -65,7 +68,10 @@ function delvePath(c: GameContext): string[] | null {
       prev.set(to.join(','), [key, d]); q.push(to as [number, number, number]);
     }
   }
-  const end = goal ?? fresh;
+  // (nothing left on the level worth going to: the nearest way up)
+  let up: string | undefined;
+  if (!goal && !fresh) for (const k of prev.keys()) { if (k === start) continue; const ex = c.world.exits(...(k.split(',').map(Number) as [number, number, number])); if (ex.u?.to && !ex.u.blocked) { up = k; break; } }
+  const end = goal ?? fresh ?? up;
   if (!end) return null;
   const path: string[] = [];
   for (let k = end; k !== start;) { const [p, d] = prev.get(k)!; path.unshift(d); k = p; }
@@ -113,6 +119,8 @@ function onward(c: GameContext): Line[] {
     if (said.length && !(delve && said.every((l) => l.t === 'text' && !l.opts?.length))) break;
   }
   if (!went.length) return [{ t: 'text', s: 'There is nowhere to press on to from here.' }];
+  // (a room a delve came to isn't a place to delve to again: what is there has been seen)
+  if (delve) { const dv = ((c.player as { delved?: string[] }).delved ??= []); dv.push(c.key()); if (dv.length > 40) dv.shift(); }
   if (delve && went.length > 1) return [{ t: 'dim', s: (c.world.phrases('onward.delve')[0] ?? 'You go on through {n} empty rooms.').replace('{n}', String(went.length - 1)) }, ...happened.filter((l) => l.t !== 'text'), ...c.describe(false)];
   const runs: string[] = [], times = ['', '', ' twice', ' three times', ' four times', ' five times', ' six times'];
   for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
@@ -121,8 +129,45 @@ function onward(c: GameContext): Line[] {
 }
 const NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
 
+/** Version 51, phase 3: calling on someone in this town walks to them and has a word with them, in one tap (the steps
+ * there are ordinary moves; a scene at their door comes before the word). */
+export const MEET_V = 51, MEET_STEPS = 12;
+function meet(c: GameContext, i: Intent): Line[] {
+  const words = i.text.toLowerCase().replace(/^(?:on|to)\s+/, '').trim();
+  const [x0, y0, z0] = c.pos();
+  const st = z0 === 0 ? c.world.places.settlementAt(x0, y0)?.s : undefined;
+  if (c.version < MEET_V || !st || !words) return [{ t: 'text', s: 'Call on someone in the town you are in.' }];
+  const cells = st.cells.map((k) => k.split(',').map(Number) as [number, number]);
+  const hit = cells.map(([cx, cy]) => ({ cx, cy, a: c.world.room(cx, cy, 0).actor })).find(({ a }) => a?.person && a.name.toLowerCase().split(/[ ,]/)[0] === words.split(' ')[0]);
+  if (!hit) return [{ t: 'text', s: 'You don\'t know anyone of that name in ' + st.name + '.' }];
+  const went: string[] = [], happened: Line[] = [];
+  for (let n = 0; n < MEET_STEPS; n++) {
+    const [x, y] = c.pos();
+    if (x === hit.cx && y === hit.cy) break;
+    if (n > 0 && foeHere(c)) break;
+    const d = routeStep(c, hit.cx, hit.cy);
+    if (!d) break;
+    const before = c.key(), res = c.move(d, true);
+    if (c.diedNow()) return [...happened, ...res];
+    if (c.key() === before) { happened.push(...res.slice(1)); break; }
+    went.push(NAMES[d]!);
+    noteDone(c, 'go ' + NAMES[d]);
+    const trail = (c.player.trail ??= []); trail.push(c.key()); if (trail.length > TRAIL) trail.shift();
+    happened.push(...res.slice(1));
+    if (res.slice(1).some((l) => l.t === 'event' || !!l.opts?.length)) break;
+  }
+  const [x, y] = c.pos();
+  if (!(x === hit.cx && y === hit.cy)) return [...(went.length ? [{ t: 'dim', s: 'You set off to find ' + hit.a!.name.split(/[ ,]/)[0] + '.' } as Line] : []), ...happened, ...c.describe(false)];
+  const desc = c.describe(false);
+  const head: Line = { t: 'dim', s: (c.world.phrases('meet.found')[0] ?? 'You go and find {who}.').replace('{who}', hit.a!.name.split(/[ ,]/)[0]!) };
+  // (a scene waiting at their door is played first; the word with them comes after it)
+  if (desc.some((l) => l.t === 'suggest' && l.opts?.some((o) => o.startsWith('choose ')))) return [head, ...happened, ...desc];
+  const talk = coreSystem.actions?.talk?.(c, { verb: 'talk', object: [], text: '' } as unknown as Intent) ?? [];
+  return [head, ...happened, ...desc.filter((l) => !l.opts?.length), ...talk];
+}
+
 export const onwardSystem: System = {
   id: 'onward',
   description: 'Pressing on (version 51): the steps the game would offer, one after another, in one tap, until there is something to do.',
-  actions: { onward: (c) => onward(c) },
+  actions: { onward: (c) => onward(c), meet: (c, i) => meet(c, i) },
 };

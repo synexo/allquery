@@ -2322,6 +2322,12 @@
       "options": [
         "You go on past {n} empty passages to where there is something."
       ]
+    },
+    {
+      "id": "meet.found",
+      "options": [
+        "You go and find {who}."
+      ]
     }
   ]
 }

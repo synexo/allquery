@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "meet-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for calling on someone in town.",
+  "entries": [
+    { "id": "meet", "verb": "meet", "phrases": ["walk over and talk to {person}", "go and find {person} for a word", "pay {person} a visit", "head over to {person} and say hello", "stop by {person}'s"] }
+  ]
+}

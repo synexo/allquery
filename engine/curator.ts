@@ -200,18 +200,32 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   // (a system's way shown is a step like any; never in a danger, a fight, a tip, or a choice at a creature in the way)
   const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around/.test(main.s);
   // (nor the advisor's answer to a word it didn't know: that step is what the player meant to type)
-  stepLine = m && !probe && mode !== 'danger' && mode !== 'tip' && !(mode === 'lines' && !last) && !foe && !choice && c.version >= ONWARD_V ? main : null;
+  // (below ground, from phase 3, any lone step on a level is a delve: the passages are the way, not a choice)
+  const below = c.version >= DELVE_STEP_V && c.pos()[2] < 0 && !!m && /^go (north|south|east|west)$/.test(lead!);
+  stepLine = m && !probe && mode !== 'danger' && !foe && !choice && c.version >= ONWARD_V && (below || mode !== 'tip' && !(mode === 'lines' && !last)) ? main : null;
   // (and where it leads, when the offer knows: pressing on keeps on toward it, not toward whatever a later turn would offer)
   stepAt = stepLine && first && first.cmd === lead ? first.at : undefined;
+  stepWho = stepLine && first && first.cmd === lead && first.about?.startsWith('person:') ? first.to : undefined;
 }
+let stepWho: string | undefined;
 let stepLine: Line | null = null, stepAt: [number, number] | undefined;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
  * still named in its words ("press on (west first)"). */
 export function pressOn(c: GameContext): void {
-  const main = stepLine, at = stepAt;
-  stepLine = null; stepAt = undefined;
+  const main = stepLine, at = stepAt, who = stepWho;
+  stepLine = null; stepAt = undefined; stepWho = undefined;
+  // (phase 3: a step toward someone in this town is calling on them: the walk there and the word with them, in one tap)
+  if (main && who && c.version >= MEET_V && main.opts?.[0] && /^go /.test(main.opts[0]) && c.world.room(...c.pos()).settlement) {
+    const cmd = 'call on ' + who.split(/[ ,]/)[0]!.toLowerCase();
+    if (parsesNow(c, cmd) && !failed(c, cmd)) {
+      const step = main.opts[0];
+      main.opts = [cmd, ...main.opts.slice(1).filter((o) => o !== cmd)];
+      if (typeof main.s === 'string') { const said = main.s.replace(new RegExp('(try:? )' + step + '\\b(?: \\([^)]*\\))?'), '$1' + cmd); main.s = said !== main.s ? said : main.s.replace(/\s*$/, '') + ' You could ' + cmd + '.'; }
+      return;
+    }
+  }
   const m = main?.opts?.[0] && /^go (north|south|east|west|up|down)$/.exec(main.opts[0]);
-  if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on')) return;
+  if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on') && !(c.version >= DELVE_STEP_V && c.pos()[2] < 0)) return;
   // (the step itself and where it leads, kept for the tap: the turn that offered it can't be worked out again exactly)
   (c.player as { onward?: Onward }).onward = { dir: m[1]!, from: c.key(), turn: c.player.turn ?? 0, ...(at ? { at } : {}) };
   main.opts = ['press on', ...main.opts!.slice(1).filter((o) => o !== 'press on')];
@@ -259,6 +273,10 @@ export const ALWAYS_V = 51;
 export const ONWARD_V = 51;
 /** Phase 3: beside a way to go, the second tap is something to do here first, when there is one. */
 export const STAY_V = 51;
+/** Phase 3: below ground, every lone step along a level is pressing on (a delve, systems/onward.ts). */
+export const DELVE_STEP_V = 51;
+/** Phase 3: a step toward someone in this town is calling on them (systems/onward.ts). */
+export const MEET_V = 51;
 /** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
 function teach(c: GameContext, taps: string[]): Offer | undefined {
   const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };

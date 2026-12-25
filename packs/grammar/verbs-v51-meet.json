@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "meet-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go.",
+  "entries": [
+    {
+      "id": "meet",
+      "words": ["call on", "go and see", "go to see", "drop in on"],
+      "args": "text",
+      "help": "call on <someone in this town> (walk to them and talk, in one go)"
+    }
+  ]
+}
