@@ -20,7 +20,7 @@ import type { Line } from './systems.js';
 import { fill } from './text.js';
 import { limits } from './life.js';
 import { guideSteps } from './guide.js';
-import { acceptable, curationPool, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
+import { acceptable, curationPool, failed, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
 
 /** Version 51: the curator. */
 export const CURATE_V = 51;
@@ -179,7 +179,10 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     // (a lesser thing to do here, like a closer look, is still a choice beside a step: before any lesson in a command)
     // (never beside a tip: a closer look named in a tip's sentence reads as the tip's own example)
     const lesser = (o: Offer) => !danger && c.version >= ONCE_V && main.t !== 'hint' && !/^(?:go|travel to) /.test(o.cmd) && stake(c, o) >= LESSER && shownLately(c, o.cmd) < ALT_SHOWN && (others.includes(o) || acceptable(c, o));
-    const alt = alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
+    // (phase 3: something to do here before a way to go elsewhere, when the turn's own offer is already a way to go)
+    const moves = (o: Offer) => /^(?:go|travel to|press on) /.test(o.cmd + ' ');
+    const stay = c.version >= STAY_V && main.opts!.some((m) => moves({ cmd: m })) ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
+    const alt = stay ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
       ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
     // answer may shape the next choice)
@@ -198,15 +201,19 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around/.test(main.s);
   // (nor the advisor's answer to a word it didn't know: that step is what the player meant to type)
   stepLine = m && !probe && mode !== 'danger' && mode !== 'tip' && !(mode === 'lines' && !last) && !foe && !choice && c.version >= ONWARD_V ? main : null;
+  // (and where it leads, when the offer knows: pressing on keeps on toward it, not toward whatever a later turn would offer)
+  stepAt = stepLine && first && first.cmd === lead ? first.at : undefined;
 }
-let stepLine: Line | null = null;
+let stepLine: Line | null = null, stepAt: [number, number] | undefined;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
  * still named in its words ("press on (west first)"). */
 export function pressOn(c: GameContext): void {
-  const main = stepLine;
-  stepLine = null;
+  const main = stepLine, at = stepAt;
+  stepLine = null; stepAt = undefined;
   const m = main?.opts?.[0] && /^go (north|south|east|west|up|down)$/.exec(main.opts[0]);
-  if (!main || !m || !parsesNow(c, 'press on')) return;
+  if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on')) return;
+  // (the step itself and where it leads, kept for the tap: the turn that offered it can't be worked out again exactly)
+  (c.player as { onward?: Onward }).onward = { dir: m[1]!, from: c.key(), turn: c.player.turn ?? 0, ...(at ? { at } : {}) };
   main.opts = ['press on', ...main.opts!.slice(1).filter((o) => o !== 'press on')];
   if (typeof main.s === 'string') {
     const said = main.s.replace(new RegExp('(try:? )go ' + m[1] + '\\b'), '$1press on (' + m[1] + ' first)');
@@ -214,6 +221,8 @@ export function pressOn(c: GameContext): void {
   }
 }
 
+/** The step pressing on was offered with (systems/onward.ts). */
+export interface Onward { dir: string; from: string; turn: number; at?: [number, number] }
 /** A line with alternatives added: into its own "Or you could" when it has one, else as a sentence of their own. */
 function joinOr(c: GameContext, s: string, alts: Offer[]): string {
   s = s.replace(/\s*$/, '');
@@ -248,6 +257,8 @@ export const ONCE_V = 51, TEACH_TIMES = 2, LESSER = 12;
 export const ALWAYS_V = 51;
 /** Phase 2: a lone step is offered as pressing on (systems/onward.ts). */
 export const ONWARD_V = 51;
+/** Phase 3: beside a way to go, the second tap is something to do here first, when there is one. */
+export const STAY_V = 51;
 /** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
 function teach(c: GameContext, taps: string[]): Offer | undefined {
   const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };

@@ -52,7 +52,7 @@ export interface Eff {
   want?: number;
 }
 export interface DOpt { w: string; eff: Eff; chance?: number; fail?: Eff; next?: string; cmd?: string }
-export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival';
+export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door';
 export interface Deck {
   id: string; role: Role; d?: DestinyId;
   who: 'cast' | 'rival' | 'courted' | 'spouse';
@@ -110,6 +110,10 @@ export const DECKS: Deck[] = [
     { w: 'invite', eff: { like: 2, spouse: 2 } }, { w: 'help', eff: { like: 1, sooner: 1, turns: 2, want: 1 } }, { w: 'well', eff: { like: 1 } }] } },
   { id: 'beat.lineage.cradle', role: 'beat', d: 'lineage', who: 'cast', married: true, childless: true, beats: { a: [
     { w: 'carry', eff: { sooner: 1, like: 2, turns: 2 } }, { w: 'pay', eff: { coin: -3, sooner: 1, like: 3 } }, { w: 'thank', eff: { like: 1 } }] } },
+  // (someone of the cast at their own door, at work on what they want: once at each stage of it)
+  { id: 'beat.any.want', role: 'door', who: 'cast', beats: {
+    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] } }, { w: 'how', eff: { like: 1 }, next: 'b' }, { w: 'later', eff: { like: -1 } }],
+    b: [{ w: 'promise', eff: { like: 2, promise: 'job' } }, { w: 'think', eff: { like: 1 } }] } },
   { id: 'beat.any.favour', role: 'beat', who: 'cast', beats: { a: [{ w: 'carry', eff: { carry: true, like: 1 } }, { w: 'refuse', eff: { like: -1 } }] } },
   // ---- the rival, acting where the destiny fits (never a foe: words, prices, a cloth over a work, a call at a door)
   { id: 'rival.lineage', role: 'rival', d: 'lineage', who: 'courted', unmarried: true, beats: { a: [

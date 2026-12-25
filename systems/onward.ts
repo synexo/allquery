@@ -13,9 +13,10 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { foeHere, noteDone, offerNext, untouched, TRAIL } from '../engine/next.js';
-import { probing, ONWARD_V } from '../engine/curator.js';
+import { probing, ONWARD_V, type Onward } from '../engine/curator.js';
+import { routeStep } from '../engine/route.js';
 
-export const ONWARD_STEPS = 10;
+export const ONWARD_STEPS = 30;
 export const STEP = /^go (north|south|east|west|up|down)$/;
 
 /** The first tap a turn would offer here and now, worked out without changing anything. */
@@ -32,12 +33,22 @@ export function nextStep(c: GameContext): string | undefined {
 function onward(c: GameContext): Line[] {
   if (c.version < ONWARD_V) return [{ t: 'text', s: 'Go one way at a time.' }];
   const went: string[] = [], seen = new Set([c.key()]), happened: Line[] = [];
-  let why = '';
+  // the step the tap was offered with, and where it leads (engine/curator.ts keeps them)
+  const o = (c.player as { onward?: Onward }).onward;
+  const fresh = !!o && o.from === c.key() && (c.player.turn ?? 0) - o.turn <= 1;
+  const at = fresh && c.pos()[2] === 0 ? o!.at : undefined;
   for (let n = 0; n < ONWARD_STEPS; n++) {
     if (n > 0 && foeHere(c)) break;
-    const step = nextStep(c), m = step && STEP.exec(step);
-    if (!m) break;
-    const dir = m[1]!, id = dir.charAt(0);
+    let dir: string | undefined;
+    if (n === 0 && fresh) dir = o!.dir;
+    else if (at) {
+      const [x, y] = c.pos();
+      if (x === at[0] && y === at[1]) break;
+      const r = routeStep(c, at[0], at[1]);
+      dir = r ? NAMES[r] : undefined;
+    } else { const step = nextStep(c), m = step && STEP.exec(step); dir = m?.[1]; }
+    if (!dir) break;
+    const id = dir.charAt(0);
     const ex = c.world.exits(...c.pos())[id];
     // (never back into a room already passed on this run: the way would only go round)
     if (n > 0 && ex?.to && seen.has(ex.to.join(','))) break;
@@ -56,12 +67,13 @@ function onward(c: GameContext): Line[] {
     happened.push(...res.slice(1));
     if (said.length) break;
   }
-  if (!went.length) return [{ t: 'text', s: why || 'There is nowhere to press on to from here.' }];
+  if (!went.length) return [{ t: 'text', s: 'There is nowhere to press on to from here.' }];
   const runs: string[] = [], times = ['', '', ' twice', ' three times', ' four times', ' five times', ' six times'];
   for (let i = 0; i < went.length;) { let j = i; while (j < went.length && went[j] === went[i]) j++; runs.push(went[i]! + (times[j - i] ?? ' ' + (j - i) + ' times')); i = j; }
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   return [{ t: 'dim', s: 'You press on, ' + path + '.' }, ...happened, ...c.describe(false)];
 }
+const NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
 
 export const onwardSystem: System = {
   id: 'onward',

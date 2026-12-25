@@ -1749,13 +1749,13 @@
     {
       "id": "trip.beast.choice",
       "options": [
-        "You could keep on to {place}, or go {dir} to hunt the {it}."
+        "You could leave it be and keep on to {place} (choose leave), or go {dir} to hunt the {it}."
       ]
     },
     {
       "id": "trip.beast.leave",
       "options": [
-        "Better to keep on to {place} and leave the {it} be."
+        "Better to leave the {it} be and keep on to {place} (choose leave)."
       ]
     },
     {
@@ -2062,6 +2062,253 @@
       "options": [
         "{who} is in the square again, saying the same things louder.",
         "{who} catches you in the square with a new story about you."
+      ]
+    },
+    {
+      "id": "deck.want.mill.0",
+      "options": [
+        "{who} is clearing the old mill race of {town}, alone, with a spade and a bad back."
+      ]
+    },
+    {
+      "id": "deck.want.mill.1",
+      "options": [
+        "{who} is trying to lever the new millstone into place."
+      ]
+    },
+    {
+      "id": "deck.want.mill.2",
+      "options": [
+        "{who} is fitting paddles to the mill wheel and could use another pair of hands."
+      ]
+    },
+    {
+      "id": "deck.want.roof.0",
+      "options": [
+        "{who} is up a ladder looking at the holes in their roof, and doesn't like what they see."
+      ]
+    },
+    {
+      "id": "deck.want.roof.1",
+      "options": [
+        "{who} has timbers stacked against the wall, and nobody to help lift them."
+      ]
+    },
+    {
+      "id": "deck.want.roof.2",
+      "options": [
+        "{who} is laying the last of the slates and running short of daylight."
+      ]
+    },
+    {
+      "id": "deck.want.boat.0",
+      "options": [
+        "{who} is in the yard with the plans for a boat spread on a barrel."
+      ]
+    },
+    {
+      "id": "deck.want.boat.1",
+      "options": [
+        "{who} is bending a rib into the boat's frame and swearing at it."
+      ]
+    },
+    {
+      "id": "deck.want.boat.2",
+      "options": [
+        "{who} is caulking the boat's seams and has tar to the elbows."
+      ]
+    },
+    {
+      "id": "deck.want.orchard.0",
+      "options": [
+        "{who} is pacing out the slope above the town where the orchard is to go."
+      ]
+    },
+    {
+      "id": "deck.want.orchard.1",
+      "options": [
+        "{who} is digging holes for young trees, one at a time."
+      ]
+    },
+    {
+      "id": "deck.want.orchard.2",
+      "options": [
+        "{who} is watering the young trees and counting which have taken."
+      ]
+    },
+    {
+      "id": "deck.want.school.0",
+      "options": [
+        "{who} is asking everyone in {town} whether they would send a child to a school."
+      ]
+    },
+    {
+      "id": "deck.want.school.1",
+      "options": [
+        "{who} is sweeping out the room they found for the school."
+      ]
+    },
+    {
+      "id": "deck.want.school.2",
+      "options": [
+        "{who} is waiting for the new teacher, who is late."
+      ]
+    },
+    {
+      "id": "deck.want.debt.0",
+      "options": [
+        "{who} is going over what they owe, and the sums don't come out."
+      ]
+    },
+    {
+      "id": "deck.want.debt.1",
+      "options": [
+        "{who} is counting coin into piles: what is paid, what isn't."
+      ]
+    },
+    {
+      "id": "deck.want.debt.2",
+      "options": [
+        "{who} has the last of the debt nearly paid, and wants it done."
+      ]
+    },
+    {
+      "id": "deck.want.shop.0",
+      "options": [
+        "{who} is looking at an empty front room and seeing a shop in it."
+      ]
+    },
+    {
+      "id": "deck.want.shop.1",
+      "options": [
+        "{who} is putting up shelves in the new shop."
+      ]
+    },
+    {
+      "id": "deck.want.shop.2",
+      "options": [
+        "{who} is stocking the shop and wondering what will sell."
+      ]
+    },
+    {
+      "id": "deck.want.match.0",
+      "options": [
+        "{who} wants their eldest married, and asks if you know anyone suitable."
+      ]
+    },
+    {
+      "id": "deck.want.match.1",
+      "options": [
+        "{who} has found a match for their eldest, and the families are talking terms."
+      ]
+    },
+    {
+      "id": "deck.want.match.2",
+      "options": [
+        "{who} is planning the wedding feast and has more guests than benches."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.ask",
+      "options": [
+        "You could lend a hand (choose help), ask what is left to do (choose how), or wish them well and go (choose later)."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help",
+      "options": [
+        "You put your back into it with {who} for an hour. It goes faster with two.",
+        "You work beside {who} until the job is done for the day. They thank you twice."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.how",
+      "options": [
+        "{who} tells you what is left to do, and how long it has taken already."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.later",
+      "options": [
+        "You wish {who} well and leave them to it."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.b",
+      "options": [
+        "{who} says there is one more thing that would help: someone to vouch for them, or a little work done for them."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.b.ask",
+      "options": [
+        "You could promise to help when you can (choose promise), or say you will think on it (choose think)."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.b.promise",
+      "options": [
+        "You promise. {who} will hold you to it, cheerfully."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.b.think",
+      "options": [
+        "You say you will think on it. {who} nods."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.help",
+      "options": [
+        "{who} says the work is further along for your help, and shows you."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.later",
+      "options": [
+        "{who} is still at it, on their own."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.promise.kept",
+      "options": [
+        "{who} says you kept your word, and they won't forget it."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.promise.broken",
+      "options": [
+        "{who} asks, half joking, when that help is coming."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.think",
+      "options": [
+        "{who} asks whether you thought it over."
+      ]
+    },
+    {
+      "id": "deck.then.talk",
+      "options": [
+        "You could talk with {who} a while: talk to {who}."
+      ]
+    },
+    {
+      "id": "trip.beast.left",
+      "options": [
+        "You leave the {it} be and keep to the way."
+      ]
+    },
+    {
+      "id": "trip.beast.still",
+      "options": [
+        "The {it} is still beside the way. You could leave it be and go on (choose leave)."
+      ]
+    },
+    {
+      "id": "circuit.idle",
+      "options": [
+        "Nobody in {town} needs you just now. The day goes on, and with it the news of the home country."
       ]
     }
   ]

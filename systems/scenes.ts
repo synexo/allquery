@@ -44,7 +44,7 @@ import { practise } from '../engine/body.js';
 import { parsesNow } from '../engine/next.js';
 import { actNow, ACTS, pieceHooks, standingFor } from './acts.js';
 import { DECKS, deckOf, type Deck, type DOpt, type Eff } from './decks.js';
-import { castTown, helpCast, waitingHooks } from './cast.js';
+import { castTown, helpCast, waitingHooks, wantKind, wantStage, STAGES } from './cast.js';
 import { waitHooks } from './circuit.js';
 import { sellFactorHooks } from './town.js';
 import { isDrink } from './survival.js';
@@ -56,7 +56,7 @@ export const AWAY_TURNS = 30;
 export const WANT_SOONER = 2;
 /** Phase 3: turns between two scenes from the decks, and before a town has another; turns before an aftermath is shown;
  * turns a scene waits half played; days between two of the rival's doings; turns a dear way waits once put off. */
-export const BEAT_GAP = 5, TOWN_BEAT = 14, AFTER_TURNS = 8, ACTIVE_TURNS = 20, RIVAL_GAP = 2, COSTLY_GAP = 80;
+export const BEAT_GAP = 3, TOWN_BEAT = 6, AFTER_TURNS = 8, ACTIVE_TURNS = 20, RIVAL_GAP = 2, COSTLY_GAP = 80;
 /** Days sooner for lineage's child from scenes, at most. */
 export const SCENE_SOONER = 3;
 
@@ -334,6 +334,7 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   if (D.role === 'piece') setup = phrase(c, 'deck.piece.lead', f) + ' ' + phrase(c, 'act.' + D.d + '.' + I.act + '.piece', f);
   else if (D.role === 'setback') setup = phrase(c, 'act.' + D.d + '.' + I.act + '.setback', f);
   else if (D.role === 'costly') setup = phrase(c, 'deck.costly.' + D.d, f);
+  else if (D.role === 'door' && I.beat === 'a') setup = phrase(c, 'deck.want.' + wantKind(c, I.who) + '.' + I.act, f);
   else setup = phrase(c, 'deck.' + D.id + '.' + I.beat, f, I.v);
   const real = realCmds(c, D, I);
   const opts = [...real, ...D.beats[I.beat]!.map((o) => 'choose ' + o.w)];
@@ -455,10 +456,27 @@ function travLines(c: GameContext, T: Trav, place = ''): Line[] {
   const opt = T.problem === 'thirst' ? (drink ? 'share' : 'tell') : T.problem === 'robbed' ? 'give' : T.problem === 'lame' ? 'help' : T.problem === 'lost' ? 'tell' : 'listen';
   return [{ t: 'text', s: phrase(c, 'trav.' + T.problem, f) }, { t: 'suggest', s: phrase(c, 'trav.' + T.problem + '.ask', { ...f, cmd: T.onward }), opts: ['choose ' + opt, T.onward] }];
 }
+/** The journey a stop was made on, carried on (systems/transport.ts registers the walk). */
+export const resumeHooks: ((c: GameContext, onward: string) => Line[])[] = [];
+/** A creature beside the way, on a journey: hunt it (a step), or leave it be and go on in the same tap (choose leave). */
+export function besideTheWay(c: GameContext, onward: string, it: string, kid: string): void {
+  if (!on(c)) return;
+  const s = st(c), key = 'beast:' + kid + ':' + today(c);
+  s.trav = { at: c.key(), turn: c.player.turn ?? 0, id: key, name: it, it, problem: 'beast', onward };
+  const met = (s.met ??= []); met.push(key); if (met.length > 20) met.shift();
+}
+/** Whether this creature was met beside the way today already (a journey isn't stopped for it again). */
+export const metBeside = (c: GameContext, kid: string) => (st(c).met ?? []).includes('beast:' + kid + ':' + today(c));
 function travChoose(c: GameContext, T: Trav, word: string): Line[] {
   const f = { who: T.name, it: T.it };
   const out: Line[] = [];
   const s = st(c);
+  if (T.problem === 'beast') {
+    delete s.trav;
+    out.push({ t: 'dim', s: phrase(c, 'trip.beast.left', f) });
+    const on2 = resumeHooks[0]?.(c, T.onward);
+    return on2?.length ? [...out, ...on2] : [...out, { t: 'suggest', s: phrase(c, 'trav.on', { cmd: T.onward }), opts: [T.onward] }];
+  }
   if (word === 'share') {
     const drink = c.inventory().find((o) => isDrink(c, o));
     if (!drink) return [{ t: 'text', s: phrase(c, 'trav.nodrink', f) }];
@@ -486,7 +504,9 @@ function travChoose(c: GameContext, T: Trav, word: string): Line[] {
   T.done = true;
   noteScene(c, 'trav:' + T.problem, word);
   delete s.trav;
-  out.push({ t: 'suggest', s: phrase(c, 'trav.on', { cmd: T.onward }), opts: [T.onward] });
+  // (then on with the journey, in the same tap: the stop was the encounter, not a second trip)
+  const on2 = resumeHooks[0]?.(c, T.onward);
+  out.push(...(on2?.length ? on2 : [{ t: 'suggest', s: phrase(c, 'trav.on', { cmd: T.onward }), opts: [T.onward] } as Line]));
   return out;
 }
 
@@ -508,6 +528,12 @@ function sceneHere(c: GameContext): Pending | null {
       if (away || evening) return { kind: 'home', at: key, who: sp.actor, day: d, opts: ['sit', 'listen', 'neighbours'] };
     }
   }
+  // someone of the cast at their own door, at work on what they want (once at each stage of it)
+  const at = c.actorHere();
+  if (C && at && C.cast.includes(at.id) && at.id !== C.rival && at.id !== sp?.actor && castTown(c, C, at.id)) {
+    const n = wantStage(c, at.id);
+    if (n < STAGES && !s.inst?.['want:' + at.id + ':' + n] && t - (s.last ?? -1e9) >= 1) return { kind: 'deck', at: key, who: at.id, day: d, opts: [], inst: 'new:want:' + at.id + ':' + n };
+  }
   // the rival at the door of the one being courted, a day in two
   const co = C?.rival && aimOf(c) === 'lineage' ? courtedOf(c) : null;
   if (co && key === co.at && rivalActs(c, d) && d - (s.rivalAct?.['rival.lineage'] ?? -1e9) >= RIVAL_GAP) return { kind: 'deck', at: key, who: co.id, day: d, opts: [], inst: 'new:rival.lineage:' + d };
@@ -526,6 +552,7 @@ function started(c: GameContext, p: Pending): string | null {
   if (!p.inst?.startsWith('new:')) return p.inst ?? null;
   const C = circuitOf(c)!, s = st(c);
   const id = p.inst.slice(4);
+  if (id.startsWith('want:')) { const n = id.split(':').pop()!; begin(c, id, deckOf('beat.any.want')!, p.who, castTown(c, C, p.who)?.id ?? '', n); return id; }
   if (id.startsWith('rival.lineage:')) { begin(c, id, deckOf('rival.lineage')!, p.who, squareOf(c, ...(roomOf(p.who).split(',').map(Number) as [number, number]))?.id ?? '', undefined); (s.rivalAct ??= {})['rival.lineage'] = p.day; return id; }
   const dk = deckHere(c, C);
   if (!dk || dk.id !== id) return null;
@@ -544,7 +571,7 @@ function present(c: GameContext): Line[] {
   const p = sceneHere(c);
   if (!p) { delete s.pending; return after; }
   s.pending = p;
-  if (p.kind === 'trav') return [...after, ...travLines(c, s.trav!)];
+  if (p.kind === 'trav') return s.trav!.problem === 'beast' ? (s.trav!.turn === (c.player.turn ?? 0) ? after : [...after, { t: 'suggest', s: phrase(c, 'trip.beast.still', { it: s.trav!.it }), opts: ['choose leave'] }]) : [...after, ...travLines(c, s.trav!)];
   if (p.kind === 'deck') {
     const id = started(c, p);
     const I = id ? s.inst?.[id] : undefined;
@@ -583,6 +610,9 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   if (opt.next) { I.beat = opt.next; I.turn = c.player.turn ?? 0; out.push(...deckLines(c, id, I)); return out; }
   I.done = { w: word, ok, turn: c.player.turn ?? 0, ...(opt.eff.promise && ok ? { promise: opt.eff.promise, base: promised(c, opt.eff.promise) } : {}) };
   if (D.role === 'costly') delete s.inst![id];
+  // (the one the scene was with, standing here: a word with them comes next, since they may have work)
+  const a = c.actorHere();
+  if (a && a.id === I.who && !(circuitOf(c)?.met?.[a.id] === today(c)) && parsesNow(c, 'talk to ' + firstName(a.name).toLowerCase())) out.push({ t: 'suggest', s: phrase(c, 'deck.then.talk', { who: firstName(a.name) }), opts: ['talk to ' + firstName(a.name).toLowerCase()] });
   return out;
 }
 
@@ -592,7 +622,7 @@ function choose(c: GameContext, i: Intent): Line[] {
   const s = st(c), p = sceneHere(c);
   const word = i.text.toLowerCase().replace(/^to\s+/, '').trim().split(/\s+/)[0] ?? '';
   if (!p) return [{ t: 'text', s: 'There is nothing to choose here.' }];
-  (c.player.tally ??= {})['scene'] = ((c.player.tally ??= {})['scene'] ?? 0) + 1;
+  if (p.kind !== 'trav' || s.trav?.problem !== 'beast') (c.player.tally ??= {})['scene'] = ((c.player.tally ??= {})['scene'] ?? 0) + 1;
   if (p.kind === 'trav') return travChoose(c, s.trav!, word);
   if (p.kind === 'deck') { const id = started(c, p); return id && s.inst?.[id] ? deckChoose(c, id, word) : [{ t: 'text', s: 'There is nothing to choose here.' }]; }
   if (!p.opts.includes(word)) return [{ t: 'suggest', s: phrase(c, 'scene.which', { list: p.opts.join(', ') }), opts: p.opts.map((o) => 'choose ' + o) }];

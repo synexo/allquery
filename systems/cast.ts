@@ -48,7 +48,7 @@ export function castTown(c: GameContext, C: Circuit, id: string): CircuitTown | 
 }
 
 /** Someone of the cast's want: its kind, and how many days into the circuit it began. */
-const wantKind = (c: GameContext, id: string) => KINDS[Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length)]!;
+export const wantKind = (c: GameContext, id: string) => KINDS[Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length)]!;
 const wantFrom = (c: GameContext, id: string) => Math.floor(draw(c.world.S, 'curator', c.player.id, 'want-from:' + id) * 2 * WANT_DAYS);
 /** The stage someone's want has reached (0 to STAGES), as of today: by the days, and a stage sooner for each help. */
 export function wantStage(c: GameContext, id: string): number {

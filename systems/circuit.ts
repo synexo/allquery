@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { placeHooks, timelessTurn } from '../engine/game.js';
-import { insideHooks, nextHooks, poolHooks, roamHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
+import { idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -292,6 +292,12 @@ towardHooks.push((c) => toWork(c) ?? nextTown(c) ?? (quiet(c) ? null : wayBack(c
 insideHooks.push((c, x, y) => inCircuit(c, x, y, SIGHT_RIM) || quiet(c));
 poolHooks.push((c) => [castHere(c), toWork(c), nextTown(c), wayBack(c)]);
 placeHooks.push((c) => (circuitOf(c)?.towns ?? []).map((t) => ({ name: t.name, at: t.x + ',' + t.y + ',0' })));
+// phase 3: in a town of the home country, a step is worth it to one of its people or to someone with work
+meetHooks.push((c, a) => { const C = circuitOf(c); if (!C) return true; const [x, y] = c.pos(); return !townAt(C, c, x, y) || C.cast.includes(a.id) || !!offeredNeed(c, a); });
+// and sights are filler only when the home country has nothing to offer, or out past it
+sightHooks.push((c) => { const C = circuitOf(c); return !C || quiet(c) || !inCircuit(c, ...(c.pos().slice(0, 2) as [number, number])); });
+// with nothing anywhere: the day goes on in a town of the home country, and its people's wants with it
+idleHooks.push((c) => { const C = circuitOf(c), [x, y, z] = c.pos(); return C && z === 0 && townAt(C, c, x, y) && c.lightHere() !== 'dark' ? { cmd: 'wait', say: phrase(c, 'circuit.idle', { town: townAt(C, c, x, y)!.name }) + ' You could try: wait.' } : null; });
 
 export const circuitSystem: System = {
   id: 'circuit',
