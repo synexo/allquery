@@ -43,7 +43,6 @@ import { ANCHOR_V, BUSY, farFromAnchor, needOf, swapFor } from './quests.js';
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
 export const PASS_V = 36, PASS_TURNS = 144;
 import { odds, sizeUp } from './combat.js';
-import { besideTheWay, meetTraveller, metBeside, resumeHooks } from './scenes.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
@@ -658,7 +657,7 @@ function walk(c: GameContext, i: Intent): Line[] {
 /** Version 51 (phase 3 of the tap curator): a trip of TRIP_MIN rooms or more stops at most once for an encounter drawn
  * from what lies on its way, once TRIP_AT rooms are behind it; a journey that keeps ending at the same place, three times
  * within ARRIVE_SPAN turns, is set aside for a while. */
-export const TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
+export const HUNT_TAP_V = 51, TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
 const STEP_NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 /** An encounter here, on a trip (reads the world; the traveller's problem is a scene: systems/scenes.ts). */
 function encounter(c: GameContext, onward: string, place: string, tx: number, ty: number): Line[] {
@@ -671,17 +670,18 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     if (!to || ex[d]!.blocked || c.calendar.hazardAt(to[0], to[1], to[2])) continue;
     if (Math.max(Math.abs(tx - to[0]), Math.abs(ty - to[1])) < Math.max(Math.abs(tx - x), Math.abs(ty - y))) continue;
     const k = c.creatures.creaturesAt(to[0], to[1], to[2], now).find((k) => ['predator', 'territorial'].includes(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
-    if (!k || metBeside(c, k.id)) continue;
+    if (!k || encounterHooks.met?.(c, k.id)) continue;
     const w = odds(c, k) ?? 1, dir = STEP_NAMES[d]!;
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
     const sz = sizeUp(c, k); if (sz) lines.push({ t: 'text', s: sz });
-    const hunt = 'go ' + dir, leave = 'choose leave';
-    besideTheWay(c, onward, k.def.word, k.id);
+    // (from phase 3 the hunt is a choice too: the step and the first blow in one tap)
+    const hunt = c.version >= HUNT_TAP_V ? 'choose hunt' : 'go ' + dir, leave = 'choose leave';
+    encounterHooks.beside?.(c, onward, k.def.word, k.id, d);
     lines.push(w < 0.3 ? { t: 'suggest', s: told('trip.beast.leave', { place, it: k.def.word }), opts: [leave] }
       : { t: 'suggest', s: told('trip.beast.choice', { place, dir, it: k.def.word }), opts: w >= 0.7 ? [hunt, leave] : [leave, hunt] });
     return lines;
   }
-  return meetTraveller(c, onward, place);
+  return encounterHooks.meet?.(c, onward, place) ?? [];
 }
 
 /** Whether a creature ahead stops a walk: one that would fight you; from version 29 any such, from version 30 only
@@ -845,7 +845,10 @@ moveHooks.exit.unshift((c, d, e) => (v5(c) ? crossing(c, d, e) : null));
 moveHooks.after.push((c) => (v5(c) ? after(c) : []));
 
 // a journey stopped for an encounter goes on in the same tap that answers it (systems/scenes.ts)
-resumeHooks.push((c, onward) => walk(c, { verb: 'travel', object: [], text: onward.replace(/^travel\s+/, '') } as unknown as Intent));
+/** Scenes on the way (systems/scenes.ts registers these; transport loads first, so it never imports scenes). */
+export const encounterHooks: { beside?: (c: GameContext, onward: string, it: string, kid: string, dir: string) => void; meet?: (c: GameContext, onward: string, place: string) => Line[]; met?: (c: GameContext, kid: string) => boolean } = {};
+/** A journey taken up again after a stop on the way. */
+export const resumeTravel = (c: GameContext, onward: string): Line[] => walk(c, { verb: 'travel', object: [], text: onward.replace(/^travel\s+/, '') } as unknown as Intent);
 
 export const transportSystem: System = {
   id: 'transport',

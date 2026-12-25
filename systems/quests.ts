@@ -1695,7 +1695,7 @@ function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
 export function handInDue(c: GameContext): boolean {
   return mine(c).some((q) => q.state === 'open' && backHome(c, q));
 }
-function backHome(c: GameContext, q: QuestRecord): boolean {
+export function backHome(c: GameContext, q: QuestRecord): boolean {
   if (c.version >= NEXT_V && told(q)) return true;
   return c.version >= RETURN_V && ((q.type === 'cull' && (q.progress ?? 0) >= 1) || !!inHand(c, q));
 }

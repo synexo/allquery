@@ -226,13 +226,13 @@ export function actNow(c: GameContext): { act: Act; st: ActState; d: DestinyId }
 }
 
 /** The words a set piece is told in: the home town, the rival, a town of the circuit, the court. */
-function pieceWords(c: GameContext, d: DestinyId): Record<string, string> {
+export function pieceWords(c: GameContext, d: DestinyId): Record<string, string> {
   const C = circuitOf(c), home = C?.towns[0]?.name ?? 'home', other = C?.towns[1]?.name ?? home;
   const rival = nameOf(c, actorOf(c, C?.rival)), R = homeRealm(c);
   const wed = household(c)?.spouse?.name.split(/[ ,]/)[0] ?? '';
   // (lineage's household is at the spouse's: their town is home once married)
-  if (d === 'lineage' && wed) { const st = spouseTown(c); if (st) return { home: st, town: other, rival, realm: R?.name ?? home, ruler: R ? cap(rulerNow(c, R).name ?? '') : '', spouse: wed, destiny: d }; }
-  return { home, town: other, rival, realm: R?.name ?? home, ruler: R ? cap(rulerNow(c, R).name ?? '') : '', spouse: wed, destiny: d };
+  if (d === 'lineage' && wed) { const st = spouseTown(c); if (st) return { home: st, town: other, rival, realm: R?.name ?? home, ruler: (R && cap(rulerNow(c, R).name ?? '')) || 'A regent', spouse: wed, destiny: d }; }
+  return { home, town: other, rival, realm: R?.name ?? home, ruler: (R && cap(rulerNow(c, R).name ?? '')) || 'A regent', spouse: wed, destiny: d };
 }
 
 function tick(c: GameContext): Line[] {

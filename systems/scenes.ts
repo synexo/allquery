@@ -41,9 +41,11 @@ import { soonerHooks, type Household } from './household.js';
 import { needOf, offeredNeed, takenHooks, takenWords, tiesOf } from './quests.js';
 import { aimOf, costlyOffer, type DestinyId } from './destiny.js';
 import { practise } from '../engine/body.js';
-import { parsesNow } from '../engine/next.js';
-import { actNow, ACTS, pieceHooks, standingFor } from './acts.js';
+import { led, parsesNow } from '../engine/next.js';
+import { actNow, ACTS, pieceHooks, pieceWords, standingFor } from './acts.js';
 import { DECKS, deckOf, type Deck, type DOpt, type Eff } from './decks.js';
+import { encounterHooks, resumeTravel } from './transport.js';
+import { combatSystem } from './combat.js';
 import { castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGES } from './cast.js';
 import { waitHooks } from './circuit.js';
 import { sellFactorHooks } from './town.js';
@@ -66,7 +68,7 @@ interface Want { kind: string; step: number; towns: string[]; ally: string; done
 /** A deck's scene, once begun: where, with whom, at which beat, and what came of it. */
 interface Inst { deck: string; who: string; town: string; at: string; beat: string; v: number; turn: number; day: number; act?: string; other?: string;
   done?: { w: string; ok: boolean; turn: number; promise?: string; base?: number }; shown?: boolean; later?: number }
-interface Trav { at: string; turn: number; id: string; name: string; it: string; problem: string; onward: string; done?: boolean }
+interface Trav { at: string; turn: number; id: string; name: string; it: string; problem: string; onward: string; done?: boolean; dir?: string }
 interface Word { from: string; to: string; town: string; turn: number }
 interface SceneState {
   taken?: Record<string, number>; town?: Record<string, number>; pending?: Pending; played?: Record<string, number>; want?: Want; lastHome?: number; count?: number; rivalDay?: number;
@@ -249,7 +251,10 @@ function wordsFor(c: GameContext, I: Inst): Record<string, string> {
   const R = town ? c.world.society.realmOf(...c.world.regionCoords(town.x, town.y)) : undefined;
   const other = I.other ? actorAt(c, I.other) : null, ot = I.other && C ? castTown(c, C, I.other) : undefined;
   const k = (c.player as { trades?: Record<string, number> }).trades ?? {}, skill = Object.keys(k).sort((a, b) => (k[b] ?? 0) - (k[a] ?? 0))[0];
+  // (an act's own words first: its realm's ruler, its towns; the scene's own then override them)
+  const act = I.deck.startsWith('piece.') || I.deck.startsWith('setback.') || I.deck.startsWith('costly.') ? pieceWords(c, aimOf(c) as DestinyId) : {};
   return {
+    ...act,
     who: nameOf(c, I.who), rival: nameOf(c, C?.rival, 'your rival'), town: town?.name ?? 'town', home: C?.towns[0]?.name ?? 'home', realm: R?.name ?? 'the realm',
     spouse: sp ? firstName(sp.name) : co?.name ?? 'them', courted: co?.name ?? (sp ? firstName(sp.name) : 'them'), dear: sp ? firstName(sp.name) : co?.name ?? 'someone',
     other: other ? firstName(other.name) : 'someone', town2: ot?.name ?? 'another town', skill: skillWord(c, skill ?? 'trade'),
@@ -457,12 +462,11 @@ function travLines(c: GameContext, T: Trav, place = ''): Line[] {
   return [{ t: 'text', s: phrase(c, 'trav.' + T.problem, f) }, { t: 'suggest', s: phrase(c, 'trav.' + T.problem + '.ask', { ...f, cmd: T.onward }), opts: ['choose ' + opt, T.onward] }];
 }
 /** The journey a stop was made on, carried on (systems/transport.ts registers the walk). */
-export const resumeHooks: ((c: GameContext, onward: string) => Line[])[] = [];
 /** A creature beside the way, on a journey: hunt it (a step), or leave it be and go on in the same tap (choose leave). */
-export function besideTheWay(c: GameContext, onward: string, it: string, kid: string): void {
+export function besideTheWay(c: GameContext, onward: string, it: string, kid: string, dir?: string): void {
   if (!on(c)) return;
   const s = st(c), key = 'beast:' + kid + ':' + today(c);
-  s.trav = { at: c.key(), turn: c.player.turn ?? 0, id: key, name: it, it, problem: 'beast', onward };
+  s.trav = { at: c.key(), turn: c.player.turn ?? 0, id: key, name: it, it, problem: 'beast', onward, ...(dir ? { dir } : {}) };
   const met = (s.met ??= []); met.push(key); if (met.length > 20) met.shift();
 }
 /** Whether this creature was met beside the way today already (a journey isn't stopped for it again). */
@@ -471,10 +475,18 @@ function travChoose(c: GameContext, T: Trav, word: string): Line[] {
   const f = { who: T.name, it: T.it };
   const out: Line[] = [];
   const s = st(c);
+  if (T.problem === 'beast' && word === 'hunt' && T.dir) {
+    // the step toward it and the first blow
+    delete s.trav;
+    const went = c.move(T.dir);
+    if (c.diedNow() || !c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.word === T.it && !c.store.prop(k.id, 'dead'))) return went;
+    const i = c.parser.parse('attack ' + T.it).find((p) => !('error' in p) && p.verb === 'attack') as Intent | undefined;
+    return i ? [...went, ...(combatSystem.actions!.attack!(c, i) ?? [])] : went;
+  }
   if (T.problem === 'beast') {
     delete s.trav;
     out.push({ t: 'dim', s: phrase(c, 'trip.beast.left', f) });
-    const on2 = resumeHooks[0]?.(c, T.onward);
+    const on2 = resumeTravel(c, T.onward);
     return on2?.length ? [...out, ...on2] : [...out, { t: 'suggest', s: phrase(c, 'trav.on', { cmd: T.onward }), opts: [T.onward] }];
   }
   if (word === 'share') {
@@ -505,7 +517,7 @@ function travChoose(c: GameContext, T: Trav, word: string): Line[] {
   noteScene(c, 'trav:' + T.problem, word);
   delete s.trav;
   // (then on with the journey, in the same tap: the stop was the encounter, not a second trip)
-  const on2 = resumeHooks[0]?.(c, T.onward);
+  const on2 = resumeTravel(c, T.onward);
   out.push(...(on2?.length ? on2 : [{ t: 'suggest', s: phrase(c, 'trav.on', { cmd: T.onward }), opts: [T.onward] } as Line]));
   return out;
 }
@@ -516,6 +528,8 @@ function sceneHere(c: GameContext): Pending | null {
   const s = st(c), key = c.key(), d = today(c), t = c.player.turn ?? 0;
   if (s.trav && s.trav.at === key && !s.trav.done) return { kind: 'trav', at: key, who: s.trav.id, day: d, opts: [] };
   for (const [id, I] of Object.entries(s.inst ?? {})) if (!I.done && I.at === key) return { kind: 'deck', at: key, who: I.who, day: d, opts: [], inst: id };
+  // (no new scene while someone walks with the player: the way on is theirs)
+  if (led(c)) return null;
   const h = hh(c), sp = h?.spouse, C = circuitOf(c);
   if (sp && C && aimOf(c) === 'lineage') {
     const w = wantOf(c, C, sp.actor);
@@ -806,3 +820,6 @@ export const scenesSystem: System = {
   present: (c) => present(c),
   tick: (c) => tick(c),
 };
+encounterHooks.beside = besideTheWay;
+encounterHooks.meet = meetTraveller;
+encounterHooks.met = metBeside;

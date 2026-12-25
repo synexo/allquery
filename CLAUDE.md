@@ -1614,6 +1614,28 @@ Read it all before changing anything. When you learn something the next session 
   read through `takenHooks`/`takenWords` (systems/quests.ts), so it isn't offered and its asker says so. The rival is never a
   foe and nothing here touches a creature (Nemesis rules).
 
+## How the world works (generator v51: tap play, phase 3)
+
+- **Journeys** (`TRIP_V` in systems/transport.ts): a tapped trip stops at most once (`journey.stopped`), for an encounter
+  drawn from the way (`encounter`: a beast beside the way, never toward the goal, or a traveller from `c.travellers`); the
+  answer resumes the journey through `resumeTravel`; scenes register `encounterHooks` in systems/transport.ts, which never imports scenes (that would load the circuit before destiny and change every hook order). Three arrivals at one place in `ARRIVE_SPAN` turns
+  set the trip aside for `ARRIVE_REST`. Nothing about the creature changes (Nemesis rules).
+- **Delves** (`DELVE_V` in systems/onward.ts): below ground `press on` goes along the level to the nearest room with
+  something (`delvePath`), never back into one in `player.delved`. A lone step below is always press on (`DELVE_STEP_V`).
+  In a town a step toward someone is `call on <name>` (`MEET_V`, verb `meet`). Press on keeps the step and place it was
+  offered with (`player.onward`); work it out again and it differs.
+- **Decks** (systems/decks.ts, phrases in packs/text/decks-v51.json, written by a generator kept with the task notes):
+  every destiny needs a `piece`, `setback`, `costly`, two `beat`s and a `rival` deck, and every answer an effect
+  (`tests/curator51-phase3.test.ts` checks). An answer's aftermath is `deck.<deck>.after.<word>`, shown at the next visit.
+  Acts' own set piece and setback text give way to the scene (`pieceHooks` in systems/acts.ts).
+- **The cast's wants** (systems/cast.ts): `wantProgress` is days plus helps (two a day at most); a want is `STAGES + 1` of
+  it, then the next want of the next kind. Door scenes are `want:<id>:<round>:<stage>`. A town's arrival counts as waiting
+  when news, an aftermath, word carried, a door want or a beat is there (`waitingHooks`).
+- **The rival** acts by destiny in a deck of its own and through `sellFactorHooks` (systems/town.ts): a sale fetches less
+  the day the rival undercuts. The rival is still never a foe and nothing here touches a creature.
+- **Measure** with `npm run tapstats -- --turns 300 --only <destinies> --bot <n>` (moving share, turns per scene, scenes
+  alike, aftermaths, arrivals waiting, cast news, rival acts).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1937,6 +1959,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Small slips in jobs: a watch warned at its house, the job count, a parcel sent back (version 50) | `tests/slips50.test.ts` | you change what happens to a job's carried thing when it ends, or how jobs are counted or warned |
 | The way to a locked door's key keeps to its side, and a guarded key sets the job aside (version 50) | `tests/keyway50.test.ts` | you change how a key or a locked door below is led to |
 | The tap curator: two taps a turn, stakes first, the home circuit, acts, canvassing, the next road, press on, scenes, the rival's doings (version 51) | `tests/curator51.test.ts` | you change what a tapper is offered, the circuit, an act, a scene or a destiny's road |
+| Tap play, phase 3: journeys that stop once, delves, decks of scenes for every destiny, the cast's wants, arrivals with something waiting (version 51) | `tests/curator51-phase3.test.ts` | you add a deck, a kind of want, an encounter on the way, or change what a trip or a delve does |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -26,6 +26,8 @@ import { acceptable, curationPool, failed, fitsFoe, foeHere, kindOf, parsesNow, 
 export const CURATE_V = 51;
 /** At most this many taps on the turn's line. */
 export const TAPS = 3;
+/** Phase 3: beside a scene's answers, the best thing with at least this stake the turn would offer. */
+export const BESIDE_V = 51, BESIDE = 60;
 /** An alternative must bring at least this much (filler below it is never the second option). */
 export const REAL = 20;
 /** Another way to go is an alternative only with a purpose of its own (a town of the home country or better). */
@@ -194,6 +196,15 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
       if (main.t !== 'suggest' && main.t !== 'npc' && main.t !== 'hint') main.t = 'suggest';
       noteAlt(c, alt.cmd);
     }
+  }
+  // (phase 3: a scene's answers are one choice; something with stakes the turn would have offered is still beside it,
+  // a scene never takes away a buy, a sale or a job's next step)
+  if (c.version >= BESIDE_V && !foe && mode !== 'danger' && main.opts!.length && main.opts!.every((o) => /^choose /.test(o))) {
+    // (not a word with the one the scene is with: answering it is that)
+    const here = c.actorHere()?.name.split(/[ ,]/)[0]!.toLowerCase();
+    const alt = alternatives().find((o) => stake(c, o) >= BESIDE && !/^(?:go|travel to|press on|choose) /.test(o.cmd + ' ') && !(here && /^(?:talk to|ask) /.test(o.cmd) && o.cmd.includes(here)) && (others.includes(o) || acceptable(c, o)));
+    // (three taps at most: the scene's last answer is still in its words, and can be typed)
+    if (alt) { main.opts = [...main.opts!.slice(0, TAPS - 1), alt.cmd]; if (typeof main.s === 'string') main.s = joinOr(c, main.s, [alt]); }
   }
   // phase 2: a step that isn't part of a decision is a run of steps in one tap (press on), not a turn a room
   const lead = main.opts?.[0], m = lead && /^go (north|south|east|west|up|down)$/.exec(lead);

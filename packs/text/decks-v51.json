@@ -1749,7 +1749,7 @@
     {
       "id": "trip.beast.choice",
       "options": [
-        "You could leave it be and keep on to {place} (choose leave), or go {dir} to hunt the {it}."
+        "You could leave it be and keep on to {place} (choose leave), or hunt the {it}, {dir} of here (choose hunt)."
       ]
     },
     {

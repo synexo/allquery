@@ -187,3 +187,19 @@ count. Phase 2 builds things to play, still only from what the world generates:
    found on return, in the asker's words and as a scene in their square.
 
 Lessons stand in for a missing second option, always (Joseph). Measure with short runs: scenes played, moving turns.
+
+## Phase 3 (Joseph, Dec 25: three big changes, built in full, then tested)
+
+1. **Journeys.** Every tapped trip is one tap told in a line or two that stops at most once, for something drawn from the
+   way: a beast beside the road (hunt it or leave it), a traveller with a problem. Below ground, `press on` skips empty
+   passages to the next room with something in it. In a town, `call on <name>` is the walk and the word in one tap.
+   Target: under 15% of turns moving.
+2. **Scenes.** Each act's set piece, setback and costly choice is a scene for every destiny, with beats of its own and a
+   rival scene (systems/decks.ts). Every answer changes someone or something, and the next visit shows what came of it.
+   Target: a scene at least every 15 turns in every destiny.
+3. **The cast.** The home country's people want things that move on while the player is away and remember what the player
+   did; the rival courts, undercuts, spoils or outbids by destiny; every arrival in the home country has something waiting.
+
+Measured (`npm run tapstats`, 300 turns, three bot seeds per destiny): a scene every 6 to 8 turns, none twice alike; 97 to
+100% of arrivals with something waiting; moving 15 to 28% of turns (was 44 to 50%). The rest of the moving share is trips
+between the home country's towns, each already one tap: what is left is how much there is to do on arriving, not the way.

@@ -20,8 +20,9 @@ function run(seed: string, version?: number): { real: number; same: number; most
       if (l.t !== 'suggest' || !l.opts?.length || !/Or you could: /.test(l.s as string)) continue;
       const k = l.opts.map(kind);
       if (new Set(k).size > 1) real++;
-      // (version 51: two ways to go with purposes of their own may stand side by side when there is nothing else)
-      const k2 = (version ?? 99) >= CURATE_V ? k.filter((x) => x !== 'walk') : k;
+      // (version 51: two ways to go with purposes of their own may stand side by side when there is nothing else, and a
+      // scene's answers are the ways to answer one choice, beside something else to do)
+      const k2 = (version ?? 99) >= CURATE_V ? k.filter((x) => x !== 'walk' && x !== 'choose') : k;
       if (new Set(k2).size < k2.length) same++;
       most = Math.max(most, l.opts.length);
     }

@@ -14,6 +14,7 @@ import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import { coreSystem } from './core.js';
+import { backHome } from './quests.js';
 import { foeHere, noteDone, offerNext, unsafe, untouched, TRAIL } from '../engine/next.js';
 import { worth } from '../engine/economy.js';
 import { probing, ONWARD_V, type Onward } from '../engine/curator.js';
@@ -53,13 +54,16 @@ function delvePath(c: GameContext): string[] | null {
   const jobs = (c.player.quests ?? []).filter((q) => q.state === 'open' && q.target);
   const deeper = jobs.find((q) => Number(q.target!.split(',')[2]) < z0);
   const here = jobs.find((q) => Number(q.target!.split(',')[2]) === z0)?.target;
+  const homeward = (c.player.quests ?? []).some((q) => q.state === 'open' && backHome(c, q));
+  if (homeward && c.world.exits(x0, y0, z0).u?.to && !c.world.exits(x0, y0, z0).u!.blocked) return ['u'];
   const start = c.key(), prev = new Map<string, [string, string]>([[start, ['', '']]]), q: [number, number, number][] = [c.pos()];
   const seen = c.player.seen;
   let goal: string | undefined, fresh: string | undefined;
   for (let i = 0; i < q.length && prev.size < DELVE_NODES; i++) {
     const k = q[i]!, key = k.join(',');
-    if (i > 0 && holds(c, k, !!deeper, here)) { goal = key; break; }
-    if (i > 0 && !fresh && !seen[key]) fresh = key;
+    // (with a job's thing in hand, or its work done, the delve is the way up and home)
+    if (i > 0 && (homeward ? !!c.world.exits(...k).u?.to && !c.world.exits(...k).u!.blocked : holds(c, k, !!deeper, here))) { goal = key; break; }
+    if (i > 0 && !fresh && !seen[key] && !homeward) fresh = key;
     const ex = c.world.exits(...k);
     for (const d of ['n', 's', 'e', 'w']) {
       const to = ex[d]?.to;
