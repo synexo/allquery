@@ -198,7 +198,7 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   // phase 2: a step that isn't part of a decision is a run of steps in one tap (press on), not a turn a room
   const lead = main.opts?.[0], m = lead && /^go (north|south|east|west|up|down)$/.exec(lead);
   // (a system's way shown is a step like any; never in a danger, a fight, a tip, or a choice at a creature in the way)
-  const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around/.test(main.s);
+  const choice = typeof main.s === 'string' && /face it|turn back|leave it be|go round|around the /.test(main.s);
   // (nor the advisor's answer to a word it didn't know: that step is what the player meant to type)
   // (below ground, from phase 3, any lone step on a level is a delve: the passages are the way, not a choice)
   const below = c.version >= DELVE_STEP_V && c.pos()[2] < 0 && !!m && /^go (north|south|east|west)$/.test(lead!);
