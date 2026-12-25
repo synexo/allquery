@@ -43,7 +43,7 @@ const lineageRun = () => (lineage ??= run('lineage', 500, 2));
 describe('version 51: the slips of check 51d', () => {
   it('gates at the open version', () => {
     for (const v of [CULL_V, DEEP_V, FOUND_HOME_V, MET_V, ONCE_TOWN_V, HOME_FIRST_V, DOOR_GUARD_V, BACK_HOME_V]) expect(v).toBe(51);
-    expect(VISITS_51D).toBe(2);
+    expect(VISITS_51D).toBe(3);
   });
 
   it('1: a cull counts every one of its kind killed near the lair, says how many are left, and is done at the last', () => {

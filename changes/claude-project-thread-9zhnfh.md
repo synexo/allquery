@@ -84,3 +84,13 @@ Fixes from the lineage check after phase 3 (check 51d, Joseph: "Fix these first"
   walk away, and someone with a reason of their own (a job to collect, the one courted) isn't one of a stay's two.
 - Below ground, with a locked door's key in hand, a way to the door past something you would likely lose to sets the
   work below aside and leads out (a wealth run went to the door and back for twenty turns).
+
+Visitors who travel, and typed play (Joseph, Dec 25: "make them really travel, and lift the limit to 3"):
+
+- Up to three visitors a stay. A visitor now really comes: word reaches them, they set out from where they live and
+  take the time the walk takes, find you if you are still in the town, and walk home after. While on the way, with you
+  or walking home, they aren't at home; while with you they are in your room. Nobody more than about an hour and a half
+  away is asked.
+- Typed play meets the same as tapped play: a wait worded any way ("z", "wait a while") brings a visitor, talking to
+  someone however it is put counts as meeting them, sleeping at home counts however it is typed, and a scene's answer
+  that is a real command counts however it is worded.

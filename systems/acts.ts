@@ -17,7 +17,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { nextHooks, readyHooks, poolHooks, offerToward, type Offer } from '../engine/next.js';
+import { nextHooks, readyHooks, poolHooks, offerToward, type Offer, PARITY_V, lastVerb } from '../engine/next.js';
 import { cap, fill, list } from '../engine/text.js';
 import { worldDay } from '../engine/calendar.js';
 import { localCurrency, playerAccount, worthIn } from '../engine/economy.js';
@@ -290,7 +290,7 @@ function tick(c: GameContext): Line[] {
   const h = household(c);
   const atHome = !!h?.spouse && (c.key() === h.spouse.at || (c.version >= HOME_FIRST_V && c.pos()[2] === 0 && ((p, q) => Math.max(Math.abs(p[0]! - q[0]!), Math.abs(p[1]! - q[1]!)) <= 1)(c.pos(), h.spouse.at.split(',').map(Number))));
   if (c.version >= HOME_FIRST_V && h?.spouse && c.key() === h.spouse.at) (h as { homeSeen?: number }).homeSeen = c.player.turn ?? 0;
-  if (h?.spouse && atHome && /^sleep\b/.test((c.player.recent ?? []).slice(-1)[0] ?? '')) {
+  if (h?.spouse && atHome && (c.version >= PARITY_V ? lastVerb(c) === 'sleep' : /^sleep\b/.test((c.player.recent ?? []).slice(-1)[0] ?? ''))) {
     const n = (h.nights ??= []);
     if (!n.includes(today(c)) && n.length < NIGHTS_MOST) { n.push(today(c)); out.push({ t: 'dim', s: phraseOf(c, 'act.lineage.slept', { spouse: h.spouse.name.split(/[ ,]/)[0]! }) }); }
   }

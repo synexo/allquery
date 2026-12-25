@@ -38,6 +38,22 @@ import { MOTIF_V } from './art/motifs.js';
 export const HEALTH_NOW_V = 50;
 /** Version 50 (#347): of several things alike, the one whose whole name is the words is the one meant. */
 export const EXACT_V = 50;
+/** Version 51 (Joseph: visitors really travel): a person on their way to see a player is `away` from home ({from, back},
+ * world ms), and while with them is a `guest` of that room ({id, from, until}); both are world props, so everyone sees the
+ * same: nobody is in two places. */
+export const GUEST_V = 51;
+type Away = { from: number; back: number };
+export type Guest = { id: string; from: number; until: number };
+/** The person come to see a player who is in this room now, if any (version 51). */
+export function guestHere(store: { prop: (id: string, k: string) => unknown }, room: string, now: number): string | undefined {
+  const g = store.prop(room, 'guest') as Guest | undefined;
+  return g && now >= g.from && now < g.until ? g.id : undefined;
+}
+/** Whether this person is on the road to someone, with them, or on the way home now (from version 51). */
+export function awayNow(store: { prop: (id: string, k: string) => unknown }, id: string, now: number): boolean {
+  const w = store.prop(id, 'away') as Away | undefined;
+  return !!w && now >= w.from && now < w.back;
+}
 /** Version 50 (#312): small words mended in what is said (`words50`). */
 export const WORDS50_V = 50;
 export const FIT_V = 30;
@@ -585,7 +601,11 @@ export function createGame(save: Save, opts: GameOptions) {
     const a = rm.actor;
     // version 5: someone hired travels with whoever hired them, not at home
     if (a && version >= 5 && store.prop(a.id, 'hiredBy')) return null;
-    const out = a && isIn(reg, a, phase(), rm.v, version) ? a : null;
+    // version 51: someone gone to see a player is not at home until they are back; someone come to see one is here
+    // (a guest with the player is in their room as far as the world is concerned, `guestHere`, but is never taken for the
+    // room's own person: a shopkeeper come to find you doesn't keep shop in someone else's house)
+    const away = a && version >= GUEST_V && awayNow(store, a.id, clock.now());
+    const out = a && !away && isIn(reg, a, phase(), rm.v, version) ? a : null;
     // version 6: households age, and a child takes the house when a life runs out (engine/generations.ts)
     return out && version >= 6 ? personNow(ctx, out) : out;
   }
