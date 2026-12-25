@@ -15,6 +15,8 @@ import { castTown, wantKind } from '../systems/cast.js';
 import { DECKS } from '../systems/decks.js';
 import { ONCE_TOWN_V, VISITS_51D } from '../systems/scenes.js';
 import { HOME_FIRST_V } from '../systems/acts.js';
+import { DOOR_GUARD_V } from '../systems/dungeons.js';
+import { BACK_HOME_V } from '../systems/destiny.js';
 import type { GameContext } from '../engine/game.js';
 import type { QuestRecord } from '../engine/body.js';
 import type { Line } from '../engine/systems.js';
@@ -40,7 +42,7 @@ const lineageRun = () => (lineage ??= run('lineage', 500, 2));
 
 describe('version 51: the slips of check 51d', () => {
   it('gates at the open version', () => {
-    for (const v of [CULL_V, DEEP_V, FOUND_HOME_V, MET_V, ONCE_TOWN_V, HOME_FIRST_V]) expect(v).toBe(51);
+    for (const v of [CULL_V, DEEP_V, FOUND_HOME_V, MET_V, ONCE_TOWN_V, HOME_FIRST_V, DOOR_GUARD_V, BACK_HOME_V]) expect(v).toBe(51);
     expect(VISITS_51D).toBe(2);
   });
 

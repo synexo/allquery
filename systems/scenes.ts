@@ -347,7 +347,8 @@ function deckHere(c: GameContext, C: Circuit): { id: string; D: Deck; who: strin
     const who = anyone()[pickOf(c, 'who', k, Math.max(1, anyone().length))];
     if (who) return { id: k, D, who, town: town.id, ...(act ? { act } : {}) };
   }
-  if (t - (s.last ?? -1e9) < BEAT_GAP || t - (s.beatTown?.[town.id] ?? -1e9) < TOWN_BEAT) return null;
+  // (check 51d: with each scene once a town, the square has its next sooner, so a stay isn't over at two visitors)
+  if (t - (s.last ?? -1e9) < BEAT_GAP || t - (s.beatTown?.[town.id] ?? -1e9) < (c.version >= ONCE_TOWN_V ? BEAT_GAP : TOWN_BEAT)) return null;
   // the rival about their own business where the destiny fits, a day in two at most
   for (const D of decksFor(c, 'rival')) {
     if (!rivalActs(c, d) || d - (s.rivalAct?.[D.id] ?? -1e9) < RIVAL_GAP || !C.rival) continue;
@@ -614,6 +615,7 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
   }
   return null;
 }
+
 /** Phase 3b: a job done for someone of the home country, and the player in one of its towns: waiting brings them for it,
  * before the way back to their door. */
 nextOffers.unshift((c): Offer | null => {
@@ -637,7 +639,8 @@ const visitWait = (c: GameContext): Offer | null => {
   return town ? { cmd: 'wait', keep: true, about: 'visit', say: phrase(c, 'visit.wait', { here: town.name }, pickOf(c, 'vw', String(c.player.turn ?? 0), 3)) + ' You could try: wait.' } : null;
 };
 nextOffers.splice(1, 0, visitWait);
-/** A walk elsewhere that something earlier offers (a destiny's next town, an act's) waits for the visitor first. */
+/** A walk elsewhere that something earlier offers (a destiny's next town, an act's) waits for the visitor first (from check
+ * 51d any walk, pressed or not: with two visitors a stay at most, the walk is only put off a turn or two). */
 let ahead = false;
 const beforeWalk = (c: GameContext): Offer | null => {
   if (ahead || !on(c)) return null;
@@ -645,7 +648,7 @@ const beforeWalk = (c: GameContext): Offer | null => {
   if (!v) return null;
   ahead = true;
   try {
-    for (const h of [...readyOffers, ...nextOffers]) { if (h === visitWait) continue; const o = h(c, null); if (o) { const C = circuitOf(c), vid = C ? visitorFor(c, C)?.id ?? '' : '', court = vid.startsWith('visit.court:') || (c.version >= ONCE_TOWN_V && vid.startsWith('collect:')); return /^(travel|go |press on)/.test(o.cmd) && (!o.keep || court) ? v : null; } }
+    for (const h of [...readyOffers, ...nextOffers]) { if (h === visitWait) continue; const o = h(c, null); if (o) { const C = circuitOf(c), vid = C ? visitorFor(c, C)?.id ?? '' : '', court = vid.startsWith('visit.court:') || (c.version >= ONCE_TOWN_V && vid.startsWith('collect:')); return /^(travel|go |press on)/.test(o.cmd) && (!o.keep || court || c.version >= ONCE_TOWN_V) ? v : null; } }
     return null;
   } finally { ahead = false; }
 };
@@ -725,7 +728,8 @@ function started(c: GameContext, p: Pending): string | null {
     s.visitAt = c.player.turn ?? 0;
     (s.visited ??= {})[v.who] = today(c);
     (s.visitedT ??= {})[v.who] = c.player.turn ?? 0;
-    if (s.stay) s.stay.n++;
+    // (check 51d: someone with a reason of their own to come, a job to collect or the one courted, is not one of the stay's visitors)
+    if (s.stay && !(c.version >= ONCE_TOWN_V && (v.D.id === 'visit.collect' || v.D.id === 'visit.court'))) s.stay.n++;
     bump(c, 'visit');
     if (v.D.role === 'beat') (s.beatTown ??= {})[v.town] = c.player.turn ?? 0;
     return v.id;

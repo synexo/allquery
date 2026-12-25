@@ -2958,6 +2958,500 @@
       ]
     },
     {
+      "id": "deck.visit.letter.a",
+      "options": [
+        "{who} has a letter to send to family far off, and the words will not come.",
+        "{who} has had a letter and cannot make out the hand it is written in.",
+        "{who} needs a few lines written to a cousin, and asks if you have a steady hand."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.a.ask",
+      "options": [
+        "You could write it for them (choose write), read it over with them (choose read), or say you would rather not (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.a.write",
+      "options": [
+        "You write it out for {who}, in their words. They read it back twice and are pleased."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.a.read",
+      "options": [
+        "You go through it with {who}. There is news in it of a place you had not heard of."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.a.refuse",
+      "options": [
+        "{who} folds it away for someone else to help with."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.after.write",
+      "options": [
+        "{who} has had an answer to the letter you wrote, and wants you to know."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.after.read",
+      "options": [
+        "{who} has answered the letter you read through with them."
+      ]
+    },
+    {
+      "id": "deck.visit.letter.after.refuse",
+      "options": [
+        "{who} found someone else to help with the letter."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.a",
+      "options": [
+        "{who} has a hinge that will not hold, and asks if you know your way round such things.",
+        "{who} brings a cracked pot and a hopeful look.",
+        "{who} has a gate off its post and nobody to lift it."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.a.ask",
+      "options": [
+        "You could mend it for them (choose mend), show them how to do it themselves (choose show), or say you are no use with it (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.a.mend",
+      "options": [
+        "You mend it for {who}. They press a coin on you for the trouble."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.a.show",
+      "options": [
+        "You show {who} how it is done. They learn quickly, and so, a little, do you."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.a.refuse",
+      "options": [
+        "{who} sighs and takes it away again."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.after.mend",
+      "options": [
+        "{who} says what you mended is holding still."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.after.show",
+      "options": [
+        "{who} has mended two more things since you showed them how."
+      ]
+    },
+    {
+      "id": "deck.visit.mend.after.refuse",
+      "options": [
+        "{who} got it mended in the end."
+      ]
+    },
+    {
+      "id": "deck.visit.market.a",
+      "options": [
+        "{who} is off to market with something to sell and is afraid of being cheated.",
+        "{who} wants a second opinion on a price a trader offered.",
+        "{who} has to buy a goat and knows nothing about goats."
+      ]
+    },
+    {
+      "id": "deck.visit.market.a.ask",
+      "options": [
+        "You could go along and haggle for them (choose haggle), tell them what to watch for (choose warn), or wish them luck (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.market.a.haggle",
+      "options": [
+        "You go with {who} and argue the price up. They give you a share of what you won them."
+      ]
+    },
+    {
+      "id": "deck.visit.market.a.warn",
+      "options": [
+        "You tell {who} what to watch for. Talking it through, you learn a thing or two about the market here yourself."
+      ]
+    },
+    {
+      "id": "deck.visit.market.a.refuse",
+      "options": [
+        "{who} goes off alone, looking worried."
+      ]
+    },
+    {
+      "id": "deck.visit.market.after.haggle",
+      "options": [
+        "{who} still talks of the price you got them."
+      ]
+    },
+    {
+      "id": "deck.visit.market.after.warn",
+      "options": [
+        "{who} says your warning saved them from a bad bargain."
+      ]
+    },
+    {
+      "id": "deck.visit.market.after.refuse",
+      "options": [
+        "{who} got a poor price, they say, but no worse."
+      ]
+    },
+    {
+      "id": "deck.visit.song.a",
+      "options": [
+        "{who} is getting up a song for the feast, and needs another voice.",
+        "{who} is practising a tune for a wedding and wants someone to hear it.",
+        "{who} and some neighbours are singing in the square tonight, and ask you along."
+      ]
+    },
+    {
+      "id": "deck.visit.song.a.ask",
+      "options": [
+        "You could sing with them (choose sing), sit and listen (choose listen), or beg off (choose refuse)."
+      ]
+    },
+    {
+      "id": "deck.visit.song.a.sing",
+      "options": [
+        "You sing with {who} and the others. It is not good, but it is loud, and people in {town} remember it."
+      ]
+    },
+    {
+      "id": "deck.visit.song.a.listen",
+      "options": [
+        "You sit and listen. {who} sings better for having someone to sing to."
+      ]
+    },
+    {
+      "id": "deck.visit.song.a.refuse",
+      "options": [
+        "{who} goes to find another voice."
+      ]
+    },
+    {
+      "id": "deck.visit.song.after.sing",
+      "options": [
+        "People in {town} still hum the song you sang with {who}."
+      ]
+    },
+    {
+      "id": "deck.visit.song.after.listen",
+      "options": [
+        "{who} sang it at the feast, and looked for you."
+      ]
+    },
+    {
+      "id": "deck.visit.song.after.refuse",
+      "options": [
+        "{who} found another voice in the end."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.a",
+      "options": [
+        "{who} has a crate going to another town and nobody to take it, and will pay you out of what it sells for.",
+        "{who} has a load of dried fruit that would sell better away from {town}, if someone would carry it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.a.ask",
+      "options": [
+        "You could take it on a share (choose carry), buy it outright to sell yourself (choose buy), or let it go (choose pass)."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.a.carry",
+      "options": [
+        "You take it on a share, and put in two coin for the road. {who} shakes on it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.a.buy",
+      "options": [
+        "You buy the load from {who} for four coin, to sell where it fetches more."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.a.pass",
+      "options": [
+        "{who} finds someone else to carry it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.after.carry",
+      "options": [
+        "The load you carried for {who} sold, and your share is five coin."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.after.buy",
+      "options": [
+        "The load you bought from {who} sold well; you are seven coin up for it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.carry.after.pass",
+      "options": [
+        "{who} says the load fetched a good price in the end."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.a",
+      "options": [
+        "{who} leans in: there is talk of a shortage coming, and what is cheap in {town} now will be dear soon.",
+        "{who} says a trader in {town} pays over the odds for what nobody else buys, if you know what to bring."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.a.ask",
+      "options": [
+        "You could hear them out (choose listen), pay a coin for the whole of it (choose pay), or say you have heard such talk before (choose scoff)."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.a.listen",
+      "options": [
+        "You hear {who} out. There is something in it, and a place you had not thought of."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.a.pay",
+      "options": [
+        "You give {who} a coin for the rest of it. It is worth knowing."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.a.scoff",
+      "options": [
+        "{who} shrugs, and keeps the rest to themselves."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.after.listen",
+      "options": [
+        "{who} says the talk turned out true, as they said it would."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.after.pay",
+      "options": [
+        "What {who} told you paid; you are four coin up for it."
+      ]
+    },
+    {
+      "id": "deck.beat.wealth.tip.after.scoff",
+      "options": [
+        "{who} says the talk turned out true, and looks at you sidelong."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.a",
+      "options": [
+        "{who} has an idea about who you might suit, and is not shy about saying so.",
+        "{who} says there is someone in {town} who has asked after you."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.a.ask",
+      "options": [
+        "You could hear them out (choose listen), thank them and leave it (choose thank), or tell them to mind their own business (choose mind)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.a.listen",
+      "options": [
+        "You hear {who} out. They know more about your heart than you thought anyone did, and it helps."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.a.thank",
+      "options": [
+        "You thank {who} kindly. They pat your arm."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.a.mind",
+      "options": [
+        "{who} goes off, put out."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.after.listen",
+      "options": [
+        "{who} asks how things are going, and seems to know already."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.after.thank",
+      "options": [
+        "{who} still has ideas, and keeps them to themselves, mostly."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.match.after.mind",
+      "options": [
+        "{who} has not mentioned it again."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.a",
+      "options": [
+        "There is dancing in {town} tonight, and {who} says the one you have your eye on will be there.",
+        "{who} is going to the dance in the square, and asks if you are coming."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.a.ask",
+      "options": [
+        "You could go and dance (choose dance), go and watch (choose watch), or make your excuses (choose excuse)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.a.dance",
+      "options": [
+        "You go and dance. You are not good at it, and it does not matter."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.a.watch",
+      "options": [
+        "You watch from the side with {who}. It is a good night."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.a.excuse",
+      "options": [
+        "{who} goes without you."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.after.dance",
+      "options": [
+        "{who} says people are still talking about the dance."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.after.watch",
+      "options": [
+        "{who} says you should dance next time."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.dance.after.excuse",
+      "options": [
+        "{who} says you missed a good night."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.a",
+      "options": [
+        "{who} asks you and your household to supper.",
+        "{who} has a pot on the fire and too much in it, and asks you both round."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.a.ask",
+      "options": [
+        "You could go together (choose accept), have them round to yours instead (choose host), or make your excuses (choose excuse)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.a.accept",
+      "options": [
+        "You go to supper at {who}'s with your household. It is a warm evening."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.a.host",
+      "options": [
+        "You have {who} round instead. It costs you a little, and the house feels full."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.a.excuse",
+      "options": [
+        "{who} says another time."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.after.accept",
+      "options": [
+        "{who} says your household is always welcome at their table."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.after.host",
+      "options": [
+        "{who} still talks of the supper at yours."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.supper.after.excuse",
+      "options": [
+        "{who} asks you round again, one day."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.a",
+      "options": [
+        "{who} sees your roof needs work before the rains, and offers to help with it.",
+        "{who} has spare boards, and says your house could use another room before long."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.a.ask",
+      "options": [
+        "You could work on it together (choose help), pay them for the boards (choose pay), or thank them and leave it for now (choose thank)."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.a.help",
+      "options": [
+        "You and {who} work on it through the afternoon. The house is snugger for it."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.a.pay",
+      "options": [
+        "You pay {who} for the boards. They will come in useful."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.a.thank",
+      "options": [
+        "{who} says the offer stands."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.after.help",
+      "options": [
+        "{who} asks whether the roof held in the rain."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.after.pay",
+      "options": [
+        "{who} asks what you made of the boards."
+      ]
+    },
+    {
+      "id": "deck.beat.lineage.roof.after.thank",
+      "options": [
+        "{who} says the offer still stands."
+      ]
+    },
+    {
       "id": "deck.site.any.a",
       "options": [
         "There is more here than the job: the ground is trodden about, and something has been left behind.",

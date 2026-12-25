@@ -118,6 +118,19 @@ export const DECKS: Deck[] = [
     { w: 'invite', eff: { like: 2, spouse: 2 } }, { w: 'help', eff: { like: 1, sooner: 1, turns: 2, want: 1 } }, { w: 'well', eff: { like: 1 } }] } },
   { id: 'beat.lineage.cradle', role: 'beat', d: 'lineage', who: 'cast', married: true, childless: true, once: true, beats: { a: [
     { w: 'carry', eff: { sooner: 1, like: 2, turns: 2 } }, { w: 'pay', eff: { coin: -3, sooner: 1, like: 3 } }, { w: 'thank', eff: { like: 1 } }] } },
+  // (check 51d: more of each that a town's people bring, so a second neighbour brings another, each once a town)
+  { id: 'beat.wealth.carry', role: 'beat', d: 'wealth', who: 'cast', beats: { a: [
+    { w: 'carry', eff: { coin: -2, later: 5, like: 2 } }, { w: 'buy', eff: { coin: -4, later: 7 } }, { w: 'pass', eff: { like: -1 } }] } },
+  { id: 'beat.wealth.tip', role: 'beat', d: 'wealth', who: 'cast', beats: { a: [
+    { w: 'listen', eff: { learn: true, like: 1 } }, { w: 'pay', eff: { coin: -1, later: 4, like: 2 } }, { w: 'scoff', eff: { like: -1 } }] } },
+  { id: 'beat.lineage.match', role: 'beat', d: 'lineage', who: 'cast', unmarried: true, beats: { a: [
+    { w: 'listen', eff: { courted: 2, like: 1 } }, { w: 'thank', eff: { like: 2 } }, { w: 'mind', eff: { like: -2 } }] } },
+  { id: 'beat.lineage.dance', role: 'beat', d: 'lineage', who: 'cast', unmarried: true, beats: { a: [
+    { w: 'dance', eff: { courted: 2, turns: 1, like: 1 } }, { w: 'watch', eff: { like: 1 } }, { w: 'excuse', eff: { like: -1 } }] } },
+  { id: 'beat.lineage.supper', role: 'beat', d: 'lineage', who: 'cast', married: true, beats: { a: [
+    { w: 'accept', eff: { spouse: 2, like: 2, turns: 1 } }, { w: 'host', eff: { coin: -2, spouse: 3, like: 3 } }, { w: 'excuse', eff: { like: -1 } }] } },
+  { id: 'beat.lineage.roof', role: 'beat', d: 'lineage', who: 'cast', married: true, childless: true, beats: { a: [
+    { w: 'help', eff: { sooner: 1, like: 2, turns: 2 } }, { w: 'pay', eff: { coin: -2, like: 2 } }, { w: 'thank', eff: { like: 1 } }] } },
   // (someone of the cast at their own door, at work on what they want: once at each stage of it)
   { id: 'beat.any.want', role: 'door', who: 'cast', beats: {
     a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, next: 'c' }, { w: 'how', eff: { like: 1 }, next: 'b' }, { w: 'later', eff: { like: -1 } }],
@@ -148,6 +161,14 @@ export const DECKS: Deck[] = [
     { w: 'listen', eff: { learn: true, like: 2, turns: 1 } }, { w: 'tell', eff: { like: 1, deed: 'kindness' } }, { w: 'excuse', eff: { like: -1 } }] } },
   { id: 'visit.errand', role: 'visit', who: 'cast', beats: { a: [
     { w: 'run', eff: { want: 1, like: 2, turns: 1 } }, { w: 'pay', eff: { coin: -1, like: 1 } }, { w: 'refuse', eff: { like: -1 } }] } },
+  { id: 'visit.letter', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'write', eff: { like: 3, deed: 'kindness', turns: 1 } }, { w: 'read', eff: { like: 2, learn: true } }, { w: 'refuse', eff: { like: -1 } }] } },
+  { id: 'visit.mend', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'mend', eff: { like: 3, turns: 1, coin: 1 } }, { w: 'show', eff: { like: 1, learn: true } }, { w: 'refuse', eff: { like: -1 } }] } },
+  { id: 'visit.market', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'haggle', eff: { like: 2, coin: 2, turns: 1 } }, { w: 'warn', eff: { like: 1, learn: true } }, { w: 'refuse', eff: { like: -1 } }] } },
+  { id: 'visit.song', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'sing', eff: { like: 3, deed: 'celebrate', turns: 1 } }, { w: 'listen', eff: { like: 2 } }, { w: 'refuse', eff: { like: -1 } }] } },
   // ---- the place of a job: more to do there than the job (played with the one who asked; the find goes home to them)
   { id: 'site.any', role: 'site', who: 'cast', beats: {
     a: [{ w: 'search', eff: { turns: 1 }, next: 'b' }, { w: 'enquire', eff: { learn: true, like: 1 } }, { w: 'mark', eff: { deed: 'kindness', like: 1 } }],

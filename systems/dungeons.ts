@@ -133,6 +133,8 @@ function safeOut(c: GameContext): { cmd: string } | null {
 /** Version 50 (#256): the first step from `from` to `to` along the level's own links, never through its door, or null.
  * (The way-finder over the world's rooms led to the door itself and then back and forth: round 27, and main after it.) */
 export const KEY_WAY_V = 50;
+/** Check 51d: the way to a locked door, key in hand, past something you would likely lose to, sets the job below aside. */
+export const DOOR_GUARD_V = 51;
 function stepAlong(L: Level, from: string, to: string): string | null {
   if (from === to) return null;
   const skip = L.door ? linkKey(L.door[0], L.door[1]) : '';
@@ -199,6 +201,18 @@ readyHooks.push((c) => {
       return { cmd, keep: true, say: phrase(c, 'door.unlock', { door: door.name, cmd }) };
     }
     const cmd = step(a);
+    // (check 51d: the way to the door goes past something you would likely lose to: set aside as for a guarded key; the
+    // door was led to and stepped back from, round and round, for twenty turns of a wealth run)
+    if (cmd && c.version >= DOOR_GUARD_V) {
+      const d = cmd.split(' ')[1]![0]!, [dx, dy] = ({ n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] } as Record<string, [number, number]>)[d]!;
+      if (unsafe(c, [x + dx, y + dy, z])) {
+        c.player.parked = ['below:' + rx + ',' + ry, c.player.turn];
+        pl.keyGuard = rx + ',' + ry;
+        const out = safeOut(c);
+        return out ? { cmd: out.cmd, keep: true, say: phrase(c, 'door.guarded.held', { door: door.name, cmd: out.cmd }) }
+          : { cmd: 'wait', keep: true, say: phrase(c, 'door.guarded.held.wait', { door: door.name, cmd: 'wait' }) };
+      }
+    }
     return cmd ? { cmd, keep: true, say: phrase(c, 'door.toward', { door: door.name, cmd }) } : null;
   }
   // the key: where it lies now (where it was drawn, unless it has been moved)

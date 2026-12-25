@@ -27,7 +27,7 @@ async function run(destiny: string, turns = 300) {
 describe('version 51, phase 3b: people come to you, and job sites', () => {
   it('visit and site decks have answers that change something, and the courted have a visit of their own', () => {
     const visits = DECKS.filter((D) => D.role === 'visit');
-    expect(visits.map((D) => D.id).sort()).toEqual(['visit.ask', 'visit.collect', 'visit.court', 'visit.errand', 'visit.gift', 'visit.lend', 'visit.news', 'visit.tale', 'visit.trouble']);
+    expect(visits.map((D) => D.id).sort()).toEqual(['visit.ask', 'visit.collect', 'visit.court', 'visit.errand', 'visit.gift', 'visit.lend', 'visit.letter', 'visit.market', 'visit.mend', 'visit.news', 'visit.song', 'visit.tale', 'visit.trouble']);
     expect(DECKS.find((D) => D.id === 'visit.court')!.d).toBe('lineage');
     expect(DECKS.some((D) => D.role === 'site')).toBe(true);
     for (const D of [...visits, ...DECKS.filter((x) => x.role === 'site')]) for (const opts of Object.values(D.beats)) for (const o of opts) expect(Object.keys(o.eff).length > 0 || !!o.next, D.id + ' ' + o.w).toBe(true);

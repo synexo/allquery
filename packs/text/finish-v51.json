@@ -70,6 +70,18 @@
       "options": [
         "It lies down below, the way you turned back from not long ago; it has {left} left."
       ]
+    },
+    {
+      "id": "door.guarded.held",
+      "options": [
+        "The way to the {door} goes past something you would likely lose to, so the work below can wait. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "door.guarded.held.wait",
+      "options": [
+        "The way to the {door} goes past something you would likely lose to. You could try: {cmd}, and see whether it moves on."
+      ]
     }
   ]
 }
