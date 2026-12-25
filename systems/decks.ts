@@ -38,6 +38,8 @@ export interface Eff {
   study?: boolean;
   /** A day of courting lost to the rival. */
   wooLoss?: boolean;
+  /** A day of courting, spent with the one courted where they came to find you (once a day). */
+  woo?: boolean;
   /** Word carried to someone in another town of the home country. */
   carry?: boolean;
   /** A town of the home country pointed to instead (the rival's undercut). */
@@ -50,9 +52,13 @@ export interface Eff {
   promise?: 'job' | 'work';
   /** The one the scene is with has their want carried forward (systems/cast.ts). */
   want?: number;
+  /** The way to the one the scene is with is shown (they came to the player; their door is where the work is). */
+  self?: boolean;
+  /** The job done for the one the scene is with is handed over here (they came for it: systems/quests.ts `handInAway`). */
+  handin?: boolean;
 }
 export interface DOpt { w: string; eff: Eff; chance?: number; fail?: Eff; next?: string; cmd?: string }
-export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door';
+export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site';
 export interface Deck {
   id: string; role: Role; d?: DestinyId;
   who: 'cast' | 'rival' | 'courted' | 'spouse';
@@ -112,9 +118,29 @@ export const DECKS: Deck[] = [
     { w: 'carry', eff: { sooner: 1, like: 2, turns: 2 } }, { w: 'pay', eff: { coin: -3, sooner: 1, like: 3 } }, { w: 'thank', eff: { like: 1 } }] } },
   // (someone of the cast at their own door, at work on what they want: once at each stage of it)
   { id: 'beat.any.want', role: 'door', who: 'cast', beats: {
-    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] } }, { w: 'how', eff: { like: 1 }, next: 'b' }, { w: 'later', eff: { like: -1 } }],
-    b: [{ w: 'promise', eff: { like: 2, promise: 'job' } }, { w: 'think', eff: { like: 1 } }] } },
+    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, next: 'c' }, { w: 'how', eff: { like: 1 }, next: 'b' }, { w: 'later', eff: { like: -1 } }],
+    b: [{ w: 'promise', eff: { like: 2, promise: 'job' } }, { w: 'think', eff: { like: 1 } }],
+    // (version 51, phase 3b: the hour's work done, something offered for it: coin, or more of their good will)
+    c: [{ w: 'share', eff: { coin: 2 } }, { w: 'gift', eff: { like: 2 } }] } },
   { id: 'beat.any.favour', role: 'beat', who: 'cast', beats: { a: [{ w: 'carry', eff: { carry: true, like: 1 } }, { w: 'refuse', eff: { like: -1 } }] } },
+  // ---- people come to the player who waits in a town of the home country (any destiny): work, trouble, news
+  { id: 'visit.ask', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'go', eff: { self: true, like: 2 } }, { w: 'send', eff: { like: 1, promise: 'job' } }, { w: 'decline', eff: { like: -1 } }] } },
+  { id: 'visit.trouble', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'warn', eff: { deed: 'kindness', like: 2, turns: 1 } }, { w: 'look', eff: { learn: true, like: 1 }, next: 'b' }, { w: 'shrug', eff: { like: -1 } }],
+    b: [{ w: 'tell', eff: { deed: 'kindness', like: 1 } }, { w: 'quiet', eff: { learn: true } }] } },
+  { id: 'visit.court', role: 'visit', d: 'lineage', who: 'courted', unmarried: true, beats: { a: [
+    { w: 'walk', eff: { woo: true, courted: 2, turns: 2 }, next: 'b' }, { w: 'market', eff: { woo: true, courted: 1, coin: -2, turns: 1 } }, { w: 'busy', eff: { courted: -1 } }],
+    b: [{ w: 'stay', eff: { courted: 2 } }, { w: 'see', eff: { courted: 1 } }] } },
+  { id: 'visit.collect', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'hand', eff: { handin: true, like: 1 } }, { w: 'walk', eff: { handin: true, like: 3, turns: 2 } }] } },
+  { id: 'visit.news', role: 'visit', who: 'cast', beats: { a: [
+    { w: 'listen', eff: { like: 2, turns: 1 } }, { w: 'help', eff: { want: 1, like: 2, turns: 2, practise: ['craft', 1] }, next: 'b' }, { w: 'thank', eff: { like: 1 } }],
+    b: [{ w: 'share', eff: { coin: 2 } }, { w: 'gift', eff: { like: 2 } }] } },
+  // ---- the place of a job: more to do there than the job (played with the one who asked; the find goes home to them)
+  { id: 'site.any', role: 'site', who: 'cast', beats: {
+    a: [{ w: 'search', eff: { turns: 1 }, next: 'b' }, { w: 'enquire', eff: { learn: true, like: 1 } }, { w: 'mark', eff: { deed: 'kindness', like: 1 } }],
+    b: [{ w: 'keep', eff: { coin: 3 } }, { w: 'save', eff: { like: 3 } }] } },
   // ---- the rival, acting where the destiny fits (never a foe: words, prices, a cloth over a work, a call at a door)
   { id: 'rival.lineage', role: 'rival', d: 'lineage', who: 'courted', unmarried: true, beats: { a: [
     { w: 'speak', eff: { courted: 3, rival: -2 } }, { w: 'let', eff: { wooLoss: true } }] } },

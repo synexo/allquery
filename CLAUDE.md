@@ -1635,6 +1635,15 @@ Read it all before changing anything. When you learn something the next session 
   the day the rival undercuts. The rival is still never a foe and nothing here touches a creature.
 - **Measure** with `npm run tapstats -- --turns 300 --only <destinies> --bot <n>` (moving share, turns per scene, scenes
   alike, aftermaths, arrivals waiting, cast news, rival acts).
+- **People come to you** (phase 3b, `VISIT_V` in systems/scenes.ts): a `wait` in a town of the home country starts a visit
+  from the tick (a plain wait describes no room, so `present` never sees it): `visitorFor` picks someone a job is done for
+  (`visit.collect`, `handInAway` in systems/quests.ts hands it over there), the one courted (`visit.court`, lineage, a day of
+  courting), else the nearest of the cast (a want's stage, a beat, a `visit.*` deck). Each of the cast comes again after `VISIT_AGAIN` turns (the collector and the courted once a day), `VISITS` a stay; a
+  visitor's wait ranks below a day's work (`stake`: `about: 'visit'`).
+  The visitor's wait goes before a walk nothing presses (`beforeWalk`, a ready hook that only reads), and the curator's
+  second tap beside something to do here is another thing to do here first (`HERE_V`).
+- **Job sites** (`SITE_V`, `site.any`): at the place of an open job above ground, with nothing hostile here, a scene of its
+  own by `SITE_TYPES` (not rescue, investigate, negotiate or guard, which have situations of their own).
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -1960,6 +1969,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The way to a locked door's key keeps to its side, and a guarded key sets the job aside (version 50) | `tests/keyway50.test.ts` | you change how a key or a locked door below is led to |
 | The tap curator: two taps a turn, stakes first, the home circuit, acts, canvassing, the next road, press on, scenes, the rival's doings (version 51) | `tests/curator51.test.ts` | you change what a tapper is offered, the circuit, an act, a scene or a destiny's road |
 | Tap play, phase 3: journeys that stop once, delves, decks of scenes for every destiny, the cast's wants, arrivals with something waiting (version 51) | `tests/curator51-phase3.test.ts` | you add a deck, a kind of want, an encounter on the way, or change what a trip or a delve does |
+| Tap play, phase 3b: people who come to you in town, job sites, one journey to a job (version 51) | `tests/curator51-visits.test.ts` | you add a visit, a site scene, or change what a wait in town brings |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

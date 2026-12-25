@@ -2334,6 +2334,572 @@
       "options": [
         "You haven't seen {who} of {town} today."
       ]
+    },
+    {
+      "id": "deck.visit.lead",
+      "options": [
+        "{who} comes looking for you.",
+        "You haven't waited long before {who} finds you.",
+        "{who} spots you and comes over.",
+        "Word that you are in {here} has got about, and {who} comes to find you."
+      ]
+    },
+    {
+      "id": "visit.wait",
+      "options": [
+        "People in {here} know you now. You could wait a while and see who comes looking for you.",
+        "Word of you gets round {here}. If you wait, someone may come with news or a favour to ask.",
+        "You could wait here in {here}; the town's people come and go, and some of them come to you."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.a",
+      "options": [
+        "{who} has work that wants doing and comes to ask whether you are free.",
+        "{who} catches your sleeve: they need a hand, and heard you might be the one.",
+        "{who} has been looking for someone to help, and thinks you will do."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.a.ask",
+      "options": [
+        "You could say you will come to them now (choose go), send word you will come when you can (choose send), or say you can't (choose decline)."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.a.go",
+      "options": [
+        "{who} brightens and tells you where to find them."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.a.send",
+      "options": [
+        "{who} says they will hold you to it."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.a.decline",
+      "options": [
+        "{who} sighs and goes to ask someone else."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.after.go",
+      "options": [
+        "{who} says it was good of you to come when you said you would."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.after.send.kept",
+      "options": [
+        "{who} heard you have been as good as your word, and says so."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.after.send.broken",
+      "options": [
+        "{who} asks, a little coolly, whether you ever meant to come."
+      ]
+    },
+    {
+      "id": "deck.visit.ask.after.decline",
+      "options": [
+        "{who} found someone else in the end."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.a",
+      "options": [
+        "{who} brings word of trouble on the road out of {town}: something has been seen near the fields.",
+        "{who} says a cart overturned on the road to {town2}, and nobody has been to look.",
+        "{who} says there were strangers camped by the water last night, and asks if you saw them."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.a.ask",
+      "options": [
+        "You could warn the town (choose warn), go and look for yourself (choose look), or say it will sort itself out (choose shrug)."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.a.warn",
+      "options": [
+        "You go round the doors with {who}. People are glad of the word."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.a.look",
+      "options": [
+        "You ask {who} what they saw, and work out where it was."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.a.shrug",
+      "options": [
+        "{who} looks at you a moment and goes to tell someone else."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.after.warn",
+      "options": [
+        "People in {town} say it was you and {who} who put them on their guard."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.after.look",
+      "options": [
+        "{who} asks whether you ever found what was out there."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.after.shrug",
+      "options": [
+        "{who} says the trouble passed, no thanks to anyone."
+      ]
+    },
+    {
+      "id": "deck.visit.news.a",
+      "options": [
+        "{who} wants to tell you how things are going with what they have in hand.",
+        "{who} comes to tell you their news, and is plainly pleased with it.",
+        "{who} has news and nobody else to tell it to."
+      ]
+    },
+    {
+      "id": "deck.visit.news.a.ask",
+      "options": [
+        "You could hear them out (choose listen), offer a hand with it (choose help), or thank them and go on with your day (choose thank)."
+      ]
+    },
+    {
+      "id": "deck.visit.news.a.listen",
+      "options": [
+        "You listen. {who} talks for a while, and goes away lighter."
+      ]
+    },
+    {
+      "id": "deck.visit.news.a.help",
+      "options": [
+        "You go with {who} and put in an hour on it. It moves on."
+      ]
+    },
+    {
+      "id": "deck.visit.news.a.thank",
+      "options": [
+        "{who} smiles and goes on their way."
+      ]
+    },
+    {
+      "id": "deck.visit.news.after.listen",
+      "options": [
+        "{who} says it helped to have someone to tell."
+      ]
+    },
+    {
+      "id": "deck.visit.news.after.help",
+      "options": [
+        "{who} says the hour you gave made the difference."
+      ]
+    },
+    {
+      "id": "deck.visit.news.after.thank",
+      "options": [
+        "{who} waves to you across the way."
+      ]
+    },
+    {
+      "id": "visit.collect.wait",
+      "options": [
+        "Word that you are back in {here} will reach {who} soon enough. You could wait for them to come to you.",
+        "{who} will hear you are in {here}; they can come to you here."
+      ]
+    },
+    {
+      "id": "deck.visit.collect.a",
+      "options": [
+        "{who} has heard you are back, and comes to see how it went.",
+        "{who} hurries over, hoping you have good news for them.",
+        "{who} has been watching the road for you, and comes as soon as they see you."
+      ]
+    },
+    {
+      "id": "deck.visit.collect.a.ask",
+      "options": [
+        "You could tell {who} and hand over what is theirs here (choose hand), or walk home with them and tell it on the way (choose walk)."
+      ]
+    },
+    {
+      "id": "deck.visit.collect.a.hand",
+      "options": [
+        "You tell {who} all of it here and now."
+      ]
+    },
+    {
+      "id": "deck.visit.collect.a.walk",
+      "options": [
+        "You walk {who} back to their door and tell it on the way. They hang on every word."
+      ]
+    },
+    {
+      "id": "deck.visit.collect.after.hand",
+      "options": [
+        "{who} still talks about the day you came back."
+      ]
+    },
+    {
+      "id": "deck.visit.collect.after.walk",
+      "options": [
+        "{who} says nobody else would have walked them home like that."
+      ]
+    },
+    {
+      "id": "deck.visit.court.a",
+      "options": [
+        "{who} has come into {here} for the market, and it is plain they hoped to find you.",
+        "{who} turns up in {here} on an errand that could have waited, and seems glad it brought them your way.",
+        "{who} has walked over from {town} and says it was a fine day for it. It is not a short walk."
+      ]
+    },
+    {
+      "id": "deck.visit.court.a.ask",
+      "options": [
+        "You could walk with {who} a while (choose walk), go round the market together (choose market), or say you are busy today (choose busy)."
+      ]
+    },
+    {
+      "id": "deck.visit.court.a.walk",
+      "options": [
+        "You walk out past the last houses with {who} and back again, and neither of you hurries."
+      ]
+    },
+    {
+      "id": "deck.visit.court.a.market",
+      "options": [
+        "You go round the stalls with {who}. You buy them something small, and they pretend it was not needed."
+      ]
+    },
+    {
+      "id": "deck.visit.court.a.busy",
+      "options": [
+        "{who} says of course, and goes back to {town} a little quieter than they came."
+      ]
+    },
+    {
+      "id": "deck.visit.court.after.walk",
+      "options": [
+        "{who} says they think about that walk more than they let on."
+      ]
+    },
+    {
+      "id": "deck.visit.court.after.market",
+      "options": [
+        "{who} still has the thing you bought them at the market."
+      ]
+    },
+    {
+      "id": "deck.visit.court.after.busy",
+      "options": [
+        "{who} asks whether you are less busy today."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.b",
+      "options": [
+        "You go with {who} and find the place: the ground is trampled, and whatever it was went off toward the hills.",
+        "You and {who} find where it happened. Nothing is there now, but it was not long ago."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.b.ask",
+      "options": [
+        "You could tell the town what you found (choose tell), or keep it to yourself for now (choose quiet)."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.b.tell",
+      "options": [
+        "You and {who} tell it round the doors. People thank you for the warning."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.b.quiet",
+      "options": [
+        "You keep it to yourself, and fix the place in your mind."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.after.tell",
+      "options": [
+        "People in {town} still say it was you who told them."
+      ]
+    },
+    {
+      "id": "deck.visit.trouble.after.quiet",
+      "options": [
+        "{who} asks whether anything ever came of what you found."
+      ]
+    },
+    {
+      "id": "deck.visit.court.b",
+      "options": [
+        "On the way back, {who} asks, not quite looking at you, whether you mean to stay in these parts.",
+        "As you come back in among the houses, {who} asks whether you think of settling somewhere."
+      ]
+    },
+    {
+      "id": "deck.visit.court.b.ask",
+      "options": [
+        "You could say you mean to stay (choose stay), or laugh and say you will see (choose see)."
+      ]
+    },
+    {
+      "id": "deck.visit.court.b.stay",
+      "options": [
+        "{who} does not say anything, but walks a little closer the rest of the way."
+      ]
+    },
+    {
+      "id": "deck.visit.court.b.see",
+      "options": [
+        "{who} laughs too, and says they will wait and see as well."
+      ]
+    },
+    {
+      "id": "deck.visit.court.after.stay",
+      "options": [
+        "{who} has told a friend what you said on that walk."
+      ]
+    },
+    {
+      "id": "deck.visit.court.after.see",
+      "options": [
+        "{who} asks, half joking, whether you have seen yet."
+      ]
+    },
+    {
+      "id": "deck.visit.news.b",
+      "options": [
+        "The work is done by the time the light changes. {who} counts out a few coins and holds them out to you.",
+        "You finish it between you. {who} wants to pay you something for the hour."
+      ]
+    },
+    {
+      "id": "deck.visit.news.b.ask",
+      "options": [
+        "You could take a share (choose share), or tell {who} to keep it (choose gift)."
+      ]
+    },
+    {
+      "id": "deck.visit.news.b.share",
+      "options": [
+        "You take the coins. {who} says it was cheap at the price."
+      ]
+    },
+    {
+      "id": "deck.visit.news.b.gift",
+      "options": [
+        "You push the coins back. {who} says they will not forget it."
+      ]
+    },
+    {
+      "id": "deck.visit.news.after.share",
+      "options": [
+        "{who} says the work you did still holds."
+      ]
+    },
+    {
+      "id": "deck.visit.news.after.gift",
+      "options": [
+        "{who} tells people you would not take a coin for it."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.c",
+      "options": [
+        "By the end of it {who} is pleased with the day, and holds out a few coins for your trouble.",
+        "{who} looks at what the two of you got done and wants to pay you something for it."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.c.ask",
+      "options": [
+        "You could take a share (choose share), or tell {who} to keep it (choose gift)."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.c.share",
+      "options": [
+        "You take the coins. {who} says it was money well spent."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.c.gift",
+      "options": [
+        "You wave the coins away. {who} says they owe you one."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.share",
+      "options": [
+        "{who} says the work is still going well."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.gift",
+      "options": [
+        "{who} has been telling people you would not take a coin."
+      ]
+    },
+    {
+      "id": "aim.travel.one",
+      "options": [
+        "You could travel to {who} in one go."
+      ]
+    },
+    {
+      "id": "deck.site.any.a",
+      "options": [
+        "There is more here than the job: the ground is trodden about, and something has been left behind.",
+        "Before you go, you see that others have been this way, and not long ago."
+      ]
+    },
+    {
+      "id": "deck.site.lost.a",
+      "options": [
+        "Whoever went missing came through here: there are marks in the ground, and something dropped.",
+        "You can see where they stopped to rest. Something was left behind."
+      ]
+    },
+    {
+      "id": "deck.site.escort.a",
+      "options": [
+        "The road here has seen trouble before: a broken wheel lies in the ditch, and there is something under it.",
+        "There is a waymark here, half fallen, and something tucked behind it."
+      ]
+    },
+    {
+      "id": "deck.site.recover.a",
+      "options": [
+        "Whatever was lost lay here a while, and the place has other things in it besides.",
+        "The ground is scattered with what fell when it was lost."
+      ]
+    },
+    {
+      "id": "deck.site.retrieve.a",
+      "options": [
+        "The place is old, and more than one thing was left here by whoever came before.",
+        "There are older things here, half buried, beside what you came for."
+      ]
+    },
+    {
+      "id": "deck.site.repair.a",
+      "options": [
+        "The damage is worse than {who} said, and the cause of it lies close by.",
+        "Tools have been left lying about, as if someone meant to come back for them."
+      ]
+    },
+    {
+      "id": "deck.site.cure.a",
+      "options": [
+        "The sickness came this way: there are signs of it, and of what might help.",
+        "Herbs grow here that a healer would know, and someone has been picking them."
+      ]
+    },
+    {
+      "id": "deck.site.cull.a",
+      "options": [
+        "The beasts have been using this place: bones and torn ground, and something they dragged here.",
+        "There is a den close by, and what the beasts carried off is scattered round it."
+      ]
+    },
+    {
+      "id": "deck.site.smuggle.a",
+      "options": [
+        "The meeting place is quiet, but someone has hidden something here before you.",
+        "There are marks of other loads that came through this way."
+      ]
+    },
+    {
+      "id": "deck.site.deliver.a",
+      "options": [
+        "The way here passes a shrine, and someone has left an offering that has fallen.",
+        "There is a cairn here with a stone out of place, and something behind it."
+      ]
+    },
+    {
+      "id": "deck.site.any.a.ask",
+      "options": [
+        "You could search the place (choose search), ask about it at the nearest door (choose enquire), or set a mark for whoever comes after (choose mark)."
+      ]
+    },
+    {
+      "id": "deck.site.any.a.search",
+      "options": [
+        "You go over the ground carefully."
+      ]
+    },
+    {
+      "id": "deck.site.any.a.enquire",
+      "options": [
+        "At the nearest door they tell you what they have seen of the place, and of the country round."
+      ]
+    },
+    {
+      "id": "deck.site.any.a.mark",
+      "options": [
+        "You set a mark where the next traveller will see it. Someone will be glad of it."
+      ]
+    },
+    {
+      "id": "deck.site.any.b",
+      "options": [
+        "Among the stones you find a few coins and a small carved token.",
+        "Under the leaves you find a purse with a little in it, and a token with {who}'s mark.",
+        "You find a pouch someone dropped: a few coins, and something {who} would know."
+      ]
+    },
+    {
+      "id": "deck.site.any.b.ask",
+      "options": [
+        "You could keep what you found (choose keep), or keep it for {who} (choose save)."
+      ]
+    },
+    {
+      "id": "deck.site.any.b.keep",
+      "options": [
+        "You pocket the coins. Nobody will miss them now."
+      ]
+    },
+    {
+      "id": "deck.site.any.b.save",
+      "options": [
+        "You put it by for {who}. They will want to see it."
+      ]
+    },
+    {
+      "id": "deck.site.any.after.keep",
+      "options": [
+        "{who} asks whether you saw anything out there, and you say not much."
+      ]
+    },
+    {
+      "id": "deck.site.any.after.save",
+      "options": [
+        "{who} turns the token over in their hands. It was their mother's, they say, and they thank you twice."
+      ]
+    },
+    {
+      "id": "deck.site.any.after.enquire",
+      "options": [
+        "{who} says you were asking after their trouble at the doors round about, and is touched."
+      ]
+    },
+    {
+      "id": "deck.site.any.after.mark",
+      "options": [
+        "Travellers say someone set a mark by the way near {who}'s trouble, and it saved them a wrong turning."
+      ]
     }
   ]
 }

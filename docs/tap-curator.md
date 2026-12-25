@@ -203,3 +203,18 @@ Lessons stand in for a missing second option, always (Joseph). Measure with shor
 Measured (`npm run tapstats`, 300 turns, three bot seeds per destiny): a scene every 7 to 10 turns, none twice alike; 99 to
 100% of arrivals with something waiting; moving 13 to 23% of turns (was 44 to 50%). The rest of the moving share is trips
 between the home country's towns, each already one tap: what is left is how much there is to do on arriving, not the way.
+
+### Phase 3b: people come to you, fuller job sites (Joseph: "Build both")
+
+- **Visits**: a `wait` in a town of the home country brings one of its people: someone whose job is done, to collect it
+  there; for lineage, the one courted, for a day of courting; else the nearest of the cast with their want's next stage,
+  a beat, work to ask about, trouble on the road or news. Each comes again after a while (the collector and the courted once a day), eight a stay. The wait is offered before a walk
+  that nothing presses, and the second tap beside something to do here is another thing to do here before a walk away.
+- **Job sites**: the place of a job has a scene beside the job: search the ground (keep or return what turns up), ask at
+  the nearest door, or set a mark for whoever comes next.
+- **Second beats**: help that sees a want through ends on what is offered for it (coin or good will); trouble looked into
+  and a walk with the one courted go on a beat further. A long way to a job is one journey, never beside a step.
+
+Measured (300 turns, twelve bot seeds per destiny): moving 8 to 14.6% in every destiny; a scene every 4 to 5 turns, under
+one alike a run; 97 to 100% of arrivals with something waiting. Over 1,000 turns moving is 16 to 21%: later on the player
+goes out past the home country and below ground more.

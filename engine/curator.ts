@@ -26,6 +26,8 @@ import { acceptable, curationPool, failed, fitsFoe, foeHere, kindOf, parsesNow, 
 export const CURATE_V = 51;
 /** At most this many taps on the turn's line. */
 export const TAPS = 3;
+/** Phase 3b: beside something to do here, a second thing to do here before a walk away. */
+const HERE_V = 51;
 /** Phase 3: beside a scene's answers, the best thing with at least this stake the turn would offer. */
 export const BESIDE_V = 51, BESIDE = 60;
 /** An alternative must bring at least this much (filler below it is never the second option). */
@@ -67,7 +69,8 @@ export function stake(c: GameContext, o: Offer): number {
   if (USEFUL.has(v)) return 45 + keep;
   if (v === 'wares' || v === 'unload' || v === 'load' || v === 'ride' || v === 'mount') return 40 + keep;
   if (v === 'rest' || v === 'sleep') return (hurt(c) ? 50 : 22) + keep;
-  if (v === 'wait') return o.keep ? 75 : 10;
+  // (phase 3b: waiting for someone to come comes after a day's work, before a walk away)
+  if (v === 'wait') return o.about === 'visit' && c.version >= HERE_V ? 65 : o.keep ? 75 : 10;
   if (v === 'travel') {
     const a = o.about ?? '';
     if (/^(?:quest|job)/.test(a) || /trouble|job|hand|owed/.test(o.say ?? '')) return 60 + keep;
@@ -184,7 +187,9 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     // (phase 3: something to do here before a way to go elsewhere, when the turn's own offer is already a way to go)
     const moves = (o: Offer) => /^(?:go|travel to|press on) /.test(o.cmd + ' ');
     const stay = c.version >= STAY_V && main.opts!.some((m) => moves({ cmd: m })) ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
-    const alt = stay ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
+    // (phase 3b: likewise beside something to do here, a second thing to do here comes before a walk away, when there is one)
+    const here = !stay && c.version >= HERE_V ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
+    const alt = stay ?? here ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o)) ?? (danger ? undefined : alternatives().find((o) => goes(o) && fits(o)))
       ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose
     // answer may shape the next choice)

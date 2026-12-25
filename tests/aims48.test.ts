@@ -63,10 +63,11 @@ describe('version 48: a journey stopped short goes on', () => {
     expect(old.c.version).toBe(AIM_V - 1);
   });
 
-  it('a player who only taps goes on with a journey after picking something up on the way', () => {
+  it('a player who only taps goes on with a journey after picking something up on the way', { timeout: 300_000 }, () => {
     const rate = (fixedVersion?: number) => {
       let stops = 0, onward = 0;
-      for (const seed of ['allquery-1', 'copper', 'moss', 'lantern', 'salt']) {
+      // (version 51 draws a home country first, so the five worlds of before saw only two journeys stopped: more worlds)
+      for (const seed of ['allquery-1', 'copper', 'moss', 'lantern', 'salt', 'ember', 'tide', 'quartz', 'aims-1', 'aims-2']) {
         const { game } = newGame(seed, fixedVersion ? { fixedVersion } : {});
         let cmd = 'look', going = '';
         for (let i = 0; i < 400; i++) {

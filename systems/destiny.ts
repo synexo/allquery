@@ -601,6 +601,8 @@ function towardPerson(c: GameContext, want: (a: Actor) => boolean, why: (a: Acto
 /** Version 45 (round 24, #186): the way back to the one courted was said 14 times in 684 turns, outranked by sights and
  * dropped as offered too often, so the wedding came too late for a child. Now it is kept (offered however often) and
  * taken before talking to strangers or sightseeing, once a day (a day already spent with them offers nothing). */
+/** Version 51: a day spent with the one courted calls nobody back from another town of the home country. */
+const COURT_CALL_V = 51;
 function courting(c: GameContext, o: Offer | null): Offer | null {
   return o && c.version >= HEARTH_V ? { ...o, keep: true, court: true } as Offer : o;
 }
@@ -615,7 +617,9 @@ function toCourted(c: GameContext, id: string, w: { days: number; last: number; 
   const [px, py, pz] = c.pos(), here = c.world.places.settlementAt(px, py)?.s, st = c.world.places.settlementAt(x, y)?.s;
   const far = Math.max(Math.abs(x - px), Math.abs(y - py));
   // version 46 (#198): on a day already spent with them, the courtship still calls back a player who has wandered far
-  if (!ready && w.last === today(c) && !(c.version >= LEGS_V && st && here?.id !== st.id && far > COURT_NEAR)) return null;
+  // version 51: with a home country of towns (the circuit), a day already spent with them calls nobody back: they come to you
+  const kept = c.version >= COURT_CALL_V && !!(c.player as { circuit?: unknown }).circuit;
+  if (!ready && w.last === today(c) && (kept || !(c.version >= LEGS_V && st && here?.id !== st.id && far > COURT_NEAR))) return null;
   const first = cap(a.name.split(/[ ,]/)[0]!);
   const why = first + (ready ? ' would say yes if you asked.' : ' would be glad to see you again.') + (st ? ' They live in ' + st.name + '.' : '');
   // version 46: from afar, a journey to their town in legs (the walk takes it as far as it goes), saying how far
