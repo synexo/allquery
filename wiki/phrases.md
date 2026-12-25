@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1327 entries. [All kinds](README.md).
+Kind `phrases`: 1328 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -47,7 +47,7 @@ Kind `phrases`: 1327 entries. [All kinds](README.md).
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fines-v44.json` | v44 | 3 | Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving. |
-| `packs/text/finish-v51.json` | v51 | 21 | Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped. Visitors walk to the player and home again, taking the time the way takes. |
+| `packs/text/finish-v51.json` | v51 | 22 | Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped. Visitors walk to the player and home again, taking the time the way takes. |
 | `packs/text/fit-job-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 3): a job is offered with the time it has left ({left}), and not offered when that is too little to get to its place and back. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
@@ -1414,6 +1414,7 @@ Kind `phrases`: 1327 entries. [All kinds](README.md).
 | [trip.beast.still](phrases.md#trip-beast-still) |  | v51 |
 | [visit.collect.wait](phrases.md#visit-collect-wait) |  | v51 |
 | [visit.coming](phrases.md#visit-coming) |  | v51 |
+| [visit.here](phrases.md#visit-here) |  | v51 |
 | [visit.setout](phrases.md#visit-setout) |  | v51 |
 | [visit.setout.near](phrases.md#visit-setout-near) |  | v51 |
 | [visit.time.half](phrases.md#visit-time-half) |  | v51 |
@@ -11666,6 +11667,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: {who} is on the way to find you, and should be here soon.
+
+<a id="visit-here"></a>
+
+### visit.here
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: {who} of {from} is here with you, come to find you.
 
 <a id="visit-setout"></a>
 

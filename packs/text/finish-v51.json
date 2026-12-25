@@ -132,6 +132,12 @@
       "options": [
         "{who} is on the way to find you, and should be here soon."
       ]
+    },
+    {
+      "id": "visit.here",
+      "options": [
+        "{who} of {from} is here with you, come to find you."
+      ]
     }
   ]
 }

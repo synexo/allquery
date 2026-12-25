@@ -43,7 +43,12 @@ export const EXACT_V = 50;
  * same: nobody is in two places. */
 export const GUEST_V = 51;
 type Away = { from: number; back: number };
-type Guest = { id: string; from: number; until: number };
+export type Guest = { id: string; from: number; until: number };
+/** The person come to see a player who is in this room now, if any (version 51). */
+export function guestHere(store: { prop: (id: string, k: string) => unknown }, room: string, now: number): string | undefined {
+  const g = store.prop(room, 'guest') as Guest | undefined;
+  return g && now >= g.from && now < g.until ? g.id : undefined;
+}
 /** Whether this person is on the road to someone, with them, or on the way home now (from version 51). */
 export function awayNow(store: { prop: (id: string, k: string) => unknown }, id: string, now: number): boolean {
   const w = store.prop(id, 'away') as Away | undefined;
@@ -597,18 +602,12 @@ export function createGame(save: Save, opts: GameOptions) {
     // version 5: someone hired travels with whoever hired them, not at home
     if (a && version >= 5 && store.prop(a.id, 'hiredBy')) return null;
     // version 51: someone gone to see a player is not at home until they are back; someone come to see one is here
+    // (a guest with the player is in their room as far as the world is concerned, `guestHere`, but is never taken for the
+    // room's own person: a shopkeeper come to find you doesn't keep shop in someone else's house)
     const away = a && version >= GUEST_V && awayNow(store, a.id, clock.now());
-    const home = a && !away && isIn(reg, a, phase(), rm.v, version) ? a : null;
-    const g = !home && version >= GUEST_V ? (store.prop(rm.key, 'guest') as Guest | undefined) : undefined;
-    const guest = g && clock.now() >= g.from && clock.now() < g.until ? guestActor(g.id) : null;
-    const out = home ?? guest;
+    const out = a && !away && isIn(reg, a, phase(), rm.v, version) ? a : null;
     // version 6: households age, and a child takes the house when a life runs out (engine/generations.ts)
     return out && version >= 6 ? personNow(ctx, out) : out;
-  }
-  function guestActor(id: string): Actor | null {
-    const [gx, gy, gz] = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
-    const a = W.room(gx, gy, gz).actor;
-    return a && a.id === id ? a : null;
   }
   function actorHere() { return actorIn(W.room(...pos())); }
 

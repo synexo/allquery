@@ -44,7 +44,7 @@ import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, ti
 import { aimOf, costlyOffer, type DestinyId } from './destiny.js';
 import { practise } from '../engine/body.js';
 import { led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, towardHooks, type Offer, PARITY_V, lastVerb, waited } from '../engine/next.js';
-import { awayNow } from '../engine/game.js';
+import { awayNow, guestHere } from '../engine/game.js';
 import { ROOM_MINUTES } from './quests.js';
 import { actNow, ACTS, homeTonight, pieceHooks, pieceWords, standingFor } from './acts.js';
 import { DECKS, deckOf, type Deck, type DOpt, type Eff } from './decks.js';
@@ -71,7 +71,10 @@ export const ONCE_TOWN_V = 51, VISITS_51D = 3, VISIT_AGAIN_51D = 20;
 /** Joseph (Dec 25): visitors really travel. A visitor sets out from where they live when the player waits, takes ROOM_MINUTES a
  * room to come (nobody further than VISIT_FAR_MIN is asked), stays STAY_MIN at most, and walks home again; while away they
  * are not at home (`away`), and while with the player they are in the player's room (`guest`): engine/game.ts `actorIn`. */
-export const TRAVEL_VISIT_V = 51, VISIT_FAR_MIN = 90, STAY_MIN = 60, COMING_WAIT_MIN = 30;
+export const TRAVEL_VISIT_V = 51, VISIT_FAR_MIN = 90, STAY_MIN = 60, COMING_WAIT_MIN = 30, WAIT_MIN = 10;
+/** A wait is about WAIT_MIN minutes of waiting: someone on the way has come once the clock or the waits since they set out
+ * cover the walk (a world whose clock stands still between commands still sees them come). */
+const arrived = (c: GameContext, k: { at: number; m: number; waits?: number }) => c.clock.now() >= k.at || (k.waits ?? 0) * WAIT_MIN >= k.m;
 const SITE_TYPES: Record<string, string> = { 'lost-animal': 'lost', 'lost-person': 'lost', escort: 'escort', recover: 'recover', retrieve: 'retrieve', repair: 'repair', cure: 'cure', cull: 'cull', smuggle: 'smuggle', deliver: 'deliver', fetch: 'any' };
 /** Days sooner for lineage's child from scenes, at most. */
 export const SCENE_SOONER = 3;
@@ -86,7 +89,7 @@ interface Inst { deck: string; who: string; town: string; at: string; beat: stri
   visit?: boolean; job?: string;
   /** Version 51: the visitor's walk in minutes, and whether they have set off home. */
   trip?: number; gone?: boolean }
-interface Coming { id: string; deck: string; who: string; town: string; act?: string; job?: string; at: number; until: number; m: number; meet: string; room: string; from: string; court?: boolean; collect?: boolean }
+interface Coming { waits?: number; id: string; deck: string; who: string; town: string; act?: string; job?: string; at: number; until: number; m: number; meet: string; room: string; from: string; court?: boolean; collect?: boolean }
 interface Trav { at: string; turn: number; id: string; name: string; it: string; problem: string; onward: string; done?: boolean; dir?: string }
 interface Word { from: string; to: string; town: string; turn: number }
 interface SceneState {
@@ -669,9 +672,11 @@ function comingTick(c: GameContext): Line[] {
     if (now >= k.until) { const g = c.store.prop(k.room, 'guest') as { id: string } | undefined; if (g?.id === k.who) c.record({ op: 'set', id: k.room, prop: 'guest', value: null }); delete s.coming; return []; }
     // gone from the town they were coming to: they come all the same, find nobody, and walk home (their props say so)
     if (here?.id !== k.meet || z !== 0) { delete s.coming; return []; }
-    if (now < k.at || busy || c.lightHere() === 'dark' || (led(c) && !k.collect)) return [];
+    if (waited(c)) k.waits = (k.waits ?? 0) + 1;
+    if (!arrived(c, k) || busy || roadNow(c) || c.lightHere() === 'dark' || (led(c) && !k.collect)) return [];
     // they have come, and find the player where they are in the town
-    if (k.room !== c.key()) { c.record({ op: 'set', id: k.room, prop: 'guest', value: null }); c.record({ op: 'set', id: c.key(), prop: 'guest', value: { id: k.who, from: now - 1, until: k.until } }); }
+    if (k.room !== c.key()) c.record({ op: 'set', id: k.room, prop: 'guest', value: null });
+    c.record({ op: 'set', id: c.key(), prop: 'guest', value: { id: k.who, from: Math.min(now, k.at) - 1, until: Math.max(k.until, now + realMsFor(STAY_MIN)) } });
     const D = deckOf(k.deck)!, I = begin(c, k.id, D, k.who, k.town, k.act);
     I.visit = true; I.trip = k.m; I.at = c.key();
     if (k.job) I.job = k.job;
@@ -715,8 +720,9 @@ const visitWait = (c: GameContext): Offer | null => {
   const k = on(c) ? st(c).coming : undefined;
   if (k) {
     const [kx, ky] = c.pos(), there = c.world.places.settlementAt(kx, ky)?.s;
-    if (there?.id !== k.meet || k.at - c.clock.now() > realMsFor(COMING_WAIT_MIN) || c.lightHere() === 'dark') return null;
-    return { cmd: 'wait', keep: true, about: 'visit', say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
+    const left = Math.min(k.at - c.clock.now(), realMsFor(k.m - (k.waits ?? 0) * WAIT_MIN));
+    if (there?.id !== k.meet || left > realMsFor(COMING_WAIT_MIN) || c.lightHere() === 'dark') return null;
+    return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
   }
   const C = circuitOf(c), v = C && on(c) ? visitorFor(c, C) : null;
   // (check 51d: walking with someone found, the one waiting for them may come for them here: led, only that visitor)
@@ -836,6 +842,20 @@ function started(c: GameContext, p: Pending): string | null {
   return id;
 }
 
+/** A destiny just fulfilled: the choice of the next road is the turn's, so a visitor on the way waits a turn. */
+function roadNow(c: GameContext): boolean {
+  const d = (c.player as { destiny?: { id?: string; reached?: Record<string, number> } }).destiny;
+  const a = (c.player as { acts?: { road?: number } }).acts;
+  return !!d?.id && d.reached?.[d.id] !== undefined && (a?.road === undefined || a.road === (c.player.turn ?? 0));
+}
+/** Version 51: someone come to see the player is in the room with them, and said to be. */
+function guestLine(c: GameContext): Line[] {
+  if (c.version < TRAVEL_VISIT_V || !on(c)) return [];
+  const id = guestHere(c.store, c.key(), c.clock.now());
+  if (!id || c.actorHere()?.id === id) return [];
+  const town = c.world.places.settlementAt(...(roomOf(id).split(',').map(Number) as [number, number]))?.s.name ?? '';
+  return [{ t: 'npc', s: phrase(c, 'visit.here', { who: nameOf(c, id), from: town }) }];
+}
 function present(c: GameContext): Line[] {
   const C = circuitOf(c), s = st(c);
   const after = on(c) && C ? aftermaths(c, C) : [];
@@ -1084,7 +1104,7 @@ export const scenesSystem: System = {
   id: 'scenes',
   description: 'Scenes (version 51): homecomings, the spouse\'s want, the acts of every destiny, scenes that come round with the home country\'s people, the rival\'s doings and travellers on the road, each with ways to answer and outcomes.',
   actions: { choose: (c, i) => choose(c, i) },
-  present: (c) => present(c),
+  present: (c) => [...guestLine(c), ...present(c)],
   tick: (c) => tick(c),
 };
 encounterHooks.beside = besideTheWay;

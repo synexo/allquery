@@ -1667,8 +1667,10 @@ Read it all before changing anything. When you learn something the next session 
   country asks someone (`visitorFor`, three a stay, `VISITS_51D`); they set out from where they live, take `ROOM_MINUTES` a
   room (nobody further than `VISIT_FAR_MIN` is asked), find the player if they are still in the town, stay `STAY_MIN` at
   most and walk home after the scene. Where they are is world props, so every player and shard sees the same: `away` on the
-  person ({from, back}) keeps them out of their own room, `guest` on a room ({id, from, until}) puts them in it
-  (`actorIn` in engine/game.ts, `GUEST_V`; `awayNow`). Never play a visit with someone who isn't there.
+  person ({from, back}) keeps them out of their own room (`actorIn` in engine/game.ts, `GUEST_V`; `awayNow`), and `guest`
+  on a room ({id, from, until}) says they are with the player there (`guestHere`). A guest is never taken for the room's
+  own person (its shop or house stays its keeper's). A wait counts `WAIT_MIN` minutes toward their walk, so a world whose
+  clock stands still between commands still sees them come. Never play a visit with someone who isn't there.
 - **Typed play** (`PARITY_V`, `lastVerb` and `waited` in engine/next.ts): the game can't tell a tap from typing, so a
   rule that reads what was just done must read the verb, never the tapped words (`recent` holds the words as typed: "z"
   is a wait). A scene's answer that is a real command counts however it is worded (`sameAct`).
