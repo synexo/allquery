@@ -851,8 +851,12 @@ export function noteTalked(c: GameContext, last: Intent | null): void {
   if (!a) return;
   const t = (c.player.talked ??= []);
   if (!t.includes(a.id)) t.push(a.id);
-  if (t.length > 40) t.splice(0, t.length - 40);
+  // version 51 (#398): everyone talked to is kept (40 was too few: a long run met 111 people and was told of "people you
+  // haven't met yet" by the names of ones it had)
+  const keep = c.version >= TALKED_V ? TALKED_KEEP : 40;
+  if (t.length > keep) t.splice(0, t.length - keep);
 }
+export const TALKED_V = 51, TALKED_KEEP = 2000;
 
 /** What to call a thing so the parser finds just it: its noun, or its adjective too when another thing shares the noun. */
 export function call(c: GameContext, t: { id: string; noun: string; adj: string }): string {

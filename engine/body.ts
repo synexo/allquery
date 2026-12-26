@@ -170,6 +170,8 @@ export interface QuestRecord {
   who?: string; turns?: number;
   /** Version 47: how a captive was freed (quiet, seen, fought, ransom), and the turn the situation was last in view. */
   how?: string; scene?: number;
+  /** Version 51 (#405): the turn the captive was last seen held by captors in the room. */
+  held?: number;
   /** World clock when it fails if nobody finishes it. */
   until: number;
   /** The turn it was taken on (version 50): a job is never given up for another within `SWAP_WAIT` turns of it. */

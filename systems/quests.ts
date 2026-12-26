@@ -1304,9 +1304,13 @@ function tick(c: GameContext): Line[] {
         // version 44: held only while a guard is in the room; with them all out, the captive slips away with you
         const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
         const away = guarded && c.version >= CAPTIVE_V && !c.creatures.creaturesAt(...c.pos(), now).some((k) => k.def.id === C!.id);
+        // version 51 (#405): captors who were holding them here last turn and are gone now fell or fled in the fight: the
+        // captive comes away at once, freed by force (round 30 killed the one goblin there, and Veno was never seen again)
+        const won = away && c.version >= FREED_V && q.type === 'rescue' && q.held !== undefined && q.held >= c.player.turn - 1 && lastVerb(c) === 'attack';
         // version 50 (#221): an empty camp is a choice too: go now, or go through the captors' things first
-        if (away && c.version >= EMPTY_V) { if (q.scene !== c.player.turn - 1) out.push(...emptyLines(c, q, C!)); q.scene = c.player.turn; }
+        if (away && !won && c.version >= EMPTY_V) { if (q.scene !== c.player.turn - 1 || (c.version >= FREED_V && q.held === c.player.turn - 1)) out.push(...emptyLines(c, q, C!)); q.scene = c.player.turn; }
         else if (guarded && !away) {
+          q.held = c.player.turn;
           // version 47 (#221): a captive held is a situation, with more than one way in, shown each time you come back
           if (c.version >= SITUATION_V) { if (q.scene !== c.player.turn - 1) { q.progress = 1; out.push(...situationLines(c, q, C!)); } q.scene = c.player.turn; }
           else if (!q.progress) { q.progress = 1; out.push({ t: 'text', s: q.who + ' is here, held by ' + (C!.plural ?? C!.word + 's') + '. You will have to deal with them first.' }); }
@@ -1315,7 +1319,8 @@ function tick(c: GameContext): Line[] {
           if (c.version >= JOINED_V) q.met = c.player.turn;
           // version 47: the captors gone from the room after a fight here: freed by force
           if (c.version >= SITUATION_V && q.type === 'rescue' && !q.how && q.progress) q.how = 'fought';
-          if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
+          if (won) { q.how ??= 'fought'; out.push({ t: 'text', s: phraseOf(c, 'situation.unguarded', { who: q.who! }) }); }
+          else if (away) out.push({ t: 'text', s: phraseOf(c, 'captive.away', { who: q.who!, them: C!.plural ?? C!.word + 's' }) });
           else out.push({ t: 'text', s: 'You find ' + q.who + '. "' + (q.type === 'rescue' ? 'You came! Get me out of here.' : 'I lost my way. Take me home?') + '"' });
         }
       } else if (q.following && q.home === c.key()) {
@@ -2326,6 +2331,8 @@ function rifle(c: GameContext): Line[] {
  * minutes; if the captors would be back by then (`backSoon`, read from where the world puts them), the search is cut
  * short. Nothing here moves or changes a creature (Nemesis rules hold). */
 export const EMPTY_V = 50, SEARCH_MIN = 30;
+/** Version 51 (#405): captors who fall or flee from the room where they held someone free them by force at once. */
+export const FREED_V = 51;
 const backSoon = (c: GameContext, C: CreatureDef) => c.creatures.creaturesAt(...c.pos(), c.clock.now() + realMsFor(SEARCH_MIN)).some((k) => k.def.id === C.id && !c.store.prop(k.id, 'dead'));
 function emptyLines(c: GameContext, q: QuestRecord, C: CreatureDef): Line[] {
   const S = situationOf(c, q, C), who = q.who ?? 'them', name = who.split(' ')[0]!.toLowerCase();
