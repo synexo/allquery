@@ -54,6 +54,7 @@ import { castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGE
 import { waitHooks } from './circuit.js';
 import { sellFactorHooks } from './town.js';
 import { isDrink } from './survival.js';
+import { lets, noteBeat, storyOn, type Cls } from '../engine/story.js';
 
 export const SCENES_V = 51;
 /** Turns away from home before coming back is a homecoming (an evening home is one any day). */
@@ -75,13 +76,17 @@ export const TRAVEL_VISIT_V = 51, VISIT_FAR_MIN = 90, STAY_MIN = 60, COMING_WAIT
 /** A wait is about WAIT_MIN minutes of waiting: someone on the way has come once the clock or the waits since they set out
  * cover the walk (a world whose clock stands still between commands still sees them come). */
 export const PASSED_V = 51;
+/** The storyteller (Part 3): fatigue an answer costs for each turn it takes. */
+export const HELP_TIRE = 4;
 const arrived = (c: GameContext, k: { at: number; m: number; waits?: number }) => c.clock.now() >= k.at || (k.waits ?? 0) * WAIT_MIN >= k.m;
 const SITE_TYPES: Record<string, string> = { 'lost-animal': 'lost', 'lost-person': 'lost', escort: 'escort', recover: 'recover', retrieve: 'retrieve', repair: 'repair', cure: 'cure', cull: 'cull', smuggle: 'smuggle', deliver: 'deliver', fetch: 'any' };
 /** Days sooner for lineage's child from scenes, at most. */
 export const SCENE_SOONER = 3;
 
 type Kind = 'home' | 'want' | 'rival' | 'rivaljob' | 'quarrel' | 'deck' | 'trav';
-interface Pending { kind: Kind; at: string; who: string; day: number; opts: string[]; step?: number; other?: string; town?: string; inst?: string }
+interface Pending { kind: Kind; at: string; who: string; day: number; opts: string[]; step?: number; other?: string; town?: string; inst?: string;
+  /** The storyteller: what the beat is for the run's shape, and its kind (engine/story.ts). */
+  cls?: Cls; bkind?: string; aim?: boolean }
 interface Want { kind: string; step: number; towns: string[]; ally: string; done?: number }
 /** A deck's scene, once begun: where, with whom, at which beat, and what came of it. */
 interface Inst { deck: string; who: string; town: string; at: string; beat: string; v: number; turn: number; day: number; act?: string; other?: string;
@@ -285,7 +290,7 @@ function wordsFor(c: GameContext, I: Inst): Record<string, string> {
   const other = I.other ? actorAt(c, I.other) : null, ot = I.other && C ? castTown(c, C, I.other) : undefined;
   const k = (c.player as { trades?: Record<string, number> }).trades ?? {}, skill = Object.keys(k).sort((a, b) => (k[b] ?? 0) - (k[a] ?? 0))[0];
   // (an act's own words first: its realm's ruler, its towns; the scene's own then override them)
-  const act = I.deck.startsWith('piece.') || I.deck.startsWith('setback.') || I.deck.startsWith('costly.') ? pieceWords(c, aimOf(c) as DestinyId) : {};
+  const act = I.deck.startsWith('piece.') || I.deck.startsWith('setback.') || I.deck.startsWith('costly.') || I.deck.startsWith('climax.') ? pieceWords(c, aimOf(c) as DestinyId) : {};
   return {
     ...act,
     who: nameOf(c, I.who), rival: nameOf(c, C?.rival, 'your rival'), town: town?.name ?? 'town', home: (c.version >= ONCE_TOWN_V ? act.home ?? spouseTownName(c) : undefined) ?? C?.towns[0]?.name ?? 'home', realm: R?.name ?? 'the realm',
@@ -386,6 +391,7 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   const D = deckOf(I.deck)!, f = wordsFor(c, I);
   let setup: string;
   if (D.role === 'piece') setup = phrase(c, 'deck.piece.lead', f) + ' ' + phrase(c, 'act.' + D.d + '.' + I.act + '.piece', f);
+  else if (D.role === 'climax') setup = phrase(c, 'act.' + D.d + '.' + I.act + '.climax', f);
   else if (D.role === 'setback') setup = phrase(c, 'act.' + D.d + '.' + I.act + '.setback', f);
   else if (D.role === 'costly') setup = phrase(c, 'deck.costly.' + D.d, f);
   else if (D.role === 'door' && I.beat === 'a') setup = phrase(c, 'deck.want.' + wantKind(c, I.who) + '.' + I.act, f);
@@ -393,9 +399,9 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   else setup = phrase(c, 'deck.' + D.id + '.' + I.beat, f, I.v);
   if (I.visit && I.beat === 'a') setup = phrase(c, 'deck.visit.lead', { ...f, here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? f.town! }, I.v) + ' ' + setup;
   const real = realCmds(c, D, I);
-  const opts = [...real, ...D.beats[I.beat]!.map((o) => 'choose ' + o.w)];
+  const opts = [...real, ...drawn(c, id + ':' + I.beat, D.beats[I.beat]!.map((o) => 'choose ' + o.w))];
   const askId = 'deck.' + D.id + '.' + I.beat + '.ask';
-  const ask = phrase(c, has(c, askId) ? askId : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
+  const ask = phrase(c, has(c, askId) ? askId : D.role === 'climax' ? 'deck.climax.ask' : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
   return [{ t: 'text', s: setup }, { t: 'suggest', s: ask, opts }];
 }
 /** Runs what an answer changes. Returns false when it couldn't be paid for. */
@@ -443,6 +449,8 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
   }
   if (e.clear && s.undercut) s.undercut.clear = true;
   if (e.tire && c.player.body) c.player.body.fatigue = Math.min(100, c.player.body.fatigue + e.tire);
+  // (the storyteller, Part 3: an answer that takes time takes it out of you too, so helping is never free)
+  if (e.turns && !e.tire && storyOn(c) && c.player.body) c.player.body.fatigue = Math.min(100, c.player.body.fatigue + HELP_TIRE * e.turns);
   return true;
 }
 /** Counts of what a promise is judged by. */
@@ -656,6 +664,9 @@ function leave(c: GameContext, I: Inst): void {
 }
 /** Version 51: visitors who really travel. A wait in a town of the home country asks someone (visitorFor); they set out, are
  * on the road for the minutes of the walk, find the player if they are still in the town, and walk home after the scene. */
+/** The storyteller lets this visitor set out (off, always): a job collected and the one courted always, the rest as a
+ * breather. Reads only. */
+const visitLet = (c: GameContext, v: { id: string; D: Deck }) => v.id.startsWith('collect:') || v.D.id === 'visit.court' || v.D.id === 'visit.collect' || lets(c, 'release', 'visit');
 function comingTick(c: GameContext): Line[] {
   const s = st(c), C = circuitOf(c);
   if (!on(c) || !C) return [];
@@ -690,6 +701,7 @@ function comingTick(c: GameContext): Line[] {
     bump(c, 'visit');
     if (D.role === 'beat') (s.beatTown ??= {})[k.town] = c.player.turn ?? 0;
     delete s.coming;
+    noteBeat(c, 'visit', k.collect || k.court ? 'peak' : 'release');
     const p: Pending = { kind: 'deck', at: c.key(), who: k.who, day: d, opts: [], inst: k.id };
     s.pending = p;
     return deckLines(c, k.id, I);
@@ -697,6 +709,9 @@ function comingTick(c: GameContext): Line[] {
   if (!waited(c) || busy || c.lightHere() === 'dark' || z !== 0) return [];
   const v = visitorFor(c, C);
   if (!v || (led(c) && !v.id.startsWith('collect:'))) return [];
+  // (the storyteller: someone with a reason of their own to come, a job to collect or the one courted, comes as before; the
+  // others come when it lets a breather come)
+  if (!visitLet(c, v)) return [];
   const m = tripMin(c, v.who), at = now + realMsFor(m), until = at + realMsFor(STAY_MIN);
   c.record({ op: 'set', id: v.who, prop: 'away', value: { from: now, back: until + realMsFor(m) } });
   c.record({ op: 'set', id: c.key(), prop: 'guest', value: { id: v.who, from: at, until } });
@@ -727,7 +742,7 @@ const visitWait = (c: GameContext): Offer | null => {
     if (there?.id !== k.meet || left > realMsFor(COMING_WAIT_MIN) || c.lightHere() === 'dark') return null;
     return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
   }
-  const C = circuitOf(c), v = C && on(c) ? visitorFor(c, C) : null;
+  const C = circuitOf(c), v0 = C && on(c) ? visitorFor(c, C) : null, v = v0 && visitLet(c, v0) ? v0 : null;
   // (check 51d: walking with someone found, the one waiting for them may come for them here: led, only that visitor)
   if (!on(c) || !C || !v || (led(c) && !(c.version >= ONCE_TOWN_V && v.id.startsWith('collect:'))) || c.lightHere() === 'dark') return null;
   // (check 51d: of an evening with a night at home to come, home comes first)
@@ -761,9 +776,32 @@ function sceneHere(c: GameContext): Pending | null {
   const co = courtedOf(c), w = co ? hh(c)?.wooed?.[co.id] : undefined;
   return co && w && (p.who === co.id || p.other === co.id) && w.last !== today(c) && c.actorHere()?.id === co.id ? null : p;
 }
+/** The storyteller's class for a deck's scene (engine/story.ts): a set piece or a dear way is the act's own, a setback or
+ * the rival's doing builds, a visit lets go, the rest are choices. */
+function deckCls(D: Deck | undefined, id: string, c?: GameContext): { cls: Cls; aim: boolean } {
+  const r = D?.role;
+  // (a scene of the destiny aimed at serves it: its answers practise, point to work, woo or add to a stand)
+  if (c && D?.d && D.d === aimOf(c) && (r === 'beat' || r === 'visit')) return { cls: 'choice', aim: true };
+  if (r === 'piece' || r === 'climax' || id.startsWith('climax:')) return { cls: 'peak', aim: true };
+  if (r === 'setback' || r === 'costly') return { cls: 'build', aim: true };
+  if (r === 'rival') return { cls: 'build', aim: true };
+  if (r === 'visit') return { cls: 'release', aim: false };
+  return { cls: 'choice', aim: false };
+}
+/** Version 51, the storyteller: a scene not yet begun comes only when the storyteller lets it (off, always). One already
+ * shown goes on. */
+function gate(c: GameContext, p: Pending | null, cls: Cls, kind: string, aim = false): Pending | null {
+  if (!p) return null;
+  p.cls = cls; p.bkind = kind; p.aim = aim;
+  if (!storyOn(c)) return p;
+  const was = st(c).pending;
+  if (was && was.kind === p.kind && was.at === p.at && was.who === p.who && (was.inst ?? '') === (p.inst ?? '')) return p;
+  return lets(c, cls, kind, aim) ? p : null;
+}
 function sceneHere0(c: GameContext): Pending | null {
   if (!on(c) || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
   const s = st(c), key = c.key(), d = today(c), t = c.player.turn ?? 0;
+  let g: Pending | null;
   if (s.trav && s.trav.at === key && !s.trav.done) return { kind: 'trav', at: key, who: s.trav.id, day: d, opts: [] };
   for (const [id, I] of Object.entries(s.inst ?? {})) if (!I.done && I.at === key) return { kind: 'deck', at: key, who: I.who, day: d, opts: [], inst: id };
   // (no new scene while someone walks with the player: the way on is theirs)
@@ -773,35 +811,35 @@ function sceneHere0(c: GameContext): Pending | null {
     const w = wantOf(c, C, sp.actor);
     const wp = w && wantPlace(c, w, sp);
     if (w && wp && wp.at === key && !wantWaits(c, w)) {
-      return { kind: 'want', at: key, who: wp.who, day: d, step: w.step, opts: w.step === 0 ? ['ask', 'trade'] : w.step === 1 ? ['plainly', 'stories', 'gift'] : ['tell', 'quiet'] };
+      if ((g = gate(c, { kind: 'want', at: key, who: wp.who, day: d, step: w.step, opts: w.step === 0 ? ['ask', 'trade'] : w.step === 1 ? ['plainly', 'stories', 'gift'] : ['tell', 'quiet'] }, 'choice', 'spouse-want', true))) return g;
     }
     if (key === sp.at && c.actorHere()?.id === sp.actor && (s.played?.home ?? -1) !== d) {
       const away = t - (s.lastHome ?? -1e9) >= AWAY_TURNS, evening = c.phase() === 'dusk' || c.phase() === 'night';
-      if (away || evening) return { kind: 'home', at: key, who: sp.actor, day: d, opts: ['sit', 'listen', 'neighbours'] };
+      if ((away || evening) && (g = gate(c, { kind: 'home', at: key, who: sp.actor, day: d, opts: ['sit', 'listen', 'neighbours'] }, 'release', 'home'))) return g;
     }
   }
   // someone of the cast at their own door, at work on what they want (once at each stage of it)
   const at = c.actorHere();
   if (C && at && C.cast.includes(at.id) && at.id !== C.rival && at.id !== sp?.actor && castTown(c, C, at.id)) {
     const n = wantStage(c, at.id), k = 'want:' + at.id + ':' + wantRound(c, at.id) + ':' + n;
-    if (n < STAGES && !s.inst?.[k] && t - (s.last ?? -1e9) >= 1) return { kind: 'deck', at: key, who: at.id, day: d, opts: [], inst: 'new:' + k };
+    if (n < STAGES && !s.inst?.[k] && t - (s.last ?? -1e9) >= 1 && (g = gate(c, { kind: 'deck', at: key, who: at.id, day: d, opts: [], inst: 'new:' + k }, 'choice', 'door'))) return g;
   }
   // the rival at the door of the one being courted, a day in two
   const co = C?.rival && aimOf(c) === 'lineage' ? courtedOf(c) : null;
-  if (co && key === co.at && rivalActs(c, d) && d - (s.rivalAct?.['rival.lineage'] ?? -1e9) >= RIVAL_GAP) return { kind: 'deck', at: key, who: co.id, day: d, opts: [], inst: 'new:rival.lineage:' + d };
+  if (co && key === co.at && rivalActs(c, d) && d - (s.rivalAct?.['rival.lineage'] ?? -1e9) >= RIVAL_GAP && (g = gate(c, { kind: 'deck', at: key, who: co.id, day: d, opts: [], inst: 'new:rival.lineage:' + d }, 'build', 'rival', true))) return g;
   // the place of a job: something more to do there (once a job)
   const site = siteHere(c);
-  if (site) return { kind: 'deck', at: key, who: site.actor, day: d, opts: [], inst: 'new:site:' + site.id };
+  if (site && (g = gate(c, { kind: 'deck', at: key, who: site.actor, day: d, opts: [], inst: 'new:site:' + site.id }, 'choice', 'site'))) return g;
   // someone who comes to the player waiting in a town of the home country
   if (C && lastCmd(c) === 'wait' && c.version < TRAVEL_VISIT_V) { const v = visitorFor(c, C); if (v) return { kind: 'deck', at: key, who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; }
   if (C) {
-    const dk = deckHere(c, C);
-    if (dk && dk.D.role !== 'beat' && dk.D.role !== 'rival') return { kind: 'deck', at: key, who: dk.who, day: d, opts: [], inst: 'new:' + dk.id };
-    const tsn = townScene(c, C); if (tsn) return tsn;
-    if (dk) return { kind: 'deck', at: key, who: dk.who, day: d, opts: [], inst: 'new:' + dk.id };
+    const dk = deckHere(c, C), dc = dk ? deckCls(dk.D, dk.id, c) : null;
+    if (dk && dk.D.role !== 'beat' && dk.D.role !== 'rival' && (g = gate(c, { kind: 'deck', at: key, who: dk.who, day: d, opts: [], inst: 'new:' + dk.id }, dc!.cls, dk.D.role === 'climax' ? 'climax' : dk.D.id.split(':')[0]!, dc!.aim))) return g;
+    const tsn = townScene(c, C); if (tsn && (g = gate(c, tsn, tsn.kind === 'rivaljob' ? 'build' : 'choice', tsn.kind, tsn.kind === 'rivaljob'))) return g;
+    if (dk && (g = gate(c, { kind: 'deck', at: key, who: dk.who, day: d, opts: [], inst: 'new:' + dk.id }, dc!.cls, dk.D.id.split(':')[0]!, dc!.aim))) return g;
   }
   // the rival, met in their own town on a day they are in: the act's setback, played (one a few days at most)
-  if (C?.rival && c.actorHere()?.id === C.rival && d - (s.rivalDay ?? -1e9) >= 3) return { kind: 'rival', at: key, who: C.rival, day: d, opts: ['answer', 'shrug', 'outdo'] };
+  if (C?.rival && c.actorHere()?.id === C.rival && d - (s.rivalDay ?? -1e9) >= 3) return gate(c, { kind: 'rival', at: key, who: C.rival, day: d, opts: ['answer', 'shrug', 'outdo'] }, 'build', 'rival', true);
   return null;
 }
 /** Begins the deck's scene a pending `new:` names (once it is shown). */
@@ -864,12 +902,17 @@ function present(c: GameContext): Line[] {
   const after = on(c) && C ? aftermaths(c, C) : [];
   const p = sceneHere(c);
   if (!p) { delete s.pending; return after; }
+  const was = s.pending, fresh = !was || was.kind !== p.kind || was.at !== p.at || was.who !== p.who || (was.inst ?? '') !== (p.inst ?? '');
   s.pending = p;
+  // (the storyteller: a scene begun is a beat; a deck's scene is noted as it begins, below)
+  if (fresh && p.kind !== 'deck' && p.kind !== 'trav' && p.cls) noteBeat(c, p.bkind ?? p.kind, p.cls, p.aim ? actNow(c)?.act.id : undefined);
   if (p.kind === 'trav') return s.trav!.problem === 'beast' ? (s.trav!.turn === (c.player.turn ?? 0) ? after : [...after, { t: 'suggest', s: phrase(c, 'trip.beast.still', { it: s.trav!.it }), opts: ['choose leave'] }]) : [...after, ...travLines(c, s.trav!)];
   if (p.kind === 'deck') {
+    const isNew = !!p.inst?.startsWith('new:');
     const id = started(c, p);
     const I = id ? s.inst?.[id] : undefined;
     if (!id || !I) { delete s.pending; return after; }
+    if (isNew && p.cls) noteBeat(c, p.bkind ?? I.deck, p.cls, deckOf(I.deck)?.role === 'climax' ? I.act : p.aim ? actNow(c)?.act.id : undefined);
     p.inst = id;
     return [...after, ...deckLines(c, id, I)];
   }
@@ -882,7 +925,13 @@ function present(c: GameContext): Line[] {
   else if (p.kind === 'rivaljob') { setup = phrase(c, 'scene.rivaljob', f); ask = phrase(c, 'scene.rivaljob.ask', f); }
   else if (p.kind === 'quarrel') { const b = actorAt(c, p.other!); const g = { ...f, other: b ? firstName(b.name) : 'their neighbour' }; { const qk = 'scene.quarrel.' + (['rival', 'debt', 'envy'][p.step ?? 0] ?? 'rival'); setup = phrase(c, c.version >= ONCE_TOWN_V && has(c, qk + '.first') ? qk + '.first' : qk, g); } ask = phrase(c, 'scene.quarrel.ask', g); }
   else { setup = phrase(c, 'scene.rival.' + (aimOf(c) ?? 'any'), f, timesOf(c, 'rival')); ask = phrase(c, 'scene.rival.ask', f); }
-  return [...after, { t: 'text', s: setup }, { t: 'suggest', s: ask, opts: p.opts.map((o) => 'choose ' + o) }];
+  return [...after, { t: 'text', s: setup }, { t: 'suggest', s: ask, opts: drawn(c, p.kind + ':' + p.who + ':' + p.day, p.opts.map((o) => 'choose ' + o)) }];
+}
+/** Version 51, the storyteller (Part 3): a scene's answers are shown in an order drawn for the scene, so the same answer is
+ * not always the first (the order is all that changes: every answer and what it does stay as they are). Off, as they are. */
+function drawn(c: GameContext, key: string, opts: string[]): string[] {
+  if (!storyOn(c) || opts.length < 2) return opts;
+  return opts.map((o, i) => ({ o, k: draw(c.world.S, 'story', c.player.id, 'order:' + key + ':' + o) + (o.startsWith('choose ') ? 0 : -1 - i) })).sort((a, b) => a.k - b.k).map((x) => x.o);
 }
 
 const told = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0): Line => ({ t: 'text', s: phrase(c, id, f, n) });
@@ -898,7 +947,7 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   if (!run(c, id, I, ok ? opt.eff : opt.fail ?? {}, mid)) return [{ t: 'text', s: phrase(c, 'deck.poor', f) }];
   const pid = D.role === 'piece' ? (has(c, 'deck.piece.' + D.d + '.' + I.act + '.' + word) ? 'deck.piece.' + D.d + '.' + I.act + '.' + word : 'deck.piece.' + D.d + '.' + word)
     : D.role === 'setback' ? (has(c, 'deck.setback.' + D.d + '.' + I.act + '.' + word) ? 'deck.setback.' + D.d + '.' + I.act + '.' + word : 'deck.setback.' + D.d + '.' + word)
-    : D.role === 'costly' ? 'deck.costly.wait' : 'deck.' + D.id + '.' + I.beat + '.' + word + (ok ? '' : '.fail');
+    : D.role === 'costly' ? 'deck.costly.wait' : D.role === 'climax' ? (has(c, 'deck.climax.' + D.d + '.' + word) ? 'deck.climax.' + D.d + '.' + word : 'deck.climax.' + word) : 'deck.' + D.id + '.' + I.beat + '.' + word + (ok ? '' : '.fail');
   // (check 51d: once there is a child, words that look forward to one have words of their own)
   const kid = c.version >= ONCE_TOWN_V && (hh(c)?.children ?? []).length > 0 && has(c, pid + '.kids');
   // (version 51: help with a want is told as that work, which the scene just named, in words that change from one time to the next)

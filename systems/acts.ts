@@ -33,10 +33,13 @@ import { honourOf, rankIn, serviceIn, STAND_RANK } from './honours.js';
 import { soonerHooks, type Household } from './household.js';
 import { climbed, owedHooks } from './quests.js';
 import { beset } from './survival.js';
+import { actHook, lets, storyOn } from '../engine/story.js';
 
 export const ACTS_V = 51;
 /** Turns in an act before its setback is told; turns between two words of how far the act has come. */
 export const SETBACK_TURNS = 120, GOAL_TURNS = 60, GOAL_GAP = 15;
+/** The storyteller (Part 4): turns into an act before its setback may come. */
+export const RISE_TURNS = 40;
 /** Towns canvassed for one choosing, at most (each adds a point to the stand, as a pledge does). */
 export const CANVASS_MAX = 4, CANVASS_TURNS = 3;
 /** Nights slept at home bring a child sooner, by a day each, up to this many (systems/household.ts). */
@@ -214,6 +217,8 @@ export const ACTS: Record<DestinyId, Act[]> = {
   ],
 };
 
+actHook((c) => actNow(c)?.act.id);
+
 /** Version 51, phase 3: the act's set piece and setback are played as scenes (systems/scenes.ts), not told here. */
 export const pieceHooks: ((c: GameContext) => boolean)[] = [];
 const stateOf = (c: GameContext) => (c.player as { acts?: ActState }).acts;
@@ -257,6 +262,8 @@ function tick(c: GameContext): Line[] {
   if (i < 0) i = acts.length - 1;
   if (i !== st.i) {
     const opened = st.i >= 0 || t > 1;
+    // (the storyteller, Part 4: an act just finished has its climax, played as a scene in a square of the home country)
+    if (storyOn(c) && st.i >= 0 && i > st.i && acts[st.i]) { const q = (((c.player as { scenes?: { queue?: string[] } }).scenes ??= {}).queue ??= []); const k = 'climax:' + d + ':' + acts[st.i]!.id; if (!q.includes(k)) q.unshift(k); }
     Object.assign(st, { i, at: t, n: undefined, said: t, setback: undefined, extra: undefined });
     const act = acts[i]!, w = pieceWords(c, d);
     const title = phraseOf(c, 'act.' + d + '.' + act.id);
@@ -278,7 +285,8 @@ function tick(c: GameContext): Line[] {
   }
   if (g && (st.n === undefined || up || g.n < st.n)) st.n = g.n;
   // the setback: once in the act, a while into it, told in the rival's name; for the campaign, one more town to win
-  if (st.setback === undefined && t - st.at >= SETBACK_TURNS && !act.done(c)) {
+  // (the storyteller, Part 4: the setback comes as the act's trouble builds, when it lets a build beat come)
+  if (st.setback === undefined && (storyOn(c) ? t - st.at >= RISE_TURNS && lets(c, 'build', 'setback', true) : t - st.at >= SETBACK_TURNS) && !act.done(c)) {
     const id = 'act.' + d + '.' + act.id + '.setback';
     if (has(c, id) && circuitOf(c)?.rival) {
       st.setback = t;

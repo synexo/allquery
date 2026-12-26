@@ -105,3 +105,14 @@ The slips of check 51e:
 - A trap's sign is never left out as said already, and pressing on stops short of a room with a set trap, so the warning
   shows before the step (Tamwyn's Shaft's steam jet).
 - Helping someone with what they want is told as that work, in words that change from one time to the next.
+
+### The storyteller (opt-in, generator v51)
+
+- `storyteller on` turns on a storyteller that paces what comes a tapping player's way: one tension number, and one
+  chooser that spaces the scenes, visitors, trip stops and setbacks the systems already bring (quiet, build, peak,
+  release). Off until typed, and off, play is as it was. It only orders what normal play brings.
+- With it on: a scene's answers come in a drawn order, an answer that takes time tires you, easy prey stops a trip only
+  when it is worth something, each act's setback comes as its trouble builds and each finished act has a climax scene,
+  and a stalled destiny presses the way to earn or to the work taken on.
+- `npm run story` plays each destiny with it off and on, on the same seeds, and reports both side by side; `playtest`
+  takes `--story on|off|ab`.

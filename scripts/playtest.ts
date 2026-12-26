@@ -3,6 +3,7 @@
  *
  *   npm run playtest -- --round 15 --out <dir>            # six runs, 2,000 turns each: <dir>/round-15-<destiny>.txt (repeats folded), -full.txt, .json and -checks.md (tools/runcheck.ts)
  *   --turns 500 for a quick look, --only skill,power, --jobs 4 (default: one per core but one)
+ *   --story on|off|ab: the storyteller on or off for every run, or each destiny both ways on the same seeds (A/B)
  */
 import { spawn } from 'node:child_process';
 import { cpus } from 'node:os';
@@ -23,7 +24,7 @@ if (args[0] === '--worker') {
   const [jobs, turns, out, round] = [JSON.parse(args[1]!) as import('../tools/playtest.js').PlaytestJob[], Number(args[2]), args[3]!, args[4]!];
   for (const job of jobs) {
     const { run, text, full } = await playtest({ registry: reg, systems, job, turns });
-    const name = join(out, 'round-' + round + '-' + job.destiny);
+    const name = join(out, 'round-' + round + '-' + job.destiny + (job.story ? '-story-' + job.story : ''));
     writeFileSync(name + '.txt', text);
     writeFileSync(name + '-full.txt', full);
     writeFileSync(name + '.json', JSON.stringify(run, null, 1) + '\n');
@@ -36,7 +37,10 @@ if (args[0] === '--worker') {
   const round = opt('round', '15'), turns = opt('turns', '2000'), only = opt('only', '');
   const out = resolve(opt('out', join(process.cwd(), 'playtests')));
   mkdirSync(out, { recursive: true });
-  const all = playtestPlan(Number(round)).filter((j) => !only || only.split(',').includes(j.destiny));
+  const story = opt('story', '');
+  const base = playtestPlan(Number(round)).filter((j) => !only || only.split(',').includes(j.destiny));
+  // --story on|off: every run with the storyteller so; ab: each destiny twice, on the same seeds, once with it on and once off
+  const all = story === 'ab' ? base.flatMap((j) => [{ ...j, story: 'off' as const }, { ...j, story: 'on' as const }]) : story === 'on' || story === 'off' ? base.map((j) => ({ ...j, story: story as 'on' | 'off' })) : base;
   const n = Math.max(1, Number(opt('jobs', String(Math.max(1, cpus().length - 1)))));
   const slices: (typeof all)[] = Array.from({ length: n }, () => []);
   all.forEach((j, i) => slices[i % n]!.push(j));

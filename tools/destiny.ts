@@ -56,7 +56,7 @@ export interface DestinyRun {
 }
 
 /** One run. `record` sees every turn (for the Destiny run page). */
-export async function playDestiny(o: { registry: Registry; systems: System[]; seed: string; destiny: string; turns?: number; botSeed: number; record?: (t: number, input: string, r: TurnResult, game?: any) => void }): Promise<DestinyRun> {
+export async function playDestiny(o: { registry: Registry; systems: System[]; seed: string; destiny: string; turns?: number; botSeed: number; story?: 'on' | 'off'; record?: (t: number, input: string, r: TurnResult, game?: any) => void }): Promise<DestinyRun> {
   const t0 = Date.now(), turns = o.turns ?? RUN_TURNS;
   const marks: Record<string, Record<string, number>> = {};
   const kinds: Record<string, number> = {};
@@ -67,7 +67,7 @@ export async function playDestiny(o: { registry: Registry; systems: System[]; se
   let fight = 0, tapped = 0, reached: number | null = null, offered: string[] = [], deaths = 0, atReach: Record<string, number> | null = null;
   const jkinds = new Set<string>();
   const report = await simulate({
-    registry: o.registry, systems: o.systems, seed: o.seed, bot: 'tapper', turns, botSeed: o.botSeed, opening: ['destiny ' + o.destiny], checkEvery: 500, lazySave: true,
+    registry: o.registry, systems: o.systems, seed: o.seed, bot: 'tapper', turns, botSeed: o.botSeed, opening: ['destiny ' + o.destiny, ...(o.story ? ['storyteller ' + o.story] : [])], checkEvery: 500, lazySave: true,
     record: (t, input, r, game) => {
       o.record?.(t, input, r, game);
       if (offered.includes(input)) tapped++;

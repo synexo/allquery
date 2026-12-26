@@ -20,6 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
+import { lets, noteBeat, storyOn } from '../engine/story.js';
 import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
@@ -672,6 +673,10 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     const k = c.creatures.creaturesAt(to[0], to[1], to[2], now).find((k) => ['predator', 'territorial'].includes(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
     if (!k || encounterHooks.met?.(c, k.id)) continue;
     const w = odds(c, k) ?? 1, dir = STEP_NAMES[d]!;
+    // (the storyteller, Part 3: easy prey stops a trip only when the kill is worth something, food when hungry or a
+    // bounty's quarry; a trip stop comes when the storyteller lets trouble build)
+    if (storyOn(c) && (w >= 0.7 && !worthHunting(c, k) || !lets(c, 'build', 'beast'))) continue;
+    if (storyOn(c)) noteBeat(c, 'beast', 'build');
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
     const sz = sizeUp(c, k); if (sz) lines.push({ t: 'text', s: sz });
     // (from phase 3 the hunt is a choice too: the step and the first blow in one tap)
@@ -681,7 +686,19 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
       : { t: 'suggest', s: told('trip.beast.choice', { place, dir, it: k.def.word }), opts: w >= 0.7 ? [hunt, leave] : [leave, hunt] });
     return lines;
   }
-  return encounterHooks.meet?.(c, onward, place) ?? [];
+  if (storyOn(c) && !lets(c, 'choice', 'traveller')) return [];
+  const met = encounterHooks.meet?.(c, onward, place) ?? [];
+  if (met.length) noteBeat(c, 'traveller', 'choice');
+  return met;
+}
+/** The storyteller: a kill worth a stop on a trip (reads only): food for someone hungry or short of it, or the bounty
+ * they were told of. */
+function worthHunting(c: GameContext, k: Creature): boolean {
+  const hunt = (c.player as { hunt?: { word: string } }).hunt;
+  if (hunt && hunt.word === k.def.word) return true;
+  const b = c.player.body, food = (k.def.yields ?? []).some((y) => /meat|fish|egg|fruit|honey/.test(y));
+  // (food for someone hungry, or for someone with little to eat on the road)
+  return !!b && food && (b.hunger >= 40 || c.inventory().filter((o) => o.tags.includes('food')).length < 3);
 }
 
 /** Whether a creature ahead stops a walk: one that would fight you; from version 29 any such, from version 30 only

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "story-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for the storyteller.",
+  "entries": [
+    {
+      "id": "storyteller",
+      "verb": "storyteller",
+      "phrases": [
+        "tell me a story",
+        "pace my adventure",
+        "turn on the storyteller",
+        "no storyteller",
+        "is the storyteller on",
+        "let the story unfold", "who paces my story"
+      ]
+    }
+  ]
+}
