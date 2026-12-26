@@ -10,8 +10,13 @@ import { foeSoon, noteTalked, SOON_V, TALKED_V } from '../engine/next.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { worldMinutes } from '../engine/clock.js';
 import { DRY_V, OWN_WAY_V, riding } from '../systems/transport.js';
-import { CURE_REACH_V, FREED_V, needOf, WELL_V } from '../systems/quests.js';
-import { personIll } from '../systems/society.js';
+import { anchorHooks, CURE_REACH_V, farFromAnchor, FREED_V, needOf, SHORT_JOB, SHORT_JOB_V, WELL_V } from '../systems/quests.js';
+import { ARRIVE_WORK_V, personIll } from '../systems/society.js';
+import { earnHooks } from '../engine/next.js';
+import { stake } from '../engine/curator.js';
+import { CRAFT_MW_V } from '../systems/craft.js';
+import { bountyOf, huntNow, QUARRY_TAP_V, type BountyDef } from '../systems/earn.js';
+import type { Settlement } from '../engine/places.js';
 import { canTrade, closingSoon, SHUT_SOON_V, shopOf } from '../systems/town.js';
 import { WORLD_EPOCH_MS, realMsFor as msFor } from '../engine/clock.js';
 import { localCurrency, playerAccount } from '../engine/economy.js';
@@ -29,7 +34,7 @@ const ctxOf = (g: unknown) => (g as { ctx: GameContext }).ctx;
 const xyz = (k: string) => k.split(',').map(Number) as [number, number, number];
 
 describe('version 51: the bug pass', () => {
-  it('gates at the open version', () => { for (const v of [TALKED_V, DRY_V, OWN_WAY_V, FREED_V, SOON_V, CROSS_V, CURE_REACH_V, WELL_V, SHUT_SOON_V]) expect(v).toBe(51); });
+  it('gates at the open version', () => { for (const v of [TALKED_V, DRY_V, OWN_WAY_V, FREED_V, SOON_V, CROSS_V, CURE_REACH_V, WELL_V, SHUT_SOON_V, ARRIVE_WORK_V, SHORT_JOB_V, QUARRY_TAP_V, CRAFT_MW_V]) expect(v).toBe(51); });
 
   it('everyone talked to is remembered, not only the last forty (#398)', () => {
     const fake = (version: number) => {
@@ -263,5 +268,129 @@ describe('version 51: the bug pass', () => {
       checked++;
     }
     expect(checked).toBeGreaterThan(0);
+  });
+
+  it('work in a town is pointed to only when someone there will be at work on arrival (#399)', () => {
+    let checked = 0;
+    for (const seed of ['allquery-1', 'lantern', 'moss', 'ember']) {
+      const { game, clock } = newGame(seed, { startInTown: true });
+      play(game, ['look', 'hints off']);
+      const c = ctxOf(game), [x, y] = c.pos();
+      const at = (m: number) => clock.set(WORLD_EPOCH_MS + msFor(2 * 1440 + m - 360));
+      const town = c.world.places.settlementAt(x, y)!;
+      for (const p of c.world.places.near(x, y, 1)) if (p.type === 'settlement') game.player.seen[p.x + ',' + p.y + ',0'] = 1;
+      // a room in the open six or seven rooms from the town's heart
+      const spot = [[6, 0], [-6, 0], [0, 6], [0, -6], [7, 0], [-7, 0], [0, 7], [0, -7]].map(([dx, dy]) => [town.s.x + dx!, town.s.y + dy!] as [number, number])
+        .find(([cx, cy]) => c.world.room(cx, cy, 0).exists && !c.world.room(cx, cy, 0).settlement && c.world.places.near(cx, cy, 1).filter((e) => e.type === 'settlement' && e.d < 4).length === 0);
+      if (!spot) continue;
+      game.player.pos = [spot[0], spot[1], 0];
+      const offer = () => earnHooks.map((h) => h(c)).find((o) => !!o && /^travel to /.test(o.cmd) && /work by the day/.test(o.say ?? ''));
+      at(14 * 60);
+      if (!offer()) continue;
+      // (twenty minutes before the shops shut for the night: the walk there takes longer)
+      at(21 * 60 + 45);
+      expect(offer(), seed).toBeUndefined();
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('a day already spent with the one courted makes their town no aim to go on toward (#409)', () => {
+    const { game } = newGame('allquery-1', { startInTown: true });
+    play(game, ['look', 'hints off', 'wait']);
+    const c = ctxOf(game), [x, y] = c.pos();
+    const S = c.world.places.settlementAt(x, y)!.s;
+    const cell = S.cells.find((k) => !!c.world.room(...xyz(k + ',0')).actor)!;
+    const a = c.world.room(...xyz(cell + ',0')).actor!, day = worldDay(c.clock.now());
+    game.player.pos = [x + 30, y, 0];
+    expect((game.player as { circuit?: unknown }).circuit).toBeTruthy();
+    const named = (last: number) => {
+      (game.player as unknown as { household: unknown }).household = { wooed: { [a.id]: { days: 1, last, at: cell + ',0' } } };
+      return walkHooks.flatMap((h) => h(c)).some((w) => w.name === S.name);
+    };
+    expect(named(day - 1)).toBe(true);
+    expect(named(day)).toBe(false);
+  });
+
+  it('far from home already, a job a short walk off is not turned down as far from home (#410)', () => {
+    for (const v of [SHORT_JOB_V, SHORT_JOB_V - 1]) {
+      const r = newGame('lantern', { fixedVersion: v });
+      play(r.game, ['look', 'hints off']);
+      const c = ctxOf(r.game), [sx, sy] = c.world.start();
+      const hook = () => ({ at: (sx + 200) + ',' + sy + ',0', name: 'Farhome' });
+      anchorHooks.unshift(hook);
+      try {
+        let tested = false;
+        for (let d = 0; d < 6 && !tested; d++) {
+          for (let x = sx - 20; x <= sx + 20 && !tested; x++) for (let y = sy - 20; y <= sy + 20 && !tested; y++) {
+            const a = c.world.room(x, y, 0).actor, n = a?.person ? needOf(c, a) : null;
+            if (!a || !n || n.met || n.failed) continue;
+            const [tx, ty] = n.target ? xyz(n.target) : [x, y];
+            if (Math.max(Math.abs(tx - x), Math.abs(ty - y)) > SHORT_JOB) continue;
+            r.game.player.pos = [x, y, 0];
+            if (v >= SHORT_JOB_V) expect(farFromAnchor(c, n)).toBeUndefined();
+            else expect(farFromAnchor(c, n)).toBe('Farhome');
+            tested = true;
+          }
+          r.clock.advance(realMsFor(24 * 60));
+        }
+        expect(tested).toBe(true);
+      } finally { anchorHooks.splice(anchorHooks.indexOf(hook), 1); }
+    }
+  });
+
+  it('beside the bounty\'s quarry, in a fight you should win, the attack is the first tap (#403)', () => {
+    {
+      const { game, clock } = newGame('bounty-50', { fixedVersion: QUARRY_TAP_V });
+      const c = ctxOf(game);
+      play(game, ['look', 'hints off']);
+      const [rx, ry] = c.world.regionCoords(...(c.world.start().slice(0, 2) as [number, number]));
+      let told = false;
+      for (let d = 0; d <= 5 && !told; d++) for (let dx = -d; dx <= d && !told; dx++) for (let dy = -d; dy <= d && !told; dy++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
+        const s: Settlement | null = c.world.places.settlement(rx + dx, ry + dy);
+        if (!s) continue;
+        game.player.pos = [s.x, s.y, 0]; game.player.seen[s.x + ',' + s.y + ',0'] = 1;
+        const a = c.actorHere();
+        if (!a?.person || !c.registry.all<BountyDef>('bounties').some((B) => B.people.includes(a.person!) && B.genres.includes(a.genre ?? '')) || !bountyOf(c, s, Math.floor(worldDay(clock.now()) / 7))) continue;
+        play(game, ['bounties']);
+        told = !!huntNow(c)?.alive.length;
+      }
+      expect(told).toBe(true);
+      ensureLife(c).hp = 9999;
+      // (by day: in the dark the way to a lit town comes first)
+      const day = Math.floor(worldDay(clock.now()));
+      clock.set(WORLD_EPOCH_MS + msFor(day * 1440 + 12 * 60 - 360));
+      const k = huntNow(c)!.alive[0]!;
+      game.player.pos = xyz(k.at); game.player.seen[k.at] = 1;
+      const taps = (game.command('look').lines as L[]).flatMap((l) => l.opts ?? []);
+      expect(taps[0]).toBe('attack ' + k.def.word);
+      // (and it ranks as work in hand, above a journey with a purpose)
+      expect(stake(c, { cmd: 'attack ' + k.def.word, about: 'bounty', keep: true })).toBeGreaterThan(stake(c, { cmd: 'travel to somewhere', about: 'quest:x' }));
+    }
+  });
+
+  it('a crafted bandage of the best quality is craft, not artistry\'s named masterwork (#304)', () => {
+    for (const v of [CRAFT_MW_V, CRAFT_MW_V - 1]) {
+      let made = 0;
+      for (let k = 0; k < 40 && made < 1; k++) {
+        const { game } = newGame('mw-' + k, { fixedVersion: v });
+        play(game, ['look', 'hints off']);
+        const c = ctxOf(game);
+        (c.player.skills ??= {}).craft = 4 * 81;
+        for (const kind of ['knife', 'ribbon']) {
+          const id = 'test:' + kind;
+          c.record({ op: 'spawn', id, kind, at: c.key(), v: c.version, source: 'faucet:test' });
+          c.transfer(id, c.key(), c.invKey);
+        }
+        const out = play(game, ['make bandage']).join('\n');
+        if (!/It is a masterwork/.test(out)) continue;
+        const kinds = (c.player.journal ?? []).map((j) => j.kind);
+        if (v >= CRAFT_MW_V) { expect(kinds).not.toContain('masterwork'); expect(kinds).toContain('craft'); }
+        else expect(kinds).toContain('masterwork');
+        made++;
+      }
+      expect(made).toBe(1);
+    }
   });
 });

@@ -198,3 +198,32 @@ describe('version 47 (#225): rank calls the guards, and pays more', () => {
     expect(text(play(game, ['call the guards']))).toContain('nothing here for the guards');
   });
 });
+
+describe('version 51 (#352): petitioners call a ruler back only from near, and not over a job about to run out', () => {
+  it('the way back to the hall is offered nine rooms off, not forty, and not with a job due', async () => {
+    const { HALL_NEAR_V, HALL_REACH } = await import('../systems/honours.js');
+    expect(HALL_NEAR_V).toBe(51);
+    const { game, clock, R } = chosenCourt();
+    const c = ctxOf(game);
+    ensureLife(c);
+    (c.player as { honours?: Record<string, number> }).honours = { [R.id]: 2 };
+    const [hx, hy] = heartOf(c, ...R.seat);
+    const nx = c.chronicle.nextElection(R, worldDay(c.clock.now()) + 4)!;
+    clock.set(WORLD_EPOCH_MS + (nx.day - 3) * day());
+    play(game, ['stand for election']);
+    c.record({ op: 'set', id: 'throne:' + R.id, prop: 'stand:' + nx.k + ':' + c.player.id, value: { day: nx.day - 3, score: 999, title: R.government.ruler } });
+    clock.set(WORLD_EPOCH_MS + nx.day * day() + realMsFor(60));
+    at(game, hx, hy);
+    play(game, ['wait', 'wait']);
+    if (c.phase() === 'night') clock.advance(realMsFor(10 * 60));
+    const ready = () => readyHooks.map((h) => h(c)).find((o) => o && /Petitioners wait/.test(o.say ?? ''));
+    at(game, hx + 9, hy + 9);
+    expect(ready()).toBeTruthy();
+    const far = [[HALL_REACH + 6, 0], [-(HALL_REACH + 6), 0], [0, HALL_REACH + 6], [0, -(HALL_REACH + 6)]].map(([dx, dy]) => [hx + dx!, hy + dy!] as [number, number]).find(([x, y]) => c.world.room(x, y, 0).exists)!;
+    at(game, far[0], far[1]);
+    expect(ready()).toBeUndefined();
+    at(game, hx + 9, hy + 9);
+    (game.player.quests ??= []).push({ id: 'test', need: 'x', actor: 'actor@0,0,0', actorName: 'Test', home: '0,0,0', epoch: 0, type: 'deliver', state: 'open', until: c.clock.now() + realMsFor(60), warned: true } as never);
+    expect(ready()).toBeUndefined();
+  });
+});

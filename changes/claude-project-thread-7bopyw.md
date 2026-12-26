@@ -1,4 +1,4 @@
-Closes #174, #398, #400, #401, #405, #406, #407. Toward #412 (the shut shop; the travels that can't start are left).
+Closes #174, #352, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410. Toward #412 (the shut shop; the travels that can't start are left) and #304 (the crafted masterwork).
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -15,3 +15,15 @@ Closes #174, #398, #400, #401, #405, #406, #407. Toward #412 (the shut shop; the
   going on after that crosses (#407).
 - A keeper about to shut for the night isn't offered as a tap to trade with, and their wares say they are putting things
   away (#412).
+- Work in another town is pointed to only when someone there will still be at work when the player gets there, by the
+  walk's length, not only now (#399).
+- Beside a beast that would meet a bounty, in a fight the player should win, the attack is the first tap, ranked as work in
+  hand (#403).
+- On a day already spent with the one courted, their town is no aim to go on toward, where the home country has them come
+  to the player instead (#409).
+- Already far from home, a married player is offered a job a short walk from where they stand; jobs that would carry them
+  further away are still turned down (#410).
+- Petitioners call a ruler back to the hall only from within a day's journey of it, and not while a job is about to run
+  out (#352).
+- A crafted thing of the best quality (a bandage) is craft in the journal, never artistry's named masterwork, which only a
+  work composed in a square makes (toward #304).

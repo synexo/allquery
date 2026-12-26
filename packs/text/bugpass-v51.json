@@ -3,7 +3,7 @@
   "pack": "bugpass-v51",
   "kind": "phrases",
   "since": 51,
-  "description": "Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (#407), a cure job ends when its asker is well again on their own (#406), and a keeper about to shut says so (#412).",
+  "description": "Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (#407), a cure job ends when its asker is well again on their own (#406), a keeper about to shut says so (#412), and the bounty's quarry here is the offer (#403).",
   "entries": [
     {
       "id": "walk.stop.border",
@@ -21,6 +21,12 @@
       "id": "shop.closing",
       "options": [
         "{name} is starting to put things away for the day. If you want something, say so quickly."
+      ]
+    },
+    {
+      "id": "bounty.here",
+      "options": [
+        "This {it} would meet the bounty. You could try: {cmd}."
       ]
     }
   ]

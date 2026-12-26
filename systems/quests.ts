@@ -603,10 +603,17 @@ export function anchorOf(c: GameContext): { at: string; name: string } | undefin
   return undefined;
 }
 /** The anchor's name when this need's asker or place lies far from it. */
+export const SHORT_JOB_V = 51, SHORT_JOB = 6;
 export function farFromAnchor(c: GameContext, n: Need): string | undefined {
   const h = anchorOf(c);
   if (!h) return undefined;
   const [ax, ay] = xyz(h.at), off = (k: string) => { const [x, y] = xyz(k); return Math.max(Math.abs(x - ax), Math.abs(y - ay)); };
+  // version 51 (#410): already far from home, a job a short walk from where the player stands is no further from home,
+  // and is offered (round 30 turned down every rescue 'a short walk' off, 100 rooms out, while sights led further away)
+  if (c.version >= SHORT_JOB_V && off(c.key()) > HOME_REACH) {
+    const [px, py] = c.pos(), near = (k: string) => { const [x, y] = xyz(k); return Math.max(Math.abs(x - px), Math.abs(y - py)) <= SHORT_JOB; };
+    if (near(keyOf(n.actor)) && (!n.target || near(n.target))) return undefined;
+  }
   return Math.max(off(keyOf(n.actor)), n.target ? off(n.target) : 0) > HOME_REACH ? h.name : undefined;
 }
 /** Version 45 (round 19, issue 170): a job whose place was found out of reach (parked: a door with no key, a way that

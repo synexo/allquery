@@ -128,7 +128,9 @@ function make(c: GameContext, i: Intent): Line[] {
     const q = qualityOf(c.world.S, id, skillLevel(c.registry, c.player, 'craft'));
     c.record({ op: 'set', id, prop: 'quality', value: q });
     if (q !== 1) out.push({ t: q === 3 ? 'event' : 'dim', s: q === 3 ? 'It is a masterwork: the best thing you have ever made.' : q === 2 ? 'It came out fine work.' : 'It came out rough, but it will do.' });
-    if (q === 3) out.push(...journalAdd(c, 'masterwork', 'Made a masterwork ' + p.R.makes.replace(/-/g, ' ') + '.'));
+    // (version 51, #304: a made thing of the best quality is a fine piece of craft, not the named masterwork of artistry,
+    // which comes only from a work composed in a square; round 28 reached it with a bandage)
+    if (q === 3) out.push(...journalAdd(c, c.version >= CRAFT_MW_V ? 'craft' : 'masterwork', 'Made a masterwork ' + p.R.makes.replace(/-/g, ' ') + '.'));
   }
   const rose = practise(c.registry, c.player, 'craft');
   if (!known(c, p.R)) {
@@ -167,3 +169,6 @@ export const craftSystem: System = {
 };
 
 export { vowed };
+
+/** Version 51 (#304): a crafted thing of the best quality is journalled as craft, never as artistry's masterwork. */
+export const CRAFT_MW_V = 51;
