@@ -1705,6 +1705,13 @@ Read it all before changing anything. When you learn something the next session 
 - **Movers** (Part 5): stalled `STALL` turns, the drift offer presses from then (`MOVER_PRESS` times), with a destiny's own
   step that spends allowed, and falls back on `mover` (the ways to earn, then the way to work taken on); `direct` may then
   take over filler (stake under 60). Steps still come only as the game's own pace allows.
+- **Tuning** (round 2): tension eases slowly while it builds (`EASE`) and fast once a peak is past (`EASE_AFTER`); a peak beat
+  waits `HIGH_GAP` after the last that built; no one kind of breather is more than `RELEASE_SHARE` of the last beats
+  (`AIM_SHARE` for one that serves the aim). A scene or visitor whose answers bring the aim's next step nearer
+  (`servesAim` in systems/scenes.ts: a deed for renown or power, coin for wealth, practice for skill...) is an aim beat; a
+  sure hunt by the way comes after `FIGHT_GAP` turns with no fight (`fightDue`, a choice), and for wealth one whose yield
+  sells serves the aim (`aimNow`, set by destiny.ts). An act has its climax only after `CLIMB_RISES` rising beats in it.
+  `npm run story` reports `aimStall` (the road's steps count once the destiny is reached) beside `longestStall`.
 
 ## Adventurers and watch mode (no new generator version)
 

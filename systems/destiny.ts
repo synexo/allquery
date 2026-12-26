@@ -35,7 +35,7 @@ import { opinion, like } from '../engine/opinion.js';
 import { draw, int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
 import { FLOW_V, TIDY_V, MIDDLE_TURNS, aimHooks, earnHooks, nextHooks, offerToward, readyHooks, acceptable, type Offer } from '../engine/next.js';
-import { STALL, actOf, lets, noteBeat, stallHook, storyOn } from '../engine/story.js';
+import { STALL, actOf, lets, noteBeat, aimHook, stallHook, storyOn } from '../engine/story.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { followHooks, walkHooks, wayFor } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
@@ -1191,8 +1191,13 @@ export const MOVER_PRESS = 40;
 const EARNS: Partial<Record<DestinyId, boolean>> = { wealth: true, skill: true, power: true, renown: true, artistry: true };
 function mover(c: GameContext, id: DestinyId): Offer | null {
   if (!EARNS[id]) return null;
+  // (power's service and renown's deeds come from the work taken on: its way first; coin and practice from a day's work)
+  if (id === 'power' || id === 'renown') { const w = workWay(c); if (w) return w; }
   for (const h of earnHooks) { const o = h(c); if (o && acceptable(c, o)) return o; }
-  // (with work already taken on, the way to it: finishing it is the service, the deed or the pay)
+  return workWay(c);
+}
+/** The way to work taken on, if any (reads only). */
+function workWay(c: GameContext): Offer | null {
   if ((c.player.quests ?? []).some((q) => q.state === 'open') && c.pos()[2] === 0) {
     for (const h of walkHooks) for (const w of h(c)) {
       const [x, y] = w.at.split(',').map(Number) as [number, number];
@@ -1210,6 +1215,7 @@ function sinceStep(c: GameContext): number {
   return (c.player.turn ?? 0) - Math.max(s.chose ?? 0, ...Object.values(m));
 }
 stallHook((c) => (on(c) ? sinceStep(c) : 0));
+aimHook((c) => (on(c) ? aimOf(c) ?? undefined : undefined));
 export function driftOffer(c: GameContext): Offer | null {
   if (!on(c) || c.version < DRIFT_V || (c.player.turn ?? 0) < MIDDLE_TURNS) return null;
   const story = storyOn(c), drift = story ? STALL : DRIFT_TURNS, most = story ? MOVER_PRESS : PRESS_MAX;

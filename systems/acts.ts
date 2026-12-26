@@ -33,13 +33,17 @@ import { honourOf, rankIn, serviceIn, STAND_RANK } from './honours.js';
 import { soonerHooks, type Household } from './household.js';
 import { climbed, owedHooks } from './quests.js';
 import { beset } from './survival.js';
-import { actHook, lets, storyOn } from '../engine/story.js';
+import { actHook, lets, storyOf, storyOn } from '../engine/story.js';
 
 export const ACTS_V = 51;
 /** Turns in an act before its setback is told; turns between two words of how far the act has come. */
 export const SETBACK_TURNS = 120, GOAL_TURNS = 60, GOAL_GAP = 15;
 /** The storyteller (Part 4): turns into an act before its setback may come. */
 export const RISE_TURNS = 40;
+/** The storyteller (Part 4): an act has its climax only after this many rising beats in it; one over before its trouble
+ * built has none (its step's own scene stands). */
+export const CLIMB_RISES = 2;
+const risesIn = (c: GameContext, act: string) => (storyOf(c)?.log ?? []).filter((e) => e[4] === act && e[2] === 'build').length;
 /** Towns canvassed for one choosing, at most (each adds a point to the stand, as a pledge does). */
 export const CANVASS_MAX = 4, CANVASS_TURNS = 3;
 /** Nights slept at home bring a child sooner, by a day each, up to this many (systems/household.ts). */
@@ -263,7 +267,7 @@ function tick(c: GameContext): Line[] {
   if (i !== st.i) {
     const opened = st.i >= 0 || t > 1;
     // (the storyteller, Part 4: an act just finished has its climax, played as a scene in a square of the home country)
-    if (storyOn(c) && st.i >= 0 && i > st.i && acts[st.i]) { const q = (((c.player as { scenes?: { queue?: string[] } }).scenes ??= {}).queue ??= []); const k = 'climax:' + d + ':' + acts[st.i]!.id; if (!q.includes(k)) q.unshift(k); }
+    if (storyOn(c) && st.i >= 0 && i > st.i && acts[st.i] && risesIn(c, acts[st.i]!.id) >= CLIMB_RISES) { const q = (((c.player as { scenes?: { queue?: string[] } }).scenes ??= {}).queue ??= []); const k = 'climax:' + d + ':' + acts[st.i]!.id; if (!q.includes(k)) q.unshift(k); }
     Object.assign(st, { i, at: t, n: undefined, said: t, setback: undefined, extra: undefined });
     const act = acts[i]!, w = pieceWords(c, d);
     const title = phraseOf(c, 'act.' + d + '.' + act.id);

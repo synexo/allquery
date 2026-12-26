@@ -116,3 +116,6 @@ The slips of check 51e:
   and a stalled destiny presses the way to earn or to the work taken on.
 - `npm run story` plays each destiny with it off and on, on the same seeds, and reports both side by side; `playtest`
   takes `--story on|off|ab`.
+- With the storyteller on, tension now rises over a run's stretches and falls away after each peak, fights by the way
+  come back now and then, visitors and scenes that help the destiny along aren't held back, and no one kind of visitor
+  crowds the rest. `npm run story` also counts the stretch with no step toward the next road once a destiny is reached.
