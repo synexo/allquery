@@ -28,7 +28,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { Actor } from '../engine/world.js';
 import { timelessTurn, walkHooks } from '../engine/game.js';
-import { nextHooks } from '../engine/next.js';
+import { nextHooks, stayHooks } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 const DAY_MIN = 24 * 60;
@@ -324,7 +324,8 @@ function realCmds(c: GameContext, D: Deck, I: Inst): string[] {
     return o && parsesNow(c, o) ? [o] : [];
   }
   if (D.id === 'rival.lineage' && c.actorHere()?.id === I.who && parsesNow(c, 'woo')) return ['woo'];
-  if (D.id === 'rival.renown' && parsesNow(c, 'boast')) return ['boast'];
+  // (check 51f: not once a tale has been told today, when boasting is refused; the same day as legends.ts counts it)
+  if (D.id === 'rival.renown' && parsesNow(c, 'boast') && !(c.version >= SHOWN_V && (c.player as { boastedOn?: number }).boastedOn === Math.floor(c.clock.now() / realMsFor(24 * 60)))) return ['boast'];
   return [];
 }
 /** Decks that could be played with the player now (their destiny's, and any player's). */
@@ -738,6 +739,14 @@ nextOffers.unshift((c): Offer | null => {
 });
 /** Phase 3b: waiting in a town of the home country brings someone to the player: before a walk elsewhere (a trip to another
  * of its towns, work or a bounty further off), not before a job about to run out or one to hand in here. */
+/** Check 51f: while someone is on their way to find the player in this town, no walk out of it is offered (a walk the
+ * player's own work needs, kept, still is). Reads only. */
+stayHooks.push((c) => {
+  const k = c.version >= FAR_WAIT_V && on(c) ? st(c).coming : undefined;
+  if (!k || c.lightHere() === 'dark' || led(c)) return false;
+  const [x, y, z] = c.pos();
+  return z === 0 && c.world.places.settlementAt(x, y)?.s.id === k.meet;
+});
 const visitWait = (c: GameContext): Offer | null => {
   // (version 51: someone on the way and nearly here is waited for, in the town they are coming to)
   const k = on(c) ? st(c).coming : undefined;
@@ -748,6 +757,8 @@ const visitWait = (c: GameContext): Offer | null => {
     // on foot, and the next tap walked the player away to another town)
     const far = c.version >= FAR_WAIT_V && left > realMsFor(COMING_WAIT_MIN);
     if (there?.id !== k.meet || (left > realMsFor(COMING_WAIT_MIN) && !far) || c.lightHere() === 'dark') return null;
+    // (one wait at a time: with an hour or more still to go, the hours pass at other things in the town, not in waits)
+    if (far && waited(c)) return null;
     if (far) return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming.far', { who: nameOf(c, k.who), from: k.from || 'their home', time: minWords(c, Math.ceil(left / realMsFor(1))) }) + ' You could try: wait.' };
     return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
   }
@@ -1005,7 +1016,9 @@ function shownLast(c: GameContext): Pending | null {
 /** Plays the answer chosen. */
 function choose(c: GameContext, i: Intent): Line[] {
   if (!on(c)) return [{ t: 'text', s: 'There is nothing to choose here.' }];
-  const s = st(c), p = sceneHere(c) ?? shownLast(c);
+  // (check 51f: the scene shown last is the one answered: a visitor who came over while a door scene stood here had their
+  // answer taken for the door's, "Choose one: help, how, later")
+  const s = st(c), p = (c.version >= SHOWN_V ? shownLast(c) : null) ?? sceneHere(c) ?? shownLast(c);
   const word = i.text.toLowerCase().replace(/^to\s+/, '').trim().split(/\s+/)[0] ?? '';
   if (!p) return [{ t: 'text', s: 'There is nothing to choose here.' }];
   if (p.kind !== 'trav' || s.trav?.problem !== 'beast') (c.player.tally ??= {})['scene'] = ((c.player.tally ??= {})['scene'] ?? 0) + 1;

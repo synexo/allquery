@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1383 entries. [All kinds](README.md).
+Kind `phrases`: 1384 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,7 +19,7 @@ Kind `phrases`: 1383 entries. [All kinds](README.md).
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
-| `packs/text/check51f-v51.json` | v51 | 3 | Version 51 (check 51f): someone on a long way to find the player is waited for, and the wait says how far off they are. A cull's quarry gone from its lair leaves tracks to follow. |
+| `packs/text/check51f-v51.json` | v51 | 4 | Version 51 (check 51f): someone on a long way to find the player is waited for, and the wait says how far off they are. A cull's quarry gone from its lair leaves tracks to follow. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/count-v50.json` | v50 | 2 | After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (\#351). |
@@ -304,6 +304,7 @@ Kind `phrases`: 1383 entries. [All kinds](README.md).
 | [beat.road](phrases.md#beat-road) |  | v47 |
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
+| [bounty.any.51](phrases.md#bounty-any-51) |  | v51 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [canvass.again](phrases.md#canvass-again) |  | v51 |
 | [canvass.done](phrases.md#canvass-done) |  | v51 |
@@ -2828,6 +2829,14 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 
 - **options**: Kill it, or any {creature} near where it lairs, then come back here and type collect bounty.
+
+<a id="bounty-any-51"></a>
+
+### bounty.any.51
+
+Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
+
+- **options**: Kill it, or any {creature} near where it lairs, then come back here to collect what is owed.
 
 <a id="brace-ready"></a>
 

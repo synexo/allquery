@@ -82,7 +82,7 @@ describe('version 51, phase 3: the tap curator', () => {
   }
 
   it('below ground, pressing on goes past empty passages to where there is something', async () => {
-    const { lines } = await run('wealth', 700);
+    const { lines } = await run('renown', 300);
     expect(lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s)))).toBe(true);
   }, 300_000);
 });

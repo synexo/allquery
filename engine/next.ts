@@ -643,8 +643,14 @@ export function acceptable(c: GameContext, o: Offer | null | undefined): o is Of
     // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
     && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)))
     // version 51: nor a way to someone's door while they are out on their way to find the player
-    && !(c.version >= AWAY_OFFER_V && !!o.about?.startsWith('person:actor@') && awayNow(c.store, o.about.slice('person:'.length), c.clock.now()));
+    && !(c.version >= AWAY_OFFER_V && !!o.about?.startsWith('person:actor@') && awayNow(c.store, o.about.slice('person:'.length), c.clock.now()))
+    // check 51f: nor, unless kept, a journey away while someone is on their way here to find the player
+    && !(c.version >= STAY_HOOK_V && !o.keep && /^travel to /.test(o.cmd) && stayHooks.some((h) => h(c)));
 }
+/** Check 51f: hooks that say the player is waited for where they are (a visitor on their way), so no journey away is
+ * offered unless it is kept. A hook must only read. */
+export const stayHooks: ((c: GameContext) => boolean)[] = [];
+export const STAY_HOOK_V = 51;
 
 /** Version 44 (issue #67): in a town, beside the offer made, up to two more of other kinds (someone to talk to, work, a
  * job, a lesson, a trouble's way), so the player has a real choice. A walk and a travel are one kind. Reads only. */
