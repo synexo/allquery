@@ -94,3 +94,14 @@ Visitors who travel, and typed play (Joseph, Dec 25: "make them really travel, a
 - Typed play meets the same as tapped play: a wait worded any way ("z", "wait a while") brings a visitor, talking to
   someone however it is put counts as meeting them, sleeping at home counts however it is typed, and a scene's answer
   that is a real command counts however it is worded.
+
+The slips of check 51e:
+
+- A scene let pass with a wait no longer keeps visitors away; before, one unanswered scene left a room "busy" and every
+  wait there came to nothing.
+- Someone on their way to find the player is never walked to at home, and their house says they have gone out to find
+  you. Beside waiting for them, the second tap is never a walk away.
+- After dodging or bracing, the fight's answer is a blow, so a fight is never dodged or braced turn after turn.
+- A trap's sign is never left out as said already, and pressing on stops short of a room with a set trap, so the warning
+  shows before the step (Tamwyn's Shaft's steam jet).
+- Helping someone with what they want is told as that work, in words that change from one time to the next.

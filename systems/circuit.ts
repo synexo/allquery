@@ -19,7 +19,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { placeHooks, timelessTurn } from '../engine/game.js';
+import { awayNow, GUEST_V, placeHooks, timelessTurn } from '../engine/game.js';
 import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer, PARITY_V, lastVerb } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
@@ -188,7 +188,7 @@ function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; wor
     const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];
     if (townAt(C, c, at[0], at[1])?.id !== t.id) continue;
     const rm = c.world.room(at[0], at[1], 0), a = rm.actor;
-    if (!a || a.id !== id || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+    if (!a || a.id !== id || !isIn(c.registry, a, c.phase(), rm.v, c.version) || (c.version >= GUEST_V && awayNow(c.store, id, c.clock.now()))) continue;
     const work = !!(c.version >= PHASE2_V ? offeredNeed(c, a) : takeableNeed(c, a));
     if (work) return { who: first(a), work };
     if ((C.met?.[id] ?? -1) !== today && !best) best = { who: first(a), work };

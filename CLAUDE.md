@@ -1670,7 +1670,15 @@ Read it all before changing anything. When you learn something the next session 
   person ({from, back}) keeps them out of their own room (`actorIn` in engine/game.ts, `GUEST_V`; `awayNow`), and `guest`
   on a room ({id, from, until}) says they are with the player there (`guestHere`). A guest is never taken for the room's
   own person (its shop or house stays its keeper's). A wait counts `WAIT_MIN` minutes toward their walk, so a world whose
-  clock stands still between commands still sees them come. Never play a visit with someone who isn't there.
+  clock stands still between commands still sees them come. Never play a visit with someone who isn't there. A scene let
+  pass with a wait keeps nobody away (`PASSED_V`); someone on their way is never walked to at home (`acceptable` reads
+  `awayNow` for a `person:actor@` offer, and their house says they have gone out to find you); beside a visitor's wait, a
+  walk away is no second tap (`STAY_TAP_V` in engine/curator.ts).
+- **Check 51e** (generator v51): after `dodge` or `brace` the fight's answer is a blow (`STRIKE_BACK_V` in
+  systems/combat.ts); a warning a system gives is never hushed as said lately (`warnings` in engine/game.ts, `WARN_V`):
+  a system that warns adds its line there; `press on` stops short of a room with a set trap (`SIGN_STOP_V` in
+  systems/onward.ts), so the room says the sign; help with a cast member's want is told as that work
+  (`deck.beat.any.want.a.help.<kind>.<stage>`).
 - **Typed play** (`PARITY_V`, `lastVerb` and `waited` in engine/next.ts): the game can't tell a tap from typing, so a
   rule that reads what was just done must read the verb, never the tapped words (`recent` holds the words as typed: "z"
   is a wait). A scene's answer that is a real command counts however it is worded (`sameAct`).

@@ -30,7 +30,7 @@ import { recordDeed } from '../engine/rumours.js';
 import { breakLaw, hoardProvenance, reveal, unnoticed } from './society.js';
 import { countersAgainst, usePower } from '../engine/powerplay.js';
 import { powerHooks } from '../engine/powers.js';
-import { DIRE_V, FLOW_V, NEXT_V, SAFEST_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, resizeHooks, riskHooks, unsafe } from '../engine/next.js';
+import { DIRE_V, FLOW_V, NEXT_V, SAFEST_V, TIDY_V, dangerHooks, nextHooks, perilHooks, PERIL_V, resizeHooks, riskHooks, unsafe, lastVerb } from '../engine/next.js';
 import { ROUTE_V } from '../engine/route.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -723,9 +723,12 @@ function tellNext(c: GameContext): Line[] {
   return [{ t: 'text', s: tellWord(c, 'tell.' + moveOf(c, k, next), k) }];
 }
 /** Version 47: the offer in a fight that is going your way answers what was shown. */
+export const STRIKE_BACK_V = 51;
 export function answerFor(c: GameContext, k: Creature): { cmd: string; note: string } | null {
   if (c.version < TELL_V || !told(c, k, c.player.turn + 1)) return null;
   const m = moveOf(c, k, c.player.turn + 1);
+  // version 51: one answer readied, the next turn is a blow struck (dodging or bracing turn after turn only wears you down)
+  if (c.version >= STRIKE_BACK_V) { const l = lastVerb(c); if (l === 'dodge' || l === 'brace') return { cmd: 'attack ' + k.def.word, note: c.world.phrases(l === 'dodge' ? 'note.open' : 'note.back')[0] ?? 'strike back while you can' }; }
   if (BIG.has(m)) return { cmd: 'dodge', note: (c.world.phrases('note.dodge')[0] ?? 'it is about to {move}').replace('{move}', m) };
   if (m === 'circle') return { cmd: 'attack ' + k.def.word, note: c.world.phrases('note.open')[0] ?? 'it has left itself open' };
   if (c.player.body && c.player.body.hp * 3 <= limits(c).hp) return { cmd: 'brace', note: c.world.phrases('note.brace')[0] ?? 'it is coming in close' };

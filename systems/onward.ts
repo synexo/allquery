@@ -15,6 +15,7 @@ import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import { coreSystem } from './core.js';
 import { backHome } from './quests.js';
+import { armedTrapAt } from './society.js';
 import { foeHere, noteDone, offerNext, shutWay, unsafe, untouched, TRAIL } from '../engine/next.js';
 import { worth } from '../engine/economy.js';
 import { probing, ONWARD_V, type Onward } from '../engine/curator.js';
@@ -112,6 +113,9 @@ function onward(c: GameContext): Line[] {
     const ex = c.world.exits(...c.pos())[id];
     // (never back into a room already passed on this run: the way would only go round)
     if (n > 0 && ex?.to && seen.has(ex.to.join(','))) break;
+    // (version 51: a step quietly taken shows no sign, so the run stops short of a room a sign would warn of, and this
+    // room says it)
+    if (n > 0 && c.version >= SIGN_STOP_V && ex?.to && warned(c, ex.to.join(','))) break;
     const before = c.key();
     const res = c.move(id, true);
     if (c.diedNow()) return [...happened, ...res];
@@ -136,6 +140,8 @@ function onward(c: GameContext): Line[] {
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   return [{ t: 'dim', s: 'You press on, ' + path + '.' }, ...happened, ...c.describe(false)];
 }
+export const SIGN_STOP_V = 51;
+const warned = (c: GameContext, key: string) => armedTrapAt(c, key) && !c.player.traps?.[key];
 const NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
 
 /** Version 51, phase 3: calling on someone in this town walks to them and has a word with them, in one tap (the steps
