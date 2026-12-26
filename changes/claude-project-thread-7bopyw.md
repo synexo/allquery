@@ -1,4 +1,4 @@
-Closes #174, #352, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410. Toward #412 (the shut shop; the travels that can't start are left) and #304 (the crafted masterwork).
+Closes #174, #240, #352, #355, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410. Toward #412 (the shut shop; the travels that can't start are left), #304 (the crafted masterwork), #402 (the count after the mount) and #297 (a step into a warned room).
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -27,3 +27,12 @@ Closes #174, #352, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410. T
   out (#352).
 - A crafted thing of the best quality (a bandage) is craft in the journal, never artistry's named masterwork, which only a
   work composed in a square makes (toward #304).
+- Small slips (#355): what guards seize at a border is taken out of hand too, so the weapon law never slings a sword the
+  player no longer has; a raider's arrival no longer taps `look` for pressing on; what is in hand, worn or the only light
+  is handed over for a need last; and dry food (a nutrient cube) is never offered for thirst.
+- Wealth counts on after the mount: "You have X of the 100 you want besides your home and your mount", and the buy offer
+  after the house keeps to the cheapest mount the count names and says what it would leave (toward #402).
+- A lone step into a room the game just warned of a trap in stays a step, said as going in on your guard, and is never
+  pressed on blind (toward #297).
+- The server can run its world from a fixed date (`ALLQUERY_CLOCK_FROM`, server/clock.ts), and the server tests do, so the
+  real date's outbreaks never reach a test's world (#240).

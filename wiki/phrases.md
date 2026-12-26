@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1388 entries. [All kinds](README.md).
+Kind `phrases`: 1391 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,7 +16,7 @@ Kind `phrases`: 1388 entries. [All kinds](README.md).
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
-| `packs/text/bugpass-v51.json` | v51 | 4 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), and the bounty's quarry here is the offer (\#403). |
+| `packs/text/bugpass-v51.json` | v51 | 7 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), the bounty's quarry here is the offer (\#403), and wealth counts toward the hundred besides after the mount (\#402), and a step into a warned room is said as going in on your guard (\#297). |
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -1209,6 +1209,7 @@ Kind `phrases`: 1388 entries. [All kinds](README.md).
 | [nothing.near](phrases.md#nothing-near) |  | v47 |
 | [onward.delve](phrases.md#onward-delve) |  | v51 |
 | [onward.offer](phrases.md#onward-offer) |  | v51 |
+| [onward.warned](phrases.md#onward-warned) |  | v51 |
 | [out.again](phrases.md#out-again) |  | v47 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
 | [outlawed.bring](phrases.md#outlawed-bring) |  | v45 |
@@ -1520,6 +1521,8 @@ Kind `phrases`: 1388 entries. [All kinds](README.md).
 | [way.work](phrases.md#way-work) |  | v32 |
 | [wealth.mount.count](phrases.md#wealth-mount-count) |  | v50 |
 | [wealth.mount.go](phrases.md#wealth-mount-go) |  | v50 |
+| [wealth.mount.left](phrases.md#wealth-mount-left) |  | v51 |
+| [wealth.rich.count](phrases.md#wealth-rich-count) |  | v51 |
 | [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
 | [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
@@ -10067,6 +10070,14 @@ Since v51. Pack **scenes-v51** (`packs/text/scenes-v51.json`).
 
 - **options**: You could press on, {dir} first.
 
+<a id="onward-warned"></a>
+
+### onward.warned
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: That way is the one you were warned of: you would go in on your guard.
+
 <a id="out-again"></a>
 
 ### out.again
@@ -12554,6 +12565,22 @@ Since v50. Pack **count-v50** (`packs/text/count-v50.json`).
 Since v50. Pack **count-v50** (`packs/text/count-v50.json`).
 
 - **options**: You have enough for {mount} and {rich} besides, and {town} sells them.
+
+<a id="wealth-mount-left"></a>
+
+### wealth.mount.left
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: That would leave you {left} toward the {rich} besides.
+
+<a id="wealth-rich-count"></a>
+
+### wealth.rich.count
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: You have {have} of the {rich} you want besides your home and your mount.
 
 <a id="weather-cold-rain"></a>
 

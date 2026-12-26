@@ -19,15 +19,15 @@ import { WARES_REST, WARES_REST_V } from '../systems/town.js';
 import { CALL_FOUND_V } from '../engine/curator.js';
 import { OPEN_NEED_V } from '../systems/destiny.js';
 
-interface Turn { n: number; cmd: string; at: string; out: string[] }
+interface Turn { n: number; cmd: string; at: string; out: string[]; turn: number }
 const runs: Record<string, Promise<Turn[]>> = {};
 const runOf = (destiny: string, story: 'on' | 'off', turns = 500) => (runs[destiny + story + turns] ??= (async () => {
   const job = playtestPlan().find((j) => j.destiny === destiny)!;
   const out: Turn[] = [];
   await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny, botSeed: job.botSeed, turns, story,
     record: (t, input, r, g) => {
-      const c = (g as { ctx?: { key(): string } })?.ctx;
-      out.push({ n: t, cmd: input, at: c?.key() ?? '', out: r.messages.map(lineOf) });
+      const c = (g as { ctx?: { key(): string; player: { turn?: number } } })?.ctx;
+      out.push({ n: t, cmd: input, at: c?.key() ?? '', out: r.messages.map(lineOf), turn: c?.player.turn ?? t });
     } });
   return out;
 })());
@@ -53,7 +53,8 @@ describe('version 51: the slips of check 51f', () => {
     const run = await lineageRun();
     expect(run.filter((t) => /^ask .* about this place$/.test(t.cmd)).length).toBeLessThanOrEqual(12);
     const seen: Record<string, number> = {}, again: number[] = [];
-    for (const t of run) if (t.cmd === 'wares') { if (seen[t.at] !== undefined && t.n - seen[t.at]! < WARES_REST) again.push(t.n); seen[t.at] = t.n; }
+    // (in the game's own turns, which a sleep moves on by more than one)
+    for (const t of run) if (t.cmd === 'wares') { if (seen[t.at] !== undefined && t.turn - seen[t.at]! < WARES_REST) again.push(t.n); seen[t.at] = t.turn; }
     expect(again).toEqual([]);
   }, 600_000);
 

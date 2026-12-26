@@ -1547,7 +1547,17 @@ function wouldDo(c: GameContext, a: Actor, N: NeedDef): Thing | undefined {
   // version 50 (#350): never the player's only light (round 29 gave its only lantern to a repair job, then went dark)
   const light = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('torch') || o.tags.includes('lit');
   const only = (o: Thing) => c.version >= ONLY_LIGHT_V && light(o) && c.inventory().filter(light).length === 1;
-  return c.inventory().find((o) => meets(c, o, N) && !promisedElse(c, o.id) && !only(o));
+  return keptLast(c, c.inventory().filter((o) => meets(c, o, N) && !promisedElse(c, o.id) && !only(o)))[0];
+}
+/** Version 51 (#355): of the things that would do for a need, what isn't in hand, worn or the only light comes first
+ * (round 30 gave a wielded cutlass, a spear just made and worn goggles while a scrap of metal would have done). */
+export const KEPT_LAST_V = 51;
+export function keptLast(c: GameContext, list: Thing[]): Thing[] {
+  if (c.version < KEPT_LAST_V || list.length < 2) return list;
+  const eq = c.player.equipped, light = (o: Thing) => o.tags.includes('light-source') || o.tags.includes('torch') || o.tags.includes('lit');
+  const lights = c.inventory().filter(light).length;
+  const cost = (o: Thing) => (eq?.wield === o.id || (eq?.worn ?? []).includes(o.id) || c.player.slung === o.id ? 2 : 0) + (light(o) && lights === 1 ? 1 : 0);
+  return [...list].sort((a, b) => cost(a) - cost(b));
 }
 /** Version 50 (#346): what meets a fetch or a repair: every tag it wants, and never coin, a tool kept for use, or (for a
  * repair) something to eat or drink (round 29 mended a circuit with a merit token and healed the sick with a repair kit). */
@@ -1756,7 +1766,7 @@ function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
   if (!WANTS.has(q.type)) return undefined;
   const N = c.registry.get<NeedDef>('needs', q.need), w = N?.wants ?? [];
   // version 49 (#296): never another job's own thing (a smuggled parcel offered to a stranger for a repair)
-  return w.length ? c.inventory().find((o) => meets(c, o, N!) && !(c.version >= KEPT_V && promisedElse(c, o.id))) : undefined;
+  return w.length ? keptLast(c, c.inventory().filter((o) => meets(c, o, N!) && !(c.version >= KEPT_V && promisedElse(c, o.id))))[0] : undefined;
 }
 /** The job is done where it was, and now only to be told back or handed over at home. Reads only. */
 /** Version 50 (#349): a job of the player's only left to be handed in or told at home (reads only). */

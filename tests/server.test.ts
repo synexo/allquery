@@ -13,6 +13,9 @@ let base = '', server: Server;
 
 beforeAll(async () => {
   process.env.ALLQUERY_NO_LISTEN = '1';
+  // (a fixed date, so the real date's outbreaks and festivals never reach the test's world: #240)
+  process.env.ALLQUERY_CLOCK_FROM = '2026-03-02T12:00:00Z';
+  delete process.env.ALLQUERY_CLOCK_SHIFT_MS;
   process.env.ALLQUERY_DATA = data;
   process.env.ALLQUERY_ADVENTURERS = '2';
   process.env.ALLQUERY_ADVENTURER_MS = '3600000';

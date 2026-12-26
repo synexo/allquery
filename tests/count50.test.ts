@@ -64,3 +64,17 @@ describe('version 50: counting toward a mount and 100 besides', () => {
     expect(offerFor(c, 'wealth')?.say ?? '').not.toMatch(/sells them|besides would take/);
   });
 });
+
+describe('version 51 (#402): the count goes on after the mount', () => {
+  it('after the mount, the offer says how far the purse is from the hundred besides', async () => {
+    const { RICH_COUNT_V } = await import('../systems/destiny.js');
+    expect(RICH_COUNT_V).toBe(51);
+    const { game } = newGame('copper', { fixedVersion: RICH_COUNT_V });
+    play(game, ['look', 'hints off', 'destiny wealth']);
+    const c = ctxOf(game);
+    (c.player as Me).destiny!.marks.wealth = { home: 1, mount: 2 };
+    give(c, 30);
+    const o = offerFor(c, 'wealth');
+    expect(o?.say).toContain('You have ' + purse(c) + ' of the ' + RICH_38 + ' you want besides your home and your mount.');
+  });
+});

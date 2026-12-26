@@ -230,6 +230,14 @@ export function border(c: GameContext, from: [number, number, number]): Line[] {
   const goods = banned ? c.inventory().filter((o) => o.tags.includes(banned)) : [];
   if (goods.length && draw(c.world.S, 'finance', c.player.id, 'search:' + c.player.turn) < to.C.search) {
     for (const o of goods) c.transfer(o.id, c.invKey, 'seized:' + to.R.id);
+    // version 51 (#355): what is taken is no longer in hand or worn (round 30 slung a seized sword at the next town and
+    // fought bare-handed, as if it were still carried)
+    if (c.version >= SEIZE_GEAR_V) {
+      const eq = c.player.equipped, gone = new Set(goods.map((o) => o.id));
+      if (eq?.wield && gone.has(eq.wield)) delete eq.wield;
+      if (eq?.worn) eq.worn = eq.worn.filter((id) => !gone.has(id));
+      if (c.player.slung && gone.has(c.player.slung)) delete c.player.slung;
+    }
     recordDeed(c, 'smuggle', 'goods into ' + to.R.name);
     // version 46 (round 16, #126): alike things are counted, not listed again and again
     const took = c.version >= SEIZED_V ? things(goods) : goods.map((o) => 'the ' + o.name).join(' and ');
@@ -248,6 +256,8 @@ moveHooks.after.push((c, _d, from) => border(c, from));
 /** Version 51 (#407): a walk is told before it crosses by road into a realm whose guards search for something carried
  * that is outlawed there (round 30 walked a smuggled cask into Tebin on the way to a day's work, and lost it and the job). */
 export const CROSS_V = 51;
+/** Version 51 (#355): things seized at a border are taken out of hand and off the body too. */
+export const SEIZE_GEAR_V = 51;
 crossHooks.push((c, to) => {
   if (c.version < CROSS_V || to[2] !== 0 || c.pos()[2] !== 0) return null;
   const h = charterAt(c, to[0], to[1]);

@@ -826,6 +826,8 @@ function stableTown(c: GameContext): { name: string; x: number; y: number; price
   return best;
 }
 type Stable = { name: string; x: number; y: number; price: number; mount: string };
+/** Version 51 (#402): the count goes on after the mount (the hundred besides), and the buy offer keeps to the count's price. */
+export const RICH_COUNT_V = 51;
 /** In a town that sells a mount, the cheapest one is noted (the tick writes; offers read), so the sum holds still as
  * the player moves on: the nearest towns seen change, the town remembered doesn't. */
 function noteStable(c: GameContext): Line[] {
@@ -839,6 +841,9 @@ const stableOf = (c: GameContext): Stable | null => (me(c) as { stable?: Stable 
 /** The count toward a mount and RICH_38 besides, said with a destiny's next step. */
 function mountCount(c: GameContext): string {
   const m = me(c).marks.wealth ?? {};
+  // version 51 (#402): after the mount, how far the purse is from the hundred besides
+  if (c.version >= RICH_COUNT_V && m.home !== undefined && m.mount !== undefined && m.rich === undefined)
+    return '. ' + phraseOf(c, 'wealth.rich.count', { have: String(worthIn(c, playerAccount(c.player.id), localCurrency(c))), rich: String(RICH_38) }).replace(/\.$/, '');
   if (c.version < COUNT_V || m.home === undefined || m.mount !== undefined) return '';
   const st = stableOf(c);
   if (!st) return '';
@@ -930,8 +935,12 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       // a day's money besides, so a purchase never leaves you unable to eat
       // (version 47, #212: with no home yet, only while the house stays in reach after it: the mount had eaten the savings)
       const keep = c.version >= HOME_FIRST_V && m.home === undefined ? HOUSE_PRICE : 0;
-      const T = forSale(c).filter((t) => t.price + 20 + keep <= f && (c.version < SUNG_V || t.ability.some((a) => a !== 'water'))).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
-      if (T) return { cmd: 'buy ' + T.id, note: 'it costs ' + T.price, keep: true, say: 'You can afford ' + (/^[aeiou]/.test(T.id) ? 'an ' : 'a ') + T.id + ' here for ' + T.price + '. You could try: buy ' + T.id + '.' };
+      // (version 51, #402: after the house, none dearer than the cheapest mount the count names, and the offer says what
+      // it leaves toward the hundred besides)
+      const st = c.version >= RICH_COUNT_V && m.home !== undefined ? stableOf(c) : null;
+      const T = forSale(c).filter((t) => t.price + 20 + keep <= f && (c.version < SUNG_V || t.ability.some((a) => a !== 'water')) && (!st || t.price <= st.price)).sort((a, b) => Number(!a.ability.includes('land')) - Number(!b.ability.includes('land')) || a.price - b.price)[0];
+      const left = st && T ? ' ' + phraseOf(c, 'wealth.mount.left', { left: String(Math.max(0, f - T.price)), rich: String(RICH_38) }) : '';
+      if (T) return { cmd: 'buy ' + T.id, note: 'it costs ' + T.price, keep: true, say: 'You can afford ' + (/^[aeiou]/.test(T.id) ? 'an ' : 'a ') + T.id + ' here for ' + T.price + '.' + left + ' You could try: buy ' + T.id + '.' };
     }
     if (m.home === undefined && f >= HOUSE_PRICE && c.roomThings(c.key()).some((o) => o.kind === 'empty house') && !c.store.prop(c.roomThings(c.key()).find((o) => o.kind === 'empty house')!.id, 'owner')) {
       return { cmd: 'buy house', note: 'it costs ' + HOUSE_PRICE, keep: true, say: 'This house stands empty, and you can afford it. You could try: buy house.' };
@@ -957,6 +966,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
         } else saving = ' ' + phraseOf(c, 'wealth.mount.count', { have: String(f), want: String(want), rich: String(RICH_38) });
       }
     }
+    // version 51 (#402): and after the mount, how far it is from the hundred besides
+    if (c.version >= RICH_COUNT_V && m.home !== undefined && m.mount !== undefined) saving = ' ' + phraseOf(c, 'wealth.rich.count', { have: String(f), rich: String(RICH_38) });
     return bountyWay(c) ?? workHere(c, 'A day\'s wage adds up.' + saving) ?? toEmployer(c) ?? toTown(c, 'There is paid work in town.' + saving);
   },
   power: (c) => {

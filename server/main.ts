@@ -14,6 +14,7 @@
  *   ALLQUERY_DISABLE     kill switch: comma-separated verbs or effects to switch off
  *   ALLQUERY_ADVENTURERS  characters the server plays in each shared world (default 3, 0 for none, at most 12)
  *   ALLQUERY_ADVENTURER_MS  how often each adventurer acts (default 6000)
+ *   ALLQUERY_CLOCK_FROM  an ISO date the world's real time starts at (tests and staging; server/clock.ts)
  *
  * The server is the authority: its clock is the world clock, it alone holds
  * the secret key, and every command goes through it. A session id is a private
@@ -55,7 +56,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packFiles from 'virtual:allquery-packs';
-import { createSessionCore, currentVersion, registryFrom, reloadProblems, systemClock, worldClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type PackFile, type Registry, type Save, type SessionCore } from '../engine/index.js';
+import { serverWorldClock } from './clock.js';
+import { createSessionCore, currentVersion, registryFrom, reloadProblems, systemClock, DEFAULT_SEED, PROTOCOL_VERSION, type Hello, type PackFile, type Registry, type Save, type SessionCore } from '../engine/index.js';
 import { systems } from '../systems/index.js';
 import { loadSecretKey } from './keys.js';
 import { createWorlds } from './worlds.js';
@@ -67,6 +69,8 @@ import { consoleCall, operatorChecker } from './console.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(process.env.ALLQUERY_WEB ?? join(HERE, '..', 'web'));
 const DATA = resolve(process.env.ALLQUERY_DATA ?? join(process.cwd(), 'data'));
+/** The world clock (server/clock.ts): real time, or shifted to ALLQUERY_CLOCK_FROM for tests (#240). */
+const WORLD_CLOCK = serverWorldClock();
 const PORT = Number(process.env.PORT ?? 8080);
 const HOST = process.env.HOST ?? '127.0.0.1';
 
@@ -103,7 +107,7 @@ const hello = (): Hello => ({ name: 'allquery', protocol: PROTOCOL_VERSION, gene
 const SHARDS = shardCount();
 /** Characters the server plays in each shared world (server/adventurers.ts). */
 const ADVENTURERS = adventurerSettings();
-const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, worldClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs, adventurers: ADVENTURERS.count });
+const worlds = createWorlds({ data: DATA, registry, systems, clock: systemClock, worldClock: WORLD_CLOCK, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY, shards: SHARDS, packs, adventurers: ADVENTURERS.count });
 
 /** One file per session (an account, until stage 7 adds real accounts). `player` is the character's public id. */
 interface SessionFile { player: string; saves: Record<string, Save>; last?: string }
@@ -129,7 +133,7 @@ function getSession(id: string): SessionCore {
   if (s) return s;
   const file = readFile(id);
   s = createSessionCore({
-    registry, systems, playerId: file.player, clock: worldClock, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY,
+    registry, systems, playerId: file.player, clock: WORLD_CLOCK, secretKey, disabled: DISABLED, actorMemory: ACTOR_MEMORY,
     storage: {
       load: (seed) => file.saves[seed] ?? null,
       store: (save) => { file.saves[save.seed] = save; writeFile(id, file); },
@@ -267,7 +271,7 @@ export const server = createServer(async (req, res) => {
       const auth = req.headers.authorization ?? '';
       const name = operatorOf(auth.startsWith('Bearer ') ? auth.slice(7).trim() : '');
       if (!name) return json(res, 401, { error: 'That is not an operator\'s token.' });
-      const r = await consoleCall({ data: DATA, clock: worldClock, worlds: worlds.console }, name, await body(req));
+      const r = await consoleCall({ data: DATA, clock: WORLD_CLOCK, worlds: worlds.console }, name, await body(req));
       return json(res, r && typeof r === 'object' && 'error' in r ? 400 : 200, { operator: name, ...(r as object) });
     }
     if (path.startsWith('/api/')) return json(res, 404, { error: 'no such call' });

@@ -7,7 +7,8 @@
  * Messages in: { init } once, then { id, msg } (a reply is wanted when id is a number) in order.
  */
 import { parentPort } from 'node:worker_threads';
-import { createShard, createSecrets, registryFrom, secretKeyFromHex, systemClock, worldClock, type PackFile, type ShardMsg, type WorldSave } from '../engine/index.js';
+import { serverWorldClock } from './clock.js';
+import { createShard, createSecrets, registryFrom, secretKeyFromHex, systemClock, type PackFile, type ShardMsg, type WorldSave } from '../engine/index.js';
 import { systems } from '../systems/index.js';
 
 export interface ShardInit {
@@ -21,7 +22,7 @@ port.on('message', (m: { init?: ShardInit; id?: number; msg?: ShardMsg }) => {
   if (m.init) {
     const i = m.init;
     shard = createShard({ save: i.save, shard: i.shard, shards: i.shards, keys: i.keys }, {
-      registry: registryFrom(i.packs), systems, clock: worldClock, realClock: systemClock, secrets: createSecrets(secretKeyFromHex(i.secretHex), i.save.seed),
+      registry: registryFrom(i.packs), systems, clock: serverWorldClock(), realClock: systemClock, secrets: createSecrets(secretKeyFromHex(i.secretHex), i.save.seed),
       ...(i.disabled ? { disabled: i.disabled } : {}), ...(i.actorMemory !== undefined ? { actorMemory: i.actorMemory } : {}),
       ...(i.startInTown !== undefined ? { startInTown: i.startInTown } : {}),
     });

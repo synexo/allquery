@@ -10,11 +10,15 @@ import { foeSoon, noteTalked, SOON_V, TALKED_V } from '../engine/next.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { worldMinutes } from '../engine/clock.js';
 import { DRY_V, OWN_WAY_V, riding } from '../systems/transport.js';
-import { anchorHooks, CURE_REACH_V, farFromAnchor, FREED_V, needOf, SHORT_JOB, SHORT_JOB_V, WELL_V } from '../systems/quests.js';
+import { anchorHooks, keptLast, KEPT_LAST_V, CURE_REACH_V, farFromAnchor, FREED_V, needOf, SHORT_JOB, SHORT_JOB_V, WELL_V } from '../systems/quests.js';
 import { ARRIVE_WORK_V, personIll } from '../systems/society.js';
 import { earnHooks } from '../engine/next.js';
-import { stake } from '../engine/curator.js';
+import { GUARD_STEP_V, stake } from '../engine/curator.js';
+import { coreRegistry, coreSystems } from './lib/helpers.js';
+import { playDestiny } from '../tools/destiny.js';
+import { playtestPlan } from '../tools/playtest.js';
 import { CRAFT_MW_V } from '../systems/craft.js';
+import { JUICY_V } from '../systems/survival.js';
 import { bountyOf, huntNow, QUARRY_TAP_V, type BountyDef } from '../systems/earn.js';
 import type { Settlement } from '../engine/places.js';
 import { canTrade, closingSoon, SHUT_SOON_V, shopOf } from '../systems/town.js';
@@ -34,7 +38,7 @@ const ctxOf = (g: unknown) => (g as { ctx: GameContext }).ctx;
 const xyz = (k: string) => k.split(',').map(Number) as [number, number, number];
 
 describe('version 51: the bug pass', () => {
-  it('gates at the open version', () => { for (const v of [TALKED_V, DRY_V, OWN_WAY_V, FREED_V, SOON_V, CROSS_V, CURE_REACH_V, WELL_V, SHUT_SOON_V, ARRIVE_WORK_V, SHORT_JOB_V, QUARRY_TAP_V, CRAFT_MW_V]) expect(v).toBe(51); });
+  it('gates at the open version', () => { for (const v of [TALKED_V, DRY_V, OWN_WAY_V, FREED_V, SOON_V, CROSS_V, CURE_REACH_V, WELL_V, SHUT_SOON_V, ARRIVE_WORK_V, SHORT_JOB_V, QUARRY_TAP_V, CRAFT_MW_V, KEPT_LAST_V, JUICY_V, GUARD_STEP_V]) expect(v).toBe(51); });
 
   it('everyone talked to is remembered, not only the last forty (#398)', () => {
     const fake = (version: number) => {
@@ -393,4 +397,35 @@ describe('version 51: the bug pass', () => {
       expect(made).toBe(1);
     }
   });
+
+  it('small slips (#355): dry food is no drink, and what is in hand or worn is handed over last', () => {
+    for (const v of [JUICY_V, JUICY_V - 1]) {
+      const { game } = newGame('slips-51', { fixedVersion: v });
+      play(game, ['look', 'hints off']);
+      const c = ctxOf(game);
+      for (const o of c.inventory()) c.transfer(o.id, c.invKey, 'gone:test');
+      c.record({ op: 'spawn', id: 'test:cube', kind: 'nutrient cube', at: c.key(), v: c.version, source: 'faucet:test' });
+      c.transfer('test:cube', c.key(), c.invKey);
+      ensureLife(c).thirst = 95;
+      const taps = (game.command('look').lines as L[]).flatMap((l) => l.opts ?? []);
+      if (v >= JUICY_V) expect(taps).not.toContain('eat nutrient cube');
+      else expect(taps).toContain('eat nutrient cube');
+    }
+    const { game } = newGame('slips-51');
+    play(game, ['look', 'hints off']);
+    const c = ctxOf(game);
+    for (const kind of ['knife', 'ribbon']) { c.record({ op: 'spawn', id: 'test:' + kind, kind, at: c.key(), v: c.version, source: 'faucet:test' }); c.transfer('test:' + kind, c.key(), c.invKey); }
+    const [knife, ribbon] = ['test:knife', 'test:ribbon'].map((id) => c.inventory().find((o) => o.id === id)!);
+    (c.player.equipped ??= {}).wield = knife!.id;
+    expect(keptLast(c, [knife!, ribbon!]).map((o) => o.id)).toEqual([ribbon!.id, knife!.id]);
+  });
+
+  it('a step into a room the game warned of is not pressed on blind, and says so (#297)', async () => {
+    const job = playtestPlan().find((j) => j.destiny === 'power')!;
+    const guarded: string[][] = [];
+    await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny: 'power', botSeed: job.botSeed, turns: 240, story: 'on',
+      record: (_t, _input, r) => { for (const m of r.messages) if (m.kind === 'text' && /you would go in on your guard/.test(m.text)) guarded.push(m.options ?? []); } });
+    expect(guarded.length).toBeGreaterThan(0);
+    for (const o of guarded) { expect(o[0]).toMatch(/^go /); expect(o).not.toContain('press on'); }
+  }, 300_000);
 });

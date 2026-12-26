@@ -96,8 +96,10 @@ function afterMove(c: GameContext, from: [number, number, number]): Line[] {
   (p.tally ??= {}).raids = p.raid.n;
   out.push({ t: 'event', s: R.arrive.replace('{vehicle}', v.o.name) });
   // version 41: with no guns aboard, the only choice is to press on
-  if (c.version >= TIDY_V && !v.H.parts.some((x) => x.damage)) out.push({ t: 'suggest', s: 'You have no guns aboard. Press on and take your chances.', opts: ['look'] });
-  else out.push({ t: 'suggest', s: 'Fire your guns, or press on and take your chances.', opts: ['fire', 'look'] });
+  // version 51 (#355): pressing on is going on your way, so the turn's own step is its tap, never 'look' (which did nothing)
+  const on = c.version >= RAID_TAP_V ? [] : ['look'];
+  if (c.version >= TIDY_V && !v.H.parts.some((x) => x.damage)) out.push(c.version >= RAID_TAP_V ? { t: 'text', s: 'You have no guns aboard. Press on and take your chances.' } : { t: 'suggest', s: 'You have no guns aboard. Press on and take your chances.', opts: on });
+  else out.push({ t: 'suggest', s: 'Fire your guns, or press on and take your chances.', opts: ['fire', ...on] });
   return out;
 }
 
@@ -176,3 +178,6 @@ export const vesselsSystem: System = {
     if (on(c) && p.raid) art.marks.push('raiders');
   },
 };
+
+/** Version 51 (#355): a raider's arrival offers no 'look' for pressing on; the turn's own step is the way on. */
+export const RAID_TAP_V = 51;

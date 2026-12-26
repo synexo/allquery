@@ -41,3 +41,23 @@ describe('the world clock', () => {
     expect(w.isOnline('ana')).toBe(false);
   });
 });
+
+describe('the server can run its world from a fixed date (#240)', () => {
+  it('ALLQUERY_CLOCK_FROM shifts the world clock to that date, and the shift is kept for shard workers', async () => {
+    const { serverWorldClock } = await import('../server/clock.js');
+    const { hasten: h } = await import('../engine/clock.js');
+    const was = { from: process.env.ALLQUERY_CLOCK_FROM, shift: process.env.ALLQUERY_CLOCK_SHIFT_MS };
+    try {
+      process.env.ALLQUERY_CLOCK_FROM = '2026-03-02T12:00:00Z';
+      delete process.env.ALLQUERY_CLOCK_SHIFT_MS;
+      const k = serverWorldClock(), at = h(Date.parse('2026-03-02T12:00:00Z'));
+      expect(Math.abs(k.now() - at)).toBeLessThan(5000);
+      expect(process.env.ALLQUERY_CLOCK_SHIFT_MS).toBeDefined();
+      delete process.env.ALLQUERY_CLOCK_FROM;
+      expect(Math.abs(serverWorldClock().now() - at)).toBeLessThan(5000);
+    } finally {
+      if (was.from === undefined) delete process.env.ALLQUERY_CLOCK_FROM; else process.env.ALLQUERY_CLOCK_FROM = was.from;
+      if (was.shift === undefined) delete process.env.ALLQUERY_CLOCK_SHIFT_MS; else process.env.ALLQUERY_CLOCK_SHIFT_MS = was.shift;
+    }
+  });
+});
