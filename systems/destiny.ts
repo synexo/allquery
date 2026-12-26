@@ -34,7 +34,8 @@ import { actorAccount, localCurrency, money, pay, worthIn, playerAccount, priceH
 import { opinion, like } from '../engine/opinion.js';
 import { draw, int, stream } from '../engine/streams.js';
 import { whereabouts, isIn } from '../engine/schedule.js';
-import { FLOW_V, TIDY_V, MIDDLE_TURNS, aimHooks, nextHooks, offerToward, readyHooks, type Offer } from '../engine/next.js';
+import { FLOW_V, TIDY_V, MIDDLE_TURNS, aimHooks, earnHooks, nextHooks, offerToward, readyHooks, acceptable, type Offer } from '../engine/next.js';
+import { STALL, actOf, lets, noteBeat, stallHook, storyOn } from '../engine/story.js';
 import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { followHooks, walkHooks, wayFor } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
@@ -1180,8 +1181,38 @@ export const DRIFT_V = 49, DRIFT_TURNS = 80, PRESS_MAX = 24;
 export const HOLD_AIM_V = 50;
 type Pressed = { from: number; n: number; to?: string; at?: string };
 const jobDue = (c: GameContext) => (c.player.quests ?? []).some((q) => q.state === 'open' && (q.warned || q.until - c.clock.now() <= realMsFor(24 * 60)));
+/** The storyteller (Part 5): with it on, the drift is pressed from STALL turns and MOVER_PRESS times, and each place it
+ * leads to is a beat that serves the act (engine/story.ts). */
+export const MOVER_PRESS = 40;
+/** The storyteller (Part 5): when the destiny itself has nothing to offer now, the way to earn or to do work for
+ * others that would move it: coin for wealth (a house, a mount), practice for skill, service for power, deeds for renown,
+ * coin for lessons for artistry, good will near home for lineage. It only picks among the ways to earn normal play
+ * offers (`earnHooks`): a day's work here, someone near with a job, someone hiring in this town or a town within a walk. */
+const EARNS: Partial<Record<DestinyId, boolean>> = { wealth: true, skill: true, power: true, renown: true, artistry: true };
+function mover(c: GameContext, id: DestinyId): Offer | null {
+  if (!EARNS[id]) return null;
+  for (const h of earnHooks) { const o = h(c); if (o && acceptable(c, o)) return o; }
+  // (with work already taken on, the way to it: finishing it is the service, the deed or the pay)
+  if ((c.player.quests ?? []).some((q) => q.state === 'open') && c.pos()[2] === 0) {
+    for (const h of walkHooks) for (const w of h(c)) {
+      const [x, y] = w.at.split(',').map(Number) as [number, number];
+      const o = offerToward(c, { id: 'quest:' + w.at, name: w.name, x, y, type: 'quest' }, 'The work you have taken on for ' + w.name + ' would bring it nearer.');
+      if (o && acceptable(c, o)) return o;
+    }
+  }
+  return null;
+}
+/** Turns since the last step of the destiny aimed at (or since it was chosen). Reads only. */
+function sinceStep(c: GameContext): number {
+  const s = me(c), id = aimOf(c);
+  if (!id) return 0;
+  const m = s.marks[id] ?? {};
+  return (c.player.turn ?? 0) - Math.max(s.chose ?? 0, ...Object.values(m));
+}
+stallHook((c) => (on(c) ? sinceStep(c) : 0));
 export function driftOffer(c: GameContext): Offer | null {
   if (!on(c) || c.version < DRIFT_V || (c.player.turn ?? 0) < MIDDLE_TURNS) return null;
+  const story = storyOn(c), drift = story ? STALL : DRIFT_TURNS, most = story ? MOVER_PRESS : PRESS_MAX;
   // the body first, and no aim pressed on someone hurt or ill (a hunt for a bounty would be a fight)
   const b = c.player.body;
   if (b && (b.thirst >= 50 || b.hunger >= 50 || b.fatigue >= 70 || b.hp * 3 < limits(c).hp * 2 || playerIllness(c))) return null;
@@ -1192,12 +1223,13 @@ export function driftOffer(c: GameContext): Offer | null {
   const m = s.marks[id] ?? {}, last = Math.max(s.chose ?? 0, ...Object.values(m));
   let p = s.pressed;
   if (!p || p.from < last) p = s.pressed = { from: last, n: 0 };
-  if (t - p.from < DRIFT_TURNS) return null;
+  if (t - p.from < drift) return null;
   // pressed enough in this drift: quiet for a while, then a fresh drift is counted from here
-  if (p.n >= PRESS_MAX) { p.from = t; p.n = 0; delete p.to; delete p.at; return null; }
+  if (p.n >= most) { p.from = t; p.n = 0; delete p.to; delete p.at; return null; }
   // version 49 (#319 step 2): with nothing the destiny itself can offer now, a set piece near that serves it
-  const o = OFFERS[id](c) ?? (c.version >= PIECE_V ? pieceFor(c, id) : null);
-  if (!o || o.note || /^(?:attack|hunt)\b/.test(o.cmd)) return null;
+  const o = OFFERS[id](c) ?? (c.version >= PIECE_V ? pieceFor(c, id) : null) ?? (story ? mover(c, id) : null);
+  // (with the storyteller, the destiny's own step that spends is pressed too: buying the house is the step itself)
+  if (!o || (o.note && !(story && READY.test(o.cmd))) || /^(?:attack|hunt)\b/.test(o.cmd)) return null;
   // version 50 (#340): one place held until it is reached: an offer toward somewhere else isn't pressed meanwhile
   if (c.version >= HOLD_AIM_V) {
     const here = c.world.room(...c.pos()).settlement?.name;
@@ -1208,6 +1240,8 @@ export function driftOffer(c: GameContext): Offer | null {
     if (o.to && !p.to) { p.to = o.to; if (c.version >= FAMILY_V && o.about?.startsWith('person:actor@')) p.at = o.about.slice('person:actor@'.length); }
   }
   p.n++;
+  // (the storyteller: a new place pressed toward is a beat that serves the act)
+  if (story && (p.n === 1 || (o.to && (p as Pressed & { noted?: string }).noted !== o.to)) && lets(c, 'build', 'mover', true)) { (p as Pressed & { noted?: string }).noted = o.to ?? o.cmd; noteBeat(c, 'mover', 'build', actOf(c)); }
   const lead = p.n === 1 ? 'It has been a while since anything brought you nearer to your aim, to ' + stepsFor(c.version)[id].goal + '. ' : '';
   return { ...o, say: lead + (o.say ?? 'You could try: ' + o.cmd + '.') };
 }

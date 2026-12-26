@@ -353,7 +353,7 @@ const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'ti
 let timeless = false;
 /** True while the offers after a timeless command (status, history...) are made: nothing new should be drawn then. */
 export const timelessTurn = (): boolean => timeless;
-const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull', 'age', 'songs', 'honours', 'armies', 'freight', 'say', 'shout', 'emote', 'tell', 'reply', 'who', 'ignore', 'unignore']);
+const TIMELESS = new Set([...FROZEN_VERBS, 'status', 'journal', 'quests', 'recipes', 'wares', 'alias', 'unalias', 'locate', 'news', 'laws', 'standing', 'remember', 'history', 'home', 'spells', 'gods', 'legends', 'holidays', 'titles', 'tongues', 'companions', 'court', 'reflect', 'goods', 'power', 'account', 'war', 'hull', 'age', 'songs', 'honours', 'armies', 'freight', 'say', 'shout', 'emote', 'tell', 'reply', 'who', 'ignore', 'unignore', 'storyteller']);
 
 export interface Gap { kind: 'unmatched' | 'unanswered' | 'missing'; text: string; at: string; v: number; turn: number }
 export const GAP_LIMIT = 200;

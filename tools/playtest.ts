@@ -13,7 +13,7 @@ import type { Message } from '../engine/protocol.js';
 import { DESTINIES, stepsFor } from '../systems/destiny.js';
 import { playDestiny, type DestinyRun } from './destiny.js';
 
-export interface PlaytestJob { seed: string; destiny: string; botSeed: number }
+export interface PlaytestJob { seed: string; destiny: string; botSeed: number; /** The storyteller on or off for an A/B run (typed after the destiny). */ story?: 'on' | 'off' }
 
 /** The one world every playtest run plays in, every destiny and every round (Joseph, round 15). */
 export const PLAYTEST_SEED = 'playtest';
@@ -53,7 +53,7 @@ export function fold(lines: string[], keep = 60): string[] {
 /** Play one run and give its transcript and result. */
 export async function playtest(o: { registry: Registry; systems: System[]; job: PlaytestJob; turns: number }): Promise<{ run: DestinyRun; text: string; full: string }> {
   const body: string[] = [];
-  const run = await playDestiny({ registry: o.registry, systems: o.systems, seed: o.job.seed, destiny: o.job.destiny, botSeed: o.job.botSeed, turns: o.turns,
+  const run = await playDestiny({ registry: o.registry, systems: o.systems, seed: o.job.seed, destiny: o.job.destiny, botSeed: o.job.botSeed, turns: o.turns, ...(o.job.story ? { story: o.job.story } : {}),
     record: (t, input, r, game) => {
       // where the turn ended, for the automatic checks (tools/runcheck.ts)
       const pos = (game as { player?: { pos?: number[] } } | undefined)?.player?.pos;

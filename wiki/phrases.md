@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1353 entries. [All kinds](README.md).
+Kind `phrases`: 1380 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -107,6 +107,7 @@ Kind `phrases`: 1353 entries. [All kinds](README.md).
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
+| `packs/text/story-v51.json` | v51 | 27 | Version 51 (the storyteller design): the storyteller's words, and each act's climax. |
 | `packs/text/studies-v47.json` | v47 | 8 | Version 47 (round 27, \#260): field studies away from towns, and the way to a commission ({about} what is drawn, {level} craft now, {town} a town, {coin} the pay, {form} the work asked for). |
 | `packs/text/swap-v48.json` | v48 | 6 | Version 48 (\#264): a full hand of jobs, whose would wait, giving one up ({who} the asker, {job} the need's word, {n} jobs held, {cmd} the command). |
 | `packs/text/take-v48.json` | v48 | 1 | Version 48 (\#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command). |
@@ -140,11 +141,14 @@ Kind `phrases`: 1353 entries. [All kinds](README.md).
 | Id | Name | Since |
 | --- | --- | --- |
 | [act.artistry.first](phrases.md#act-artistry-first) |  | v51 |
+| [act.artistry.first.climax](phrases.md#act-artistry-first-climax) |  | v51 |
 | [act.artistry.first.piece](phrases.md#act-artistry-first-piece) |  | v51 |
 | [act.artistry.hand](phrases.md#act-artistry-hand) |  | v51 |
+| [act.artistry.hand.climax](phrases.md#act-artistry-hand-climax) |  | v51 |
 | [act.artistry.hand.piece](phrases.md#act-artistry-hand-piece) |  | v51 |
 | [act.artistry.hand.setback](phrases.md#act-artistry-hand-setback) |  | v51 |
 | [act.artistry.masterwork](phrases.md#act-artistry-masterwork) |  | v51 |
+| [act.artistry.masterwork.climax](phrases.md#act-artistry-masterwork-climax) |  | v51 |
 | [act.artistry.masterwork.piece](phrases.md#act-artistry-masterwork-piece) |  | v51 |
 | [act.artistry.masterwork.setback](phrases.md#act-artistry-masterwork-setback) |  | v51 |
 | [act.goal](phrases.md#act-goal) |  | v51 |
@@ -157,54 +161,70 @@ Kind `phrases`: 1353 entries. [All kinds](README.md).
 | [act.goal.skill](phrases.md#act-goal-skill) |  | v51 |
 | [act.goal.towns](phrases.md#act-goal-towns) |  | v51 |
 | [act.lineage.courtship](phrases.md#act-lineage-courtship) |  | v51 |
+| [act.lineage.courtship.climax](phrases.md#act-lineage-courtship-climax) |  | v51 |
 | [act.lineage.courtship.piece](phrases.md#act-lineage-courtship-piece) |  | v51 |
 | [act.lineage.courtship.setback](phrases.md#act-lineage-courtship-setback) |  | v51 |
 | [act.lineage.heir](phrases.md#act-lineage-heir) |  | v51 |
+| [act.lineage.heir.climax](phrases.md#act-lineage-heir-climax) |  | v51 |
 | [act.lineage.heir.piece](phrases.md#act-lineage-heir-piece) |  | v51 |
 | [act.lineage.home](phrases.md#act-lineage-home) |  | v51 |
 | [act.lineage.household](phrases.md#act-lineage-household) |  | v51 |
+| [act.lineage.household.climax](phrases.md#act-lineage-household-climax) |  | v51 |
 | [act.lineage.household.piece](phrases.md#act-lineage-household-piece) |  | v51 |
 | [act.lineage.household.setback](phrases.md#act-lineage-household-setback) |  | v51 |
 | [act.lineage.night](phrases.md#act-lineage-night) |  | v51 |
 | [act.lineage.slept](phrases.md#act-lineage-slept) |  | v51 |
 | [act.opens](phrases.md#act-opens) |  | v51 |
 | [act.power.campaign](phrases.md#act-power-campaign) |  | v51 |
+| [act.power.campaign.climax](phrases.md#act-power-campaign-climax) |  | v51 |
 | [act.power.campaign.piece](phrases.md#act-power-campaign-piece) |  | v51 |
 | [act.power.campaign.setback](phrases.md#act-power-campaign-setback) |  | v51 |
 | [act.power.name](phrases.md#act-power-name) |  | v51 |
+| [act.power.name.climax](phrases.md#act-power-name-climax) |  | v51 |
 | [act.power.name.piece](phrases.md#act-power-name-piece) |  | v51 |
 | [act.power.name.setback](phrases.md#act-power-name-setback) |  | v51 |
 | [act.power.rise](phrases.md#act-power-rise) |  | v51 |
+| [act.power.rise.climax](phrases.md#act-power-rise-climax) |  | v51 |
 | [act.power.rise.piece](phrases.md#act-power-rise-piece) |  | v51 |
 | [act.power.rise.setback](phrases.md#act-power-rise-setback) |  | v51 |
 | [act.power.seat](phrases.md#act-power-seat) |  | v51 |
+| [act.power.seat.climax](phrases.md#act-power-seat-climax) |  | v51 |
 | [act.power.seat.piece](phrases.md#act-power-seat-piece) |  | v51 |
 | [act.renown.abroad](phrases.md#act-renown-abroad) |  | v51 |
+| [act.renown.abroad.climax](phrases.md#act-renown-abroad-climax) |  | v51 |
 | [act.renown.abroad.piece](phrases.md#act-renown-abroad-piece) |  | v51 |
 | [act.renown.abroad.setback](phrases.md#act-renown-abroad-setback) |  | v51 |
 | [act.renown.name](phrases.md#act-renown-name) |  | v51 |
+| [act.renown.name.climax](phrases.md#act-renown-name-climax) |  | v51 |
 | [act.renown.name.piece](phrases.md#act-renown-name-piece) |  | v51 |
 | [act.renown.name.setback](phrases.md#act-renown-name-setback) |  | v51 |
 | [act.renown.tale](phrases.md#act-renown-tale) |  | v51 |
+| [act.renown.tale.climax](phrases.md#act-renown-tale-climax) |  | v51 |
 | [act.renown.tale.piece](phrases.md#act-renown-tale-piece) |  | v51 |
 | [act.renown.tale.setback](phrases.md#act-renown-tale-setback) |  | v51 |
 | [act.road](phrases.md#act-road) |  | v51 |
 | [act.skill.bench](phrases.md#act-skill-bench) |  | v51 |
+| [act.skill.bench.climax](phrases.md#act-skill-bench-climax) |  | v51 |
 | [act.skill.bench.piece](phrases.md#act-skill-bench-piece) |  | v51 |
 | [act.skill.bench.setback](phrases.md#act-skill-bench-setback) |  | v51 |
 | [act.skill.masterpiece](phrases.md#act-skill-masterpiece) |  | v51 |
+| [act.skill.masterpiece.climax](phrases.md#act-skill-masterpiece-climax) |  | v51 |
 | [act.skill.masterpiece.piece](phrases.md#act-skill-masterpiece-piece) |  | v51 |
 | [act.skill.masterpiece.setback](phrases.md#act-skill-masterpiece-setback) |  | v51 |
 | [act.skill.taken](phrases.md#act-skill-taken) |  | v51 |
+| [act.skill.taken.climax](phrases.md#act-skill-taken-climax) |  | v51 |
 | [act.skill.taken.piece](phrases.md#act-skill-taken-piece) |  | v51 |
 | [act.skill.taken.setback](phrases.md#act-skill-taken-setback) |  | v51 |
 | [act.wealth.fortune](phrases.md#act-wealth-fortune) |  | v51 |
+| [act.wealth.fortune.climax](phrases.md#act-wealth-fortune-climax) |  | v51 |
 | [act.wealth.fortune.piece](phrases.md#act-wealth-fortune-piece) |  | v51 |
 | [act.wealth.fortune.setback](phrases.md#act-wealth-fortune-setback) |  | v51 |
 | [act.wealth.road](phrases.md#act-wealth-road) |  | v51 |
+| [act.wealth.road.climax](phrases.md#act-wealth-road-climax) |  | v51 |
 | [act.wealth.road.piece](phrases.md#act-wealth-road-piece) |  | v51 |
 | [act.wealth.road.setback](phrases.md#act-wealth-road-setback) |  | v51 |
 | [act.wealth.roof](phrases.md#act-wealth-roof) |  | v51 |
+| [act.wealth.roof.climax](phrases.md#act-wealth-roof-climax) |  | v51 |
 | [act.wealth.roof.piece](phrases.md#act-wealth-roof-piece) |  | v51 |
 | [act.wealth.roof.setback](phrases.md#act-wealth-roof-setback) |  | v51 |
 | [affliction.passes](phrases.md#affliction-passes) |  | v44 |
@@ -590,6 +610,10 @@ Kind `phrases`: 1353 entries. [All kinds](README.md).
 | [deck.beat.wealth.tip.after.listen](phrases.md#deck-beat-wealth-tip-after-listen) |  | v51 |
 | [deck.beat.wealth.tip.after.pay](phrases.md#deck-beat-wealth-tip-after-pay) |  | v51 |
 | [deck.beat.wealth.tip.after.scoff](phrases.md#deck-beat-wealth-tip-after-scoff) |  | v51 |
+| [deck.climax.ask](phrases.md#deck-climax-ask) |  | v51 |
+| [deck.climax.celebrate](phrases.md#deck-climax-celebrate) |  | v51 |
+| [deck.climax.slip](phrases.md#deck-climax-slip) |  | v51 |
+| [deck.climax.thank](phrases.md#deck-climax-thank) |  | v51 |
 | [deck.costly.artistry](phrases.md#deck-costly-artistry) |  | v51 |
 | [deck.costly.ask](phrases.md#deck-costly-ask) |  | v51 |
 | [deck.costly.lineage](phrases.md#deck-costly-lineage) |  | v51 |
@@ -1377,6 +1401,10 @@ Kind `phrases`: 1353 entries. [All kinds](README.md).
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
+| [story.is.off](phrases.md#story-is-off) |  | v51 |
+| [story.is.on](phrases.md#story-is-on) |  | v51 |
+| [story.off](phrases.md#story-off) |  | v51 |
+| [story.on](phrases.md#story-on) |  | v51 |
 | [study.commission](phrases.md#study-commission) |  | v47 |
 | [study.kept](phrases.md#study-kept) |  | v47 |
 | [study.made](phrases.md#study-made) |  | v47 |
@@ -1501,6 +1529,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The first work
 
+<a id="act-artistry-first-climax"></a>
+
+### act.artistry.first.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Your first fine work has been seen in {here}. {who} stands before it, then turns to you: "You made that? Folk will want to see more."
+
 <a id="act-artistry-first-piece"></a>
 
 ### act.artistry.first.piece
@@ -1516,6 +1552,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: A sure hand
+
+<a id="act-artistry-hand-climax"></a>
+
+### act.artistry.hand.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The square of {here} has heard your hand is sure now. {who} brings a friend just to watch you work, and the friend asks a hundred questions.
 
 <a id="act-artistry-hand-piece"></a>
 
@@ -1540,6 +1584,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The masterwork
+
+<a id="act-artistry-masterwork-climax"></a>
+
+### act.artistry.masterwork.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Your masterwork has a name, and {here} speaks it. {who} says people walk from other towns to see it, and the square makes room for you.
 
 <a id="act-artistry-masterwork-piece"></a>
 
@@ -1637,6 +1689,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: Courtship
 
+<a id="act-lineage-courtship-climax"></a>
+
+### act.lineage.courtship.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The wedding is the talk of {here}. {who} finds you in the square with flowers someone left at your door, and asks how {spouse} is taking it.
+
 <a id="act-lineage-courtship-piece"></a>
 
 ### act.lineage.courtship.piece
@@ -1661,6 +1721,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The heir
 
+<a id="act-lineage-heir-climax"></a>
+
+### act.lineage.heir.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Your heir is grown, and {here} has seen it. {who} says the family has a name in these parts now, and asks whether you will mark the day.
+
 <a id="act-lineage-heir-piece"></a>
 
 ### act.lineage.heir.piece
@@ -1684,6 +1752,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The household
+
+<a id="act-lineage-household-climax"></a>
+
+### act.lineage.household.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The child has come. {who} stops you in {here}'s square with a small gift wrapped in cloth, and asks after {spouse} and the little one.
 
 <a id="act-lineage-household-piece"></a>
 
@@ -1733,6 +1809,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The campaign
 
+<a id="act-power-campaign-climax"></a>
+
+### act.power.campaign.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The count is done in {realm}. In {here} the square fills as the word comes: your name carried. {who} is the first to reach you.
+
 <a id="act-power-campaign-piece"></a>
 
 ### act.power.campaign.piece
@@ -1756,6 +1840,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: A name at court
+
+<a id="act-power-name-climax"></a>
+
+### act.power.name.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Word of your first rank has reached {here} before you. {who} stops you in the square: "So the court of {realm} knows your name now." A few heads turn your way.
 
 <a id="act-power-name-piece"></a>
 
@@ -1781,6 +1873,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: Rising
 
+<a id="act-power-rise-climax"></a>
+
+### act.power.rise.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: {who} has heard the court raised you again. "Two ranks in {realm}, and {rival} still waiting on their first," they say, loud enough for the square to hear.
+
 <a id="act-power-rise-piece"></a>
 
 ### act.power.rise.piece
@@ -1805,6 +1905,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The seat
 
+<a id="act-power-seat-climax"></a>
+
+### act.power.seat.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The petitioners of {realm} have had their answers, and {here} talks of little else. {who} brings you a cup and asks what the realm will see next.
+
 <a id="act-power-seat-piece"></a>
 
 ### act.power.seat.piece
@@ -1820,6 +1928,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: Told abroad
+
+<a id="act-renown-abroad-climax"></a>
+
+### act.renown.abroad.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Your deeds are sung in towns you have never stood in. {who} says a traveller brought the songs to {here}, and the square has them by heart.
 
 <a id="act-renown-abroad-piece"></a>
 
@@ -1845,6 +1961,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: A name
 
+<a id="act-renown-name-climax"></a>
+
+### act.renown.name.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Every tale of you is sung now. {who} says children in {here} play at being you, and that someone has asked you to say a few words.
+
 <a id="act-renown-name-piece"></a>
 
 ### act.renown.name.piece
@@ -1868,6 +1992,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: A tale worth telling
+
+<a id="act-renown-tale-climax"></a>
+
+### act.renown.tale.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: In {here} someone is singing of you. {who} pushes through to tell you the song has your name in it, and that the square wants a word.
 
 <a id="act-renown-tale-piece"></a>
 
@@ -1901,6 +2033,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The bench
 
+<a id="act-skill-bench-climax"></a>
+
+### act.skill.bench.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: In {here} they call you journeyman at {skill} now. {who} brings a job that only a sure hand would be given, and the square waits to see you take it.
+
 <a id="act-skill-bench-piece"></a>
 
 ### act.skill.bench.piece
@@ -1924,6 +2064,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The masterpiece
+
+<a id="act-skill-masterpiece-climax"></a>
+
+### act.skill.masterpiece.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Your master's work in {skill} is the talk of {here}. {who} says the old masters would have stood you a drink for it, and the square seems to agree.
 
 <a id="act-skill-masterpiece-piece"></a>
 
@@ -1949,6 +2097,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: Taken on
 
+<a id="act-skill-taken-climax"></a>
+
+### act.skill.taken.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: {who} watches you finish a piece of {skill} work and nods slowly. "That's an apprentice's hand now, and an honest one." Someone nearby asks who taught you.
+
 <a id="act-skill-taken-piece"></a>
 
 ### act.skill.taken.piece
@@ -1972,6 +2128,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The fortune
+
+<a id="act-wealth-fortune-climax"></a>
+
+### act.wealth.fortune.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: Your purse is the talk of {here}: a home, a mount and money besides. {who} says folk will be asking you for loans now, and grins.
 
 <a id="act-wealth-fortune-piece"></a>
 
@@ -1997,6 +2161,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: The road
 
+<a id="act-wealth-road-climax"></a>
+
+### act.wealth.road.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: You came into {here} riding your own, and the square noticed. {who} walks over to look it up and down, and asks what you paid.
+
 <a id="act-wealth-road-piece"></a>
 
 ### act.wealth.road.piece
@@ -2020,6 +2192,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: A roof of your own
+
+<a id="act-wealth-roof-climax"></a>
+
+### act.wealth.roof.climax
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The key is yours, and {here} knows it. {who} stops you in the square: "A roof of your own. Not many manage it so soon."
 
 <a id="act-wealth-roof-piece"></a>
 
@@ -5100,6 +5280,38 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} says the talk turned out true, and looks at you sidelong.
+
+<a id="deck-climax-ask"></a>
+
+### deck.climax.ask
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: You could celebrate with the town (choose celebrate), thank {who} and the town for it (choose thank), or slip away quietly (choose slip).
+
+<a id="deck-climax-celebrate"></a>
+
+### deck.climax.celebrate
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The square turns it into an evening. There is music, and food passed hand to hand, and by the end of it more people know your face than knew it this morning. You are tired, and glad of it.
+
+<a id="deck-climax-slip"></a>
+
+### deck.climax.slip
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: You smile, say little, and slip away before it turns into a fuss. Some take it for modesty; some only for shyness.
+
+<a id="deck-climax-thank"></a>
+
+### deck.climax.thank
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: You thank {who}, and the square with them. It is said simply, and they like you for it.
 
 <a id="deck-costly-artistry"></a>
 
@@ -11396,6 +11608,38 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You wake rested, though still badly hurt.
+
+<a id="story-is-off"></a>
+
+### story.is.off
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The storyteller is off, so things come as they come. Storyteller on would pace them: quiet, then trouble, a peak and a breather.
+
+<a id="story-is-on"></a>
+
+### story.is.on
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The storyteller is on: what comes your way is paced.
+
+<a id="story-off"></a>
+
+### story.off
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The storyteller is off. Things come as they come.
+
+<a id="story-on"></a>
+
+### story.on
+
+Since v51. Pack **story-v51** (`packs/text/story-v51.json`).
+
+- **options**: The storyteller is on. From now on what comes your way is paced: a quiet stretch, then trouble building, a moment that counts, and a breather after it. Storyteller off lets things come as they come again.
 
 <a id="study-commission"></a>
 

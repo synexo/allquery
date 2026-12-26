@@ -30,7 +30,8 @@ import { FELL_NEAR, FELL_TURNS, FELL_V, gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
 import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
-import { curate, pressOn, probingNow, CURATE_V, type Mode } from './curator.js';
+import { curate, pressOn, probingNow, stake, CURATE_V, type Mode } from './curator.js';
+import { stalled } from './story.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -400,7 +401,10 @@ export const FIRST_TAP_V = 50;
 export function direct(c: GameContext, out: Line[]): boolean {
   if (c.player.ended || c.lightHere() === 'dark') return false;
   const walk = (o: string) => /^(?:go|travel to) /.test(o);
-  if (out.some((l) => l.opts?.some((o) => !walk(o)))) return false;
+  // (the storyteller, Part 5: with the aim stalled, the mover takes the turn over filler too: a look, a chat with a
+  // stranger, a scene of no account. Never over a job to take or hand in, a fight, or anything else with real stakes)
+  const filler = (o: string) => walk(o) || (stalled(c) && stake(c, { cmd: o }) < 60);
+  if (out.some((l) => l.opts?.some((o) => !filler(o)))) return false;
   for (const h of aimHooks) {
     const o = h(c);
     if (!acceptable(c, o)) continue;

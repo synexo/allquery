@@ -29,6 +29,7 @@
     "destiny": "tsx scripts/destiny.ts",
     "playtest": "tsx scripts/playtest.ts",
     "tapstats": "tsx scripts/tapstats.ts",
+    "story": "tsx scripts/story.ts",
     "review": "tsx scripts/review.ts",
     "runcheck": "tsx scripts/runcheck.ts",
     "release": "tsx scripts/release.ts"

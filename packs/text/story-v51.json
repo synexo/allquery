@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "story-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (the storyteller design): the storyteller's words, and each act's climax.",
+  "entries": [
+    {
+      "id": "story.on",
+      "options": [
+        "The storyteller is on. From now on what comes your way is paced: a quiet stretch, then trouble building, a moment that counts, and a breather after it. Storyteller off lets things come as they come again."
+      ]
+    },
+    {
+      "id": "story.off",
+      "options": [
+        "The storyteller is off. Things come as they come."
+      ]
+    },
+    {
+      "id": "story.is.on",
+      "options": [
+        "The storyteller is on: what comes your way is paced."
+      ]
+    },
+    {
+      "id": "story.is.off",
+      "options": [
+        "The storyteller is off, so things come as they come. Storyteller on would pace them: quiet, then trouble, a peak and a breather."
+      ]
+    },
+    {
+      "id": "act.power.name.climax",
+      "options": [
+        "Word of your first rank has reached {here} before you. {who} stops you in the square: \"So the court of {realm} knows your name now.\" A few heads turn your way."
+      ]
+    },
+    {
+      "id": "act.power.rise.climax",
+      "options": [
+        "{who} has heard the court raised you again. \"Two ranks in {realm}, and {rival} still waiting on their first,\" they say, loud enough for the square to hear."
+      ]
+    },
+    {
+      "id": "act.power.campaign.climax",
+      "options": [
+        "The count is done in {realm}. In {here} the square fills as the word comes: your name carried. {who} is the first to reach you."
+      ]
+    },
+    {
+      "id": "act.power.seat.climax",
+      "options": [
+        "The petitioners of {realm} have had their answers, and {here} talks of little else. {who} brings you a cup and asks what the realm will see next."
+      ]
+    },
+    {
+      "id": "act.skill.taken.climax",
+      "options": [
+        "{who} watches you finish a piece of {skill} work and nods slowly. \"That's an apprentice's hand now, and an honest one.\" Someone nearby asks who taught you."
+      ]
+    },
+    {
+      "id": "act.skill.bench.climax",
+      "options": [
+        "In {here} they call you journeyman at {skill} now. {who} brings a job that only a sure hand would be given, and the square waits to see you take it."
+      ]
+    },
+    {
+      "id": "act.skill.masterpiece.climax",
+      "options": [
+        "Your master's work in {skill} is the talk of {here}. {who} says the old masters would have stood you a drink for it, and the square seems to agree."
+      ]
+    },
+    {
+      "id": "act.lineage.courtship.climax",
+      "options": [
+        "The wedding is the talk of {here}. {who} finds you in the square with flowers someone left at your door, and asks how {spouse} is taking it."
+      ]
+    },
+    {
+      "id": "act.lineage.household.climax",
+      "options": [
+        "The child has come. {who} stops you in {here}'s square with a small gift wrapped in cloth, and asks after {spouse} and the little one."
+      ]
+    },
+    {
+      "id": "act.lineage.heir.climax",
+      "options": [
+        "Your heir is grown, and {here} has seen it. {who} says the family has a name in these parts now, and asks whether you will mark the day."
+      ]
+    },
+    {
+      "id": "act.wealth.roof.climax",
+      "options": [
+        "The key is yours, and {here} knows it. {who} stops you in the square: \"A roof of your own. Not many manage it so soon.\""
+      ]
+    },
+    {
+      "id": "act.wealth.road.climax",
+      "options": [
+        "You came into {here} riding your own, and the square noticed. {who} walks over to look it up and down, and asks what you paid."
+      ]
+    },
+    {
+      "id": "act.wealth.fortune.climax",
+      "options": [
+        "Your purse is the talk of {here}: a home, a mount and money besides. {who} says folk will be asking you for loans now, and grins."
+      ]
+    },
+    {
+      "id": "act.renown.tale.climax",
+      "options": [
+        "In {here} someone is singing of you. {who} pushes through to tell you the song has your name in it, and that the square wants a word."
+      ]
+    },
+    {
+      "id": "act.renown.abroad.climax",
+      "options": [
+        "Your deeds are sung in towns you have never stood in. {who} says a traveller brought the songs to {here}, and the square has them by heart."
+      ]
+    },
+    {
+      "id": "act.renown.name.climax",
+      "options": [
+        "Every tale of you is sung now. {who} says children in {here} play at being you, and that someone has asked you to say a few words."
+      ]
+    },
+    {
+      "id": "act.artistry.first.climax",
+      "options": [
+        "Your first fine work has been seen in {here}. {who} stands before it, then turns to you: \"You made that? Folk will want to see more.\""
+      ]
+    },
+    {
+      "id": "act.artistry.hand.climax",
+      "options": [
+        "The square of {here} has heard your hand is sure now. {who} brings a friend just to watch you work, and the friend asks a hundred questions."
+      ]
+    },
+    {
+      "id": "act.artistry.masterwork.climax",
+      "options": [
+        "Your masterwork has a name, and {here} speaks it. {who} says people walk from other towns to see it, and the square makes room for you."
+      ]
+    },
+    {
+      "id": "deck.climax.ask",
+      "options": [
+        "You could celebrate with the town (choose celebrate), thank {who} and the town for it (choose thank), or slip away quietly (choose slip)."
+      ]
+    },
+    {
+      "id": "deck.climax.celebrate",
+      "options": [
+        "The square turns it into an evening. There is music, and food passed hand to hand, and by the end of it more people know your face than knew it this morning. You are tired, and glad of it."
+      ]
+    },
+    {
+      "id": "deck.climax.thank",
+      "options": [
+        "You thank {who}, and the square with them. It is said simply, and they like you for it."
+      ]
+    },
+    {
+      "id": "deck.climax.slip",
+      "options": [
+        "You smile, say little, and slip away before it turns into a fuss. Some take it for modesty; some only for shyness."
+      ]
+    }
+  ]
+}

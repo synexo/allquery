@@ -58,7 +58,7 @@ export interface Eff {
   handin?: boolean;
 }
 export interface DOpt { w: string; eff: Eff; chance?: number; fail?: Eff; next?: string; cmd?: string }
-export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site';
+export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site' | 'climax';
 export interface Deck {
   id: string; role: Role; d?: DestinyId;
   who: 'cast' | 'rival' | 'courted' | 'spouse';
@@ -81,6 +81,9 @@ export const DECKS: Deck[] = [
   piece('wealth', 'count', { practise: ['trade', 1], like: 1 }),
   piece('renown', 'tell', { like: 3 }),
   piece('artistry', 'sketch', { study: true, practise: ['craft', 1], turns: 2 }),
+  // ---- the storyteller (Part 4): each act's climax, when its step comes, played in a square of the home country
+  ...(['power', 'skill', 'lineage', 'wealth', 'renown', 'artistry'] as DestinyId[]).map((d): Deck => ({ id: 'climax.' + d, role: 'climax', d, who: 'cast', beats: { a: [
+    { w: 'celebrate', eff: { deed: 'celebrate', like: 2, tire: 6 } }, { w: 'thank', eff: { like: 3 } }, { w: 'slip', eff: { turns: 1 } }] } })),
   // ---- each act's setback, played, not told
   setback('power', { point: true, like: 1 }),
   setback('skill', { practise: ['trade', 2], turns: 3 }),

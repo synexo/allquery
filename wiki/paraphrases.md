@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 211 entries. [All kinds](README.md).
+Kind `paraphrases`: 212 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -41,6 +41,7 @@ Kind `paraphrases`: 211 entries. [All kinds](README.md).
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
+| `packs/paraphrases/v51-story.json` | v51 | 1 | Version 51: paraphrases for the storyteller. |
 | `packs/paraphrases/v6-aging.json` | v6 | 1 | Paraphrases for aging (version 6). |
 | `packs/paraphrases/v6-bonds.json` | v6 | 4 | Paraphrases for breeding, summons and constructs (version 6). |
 | `packs/paraphrases/v6-finance.json` | v6 | 6 | Paraphrases for the verbs of banks and black markets (version 6). |
@@ -240,6 +241,7 @@ Kind `paraphrases`: 211 entries. [All kinds](README.md).
 | [standing](paraphrases.md#standing) |  | v4 |
 | [status](paraphrases.md#status) |  | v4 |
 | [steal](paraphrases.md#steal) |  | v4 |
+| [storyteller](paraphrases.md#storyteller) |  | v51 |
 | [study](paraphrases.md#study) |  | v5 |
 | [summon](paraphrases.md#summon) |  | v6 |
 | [sweeten](paraphrases.md#sweeten) |  | v49 |
@@ -1843,6 +1845,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [steal](verbs.md#steal)
 - **phrases**: steal from them, pick their pocket, pilfer something, swipe their purse, rob {person}, nick something, lift their purse, thieve
+
+<a id="storyteller"></a>
+
+### storyteller
+
+Since v51. Pack **story-v51** (`packs/paraphrases/v51-story.json`).
+
+- **verb**: [storyteller](verbs.md#storyteller)
+- **phrases**: tell me a story, pace my adventure, turn on the storyteller, no storyteller, is the storyteller on, let the story unfold, who paces my story
 
 <a id="study"></a>
 

@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 212 entries. [All kinds](README.md).
+Kind `verbs`: 213 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -43,6 +43,7 @@ Kind `verbs`: 212 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
+| `packs/grammar/verbs-v51-story.json` | v51 | 1 | Version 51 (the storyteller design): turn the storyteller on or off, or ask whether it is on. Opt-in, like a destiny. |
 | `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
 | `packs/grammar/verbs-v6-bonds.json` | v6 | 4 | Verbs of breeding, summons and constructs (version 6). |
 | `packs/grammar/verbs-v6-finance.json` | v6 | 6 | Verbs of banks and black markets (version 6). |
@@ -246,6 +247,7 @@ Kind `verbs`: 212 entries. [All kinds](README.md).
 | [standing](verbs.md#standing) |  | v4 |
 | [status](verbs.md#status) |  | v3 |
 | [steal](verbs.md#steal) |  | v4 |
+| [storyteller](verbs.md#storyteller) |  | v51 |
 | [study](verbs.md#study) |  | v5 |
 | [summon](verbs.md#summon) |  | v6 |
 | [sweeten](verbs.md#sweeten) |  | v49 |
@@ -2381,6 +2383,18 @@ Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
 - **help**: steal \<thing\>
 
 **Named by**: [steal (paraphrases)](paraphrases.md#steal), [stealth (skills)](skills.md#stealth)
+
+<a id="storyteller"></a>
+
+### storyteller
+
+Since v51. Pack **story-v51** (`packs/grammar/verbs-v51-story.json`).
+
+- **words**: storyteller, story teller, the storyteller, pacing
+- **args**: text
+- **help**: storyteller \[on\|off\] (an opt-in storyteller paces what comes your way: quiet stretches, trouble, a peak and a breather)
+
+**Named by**: [storyteller (paraphrases)](paraphrases.md#storyteller)
 
 <a id="study"></a>
 

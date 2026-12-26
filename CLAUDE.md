@@ -1683,6 +1683,29 @@ Read it all before changing anything. When you learn something the next session 
   rule that reads what was just done must read the verb, never the tapped words (`recent` holds the words as typed: "z"
   is a wait). A scene's answer that is a real command counts however it is worded (`sameAct`).
 
+## How the world works (generator v51: the storyteller, opt-in)
+
+- **Opt-in** (Joseph, Dec 26): `storyteller on|off` (systems/story.ts, verb `storyteller`, timeless); off until typed, and
+  off, play is as it was (every change checks `storyOn`; tests/story51.test.ts proves a run turn for turn). A/B runs:
+  `npm run story -- --turns 1000` (scripts/story.ts) plays each destiny both ways on the same seeds; `playtest` takes
+  `--story on|off|ab`.
+- **The chooser** (engine/story.ts): one tension number on the player (`player.story`), eased each turn, raised by hurt, a
+  fight, a flight, a job due, beats; lowered by sleep, rest and release beats. Phases quiet, build, peak, release.
+  Systems ask `lets(c, cls, kind, aim)` before beginning a beat of their own and call `noteBeat` when one begins: scenes
+  (`gate` in systems/scenes.ts), visitors (`visitLet`), trip stops (systems/transport.ts), an act's setback
+  (systems/acts.ts). A beat that serves the aim (`aim`) is never held back for long; filler is spaced. A new kind of beat
+  a system begins by itself should ask `lets` and note itself.
+- **The hard rule**: it only orders what normal play brings. It never writes to the world, never changes odds, strength,
+  prices, pay or a clock; `lets` and `noteBeat` touch only the player (tested).
+- **Beats** (Part 3): with it on, a scene's answers come in an order drawn per scene (`drawn`), an answer that takes turns
+  costs fatigue (`HELP_TIRE`), and easy prey stops a trip only when the kill is worth something (`worthHunting`).
+- **The climb** (Part 4): an act's setback comes `RISE_TURNS` in when a build beat is let; a finished act queues its
+  climax scene (`climax:<d>:<act>`, decks `climax.<d>`, phrases `act.<d>.<act>.climax` in packs/text/story-v51.json). A new
+  act needs a climax phrase.
+- **Movers** (Part 5): stalled `STALL` turns, the drift offer presses from then (`MOVER_PRESS` times), with a destiny's own
+  step that spends allowed, and falls back on `mover` (the ways to earn, then the way to work taken on); `direct` may then
+  take over filler (stake under 60). Steps still come only as the game's own pace allows.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -1811,6 +1834,7 @@ npm run build && npm run load -- --players 200 --turns 40 --shards 4   # load te
 npm run wiki                     # rewrite the content wiki in wiki/ from the packs (--check: is it current?)
 npm run balance                  # balance report: origins, roles, weapons, armour, abilities (--out file.md)
 npm run samples                  # sample play sessions as pages in ./samples (published at /samples/ on the site)
+npm run story -- --turns 1000    # the storyteller's A/B report: each destiny with it off and on, same seeds
 npm run sim -- --bots adventurer --turns 4000 --crowd 0   # how far a goal-driven player gets (goals reached)
 ALLQUERY_ADVENTURERS=0 npm start   # no adventurers (default 3 a world; ALLQUERY_ADVENTURER_MS sets their pace)
 ```
@@ -2010,6 +2034,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Tap play, phase 3b: people who come to you in town, job sites, one journey to a job (version 51) | `tests/curator51-visits.test.ts` | you add a visit, a site scene, or change what a wait in town brings |
 | The slips of check 51d: culls counted, visitors of their own town, scenes once a town, home and the found led home first (version 51) | `tests/check51d.test.ts` | you change who visits, how a cull counts, or what an evening or a found person offers |
 | Visitors who travel and are never in two places; typed words that do what taps do (version 51) | `tests/visit51.test.ts` | you change how a visitor comes or goes, or add a rule that reads what the player just did |
+| The storyteller: opt-in, off unchanged, spacing, no world writes, typed parity (version 51) | `tests/story51.test.ts` | you add a beat a system begins by itself, or change what the storyteller reads or lets |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

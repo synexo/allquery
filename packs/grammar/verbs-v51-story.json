@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "story-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51 (the storyteller design): turn the storyteller on or off, or ask whether it is on. Opt-in, like a destiny.",
+  "entries": [
+    {
+      "id": "storyteller",
+      "words": [
+        "storyteller",
+        "story teller",
+        "the storyteller",
+        "pacing"
+      ],
+      "args": "text",
+      "help": "storyteller [on|off] (an opt-in storyteller paces what comes your way: quiet stretches, trouble, a peak and a breather)"
+    }
+  ]
+}
