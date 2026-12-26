@@ -1,7 +1,8 @@
 /**
  * Pages for the destiny review rounds (11 to 20), built with the sample sessions: a results page for each round in
  * `rounds/round-<n>.json` (with the round's notes from `rounds/round-<n>.md`, if any), and the Destiny run: the best run
- * of the latest round, replayed and written out in full, a chapter page for each step toward its destiny.
+ * of the latest round (or the run `rounds/featured.json` names), replayed and written out in full, a chapter page for each
+ * step toward its destiny.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -79,9 +80,15 @@ const PICTURE_EVERY = 30;
 /** The most turns on one chapter page. */
 const CHAPTER_MAX = 400;
 
-async function destinyRun(reg: Registry, pics: Pictures, ref: string, n: number, best: NonNullable<RoundSummary['best']>, turns: number): Promise<{ files: Map<string, string>; link: RoundLink }> {
+/**
+ * A run chosen by hand for the Destiny run page, in place of the latest round's best (`rounds/featured.json`): the
+ * seeds and settings of a playtest run a reviewer scored well, replayed on the code being built, and why it was chosen.
+ */
+export interface Featured { seed: string; destiny: string; botSeed: number; turns: number; story?: 'on' | 'off'; why: string }
+
+async function destinyRun(reg: Registry, pics: Pictures, ref: string, n: number, best: NonNullable<RoundSummary['best']> & { story?: 'on' | 'off'; why?: string }, turns: number): Promise<{ files: Map<string, string>; link: RoundLink }> {
   const log: { n: number; input: string; messages: Message[] }[] = [];
-  const run: DestinyRun = await playDestiny({ registry: reg, systems, seed: best.seed, destiny: best.destiny, botSeed: best.botSeed, turns, record: (t, input, r) => log.push({ n: t + 1, input, messages: r.messages }) });
+  const run: DestinyRun = await playDestiny({ registry: reg, systems, seed: best.seed, destiny: best.destiny, botSeed: best.botSeed, turns, ...(best.story ? { story: best.story } : {}), record: (t, input, r) => log.push({ n: t + 1, input, messages: r.messages }) });
   const steps = STEPS[best.destiny as keyof typeof STEPS].steps;
   const marks = steps.map((s) => ({ s, at: run.marks[best.destiny]?.[s.id] })).filter((x): x is { s: typeof steps[number]; at: number } => x.at !== undefined).sort((a, b) => a.at - b.at);
   // chapters end at each step reached; the last is what came after
@@ -126,8 +133,8 @@ ${parts.join('\n')}
   const blurb = 'A player who only taps set their heart on ' + cap(best.destiny) + ' (to ' + goal + ') and ' + (run.reached ? 'got there on turn ' + run.reached : 'was still on the way') + ', then played on to turn ' + log.length + '.';
   files.set('destiny-run.html', page('The Destiny run - Allquery', `<header><p class="crumb"><a href="index.html">All sample sessions</a></p>
 <h1>The Destiny run: ${esc(cap(best.destiny))}</h1>
-<p class="blurb">${esc(blurb)} It is the best run of round ${n}: of the destinies reached least often, the one reached soonest. Every turn is here, as the game answered it; a picture is shown every ${PICTURE_EVERY} turns or so, and the other views are named in a line.</p>
-<p class="meta">World seed <b>${esc(best.seed)}</b> · ${run.deaths} death${run.deaths === 1 ? '' : 's'} · ${Math.round(run.tapped / Math.max(1, log.length) * 100)}% of turns a tap · <a href="round-${n}.html">Round ${n} results</a></p>
+<p class="blurb">${esc(blurb)} ${best.why ? esc(best.why) : `It is the best run of round ${n}: of the destinies reached least often, the one reached soonest.`} Every turn is here, as the game answered it; a picture is shown every ${PICTURE_EVERY} turns or so, and the other views are named in a line.</p>
+<p class="meta">World seed <b>${esc(best.seed)}</b>${best.story === 'on' ? ' · the storyteller on' : ''} · ${run.deaths} death${run.deaths === 1 ? '' : 's'} · ${Math.round(run.tapped / Math.max(1, log.length) * 100)}% of turns a tap${best.why ? '' : ` · <a href="round-${n}.html">Round ${n} results</a>`}</p>
 </header>
 <main><ol>
 ${toc}
@@ -145,8 +152,11 @@ export async function buildRounds(reg: Registry, pics: Pictures, ref: string, di
   const load = (n: number) => (JSON.parse(readFileSync(join(dir, 'round-' + n + '.json'), 'utf8')) as { summary: RoundSummary }).summary;
   const latest = rounds[rounds.length - 1]!, L = load(latest);
   let run: RoundLink | null = null;
-  if (L.best) {
-    const r = await destinyRun(reg, pics, ref, latest, L.best, turns ?? L.turns);
+  const featuredFile = join(dir, 'featured.json');
+  const featured = existsSync(featuredFile) ? JSON.parse(readFileSync(featuredFile, 'utf8')) as Featured : null;
+  const best = featured ? { ...featured, reached: 0 } : L.best;
+  if (best) {
+    const r = await destinyRun(reg, pics, ref, latest, best, turns ?? (featured ? featured.turns : L.turns));
     for (const [k, v] of r.files) files.set(k, v);
     run = r.link;
     links.push(run);
@@ -154,7 +164,7 @@ export async function buildRounds(reg: Registry, pics: Pictures, ref: string, di
   for (const n of [...rounds].reverse()) {
     const S = load(n), i = rounds.indexOf(n), prev = i > 0 ? load(rounds[i - 1]!) : null;
     const notesFile = join(dir, 'round-' + n + '.md');
-    files.set('round-' + n + '.html', resultsPage(n, S, prev, existsSync(notesFile) ? readFileSync(notesFile, 'utf8') : null, ref, n === latest ? run : null));
+    files.set('round-' + n + '.html', resultsPage(n, S, prev, existsSync(notesFile) ? readFileSync(notesFile, 'utf8') : null, ref, n === latest && !featured ? run : null));
     const rates = DESTINIES.map((d) => cap(d) + ' ' + pct(S.destinies[d]?.rate ?? 0)).join(', ');
     links.push({ href: 'round-' + n + '.html', title: 'Round ' + n + ' results', blurb: S.runs + ' tap-only runs of ' + S.turns.toLocaleString('en') + ' turns: ' + rates + '.' });
   }

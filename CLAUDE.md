@@ -631,7 +631,8 @@ Read it all before changing anything. When you learn something the next session 
   end anything.
 - **Destiny rounds** (`npm run destiny -- --round N --runs 20`): runs go in `rounds/round-N.json` and notes in
   `rounds/round-N.md`; the site build makes `samples/round-N.html` and the `destiny-run` pages from them
-  (`tools/rounds.ts`). Commit both files after a round. Long runs need the caches in world/creatures/calendar/genre:
+  (`tools/rounds.ts`). Commit both files after a round. `rounds/featured.json` (seed, destiny, botSeed, turns, story, why) puts a playtest run chosen by hand on the
+  Destiny run page instead; it is replayed on the code being built, so check its marks still match when the game changes. Long runs need the caches in world/creatures/calendar/genre:
   anything kept per room must read only the generated world, never the store.
 
 ## How the world works (stage 34, generator v34: fewer steps, fewer loops)
