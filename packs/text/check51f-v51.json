@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "check51f-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (check 51f): someone on a long way to find the player is waited for, and the wait says how far off they are. A cull's quarry gone from its lair leaves tracks to follow.",
+  "entries": [
+    {
+      "id": "visit.coming.far",
+      "options": [
+        "{who} is on the way from {from} to find you, {time} off yet."
+      ]
+    },
+    {
+      "id": "cull.tracks",
+      "options": [
+        "Fresh tracks of {it} lead {dir} from the lair. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "cull.tracks.on",
+      "options": [
+        "The tracks of {it} go on {dir}. You could try: {cmd}."
+      ]
+    }
+  ]
+}

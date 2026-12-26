@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1380 entries. [All kinds](README.md).
+Kind `phrases`: 1383 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -19,6 +19,7 @@ Kind `phrases`: 1380 entries. [All kinds](README.md).
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
+| `packs/text/check51f-v51.json` | v51 | 3 | Version 51 (check 51f): someone on a long way to find the player is waited for, and the wait says how far off they are. A cull's quarry gone from its lair leaves tracks to follow. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/count-v50.json` | v50 | 2 | After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (\#351). |
@@ -391,6 +392,8 @@ Kind `phrases`: 1380 entries. [All kinds](README.md).
 | [cull.ask](phrases.md#cull-ask) |  | v51 |
 | [cull.done](phrases.md#cull-done) |  | v51 |
 | [cull.left](phrases.md#cull-left) |  | v51 |
+| [cull.tracks](phrases.md#cull-tracks) |  | v51 |
+| [cull.tracks.on](phrases.md#cull-tracks-on) |  | v51 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
@@ -1467,6 +1470,7 @@ Kind `phrases`: 1380 entries. [All kinds](README.md).
 | [trip.beast.still](phrases.md#trip-beast-still) |  | v51 |
 | [visit.collect.wait](phrases.md#visit-collect-wait) |  | v51 |
 | [visit.coming](phrases.md#visit-coming) |  | v51 |
+| [visit.coming.far](phrases.md#visit-coming-far) |  | v51 |
 | [visit.here](phrases.md#visit-here) |  | v51 |
 | [visit.setout](phrases.md#visit-setout) |  | v51 |
 | [visit.setout.near](phrases.md#visit-setout-near) |  | v51 |
@@ -3528,6 +3532,22 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: That is one fewer for {who}: {n} {them} still to go.
+
+<a id="cull-tracks"></a>
+
+### cull.tracks
+
+Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
+
+- **options**: Fresh tracks of {it} lead {dir} from the lair. You could try: {cmd}.
+
+<a id="cull-tracks-on"></a>
+
+### cull.tracks.on
+
+Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
+
+- **options**: The tracks of {it} go on {dir}. You could try: {cmd}.
 
 <a id="dark-shapes"></a>
 
@@ -12136,6 +12156,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: {who} is on the way to find you, and should be here soon.
+
+<a id="visit-coming-far"></a>
+
+### visit.coming.far
+
+Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
+
+- **options**: {who} is on the way from {from} to find you, {time} off yet.
 
 <a id="visit-here"></a>
 

@@ -150,7 +150,8 @@ function nightHome(c: GameContext): Offer | null {
   if (!s || (h.children ?? []).length || !evening(c) || (h.nights ?? []).length >= NIGHTS_MOST) return null;
   if ((h.nights ?? []).includes(today(c))) return null;
   const who = s.name.split(/[ ,]/)[0]!;
-  if (c.key() === s.at) return { cmd: 'sleep', keep: true, say: phraseOf(c, 'act.lineage.night', { spouse: who }) + ' You could try: sleep.' };
+  // (check 51f: sleep is offered at home only to someone tired enough to sleep)
+  if (c.key() === s.at) return c.version >= SLEPT_V && (c.player.body?.fatigue ?? 0) < SLEEP_TIRED ? null : { cmd: 'sleep', keep: true, say: phraseOf(c, 'act.lineage.night', { spouse: who }) + ' You could try: sleep.' };
   const [x, y] = s.at.split(',').map(Number) as [number, number], [, , pz] = c.pos();
   if (pz !== 0) return null;
   const why = phraseOf(c, 'act.lineage.home', { spouse: who });
@@ -302,7 +303,8 @@ function tick(c: GameContext): Line[] {
   const h = household(c);
   const atHome = !!h?.spouse && (c.key() === h.spouse.at || (c.version >= HOME_FIRST_V && c.pos()[2] === 0 && ((p, q) => Math.max(Math.abs(p[0]! - q[0]!), Math.abs(p[1]! - q[1]!)) <= 1)(c.pos(), h.spouse.at.split(',').map(Number))));
   if (c.version >= HOME_FIRST_V && h?.spouse && c.key() === h.spouse.at) (h as { homeSeen?: number }).homeSeen = c.player.turn ?? 0;
-  if (h?.spouse && atHome && (c.version >= PARITY_V ? lastVerb(c) === 'sleep' : /^sleep\b/.test((c.player.recent ?? []).slice(-1)[0] ?? ''))) {
+  // (check 51f: only a sleep that was slept: a refused one, not tired enough, counts no night)
+  if (h?.spouse && atHome && (c.version >= PARITY_V ? lastVerb(c) === 'sleep' : /^sleep\b/.test((c.player.recent ?? []).slice(-1)[0] ?? '')) && !(c.version >= SLEPT_V && (c.player.turn ?? 0) - ((c.player.body as { slept?: number } | undefined)?.slept ?? -1e9) > 2)) {
     const n = (h.nights ??= []);
     if (!n.includes(today(c)) && n.length < NIGHTS_MOST) { n.push(today(c)); out.push({ t: 'dim', s: phraseOf(c, 'act.lineage.slept', { spouse: h.spouse.name.split(/[ ,]/)[0]! }) }); }
   }
@@ -322,6 +324,9 @@ nextHooks.unshift((c) => actOffer(c));
 readyHooks.push((c) => { const a = actNow(c); return a && (a.d === 'power' && a.act.id === 'campaign') ? canvassOffer(c) : null; });
 /** Check 51d: the night at home comes first, and a night slept a step from the door counts. */
 export const HOME_FIRST_V = 51;
+/** Check 51f: the night at home is offered, and counted, only for a sleep that is slept (survival.ts refuses one under
+ * SLEEP_TIRED fatigue). */
+export const SLEPT_V = 51, SLEEP_TIRED = 25;
 export const homeTonight = (c: GameContext) => { const a = actNow(c); return !!a && a.d === 'lineage' && a.act.id === 'household' && aimOf(c) === 'lineage' && !beset(c) ? nightHome(c) : null; };
 // (at home of an evening, the night there comes before a job's way: the job is said, not offered, as for money owed)
 owedHooks.push((c) => homeTonight(c)?.cmd === 'sleep');

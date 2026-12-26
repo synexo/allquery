@@ -1713,6 +1713,23 @@ Read it all before changing anything. When you learn something the next session 
   sells serves the aim (`aimNow`, set by destiny.ts). An act has its climax only after `CLIMB_RISES` rising beats in it.
   `npm run story` reports `aimStall` (the road's steps count once the destiny is reached) beside `longestStall`.
 
+## How the world works (generator v51: the slips of check 51f)
+
+- **Gates** (games at v51): `SHOWN_V`, `FAR_WAIT_V` (systems/scenes.ts), `DARK_STOP_V` (systems/transport.ts), `SLEPT_V`
+  (systems/acts.ts), `LESSON_V` (engine/curator.ts), `FLED_NEAR_V`, `TRACK_V`, `BOTH_BELOW_V` (systems/quests.ts),
+  `PLACE_NEWS_V` (systems/core.ts), `WARES_REST_V` (systems/town.ts). The pack is packs/text/check51f-v51.json.
+- **A shown answer is answered**: a scene shown last turn here is answered even if it lapsed since (`shownLast`); a trip's
+  stop is answered in the dark, and no beast is offered as a stop in the dark. A night at home counts only after a sleep
+  that was slept (`body.slept`), and home at night is offered only when tired enough to sleep.
+- **Lessons** never teach a command used or taught in the last `LESSON_REST` turns. **A flight parks** a job's place only
+  when it was fled from within `FLED_NEAR` rooms of it; the home circuit doesn't pull a player someone walks with.
+- **Waiting**: someone on a long way to the player is waited for and said to be how far off (`visit.coming.far`).
+- **A cull's empty lair**: one of its kind near enough to count is followed by its tracks (`cull.tracks`) before the
+  lair is waited at once. **Asked about a place**: offered after a talk only where it is news (`player.askedPlace`), and a
+  keeper's wares only once in `WARES_REST` turns (`waresLately`; `player.waresAt`).
+- **Two jobs on one stair**: the way up and home with a job in hand waits while another job lies below in this region
+  (unless the one in hand runs out within a day).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2042,6 +2059,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The slips of check 51d: culls counted, visitors of their own town, scenes once a town, home and the found led home first (version 51) | `tests/check51d.test.ts` | you change who visits, how a cull counts, or what an evening or a found person offers |
 | Visitors who travel and are never in two places; typed words that do what taps do (version 51) | `tests/visit51.test.ts` | you change how a visitor comes or goes, or add a rule that reads what the player just did |
 | The storyteller: opt-in, off unchanged, spacing, no world writes, typed parity (version 51) | `tests/story51.test.ts` | you add a beat a system begins by itself, or change what the storyteller reads or lets |
+| The slips of check 51f: answers kept, lessons rested, tracks at an empty lair, news about a place, wares once a while, one stair for two jobs (version 51) | `tests/check51f.test.ts` | you change what a lineage run with the storyteller on is offered after a talk, at a lair, below ground or at night |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -119,3 +119,14 @@ The slips of check 51e:
 - With the storyteller on, tension now rises over a run's stretches and falls away after each peak, fights by the way
   come back now and then, visitors and scenes that help the destiny along aren't held back, and no one kind of visitor
   crowds the rest. `npm run story` also counts the stretch with no step toward the next road once a destiny is reached.
+
+### Check 51f: the storyteller run's slips (closes #263)
+
+- A scene or a trip's stop that was offered is answered: in the dark, and after midnight. No beast stops a trip in the dark.
+- A night at home counts only when slept, and home at night is offered only to someone tired enough to sleep.
+- The second tap never teaches a command used or taught in the last eight turns.
+- An escort's way isn't set aside for a creature fled from far off, and the home circuit doesn't pull away someone leading.
+- Someone on a long way to find you is waited for, and the wait says how far off they are.
+- At a cull's empty lair, the tracks of one of its kind nearby are followed before the lair is waited at.
+- "Ask about this place" is offered only where the answer would be news (#263), and a keeper's wares once in 30 turns.
+- The way up and home waits while another job below in the same region is gone down for.
