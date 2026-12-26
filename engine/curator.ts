@@ -230,6 +230,13 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   // (a step a system's line or a hook gave has a purpose of its own: pressing on keeps to it, below ground too)
   stepLed = !!stepLine && (mode === 'lines' || mode === 'hook' || mode === 'direct');
 }
+/** Check 51f: a step toward someone becomes calling on them only when they live in this town, where calling finds them
+ * (round check-story-ab6: "call on larallie" offered and refused, "You don't know anyone of that name", 25 times). */
+export const CALL_FOUND_V = 51;
+function callable(c: GameContext, who: string): boolean {
+  const [x, y, z] = c.pos(), st = z === 0 ? c.world.places.settlementAt(x, y)?.s : undefined, first = who.split(/[ ,]/)[0]!.toLowerCase();
+  return !!st && st.cells.some((k) => { const [cx, cy] = k.split(',').map(Number) as [number, number]; const a = c.world.room(cx, cy, 0).actor; return !!a?.person && a.name.toLowerCase().split(/[ ,]/)[0] === first; });
+}
 let stepWho: string | undefined;
 let stepLine: Line | null = null, stepAt: [number, number] | undefined, stepLed = false;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
@@ -240,7 +247,7 @@ export function pressOn(c: GameContext): void {
   // (phase 3: a step toward someone in this town is calling on them: the walk there and the word with them, in one tap)
   if (main && who && c.version >= MEET_V && main.opts?.[0] && /^go /.test(main.opts[0]) && c.world.room(...c.pos()).settlement) {
     const cmd = 'call on ' + who.split(/[ ,]/)[0]!.toLowerCase();
-    if (parsesNow(c, cmd) && !failed(c, cmd)) {
+    if (parsesNow(c, cmd) && !failed(c, cmd) && (c.version < CALL_FOUND_V || callable(c, who))) {
       const step = main.opts[0];
       main.opts = [cmd, ...main.opts.slice(1).filter((o) => o !== cmd)];
       if (typeof main.s === 'string') { const said = main.s.replace(new RegExp('(try:? )' + step + '\\b(?: \\([^)]*\\))?'), '$1' + cmd); main.s = said !== main.s ? said : main.s.replace(/\s*$/, '') + ' You could ' + cmd + '.'; }

@@ -1729,6 +1729,10 @@ Read it all before changing anything. When you learn something the next session 
   keeper's wares only once in `WARES_REST` turns (`waresLately`; `player.waresAt`).
 - **Two jobs on one stair**: the way up and home with a job in hand waits while another job lies below in this region
   (unless the one in hand runs out within a day).
+- **Calling on** someone is offered only for someone who lives in this town (`callable`, `CALL_FOUND_V` in engine/curator.ts);
+  renown offers only a need that could be taken on now (`takeableNeed`, `OPEN_NEED_V`); a scene begun with the one courted
+  is played out before courting comes first, and the next beat a scene shows is answered next turn (`pending.shown`).
+  `shownLast` returns a pending scene only while what it shows is still there (a trip's stop, an unfinished deck).
 
 ## Adventurers and watch mode (no new generator version)
 

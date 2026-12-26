@@ -16,23 +16,27 @@ import { LESSON_V } from '../engine/curator.js';
 import { BOTH_BELOW_V, FLED_NEAR_V, TRACK_V } from '../systems/quests.js';
 import { PLACE_NEWS_V } from '../systems/core.js';
 import { WARES_REST, WARES_REST_V } from '../systems/town.js';
+import { CALL_FOUND_V } from '../engine/curator.js';
+import { OPEN_NEED_V } from '../systems/destiny.js';
 
 interface Turn { n: number; cmd: string; at: string; out: string[] }
-let lineage: Promise<Turn[]> | undefined;
-const lineageRun = () => (lineage ??= (async () => {
-  const job = playtestPlan().find((j) => j.destiny === 'lineage')!;
-  const turns: Turn[] = [];
-  await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny: 'lineage', botSeed: job.botSeed, turns: 500, story: 'on',
+const runs: Record<string, Promise<Turn[]>> = {};
+const runOf = (destiny: string, story: 'on' | 'off', turns = 500) => (runs[destiny + story + turns] ??= (async () => {
+  const job = playtestPlan().find((j) => j.destiny === destiny)!;
+  const out: Turn[] = [];
+  await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny, botSeed: job.botSeed, turns, story,
     record: (t, input, r, g) => {
       const c = (g as { ctx?: { key(): string } })?.ctx;
-      turns.push({ n: t, cmd: input, at: c?.key() ?? '', out: r.messages.map(lineOf) });
+      out.push({ n: t, cmd: input, at: c?.key() ?? '', out: r.messages.map(lineOf) });
     } });
-  return turns;
+  return out;
 })());
+const lineageRun = () => runOf('lineage', 'on');
+const said = (run: Turn[], re: RegExp) => run.filter((t) => t.out.some((l) => re.test(l))).map((t) => t.n);
 
 describe('version 51: the slips of check 51f', () => {
   it('gates at the open version', () => {
-    for (const v of [SHOWN_V, FAR_WAIT_V, DARK_STOP_V, SLEPT_V, LESSON_V, BOTH_BELOW_V, FLED_NEAR_V, TRACK_V, PLACE_NEWS_V, WARES_REST_V]) expect(v).toBe(51);
+    for (const v of [SHOWN_V, FAR_WAIT_V, DARK_STOP_V, SLEPT_V, LESSON_V, BOTH_BELOW_V, FLED_NEAR_V, TRACK_V, PLACE_NEWS_V, WARES_REST_V, CALL_FOUND_V, OPEN_NEED_V]) expect(v).toBe(51);
   });
 
   it('a lineage run with the storyteller on refuses no answer it offered, and no sleep it offered', async () => {
@@ -68,5 +72,19 @@ describe('version 51: the slips of check 51f', () => {
     let flips = 0, most = 0;
     for (let i = 1; i < z.length; i++) { flips = z[i] !== z[i - 1] && run[i]!.at.split(',').slice(0, 2).join() === run[i - 1]!.at.split(',').slice(0, 2).join() ? flips + 1 : 0; most = Math.max(most, flips); }
     expect(most).toBeLessThan(4);
+  }, 600_000);
+
+  it('calls on only someone who lives in the town (power: "call on larallie" refused 25 times)', async () => {
+    for (const story of ['on', 'off'] as const) expect(said(await runOf('power', story), /know anyone of that name/)).toEqual([]);
+  }, 600_000);
+
+  it('offers renown no need someone else has taken (renown off: accept, accept, accept, 48 times)', async () => {
+    const run = await runOf('renown', 'off');
+    const refused = run.filter((t, i) => t.cmd === 'accept' && run[i - 1]?.cmd === 'accept');
+    expect(refused.map((t) => t.n)).toEqual([]);
+  }, 600_000);
+
+  it('answers the next beat of a scene begun with the one courted, and a visitor\'s scene (lineage off)', async () => {
+    expect(said(await runOf('lineage', 'off'), /nothing to choose/i)).toEqual([]);
   }, 600_000);
 });

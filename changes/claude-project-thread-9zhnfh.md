@@ -130,3 +130,5 @@ The slips of check 51e:
 - At a cull's empty lair, the tracks of one of its kind nearby are followed before the lair is waited at.
 - "Ask about this place" is offered only where the answer would be news (#263), and a keeper's wares once in 30 turns.
 - The way up and home waits while another job below in the same region is gone down for.
+- "Call on" is offered only for someone who lives in the town you are in; renown points only to a need you could take on
+  now, not one another has taken; a scene begun with the one you court is played out first.

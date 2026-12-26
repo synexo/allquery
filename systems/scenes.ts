@@ -214,7 +214,7 @@ function tick(c: GameContext): Line[] {
   if (c.version >= TRAVEL_VISIT_V) return comingTick(c);
   if (lastCmd(c) === 'wait' && c.version >= VISIT_V && on(c) && c.lightHere() !== 'dark' && !Object.values(s.inst ?? {}).some((I) => !I.done && I.at === c.key())) {
     const C = circuitOf(c), v = C ? visitorFor(c, C) : null;
-    if (v && (!led(c) || (c.version >= ONCE_TOWN_V && v.id.startsWith('collect:')))) { const p: Pending = { kind: 'deck', at: c.key(), who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; const id = started(c, p); const I = id ? s.inst?.[id] : undefined; if (id && I) { p.inst = id; s.pending = p; return deckLines(c, id, I); } }
+    if (v && (!led(c) || (c.version >= ONCE_TOWN_V && v.id.startsWith('collect:')))) { const p: Pending = { kind: 'deck', at: c.key(), who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; const id = started(c, p); const I = id ? s.inst?.[id] : undefined; if (id && I) { p.inst = id; s.pending = p; if (c.version >= SHOWN_V) p.shown = c.player.turn ?? 0; return deckLines(c, id, I); } }
   }
   return [];
 }
@@ -708,6 +708,7 @@ function comingTick(c: GameContext): Line[] {
     noteBeat(c, 'visit', 'release');
     const p: Pending = { kind: 'deck', at: c.key(), who: k.who, day: d, opts: [], inst: k.id };
     s.pending = p;
+    if (c.version >= SHOWN_V) p.shown = c.player.turn ?? 0;
     return deckLines(c, k.id, I);
   }
   if (!waited(c) || busy || c.lightHere() === 'dark' || z !== 0) return [];
@@ -782,7 +783,9 @@ function sceneHere(c: GameContext): Pending | null {
   const p = sceneHere0(c);
   if (!p || c.version < ONCE_TOWN_V || aimOf(c) !== 'lineage') return p;
   const co = courtedOf(c), w = co ? hh(c)?.wooed?.[co.id] : undefined;
-  return co && w && (p.who === co.id || p.other === co.id) && w.last !== today(c) && c.actorHere()?.id === co.id ? null : p;
+  // (check 51f: a scene with them already begun is played out first: its next answer was offered and then refused)
+  const begun = c.version >= SHOWN_V && p.kind === 'deck' && !!p.inst && (st(c).inst?.[p.inst]?.beat ?? 'a') !== 'a';
+  return co && w && !begun && (p.who === co.id || p.other === co.id) && w.last !== today(c) && c.actorHere()?.id === co.id ? null : p;
 }
 /** The storyteller's class for a deck's scene (engine/story.ts): a set piece or a dear way is the act's own, a setback or
  * the rival's doing builds, a visit lets go, the rest are choices. */
@@ -992,8 +995,12 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
  * shown at the courted one's door just before midnight, a trip's stop as dark comes on). Reads only. */
 export const SHOWN_V = 51;
 function shownLast(c: GameContext): Pending | null {
-  const p = st(c).pending;
-  return c.version >= SHOWN_V && p && p.at === c.key() && p.shown !== undefined && (c.player.turn ?? 0) - p.shown <= 1 ? p : null;
+  const s = st(c), p = s.pending;
+  if (!(c.version >= SHOWN_V && p && p.at === c.key() && p.shown !== undefined && (c.player.turn ?? 0) - p.shown <= 1)) return null;
+  // (only while what it shows is still there to answer: a trip's stop not yet met, a deck's scene not yet played out)
+  if (p.kind === 'trav') return s.trav && s.trav.at === p.at && !s.trav.done ? p : null;
+  if (p.kind === 'deck') return p.inst && (s.inst?.[p.inst] ? !s.inst[p.inst]!.done : p.inst.startsWith('new:')) ? p : null;
+  return p;
 }
 /** Plays the answer chosen. */
 function choose(c: GameContext, i: Intent): Line[] {
@@ -1003,7 +1010,14 @@ function choose(c: GameContext, i: Intent): Line[] {
   if (!p) return [{ t: 'text', s: 'There is nothing to choose here.' }];
   if (p.kind !== 'trav' || s.trav?.problem !== 'beast') (c.player.tally ??= {})['scene'] = ((c.player.tally ??= {})['scene'] ?? 0) + 1;
   if (p.kind === 'trav') return travChoose(c, s.trav!, word);
-  if (p.kind === 'deck') { const id = started(c, p); return id && s.inst?.[id] ? deckChoose(c, id, word) : [{ t: 'text', s: 'There is nothing to choose here.' }]; }
+  if (p.kind === 'deck') {
+    const id = started(c, p);
+    if (!id || !s.inst?.[id]) return [{ t: 'text', s: 'There is nothing to choose here.' }];
+    const out = deckChoose(c, id, word);
+    // (check 51f: the next beat it shows is answered next turn, as any scene shown is)
+    if (c.version >= SHOWN_V && !s.inst[id]?.done) { s.pending = { ...p, inst: id }; s.pending.shown = c.player.turn ?? 0; }
+    return out;
+  }
   if (!p.opts.includes(word)) return [{ t: 'suggest', s: phrase(c, 'scene.which', { list: p.opts.join(', ') }), opts: p.opts.map((o) => 'choose ' + o) }];
   const a = actorAt(c, p.who), who = a ? firstName(a.name) : 'them';
   const C = circuitOf(c), sp = hh(c)?.spouse, h = hh(c);

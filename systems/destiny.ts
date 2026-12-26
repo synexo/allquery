@@ -45,7 +45,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
-import { needOf, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue } from './quests.js';
+import { needOf, takeableNeed, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue } from './quests.js';
 import { roleHere } from './events.js';
 import { forSale, WALK_REACH, type TransportDef } from './transport.js';
 import { plan } from './craft.js';
@@ -1071,7 +1071,8 @@ function renownKinds(c: GameContext): Offer | null {
   const rm = c.world.room(...c.pos()), name = rm.settlement?.name;
   if (rm.settlement?.square && name && c.player.composedOn !== today(c) && !mine.has('compose') && !paintedHere(c, rm.key)) return { cmd: 'compose a song about ' + name, say: 'No one sings yet of you ' + KIND_WORDS.compose + '. You could try: compose a song about ' + name + '.' };
   const taken = new Set((c.player.quests ?? []).filter((q) => q.state === 'open').map((q) => q.actor));
-  const fresh = (a: Actor) => { const n = needOf(c, a); const f = n && !n.met && !n.failed ? DEED_FORMS[n.N.type]?.form ?? 'help' : null; return f && !kinds.has(f) && !mine.has(f) && !taken.has(a.id) ? f : null; };
+  // (check 51f: only a need that could be taken on now: one the rival has taken was asked of, refused and asked again)
+  const fresh = (a: Actor) => { const n = c.version >= OPEN_NEED_V ? takeableNeed(c, a) : needOf(c, a); const f = n && !n.met && !n.failed ? DEED_FORMS[n.N.type]?.form ?? 'help' : null; return f && !kinds.has(f) && !mine.has(f) && !taken.has(a.id) ? f : null; };
   const here = c.actorHere();
   if (here && fresh(here)) {
     if (c.version < COURT_TRUE_V) return null;
@@ -1083,6 +1084,9 @@ function renownKinds(c: GameContext): Offer | null {
   }
   return towardPerson(c, (a) => !!fresh(a), (a) => 'No one sings yet of you ' + (KIND_WORDS[fresh(a)!] ?? 'helping someone') + ': ' + cap(a.name.split(/[ ,]/)[0]!) + ' needs help.');
 }
+
+/** Check 51f: renown's offer is only someone whose need could be taken on now (`takeableNeed`). */
+export const OPEN_NEED_V = 51;
 
 // ------------------------------------------------------------------ version 44: artistry's road
 
