@@ -339,8 +339,12 @@ export function beset(c: GameContext): boolean {
 }
 /** Food that quenches thirst too, for when there is nothing to drink (version 37). */
 function juicy(c: GameContext): Thing | undefined {
-  return c.inventory().find((o) => !!c.world.kindDef(o.kind).nourish?.thirst && spare(c, o));
+  // (version 51, #355: never dry food, which feeds far more than it quenches: "the pale nutrient cube would quench you")
+  const wet = (n: { hunger?: number; thirst?: number }) => c.version < JUICY_V || (n.thirst ?? 0) * 3 >= (n.hunger ?? 0);
+  return c.inventory().find((o) => { const n = c.world.kindDef(o.kind).nourish; return !!n?.thirst && wet(n) && spare(c, o); });
 }
+/** Version 51 (#355): a food is offered for thirst only when it quenches at least a third as much as it feeds. */
+export const JUICY_V = 51;
 function waterWay(c: GameContext): Offer | null {
   const [x, y, z] = c.pos();
   if (z !== 0) return null;

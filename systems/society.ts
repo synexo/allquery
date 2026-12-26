@@ -853,6 +853,8 @@ function curfewTick(c: GameContext, h: ReturnType<typeof here>, moved = false): 
  * walk arrived, after the game itself had offered to wield the weapon). */
 function weaponLaw(c: GameContext, once: (what: string) => boolean): Line[] {
   const wid = c.player.equipped?.wield, o = wid ? c.thing(wid) : undefined;
+  // (version 51, #355: only a weapon still carried; one taken from you is not slung)
+  if (o && c.version >= CARRIED_V && !c.inventory().some((t) => t.id === o.id)) { delete c.player.equipped!.wield; return []; }
   if (!o || !c.world.kindDef(o.kind)?.weapon || !lawsHere(c).some((l) => l.act === 'bare-weapon')) return [];
   if (c.version < FINE_V) return once('weapon') ? breakLaw(c, 'bare-weapon', 'the weapon law') : [];
   // version 48 (#149): coming in from outside town, the weapon is slung again however often you come and go that day; a
@@ -1052,6 +1054,8 @@ earnHooks.push((c) => {
   return way && cmd && typeof way.s === 'string' ? { cmd, say: way.s } : null;
 });
 
+/** Version 51 (#355): the weapon law slings only a weapon still carried. */
+export const CARRIED_V = 51;
 /** Version 51 (#399): someone pointed to for work must be at work when the player could get there, `d` rooms off at
  * `WALK_ROOM_MIN` world minutes a room, not only now (round 30 walked to towns for work at dusk and found them asleep). */
 export const ARRIVE_WORK_V = 51, WALK_ROOM_MIN = 5;

@@ -241,6 +241,9 @@ function callable(c: GameContext, who: string): boolean {
   const [x, y, z] = c.pos(), st = z === 0 ? c.world.places.settlementAt(x, y)?.s : undefined, first = who.split(/[ ,]/)[0]!.toLowerCase();
   return !!st && st.cells.some((k) => { const [cx, cy] = k.split(',').map(Number) as [number, number]; const a = c.world.room(cx, cy, 0).actor; return !!a?.person && a.name.toLowerCase().split(/[ ,]/)[0] === first; });
 }
+/** Version 51 (#297): a lone step into a room with a trap's sign stays a step, said as going in on your guard. */
+export const GUARD_STEP_V = 51;
+const GUARDED = 'That way is the one you were warned of: you would go in on your guard.';
 let stepWho: string | undefined;
 let stepLine: Line | null = null, stepAt: [number, number] | undefined, stepLed = false;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
@@ -259,6 +262,15 @@ export function pressOn(c: GameContext): void {
     }
   }
   const m = main?.opts?.[0] && /^go (north|south|east|west|up|down)$/.exec(main.opts[0]);
+  // (version 51, #297: a step into a room the game just warned of is never pressed on blind: it stays the step, and its
+  // words say you would go in on your guard; round check-story-ab6 pressed on into a trap twice, a turn after its sign)
+  if (main && m && c.version >= GUARD_STEP_V) {
+    const to = c.world.exits(...c.pos())[m[1]!.charAt(0)]?.to?.join(',');
+    if (to && c.player.signs?.[to] && !c.player.traps?.[to]) {
+      if (typeof main.s === 'string' && !main.s.includes(GUARDED)) main.s = main.s.replace(/\s*$/, '') + ' ' + (phraseOf(c, 'onward.warned') ?? GUARDED);
+      return;
+    }
+  }
   if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on') && !(c.version >= DELVE_STEP_V && c.pos()[2] < 0)) return;
   // (the step itself and where it leads, kept for the tap: the turn that offered it can't be worked out again exactly)
   // (below ground, a step offered toward the way out keeps to it: the delve then goes up, not on to the next thing)
