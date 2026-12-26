@@ -22,6 +22,12 @@
       "options": [
         "The tracks of {it} go on {dir}. You could try: {cmd}."
       ]
+    },
+    {
+      "id": "bounty.any.51",
+      "options": [
+        "Kill it, or any {creature} near where it lairs, then come back here to collect what is owed."
+      ]
     }
   ]
 }

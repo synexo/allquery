@@ -1733,6 +1733,12 @@ Read it all before changing anything. When you learn something the next session 
   renown offers only a need that could be taken on now (`takeableNeed`, `OPEN_NEED_V`); a scene begun with the one courted
   is played out before courting comes first, and the next beat a scene shows is answered next turn (`pending.shown`).
   `shownLast` returns a pending scene only while what it shows is still there (a trip's stop, an unfinished deck).
+- **The scene shown last is answered**: `choose` reads `shownLast` before `sceneHere`, so a visitor who came over while a
+  door scene stood in the room gets their own answer. A rival's deck offers `boast` only while one could be told today.
+- **Waited for** (`stayHooks` in engine/next.ts, `STAY_HOOK_V`): while a system says the player is waited for where they
+  are (scenes.ts: someone on their way to the meet town), no journey that isn't kept is acceptable. A hook must only read.
+- **Tips that name no command**: a bounty's tip says to come back, not "type collect bounty" (a "type X" tip becomes a tap,
+  so never word a tip for a step that isn't open yet that way).
 
 ## Adventurers and watch mode (no new generator version)
 

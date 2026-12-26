@@ -108,6 +108,8 @@ export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | 
 /** Version 44 (round 17, #80): a bounty is met by any of the named kind killed near its lair (within twice a creature's
  * roam), on or after the bounty's week. Kills are kept on the player (`slain`), and the one that pays is used up. */
 export const QUARRY_V = 44, QUARRY_NEAR = 2 * ROAM_MAX;
+/** Check 51f: the bounty's tip names no command to type, so it isn't a tap to collect what isn't earned yet. */
+export const BOUNTY_TIP_V = 51;
 type Kill = [kind: string, x: number, y: number, day: number];
 type Slain = GameContext['player'] & { slain?: Kill[] };
 /** The kill that meets a bounty, as an index into `slain`, or -1. */
@@ -372,7 +374,7 @@ function bounties(c: GameContext): Line[] {
   if (killedFor(c, b)) out.push({ t: 'dim', s: 'You have already killed it. Type collect bounty.' });
   else if (!c.creatures.individuals(b.lair, b.creature, c.clock.now()).length) out.push({ t: 'dim', s: 'It seems someone has already dealt with it. There will be another next week.' });
   else {
-    out.push({ t: 'dim', s: c.version >= QUARRY_V ? fill(phraseOf(c, 'bounty.any') ?? 'Kill it, come back here and type collect bounty.', { creature: b.creature.word }) : 'Kill it, come back here and type collect bounty.' });
+    out.push({ t: 'dim', s: c.version >= QUARRY_V ? fill(phraseOf(c, c.version >= BOUNTY_TIP_V ? 'bounty.any.51' : 'bounty.any') ?? 'Kill it, come back here and type collect bounty.', { creature: b.creature.word }) : 'Kill it, come back here and type collect bounty.' });
     // version 36: what you were told is noted on you, so travel can take you to the lair and back again
     if (c.version >= HUNT_V) (c.player as Hunter).hunt = { s: s.id, week, lair: b.lair, word: b.creature.word, x: b.x, y: b.y, at: c.key(), who: a.name };
   }

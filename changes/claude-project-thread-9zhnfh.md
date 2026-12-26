@@ -132,3 +132,5 @@ The slips of check 51e:
 - The way up and home waits while another job below in the same region is gone down for.
 - "Call on" is offered only for someone who lives in the town you are in; renown points only to a need you could take on
   now, not one another has taken; a scene begun with the one you court is played out first.
+- The scene shown last is the one an answer goes to; a boast is offered only when a tale can be told today; a bounty's tip
+  isn't a tap to collect it before the kill; while someone is on their way to find you, no journey away is offered.

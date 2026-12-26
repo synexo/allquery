@@ -87,4 +87,12 @@ describe('version 51: the slips of check 51f', () => {
   it('answers the next beat of a scene begun with the one courted, and a visitor\'s scene (lineage off)', async () => {
     expect(said(await runOf('lineage', 'off'), /nothing to choose/i)).toEqual([]);
   }, 600_000);
+
+  it('answers the scene shown last, not another standing in the room (renown on: "Choose one: help, how, later")', async () => {
+    for (const [d, story] of [['renown', 'on'], ['lineage', 'off'], ['power', 'off']] as const) {
+      const run = await runOf(d, story);
+      expect(run.filter((t) => /^choose /.test(t.cmd) && t.out.some((l) => /^Suggest: Choose one:/.test(l))).map((t) => t.n)).toEqual([]);
+      expect(run.filter((t) => t.cmd === 'boast' && t.out.some((l) => /told one tale today/.test(l))).map((t) => t.n)).toEqual([]);
+    }
+  }, 600_000);
 });
