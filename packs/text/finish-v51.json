@@ -138,6 +138,180 @@
       "options": [
         "{who} of {from} is here with you, come to find you."
       ]
+    },
+    {
+      "id": "note.back",
+      "options": [
+        "strike back while you can"
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.mill.0",
+      "options": [
+        "You and {who} haul silt out of the race by the bucket until the water runs clear.",
+        "You dig beside {who} until the old race is open again from end to end."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.mill.1",
+      "options": [
+        "You take one end of the lever and {who} the other, and between you the stone moves a hand's width.",
+        "You and {who} wedge and lever and wedge again, until the millstone sits true."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.mill.2",
+      "options": [
+        "You hold each paddle steady while {who} pins it to the wheel.",
+        "You and {who} fit the last of the paddles and turn the wheel by hand to see it run."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.roof.0",
+      "options": [
+        "You climb up beside {who} and the two of you mark every hole with chalk.",
+        "You hold the ladder while {who} pulls the rotten boards away."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.roof.1",
+      "options": [
+        "You and {who} carry the long timbers up the ladder one at a time.",
+        "You take the heavy end of each timber, and {who} guides it into place."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.roof.2",
+      "options": [
+        "You hand up slates while {who} lays them, and the last row is on before dark.",
+        "You and {who} lay slates side by side until your knees ache, and the roof is closed."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.boat.0",
+      "options": [
+        "You and {who} weigh down the plans with stones and argue over the keel until it makes sense.",
+        "You help {who} chalk the shape of the hull out on the yard floor."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.boat.1",
+      "options": [
+        "You hold the rib in the bend while {who} pegs it, and this time it stays.",
+        "You and {who} steam the wood until it gives, and bend the next rib together."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.boat.2",
+      "options": [
+        "You and {who} tar the seams until your hands are black to the wrist.",
+        "You work along one side of the hull while {who} works along the other, pressing tarred rope into the seams."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.orchard.0",
+      "options": [
+        "You and {who} drive in stakes where each row of trees will go.",
+        "You walk the slope with {who}, and the two of you pick where the water runs."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.orchard.1",
+      "options": [
+        "You dig and {who} sets the young trees, a row of them before the light goes.",
+        "You and {who} take turns with the spade, and the holes go twice as fast."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.orchard.2",
+      "options": [
+        "You and {who} carry water up the slope to the young trees, two pails at a time.",
+        "You go round the young trees with {who}, staking the ones the wind has bent."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.school.0",
+      "options": [
+        "You go door to door with {who}, and three more families say they will send a child.",
+        "You and {who} talk to the families in the square, and the list of names grows."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.school.1",
+      "options": [
+        "You and {who} sweep out the room and set the benches in rows.",
+        "You help {who} hang a board on the wall for chalk and mend the stove."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.school.2",
+      "options": [
+        "You wait with {who} at the edge of town until the teacher comes up the road, tired and glad.",
+        "You and {who} get the room ready for the teacher, and they come before the day is out."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.debt.0",
+      "options": [
+        "You and {who} go through the sums line by line, and find a sum counted twice.",
+        "You sit with {who} until the sums come out, and the debt looks smaller written plainly."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.debt.1",
+      "options": [
+        "You count the coin with {who} into piles, and there is more paid than they feared.",
+        "You help {who} sort what they can spare from what they can't, and one more pile goes to paid."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.debt.2",
+      "options": [
+        "You go with {who} to pay the last of it, and they walk home lighter.",
+        "You stand beside {who} while they pay the last of it, and the one they owed shakes their hand."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.shop.0",
+      "options": [
+        "You and {who} clear the front room and measure where the counter will go.",
+        "You help {who} scrub the front room until it could be a shop."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.shop.1",
+      "options": [
+        "You and {who} put up the shelves along the wall, and they hold.",
+        "You hold each shelf level while {who} fixes it to the wall."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.shop.2",
+      "options": [
+        "You help {who} carry in the first stock and set it out where it can be seen.",
+        "You and {who} sit up over what to sell and what to ask for it."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.match.0",
+      "options": [
+        "You and {who} go through the families round about, and one name keeps coming up.",
+        "You help {who} write to a family in the next town, asking after their child."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.match.1",
+      "options": [
+        "You sit with {who} while the terms are talked over, and nobody leaves cross.",
+        "You carry a message for {who} to the other family, and bring back a kind answer."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.a.help.match.2",
+      "options": [
+        "You help {who} set out the benches and borrow more from the neighbours.",
+        "You and {who} string lanterns over the yard for the feast to come."
+      ]
     }
   ]
 }

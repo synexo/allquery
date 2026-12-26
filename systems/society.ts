@@ -18,6 +18,7 @@ import { lawlessHere } from '../engine/regionals.js';
 import { byOrder, historyText, ruleSentence, rulerNow, rulesHere } from './throne.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
+import { warnings } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { Actor } from '../engine/world.js';
 import { tierHooks } from '../engine/tiers.js';
@@ -987,7 +988,7 @@ function trapSigns(c: GameContext): Line[] {
   if (c.version >= SIGN2_V) {
     const said: Record<string, string> = { n: 'to the north', s: 'to the south', e: 'to the east', w: 'to the west', u: 'up above', d: 'down below' };
     const ph2 = c.registry.get<{ id: string; options: string[] }>('phrases', 'trap.sign2')?.options;
-    if (ph2) return [{ t: 'dim', s: pick(c.world.streamFor('trap', c.key(), 'sign'), ph2).replace('{dir}', list(ways.map((d) => said[d] ?? d))) }];
+    if (ph2) { const l: Line = { t: 'dim', s: pick(c.world.streamFor('trap', c.key(), 'sign'), ph2).replace('{dir}', list(ways.map((d) => said[d] ?? d))) }; warnings.add(l); return [l]; }
   }
   const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'trap.sign')?.options;
   return ph ? [{ t: 'dim', s: pick(c.world.streamFor('trap', c.key(), 'sign'), ph).replace('{dir}', list(ways)) }] : [];

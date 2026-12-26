@@ -74,6 +74,7 @@ export const ONCE_TOWN_V = 51, VISITS_51D = 3, VISIT_AGAIN_51D = 20;
 export const TRAVEL_VISIT_V = 51, VISIT_FAR_MIN = 90, STAY_MIN = 60, COMING_WAIT_MIN = 30, WAIT_MIN = 10;
 /** A wait is about WAIT_MIN minutes of waiting: someone on the way has come once the clock or the waits since they set out
  * cover the walk (a world whose clock stands still between commands still sees them come). */
+export const PASSED_V = 51;
 const arrived = (c: GameContext, k: { at: number; m: number; waits?: number }) => c.clock.now() >= k.at || (k.waits ?? 0) * WAIT_MIN >= k.m;
 const SITE_TYPES: Record<string, string> = { 'lost-animal': 'lost', 'lost-person': 'lost', escort: 'escort', recover: 'recover', retrieve: 'retrieve', repair: 'repair', cure: 'cure', cull: 'cull', smuggle: 'smuggle', deliver: 'deliver', fetch: 'any' };
 /** Days sooner for lineage's child from scenes, at most. */
@@ -665,7 +666,9 @@ function comingTick(c: GameContext): Line[] {
     const g = c.store.prop(I.at, 'guest') as { id: string; until: number } | undefined;
     if (I.done || !g || g.id !== I.who || now >= g.until) leave(c, I);
   }
-  const busy = Object.values(s.inst ?? {}).some((I) => !I.done && I.at === c.key());
+  // (a scene shown here this turn waits for its answer; one shown before and let pass with a wait is passed over, and
+  // keeps nobody away)
+  const busy = Object.values(s.inst ?? {}).some((I) => !I.done && I.at === c.key() && (c.version < PASSED_V || I.turn >= (c.player.turn ?? 0)));
   const k = s.coming;
   if (k) {
     // nobody found: they waited a while in the town, and have gone home
@@ -898,7 +901,9 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
     : D.role === 'costly' ? 'deck.costly.wait' : 'deck.' + D.id + '.' + I.beat + '.' + word + (ok ? '' : '.fail');
   // (check 51d: once there is a child, words that look forward to one have words of their own)
   const kid = c.version >= ONCE_TOWN_V && (hh(c)?.children ?? []).length > 0 && has(c, pid + '.kids');
-  out.push({ t: 'text', s: phrase(c, kid ? pid + '.kids' : pid, f, I.v) }, ...mid);
+  // (version 51: help with a want is told as that work, which the scene just named, in words that change from one time to the next)
+  const work = !kid && c.version >= PASSED_V && I.deck === 'beat.any.want' && word === 'help' && ok ? pid + '.' + wantKind(c, I.who) + '.' + (I.act ?? '0') : '';
+  out.push({ t: 'text', s: work && has(c, work) ? phrase(c, work, f, I.v + (c.player.turn ?? 0)) : phrase(c, kid ? pid + '.kids' : pid, f, I.v) }, ...mid);
   noteScene(c, id, word);
   // (a want's last stage helped through ends on what they offer for it; the stages before go on as before)
   const ends = opt.next === 'c' && I.deck === 'beat.any.want' && id.startsWith('want:') && wantStage(c, I.who) < STAGES && String(wantRound(c, I.who)) === id.split(':')[2];

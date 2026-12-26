@@ -41,7 +41,11 @@ export const EXACT_V = 50;
 /** Version 51 (Joseph: visitors really travel): a person on their way to see a player is `away` from home ({from, back},
  * world ms), and while with them is a `guest` of that room ({id, from, until}); both are world props, so everyone sees the
  * same: nobody is in two places. */
-export const GUEST_V = 51;
+/** Version 51: a warning a system gives (a trap's sign) is never left out as said lately, since the same words can
+ * warn of another room. A system adds such a line here. */
+export const WARN_V = 51;
+export const warnings = new WeakSet<Line>();
+export const GUEST_V = 51, AWAY_OFFER_V = 51;
 type Away = { from: number; back: number };
 export type Guest = { id: string; from: number; until: number };
 /** The person come to see a player who is in this room now, if any (version 51). */
@@ -714,6 +718,10 @@ export function createGame(save: Save, opts: GameOptions) {
     const who = actorIn(rm);
     const aged = who?.age === undefined ? 'a ' : who.age >= ELDER ? 'an old ' : who.age < 25 ? 'a young ' : 'a ';
     if (who) L.push({ t: 'npc', s: who.name + ', ' + aged + who.trait + ' ' + who.role + (who.home && rm.settlement ? ' of ' + rm.settlement.name : '') + ', is here.' });
+    else if (rm.actor && version >= GUEST_V && awayNow(store, rm.actor.id, clock.now())) {
+      // version 51: someone gone to find the player is said to be on their way, not out until another hour
+      L.push({ t: 'dim', s: 'Nobody is home. ' + personNow(ctx, rm.actor).name + ', the ' + rm.actor.role + ', has gone out to find you.' });
+    }
     else if (rm.actor) {
       // version 32: an empty house says when its keeper is in, so the player knows to come back
       const back = version >= QUIET_V ? (['dawn', 'day', 'dusk', 'night'] as const).find((p) => { const w = whereabouts(reg, rm.actor!.person, p); return w === 'home' || w === 'work'; }) : undefined;
@@ -732,7 +740,7 @@ export function createGame(save: Save, opts: GameOptions) {
       if (fixed.length && !brief) L.push({ t: 'text', s: 'Fixed in place here: ' + things(fixed) + '.' });
       for (const o of objs) if (o.container && isOpen(o)) { const c = contentsOf(o); if (c.length || full || version < ECHO_V) L.push({ t: 'dim', s: (version >= GRAVE_V && ownGrave(ctx, o) ? 'In your grave' : 'In the ' + o.name) + ': ' + (c.length ? things(c) : 'nothing') + '.' }); }
     }
-    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []).filter((l) => l.t !== 'dim' || typeof l.s !== 'string' || !hush(sys.id, l.s, full)));
+    if (version >= 3) for (const sys of opts.systems) L.push(...(sys.present?.(ctx) ?? []).filter((l) => l.t !== 'dim' || typeof l.s !== 'string' || (version >= WARN_V && warnings.has(l)) || !hush(sys.id, l.s, full)));
     for (const c of store.carvings(k)) L.push({ t: 'dim', s: 'Carved here: "' + c.text + '"' + (c.by === player.id ? ' (your carving)' : '') });
     const ex = W.exits(x, y, z);
     q('exits(room ' + k + ')');

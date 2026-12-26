@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1328 entries. [All kinds](README.md).
+Kind `phrases`: 1353 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -47,7 +47,7 @@ Kind `phrases`: 1328 entries. [All kinds](README.md).
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fines-v44.json` | v44 | 3 | Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving. |
-| `packs/text/finish-v51.json` | v51 | 22 | Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped. Visitors walk to the player and home again, taking the time the way takes. |
+| `packs/text/finish-v51.json` | v51 | 47 | Version 51 (check 51d): finishing what is started. A cull counts its kind killed near the lair and says what is left. Someone already met is not 'someone not yet met'. Words that look forward to a child have their own once a child is born. A quarrel says what it is the first time, and siding with or against your own spouse is felt at home. A job below ground the player won't be led to is said, not tapped. Visitors walk to the player and home again, taking the time the way takes. |
 | `packs/text/fit-job-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 3): a job is offered with the time it has left ({left}), and not offered when that is too little to get to its place and back. |
 | `packs/text/fit-v30.json` | v30 | 11 | Version 30: lines that hold only some of the time. A room's words drop a sentence that holds a phrase listed here when the place, the hour or the sky says otherwise, so a skylark doesn't sing at midnight and bees don't drone on the roofs of an empty heath. Also the night line for a sky with no stars showing, and the weathers that cover the sky. |
 | `packs/text/fit-v31.json` | v31 | 8 | Version 31: why a walk stops (a beast ahead, a town reached, the dark, someone met, or just a pause for bearings), words that can't hold where it is cold (warm air on a snowfield), and rain and storm as they fall over snow. |
@@ -383,6 +383,30 @@ Kind `phrases`: 1328 entries. [All kinds](README.md).
 | [deck.beat.any.favour.after.refuse](phrases.md#deck-beat-any-favour-after-refuse) |  | v51 |
 | [deck.beat.any.want.a.ask](phrases.md#deck-beat-any-want-a-ask) |  | v51 |
 | [deck.beat.any.want.a.help](phrases.md#deck-beat-any-want-a-help) |  | v51 |
+| [deck.beat.any.want.a.help.boat.0](phrases.md#deck-beat-any-want-a-help-boat-0) |  | v51 |
+| [deck.beat.any.want.a.help.boat.1](phrases.md#deck-beat-any-want-a-help-boat-1) |  | v51 |
+| [deck.beat.any.want.a.help.boat.2](phrases.md#deck-beat-any-want-a-help-boat-2) |  | v51 |
+| [deck.beat.any.want.a.help.debt.0](phrases.md#deck-beat-any-want-a-help-debt-0) |  | v51 |
+| [deck.beat.any.want.a.help.debt.1](phrases.md#deck-beat-any-want-a-help-debt-1) |  | v51 |
+| [deck.beat.any.want.a.help.debt.2](phrases.md#deck-beat-any-want-a-help-debt-2) |  | v51 |
+| [deck.beat.any.want.a.help.match.0](phrases.md#deck-beat-any-want-a-help-match-0) |  | v51 |
+| [deck.beat.any.want.a.help.match.1](phrases.md#deck-beat-any-want-a-help-match-1) |  | v51 |
+| [deck.beat.any.want.a.help.match.2](phrases.md#deck-beat-any-want-a-help-match-2) |  | v51 |
+| [deck.beat.any.want.a.help.mill.0](phrases.md#deck-beat-any-want-a-help-mill-0) |  | v51 |
+| [deck.beat.any.want.a.help.mill.1](phrases.md#deck-beat-any-want-a-help-mill-1) |  | v51 |
+| [deck.beat.any.want.a.help.mill.2](phrases.md#deck-beat-any-want-a-help-mill-2) |  | v51 |
+| [deck.beat.any.want.a.help.orchard.0](phrases.md#deck-beat-any-want-a-help-orchard-0) |  | v51 |
+| [deck.beat.any.want.a.help.orchard.1](phrases.md#deck-beat-any-want-a-help-orchard-1) |  | v51 |
+| [deck.beat.any.want.a.help.orchard.2](phrases.md#deck-beat-any-want-a-help-orchard-2) |  | v51 |
+| [deck.beat.any.want.a.help.roof.0](phrases.md#deck-beat-any-want-a-help-roof-0) |  | v51 |
+| [deck.beat.any.want.a.help.roof.1](phrases.md#deck-beat-any-want-a-help-roof-1) |  | v51 |
+| [deck.beat.any.want.a.help.roof.2](phrases.md#deck-beat-any-want-a-help-roof-2) |  | v51 |
+| [deck.beat.any.want.a.help.school.0](phrases.md#deck-beat-any-want-a-help-school-0) |  | v51 |
+| [deck.beat.any.want.a.help.school.1](phrases.md#deck-beat-any-want-a-help-school-1) |  | v51 |
+| [deck.beat.any.want.a.help.school.2](phrases.md#deck-beat-any-want-a-help-school-2) |  | v51 |
+| [deck.beat.any.want.a.help.shop.0](phrases.md#deck-beat-any-want-a-help-shop-0) |  | v51 |
+| [deck.beat.any.want.a.help.shop.1](phrases.md#deck-beat-any-want-a-help-shop-1) |  | v51 |
+| [deck.beat.any.want.a.help.shop.2](phrases.md#deck-beat-any-want-a-help-shop-2) |  | v51 |
 | [deck.beat.any.want.a.how](phrases.md#deck-beat-any-want-a-how) |  | v51 |
 | [deck.beat.any.want.a.later](phrases.md#deck-beat-any-want-a-later) |  | v51 |
 | [deck.beat.any.want.after.gift](phrases.md#deck-beat-any-want-after-gift) |  | v51 |
@@ -1147,6 +1171,7 @@ Kind `phrases`: 1328 entries. [All kinds](README.md).
 | [next.warned.wait](phrases.md#next-warned-wait) |  | v48 |
 | [next.work](phrases.md#next-work) |  | v47 |
 | [next.work.town](phrases.md#next-work-town) |  | v47 |
+| [note.back](phrases.md#note-back) |  | v51 |
 | [note.brace](phrases.md#note-brace) |  | v47 |
 | [note.dodge](phrases.md#note-dodge) |  | v47 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
@@ -3419,6 +3444,198 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: You put your back into it with {who} for an hour. It goes faster with two., You work beside {who} until the job is done for the day. They thank you twice.
+
+<a id="deck-beat-any-want-a-help-boat-0"></a>
+
+### deck.beat.any.want.a.help.boat.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} weigh down the plans with stones and argue over the keel until it makes sense., You help {who} chalk the shape of the hull out on the yard floor.
+
+<a id="deck-beat-any-want-a-help-boat-1"></a>
+
+### deck.beat.any.want.a.help.boat.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You hold the rib in the bend while {who} pegs it, and this time it stays., You and {who} steam the wood until it gives, and bend the next rib together.
+
+<a id="deck-beat-any-want-a-help-boat-2"></a>
+
+### deck.beat.any.want.a.help.boat.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} tar the seams until your hands are black to the wrist., You work along one side of the hull while {who} works along the other, pressing tarred rope into the seams.
+
+<a id="deck-beat-any-want-a-help-debt-0"></a>
+
+### deck.beat.any.want.a.help.debt.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} go through the sums line by line, and find a sum counted twice., You sit with {who} until the sums come out, and the debt looks smaller written plainly.
+
+<a id="deck-beat-any-want-a-help-debt-1"></a>
+
+### deck.beat.any.want.a.help.debt.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You count the coin with {who} into piles, and there is more paid than they feared., You help {who} sort what they can spare from what they can't, and one more pile goes to paid.
+
+<a id="deck-beat-any-want-a-help-debt-2"></a>
+
+### deck.beat.any.want.a.help.debt.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You go with {who} to pay the last of it, and they walk home lighter., You stand beside {who} while they pay the last of it, and the one they owed shakes their hand.
+
+<a id="deck-beat-any-want-a-help-match-0"></a>
+
+### deck.beat.any.want.a.help.match.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} go through the families round about, and one name keeps coming up., You help {who} write to a family in the next town, asking after their child.
+
+<a id="deck-beat-any-want-a-help-match-1"></a>
+
+### deck.beat.any.want.a.help.match.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You sit with {who} while the terms are talked over, and nobody leaves cross., You carry a message for {who} to the other family, and bring back a kind answer.
+
+<a id="deck-beat-any-want-a-help-match-2"></a>
+
+### deck.beat.any.want.a.help.match.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You help {who} set out the benches and borrow more from the neighbours., You and {who} string lanterns over the yard for the feast to come.
+
+<a id="deck-beat-any-want-a-help-mill-0"></a>
+
+### deck.beat.any.want.a.help.mill.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} haul silt out of the race by the bucket until the water runs clear., You dig beside {who} until the old race is open again from end to end.
+
+<a id="deck-beat-any-want-a-help-mill-1"></a>
+
+### deck.beat.any.want.a.help.mill.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You take one end of the lever and {who} the other, and between you the stone moves a hand's width., You and {who} wedge and lever and wedge again, until the millstone sits true.
+
+<a id="deck-beat-any-want-a-help-mill-2"></a>
+
+### deck.beat.any.want.a.help.mill.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You hold each paddle steady while {who} pins it to the wheel., You and {who} fit the last of the paddles and turn the wheel by hand to see it run.
+
+<a id="deck-beat-any-want-a-help-orchard-0"></a>
+
+### deck.beat.any.want.a.help.orchard.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} drive in stakes where each row of trees will go., You walk the slope with {who}, and the two of you pick where the water runs.
+
+<a id="deck-beat-any-want-a-help-orchard-1"></a>
+
+### deck.beat.any.want.a.help.orchard.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You dig and {who} sets the young trees, a row of them before the light goes., You and {who} take turns with the spade, and the holes go twice as fast.
+
+<a id="deck-beat-any-want-a-help-orchard-2"></a>
+
+### deck.beat.any.want.a.help.orchard.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} carry water up the slope to the young trees, two pails at a time., You go round the young trees with {who}, staking the ones the wind has bent.
+
+<a id="deck-beat-any-want-a-help-roof-0"></a>
+
+### deck.beat.any.want.a.help.roof.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You climb up beside {who} and the two of you mark every hole with chalk., You hold the ladder while {who} pulls the rotten boards away.
+
+<a id="deck-beat-any-want-a-help-roof-1"></a>
+
+### deck.beat.any.want.a.help.roof.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} carry the long timbers up the ladder one at a time., You take the heavy end of each timber, and {who} guides it into place.
+
+<a id="deck-beat-any-want-a-help-roof-2"></a>
+
+### deck.beat.any.want.a.help.roof.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You hand up slates while {who} lays them, and the last row is on before dark., You and {who} lay slates side by side until your knees ache, and the roof is closed.
+
+<a id="deck-beat-any-want-a-help-school-0"></a>
+
+### deck.beat.any.want.a.help.school.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You go door to door with {who}, and three more families say they will send a child., You and {who} talk to the families in the square, and the list of names grows.
+
+<a id="deck-beat-any-want-a-help-school-1"></a>
+
+### deck.beat.any.want.a.help.school.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} sweep out the room and set the benches in rows., You help {who} hang a board on the wall for chalk and mend the stove.
+
+<a id="deck-beat-any-want-a-help-school-2"></a>
+
+### deck.beat.any.want.a.help.school.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You wait with {who} at the edge of town until the teacher comes up the road, tired and glad., You and {who} get the room ready for the teacher, and they come before the day is out.
+
+<a id="deck-beat-any-want-a-help-shop-0"></a>
+
+### deck.beat.any.want.a.help.shop.0
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} clear the front room and measure where the counter will go., You help {who} scrub the front room until it could be a shop.
+
+<a id="deck-beat-any-want-a-help-shop-1"></a>
+
+### deck.beat.any.want.a.help.shop.1
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You and {who} put up the shelves along the wall, and they hold., You hold each shelf level while {who} fixes it to the wall.
+
+<a id="deck-beat-any-want-a-help-shop-2"></a>
+
+### deck.beat.any.want.a.help.shop.2
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: You help {who} carry in the first stock and set it out where it can be seen., You and {who} sit up over what to sell and what to ask for it.
 
 <a id="deck-beat-any-want-a-how"></a>
 
@@ -9531,6 +9748,14 @@ Since v47. Pack **core** (`packs/text/earn-v47.json`).
 Since v47. Pack **core** (`packs/text/earn-v47.json`).
 
 - **options**: There is work by the day in {town}, to the {dir}, and you haven't worked today. You could try: {cmd}.
+
+<a id="note-back"></a>
+
+### note.back
+
+Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
+
+- **options**: strike back while you can
 
 <a id="note-brace"></a>
 

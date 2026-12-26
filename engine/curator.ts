@@ -121,6 +121,7 @@ function noteAlt(c: GameContext, cmd: string): void {
 
 /** Curate the turn's taps (see the top of this file). `first` is the offer the turn's own suggestion was made from, when
  * `offerNext` made one. */
+export const STAY_TAP_V = 51;
 export function curate(c: GameContext, last: Intent | null, out: Line[], mode: Mode, first?: Offer | null): void {
   if (c.version < CURATE_V || !c.player.pos || c.player.ended) return;
   noteTaught(c);
@@ -191,7 +192,8 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     // (phase 3b: likewise beside something to do here, a second thing to do here comes before a walk away, when there is one)
     const here = !stay && c.version >= HERE_V ? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && !moves(o) && fits(o)) : undefined;
     // (check 51d: beside a way to go, another way to go is no second choice: something to do here, or a lesson)
-    const twoWays = c.version >= HERE_V && main.opts!.some((m) => moves({ cmd: m }));
+    // (version 51: beside waiting for someone on their way, a walk away is no second choice either: they would come to nobody)
+    const twoWays = c.version >= HERE_V && (main.opts!.some((m) => moves({ cmd: m })) || (c.version >= STAY_TAP_V && !!top.about?.startsWith('visit')));
     const alt = stay ?? here ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && fits(o) && !(twoWays && moves(o))) ?? (danger || twoWays ? undefined : alternatives().find((o) => goes(o) && fits(o)))
       ?? alternatives().find((o) => !ks.has(kindOf(o.cmd)) && lesser(o));
     // with no real second option, one that teaches a command fitting the moment (Joseph: an organic tutorial, whose

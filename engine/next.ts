@@ -19,7 +19,7 @@
  * the guide does.
  */
 import { realMsFor } from './clock.js';
-import { BRIEF_V, followHooks, walkHooks, wayFor, type GameContext } from './game.js';
+import { awayNow, AWAY_OFFER_V, BRIEF_V, followHooks, GUEST_V, walkHooks, wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
 import { an, cap, compass, fill, step } from './text.js';
@@ -637,7 +637,9 @@ export const SHUT_ALL_V = 49;
 export function acceptable(c: GameContext, o: Offer | null | undefined): o is Offer {
   return !!o && parses(c, o.cmd, !!o.note) && !(c.version >= SHUT_ALL_V && shutStep(c, o.cmd)) && (!!o.keep || (fresh(c, o.cmd) && !often(c, o.cmd))) && !stale(c, o.cmd) && !bounce(c, o.cmd) && !failed(c, o.cmd) && !halts(c, o.cmd) && !intoRound(c, o.cmd) && !(c.version >= DIRE_V && intoHazard(c, o.cmd))
     // version 44: nor a step into a fight you would likely lose, or back where you fled from (a fight's own offers say what they risk)
-    && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)));
+    && !(c.version >= ROUTE_V && !o.note && ((t) => !!t && unsafe(c, t))(stepInto(c, o.cmd)))
+    // version 51: nor a way to someone's door while they are out on their way to find the player
+    && !(c.version >= AWAY_OFFER_V && !!o.about?.startsWith('person:actor@') && awayNow(c.store, o.about.slice('person:'.length), c.clock.now()));
 }
 
 /** Version 44 (issue #67): in a town, beside the offer made, up to two more of other kinds (someone to talk to, work, a
@@ -863,6 +865,8 @@ function towardSomewhere(c: GameContext): Offer | null {
       const d = Math.abs(cx - x) + Math.abs(cy - y);
       // only someone who is in now
       if (!a?.person || d === 0 || (c.player.talked ?? []).includes(a.id) || !isIn(c.registry, a, c.phase(), rm.v, c.version)) continue;
+      // (version 51: someone gone out to find the player isn't at home to be walked to)
+      if (c.version >= GUEST_V && awayNow(c.store, a.id, c.clock.now())) continue;
       // (version 51, phase 3: in the middle game, in the home country, only someone a step is worth: one of its people, or
       // someone with work; a stranger met for a hello was a walk round every square)
       if (c.version >= DWELL_V && middle(c) && meetHooks.some((h) => !h(c, a))) continue;

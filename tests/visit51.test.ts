@@ -86,3 +86,36 @@ describe('version 51: visitors who travel, and typed play', () => {
     expect(waited(c)).toBe(false);
   });
 });
+
+/** The five slips of check 51e, read from a whole run as a player sees it: each turn's words and taps. */
+describe('version 51: the slips of check 51e', () => {
+  it('visitors come after a scene let pass, nobody is called on while on their way, fights strike back, traps warn, help is told', async () => {
+    const traps = (coreRegistry().all('traps') as unknown as { sprung: string }[]).map((t) => t.sprung);
+    const job = playtestPlan().find((j) => j.destiny === 'lineage')!;
+    const turns: { cmd: string; out: string[]; opts: string[] }[] = [];
+    await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny: 'lineage', botSeed: job.botSeed, turns: 500,
+      record: (_t, input, r) => {
+        const out = r.messages.flatMap((m) => (m.kind === 'text' ? [m.text] : []));
+        const opts = r.messages.flatMap((m) => (m.kind === 'text' ? m.options ?? [] : []));
+        turns.push({ cmd: input, out, opts });
+      } });
+    // 1. a wait where someone may come ends in someone coming (or a scene): never four in a row with nothing
+    let still = 0, most = 0;
+    for (const t of turns) { if (t.cmd === 'wait' && t.out.every((s) => /^Time passes\.|^You could try: wait|^Suggest|could: /.test(s) || /may come|come looking|wait a while/.test(s))) { still++; most = Math.max(most, still); } else still = 0; }
+    expect(most).toBeLessThan(4);
+    // 2. nobody on their way to the player is walked to at home
+    for (let i = 0; i + 1 < turns.length; i++) {
+      const m = /^(\w+) hears you are about|reaches (\w+) in/.exec(turns[i]!.out.join(' ')) ?? / reaches (\w+) in /.exec(turns[i]!.out.join(' '));
+      const who = m?.[1] ?? m?.[2];
+      if (who) expect(turns[i]!.opts, 'turn ' + (i + 1)).not.toContain('call on ' + who.toLowerCase());
+    }
+    // 3. never dodging or bracing twice running
+    for (let i = 1; i < turns.length; i++) expect(/^(?:dodge|brace)$/.test(turns[i]!.cmd) && /^(?:dodge|brace)$/.test(turns[i - 1]!.cmd), 'turn ' + (i + 1)).toBe(false);
+    // 4. a trap that goes off was warned of in the last few turns
+    for (let i = 0; i < turns.length; i++) if (turns[i]!.out.some((s) => traps.includes(s))) expect(turns.slice(Math.max(0, i - 3), i + 1).some((t) => t.out.some((s) => /^Careful/.test(s))), 'turn ' + (i + 1)).toBe(true);
+    // 5. help with a want is told as that work, in words that change
+    const helps = turns.filter((t, i) => t.cmd === 'choose help' && i > 0).map((t) => t.out[0] ?? '');
+    expect(helps.length).toBeGreaterThan(10);
+    expect(new Set(helps).size).toBeGreaterThan(helps.length * 0.6);
+  }, 300_000);
+});
