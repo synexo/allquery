@@ -9,8 +9,8 @@ import type { GameContext } from '../engine/game.js';
 import { foeSoon, noteTalked, SOON_V, TALKED_V } from '../engine/next.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { worldMinutes } from '../engine/clock.js';
-import { DRY_V, OWN_WAY_V, riding } from '../systems/transport.js';
-import { anchorHooks, keptLast, KEPT_LAST_V, CURE_REACH_V, farFromAnchor, FREED_V, needOf, SHORT_JOB, SHORT_JOB_V, WELL_V } from '../systems/quests.js';
+import { DRY_V, OWN_WAY_V, ROUND_NAME_V, riding, roundName } from '../systems/transport.js';
+import { anchorHooks, jobParked, SIZED_PARK_V, keptLast, KEPT_LAST_V, CURE_REACH_V, farFromAnchor, FREED_V, needOf, SHORT_JOB, SHORT_JOB_V, WELL_V } from '../systems/quests.js';
 import { ARRIVE_WORK_V, personIll } from '../systems/society.js';
 import { earnHooks } from '../engine/next.js';
 import { GUARD_STEP_V, stake } from '../engine/curator.js';
@@ -21,7 +21,7 @@ import { CRAFT_MW_V } from '../systems/craft.js';
 import { JUICY_V } from '../systems/survival.js';
 import { bountyOf, huntNow, QUARRY_TAP_V, type BountyDef } from '../systems/earn.js';
 import type { Settlement } from '../engine/places.js';
-import { canTrade, closingSoon, SHUT_SOON_V, shopOf } from '../systems/town.js';
+import { canTrade, closingSoon, neededHooks, NEEDED_V, SHUT_SOON_V, shopOf } from '../systems/town.js';
 import { WORLD_EPOCH_MS, realMsFor as msFor } from '../engine/clock.js';
 import { localCurrency, playerAccount } from '../engine/economy.js';
 import { ensureLife } from '../engine/life.js';
@@ -38,7 +38,7 @@ const ctxOf = (g: unknown) => (g as { ctx: GameContext }).ctx;
 const xyz = (k: string) => k.split(',').map(Number) as [number, number, number];
 
 describe('version 51: the bug pass', () => {
-  it('gates at the open version', () => { for (const v of [TALKED_V, DRY_V, OWN_WAY_V, FREED_V, SOON_V, CROSS_V, CURE_REACH_V, WELL_V, SHUT_SOON_V, ARRIVE_WORK_V, SHORT_JOB_V, QUARRY_TAP_V, CRAFT_MW_V, KEPT_LAST_V, JUICY_V, GUARD_STEP_V]) expect(v).toBe(51); });
+  it('gates at the open version', () => { for (const v of [TALKED_V, DRY_V, OWN_WAY_V, FREED_V, SOON_V, CROSS_V, CURE_REACH_V, WELL_V, SHUT_SOON_V, ARRIVE_WORK_V, SHORT_JOB_V, QUARRY_TAP_V, CRAFT_MW_V, KEPT_LAST_V, JUICY_V, GUARD_STEP_V, ROUND_NAME_V, NEEDED_V, SIZED_PARK_V]) expect(v).toBe(51); });
 
   it('everyone talked to is remembered, not only the last forty (#398)', () => {
     const fake = (version: number) => {
@@ -428,4 +428,42 @@ describe('version 51: the bug pass', () => {
     expect(guarded.length).toBeGreaterThan(0);
     for (const o of guarded) { expect(o[0]).toMatch(/^go /); expect(o).not.toContain('press on'); }
   }, 300_000);
+
+  it('a way round names the place in full, not by a stray word of it (#412)', () => {
+    expect(roundName('Sawfa\'s trouble')).toBe('sawfa\'s trouble');
+    expect(roundName('Riatan\'s home')).toBe('riatan\'s home');
+    expect(roundName('the stone well of Dunewyn Barrens')).toBe('the stone well of dunewyn barrens');
+    // (a name with a way to go in it keeps to one word, so the tap is never read as a step)
+    expect(roundName('the cave north of Lirn')).toBe('lirn');
+  });
+
+  it('a ware that would meet a job still to be found is named for it (#413)', () => {
+    const { game } = newGame('needed-51');
+    play(game, ['look', 'hints off']);
+    const c = ctxOf(game);
+    (game.player.quests ??= []).push({ id: 'test-repair', need: 'repair-machine', actor: 'actor@0,0,0', actorName: 'Rilall, the engineer', home: '0,0,0', epoch: 0, type: 'repair', state: 'open', until: c.clock.now() + realMsFor(24 * 60) } as never);
+    const said = (o: { kind: string; tags: string[] }) => neededHooks.map((h) => h(c, o)).find(Boolean);
+    expect(said({ kind: 'brass cog', tags: ['metal', 'small'] })).toMatch(/^Rilall's /);
+    expect(said({ kind: 'bread', tags: ['food'] })).toBeUndefined();
+  });
+
+  it('a cull whose quarry is sized up as one that would surely kill you is set aside (#308)', () => {
+    const { game } = newGame('soon-51');
+    play(game, ['look', 'hints off']);
+    const c = ctxOf(game), [sx, sy] = c.world.start();
+    let done = false;
+    for (let x = sx - 25; x <= sx + 25 && !done; x++) for (let y = sy - 25; y <= sy + 25 && !done; y++) {
+      if (!c.world.room(x, y, 0).exists || c.world.room(x, y, 0).settlement) continue;
+      const k = c.creatures.creaturesAt(x, y, 0, c.clock.now()).find((t) => t.def.behaviour === 'predator' || t.def.behaviour === 'territorial');
+      if (!k) continue;
+      const lair = (x + 2) + ',' + y + ',0';
+      (game.player.quests ??= []).push({ id: 'test-cull', need: 'x', actor: 'actor@0,0,0', actorName: 'Testa', home: '0,0,0', epoch: 0, type: 'cull', state: 'open', creature: k.def.id, target: lair, targetName: 'Testa|lair', until: c.clock.now() + realMsFor(3 * 24 * 60) } as never);
+      game.player.pos = [x, y, 0]; game.player.seen[x + ',' + y + ',0'] = 1;
+      ensureLife(c).hp = 1;
+      game.command('look');
+      expect(jobParked(c, lair)).toBe(true);
+      done = true;
+    }
+    expect(done).toBe(true);
+  });
 });
