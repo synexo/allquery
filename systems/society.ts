@@ -30,7 +30,7 @@ import { budget } from '../engine/travellers.js';
 import { ensureLife, hurt, journalAdd, stats, REVIVE_V } from '../engine/life.js';
 import { check, practise, selfTags, skillLevel, NEED_MAX } from '../engine/body.js';
 import { worldDay, SEASON_DAYS } from '../engine/calendar.js';
-import { realMsFor } from '../engine/clock.js';
+import { phaseOf, realMsFor, worldHour } from '../engine/clock.js';
 import { draw, pick, stream } from '../engine/streams.js';
 import { cap, compass, distWord, fill, list, step, theWord } from '../engine/text.js';
 import { wayOn, WAY_ON_V } from '../engine/guide.js';
@@ -1052,6 +1052,14 @@ earnHooks.push((c) => {
   return way && cmd && typeof way.s === 'string' ? { cmd, say: way.s } : null;
 });
 
+/** Version 51 (#399): someone pointed to for work must be at work when the player could get there, `d` rooms off at
+ * `WALK_ROOM_MIN` world minutes a room, not only now (round 30 walked to towns for work at dusk and found them asleep). */
+export const ARRIVE_WORK_V = 51, WALK_ROOM_MIN = 5;
+export function atWorkBy(c: GameContext, person: string, d: number): boolean {
+  const now = c.clock.now();
+  if (whereabouts(c.registry, person, c.version >= ARRIVE_WORK_V ? phaseOf(worldHour(now)) : c.phase()) !== 'work') return false;
+  return c.version < ARRIVE_WORK_V || whereabouts(c.registry, person, phaseOf(worldHour(now + realMsFor(d * WALK_ROOM_MIN)))) === 'work';
+}
 /** Version 47: out in the open, not worked today, the nearest town you know where someone hires by the day and is at work
  * now, within a walk: a journey there before a sight. */
 earnHooks.push((c) => {
@@ -1065,7 +1073,7 @@ earnHooks.push((c) => {
     const hires = st?.cells.some((cell) => {
       const [cx, cy] = cell.split(',').map(Number) as [number, number];
       const a = c.world.room(cx, cy, 0).actor;
-      return !!a?.person && jobs.some((j) => j.people.includes(a.person!)) && whereabouts(c.registry, a.person, c.phase()) === 'work';
+      return !!a?.person && jobs.some((j) => j.people.includes(a.person!)) && atWorkBy(c, a.person, e.d);
     });
     if (!hires) continue;
     const cmd = 'travel to ' + e.name.toLowerCase();

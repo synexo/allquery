@@ -56,10 +56,14 @@ const NEVER = /^(?:abandon|destiny|attack|shoot|steal|quit|reset|wish|demolish|a
 
 const hurt = (c: GameContext) => { const b = c.player.body; return !!b && b.hp * 3 < limits(c).hp * 2; };
 
+/** Version 51 (#403, as QUARRY_TAP_V in systems/earn.ts): the bounty's quarry here ranks as work in hand. */
+const BOUNTY_TAP_V = 51;
 /** What a tap risks or brings, as a rank: higher first. Read only. */
 export function stake(c: GameContext, o: Offer): number {
   const cmd = o.cmd, v = cmd.split(' ')[0]!, keep = o.keep ? 10 : 0;
   if (o.soon !== undefined) return 100;
+  // (version 51, #403: the bounty's own quarry here is a job's work, not a hunt by the way)
+  if (/^attack\b/.test(cmd) && o.about === 'bounty' && c.version >= BOUNTY_TAP_V) return 80 + keep;
   if (/^(?:attack|dodge|brace)\b/.test(cmd)) return foeHere(c) ? 95 : 40;
   if (v === 'flee') return 90;
   if (DOING.has(v)) return 80 + keep;

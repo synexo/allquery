@@ -44,7 +44,7 @@ import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
-import { hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
+import { ARRIVE_WORK_V, atWorkBy, hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
 import { needOf, takeableNeed, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue } from './quests.js';
 import { roleHere } from './events.js';
 import { forSale, WALK_REACH, type TransportDef } from './transport.js';
@@ -541,13 +541,14 @@ function tradeTown(c: GameContext, skills: string[], why: (name: string) => stri
   const [x, y, z] = c.pos();
   if (z !== 0 || worked(c)) return null;
   // (only rooms of the town's own region, which seeing the town has already drawn)
-  const gives = (st: import('../engine/places.js').Settlement, sx: number, sy: number) => {
+  // (version 51, #399: away from here, only where they will be at work when the player gets there)
+  const gives = (st: import('../engine/places.js').Settlement, sx: number, sy: number, d = -1) => {
     const reg = c.world.regionCoords(sx, sy).join(',');
     return st.cells.some((cell) => {
       const [cx, cy] = cell.split(',').map(Number) as [number, number];
       if (c.world.regionCoords(cx, cy).join(',') !== reg) return false;
-      const J = jobOf(c, c.world.room(cx, cy, 0).actor);
-      return !!J && skills.includes(J.skill);
+      const a = c.world.room(cx, cy, 0).actor, J = jobOf(c, a);
+      return !!J && skills.includes(J.skill) && (d < 0 || c.version < ARRIVE_WORK_V || !!a?.person && atWorkBy(c, a.person, d));
     });
   };
   // in a town where the trade's work is given (whether or not today), nowhere else is offered
@@ -557,7 +558,7 @@ function tradeTown(c: GameContext, skills: string[], why: (name: string) => stri
   for (const p of c.world.places.near(x, y, 1)) {
     if (p.type !== 'settlement' || p.d <= 0 || p.d > 24 || (best && p.d >= best.d) || !(c.player.known?.[p.id] || c.player.seen[p.x + ',' + p.y + ',0'])) continue;
     const st = c.world.places.settlementAt(p.x, p.y)?.s;
-    if (st && st.id !== here?.id && gives(st, p.x, p.y)) best = p;
+    if (st && st.id !== here?.id && gives(st, p.x, p.y, p.d)) best = p;
   }
   return best ? offerToward(c, best, why(best.name)) : null;
 }
@@ -751,6 +752,9 @@ function courtedTown(c: GameContext): { name: string; at: string } | null {
   if (c.version < LEGS_V || !h || h.spouse) return null;
   const fav = Object.entries(h.wooed ?? {}).sort((x, y) => y[1].days - x[1].days)[0];
   if (!fav?.[1].at) return null;
+  // version 51 (#409): on a day already spent with them, their town is no aim to go on toward (unless they would say yes)
+  // (as toCourted: only with a home country of towns, where the one courted comes to the player instead)
+  if (c.version >= COURT_CALL_V && !!(c.player as { circuit?: unknown }).circuit && fav[1].last === today(c) && !(fav[1].days >= WOO_DAYS && regard(c, fav[0]) >= MARRY_OPINION)) return null;
   const [x, y] = fav[1].at.split(',').map(Number) as [number, number];
   const st = c.world.places.settlementAt(x, y)?.s;
   return st ? { name: st.name, at: fav[1].at } : null;

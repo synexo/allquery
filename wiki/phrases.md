@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1387 entries. [All kinds](README.md).
+Kind `phrases`: 1388 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,7 +16,7 @@ Kind `phrases`: 1387 entries. [All kinds](README.md).
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
-| `packs/text/bugpass-v51.json` | v51 | 3 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), and a keeper about to shut says so (\#412). |
+| `packs/text/bugpass-v51.json` | v51 | 4 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), and the bounty's quarry here is the offer (\#403). |
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -306,6 +306,7 @@ Kind `phrases`: 1387 entries. [All kinds](README.md).
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [bounty.any.51](phrases.md#bounty-any-51) |  | v51 |
+| [bounty.here](phrases.md#bounty-here) |  | v51 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [canvass.again](phrases.md#canvass-again) |  | v51 |
 | [canvass.done](phrases.md#canvass-done) |  | v51 |
@@ -2841,6 +2842,14 @@ Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
 
 - **options**: Kill it, or any {creature} near where it lairs, then come back here to collect what is owed.
+
+<a id="bounty-here"></a>
+
+### bounty.here
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: This {it} would meet the bounty. You could try: {cmd}.
 
 <a id="brace-ready"></a>
 

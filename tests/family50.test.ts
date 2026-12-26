@@ -23,9 +23,9 @@ function wed(C: GameContext, a: Actor, at: string) {
 }
 
 /** A game in a start town with lineage chosen, and someone near with a need. */
-function nearNeed() {
+function nearNeed(fixedVersion?: number) {
   for (let i = 0; i < 30; i++) {
-    const { game } = newGame('family50-' + i, { startInTown: true });
+    const { game } = newGame('family50-' + i, { startInTown: true, ...(fixedVersion ? { fixedVersion } : {}) });
     play(game, ['hints off', 'look', 'destiny lineage']);
     const C = ctx(game), [x, y] = C.pos();
     for (let dx = -8; dx <= 8; dx++) for (let dy = -8; dy <= 8; dy++) {
@@ -44,7 +44,8 @@ describe('version 50: lineage after the wedding keeps near home', () => {
   });
 
   it('a job far from home says so and offers no accept; near home it is taken on as before', () => {
-    const { game, C, a, at } = nearNeed();
+    // (at version 50: from 51, #410, a job a short walk from where the player stands is offered even far from home)
+    const { game, C, a, at } = nearNeed(50);
     const spouse = a;
     const [x, y] = at.split(',').map(Number) as [number, number];
     // home far off: the job here lies far from it

@@ -43,10 +43,10 @@ import { ensureLife, journalAdd, limits } from '../engine/life.js';
 import { recordDeed } from '../engine/rumours.js';
 import { routeStep } from '../engine/route.js';
 import { an, compass, distWord, fill, theWord, things } from '../engine/text.js';
-import { killHooks, odds, shareHooks } from './combat.js';
+import { killHooks, odds, oddsNote, shareHooks } from './combat.js';
 import { findHooks } from './core.js';
 import { cashHooks, wantHooks, shopOf, stock, tenderFor } from './town.js';
-import { backWay, call, dangerHooks, dire, DIRE_V, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
+import { backWay, call, dangerHooks, dire, DIRE_V, nextHooks, offerToward, readyHooks, spare, TIDY_V, type Offer } from '../engine/next.js';
 import { cures, finesOwed, playerIllness } from './society.js';
 import { owedHooks, timeLeft } from './quests.js';
 import { NEED_MAX } from '../engine/body.js';
@@ -340,6 +340,21 @@ walkHooks.push((c) => {
   // that "would surely kill you", and its step flipped west and east)
   const k = c.version >= QUARRY_FAIR_V ? n.alive.find((k) => (odds(c, k) ?? 1) >= 0.3) : n.alive[0];
   return k ? [{ name: 'the ' + n.h.word, at: k.at }] : [];
+});
+
+/** Version 51 (#403): beside a beast that would meet the bounty (of its kind, near its lair), in a fight you should win,
+ * the attack is the offer, said as the bounty's (round 30 stood beside the boar with 'travel to laehen' as the tap). */
+export const QUARRY_TAP_V = 51, QUARRY_WIN = 0.6;
+nextHooks.unshift((c) => {
+  if (c.version < QUARRY_TAP_V) return null;
+  const n = huntNow(c);
+  if (!n || n.paid || n.killed) return null;
+  const k = c.creatures.creaturesAt(...c.pos(), c.clock.now()).find((x) => x.def.id === n.b.creature.id && !c.store.prop(x.id, 'dead')
+    && Math.max(Math.abs(c.pos()[0] - n.b.x), Math.abs(c.pos()[1] - n.b.y)) <= QUARRY_NEAR);
+  const w = k ? odds(c, k) : null;
+  if (!k || w === null || w < QUARRY_WIN) return null;
+  const cmd = 'attack ' + k.def.word;
+  return { cmd, about: 'bounty', keep: true, note: oddsNote(c, w), say: fill(phraseOf(c, 'bounty.here') ?? 'This {it} would meet the bounty. You could try: {cmd}.', { it: k.def.word, cmd: cmd + ' (' + oddsNote(c, w) + ')' }) };
 });
 
 /** The person here who posts bounties, their kind of bounty and their settlement. */

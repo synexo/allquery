@@ -546,6 +546,8 @@ function audience(c: GameContext, i: Intent): Line[] {
     { t: 'suggest', s: 'You could try: grant the petition, or refuse the petition.', opts: ['grant the petition', 'refuse the petition'] }];
 }
 
+/** Version 51 (#352): petitioners call a ruler back to the hall only from within HALL_REACH rooms of it. */
+export const HALL_NEAR_V = 51, HALL_REACH = 24;
 // a ruler's day: to court for a crowning or to stand again before the term ends, and at court, to hold it
 function rulersDay(c: GameContext): Offer | null {
   if (c.version < RULE_V) return null;
@@ -560,7 +562,16 @@ function rulersDay(c: GameContext): Offer | null {
   if (p.crown) return toOwnCourt(c, g.R, phrase(c, 'rule.await', { realm: g.R.name }));
   if (here && p.courtDay !== today(c)) return { cmd: 'hold court', keep: true, say: phrase(c, 'rule.offer', { realm: g.R.name }) + ' You could try: hold court.' };
   // version 46: away from court by day, with the day's court not yet held, the way back to hear the petitioners
-  if (c.version >= REIGN_V && !here && p.courtDay !== today(c) && c.phase() !== 'night') return toOwnCourt(c, g.R, phrase(c, 'rule.offer', { realm: g.R.name }));
+  // version 51 (#352): only from within a day's journey, and not while a job is about to run out (round 29 called a
+  // ruler 60 rooms back to the hall fourteen times, between jobs with a day left)
+  if (c.version >= REIGN_V && !here && p.courtDay !== today(c) && c.phase() !== 'night') {
+    if (c.version >= HALL_NEAR_V) {
+      const spot = courtSpot(c, g.R), [x, y] = c.pos();
+      if (Math.max(Math.abs(spot.x - x), Math.abs(spot.y - y)) > HALL_REACH) return null;
+      if ((c.player.quests ?? []).some((q) => q.state === 'open' && (q.warned || q.until - c.clock.now() <= realMsFor(24 * 60)))) return null;
+    }
+    return toOwnCourt(c, g.R, phrase(c, 'rule.offer', { realm: g.R.name }));
+  }
   return null;
 }
 nextHooks.push((c) => (c.version >= REIGN_V ? null : rulersDay(c)));
