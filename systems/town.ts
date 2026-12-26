@@ -16,6 +16,7 @@
 import type { System, Line } from '../engine/systems.js';
 import { EXACT_V, type GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
+import { phaseOf, realMsFor, worldHour } from '../engine/clock.js';
 import type { BundleDef, GenreDef, KindDef, ShopDef, SkillDef } from '../engine/types.js';
 import type { Actor, Thing } from '../engine/world.js';
 import { ensureLife, journalAdd, phraseOf, vowed } from '../engine/life.js';
@@ -163,6 +164,15 @@ export function canTrade(c: GameContext, a: Actor | null): boolean {
   const [x, y] = c.pos(), R = c.world.society.realmOf(...c.world.regionCoords(x, y));
   return !(c.world.regionOf(x, y).v >= 4 && finesOwed(c, R.faction) > 0);
 }
+/** Version 51 (#412): a keeper whose shop shuts within SHUT_SOON_MIN world minutes (the next phase of the day sends them
+ * home) isn't offered as a tap to trade with, since the tap would come after it shuts. Reads only. */
+export const SHUT_SOON_V = 51, SHUT_SOON_MIN = 20;
+export function closingSoon(c: GameContext, a: Actor | null): boolean {
+  if (c.version < SHUT_SOON_V || !a?.person) return false;
+  return whereabouts(c.registry, a.person, phaseOf(worldHour(c.clock.now() + realMsFor(SHUT_SOON_MIN)))) !== 'work';
+}
+/** Whether to offer trade with this keeper as a tap: they would trade now, and aren't about to shut. Reads only. */
+export const tradeOffered = (c: GameContext, a: Actor | null) => canTrade(c, a) && !closingSoon(c, a);
 /** Version 46: why someone won't deal with the player: their own feeling, or word of the player's deeds. */
 function wontDeal(c: GameContext, a: Actor): string {
   if (c.version < TRADE_V) return a.name + ' won\'t deal with you.';
@@ -226,7 +236,10 @@ function wares(c: GameContext): Line[] {
   for (const o of offers) out.push({ t: 'text', s: cap(o.name) + ': ' + money(o.price, cur) + '.' });
   out.push({ t: 'dim', s: a.name + ' buys ' + list(S.buys) + ' things. Type buy or sell and the name.' });
   // version 31: the cheapest few as taps
-  if (c.version >= MERCHANT_V && offers.length) {
+  // version 51 (#412): about to shut, the wares are said but not offered as taps, and the keeper says so
+  const shutting = closingSoon(c, a);
+  if (shutting) out.push({ t: 'dim', s: fill(phraseOf(c, 'shop.closing') ?? '{name} is starting to put things away.', { name: a.name.split(/[ ,]/)[0]! }) });
+  if (c.version >= MERCHANT_V && offers.length && !shutting) {
     // version 34: with no light of your own, a light you can pay for comes first
     const light = c.version >= TRAVEL_V && !carriesLight(c) ? lightFor(c, offers, cur) : undefined;
     // version 34: and only what the player can pay for, and not another of a lasting thing they already carry
@@ -507,7 +520,7 @@ nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const a = c.actorHere();
   // version 46: only where the keeper would trade now
-  return a && shopOf(c, a) && (c.version < TRADE_V || canTrade(c, a)) && !waresLately(c, a.id) ? { cmd: 'wares' } : null;
+  return a && shopOf(c, a) && (c.version < TRADE_V || tradeOffered(c, a)) && !waresLately(c, a.id) ? { cmd: 'wares' } : null;
 });
 
 // version 46 (#101): back at the shop with enough saved, the thing saved for is the next step
@@ -521,5 +534,5 @@ readyHooks.push((c) => {
   if (!s || s.have < s.price || s.at !== c.key()) return null;
   if (keepCoin(c) && s.have - s.price < keepCoin(c)) return null;
   const a = c.actorHere();
-  return a && a.name === s.who && canTrade(c, a) ? { cmd: 'buy ' + s.name, note: phraseOf(c, 'save.ready') ?? 'you have saved enough' } : null;
+  return a && a.name === s.who && tradeOffered(c, a) ? { cmd: 'buy ' + s.name, note: phraseOf(c, 'save.ready') ?? 'you have saved enough' } : null;
 });

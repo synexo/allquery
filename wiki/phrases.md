@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1384 entries. [All kinds](README.md).
+Kind `phrases`: 1387 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,6 +16,7 @@ Kind `phrases`: 1384 entries. [All kinds](README.md).
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
+| `packs/text/bugpass-v51.json` | v51 | 3 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), and a keeper about to shut says so (\#412). |
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -1231,6 +1232,7 @@ Kind `phrases`: 1384 entries. [All kinds](README.md).
 | [quest.ranked](phrases.md#quest-ranked) |  | v47 |
 | [quest.warn](phrases.md#quest-warn) |  | v44 |
 | [quest.warns](phrases.md#quest-warns) |  | v44 |
+| [quest.well](phrases.md#quest-well) |  | v51 |
 | [quest.word](phrases.md#quest-word) |  | v44 |
 | [rest.hunger](phrases.md#rest-hunger) |  | v46 |
 | [rest.long](phrases.md#rest-long) |  | v46 |
@@ -1370,6 +1372,7 @@ Kind `phrases`: 1384 entries. [All kinds](README.md).
 | [setback.renown](phrases.md#setback-renown) |  | v47 |
 | [setback.skill](phrases.md#setback-skill) |  | v47 |
 | [setback.wealth](phrases.md#setback-wealth) |  | v47 |
+| [shop.closing](phrases.md#shop-closing) |  | v51 |
 | [shop.shut](phrases.md#shop-shut) |  | v44 |
 | [sick.carried](phrases.md#sick-carried) |  | v44 |
 | [sick.pass](phrases.md#sick-pass) |  | v50 |
@@ -1497,6 +1500,7 @@ Kind `phrases`: 1384 entries. [All kinds](README.md).
 | [walk.sight](phrases.md#walk-sight) |  | v47 |
 | [walk.skirted](phrases.md#walk-skirted) |  | v47, retired at v47 |
 | [walk.stop.beast](phrases.md#walk-stop-beast) |  | v31 |
+| [walk.stop.border](phrases.md#walk-stop-border) |  | v51 |
 | [walk.stop.dark](phrases.md#walk-stop-dark) |  | v31 |
 | [walk.stop.far](phrases.md#walk-stop-far) |  | v31 |
 | [walk.stop.hazard](phrases.md#walk-stop-hazard) |  | v50 |
@@ -10246,6 +10250,14 @@ Since v44. Pack **core** (`packs/text/deadlines-v44.json`).
 
 - **options**: {who} need your help within {left}. {first}'s job lies nearest, {where}.
 
+<a id="quest-well"></a>
+
+### quest.well
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: {who} is over the worst of it on their own, and no longer needs a cure from you.
+
 <a id="quest-word"></a>
 
 ### quest.word
@@ -11358,6 +11370,14 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {illness} has come to {region}. While it lasts, food and cures cost more in its markets, and your savings go less far.
 
+<a id="shop-closing"></a>
+
+### shop.closing
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: {name} is starting to put things away for the day. If you want something, say so quickly.
+
 <a id="shop-shut"></a>
 
 ### shop.shut
@@ -12373,6 +12393,14 @@ Since v47, no longer drawn from v47. Pack **core** (`packs/text/journey-v47.json
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: You stop: {it} is just ahead.
+
+<a id="walk-stop-border"></a>
+
+### walk.stop.border
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: You stop before the border of {realm}: its guards search packs, and {outlawed} there. You carry {goods}. Going on risks them, or you could find another way.
 
 <a id="walk-stop-dark"></a>
 

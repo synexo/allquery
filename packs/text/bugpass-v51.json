@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "bugpass-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (#407), a cure job ends when its asker is well again on their own (#406), and a keeper about to shut says so (#412).",
+  "entries": [
+    {
+      "id": "walk.stop.border",
+      "options": [
+        "You stop before the border of {realm}: its guards search packs, and {outlawed} there. You carry {goods}. Going on risks them, or you could find another way."
+      ]
+    },
+    {
+      "id": "quest.well",
+      "options": [
+        "{who} is over the worst of it on their own, and no longer needs a cure from you."
+      ]
+    },
+    {
+      "id": "shop.closing",
+      "options": [
+        "{name} is starting to put things away for the day. If you want something, say so quickly."
+      ]
+    }
+  ]
+}

@@ -347,6 +347,9 @@ export const moveHooks: {
   exit: ((c: GameContext, dir: string, e: import('./world.js').Exit | undefined) => import('./world.js').Exit | null)[];
   after: ((c: GameContext, dir: string, from: [number, number, number]) => Line[])[];
 } = { exit: [], after: [] };
+/** Version 51 (#407): a word before a walk steps into a room, from a system that knows what waits there (a border's
+ * search for something carried that is outlawed), with a key so it is said once. A hook must only read. */
+export const crossHooks: ((c: GameContext, to: [number, number, number]) => { key: string; say: string } | null)[] = [];
 /** What a frozen player may still do: only verbs that change nothing. */
 const FROZEN_VERBS = new Set(['look', 'examine', 'inventory', 'help', 'map', 'time', 'where', 'read', 'hints']);
 /** Verbs that take no time (version 3): nothing ticks after them. */

@@ -759,7 +759,9 @@ function aimFor(c: GameContext, q: QuestRecord): { q: QuestRecord; escort: boole
   }
   // version 48 (#259): a cure not yet in hand: the way to the nearest shop seen that sells one for this sickness
   // version 50 (#157): with none seen, the way to the nearest town known whose shops sell one
-  if (c.version >= GIVE_V && q.type === 'cure') { const e = cureShop(c, q) ?? (c.version >= CURE_TOWN_V ? cureTown(c, q) : undefined); return e && c.key() !== e.at && reach(e.at) ? { q, escort: false, at: e.at, label: e.who + '\'s shop' } : null; }
+  // version 51 (#406): out to the reach a cure was looked for in when the job was taken (round 30 took a one-day cure job
+  // on a town 20 rooms off, and its way was never shown)
+  if (c.version >= GIVE_V && q.type === 'cure') { const e = cureShop(c, q) ?? (c.version >= CURE_TOWN_V ? cureTown(c, q) : undefined); return e && c.key() !== e.at && (reach(e.at) || c.version >= CURE_REACH_V && e.d <= CURE_TOWN_REACH) ? { q, escort: false, at: e.at, label: e.who + '\'s shop' } : null; }
   if (!(q.following ? q.home : q.target)) return null;
   // version 27: someone you escort is taken where they are going (the target), not back home
   const escort = c.version >= ESCORT_V && q.type === 'escort' && !!q.target;
@@ -1279,6 +1281,19 @@ function tick(c: GameContext): Line[] {
       out.push(...handBack(c, q));
       continue;
     }
+    // version 51 (#406): sickness is drawn day by day, so someone who asked for a cure can be well again the next day; the
+    // job then ends, said plainly, and nobody is let down (round 30's cure jobs ran on past the asker's recovery, with no
+    // cure that could be given, until they ran out)
+    if (c.version >= WELL_V && q.type === 'cure') {
+      const a = c.world.room(...xyz(q.home)).actor;
+      if (a && a.id === q.actor && !personIll(c, a)) {
+        q.state = 'failed';
+        const N = c.registry.require<NeedDef>('needs', q.need);
+        if (!c.store.prop(q.actor, needProp(N, q.epoch))) c.record({ op: 'set', id: q.actor, prop: needProp(N, q.epoch), value: { failed: true } });
+        out.push({ t: 'dim', s: phraseOf(c, 'quest.well', { who: q.actorName.split(/[ ,]/)[0]! }) });
+        continue;
+      }
+    }
     // version 43: the thing this job hangs on is gone for good: the job ends, and says so
     if (gone(c, q)) {
       q.state = 'failed';
@@ -1537,7 +1552,7 @@ export function meets(c: GameContext, o: Thing, N: NeedDef): boolean {
   return N.type !== 'repair' || !(c.world.kindDef(o.kind).nourish || o.tags.includes('food') || o.tags.includes('drink'));
 }
 /** The nearest shop seen selling a cure for a cure job's sickness. Reads only. */
-function cureShop(c: GameContext, q: { home: string }): { at: string; who: string } | undefined {
+function cureShop(c: GameContext, q: { home: string }): { at: string; who: string; d: number } | undefined {
   const a = c.world.room(...xyz(q.home)).actor, D = a ? personIll(c, a) : null;
   if (!D) return undefined;
   const [x, y] = xyz(c.key());
@@ -1548,8 +1563,12 @@ function cureShop(c: GameContext, q: { home: string }): { at: string; who: strin
  * within `CURE_TOWN_REACH`) where a keeper sells one for the sickness, read only from the town's own region (which
  * seeing it, or being told of it, already drew). A round 18 cure job ran out with no way ever shown. */
 export const CURE_TOWN_V = 50, CURE_TOWN_REACH = 24;
-const cureTowns = new Map<string, { at: string; who: string } | null>();
-function cureTown(c: GameContext, q: { home: string; id: string }): { at: string; who: string } | undefined {
+/** Version 51 (#406): a cure job's way is shown out to `CURE_TOWN_REACH`, the reach a cure was looked for in. */
+export const CURE_REACH_V = 51;
+/** Version 51 (#406): a cure job ends, with no one let down, once its asker is well again on their own. */
+export const WELL_V = 51;
+const cureTowns = new Map<string, { at: string; who: string; d: number } | null>();
+function cureTown(c: GameContext, q: { home: string; id: string }): { at: string; who: string; d: number } | undefined {
   const a = c.world.room(...xyz(q.home)).actor, D = a ? personIll(c, a) : null;
   const [x, y, z] = c.pos();
   if (!D || z !== 0) return undefined;
@@ -1570,13 +1589,15 @@ function cureTown(c: GameContext, q: { home: string; id: string }): { at: string
       break;
     }
   }
-  cureTowns.set(key, best ? { at: best.at, who: best.who } : null);
-  return best ? { at: best.at, who: best.who } : undefined;
+  cureTowns.set(key, best ? { at: best.at, who: best.who, d: best.d } : null);
+  return best ? { at: best.at, who: best.who, d: best.d } : undefined;
 }
 /** Whether a cure for this need's asker is carried, sold by a shop seen, or sold in a town known nearby. Reads only. */
 function cureFound(c: GameContext, n: Need): boolean {
   const q = { home: keyOf(n.actor), id: questId(n) };
-  return !!cureCarried(c, n.actor) || !!cureShop(c, q) || !!cureTown(c, q);
+  // (version 51, #406: a shop seen counts only within the reach its way is shown in)
+  const shop = cureShop(c, q);
+  return !!cureCarried(c, n.actor) || !!shop && (c.version < CURE_REACH_V || shop.d <= CURE_TOWN_REACH) || !!cureTown(c, q);
 }
 /** At a shop that sells a cure an open cure job needs, with none in hand: buying it is the offer. */
 function cureHere(c: GameContext): Line | null {

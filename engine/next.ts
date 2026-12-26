@@ -18,7 +18,7 @@
  * an adventurer (it offers no fight but an easy hunt of a creature), and it points only at places the index names, as
  * the guide does.
  */
-import { realMsFor } from './clock.js';
+import { realMsFor, worldMinutes } from './clock.js';
 import { awayNow, AWAY_OFFER_V, BRIEF_V, followHooks, GUEST_V, walkHooks, wayFor, type GameContext } from './game.js';
 import type { Intent } from './grammar.js';
 import type { Line } from './systems.js';
@@ -164,6 +164,16 @@ export function foeHere(c: GameContext): 'on' | 'near' | null {
   if (c.version < FOE_V) return null;
   const ks = c.creatures.creaturesAt(...c.pos(), c.clock.now()).filter((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
   return !ks.length ? null : ks.some((k) => c.store.prop(k.id, 'angry') === c.player.id) ? 'on' : 'near';
+}
+/** Version 51 (#174): creatures move on the world hour, so something that would fight that comes into this room when the
+ * hour turns, within SOON_MIN world minutes, keeps rest and sleep from being offered now (round 30 offered rest, the hour
+ * turned, and rest was refused: "Not with danger this close"). Reads only. */
+export const SOON_V = 51, SOON_MIN = 20;
+export function foeSoon(c: GameContext): boolean {
+  if (c.version < SOON_V) return false;
+  const now = c.clock.now(), left = 60 - (worldMinutes(now) % 60);
+  if (left > SOON_MIN) return false;
+  return c.creatures.creaturesAt(...c.pos(), now + realMsFor(left)).some((k) => HOSTILE.has(k.def.behaviour) && !c.store.prop(k.id, 'dead'));
 }
 /** Version 45 (#185): tired or hurt beside something that would fight, a step to a room next door with nothing that
  * fights in it, to rest there (round 23 offered nothing at all, so a tapper stood looking for a hundred turns). */
@@ -498,17 +508,19 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
   // version 36: something that could kill you now (a fight going badly, a hazard, thirst, wounds) comes before what
   // the turn already offered or said to try, as the newest offer
   const foe = foeHere(c);
-  if (foe) {
+  // (version 51, #174: one about to come in as the hour turns counts as near for rest and sleep)
+  const wary = foe ?? (foeSoon(c) ? 'near' : null);
+  if (wary) {
     // version 44: taps a turn's lines offered that don't fit with a foe here are taken off (a suggestion with none left goes)
     for (let i = out.length - 1; i >= 0; i--) {
       const l = out[i]!;
       if (!l.opts?.length) continue;
-      l.opts = l.opts.filter((o) => fitsFoe(foe, o, c.version));
+      l.opts = l.opts.filter((o) => fitsFoe(wary, o, c.version));
       if (!l.opts.length) { if (l.t === 'suggest') out.splice(i, 1); else delete l.opts; }
     }
   }
   if (c.version >= PERIL_V && !c.player.ended) {
-    const d = danger(c, last, foe);
+    const d = danger(c, last, wary);
     if (d) {
       // version 44 (issue #64): what could kill you is the one thing offered; another line's taps that lead elsewhere are
       // taken off (and a suggestion left with none goes), so two lines don't pull opposite ways turn after turn. While
@@ -532,11 +544,11 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
     const cmd = m?.[1]?.replace(/^(?:typing|saying) /, '');
     // (version 39: nor a step into a hazard, which the line's own pointer doesn't know about: round 14 went back and
     // forth into scorched ground on the way to a trouble)
-    if (cmd && fitsFoe(foe, cmd, c.version) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); turn = { mode: 'tip', first: { cmd } }; return; }
+    if (cmd && fitsFoe(wary, cmd, c.version) && parses(c, cmd) && fresh(c, cmd) && !stale(c, cmd) && !often(c, cmd) && !failed(c, cmd) && !halts(c, cmd) && !(c.version >= WILDS_V && intoHazard(c, cmd))) { l.opts = [cmd]; noteOffered(c, cmd); turn = { mode: 'tip', first: { cmd } }; return; }
   }
   const p = pick(c, last);
   // version 44: with something at you and no fight or way out offered, the way out
-  const o = p && fitsFoe(foe, p.cmd, c.version) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
+  const o = p && fitsFoe(wary, p.cmd, c.version) ? p : foe === 'on' && parses(c, 'flee') && !failed(c, 'flee') ? { cmd: 'flee' } as Offer
     : foe === 'near' && p && c.version >= BRIEF_V && /^(?:rest|sleep)\b/.test(p.cmd) ? restAway(c, p.cmd.split(' ')[0]!) : null;
   if (!o) return;
   turn = { mode: hooked ? 'hook' : 'pick', first: o };
