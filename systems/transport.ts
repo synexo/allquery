@@ -104,6 +104,11 @@ const pending = new WeakMap<GameContext, string>();
  * or return null. Checked before a crossing and before travel.
  */
 export const fitHooks: ((c: GameContext, o: Thing) => string | null)[] = [];
+/** Out of fuel, with nothing carried to feed it (a machine; a mount rests back instead). */
+const dry = (c: GameContext, o: Thing, T: TransportDef) => !!T.max && fuelOf(c, o, T) < T.cost && !c.inventory().some((x) => T.feeds.some((t) => x.tags.includes(t)));
+/** Version 51 (#400, #401): a vehicle that can't go is never offered to ride; a place a way names in full is gone to on foot. */
+export const DRY_V = 51, OWN_WAY_V = 51;
+const plain = (t: string) => t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean).join(' ');
 const unfit = (c: GameContext, o: Thing) => { if (c.version < 6) return null; for (const h of fitHooks) { const w = h(c, o); if (w) return w; } return null; };
 
 /** Open a blocked way (water, rock, thorns) for what you ride, or for gills. */
@@ -284,7 +289,7 @@ function travel(c: GameContext, i: Intent): Line[] {
   const why = unfit(c, r.o);
   // version 48 (#146): a vehicle that can't go (broken, or out of fuel with none carried) is left where it stands, and the
   // journey goes on foot; round 18 refused travel 285 times beside a holed steam carriage
-  const stuck = c.version >= LEAVE_V && !r.o.tags.includes('mount') && (why || (!!r.T.max && fuelOf(c, r.o, r.T) < r.T.cost && !c.inventory().some((o) => r.T.feeds.some((t) => o.tags.includes(t)))));
+  const stuck = c.version >= LEAVE_V && !r.o.tags.includes('mount') && (why || dry(c, r.o, r.T));
   if (stuck) {
     c.transfer(r.o.id, ridingKey(c), c.key());
     delete c.player.riding;
@@ -296,6 +301,13 @@ function travel(c: GameContext, i: Intent): Line[] {
   if (c.version >= MOUNT_PACE_V && r.o.tags.includes('mount') && !!r.T.max && fuelOf(c, r.o, r.T) < r.T.cost) {
     const said = fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name });
     return [{ t: 'dim', s: said }, ...walk(c, i)];
+  }
+  // version 51 (#401): a place the walk's ways name in full ("my house", someone's home, a trouble) is gone to as on foot,
+  // the mount along with you, before any place one of whose words it holds (round 30 rode for "my house" to three
+  // abandoned cabins and never slept in the house)
+  if (c.version >= OWN_WAY_V && r.T.ability.some((a) => a !== 'water')) {
+    const said = plain(i.text.replace(/^\s*to\s+/i, ''));
+    if (said && walkHooks.some((h) => h(c).some((w) => w.at !== c.key() && plain(w.name) === said))) return walk(c, i);
   }
   const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const all = destinations(c, r.T);
@@ -423,7 +435,9 @@ function walk(c: GameContext, i: Intent): Line[] {
   const onward = 'travel to ' + t.name.toLowerCase();
   // version 50 (#351): on foot beside a mount or land vehicle of your own that can go, before a long journey, riding it comes first
   if (journey && c.version >= RIDE_NOW_V && !c.player.riding && Math.max(Math.abs(tx - x0), Math.abs(ty - y0)) >= RIDE_FAR) {
-    const mine = transportsHere(c).find((o) => c.store.prop(o.id, 'owner') === c.player.id && !!defOf(c, o.kind)?.ability.includes('land') && !unfit(c, o));
+    // (version 51, #400: never one that can't go, out of fuel with none carried: round 30 left a dry carriage, was offered
+    // to ride it again, and left it again, fourteen times)
+    const mine = transportsHere(c).find((o) => c.store.prop(o.id, 'owner') === c.player.id && !!defOf(c, o.kind)?.ability.includes('land') && !unfit(c, o) && !(c.version >= DRY_V && !o.tags.includes('mount') && dry(c, o, defOf(c, o.kind)!)));
     const ride = mine && 'ride ' + (defOf(c, mine.kind)?.id ?? mine.name);
     if (ride && !failed(c, ride)) return [{ t: 'suggest', s: fill(told('ride.here') || 'Your {it} is here, and it is a long way to {place}.', { it: mine.name, place: t.name }), opts: [ride, onward] }];
   }
