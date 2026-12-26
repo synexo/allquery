@@ -20,7 +20,7 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { awayNow, GUEST_V, placeHooks, timelessTurn } from '../engine/game.js';
-import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer, PARITY_V, lastVerb } from '../engine/next.js';
+import { acceptable, idleHooks, insideHooks, meetHooks, nextHooks, poolHooks, readyHooks, roamHooks, sightHooks, towardHooks, offerToward, type Offer, PARITY_V, lastVerb, led } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { CURATE_V } from '../engine/curator.js';
 import { draw } from '../engine/streams.js';
@@ -316,6 +316,8 @@ function dwell(c: GameContext): Offer | null {
 }
 readyHooks.push((c) => (c.version >= DWELL_CIRCUIT_V ? dwell(c) : null));
 const DWELL_CIRCUIT_V = 51;
+/** Check 51f: the home country doesn't call back someone walking with company. */
+const LED_IDLE_V = 51;
 // phase 3: in a town of the home country, a step is worth it to one of its people or to someone with work
 meetHooks.push((c, a) => { const C = circuitOf(c); if (!C) return true; const [x, y] = c.pos(); return !townAt(C, c, x, y) || C.cast.includes(a.id) || !!offeredNeed(c, a); });
 // and sights are filler only when the home country has nothing to offer, or out past it
@@ -327,6 +329,8 @@ idleHooks.push((c) => {
   const t = townAt(C, c, x, y);
   if (t) return { cmd: 'wait', say: phrase(c, 'circuit.idle', { town: t.name }) + ' You could try: wait.' };
   // (out of town: the nearest town of the home country, in one journey; out past it, the nearest town known)
+  // (check 51f: not while someone walks with the player: the way is theirs)
+  if (c.version >= LED_IDLE_V && led(c)) return null;
   for (const n of C.towns.slice().sort((a, b) => dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y))) {
     const cmd = travel(c, n), o: Offer | null = cmd ? { cmd, about: 'set:' + n.id, to: n.name, say: phrase(c, 'circuit.back', { town: n.name, dir: compass(n.x - x, n.y - y) }) + ' You could try: ' + cmd + '.' } : null;
     if (acceptable(c, o)) return o;

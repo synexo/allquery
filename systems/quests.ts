@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V } from '../engine/next.js';
+import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V, lastVerb } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -810,6 +810,8 @@ function aimWhere(c: GameContext, at: string): string {
 }
 
 /** Version 26: with a trouble taken on, each place says which way it lies (or, once they follow you, which way home). */
+/** Check 51f: a flight parks a trouble's way only when it was the last command and the trouble lies within FLED_NEAR rooms. */
+export const FLED_NEAR_V = 51, FLED_NEAR = 3;
 function questWay(c: GameContext): Line[] {
   const w = questAim(c);
   if (!w) return [];
@@ -830,7 +832,12 @@ function questWay(c: GameContext): Line[] {
   // but no longer offered as the next step at every place, so a player can go and grow stronger
   if (c.version >= NEXT_V && q.progress && (q.type === 'rescue' || q.type === 'recover') && !backHome(c, q)) return [line];
   // version 33: a fight there was too much for the player as they are: for a while the way is said, not pressed
-  if (c.version >= NEXT_V && q.target && !parked(c, q.target) && (c.player.recent ?? []).includes('flee')) c.player.parked = [q.target, c.player.turn];
+  // (check 51f: only a flight just now, and from near the trouble itself: a crab fled from on the shore parked an escort's
+  // way to a town far off, and the next tap led the escort away from it)
+  const fledHere = c.version >= FLED_NEAR_V
+    ? lastVerb(c) === 'flee' && ((t) => Math.max(Math.abs(t[0]! - c.pos()[0]), Math.abs(t[1]! - c.pos()[1])) <= FLED_NEAR && t[2] === c.pos()[2])(xyz(q.target ?? at))
+    : (c.player.recent ?? []).includes('flee');
+  if (c.version >= NEXT_V && q.target && !parked(c, q.target) && fledHere) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
   // version 47 (#215): with money owed to collect, the way is said, not pressed (the walk to collect comes first)
   if (owedFirst(c) && !q.warned && !backHome(c, q)) return [line];
@@ -1852,6 +1859,8 @@ nextHooks.push((c) => {
 /** Version 49 (#300): below ground with a job only left to be handed over or told at home, the way up is the offer, before
  * any stroll (round 28 went deeper with a pre-war chip in hand, and its hints swung between down and up). */
 export const UP_HOME_V = 49;
+/** Check 51f: the way up and home waits while another job below in this region is gone down for. */
+export const BOTH_BELOW_V = 51;
 /** Version 50 (#354): a step along the level toward the way up says so. */
 export const UP_WAY_V = 50;
 nextHooks.unshift((c) => {
@@ -1859,6 +1868,14 @@ nextHooks.unshift((c) => {
   const q = mine(c).find((r) => r.state === 'open' && backHome(c, r));
   const up = q && backWay(c);
   if (!q || !up) return null;
+  // (check 51f: not while another job lies below in this region, gone down for, with a day or more left on this one:
+  // round check-story-ab went down and up the same stair four times, the surface leading down to Sifin's trouble and the
+  // level leading up and home with Sawfa's thing)
+  if (c.version >= BOTH_BELOW_V && (q.until === undefined || q.until - c.clock.now() > realMsFor(1440))) {
+    const [x, y] = c.pos(), reg = c.world.regionCoords(x, y).join(',');
+    if (mine(c).some((r) => r !== q && r.state === 'open' && !backHome(c, r) && !r.stuck && r.target && xyz(r.target)[2] < 0
+      && c.world.regionCoords(xyz(r.target)[0], xyz(r.target)[1]).join(',') === reg && !parked(c, r.target))) return null;
+  }
   // version 50 (#354): a step along the level says it is the way to the way up, not just "up"
   const along = c.version >= UP_WAY_V ? /^go (north|south|east|west)$/.exec(up.cmd)?.[1] : undefined;
   if (along) return { cmd: up.cmd, keep: true, say: phraseOf(c, 'job.up.way', { who: first(q), dir: along, cmd: up.cmd }) };
@@ -1984,12 +2001,34 @@ function questGo(c: GameContext, aim?: ReturnType<typeof questAim>): Offer | nul
 
 nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
-  const q = (c.player.quests ?? []).find((r) => r.state === 'open' && !r.following && r.creature && r.target === c.key() && !(r.type === 'cull' && (r.progress ?? 0) >= 1));
+  // (check 51f: or near a cull's lair, on the tracks of its kind: the trail is followed on while one stays near enough)
+  const near51 = (r: QuestRecord) => c.version >= TRACK_V && r.type === 'cull' && c.pos()[2] === Number(r.target!.split(',')[2]) && Math.max(Math.abs(c.pos()[0] - xyz(r.target!)[0]), Math.abs(c.pos()[1] - xyz(r.target!)[1])) <= CULL_NEAR;
+  const q = (c.player.quests ?? []).find((r) => r.state === 'open' && !r.following && r.creature && r.target && (r.target === c.key() || near51(r)) && !(r.type === 'cull' && (r.progress ?? 0) >= 1));
   if (!q || parked(c, q.target) || c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.id === q.creature)) return null;
+  const atLair = q.target === c.key();
   // waited a while and nothing came: go about other things and come back later
   // (version 34: one wait, then on to other things, so the same wait isn't offered over and over)
-  if ((c.player.recent ?? []).filter((x) => x === 'wait' || x === 'z').length >= (c.version >= TRAVEL_V ? 1 : 4)) { c.player.parked = [c.key(), c.player.turn]; return null; }
   const C = c.registry.get<CreatureDef>('creatures', q.creature!);
+  // (check 51f: a cull's quarry not at its lair leaves tracks: one of the kind near enough to count is followed, a step at
+  // a time, before the lair is waited at and then left; round check-story-ab waited at an empty lair three times, walking
+  // back to it each time)
+  if (c.version >= TRACK_V && q.type === 'cull') {
+    const [x, y, z] = c.pos(), now = c.clock.now(), [lx, ly] = xyz(q.target!);
+    let near: { x: number; y: number; d: number } | null = null;
+    for (let dx = -CULL_NEAR; dx <= CULL_NEAR; dx++) for (let dy = -CULL_NEAR; dy <= CULL_NEAR; dy++) {
+      const d = Math.max(Math.abs(dx), Math.abs(dy));
+      // (only one near enough the lair to count for the job)
+      if (!d || (near && near.d <= d) || Math.max(Math.abs(x + dx - lx), Math.abs(y + dy - ly)) > CULL_NEAR) continue;
+      if (c.creatures.creaturesAt(x + dx, y + dy, z, now).some((k) => k.def.id === q.creature && !c.store.prop(k.id, 'dead'))) near = { x: x + dx, y: y + dy, d };
+    }
+    const dir = near ? routeStep(c, near.x, near.y) : undefined;
+    if (near && dir) {
+      const name = ({ n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' } as Record<string, string>)[dir] ?? dir, cmd = 'go ' + name;
+      return { cmd, keep: true, about: 'quest:' + q.target, to: C?.word ?? 'tracks', say: phraseOf(c, atLair ? 'cull.tracks' : 'cull.tracks.on', { it: (/^[aeiou]/.test(C?.word ?? '') ? 'an ' : 'a ') + (C?.word ?? 'beast'), dir: name, cmd }) };
+    }
+  }
+  if (!atLair) return null;
+  if ((c.player.recent ?? []).filter((x) => x === 'wait' || x === 'z').length >= (c.version >= TRAVEL_V ? 1 : 4)) { c.player.parked = [c.key(), c.player.turn]; return null; }
   return { cmd: 'wait', keep: true, say: 'Nothing is at the lair just now; ' + (C ? (C.plural ?? C.word + 's') : 'whatever lives here') + ' will be back. You could try: wait.' };
 });
 
@@ -2314,6 +2353,8 @@ earnHooks.push((c) => {
 export const ONE_WAY_V = 51;
 /** Version 51 (check 51d): a cull counts the kills of its kind near its lair, as many as lived there, and says what is left. */
 export const CULL_V = 51, CULL_MAX = 3, CULL_NEAR = 3;
+/** Check 51f: at a cull's empty lair, one of its kind within CULL_NEAR rooms is followed by its tracks. */
+export const TRACK_V = 51;
 /** Check 51d: a job below that won't be led to is not tapped. */
 export const DEEP_V = 51;
 const numWord = (n: number) => ['none', 'one', 'two', 'three'][n] ?? String(n);

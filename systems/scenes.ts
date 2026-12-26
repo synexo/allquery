@@ -72,6 +72,8 @@ export const ONCE_TOWN_V = 51, VISITS_51D = 3, VISIT_AGAIN_51D = 20;
 /** Joseph (Dec 25): visitors really travel. A visitor sets out from where they live when the player waits, takes ROOM_MINUTES a
  * room to come (nobody further than VISIT_FAR_MIN is asked), stays STAY_MIN at most, and walks home again; while away they
  * are not at home (`away`), and while with the player they are in the player's room (`guest`): engine/game.ts `actorIn`. */
+/** Check 51f: someone on a long way to the player is waited for, with how far off they are. */
+export const FAR_WAIT_V = 51;
 export const TRAVEL_VISIT_V = 51, VISIT_FAR_MIN = 90, STAY_MIN = 60, COMING_WAIT_MIN = 30, WAIT_MIN = 10;
 /** A wait is about WAIT_MIN minutes of waiting: someone on the way has come once the clock or the waits since they set out
  * cover the walk (a world whose clock stands still between commands still sees them come). */
@@ -86,7 +88,9 @@ export const SCENE_SOONER = 3;
 type Kind = 'home' | 'want' | 'rival' | 'rivaljob' | 'quarrel' | 'deck' | 'trav';
 interface Pending { kind: Kind; at: string; who: string; day: number; opts: string[]; step?: number; other?: string; town?: string; inst?: string;
   /** The storyteller: what the beat is for the run's shape, and its kind (engine/story.ts). */
-  cls?: Cls; bkind?: string; aim?: boolean }
+  cls?: Cls; bkind?: string; aim?: boolean;
+  /** Check 51f: the turn it was last shown. */
+  shown?: number }
 interface Want { kind: string; step: number; towns: string[]; ally: string; done?: number }
 /** A deck's scene, once begun: where, with whom, at which beat, and what came of it. */
 interface Inst { deck: string; who: string; town: string; at: string; beat: string; v: number; turn: number; day: number; act?: string; other?: string;
@@ -210,7 +214,7 @@ function tick(c: GameContext): Line[] {
   if (c.version >= TRAVEL_VISIT_V) return comingTick(c);
   if (lastCmd(c) === 'wait' && c.version >= VISIT_V && on(c) && c.lightHere() !== 'dark' && !Object.values(s.inst ?? {}).some((I) => !I.done && I.at === c.key())) {
     const C = circuitOf(c), v = C ? visitorFor(c, C) : null;
-    if (v && (!led(c) || (c.version >= ONCE_TOWN_V && v.id.startsWith('collect:')))) { const p: Pending = { kind: 'deck', at: c.key(), who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; const id = started(c, p); const I = id ? s.inst?.[id] : undefined; if (id && I) { p.inst = id; s.pending = p; return deckLines(c, id, I); } }
+    if (v && (!led(c) || (c.version >= ONCE_TOWN_V && v.id.startsWith('collect:')))) { const p: Pending = { kind: 'deck', at: c.key(), who: v.who, day: d, opts: [], inst: 'new:visit:' + v.id }; const id = started(c, p); const I = id ? s.inst?.[id] : undefined; if (id && I) { p.inst = id; s.pending = p; if (c.version >= SHOWN_V) p.shown = c.player.turn ?? 0; return deckLines(c, id, I); } }
   }
   return [];
 }
@@ -704,6 +708,7 @@ function comingTick(c: GameContext): Line[] {
     noteBeat(c, 'visit', 'release');
     const p: Pending = { kind: 'deck', at: c.key(), who: k.who, day: d, opts: [], inst: k.id };
     s.pending = p;
+    if (c.version >= SHOWN_V) p.shown = c.player.turn ?? 0;
     return deckLines(c, k.id, I);
   }
   if (!waited(c) || busy || c.lightHere() === 'dark' || z !== 0) return [];
@@ -739,7 +744,11 @@ const visitWait = (c: GameContext): Offer | null => {
   if (k) {
     const [kx, ky] = c.pos(), there = c.world.places.settlementAt(kx, ky)?.s;
     const left = Math.min(k.at - c.clock.now(), realMsFor(k.m - (k.waits ?? 0) * WAIT_MIN));
-    if (there?.id !== k.meet || left > realMsFor(COMING_WAIT_MIN) || c.lightHere() === 'dark') return null;
+    // (check 51f: someone further off is waited for too, and told how far: Sawfa set out from Sabawbrook, more than an hour
+    // on foot, and the next tap walked the player away to another town)
+    const far = c.version >= FAR_WAIT_V && left > realMsFor(COMING_WAIT_MIN);
+    if (there?.id !== k.meet || (left > realMsFor(COMING_WAIT_MIN) && !far) || c.lightHere() === 'dark') return null;
+    if (far) return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming.far', { who: nameOf(c, k.who), from: k.from || 'their home', time: minWords(c, Math.ceil(left / realMsFor(1))) }) + ' You could try: wait.' };
     return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
   }
   const C = circuitOf(c), v0 = C && on(c) ? visitorFor(c, C) : null, v = v0 && visitLet(c, v0) ? v0 : null;
@@ -774,7 +783,9 @@ function sceneHere(c: GameContext): Pending | null {
   const p = sceneHere0(c);
   if (!p || c.version < ONCE_TOWN_V || aimOf(c) !== 'lineage') return p;
   const co = courtedOf(c), w = co ? hh(c)?.wooed?.[co.id] : undefined;
-  return co && w && (p.who === co.id || p.other === co.id) && w.last !== today(c) && c.actorHere()?.id === co.id ? null : p;
+  // (check 51f: a scene with them already begun is played out first: its next answer was offered and then refused)
+  const begun = c.version >= SHOWN_V && p.kind === 'deck' && !!p.inst && (st(c).inst?.[p.inst]?.beat ?? 'a') !== 'a';
+  return co && w && !begun && (p.who === co.id || p.other === co.id) && w.last !== today(c) && c.actorHere()?.id === co.id ? null : p;
 }
 /** The storyteller's class for a deck's scene (engine/story.ts): a set piece or a dear way is the act's own, a setback or
  * the rival's doing builds, a visit lets go, the rest are choices. */
@@ -810,9 +821,12 @@ function gate(c: GameContext, p: Pending | null, cls: Cls, kind: string, aim = f
   return lets(c, cls, kind, aim) ? p : null;
 }
 function sceneHere0(c: GameContext): Pending | null {
-  if (!on(c) || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
+  if (!on(c) || c.pos()[2] !== 0) return null;
   const s = st(c), key = c.key(), d = today(c), t = c.player.turn ?? 0;
   let g: Pending | null;
+  // (check 51f: a trip's stop is answered in the dark too, since it was shown there)
+  if (c.version >= SHOWN_V && s.trav && s.trav.at === key && !s.trav.done) return { kind: 'trav', at: key, who: s.trav.id, day: d, opts: [] };
+  if (c.lightHere() === 'dark') return null;
   if (s.trav && s.trav.at === key && !s.trav.done) return { kind: 'trav', at: key, who: s.trav.id, day: d, opts: [] };
   for (const [id, I] of Object.entries(s.inst ?? {})) if (!I.done && I.at === key) return { kind: 'deck', at: key, who: I.who, day: d, opts: [], inst: id };
   // (no new scene while someone walks with the player: the way on is theirs)
@@ -915,6 +929,7 @@ function present(c: GameContext): Line[] {
   if (!p) { delete s.pending; return after; }
   const was = s.pending, fresh = !was || was.kind !== p.kind || was.at !== p.at || was.who !== p.who || (was.inst ?? '') !== (p.inst ?? '');
   s.pending = p;
+  if (c.version >= SHOWN_V) p.shown = c.player.turn ?? 0;
   // (the storyteller: a scene begun is a beat; a deck's scene is noted as it begins, below)
   if (fresh && p.kind !== 'deck' && p.kind !== 'trav' && p.cls) noteBeat(c, p.bkind ?? p.kind, p.cls, p.aim ? actNow(c)?.act.id : undefined);
   if (p.kind === 'trav') return s.trav!.problem === 'beast' ? (s.trav!.turn === (c.player.turn ?? 0) ? after : [...after, { t: 'suggest', s: phrase(c, 'trip.beast.still', { it: s.trav!.it }), opts: ['choose leave'] }]) : [...after, ...travLines(c, s.trav!)];
@@ -976,15 +991,33 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   return out;
 }
 
+/** Check 51f: a scene shown on the turn before is still answered, though the hour or the day has turned since (a want
+ * shown at the courted one's door just before midnight, a trip's stop as dark comes on). Reads only. */
+export const SHOWN_V = 51;
+function shownLast(c: GameContext): Pending | null {
+  const s = st(c), p = s.pending;
+  if (!(c.version >= SHOWN_V && p && p.at === c.key() && p.shown !== undefined && (c.player.turn ?? 0) - p.shown <= 1)) return null;
+  // (only while what it shows is still there to answer: a trip's stop not yet met, a deck's scene not yet played out)
+  if (p.kind === 'trav') return s.trav && s.trav.at === p.at && !s.trav.done ? p : null;
+  if (p.kind === 'deck') return p.inst && (s.inst?.[p.inst] ? !s.inst[p.inst]!.done : p.inst.startsWith('new:')) ? p : null;
+  return p;
+}
 /** Plays the answer chosen. */
 function choose(c: GameContext, i: Intent): Line[] {
   if (!on(c)) return [{ t: 'text', s: 'There is nothing to choose here.' }];
-  const s = st(c), p = sceneHere(c);
+  const s = st(c), p = sceneHere(c) ?? shownLast(c);
   const word = i.text.toLowerCase().replace(/^to\s+/, '').trim().split(/\s+/)[0] ?? '';
   if (!p) return [{ t: 'text', s: 'There is nothing to choose here.' }];
   if (p.kind !== 'trav' || s.trav?.problem !== 'beast') (c.player.tally ??= {})['scene'] = ((c.player.tally ??= {})['scene'] ?? 0) + 1;
   if (p.kind === 'trav') return travChoose(c, s.trav!, word);
-  if (p.kind === 'deck') { const id = started(c, p); return id && s.inst?.[id] ? deckChoose(c, id, word) : [{ t: 'text', s: 'There is nothing to choose here.' }]; }
+  if (p.kind === 'deck') {
+    const id = started(c, p);
+    if (!id || !s.inst?.[id]) return [{ t: 'text', s: 'There is nothing to choose here.' }];
+    const out = deckChoose(c, id, word);
+    // (check 51f: the next beat it shows is answered next turn, as any scene shown is)
+    if (c.version >= SHOWN_V && !s.inst[id]?.done) { s.pending = { ...p, inst: id }; s.pending.shown = c.player.turn ?? 0; }
+    return out;
+  }
   if (!p.opts.includes(word)) return [{ t: 'suggest', s: phrase(c, 'scene.which', { list: p.opts.join(', ') }), opts: p.opts.map((o) => 'choose ' + o) }];
   const a = actorAt(c, p.who), who = a ? firstName(a.name) : 'them';
   const C = circuitOf(c), sp = hh(c)?.spouse, h = hh(c);

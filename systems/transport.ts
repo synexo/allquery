@@ -21,6 +21,8 @@ import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import { GAP, aimNow, lets, noteBeat, phaseOf, storyOf, storyOn } from '../engine/story.js';
+/** Check 51f: no creature beside the way stops a trip in the dark. */
+export const DARK_STOP_V = 51;
 /** The storyteller: with no fight for this many turns, easy prey beside the way is worth a stop. */
 export const FIGHT_GAP = 20;
 import type { Entry } from '../engine/packs.js';
@@ -668,7 +670,8 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
   const ex = c.world.exits(x, y, z);
   const told = (id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
   // a creature that would fight, in a room beside the way and not the way on: hunt it, or leave it be
-  for (const d of ['n', 's', 'e', 'w']) {
+  // (check 51f: never in the dark with no light of your own, where it couldn't be seen)
+  for (const d of c.version >= DARK_STOP_V && c.lightHere() === 'dark' ? [] : ['n', 's', 'e', 'w']) {
     const to = ex[d]?.to;
     if (!to || ex[d]!.blocked || c.calendar.hazardAt(to[0], to[1], to[2])) continue;
     if (Math.max(Math.abs(tx - to[0]), Math.abs(ty - to[1])) < Math.max(Math.abs(tx - x), Math.abs(ty - y))) continue;

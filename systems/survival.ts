@@ -547,6 +547,8 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
     b.hunger = Math.min(NEED_MAX, b.hunger + 8);
     b.thirst = Math.min(NEED_MAX, b.thirst + 10);
     c.player.turn += 8;
+    // (check 51f: when a sleep was slept, for what counts nights: systems/acts.ts)
+    (b as { slept?: number }).slept = c.player.turn;
     // version 50: a night in your own house heals you whole
     const home = atHouse(c);
     if (home) b.hp = lim.hp;

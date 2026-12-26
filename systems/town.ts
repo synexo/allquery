@@ -190,7 +190,23 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
   return { a, S, cur: localCurrency(c, a.genre) };
 }
 
+/** Check 51f: a keeper's wares looked at within WARES_REST turns aren't offered again (round check-story-ab: talk, wares,
+ * buy bread, then talk and wares again at the same keeper three times in ten turns). */
+export const WARES_REST_V = 51, WARES_REST = 30;
+export function waresLately(c: GameContext, id: string): boolean {
+  if (c.version < WARES_REST_V) return false;
+  const t = (c.player as { waresAt?: Record<string, number> }).waresAt?.[id];
+  return t !== undefined && (c.player.turn ?? 0) - t < WARES_REST;
+}
 function wares(c: GameContext): Line[] {
+  if (c.version >= WARES_REST_V) {
+    const a = c.actorHere();
+    if (a) {
+      const m = ((c.player as { waresAt?: Record<string, number> }).waresAt ??= {});
+      m[a.id] = c.player.turn ?? 0;
+      for (const k of Object.keys(m)) if ((c.player.turn ?? 0) - m[k]! >= WARES_REST) delete m[k];
+    }
+  }
   const extra = c.version >= 5 ? buyHooks.flatMap((h) => h.wares?.(c) ?? []) : [];
   const at = atShop(c);
   // version 31: no shop, but a merchant selling here, or a stable: say so, without an "also" that follows nothing
@@ -491,7 +507,7 @@ nextHooks.push((c) => {
   if (c.version < NEXT_V) return null;
   const a = c.actorHere();
   // version 46: only where the keeper would trade now
-  return a && shopOf(c, a) && (c.version < TRADE_V || canTrade(c, a)) ? { cmd: 'wares' } : null;
+  return a && shopOf(c, a) && (c.version < TRADE_V || canTrade(c, a)) && !waresLately(c, a.id) ? { cmd: 'wares' } : null;
 });
 
 // version 46 (#101): back at the shop with enough saved, the thing saved for is the next step

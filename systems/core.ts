@@ -20,7 +20,7 @@ import type { ActionDef } from '../engine/types.js';
 import { askPerson } from './people.js';
 import { isLocked } from './gear.js';
 import { questTalk, workedFor } from './quests.js';
-import { canTrade, shopOf, TRADE_V } from './town.js';
+import { canTrade, shopOf, TRADE_V, waresLately } from './town.js';
 import { recall } from '../engine/tiers.js';
 import { artKit } from '../engine/art/kit.js';
 import { mapAt, localMap, type Zoom } from '../engine/art/maps.js';
@@ -76,9 +76,18 @@ function examineThing(c: GameContext, words: string[]): Line[] {
   return out;
 }
 
+/** Check 51f (#263): asking about the place is offered after a talk only where it would be news: not in a town or region
+ * already asked about (round check-story-ab tapped it 64 times in 500 turns, "You are in Nininia" each time). */
+export const PLACE_NEWS_V = 51;
+const placeKey = (c: GameContext) => { const [x, y] = c.pos(); return c.world.places.settlementAt(x, y)?.s.id ?? c.world.regionCoords(x, y).join(','); };
+const askedPlace = (c: GameContext) => ((c.player as { askedPlace?: string[] }).askedPlace ?? []).includes(placeKey(c));
 function ask(c: GameContext, topic: string[]): Line[] {
   const p = c.actorHere();
   if (!p) return say('text', 'There is nobody here to ask.');
+  if (c.version >= PLACE_NEWS_V && ['here', 'place'].includes(topic[topic.length - 1] ?? '')) {
+    const a = ((c.player as { askedPlace?: string[] }).askedPlace ??= []), k = placeKey(c);
+    if (!a.includes(k)) { a.push(k); if (a.length > 60) a.splice(0, a.length - 60); }
+  }
   const [x, y] = c.pos(), W = c.world, R = W.regionOf(x, y);
   if (p.person) return askPerson(c, p, topic);
   const reply = (s: string) => say('npc', p.name + ' says, "' + s + '"');
@@ -398,11 +407,13 @@ export const coreSystem: System = {
       if (p.person && c.version >= 3) {
         const need = questTalk(c, p);
         // version 46: wares only where the keeper would trade now
-        const shop = shopOf(c, p) && (c.version < TRADE_V || canTrade(c, p));
+        const shop = shopOf(c, p) && (c.version < TRADE_V || canTrade(c, p)) && !waresLately(c, p.id);
         // version 44: someone you have taken on work for knows you, and says so
         const back = workedFor(c, p.id) ? c.registry.get<{ id: string; options: string[] }>('phrases', 'greet.back')?.options : undefined;
         const known = recall(c, p) ?? (back?.length ? p.name + ' looks up. "' + back[(c.player.turn ?? 0) % back.length] + '"' : undefined);
         const ask = 'ask ' + p.name.toLowerCase() + ' about this place';
+        // (check 51f, #263: only where it would be news)
+        const askNews = !(c.version >= PLACE_NEWS_V && askedPlace(c));
         // version 26: when the need lines already suggest a step (toward someone with a trouble), that is the suggestion
         const stepped = c.version >= 26 && need.some((l) => l.t === 'suggest');
         // version 33: a trouble just asked of you is the first thing to tap
@@ -410,10 +421,10 @@ export const coreSystem: System = {
         if (offered >= 0) {
           need.splice(offered, 1);
           return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + greetOf(c, p, t) + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
-            { t: 'suggest', s: 'You could try: accept, to take it on, or ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? ['accept', ask, 'wares'] : ['accept', ask] }];
+            { t: 'suggest', s: 'You could try: accept, to take it on' + (askNews ? ', or ' + ask : '') + (shop ? ', or wares to see what they sell' : '') + '.', opts: ['accept', ...(askNews ? [ask] : []), ...(shop ? ['wares'] : [])] }];
         }
         return [{ t: 'npc', s: known ?? p.name + ' looks up. "' + greetOf(c, p, t) + '"' }, ...talkHooks.flatMap((h) => h(c, p)), ...need,
-          ...(stepped ? [] : [{ t: 'suggest' as const, s: 'You could try: ' + ask + (shop ? ', or wares to see what they sell' : '') + '.', opts: shop ? [ask, 'wares'] : [ask] }])];
+          ...(stepped || (!askNews && !shop) ? [] : [{ t: 'suggest' as const, s: 'You could try: ' + (askNews ? ask + (shop ? ', or wares to see what they sell' : '') : 'wares, to see what they sell') + '.', opts: askNews ? (shop ? [ask, 'wares'] : [ask]) : ['wares'] }])];
       }
       if (p.person) return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about this place, about the old days, or about somewhere you want to go.' }];
       return [{ t: 'npc', s: p.name + ' looks up. "' + t.greet + '"' }, { t: 'dim', s: 'Try: ask ' + p.name.toLowerCase() + ' about water, or about this place.' }];

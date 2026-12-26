@@ -230,6 +230,13 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   // (a step a system's line or a hook gave has a purpose of its own: pressing on keeps to it, below ground too)
   stepLed = !!stepLine && (mode === 'lines' || mode === 'hook' || mode === 'direct');
 }
+/** Check 51f: a step toward someone becomes calling on them only when they live in this town, where calling finds them
+ * (round check-story-ab6: "call on larallie" offered and refused, "You don't know anyone of that name", 25 times). */
+export const CALL_FOUND_V = 51;
+function callable(c: GameContext, who: string): boolean {
+  const [x, y, z] = c.pos(), st = z === 0 ? c.world.places.settlementAt(x, y)?.s : undefined, first = who.split(/[ ,]/)[0]!.toLowerCase();
+  return !!st && st.cells.some((k) => { const [cx, cy] = k.split(',').map(Number) as [number, number]; const a = c.world.room(cx, cy, 0).actor; return !!a?.person && a.name.toLowerCase().split(/[ ,]/)[0] === first; });
+}
 let stepWho: string | undefined;
 let stepLine: Line | null = null, stepAt: [number, number] | undefined, stepLed = false;
 /** After the turn's lines are mended (engine/next.ts): the lone step kept by `curate` becomes pressing on, with the way
@@ -240,7 +247,7 @@ export function pressOn(c: GameContext): void {
   // (phase 3: a step toward someone in this town is calling on them: the walk there and the word with them, in one tap)
   if (main && who && c.version >= MEET_V && main.opts?.[0] && /^go /.test(main.opts[0]) && c.world.room(...c.pos()).settlement) {
     const cmd = 'call on ' + who.split(/[ ,]/)[0]!.toLowerCase();
-    if (parsesNow(c, cmd) && !failed(c, cmd)) {
+    if (parsesNow(c, cmd) && !failed(c, cmd) && (c.version < CALL_FOUND_V || callable(c, who))) {
       const step = main.opts[0];
       main.opts = [cmd, ...main.opts.slice(1).filter((o) => o !== cmd)];
       if (typeof main.s === 'string') { const said = main.s.replace(new RegExp('(try:? )' + step + '\\b(?: \\([^)]*\\))?'), '$1' + cmd); main.s = said !== main.s ? said : main.s.replace(/\s*$/, '') + ' You could ' + cmd + '.'; }
@@ -302,6 +309,8 @@ export const STAY_V = 51;
 export const DELVE_STEP_V = 51;
 /** Phase 3: a step toward someone in this town is calling on them (systems/onward.ts). */
 export const MEET_V = 51;
+/** Check 51f: a lesson is never in a command used, or taught, in the last LESSON_REST turns. */
+export const LESSON_V = 51, LESSON_REST = 8;
 /** A command to teach as the second tap: what fits now, used least, not shown lately. Never what the turn already offers. */
 function teach(c: GameContext, taps: string[]): Offer | undefined {
   const t = c.player.turn ?? 0, p = c.player as { taught?: Record<string, number>; teachUsed?: Record<string, number> };
@@ -312,9 +321,12 @@ function teach(c: GameContext, taps: string[]): Offer | undefined {
   // not yet used first. Round 31's short fix taught each twice at most and filled the rest with "go another way",
   // and the fun check fell from 4 to 3: the lesson was never the problem, the empty steps were.)
   const times = ((p as { taughtN?: Record<string, number> }).taughtN ??= {});
+  // (check 51f: never a lesson in a command just used, or shown in the last few turns: map, map region, map, map)
+  const lately = (c.player.recent ?? []).slice(-LESSON_REST).map((r) => r.split(' ')[0]);
+  const fresh = c.version >= LESSON_V ? cands.filter((x) => !lately.includes(x.cmd.split(' ')[0]!) && t - x.at >= LESSON_REST) : cands;
   const best = c.version >= ALWAYS_V
-    ? cands.filter((x) => t - x.at >= 1).sort((a, b) => Math.sign(a.u) - Math.sign(b.u) || b.f - a.f || (times[a.cmd] ?? 0) - (times[b.cmd] ?? 0) || a.at - b.at)[0]
-      ?? cands.sort((a, b) => a.at - b.at)[0]
+    ? fresh.filter((x) => t - x.at >= 1).sort((a, b) => Math.sign(a.u) - Math.sign(b.u) || b.f - a.f || (times[a.cmd] ?? 0) - (times[b.cmd] ?? 0) || a.at - b.at)[0]
+      ?? (fresh.length ? fresh : cands).sort((a, b) => a.at - b.at)[0]
     : c.version >= ONCE_V
     ? cands.filter((x) => ((times[x.cmd] ?? 0) < TEACH_TIMES && !x.u || guidePending(c, x.cmd)) && t - x.at >= TEACH_GAP).sort((a, b) => b.f - a.f || a.at - b.at)[0]
     : cands.filter((x) => t - x.at >= Math.min(TEACH_MOST, TEACH_GAP * (1 + x.u))).sort((a, b) => b.f - a.f || a.u - b.u || a.at - b.at)[0]
