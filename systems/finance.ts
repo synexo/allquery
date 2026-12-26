@@ -22,7 +22,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { moveHooks } from '../engine/game.js';
+import { crossHooks, moveHooks } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import type { Entry, Resolved } from '../engine/packs.js';
 import type { Realm } from '../engine/society.js';
@@ -245,6 +245,24 @@ export const financeSystem: System = {
 };
 
 moveHooks.after.push((c, _d, from) => border(c, from));
+/** Version 51 (#407): a walk is told before it crosses by road into a realm whose guards search for something carried
+ * that is outlawed there (round 30 walked a smuggled cask into Tebin on the way to a day's work, and lost it and the job). */
+export const CROSS_V = 51;
+crossHooks.push((c, to) => {
+  if (c.version < CROSS_V || to[2] !== 0 || c.pos()[2] !== 0) return null;
+  const h = charterAt(c, to[0], to[1]);
+  if (!h || !(h.C.search > 0)) return null;
+  const [x, y] = c.pos(), [fx, fy] = c.world.regionCoords(x, y), [tx, ty] = c.world.regionCoords(to[0], to[1]);
+  if ((fx === tx && fy === ty) || holderOf(c, fx, fy, today(c)).id === h.R.id) return null;
+  const rm = c.world.room(...to);
+  if (!rm.road && !rm.settlement) return null;
+  const banned = contrabandOf(c, h.R, h.C);
+  const goods = banned ? c.inventory().filter((o) => o.tags.includes(banned)) : [];
+  if (!goods.length) return null;
+  const said = (c.world.phrases('walk.stop.border')[0] ?? 'You stop before the border of {realm}: its guards search packs, and {outlawed} there. You carry {goods}.')
+    .split('{realm}').join(h.R.name).split('{outlawed}').join(outlawed(c, banned!)).split('{goods}').join(things(goods));
+  return { key: h.R.id + ':' + today(c), say: said };
+});
 sellHooks.push((c, o) => {
   const h = charterHere(c);
   if (!h || !isContraband(c, o, h.R, h.C)) return null;

@@ -20,7 +20,7 @@ import type { Line } from './systems.js';
 import { fill } from './text.js';
 import { limits } from './life.js';
 import { guideSteps } from './guide.js';
-import { acceptable, curationPool, failed, fitsFoe, foeHere, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
+import { acceptable, curationPool, failed, fitsFoe, foeHere, foeSoon, kindOf, parsesNow, stakeOf, type Offer } from './next.js';
 
 /** Version 51: the curator. */
 export const CURATE_V = 51;
@@ -125,7 +125,7 @@ export const STAY_TAP_V = 51;
 export function curate(c: GameContext, last: Intent | null, out: Line[], mode: Mode, first?: Offer | null): void {
   if (c.version < CURATE_V || !c.player.pos || c.player.ended) return;
   noteTaught(c);
-  const foe = foeHere(c);
+  const foe = foeHere(c), wary = foe ?? (foeSoon(c) ? 'near' : null);
   // the line the turn's taps end on: the last suggestion with taps, else the last line with any
   let mi = -1;
   for (let i = out.length - 1; i >= 0 && mi < 0; i--) if (out[i]!.t === 'suggest' && out[i]!.opts?.length) mi = i;
@@ -157,7 +157,7 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
     pool = found.filter((o) => {
       if (seen.has(o.cmd) || NEVER.test(o.cmd) && !(foe && /^attack\b/.test(o.cmd))) return false;
       seen.add(o.cmd);
-      return fitsFoe(foe, o.cmd, c.version) && parsesNow(c, o.cmd, !!o.note);
+      return fitsFoe(wary, o.cmd, c.version) && parsesNow(c, o.cmd, !!o.note);
     }).sort((a, b) => stake(c, b) - stake(c, a));
     return pool;
   };

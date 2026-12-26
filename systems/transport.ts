@@ -30,7 +30,7 @@ import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
 import type { Creature } from '../engine/creatures.js';
 import type { KindDef } from '../engine/types.js';
-import { BRIEF_TURNS, BRIEF_V, moveHooks, placeHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
+import { BRIEF_TURNS, BRIEF_V, crossHooks, moveHooks, placeHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
 /** Version 51: places a walk can go to beyond its reach (`placeHooks`). */
 export const PLACES_V = 51;
 import { ensureLife, journalAdd, protections } from '../engine/life.js';
@@ -108,6 +108,8 @@ export const fitHooks: ((c: GameContext, o: Thing) => string | null)[] = [];
 const dry = (c: GameContext, o: Thing, T: TransportDef) => !!T.max && fuelOf(c, o, T) < T.cost && !c.inventory().some((x) => T.feeds.some((t) => x.tags.includes(t)));
 /** Version 51 (#400, #401): a vehicle that can't go is never offered to ride; a place a way names in full is gone to on foot. */
 export const DRY_V = 51, OWN_WAY_V = 51;
+/** Version 51 (#407): a journey stops once, with a word, before a border whose guards would take something carried. */
+export const CROSS_WALK_V = 51;
 const plain = (t: string) => t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9 -]/g, ' ').split(/\s+/).filter(Boolean).join(' ');
 const unfit = (c: GameContext, o: Thing) => { if (c.version < 6) return null; for (const h of fitHooks) { const w = h(c, o); if (w) return w; } return null; };
 
@@ -545,6 +547,12 @@ function walk(c: GameContext, i: Intent): Line[] {
         return happened;
       }
       break;
+    }
+    // version 51 (#407): a word before a border whose guards would take something carried, once a realm a day; going on
+    // after it crosses
+    if (journey && c.version >= CROSS_WALK_V) {
+      const w = crossHooks.map((h) => h(c, next)).find(Boolean), p = c.player as { borderSaid?: string };
+      if (w && p.borderSaid !== w.key) { p.borderSaid = w.key; why = w.say; break; }
     }
     const before = c.key(), wasNew = !c.player.seen[next.join(',')];
     const res = c.move(dir, true);
