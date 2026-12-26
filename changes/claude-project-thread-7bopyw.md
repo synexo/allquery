@@ -1,4 +1,4 @@
-Closes #174, #240, #352, #355, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410. Toward #412 (the shut shop; the travels that can't start are left), #304 (the crafted masterwork), #402 (the count after the mount) and #297 (a step into a warned room).
+Closes #174, #240, #308, #352, #355, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410, #413. Toward #412 (the shut shop and the around-walks' names; the travels that can't start are left), #304 (the crafted masterwork), #402 (the count after the mount) and #297 (a step into a warned room).
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -36,3 +36,8 @@ Closes #174, #240, #352, #355, #398, #399, #400, #401, #403, #405, #406, #407, #
   pressed on blind (toward #297).
 - The server can run its world from a fixed date (`ALLQUERY_CLOCK_FROM`, server/clock.ts), and the server tests do, so the
   real date's outbreaks never reach a test's world (#240).
+- A "travel to X around the Y" tap names the place in full ("sawfa's trouble", "riatan's home"), never a stray word of it,
+  unless a word of the name is a way to go (toward #412).
+- A keeper's wares say which ware would do for a job of the player's still to be found, and offer it first (#413).
+- A cull whose quarry the size-up calls one that would surely kill you is set aside for a while, wherever it roams, rather
+  than walked back to (#308).

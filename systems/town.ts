@@ -200,6 +200,9 @@ function atShop(c: GameContext): { a: Actor; S: ShopDef; cur: string } | Line[] 
   return { a, S, cur: localCurrency(c, a.genre) };
 }
 
+/** Version 51 (#413): what a job of the player's wants, sold here: a hook names whose job a ware would do for (quests). */
+export const NEEDED_V = 51;
+export const neededHooks: ((c: GameContext, o: { kind: string; tags: string[] }) => string | null)[] = [];
 /** Check 51f: a keeper's wares looked at within WARES_REST turns aren't offered again (round check-story-ab: talk, wares,
  * buy bread, then talk and wares again at the same keeper three times in ten turns). */
 export const WARES_REST_V = 51, WARES_REST = 30;
@@ -248,7 +251,11 @@ function wares(c: GameContext): Line[] {
     const keep = keepCoin(c), purse = keep ? worthIn(c, playerAccount(c.player.id), cur) : 0;
     const kept = (o: Offer) => !keep || o.tags.includes('food') || o.tags.includes('drink') || purse - o.price >= keep;
     const fit = (o: Offer) => c.version < TRAVEL_V || (!!tenderFor(c, o.price, cur) && !(have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')) && kept(o));
-    const opts = [...(light ? [light] : []), ...[...offers].filter((o) => o !== light && fit(o)).sort((x, y) => x.price - y.price)].slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
+    // version 51 (#413): something sold here that would meet a job of the player's comes first, and says whose
+    const needed = c.version >= NEEDED_V ? [...offers].filter((o) => fit(o)).map((o) => ({ o, who: neededHooks.map((h) => h(c, o)).find(Boolean) })).find((x) => !!x.who) : undefined;
+    if (needed) out.push({ t: 'dim', s: fill(phraseOf(c, 'job.sold.here') ?? 'The {it} would do for {who}.', { it: needed.o.name.replace(/^(?:an?|some) /, ''), who: needed.who! }) });
+    const first = needed?.o ?? light;
+    const opts = [...(first ? [first] : []), ...[...offers].filter((o) => o !== first && fit(o)).sort((x, y) => x.price - y.price)].slice(0, 3).map((o) => 'buy ' + o.name.replace(/^(?:an?|some) /, ''));
     // version 46 (#101): the cheapest lasting thing here not yet in reach is something to save for
     const goal = c.version >= SAVE_V ? [...offers].filter((o) => o.price >= SAVE_MIN && !tenderFor(c, o.price, cur) && !have.has(o.kind) && !o.tags.includes('food') && !o.tags.includes('drink')).sort((x, y) => x.price - y.price)[0] : undefined;
     if (goal) {

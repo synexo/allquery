@@ -13,7 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
-import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V, lastVerb } from '../engine/next.js';
+import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V, lastVerb, DEADLY } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
 import type { System, Line } from '../engine/systems.js';
@@ -37,7 +37,7 @@ import { REGION_SIZE } from '../engine/world.js';
 /** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { cures, giveCure, personIll } from './society.js';
-import { canTrade, shopOf, stock, tenderFor } from './town.js';
+import { canTrade, neededHooks, NEEDED_V, shopOf, stock, tenderFor } from './town.js';
 import { whereabouts } from '../engine/schedule.js';
 import { charterAt, contrabandOf } from './finance.js';
 import { check, practise, skillLevel } from '../engine/body.js';
@@ -604,6 +604,8 @@ export function anchorOf(c: GameContext): { at: string; name: string } | undefin
 }
 /** The anchor's name when this need's asker or place lies far from it. */
 export const SHORT_JOB_V = 51, SHORT_JOB = 6;
+/** Version 51 (#308): a cull's quarry sized up as one that would surely kill you parks the job for a while. */
+export const SIZED_PARK_V = 51;
 export function farFromAnchor(c: GameContext, n: Need): string | undefined {
   const h = anchorOf(c);
   if (!h) return undefined;
@@ -847,6 +849,10 @@ function questWay(c: GameContext): Line[] {
     ? lastVerb(c) === 'flee' && ((t) => Math.max(Math.abs(t[0]! - c.pos()[0]), Math.abs(t[1]! - c.pos()[1])) <= FLED_NEAR && t[2] === c.pos()[2])(xyz(q.target ?? at))
     : (c.player.recent ?? []).includes('flee');
   if (c.version >= NEXT_V && q.target && !parked(c, q.target) && fledHere) c.player.parked = [q.target, c.player.turn];
+  // version 51 (#308): a cull's quarry seen here and sized up as one that would surely kill you parks the job for a while,
+  // wherever it roams (round 28 walked to a boar's empty lair four times after "far too strong for you")
+  if (c.version >= SIZED_PARK_V && q.type === 'cull' && q.creature && q.target && !parked(c, q.target)
+    && c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.id === q.creature) && unsafe(c, c.pos(), DEADLY)) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
   // version 47 (#215): with money owed to collect, the way is said, not pressed (the walk to collect comes first)
   if (owedFirst(c) && !q.warned && !backHome(c, q)) return [line];
@@ -1757,6 +1763,16 @@ function phraseOf(c: GameContext, id: string, vars: Record<string, string>): str
 }
 /** Jobs done by giving something with these tags (the need's `wants`). */
 const WANTS = new Set(['fetch', 'repair']);
+// version 51 (#413): a ware that would meet an open fetch or repair still to be found is named in the keeper's list
+neededHooks.push((c, o) => {
+  if (c.version < NEEDED_V) return null;
+  for (const q of mine(c)) {
+    if (q.state !== 'open' || !WANTS.has(q.type) || inHand(c, q)) continue;
+    const N = c.registry.get<NeedDef>('needs', q.need);
+    if (N && meets(c, { id: 'ware', ...o } as unknown as Thing, N)) return q.actorName.split(/[ ,]/)[0]! + '\'s ' + ownWord(c, q);
+  }
+  return null;
+});
 /** Version 43: what the player carries that would finish this job, given to the one who asked. Reads only. */
 function inHand(c: GameContext, q: QuestRecord): Thing | undefined {
   if (c.version < RETURN_V || q.state !== 'open') return undefined;

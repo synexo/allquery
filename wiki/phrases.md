@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1391 entries. [All kinds](README.md).
+Kind `phrases`: 1392 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -16,7 +16,7 @@ Kind `phrases`: 1391 entries. [All kinds](README.md).
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
-| `packs/text/bugpass-v51.json` | v51 | 7 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), the bounty's quarry here is the offer (\#403), and wealth counts toward the hundred besides after the mount (\#402), and a step into a warned room is said as going in on your guard (\#297). |
+| `packs/text/bugpass-v51.json` | v51 | 8 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), the bounty's quarry here is the offer (\#403), and wealth counts toward the hundred besides after the mount (\#402), and a step into a warned room is said as going in on your guard (\#297), and a ware that would meet a job says so (\#413). |
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -1076,6 +1076,7 @@ Kind `phrases`: 1391 entries. [All kinds](README.md).
 | [job.out](phrases.md#job-out) |  | v48 |
 | [job.past](phrases.md#job-past) |  | v48 |
 | [job.same](phrases.md#job-same) |  | v44 |
+| [job.sold.here](phrases.md#job-sold-here) |  | v51 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
 | [job.take](phrases.md#job-take) |  | v48 |
 | [job.tight](phrases.md#job-tight) |  | v50 |
@@ -9005,6 +9006,14 @@ Since v48. Pack **past-foe** (`packs/text/past-v48.json`).
 Since v44. Pack **core** (`packs/text/samejob-v44.json`).
 
 - **options**: That is the same job you are already doing for {who}.
+
+<a id="job-sold-here"></a>
+
+### job.sold.here
+
+Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
+
+- **options**: The {it} would do for {who}.
 
 <a id="job-swap"></a>
 

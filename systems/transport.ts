@@ -356,6 +356,10 @@ export const JOURNEY_V = 47, JOURNEY_STEPS = 72, PASSED = 30;
 /** The last word of a place's name that isn't a way to go, for a short "travel around" tap (a way in it would make the
  * words a step that way). */
 const endWord = (n: string) => n.toLowerCase().replace(/'/g, '').split(/[^a-z0-9-]+/).filter((w) => w && !['north', 'south', 'east', 'west', 'up', 'down', 'northeast', 'northwest', 'southeast', 'southwest', 'n', 's', 'e', 'w', 'u', 'd', 'the', 'of'].includes(w)).pop() ?? 'it';
+/** Version 51 (#412): a place's whole name for a "travel ... around" tap, unless a word of it is a way to go. */
+export const ROUND_NAME_V = 51;
+const WAYS = new Set(['north', 'south', 'east', 'west', 'up', 'down', 'northeast', 'northwest', 'southeast', 'southwest', 'n', 's', 'e', 'w', 'u', 'd']);
+export const roundName = (n: string) => { const ws = n.toLowerCase().split(/[^a-z0-9'-]+/).filter(Boolean); return ws.some((w) => WAYS.has(w)) ? endWord(n) : ws.join(' '); };
 /** The journey under way (set out within JOURNEY_KEEP turns), if any. */
 const journey0 = (c: GameContext) => { const j = c.player.journey; return c.version >= JOURNEY_V && j && c.player.turn - j.turn <= JOURNEY_KEEP && j.name ? j : undefined; };
 export const JOURNEY_KEEP = 40;
@@ -512,7 +516,9 @@ function walk(c: GameContext, i: Intent): Line[] {
         // (version 49: already going round, a second way round isn't offered: the same tap would be taken off as just done,
         // leaving only the step into it)
         if (c.version >= REAL_V && around && deadly) round = undefined;
-        const face = 'go ' + name, roundCmd = 'travel to ' + endWord(t.name) + ' around the ' + foe.def.word;
+        // (version 51, #412: named by the place in full when no word of it is a way to go, never by a stray word of it
+        // such as "trouble" or "home")
+        const face = 'go ' + name, roundCmd = 'travel to ' + (c.version >= ROUND_NAME_V ? roundName(t.name) : endWord(t.name)) + ' around the ' + foe.def.word;
         const opts = round ? (deadly ? [roundCmd, face] : [face, roundCmd]) : c.version >= AROUND_V && deadly && !goal ? [] : [face];
         // version 49: with no way round something that would likely win, the choice is to turn back the way you came
         const BACK: Record<string, string> = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
