@@ -666,7 +666,7 @@ function leave(c: GameContext, I: Inst): void {
  * on the road for the minutes of the walk, find the player if they are still in the town, and walk home after the scene. */
 /** The storyteller lets this visitor set out (off, always): a job collected and the one courted always, the rest as a
  * breather. Reads only. */
-const visitLet = (c: GameContext, v: { id: string; D: Deck }) => v.id.startsWith('collect:') || v.D.id === 'visit.court' || v.D.id === 'visit.collect' || lets(c, 'release', 'visit');
+const visitLet = (c: GameContext, v: { id: string; D: Deck }) => v.id.startsWith('collect:') || v.D.id === 'visit.court' || v.D.id === 'visit.collect' || lets(c, 'release', 'visit', servesAim(c, v.D));
 function comingTick(c: GameContext): Line[] {
   const s = st(c), C = circuitOf(c);
   if (!on(c) || !C) return [];
@@ -701,7 +701,7 @@ function comingTick(c: GameContext): Line[] {
     bump(c, 'visit');
     if (D.role === 'beat') (s.beatTown ??= {})[k.town] = c.player.turn ?? 0;
     delete s.coming;
-    noteBeat(c, 'visit', k.collect || k.court ? 'peak' : 'release');
+    noteBeat(c, 'visit', 'release');
     const p: Pending = { kind: 'deck', at: c.key(), who: k.who, day: d, opts: [], inst: k.id };
     s.pending = p;
     return deckLines(c, k.id, I);
@@ -778,8 +778,19 @@ function sceneHere(c: GameContext): Pending | null {
 }
 /** The storyteller's class for a deck's scene (engine/story.ts): a set piece or a dear way is the act's own, a setback or
  * the rival's doing builds, a visit lets go, the rest are choices. */
+/** The storyteller: one of a deck's answers brings the aim's next step nearer (a deed for renown or power's service,
+ * coin for wealth, practice for skill, a study or practice for artistry, courting or the household for lineage). Reads only. */
+export function servesAim(c: GameContext, D: Deck | undefined): boolean {
+  const id = aimOf(c);
+  if (!D || !id) return false;
+  const want = (e: Eff | undefined): boolean => !!e && (id === 'renown' ? !!e.deed : id === 'power' ? !!(e.deed || e.stand || e.point)
+    : id === 'wealth' ? (e.coin ?? 0) > 0 || (e.later ?? 0) > 0 : id === 'skill' ? !!e.practise || !!e.point
+    : id === 'artistry' ? !!e.study || !!e.practise : id === 'lineage' ? !!(e.woo || e.sooner || e.spouse || e.courted) : false);
+  return Object.values(D.beats).some((os) => os.some((o) => want(o.eff)));
+}
 function deckCls(D: Deck | undefined, id: string, c?: GameContext): { cls: Cls; aim: boolean } {
   const r = D?.role;
+  if (c && storyOn(c) && r !== 'visit' && (r === 'beat' || r === undefined || !['piece', 'climax', 'setback', 'costly', 'rival'].includes(r)) && servesAim(c, D)) return { cls: 'choice', aim: true };
   // (a scene of the destiny aimed at serves it: its answers practise, point to work, woo or add to a stand)
   if (c && D?.d && D.d === aimOf(c) && (r === 'beat' || r === 'visit')) return { cls: 'choice', aim: true };
   if (r === 'piece' || r === 'climax' || id.startsWith('climax:')) return { cls: 'peak', aim: true };

@@ -38,14 +38,14 @@ function tick(c: GameContext): Line[] {
   if (c.diedNow?.()) feel(c, 30);
   let fight = false;
   try { fight = beset(c); } catch { /* no body yet */ }
-  if (fight) feel(c, (s as { fought?: boolean }).fought ? 3 : 10);
+  if (fight) { feel(c, (s as { fought?: boolean }).fought ? 2 : 6); (s as { lastFight?: number }).lastFight = t; }
   (s as { fought?: boolean }).fought = fight;
   const v = lastVerb(c);
   if (v === 'flee') feel(c, 6);
   if (v === 'sleep') feel(c, -(c.world.room(...c.pos()).settlement ? 30 : 20));
   if (v === 'rest') feel(c, -5);
   const now = c.clock.now();
-  if ((c.player.quests ?? []).some((q) => q.state === 'open' && q.until - now <= realMsFor(24 * 60))) feel(c, 1);
+  if ((c.player.quests ?? []).some((q) => q.state === 'open' && q.until - now <= realMsFor(24 * 60))) feel(c, 0.3);
   return [];
 }
 

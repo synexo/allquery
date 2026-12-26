@@ -20,7 +20,9 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
-import { lets, noteBeat, storyOn } from '../engine/story.js';
+import { GAP, aimNow, lets, noteBeat, phaseOf, storyOf, storyOn } from '../engine/story.js';
+/** The storyteller: with no fight for this many turns, easy prey beside the way is worth a stop. */
+export const FIGHT_GAP = 20;
 import type { Entry } from '../engine/packs.js';
 import type { Exit, Thing } from '../engine/world.js';
 import type { Art4 } from '../engine/art/scene.js';
@@ -675,8 +677,10 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     const w = odds(c, k) ?? 1, dir = STEP_NAMES[d]!;
     // (the storyteller, Part 3: easy prey stops a trip only when the kill is worth something, food when hungry or a
     // bounty's quarry; a trip stop comes when the storyteller lets trouble build)
-    if (storyOn(c) && (w >= 0.7 && !worthHunting(c, k) || !lets(c, 'build', 'beast'))) continue;
-    if (storyOn(c)) noteBeat(c, 'beast', 'build');
+    // (for wealth, a sure kill whose yield sells serves the aim)
+    const earns = storyOn(c) && w >= 0.7 && aimNow(c) === 'wealth' && !!k.def.yields?.length;
+    if (storyOn(c) && (w >= 0.7 && !earns && !worthHunting(c, k) || !(lets(c, 'build', 'beast', earns) || w >= 0.7 && fightDue(c)))) continue;
+    if (storyOn(c)) noteBeat(c, 'beast', w >= 0.7 && !lets(c, 'build', 'beast') ? 'choice' : 'build');
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
     const sz = sizeUp(c, k); if (sz) lines.push({ t: 'text', s: sz });
     // (from phase 3 the hunt is a choice too: the step and the first blow in one tap)
@@ -693,9 +697,19 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
 }
 /** The storyteller: a kill worth a stop on a trip (reads only): food for someone hungry or short of it, or the bounty
  * they were told of. */
+/** The storyteller: no fight for FIGHT_GAP turns and the stretch quiet, so a sure hunt beside the way may stop the trip
+ * even between the beats it spaces (reads only). */
+function fightDue(c: GameContext): boolean {
+  const s = storyOf(c) as { lastFight?: number; kind?: string } | undefined, ph = phaseOf(c);
+  const t = c.player.turn ?? 0;
+  return !!s && (ph === 'quiet' || ph === 'build') && t - (s.lastFight ?? -1e9) >= FIGHT_GAP && t - ((s as { last?: number }).last ?? -1e9) >= GAP;
+}
 function worthHunting(c: GameContext, k: Creature): boolean {
   const hunt = (c.player as { hunt?: { word: string } }).hunt;
   if (hunt && hunt.word === k.def.word) return true;
+  // (a fight now and then keeps the road from going soft: none for a while, and the hunt is worth the stop)
+  const lastFight = (storyOf(c) as { lastFight?: number } | undefined)?.lastFight ?? -1e9;
+  if ((c.player.turn ?? 0) - lastFight >= FIGHT_GAP) return true;
   const b = c.player.body, food = (k.def.yields ?? []).some((y) => /meat|fish|egg|fruit|honey/.test(y));
   // (food for someone hungry, or for someone with little to eat on the road)
   return !!b && food && (b.hunger >= 40 || c.inventory().filter((o) => o.tags.includes('food')).length < 3);

@@ -17,16 +17,20 @@ import type { GameContext } from './game.js';
 export const STORY_V = 51;
 /** Tension at or above this is a peak; below LULL after a peak, the release is over. */
 export const PEAK = 60, LULL = 25;
-/** Tension eases toward REST by EASE of what is above it each turn. */
-export const REST = 8, EASE = 0.06;
+/** Tension eases toward REST by EASE of what is above it each turn while it builds, EASE_AFTER once a peak is past. */
+export const REST = 8, EASE = 0.03, EASE_AFTER = 0.15;
 /** Turns between two beats: GAP after a quiet stretch, more while tension is up; release beats need only RELEASE_GAP. */
-export const GAP = 7, GAP_HIGH = 12, RELEASE_GAP = 5;
+export const GAP = 5, GAP_HIGH = 12, RELEASE_GAP = 5;
 /** With no destiny step for STALL turns, build beats must serve the aim (movers, systems/destiny.ts). */
 export const STALL = 60;
 /** A beat that serves the aim needs only this many turns since the last that built. */
 export const AIM_GAP = 3;
 /** Two beats that build are never closer than this. */
 export const HIGH_GAP = 10;
+/** One kind of breather is at most this share of the beats outside a release. */
+export const RELEASE_SHARE = 0.26;
+/** A breather that serves the aim (a visitor whose answers bring the next step nearer) may be this share. */
+export const AIM_SHARE = 0.29;
 /** The beat log keeps this many entries. */
 export const LOG_MAX = 400;
 
@@ -56,6 +60,9 @@ export const storyOn = (c: GameContext): boolean => c.version >= STORY_V && !!st
 /** Turns since the last destiny step of the aim (set by systems/destiny.ts through `stallHook`). */
 export let stallOf: (c: GameContext) => number = () => 0;
 export function stallHook(f: (c: GameContext) => number): void { stallOf = f; }
+/** The destiny aimed at now, by id (set by systems/destiny.ts through `aimHook`). */
+export let aimNow: (c: GameContext) => string | undefined = () => undefined;
+export function aimHook(f: (c: GameContext) => string | undefined): void { aimNow = f; }
 /** The act the player is in now, by id (set by systems/acts.ts through `actHook`). */
 export let actOf: (c: GameContext) => string | undefined = () => undefined;
 export function actHook(f: (c: GameContext) => string | undefined): void { actOf = f; }
@@ -73,27 +80,34 @@ export function phaseOf(c: GameContext): Phase {
 }
 
 /**
- * May a system begin a beat of this class now? Off, always. On: a peak beat (an act's climax or set piece) always; a
- * release beat while easing or quiet, a few turns after the last; a build beat or a choice only once the stretch has
+ * May a system begin a beat of this class now? Off, always. On: a peak beat (an act's climax or set piece) once HIGH_GAP
+ * turns have passed since the last that built; a release beat while easing or quiet, a few turns after the last, with no
+ * one kind of breather crowding the rest; a build beat or a choice only once the stretch has
  * been quiet long enough, never the same kind twice running, and while the aim is stalled only a beat that serves it
  * (`aim`), any other after twice the gap. Reads only.
  */
 export function lets(c: GameContext, cls: Cls, kind: string, aim = false): boolean {
   if (!storyOn(c)) return true;
   const s = storyOf(c)!, ph = phaseOf(c), t = c.player.turn ?? 0, since = t - (s.last ?? -1e9);
-  if (cls === 'peak') return true;
+  if (cls === 'peak') return t - (s.lastBuild ?? -1e9) >= HIGH_GAP;
   // (a breather: any time but at a peak, a few turns after the last beat)
-  // (stalled on the aim, a breather waits longer, so the mover gets its turns)
-  if (cls === 'release') return ph !== 'peak' && since >= (stalled(c) ? 2 * GAP : RELEASE_GAP);
+  // (and no one kind of breather is more than RELEASE_SHARE of the beats, outside the release after a peak)
+  if (cls === 'release') return ph !== 'peak' && since >= (aim ? AIM_GAP : RELEASE_GAP) && (ph === 'release' || kindShare(s, kind) < (aim ? AIM_SHARE : RELEASE_SHARE));
   // (a beat that serves the aim is never held back for long: the storyteller spaces what fills the road, never progress)
   if (aim) return ph !== 'peak' && t - (s.lastBuild ?? -1e9) >= (cls === 'build' ? HIGH_GAP : AIM_GAP);
   if (ph !== 'build') return false;
+  if (cls === 'build' && t - (s.lastBuild ?? -1e9) < HIGH_GAP) return false;
   if (s.kind === kind) return false;
   // (stalled on the aim: a beat that serves it at once, any other only after twice the gap, so the mover gets its turns)
   if (stalled(c) && !aim && t - (s.lastBuild ?? -1e9) < 2 * (s.tension > 40 ? GAP_HIGH : GAP)) return false;
   return true;
 }
 
+/** One kind of beat as a share of the last beats. */
+function kindShare(s: Story, kind: string): number {
+  const log = (s.log ?? []).slice(-30);
+  return log.length < 6 ? 0 : log.filter((e) => e[1] === kind).length / log.length;
+}
 /** How much a beat of each class moves tension when it begins. */
 const PUSH: Record<Cls, number> = { build: 16, peak: 30, release: -14, choice: 4 };
 /** A beat began: noted, and tension moved by its class. */
@@ -119,7 +133,7 @@ export function feel(c: GameContext, by: number): void {
 export function ease(c: GameContext): void {
   if (!storyOn(c)) return;
   const s = storyOf(c)!;
-  if (s.tension > REST) s.tension = Math.max(REST, s.tension - Math.max(0.5, (s.tension - REST) * EASE));
+  if (s.tension > REST) s.tension = Math.max(REST, s.tension - Math.max(0.5, (s.tension - REST) * (s.peaked ? EASE_AFTER : EASE)));
   mark(c, s);
 }
 /** Peaks and lulls, noted as they are reached. */

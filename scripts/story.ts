@@ -31,6 +31,10 @@ for (const job of playtestPlan().filter((j) => !only || only.split(',').includes
     const steps = Object.values(run.marks[job.destiny] ?? {}).map(Number).sort((a, b) => a - b);
     let stall = 0, from = 0;
     for (const t of [...steps, turns]) { stall = Math.max(stall, t - from); from = t; }
+    // the same, counting the road's steps once the destiny chosen is reached (steps of any other destiny then)
+    const road = run.reached === null ? [] : Object.entries(run.marks).filter(([d]) => d !== job.destiny).flatMap(([, m]) => Object.values(m).map(Number)).filter((t) => t > run.reached!);
+    let aimStall = 0, at = 0;
+    for (const t of [...new Set([...steps, ...road])].sort((a, b) => a - b).concat(turns)) { aimStall = Math.max(aimStall, t - at); at = t; }
     const choose = cmds.filter((c) => /^choose /.test(c));
     const words = new Map<string, number>();
     for (const c of choose) { const w = c.split(' ')[1] ?? ''; if (w === 'hunt' || w === 'leave') continue; words.set(w, (words.get(w) ?? 0) + 1); }
@@ -46,7 +50,9 @@ for (const job of playtestPlan().filter((j) => !only || only.split(',').includes
     for (let i = 1; i < high.length; i++) if (high[i]![0] - high[i - 1]![0] < 10) close++;
     // a peak followed by a lull within 40 turns
     const peaks: number[] = story.peaks ?? [], lulls: number[] = story.lulls ?? [];
-    const eased = peaks.filter((t) => lulls.some((l) => l > t && l - t <= 40)).length;
+    // (a peak in the last 40 turns has had no time to ease: it isn't counted either way)
+    const end = p.turn ?? turns, counted = peaks.filter((t) => t <= end - 40);
+    const eased = counted.filter((t) => lulls.some((l) => l > t && l - t <= 40)).length;
     // the climb: acts finished, and of them how many showed a rise (two build beats) and a climax, in order
     const acts = ACTS[job.destiny as keyof typeof ACTS] ?? [];
     const climbs = acts.map((a) => {
@@ -57,12 +63,12 @@ for (const job of playtestPlan().filter((j) => !only || only.split(',').includes
     }).filter((x) => x.beats);
     const out = {
       destiny: job.destiny, story: way, turns,
-      longestStall: stall, steps: steps.length, reached: run.reached,
+      longestStall: stall, aimStall, steps: steps.length, reached: run.reached, marks: run.marks[job.destiny],
       moving: pct(moving, turns), choose: pct(choose.length, turns),
       topAnswer: top ? top[0] + ' ' + pct(top[1], answers) + '%' : null,
       hunts: cmds.filter((c) => /^choose hunt\b/.test(c)).length, fight: pct(run.fight ?? 0, turns), deaths: run.deaths,
       beats: log.length, topBeat: topKind ? topKind[0] + ' ' + pct(topKind[1], log.length) + '%' : null, closeHigh: close,
-      peaks: peaks.length, eased,
+      peaks: peaks.length, eased, easable: counted.length,
       climbs: climbs.map((x) => x.act + ':' + x.rise + (x.climax ? '+climax' : '')).join(' '),
     };
     process.stdout.write(JSON.stringify(out) + '\n');
