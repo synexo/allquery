@@ -353,6 +353,9 @@ export const WHOLE_PLACE_V = 47;
  * a way round (and says what it skirted), goes on up to JOURNEY_STEPS steps, stops for a creature only when it is in the
  * way with no way round or is at you, and a walk stopped by one offers the choice of facing it or waiting. */
 export const JOURNEY_V = 47, JOURNEY_STEPS = 72, PASSED = 30;
+/** Version 51 (#394): a journey a few rooms short (END_NEAR) of its place, or on ground that hurts, goes on up to END_STEPS more,
+ * and one told as a journey, or stopped by what was said on the way (a raid), says no bearings line besides. */
+export const END_V = 51, END_NEAR = 3, END_STEPS = 8;
 /** The last word of a place's name that isn't a way to go, for a short "travel around" tap (a way in it would make the
  * words a step that way). */
 const endWord = (n: string) => n.toLowerCase().replace(/'/g, '').split(/[^a-z0-9-]+/).filter((w) => w && !['north', 'south', 'east', 'west', 'up', 'down', 'northeast', 'northwest', 'southeast', 'southwest', 'n', 's', 'e', 'w', 'u', 'd', 'the', 'of'].includes(w)).pop() ?? 'it';
@@ -426,6 +429,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   if (!t) return say(all.length ? 'You could travel to ' + list([...new Set(all.slice(0, 5).map((e) => e.name))]) + '.' : 'On foot, you can travel only to places you know nearby. Find places, or ask people about them.');
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
   const been = new Set([c.key()]), went: string[] = [], happened: Line[] = [], trail: string[] = [c.key()], passedBy: string[] = [];
+  let halted = false;
   const crossed: string[] = [];
   const darkAtStart = c.lightHere() === 'dark';
   let why = '';
@@ -455,9 +459,13 @@ function walk(c: GameContext, i: Intent): Line[] {
   const d0 = Math.max(Math.abs(tx - x0), Math.abs(ty - y0));
   const markStop = () => { if (trip && c.player.journey) c.player.journey.stopped = t.at; if (trip) { const tl = (c.player.tally ??= {}); tl['trip-stop'] = (tl['trip-stop'] ?? 0) + 1; } };
   if (trip && !stopped && d0 >= TRIP_MIN) { const tl = (c.player.tally ??= {}); tl['trip'] = (tl['trip'] ?? 0) + 1; }
-  for (let n = 0; n < (journey ? JOURNEY_STEPS : far ? WALK_REACH : WALK_STEPS); n++) {
+  // version 51 (#394): a journey that would run out of steps a few rooms short of its place, or on ground that hurts, goes
+  // on (at most END_STEPS more): round 30 stopped "to get its bearings" close by the goal and in a killing wind
+  const limit = journey ? JOURNEY_STEPS : far ? WALK_REACH : WALK_STEPS;
+  for (let n = 0; n < limit + (journey && c.version >= END_V ? END_STEPS : 0); n++) {
     const [x, y, z] = c.pos();
     if (x === tx && y === ty) break;
+    if (n >= limit && !(Math.max(Math.abs(tx - x), Math.abs(ty - y)) <= END_NEAR || c.calendar.hazardAt(x, y, z))) break;
     const ex = c.world.exits(x, y, z);
     // the way around a coast or a thicket, never a step that only leads back (version 28)
     const hot = c.version >= CLEAR_WALK_V && !c.calendar.hazardAt(x, y, z) ? (to: [number, number, number]) => !!c.calendar.hazardAt(...to) : undefined;
@@ -577,7 +585,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     const fronts = c.version >= REAL_V ? ['front.in', 'front.out'].flatMap((id) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options ?? []) : [];
     const halts = extra.filter((l) => !('s' in l && (leave.some((r) => r.test(String(l.s))) || fronts.includes(String(l.s)))) && !(far && (l.t === 'dim' || passing.includes(String(l.s)))));
     happened.push(...extra);
-    if (halts.length) break;
+    if (halts.length) { halted = true; break; }
     const [nx, ny, nz] = c.pos(), rm = c.world.room(nx, ny, nz);
     // version 50: what a journey passes (the towns it goes through, the sights by the way) is told in one line at its end
     if (journey && c.version >= LOG_V && !(nx === tx && ny === ty)) {
@@ -657,7 +665,8 @@ function walk(c: GameContext, i: Intent): Line[] {
   // version 31: a walk cut short says why
   // (version 49: not when a stop's choice already says why; round 27
   // said "You stop to get your bearings" 225 times)
-  if (far && !there && !why && !(c.version >= REAL_V && happened.some((l) => l.t === 'suggest'))) why = told('walk.stop.far');
+  // (version 51, #394: nor when the journey's own line already says the rest of the way is ahead)
+  if (far && !there && !why && !(c.version >= REAL_V && happened.some((l) => l.t === 'suggest')) && !(c.version >= END_V && ((journey && went.length > 6) || halted))) why = told('walk.stop.far');
   // version 44: travels to one place that get it no nearer, three times running, are given up for now, and said so once
   // (round 17 tapped one travel 202 times for "a short walk": issue #63)
   if (c.version >= ROUTE_V && !there) {

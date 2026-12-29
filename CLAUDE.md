@@ -1755,6 +1755,17 @@ Read it all before changing anything. When you learn something the next session 
 - Run-based tests play in the test file's import order, which can differ from `npm run playtest`'s: find seeds for them
   inside the test, not from a playtest.
 
+## How the world works (generator v51: journeys and songs that make sense)
+
+- **Gates** (games at v51): `END_V` (systems/transport.ts), `WATER_V` (systems/finance.ts),
+  `SONG_NAMED_V`, `TALE_PIECE_V` (systems/destiny.ts), `FRESH_TALE_V` (systems/legends.ts). The pack is packs/text/tales-v51.json.
+- A journey a few rooms short (`END_NEAR`) or on hazard ground goes on up to `END_STEPS` more; no bearings line for a
+  journey told as one or a walk a halting line already explains. Contraband goes through `isBanned` (water, brews and
+  medicine are never strong drink). Keeping the home country's journeys in a lit town at night was tried and dropped:
+  it cost the server's adventurer deaths in the balance check, as the night halt did.
+- `sungDeeds` is in the order songs began (the first of each kind); the nth renown step names the nth kind. A boast tells a
+  tale of an unsung kind first, so it tells what `boastOffer` named. `freshTale(c, rx, ry)` is the director's test.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2085,6 +2096,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Visitors who travel and are never in two places; typed words that do what taps do (version 51) | `tests/visit51.test.ts` | you change how a visitor comes or goes, or add a rule that reads what the player just did |
 | The storyteller: opt-in, off unchanged, spacing, no world writes, typed parity (version 51) | `tests/story51.test.ts` | you add a beat a system begins by itself, or change what the storyteller reads or lets |
 | The slips of check 51f: answers kept, lessons rested, tracks at an empty lair, news about a place, wares once a while, one stair for two jobs (version 51) | `tests/check51f.test.ts` | you change what a lineage run with the storyteller on is offered after a talk, at a lair, below ground or at night |
+| Journeys that stop only for real decisions, renown steps that name their song, tales told where unsung (version 51) | `tests/fun51.test.ts` | you change what stops a journey, what is contraband, or how a song or boast is chosen |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -39,7 +39,7 @@ import { STALL, actOf, lets, noteBeat, aimHook, stallHook, storyOn } from '../en
 import { cap, list, an, compass, distWord } from '../engine/text.js';
 import { followHooks, walkHooks, wayFor } from '../engine/game.js';
 import { personNow } from '../engine/generations.js';
-import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, TALES_V, singable, songAt, songBegins } from './legends.js';
+import { SONG_DAYS, SONG_HOP_DAYS, SONG_REACH, TALES_V, freshTale, singable, songAt, songBegins } from './legends.js';
 import { honourOf, rankIn, standingIn, serviceIn, weightOf, STAND_RANK, PROPOSE_RANK, RULE_V, REIGN_V, tradeRank } from './honours.js';
 import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
@@ -307,7 +307,7 @@ function check(c: GameContext, force = false): Line[] {
       const last = st === steps[steps.length - 1];
       if (last) (s.reached ??= {})[id] = t;
       if (s.id !== id && aim0 !== id) continue;
-      const why = c.version >= SUNG_V ? stepWhy(c, id) : '';
+      const why = c.version >= SUNG_V ? stepWhy(c, id, steps.indexOf(st)) : '';
       const g = c.version >= SUNG_V ? fulfilled ?? goal : goal;
       if (last && c.version >= ROAD_V) { out.push(...fulfilled45(c, id, st, g, why)); continue; }
       if (last && c.version >= TRADE_V) {
@@ -415,8 +415,18 @@ function openStep<T extends { id: string }>(c: GameContext, id: string, steps: T
 const unreached = (c: GameContext) => DESTINIES.filter((d) => me(c).reached?.[d] === undefined);
 
 /** Version 44: the player's deeds that are sung of, the first of each kind, oldest first. */
+/** Version 51 (#408): of each kind, the deed whose song began first; and a step names the kind whose song began last, so
+ * each step tells the deed that brought it (round 30 quoted one ballad of a boar for four steps running). */
+export const SONG_NAMED_V = 51;
+const begun = (c: GameContext, d: DeedDelta, now: number) => { const [rx, ry] = c.world.regionCoords(...(d.at.split(',').map(Number) as [number, number])); return songBegins(c, d, rx, ry, now); };
 export function sungDeeds(c: GameContext): ReturnType<typeof myDeeds> {
   const now = c.clock.now(), DAY = realMsFor(24 * 60), seen = new Set<string>(), out: ReturnType<typeof myDeeds> = [];
+  if (c.version >= SONG_NAMED_V) {
+    const at = new Map<DeedDelta, number>();
+    for (const d of myDeeds(c)) if (counts(c, d)) { const b = begun(c, d, now); if (b <= now) at.set(d, b); }
+    for (const d of [...at.keys()].sort((a, b) => at.get(a)! - at.get(b)! || a.t - b.t)) if (!seen.has(kindOf(c, d))) { seen.add(kindOf(c, d)); out.push(d); }
+    return out;
+  }
   for (const d of [...myDeeds(c)].sort((a, b) => a.t - b.t)) if ((c.version >= TALES_V ? sungYet(c, d, now) : (now - d.t) / DAY >= SONG_DAYS) && counts(c, d) && !seen.has(kindOf(c, d))) { seen.add(kindOf(c, d)); out.push(d); }
   return out;
 }
@@ -429,9 +439,11 @@ export function deedWords(c: GameContext, d: ReturnType<typeof myDeeds>[number])
   return v + ' ' + def.sizes[0]!.replace('{what}', place ? d.place : d.what);
 }
 /** Version 44: what brought a step about, told with it (the song that made it, the skill that rose). */
-function stepWhy(c: GameContext, id: DestinyId): string {
+function stepWhy(c: GameContext, id: DestinyId, n = -1): string {
   if (id === 'renown') {
-    const d = sungDeeds(c).sort((a, b) => b.t - a.t)[0];
+    // (version 51: sungDeeds is in the order the songs began, so the last is the one that brought this step)
+    // (and when two steps come at once, the step for the nth song names the nth kind sung)
+    const sung = sungDeeds(c), d = c.version >= SONG_NAMED_V ? (n >= 0 && n < sung.length ? sung[n] : sung.at(-1)) : sung.sort((a, b) => b.t - a.t)[0];
     if (!d) return '';
     const [rx, ry] = c.world.regionCoords(...(d.at.split(',').map(Number) as [number, number]));
     const song = songAt(c, d, rx, ry);
@@ -1318,6 +1330,9 @@ function workNear(c: GameContext, id: DestinyId) {
 export function pieceFor(c: GameContext, id: DestinyId): Offer | null {
   if (id === 'lineage' && c.version >= FAMILY_V) return familyPiece(c);
   if (c.version < PIECE_V || !PIECE_WHY[id] || c.pos()[2] !== 0 || c.lightHere() === 'dark') return null;
+  // version 51 (#408): renown's piece is first a tale of a kind not sung of yet, told in a town where it isn't sung yet:
+  // the one lever that brings a song within a day (round 30's four presses all went to jobs, a few days slower)
+  if (id === 'renown' && c.version >= TALE_PIECE_V) { const t = talePiece(c); if (t) return t; }
   const r = roleHere(c);
   if (r) return { cmd: 'lend a hand', say: phraseOf(c, 'role.' + r.kind + '.offer', { what: r.what, town: r.town }) + ' You could try: lend a hand.' };
   const n = workNear(c, id);
@@ -1333,6 +1348,23 @@ export function pieceFor(c: GameContext, id: DestinyId): Offer | null {
   const t = offerToward(c, { id: 'person:' + n.a.id, name: n.name, x, y, type: 'person' }, why);
   // a step when they are close (never a room at a time toward someone far off)
   return t && /^go /.test(t.cmd) && Math.abs(x - hx) + Math.abs(y - hy) >= 3 ? null : t;
+}
+/** Version 51 (#408): the director's renown piece is a tale told where no song of its kind is sung yet. */
+export const TALE_PIECE_V = 51;
+function talePiece(c: GameContext): Offer | null {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  if (rm.settlement && c.actorHere()?.person) {
+    const t = freshTale(c, ...c.world.regionCoords(x, y));
+    return t ? { cmd: 'boast', keep: true, say: phraseOf(c, 'tale.piece.here', { deed: t, town: rm.settlement.name }) + ' You could try: boast.' } : null;
+  }
+  for (const { e, s } of knownTowns(c)) {
+    const t = freshTale(c, ...c.world.regionCoords(e.x, e.y));
+    if (!t) continue;
+    const cmd = 'travel to ' + s.name.toLowerCase();
+    const o: Offer = { cmd, to: s.name, about: 'settlement:' + s.id, say: phraseOf(c, 'tale.piece.there', { deed: t, town: s.name }) + ' You could try: ' + cmd + '.' };
+    if (c.parser.parse(cmd).some((p) => !('error' in p) && p.verb === 'travel') && acceptable(c, o)) return o;
+  }
+  return null;
 }
 /** The beat points the way to someone near with work (it writes, as being told the way does). */
 function pointPiece(c: GameContext, id: DestinyId): void {
