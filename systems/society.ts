@@ -398,6 +398,7 @@ function trapTick(c: GameContext): Line[] {
   practise(c.registry, c.player, 'perception');
   if (r.ok) { (c.player.traps ??= {})[k] = 1; return [{ t: c.version >= TOLD_V ? 'event' : 'hint', s: T.hidden + ' You stop short: ' + an(T.word) + '.' }]; }
   c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' });
+  if (c.version >= SIGN_GONE_V) delete c.player.signs?.[k];
   return [{ t: 'text', s: T.sprung }, ...hurt(c, T.damage, T.word)];
 }
 
@@ -410,9 +411,10 @@ function disarm(c: GameContext): Line[] {
   practise(c.registry, c.player, 'craft');
   if (r.ok) {
     c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'disarmed' });
+    if (c.version >= SIGN_GONE_V) delete c.player.signs?.[k];
     return [{ t: 'text', s: T.disarmed }, ...journalAdd(c, 'trap', 'Disarmed ' + an(T.word) + '.')];
   }
-  if (r.margin <= -4) { c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' }); return [{ t: 'text', s: 'Your hand slips. ' + T.sprung }, ...hurt(c, T.damage, T.word)]; }
+  if (r.margin <= -4) { c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' }); if (c.version >= SIGN_GONE_V) delete c.player.signs?.[k]; return [{ t: 'text', s: 'Your hand slips. ' + T.sprung }, ...hurt(c, T.damage, T.word)]; }
   return say('You can\'t work out how to make it safe. Try again.');
 }
 
@@ -975,8 +977,12 @@ function present(c: GameContext): Line[] {
 export const SIGN_V = 25;
 /** Version 29: signs on the surface too, and the way said in words. */
 export const SIGN2_V = 29;
+/** Version 51 (#414): a sign for a trap since made safe or set off is forgotten (round 30 disarmed one and was then kept
+ * out of its room as "warned of", going round three rooms below ground). */
+export const SIGN_GONE_V = 51;
 function trapSigns(c: GameContext): Line[] {
   if (c.version < SIGN_V) return [];
+  if (c.version >= SIGN_GONE_V && c.player.signs) for (const k of Object.keys(c.player.signs)) if (trapState(c, k)) delete c.player.signs[k];
   const [x, y, z] = c.pos();
   // version 29: on the surface too, so a trap just inside a cave mouth shows before you climb down
   if (z >= 0 && c.version < SIGN2_V) return [];

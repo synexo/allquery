@@ -1766,6 +1766,15 @@ Read it all before changing anything. When you learn something the next session 
 - `sungDeeds` is in the order songs began (the first of each kind); the nth renown step names the nth kind. A boast tells a
   tale of an unsung kind first, so it tells what `boastOffer` named. `freshTale(c, rx, ry)` is the director's test.
 
+## How the world works (generator v51: below ground without going round)
+
+- **Gates** (games at v51): `UP_SEARCH_V` (engine/next.ts), `SIGN_GONE_V` (systems/society.ts). No pack of its own.
+- A trap's sign (`player.signs`) is dropped once the trap is disarmed or sprung, by the player at once and by anyone at the
+  next sign check; anything that reads `signs` can take a sign as a trap still set.
+- Below ground with nothing new and nothing deeper, the way up found by `upStep` is the step when `stairsWay`'s step was
+  filtered out, and past a sign it is taken on your guard (`next.warned.go`). Most of #414's walking was already gone with
+  press on and delves (v51); the rest was these two.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2097,6 +2106,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The storyteller: opt-in, off unchanged, spacing, no world writes, typed parity (version 51) | `tests/story51.test.ts` | you add a beat a system begins by itself, or change what the storyteller reads or lets |
 | The slips of check 51f: answers kept, lessons rested, tracks at an empty lair, news about a place, wares once a while, one stair for two jobs (version 51) | `tests/check51f.test.ts` | you change what a lineage run with the storyteller on is offered after a talk, at a lair, below ground or at night |
 | Journeys that stop only for real decisions, renown steps that name their song, tales told where unsung (version 51) | `tests/fun51.test.ts` | you change what stops a journey, what is contraband, or how a song or boast is chosen |
+| Below ground without going round: signs forgotten once a trap is dealt with, the way up kept (version 51) | `tests/below51.test.ts` | you change trap signs, or what a player below ground with nothing new is offered |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

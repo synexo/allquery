@@ -1032,6 +1032,8 @@ function safer(c: GameContext, ex: ReturnType<GameContext['world']['exits']>, op
 
 /** Version 51 (#299): a route into a room left out as unsafe is searched again round it, and kept. */
 export const ROUND_KEPT_V = 51;
+/** Version 51 (#414): below ground with nothing new, the way up found by a search is the step, kept to one way. */
+export const UP_SEARCH_V = 51;
 /** Version 47 (#196): a stroll with no safe way left still doesn't lead back into the room just fled from. */
 export const FLED_BACK_V = 47;
 
@@ -1295,6 +1297,17 @@ export function wander(c: GameContext): Offer | null {
     if (open.includes('u')) return { cmd: 'go up', say: why(c, feared ? 'next.below.feared' : 'next.below.up')?.replace('{cmd}', 'go up') };
     const out = stairsWay(c, 'u');
     if (out && open.includes(out)) return { cmd: 'go ' + named[out]!, say: why(c, feared ? 'next.below.feared' : 'next.below.out')?.replace('{cmd}', 'go ' + named[out]!) };
+    // version 51 (#414): else the way up found by a search, when its first step is into a room with nothing to fear (round
+    // 30 was told "toward the way up you found" in one room and strolled the other way in the next, three rooms round)
+    if (c.version >= UP_SEARCH_V) {
+      const up = upStep(c), d = up && Object.keys(named).find((k) => named[k] === up), to = d && ex[d]?.to;
+      if (d && to && raw.includes(d) && !c.calendar.hazardAt(...to) && !unsafe(c, to as [number, number, number])) {
+        // (a trap's sign on the way up is walked into on your guard, as the way past a warning is: warned, you most likely
+        // see it in time)
+        if (c.player.signs?.[to.join(',')]) { const ph = phrase(c, 'next.warned.go'); return { cmd: 'go ' + up, keep: true, say: ph ? fill(ph, { dir: up, cmd: 'go ' + up }) : undefined }; }
+        return { cmd: 'go ' + up, keep: true, say: why(c, feared ? 'next.below.feared' : 'next.below.out')?.replace('{cmd}', 'go ' + up) };
+      }
+    }
   }
   // every way seen: the one stood in longest ago (or never lately), so a walk drifts on and works through a maze
   // rather than going back and forth
