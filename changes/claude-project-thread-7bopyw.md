@@ -68,3 +68,5 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   is the step taken, on your guard past a warning, rather than a stroll round rooms already walked (#414).
 - In worlds begun from this version, a region whose name is the same as, or a letter or two from, a neighbour's with the
   same word ("Zelmere Mere" beside "Zelmore Mere") gets another name; older worlds keep every name they have (#117).
+- The run checks report story evidence: the longest stretches between story beats (a scene offered, a destiny step, a new
+  act) and the named people met three times or more (part of #432).

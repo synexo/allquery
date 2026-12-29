@@ -10,7 +10,8 @@
  *   while its tap goes another.
  *
  * It also scores **choice** (`choice`: the share of turns that offer two or more real options, taps that are not a move
- * and not the same as another) and counts **folded repeats** (`folds`: lines the folded transcript left out as already
+ * and not the same as another), gives **story evidence** (`story`: the longest stretches between story beats and the people met
+ * again and again), and counts **folded repeats** (`folds`: lines the folded transcript left out as already
  * said, each one something a human player would have read again).
  *
  * Rooms come from the `@x,y,z` the recorder puts after each command (older transcripts without it fall back to the
@@ -228,6 +229,42 @@ export function journeys(turns: Turn[]): { trips: number; long: number; stops: n
   return { trips, long, stops, mean: long ? stops / long : 0 };
 }
 
+/** A story beat (#432): a scene's choice offered, a step toward the destiny, a new act, or a destiny fulfilled. */
+const BEAT = /\(choose [^)]+\)|^A step toward your destiny|^Act [IVX]+ of your story|destiny is fulfilled|^You have fulfilled/;
+/** Someone named in the room (`Riatan, an old ... of Sabawbrook, is here.`). */
+const HERE = /^([A-Z][a-z'-]+), (?:an?|the) [^.]*\bis here\.$/;
+/** A meeting with the same person counts again only after MEET_APART turns without them. */
+export const MEET_APART = 10;
+
+/**
+ * Story evidence (#432): the longest stretches between story beats (from the first turn and to the last), and how many
+ * named people were met three times or more (a meeting is a turn they are here or spoken to, after `MEET_APART` turns
+ * without them), with the most met first.
+ */
+export function story(turns: Turn[]): { beats: number; gaps: { from: number; to: number }[]; recurring: { name: string; met: number }[] } {
+  const at: number[] = [];
+  const seen = new Map<string, { last: number; met: number }>();
+  for (const t of turns) {
+    if (t.lines.some((l) => BEAT.test(l))) at.push(t.n);
+    const names = new Set<string>();
+    for (const l of t.lines) { const m = HERE.exec(l); if (m) names.add(m[1]!); }
+    const spoke = /^(?:talk to|call on|ask|give \S+(?: \S+)? to) (\S+)/i.exec(t.cmd)?.[1];
+    if (spoke) names.add(spoke[0]!.toUpperCase() + spoke.slice(1).toLowerCase());
+    for (const n of names) {
+      const s = seen.get(n);
+      if (!s) seen.set(n, { last: t.n, met: 1 });
+      else { if (t.n - s.last > MEET_APART) s.met++; s.last = t.n; }
+    }
+  }
+  const first = turns[0]?.n ?? 0, end = turns[turns.length - 1]?.n ?? 0;
+  const marks = [first, ...at, end];
+  const gaps: { from: number; to: number }[] = [];
+  for (let i = 1; i < marks.length; i++) if (marks[i]! > marks[i - 1]!) gaps.push({ from: marks[i - 1]!, to: marks[i]! });
+  gaps.sort((a, b) => (b.to - b.from) - (a.to - a.from));
+  const recurring = [...seen].filter(([, s]) => s.met >= 3).map(([name, s]) => ({ name, met: s.met })).sort((a, b) => b.met - a.met);
+  return { beats: at.length, gaps: gaps.slice(0, 5), recurring };
+}
+
 /** The findings as a short markdown report, biggest first within each kind. */
 export function report(name: string, turns: Turn[], f: Finding[], folded?: string): string {
   const kinds: Finding['kind'][] = ['loop', 'circle', 'ping-pong', 'back again', 'repeated tap', 'clashing advice', 'wrong direction', 'doubled line', 'frequent line'];
@@ -237,6 +274,9 @@ export function report(name: string, turns: Turn[], f: Finding[], folded?: strin
   out.push('## choice', '', 'Turns offering two or more real options (different taps that are not moves): ' + c.choices + ' of ' + c.turns + ' (' + Math.round(c.score * 1000) / 10 + '%).', '');
   const j = journeys(turns);
   out.push('## journeys', '', j.trips + ' trips; ' + j.long + ' of 20 rooms or more, with ' + Math.round(j.mean * 10) / 10 + ' stops on the way each (a few is the aim: never none, never a stop at every step).', '');
+  const st = story(turns);
+  out.push('## story', '', st.beats + ' story beats (a scene offered, a destiny step, a new act). Longest stretches without one: ' + (st.gaps.map((g) => 'turns ' + g.from + '-' + g.to + ' (' + (g.to - g.from) + ')').join(', ') || 'none') + '.',
+    'Named people met three times or more: ' + st.recurring.length + (st.recurring.length ? ' (' + st.recurring.slice(0, 8).map((r) => r.name + ' ' + r.met).join(', ') + ')' : '') + '.', '');
   if (folded !== undefined) {
     const r = folds(folded);
     out.push('## folded repeats', '', r.lines + ' lines left out as already said, in ' + r.turns + ' turns. Long stretches of turns that repeat (10 turns or more):', '');

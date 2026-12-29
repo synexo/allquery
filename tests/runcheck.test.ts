@@ -113,3 +113,25 @@ describe('journeys (#239)', () => {
     expect(j.stops).toBe(2);
   });
 });
+
+describe('story evidence (#432)', () => {
+  it('finds the longest stretches between story beats and the people met three times or more', async () => {
+    const { story } = await import('../tools/runcheck.js');
+    const room = (n: number, who: string) => ['[' + n + '] > wait @0,0,0', who + ', a kind herbalist of Oakham, is here.'];
+    const run = parseRun([
+      ...room(1, 'Sinmihe'),
+      '[2] > talk to riatan @0,0,0', 'Riatan: "Well met."',
+      '[3] > wait @0,0,0', 'Act I of your story: Courtship.',
+      ...room(20, 'Sinmihe'),
+      ...room(40, 'Sinmihe'),
+      '[41] > look @0,0,0', 'Suggest: You could lend a hand (choose help).  [choose help]',
+      '[42] > talk to riatan @0,0,0', 'Riatan nods.',
+      '[90] > wait @0,0,0', 'A field.',
+    ].join('\n'));
+    const s = story(run);
+    expect(s.beats).toBe(2);
+    expect(s.gaps[0]).toEqual({ from: 41, to: 90 });
+    expect(s.gaps[1]).toEqual({ from: 3, to: 41 });
+    expect(s.recurring).toEqual([{ name: 'Sinmihe', met: 3 }]);
+  });
+});
