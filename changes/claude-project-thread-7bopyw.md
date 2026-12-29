@@ -1,4 +1,4 @@
-Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413.
+Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -64,3 +64,5 @@ Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #
 - In a Renown drift, the director offers a tale of a kind not sung of yet, here or in a town near where it isn't sung yet:
   the one way to a song within a day (#408).
 - After bracing, a big move shown (an aimed bite) is still dodged, not struck into.
+- Below ground, a trap's warning is forgotten once the trap is disarmed or set off, and with nothing new left the way up
+  is the step taken, on your guard past a warning, rather than a stroll round rooms already walked (#414).
