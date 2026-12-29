@@ -6,7 +6,7 @@
  * client saves `game.save()` wherever it likes and passes it back in.
  */
 import { personNow, ELDER } from './generations.js';
-import { createWorld, REGION_SIZE, TOWN_V, type Thing, type World, type Room, type Actor } from './world.js';
+import { createWorld, NEAR_NAME_V, REGION_SIZE, TOWN_V, type Thing, type World, type Room, type Actor } from './world.js';
 import { DeltaStore, TransferConflict, type Delta, type DeltaBody } from './deltas.js';
 import { worldClock, worldHour, phaseOf, realMsFor, type Clock, worldMinutes } from './clock.js';
 import type { Secrets } from './secrets.js';
@@ -485,6 +485,9 @@ export function createWorldParts(seed: string, deltas: Delta[], opts: Pick<GameO
     realmVersion,
     spawned: (id) => { const s = store.spawn(id); return s ? { kind: s.kind, at: s.at, v: s.v } : undefined; },
     ...(opts.sanctuaries ? { sanctuaries: opts.sanctuaries } : {}),
+    // version 51 (#117): names drawn again only in a world begun at v51 or later, read without pinning
+    peekVersion: (rx, ry) => opts.fixedVersion ?? store.pinned(rx + ',' + ry) ?? version,
+    freshNames: (opts.fixedVersion ?? version) >= NEAR_NAME_V && !store.log.some((d) => (d.gv ?? 0) < NEAR_NAME_V),
   });
   const calendar = createCalendar(W, reg);
   const creatures = createCreatures(W, reg, store, calendar);
