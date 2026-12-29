@@ -1775,6 +1775,17 @@ Read it all before changing anything. When you learn something the next session 
   filtered out, and past a sign it is taken on your guard (`next.warned.go`). Most of #414's walking was already gone with
   press on and delves (v51); the rest was these two.
 
+## How the world works (generator v51: names apart)
+
+- **Gate**: `NEAR_NAME_V` (engine/world.ts); regions pinned at v51 or later in a world begun at v51 or later
+  (`freshNames`: no delta with `gv` below it). No pack of its own.
+- A region's base name that is the same as, or a letter or two from (`nearName`), the first-drawn name of a region within
+  two with the same word draws again on `name:<k>`. `regionName` reads the version with `peekVersion` (pinned, or the
+  version it would be pinned at), so a name told before a region is seen is the name it has when seen. An older world
+  keeps every first name: its names may have been told under the old rule.
+- Names that are common words were fixed at v44 (`PLAIN_NAME_V`); round 30's replays showed no two people met sharing a
+  name and no one sharing a god's name, so people's names were left as they are.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2107,6 +2118,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The slips of check 51f: answers kept, lessons rested, tracks at an empty lair, news about a place, wares once a while, one stair for two jobs (version 51) | `tests/check51f.test.ts` | you change what a lineage run with the storyteller on is offered after a talk, at a lair, below ground or at night |
 | Journeys that stop only for real decisions, renown steps that name their song, tales told where unsung (version 51) | `tests/fun51.test.ts` | you change what stops a journey, what is contraband, or how a song or boast is chosen |
 | Below ground without going round: signs forgotten once a trap is dealt with, the way up kept (version 51) | `tests/below51.test.ts` | you change trap signs, or what a player below ground with nothing new is offered |
+| Names apart: neighbouring regions never nearly share a name, in new worlds only (version 51) | `tests/names51.test.ts` | you change how regions are named, or read a region's name without looking at it |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

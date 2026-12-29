@@ -1,4 +1,4 @@
-Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414.
+Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -66,3 +66,5 @@ Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #
 - After bracing, a big move shown (an aimed bite) is still dodged, not struck into.
 - Below ground, a trap's warning is forgotten once the trap is disarmed or set off, and with nothing new left the way up
   is the step taken, on your guard past a warning, rather than a stroll round rooms already walked (#414).
+- In worlds begun from this version, a region whose name is the same as, or a letter or two from, a neighbour's with the
+  same word ("Zelmere Mere" beside "Zelmore Mere") gets another name; older worlds keep every name they have (#117).

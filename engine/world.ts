@@ -62,6 +62,28 @@ export interface WorldOptions {
    * so no place a player knew changes its law.
    */
   sanctuaries?: (rx: number, ry: number) => boolean;
+  /** Version 51 (#117): the version a region has, or would be pinned at, without pinning it. */
+  peekVersion?: (rx: number, ry: number) => number;
+  /** Version 51 (#117): the world began at the open version or later, so no region's name was ever told under an older
+   * rule; only then are near names drawn again. */
+  freshNames?: boolean;
+}
+
+/** Version 51 (#117): a region whose name is the same or nearly the same as one within two regions of it ("Zelmere Mere"
+ * beside "Zelmore Mere") draws its name again, only in worlds begun at v51 and regions pinned at v51 or later. */
+export const NEAR_NAME_V = 51;
+/** Whether two names are the same or a letter or two apart (integer arithmetic only). */
+export function nearName(a: string, b: string): boolean {
+  a = a.toLowerCase(); b = b.toLowerCase();
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 2 || Math.min(a.length, b.length) < 5) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length]! <= 2;
 }
 
 export interface Region {
@@ -198,11 +220,26 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   const passable = (x: number, y: number) => biomeDef(biomeAt(x, y)).passable;
 
   // ---------- region scale ----------
+  /** A region's base name as first drawn (the name of every region before v51). */
+  const rawBase = (rx: number, ry: number) => nameFrom('place', stream(S, 'region', rx + ',' + ry, 'name'));
+  const regionWordAt = (rx: number, ry: number) => biomeDef(rawBiome(rx * REGION_SIZE + 8, ry * REGION_SIZE + 8)).regionWord ?? '';
+  /** Version 51 (#117): the base name, drawn again while it nearly matches a neighbour's first name with the same word. */
+  function baseName(rx: number, ry: number, v: number): string {
+    const first = rawBase(rx, ry);
+    if (!opts.freshNames || v < NEAR_NAME_V) return first;
+    return cached('nb' + rx + ',' + ry, () => {
+      const word = regionWordAt(rx, ry), near: string[] = [];
+      for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if ((dx || dy) && regionWordAt(rx + dx, ry + dy) === word) near.push(rawBase(rx + dx, ry + dy));
+      let base = first;
+      for (let k = 1; k <= 6 && near.some((n) => nearName(n, base)); k++) base = nameFrom('place', stream(S, 'region', rx + ',' + ry, 'name:' + k));
+      return base;
+    });
+  }
   function region(rx: number, ry: number): Region {
     return cached('r' + rx + ',' + ry, () => {
       const v = versionOf(rx, ry);
       const id = rx + ',' + ry;
-      const base = nameFrom('place', stream(S, 'region', id, 'name'));
+      const base = baseName(rx, ry, v);
       const cx = rx * REGION_SIZE + 8, cy = ry * REGION_SIZE + 8;
       const word = biomeDef(biomeAt(cx, cy)).regionWord;
       const landmarks = reg.at<SiteDef>('sites', v).filter((s) => s.scale === 'landmark');
@@ -224,7 +261,7 @@ export function createWorld(seedText: string, opts: WorldOptions) {
   /** A region's name without observing it (the same name region() gives). */
   function regionName(rx: number, ry: number): string {
     return cached('rn' + rx + ',' + ry, () => {
-      const base = nameFrom('place', stream(S, 'region', rx + ',' + ry, 'name'));
+      const base = baseName(rx, ry, opts.peekVersion?.(rx, ry) ?? 0);
       const word = biomeDef(rawBiome(rx * REGION_SIZE + 8, ry * REGION_SIZE + 8)).regionWord;
       return base + (word ? ' ' + word : '');
     });
