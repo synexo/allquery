@@ -16,7 +16,7 @@
  */
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
-import { bountyHere, huntNow, QUARRY_FAIR_V } from './earn.js';
+import { bountyHere, huntNow, NEAREST_QUARRY_V, QUARRY_FAIR_V } from './earn.js';
 import { odds } from './combat.js';
 import type { Creature } from '../engine/creatures.js';
 import type { Intent } from '../engine/grammar.js';
@@ -45,7 +45,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { ARRIVE_WORK_V, atWorkBy, hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
-import { needOf, takeableNeed, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue } from './quests.js';
+import { needOf, takeableNeed, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue, jobPlaces } from './quests.js';
 import { roleHere } from './events.js';
 import { forSale, WALK_REACH, type TransportDef } from './transport.js';
 import { plan } from './craft.js';
@@ -320,7 +320,7 @@ function check(c: GameContext, force = false): Line[] {
       else if (last) out.push({ t: 'event', s: 'Your destiny is fulfilled: you ' + g + '.' + why + ' The world goes on, and so do you.' }, ...journalAdd(c, 'destiny', 'Fulfilled my destiny: ' + g + '.'));
       else if (c.version >= TIDY_V) {
         // version 41: how far, and what comes next, so the player can see the way
-        const done = steps.filter((x) => m[x.id] !== undefined).length, next = steps.find((x) => m[x.id] === undefined);
+        const done = steps.filter((x) => m[x.id] !== undefined).length, next = openStep(c, id, steps, m);
         // version 44: and what brought it, and what the next step asks
         const ask = next && c.version >= SUNG_V ? nextAsk(c, id) : '';
         const w = wordOf(c, id, st);
@@ -351,7 +351,7 @@ function fulfilled45(c: GameContext, id: DestinyId, st: Step, g: string, why: st
   const next = (s.road = road(c));
   if (!next) { const all = pick('destiny.all'); if (all) out.push({ t: 'event', s: all }); return out; }
   const steps = stepsFor(c.version)[next].steps, m = s.marks[next] ?? {};
-  const done = steps.filter((x) => m[x.id] !== undefined).length, step = steps.find((x) => m[x.id] === undefined);
+  const done = steps.filter((x) => m[x.id] !== undefined).length, step = openStep(c, next, steps, m);
   const others = DESTINIES.filter((d) => d !== next && s.reached?.[d] === undefined).map(cap);
   out.push({ t: 'event', s: (pick(done ? 'destiny.road' : 'destiny.road.new') || '{name}')
     .replace('{name}', cap(next)).replace('{goal}', stepsFor(c.version)[next].goal).replace('{done}', String(done)).replace('{n}', String(steps.length))
@@ -404,6 +404,13 @@ function tradeLadder(c: GameContext): Line[] {
   const goal = aim[1] === SECOND_LEVEL && s.marks.skill?.named !== undefined ? ' to master it as a second trade' : ' for a name in your trade';
   return [{ t: 'dim', s: 'Your ' + skillWord(c, aim[0]) + (lvl > before ? ' rises to ' : ' falls to ') + lvl + ' of ' + aim[1] + goal + '.' }];
 }
+/** Version 51 (#402): the next open step of a destiny as said ("Next: ..."). For wealth, a home before a mount while
+ * neither is had, since a home is what its offers save for first (round 30 said "Next: a mount" while saving for a house). */
+export const HOME_NEXT_V = 51;
+function openStep<T extends { id: string }>(c: GameContext, id: string, steps: T[], m: Record<string, number>): T | undefined {
+  if (c.version >= HOME_NEXT_V && id === 'wealth' && m.home === undefined) { const h = steps.find((x) => x.id === 'home'); if (h) return h; }
+  return steps.find((x) => m[x.id] === undefined);
+}
 /** The destinies not reached yet, for the line that says one is fulfilled. */
 const unreached = (c: GameContext) => DESTINIES.filter((d) => me(c).reached?.[d] === undefined);
 
@@ -434,6 +441,8 @@ function stepWhy(c: GameContext, id: DestinyId): string {
   }
   return '';
 }
+/** Version 51 (#341): at the top rank, the choosing that decides is said with its day. */
+export const CHOOSING_SAID_V = 51;
 /** Version 44: what the next step asks, in numbers the player can watch (craft, a trade's level, a court's terms). */
 export function nextAsk(c: GameContext, id: DestinyId): string {
   if (id === 'power') {
@@ -444,6 +453,14 @@ export function nextAsk(c: GameContext, id: DestinyId): string {
     const k = c.version >= COURT_GAIN_V ? climbed(c) : undefined;
     const R = k && k !== here.id ? (() => { const [bx, by] = k.split(',').map(Number) as [number, number]; return c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE); })() : here;
     const H = R.v >= 5 ? honourOf(c, R) : undefined, next = H?.ranks[rankIn(c, R)];
+    // version 51 (#341): at the top rank of a realm that chooses its ruler, the choosing decides, and is said with its day
+    // (round bugs-1229 reached steward of the commons at 762 and was told only "Next: rule a realm" for 240 turns)
+    if (H && !next && c.version >= CHOOSING_SAID_V && H.succession !== 'heredity' && !c.player.rules) {
+      const nx = c.chronicle.nextElection(R, today(c) + 1);
+      if (!nx) return '';
+      const stood = (c.player as { stood?: { realm: string; k: number } }).stood, days = Math.max(1, Math.ceil(nx.day - today(c)));
+      return ' (' + phraseOf(c, stood?.realm === R.id && stood.k === nx.k ? 'power.choosing.stood' : 'power.choosing.stand', { realm: R.name, days: days === 1 ? 'a day' : days + ' days' }) + ')';
+    }
     if (!H || !next) return '';
     if (c.version >= COURT_GAIN_V) return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + courtStanding(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met ' + (R.id === here.id ? 'here' : 'in ' + R.name) + ' are service)';
     return ' (' + next.title + ' of ' + R.name + ' needs standing ' + next.standing + ' and service ' + next.service + '; you have ' + standingIn(c, R) + ' and ' + serviceIn(c, R, H) + ': needs met here are service)';
@@ -483,7 +500,7 @@ function destiny(c: GameContext, i: Intent): Line[] {
   const out: Line[] = [{ t: 'title', s: 'Destinies' }];
   for (const d of DESTINIES) {
     const m = s.marks[d] ?? {}, steps = stepsFor(c.version)[d].steps, done = steps.filter((x) => m[x.id] !== undefined).length;
-    const next = steps.find((x) => m[x.id] === undefined);
+    const next = openStep(c, d, steps, m);
     out.push({ t: 'text', s: (s.id === d ? '> ' : '') + cap(d) + ': ' + stepsFor(c.version)[d].goal + '. ' + (next ? done + ' of ' + steps.length + ' steps; next, ' + wordOf(c, d, next) + '.' : 'Fulfilled.') });
   }
   // version 44: the deeds already sung of, so renown can be aimed at a kind not yet sung
@@ -878,6 +895,8 @@ function bountyWay(c: GameContext): Offer | null {
   };
   if (n && !n.paid) {
     if (n.killed) { const [hx, hy] = n.h.at.split(',').map(Number) as [number, number]; const o = go(n.h.who, hx, hy, n.h.who + ' owes you the bounty.'); if (o) return o; }
+    // (version 51, #299: one of its kind here, fair to fight, is fought first, not walked away from)
+    else if (c.version >= NEAREST_QUARRY_V && c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.word === n.h.word && !c.store.prop(k.id, 'dead') && (odds(c, k) ?? 1) >= 0.5)) return null;
     else if (fair(n.alive)) { const [kx, ky, kz] = (c.version >= QUARRY_FAIR_V ? n.alive.find((k) => (odds(c, k) ?? 1) >= 0.5)! : n.alive[0]!).at.split(',').map(Number) as [number, number, number]; const o = kz === 0 ? go('the ' + n.h.word, kx, ky, 'The bounty is on the ' + n.h.word + '.') : null; if (o) return o; }
   }
   if (here && !here.told && !here.paid && !here.killed && fair(here.alive)) return { cmd: 'bounties', say: 'There may be a bounty to earn here. You could try: bounties.' };
@@ -1215,10 +1234,16 @@ function mover(c: GameContext, id: DestinyId): Offer | null {
   for (const h of earnHooks) { const o = h(c); if (o && acceptable(c, o)) return o; }
   return workWay(c);
 }
+/** Version 51 (#299): the way to work taken on goes only to work taken on. */
+const JOB_WAY_V = 51;
 /** The way to work taken on, if any (reads only). */
 function workWay(c: GameContext): Offer | null {
   if ((c.player.quests ?? []).some((q) => q.state === 'open') && c.pos()[2] === 0) {
-    for (const h of walkHooks) for (const w of h(c)) {
+    // (version 51, #299: only the places of work taken on, not every place a walk can go: "the work you have taken on for
+    // my house"; and none while a job's own way is here, its way down)
+    const places = c.version >= JOB_WAY_V ? jobPlaces(c) : walkHooks.flatMap((h) => h(c));
+    if (c.version >= JOB_WAY_V && places.some((w) => w.at === c.key())) return null;
+    for (const w of places) {
       const [x, y] = w.at.split(',').map(Number) as [number, number];
       const o = offerToward(c, { id: 'quest:' + w.at, name: w.name, x, y, type: 'quest' }, 'The work you have taken on for ' + w.name + ' would bring it nearer.');
       if (o && acceptable(c, o)) return o;
@@ -1455,7 +1480,7 @@ function beat(c: GameContext): Line[] {
   const s = me(c) as DestinyState & { beat?: number; beats?: number }, id = aimOf(c), t = c.player.turn ?? 0;
   if (!id || s.reached?.[id] !== undefined) return [];
   const { steps, goal } = stepsFor(c.version)[id], m = s.marks[id] ?? {};
-  const next = steps.find((x) => m[x.id] === undefined);
+  const next = openStep(c, id, steps, m);
   if (!next) return [];
   const last = Math.max(s.chose ?? 0, s.beat ?? 0, ...Object.values(m));
   if (t - last < BEAT_TURNS) return [];

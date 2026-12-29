@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "loops-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, loops (#299): someone here with a need you haven't heard yet ({who}) is talked to before other things ({cmd}). Seeking power with a rank held in {realm}, work outside it is said but not tapped (#341). At the top rank of a realm ({realm}) that chooses its ruler, the next choosing is said with how far off it is ({days}).",
+  "entries": [
+    {
+      "id": "need.talk",
+      "options": [
+        "{who} has something on their mind. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "job.realm.far",
+      "options": [
+        "The court of {realm} wouldn't count that, so it isn't a step toward ruling there."
+      ]
+    },
+    {
+      "id": "power.choosing.stood",
+      "options": [
+        "your name stands in the choosing of {realm}, {days} from now, and the count decides"
+      ]
+    },
+    {
+      "id": "power.choosing.stand",
+      "options": [
+        "the choosing of {realm} comes {days} from now: stand in it at court"
+      ]
+    }
+  ]
+}

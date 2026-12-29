@@ -1,4 +1,4 @@
-Closes #174, #240, #308, #352, #355, #398, #399, #400, #401, #403, #405, #406, #407, #409, #410, #413. Toward #412 (the shut shop and the around-walks' names; the travels that can't start are left), #304 (the crafted masterwork), #402 (the count after the mount) and #297 (a step into a warned room).
+Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #409, #410, #411, #412, #413.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -41,3 +41,17 @@ Closes #174, #240, #308, #352, #355, #398, #399, #400, #401, #403, #405, #406, #
 - A keeper's wares say which ware would do for a job of the player's still to be found, and offer it first (#413).
 - A cull whose quarry the size-up calls one that would surely kill you is set aside for a while, wherever it roams, rather
   than walked back to (#308).
+
+- On a cull's tracks near its lair, the trail is followed: the job's way and journeys no longer lead back to the empty
+  lair, and the tracks followed are ones a route reaches (#299).
+- A step toward a place whose next room is left out as unsafe searches the way round it and keeps it, and a place that
+  is itself left out (the room just fled) is offered no way at all (#299).
+- Calling on one of the home country's people counts as seeing them that day (#299).
+- People point to a neighbour's need, and offer it, only when it could be taken on: not one the rival took, and not one
+  with too little time; someone here with a need not yet heard is talked to first (#299).
+- The bounty's quarry gone to is the nearest fair one, and one of its kind here, fair to fight, is fought first (#299).
+- The destiny's way to work taken on goes only to work taken on, not to the house (#299).
+- A journey that couldn't move and stopped with a choice says only the choice, not also that there is no way on (#412).
+- Seeking power with a rank held in a realm, work outside it is said but not tapped, since its court wouldn't count it;
+  at the top rank, the choosing that decides is said with its day (#341).
+- Wealth names a home as its next step until one is had (#402).

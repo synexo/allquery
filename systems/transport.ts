@@ -645,7 +645,11 @@ function walk(c: GameContext, i: Intent): Line[] {
   if (journey && !moved && c.version >= BACKSTEP_V) {
     const f = (c.player.failed ??= []);
     for (const cmd of [onward, 'travel to ' + t.name.toLowerCase()]) f.push([cmd, c.player.turn], [cmd, c.player.turn]);
-    return [{ t: 'text', s: why || told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.' }, ...happened.filter((l) => l.t !== 'dim')];
+    // (version 51, #412: a stop that says why on its own, a creature ahead, is not also told as no way on: "You can't
+    // find a way on to Nininia from here" and then "You stop: a wild boar is just ahead")
+    const kept = happened.filter((l) => l.t !== 'dim');
+    if (c.version >= STOP_SAID_V && kept.some((l) => l.t === 'suggest' && l.opts?.length)) return kept;
+    return [{ t: 'text', s: why || told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.' }, ...kept];
   }
   const head = journey && went.length > 6 && (c.version < AROUND_V || moved)
     ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) })
@@ -794,6 +798,8 @@ haltHooks.push((c, cmd) => {
   if (!next || (next[0] === tx && next[1] === ty)) return false;
   return c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k));
 });
+/** Version 51 (#412): a journey that didn't move and stopped with a choice says only the choice. */
+export const STOP_SAID_V = 51;
 
 // version 33: out in the dark with nothing to light, the tap is the way to a lit town you know (rather than a step into the dark)
 nextHooks.push((c) => {

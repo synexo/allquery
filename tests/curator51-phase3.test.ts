@@ -82,7 +82,9 @@ describe('version 51, phase 3: the tap curator', () => {
   }
 
   it('below ground, pressing on goes past empty passages to where there is something', async () => {
-    const { lines } = await run('renown', 300);
+    // (lineage, 400 turns: from #299, calling on someone counts as seeing them, and the renown run no longer goes below
+    // in its first 300; lineage's first delve comes at 291)
+    const { lines } = await run('lineage', 400);
     expect(lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s)))).toBe(true);
   }, 300_000);
 });
