@@ -316,6 +316,9 @@ function dwell(c: GameContext): Offer | null {
 }
 readyHooks.push((c) => (c.version >= DWELL_CIRCUIT_V ? dwell(c) : null));
 const DWELL_CIRCUIT_V = 51;
+/** Version 51 (#299): calling on one of the cast counts as seeing them today (round bugs-1229 called on Pipemo three
+ * times, back and forth with a lesson next door). */
+const CALLED_V = 51;
 /** Check 51f: the home country doesn't call back someone walking with company. */
 const LED_IDLE_V = 51;
 // phase 3: in a town of the home country, a step is worth it to one of its people or to someone with work
@@ -366,7 +369,7 @@ export const circuitSystem: System = {
     if (!C.work || held?.a.id !== C.work[0]) { const w = workInCircuit(c, true); C.work = w ? [w.a.id, t0] : undefined; }
     // a word with one of the cast is remembered for the day
     const a = c.actorHere(), lastCmd = (c.player.recent ?? []).slice(-1)[0] ?? '';
-    if (a && C.cast.includes(a.id) && (/^(?:talk|ask|accept|give)\b/.test(lastCmd) || (c.version >= PARITY_V && ['talk', 'ask', 'accept', 'give'].includes(lastVerb(c))))) (C.met ??= {})[a.id] = Math.floor(worldDay(c.clock.now()));
+    if (a && C.cast.includes(a.id) && (/^(?:talk|ask|accept|give)\b/.test(lastCmd) || (c.version >= PARITY_V && ['talk', 'ask', 'accept', 'give'].includes(lastVerb(c))) || (c.version >= CALLED_V && lastVerb(c) === 'meet'))) (C.met ??= {})[a.id] = Math.floor(worldDay(c.clock.now()));
     // a job taken on that leads out of the home country is an expedition, said so once
     const far = (c.player.quests ?? []).find((q) => q.state === 'open' && q.id !== C.expedition?.[1] && (outside(c, q.target) || outside(c, q.home)));
     if (far && (far.since ?? 0) >= (c.player.turn ?? 0) - 1) {

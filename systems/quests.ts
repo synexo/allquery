@@ -38,7 +38,7 @@ import { REGION_SIZE } from '../engine/world.js';
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
 import { cures, giveCure, personIll } from './society.js';
 import { canTrade, neededHooks, NEEDED_V, shopOf, stock, tenderFor } from './town.js';
-import { whereabouts } from '../engine/schedule.js';
+import { whereabouts, isIn } from '../engine/schedule.js';
 import { charterAt, contrabandOf } from './finance.js';
 import { check, practise, skillLevel } from '../engine/body.js';
 import { stats } from '../engine/life.js';
@@ -449,7 +449,7 @@ function needTalk(c: GameContext, a: Actor): Line[] {
   const same = sameJob(c, a, n);
   if (same) return [{ t: 'npc', s: a.name + ': "' + askText(c, n) + '"' }, { t: 'dim', s: phraseOf(c, same.state === 'open' ? 'job.same' : 'job.done', { who: same.actorName.split(/[ ,]/)[0]! }) }];
   // version 50: kept near home, a job that lies far from it says so, and taking it on is never the tap
-  const far = farFromAnchor(c, n), homeLine = far ? phraseOf(c, 'job.home.far', { home: far }) : '';
+  const far = farFromAnchor(c, n), homeLine = !far ? '' : c.version >= REALM_JOB_V && realmFor(c) ? phraseOf(c, 'job.realm.far', { realm: far }) : phraseOf(c, 'job.home.far', { home: far });
   // version 41: with a full hand of jobs, say so, and leave taking on another to the player
   const open = c.version >= CROWD_V ? inHandJobs(c) : mine(c).filter((q) => q.state === 'open');
   // (version 50, #355: the number said is every job held, as the job list shows them; "4 jobs" was said with 5 held)
@@ -607,6 +607,11 @@ export const SHORT_JOB_V = 51, SHORT_JOB = 6;
 /** Version 51 (#308): a cull's quarry sized up as one that would surely kill you parks the job for a while. */
 export const SIZED_PARK_V = 51;
 export function farFromAnchor(c: GameContext, n: Need): string | undefined {
+  // version 51 (#341): seeking power with a rank held in a realm, its people's work is what counts, and work outside it
+  // is not tapped (round bugs-1229: a second rank at 152, the third at 638, between them seven jobs done outside the
+  // realm whose court didn't count them)
+  const realm = c.version >= REALM_JOB_V ? realmFor(c) : undefined;
+  if (realm) return realmAt(c, keyOf(n.actor)).id === realm.id ? undefined : realm.name;
   const h = anchorOf(c);
   if (!h) return undefined;
   const [ax, ay] = xyz(h.at), off = (k: string) => { const [x, y] = xyz(k); return Math.max(Math.abs(x - ax), Math.abs(y - ay)); };
@@ -618,6 +623,15 @@ export function farFromAnchor(c: GameContext, n: Need): string | undefined {
   }
   return Math.max(off(keyOf(n.actor)), n.target ? off(n.target) : 0) > HOME_REACH ? h.name : undefined;
 }
+/** Version 51 (#341): the realm a player seeking power holds a rank in and climbs, or undefined. Reads only. */
+export const REALM_JOB_V = 51;
+function realmFor(c: GameContext): Realm | undefined {
+  if (!seeksPower(c)) return undefined;
+  const climb = climbed(c);
+  if (!climb || !((c.player as { honours?: Record<string, number> }).honours?.[climb])) return undefined;
+  return realmOfId(c, climb);
+}
+
 /** Version 45 (round 19, issue 170): a job whose place was found out of reach (parked: a door with no key, a way that
  * something blocks) no longer fills a hand of jobs, so someone offering work is still offered as before. */
 export const CROWD_V = 45;
@@ -657,6 +671,9 @@ export function needNear(c: GameContext, from: string, skip?: string): { a: Acto
     if (!n || n.met || n.failed || now >= n.ends || taken.has(questId(n)) || sameJob(c, a, n)) continue;
     // version 50: kept near home, only someone whose job lies near it
     if (farFromAnchor(c, n)) continue;
+    // version 51 (#299): never someone whose job the rival took on, or one with no time to do it in (both offer no accept
+    // when you get there: round bugs-1229 was sent to Gukagach and back to the one who sent them, three times)
+    if (c.version >= NEAR_FITS_V && (takenHooks.some((h) => h(c, a, n)) || !jobFits(c, n).fits)) continue;
     const found = { a, n, name: c.version >= 6 ? personNow(c, a).name : a.name };
     if (cast && !inCast(c, a)) { const out = !!keep && realmAt(c, keyOf(a)).id !== keep; if (!stranger || stranger.out && !out) stranger = { ...found, out }; continue; }
     if (keep && realmAt(c, keyOf(a)).id !== keep) { other ??= found; continue; }
@@ -672,12 +689,17 @@ export function takeableNeed(c: GameContext, a: Actor): Need | null {
   const n = a.person ? needOf(c, a, now) : null;
   if (!n || n.met || n.failed || now >= n.ends || mine(c).some((q) => q.id === questId(n)) || sameJob(c, a, n) || farFromAnchor(c, n)) return null;
   if (c.version >= TAKEN_V && takenHooks.some((h) => h(c, a, n))) return null;
+  if (c.version >= NEAR_FITS_V && !jobFits(c, n).fits) return null;
   return n;
 }
 /** Version 51 (phase 2): someone else has taken this need on (systems/scenes.ts: the rival, on a day of theirs). A hook
  * must be pure: the same for every reader, from the seed and the day. */
 export const takenHooks: ((c: GameContext, a: Actor, n: Need) => boolean)[] = [];
 export const TAKEN_V = 51;
+/** Version 51 (#299): someone is pointed to, or their need offered, only when it could be taken on (not the rival's, with time). */
+export const NEAR_FITS_V = 51;
+/** Version 51 (#299): someone here with a need not yet heard is talked to first. */
+export const NEED_TALK_V = 51;
 /** Who took it on, in words, if anyone did (the first hook's own words for it). */
 export const takenWords: ((c: GameContext, a: Actor, n: Need) => string | undefined)[] = [];
 function takenBy(c: GameContext, a: Actor, n: Need): string | undefined {
@@ -854,6 +876,9 @@ function questWay(c: GameContext): Line[] {
   if (c.version >= SIZED_PARK_V && q.type === 'cull' && q.creature && q.target && !parked(c, q.target)
     && c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => k.def.id === q.creature) && unsafe(c, c.pos(), DEADLY)) c.player.parked = [q.target, c.player.turn];
   if (c.version >= NEXT_V && parked(c, q.target)) return [line];
+  // version 51 (#299): on a cull's tracks near its lair, the trail is followed, not walked back to the empty lair (round
+  // bugs-1229 wealth went press on west, travel back east, three times)
+  if (onTracks(c, q)) return [line];
   // version 47 (#215): with money owed to collect, the way is said, not pressed (the walk to collect comes first)
   if (owedFirst(c) && !q.warned && !backHome(c, q)) return [line];
   // version 44 (issue #85): what waits there would likely kill the player as they are: the way is said, not pressed,
@@ -939,10 +964,14 @@ function aimNow(c: GameContext): { label: string; at: string } | null {
 }
 
 // version 28: the way the game is showing is somewhere a player can walk to in one go (travel to, on foot)
-walkHooks.push((c) => {
+walkHooks.push((c) => jobPlaces(c));
+/** The places of work taken on that a walk can set off toward (the quests walk hook; reads only). */
+export function jobPlaces(c: GameContext): { name: string; at: string; arrive?: string }[] {
   if (c.version < WALK_V) return [];
   const w = aimNow(c) ?? questAim(c);
   if (!w) return [];
+  // version 51 (#299): on a cull's tracks, no journey back to its empty lair
+  { const wq = (w as { q?: QuestRecord }).q; if (wq && onTracks(c, wq)) return []; }
   // version 34: a trouble below ground is walked to by its way down, where the way shown leads
   const [tx, ty, tz] = xyz(w.at);
   if (c.version >= TRAVEL_V && tz < 0) {
@@ -956,7 +985,7 @@ walkHooks.push((c) => {
     ? mine(c).filter((r) => r.state === 'open' && r !== (w as { q?: QuestRecord }).q).map((r) => aimFor(c, r)).filter((a): a is NonNullable<typeof a> => !!a && a.at !== w.at && !lostWay(c, a.at)).map((a) => ({ name: a.label, at: a.at }))
     : [];
   return [{ name: w.label, at: w.at }, ...more];
-});
+}
 /** Version 47: walks reach every trouble with a way to show, not only the first. */
 export const ALL_AIMS_V = 47;
 
@@ -2030,6 +2059,8 @@ function questGo(c: GameContext, aim?: ReturnType<typeof questAim>): Offer | nul
   if (c.version < NEXT_V) return null;
   const w = aim ?? questAim(c);
   if (!w || parked(c, w.q.target)) return null;
+  // version 51 (#299): on a cull's tracks, the tracks are followed, not a walk back to its empty lair
+  if (onTracks(c, w.q)) return null;
   // version 47 (#215): money owed (a bounty earned and not yet collected) is gone for first, unless this job is about to
   // run out or is done and only to be told
   if (owedFirst(c) && !w.q.warned && !backHome(c, w.q)) return null;
@@ -2072,15 +2103,8 @@ nextHooks.push((c) => {
   // a time, before the lair is waited at and then left; round check-story-ab waited at an empty lair three times, walking
   // back to it each time)
   if (c.version >= TRACK_V && q.type === 'cull') {
-    const [x, y, z] = c.pos(), now = c.clock.now(), [lx, ly] = xyz(q.target!);
-    let near: { x: number; y: number; d: number } | null = null;
-    for (let dx = -CULL_NEAR; dx <= CULL_NEAR; dx++) for (let dy = -CULL_NEAR; dy <= CULL_NEAR; dy++) {
-      const d = Math.max(Math.abs(dx), Math.abs(dy));
-      // (only one near enough the lair to count for the job)
-      if (!d || (near && near.d <= d) || Math.max(Math.abs(x + dx - lx), Math.abs(y + dy - ly)) > CULL_NEAR) continue;
-      if (c.creatures.creaturesAt(x + dx, y + dy, z, now).some((k) => k.def.id === q.creature && !c.store.prop(k.id, 'dead'))) near = { x: x + dx, y: y + dy, d };
-    }
-    const dir = near ? routeStep(c, near.x, near.y) : undefined;
+    const near = trackOf(c, q);
+    const dir = near?.dir;
     if (near && dir) {
       const name = ({ n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' } as Record<string, string>)[dir] ?? dir, cmd = 'go ' + name;
       return { cmd, keep: true, about: 'quest:' + q.target, to: C?.word ?? 'tracks', say: phraseOf(c, atLair ? 'cull.tracks' : 'cull.tracks.on', { it: (/^[aeiou]/.test(C?.word ?? '') ? 'an ' : 'a ') + (C?.word ?? 'beast'), dir: name, cmd }) };
@@ -2090,6 +2114,49 @@ nextHooks.push((c) => {
   if ((c.player.recent ?? []).filter((x) => x === 'wait' || x === 'z').length >= (c.version >= TRAVEL_V ? 1 : 4)) { c.player.parked = [c.key(), c.player.turn]; return null; }
   return { cmd: 'wait', keep: true, say: 'Nothing is at the lair just now; ' + (C ? (C.plural ?? C.word + 's') : 'whatever lives here') + ' will be back. You could try: wait.' };
 });
+
+// version 51 (#299): someone here with a need you haven't heard yet, and could take on, is talked to before other things
+// (round bugs-1229 looked at Gukagach's wares, the talk was never offered again, and the one who sent them there sent them
+// back three times)
+nextHooks.push((c) => {
+  if (c.version < NEED_TALK_V || c.pos()[2] !== 0) return null;
+  const a = c.actorHere();
+  if (!a?.person || !isIn(c.registry, a, c.phase(), c.world.room(...c.pos()).v, c.version)) return null;
+  const n = takeableNeed(c, a), st = c.player.stated;
+  if (!n || st && st[0] === a.id && st[1] === n.N.id && st[2] === n.epoch) return null;
+  const who = (c.version >= 6 ? personNow(c, a).name : a.name).split(' ')[0]!, cmd = 'talk to ' + who.toLowerCase();
+  if (!c.parser.parse(cmd).some((p) => !('error' in p))) return null;
+  return { cmd, about: 'person:' + a.id, say: phraseOf(c, 'need.talk', { who, cmd }) ?? who + ' has something on their mind. You could try: ' + cmd + '.' };
+});
+
+/** Check 51f: the nearest of a cull's kind, near enough its lair to count, within CULL_NEAR rooms of here (on its tracks),
+ * nearest first (version 51, #299: one a route reaches; the nearest was across a wall, and the lair's way pulled back). */
+function tracksOf(c: GameContext, q: QuestRecord): { x: number; y: number; d: number }[] {
+  const [x, y, z] = c.pos(), now = c.clock.now(), [lx, ly, lz] = xyz(q.target!);
+  if (z !== lz) return [];
+  const out: { x: number; y: number; d: number }[] = [];
+  for (let dx = -CULL_NEAR; dx <= CULL_NEAR; dx++) for (let dy = -CULL_NEAR; dy <= CULL_NEAR; dy++) {
+    const d = Math.max(Math.abs(dx), Math.abs(dy));
+    // (only one near enough the lair to count for the job)
+    if (!d || Math.max(Math.abs(x + dx - lx), Math.abs(y + dy - ly)) > CULL_NEAR) continue;
+    if (c.creatures.creaturesAt(x + dx, y + dy, z, now).some((k) => k.def.id === q.creature && !c.store.prop(k.id, 'dead'))) out.push({ x: x + dx, y: y + dy, d });
+  }
+  // (the same order the first search found them in: nearest, then first found)
+  return out.map((t, i) => [t, i] as const).sort((a, b) => a[0].d - b[0].d || a[1] - b[1]).map(([t]) => t);
+}
+/** The tracks followed from here, and the way toward them. */
+function trackOf(c: GameContext, q: QuestRecord): { x: number; y: number; d: number; dir?: string } | null {
+  const all = tracksOf(c, q);
+  // (before version 51: only the very nearest, the first found when two tied)
+  if (c.version < ON_TRACK_V) { const t = all[0]; return t ? { ...t, dir: routeStep(c, t.x, t.y) } : null; }
+  for (const t of all) { const dir = routeStep(c, t.x, t.y); if (dir) return { ...t, dir }; }
+  return null;
+}
+/** Version 51 (#299): standing near a cull's lair, off it, with tracks of its kind a step can follow. */
+function onTracks(c: GameContext, q: QuestRecord): boolean {
+  return c.version >= ON_TRACK_V && q.type === 'cull' && !!q.target && q.target !== c.key() && !!q.creature && (q.progress ?? 0) < 1
+    && Math.max(Math.abs(c.pos()[0] - xyz(q.target)[0]), Math.abs(c.pos()[1] - xyz(q.target)[1])) <= CULL_NEAR && !!trackOf(c, q);
+}
 
 /** Version 47 (#221): a captive held at a lair is a situation, not a walk there and back. What it looks like, how likely
  * a quiet try is to be seen, and what the captors would take for them are drawn on the job's own stream (`situation`),
@@ -2416,6 +2483,8 @@ export const ONE_WAY_V = 51;
 export const CULL_V = 51, CULL_MAX = 3, CULL_NEAR = 3;
 /** Check 51f: at a cull's empty lair, one of its kind within CULL_NEAR rooms is followed by its tracks. */
 export const TRACK_V = 51;
+/** Version 51 (#299): near a cull's lair with its kind's tracks in reach, the job's way is said, not offered. */
+export const ON_TRACK_V = 51;
 /** Check 51d: a job below that won't be led to is not tapped. */
 export const DEEP_V = 51;
 const numWord = (n: number) => ['none', 'one', 'two', 'three'][n] ?? String(n);

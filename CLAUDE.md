@@ -1741,6 +1741,20 @@ Read it all before changing anything. When you learn something the next session 
 - **Tips that name no command**: a bounty's tip says to come back, not "type collect bounty" (a "type X" tip becomes a tap,
   so never word a tip for a step that isn't open yet that way).
 
+## How the world works (generator v51: loops the loop breaker let run)
+
+- **Gates** (games at v51): `ON_TRACK_V`, `NEAR_FITS_V`, `NEED_TALK_V`, `REALM_JOB_V` (systems/quests.ts), `ROUND_KEPT_V`
+  (engine/next.ts), `CALLED_V` (systems/circuit.ts), `NEAREST_QUARRY_V` (systems/earn.ts), `STOP_SAID_V`
+  (systems/transport.ts), `HOME_NEXT_V`, `CHOOSING_SAID_V` (systems/destiny.ts). The pack is packs/text/loops-v51.json.
+- On a cull's tracks (`onTracks`), nothing offers the way back to its lair. `way()` searches round a room left out as
+  unsafe and gives no way to a place that is itself left out. `needNear` and `takeableNeed` skip a need the rival took or
+  one with no time (`jobFits`). `jobPlaces` (quests.ts) is the one list of places of work a walk can go to.
+- Seeking power with a rank held in a realm (`realmFor`), `farFromAnchor` gives the realm: work outside it is said, not tapped.
+- A night walk from a lit town to a sight was set aside as a halt and dropped: it cost the server's adventurer deaths in
+  the balance check. Measure any change to what is offered at night with `npx vitest run tests/balance.test.ts -t climbs`.
+- Run-based tests play in the test file's import order, which can differ from `npm run playtest`'s: find seeds for them
+  inside the test, not from a playtest.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1392 entries. [All kinds](README.md).
+Kind `phrases`: 1396 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -77,6 +77,7 @@ Kind `phrases`: 1392 entries. [All kinds](README.md).
 | `packs/text/led-v46.json` | v46 | 1 | Version 46 (\#177): someone walking with you after dark carries a light, so the way goes on ({who}: who walks with you). |
 | `packs/text/log-v50.json` | v50 | 1 | Version 50: a long journey says in one line what it passed on the way, without stopping. |
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
+| `packs/text/loops-v51.json` | v51 | 4 | Version 51, loops (\#299): someone here with a need you haven't heard yet ({who}) is talked to before other things ({cmd}). Seeking power with a rank held in {realm}, work outside it is said but not tapped (\#341). At the top rank of a realm ({realm}) that chooses its ruler, the next choosing is said with how far off it is ({days}). |
 | `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
 | `packs/text/match-v50.json` | v50 | 2 | Version 50 (\#346): a need stated a moment ago that has since passed ({who}), and something offered for a fetch or a repair that has the right tags but won't do (coin, a tool kept for use, food for a repair) ({who} the one who asked, {thing} what was offered). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
@@ -1075,6 +1076,7 @@ Kind `phrases`: 1392 entries. [All kinds](README.md).
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
 | [job.past](phrases.md#job-past) |  | v48 |
+| [job.realm.far](phrases.md#job-realm-far) |  | v51 |
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.sold.here](phrases.md#job-sold-here) |  | v51 |
 | [job.swap](phrases.md#job-swap) |  | v48 |
@@ -1173,6 +1175,7 @@ Kind `phrases`: 1392 entries. [All kinds](README.md).
 | [need.buydrink](phrases.md#need-buydrink) |  | v38 |
 | [need.cure](phrases.md#need-cure) |  | v38 |
 | [need.juicy](phrases.md#need-juicy) |  | v37 |
+| [need.talk](phrases.md#need-talk) |  | v51 |
 | [need.water](phrases.md#need-water) |  | v36 |
 | [next.below.down](phrases.md#next-below-down) |  | v45 |
 | [next.below.feared](phrases.md#next-below-feared) |  | v47 |
@@ -1227,6 +1230,8 @@ Kind `phrases`: 1392 entries. [All kinds](README.md).
 | [plan.offer](phrases.md#plan-offer) |  | v47 |
 | [plan.ready](phrases.md#plan-ready) |  | v47 |
 | [plan.sitter](phrases.md#plan-sitter) |  | v47 |
+| [power.choosing.stand](phrases.md#power-choosing-stand) |  | v51 |
+| [power.choosing.stood](phrases.md#power-choosing-stood) |  | v51 |
 | [purse.status](phrases.md#purse-status) |  | v46 |
 | [purse.told](phrases.md#purse-told) |  | v46 |
 | [quest.busy](phrases.md#quest-busy) |  | v41 |
@@ -8999,6 +9004,14 @@ Since v48. Pack **past-foe** (`packs/text/past-v48.json`).
 
 - **options**: {trouble} lies {where}, and the only way there goes past something that will fight. You could try: {cmd}.
 
+<a id="job-realm-far"></a>
+
+### job.realm.far
+
+Since v51. Pack **loops-v51** (`packs/text/loops-v51.json`).
+
+- **options**: The court of {realm} wouldn't count that, so it isn't a step toward ruling there.
+
 <a id="job-same"></a>
 
 ### job.same
@@ -9783,6 +9796,14 @@ Since v37. Pack **core** (`packs/text/harder-v37.json`).
 
 - **options**: You have nothing to drink, but {it} would quench you. You could try: {cmd}.
 
+<a id="need-talk"></a>
+
+### need.talk
+
+Since v51. Pack **loops-v51** (`packs/text/loops-v51.json`).
+
+- **options**: {who} has something on their mind. You could try: {cmd}.
+
 <a id="need-water"></a>
 
 ### need.water
@@ -10214,6 +10235,22 @@ Since v47. Pack **core** (`packs/text/masterwork-v47.json`).
 Since v47. Pack **core** (`packs/text/masterwork-v47.json`).
 
 - **options**: {who} looks at the likeness a long while, and is pleased with it.
+
+<a id="power-choosing-stand"></a>
+
+### power.choosing.stand
+
+Since v51. Pack **loops-v51** (`packs/text/loops-v51.json`).
+
+- **options**: the choosing of {realm} comes {days} from now: stand in it at court
+
+<a id="power-choosing-stood"></a>
+
+### power.choosing.stood
+
+Since v51. Pack **loops-v51** (`packs/text/loops-v51.json`).
+
+- **options**: your name stands in the choosing of {realm}, {days} from now, and the count decides
 
 <a id="purse-status"></a>
 

@@ -330,6 +330,8 @@ function quarry(c: GameContext, b: Bounty): Creature[] {
 // version 47 (#215): a bounty earned and not yet collected comes before another job's way
 /** Version 50 (#349): a quarry that would surely kill you (odds under 0.3) is told of, not walked to. */
 export const QUARRY_FAIR_V = 50;
+/** Version 51 (#299): of the fair quarry, the nearest is gone to, so one here is fought. */
+export const NEAREST_QUARRY_V = 51;
 owedHooks.push((c) => { const n = huntNow(c); return !!n && n.killed && !n.paid; });
 
 walkHooks.push((c) => {

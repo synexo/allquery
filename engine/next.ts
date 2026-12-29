@@ -1030,6 +1030,8 @@ function safer(c: GameContext, ex: ReturnType<GameContext['world']['exits']>, op
   return away.length ? away : best;
 }
 
+/** Version 51 (#299): a route into a room left out as unsafe is searched again round it, and kept. */
+export const ROUND_KEPT_V = 51;
 /** Version 47 (#196): a stroll with no safe way left still doesn't lead back into the room just fled from. */
 export const FLED_BACK_V = 47;
 
@@ -1039,7 +1041,18 @@ function way(c: GameContext, dx: number, dy: number): string | null {
   if (!open.length) return null;
   const name = (d: string) => ({ n: 'north', s: 'south', e: 'east', w: 'west' } as Record<string, string>)[d]!;
   // the way travel would walk, round a coast or a thicket, so the offers never lead back and forth
-  const [x, y, z] = c.pos(), w = c.version >= ROUTE_V ? routeStep(c, x + dx, y + dy) : wayFor(c.version, c.world, x, y, z, x + dx, y + dy);
+  const [x, y, z] = c.pos();
+  let w = c.version >= ROUTE_V ? routeStep(c, x + dx, y + dy) : wayFor(c.version, c.world, x, y, z, x + dx, y + dy);
+  // version 51 (#299): a route whose next room was left out as unsafe is searched again round it, and kept, so the next
+  // room's step goes on round too (a bounty's way went north "around what blocks the way", then straight back south)
+  if (c.version >= ROUND_KEPT_V && w && !open.includes(w)) {
+    const left = Object.keys(DIRS).filter((d) => ex[d]?.to && !open.includes(d)).map((d) => ex[d]!.to!.join(','));
+    // (and the place itself left out, as the room just fled from, is no way to offer: round bugs-1229 stepped north and
+    // south beside a boar's room for five turns after fleeing it)
+    if (left.includes(ex[w]?.to?.join(',') ?? '') && ex[w]!.to![0] === x + dx && ex[w]!.to![1] === y + dy) return null;
+    const round = routeStep(c, x + dx, y + dy, (r) => left.includes(r.join(',')));
+    if (round) w = round;
+  }
   if (w && open.includes(w)) return name(w);
   const want = step(dx, dy);
   if (open.some((d) => name(d) === want)) return want;
