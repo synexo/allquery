@@ -167,7 +167,9 @@ function boast(c: GameContext): Line[] {
   const [rx, ry] = c.world.regionCoords(x, y), now = c.clock.now();
   const p = c.player as { boastedOn?: number };
   if (p.boastedOn === dayOf(c)) return say('You have told one tale today already; tell another tomorrow, or they will stop listening.');
-  const d = toTell(c, rx, ry, now, false);
+  // version 51 (#408, #310): the tale offered is the tale told, one of a kind not sung of yet when there is one (round 29
+  // offered the rescue of Wirlera and told the mural just made)
+  const d = (c.version >= FRESH_TALE_V ? toTell(c, rx, ry, now, true) : undefined) ?? toTell(c, rx, ry, now, false);
   if (!d) return say(mine(c).length ? 'All you have done that is worth a song is sung here already, or soon will be.' : 'You have done nothing yet that a song would tell of.');
   const cur = localCurrency(c);
   if (!pay(c, playerAccount(c.player.id), 'sink:tales', TALE_COIN, cur, 'tale ' + d.did)) return say('A round for the house costs ' + money(TALE_COIN, cur) + ', and you have less.');
@@ -198,6 +200,16 @@ function tellOnWay(c: GameContext): Line[] {
   if (!T.kinds.includes(kind)) T.kinds.push(kind);
   const [dx, dy] = regionOf(d.at);
   return [{ t: 'dim', s: phrase(c, deedSize(c, d) === 2 ? 'tale.great' : 'tale.coming', { deed: tellOf(c, d), region: d.place, when: inDays(songBegins(c, d, dx, dy, now) - now) }) }];
+}
+/** Version 51 (#408): a boast tells a tale of a kind not sung of yet before any other. */
+export const FRESH_TALE_V = 51;
+/** Version 51 (#408): a tale of a kind not sung of yet that could be told in this region today (nothing told today, and
+ * the purse for a round three times over), in a few words; else null. Reads only. */
+export function freshTale(c: GameContext, rx: number, ry: number): string | null {
+  if (c.version < FRESH_TALE_V || !aimsAtRenown(c) || (c.player as { boastedOn?: number }).boastedOn === dayOf(c)) return null;
+  if (worthIn(c, playerAccount(c.player.id), localCurrency(c)) < TALE_COIN * 3) return null;
+  const d = toTell(c, rx, ry, c.clock.now(), true);
+  return d ? tellOf(c, d) : null;
 }
 /** Version 47: in a town with someone about, a renown seeker with a tale not sung here yet is offered to tell it. */
 function boastOffer(c: GameContext): Offer | null {

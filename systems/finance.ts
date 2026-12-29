@@ -78,7 +78,12 @@ export function contrabandOf(c: GameContext, R: Realm, C: CharterDef): string | 
   if (draw(c.world.S, 'finance', R.id, 'banned') < 0.25) return null;
   return C.contraband[Math.floor(draw(c.world.S, 'finance', R.id, 'contraband') * C.contraband.length)]!;
 }
-export const isContraband = (c: GameContext, o: Thing, R: Realm, C: CharterDef) => { const t = contrabandOf(c, R, C); return !!t && o.tags.includes(t); };
+/** Version 51 (#394): water, brews and medicine are never strong drink. Round 30's guards searched packs for strong drink and
+ * took a water bottle, and the walk stopped at the border five times over it. */
+export const WATER_V = 51;
+/** Whether a thing is outlawed under a contraband tag. */
+export const isBanned = (c: GameContext, o: Thing, t: string) => o.tags.includes(t) && !(c.version >= WATER_V && t === 'drink' && (/water/.test(o.kind) || o.tags.some((g) => g === 'brew' || g === 'medicine' || g === 'cure')));
+export const isContraband = (c: GameContext, o: Thing, R: Realm, C: CharterDef) => { const t = contrabandOf(c, R, C); return !!t && isBanned(c, o, t); };
 
 const bankAcct = (R: Realm) => 'bank:' + R.id;
 const depositAcct = (R: Realm, pid: string) => 'deposit:' + R.id + ':' + pid;
@@ -196,7 +201,7 @@ function fence(c: GameContext, i: Intent): Line[] {
   const r = c.resolve(words, c.inventory().map((o) => ({ o, where: 'inv' as const })));
   if ('err' in r) return say('You aren\'t carrying that.');
   const o = r.list[0]!.o;
-  if (!o.tags.includes(banned)) return say((c.version >= GRAMMAR_V && c.world.phrases('outlawed.bring')[0]) || '"That\'s not worth the risk to me. Bring me something ' + banned + '."', 'npc');
+  if (!isBanned(c, o, banned)) return say((c.version >= GRAMMAR_V && c.world.phrases('outlawed.bring')[0]) || '"That\'s not worth the risk to me. Bring me something ' + banned + '."', 'npc');
   const cur = localCurrency(c), acct = 'actor:fence:' + h.R.id;
   if (!c.store.paidOnce('faucet:float', acct, 'fence')) pay(c, 'faucet:float', acct, 200, cur, 'fence', 'world');
   const price = worth(c.registry, c.world.kindDef(o.kind), o.tags) * FENCE_MULT;
@@ -227,7 +232,7 @@ export function border(c: GameContext, from: [number, number, number]): Line[] {
     else { recordDeed(c, 'evade-tax', 'the toll into ' + to.R.name); out.push({ t: 'dim', s: 'The toll into ' + to.R.name + ' is ' + money(to.C.toll, cur) + ', and you slip past without it.' }); }
   }
   const banned = contrabandOf(c, to.R, to.C);
-  const goods = banned ? c.inventory().filter((o) => o.tags.includes(banned)) : [];
+  const goods = banned ? c.inventory().filter((o) => isBanned(c, o, banned)) : [];
   if (goods.length && draw(c.world.S, 'finance', c.player.id, 'search:' + c.player.turn) < to.C.search) {
     for (const o of goods) c.transfer(o.id, c.invKey, 'seized:' + to.R.id);
     // version 51 (#355): what is taken is no longer in hand or worn (round 30 slung a seized sword at the next town and
@@ -267,7 +272,7 @@ crossHooks.push((c, to) => {
   const rm = c.world.room(...to);
   if (!rm.road && !rm.settlement) return null;
   const banned = contrabandOf(c, h.R, h.C);
-  const goods = banned ? c.inventory().filter((o) => o.tags.includes(banned)) : [];
+  const goods = banned ? c.inventory().filter((o) => isBanned(c, o, banned)) : [];
   if (!goods.length) return null;
   const said = (c.world.phrases('walk.stop.border')[0] ?? 'You stop before the border of {realm}: its guards search packs, and {outlawed} there. You carry {goods}.')
     .split('{realm}').join(h.R.name).split('{outlawed}').join(outlawed(c, banned!)).split('{goods}').join(things(goods));

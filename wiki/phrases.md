@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1396 entries. [All kinds](README.md).
+Kind `phrases`: 1398 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -115,6 +115,7 @@ Kind `phrases`: 1396 entries. [All kinds](README.md).
 | `packs/text/swap-v48.json` | v48 | 6 | Version 48 (\#264): a full hand of jobs, whose would wait, giving one up ({who} the asker, {job} the need's word, {n} jobs held, {cmd} the command). |
 | `packs/text/take-v48.json` | v48 | 1 | Version 48 (\#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command). |
 | `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
+| `packs/text/tales-v51.json` | v51 | 2 | Version 51 (\#408): renown's director offers a tale of a kind not sung of yet, here or in a town near where it isn't sung yet. |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
 | `packs/text/through-v50.json` | v50 | 2 | Version 50 (\#344): a long journey names the country it went through ({lands} one or two regions, {what} what it passed). |
@@ -1432,6 +1433,8 @@ Kind `phrases`: 1396 entries. [All kinds](README.md).
 | [tale.coming](phrases.md#tale-coming) |  | v47 |
 | [tale.great](phrases.md#tale-great) |  | v47 |
 | [tale.offer](phrases.md#tale-offer) |  | v47 |
+| [tale.piece.here](phrases.md#tale-piece-here) |  | v51 |
+| [tale.piece.there](phrases.md#tale-piece-there) |  | v51 |
 | [tale.told](phrases.md#tale-told) |  | v47 |
 | [tell.aim](phrases.md#tell-aim) |  | v47 |
 | [tell.charge](phrases.md#tell-charge) |  | v47 |
@@ -11851,6 +11854,22 @@ Since v47. Pack **core** (`packs/text/tales-v47.json`).
 Since v47. Pack **core** (`packs/text/tales-v47.json`).
 
 - **options**: No one in {town} sings yet of how you {deed}; a round for the house would get them started.
+
+<a id="tale-piece-here"></a>
+
+### tale.piece.here
+
+Since v51. Pack **tales-v51** (`packs/text/tales-v51.json`).
+
+- **options**: Nobody in {town} sings yet of how you {deed}. Told here over a round, it would be sung by tomorrow.
+
+<a id="tale-piece-there"></a>
+
+### tale.piece.there
+
+Since v51. Pack **tales-v51** (`packs/text/tales-v51.json`).
+
+- **options**: Nobody in {town} has heard yet how you {deed}. Told there over a round, it would be sung by tomorrow.
 
 <a id="tale-told"></a>
 

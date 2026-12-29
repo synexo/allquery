@@ -728,7 +728,8 @@ export function answerFor(c: GameContext, k: Creature): { cmd: string; note: str
   if (c.version < TELL_V || !told(c, k, c.player.turn + 1)) return null;
   const m = moveOf(c, k, c.player.turn + 1);
   // version 51: one answer readied, the next turn is a blow struck (dodging or bracing turn after turn only wears you down)
-  if (c.version >= STRIKE_BACK_V) { const l = lastVerb(c); if (l === 'dodge' || l === 'brace') return { cmd: 'attack ' + k.def.word, note: c.world.phrases(l === 'dodge' ? 'note.open' : 'note.back')[0] ?? 'strike back while you can' }; }
+  // (but after a brace, a big move shown is still dodged: round 30 struck back into an aimed bite and died of it)
+  if (c.version >= STRIKE_BACK_V) { const l = lastVerb(c); if (l === 'dodge' || (l === 'brace' && !BIG.has(m))) return { cmd: 'attack ' + k.def.word, note: c.world.phrases(l === 'dodge' ? 'note.open' : 'note.back')[0] ?? 'strike back while you can' }; }
   if (BIG.has(m)) return { cmd: 'dodge', note: (c.world.phrases('note.dodge')[0] ?? 'it is about to {move}').replace('{move}', m) };
   if (m === 'circle') return { cmd: 'attack ' + k.def.word, note: c.world.phrases('note.open')[0] ?? 'it has left itself open' };
   if (c.player.body && c.player.body.hp * 3 <= limits(c).hp) return { cmd: 'brace', note: c.world.phrases('note.brace')[0] ?? 'it is coming in close' };

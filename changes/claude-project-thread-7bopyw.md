@@ -1,4 +1,4 @@
-Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #409, #410, #411, #412, #413.
+Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -55,3 +55,12 @@ Closes #174, #240, #297, #299, #301, #304, #308, #341, #352, #355, #398, #399, #
 - Seeking power with a rank held in a realm, work outside it is said but not tapped, since its court wouldn't count it;
   at the top rank, the choosing that decides is said with its day (#341).
 - Wealth names a home as its next step until one is had (#402).
+- A journey never stops "to get its bearings": one a few rooms short of its place, or on ground that hurts, goes on to it,
+  and one stopped by what happened on the way says only that (#394).
+- Border guards searching for strong drink no longer take water, brews or medicine, and a walk no longer stops at the
+  border over a water bottle (#394).
+- Each Renown step names the deed whose song brought it, and when two come at once, each names its own (#408).
+- A boast tells the tale it was offered for, one of a kind not sung of yet when there is one (#408, #310).
+- In a Renown drift, the director offers a tale of a kind not sung of yet, here or in a town near where it isn't sung yet:
+  the one way to a song within a day (#408).
+- After bracing, a big move shown (an aimed bite) is still dodged, not struck into.

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "tales-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (#408): renown's director offers a tale of a kind not sung of yet, here or in a town near where it isn't sung yet.",
+  "entries": [
+    {
+      "id": "tale.piece.here",
+      "options": [
+        "Nobody in {town} sings yet of how you {deed}. Told here over a round, it would be sung by tomorrow."
+      ]
+    },
+    {
+      "id": "tale.piece.there",
+      "options": [
+        "Nobody in {town} has heard yet how you {deed}. Told there over a round, it would be sung by tomorrow."
+      ]
+    }
+  ]
+}
