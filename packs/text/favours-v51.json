@@ -1,0 +1,57 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "favours-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns, item 2: favours returned days later.",
+ "entries": [
+  {
+   "id": "favour.lead.scene",
+   "options": [
+    "{them} catches you in the street: \"You gave me your time {ago} days ago, and I haven't forgotten it.\""
+   ]
+  },
+  {
+   "id": "favour.lead.job",
+   "options": [
+    "{them} finds you: \"You did that job for me {ago} days ago. Let me pay it back.\""
+   ]
+  },
+  {
+   "id": "favour.coin",
+   "options": [
+    "They press a few coins on you from a sale that went well, and won't take them back."
+   ]
+  },
+  {
+   "id": "favour.word.renown",
+   "options": [
+    "They have been telling the whole town what you did, and people look at you differently for it."
+   ]
+  },
+  {
+   "id": "favour.word.power",
+   "options": [
+    "They have spoken up for you to everyone who matters in town, and it shows."
+   ]
+  },
+  {
+   "id": "favour.spouse",
+   "options": [
+    "They have brought something for your family, and your spouse is touched by it."
+   ]
+  },
+  {
+   "id": "favour.match",
+   "options": [
+    "They have put in a good word for you with the one you are courting."
+   ]
+  },
+  {
+   "id": "favour.meal",
+   "options": [
+    "They sit you down to a hot meal and a seat by the fire, and you rise rested."
+   ]
+  }
+ ]
+}

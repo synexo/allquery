@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1530 entries. [All kinds](README.md).
+Kind `phrases`: 1703 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -33,6 +33,7 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/decks-v51.json` | v51 | 584 | Version 51, phase 3 of the tap curator: the words of every scene deck (set pieces, setbacks, dear ways, scenes that come round, the rival's doings), travellers on the road, the cast's wants and their news. |
+| `packs/text/delves-v51.json` | v51 | 8 | Toward a 10 over 5,000 turns, item 3: the story sends you below. |
 | `packs/text/destiny-fulfilled-v44.json` | v44 | 1 | Version 44 (round 17): when a destiny is fulfilled, the others not yet reached are named, so the player has somewhere to turn ({list} is their names). |
 | `packs/text/destiny-v44.json` | v44 | 1 | Version 44 (round 17): a court sought for a rank of honour that the way never brings nearer is given up for a while ({realm} is its realm). |
 | `packs/text/destiny-v46.json` | v46 | 3 | Version 46 (round 25 \#198, round 18 \#152 and \#165): how far the one courted is, and the words of power and artistry that keep their climbs going. |
@@ -45,6 +46,7 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | `packs/text/empty-v50.json` | v50 | 4 | Version 50 (\#221): a captive found with the captors out is a choice: go now, or go through their things first ({who} the captive, {them} the captors). |
 | `packs/text/face-v50.json` | v50 | 1 | Version 50 (\#348): come into the room of a creature a journey stopped for, to face it ({it} the creature, {cmd} the attack). |
 | `packs/text/family-v50.json` | v50 | 4 | A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding). |
+| `packs/text/favours-v51.json` | v51 | 8 | Toward a 10 over 5,000 turns, item 2: favours returned days later. |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
 | `packs/text/field-v51.json` | v51 | 26 | Version 51 (\#432, from \#315): a trade practised in the field, and each rank a trial with a named master. |
@@ -75,6 +77,7 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/keyway-v50.json` | v50 | 3 | Version 50 (\#256): the key to a level's locked door lies past something you would likely lose to ({door} the door, {key} its key, {cmd} the way out). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
+| `packs/text/kin-v51.json` | v51 | 27 | Toward a 10 over 5,000 turns, item 5: the family as people. |
 | `packs/text/known-v51.json` | v51 | 2 | Fun across 5,000 turns, change 2 (\#453): the one you married and people you have talked with before ask after your aim as people who know it ({who}, {goal}, {next}). |
 | `packs/text/landmarks-v51.json` | v51 | 14 | Version 51 (\#432, from \#262): what a landmark holds for a player now, said where it is offered. |
 | `packs/text/lead-v49.json` | v49 | 1 | Version 49 (\#305): a mount too tired to carry you is led on foot. |
@@ -92,12 +95,14 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/moves-on-v51.json` | v51 | 9 | Fun across 5,000 turns, change 2 (a world that moves on): what the people of a town got done stays to be seen in its square ({who}), and word that a town further out has heard of the player ({town}, {dir}, {near}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
+| `packs/text/news-comes-v51.json` | v51 | 1 | Toward a 10 over 5,000 turns, item 7: news of the home country comes to you. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
 | `packs/text/past-v48.json` | v48 | 1 | Version 48 (\#158): the only way along a level to a job goes past something that would fight ({trouble} whose, {where} where it lies, {cmd} the step). |
 | `packs/text/purse-v46.json` | v46 | 2 | Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
 | `packs/text/real-v49.json` | v49 | 1 | Version 49 (\#257): a journey stopped by something that would likely win, with no way round, offers to turn back. |
+| `packs/text/realm-v51.json` | v51 | 51 | Toward a 10 over 5,000 turns, item 1: the realm's troubles and great works. |
 | `packs/text/rest-v44.json` | v44 | 4 | Version 44: rest that says how you are. mend.health: badly hurt, with the numbers ({hp}, {max}, {cmd}). sleep.hurt: waking still badly hurt. sick.carried: a cure carried ({ill}, {it}, {cmd}). sick.sold: a cure sold here ({who}, {it}, {price}, {cmd}). |
 | `packs/text/return-v43.json` | v43 | 3 | Version 43 (round 17): a job's work done leads back to the one who asked. {who} is the one who asked, {cmd} the hand-over, {thing} what was carried for the job. |
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
@@ -137,6 +142,7 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | `packs/text/up-way-v50.json` | v50 | 1 | Version 50 (\#354): below ground with a job only left to hand over or tell, when the step toward the way up is along the level ({who} the one who asked, {dir} the way the step goes, {cmd} the step). |
 | `packs/text/waits-v51.json` | v51 | 1 | Version 51, the fix before round 31: a trip to a town of the home country names who waits there. |
 | `packs/text/walk-v28.json` | v28 | 8 | Version 28: someone walking with you ({who}) holds up a light when it is too dark to see by your own; the step toward a place the game shows you the way to also offers to walk there in one go; on arriving where a letter, a parcel or terms were meant for, what to do; and, on a walk, the creature ahead that stops you ({it}, {dir}). Walking out of a fight says so ({it}, the creature left behind). A town's evening music ({music}) told in a whole sentence. In the dark with no light, the way to the nearest town you know ({town}). |
+| `packs/text/wants-v51.json` | v51 | 78 | Toward a 10 over 5,000 turns, item 4: six more kinds of want for the cast, so a town's scenes move on. |
 | `packs/text/warned-v48.json` | v48 | 3 | Version 48 (\#255): every way from here is one the game warned of (a trap's sign, a hazard, something that would likely win). Hurt, rest; else wait ({cmd}); with neither, the step says what it walks into ({dir}, {cmd}). |
 | `packs/text/watch-v44.json` | v44 | 3 | Version 44 (round 17): a watch kept in one go. {who} is the one who asked, {creature} what the watch is about (with its article), {cmd} the step offered. |
 | `packs/text/why-v45.json` | v45 | 8 | Version 44 (playtest issue \#84): every step the game offers says why. {cmd} is the step, {dir} its way, {place} where it leads. |
@@ -356,13 +362,20 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [cast.envy.a](phrases.md#cast-envy-a) |  | v47 |
 | [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
 | [cast.mark.boat](phrases.md#cast-mark-boat) |  | v51 |
+| [cast.mark.bounds](phrases.md#cast-mark-bounds) |  | v51 |
 | [cast.mark.debt](phrases.md#cast-mark-debt) |  | v51 |
+| [cast.mark.feast](phrases.md#cast-mark-feast) |  | v51 |
+| [cast.mark.forge](phrases.md#cast-mark-forge) |  | v51 |
+| [cast.mark.healer](phrases.md#cast-mark-healer) |  | v51 |
+| [cast.mark.herd](phrases.md#cast-mark-herd) |  | v51 |
 | [cast.mark.match](phrases.md#cast-mark-match) |  | v51 |
 | [cast.mark.mill](phrases.md#cast-mark-mill) |  | v51 |
 | [cast.mark.orchard](phrases.md#cast-mark-orchard) |  | v51 |
 | [cast.mark.roof](phrases.md#cast-mark-roof) |  | v51 |
 | [cast.mark.school](phrases.md#cast-mark-school) |  | v51 |
 | [cast.mark.shop](phrases.md#cast-mark-shop) |  | v51 |
+| [cast.mark.well](phrases.md#cast-mark-well) |  | v51 |
+| [cast.news.from](phrases.md#cast-news-from) |  | v51 |
 | [cast.remember.job](phrases.md#cast-remember-job) |  | v51 |
 | [cast.remember.scene](phrases.md#cast-remember-scene) |  | v51 |
 | [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
@@ -371,10 +384,30 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [cast.want.boat.1](phrases.md#cast-want-boat-1) |  | v51 |
 | [cast.want.boat.2](phrases.md#cast-want-boat-2) |  | v51 |
 | [cast.want.boat.3](phrases.md#cast-want-boat-3) |  | v51 |
+| [cast.want.bounds.0](phrases.md#cast-want-bounds-0) |  | v51 |
+| [cast.want.bounds.1](phrases.md#cast-want-bounds-1) |  | v51 |
+| [cast.want.bounds.2](phrases.md#cast-want-bounds-2) |  | v51 |
+| [cast.want.bounds.3](phrases.md#cast-want-bounds-3) |  | v51 |
 | [cast.want.debt.0](phrases.md#cast-want-debt-0) |  | v51 |
 | [cast.want.debt.1](phrases.md#cast-want-debt-1) |  | v51 |
 | [cast.want.debt.2](phrases.md#cast-want-debt-2) |  | v51 |
 | [cast.want.debt.3](phrases.md#cast-want-debt-3) |  | v51 |
+| [cast.want.feast.0](phrases.md#cast-want-feast-0) |  | v51 |
+| [cast.want.feast.1](phrases.md#cast-want-feast-1) |  | v51 |
+| [cast.want.feast.2](phrases.md#cast-want-feast-2) |  | v51 |
+| [cast.want.feast.3](phrases.md#cast-want-feast-3) |  | v51 |
+| [cast.want.forge.0](phrases.md#cast-want-forge-0) |  | v51 |
+| [cast.want.forge.1](phrases.md#cast-want-forge-1) |  | v51 |
+| [cast.want.forge.2](phrases.md#cast-want-forge-2) |  | v51 |
+| [cast.want.forge.3](phrases.md#cast-want-forge-3) |  | v51 |
+| [cast.want.healer.0](phrases.md#cast-want-healer-0) |  | v51 |
+| [cast.want.healer.1](phrases.md#cast-want-healer-1) |  | v51 |
+| [cast.want.healer.2](phrases.md#cast-want-healer-2) |  | v51 |
+| [cast.want.healer.3](phrases.md#cast-want-healer-3) |  | v51 |
+| [cast.want.herd.0](phrases.md#cast-want-herd-0) |  | v51 |
+| [cast.want.herd.1](phrases.md#cast-want-herd-1) |  | v51 |
+| [cast.want.herd.2](phrases.md#cast-want-herd-2) |  | v51 |
+| [cast.want.herd.3](phrases.md#cast-want-herd-3) |  | v51 |
 | [cast.want.match.0](phrases.md#cast-want-match-0) |  | v51 |
 | [cast.want.match.1](phrases.md#cast-want-match-1) |  | v51 |
 | [cast.want.match.2](phrases.md#cast-want-match-2) |  | v51 |
@@ -399,6 +432,10 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [cast.want.shop.1](phrases.md#cast-want-shop-1) |  | v51 |
 | [cast.want.shop.2](phrases.md#cast-want-shop-2) |  | v51 |
 | [cast.want.shop.3](phrases.md#cast-want-shop-3) |  | v51 |
+| [cast.want.well.0](phrases.md#cast-want-well-0) |  | v51 |
+| [cast.want.well.1](phrases.md#cast-want-well-1) |  | v51 |
+| [cast.want.well.2](phrases.md#cast-want-well-2) |  | v51 |
+| [cast.want.well.3](phrases.md#cast-want-well-3) |  | v51 |
 | [chapter.aim.artistry](phrases.md#chapter-aim-artistry) |  | v51 |
 | [chapter.aim.lineage](phrases.md#chapter-aim-lineage) |  | v51 |
 | [chapter.aim.power](phrases.md#chapter-aim-power) |  | v51 |
@@ -479,9 +516,24 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [deck.beat.any.want.a.help.boat.0](phrases.md#deck-beat-any-want-a-help-boat-0) |  | v51 |
 | [deck.beat.any.want.a.help.boat.1](phrases.md#deck-beat-any-want-a-help-boat-1) |  | v51 |
 | [deck.beat.any.want.a.help.boat.2](phrases.md#deck-beat-any-want-a-help-boat-2) |  | v51 |
+| [deck.beat.any.want.a.help.bounds.0](phrases.md#deck-beat-any-want-a-help-bounds-0) |  | v51 |
+| [deck.beat.any.want.a.help.bounds.1](phrases.md#deck-beat-any-want-a-help-bounds-1) |  | v51 |
+| [deck.beat.any.want.a.help.bounds.2](phrases.md#deck-beat-any-want-a-help-bounds-2) |  | v51 |
 | [deck.beat.any.want.a.help.debt.0](phrases.md#deck-beat-any-want-a-help-debt-0) |  | v51 |
 | [deck.beat.any.want.a.help.debt.1](phrases.md#deck-beat-any-want-a-help-debt-1) |  | v51 |
 | [deck.beat.any.want.a.help.debt.2](phrases.md#deck-beat-any-want-a-help-debt-2) |  | v51 |
+| [deck.beat.any.want.a.help.feast.0](phrases.md#deck-beat-any-want-a-help-feast-0) |  | v51 |
+| [deck.beat.any.want.a.help.feast.1](phrases.md#deck-beat-any-want-a-help-feast-1) |  | v51 |
+| [deck.beat.any.want.a.help.feast.2](phrases.md#deck-beat-any-want-a-help-feast-2) |  | v51 |
+| [deck.beat.any.want.a.help.forge.0](phrases.md#deck-beat-any-want-a-help-forge-0) |  | v51 |
+| [deck.beat.any.want.a.help.forge.1](phrases.md#deck-beat-any-want-a-help-forge-1) |  | v51 |
+| [deck.beat.any.want.a.help.forge.2](phrases.md#deck-beat-any-want-a-help-forge-2) |  | v51 |
+| [deck.beat.any.want.a.help.healer.0](phrases.md#deck-beat-any-want-a-help-healer-0) |  | v51 |
+| [deck.beat.any.want.a.help.healer.1](phrases.md#deck-beat-any-want-a-help-healer-1) |  | v51 |
+| [deck.beat.any.want.a.help.healer.2](phrases.md#deck-beat-any-want-a-help-healer-2) |  | v51 |
+| [deck.beat.any.want.a.help.herd.0](phrases.md#deck-beat-any-want-a-help-herd-0) |  | v51 |
+| [deck.beat.any.want.a.help.herd.1](phrases.md#deck-beat-any-want-a-help-herd-1) |  | v51 |
+| [deck.beat.any.want.a.help.herd.2](phrases.md#deck-beat-any-want-a-help-herd-2) |  | v51 |
 | [deck.beat.any.want.a.help.match.0](phrases.md#deck-beat-any-want-a-help-match-0) |  | v51 |
 | [deck.beat.any.want.a.help.match.1](phrases.md#deck-beat-any-want-a-help-match-1) |  | v51 |
 | [deck.beat.any.want.a.help.match.2](phrases.md#deck-beat-any-want-a-help-match-2) |  | v51 |
@@ -500,6 +552,9 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [deck.beat.any.want.a.help.shop.0](phrases.md#deck-beat-any-want-a-help-shop-0) |  | v51 |
 | [deck.beat.any.want.a.help.shop.1](phrases.md#deck-beat-any-want-a-help-shop-1) |  | v51 |
 | [deck.beat.any.want.a.help.shop.2](phrases.md#deck-beat-any-want-a-help-shop-2) |  | v51 |
+| [deck.beat.any.want.a.help.well.0](phrases.md#deck-beat-any-want-a-help-well-0) |  | v51 |
+| [deck.beat.any.want.a.help.well.1](phrases.md#deck-beat-any-want-a-help-well-1) |  | v51 |
+| [deck.beat.any.want.a.help.well.2](phrases.md#deck-beat-any-want-a-help-well-2) |  | v51 |
 | [deck.beat.any.want.a.how](phrases.md#deck-beat-any-want-a-how) |  | v51 |
 | [deck.beat.any.want.a.later](phrases.md#deck-beat-any-want-a-later) |  | v51 |
 | [deck.beat.any.want.after.gift](phrases.md#deck-beat-any-want-after-gift) |  | v51 |
@@ -978,9 +1033,24 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [deck.want.boat.0](phrases.md#deck-want-boat-0) |  | v51 |
 | [deck.want.boat.1](phrases.md#deck-want-boat-1) |  | v51 |
 | [deck.want.boat.2](phrases.md#deck-want-boat-2) |  | v51 |
+| [deck.want.bounds.0](phrases.md#deck-want-bounds-0) |  | v51 |
+| [deck.want.bounds.1](phrases.md#deck-want-bounds-1) |  | v51 |
+| [deck.want.bounds.2](phrases.md#deck-want-bounds-2) |  | v51 |
 | [deck.want.debt.0](phrases.md#deck-want-debt-0) |  | v51 |
 | [deck.want.debt.1](phrases.md#deck-want-debt-1) |  | v51 |
 | [deck.want.debt.2](phrases.md#deck-want-debt-2) |  | v51 |
+| [deck.want.feast.0](phrases.md#deck-want-feast-0) |  | v51 |
+| [deck.want.feast.1](phrases.md#deck-want-feast-1) |  | v51 |
+| [deck.want.feast.2](phrases.md#deck-want-feast-2) |  | v51 |
+| [deck.want.forge.0](phrases.md#deck-want-forge-0) |  | v51 |
+| [deck.want.forge.1](phrases.md#deck-want-forge-1) |  | v51 |
+| [deck.want.forge.2](phrases.md#deck-want-forge-2) |  | v51 |
+| [deck.want.healer.0](phrases.md#deck-want-healer-0) |  | v51 |
+| [deck.want.healer.1](phrases.md#deck-want-healer-1) |  | v51 |
+| [deck.want.healer.2](phrases.md#deck-want-healer-2) |  | v51 |
+| [deck.want.herd.0](phrases.md#deck-want-herd-0) |  | v51 |
+| [deck.want.herd.1](phrases.md#deck-want-herd-1) |  | v51 |
+| [deck.want.herd.2](phrases.md#deck-want-herd-2) |  | v51 |
 | [deck.want.match.0](phrases.md#deck-want-match-0) |  | v51 |
 | [deck.want.match.1](phrases.md#deck-want-match-1) |  | v51 |
 | [deck.want.match.2](phrases.md#deck-want-match-2) |  | v51 |
@@ -999,6 +1069,17 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [deck.want.shop.0](phrases.md#deck-want-shop-0) |  | v51 |
 | [deck.want.shop.1](phrases.md#deck-want-shop-1) |  | v51 |
 | [deck.want.shop.2](phrases.md#deck-want-shop-2) |  | v51 |
+| [deck.want.well.0](phrases.md#deck-want-well-0) |  | v51 |
+| [deck.want.well.1](phrases.md#deck-want-well-1) |  | v51 |
+| [deck.want.well.2](phrases.md#deck-want-well-2) |  | v51 |
+| [deep.back](phrases.md#deep-back) |  | v51 |
+| [deep.down](phrases.md#deep-down) |  | v51 |
+| [deep.hoard](phrases.md#deep-hoard) |  | v51 |
+| [deep.on](phrases.md#deep-on) |  | v51 |
+| [deep.reached](phrases.md#deep-reached) |  | v51 |
+| [deep.stairs](phrases.md#deep-stairs) |  | v51 |
+| [deep.told](phrases.md#deep-told) |  | v51 |
+| [deep.way](phrases.md#deep-way) |  | v51 |
 | [destiny.after](phrases.md#destiny-after) |  | v45 |
 | [destiny.all](phrases.md#destiny-all) |  | v45 |
 | [destiny.choose](phrases.md#destiny-choose) |  | v45 |
@@ -1047,6 +1128,14 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [empty.way.side](phrases.md#empty-way-side) |  | v50 |
 | [fame.greet](phrases.md#fame-greet) |  | v47 |
 | [fame.price](phrases.md#fame-price) |  | v47 |
+| [favour.coin](phrases.md#favour-coin) |  | v51 |
+| [favour.lead.job](phrases.md#favour-lead-job) |  | v51 |
+| [favour.lead.scene](phrases.md#favour-lead-scene) |  | v51 |
+| [favour.match](phrases.md#favour-match) |  | v51 |
+| [favour.meal](phrases.md#favour-meal) |  | v51 |
+| [favour.spouse](phrases.md#favour-spouse) |  | v51 |
+| [favour.word.power](phrases.md#favour-word-power) |  | v51 |
+| [favour.word.renown](phrases.md#favour-word-renown) |  | v51 |
 | [field.any](phrases.md#field-any) |  | v51 |
 | [field.below](phrases.md#field-below) |  | v51 |
 | [field.craft](phrases.md#field-craft) |  | v51 |
@@ -1094,24 +1183,36 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [front.out](phrases.md#front-out) |  | v30 |
 | [fund.done](phrases.md#fund-done) |  | v51 |
 | [fund.done.boat](phrases.md#fund-done-boat) |  | v51 |
+| [fund.done.bounds](phrases.md#fund-done-bounds) |  | v51 |
 | [fund.done.debt](phrases.md#fund-done-debt) |  | v51 |
+| [fund.done.feast](phrases.md#fund-done-feast) |  | v51 |
+| [fund.done.forge](phrases.md#fund-done-forge) |  | v51 |
+| [fund.done.healer](phrases.md#fund-done-healer) |  | v51 |
+| [fund.done.herd](phrases.md#fund-done-herd) |  | v51 |
 | [fund.done.match](phrases.md#fund-done-match) |  | v51 |
 | [fund.done.mill](phrases.md#fund-done-mill) |  | v51 |
 | [fund.done.orchard](phrases.md#fund-done-orchard) |  | v51 |
 | [fund.done.roof](phrases.md#fund-done-roof) |  | v51 |
 | [fund.done.school](phrases.md#fund-done-school) |  | v51 |
 | [fund.done.shop](phrases.md#fund-done-shop) |  | v51 |
+| [fund.done.well](phrases.md#fund-done-well) |  | v51 |
 | [fund.none](phrases.md#fund-none) |  | v51 |
 | [fund.offer](phrases.md#fund-offer) |  | v51 |
 | [fund.short](phrases.md#fund-short) |  | v51 |
 | [fund.what.boat](phrases.md#fund-what-boat) |  | v51 |
+| [fund.what.bounds](phrases.md#fund-what-bounds) |  | v51 |
 | [fund.what.debt](phrases.md#fund-what-debt) |  | v51 |
+| [fund.what.feast](phrases.md#fund-what-feast) |  | v51 |
+| [fund.what.forge](phrases.md#fund-what-forge) |  | v51 |
+| [fund.what.healer](phrases.md#fund-what-healer) |  | v51 |
+| [fund.what.herd](phrases.md#fund-what-herd) |  | v51 |
 | [fund.what.match](phrases.md#fund-what-match) |  | v51 |
 | [fund.what.mill](phrases.md#fund-what-mill) |  | v51 |
 | [fund.what.orchard](phrases.md#fund-what-orchard) |  | v51 |
 | [fund.what.roof](phrases.md#fund-what-roof) |  | v51 |
 | [fund.what.school](phrases.md#fund-what-school) |  | v51 |
 | [fund.what.shop](phrases.md#fund-what-shop) |  | v51 |
+| [fund.what.well](phrases.md#fund-what-well) |  | v51 |
 | [grave.near](phrases.md#grave-near) |  | v50 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
@@ -1206,6 +1307,33 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [judge.done](phrases.md#judge-done) |  | v47 |
 | [judge.none](phrases.md#judge-none) |  | v47 |
 | [judge.offer](phrases.md#judge-offer) |  | v47 |
+| [kin.along](phrases.md#kin-along) |  | v51 |
+| [kin.already](phrases.md#kin-already) |  | v51 |
+| [kin.away](phrases.md#kin-away) |  | v51 |
+| [kin.done](phrases.md#kin-done) |  | v51 |
+| [kin.heir.house](phrases.md#kin-heir-house) |  | v51 |
+| [kin.heir.neighbour](phrases.md#kin-heir-neighbour) |  | v51 |
+| [kin.heir.sold](phrases.md#kin-heir-sold) |  | v51 |
+| [kin.home](phrases.md#kin-home) |  | v51 |
+| [kin.leave](phrases.md#kin-leave) |  | v51 |
+| [kin.nogrown](phrases.md#kin-nogrown) |  | v51 |
+| [kin.none](phrases.md#kin-none) |  | v51 |
+| [kin.notyet](phrases.md#kin-notyet) |  | v51 |
+| [kin.offer](phrases.md#kin-offer) |  | v51 |
+| [kin.play.fish](phrases.md#kin-play-fish) |  | v51 |
+| [kin.play.kite](phrases.md#kin-play-kite) |  | v51 |
+| [kin.play.song](phrases.md#kin-play-song) |  | v51 |
+| [kin.play.stars](phrases.md#kin-play-stars) |  | v51 |
+| [kin.play.story](phrases.md#kin-play-story) |  | v51 |
+| [kin.play.whittle](phrases.md#kin-play-whittle) |  | v51 |
+| [kin.talk](phrases.md#kin-talk) |  | v51 |
+| [kin.talk.none](phrases.md#kin-talk-none) |  | v51 |
+| [kin.want.fish](phrases.md#kin-want-fish) |  | v51 |
+| [kin.want.kite](phrases.md#kin-want-kite) |  | v51 |
+| [kin.want.song](phrases.md#kin-want-song) |  | v51 |
+| [kin.want.stars](phrases.md#kin-want-stars) |  | v51 |
+| [kin.want.story](phrases.md#kin-want-story) |  | v51 |
+| [kin.want.whittle](phrases.md#kin-want-whittle) |  | v51 |
 | [kit.buy](phrases.md#kit-buy) |  | v38 |
 | [kit.fill](phrases.md#kit-fill) |  | v38 |
 | [kit.take](phrases.md#kit-take) |  | v38 |
@@ -1610,6 +1738,37 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [trip.beast.leave](phrases.md#trip-beast-leave) |  | v51 |
 | [trip.beast.left](phrases.md#trip-beast-left) |  | v51 |
 | [trip.beast.still](phrases.md#trip-beast-still) |  | v51 |
+| [trouble.aid.bandits](phrases.md#trouble-aid-bandits) |  | v51 |
+| [trouble.aid.famine](phrases.md#trouble-aid-famine) |  | v51 |
+| [trouble.aid.feud](phrases.md#trouble-aid-feud) |  | v51 |
+| [trouble.aid.flood](phrases.md#trouble-aid-flood) |  | v51 |
+| [trouble.aid.sickness](phrases.md#trouble-aid-sickness) |  | v51 |
+| [trouble.failed](phrases.md#trouble-failed) |  | v51 |
+| [trouble.left](phrases.md#trouble-left) |  | v51 |
+| [trouble.met.bandits](phrases.md#trouble-met-bandits) |  | v51 |
+| [trouble.met.famine](phrases.md#trouble-met-famine) |  | v51 |
+| [trouble.met.feud](phrases.md#trouble-met-feud) |  | v51 |
+| [trouble.met.flood](phrases.md#trouble-met-flood) |  | v51 |
+| [trouble.met.sickness](phrases.md#trouble-met-sickness) |  | v51 |
+| [trouble.none](phrases.md#trouble-none) |  | v51 |
+| [trouble.offer.bandits](phrases.md#trouble-offer-bandits) |  | v51 |
+| [trouble.offer.famine](phrases.md#trouble-offer-famine) |  | v51 |
+| [trouble.offer.feud](phrases.md#trouble-offer-feud) |  | v51 |
+| [trouble.offer.flood](phrases.md#trouble-offer-flood) |  | v51 |
+| [trouble.offer.sickness](phrases.md#trouble-offer-sickness) |  | v51 |
+| [trouble.open.bandits](phrases.md#trouble-open-bandits) |  | v51 |
+| [trouble.open.famine](phrases.md#trouble-open-famine) |  | v51 |
+| [trouble.open.feud](phrases.md#trouble-open-feud) |  | v51 |
+| [trouble.open.flood](phrases.md#trouble-open-flood) |  | v51 |
+| [trouble.open.sickness](phrases.md#trouble-open-sickness) |  | v51 |
+| [trouble.short](phrases.md#trouble-short) |  | v51 |
+| [trouble.twice](phrases.md#trouble-twice) |  | v51 |
+| [trouble.way](phrases.md#trouble-way) |  | v51 |
+| [trouble.word.bandits](phrases.md#trouble-word-bandits) |  | v51 |
+| [trouble.word.famine](phrases.md#trouble-word-famine) |  | v51 |
+| [trouble.word.feud](phrases.md#trouble-word-feud) |  | v51 |
+| [trouble.word.flood](phrases.md#trouble-word-flood) |  | v51 |
+| [trouble.word.sickness](phrases.md#trouble-word-sickness) |  | v51 |
 | [use.cabin](phrases.md#use-cabin) |  | v51 |
 | [use.here](phrases.md#use-here) |  | v51 |
 | [use.shrine](phrases.md#use-shrine) |  | v51 |
@@ -1675,6 +1834,26 @@ Kind `phrases`: 1530 entries. [All kinds](README.md).
 | [wealth.rich.count](phrases.md#wealth-rich-count) |  | v51 |
 | [weather.cold.rain](phrases.md#weather-cold-rain) |  | v31 |
 | [weather.cold.storm](phrases.md#weather-cold-storm) |  | v31 |
+| [works.all](phrases.md#works-all) |  | v51 |
+| [works.begun.bridge](phrases.md#works-begun-bridge) |  | v51 |
+| [works.begun.granary](phrases.md#works-begun-granary) |  | v51 |
+| [works.begun.hall](phrases.md#works-begun-hall) |  | v51 |
+| [works.begun.road](phrases.md#works-begun-road) |  | v51 |
+| [works.begun.school](phrases.md#works-begun-school) |  | v51 |
+| [works.begun.well](phrases.md#works-begun-well) |  | v51 |
+| [works.have](phrases.md#works-have) |  | v51 |
+| [works.mine](phrases.md#works-mine) |  | v51 |
+| [works.offer](phrases.md#works-offer) |  | v51 |
+| [works.short](phrases.md#works-short) |  | v51 |
+| [works.stand](phrases.md#works-stand) |  | v51 |
+| [works.unknown](phrases.md#works-unknown) |  | v51 |
+| [works.where](phrases.md#works-where) |  | v51 |
+| [works.word.bridge](phrases.md#works-word-bridge) |  | v51 |
+| [works.word.granary](phrases.md#works-word-granary) |  | v51 |
+| [works.word.hall](phrases.md#works-word-hall) |  | v51 |
+| [works.word.road](phrases.md#works-word-road) |  | v51 |
+| [works.word.school](phrases.md#works-word-school) |  | v51 |
+| [works.word.well](phrases.md#works-word-well) |  | v51 |
 | [wound.bad](phrases.md#wound-bad) |  | v27 |
 | [wound.bad.machine](phrases.md#wound-bad-machine) |  | v44 |
 | [wound.bad.spirit](phrases.md#wound-bad-spirit) |  | v44 |
@@ -3308,6 +3487,14 @@ Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
 
 - **options**: The boat {who} built is drawn up where everyone can see it.
 
+<a id="cast-mark-bounds"></a>
+
+### cast.mark.bounds
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: New stones mark the bounds {who} settled, and the neighbours wave to each other.
+
 <a id="cast-mark-debt"></a>
 
 ### cast.mark.debt
@@ -3315,6 +3502,38 @@ Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
 Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
 
 - **options**: {who} walks taller these days, free of debt at last.
+
+<a id="cast-mark-feast"></a>
+
+### cast.mark.feast
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: People still talk of the feast {who} gave.
+
+<a id="cast-mark-forge"></a>
+
+### cast.mark.forge
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: The forge {who} set up rings from dawn.
+
+<a id="cast-mark-healer"></a>
+
+### cast.mark.healer
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: The healer {who} brought to town keeps a door open for anyone.
+
+<a id="cast-mark-herd"></a>
+
+### cast.mark.herd
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who}'s herd grazes the common, and there is milk for the street.
 
 <a id="cast-mark-match"></a>
 
@@ -3363,6 +3582,22 @@ Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
 Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
 
 - **options**: {who}'s new shop does a steady trade.
+
+<a id="cast-mark-well"></a>
+
+### cast.mark.well
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: The well {who} dug draws sweet water for the street.
+
+<a id="cast-news-from"></a>
+
+### cast.news.from
+
+Since v51. Pack **news-comes-v51** (`packs/text/news-comes-v51.json`).
+
+- **options**: Word comes from {town}: {news}
 
 <a id="cast-remember-job"></a>
 
@@ -3428,6 +3663,38 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has launched the boat, and the whole street came to watch.
 
+<a id="cast-want-bounds-0"></a>
+
+### cast.want.bounds.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has a quarrel with a neighbour over where a field ends, and wants it settled fairly.
+
+<a id="cast-want-bounds-1"></a>
+
+### cast.want.bounds.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the old stones found that once marked the bounds.
+
+<a id="cast-want-bounds-2"></a>
+
+### cast.want.bounds.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has both families agreed to walk the bounds together.
+
+<a id="cast-want-bounds-3"></a>
+
+### cast.want.bounds.3
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who}'s bounds are marked with new stones, and the quarrel is over.
+
 <a id="cast-want-debt-0"></a>
 
 ### cast.want.debt.0
@@ -3459,6 +3726,134 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has paid off the last of the debt, and walks taller for it.
+
+<a id="cast-want-feast-0"></a>
+
+### cast.want.feast.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} wants to give the town a feast, the first in years.
+
+<a id="cast-want-feast-1"></a>
+
+### cast.want.feast.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the tables borrowed and the hall swept.
+
+<a id="cast-want-feast-2"></a>
+
+### cast.want.feast.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the meat roasting and the musicians asked.
+
+<a id="cast-want-feast-3"></a>
+
+### cast.want.feast.3
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who}'s feast is still talked of, and nobody went home hungry.
+
+<a id="cast-want-forge-0"></a>
+
+### cast.want.forge.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} wants to set up a forge, so the town needn't send away for nails.
+
+<a id="cast-want-forge-1"></a>
+
+### cast.want.forge.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has a forge built, but no bellows yet.
+
+<a id="cast-want-forge-2"></a>
+
+### cast.want.forge.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the bellows hung and the first fire lit.
+
+<a id="cast-want-forge-3"></a>
+
+### cast.want.forge.3
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who}'s forge rings from dawn, and the town buys its nails there now.
+
+<a id="cast-want-healer-0"></a>
+
+### cast.want.healer.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} wants the town to have a healer of its own, and has a room for one.
+
+<a id="cast-want-healer-1"></a>
+
+### cast.want.healer.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has found a healer willing to come, if the room is made ready.
+
+<a id="cast-want-healer-2"></a>
+
+### cast.want.healer.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the room ready and the healer on the road.
+
+<a id="cast-want-healer-3"></a>
+
+### cast.want.healer.3
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} brought a healer to town, and nobody walks a day for a poultice now.
+
+<a id="cast-want-herd-0"></a>
+
+### cast.want.herd.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} hopes to start a herd of their own, and has their eye on two heifers.
+
+<a id="cast-want-herd-1"></a>
+
+### cast.want.herd.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the heifers bought, and the fence is half done.
+
+<a id="cast-want-herd-2"></a>
+
+### cast.want.herd.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has the fence done and a calf on the way.
+
+<a id="cast-want-herd-3"></a>
+
+### cast.want.herd.3
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who}'s herd grazes the common now, and there is milk for the street.
 
 <a id="cast-want-match-0"></a>
 
@@ -3651,6 +4046,38 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the shop open, and trade is good.
+
+<a id="cast-want-well-0"></a>
+
+### cast.want.well.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} says the town well has gone sour, and means to dig a new one.
+
+<a id="cast-want-well-1"></a>
+
+### cast.want.well.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} has found a place to dig, where the willows grow.
+
+<a id="cast-want-well-2"></a>
+
+### cast.want.well.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is down to wet clay in the new well, and lining it with stone.
+
+<a id="cast-want-well-3"></a>
+
+### cast.want.well.3
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who}'s new well draws sweet water, and the whole street fills its pails there.
 
 <a id="chapter-aim-artistry"></a>
 
@@ -4292,6 +4719,30 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: You and {who} tar the seams until your hands are black to the wrist., You work along one side of the hull while {who} works along the other, pressing tarred rope into the seams.
 
+<a id="deck-beat-any-want-a-help-bounds-0"></a>
+
+### deck.beat.any.want.a.help.bounds.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You and {who} pull back the brambles and find the first of the old stones., You search one hedge and {who} the other, and the stones turn up.
+
+<a id="deck-beat-any-want-a-help-bounds-1"></a>
+
+### deck.beat.any.want.a.help.bounds.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You and {who} heave the old stone back upright where it belongs., You dig and {who} levers, and the bound stone stands again.
+
+<a id="deck-beat-any-want-a-help-bounds-2"></a>
+
+### deck.beat.any.want.a.help.bounds.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You walk between {who} and the neighbour and keep the peace all the way round., You and {who} walk the bounds with the neighbour, and by the end they are laughing.
+
 <a id="deck-beat-any-want-a-help-debt-0"></a>
 
 ### deck.beat.any.want.a.help.debt.0
@@ -4315,6 +4766,102 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: You go with {who} to pay the last of it, and they walk home lighter., You stand beside {who} while they pay the last of it, and the one they owed shakes their hand.
+
+<a id="deck-beat-any-want-a-help-feast-0"></a>
+
+### deck.beat.any.want.a.help.feast.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You carry benches up the street with {who} until there are enough for everyone., You and {who} trestle the tables end to end down the hall.
+
+<a id="deck-beat-any-want-a-help-feast-1"></a>
+
+### deck.beat.any.want.a.help.feast.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You turn the spit while {who} sees to the pots., You and {who} cook through the afternoon until the smell fills the town.
+
+<a id="deck-beat-any-want-a-help-feast-2"></a>
+
+### deck.beat.any.want.a.help.feast.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You steady the ladder while {who} hangs the lanterns., You and {who} light the last lanterns as the first guests come in.
+
+<a id="deck-beat-any-want-a-help-forge-0"></a>
+
+### deck.beat.any.want.a.help.forge.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You and {who} lay the firebrick course by course until the hearth stands., You mix the clay while {who} sets the bricks of the hearth.
+
+<a id="deck-beat-any-want-a-help-forge-1"></a>
+
+### deck.beat.any.want.a.help.forge.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You hold the bellows up while {who} lashes it to the beam., You and {who} hang the bellows and give it a first long breath.
+
+<a id="deck-beat-any-want-a-help-forge-2"></a>
+
+### deck.beat.any.want.a.help.forge.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You work the bellows while {who} brings the iron to heat., You and {who} beat out the first nails of the forge between you.
+
+<a id="deck-beat-any-want-a-help-healer-0"></a>
+
+### deck.beat.any.want.a.help.healer.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You and {who} carry out years of junk until the room is bare., You sweep while {who} burns what can't be kept.
+
+<a id="deck-beat-any-want-a-help-healer-1"></a>
+
+### deck.beat.any.want.a.help.healer.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You hold each shelf level while {who} pegs it to the wall., You and {who} fill the new shelves with jars.
+
+<a id="deck-beat-any-want-a-help-healer-2"></a>
+
+### deck.beat.any.want.a.help.healer.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You walk out with {who} and find the cart stuck, and push it free., You and {who} bring the healer in and show them the room.
+
+<a id="deck-beat-any-want-a-help-herd-0"></a>
+
+### deck.beat.any.want.a.help.herd.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You and {who} head the heifers off at the lane and walk them home., You run one way and {who} the other, and between you the heifers are penned.
+
+<a id="deck-beat-any-want-a-help-herd-1"></a>
+
+### deck.beat.any.want.a.help.herd.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You hold each post upright while {who} drives it in., You and {who} finish the fence as the light goes.
+
+<a id="deck-beat-any-want-a-help-herd-2"></a>
+
+### deck.beat.any.want.a.help.herd.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You hold the lantern and {who} the heifer, and the calf comes safe., You and {who} sit up with the heifer until the calf stands.
 
 <a id="deck-beat-any-want-a-help-match-0"></a>
 
@@ -4459,6 +5006,30 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: You help {who} carry in the first stock and set it out where it can be seen., You and {who} sit up over what to sell and what to ask for it.
+
+<a id="deck-beat-any-want-a-help-well-0"></a>
+
+### deck.beat.any.want.a.help.well.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You and {who} grub out willow roots until there is room to dig., You take the pick and {who} the spade, and the hole goes down.
+
+<a id="deck-beat-any-want-a-help-well-1"></a>
+
+### deck.beat.any.want.a.help.well.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You haul up bucket after bucket of clay while {who} digs below., You and {who} take turns at the rope until you strike water.
+
+<a id="deck-beat-any-want-a-help-well-2"></a>
+
+### deck.beat.any.want.a.help.well.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You hand down each stone while {who} sets it in the wall of the well., You and {who} lay the last ring of stone around the well's mouth.
 
 <a id="deck-beat-any-want-a-how"></a>
 
@@ -8284,6 +8855,30 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} is caulking the boat's seams and has tar to the elbows.
 
+<a id="deck-want-bounds-0"></a>
+
+### deck.want.bounds.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is searching the hedges outside {town} for the old boundary stones.
+
+<a id="deck-want-bounds-1"></a>
+
+### deck.want.bounds.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is trying to drag a fallen boundary stone upright.
+
+<a id="deck-want-bounds-2"></a>
+
+### deck.want.bounds.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is walking the bounds with the neighbour, and both of them are bristling.
+
 <a id="deck-want-debt-0"></a>
 
 ### deck.want.debt.0
@@ -8307,6 +8902,102 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the last of the debt nearly paid, and wants it done.
+
+<a id="deck-want-feast-0"></a>
+
+### deck.want.feast.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is going door to door in {town} borrowing tables and benches for a feast.
+
+<a id="deck-want-feast-1"></a>
+
+### deck.want.feast.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is turning a spit with one hand and stirring a pot with the other.
+
+<a id="deck-want-feast-2"></a>
+
+### deck.want.feast.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is hanging lanterns for the feast and the ladder wobbles.
+
+<a id="deck-want-forge-0"></a>
+
+### deck.want.forge.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is stacking firebrick for a forge in {town}, and the pile keeps falling.
+
+<a id="deck-want-forge-1"></a>
+
+### deck.want.forge.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is trying to hang a great leather bellows from a beam, alone.
+
+<a id="deck-want-forge-2"></a>
+
+### deck.want.forge.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is at the new forge's first fire and needs someone to work the bellows.
+
+<a id="deck-want-healer-0"></a>
+
+### deck.want.healer.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is clearing a room in {town} for a healer to live in, and it is full of junk.
+
+<a id="deck-want-healer-1"></a>
+
+### deck.want.healer.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is putting up shelves for the healer's jars and herbs.
+
+<a id="deck-want-healer-2"></a>
+
+### deck.want.healer.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is waiting at the edge of town for the healer's cart, which is late.
+
+<a id="deck-want-herd-0"></a>
+
+### deck.want.herd.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is chasing two heifers who got out of a half-built fence in {town}.
+
+<a id="deck-want-herd-1"></a>
+
+### deck.want.herd.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is sinking fence posts for the new herd, and the ground is hard.
+
+<a id="deck-want-herd-2"></a>
+
+### deck.want.herd.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is up all night with a heifer that is calving badly.
 
 <a id="deck-want-match-0"></a>
 
@@ -8451,6 +9142,94 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} is stocking the shop and wondering what will sell.
+
+<a id="deck-want-well-0"></a>
+
+### deck.want.well.0
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is marking out a well by the willows of {town}, and the ground there is all roots.
+
+<a id="deck-want-well-1"></a>
+
+### deck.want.well.1
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is down the new well with a bucket on a rope, passing up clay.
+
+<a id="deck-want-well-2"></a>
+
+### deck.want.well.2
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: {who} is lining the new well with stone, and the stones are heavy.
+
+<a id="deep-back"></a>
+
+### deep.back
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: You are too hurt to go deeper into {name}; better to get out and mend. You could try: {cmd}.
+
+<a id="deep-down"></a>
+
+### deep.down
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: The way down into {name} is here, {depth} levels to the hoard.
+
+<a id="deep-hoard"></a>
+
+### deep.hoard
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: The hoard's room lies to the {dir}, and something will be guarding it.
+
+<a id="deep-on"></a>
+
+### deep.on
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: Stairs lead down to level {level}.
+
+<a id="deep-reached"></a>
+
+### deep.reached
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: You stand in the deepest room of {name}. Word of this will go round.
+
+<a id="deep-stairs"></a>
+
+### deep.stairs
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: The stairs down lie to the {dir} along this level.
+
+<a id="deep-told"></a>
+
+### deep.told
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: In {town} they are talking of {name}, to the {dir}: it goes {depth} levels down, and its deepest room holds a hoard that something guards.
+
+<a id="deep-way"></a>
+
+### deep.way
+
+Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
+
+- **options**: {name}, to the {dir}, holds a hoard in its deepest room.
 
 <a id="destiny-after"></a>
 
@@ -8836,6 +9615,70 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {name} has heard what is said of you here, and asks less of you for it.
 
+<a id="favour-coin"></a>
+
+### favour.coin
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: They press a few coins on you from a sale that went well, and won't take them back.
+
+<a id="favour-lead-job"></a>
+
+### favour.lead.job
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: {them} finds you: "You did that job for me {ago} days ago. Let me pay it back."
+
+<a id="favour-lead-scene"></a>
+
+### favour.lead.scene
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: {them} catches you in the street: "You gave me your time {ago} days ago, and I haven't forgotten it."
+
+<a id="favour-match"></a>
+
+### favour.match
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: They have put in a good word for you with the one you are courting.
+
+<a id="favour-meal"></a>
+
+### favour.meal
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: They sit you down to a hot meal and a seat by the fire, and you rise rested.
+
+<a id="favour-spouse"></a>
+
+### favour.spouse
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: They have brought something for your family, and your spouse is touched by it.
+
+<a id="favour-word-power"></a>
+
+### favour.word.power
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: They have spoken up for you to everyone who matters in town, and it shows.
+
+<a id="favour-word-renown"></a>
+
+### favour.word.renown
+
+Since v51. Pack **favours-v51** (`packs/text/favours-v51.json`).
+
+- **options**: They have been telling the whole town what you did, and people look at you differently for it.
+
 <a id="field-any"></a>
 
 ### field.any
@@ -9212,6 +10055,14 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 
 - **options**: You pay {price} for timber and pitch, and {who} works on the boat with a new will.
 
+<a id="fund-done-bounds"></a>
+
+### fund.done.bounds
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You pay {price} for a surveyor and new stones, and {who}'s bounds are settled by evening.
+
 <a id="fund-done-debt"></a>
 
 ### fund.done.debt
@@ -9219,6 +10070,38 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 
 - **options**: You pay {price} toward what {who} owes, and they stand straighter for it.
+
+<a id="fund-done-feast"></a>
+
+### fund.done.feast
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You pay {price} for meat and ale and a fiddler, and {who}'s feast fills the hall that night.
+
+<a id="fund-done-forge"></a>
+
+### fund.done.forge
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You pay {price} for an anvil and a smith's tools, and {who}'s forge is ringing by evening.
+
+<a id="fund-done-healer"></a>
+
+### fund.done.healer
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You pay {price} for the healer's first year, and {who} has them settled in by evening.
+
+<a id="fund-done-herd"></a>
+
+### fund.done.herd
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You pay {price} for a bull's service and a good fence, and {who}'s herd is grazing by evening.
 
 <a id="fund-done-match"></a>
 
@@ -9268,6 +10151,14 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 
 - **options**: You pay {price} for the first stock, and {who} opens the shutters for the first time.
 
+<a id="fund-done-well"></a>
+
+### fund.done.well
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: You pay {price} for a well-digger and stone, and {who} draws the first clean bucket by evening.
+
 <a id="fund-none"></a>
 
 ### fund.none
@@ -9300,6 +10191,14 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 
 - **options**: boat
 
+<a id="fund-what-bounds"></a>
+
+### fund.what.bounds
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: bounds
+
 <a id="fund-what-debt"></a>
 
 ### fund.what.debt
@@ -9307,6 +10206,38 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 
 - **options**: debt
+
+<a id="fund-what-feast"></a>
+
+### fund.what.feast
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: feast
+
+<a id="fund-what-forge"></a>
+
+### fund.what.forge
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: forge
+
+<a id="fund-what-healer"></a>
+
+### fund.what.healer
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: healer
+
+<a id="fund-what-herd"></a>
+
+### fund.what.herd
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: herd
 
 <a id="fund-what-match"></a>
 
@@ -9355,6 +10286,14 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 
 - **options**: shop
+
+<a id="fund-what-well"></a>
+
+### fund.what.well
+
+Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
+
+- **options**: well
 
 <a id="grave-near"></a>
 
@@ -10107,6 +11046,222 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: As {title} of {realm}, you are asked to settle a quarrel between {a} and {b}.
+
+<a id="kin-along"></a>
+
+### kin.along
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} packs a bag in no time: "I'll come for {days} days, then I'm needed here."
+
+<a id="kin-already"></a>
+
+### kin.already
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} is already on the road with you.
+
+<a id="kin-away"></a>
+
+### kin.away
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: Your children are at home.
+
+<a id="kin-done"></a>
+
+### kin.done
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} is happy with the time you gave them today.
+
+<a id="kin-heir-house"></a>
+
+### kin.heir.house
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: Word from home: {child} has kept the house in good repair while you were away.
+
+<a id="kin-heir-neighbour"></a>
+
+### kin.heir.neighbour
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: Word from home: {child} took in a neighbour's child whose parents are sick, and the street thinks the world of them for it.
+
+<a id="kin-heir-sold"></a>
+
+### kin.heir.sold
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: Word from home: {child} sold the season's surplus and sent you a share.
+
+<a id="kin-home"></a>
+
+### kin.home
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} is home again, and tells the others all about the road.
+
+<a id="kin-leave"></a>
+
+### kin.leave
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} turns for home: "I'm needed there. Come back soon."
+
+<a id="kin-nogrown"></a>
+
+### kin.nogrown
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: None of your children is grown yet.
+
+<a id="kin-none"></a>
+
+### kin.none
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: None of your children is little any more.
+
+<a id="kin-notyet"></a>
+
+### kin.notyet
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} doesn't know you well enough yet to leave home with you.
+
+<a id="kin-offer"></a>
+
+### kin.offer
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} is grown now, and would come along with you for a few days if you asked.
+
+<a id="kin-play-fish"></a>
+
+### kin.play.fish
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: You take {child} down to the water, and they catch the only fish of the day.
+
+<a id="kin-play-kite"></a>
+
+### kin.play.kite
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: You mend the spar with {child} watching every knot, and the kite flies by evening.
+
+<a id="kin-play-song"></a>
+
+### kin.play.song
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: You hear {child}'s song all the way through, twice, and learn the chorus.
+
+<a id="kin-play-stars"></a>
+
+### kin.play.stars
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: You sit out with {child} and name the stars you know, and make up names for the rest.
+
+<a id="kin-play-story"></a>
+
+### kin.play.story
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: You tell {child} of the road and what you saw on it, and leave out the worst parts.
+
+<a id="kin-play-whittle"></a>
+
+### kin.play.whittle
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: You show {child} how to hold the knife away, and between you a little bird comes out of the wood.
+
+<a id="kin-talk"></a>
+
+### kin.talk
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: In {town}, {child} gets talking with the people and comes back with word of {place}.
+
+<a id="kin-talk-none"></a>
+
+### kin.talk.none
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: In {town}, {child} gets talking with the people, and makes a friend or two.
+
+<a id="kin-want-fish"></a>
+
+### kin.want.fish
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} wants to go fishing, and has dug the worms already.
+
+<a id="kin-want-kite"></a>
+
+### kin.want.kite
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} has a kite with a broken spar and holds it out to you.
+
+<a id="kin-want-song"></a>
+
+### kin.want.song
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} has made up a song and wants you to hear all of it.
+
+<a id="kin-want-stars"></a>
+
+### kin.want.stars
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} wants to stay up and be shown the stars.
+
+<a id="kin-want-story"></a>
+
+### kin.want.story
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} wants the story of where you have been.
+
+<a id="kin-want-whittle"></a>
+
+### kin.want.whittle
+
+Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
+
+- **options**: {child} wants to be shown how to whittle.
 
 <a id="kit-buy"></a>
 
@@ -13340,6 +14495,254 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: The {it} is still beside the way. You could leave it be and go on (choose leave).
 
+<a id="trouble-aid-bandits"></a>
+
+### trouble.aid.bandits
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You ride the roads out of {town} with the watch, and the traders come through unharmed.
+
+<a id="trouble-aid-famine"></a>
+
+### trouble.aid.famine
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You buy what grain {town} can find and see it shared out fairly.
+
+<a id="trouble-aid-feud"></a>
+
+### trouble.aid.feud
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You sit with both sides in {town} until they will at least speak to each other.
+
+<a id="trouble-aid-flood"></a>
+
+### trouble.aid.flood
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You spend the day with the people of {town} shoring up the banks and carrying out what the water spoiled.
+
+<a id="trouble-aid-sickness"></a>
+
+### trouble.aid.sickness
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You go door to door in {town} with water and broth, and sit with those too weak to rise.
+
+<a id="trouble-failed"></a>
+
+### trouble.failed
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The time for {what} in {realm} has passed with too little help: {done} days of the {need} it needed. At court they say those of rank stood aside.
+
+<a id="trouble-left"></a>
+
+### trouble.left
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {left} more days of help would see it through, with {days} days left.
+
+<a id="trouble-met-bandits"></a>
+
+### trouble.met.bandits
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The roads of {realm} are safe again, and the traders drink to the one who rode them.
+
+<a id="trouble-met-famine"></a>
+
+### trouble.met.famine
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The famine in {realm} passes with nobody starved, and people say your name with it.
+
+<a id="trouble-met-feud"></a>
+
+### trouble.met.feud
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The feud in {realm} is settled, and both towns say you were fair.
+
+<a id="trouble-met-flood"></a>
+
+### trouble.met.flood
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The waters in {realm} go down, the banks hold, and people remember who came with a spade.
+
+<a id="trouble-met-sickness"></a>
+
+### trouble.met.sickness
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The sickness in {realm} burns out, and fewer died of it than anyone feared.
+
+<a id="trouble-none"></a>
+
+### trouble.none
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Nothing in this town calls for that kind of help today.
+
+<a id="trouble-offer-bandits"></a>
+
+### trouble.offer.bandits
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Bandits are troubling the roads out of {town}, and the court has asked those of rank to help: {left} more days would see them off.
+
+<a id="trouble-offer-famine"></a>
+
+### trouble.offer.famine
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The famine reaches {town} too, and the court has asked those of rank to help: {left} more days would see the realm through. It costs a little coin for grain.
+
+<a id="trouble-offer-feud"></a>
+
+### trouble.offer.feud
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town} is part of the feud, and the court has asked those of rank to keep the peace: {left} more days would settle it.
+
+<a id="trouble-offer-flood"></a>
+
+### trouble.offer.flood
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town} is fighting the floods, and the court has asked those of rank to help: {left} more days would see the realm through.
+
+<a id="trouble-offer-sickness"></a>
+
+### trouble.offer.sickness
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The sickness has come to {town}, and the court has asked those of rank to help: {left} more days would see the realm through.
+
+<a id="trouble-open-bandits"></a>
+
+### trouble.open.bandits
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Bandits are on the roads of {realm}, and the court calls on those of rank to guard the ways: {need} days of help across its towns would see them off.
+
+<a id="trouble-open-famine"></a>
+
+### trouble.open.famine
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: The granaries of {realm} are running low, and the court calls on those of rank: a famine is coming. It will take {need} days of help across its towns to see it through.
+
+<a id="trouble-open-feud"></a>
+
+### trouble.open.feud
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Two towns of {realm} are at each other's throats, and the court calls on those of rank to keep the peace: {need} days of help across its towns would settle it.
+
+<a id="trouble-open-flood"></a>
+
+### trouble.open.flood
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Rivers in {realm} have burst their banks, and the court calls on those of rank to help: {need} days of help across its towns would see it through.
+
+<a id="trouble-open-sickness"></a>
+
+### trouble.open.sickness
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: A sickness is going through {realm}, and the court calls on those of rank to help nurse its towns: {need} days of help would see it through.
+
+<a id="trouble-short"></a>
+
+### trouble.short
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Grain costs {price}, and you haven't that much to give.
+
+<a id="trouble-twice"></a>
+
+### trouble.twice
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: What you raised in {town} makes the work go twice as far.
+
+<a id="trouble-way"></a>
+
+### trouble.way
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town}, to the {dir}, has not had your help with {what} today.
+
+<a id="trouble-word-bandits"></a>
+
+### trouble.word.bandits
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: the bandits on the roads
+
+<a id="trouble-word-famine"></a>
+
+### trouble.word.famine
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: the famine
+
+<a id="trouble-word-feud"></a>
+
+### trouble.word.feud
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: the feud between its towns
+
+<a id="trouble-word-flood"></a>
+
+### trouble.word.flood
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: the floods
+
+<a id="trouble-word-sickness"></a>
+
+### trouble.word.sickness
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: the sickness
+
 <a id="use-cabin"></a>
 
 ### use.cabin
@@ -13859,6 +15262,166 @@ Since v31. Pack **core** (`packs/text/fit-v31.json`).
 Since v31. Pack **core** (`packs/text/fit-v31.json`).
 
 - **options**: A blizzard howls across the snow; you can barely see., Wind drives the snow in blinding sheets.
+
+<a id="works-all"></a>
+
+### works.all
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town} has every great work it could use.
+
+<a id="works-begun-bridge"></a>
+
+### works.begun.bridge
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You pay {price}, and masons start a stone bridge by {town} that no flood will take. It stands in {days} days.
+
+<a id="works-begun-granary"></a>
+
+### works.begun.granary
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You pay {price}, and a granary goes up in {town}, against the lean years. It will be ready in {days} days.
+
+<a id="works-begun-hall"></a>
+
+### works.begun.hall
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You pay {price}, and a meeting hall goes up in {town}, where quarrels can be heard. It opens in {days} days.
+
+<a id="works-begun-road"></a>
+
+### works.begun.road
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You pay {price}, and the road out of {town} is to be paved and watched. It is done in {days} days.
+
+<a id="works-begun-school"></a>
+
+### works.begun.school
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You pay {price}, and a school goes up in {town}. In {days} days its doors open.
+
+<a id="works-begun-well"></a>
+
+### works.begun.well
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You pay {price}, and diggers start on a new well for {town}. In {days} days it will draw clean water.
+
+<a id="works-have"></a>
+
+### works.have
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town} already has {work}.
+
+<a id="works-mine"></a>
+
+### works.mine
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: , some of it raised with your coin
+
+<a id="works-offer"></a>
+
+### works.offer
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town} could do with {work}, and you could pay for it: {price}.
+
+<a id="works-short"></a>
+
+### works.short
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {work} would cost {price}, and you haven't that much.
+
+<a id="works-stand"></a>
+
+### works.stand
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: {town} has {works} standing{mine}.
+
+<a id="works-unknown"></a>
+
+### works.unknown
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: You could raise a well, a school, a granary, a bridge, a hall or a road.
+
+<a id="works-where"></a>
+
+### works.where
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: Great works are raised in the towns of the country you call home.
+
+<a id="works-word-bridge"></a>
+
+### works.word.bridge
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: a stone bridge
+
+<a id="works-word-granary"></a>
+
+### works.word.granary
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: a granary
+
+<a id="works-word-hall"></a>
+
+### works.word.hall
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: a meeting hall
+
+<a id="works-word-road"></a>
+
+### works.word.road
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: a paved road
+
+<a id="works-word-school"></a>
+
+### works.word.school
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: a school
+
+<a id="works-word-well"></a>
+
+### works.word.well
+
+Since v51. Pack **realm-text-v51** (`packs/text/realm-v51.json`).
+
+- **options**: a new well
 
 <a id="wound-bad"></a>
 

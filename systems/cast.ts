@@ -27,9 +27,11 @@ import { greetHooks } from './core.js';
 export const CAST_V = 51;
 /** World days a want takes to move on a stage, at most; its last stage is done. */
 export const WANT_DAYS = 1, STAGES = 3;
-const KINDS = ['mill', 'roof', 'boat', 'orchard', 'school', 'debt', 'shop', 'match'];
+const KINDS = ['mill', 'roof', 'boat', 'orchard', 'school', 'debt', 'shop', 'match',
+  // toward a 10 over 5,000 turns, item 4: six more, so a town's scenes move on (packs/text/wants-v51.json)
+  'well', 'forge', 'feast', 'herd', 'healer', 'bounds'];
 
-interface CastState { start?: number; heard?: Record<string, number>; helped?: Record<string, [string, number][]>; helps?: Record<string, number>; jobs?: string[]; town?: string; news?: number }
+interface CastState { start?: number; heard?: Record<string, number>; helped?: Record<string, [string, number][]>; helps?: Record<string, number>; jobs?: string[]; town?: string; news?: number; newsAt?: number }
 const on = (c: GameContext) => c.version >= CAST_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const st = (c: GameContext): CastState => ((c.player as { cast?: CastState }).cast ??= {});
@@ -128,8 +130,28 @@ function tick(c: GameContext): Line[] {
     if (out.length || waitingHooks.some((h) => h(c, town))) tl['arrival-waiting'] = (tl['arrival-waiting'] ?? 0) + 1;
   }
   s.town = town?.id;
+  // toward a 10 over 5,000 turns, item 7: news comes to you. In a town of the home country, now and then, word of someone's
+  // want that moved in another town is passed on here, so it isn't a journey across the country to hear it
+  if (c.version >= NEWS_COMES_V && town && !out.length && (c.player.turn ?? 0) - (s.newsAt ?? -1e9) >= NEWS_EVERY) {
+    for (const id of C.cast) {
+      const t = castTown(c, C, id);
+      if (!t || t.id === town.id || id === C.rival) continue;
+      const was = s.heard?.[id];
+      if (was !== undefined && wantProgress(c, id) <= was) continue;
+      const n = newsOf(c, C, id);
+      if (!n) continue;
+      s.newsAt = c.player.turn ?? 0;
+      out.push({ t: 'event', s: phrase(c, 'cast.news.from', { town: t.name, news: n }) });
+      const tl = (c.player.tally ??= {});
+      tl['news-came'] = (tl['news-came'] ?? 0) + 1;
+      break;
+    }
+  }
   return out;
 }
+/** Toward a 10 over 5,000 turns, item 7: word of the cast's wants elsewhere comes to a town the player is in, once in
+ * NEWS_EVERY turns. */
+export const NEWS_COMES_V = 51, NEWS_EVERY = 30;
 
 // someone of the cast greets the player by what they did for them
 greetHooks.push((c, a) => {

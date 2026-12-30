@@ -1,0 +1,495 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "wants-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns, item 4: six more kinds of want for the cast, so a town's scenes move on.",
+ "entries": [
+  {
+   "id": "cast.want.well.0",
+   "options": [
+    "{who} says the town well has gone sour, and means to dig a new one."
+   ]
+  },
+  {
+   "id": "cast.want.well.1",
+   "options": [
+    "{who} has found a place to dig, where the willows grow."
+   ]
+  },
+  {
+   "id": "cast.want.well.2",
+   "options": [
+    "{who} is down to wet clay in the new well, and lining it with stone."
+   ]
+  },
+  {
+   "id": "cast.want.well.3",
+   "options": [
+    "{who}'s new well draws sweet water, and the whole street fills its pails there."
+   ]
+  },
+  {
+   "id": "deck.want.well.0",
+   "options": [
+    "{who} is marking out a well by the willows of {town}, and the ground there is all roots."
+   ]
+  },
+  {
+   "id": "deck.want.well.1",
+   "options": [
+    "{who} is down the new well with a bucket on a rope, passing up clay."
+   ]
+  },
+  {
+   "id": "deck.want.well.2",
+   "options": [
+    "{who} is lining the new well with stone, and the stones are heavy."
+   ]
+  },
+  {
+   "id": "cast.mark.well",
+   "options": [
+    "The well {who} dug draws sweet water for the street."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.well.0",
+   "options": [
+    "You and {who} grub out willow roots until there is room to dig.",
+    "You take the pick and {who} the spade, and the hole goes down."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.well.1",
+   "options": [
+    "You haul up bucket after bucket of clay while {who} digs below.",
+    "You and {who} take turns at the rope until you strike water."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.well.2",
+   "options": [
+    "You hand down each stone while {who} sets it in the wall of the well.",
+    "You and {who} lay the last ring of stone around the well's mouth."
+   ]
+  },
+  {
+   "id": "fund.what.well",
+   "options": [
+    "well"
+   ]
+  },
+  {
+   "id": "fund.done.well",
+   "options": [
+    "You pay {price} for a well-digger and stone, and {who} draws the first clean bucket by evening."
+   ]
+  },
+  {
+   "id": "cast.want.forge.0",
+   "options": [
+    "{who} wants to set up a forge, so the town needn't send away for nails."
+   ]
+  },
+  {
+   "id": "cast.want.forge.1",
+   "options": [
+    "{who} has a forge built, but no bellows yet."
+   ]
+  },
+  {
+   "id": "cast.want.forge.2",
+   "options": [
+    "{who} has the bellows hung and the first fire lit."
+   ]
+  },
+  {
+   "id": "cast.want.forge.3",
+   "options": [
+    "{who}'s forge rings from dawn, and the town buys its nails there now."
+   ]
+  },
+  {
+   "id": "deck.want.forge.0",
+   "options": [
+    "{who} is stacking firebrick for a forge in {town}, and the pile keeps falling."
+   ]
+  },
+  {
+   "id": "deck.want.forge.1",
+   "options": [
+    "{who} is trying to hang a great leather bellows from a beam, alone."
+   ]
+  },
+  {
+   "id": "deck.want.forge.2",
+   "options": [
+    "{who} is at the new forge's first fire and needs someone to work the bellows."
+   ]
+  },
+  {
+   "id": "cast.mark.forge",
+   "options": [
+    "The forge {who} set up rings from dawn."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.forge.0",
+   "options": [
+    "You and {who} lay the firebrick course by course until the hearth stands.",
+    "You mix the clay while {who} sets the bricks of the hearth."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.forge.1",
+   "options": [
+    "You hold the bellows up while {who} lashes it to the beam.",
+    "You and {who} hang the bellows and give it a first long breath."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.forge.2",
+   "options": [
+    "You work the bellows while {who} brings the iron to heat.",
+    "You and {who} beat out the first nails of the forge between you."
+   ]
+  },
+  {
+   "id": "fund.what.forge",
+   "options": [
+    "forge"
+   ]
+  },
+  {
+   "id": "fund.done.forge",
+   "options": [
+    "You pay {price} for an anvil and a smith's tools, and {who}'s forge is ringing by evening."
+   ]
+  },
+  {
+   "id": "cast.want.feast.0",
+   "options": [
+    "{who} wants to give the town a feast, the first in years."
+   ]
+  },
+  {
+   "id": "cast.want.feast.1",
+   "options": [
+    "{who} has the tables borrowed and the hall swept."
+   ]
+  },
+  {
+   "id": "cast.want.feast.2",
+   "options": [
+    "{who} has the meat roasting and the musicians asked."
+   ]
+  },
+  {
+   "id": "cast.want.feast.3",
+   "options": [
+    "{who}'s feast is still talked of, and nobody went home hungry."
+   ]
+  },
+  {
+   "id": "deck.want.feast.0",
+   "options": [
+    "{who} is going door to door in {town} borrowing tables and benches for a feast."
+   ]
+  },
+  {
+   "id": "deck.want.feast.1",
+   "options": [
+    "{who} is turning a spit with one hand and stirring a pot with the other."
+   ]
+  },
+  {
+   "id": "deck.want.feast.2",
+   "options": [
+    "{who} is hanging lanterns for the feast and the ladder wobbles."
+   ]
+  },
+  {
+   "id": "cast.mark.feast",
+   "options": [
+    "People still talk of the feast {who} gave."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.feast.0",
+   "options": [
+    "You carry benches up the street with {who} until there are enough for everyone.",
+    "You and {who} trestle the tables end to end down the hall."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.feast.1",
+   "options": [
+    "You turn the spit while {who} sees to the pots.",
+    "You and {who} cook through the afternoon until the smell fills the town."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.feast.2",
+   "options": [
+    "You steady the ladder while {who} hangs the lanterns.",
+    "You and {who} light the last lanterns as the first guests come in."
+   ]
+  },
+  {
+   "id": "fund.what.feast",
+   "options": [
+    "feast"
+   ]
+  },
+  {
+   "id": "fund.done.feast",
+   "options": [
+    "You pay {price} for meat and ale and a fiddler, and {who}'s feast fills the hall that night."
+   ]
+  },
+  {
+   "id": "cast.want.herd.0",
+   "options": [
+    "{who} hopes to start a herd of their own, and has their eye on two heifers."
+   ]
+  },
+  {
+   "id": "cast.want.herd.1",
+   "options": [
+    "{who} has the heifers bought, and the fence is half done."
+   ]
+  },
+  {
+   "id": "cast.want.herd.2",
+   "options": [
+    "{who} has the fence done and a calf on the way."
+   ]
+  },
+  {
+   "id": "cast.want.herd.3",
+   "options": [
+    "{who}'s herd grazes the common now, and there is milk for the street."
+   ]
+  },
+  {
+   "id": "deck.want.herd.0",
+   "options": [
+    "{who} is chasing two heifers who got out of a half-built fence in {town}."
+   ]
+  },
+  {
+   "id": "deck.want.herd.1",
+   "options": [
+    "{who} is sinking fence posts for the new herd, and the ground is hard."
+   ]
+  },
+  {
+   "id": "deck.want.herd.2",
+   "options": [
+    "{who} is up all night with a heifer that is calving badly."
+   ]
+  },
+  {
+   "id": "cast.mark.herd",
+   "options": [
+    "{who}'s herd grazes the common, and there is milk for the street."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.herd.0",
+   "options": [
+    "You and {who} head the heifers off at the lane and walk them home.",
+    "You run one way and {who} the other, and between you the heifers are penned."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.herd.1",
+   "options": [
+    "You hold each post upright while {who} drives it in.",
+    "You and {who} finish the fence as the light goes."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.herd.2",
+   "options": [
+    "You hold the lantern and {who} the heifer, and the calf comes safe.",
+    "You and {who} sit up with the heifer until the calf stands."
+   ]
+  },
+  {
+   "id": "fund.what.herd",
+   "options": [
+    "herd"
+   ]
+  },
+  {
+   "id": "fund.done.herd",
+   "options": [
+    "You pay {price} for a bull's service and a good fence, and {who}'s herd is grazing by evening."
+   ]
+  },
+  {
+   "id": "cast.want.healer.0",
+   "options": [
+    "{who} wants the town to have a healer of its own, and has a room for one."
+   ]
+  },
+  {
+   "id": "cast.want.healer.1",
+   "options": [
+    "{who} has found a healer willing to come, if the room is made ready."
+   ]
+  },
+  {
+   "id": "cast.want.healer.2",
+   "options": [
+    "{who} has the room ready and the healer on the road."
+   ]
+  },
+  {
+   "id": "cast.want.healer.3",
+   "options": [
+    "{who} brought a healer to town, and nobody walks a day for a poultice now."
+   ]
+  },
+  {
+   "id": "deck.want.healer.0",
+   "options": [
+    "{who} is clearing a room in {town} for a healer to live in, and it is full of junk."
+   ]
+  },
+  {
+   "id": "deck.want.healer.1",
+   "options": [
+    "{who} is putting up shelves for the healer's jars and herbs."
+   ]
+  },
+  {
+   "id": "deck.want.healer.2",
+   "options": [
+    "{who} is waiting at the edge of town for the healer's cart, which is late."
+   ]
+  },
+  {
+   "id": "cast.mark.healer",
+   "options": [
+    "The healer {who} brought to town keeps a door open for anyone."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.healer.0",
+   "options": [
+    "You and {who} carry out years of junk until the room is bare.",
+    "You sweep while {who} burns what can't be kept."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.healer.1",
+   "options": [
+    "You hold each shelf level while {who} pegs it to the wall.",
+    "You and {who} fill the new shelves with jars."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.healer.2",
+   "options": [
+    "You walk out with {who} and find the cart stuck, and push it free.",
+    "You and {who} bring the healer in and show them the room."
+   ]
+  },
+  {
+   "id": "fund.what.healer",
+   "options": [
+    "healer"
+   ]
+  },
+  {
+   "id": "fund.done.healer",
+   "options": [
+    "You pay {price} for the healer's first year, and {who} has them settled in by evening."
+   ]
+  },
+  {
+   "id": "cast.want.bounds.0",
+   "options": [
+    "{who} has a quarrel with a neighbour over where a field ends, and wants it settled fairly."
+   ]
+  },
+  {
+   "id": "cast.want.bounds.1",
+   "options": [
+    "{who} has the old stones found that once marked the bounds."
+   ]
+  },
+  {
+   "id": "cast.want.bounds.2",
+   "options": [
+    "{who} has both families agreed to walk the bounds together."
+   ]
+  },
+  {
+   "id": "cast.want.bounds.3",
+   "options": [
+    "{who}'s bounds are marked with new stones, and the quarrel is over."
+   ]
+  },
+  {
+   "id": "deck.want.bounds.0",
+   "options": [
+    "{who} is searching the hedges outside {town} for the old boundary stones."
+   ]
+  },
+  {
+   "id": "deck.want.bounds.1",
+   "options": [
+    "{who} is trying to drag a fallen boundary stone upright."
+   ]
+  },
+  {
+   "id": "deck.want.bounds.2",
+   "options": [
+    "{who} is walking the bounds with the neighbour, and both of them are bristling."
+   ]
+  },
+  {
+   "id": "cast.mark.bounds",
+   "options": [
+    "New stones mark the bounds {who} settled, and the neighbours wave to each other."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.bounds.0",
+   "options": [
+    "You and {who} pull back the brambles and find the first of the old stones.",
+    "You search one hedge and {who} the other, and the stones turn up."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.bounds.1",
+   "options": [
+    "You and {who} heave the old stone back upright where it belongs.",
+    "You dig and {who} levers, and the bound stone stands again."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.help.bounds.2",
+   "options": [
+    "You walk between {who} and the neighbour and keep the peace all the way round.",
+    "You and {who} walk the bounds with the neighbour, and by the end they are laughing."
+   ]
+  },
+  {
+   "id": "fund.what.bounds",
+   "options": [
+    "bounds"
+   ]
+  },
+  {
+   "id": "fund.done.bounds",
+   "options": [
+    "You pay {price} for a surveyor and new stones, and {who}'s bounds are settled by evening."
+   ]
+  }
+ ]
+}

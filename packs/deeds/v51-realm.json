@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "realm-deeds-v51",
+  "kind": "deeds",
+  "since": 51,
+  "description": "Toward a 10 over 5,000 turns, item 1: a realm seen through its trouble (service the courts count), a trouble left unmet (talked of where it happened), and a great work raised.",
+  "entries": [
+    { "id": "steward", "deed": "finish-need", "values": {}, "spreads": true,
+      "verbs": ["saw the realm through", "stood by the realm in", "carried the land through", "was the rock of the realm in"],
+      "sizes": ["{what}", "{what}, town by town", "{what} and every hard day of it", "the worst of {what}"] },
+    { "id": "neglect", "values": { "loyalty": -1 }, "spreads": false,
+      "verbs": ["did too little in", "stood aside in", "left the realm alone in", "turned away in"],
+      "sizes": ["{what}", "{what}", "{what}", "{what}"] },
+    { "id": "endow", "values": { "generosity": 1 }, "spreads": true,
+      "verbs": ["raised", "gave the town", "paid for", "built with their own coin"],
+      "sizes": ["{what}", "{what}, to last", "{what} that will outlive them", "{what} for the ages"] }
+  ]
+}

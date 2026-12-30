@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 216 entries. [All kinds](README.md).
+Kind `verbs`: 220 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -45,6 +45,7 @@ Kind `verbs`: 216 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v51-ground.json` | v51 | 1 | Version 51 (\#432): back off from a fight while the creature circles or is left open, without a free blow. |
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
+| `packs/grammar/verbs-v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: aid a realm in trouble, raise a great work, play with a child, take a grown child along. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
 | `packs/grammar/verbs-v51-story.json` | v51 | 1 | Version 51 (the storyteller design): turn the storyteller on or off, or ask whether it is on. Opt-in, like a destiny. |
 | `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
@@ -82,8 +83,10 @@ Kind `verbs`: 216 entries. [All kinds](README.md).
 | [adopt](verbs.md#adopt) |  | v35 |
 | [advance](verbs.md#advance) |  | v10 |
 | [age](verbs.md#age) |  | v6 |
+| [aid](verbs.md#aid) |  | v51 |
 | [alias](verbs.md#alias) |  | v2 |
 | [alms](verbs.md#alms) |  | v47 |
+| [along](verbs.md#along) |  | v51 |
 | [animate](verbs.md#animate) |  | v6 |
 | [apprentice](verbs.md#apprentice) |  | v47 |
 | [armies](verbs.md#armies) |  | v12 |
@@ -184,6 +187,7 @@ Kind `verbs`: 216 entries. [All kinds](README.md).
 | [judge](verbs.md#judge) |  | v47 |
 | [keep](verbs.md#keep) |  | v6 |
 | [key](verbs.md#key) |  | v13 |
+| [kin](verbs.md#kin) |  | v51 |
 | [laws](verbs.md#laws) |  | v4 |
 | [legends](verbs.md#legends) |  | v5 |
 | [lend-hand](verbs.md#lend-hand) |  | v47 |
@@ -219,6 +223,7 @@ Kind `verbs`: 216 entries. [All kinds](README.md).
 | [pvp](verbs.md#pvp) |  | v7 |
 | [quests](verbs.md#quests) |  | v3 |
 | [quit](verbs.md#quit) |  | v7 |
+| [raise](verbs.md#raise) |  | v51 |
 | [read](verbs.md#read) |  | v1 |
 | [recharge](verbs.md#recharge) |  | v6 |
 | [recipes](verbs.md#recipes) |  | v3 |
@@ -376,6 +381,18 @@ Since v6. Pack **core** (`packs/grammar/verbs-v6-aging.json`).
 
 **Named by**: [age (paraphrases)](paraphrases.md#age)
 
+<a id="aid"></a>
+
+### aid
+
+Since v51. Pack **realm-v51** (`packs/grammar/verbs-v51-realm.json`).
+
+- **words**: aid, aid the town, aid the realm, answer the call, help the realm, do my part
+- **args**: none
+- **help**: aid (in a town of a realm in trouble where you hold a rank: do your part against the famine, flood, bandits, sickness or feud, a town a day)
+
+**Named by**: [aid (paraphrases)](paraphrases.md#aid)
+
 <a id="alias"></a>
 
 ### alias
@@ -399,6 +416,18 @@ Since v47. Pack **core** (`packs/grammar/verbs-v47-alms.json`).
 - **help**: give alms (in a town square, once a day: coin to the town's poor, a deed people tell of)
 
 **Named by**: [alms (paraphrases)](paraphrases.md#alms)
+
+<a id="along"></a>
+
+### along
+
+Since v51. Pack **realm-v51** (`packs/grammar/verbs-v51-realm.json`).
+
+- **words**: take along, bring along
+- **args**: text
+- **help**: take along \<child\> (at home: a grown child of yours comes with you on the road for a few days)
+
+**Named by**: [along (paraphrases)](paraphrases.md#along)
 
 <a id="animate"></a>
 
@@ -1600,6 +1629,18 @@ Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
 
 **Named by**: [key (paraphrases)](paraphrases.md#key)
 
+<a id="kin"></a>
+
+### kin
+
+Since v51. Pack **realm-v51** (`packs/grammar/verbs-v51-realm.json`).
+
+- **words**: play with, sit with, look after
+- **args**: text
+- **help**: play with \<child\> (at home: give a child of yours the time they want)
+
+**Named by**: [kin (paraphrases)](paraphrases.md#kin)
+
 <a id="laws"></a>
 
 ### laws
@@ -2019,6 +2060,18 @@ Since v7. Pack **core** (`packs/grammar/verbs-v7-fellowship.json`).
 - **help**: leave party, leave guild
 
 **Named by**: [quit (paraphrases)](paraphrases.md#quit)
+
+<a id="raise"></a>
+
+### raise
+
+Since v51. Pack **realm-v51** (`packs/grammar/verbs-v51-realm.json`).
+
+- **words**: raise, put up, raise a, raise the
+- **args**: text
+- **help**: raise \<work\> (in a town of your home country, pay to raise a well, a school, a granary, a bridge, a hall or a paved road that stays)
+
+**Named by**: [raise (paraphrases)](paraphrases.md#raise)
 
 <a id="read"></a>
 

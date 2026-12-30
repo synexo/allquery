@@ -1,0 +1,57 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "delves-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns, item 3: the story sends you below.",
+ "entries": [
+  {
+   "id": "deep.told",
+   "options": [
+    "In {town} they are talking of {name}, to the {dir}: it goes {depth} levels down, and its deepest room holds a hoard that something guards."
+   ]
+  },
+  {
+   "id": "deep.way",
+   "options": [
+    "{name}, to the {dir}, holds a hoard in its deepest room."
+   ]
+  },
+  {
+   "id": "deep.down",
+   "options": [
+    "The way down into {name} is here, {depth} levels to the hoard."
+   ]
+  },
+  {
+   "id": "deep.on",
+   "options": [
+    "Stairs lead down to level {level}."
+   ]
+  },
+  {
+   "id": "deep.stairs",
+   "options": [
+    "The stairs down lie to the {dir} along this level."
+   ]
+  },
+  {
+   "id": "deep.hoard",
+   "options": [
+    "The hoard's room lies to the {dir}, and something will be guarding it."
+   ]
+  },
+  {
+   "id": "deep.back",
+   "options": [
+    "You are too hurt to go deeper into {name}; better to get out and mend. You could try: {cmd}."
+   ]
+  },
+  {
+   "id": "deep.reached",
+   "options": [
+    "You stand in the deepest room of {name}. Word of this will go round."
+   ]
+  }
+ ]
+}

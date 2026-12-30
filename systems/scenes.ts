@@ -414,6 +414,9 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   const ask = phrase(c, has(c, askId) ? askId : D.role === 'climax' ? 'deck.climax.ask' : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
   return [{ t: 'text', s: setup }, { t: 'suggest', s: ask, opts }];
 }
+/** Toward a 10 over 5,000 turns, item 2: told when an answer helped the one a scene is with at a cost of time, coin or
+ * strength (systems/favours.ts remembers it, and the favour comes back days later). A hook must only note. */
+export const helpedHooks: ((c: GameContext, who: string, name: string, town: string) => void)[] = [];
 /** Runs what an answer changes. Returns false when it couldn't be paid for. */
 function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean {
   const C = circuitOf(c), sp = hh(c)?.spouse, co = courtedOf(c), s = st(c);
@@ -421,6 +424,7 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
   if (e.coin && e.coin > 0 && !c.store.paidOnce('faucet:scene', playerAccount(c.player.id), 'scene ' + id)) pay(c, 'faucet:scene', playerAccount(c.player.id), e.coin, localCurrency(c), 'scene ' + id);
   if (e.later) I.later = e.later;
   if (e.like) { like(c, I.who, e.like); if (e.like >= 2) helpCast(c, I.who, 'scene'); }
+  if ((e.like ?? 0) >= 2 && (e.turns || (e.coin ?? 0) < 0 || e.tire) && deckOf(I.deck)?.who === 'cast') for (const h of helpedHooks) h(c, I.who, actorAt(c, I.who)?.name ?? 'a neighbour', I.town);
   if (e.want) helpCast(c, I.who, 'scene');
   if (e.rival && C?.rival) like(c, C.rival, e.rival);
   if (e.spouse && sp) like(c, sp.actor, e.spouse);

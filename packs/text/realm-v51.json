@@ -1,0 +1,315 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "realm-text-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns, item 1: the realm's troubles and great works.",
+ "entries": [
+  {
+   "id": "trouble.word.famine",
+   "options": [
+    "the famine"
+   ]
+  },
+  {
+   "id": "trouble.open.famine",
+   "options": [
+    "The granaries of {realm} are running low, and the court calls on those of rank: a famine is coming. It will take {need} days of help across its towns to see it through."
+   ]
+  },
+  {
+   "id": "trouble.aid.famine",
+   "options": [
+    "You buy what grain {town} can find and see it shared out fairly."
+   ]
+  },
+  {
+   "id": "trouble.met.famine",
+   "options": [
+    "The famine in {realm} passes with nobody starved, and people say your name with it."
+   ]
+  },
+  {
+   "id": "trouble.offer.famine",
+   "options": [
+    "The famine reaches {town} too, and the court has asked those of rank to help: {left} more days would see the realm through. It costs a little coin for grain."
+   ]
+  },
+  {
+   "id": "trouble.word.flood",
+   "options": [
+    "the floods"
+   ]
+  },
+  {
+   "id": "trouble.open.flood",
+   "options": [
+    "Rivers in {realm} have burst their banks, and the court calls on those of rank to help: {need} days of help across its towns would see it through."
+   ]
+  },
+  {
+   "id": "trouble.aid.flood",
+   "options": [
+    "You spend the day with the people of {town} shoring up the banks and carrying out what the water spoiled."
+   ]
+  },
+  {
+   "id": "trouble.met.flood",
+   "options": [
+    "The waters in {realm} go down, the banks hold, and people remember who came with a spade."
+   ]
+  },
+  {
+   "id": "trouble.offer.flood",
+   "options": [
+    "{town} is fighting the floods, and the court has asked those of rank to help: {left} more days would see the realm through."
+   ]
+  },
+  {
+   "id": "trouble.word.bandits",
+   "options": [
+    "the bandits on the roads"
+   ]
+  },
+  {
+   "id": "trouble.open.bandits",
+   "options": [
+    "Bandits are on the roads of {realm}, and the court calls on those of rank to guard the ways: {need} days of help across its towns would see them off."
+   ]
+  },
+  {
+   "id": "trouble.aid.bandits",
+   "options": [
+    "You ride the roads out of {town} with the watch, and the traders come through unharmed."
+   ]
+  },
+  {
+   "id": "trouble.met.bandits",
+   "options": [
+    "The roads of {realm} are safe again, and the traders drink to the one who rode them."
+   ]
+  },
+  {
+   "id": "trouble.offer.bandits",
+   "options": [
+    "Bandits are troubling the roads out of {town}, and the court has asked those of rank to help: {left} more days would see them off."
+   ]
+  },
+  {
+   "id": "trouble.word.sickness",
+   "options": [
+    "the sickness"
+   ]
+  },
+  {
+   "id": "trouble.open.sickness",
+   "options": [
+    "A sickness is going through {realm}, and the court calls on those of rank to help nurse its towns: {need} days of help would see it through."
+   ]
+  },
+  {
+   "id": "trouble.aid.sickness",
+   "options": [
+    "You go door to door in {town} with water and broth, and sit with those too weak to rise."
+   ]
+  },
+  {
+   "id": "trouble.met.sickness",
+   "options": [
+    "The sickness in {realm} burns out, and fewer died of it than anyone feared."
+   ]
+  },
+  {
+   "id": "trouble.offer.sickness",
+   "options": [
+    "The sickness has come to {town}, and the court has asked those of rank to help: {left} more days would see the realm through."
+   ]
+  },
+  {
+   "id": "trouble.word.feud",
+   "options": [
+    "the feud between its towns"
+   ]
+  },
+  {
+   "id": "trouble.open.feud",
+   "options": [
+    "Two towns of {realm} are at each other's throats, and the court calls on those of rank to keep the peace: {need} days of help across its towns would settle it."
+   ]
+  },
+  {
+   "id": "trouble.aid.feud",
+   "options": [
+    "You sit with both sides in {town} until they will at least speak to each other."
+   ]
+  },
+  {
+   "id": "trouble.met.feud",
+   "options": [
+    "The feud in {realm} is settled, and both towns say you were fair."
+   ]
+  },
+  {
+   "id": "trouble.offer.feud",
+   "options": [
+    "{town} is part of the feud, and the court has asked those of rank to keep the peace: {left} more days would settle it."
+   ]
+  },
+  {
+   "id": "trouble.failed",
+   "options": [
+    "The time for {what} in {realm} has passed with too little help: {done} days of the {need} it needed. At court they say those of rank stood aside."
+   ]
+  },
+  {
+   "id": "trouble.none",
+   "options": [
+    "Nothing in this town calls for that kind of help today."
+   ]
+  },
+  {
+   "id": "trouble.short",
+   "options": [
+    "Grain costs {price}, and you haven't that much to give."
+   ]
+  },
+  {
+   "id": "trouble.twice",
+   "options": [
+    "What you raised in {town} makes the work go twice as far."
+   ]
+  },
+  {
+   "id": "trouble.left",
+   "options": [
+    "{left} more days of help would see it through, with {days} days left."
+   ]
+  },
+  {
+   "id": "trouble.way",
+   "options": [
+    "{town}, to the {dir}, has not had your help with {what} today."
+   ]
+  },
+  {
+   "id": "works.word.well",
+   "options": [
+    "a new well"
+   ]
+  },
+  {
+   "id": "works.word.school",
+   "options": [
+    "a school"
+   ]
+  },
+  {
+   "id": "works.word.granary",
+   "options": [
+    "a granary"
+   ]
+  },
+  {
+   "id": "works.word.bridge",
+   "options": [
+    "a stone bridge"
+   ]
+  },
+  {
+   "id": "works.word.hall",
+   "options": [
+    "a meeting hall"
+   ]
+  },
+  {
+   "id": "works.word.road",
+   "options": [
+    "a paved road"
+   ]
+  },
+  {
+   "id": "works.begun.well",
+   "options": [
+    "You pay {price}, and diggers start on a new well for {town}. In {days} days it will draw clean water."
+   ]
+  },
+  {
+   "id": "works.begun.school",
+   "options": [
+    "You pay {price}, and a school goes up in {town}. In {days} days its doors open."
+   ]
+  },
+  {
+   "id": "works.begun.granary",
+   "options": [
+    "You pay {price}, and a granary goes up in {town}, against the lean years. It will be ready in {days} days."
+   ]
+  },
+  {
+   "id": "works.begun.bridge",
+   "options": [
+    "You pay {price}, and masons start a stone bridge by {town} that no flood will take. It stands in {days} days."
+   ]
+  },
+  {
+   "id": "works.begun.hall",
+   "options": [
+    "You pay {price}, and a meeting hall goes up in {town}, where quarrels can be heard. It opens in {days} days."
+   ]
+  },
+  {
+   "id": "works.begun.road",
+   "options": [
+    "You pay {price}, and the road out of {town} is to be paved and watched. It is done in {days} days."
+   ]
+  },
+  {
+   "id": "works.offer",
+   "options": [
+    "{town} could do with {work}, and you could pay for it: {price}."
+   ]
+  },
+  {
+   "id": "works.stand",
+   "options": [
+    "{town} has {works} standing{mine}."
+   ]
+  },
+  {
+   "id": "works.mine",
+   "options": [
+    ", some of it raised with your coin"
+   ]
+  },
+  {
+   "id": "works.where",
+   "options": [
+    "Great works are raised in the towns of the country you call home."
+   ]
+  },
+  {
+   "id": "works.all",
+   "options": [
+    "{town} has every great work it could use."
+   ]
+  },
+  {
+   "id": "works.unknown",
+   "options": [
+    "You could raise a well, a school, a granary, a bridge, a hall or a road."
+   ]
+  },
+  {
+   "id": "works.have",
+   "options": [
+    "{town} already has {work}."
+   ]
+  },
+  {
+   "id": "works.short",
+   "options": [
+    "{work} would cost {price}, and you haven't that much."
+   ]
+  }
+ ]
+}

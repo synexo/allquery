@@ -98,3 +98,23 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   out of fuel, "type refuel" is said only with fuel in the pack, and the refusal names what it takes as "or" (closes #451);
   a way round one creature goes round each further one it would stop for when it can, and a walk's closing line comes
   before the choice it leaves (closes #455).
+- The steps of a destiny taken up after another is reached come one at a time even once the next road is chosen, as tap
+  play always does (the fix for #454 didn't fire then).
+- Stakes that rise (toward a 10 over 5,000 turns, item 1): a realm where you hold a rank meets troubles (famine, flood,
+  bandits, sickness, a feud) that call on you to `aid` its towns, a town a day; the need grows with rank and with each
+  trouble weathered; seen through it is service the courts count, left unmet it is talked of. In the home country, coin
+  raises great works (`raise well`, school, granary, bridge, hall, road) that stand in the square and help against the
+  trouble they answer.
+- Help that comes back (item 2): help that cost you something, and jobs done, are returned days later in that person's
+  town, in the way your aim can use (coin, a good word, a word with the one you court, a meal by the fire).
+- The story sends you below (item 3): in the middle game a town talks of the nearest dungeon's hoard, and the way there,
+  down and along each level to the hoard is offered; badly hurt, the way up.
+- Scenes that move on (item 4): six more kinds of want for the home country's people (a well, a forge, a feast, a herd,
+  a healer, settled bounds).
+- The family as people (item 5): a child at home wants your time (`play with <child>`), a grown child close to you comes
+  along for a few days (`take along <child>`) and gets talking in the towns on the way, and a grown heir sends word of
+  what they did while you were away.
+- Less said again (item 6): a trap's sign down below is said from the surface on a look, when there is a reason to go
+  down, or once in a while; a wait after a wait says nothing of its own.
+- News that comes to you (item 7): word of the home country's people's wants in other towns comes to the town you are
+  in, so it isn't a journey across the country to hear it.

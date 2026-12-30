@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 90 entries. [All kinds](README.md).
+Kind `deeds`: 93 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -29,6 +29,7 @@ Kind `deeds`: 90 entries. [All kinds](README.md).
 | `packs/deeds/v5.json` | v5 | 6 | Deeds of version 5: prayer, offerings, blasphemy, hacking, wishing and crossing portals. Gods weigh these as factions do. |
 | `packs/deeds/v51-decks.json` | v51 | 4 | Version 51, phase 3: deeds the scenes of the home country are told as. |
 | `packs/deeds/v51-patron.json` | v51 | 1 | Fun across 5,000 turns, change 4: paying for the work of someone of the home country, a deed people talk of. |
+| `packs/deeds/v51-realm.json` | v51 | 3 | Toward a 10 over 5,000 turns, item 1: a realm seen through its trouble (service the courts count), a trouble left unmet (talked of where it happened), and a great work raised. |
 | `packs/deeds/v51-scenes.json` | v51 | 1 | Version 51, phase 2: what a household's want carried through is told as. |
 | `packs/deeds/v6-bonds.json` | v6 | 3 | Deeds of breeding, summons and constructs (version 6). |
 | `packs/deeds/v6-finance.json` | v6 | 3 | Deeds of banks and black markets (version 6). |
@@ -80,6 +81,7 @@ Kind `deeds`: 90 entries. [All kinds](README.md).
 | [delve](deeds.md#delve) |  | v8 |
 | [discover](deeds.md#discover) |  | v5 |
 | [elected](deeds.md#elected) |  | v10 |
+| [endow](deeds.md#endow) |  | v51 |
 | [escort](deeds.md#escort) |  | v44 |
 | [evade-tax](deeds.md#evade-tax) |  | v4 |
 | [expose-captors](deeds.md#expose-captors) |  | v47 |
@@ -109,6 +111,7 @@ Kind `deeds`: 90 entries. [All kinds](README.md).
 | [marry](deeds.md#marry) |  | v35 |
 | [masterwork](deeds.md#masterwork) |  | v35 |
 | [mend](deeds.md#mend) |  | v6 |
+| [neglect](deeds.md#neglect) |  | v51 |
 | [offer](deeds.md#offer) |  | v5 |
 | [open-home](deeds.md#open-home) |  | v5 |
 | [over-hunt](deeds.md#over-hunt) |  | v5 |
@@ -129,6 +132,7 @@ Kind `deeds`: 90 entries. [All kinds](README.md).
 | [speak-for](deeds.md#speak-for) |  | v51 |
 | [stand](deeds.md#stand) |  | v10 |
 | [steal](deeds.md#steal) |  | v4 |
+| [steward](deeds.md#steward) |  | v51 |
 | [summon](deeds.md#summon) |  | v6 |
 | [tall-tale](deeds.md#tall-tale) |  | v51 |
 | [tame](deeds.md#tame) |  | v5 |
@@ -448,6 +452,17 @@ Since v10. Pack **power** (`packs/deeds/v10-power.json`).
 - **sizes**: {what}, {what}, by a wide margin
 - **spreads**: true
 
+<a id="endow"></a>
+
+### endow
+
+Since v51. Pack **realm-deeds-v51** (`packs/deeds/v51-realm.json`).
+
+- **values**: generosity 1
+- **spreads**: true
+- **verbs**: raised, gave the town, paid for, built with their own coin
+- **sizes**: {what}, {what}, to last, {what} that will outlive them, {what} for the ages
+
 <a id="escort"></a>
 
 ### escort
@@ -538,7 +553,7 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **sizes**: {what}, {what} in their hour of need, the whole village, the realm itself
 - **spreads**: true
 
-**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [look-closer (deeds)](deeds.md#look-closer), [look-glimpse (deeds)](deeds.md#look-glimpse), [look-seen (deeds)](deeds.md#look-seen), [look-watched (deeds)](deeds.md#look-watched), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom), [terms-bought (deeds)](deeds.md#terms-bought), [terms-talked (deeds)](deeds.md#terms-talked)
+**Named by**: [escort (deeds)](deeds.md#escort), [find-lost (deeds)](deeds.md#find-lost), [help (deeds)](deeds.md#help), [judge (deeds)](deeds.md#judge), [keep-watch (deeds)](deeds.md#keep-watch), [look-closer (deeds)](deeds.md#look-closer), [look-glimpse (deeds)](deeds.md#look-glimpse), [look-seen (deeds)](deeds.md#look-seen), [look-watched (deeds)](deeds.md#look-watched), [rescue (deeds)](deeds.md#rescue), [rescue-quiet (deeds)](deeds.md#rescue-quiet), [rescue-ransom (deeds)](deeds.md#rescue-ransom), [steward (deeds)](deeds.md#steward), [terms-bought (deeds)](deeds.md#terms-bought), [terms-talked (deeds)](deeds.md#terms-talked)
 
 <a id="found-guild"></a>
 
@@ -780,6 +795,17 @@ Since v6. Pack **core** (`packs/deeds/v6-trade.json`).
 - **sizes**: {what}
 - **spreads**: true
 
+<a id="neglect"></a>
+
+### neglect
+
+Since v51. Pack **realm-deeds-v51** (`packs/deeds/v51-realm.json`).
+
+- **values**: loyalty -1
+- **spreads**: false
+- **verbs**: did too little in, stood aside in, left the realm alone in, turned away in
+- **sizes**: {what}, {what}, {what}, {what}
+
 <a id="offer"></a>
 
 ### offer
@@ -1007,6 +1033,18 @@ Since v4. Pack **core** (`packs/deeds/core.json`).
 - **verbs**: picked the pocket of, stole from, robbed, plundered
 - **sizes**: {what}, {what}, {what} and half the market, the town treasury
 - **spreads**: true
+
+<a id="steward"></a>
+
+### steward
+
+Since v51. Pack **realm-deeds-v51** (`packs/deeds/v51-realm.json`).
+
+- **deed**: [finish-need](deeds.md#finish-need)
+- **values**: none
+- **spreads**: true
+- **verbs**: saw the realm through, stood by the realm in, carried the land through, was the rock of the realm in
+- **sizes**: {what}, {what}, town by town, {what} and every hard day of it, the worst of {what}
 
 <a id="summon"></a>
 

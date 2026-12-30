@@ -309,7 +309,10 @@ function check(c: GameContext, force = false): Line[] {
       // own: met by the way, ten of the road's steps came in twenty turns and none for the next 3,500)
       // (only a road's steps, met by the way before it was aimed at, are paced: one a check, then PACE_TURNS apart while
       // more wait; a step earned on the road itself comes at once)
-      const road = s.id !== id && aim0 === id && c.version >= PACE_V;
+      // (the fix: a road is paced even once it is chosen, since tap play chooses the next road at each fulfilment;
+      // a step comes at once unless another came in the same check or a held step still waits, so steps earned one by one
+      // are never held)
+      const road = aim0 === id && c.version >= PACE_V && (s.id !== id || Object.keys(s.reached ?? {}).some((d) => d !== id));
       if (road && (pacedNow || (s.backlog && t - (s.paced ?? -1e9) < PACE_TURNS))) { held = true; s.backlog = true; break; }
       if (road) { s.paced = t; pacedNow = true; }
       m[st.id] = t;
