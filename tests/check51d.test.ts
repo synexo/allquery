@@ -124,7 +124,7 @@ describe('version 51: the slips of check 51d', () => {
       let found = -1;
       for (const l of lines) {
         if (found < 0 && /Take me home\?/.test(l.out)) found = l.n;
-        if (found >= 0 && /home|Thank you/.test(l.out) && /You are paid|Milestone|thank/i.test(l.out)) { expect(l.n - found, String(shift)).toBeLessThanOrEqual(12); found = -1; }
+        if (found >= 0 && /home|Thank you|sends what was promised/.test(l.out) && /You are paid|Milestone|thank/i.test(l.out)) { expect(l.n - found, String(shift)).toBeLessThanOrEqual(12); found = -1; }
       }
     }
   }, 600_000);

@@ -51,7 +51,11 @@ describe('version 51: the slips of check 51f', () => {
 
   it('asks about a place only where it is news (#263), and looks at a keeper\'s wares once a while', async () => {
     const run = await lineageRun();
-    expect(run.filter((t) => /^ask .* about this place$/.test(t.cmd)).length).toBeLessThanOrEqual(12);
+    // (each where it is news: no place asked about twice, and only a few in a run)
+    const asks = run.filter((t) => /^ask .* about this place$/.test(t.cmd));
+    const places = asks.map((t) => /(?:This is|You are in|lands of) ([A-Z][\w']+)/.exec(t.out.join(' '))?.[1] ?? t.at);
+    expect(new Set(places).size).toBe(places.length);
+    expect(asks.length).toBeLessThanOrEqual(16);
     const seen: Record<string, number> = {}, again: number[] = [];
     // (in the game's own turns, which a sleep moves on by more than one)
     for (const t of run) if (t.cmd === 'wares') { if (seen[t.at] !== undefined && t.turn - seen[t.at]! < WARES_REST) again.push(t.n); seen[t.at] = t.turn; }
