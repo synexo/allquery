@@ -421,13 +421,18 @@ describe('version 51: the bug pass', () => {
   });
 
   it('a step into a room the game warned of is not pressed on blind, and says so (#297)', async () => {
-    const job = playtestPlan().find((j) => j.destiny === 'power')!;
+    // (the first run of the destinies in turn where it comes up: power at 240 turns until the fun push across 5,000 turns
+    // changed which visitors come)
     const guarded: string[][] = [];
-    await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny: 'power', botSeed: job.botSeed, turns: 240, story: 'on',
-      record: (_t, _input, r) => { for (const m of r.messages) if (m.kind === 'text' && /you would go in on your guard/.test(m.text)) guarded.push(m.options ?? []); } });
+    for (const destiny of ['power', 'renown', 'skill', 'wealth', 'lineage', 'artistry']) {
+      const job = playtestPlan().find((j) => j.destiny === destiny)!;
+      await playDestiny({ registry: coreRegistry(), systems: coreSystems, seed: job.seed, destiny, botSeed: job.botSeed, turns: 240, story: 'on',
+        record: (_t, _input, r) => { for (const m of r.messages) if (m.kind === 'text' && /you would go in on your guard/.test(m.text)) guarded.push(m.options ?? []); } });
+      if (guarded.length) break;
+    }
     expect(guarded.length).toBeGreaterThan(0);
     for (const o of guarded) { expect(o[0]).toMatch(/^go /); expect(o).not.toContain('press on'); }
-  }, 300_000);
+  }, 900_000);
 
   it('a way round names the place in full, not by a stray word of it (#412)', () => {
     expect(roundName('Sawfa\'s trouble')).toBe('sawfa\'s trouble');
