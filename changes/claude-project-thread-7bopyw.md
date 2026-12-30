@@ -80,3 +80,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   tests; each rank in a trade is a trial that the one you work for sets and judges another day, and the journal names
   them; the wage follows the rank held, a quarter more from journeyman on. Tired at your own house, its bed comes first
   (part of #432).
+- Freight is trade you can follow: loading a crate names the known town nearby that would pay most for it and how much
+  more than it cost, unloading says what the run made, a profitable run and a crate's best buyer are offered as other
+  ways on, and in a town that would take a crate, unloading it is offered as a way to earn (part of #432).

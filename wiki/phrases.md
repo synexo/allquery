@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1453 entries. [All kinds](README.md).
+Kind `phrases`: 1464 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -102,6 +102,7 @@ Kind `phrases`: 1453 entries. [All kinds](README.md).
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
+| `packs/text/runs-v51.json` | v51 | 11 | Version 51 (\#432, from \#316): wealth as trade: where a crate sells, and what a run made. |
 | `packs/text/safe-v36.json` | v36 | 3 | Version 36: the taps that keep a player alive come first and say why: off a hazard's ground ({it} is the hazard, 'The bitter cold'; {dir} the way out) toward water when badly thirsty ({place} is the water, {where} its direction, {dir} the step), and rest when badly hurt ({cmd} is rest or sleep). |
 | `packs/text/samejob-v44.json` | v44 | 2 | Version 44 (round 17): a neighbour asks for the same job as one taken on or done. {who} is the one it is being done for. |
 | `packs/text/save-v46.json` | v46 | 4 | Version 46: something worth saving for. save.for: a lasting thing in a shop not yet affordable ({name}, {price}, {left}). save.status, save.status.ready: in status ({name}, {have}, {price}, {who}). save.ready: the note on the offer to buy it once enough is saved. |
@@ -1186,6 +1187,7 @@ Kind `phrases`: 1453 entries. [All kinds](README.md).
 | [menu.judge](phrases.md#menu-judge) |  | v48 |
 | [menu.learn](phrases.md#menu-learn) |  | v48 |
 | [menu.lend](phrases.md#menu-lend) |  | v48 |
+| [menu.load](phrases.md#menu-load) |  | v51 |
 | [menu.look](phrases.md#menu-look) |  | v51 |
 | [menu.map](phrases.md#menu-map) |  | v51 |
 | [menu.news](phrases.md#menu-news) |  | v51 |
@@ -1208,6 +1210,7 @@ Kind `phrases`: 1453 entries. [All kinds](README.md).
 | [menu.time](phrases.md#menu-time) |  | v51 |
 | [menu.toward](phrases.md#menu-toward) |  | v48 |
 | [menu.travel](phrases.md#menu-travel) |  | v51 |
+| [menu.unload](phrases.md#menu-unload) |  | v51 |
 | [menu.wait](phrases.md#menu-wait) |  | v48 |
 | [menu.wares](phrases.md#menu-wares) |  | v48 |
 | [menu.wear](phrases.md#menu-wear) |  | v48 |
@@ -1329,6 +1332,15 @@ Kind `phrases`: 1453 entries. [All kinds](README.md).
 | [rule.refused](phrases.md#rule-refused) |  | v44 |
 | [rule.term](phrases.md#rule-term) |  | v44 |
 | [rule.term.when](phrases.md#rule-term-when) |  | v44 |
+| [run.even](phrases.md#run-even) |  | v51 |
+| [run.go](phrases.md#run-go) |  | v51 |
+| [run.load](phrases.md#run-load) |  | v51 |
+| [run.loss](phrases.md#run-loss) |  | v51 |
+| [run.lost](phrases.md#run-lost) |  | v51 |
+| [run.made](phrases.md#run-made) |  | v51 |
+| [run.profit](phrases.md#run-profit) |  | v51 |
+| [run.sells](phrases.md#run-sells) |  | v51 |
+| [run.unload](phrases.md#run-unload) |  | v51 |
 | [save.for](phrases.md#save-for) |  | v46 |
 | [save.ready](phrases.md#save-ready) |  | v46 |
 | [save.status](phrases.md#save-status) |  | v46 |
@@ -9913,6 +9925,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: a hand where it's needed
 
+<a id="menu-load"></a>
+
+### menu.load
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: a run to sell elsewhere
+
 <a id="menu-look"></a>
 
 ### menu.look
@@ -10088,6 +10108,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: a journey
+
+<a id="menu-unload"></a>
+
+### menu.unload
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: coin for your crate
 
 <a id="menu-wait"></a>
 
@@ -11056,6 +11084,78 @@ Since v44. Pack **core** (`packs/text/rule-v44.json`).
 Since v44. Pack **core** (`packs/text/rule-v44.json`).
 
 - **options**: Your term ends with the next choosing, {days}.
+
+<a id="run-even"></a>
+
+### run.even
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: {town} needs {good} and would pay {offer} for the crate, about what it cost you.
+
+<a id="run-go"></a>
+
+### run.go
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: {town} would pay {offer} for your crate of {good}.
+
+<a id="run-load"></a>
+
+### run.load
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: A crate of {good} costs {cost} here and would fetch {offer} in {town}.
+
+<a id="run-loss"></a>
+
+### run.loss
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: {town} needs {good} but would pay only {offer} for the crate, {more} less than it cost you.
+
+<a id="run-lost"></a>
+
+### run.lost
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: That is {n} less than the {paid} it cost in {town}.
+
+<a id="run-made"></a>
+
+### run.made
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: That is {n} more than the {paid} it cost in {town}.
+
+<a id="run-profit"></a>
+
+### run.profit
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: {town} needs {good} and would pay {offer} for the crate, {more} more than it cost you.
+
+<a id="run-sells"></a>
+
+### run.sells
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: {town} needs {good} and would pay {offer} for the crate.
+
+<a id="run-unload"></a>
+
+### run.unload
+
+Since v51. Pack **core** (`packs/text/runs-v51.json`).
+
+- **options**: {town} needs {good}, and would pay {offer} for your crate.
 
 <a id="save-for"></a>
 
