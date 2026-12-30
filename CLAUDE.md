@@ -1818,6 +1818,14 @@ Read it all before changing anything. When you learn something the next session 
   (`TRIAL_PASS` on the `trial` stream); the rank names who granted it in the journal. The wage follows the rank held,
   `RANK_EXTRA` more from journeyman on. Tired at your own house, its bed is a danger offer (it outranks a job's way out).
 
+## How the world works (generator v51: wealth as trade)
+
+- **Gate**: `RUNS_V` (systems/freight.ts); games at v51. The pack is packs/text/runs-v51.json.
+- `buyersOf(c, F)` lists known towns within a walk (seen or told of, not this one) that would take a crate today, best
+  offer first. Loading says where it would sell and the profit (only within one coin); the crate keeps what it cost
+  (`paid` prop) and unloading says what the run made. A run clearing `RUN_MIN` and a crate's best buyer are other ways on
+  (`poolHooks`); unloading where the town takes it is an earn hook.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2155,6 +2163,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Landmarks with a use: news at a well, lore on standing stones, a cabin, a climb, sights offered only for what they hold (version 51) | `tests/landmarks51.test.ts` | you add a kind of site, or change when a sight is offered |
 | A masterwork that is rare and named: the plan and a good day's hand, names by form, rough and fine shown, jobs as subjects (version 51) | `tests/masterwork51.test.ts` | you change how a masterwork is made or named, or add an art form |
 | A trade in the field: ply out of town, jobs that teach their skill, ranks as trials with a named master, pay by rank (version 51) | `tests/field51.test.ts` | you change how a trade is practised or ranked, or add a type of need |
+| Wealth as trade: where a crate sells and for how much more, what a run made, runs and buyers offered (version 51) | `tests/runs51.test.ts` | you change freight, or what a town pays for a good |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

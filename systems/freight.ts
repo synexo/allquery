@@ -30,6 +30,8 @@ import { riding } from './transport.js';
 import { townHere } from './production.js';
 import { sellHooks } from './town.js';
 import { merchantBuy, MERCHANT_V } from './society.js';
+import { earnHooks, poolHooks, walkable, type Offer } from '../engine/next.js';
+import { worthIn } from '../engine/economy.js';
 
 export const FREIGHT_V = 13;
 /** Crates of one good a town takes in a day. */
@@ -88,6 +90,75 @@ function trade(c: GameContext) {
   return { t, makes, needs, set, cur, offer, cost, d };
 }
 
+/**
+ * Version 51 (#432, from #316): wealth as trade. Loading says where the crate would sell and for how much more than it
+ * cost; unloading says what it made; a run (a good made here that a known town nearby would pay more for) is one of the
+ * other ways on, a crate carried offers the way to the town that pays most for it, and in a town that would take it,
+ * unloading is a way to earn. Only towns the player has seen or been told of, within a walk, are named.
+ */
+export const RUNS_V = 51;
+/** The least a run must clear to be offered (in the coin of the town it is loaded in). */
+export const RUN_MIN = 3;
+const phr = (c: GameContext, id: string, vars: Record<string, string>) => Object.entries(vars).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] } & Entry>('phrases', id)?.options[0] ?? '');
+/** Known towns within a walk (not this one) that would pay for a crate of this good today, the best offer first. */
+export function buyersOf(c: GameContext, F: FreightDef): { name: string; x: number; y: number; d: number; offer: number; cur: string; id: string }[] {
+  const [x, y, z] = c.pos();
+  if (z !== 0) return [];
+  const here = townHere(c)?.producers[0]?.set, d = today(c), P = production(c), seen = c.player.seen;
+  const out: { name: string; x: number; y: number; d: number; offer: number; cur: string; id: string }[] = [];
+  for (const e of c.world.places.near(x, y, 1)) {
+    if (e.type !== 'settlement' || e.d === 0 || e.d > 40) continue;
+    const st = c.world.places.settlementAt(e.x, e.y)?.s;
+    if (!st || !(c.player.known?.[e.id] || st.cells.some((k) => seen[k + ',0']))) continue;
+    const [rx, ry] = c.world.regionCoords(e.x, e.y), ps = P.producersOf(rx, ry);
+    if (!ps.length || ps[0]!.set === here || ps.some((p) => p.def.makes === F.id) || !ps.some((p) => p.def.needs.includes(F.id))) continue;
+    if (taken(c, ps[0]!.set, F.id, d) >= TAKES) continue;
+    out.push({ name: st.name, x: e.x, y: e.y, d: e.d, id: e.id, offer: Math.max(1, Math.round(F.price * goodsScarcity(false, P.supply(rx, ry, F.id, d)))), cur: localCurrency(c, undefined, e.x, e.y) });
+  }
+  return out.sort((a, b) => b.offer - a.offer || a.d - b.d);
+}
+/** The words for where a crate would sell, and how much more than it cost. */
+function sellsFor(c: GameContext, F: FreightDef, cost: number, cur: string): string | null {
+  const b = buyersOf(c, F)[0];
+  if (!b) return null;
+  if (b.cur !== cur) return phr(c, 'run.sells', { town: b.name, good: goodWord(c, F.id), offer: money(b.offer, b.cur) });
+  return phr(c, b.offer > cost ? 'run.profit' : b.offer === cost ? 'run.even' : 'run.loss', { town: b.name, good: goodWord(c, F.id), offer: money(b.offer, b.cur), more: money(Math.abs(b.offer - cost), cur) });
+}
+
+// a run worth making from here is one of the other ways on; a crate carried, the way to the town that pays most for it
+poolHooks.push((c): (Offer | null)[] => {
+  if (c.version < RUNS_V || c.lightHere() === 'dark') return [];
+  const mine = crates(c), out: Offer[] = [];
+  const T = trade(c);
+  if (T && mine.length < holdOf(c)) {
+    const purse = worthIn(c, playerAccount(c.player.id), T.cur);
+    const runs = T.makes.map((F) => ({ F, cost: T.cost(F), b: buyersOf(c, F)[0] })).filter((r) => r.b && r.b.cur === T.cur && r.b.offer - r.cost >= RUN_MIN && purse >= r.cost).sort((a, b) => (b.b!.offer - b.cost) - (a.b!.offer - a.cost));
+    const r = runs[0];
+    if (r) out.push({ cmd: 'load ' + goodWord(c, r.F.id), say: phr(c, 'run.load', { good: goodWord(c, r.F.id), cost: money(r.cost, T.cur), town: r.b!.name, offer: money(r.b!.offer, r.b!.cur) }) + ' You could try: load ' + goodWord(c, r.F.id) + '.' });
+  }
+  for (const m of mine) {
+    if (T && T.needs.some((F) => F.id === m.F.id)) continue;
+    const b = buyersOf(c, m.F)[0];
+    if (!b || !walkable(c, b)) continue;
+    const cmd = 'travel to ' + b.name.toLowerCase();
+    out.push({ cmd, about: 'freight', to: b.name, say: phr(c, 'run.go', { town: b.name, good: goodWord(c, m.F.id), offer: money(b.offer, b.cur) }) + ' You could try: ' + cmd + '.' });
+    break;
+  }
+  return out;
+});
+// in a town that would take a crate carried, unloading it is a way to earn here and now
+earnHooks.push((c): Offer | null => {
+  if (c.version < RUNS_V) return null;
+  const T = trade(c);
+  if (!T) return null;
+  for (const m of crates(c)) {
+    if (!T.needs.some((F) => F.id === m.F.id) || taken(c, T.set, m.F.id, T.d) >= TAKES) continue;
+    const cmd = 'unload ' + goodWord(c, m.F.id);
+    return { cmd, say: phr(c, 'run.unload', { town: T.t.name, good: goodWord(c, m.F.id), offer: money(T.offer(m.F), T.cur) }) + ' You could try: ' + cmd + '.' };
+  }
+  return null;
+});
+
 function freight(c: GameContext): Line[] {
   if (!on(c)) return say('There is no cargo to be had here.');
   const T = trade(c);
@@ -133,8 +204,11 @@ function load(c: GameContext, i: Intent): Line[] {
   c.record({ op: 'set', id: ledger(c.player.id), prop: 'n', value: n });
   c.record({ op: 'spawn', id, kind: F.crate, at: c.key(), v: c.version, source: 'faucet:freight' });
   c.transfer(id, c.key(), c.invKey);
+  // version 51 (#432): what it cost is kept on the crate, and where it would sell is said
+  const where = c.version >= RUNS_V ? sellsFor(c, F, cost, T.cur) : null;
+  if (c.version >= RUNS_V) c.record({ op: 'set', id, prop: 'paid', value: { coin: cost, cur: T.cur, town: T.t.name } });
   return [{ t: 'event', s: 'You pay ' + money(cost, T.cur) + ' and load a crate of ' + goodWord(c, F.id) + '.' },
-    { t: 'dim', s: 'A town that needs ' + goodWord(c, F.id) + ' and doesn\'t make it will pay for it; most where it has none. Ask a town\'s goods to see what it lacks.' }];
+    { t: 'dim', s: where ?? 'A town that needs ' + goodWord(c, F.id) + ' and doesn\'t make it will pay for it; most where it has none. Ask a town\'s goods to see what it lacks.' }];
 }
 
 function unload(c: GameContext, i: Intent): Line[] {
@@ -157,7 +231,10 @@ function unload(c: GameContext, i: Intent): Line[] {
   pay(c, 'faucet:freight', playerAccount(c.player.id), offer, T.cur, 'deliver ' + crate.o.id, 'world');
   const first = !(c.player.journal ?? []).some((j) => j.kind === 'haul');
   if (short) recordDeed(c, 'haul', goodWord(c, pick.id) + ' to ' + T.t.name);
-  return [{ t: 'event', s: 'You unload the crate of ' + goodWord(c, pick.id) + ' in ' + T.t.name + ' and are paid ' + money(offer, T.cur) + '.' },
+  // version 51 (#432): what the run made, against what the crate cost
+  const paid = c.version >= RUNS_V ? c.store.prop(crate.o.id, 'paid') as { coin: number; cur: string; town: string } | undefined : undefined;
+  const made: Line[] = paid && paid.cur === T.cur ? [{ t: 'dim', s: phr(c, offer >= paid.coin ? 'run.made' : 'run.lost', { town: paid.town, n: money(Math.abs(offer - paid.coin), T.cur), paid: money(paid.coin, T.cur) }) }] : [];
+  return [{ t: 'event', s: 'You unload the crate of ' + goodWord(c, pick.id) + ' in ' + T.t.name + ' and are paid ' + money(offer, T.cur) + '.' }, ...made,
     ...(short ? [{ t: 'text' as const, s: 'They had none. The makers who wanted it can work again.' }] : []),
     ...(first ? journalAdd(c, 'haul', 'Hauled ' + goodWord(c, pick.id) + ' to ' + T.t.name + '.') : [])];
 }

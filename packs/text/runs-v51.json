@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (#432, from #316): wealth as trade: where a crate sells, and what a run made.",
+  "entries": [
+    {
+      "id": "run.profit",
+      "options": [
+        "{town} needs {good} and would pay {offer} for the crate, {more} more than it cost you."
+      ]
+    },
+    {
+      "id": "run.even",
+      "options": [
+        "{town} needs {good} and would pay {offer} for the crate, about what it cost you."
+      ]
+    },
+    {
+      "id": "run.loss",
+      "options": [
+        "{town} needs {good} but would pay only {offer} for the crate, {more} less than it cost you."
+      ]
+    },
+    {
+      "id": "run.sells",
+      "options": [
+        "{town} needs {good} and would pay {offer} for the crate."
+      ]
+    },
+    {
+      "id": "run.load",
+      "options": [
+        "A crate of {good} costs {cost} here and would fetch {offer} in {town}."
+      ]
+    },
+    {
+      "id": "run.go",
+      "options": [
+        "{town} would pay {offer} for your crate of {good}."
+      ]
+    },
+    {
+      "id": "run.unload",
+      "options": [
+        "{town} needs {good}, and would pay {offer} for your crate."
+      ]
+    },
+    {
+      "id": "run.made",
+      "options": [
+        "That is {n} more than the {paid} it cost in {town}."
+      ]
+    },
+    {
+      "id": "run.lost",
+      "options": [
+        "That is {n} less than the {paid} it cost in {town}."
+      ]
+    },
+    {
+      "id": "menu.unload",
+      "options": [
+        "coin for your crate"
+      ]
+    },
+    {
+      "id": "menu.load",
+      "options": [
+        "a run to sell elsewhere"
+      ]
+    }
+  ]
+}
