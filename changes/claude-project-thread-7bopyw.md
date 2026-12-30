@@ -76,3 +76,7 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - A masterwork is rare and named: it needs its whole plan in the work itself and a good day's hand, a near miss keeps
   the study and says so, and its name is in its form's own style ("The Ballad of the Heron", "Lines on the Lakeshore").
   A rough or fine work says so in the square, and the last job done for someone is a subject for a work (part of #432).
+- A trade can be practised anywhere out of town, once a day in each region (`ply`); every job is practice in the skill it
+  tests; each rank in a trade is a trial that the one you work for sets and judges another day, and the journal names
+  them; the wage follows the rank held, a quarter more from journeyman on. Tired at your own house, its bed comes first
+  (part of #432).

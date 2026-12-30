@@ -485,6 +485,16 @@ nextHooks.push((c) => {
   if (b.fatigue >= 70) return toHouse(c, 'sleep') ?? { cmd: 'sleep' };
   return null;
 });
+/** Version 51: tired at your own house, its bed comes first (a job's way out of the door, and the tired offer back to it,
+ * went back and forth between the door and the next room). */
+export const BED_V = 51;
+dangerHooks.push((c) => {
+  if (c.version < BED_V || !c.player.body || c.player.ended || c.player.body.fatigue < 70 || !atHouse(c)) return null;
+  const b = c.player.body;
+  if (b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10 || c.calendar.hazardAt(...c.pos())) return null;
+  if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
+  return { cmd: 'sleep', keep: true, say: phraseOf(c, 'house.bed') ?? 'You are tired, and your own bed is here. You could try: sleep.', soon: 500 };
+});
 
 export function drink(c: GameContext, _i: Intent): Line[] {
   if (c.version >= 5 && _i.text) {

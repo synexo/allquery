@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "field-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for practising a trade in the field.",
+  "entries": [
+    {
+      "id": "ply",
+      "verb": "ply",
+      "phrases": [
+        "practise my craft out here",
+        "keep my hand in",
+        "work at my trade a while",
+        "train my skill in the wild",
+        "get some practice in"
+      ]
+    }
+  ]
+}

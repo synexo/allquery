@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "field-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51 (#432): practise your trade out in the country, once a day in each region.",
+  "entries": [
+    {
+      "id": "ply",
+      "words": [
+        "ply",
+        "ply my trade",
+        "practise my trade",
+        "practice my trade",
+        "work my trade",
+        "hone my skill"
+      ],
+      "args": "none",
+      "help": "ply (out in the country: practise your trade alone, once a day in each region)"
+    }
+  ]
+}
