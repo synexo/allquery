@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (#432, from #262): what a landmark holds for a player now, said where it is offered.",
+  "entries": [
+    { "id": "use.well", "options": ["folk who come for water trade the news"] },
+    { "id": "use.spring", "options": ["there is clear water to drink"] },
+    { "id": "use.shrine", "options": ["you have not prayed to {god} there today"] },
+    { "id": "use.stones", "options": ["old words are cut into the stones"] },
+    { "id": "use.cabin", "options": ["something is still left in the cabin"] },
+    { "id": "use.tower", "options": ["you could climb for a view of the country"] },
+    { "id": "use.tree", "options": ["you could climb the great tree for a view of the country"] },
+    { "id": "use.someone", "options": ["a {who} keeps the place"] },
+    { "id": "use.here", "options": ["{what}. You could try: {cmd}."] },
+    { "id": "use.there", "options": ["{place} lies to the {dir}, where {what}. You could try: {cmd}."] },
+    { "id": "use.sight", "options": ["The way to {place} is to the {dir}, where {what}. You could try: {cmd}."] },
+    { "id": "use.stones.read", "options": ["Beside the marks, older words are cut, worn almost smooth. Made out slowly, they tell how, {years} years ago, {tale}."] },
+    { "id": "use.stones.none", "options": ["Whatever else was cut here has worn away."] },
+    { "id": "use.well.news", "options": ["Folk come and go with buckets, and talk as they draw the water."] }
+  ]
+}

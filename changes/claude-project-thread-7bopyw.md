@@ -70,3 +70,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   same word ("Zelmere Mere" beside "Zelmore Mere") gets another name; older worlds keep every name they have (#117).
 - The run checks report story evidence: the longest stretches between story beats (a scene offered, a destiny step, a new
   act) and the named people met three times or more (part of #432).
+- Landmarks have a use: news at a stone well with nobody about, old words on standing stones that tell a piece of the
+  world's deep history, something left in a cabin, someone by a hermit's fire, a climb up a tower or great tree, a god at
+  a shrine. A sight is offered only when it holds something for the player now, and the offer says what (part of #432).

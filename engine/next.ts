@@ -32,6 +32,7 @@ import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
 import { curate, pressOn, probingNow, stake, CURATE_V, type Mode } from './curator.js';
 import { stalled } from './story.js';
+import { useAt, useHooks, USE_V } from './landmarks.js';
 
 /** Rooms remembered for the walk: enough to work through a dungeon level. */
 export const TRAIL = 30;
@@ -920,6 +921,9 @@ function towardSomewhere(c: GameContext): Offer | null {
       if (strict && e.type === 'landmark' && !newFace(c, e.x, e.y)) continue;
       // version 50 (#311): nor a sight whose room hurts now (killing wind, bitter cold)
       if (c.version >= HOT_SIGHT_V && e.type === 'landmark' && c.calendar.hazardAt(e.x, e.y, 0)) continue;
+      // version 51 (#432): a landmark is walked to only when it holds something for this player now
+      const use = c.version >= USE_V && e.id.startsWith('lm:') ? useAt(c, e.x, e.y) : null;
+      if (c.version >= USE_V && e.id.startsWith('lm:') && useHooks.length && !use) continue;
       const dir = way(c, e.x - x, e.y - y);
       if (!dir) continue;
       // the way leads back where we just were (water or rock between): give this place up and try the next
@@ -930,15 +934,15 @@ function towardSomewhere(c: GameContext): Offer | null {
       // (only where a walk can set off toward it, and not again straight after a walk there that couldn't)
       const tcmd = 'travel to ' + e.name.toLowerCase();
       if (c.version >= TRAVEL_V && e.d >= 3 && walkable(c, e) && (c.player.recent ?? []).slice(-1)[0] !== tcmd && parses(c, tcmd)) {
-        const cmd = 'travel to ' + e.name.toLowerCase(), ph = phrase(c, e.type === 'settlement' ? 'next.town' : 'next.place');
-        return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: dir, cmd })) : undefined };
+        const cmd = 'travel to ' + e.name.toLowerCase(), ph = phrase(c, use ? 'use.sight' : e.type === 'settlement' ? 'next.town' : 'next.place');
+        return { cmd, about: e.id, to: e.name, say: ph ? cap(fill(ph, { place: e.name, dir: compass(e.x - x, e.y - y), step: dir, cmd, what: use?.what ?? '' })) : undefined };
       }
       // (version 44: a journey somewhere is taken before a step toward somewhere too far for one)
       if (walkOnly || e.d > stepMax) continue;
       const cmd = 'go ' + dir, toward = compass(e.x - x, e.y - y);
       // the way round (water or rock between) is said as such, so the step never seems to go the wrong way
-      const ph = phrase(c, !toward.includes(dir) ? 'next.round' : e.type === 'settlement' ? 'next.town' : 'next.place');
-      return { cmd, about: e.id, to: e.name, at: [e.x, e.y], say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd })) : undefined };
+      const ph = phrase(c, !toward.includes(dir) ? 'next.round' : use ? 'use.sight' : e.type === 'settlement' ? 'next.town' : 'next.place');
+      return { cmd, about: e.id, to: e.name, at: [e.x, e.y], say: ph ? cap(fill(ph, { place: e.name, dir: toward, step: dir, cmd, what: use?.what ?? '' })) : undefined };
     }
     return null;
   };
