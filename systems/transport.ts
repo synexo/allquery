@@ -42,7 +42,7 @@ import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
 import { FINE_V } from './society.js';
 import { call, DIRE_V, FAIL_TURNS, failed, haltHooks, nextHooks, NEXT_V, TRAVEL_V, WHY_V } from '../engine/next.js';
-import { GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
+import { BARRED_V, barredTest, GIVE_UP, ROUTE_V, routeStep } from '../engine/route.js';
 import { ANCHOR_V, BUSY, farFromAnchor, needOf, swapFor } from './quests.js';
 
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
@@ -97,7 +97,18 @@ function burn(c: GameContext, o: Thing, T: TransportDef, k: number): boolean {
   return true;
 }
 
-const outOf = (o: Thing) => o.tags.includes('mount') ? 'The ' + o.name + ' is too tired to go on. Let it rest, or feed it.' : 'The ' + o.name + ' is out of fuel. Type refuel with fuel in your pack.';
+/** #451 (version 51): out of fuel, "Type refuel" is said only when something carried would fill it (the tip is a tap,
+ * refused six times in a run with no fuel carried); otherwise the line says what it runs on, any one of them. */
+export const FUEL_TIP_V = 51;
+const fuelWord = (t: string) => t === 'fuelled' ? 'a can of fuel' : t === 'charged' ? 'a power cell' : t;
+const anyOf = (ws: string[]) => ws.length <= 1 ? (ws[0] ?? '') : ws.slice(0, -1).join(', ') + ' or ' + ws[ws.length - 1];
+const fuelCarried = (c: GameContext, T: TransportDef) => c.inventory().filter((o) => T.feeds.some((t) => o.tags.includes(t)) && c.player.equipped?.wield !== o.id);
+function outOf(o: Thing, c?: GameContext, T?: TransportDef): string {
+  if (o.tags.includes('mount')) return 'The ' + o.name + ' is too tired to go on. Let it rest, or feed it.';
+  if (!c || !T || c.version < FUEL_TIP_V) return 'The ' + o.name + ' is out of fuel. Type refuel with fuel in your pack.';
+  return fuelCarried(c, T).length ? 'The ' + o.name + ' is out of fuel. Type refuel to fill it from your pack.'
+    : 'The ' + o.name + ' is out of fuel, and you carry nothing it runs on (' + anyOf([...new Set(T.feeds.map(fuelWord))]) + ').';
+}
 const pending = new WeakMap<GameContext, string>();
 /**
  * Version 6: later systems that can keep a transport from going (a holed hull, broken sails) say why here,
@@ -136,7 +147,7 @@ function crossing(c: GameContext, dir: string, e: Exit | undefined): Exit | null
       return { to: [nx, ny, 0] };
     }
     const cost = r!.T.cost * (k - 1);
-    if (!burn(c, r!.o, r!.T, cost)) return { blocked: e.blocked + ', and ' + (r!.T.max ? outOf(r!.o).toLowerCase().replace(/\.$/, ',') : 'you are too tired to row,') + ' which' };
+    if (!burn(c, r!.o, r!.T, cost)) return { blocked: e.blocked + ', and ' + (r!.T.max ? outOf(r!.o, c, r!.T).toLowerCase().replace(/\.$/, ',') : 'you are too tired to row,') + ' which' };
     pending.set(c, water && !r!.T.ability.includes('air') ? 'You take the ' + r!.o.name + ' across the water to the far side.' : 'You rise over ' + (water ? 'the water' : 'the way') + ' on your ' + r!.o.name + ' and come down beyond it.');
     return { to: [nx, ny, 0] };
   }
@@ -157,7 +168,7 @@ function after(c: GameContext): Line[] {
     const pace = c.version >= MOUNT_PACE_V && r.o.tags.includes('mount');
     const step = pace ? ((c.player.tally ??= {}).rideSteps = ((c.player.tally.rideSteps ?? 0) + 1) % 8) : 0;
     if (pace && step !== 0) return out;
-    if (!burn(c, r.o, r.T, r.T.cost)) { if (c.version < BRIEF_V || !p.tired || p.tired[0] !== r.o.id || t - p.tired[1] >= BRIEF_TURNS) { out.push({ t: 'dim', s: outOf(r.o) }); p.tired = [r.o.id, t]; } }
+    if (!burn(c, r.o, r.T, r.T.cost)) { if (c.version < BRIEF_V || !p.tired || p.tired[0] !== r.o.id || t - p.tired[1] >= BRIEF_TURNS) { out.push({ t: 'dim', s: outOf(r.o, c, r.T) }); p.tired = [r.o.id, t]; } }
   }
   return out;
 }
@@ -221,8 +232,8 @@ function refuel(c: GameContext): Line[] {
   if (!r.T.max) return say('The ' + r.o.name + (r.T.cost ? ' runs on your own arms.' : ' runs on the wind.'));
   const n = fuelOf(c, r.o, r.T);
   if (n >= r.T.max) return say('The ' + r.o.name + ' is full.');
-  const food = c.inventory().filter((o) => r.T.feeds.some((t) => o.tags.includes(t)) && c.player.equipped?.wield !== o.id);
-  if (!food.length) return say('You have nothing the ' + r.o.name + ' can take. It needs ' + list(r.T.feeds.map((t) => t === 'fuelled' ? 'a can of fuel' : t === 'charged' ? 'a power cell' : t)) + '.');
+  const food = fuelCarried(c, r.T);
+  if (!food.length) return say('You have nothing the ' + r.o.name + ' can take. It needs ' + (c.version >= FUEL_TIP_V ? anyOf([...new Set(r.T.feeds.map(fuelWord))]) : list(r.T.feeds.map(fuelWord))) + '.');
   let m = n, used = 0;
   for (const o of food) {
     if (m >= r.T.max) break;
@@ -297,7 +308,7 @@ function travel(c: GameContext, i: Intent): Line[] {
   if (stuck) {
     c.transfer(r.o.id, ridingKey(c), c.key());
     delete c.player.riding;
-    const said = fill(c.world.phrases('ride.leave')[0] ?? 'The {it} can go no further ({why}), so you leave it here and go on foot.', { it: r.o.name, why: why || outOf(r.o).replace(/\.$/, '').toLowerCase() });
+    const said = fill(c.world.phrases('ride.leave')[0] ?? 'The {it} can go no further ({why}), so you leave it here and go on foot.', { it: r.o.name, why: why || (c.version >= FUEL_TIP_V ? 'out of fuel' : outOf(r.o).replace(/\.$/, '').toLowerCase()) });
     return [{ t: 'event', s: said }, ...walk(c, i)];
   }
   if (why) return say('You can\'t: ' + why + '.');
@@ -323,7 +334,7 @@ function travel(c: GameContext, i: Intent): Line[] {
   const e = ride0;
   if (!e) return say('You could travel to ' + list(all.slice(0, 5).map((k) => k.name)) + '.');
   const cost = r.T.cost * Math.max(1, Math.ceil(e.d / 8));
-  if (!burn(c, r.o, r.T, cost)) return say(outOf(r.o));
+  if (!burn(c, r.o, r.T, cost)) return say(outOf(r.o, c, r.T));
   c.player.pos = [e.x, e.y, 0];
   c.player.seen[c.key()] = 1;
   c.player.turn += Math.max(1, Math.ceil(e.d / 8));
@@ -464,6 +475,9 @@ function walk(c: GameContext, i: Intent): Line[] {
   // version 51 (#394): a journey that would run out of steps a few rooms short of its place, or on ground that hurts, goes
   // on (at most END_STEPS more): round 30 stopped "to get its bearings" close by the goal and in a killing wind
   const limit = journey ? JOURNEY_STEPS : far ? WALK_REACH : WALK_STEPS;
+  // #455 (version 51): every creature this journey is going round, not just the last one stopped for
+  const roundKeys = new Set(around ? [around, ...(c.version >= ROUND_ALL_V ? c.player.journey?.also ?? [] : [])] : []);
+  const isRound = (r: [number, number, number]) => roundKeys.has(r.join(','));
   for (let n = 0; n < limit + (journey && c.version >= END_V ? END_STEPS : 0); n++) {
     const [x, y, z] = c.pos();
     if (x === tx && y === ty) break;
@@ -476,7 +490,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     // version 47: round rooms where something that would fight waits, when there is a way round
     // version 47 (#239): planned only on what the player could know (the ground and its hazards); round the one creature
     // the last stop was for when the player chose to go round it
-    let dir = journey ? (around ? routeStep(c, tx, ty, (r) => r.join(',') === around) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
+    let dir = journey ? (around ? routeStep(c, tx, ty, isRound) : routeStep(c, tx, ty)) : c.version >= ROUTE_V ? routeStep(c, tx, ty) : (hot && wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')), hot)) || wayFor(c.version, c.world, x, y, z, tx, ty, (_d, to) => been.has(to.join(',')));
     // version 50 (#311): a sight whose room hurts now (killing wind, bitter cold) is stopped short of, from safe ground,
     // and said so; not for a trouble's place or someone's home (round 28 walked eight journeys into such rooms)
     if (journey && dir && c.version >= HOT_END_V && ex[dir]?.to && ex[dir]!.to![0] === tx && ex[dir]!.to![1] === ty && !c.calendar.hazardAt(x, y, z)) {
@@ -497,7 +511,7 @@ function walk(c: GameContext, i: Intent): Line[] {
     const back0 = trail.length >= 2 ? trail[trail.length - 2] : came;
     if (journey && dir && c.version >= BACKSTEP_V && back0 && ex[dir]?.to?.join(',') === back0) {
       const prev = back0;
-      dir = routeStep(c, tx, ty, (r) => r.join(',') === prev || (!!around && r.join(',') === around));
+      dir = routeStep(c, tx, ty, (r) => r.join(',') === prev || isRound(r));
       if (dir && ex[dir]?.to?.join(',') === prev) dir = undefined;
       if (!dir) { why = told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.'; break; }
     }
@@ -511,6 +525,18 @@ function walk(c: GameContext, i: Intent): Line[] {
       const to = round && ex[round]?.to;
       if (to && !c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => worthStopping(c, k))) { dir = round; next = to; foe = undefined; }
     }
+    // #455 (version 51): already going round a creature, one more that the walk would stop for is gone round too when
+    // there is a way round them all (a way round a wendigo stopped for a second, and offered only to turn back)
+    if (foe && journey && around && c.version >= ROUND_ALL_V) {
+      const key = next.join(','), keys = new Set([...roundKeys, key]);
+      const round = routeStep(c, tx, ty, (r) => keys.has(r.join(',')));
+      const to = round && ex[round]?.to;
+      if (to && !keys.has(to.join(',')) && to.join(',') !== back0 && !c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => worthStopping(c, k))) {
+        roundKeys.add(key);
+        if (c.player.journey) c.player.journey.also = [...(c.player.journey.also ?? []), key];
+        dir = round; next = to; foe = undefined;
+      }
+    }
     if (foe) {
       const ph = c.registry.get<{ id: string; options: string[] }>('phrases', 'walk.ahead')?.options[0];
       const dname = c.registry.require<{ name: string } & Entry>('directions', dir).name;
@@ -521,8 +547,9 @@ function walk(c: GameContext, i: Intent): Line[] {
       // way round, and first when it would likely win, the size-up saying so) or face it; going round carries on in one tap
       if (journey) {
         const key = next.join(','), name = dname;
-        c.player.journey = { to: t.at, avoid: key, turn: c.player.turn, name: t.name, ...(trip ? { stopped: t.at } : {}) };
-        let round = routeStep(c, tx, ty, (r) => r.join(',') === key);
+        const also = c.version >= ROUND_ALL_V && around ? [...roundKeys] : [];
+        c.player.journey = { to: t.at, avoid: key, turn: c.player.turn, name: t.name, ...(trip ? { stopped: t.at } : {}), ...(also.length ? { also } : {}) };
+        let round = routeStep(c, tx, ty, (r) => r.join(',') === key || also.includes(r.join(',')));
         // version 49 (#298): no way round a creature in the very room the journey is going to (its lair, the quarry), and
         // none whose first step is into its room; with no way round from something that would likely win, no tap into it
         const goal = next[0] === tx && next[1] === ty;
@@ -703,7 +730,11 @@ function walk(c: GameContext, i: Intent): Line[] {
     const lands = crossed.filter((n) => !ends.has(n)).slice(0, 2);
     if (lands.length) log = passedBy.length ? fill(told('walk.through.passed') || 'On the way through {lands} you pass {what}.', { lands: list(lands), what: list(passedBy.slice(0, LOG_MAX)) }) : fill(told('walk.through') || 'Your way goes through {lands}.', { lands: list(lands) });
   }
-  return [{ t: 'dim', s: head }, ...(log ? [{ t: 'dim', s: log } as Line] : []), ...happened, ...(why && !there ? [{ t: 'dim', s: why } as Line] : []), ...desc];
+  // (#455, version 51: the line that closes the walk comes before the choice it leaves, not after it)
+  const close: Line[] = why && !there ? [{ t: 'dim', s: why }] : [];
+  const choice = c.version >= ROUND_ALL_V ? happened.findIndex((l) => l.t === 'suggest') : -1;
+  const told2 = choice >= 0 ? [...happened.slice(0, choice), ...close, ...happened.slice(choice)] : [...happened, ...close];
+  return [{ t: 'dim', s: head }, ...(log ? [{ t: 'dim', s: log } as Line] : []), ...told2, ...desc];
 }
 
 /** Version 51 (phase 3 of the tap curator): a trip of TRIP_MIN rooms or more stops at most once for an encounter drawn
@@ -824,10 +855,17 @@ haltHooks.push((c, cmd) => {
   // list of other places), unless what is ridden goes there
   if (!t) return c.version >= FOUND_V && !rideFinds(c, m[1]!);
   const [tx, ty] = t.at.split(',').map(Number) as [number, number];
+  // #452 (version 51): nor a journey to a town the player would be turned back from, or whose first step is into one
+  const barred = c.version >= BARRED_V ? barredTest(c) : null;
+  if (barred?.([tx, ty, 0])) return true;
   const dir = routeStep(c, tx, ty), next = dir ? c.world.exits(...c.pos())[dir]?.to : undefined;
+  if (next && barred?.(next as [number, number, number])) return true;
   if (!next || (next[0] === tx && next[1] === ty)) return false;
   return c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k));
 });
+/** #455 (version 51): a journey going round a creature goes round every one it would stop for when it can, keeps them
+ * all out of its way (`journey.also`), and says why it stops before the choice it leaves. */
+export const ROUND_ALL_V = 51;
 /** Version 51 (#412): a journey that didn't move and stopped with a choice says only the choice. */
 export const STOP_SAID_V = 51;
 

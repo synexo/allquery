@@ -20,6 +20,17 @@ export const ROUTE_V = 45;
 export const DETOUR_V = 48;
 /** Rooms where something would surely kill the player (engine/next.ts fills this; a hook must only read). */
 export const deadlyHooks: ((c: GameContext, to: Room) => boolean)[] = [];
+/** #452 (version 51): rooms the player would be turned back from now (a town shut against the sickness they have). A
+ * hook gives a test for this call, or null when nothing bars the player (so most calls cost nothing); it must only read.
+ * Routes keep out of them when there is a way round, and steps into them are not offered (engine/next.ts). */
+export const BARRED_V = 51;
+export const barredHooks: ((c: GameContext) => ((to: Room) => boolean) | null)[] = [];
+/** The test for rooms barred to the player now, or null when none are. */
+export function barredTest(c: GameContext): ((to: Room) => boolean) | null {
+  if (c.version < BARRED_V) return null;
+  const ts = barredHooks.map((h) => h(c)).filter((t): t is (to: Room) => boolean => !!t);
+  return ts.length ? (to) => ts.some((t) => t(to)) : null;
+}
 /** Routes kept at once (a trouble's way, a town, water...), and how many turns one is trusted before it is searched again. */
 export const ROUTES = 4, ROUTE_AGE = 300;
 /** Travels to one place that get it no nearer, after the first, before that travel is given up for now (systems/transport.ts). */
@@ -94,7 +105,8 @@ export function routeStep(c: GameContext, tx: number, ty: number, avoid?: (to: R
   // version 48: a next step where something would surely kill you (a risk hook says so) is gone round when there is a
   // way round; the kept route led a tapper's escort into a deadly room that every line then took off, and the rooms
   // around kept sending them back to it (750 turns among three rooms)
-  const deadly = (n: Room) => c.version >= DETOUR_V && !(n[0] === tx && n[1] === ty) && deadlyHooks.some((h) => h(c, n));
+  const barred = barredTest(c);
+  const deadly = (n: Room) => c.version >= DETOUR_V && !(n[0] === tx && n[1] === ty) && (!!barred?.(n) || deadlyHooks.some((h) => h(c, n)));
   if (kept && now - kept[1] < ROUTE_AGE) {
     const i = kept[2].indexOf(here);
     if (i >= 0 && i < kept[2].length - 1) {
@@ -103,7 +115,7 @@ export function routeStep(c: GameContext, tx: number, ty: number, avoid?: (to: R
       if (d && !(avoid && !(n[0] === tx && n[1] === ty) && avoid(n)) && !deadly(n)) return d;
     }
   }
-  const hot = (r: Room) => !!c.calendar.hazardAt(r[0], r[1], r[2]);
+  const hot = (r: Room) => !!c.calendar.hazardAt(r[0], r[1], r[2]) || (!!barred && !(r[0] === tx && r[1] === ty) && barred(r));
   let rooms = routeFar(c.world, x, y, z, tx, ty, (r) => hot(r) || !!avoid?.(r))
     ?? (avoid ? routeFar(c.world, x, y, z, tx, ty, avoid) : routeFar(c.world, x, y, z, tx, ty));
   if (!rooms || rooms.length < 2) return undefined;

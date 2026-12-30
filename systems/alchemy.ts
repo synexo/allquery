@@ -40,6 +40,7 @@ import { creaturesHere, findCreature, strike, throwAt } from './combat.js';
 import { lawHooks, levyFine, playerIllness } from './society.js';
 import { v5 } from '../engine/powerplay.js';
 import { FLOW_V } from '../engine/next.js';
+import { barredHooks } from '../engine/route.js';
 import { bless, mutate } from './changes.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -353,6 +354,27 @@ function quarantineExit(c: GameContext, _dir: string, e: import('../engine/world
   if (c.version >= FLOW_V) return { blocked: 'A guard at the edge of ' + there.settlement.name + ' turns you back: the town is shut against the ' + q.outbreak.disease.word + ', and you are sick. Get well first, or slip past unseen.' };
   return { blocked: 'A guard at the edge of ' + there.settlement.name + ' turns you back: the town is shut against the ' + q.outbreak.disease.word + ', and you are sick. A way through' };
 }
+/** #452 (version 51): while sick, the rooms of a town shut against the sickness (unless the player is in that town
+ * already, or slipping past unseen) are barred, so no way leads into one and no journey there is offered. Worked out once
+ * a turn and place; only reads. */
+const barredSeen = new WeakMap<object, { at: string; turn: number; test: ((to: [number, number, number]) => boolean) | null }>();
+barredHooks.push((c) => {
+  if (!sickNow(c) || c.player.sneaking) return null;
+  const at = c.key(), turn = c.player.turn ?? 0, seen = barredSeen.get(c.player);
+  if (seen && seen.at === at && seen.turn === turn) return seen.test;
+  const here = c.world.room(...c.pos()).settlement?.id, d = day(c), byRegion = new Map<string, boolean>();
+  const test = (to: [number, number, number]) => {
+    if (to[2] !== 0) return false;
+    const there = c.world.room(to[0], to[1], 0).settlement;
+    if (!there || there.id === here || c.world.regionOf(to[0], to[1]).v < 5) return false;
+    const [rx, ry] = c.world.regionCoords(to[0], to[1]), k = rx + ',' + ry;
+    let q = byRegion.get(k);
+    if (q === undefined) byRegion.set(k, q = !!quarantineAt(c, rx, ry, d));
+    return q;
+  };
+  barredSeen.set(c.player, { at, turn, test });
+  return test;
+});
 function quarantineAfter(c: GameContext, _dir: string, from: [number, number, number]): Line[] {
   const [x, y, z] = c.pos(), rm = c.world.room(x, y, z), was = c.world.room(...from);
   if (z !== 0 || !rm.settlement || was.settlement?.id === rm.settlement.id || !sickNow(c) || c.world.regionOf(x, y).v < 5) return [];

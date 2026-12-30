@@ -28,7 +28,7 @@ import { h32 } from './hash.js';
 import { isIn } from './schedule.js';
 import { FELL_NEAR, FELL_TURNS, FELL_V, gear, limits } from './life.js';
 import { HOSTILE, WILDS_V } from './creatures.js';
-import { deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
+import { barredTest, deadlyHooks, GIVE_UP, ROUTE_V, roundWhy, routeStep } from './route.js';
 import { worth } from './economy.js';
 import { curate, pressOn, probingNow, stake, CURATE_V, type Mode } from './curator.js';
 import { stalled } from './story.js';
@@ -71,6 +71,8 @@ export function unsafe(c: GameContext, to: [number, number, number], line = RISK
   if (c.calendar.hazardAt(to[0], to[1], to[2]) && !c.calendar.hazardAt(...c.pos())) return true;
   const fled = c.player.fled && c.player.turn - c.player.fled[1] < FLED_TURNS ? c.player.fled[0] : null;
   if (fled === to.join(',')) return true;
+  // #452: nor a room the player would be turned back from (a town shut against their sickness)
+  if (barredTest(c)?.(to)) return true;
   return riskHooks.some((h) => { const w = h(c, to); return w !== null && w < line; });
 }
 // version 48: routes go round a room where a line's step would be taken off as deadly (engine/route.ts)
