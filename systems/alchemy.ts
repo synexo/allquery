@@ -36,7 +36,7 @@ import { draw } from '../engine/streams.js';
 import { cap, list, theWord } from '../engine/text.js';
 import { makeHooks } from './craft.js';
 import { brewHooks } from './survival.js';
-import { creaturesHere, findCreature, strike } from './combat.js';
+import { creaturesHere, findCreature, strike, throwAt } from './combat.js';
 import { lawHooks, levyFine, playerIllness } from './society.js';
 import { v5 } from '../engine/powerplay.js';
 import { FLOW_V } from '../engine/next.js';
@@ -245,6 +245,8 @@ function throwVerb(c: GameContext, i: Intent): Line[] {
   if ('err' in r) return say(r.err);
   const o = r.list[0]!.o;
   const B = brewOfKind(c, o.kind);
+  // version 51 (#432): in a fight, anything small thrown at what is at you can spoil its next big move
+  if (!B?.effect.throw) { const r = throwAt(c, o); if (r) return r; }
   if (!B?.effect.throw) return say('Throwing the ' + o.name + ' would do no good. Throw brews made for it: a flash, fire, acid or sleep brew.');
   const tw = (at ?? '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const e = B.effect;

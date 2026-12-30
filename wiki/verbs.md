@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 214 entries. [All kinds](README.md).
+Kind `verbs`: 215 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -41,6 +41,7 @@ Kind `verbs`: 214 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
 | `packs/grammar/verbs-v51-canvass.json` | v51 | 1 | Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count. |
 | `packs/grammar/verbs-v51-field.json` | v51 | 1 | Version 51 (\#432): practise your trade out in the country, once a day in each region. |
+| `packs/grammar/verbs-v51-ground.json` | v51 | 1 | Version 51 (\#432): back off from a fight while the creature circles or is left open, without a free blow. |
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
@@ -90,6 +91,7 @@ Kind `verbs`: 214 entries. [All kinds](README.md).
 | [attack](verbs.md#attack) |  | v3 |
 | [audience](verbs.md#audience) |  | v44 |
 | [augment](verbs.md#augment) |  | v5 |
+| [backoff](verbs.md#backoff) |  | v51 |
 | [boast](verbs.md#boast) |  | v47 |
 | [body](verbs.md#body) |  | v5 |
 | [borrow](verbs.md#borrow) |  | v6 |
@@ -491,6 +493,18 @@ Since v5. Pack **core** (`packs/grammar/verbs-v5-changes.json`).
 - **help**: augment \<part\> (at a clinic that fits parts)
 
 **Named by**: [augment (paraphrases)](paraphrases.md#augment)
+
+<a id="backoff"></a>
+
+### backoff
+
+Since v51. Pack **ground-v51** (`packs/grammar/verbs-v51-ground.json`).
+
+- **words**: back off, back away, step back, edge away
+- **args**: none
+- **help**: back off (in a fight: get clear; while it circles or is left open, it costs no blow)
+
+**Named by**: [backoff (paraphrases)](paraphrases.md#backoff)
 
 <a id="boast"></a>
 

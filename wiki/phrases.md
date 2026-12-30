@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1464 entries. [All kinds](README.md).
+Kind `phrases`: 1478 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -60,6 +60,7 @@ Kind `phrases`: 1464 entries. [All kinds](README.md).
 | `packs/text/give-v48.json` | v48 | 2 | Version 48 (\#259): what is carried meets a need just stated, and a cure job's cure is bought where it is sold ({thing} what is carried, {who} the keeper, {it} the ware, {price} its price, {for} who it is for, {cmd} the command). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/grave-v50.json` | v50 | 1 | Version 50 (\#151): your grave a few rooms off, with things still in it, is offered the way back to. |
+| `packs/text/ground-v51.json` | v51 | 14 | Version 51 (\#432, from \#224): richer fights: cover, a thrown thing, backing off. |
 | `packs/text/guide-v5.json` | v5 | 1 | Guide lines added with version 5: pointing a newcomer back to writing they walked past. |
 | `packs/text/handback-v50.json` | v50 | 1 | Version 50 (\#355): a parcel or letter carried for a job that ends unfinished goes back to the one who gave it ({thing} it, {who} them). |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
@@ -252,9 +253,11 @@ Kind `phrases`: 1464 entries. [All kinds](README.md).
 | [alms.offer](phrases.md#alms-offer) |  | v47 |
 | [answer.braced](phrases.md#answer-braced) |  | v47 |
 | [answer.circled](phrases.md#answer-circled) |  | v47 |
+| [answer.cover](phrases.md#answer-cover) |  | v51 |
 | [answer.dodged](phrases.md#answer-dodged) |  | v47 |
 | [answer.full](phrases.md#answer-full) |  | v47 |
 | [answer.open](phrases.md#answer-open) |  | v47 |
+| [answer.thrown](phrases.md#answer-thrown) |  | v51 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [art.choose](phrases.md#art-choose) |  | v46 |
@@ -413,6 +416,13 @@ Kind `phrases`: 1464 entries. [All kinds](README.md).
 | [court.standing](phrases.md#court-standing) |  | v46 |
 | [court.way](phrases.md#court-way) |  | v46 |
 | [court.work](phrases.md#court-work) |  | v46 |
+| [cover.boulder](phrases.md#cover-boulder) |  | v51 |
+| [cover.doorway](phrases.md#cover-doorway) |  | v51 |
+| [cover.machine](phrases.md#cover-machine) |  | v51 |
+| [cover.pillar](phrases.md#cover-pillar) |  | v51 |
+| [cover.thorn](phrases.md#cover-thorn) |  | v51 |
+| [cover.tree](phrases.md#cover-tree) |  | v51 |
+| [cover.wall](phrases.md#cover-wall) |  | v51 |
 | [cull.ask](phrases.md#cull-ask) |  | v51 |
 | [cull.done](phrases.md#cull-done) |  | v51 |
 | [cull.left](phrases.md#cull-left) |  | v51 |
@@ -1023,6 +1033,7 @@ Kind `phrases`: 1464 entries. [All kinds](README.md).
 | [field.town](phrases.md#field-town) |  | v51 |
 | [field.trade](phrases.md#field-trade) |  | v51 |
 | [fight.ambush](phrases.md#fight-ambush) |  | v39 |
+| [fight.backoff](phrases.md#fight-backoff) |  | v51 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.hurt.near](phrases.md#fight-hurt-near) |  | v44 |
 | [fight.hurt.risk](phrases.md#fight-hurt-risk) |  | v44 |
@@ -1252,7 +1263,9 @@ Kind `phrases`: 1464 entries. [All kinds](README.md).
 | [next.work](phrases.md#next-work) |  | v47 |
 | [next.work.town](phrases.md#next-work-town) |  | v47 |
 | [note.back](phrases.md#note-back) |  | v51 |
+| [note.backoff](phrases.md#note-backoff) |  | v51 |
 | [note.brace](phrases.md#note-brace) |  | v47 |
+| [note.cover](phrases.md#note-cover) |  | v51 |
 | [note.dodge](phrases.md#note-dodge) |  | v47 |
 | [note.lastwords](phrases.md#note-lastwords) |  | v1 |
 | [note.open](phrases.md#note-open) |  | v47 |
@@ -1507,6 +1520,8 @@ Kind `phrases`: 1464 entries. [All kinds](README.md).
 | [terms.thanks.talked](phrases.md#terms-thanks-talked) |  | v49 |
 | [terms.way.sweeten](phrases.md#terms-way-sweeten) |  | v49 |
 | [terms.way.talk](phrases.md#terms-way-talk) |  | v49 |
+| [throw.at](phrases.md#throw-at) |  | v51 |
+| [throw.not](phrases.md#throw-not) |  | v51 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trade.refused.own](phrases.md#trade-refused-own) |  | v46 |
 | [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
@@ -2445,6 +2460,14 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: {it} circles you, waiting.
 
+<a id="answer-cover"></a>
+
+### answer.cover
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: You put {cover} between you and {the}, and it meets that instead. It is wide open.
+
 <a id="answer-dodged"></a>
 
 ### answer.dodged
@@ -2468,6 +2491,14 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: You catch it open.
+
+<a id="answer-thrown"></a>
+
+### answer.thrown
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: Your throw catches {the} as it gathers itself, and it comes on wild and off balance. It is open.
 
 <a id="arrive-give"></a>
 
@@ -3732,6 +3763,62 @@ Since v46. Pack **core** (`packs/text/destiny-v46.json`).
 Since v46. Pack **core** (`packs/text/court-work-v46.json`).
 
 - **options**: {who} has work, and every job done in {realm} counts with its court.
+
+<a id="cover-boulder"></a>
+
+### cover.boulder
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: a boulder
+
+<a id="cover-doorway"></a>
+
+### cover.doorway
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: a doorway
+
+<a id="cover-machine"></a>
+
+### cover.machine
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: a rusted machine
+
+<a id="cover-pillar"></a>
+
+### cover.pillar
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: a pillar of rock
+
+<a id="cover-thorn"></a>
+
+### cover.thorn
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: a thorn bush
+
+<a id="cover-tree"></a>
+
+### cover.tree
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: the trunk of a tree
+
+<a id="cover-wall"></a>
+
+### cover.wall
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: a broken wall
 
 <a id="cull-ask"></a>
 
@@ -8613,6 +8700,14 @@ Since v39. Pack **core** (`packs/text/wilds-v39.json`).
 
 - **options**: {it} comes at you!
 
+<a id="fight-backoff"></a>
+
+### fight.backoff
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: You back away while {the} circles, and it lets you go.
+
 <a id="fight-even"></a>
 
 ### fight.even
@@ -10445,6 +10540,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: strike back while you can
 
+<a id="note-backoff"></a>
+
+### note.backoff
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: you are badly hurt, and it is circling: you can get clear without a blow
+
 <a id="note-brace"></a>
 
 ### note.brace
@@ -10452,6 +10555,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v47. Pack **core** (`packs/text/tell-v47.json`).
 
 - **options**: you are badly hurt, and it is coming in close
+
+<a id="note-cover"></a>
+
+### note.cover
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: it is about to {move}, and there is {cover} to put between you
 
 <a id="note-dodge"></a>
 
@@ -12484,6 +12595,22 @@ Since v49. Pack **terms** (`packs/text/terms-v49.json`).
 Since v49. Pack **terms** (`packs/text/terms-v49.json`).
 
 - **options**: talk them round ({chance})
+
+<a id="throw-at"></a>
+
+### throw.at
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: You throw the {thing} at {the}.
+
+<a id="throw-not"></a>
+
+### throw.not
+
+Since v51. Pack **core** (`packs/text/ground-v51.json`).
+
+- **options**: That is no thing to throw in a fight.
 
 <a id="town-music"></a>
 

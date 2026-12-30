@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (#432, from #224): richer fights: cover, a thrown thing, backing off.",
+  "entries": [
+    {
+      "id": "answer.cover",
+      "options": [
+        "You put {cover} between you and {the}, and it meets that instead. It is wide open."
+      ]
+    },
+    {
+      "id": "answer.thrown",
+      "options": [
+        "Your throw catches {the} as it gathers itself, and it comes on wild and off balance. It is open."
+      ]
+    },
+    {
+      "id": "throw.at",
+      "options": [
+        "You throw the {thing} at {the}."
+      ]
+    },
+    {
+      "id": "throw.not",
+      "options": [
+        "That is no thing to throw in a fight."
+      ]
+    },
+    {
+      "id": "fight.backoff",
+      "options": [
+        "You back away while {the} circles, and it lets you go."
+      ]
+    },
+    {
+      "id": "note.cover",
+      "options": [
+        "it is about to {move}, and there is {cover} to put between you"
+      ]
+    },
+    {
+      "id": "note.backoff",
+      "options": [
+        "you are badly hurt, and it is circling: you can get clear without a blow"
+      ]
+    },
+    {
+      "id": "cover.tree",
+      "options": [
+        "the trunk of a tree"
+      ]
+    },
+    {
+      "id": "cover.boulder",
+      "options": [
+        "a boulder"
+      ]
+    },
+    {
+      "id": "cover.thorn",
+      "options": [
+        "a thorn bush"
+      ]
+    },
+    {
+      "id": "cover.pillar",
+      "options": [
+        "a pillar of rock"
+      ]
+    },
+    {
+      "id": "cover.machine",
+      "options": [
+        "a rusted machine"
+      ]
+    },
+    {
+      "id": "cover.wall",
+      "options": [
+        "a broken wall"
+      ]
+    },
+    {
+      "id": "cover.doorway",
+      "options": [
+        "a doorway"
+      ]
+    }
+  ]
+}

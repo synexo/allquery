@@ -83,3 +83,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Freight is trade you can follow: loading a crate names the known town nearby that would pay most for it and how much
   more than it cost, unloading says what the run made, a profitable run and a crate's best buyer are offered as other
   ways on, and in a town that would take a crate, unloading it is offered as a way to earn (part of #432).
+- Fights use the ground and what you carry: dodging a charge with cover to hand (a tree, a boulder, a doorway) puts the
+  cover between you and leaves the creature wider open; something small thrown as it gathers for a big move spoils it;
+  and while it circles, backing off (`back off`) costs no free blow, which is the offer when badly hurt (part of #432).

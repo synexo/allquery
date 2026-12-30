@@ -156,7 +156,7 @@ export const FOE_V = 44;
 /** Version 46 (#177): while someone walks with you, a sight or a journey elsewhere waits: the way is theirs. */
 export const LED_V = 46;
 export const led = (c: GameContext) => c.version >= LED_V && followHooks.some((h) => h(c).length > 0);
-const FIGHT_OR_FLIGHT = /^(?:attack|flee|go (?:north|south|east|west|up|down)|wield|wear|call the guards) ?/;
+const FIGHT_OR_FLIGHT = /^(?:attack|flee|back off|go (?:north|south|east|west|up|down)|wield|wear|call the guards) ?/;
 /** Version 50 (#342): answering a creature's told move (`dodge`, `brace`) fits a fight too: the fight's own offer to dodge
  * a spring was taken off as not fight or flight, and `flee` offered in its place (round 29: 46 flees to 5 dodges). */
 export const ANSWER_V = 50;

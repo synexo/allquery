@@ -55,7 +55,7 @@ describe('version 47: fights as small puzzles', () => {
       if (!c.player.told || !['spring', 'charge', 'aim'].includes(moveOf(c, k, c.player.told[1]))) continue;
       const before = ensureLife(c).hp;
       const said = game.command('dodge').lines.map((l) => l.s ?? '').join(' ');
-      expect(said).toMatch(/meets only air/);
+      expect(said).toMatch(/meets only air|meets that instead/);
       expect(said).not.toMatch(/lands full|on your guard/);
       expect(ensureLife(c).hp).toBeGreaterThanOrEqual(before - 1);
       expect(c.player.opening?.[0]).toBe(k.id);
