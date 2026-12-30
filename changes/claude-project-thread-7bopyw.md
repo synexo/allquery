@@ -1,4 +1,4 @@
-Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414, #450, #453, #454.
+Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414, #450, #453, #454, #451, #452, #455.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -94,3 +94,7 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   who know it (closes #453); a road's steps already met by the way come one at a time (closes #454); once every destiny is reached,
   chapters go on naming aims from what you have built; you can pay for a neighbour's work (`fund`); and lore, finished
   work and the sword sling are said less often.
+- While sick, no way, step or journey leads into a town shut against the sickness, and routes go round it (closes #452);
+  out of fuel, "type refuel" is said only with fuel in the pack, and the refusal names what it takes as "or" (closes #451);
+  a way round one creature goes round each further one it would stop for when it can, and a walk's closing line comes
+  before the choice it leaves (closes #455).

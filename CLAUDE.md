@@ -1867,6 +1867,18 @@ Read it all before changing anything. When you learn something the next session 
 - **Less repeated text** (`LORE_ECHO_V` in engine/game.ts, `SLING_SAID_V` in systems/society.ts): lore's and the cast's
   words about a known place are said on a look or after a while away; slinging a weapon is said once a day a town.
 
+## How the world works (generator v51: the last slips of the 5,000-turn run)
+
+- **Barred rooms** (#452, `BARRED_V`, `barredHooks` and `barredTest` in engine/route.ts): a hook gives a test for rooms the
+  player would be turned back from now (alchemy: a town shut against the sickness they have), or null when nothing bars
+  them. Routes keep out of them when there is a way round, `unsafe` counts them (so no step into one is offered), and a
+  journey to one, or whose first step is into one, isn't offered. A new rule that turns a player back at a room's edge
+  should push a barred hook.
+- **Out of fuel** (#451, `FUEL_TIP_V` in systems/transport.ts): "Type refuel" is said only when something carried would
+  fill it; otherwise the line says what it runs on, any one of them.
+- **Ways round** (#455, `ROUND_ALL_V`): a journey going round a creature goes round each further one it would stop for
+  when there is a way round them all, keeps them in `journey.also`, and says why it stops before the choice it leaves.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2207,6 +2219,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Wealth as trade: where a crate sells and for how much more, what a run made, runs and buyers offered (version 51) | `tests/runs51.test.ts` | you change freight, or what a town pays for a good |
 | Richer fights: cover for a dodge, a thing thrown to spoil a big move, backing off without a blow (version 51) | `tests/ground51.test.ts` | you change how a fight's moves are answered, or add a biome a fight can happen in |
 | Fun across 5,000 turns: a home country that grows, finished work in the squares, kin who know you, chapters, paying for work (version 51) | `tests/fun5000.test.ts` | you change the circuit, the cast's wants, what a destiny counts after it is reached, or add a way to spend coin |
+| The last slips of the 5,000-turn run: no way into a town shut against your sickness, refuel only with fuel, ways round every creature (version 51) | `tests/fixes5000.test.ts` | you add a rule that turns a player back at a room's edge, change what an empty vehicle says, or how a journey goes round creatures |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
