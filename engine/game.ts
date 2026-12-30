@@ -83,6 +83,11 @@ const ECHOED = new Set(['society', 'ecology']);
  * after AWAY_TURNS turns without it ("Fire behaves oddly here" was said 666 times in one run). Powers' words join. */
 export const PLACE_V = 47, AWAY_TURNS = 60;
 const ECHOED_47 = new Set([...ECHOED, 'powers']);
+/** Fun across 5,000 turns, change 5: lore's words about a known place (an old mural, the works in a square, a lost thing's
+ * trail) join them: said on a look and on coming back after a while, not on every visit (the flood mural was said 342 times
+ * in a 5,000-turn run). */
+export const LORE_ECHO_V = 51;
+const ECHOED_51 = new Set([...ECHOED_47, 'lore', 'cast']);
 
 /** Version 44 (issue #116): small agreements mended in what is said: "the standing stones lie", "1 Tebin sovereign",
  * "a ladder leads down", "a raider has set up", "there is a basket of greens", "there are some berries". */
@@ -778,7 +783,7 @@ export function createGame(save: Save, opts: GameOptions) {
 
   /** Leave out this system's words about the place, said lately? A look says them all, and from PLACE_V notes them as said. */
   function hush(sys: string, s: string, full: boolean): boolean {
-    if (!(version >= PLACE_V ? ECHOED_47 : ECHOED).has(sys)) return false;
+    if (!(version >= LORE_ECHO_V ? ECHOED_51 : version >= PLACE_V ? ECHOED_47 : ECHOED).has(sys)) return false;
     if (!full) return echoed(s);
     if (version >= PLACE_V) echoed(s);
     return false;

@@ -58,7 +58,7 @@ const CHECK_TURNS = 6;
 
 export const DESTINIES = ['power', 'skill', 'lineage', 'wealth', 'renown', 'artistry'] as const;
 export type DestinyId = (typeof DESTINIES)[number];
-export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number; trade?: string; road?: DestinyId }
+export interface DestinyState { id?: DestinyId; chose?: number; marks: Record<string, Record<string, number>>; reached?: Record<string, number>; checked?: number; seen?: number; songs?: { day: number; realms: number }; craft?: number; trade?: string; road?: DestinyId; /** Version 51 (#454): the turn the road last took a step, and whether more of its steps wait. */ paced?: number; backlog?: boolean }
 
 interface Step { id: string; word: string; test: (c: GameContext, m: Facts) => boolean }
 interface Facts { worth: number; journal: { kind: string; text: string }[]; realms: () => number; h: Household; trades: number; ranks: number }
@@ -298,11 +298,20 @@ function check(c: GameContext, force = false): Line[] {
   const out: Line[] = [];
   // version 45: steps are told for the road a fulfilled destiny opened, as for the one chosen
   const aim0 = c.version >= ROAD_V ? aimOf(c) : s.id;
+  // (version 51, #454: a step held back by its pace keeps what the journal says in sight until it is taken)
+  let held = false, pacedNow = false;
   for (const id of DESTINIES) {
     const m = (s.marks[id] ??= {});
     const { steps, goal, done: fulfilled } = stepsFor(c.version)[id];
     for (const st of steps) {
       if (m[st.id] !== undefined || !st.test(c, f)) continue;
+      // (fun across 5,000 turns, #454: the destiny aimed at takes its steps one at a time, PACE_TURNS apart, each told on its
+      // own: met by the way, ten of the road's steps came in twenty turns and none for the next 3,500)
+      // (only a road's steps, met by the way before it was aimed at, are paced: one a check, then PACE_TURNS apart while
+      // more wait; a step earned on the road itself comes at once)
+      const road = s.id !== id && aim0 === id && c.version >= PACE_V;
+      if (road && (pacedNow || (s.backlog && t - (s.paced ?? -1e9) < PACE_TURNS))) { held = true; s.backlog = true; break; }
+      if (road) { s.paced = t; pacedNow = true; }
       m[st.id] = t;
       const last = st === steps[steps.length - 1];
       if (last) (s.reached ??= {})[id] = t;
@@ -332,7 +341,7 @@ function check(c: GameContext, force = false): Line[] {
   const aim = c.version >= ROAD_V ? aimOf(c) : s.id;
   if (c.version >= ART_V && aim === 'artistry') out.push(...craftLadder(c));
   if (c.version >= TRADE_V && aim === 'skill') out.push(...tradeLadder(c));
-  s.seen = t;
+  if (!held) { s.seen = t; if (s.backlog && t - (s.paced ?? -1e9) >= PACE_TURNS) s.backlog = false; }
   return out;
 }
 
@@ -1446,6 +1455,10 @@ nextHooks.push((c) => (c.version >= CHOOSE_V && ((c.player.tally?.art ?? 0) + (c
  * beat, the destiny is spoken of: someone here asks about it, or the one you married comes to mind, or you turn it over
  * on the road; each says the next step and what it asks, so the aim is never lost in the middle. */
 export const BEATS_V = 47, BEAT_TURNS = 40;
+/** Fun across 5,000 turns (#454): a road's steps met by the way are marked one at a time, PACE_TURNS turns apart. */
+export const PACE_V = 51, PACE_TURNS = 60;
+/** Fun across 5,000 turns (#453): someone who knows you asks after your aim as one who knows it. */
+export const KNOWN_AIM_V = 51;
 /** Version 47 (round 26, #212): wealth saves for the house first: a mount is bought before a home only while the house
  * stays in reach after it, and the way to work says how far the purse is from a house. */
 export const HOME_FIRST_V = 47;
@@ -1528,7 +1541,10 @@ function beat(c: GameContext): Line[] {
     const o = c.registry.get<{ id: string; options: string[] }>('phrases', k)?.options ?? [''];
     return Object.entries(fill).reduce((x, [kk, v]) => x.split('{' + kk + '}').join(v), o[(s.beats ?? 0) % o.length]!);
   };
-  const said = a?.person && c.lightHere() !== 'dark' ? pick('beat.asked', { who: cap(a.name.split(/[ ,]/)[0]!), goal, next: what })
+  // (fun across 5,000 turns, #453: the one you married, and anyone you have talked with before, speak as people who know
+  // your aim, not as strangers who have only heard of it)
+  const known = !!a && c.version >= KNOWN_AIM_V && (a.id === wed?.actor || (c.player.talked ?? []).includes(a.id));
+  const said = a?.person && c.lightHere() !== 'dark' ? pick(known ? (a.id === wed?.actor ? 'beat.asked.spouse' : 'beat.asked.known') : 'beat.asked', { who: cap(a.name.split(/[ ,]/)[0]!), goal, next: what })
     : wed && (s.beats ?? 0) % 3 === 0 ? pick('beat.spouse', { spouse: wed.name, next: what })
     : pick('beat.road', { goal, next: what });
   return [{ t: 'event', s: said }];

@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 215 entries. [All kinds](README.md).
+Kind `verbs`: 216 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -41,6 +41,7 @@ Kind `verbs`: 215 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
 | `packs/grammar/verbs-v51-canvass.json` | v51 | 1 | Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count. |
 | `packs/grammar/verbs-v51-field.json` | v51 | 1 | Version 51 (\#432): practise your trade out in the country, once a day in each region. |
+| `packs/grammar/verbs-v51-fund.json` | v51 | 1 | Fun across 5,000 turns, change 4: pay for the work of someone of the home country who is here. |
 | `packs/grammar/verbs-v51-ground.json` | v51 | 1 | Version 51 (\#432): back off from a fight while the creature circles or is left open, without a free blow. |
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
@@ -148,6 +149,7 @@ Kind `verbs`: 215 entries. [All kinds](README.md).
 | [flee](verbs.md#flee) |  | v3 |
 | [free](verbs.md#free) |  | v47 |
 | [freight](verbs.md#freight) |  | v13 |
+| [fund](verbs.md#fund) |  | v51 |
 | [gather](verbs.md#gather) |  | v18 |
 | [gclaim](verbs.md#gclaim) |  | v7 |
 | [ginvite](verbs.md#ginvite) |  | v7 |
@@ -1177,6 +1179,18 @@ Since v13. Pack **holdings** (`packs/grammar/verbs-v13-holdings.json`).
 - **help**: freight (in a town: what you can load here, what it would pay for, and what you carry)
 
 **Named by**: [freight (paraphrases)](paraphrases.md#freight)
+
+<a id="fund"></a>
+
+### fund
+
+Since v51. Pack **fund-v51** (`packs/grammar/verbs-v51-fund.json`).
+
+- **words**: fund, fund it, fund the work, pay for the work, pay for it, sponsor, endow
+- **args**: none
+- **help**: fund (pay for the work of someone here, a mill or a roof or a shop: it moves on, and people talk of it)
+
+**Named by**: [fund (paraphrases)](paraphrases.md#fund)
 
 <a id="gather"></a>
 

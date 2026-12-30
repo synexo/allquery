@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 214 entries. [All kinds](README.md).
+Kind `paraphrases`: 215 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -39,6 +39,7 @@ Kind `paraphrases`: 214 entries. [All kinds](README.md).
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
 | `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
 | `packs/paraphrases/v51-field.json` | v51 | 1 | Version 51: paraphrases for practising a trade in the field. |
+| `packs/paraphrases/v51-fund.json` | v51 | 1 | Fun across 5,000 turns: paraphrases for paying for someone's work. |
 | `packs/paraphrases/v51-ground.json` | v51 | 1 | Version 51: paraphrases for backing off from a fight. |
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
@@ -143,6 +144,7 @@ Kind `paraphrases`: 214 entries. [All kinds](README.md).
 | [flee](paraphrases.md#flee) |  | v4 |
 | [free](paraphrases.md#free) |  | v47 |
 | [freight](paraphrases.md#freight) |  | v13 |
+| [fund](paraphrases.md#fund) |  | v51 |
 | [gather](paraphrases.md#gather) |  | v18 |
 | [gclaim](paraphrases.md#gclaim) |  | v7 |
 | [ginvite](paraphrases.md#ginvite) |  | v7 |
@@ -949,6 +951,15 @@ Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
 
 - **verb**: [freight](verbs.md#freight)
 - **phrases**: what can i carry for trade here, is there cargo to haul, what does this town need brought in, what cargo is there for sale, what goods can i take on the road, what does this town need brought here
+
+<a id="fund"></a>
+
+### fund
+
+Since v51. Pack **fund-v51** (`packs/paraphrases/v51-fund.json`).
+
+- **verb**: [fund](verbs.md#fund)
+- **phrases**: I'll cover the cost of it, let me pay for their work, put my money into the project, help them out with coin, be their patron
 
 <a id="gather"></a>
 

@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "chapters-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Fun across 5,000 turns, change 3 (goals that never run out): chapters after every destiny is reached ({title} the chapter, {aim} what it asks, {n} how much, {left} how much is left, {skill} the trade kept). A title is picked by how many chapters of that kind came before.",
+  "entries": [
+    {
+      "id": "chapter.open",
+      "options": [
+        "A new chapter of your story: {title}. {aim}"
+      ]
+    },
+    {
+      "id": "chapter.half",
+      "options": [
+        "{title}: halfway there. {left}"
+      ]
+    },
+    {
+      "id": "chapter.close",
+      "options": [
+        "That chapter of your story closes: {title}. People will remember it of you."
+      ]
+    },
+    {
+      "id": "chapter.rest",
+      "options": [
+        "{title} can wait for now. Another chapter opens instead."
+      ]
+    },
+    {
+      "id": "chapter.left",
+      "options": [
+        "{left} to go."
+      ]
+    },
+    {
+      "id": "chapter.title.wealth",
+      "options": [
+        "A full purse",
+        "A name for good dealing",
+        "A fortune of your own"
+      ]
+    },
+    {
+      "id": "chapter.aim.wealth",
+      "options": [
+        "Put {n} more in your purse, whatever way you earn it."
+      ]
+    },
+    {
+      "id": "chapter.title.renown",
+      "options": [
+        "A friend in need",
+        "The one people send for",
+        "A name in every mouth"
+      ]
+    },
+    {
+      "id": "chapter.aim.renown",
+      "options": [
+        "Do {n} more good turns for people who ask, the kind they talk about after."
+      ]
+    },
+    {
+      "id": "chapter.title.skill",
+      "options": [
+        "A surer hand",
+        "Mastery deepened",
+        "The best in the country"
+      ]
+    },
+    {
+      "id": "chapter.aim.skill",
+      "options": [
+        "Put {n} more days of practice into your {skill}: work, lessons, or plying your trade in the field."
+      ]
+    },
+    {
+      "id": "chapter.title.artistry",
+      "options": [
+        "New work",
+        "A body of work",
+        "The works they will keep"
+      ]
+    },
+    {
+      "id": "chapter.aim.artistry",
+      "options": [
+        "Make {n} more works for the towns' squares."
+      ]
+    },
+    {
+      "id": "chapter.title.power",
+      "options": [
+        "The seat held",
+        "A ruler people trust",
+        "A reign worth singing"
+      ]
+    },
+    {
+      "id": "chapter.aim.power",
+      "options": [
+        "Hear {n} more petitions or quarrels as one of rank."
+      ]
+    },
+    {
+      "id": "chapter.title.lineage",
+      "options": [
+        "The house at home",
+        "A household that holds",
+        "The family name"
+      ]
+    },
+    {
+      "id": "chapter.aim.lineage",
+      "options": [
+        "Spend {n} more nights at home with your household."
+      ]
+    },
+    {
+      "id": "chapter.step.home",
+      "options": [
+        "{who} will be glad to see you home tonight."
+      ]
+    },
+    {
+      "id": "chapter.step.sleep",
+      "options": [
+        "A night at home with {who}."
+      ]
+    },
+    {
+      "id": "chapter.step.compose",
+      "options": [
+        "This square has nothing of yours yet."
+      ]
+    },
+    {
+      "id": "chapter.step.ply",
+      "options": [
+        "A day's practice out here counts."
+      ]
+    }
+  ]
+}

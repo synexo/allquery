@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "fund-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Fun across 5,000 turns, change 4: pay for the work of someone of the home country who is here.",
+  "entries": [
+    {
+      "id": "fund",
+      "words": ["fund", "fund it", "fund the work", "pay for the work", "pay for it", "sponsor", "endow"],
+      "args": "none",
+      "help": "fund (pay for the work of someone here, a mill or a roof or a shop: it moves on, and people talk of it)"
+    }
+  ]
+}

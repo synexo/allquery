@@ -59,16 +59,16 @@ export function wantProgress(c: GameContext, id: string): number {
 /** Which of someone's wants this is (0, 1, ...). */
 export const wantRound = (c: GameContext, id: string) => Math.floor(wantProgress(c, id) / (STAGES + 1));
 /** Someone of the cast's want now: its kind (each want after the first is the next kind on from theirs). */
-export const wantKind = (c: GameContext, id: string): string => {
+export const wantKind = (c: GameContext, id: string, round = wantRound(c, id)): string => {
   // (check 51d: no two people of one town want the same kind of thing at once: kinds go round the town's people in
   // turn, each want after the first moving on by as many kinds as the town has people)
   const C = c.version >= DISTINCT_V ? circuitDrawn(c) : null, t = C ? castTown(c, C, id) : undefined;
   if (C && t) {
     const mates = C.cast.filter((x) => castTown(c, C, x)?.id === t.id).sort();
     const base = Math.floor(draw(c.world.S, 'curator', c.player.id, 'want-town:' + t.id) * KINDS.length);
-    return KINDS[(base + mates.indexOf(id) + wantRound(c, id) * Math.max(1, mates.length)) % KINDS.length]!;
+    return KINDS[(base + mates.indexOf(id) + round * Math.max(1, mates.length)) % KINDS.length]!;
   }
-  return KINDS[(Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length) + wantRound(c, id)) % KINDS.length]!;
+  return KINDS[(Math.floor(draw(c.world.S, 'curator', c.player.id, 'want:' + id) * KINDS.length) + round) % KINDS.length]!;
 };
 /** Check 51d: two people of one town want different kinds of thing. */
 export const DISTINCT_V = 51;
@@ -153,8 +153,33 @@ waitHooks.push((c, t) => {
   return null;
 });
 
+/** Fun across 5,000 turns, change 2 (a world that moves on): what the people of a town of the home country got done stays
+ * to be seen in its square, the newest MARKS of it (a pure function of their wants: nothing written). */
+export const MARKS_V = 51, MARKS = 2;
+function marks(c: GameContext): Line[] {
+  if (!on(c) || c.version < MARKS_V) return [];
+  const C = circuitDrawn(c), [x, y, z] = c.pos(), here = z === 0 ? c.world.places.settlementAt(x, y)?.s : undefined;
+  if (!C || !here || here.x !== x || here.y !== y || !C.towns.some((t) => t.id === here.id)) return [];
+  const done: [number, string][] = [];
+  for (const id of C.cast) {
+    if (id === C.rival || castTown(c, C, id)?.id !== here.id) continue;
+    const a = castActor(c, id);
+    if (!a) continue;
+    const p = wantProgress(c, id);
+    for (let r = Math.floor(p / (STAGES + 1)); r >= 0; r--) {
+      const end = r * (STAGES + 1) + STAGES;
+      if (end > p) continue;
+      const line = phrase(c, 'cast.mark.' + wantKind(c, id, r), { who: firstName(a.name) });
+      if (line) done.push([p - end, line]);
+      break;
+    }
+  }
+  return done.sort((a, b) => a[0] - b[0]).slice(0, MARKS).map(([, s]) => ({ t: 'dim' as const, s }));
+}
+
 export const castSystem: System = {
   id: 'cast',
   description: 'The cast at work (version 51): the home country\'s people want things that move on while the player is away.',
   tick,
+  present: marks,
 };

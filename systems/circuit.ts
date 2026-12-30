@@ -44,8 +44,12 @@ export const NEXT_REACH = 24;
 /** Jobs that lead out of the home country are not tapped, but for one expedition at a time, once every EXPEDITION_GAP
  * turns after the first EXPEDITION_AFTER. */
 export const EXPEDITION_AFTER = 300, EXPEDITION_GAP = 400;
+/** Fun across 5,000 turns, change 2 (a world that moves on): every GROW_TURNS turns, up to GROW_MAX times, a town joined by
+ * road to one of the home country joins it, a little further out each time (GROW_STEP rooms), with GROW_CAST of its people
+ * among the cast. */
+export const GROW_V = 51, GROW_TURNS = 600, GROW_MAX = 6, GROW_STEP = 6, GROW_CAST = 3;
 
-export interface CircuitTown { id: string; name: string; x: number; y: number }
+export interface CircuitTown { id: string; name: string; x: number; y: number; /** Fun across 5,000 turns: the turn it joined, for a town that joined later. */ grown?: number }
 export interface Circuit {
   home: string;
   towns: CircuitTown[];
@@ -203,7 +207,7 @@ function nextTown(c: GameContext): Offer | null {
   const C = circuitOf(c);
   if (!C || c.pos()[2] !== 0) return null;
   const [x, y] = c.pos(), here = townAt(C, c, x, y), t0 = c.player.turn ?? 0;
-  const cands = C.towns.filter((t) => t.id !== here?.id && t0 - (C.visits[t.id] ?? -1e9) >= VISIT_AGAIN && dist(x, y, t.x, t.y) >= 3 && dist(x, y, t.x, t.y) <= NEXT_REACH)
+  const cands = C.towns.filter((t) => t.id !== here?.id && t0 - (C.visits[t.id] ?? -1e9) >= VISIT_AGAIN && dist(x, y, t.x, t.y) >= 3 && dist(x, y, t.x, t.y) <= (t.grown !== undefined && C.visits[t.id] === undefined ? NEXT_REACH + GROW_STEP * GROW_MAX : NEXT_REACH))
     .sort((a, b) => (C.visits[a.id] ?? -1e9) - (C.visits[b.id] ?? -1e9) || dist(x, y, a.x, a.y) - dist(x, y, b.x, b.y));
   for (const t of cands) {
     const cmd = travel(c, t);
@@ -341,6 +345,33 @@ idleHooks.push((c) => {
   return null;
 });
 
+/** Fun across 5,000 turns, change 2: the home country grows by a town now and then (a pure draw from the towns a road
+ * joins to it, nearest first; reading them pins their regions, as any directions do), told as word come down the road. */
+function grow(c: GameContext, C: Circuit): Line[] {
+  const t = c.player.turn ?? 0, n = C.towns.filter((w) => w.grown !== undefined).length;
+  if (c.version < GROW_V || n >= GROW_MAX || t - C.turn < GROW_TURNS * (n + 1) || c.pos()[2] !== 0) return [];
+  const P = c.world.places, home = C.towns[0]!, reach = CIRCUIT_REACH + GROW_STEP * (n + 1);
+  const joined = C.towns.map((w) => P.settlementAt(w.x, w.y)?.s).filter((w): w is NonNullable<typeof w> => !!w);
+  const near = P.near(home.x, home.y, 3).filter((e) => e.type === 'settlement' && e.d > 0 && e.d <= reach).sort((a, b) => a.d - b.d);
+  for (const e of near) {
+    if (C.towns.some((w) => w.x === e.x && w.y === e.y)) continue;
+    const s = P.settlementAt(e.x, e.y)?.s;
+    if (!s || !c.world.room(s.x, s.y, 0).exists || C.towns.some((w) => w.id === s.id)) continue;
+    const from = joined.find((j) => P.roadBetween(j, s) || P.roadBetween(s, j));
+    if (!from) continue;
+    C.towns.push({ id: s.id, name: s.name, x: s.x, y: s.y, grown: t });
+    const folk = s.cells.map((k) => k.split(',').map(Number) as [number, number]).map(([cx, cy]) => c.world.room(cx, cy, 0).actor)
+      .filter((a): a is Actor => !!a?.person && !C.cast.includes(a.id))
+      .sort((a, b) => draw(c.world.S, 'curator', c.player.id, 'cast:' + a.id) - draw(c.world.S, 'curator', c.player.id, 'cast:' + b.id));
+    C.cast.push(...folk.slice(0, GROW_CAST).map((a) => a.id));
+    C.box = [Math.min(C.box[0], s.x - MARGIN), Math.min(C.box[1], s.y - MARGIN), Math.max(C.box[2], s.x + MARGIN), Math.max(C.box[3], s.y + MARGIN)];
+    c.learn([s.id]);
+    const [x, y] = c.pos();
+    return [{ t: 'event', s: cap(phrase(c, 'circuit.grow', { town: s.name, dir: compass(s.x - x, s.y - y), near: from.name })) }];
+  }
+  return [];
+}
+
 export const circuitSystem: System = {
   id: 'circuit',
   description: 'The home circuit (version 51): a small home country of towns and people that tap play is led through.',
@@ -360,6 +391,7 @@ export const circuitSystem: System = {
     }
     const C = p.circuit;
     if (!C) return out;
+    out.push(...grow(c, C));
     const [x, y, z] = c.pos();
     if (z === 0) { const t = townAt(C, c, x, y); if (t) C.visits[t.id] = c.player.turn ?? 0; }
     // the one with work the way is shown to is kept until reached, or for WORK_HOLD turns
