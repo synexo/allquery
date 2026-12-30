@@ -263,6 +263,8 @@ export const FULL_HAND_V = 50;
 /** Version 50 (#338): a journey never steps straight back into the room it just left, and one that ends where it began
  * is set aside as failed, not told as a walk. */
 export const BACKSTEP_V = 50;
+/** Fun across 5,000 turns: a journey's first step isn't back into the room the turn before came from either. */
+export const TURN_BACK_V = 51;
 /** Version 50 (#347): a `travel to` whose place travel wouldn't find isn't offered. */
 export const FOUND_V = 50;
 /** Would what is ridden find this place among where it goes (as `travel to` does while riding)? Reads only. */
@@ -489,8 +491,12 @@ function walk(c: GameContext, i: Intent): Line[] {
     }
     // version 50 (#338): a journey never steps straight back into the room it just left; another way on is taken, and
     // with none it stops (round 29 walked west and east 72 times between a room and one beside a deadly one)
-    if (journey && dir && c.version >= BACKSTEP_V && trail.length >= 2 && ex[dir]?.to?.join(',') === trail[trail.length - 2]) {
-      const prev = trail[trail.length - 2]!;
+    // (fun across 5,000 turns: nor, on the first step of a way round a creature, into the room the last turn came from: two
+    // journeys round two creatures in turn went back and forth between two rooms)
+    const pt = c.player.trail ?? [], came = n === 0 && !!around && c.version >= TURN_BACK_V ? (pt[pt.length - 1] === c.key() ? pt[pt.length - 2] : pt[pt.length - 1]) : undefined;
+    const back0 = trail.length >= 2 ? trail[trail.length - 2] : came;
+    if (journey && dir && c.version >= BACKSTEP_V && back0 && ex[dir]?.to?.join(',') === back0) {
+      const prev = back0;
       dir = routeStep(c, tx, ty, (r) => r.join(',') === prev || (!!around && r.join(',') === around));
       if (dir && ex[dir]?.to?.join(',') === prev) dir = undefined;
       if (!dir) { why = told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.'; break; }
@@ -703,6 +709,8 @@ function walk(c: GameContext, i: Intent): Line[] {
 /** Version 51 (phase 3 of the tap curator): a trip of TRIP_MIN rooms or more stops at most once for an encounter drawn
  * from what lies on its way, once TRIP_AT rooms are behind it; a journey that keeps ending at the same place, three times
  * within ARRIVE_SPAN turns, is set aside for a while. */
+/** Fun across 5,000 turns, change 1: a stop for easy prey on a trip at most once in BEAST_GAP turns, unless worth it. */
+export const BEAST_GAP_V = 51, BEAST_GAP = 120;
 export const HUNT_TAP_V = 51, TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
 const STEP_NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 /** An encounter here, on a trip (reads the world; the traveller's problem is a scene: systems/scenes.ts). */
@@ -724,6 +732,11 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     // (for wealth, a sure kill whose yield sells serves the aim)
     const earns = storyOn(c) && w >= 0.7 && aimNow(c) === 'wealth' && !!k.def.yields?.length;
     if (storyOn(c) && (w >= 0.7 && !earns && !worthHunting(c, k) || !(lets(c, 'build', 'beast', earns) || w >= 0.7 && fightDue(c)))) continue;
+    // (fun across 5,000 turns: easy prey stops a trip once in BEAST_GAP turns, unless it is worth the stop; between, the
+    // road brings someone else, a traveller)
+    const pl = c.player as { beastAt?: number };
+    if (c.version >= BEAST_GAP_V && !storyOn(c) && w >= 0.7 && (c.player.turn ?? 0) - (pl.beastAt ?? -1e9) < BEAST_GAP && !preyWorth(c, k)) continue;
+    if (c.version >= BEAST_GAP_V) pl.beastAt = c.player.turn ?? 0;
     if (storyOn(c)) noteBeat(c, 'beast', w >= 0.7 && !lets(c, 'build', 'beast') ? 'choice' : 'build');
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
     const sz = sizeUp(c, k); if (sz) lines.push({ t: 'text', s: sz });
@@ -738,6 +751,14 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
   const met = encounterHooks.meet?.(c, onward, place) ?? [];
   if (met.length) noteBeat(c, 'traveller', 'choice');
   return met;
+}
+/** Fun across 5,000 turns: easy prey worth a stop between the gaps (reads only): the bounty's quarry, or food for someone
+ * hungry or short of it. */
+function preyWorth(c: GameContext, k: Creature): boolean {
+  const hunt = (c.player as { hunt?: { word: string } }).hunt;
+  if (hunt && hunt.word === k.def.word) return true;
+  const b = c.player.body, food = (k.def.yields ?? []).some((y) => /meat|fish|egg|fruit|honey/.test(y));
+  return !!b && food && (b.hunger >= 40 || c.inventory().filter((o) => o.tags.includes('food')).length < 2);
 }
 /** The storyteller: a kill worth a stop on a trip (reads only): food for someone hungry or short of it, or the bounty
  * they were told of. */

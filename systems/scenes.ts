@@ -78,6 +78,9 @@ export const TRAVEL_VISIT_V = 51, VISIT_FAR_MIN = 90, STAY_MIN = 60, COMING_WAIT
 /** A wait is about WAIT_MIN minutes of waiting: someone on the way has come once the clock or the waits since they set out
  * cover the walk (a world whose clock stands still between commands still sees them come). */
 export const PASSED_V = 51;
+/** Fun across 5,000 turns, change 1 (variety that stays fresh): visitors arrive after a destiny's road is shown (#450);
+ * a visitor's errand of a kind the last VARIETY_RUN visits brought gives way to another kind when there is one. */
+export const ARRIVE_V = 51, VARIETY_V = 51, VARIETY_RUN = 3;
 /** The storyteller (Part 3): fatigue an answer costs for each turn it takes. */
 export const HELP_TIRE = 4;
 const arrived = (c: GameContext, k: { at: number; m: number; waits?: number }) => c.clock.now() >= k.at || (k.waits ?? 0) * WAIT_MIN >= k.m;
@@ -104,7 +107,7 @@ interface Trav { at: string; turn: number; id: string; name: string; it: string;
 interface Word { from: string; to: string; town: string; turn: number }
 interface SceneState {
   taken?: Record<string, number>; town?: Record<string, number>; pending?: Pending; played?: Record<string, number>; want?: Want; lastHome?: number; count?: number; rivalDay?: number;
-  stay?: { town: string; turn: number; n: number }; visitAt?: number; visited?: Record<string, number>; visitedT?: Record<string, number>; townUsed?: Record<string, string[]>;
+  stay?: { town: string; turn: number; n: number }; visitAt?: number; /** Version 51: the kinds of errand the last visits brought, newest last. */ vkinds?: string[]; visited?: Record<string, number>; visitedT?: Record<string, number>; townUsed?: Record<string, string[]>;
   inst?: Record<string, Inst>; queue?: string[]; used?: Record<string, string[]>; last?: number; beatTown?: Record<string, number>; log?: [string, string, number][];
   trav?: Trav; met?: string[]; word?: Word[]; undercut?: { town: string; day: number; clear?: boolean }; actKey?: string; setbackKey?: string; costlyAt?: number;
   quarrels?: Record<string, string>; times?: Record<string, number>; sooner?: number; rivalAct?: Record<string, number>;
@@ -208,7 +211,9 @@ function tick(c: GameContext): Line[] {
     if (cmds.includes(last) || (c.version >= PARITY_V && cmds.some((x) => sameAct(c, x, last)))) { I.done = { w: last.split(' ')[0]!, ok: true, turn: c.player.turn ?? 0 }; noteScene(c, id, last); (c.player.tally ??= {})['scene'] = ((c.player.tally ??= {})['scene'] ?? 0) + 1; }
   }
   // a half-played scene left too long is let go; the traveller has gone on
-  for (const [id, I] of Object.entries(s.inst ?? {})) if (!I.done && (c.player.turn ?? 0) - I.turn > ACTIVE_TURNS) { if (I.deck.startsWith('costly')) delete s.inst![id]; else I.done = { w: 'left', ok: false, turn: c.player.turn ?? 0 }; I.shown = true; }
+  // (fun across 5,000 turns: a scene shown last turn is answered before it lapses)
+  const justShown = c.version >= ARRIVE_V && s.pending?.inst && (c.player.turn ?? 0) - (s.pending.shown ?? -1e9) <= 1 ? s.pending.inst : '';
+  for (const [id, I] of Object.entries(s.inst ?? {})) if (!I.done && id !== justShown && (c.player.turn ?? 0) - I.turn > ACTIVE_TURNS) { if (I.deck.startsWith('costly')) delete s.inst![id]; else I.done = { w: 'left', ok: false, turn: c.player.turn ?? 0 }; I.shown = true; }
   if (s.trav && (c.player.turn ?? 0) - s.trav.turn > 3) delete s.trav;
   // (phase 3b: someone comes to the player who waited; the wait itself shows no room, so the visit is said here)
   if (c.version >= TRAVEL_VISIT_V) return comingTick(c);
@@ -599,6 +604,15 @@ function siteHere(c: GameContext): { id: string; actor: string } | null {
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => ['predator', 'territorial'].includes(k.def.behaviour) && !c.store.prop(k.id, 'dead'))) return null;
   return { id: q.id, actor: q.actor };
 }
+/** The kind of errand a visit's deck is, for variety: the next stage of someone's want, or the deck itself. */
+const kindOf = (D: Deck) => (D.id === 'beat.any.want' ? 'want' : D.id);
+function noteKind(c: GameContext, D: Deck): void {
+  if (c.version < VARIETY_V) return;
+  const s = st(c);
+  s.vkinds = [...(s.vkinds ?? []), kindOf(D)].slice(-VARIETY_RUN);
+}
+/** Variety: the last VARIETY_RUN visits all brought this kind of errand. */
+const ranOut = (c: GameContext, kind: string) => { const v = st(c).vkinds ?? []; return c.version >= VARIETY_V && v.length >= VARIETY_RUN && v.every((k) => k === kind); };
 /** Phase 3b: someone of the home country who would come to the player waiting in one of its towns, and what they bring:
  * the next stage of their want, a scene that comes round with them, work, trouble or news. This town's people first.
  * Reads only. */
@@ -633,6 +647,26 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
   const folk = C.cast.filter((id) => id !== C.rival && id !== sp && id !== co && actorAt(c, id) && castTown(c, C, id) && (c.version < ONCE_TOWN_V || castTown(c, C, id)!.id === town.id) && t - (s.visitedT?.[id] ?? -1e9) >= (c.version >= ONCE_TOWN_V ? VISIT_AGAIN_51D : VISIT_AGAIN) && c.actorHere()?.id !== id && reach(id))
     .sort((a, b) => near(a) - near(b) || pickOf(c, 'visit', a + t, 100) - pickOf(c, 'visit', b + t, 100));
   const used = (D: Deck, who: string) => (s.used?.[D.id] ?? []).includes(who);
+  const errandOf = (who: string): { id: string; D: Deck; who: string; town: string; act?: string } | null => {
+    const wt = castTown(c, C, who)!.id;
+    const n = wantStage(c, who), k = 'want:' + who + ':' + wantRound(c, who) + ':' + n;
+    // (variety: once the last visits were all wants, someone's beat or errand comes before their want's next stage)
+    const wantFirst = !ranOut(c, 'want');
+    if (wantFirst && n < STAGES && !s.inst?.[k]) return { id: k, D: deckOf('beat.any.want')!, who, town: wt, act: String(n) };
+    const b = decksFor(c, 'beat').find((D) => D.id !== 'beat.any.favour' && !used(D, who) && !playedOut(c, D, town.id) && !ranOut(c, kindOf(D)));
+    if (b) return { id: b.id + ':' + who, D: b, who, town: wt };
+    const a = actorAt(c, who)!;
+    const vs = decksFor(c, 'visit').filter((D) => D.id !== 'visit.collect' && D.id !== 'visit.court' && !s.inst?.[D.id + ':' + who + ':' + d] && (D.id === 'visit.ask' ? !!offeredNeed(c, a) : !playedOut(c, D, town.id)));
+    const v = vs.find((D) => D.id === 'visit.ask' && !ranOut(c, D.id)) ?? vs.filter((D) => !ranOut(c, kindOf(D)))[pickOf(c, 'vdeck', who + d, Math.max(1, vs.filter((D) => !ranOut(c, kindOf(D))).length))] ?? vs[0];
+    if (v) return { id: v.id + ':' + who + ':' + d, D: v, who, town: wt };
+    if (!wantFirst && n < STAGES && !s.inst?.[k]) return { id: k, D: deckOf('beat.any.want')!, who, town: wt, act: String(n) };
+    return null;
+  };
+  // (variety: an errand of the kind the last visits all brought comes only when nobody here brings another kind)
+  if (c.version >= VARIETY_V) {
+    const all = folk.map((who) => errandOf(who)).filter((e): e is NonNullable<typeof e> => !!e);
+    return all.find((e) => !ranOut(c, kindOf(e.D))) ?? all[0] ?? null;
+  }
   for (const who of folk) {
     const wt = castTown(c, C, who)!.id;
     const n = wantStage(c, who), k = 'want:' + who + ':' + wantRound(c, who) + ':' + n;
@@ -704,6 +738,7 @@ function comingTick(c: GameContext): Line[] {
     (s.visitedT ??= {})[k.who] = c.player.turn ?? 0;
     if (s.stay && !k.court && !k.collect) s.stay.n++;
     bump(c, 'visit');
+    noteKind(c, D);
     if (D.role === 'beat') (s.beatTown ??= {})[k.town] = c.player.turn ?? 0;
     delete s.coming;
     noteBeat(c, 'visit', 'release');
@@ -903,6 +938,7 @@ function started(c: GameContext, p: Pending): string | null {
     // (check 51d: someone with a reason of their own to come, a job to collect or the one courted, is not one of the stay's visitors)
     if (s.stay && !(c.version >= ONCE_TOWN_V && (v.D.id === 'visit.collect' || v.D.id === 'visit.court'))) s.stay.n++;
     bump(c, 'visit');
+    noteKind(c, v.D);
     if (v.D.role === 'beat') (s.beatTown ??= {})[v.town] = c.player.turn ?? 0;
     return v.id;
   }
@@ -923,6 +959,9 @@ function started(c: GameContext, p: Pending): string | null {
 function roadNow(c: GameContext): boolean {
   const d = (c.player as { destiny?: { id?: string; reached?: Record<string, number> } }).destiny;
   const a = (c.player as { acts?: { road?: number } }).acts;
+  // (#450: the choice of the next road waits only on the turn it is shown, or the one after; before, a road the player
+  // never typed kept every visitor from arriving for the rest of the run, since the chosen destiny stays reached)
+  if (c.version >= ARRIVE_V) { const r = d?.id ? d.reached?.[d.id] : undefined, t = c.player.turn ?? 0; return r !== undefined && (t - r <= 1 || a?.road === t); }
   return !!d?.id && d.reached?.[d.id] !== undefined && (a?.road === undefined || a.road === (c.player.turn ?? 0));
 }
 /** Version 51: someone come to see the player is in the room with them, and said to be. */
@@ -936,6 +975,10 @@ function guestLine(c: GameContext): Line[] {
 function present(c: GameContext): Line[] {
   const C = circuitOf(c), s = st(c);
   const after = on(c) && C ? aftermaths(c, C) : [];
+  // (fun across 5,000 turns: a visitor who came this turn is the scene answered next; another scene standing here, a
+  // quarrel in the square, waits, or its lines would take the visitor's answer)
+  const cameNow = c.version >= ARRIVE_V && s.pending?.shown === (c.player.turn ?? 0) && s.pending.kind === 'deck' && !!s.pending.inst && !!s.inst?.[s.pending.inst]?.visit && !s.inst[s.pending.inst]!.done;
+  if (cameNow) return after;
   const p = sceneHere(c);
   if (!p) { delete s.pending; return after; }
   const was = s.pending, fresh = !was || was.kind !== p.kind || was.at !== p.at || was.who !== p.who || (was.inst ?? '') !== (p.inst ?? '');

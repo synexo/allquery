@@ -1838,6 +1838,17 @@ Read it all before changing anything. When you learn something the next session 
 - **Backing off**: while it is about to circle or is left open, a flight (`back off` or flee) costs no free blow; badly
   hurt, the offer while it circles is `back off`. All in-fight state on the player (Nemesis rule 1).
 
+## How the world works (generator v51: fun across 5,000 turns, change 1: variety that stays fresh)
+
+- **Gates** (games at v51): `ARRIVE_V`, `VARIETY_V` (systems/scenes.ts), `BEAST_GAP_V`, `TURN_BACK_V` (systems/transport.ts).
+  Measure with a 5,000-turn lineage playtest (`npm run playtest -- --turns 5000 --only lineage`), per 1,000 turns.
+- **Visitors arrive** (#450): a destiny's road choice holds a visitor back only on the turn it is shown or the next
+  (`roadNow`); a visitor who came this turn is the scene answered next, and a scene shown last turn doesn't lapse.
+- **Errands vary** (`vkinds`, `ranOut`): when the last `VARIETY_RUN` visits all brought one kind of errand, someone brings
+  another kind first when there is one.
+- **Easy prey** stops a trip once in `BEAST_GAP` turns unless worth it (`preyWorth`: the bounty's quarry, food when short);
+  a journey's first step isn't back into the room the turn before came from.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
