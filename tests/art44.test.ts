@@ -91,7 +91,8 @@ describe('version 44: works of art made with what you carry (#109)', () => {
   });
 
   it('townsfolk speak of a masterwork in their square', () => {
-    const { game, clock, c } = inSquare('art44-echo');
+    // (at v50: from v51 a masterwork needs its plan, tests/masterwork51.test.ts)
+    const { game, clock, c } = inSquare('art44-echo', 50);
     c.player.skills = { ...(c.player.skills ?? {}), craft: 4 * 64 };
     let name = '';
     for (let d = 0; d < 30 && !name; d++) {

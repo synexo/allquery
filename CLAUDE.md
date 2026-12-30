@@ -1796,6 +1796,16 @@ Read it all before changing anything. When you learn something the next session 
   to walk to only when it holds something, and said with what (`use.sight`); a known one within `USE_NEAR` is one of the
   other ways on. A new kind of site should get a use, or it is never walked to.
 
+## How the world works (generator v51: a masterwork that is rare and named)
+
+- **Gate**: `RARE_V` (systems/lore.ts); games at v51. The pack is packs/text/masterworks-v51.json.
+- A masterwork needs its plan (`masterworkPlan`) met in the work itself and a good day's hand (the quality roll
+  `RARE_ROLL` or more); without the plan a work is at most fine, and a near miss keeps the study (`art.near`). A work made
+  while all of it was in hand but without some of it says what it lacked (`art.lacked`); with the plan in hand a
+  commission is made with the material or gives way to the masterwork. Names are in the form's own style
+  (`styledName`, `art.name.<form>`): a new art form needs its name phrases. A rough or fine work says so in the square.
+  The last work done for someone is a subject (`jobSubject`, first among `workChoices`' subjects).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2131,6 +2141,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Below ground without going round: signs forgotten once a trap is dealt with, the way up kept (version 51) | `tests/below51.test.ts` | you change trap signs, or what a player below ground with nothing new is offered |
 | Names apart: neighbouring regions never nearly share a name, in new worlds only (version 51) | `tests/names51.test.ts` | you change how regions are named, or read a region's name without looking at it |
 | Landmarks with a use: news at a well, lore on standing stones, a cabin, a climb, sights offered only for what they hold (version 51) | `tests/landmarks51.test.ts` | you add a kind of site, or change when a sight is offered |
+| A masterwork that is rare and named: the plan and a good day's hand, names by form, rough and fine shown, jobs as subjects (version 51) | `tests/masterwork51.test.ts` | you change how a masterwork is made or named, or add an art form |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

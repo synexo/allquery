@@ -73,3 +73,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Landmarks have a use: news at a stone well with nobody about, old words on standing stones that tell a piece of the
   world's deep history, something left in a cabin, someone by a hermit's fire, a climb up a tower or great tree, a god at
   a shrine. A sight is offered only when it holds something for the player now, and the offer says what (part of #432).
+- A masterwork is rare and named: it needs its whole plan in the work itself and a good day's hand, a near miss keeps
+  the study and says so, and its name is in its form's own style ("The Ballad of the Heron", "Lines on the Lakeshore").
+  A rough or fine work says so in the square, and the last job done for someone is a subject for a work (part of #432).
