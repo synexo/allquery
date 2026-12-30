@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "ground-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Version 51 (#432): back off from a fight while the creature circles or is left open, without a free blow.",
+  "entries": [
+    {
+      "id": "backoff",
+      "words": [
+        "back off",
+        "back away",
+        "step back",
+        "edge away"
+      ],
+      "args": "none",
+      "help": "back off (in a fight: get clear; while it circles or is left open, it costs no blow)"
+    }
+  ]
+}

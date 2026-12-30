@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "ground-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Version 51: paraphrases for backing off from a fight.",
+  "entries": [
+    {
+      "id": "backoff",
+      "verb": "backoff",
+      "phrases": [
+        "get back from it",
+        "ease away from the fight",
+        "slip back out of reach",
+        "retreat carefully",
+        "move back out of its reach"
+      ]
+    }
+  ]
+}

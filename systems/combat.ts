@@ -330,6 +330,8 @@ function flee(c: GameContext): Line[] {
   const out: Line[] = [];
   const st = stats(c);
   for (const k of angry.slice(0, 2)) {
+    // version 51 (#432): while it circles, or is left open, you back off without a blow
+    if (c.version >= GROUND_V && calmFor(c, k)) { out.push({ t: 'dim', s: tellWord(c, 'fight.backoff', k) }); continue; }
     const r = check(c.world.S, c.player.id, 'flee:' + k.id, c.player.turn, st.reflex ?? 2, 4 + Math.floor(k.def.attack / 2));
     if (!r.ok) out.push(...creatureHits(c, k, 'as you turn to run'));
     if (c.diedNow()) return out;
@@ -679,6 +681,37 @@ function present(c: GameContext): Line[] {
 export const TELL_V = 47, OPEN_BONUS = 2;
 type Move = 'spring' | 'charge' | 'aim' | 'circle' | 'snap';
 const BIG = new Set<Move>(['spring', 'charge', 'aim']);
+/** Version 51 (#432, from #224): richer fights. The ground: a dodge where there is cover (a tree, a boulder, a doorway, a
+ * wall) leaves the creature wider open (COVER_BONUS more on the next strike). An item: something small thrown at the
+ * creature at you as it gathers for a big move spoils the move as a dodge would, and lands in the room. Backing off:
+ * while it circles, or is left open, getting clear (`back off`, or flee) costs no free blow. All of it is the player's
+ * own in-fight state (`cover`, `stance`); nothing about the creature changes (Nemesis rule 1). */
+export const GROUND_V = 51, COVER_BONUS = 1;
+type Covered = { cover?: [string, number] };
+const COVER: Record<string, string> = { woods: 'tree', forest: 'tree', canopy: 'tree', hills: 'boulder', crags: 'boulder', peak: 'boulder', scrub: 'thorn', cave: 'pillar', grotto: 'pillar', mine: 'pillar', crypt: 'pillar', tomb: 'pillar', barrow: 'pillar', vault: 'pillar', sewer: 'pillar', foundry: 'machine', derelict: 'machine', bunker: 'machine', undercity: 'wall' };
+/** The cover to hand here, in words ("the trunk of a tree"), if any. */
+export function coverHere(c: GameContext): string | null {
+  const [x, y, z] = c.pos(), rm = c.world.room(x, y, z);
+  const k = rm.settlement ? 'doorway' : rm.site && ['tower', 'cabin', 'shrine'].includes(rm.site.id) ? 'wall' : COVER[rm.biome];
+  return k ? c.world.phrases('cover.' + k)[0] ?? null : null;
+}
+/** Whether the creature at you lets you back off now: it is about to circle, or is left open. */
+function calmFor(c: GameContext, k: Creature): boolean {
+  const o = c.player.opening;
+  return (told(c, k, c.player.turn + 1) && moveOf(c, k, c.player.turn + 1) === 'circle') || (!!o && o[0] === k.id && o[1] >= c.player.turn - 1);
+}
+/** Version 51: throw something carried at the creature at you (`throw <thing> at <creature>`, for what isn't a brew made
+ * for throwing). Null when nothing here is fighting you. */
+export function throwAt(c: GameContext, o: Thing): Line[] | null {
+  if (c.version < GROUND_V) return null;
+  const k = foeAtYou(c);
+  if (!k) return null;
+  const eq = c.player.equipped;
+  if (eq?.wield === o.id || eq?.worn?.includes(o.id) || o.tags.includes('large')) return say(c.world.phrases('throw.not')[0] ?? 'That is no thing to throw.');
+  if (!c.transfer(o.id, c.invKey, c.key())) return say('The ' + o.name + ' is gone.');
+  c.player.stance = ['throw', c.player.turn];
+  return say(tellWord(c, 'throw.at', k).replace('{thing}', o.name.replace(/^(?:an?|the) /, '')));
+}
 /** The move a creature makes on a turn of a fight: from its kind and a pure draw. */
 export function moveOf(c: GameContext, k: Creature, turn: number): Move {
   const big: Move = (k.def.tags ?? []).includes('machine') ? 'aim' : k.def.behaviour === 'territorial' ? 'charge' : 'spring';
@@ -692,7 +725,15 @@ function answered(c: GameContext, k: Creature, reflex: number, another: boolean)
   if (!told(c, k, turn)) return null;
   const m = moveOf(c, k, turn), st = c.player.stance, did = st && st[1] === turn - 1 ? st[0] : '';
   if (m === 'circle') return [{ t: 'dim', s: tellWord(c, 'answer.circled', k) }];
-  if (BIG.has(m) && did === 'dodge') { c.player.opening = [k.id, turn]; return [{ t: 'text', s: tellWord(c, 'answer.dodged', k) }]; }
+  if (BIG.has(m) && did === 'dodge') {
+    c.player.opening = [k.id, turn];
+    // version 51 (#432): with cover to hand, it meets that instead, and is left wider open
+    const cv = c.version >= GROUND_V ? coverHere(c) : null;
+    if (cv) { (c.player as Covered).cover = [k.id, turn]; return [{ t: 'text', s: tellWord(c, 'answer.cover', k).replace('{cover}', cv) }]; }
+    return [{ t: 'text', s: tellWord(c, 'answer.dodged', k) }];
+  }
+  // version 51 (#432): something thrown as it gathered itself spoils the move, as a dodge would
+  if (BIG.has(m) && did === 'throw') { c.player.opening = [k.id, turn]; return [{ t: 'text', s: tellWord(c, 'answer.thrown', k) }]; }
   const sw = creatureSwing(c.world.S, k.id, c.player.id, turn, k.def, reflex, resistOf(c));
   if (!sw.hit) return [{ t: 'dim', s: (another ? 'Another ' : 'The ') + nameOf(k.def) + ' lunges, but you twist away.' }];
   let dmg = sw.dmg, how = '';
@@ -711,7 +752,9 @@ swingHooks.push((c, k) => {
   const o = c.player.opening, open = !!o && o[0] === k.id && o[1] >= c.player.turn - 1;
   const circling = told(c, k, c.player.turn + 1) && moveOf(c, k, c.player.turn + 1) === 'circle';
   if (o && open) delete c.player.opening;
-  return open || circling ? { bonus: OPEN_BONUS, lines: [{ t: 'dim', s: c.world.phrases('answer.open')[0] ?? 'You catch it open.' }] } : { bonus: 0, lines: [] };
+  const cv = (c.player as Covered).cover, wide = open && !!cv && cv[0] === k.id && cv[1] >= c.player.turn - 1;
+  if (cv) delete (c.player as Covered).cover;
+  return open || circling ? { bonus: OPEN_BONUS + (wide ? COVER_BONUS : 0), lines: [{ t: 'dim', s: c.world.phrases('answer.open')[0] ?? 'You catch it open.' }] } : { bonus: 0, lines: [] };
 });
 /** Version 47: shows what the creature at the player will do next, after the turn's blows. */
 function tellNext(c: GameContext): Line[] {
@@ -730,7 +773,10 @@ export function answerFor(c: GameContext, k: Creature): { cmd: string; note: str
   // version 51: one answer readied, the next turn is a blow struck (dodging or bracing turn after turn only wears you down)
   // (but after a brace, a big move shown is still dodged: round 30 struck back into an aimed bite and died of it)
   if (c.version >= STRIKE_BACK_V) { const l = lastVerb(c); if (l === 'dodge' || (l === 'brace' && !BIG.has(m))) return { cmd: 'attack ' + k.def.word, note: c.world.phrases(l === 'dodge' ? 'note.open' : 'note.back')[0] ?? 'strike back while you can' }; }
-  if (BIG.has(m)) return { cmd: 'dodge', note: (c.world.phrases('note.dodge')[0] ?? 'it is about to {move}').replace('{move}', m) };
+  const cv = c.version >= GROUND_V ? coverHere(c) : null;
+  if (BIG.has(m)) return { cmd: 'dodge', note: (c.world.phrases(cv ? 'note.cover' : 'note.dodge')[0] ?? 'it is about to {move}').replace('{move}', m).replace('{cover}', cv ?? '') };
+  // version 51 (#432): badly hurt, while it circles, you can get clear without a blow
+  if (m === 'circle' && c.version >= GROUND_V && c.player.body && c.player.body.hp * 3 <= limits(c).hp) return { cmd: 'back off', note: c.world.phrases('note.backoff')[0] ?? 'it is circling: you can get clear without a blow' };
   if (m === 'circle') return { cmd: 'attack ' + k.def.word, note: c.world.phrases('note.open')[0] ?? 'it has left itself open' };
   if (c.player.body && c.player.body.hp * 3 <= limits(c).hp) return { cmd: 'brace', note: c.world.phrases('note.brace')[0] ?? 'it is coming in close' };
   return null;
@@ -750,6 +796,7 @@ export const combatSystem: System = {
     use: (c, i) => useAbility(c, i),
     flee: (c) => flee(c),
     dodge: (c) => ready(c, 'dodge'),
+    backoff: (c) => (foeAtYou(c) ? flee(c) : say(c.world.phrases('nothing.near')[0] ?? 'Nothing here is fighting you.')),
     brace: (c) => ready(c, 'brace'),
   },
   tick: (c) => { const out = tick(c); return [...out, ...tellNext(c)]; },

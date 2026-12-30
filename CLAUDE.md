@@ -1826,6 +1826,18 @@ Read it all before changing anything. When you learn something the next session 
   (`paid` prop) and unloading says what the run made. A run clearing `RUN_MIN` and a crate's best buyer are other ways on
   (`poolHooks`); unloading where the town takes it is an earn hook.
 
+## How the world works (generator v51: richer fights)
+
+- **Gate**: `GROUND_V` (systems/combat.ts); games at v51. Packs: packs/text/ground-v51.json, the `backoff` verb and its
+  paraphrases.
+- **The ground**: `coverHere` (by biome, a town's doorway, a tower's or cabin's wall) turns a dodge of a big move into
+  cover (`answer.cover`), and the next strike gets `COVER_BONUS` more; the dodge offer names the cover. A new biome a
+  fight can happen in should get a `COVER` entry if it has cover.
+- **An item**: `throw <thing> at <creature>` (not a brew made for throwing, handled first in alchemy.ts) at the creature
+  at you sets the stance `throw`, which meets a big move as a dodge does; the thing lands in the room.
+- **Backing off**: while it is about to circle or is left open, a flight (`back off` or flee) costs no free blow; badly
+  hurt, the offer while it circles is `back off`. All in-fight state on the player (Nemesis rule 1).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2164,6 +2176,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A masterwork that is rare and named: the plan and a good day's hand, names by form, rough and fine shown, jobs as subjects (version 51) | `tests/masterwork51.test.ts` | you change how a masterwork is made or named, or add an art form |
 | A trade in the field: ply out of town, jobs that teach their skill, ranks as trials with a named master, pay by rank (version 51) | `tests/field51.test.ts` | you change how a trade is practised or ranked, or add a type of need |
 | Wealth as trade: where a crate sells and for how much more, what a run made, runs and buyers offered (version 51) | `tests/runs51.test.ts` | you change freight, or what a town pays for a good |
+| Richer fights: cover for a dodge, a thing thrown to spoil a big move, backing off without a blow (version 51) | `tests/ground51.test.ts` | you change how a fight's moves are answered, or add a biome a fight can happen in |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

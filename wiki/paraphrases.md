@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 213 entries. [All kinds](README.md).
+Kind `paraphrases`: 214 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -39,6 +39,7 @@ Kind `paraphrases`: 213 entries. [All kinds](README.md).
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
 | `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
 | `packs/paraphrases/v51-field.json` | v51 | 1 | Version 51: paraphrases for practising a trade in the field. |
+| `packs/paraphrases/v51-ground.json` | v51 | 1 | Version 51: paraphrases for backing off from a fight. |
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
@@ -85,6 +86,7 @@ Kind `paraphrases`: 213 entries. [All kinds](README.md).
 | [attack](paraphrases.md#attack) |  | v4 |
 | [audience](paraphrases.md#audience) |  | v44 |
 | [augment](paraphrases.md#augment) |  | v5 |
+| [backoff](paraphrases.md#backoff) |  | v51 |
 | [boast](paraphrases.md#boast) |  | v47 |
 | [body](paraphrases.md#body) |  | v5 |
 | [borrow](paraphrases.md#borrow) |  | v6 |
@@ -434,6 +436,15 @@ Since v5. Pack **core** (`packs/paraphrases/v5-changes.json`).
 
 - **verb**: [augment](verbs.md#augment)
 - **phrases**: fit me with a cyber arm, i want optic implants, get the lingo chip installed, put dermal plating in me, augment my legs
+
+<a id="backoff"></a>
+
+### backoff
+
+Since v51. Pack **ground-v51** (`packs/paraphrases/v51-ground.json`).
+
+- **verb**: [backoff](verbs.md#backoff)
+- **phrases**: get back from it, ease away from the fight, slip back out of reach, retreat carefully, move back out of its reach
 
 <a id="boast"></a>
 
