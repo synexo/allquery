@@ -150,7 +150,7 @@ describe('rumours, art, feasts and titles', () => {
     const s = town(game);
     at(game, s.x, s.y);
     expect(play(game, ['compose a song about the long road']).join('\n')).toContain('You make a song about the long road');
-    expect(play(game, ['look']).join('\n')).toContain('You made a song here about the long road');
+    expect(play(game, ['look']).join('\n')).toMatch(/You made an? (?:(?:rough|fine) )?song here about the long road/);
     play(game, ['deface song']);
     expect(play(game, ['look']).join('\n')).toContain('Someone has spoiled a song here');
     const c = ctxOf(game);

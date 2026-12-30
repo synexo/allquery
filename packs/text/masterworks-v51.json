@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (#432, from #318): a masterwork is rare and named in its form's own style.",
+  "entries": [
+    { "id": "art.near", "options": ["You had everything a masterwork needs, but your hand was not quite there today. Keep your study and try again another day."] },
+    { "id": "art.lacked", "options": ["You have all a masterwork wants, but this work was made without {left}. A masterwork needs all of it in the work itself."] },
+    { "id": "art.name.mural", "options": ["The Wall of {about}", "{about}, Painted Large"] },
+    { "id": "art.name.song", "options": ["The Song of {about}", "{about}, Sung"] },
+    { "id": "art.name.ballad", "options": ["The Ballad of {about}", "A Ballad for {about}"] },
+    { "id": "art.name.hymn", "options": ["A Hymn for {about}", "The Praise of {about}"] },
+    { "id": "art.name.poem", "options": ["Lines on {about}", "Verses for {about}"] },
+    { "id": "art.name.play", "options": ["The Tale of {about}", "{about}, in Three Acts"] },
+    { "id": "art.name.painting", "options": ["A View of {about}", "{about} in Morning Light"] },
+    { "id": "art.name.statue", "options": ["The Figure of {about}", "{about}, Standing"] },
+    { "id": "art.name.mosaic", "options": ["The {about} Mosaic", "{about} in a Thousand Pieces"] },
+    { "id": "art.name.carving", "options": ["The {about} Carving", "{about}, Cut Deep"] },
+    { "id": "art.name.mask", "options": ["The Mask of {about}", "The Face of {about}"] },
+    { "id": "art.name.weaving", "options": ["The {about} Hanging", "{about}, Woven"] },
+    { "id": "art.name.garland", "options": ["The {about} Garland", "A Crown for {about}"] }
+  ]
+}

@@ -31,7 +31,7 @@ import type { CultureDef } from '../engine/society.js';
 import type { Art4 } from '../engine/art/scene.js';
 import { loreHooks, LORE_YEAR } from '../engine/lore.js';
 import { v5 } from '../engine/powerplay.js';
-import { recordDeed, rumoursAt } from '../engine/rumours.js';
+import { deedsOf, recordDeed, rumoursAt } from '../engine/rumours.js';
 import { barrierHere, fameHere, practise, recognised } from './identity.js';
 import { like } from '../engine/opinion.js';
 import { rulerNow, toppled } from './throne.js';
@@ -280,8 +280,10 @@ function present(c: GameContext): Line[] {
     const made = madeWorks(c, h.rm.key);
     // version 44: what a work was made with ("a mosaic set with a shell")
     const of = (m: Work) => (c.version >= WORKS_V && m.made ? ' ' + m.made : '');
+    // version 51 (#432): a rough or a fine work shows it ("a rough mural", "a fine ballad")
+    const kindOf = (m: Work) => (c.version >= RARE_V && !m.name && m.quality !== undefined && m.quality !== 1 ? (m.quality === 2 ? 'fine ' : 'rough ') : '') + m.form;
     // version 35: masterworks stay on show; other works, the newest two
-    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : spoiled(c, h.rm.key, m) ? (m.by === c.player.id ? 'The weather has spoiled the ' + m.form + ' you made here about ' + m.about + '.' : 'The weather has spoiled ' + c.nameOfPlayer(m.by) + '\'s ' + m.form + ' here.') : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made ' + an(m.form + of(m)) + ' here about ' + m.about + '.') });
+    for (const m of [...made.filter((w) => w.name).slice(-3), ...made.filter((w) => !w.name).slice(-2)]) out.push({ t: 'dim', s: defaced(c, h.rm.key, m.id) ? 'Someone has spoiled a ' + m.form + ' here.' : spoiled(c, h.rm.key, m) ? (m.by === c.player.id ? 'The weather has spoiled the ' + m.form + ' you made here about ' + m.about + '.' : 'The weather has spoiled ' + c.nameOfPlayer(m.by) + '\'s ' + m.form + ' here.') : (c.version >= 38 && m.by === c.player.id ? (m.name ? 'Your masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : 'You made ' + an(kindOf(m) + of(m)) + ' here about ' + m.about + '.') : m.name ? cap(c.nameOfPlayer(m.by)) + '\'s masterwork stands here: ' + an(m.form + of(m)) + ' about ' + m.about + ', which people call ' + m.name + '.' : cap(c.nameOfPlayer(m.by)) + ' made ' + an(kindOf(m) + of(m)) + ' here about ' + m.about + '.') });
     for (const f of feastsAt(c, h.rx, h.ry)) if (f.day === today(c) % LORE_YEAR) out.push({ t: 'event', s: 'Today is ' + f.name + '. ' + f.rite });
   }
   return out;
@@ -421,6 +423,9 @@ export function workChoices(c: GameContext): string[] {
   const left = formsLeft(c, rm.key), n = (c.player.tally?.art ?? 0) + (c.player.tally?.masterwork ?? 0);
   const season = seasonOfDay(c.registry, today(c), c.version)?.word, a = c.actorHere();
   const subjects = [rm.settlement.name, ...(season ? ['the ' + season + ' in ' + rm.settlement.name] : []), ...(a ? [a.name] : [])];
+  // version 51 (#432): the last work done for someone is a subject too ("the rescue of Riatan")
+  const job = c.version >= RARE_V ? jobSubject(c) : null;
+  if (job) subjects.unshift(job);
   const out: string[] = [];
   const add = (f: ArtFormDef, t?: Thing) => { if (out.length < CHOICES_ART) out.push('compose ' + an(f.word) + ' about ' + subjects[(n + out.length) % subjects.length]! + (t ? ' with ' + call(c, t) : '')); };
   // one made with something carried, then plain forms, going round from the last made
@@ -513,10 +518,20 @@ function compose(c: GameContext, i: Intent): Line[] {
   const study = c.version >= STUDY_V ? studyOf(c, chk.text) : -1;
   const q0 = q35 ? qualityOf(c.world.S, h.rm.key + ':' + key, level, (stuff ? MATERIAL_BONUS : 0) + (study >= 0 ? STUDY_BONUS : 0)) : undefined;
   // version 47 (#261): a masterwork is a project you can see coming: with all its plan holds, it is sure
+  // (version 51: whether all a masterwork wants was in hand, before this work used any of it)
+  const hadAll = c.version >= RARE_V && masterworkPlan(c).every((n) => n.met);
   const planned = c.version >= PLAN_V && q0 !== undefined && q0 < 3 && masterworkPlan(c, { stuff: !!stuff, study: study >= 0 }).every((n) => n.met);
-  const q = planned ? 3 : q0;
-  if (study >= 0) studies(c).splice(study, 1);
-  const name = q === 3 ? (nameChk?.ok ? nameChk.text : 'The ' + cap(chk.text.replace(/^(the|a|an)\s+/i, ''))) : undefined;
+  let q = planned ? 3 : q0, near = false;
+  // version 51 (#432): a masterwork is rare: only with the plan met and a good day's hand (the roll); else at most fine
+  if (c.version >= RARE_V && q0 !== undefined) {
+    const all = masterworkPlan(c, { stuff: !!stuff, study: study >= 0 }).every((n) => n.met);
+    const good = int(stream(c.world.S, 'quality', h.rm.key + ':' + key, 'roll'), 0, 5) >= RARE_ROLL;
+    q = all && good ? 3 : Math.min(q0, 2) as typeof q0;
+    near = all && !good;
+  }
+  // (a study is kept when the day's hand let a planned masterwork down: the next try needs only a new day)
+  if (study >= 0 && !near) studies(c).splice(study, 1);
+  const name = q === 3 ? (nameChk?.ok ? nameChk.text : c.version >= RARE_V ? styledName(c, form, chk.text, h.rm.key + ':' + key) : 'The ' + cap(chk.text.replace(/^(the|a|an)\s+/i, ''))) : undefined;
   // the thing goes into the work (it is moved, never destroyed: conservation holds)
   const what = stuff ? (stuff.mass ? 'some ' : '') + stuff.name.replace(/^(the|a|an) /i, '') : undefined;
   if (stuff) c.transfer(stuff.id, c.invKey, 'works:' + h.rm.key + ':' + key);
@@ -544,10 +559,16 @@ function compose(c: GameContext, i: Intent): Line[] {
   // version 47 (#261): a work about someone here pleases its sitter (once each), and the plan is said in place of a hint
   const sat = c.version >= PLAN_V ? sitter(c, chk.text) : [];
   const plan: Line[] = c.version >= PLAN_V && !(c.player.tally?.masterwork ?? 0) ? [{ t: 'dim', s: planWords(c) }] : [];
+  // version 51 (#432): all of it in hand, but not all of it in this work: say what this one lacked
+  if (c.version >= RARE_V && plan.length && !near && hadAll) {
+    const lacked = masterworkPlan(c, { stuff: !!stuff, study: study >= 0 }).filter((p) => !p.met);
+    if (lacked.length) plan.splice(0, 1, { t: 'dim', s: artPhrase(c, 'art.lacked', { left: list(lacked.map((p) => p.word)) }) });
+  }
   if (w44) {
     if (level < MASTER_SKILL) better.push({ t: 'dim', s: artPhrase(c, 'art.hand', { level: String(level), need: String(MASTER_SKILL) }) });
     if (!stuff) { const G = artForms(c).find((f) => f.word === form && (f.kinds?.length || f.tags?.length)); if (G) better.push({ t: 'dim', s: artPhrase(c, 'art.stuff', { form: G.word, things: suitWords(G) }) }); }
   }
+  if (near) better.unshift({ t: 'dim', s: artPhrase(c, 'art.near', {}) });
   return [{ t: 'event', s: (w44 ? 'You make ' + an(whole) : 'You make a ' + form + ' about ' + chk.text) + '. ' + (q === 2 ? 'It is fine work, and people stop to take it in.' : q === 1 ? 'People stop to take it in.' : 'It is rough, but people are kind about it.') },
     ...(rose ? [{ t: 'dim' as const, s: 'Your hands are getting surer.' }] : []), ...(c.version >= PLAN_V ? sat : []), ...better.slice(0, 1), ...plan,
     ...journalAdd(c, 'art', 'Made a ' + (q === 2 ? 'fine ' : '') + form + ' about ' + chk.text + '.')];
@@ -596,7 +617,13 @@ readyHooks.push((c) => {
   if (!com) return c.version >= STUDY_V ? toCommission(c) : null;
   // version 47 (#260): a study kept is worked up into the work asked for (any subject meets a commission)
   const st = c.version >= STUDY_V ? studies(c)[studies(c).length - 1] : undefined, about = st?.about ?? com.about;
-  const cmd = 'compose ' + an(com.form) + ' about ' + about;
+  // version 51 (#432): with all a masterwork wants in hand, the commission is made with it, or gives way to the masterwork
+  let cmd = 'compose ' + an(com.form) + ' about ' + about;
+  if (c.version >= RARE_V && masterworkPlan(c).every((n) => n.met)) {
+    const F = artForms(c).find((f) => f.word === com.form), t = F && (F.kinds?.length || F.tags?.length) ? materialFor(c, F) : undefined;
+    if (!t) return null;
+    cmd += ' with ' + call(c, t);
+  }
   return { cmd, keep: true, say: artPhrase(c, 'art.commission', { town: com.town, coin: money(com.coin, com.cur), form: an(com.form), about }) + ' You could try: ' + cmd + '.' };
 });
 
@@ -711,6 +738,29 @@ export function masterworkPlan(c: GameContext, made?: { stuff: boolean; study: b
     { id: 'study', word: 'a field study of its subject', met: study },
     { id: 'fame', word: 'a town that knows your name (' + Math.min(fame, PLAN_FAME) + ' of ' + PLAN_FAME + ' good deeds heard of here)', met: fame >= PLAN_FAME },
   ];
+}
+/** Version 51 (#432): a masterwork is rare and named. With every part of its plan met, a work is a masterwork only on a
+ * good day's hand (its quality roll RARE_ROLL or more, five days in six); without the plan it is at most fine. Its name
+ * is in its form's own style (`art.name.<form>`), drawn by the work. */
+export const RARE_V = 51, RARE_ROLL = 1;
+export function styledName(c: GameContext, form: string, about: string, key: string): string {
+  const opts = c.registry.get<{ id: string; options: string[] } & import('../engine/packs.js').Entry>('phrases', 'art.name.' + form)?.options;
+  const small = new Set(['of', 'in', 'near', 'the', 'a', 'an', 'and', 'on', 'at', 'to', 'by', 'for']);
+  const subj = about.replace(/^(the|a|an)\s+/i, '').split(' ').map((w, i) => (i && small.has(w) ? w : cap(w))).join(' ');
+  if (!opts?.length) return 'The ' + subj;
+  return opts[int(stream(c.world.S, 'quality', key, 'name'), 0, opts.length - 1)]!.split('{about}').join(subj);
+}
+/** Version 51 (#432): what the last work the player did for someone could be a work about. */
+const JOB_SUBJECT: Record<string, string> = { 'find-lost': 'the finding of {who}', rescue: 'the rescue of {who}', 'rescue-quiet': 'the rescue of {who}', 'rescue-ransom': 'the ransom of {who}', escort: 'the journey of {who}', 'keep-watch': "the watch at {who}'s house", 'look-watched': "the watch at {who}'s house", judge: "{who}'s quarrel", 'terms-talked': "{who}'s bargain", 'terms-bought': "{who}'s bargain" };
+export function jobSubject(c: GameContext): string | null {
+  const ds = deedsOf(c);
+  for (let i = ds.length - 1; i >= 0; i--) {
+    const d = ds[i]!;
+    if (d.by !== c.player.id || d.act !== 'finish-need' || !d.what) continue;
+    const who = d.what.split(/[ ,]/)[0]!;
+    return (JOB_SUBJECT[d.form ?? ''] ?? "{who}'s trouble").split('{who}').join(who);
+  }
+  return null;
 }
 /** The plan in one sentence: what a masterwork needs, and what is still missing. */
 export function planWords(c: GameContext): string {

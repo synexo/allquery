@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1412 entries. [All kinds](README.md).
+Kind `phrases`: 1427 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -80,6 +80,7 @@ Kind `phrases`: 1412 entries. [All kinds](README.md).
 | `packs/text/looks-v23.json` | v23 | 6 | The first reflection, version 23: a mirror lies where a newcomer wakes, the choice of how they look is offered until they make it, and they are warned before it is settled for good. |
 | `packs/text/loops-v51.json` | v51 | 4 | Version 51, loops (\#299): someone here with a need you haven't heard yet ({who}) is talked to before other things ({cmd}). Seeking power with a rank held in {realm}, work outside it is said but not tapped (\#341). At the top rank of a realm ({realm}) that chooses its ruler, the next choosing is said with how far off it is ({days}). |
 | `packs/text/masterwork-v47.json` | v47 | 4 | Version 47 (round 27, \#261): the masterwork as a project you can see coming ({have} parts in hand, {all} parts, {left} what is still missing, {form} a work, {about} its subject, {who} the one it shows). |
+| `packs/text/masterworks-v51.json` | v51 | 15 | Version 51 (\#432, from \#318): a masterwork is rare and named in its form's own style. |
 | `packs/text/match-v50.json` | v50 | 2 | Version 50 (\#346): a need stated a moment ago that has since passed ({who}), and something offered for a fetch or a repair that has the right tags but won't do (coin, a tool kept for use, food for a repair) ({who} the one who asked, {thing} what was offered). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
 | `packs/text/menu-v48.json` | v48 | 41 | Version 48 (playtest issue \#219): a few words on what each step offered beside the first is for ({place}: where a step leads; menu.at.\<kind\>: what kind of place a journey goes to, by the start of its aim: quest, set, lm, dg). |
@@ -260,6 +261,21 @@ Kind `phrases`: 1412 entries. [All kinds](README.md).
 | [art.echo.2](phrases.md#art-echo-2) |  | v44 |
 | [art.echo.3](phrases.md#art-echo-3) |  | v44 |
 | [art.hand](phrases.md#art-hand) |  | v44 |
+| [art.lacked](phrases.md#art-lacked) |  | v51 |
+| [art.name.ballad](phrases.md#art-name-ballad) |  | v51 |
+| [art.name.carving](phrases.md#art-name-carving) |  | v51 |
+| [art.name.garland](phrases.md#art-name-garland) |  | v51 |
+| [art.name.hymn](phrases.md#art-name-hymn) |  | v51 |
+| [art.name.mask](phrases.md#art-name-mask) |  | v51 |
+| [art.name.mosaic](phrases.md#art-name-mosaic) |  | v51 |
+| [art.name.mural](phrases.md#art-name-mural) |  | v51 |
+| [art.name.painting](phrases.md#art-name-painting) |  | v51 |
+| [art.name.play](phrases.md#art-name-play) |  | v51 |
+| [art.name.poem](phrases.md#art-name-poem) |  | v51 |
+| [art.name.song](phrases.md#art-name-song) |  | v51 |
+| [art.name.statue](phrases.md#art-name-statue) |  | v51 |
+| [art.name.weaving](phrases.md#art-name-weaving) |  | v51 |
+| [art.near](phrases.md#art-near) |  | v51 |
 | [art.needs](phrases.md#art-needs) |  | v44 |
 | [art.paid](phrases.md#art-paid) |  | v47 |
 | [art.room](phrases.md#art-room) |  | v46 |
@@ -2477,6 +2493,126 @@ Since v44. Pack **core** (`packs/text/art-v44.json`).
 Since v44. Pack **core** (`packs/text/art-v44.json`).
 
 - **options**: A surer hand would make finer work: your craft is {level}, and a masterwork asks {need}.
+
+<a id="art-lacked"></a>
+
+### art.lacked
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: You have all a masterwork wants, but this work was made without {left}. A masterwork needs all of it in the work itself.
+
+<a id="art-name-ballad"></a>
+
+### art.name.ballad
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The Ballad of {about}, A Ballad for {about}
+
+<a id="art-name-carving"></a>
+
+### art.name.carving
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The {about} Carving, {about}, Cut Deep
+
+<a id="art-name-garland"></a>
+
+### art.name.garland
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The {about} Garland, A Crown for {about}
+
+<a id="art-name-hymn"></a>
+
+### art.name.hymn
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: A Hymn for {about}, The Praise of {about}
+
+<a id="art-name-mask"></a>
+
+### art.name.mask
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The Mask of {about}, The Face of {about}
+
+<a id="art-name-mosaic"></a>
+
+### art.name.mosaic
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The {about} Mosaic, {about} in a Thousand Pieces
+
+<a id="art-name-mural"></a>
+
+### art.name.mural
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The Wall of {about}, {about}, Painted Large
+
+<a id="art-name-painting"></a>
+
+### art.name.painting
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: A View of {about}, {about} in Morning Light
+
+<a id="art-name-play"></a>
+
+### art.name.play
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The Tale of {about}, {about}, in Three Acts
+
+<a id="art-name-poem"></a>
+
+### art.name.poem
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: Lines on {about}, Verses for {about}
+
+<a id="art-name-song"></a>
+
+### art.name.song
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The Song of {about}, {about}, Sung
+
+<a id="art-name-statue"></a>
+
+### art.name.statue
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The Figure of {about}, {about}, Standing
+
+<a id="art-name-weaving"></a>
+
+### art.name.weaving
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: The {about} Hanging, {about}, Woven
+
+<a id="art-near"></a>
+
+### art.near
+
+Since v51. Pack **core** (`packs/text/masterworks-v51.json`).
+
+- **options**: You had everything a masterwork needs, but your hand was not quite there today. Keep your study and try again another day.
 
 <a id="art-needs"></a>
 

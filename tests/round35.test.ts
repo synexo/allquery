@@ -178,7 +178,8 @@ describe('version 35: destinies made possible', () => {
   });
 
   it('a masterwork made in a town square has a name, stays on show and is talked about', () => {
-    const { game, clock, C } = withPerson();
+    // (at v50: from v51 a masterwork needs its plan, tests/masterwork51.test.ts)
+    const { game, clock, C } = withPerson('allquery-1', 50);
     C.player.skills = { ...(C.player.skills ?? {}), craft: 4 * 49 };
     let got = '';
     for (let d = 0; d < 30 && !got; d++) {
