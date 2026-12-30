@@ -1806,6 +1806,18 @@ Read it all before changing anything. When you learn something the next session 
   (`styledName`, `art.name.<form>`): a new art form needs its name phrases. A rough or fine work says so in the square.
   The last work done for someone is a subject (`jobSubject`, first among `workChoices`' subjects).
 
+## How the world works (generator v51: a trade in the field)
+
+- **Gates**: `FIELD_V` (systems/field.ts), `JOB_PRACTICE_V` (systems/quests.ts), `TRIAL_V` (systems/honours.ts), `BED_V`
+  (systems/survival.ts); games at v51. The packs are packs/text/field-v51.json, the `ply` verb and its paraphrases.
+- `ply` practises the trade (`fieldTrade`: the one the skill destiny keeps, else the most ranked) out of town, once a day
+  in each region, for `FIELD_PTS` and a little fatigue; out of town it is one of the other ways on. A new skill a trade
+  can be in should get a `field.<skill>` phrase.
+- A job is practice in the skill it tests (`JOB_SKILL` by need type, `JOB_PRACTICE` points). A new type of need needs an entry.
+- A rank in a trade is a trial: the one worked for sets it (`trade.trial`), and work in that skill another day judges it
+  (`TRIAL_PASS` on the `trial` stream); the rank names who granted it in the journal. The wage follows the rank held,
+  `RANK_EXTRA` more from journeyman on. Tired at your own house, its bed is a danger offer (it outranks a job's way out).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2142,6 +2154,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Names apart: neighbouring regions never nearly share a name, in new worlds only (version 51) | `tests/names51.test.ts` | you change how regions are named, or read a region's name without looking at it |
 | Landmarks with a use: news at a well, lore on standing stones, a cabin, a climb, sights offered only for what they hold (version 51) | `tests/landmarks51.test.ts` | you add a kind of site, or change when a sight is offered |
 | A masterwork that is rare and named: the plan and a good day's hand, names by form, rough and fine shown, jobs as subjects (version 51) | `tests/masterwork51.test.ts` | you change how a masterwork is made or named, or add an art form |
+| A trade in the field: ply out of town, jobs that teach their skill, ranks as trials with a named master, pay by rank (version 51) | `tests/field51.test.ts` | you change how a trade is practised or ranked, or add a type of need |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

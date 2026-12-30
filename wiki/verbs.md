@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 213 entries. [All kinds](README.md).
+Kind `verbs`: 214 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -40,6 +40,7 @@ Kind `verbs`: 213 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v5-people.json` | v5 | 12 | Verbs of people (version 5): names and disguises, tongues, companions and pets, and thrones. |
 | `packs/grammar/verbs-v5.json` | v5 | 11 | Verbs of generator version 5: spells, study, hacking, portals, wishes, the gods and conversion. |
 | `packs/grammar/verbs-v51-canvass.json` | v51 | 1 | Version 51 (docs/tap-curator.md): someone whose name is before a choosing may canvass in the square of a town of that realm, once a town; each adds to their name at the count. |
+| `packs/grammar/verbs-v51-field.json` | v51 | 1 | Version 51 (\#432): practise your trade out in the country, once a day in each region. |
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
@@ -203,6 +204,7 @@ Kind `verbs`: 213 entries. [All kinds](README.md).
 | [petition](verbs.md#petition) |  | v7 |
 | [plant](verbs.md#plant) |  | v5 |
 | [pledge](verbs.md#pledge) |  | v47 |
+| [ply](verbs.md#ply) |  | v51 |
 | [post](verbs.md#post) |  | v7 |
 | [power](verbs.md#power) |  | v6 |
 | [pray](verbs.md#pray) |  | v5 |
@@ -1857,6 +1859,18 @@ Since v47. Pack **power** (`packs/grammar/verbs-v47-pledge.json`).
 - **help**: pledge (at court, with your name before a choosing: give coin to the realm's people, and your name carries further at the count)
 
 **Named by**: [pledge (paraphrases)](paraphrases.md#pledge)
+
+<a id="ply"></a>
+
+### ply
+
+Since v51. Pack **field-v51** (`packs/grammar/verbs-v51-field.json`).
+
+- **words**: ply, ply my trade, practise my trade, practice my trade, work my trade, hone my skill
+- **args**: none
+- **help**: ply (out in the country: practise your trade alone, once a day in each region)
+
+**Named by**: [ply (paraphrases)](paraphrases.md#ply)
 
 <a id="post"></a>
 

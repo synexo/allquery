@@ -407,9 +407,15 @@ function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line
   if (c.version >= FORM_V) { const f = DEED_FORMS[q.type]; recordDeed(c, 'finish-need', f?.who ? q.who ?? q.actorName : q.actorName, undefined, how?.form ?? f?.form ?? 'help'); }
   else recordDeed(c, 'finish-need', q.actorName);
   out.push(...courtLine(c));
+  // version 51 (#432): a job is practice in the skill it tests
+  const sk = c.version >= JOB_PRACTICE_V ? JOB_SKILL[q.type] : undefined;
+  if (sk) { const rose = practise(c.registry, c.player, sk, JOB_PRACTICE); if (rose) out.push({ t: 'dim', s: phraseOf(c, 'job.practice', { skill: c.registry.get<{ word: string } & import('../engine/packs.js').Entry>('skills', sk)?.word ?? sk, level: String(rose) }) }); }
   out.push(...journalAdd(c, 'quest', 'Helped ' + q.actorName + ' with ' + jobWord(c, q, N) + '.'));
   return out;
 }
+/** Version 51 (#432, from #315): the skill each kind of job tests, practised by doing it (JOB_PRACTICE points). */
+export const JOB_PRACTICE_V = 51, JOB_PRACTICE = 2;
+export const JOB_SKILL: Record<string, string> = { 'lost-person': 'survival', 'lost-animal': 'survival', escort: 'survival', deliver: 'survival', fetch: 'survival', rescue: 'stealth', smuggle: 'stealth', recover: 'perception', retrieve: 'perception', investigate: 'perception', guard: 'perception', repair: 'craft', cure: 'healing', negotiate: 'trade', cull: 'melee' };
 
 /** What a person says about their need when you talk to them (called by talk). */
 export function questTalk(c: GameContext, a: Actor): Line[] {

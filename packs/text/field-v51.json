@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "core",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51 (#432, from #315): a trade practised in the field, and each rank a trial with a named master.",
+  "entries": [
+    {
+      "id": "field.none",
+      "options": [
+        "You have no trade to practise yet. A day's work in a town would give you one."
+      ]
+    },
+    {
+      "id": "field.town",
+      "options": [
+        "Here in town a day's work does more for your {trade}. Out in the country you could practise it alone."
+      ]
+    },
+    {
+      "id": "field.below",
+      "options": [
+        "There is no room to practise your trade down here."
+      ]
+    },
+    {
+      "id": "field.dark",
+      "options": [
+        "It is too dark to practise anything. Wait for the light."
+      ]
+    },
+    {
+      "id": "field.done",
+      "options": [
+        "You have practised your {trade} in this country today already. Try another place, or tomorrow."
+      ]
+    },
+    {
+      "id": "field.any",
+      "options": [
+        "You spend an hour at your {trade}, alone, with what the country gives you."
+      ]
+    },
+    {
+      "id": "field.survival",
+      "options": [
+        "You read the ground for tracks, set a few snares and learn how the land lies."
+      ]
+    },
+    {
+      "id": "field.craft",
+      "options": [
+        "You mend a strap, whittle a peg from deadwood and work a knot until it holds."
+      ]
+    },
+    {
+      "id": "field.trade",
+      "options": [
+        "You tally what you carry and work out what each thing would fetch, and from whom."
+      ]
+    },
+    {
+      "id": "field.melee",
+      "options": [
+        "You drill with your weapon against a tree until your arms ache."
+      ]
+    },
+    {
+      "id": "field.ranged",
+      "options": [
+        "You loose shot after shot at a mark on a stump, and gather them up again."
+      ]
+    },
+    {
+      "id": "field.healing",
+      "options": [
+        "You gather herbs, and practise binding a wound on your own arm."
+      ]
+    },
+    {
+      "id": "field.perception",
+      "options": [
+        "You sit very still and learn the sounds of the place, one by one."
+      ]
+    },
+    {
+      "id": "field.stealth",
+      "options": [
+        "You practise moving through the brush without a sound."
+      ]
+    },
+    {
+      "id": "field.locks",
+      "options": [
+        "You work at an old lock you carry until it gives, then lock it again."
+      ]
+    },
+    {
+      "id": "field.lore",
+      "options": [
+        "You go over what you know of this country, stone by stone and name by name."
+      ]
+    },
+    {
+      "id": "field.hacking",
+      "options": [
+        "You take apart a scrap of old circuitry and put it back together."
+      ]
+    },
+    {
+      "id": "field.power",
+      "options": [
+        "You sit with the land's quiet power and let it settle in you."
+      ]
+    },
+    {
+      "id": "field.rose",
+      "options": [
+        "Your {trade} is surer for it: it is {level} now."
+      ]
+    },
+    {
+      "id": "field.practice",
+      "options": [
+        "Your {trade} is {level}. Practice like this adds up."
+      ]
+    },
+    {
+      "id": "field.offer",
+      "options": [
+        "You could practise your {trade} out here."
+      ]
+    },
+    {
+      "id": "menu.ply",
+      "options": [
+        "practice in your trade"
+      ]
+    },
+    {
+      "id": "trade.trial",
+      "options": [
+        "{name} watches your work closely. \"That is nearly {title}'s work in {skill}. Work for me again another day, and if it holds, I'll call you {title}.\""
+      ]
+    },
+    {
+      "id": "trade.trial.again",
+      "options": [
+        "{name} looks your work over. \"Not yet {title}'s work. Come back another day and show me again.\""
+      ]
+    },
+    {
+      "id": "job.practice",
+      "options": [
+        "The work has taught you something: your {skill} is {level} now."
+      ]
+    },
+    {
+      "id": "house.bed",
+      "options": [
+        "You are tired, and your own bed is here. You could try: sleep."
+      ]
+    }
+  ]
+}

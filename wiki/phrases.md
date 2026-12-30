@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1427 entries. [All kinds](README.md).
+Kind `phrases`: 1453 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -46,6 +46,7 @@ Kind `phrases`: 1427 entries. [All kinds](README.md).
 | `packs/text/family-v50.json` | v50 | 4 | A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding). |
 | `packs/text/feared-v47.json` | v47 | 1 | Version 47 (\#218): below ground, turned back by something ahead that would likely kill you. |
 | `packs/text/feed-v44.json` | v44 | 2 | Version 44: hunger advice that feeds. hunger.lying: food lying where the player stands ({hungry}, {it}, {cmd}). hunger.gather: country here still to gather in ({hungry}). |
+| `packs/text/field-v51.json` | v51 | 26 | Version 51 (\#432, from \#315): a trade practised in the field, and each rank a trial with a named master. |
 | `packs/text/fight-v27.json` | v27 | 5 | Version 27: how a creature is after a blow that didn't kill it ({it} is the creature, 'The deer'), and which way ({dir}) a wary creature bolts when struck at, so a fight can be followed and a chase taken up; and the way for someone you escort ({who}) to the place they are going ({place}). |
 | `packs/text/fight-v34.json` | v34 | 1 | Version 34 (review round 10): a fight about as likely to go either way is offered too, and says so. |
 | `packs/text/fines-v44.json` | v44 | 3 | Version 44: the town's laws warn before they fine. law.curfew.warn: the first time after dark without a light in a curfew town. law.weapon.slung: a weapon slung on coming into a town that wants blades sheathed ({it}). law.weapon.drawn: taken in hand again on leaving. |
@@ -999,6 +1000,27 @@ Kind `phrases`: 1427 entries. [All kinds](README.md).
 | [empty.way.side](phrases.md#empty-way-side) |  | v50 |
 | [fame.greet](phrases.md#fame-greet) |  | v47 |
 | [fame.price](phrases.md#fame-price) |  | v47 |
+| [field.any](phrases.md#field-any) |  | v51 |
+| [field.below](phrases.md#field-below) |  | v51 |
+| [field.craft](phrases.md#field-craft) |  | v51 |
+| [field.dark](phrases.md#field-dark) |  | v51 |
+| [field.done](phrases.md#field-done) |  | v51 |
+| [field.hacking](phrases.md#field-hacking) |  | v51 |
+| [field.healing](phrases.md#field-healing) |  | v51 |
+| [field.locks](phrases.md#field-locks) |  | v51 |
+| [field.lore](phrases.md#field-lore) |  | v51 |
+| [field.melee](phrases.md#field-melee) |  | v51 |
+| [field.none](phrases.md#field-none) |  | v51 |
+| [field.offer](phrases.md#field-offer) |  | v51 |
+| [field.perception](phrases.md#field-perception) |  | v51 |
+| [field.power](phrases.md#field-power) |  | v51 |
+| [field.practice](phrases.md#field-practice) |  | v51 |
+| [field.ranged](phrases.md#field-ranged) |  | v51 |
+| [field.rose](phrases.md#field-rose) |  | v51 |
+| [field.stealth](phrases.md#field-stealth) |  | v51 |
+| [field.survival](phrases.md#field-survival) |  | v51 |
+| [field.town](phrases.md#field-town) |  | v51 |
+| [field.trade](phrases.md#field-trade) |  | v51 |
 | [fight.ambush](phrases.md#fight-ambush) |  | v39 |
 | [fight.even](phrases.md#fight-even) |  | v34 |
 | [fight.hurt.near](phrases.md#fight-hurt-near) |  | v44 |
@@ -1047,6 +1069,7 @@ Kind `phrases`: 1427 entries. [All kinds](README.md).
 | [home.word](phrases.md#home-word) |  | v45 |
 | [home.word.baby](phrases.md#home-word-baby) |  | v45 |
 | [home.word.child](phrases.md#home-word-child) |  | v45 |
+| [house.bed](phrases.md#house-bed) |  | v51 |
 | [house.first](phrases.md#house-first) |  | v50 |
 | [house.mend](phrases.md#house-mend) |  | v50 |
 | [house.sleep](phrases.md#house-sleep) |  | v50 |
@@ -1094,6 +1117,7 @@ Kind `phrases`: 1427 entries. [All kinds](README.md).
 | [job.none](phrases.md#job-none) |  | v48 |
 | [job.out](phrases.md#job-out) |  | v48 |
 | [job.past](phrases.md#job-past) |  | v48 |
+| [job.practice](phrases.md#job-practice) |  | v51 |
 | [job.realm.far](phrases.md#job-realm-far) |  | v51 |
 | [job.same](phrases.md#job-same) |  | v44 |
 | [job.sold.here](phrases.md#job-sold-here) |  | v51 |
@@ -1166,6 +1190,7 @@ Kind `phrases`: 1427 entries. [All kinds](README.md).
 | [menu.map](phrases.md#menu-map) |  | v51 |
 | [menu.news](phrases.md#menu-news) |  | v51 |
 | [menu.or](phrases.md#menu-or) |  | v48 |
+| [menu.ply](phrases.md#menu-ply) |  | v51 |
 | [menu.pray](phrases.md#menu-pray) |  | v48 |
 | [menu.quests](phrases.md#menu-quests) |  | v48 |
 | [menu.ransom](phrases.md#menu-ransom) |  | v48 |
@@ -1473,6 +1498,8 @@ Kind `phrases`: 1427 entries. [All kinds](README.md).
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trade.refused.own](phrases.md#trade-refused-own) |  | v46 |
 | [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
+| [trade.trial](phrases.md#trade-trial) |  | v51 |
+| [trade.trial.again](phrases.md#trade-trial-again) |  | v51 |
 | [trap.sign](phrases.md#trap-sign) |  | v25 |
 | [trap.sign2](phrases.md#trap-sign2) |  | v29 |
 | [trav.lame](phrases.md#trav-lame) |  | v51 |
@@ -8398,6 +8425,174 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {name} has heard what is said of you here, and asks less of you for it.
 
+<a id="field-any"></a>
+
+### field.any
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You spend an hour at your {trade}, alone, with what the country gives you.
+
+<a id="field-below"></a>
+
+### field.below
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: There is no room to practise your trade down here.
+
+<a id="field-craft"></a>
+
+### field.craft
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You mend a strap, whittle a peg from deadwood and work a knot until it holds.
+
+<a id="field-dark"></a>
+
+### field.dark
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: It is too dark to practise anything. Wait for the light.
+
+<a id="field-done"></a>
+
+### field.done
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You have practised your {trade} in this country today already. Try another place, or tomorrow.
+
+<a id="field-hacking"></a>
+
+### field.hacking
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You take apart a scrap of old circuitry and put it back together.
+
+<a id="field-healing"></a>
+
+### field.healing
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You gather herbs, and practise binding a wound on your own arm.
+
+<a id="field-locks"></a>
+
+### field.locks
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You work at an old lock you carry until it gives, then lock it again.
+
+<a id="field-lore"></a>
+
+### field.lore
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You go over what you know of this country, stone by stone and name by name.
+
+<a id="field-melee"></a>
+
+### field.melee
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You drill with your weapon against a tree until your arms ache.
+
+<a id="field-none"></a>
+
+### field.none
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You have no trade to practise yet. A day's work in a town would give you one.
+
+<a id="field-offer"></a>
+
+### field.offer
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You could practise your {trade} out here.
+
+<a id="field-perception"></a>
+
+### field.perception
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You sit very still and learn the sounds of the place, one by one.
+
+<a id="field-power"></a>
+
+### field.power
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You sit with the land's quiet power and let it settle in you.
+
+<a id="field-practice"></a>
+
+### field.practice
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: Your {trade} is {level}. Practice like this adds up.
+
+<a id="field-ranged"></a>
+
+### field.ranged
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You loose shot after shot at a mark on a stump, and gather them up again.
+
+<a id="field-rose"></a>
+
+### field.rose
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: Your {trade} is surer for it: it is {level} now.
+
+<a id="field-stealth"></a>
+
+### field.stealth
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You practise moving through the brush without a sound.
+
+<a id="field-survival"></a>
+
+### field.survival
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You read the ground for tracks, set a few snares and learn how the land lies.
+
+<a id="field-town"></a>
+
+### field.town
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: Here in town a day's work does more for your {trade}. Out in the country you could practise it alone.
+
+<a id="field-trade"></a>
+
+### field.trade
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You tally what you carry and work out what each thing would fetch, and from whom.
+
 <a id="fight-ambush"></a>
 
 ### fight.ambush
@@ -8782,6 +8977,14 @@ Since v45. Pack **core** (`packs/text/household-v45.json`).
 
 - **options**: Word from home: {child} asks after you every evening, {spouse} says., {spouse} sends word that {child} has made you something, and is waiting to give it to you., A runner brings word from {spouse}: {child} has been telling the neighbours about you.
 
+<a id="house-bed"></a>
+
+### house.bed
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: You are tired, and your own bed is here. You could try: sleep.
+
 <a id="house-first"></a>
 
 ### house.first
@@ -9157,6 +9360,14 @@ Since v48. Pack **due-back** (`packs/text/due-v48.json`).
 Since v48. Pack **past-foe** (`packs/text/past-v48.json`).
 
 - **options**: {trouble} lies {where}, and the only way there goes past something that will fight. You could try: {cmd}.
+
+<a id="job-practice"></a>
+
+### job.practice
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: The work has taught you something: your {skill} is {level} now.
 
 <a id="job-realm-far"></a>
 
@@ -9733,6 +9944,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: Other ways on: {cmd}.
+
+<a id="menu-ply"></a>
+
+### menu.ply
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: practice in your trade
 
 <a id="menu-pray"></a>
 
@@ -12189,6 +12408,22 @@ Since v46. Pack **core** (`packs/text/trade-v46.json`).
 Since v46. Pack **core** (`packs/text/trade-v46.json`).
 
 - **options**: {name} won't deal with you: word of what you have done has reached them here. A gift might change their mind.
+
+<a id="trade-trial"></a>
+
+### trade.trial
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: {name} watches your work closely. "That is nearly {title}'s work in {skill}. Work for me again another day, and if it holds, I'll call you {title}."
+
+<a id="trade-trial-again"></a>
+
+### trade.trial.again
+
+Since v51. Pack **core** (`packs/text/field-v51.json`).
+
+- **options**: {name} looks your work over. "Not yet {title}'s work. Come back another day and show me again."
 
 <a id="trap-sign"></a>
 

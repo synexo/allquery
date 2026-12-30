@@ -615,6 +615,11 @@ talkHooks.push((c, a: Actor) => {
   return H && rank ? [{ t: 'npc', s: a.name + ' greets you as befits ' + (/^[aeiou]/i.test(rankTitle(H, rank)) ? 'an ' : 'a ') + rankTitle(H, rank) + '.' }] : [];
 });
 
+/** Version 51 (#432, from #315): each rank in a trade is a trial with a named master, judged another day (passed with
+ * TRIAL_PASS on the `trial` stream by player, skill, rank and day), and the wage follows the rank held, RANK_EXTRA more
+ * from journeyman on. */
+export const TRIAL_V = 51, TRIAL_PASS = 0.75, RANK_EXTRA = 0.25;
+type Trials = { trials?: Record<string, { rank: number; day: number }> };
 // work raises you in a trade, and a rank in it raises the wage
 workHooks.push((c, J, a, wage) => {
   if (!on(c)) return { wage, lines: [] };
@@ -623,10 +628,24 @@ workHooks.push((c, J, a, wage) => {
   const T = ranks[0];
   if (!T) return { wage, lines: [] };
   const lines: Line[] = [];
+  const word = c.registry.get<{ word: string } & { id: string }>('skills', J.skill)?.word ?? J.skill;
   if ((p.trades?.[J.skill] ?? 0) < T.rank) {
-    (p.trades ??= {})[J.skill] = T.rank;
-    const word = c.registry.get<{ word: string } & { id: string }>('skills', J.skill)?.word ?? J.skill;
-    lines.push({ t: 'npc', s: fill(T.line, { name: a.name, skill: word }) }, ...journalAdd(c, 'trade', 'Became ' + (T.title === 'apprentice' ? 'an ' : 'a ') + T.title + ' in ' + word + '.'));
+    // version 51 (#432): a rank is a trial: the one you work for sets it, and judges it another day (TRIAL_PASS)
+    const trials = c.version >= TRIAL_V ? ((p as Trials).trials ??= {}) : undefined, tr = trials?.[J.skill], day = worldDay(c.clock.now());
+    const first = a.name.split(/[ ,]/)[0]!, phr = (id: string) => c.registry.get<{ id: string; options: string[] } & import('../engine/packs.js').Entry>('phrases', id)?.options[0] ?? '';
+    if (trials && (!tr || tr.rank !== T.rank)) { trials[J.skill] = { rank: T.rank, day }; lines.push({ t: 'npc', s: fill(phr('trade.trial'), { name: first, title: T.title, skill: word }) }); }
+    else if (trials && tr && tr.day === day) { /* judged another day */ }
+    else if (trials && draw(c.world.S, 'trial', c.player.id, J.skill + ':' + T.rank + ':' + day) >= TRIAL_PASS) lines.push({ t: 'npc', s: fill(phr('trade.trial.again'), { name: first, title: T.title }) });
+    else {
+      if (trials) delete trials[J.skill];
+      (p.trades ??= {})[J.skill] = T.rank;
+      lines.push({ t: 'npc', s: fill(T.line, { name: a.name, skill: word }) }, ...journalAdd(c, 'trade', 'Became ' + (T.title === 'apprentice' ? 'an ' : 'a ') + T.title + ' in ' + word + (trials ? ' under ' + first : '') + '.'));
+    }
+  }
+  // (version 51: the wage follows the rank held, a quarter more from journeyman on)
+  if (c.version >= TRIAL_V) {
+    const held = c.registry.all<TradeDef>('trades').find((t) => t.rank === (p.trades?.[J.skill] ?? 0));
+    return { wage: Math.round(wage * (1 + (held?.bonus ?? 0) + (held && held.rank >= 2 ? RANK_EXTRA : 0))), lines };
   }
   return { wage: Math.round(wage * (1 + T.bonus)), lines };
 });

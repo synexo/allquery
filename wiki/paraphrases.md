@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 212 entries. [All kinds](README.md).
+Kind `paraphrases`: 213 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,7 @@ Kind `paraphrases`: 212 entries. [All kinds](README.md).
 | `packs/paraphrases/v5-people.json` | v5 | 12 | Paraphrases for the verbs of people (version 5). |
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
 | `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
+| `packs/paraphrases/v51-field.json` | v51 | 1 | Version 51: paraphrases for practising a trade in the field. |
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
@@ -199,6 +200,7 @@ Kind `paraphrases`: 212 entries. [All kinds](README.md).
 | [petition](paraphrases.md#petition) |  | v7 |
 | [plant](paraphrases.md#plant) |  | v5 |
 | [pledge](paraphrases.md#pledge) |  | v47 |
+| [ply](paraphrases.md#ply) |  | v51 |
 | [post](paraphrases.md#post) |  | v7 |
 | [power](paraphrases.md#power) |  | v6 |
 | [pray](paraphrases.md#pray) |  | v5 |
@@ -1467,6 +1469,15 @@ Since v47. Pack **power** (`packs/paraphrases/v47-pledge.json`).
 
 - **verb**: [pledge](verbs.md#pledge)
 - **phrases**: pay for bread in the square, buy the people's favour, give coin to win the vote, make a gift to the people before the count, feed the voters
+
+<a id="ply"></a>
+
+### ply
+
+Since v51. Pack **field-v51** (`packs/paraphrases/v51-field.json`).
+
+- **verb**: [ply](verbs.md#ply)
+- **phrases**: practise my craft out here, keep my hand in, work at my trade a while, train my skill in the wild, get some practice in
 
 <a id="post"></a>
 
