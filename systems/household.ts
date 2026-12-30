@@ -338,6 +338,8 @@ walkHooks.push((c) => {
 });
 nextHooks.push((c) => (on(c) ? homeCall(c) ?? heirAtHome(c) : null));
 
+/** Fun across 5,000 turns (#453): the player's own children are called theirs. */
+export const KIN_WORDS_V = 51;
 /** Anyone meeting a married person hears of their family: the household is the world's, not only the player's. */
 function present(c: GameContext): Line[] {
   if (!on(c)) return [];
@@ -348,7 +350,9 @@ function present(c: GameContext): Line[] {
   const kids: string[] = [];
   for (let k = 0; k < CHILD_MOST; k++) { const v = c.store.prop(a.id, 'child:' + k) as { name: string } | undefined; if (v) kids.push(v.name); }
   const who = pid === c.player.id ? 'you' : c.nameOfPlayer(pid);
-  return [{ t: 'dim', s: cap(personNow(c, a).name) + ' is married to ' + who + (kids.length ? '; ' + (kids.length === 1 ? 'their child ' + kids[0] + ' plays' : 'their children ' + list(kids) + ' play') + ' nearby' : '') + '.' }];
+  // (fun across 5,000 turns, #453: married to the player, the children are the player's too)
+  const whose = pid === c.player.id && c.version >= KIN_WORDS_V ? 'your' : 'their';
+  return [{ t: 'dim', s: cap(personNow(c, a).name) + ' is married to ' + who + (kids.length ? '; ' + (kids.length === 1 ? whose + ' child ' + kids[0] + ' plays' : whose + ' children ' + list(kids) + ' play') + ' nearby' : '') + '.' }];
 }
 
 export const householdSystem: System = {

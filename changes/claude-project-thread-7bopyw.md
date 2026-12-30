@@ -1,4 +1,4 @@
-Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414, #450.
+Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414, #450, #453, #454.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -89,3 +89,8 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Fun across 5,000 turns, change 1: visitors who set out now arrive after a destiny's road is shown (closes #450), errands
   of one kind give way to another after three in a row, easy prey stops a trip once in a while, and a journey's first step
   isn't back into the room just left.
+- Fun across 5,000 turns, changes 2 to 5: the home country grows by a town now and then; a town's square shows what its
+  people got done; the one you married calls your children yours, and people who know you ask after your aim as people
+  who know it (closes #453); a road's steps already met by the way come one at a time (closes #454); once every destiny is reached,
+  chapters go on naming aims from what you have built; you can pay for a neighbour's work (`fund`); and lore, finished
+  work and the sword sling are said less often.

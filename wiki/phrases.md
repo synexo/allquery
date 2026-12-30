@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1478 entries. [All kinds](README.md).
+Kind `phrases`: 1530 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -20,6 +20,7 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
+| `packs/text/chapters-v51.json` | v51 | 21 | Fun across 5,000 turns, change 3 (goals that never run out): chapters after every destiny is reached ({title} the chapter, {aim} what it asks, {n} how much, {left} how much is left, {skill} the trade kept). A title is picked by how many chapters of that kind came before. |
 | `packs/text/check51f-v51.json` | v51 | 4 | Version 51 (check 51f): someone on a long way to find the player is waited for, and the wait says how far off they are. A cull's quarry gone from its lair leaves tracks to follow. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
@@ -57,6 +58,7 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | `packs/text/fit-v32.json` | v32 | 7 | Version 32: words that hold only in autumn (leaves turning), only by water (gulls, salt wind) or only on green ground (new growth, green things), and the ways on that a dead end now offers. |
 | `packs/text/fit-v45.json` | v45 | 11 | Version 44: more lines that hold only some of the time (neon ads, noodle stalls and loudspeakers belong in town, a sea shanty by the water), a greeting by the fire only where there is a fire, an air line for the open country where a genre's own all need houses or water, and what a realm outlaws said in words that read right. |
 | `packs/text/flow-v40.json` | v40 | 1 | Version 40 (round 15): a fight that has turned against the player says so, with the way out ({it} is the creature). |
+| `packs/text/fund-v51.json` | v51 | 20 | Fun across 5,000 turns, change 4 (money that changes things): paying for the work of someone here ({who}, {what} their work, {price}). |
 | `packs/text/give-v48.json` | v48 | 2 | Version 48 (\#259): what is carried meets a need just stated, and a cure job's cure is bought where it is sold ({thing} what is carried, {who} the keeper, {it} the ware, {price} its price, {for} who it is for, {cmd} the command). |
 | `packs/text/grave-v44.json` | v44 | 4 | Version 44: what a death leaves is named. grave.yours: your own grave here with things in it ({cmd}). grave.own: said when you examine it. death.skill: a skill that a death took down ({skill}, {n}). affliction.passes: when a blessing or curse will pass ({kind}, {word}, {when}). |
 | `packs/text/grave-v50.json` | v50 | 1 | Version 50 (\#151): your grave a few rooms off, with things still in it, is offered the way back to. |
@@ -73,6 +75,7 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/keyway-v50.json` | v50 | 3 | Version 50 (\#256): the key to a level's locked door lies past something you would likely lose to ({door} the door, {key} its key, {cmd} the way out). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
+| `packs/text/known-v51.json` | v51 | 2 | Fun across 5,000 turns, change 2 (\#453): the one you married and people you have talked with before ask after your aim as people who know it ({who}, {goal}, {next}). |
 | `packs/text/landmarks-v51.json` | v51 | 14 | Version 51 (\#432, from \#262): what a landmark holds for a player now, said where it is offered. |
 | `packs/text/lead-v49.json` | v49 | 1 | Version 49 (\#305): a mount too tired to carry you is led on foot. |
 | `packs/text/leave-it-v50.json` | v50 | 1 | At a full hand, keeping on comes first, and taking a new job instead of one held is said with its cost (\#339). |
@@ -87,6 +90,7 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
 | `packs/text/menu-v48.json` | v48 | 41 | Version 48 (playtest issue \#219): a few words on what each step offered beside the first is for ({place}: where a step leads; menu.at.\<kind\>: what kind of place a journey goes to, by the start of its aim: quest, set, lm, dg). |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
+| `packs/text/moves-on-v51.json` | v51 | 9 | Fun across 5,000 turns, change 2 (a world that moves on): what the people of a town got done stays to be seen in its square ({who}), and word that a town further out has heard of the player ({town}, {dir}, {near}). |
 | `packs/text/names-v44.json` | v44 | 1 | Version 44 (round 16 and 17 playtests, issue 117): common words a person's name is never drawn as, so that a name never reads as part of a command ("talk to to"). Lower case. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
@@ -322,6 +326,8 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [beat.asked](phrases.md#beat-asked) |  | v47 |
+| [beat.asked.known](phrases.md#beat-asked-known) |  | v51 |
+| [beat.asked.spouse](phrases.md#beat-asked-spouse) |  | v51 |
 | [beat.piece.lineage](phrases.md#beat-piece-lineage) |  | v50 |
 | [beat.piece.lineage.home](phrases.md#beat-piece-lineage-home) |  | v50 |
 | [beat.piece.power](phrases.md#beat-piece-power) |  | v49 |
@@ -349,6 +355,14 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | [cast.debt.b](phrases.md#cast-debt-b) |  | v47 |
 | [cast.envy.a](phrases.md#cast-envy-a) |  | v47 |
 | [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
+| [cast.mark.boat](phrases.md#cast-mark-boat) |  | v51 |
+| [cast.mark.debt](phrases.md#cast-mark-debt) |  | v51 |
+| [cast.mark.match](phrases.md#cast-mark-match) |  | v51 |
+| [cast.mark.mill](phrases.md#cast-mark-mill) |  | v51 |
+| [cast.mark.orchard](phrases.md#cast-mark-orchard) |  | v51 |
+| [cast.mark.roof](phrases.md#cast-mark-roof) |  | v51 |
+| [cast.mark.school](phrases.md#cast-mark-school) |  | v51 |
+| [cast.mark.shop](phrases.md#cast-mark-shop) |  | v51 |
 | [cast.remember.job](phrases.md#cast-remember-job) |  | v51 |
 | [cast.remember.scene](phrases.md#cast-remember-scene) |  | v51 |
 | [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
@@ -385,12 +399,34 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | [cast.want.shop.1](phrases.md#cast-want-shop-1) |  | v51 |
 | [cast.want.shop.2](phrases.md#cast-want-shop-2) |  | v51 |
 | [cast.want.shop.3](phrases.md#cast-want-shop-3) |  | v51 |
+| [chapter.aim.artistry](phrases.md#chapter-aim-artistry) |  | v51 |
+| [chapter.aim.lineage](phrases.md#chapter-aim-lineage) |  | v51 |
+| [chapter.aim.power](phrases.md#chapter-aim-power) |  | v51 |
+| [chapter.aim.renown](phrases.md#chapter-aim-renown) |  | v51 |
+| [chapter.aim.skill](phrases.md#chapter-aim-skill) |  | v51 |
+| [chapter.aim.wealth](phrases.md#chapter-aim-wealth) |  | v51 |
+| [chapter.close](phrases.md#chapter-close) |  | v51 |
+| [chapter.half](phrases.md#chapter-half) |  | v51 |
+| [chapter.left](phrases.md#chapter-left) |  | v51 |
+| [chapter.open](phrases.md#chapter-open) |  | v51 |
+| [chapter.rest](phrases.md#chapter-rest) |  | v51 |
+| [chapter.step.compose](phrases.md#chapter-step-compose) |  | v51 |
+| [chapter.step.home](phrases.md#chapter-step-home) |  | v51 |
+| [chapter.step.ply](phrases.md#chapter-step-ply) |  | v51 |
+| [chapter.step.sleep](phrases.md#chapter-step-sleep) |  | v51 |
+| [chapter.title.artistry](phrases.md#chapter-title-artistry) |  | v51 |
+| [chapter.title.lineage](phrases.md#chapter-title-lineage) |  | v51 |
+| [chapter.title.power](phrases.md#chapter-title-power) |  | v51 |
+| [chapter.title.renown](phrases.md#chapter-title-renown) |  | v51 |
+| [chapter.title.skill](phrases.md#chapter-title-skill) |  | v51 |
+| [chapter.title.wealth](phrases.md#chapter-title-wealth) |  | v51 |
 | [circuit.again](phrases.md#circuit-again) |  | v51 |
 | [circuit.back](phrases.md#circuit-back) |  | v51 |
 | [circuit.cast](phrases.md#circuit-cast) |  | v51 |
 | [circuit.cast.new](phrases.md#circuit-cast-new) |  | v51 |
 | [circuit.dwell](phrases.md#circuit-dwell) |  | v51 |
 | [circuit.expedition](phrases.md#circuit-expedition) |  | v51 |
+| [circuit.grow](phrases.md#circuit-grow) |  | v51 |
 | [circuit.idle](phrases.md#circuit-idle) |  | v51 |
 | [circuit.near](phrases.md#circuit-near) |  | v51 |
 | [circuit.news](phrases.md#circuit-news) |  | v51 |
@@ -1056,6 +1092,26 @@ Kind `phrases`: 1478 entries. [All kinds](README.md).
 | [follow.night](phrases.md#follow-night) |  | v46 |
 | [front.in](phrases.md#front-in) |  | v30 |
 | [front.out](phrases.md#front-out) |  | v30 |
+| [fund.done](phrases.md#fund-done) |  | v51 |
+| [fund.done.boat](phrases.md#fund-done-boat) |  | v51 |
+| [fund.done.debt](phrases.md#fund-done-debt) |  | v51 |
+| [fund.done.match](phrases.md#fund-done-match) |  | v51 |
+| [fund.done.mill](phrases.md#fund-done-mill) |  | v51 |
+| [fund.done.orchard](phrases.md#fund-done-orchard) |  | v51 |
+| [fund.done.roof](phrases.md#fund-done-roof) |  | v51 |
+| [fund.done.school](phrases.md#fund-done-school) |  | v51 |
+| [fund.done.shop](phrases.md#fund-done-shop) |  | v51 |
+| [fund.none](phrases.md#fund-none) |  | v51 |
+| [fund.offer](phrases.md#fund-offer) |  | v51 |
+| [fund.short](phrases.md#fund-short) |  | v51 |
+| [fund.what.boat](phrases.md#fund-what-boat) |  | v51 |
+| [fund.what.debt](phrases.md#fund-what-debt) |  | v51 |
+| [fund.what.match](phrases.md#fund-what-match) |  | v51 |
+| [fund.what.mill](phrases.md#fund-what-mill) |  | v51 |
+| [fund.what.orchard](phrases.md#fund-what-orchard) |  | v51 |
+| [fund.what.roof](phrases.md#fund-what-roof) |  | v51 |
+| [fund.what.school](phrases.md#fund-what-school) |  | v51 |
+| [fund.what.shop](phrases.md#fund-what-shop) |  | v51 |
 | [grave.near](phrases.md#grave-near) |  | v50 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
@@ -3012,6 +3068,22 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {who} has heard that you mean to {goal}, and asks how it goes. Next for you: {next}., {who} looks at you a while. "They say you mean to {goal}. Is it true?" Next for you: {next}., {who} wishes you well in it, if you truly mean to {goal}. Next for you: {next}.
 
+<a id="beat-asked-known"></a>
+
+### beat.asked.known
+
+Since v51. Pack **known-v51** (`packs/text/known-v51.json`).
+
+- **options**: {who} asks how it goes with what you set out to do, to {goal}. Next for you: {next}., "Still set on it?" {who} asks, and listens to how far you have come. Next for you: {next}., {who} has been keeping up with how you mean to {goal}, and wants the latest. Next for you: {next}.
+
+<a id="beat-asked-spouse"></a>
+
+### beat.asked.spouse
+
+Since v51. Pack **known-v51** (`packs/text/known-v51.json`).
+
+- **options**: {who} asks how your day went, and what is next on the way to {goal}. Next for you: {next}., "You'll get there," {who} says, as only someone who shares your house can. Next for you: {next}., Over supper {who} asks what you mean to do next. Next for you: {next}.
+
 <a id="beat-piece-lineage"></a>
 
 ### beat.piece.lineage
@@ -3227,6 +3299,70 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} looks at my place like a hungry dog at a bone., {other} would have what's mine if they could, and I know it.
+
+<a id="cast-mark-boat"></a>
+
+### cast.mark.boat
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: The boat {who} built is drawn up where everyone can see it.
+
+<a id="cast-mark-debt"></a>
+
+### cast.mark.debt
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: {who} walks taller these days, free of debt at last.
+
+<a id="cast-mark-match"></a>
+
+### cast.mark.match
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: The house where {who}'s eldest lives with their new spouse has flowers at the door.
+
+<a id="cast-mark-mill"></a>
+
+### cast.mark.mill
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: The mill {who} got turning again grinds the town's grain.
+
+<a id="cast-mark-orchard"></a>
+
+### cast.mark.orchard
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: Young trees stand in rows in the orchard {who} planted.
+
+<a id="cast-mark-roof"></a>
+
+### cast.mark.roof
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: {who}'s new roof stands out among the old ones.
+
+<a id="cast-mark-school"></a>
+
+### cast.mark.school
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: Children's voices come from the school {who} opened.
+
+<a id="cast-mark-shop"></a>
+
+### cast.mark.shop
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: {who}'s new shop does a steady trade.
 
 <a id="cast-remember-job"></a>
 
@@ -3516,6 +3652,174 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} has the shop open, and trade is good.
 
+<a id="chapter-aim-artistry"></a>
+
+### chapter.aim.artistry
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: Make {n} more works for the towns' squares.
+
+<a id="chapter-aim-lineage"></a>
+
+### chapter.aim.lineage
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: Spend {n} more nights at home with your household.
+
+<a id="chapter-aim-power"></a>
+
+### chapter.aim.power
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: Hear {n} more petitions or quarrels as one of rank.
+
+<a id="chapter-aim-renown"></a>
+
+### chapter.aim.renown
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: Do {n} more good turns for people who ask, the kind they talk about after.
+
+<a id="chapter-aim-skill"></a>
+
+### chapter.aim.skill
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: Put {n} more days of practice into your {skill}: work, lessons, or plying your trade in the field.
+
+<a id="chapter-aim-wealth"></a>
+
+### chapter.aim.wealth
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: Put {n} more in your purse, whatever way you earn it.
+
+<a id="chapter-close"></a>
+
+### chapter.close
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: That chapter of your story closes: {title}. People will remember it of you.
+
+<a id="chapter-half"></a>
+
+### chapter.half
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: {title}: halfway there. {left}
+
+<a id="chapter-left"></a>
+
+### chapter.left
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: {left} to go.
+
+<a id="chapter-open"></a>
+
+### chapter.open
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: A new chapter of your story: {title}. {aim}
+
+<a id="chapter-rest"></a>
+
+### chapter.rest
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: {title} can wait for now. Another chapter opens instead.
+
+<a id="chapter-step-compose"></a>
+
+### chapter.step.compose
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: This square has nothing of yours yet.
+
+<a id="chapter-step-home"></a>
+
+### chapter.step.home
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: {who} will be glad to see you home tonight.
+
+<a id="chapter-step-ply"></a>
+
+### chapter.step.ply
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: A day's practice out here counts.
+
+<a id="chapter-step-sleep"></a>
+
+### chapter.step.sleep
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: A night at home with {who}.
+
+<a id="chapter-title-artistry"></a>
+
+### chapter.title.artistry
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: New work, A body of work, The works they will keep
+
+<a id="chapter-title-lineage"></a>
+
+### chapter.title.lineage
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: The house at home, A household that holds, The family name
+
+<a id="chapter-title-power"></a>
+
+### chapter.title.power
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: The seat held, A ruler people trust, A reign worth singing
+
+<a id="chapter-title-renown"></a>
+
+### chapter.title.renown
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: A friend in need, The one people send for, A name in every mouth
+
+<a id="chapter-title-skill"></a>
+
+### chapter.title.skill
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: A surer hand, Mastery deepened, The best in the country
+
+<a id="chapter-title-wealth"></a>
+
+### chapter.title.wealth
+
+Since v51. Pack **chapters-v51** (`packs/text/chapters-v51.json`).
+
+- **options**: A full purse, A name for good dealing, A fortune of your own
+
 <a id="circuit-again"></a>
 
 ### circuit.again
@@ -3563,6 +3867,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: An expedition, then: {place} lies beyond the country round {home}, and the way there and back will take a while.
+
+<a id="circuit-grow"></a>
+
+### circuit.grow
+
+Since v51. Pack **moves-on-v51** (`packs/text/moves-on-v51.json`).
+
+- **options**: Word comes down the road from {town}, to the {dir}, past {near}: people there have heard of you, and would be glad to see you.
 
 <a id="circuit-idle"></a>
 
@@ -8883,6 +9195,166 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v30. Pack **core** (`packs/text/fit-v30.json`).
 
 - **options**: You walk out from under the cloud, into open sky.
+
+<a id="fund-done"></a>
+
+### fund.done
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} toward {who}'s work, and it goes on faster for it. {who} won't forget it.
+
+<a id="fund-done-boat"></a>
+
+### fund.done.boat
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for timber and pitch, and {who} works on the boat with a new will.
+
+<a id="fund-done-debt"></a>
+
+### fund.done.debt
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} toward what {who} owes, and they stand straighter for it.
+
+<a id="fund-done-match"></a>
+
+### fund.done.match
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for the wedding feast, and {who}'s family will talk of it for years.
+
+<a id="fund-done-mill"></a>
+
+### fund.done.mill
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for millstones and a wright, and {who} has the wheel turning by evening.
+
+<a id="fund-done-orchard"></a>
+
+### fund.done.orchard
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for young trees and fencing, and {who} plants a whole row that day.
+
+<a id="fund-done-roof"></a>
+
+### fund.done.roof
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for slates and a roofer, and {who}'s house is dry by nightfall.
+
+<a id="fund-done-school"></a>
+
+### fund.done.school
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for benches and a teacher's first wages, and {who} rings the bell for the first time.
+
+<a id="fund-done-shop"></a>
+
+### fund.done.shop
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: You pay {price} for the first stock, and {who} opens the shutters for the first time.
+
+<a id="fund-none"></a>
+
+### fund.none
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: There is nobody's work here that wants paying for just now.
+
+<a id="fund-offer"></a>
+
+### fund.offer
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: {who} is still short for the {what}: you could pay for it (fund, {price}).
+
+<a id="fund-short"></a>
+
+### fund.short
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: Paying for {who}'s work would take {price}, more than you have.
+
+<a id="fund-what-boat"></a>
+
+### fund.what.boat
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: boat
+
+<a id="fund-what-debt"></a>
+
+### fund.what.debt
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: debt
+
+<a id="fund-what-match"></a>
+
+### fund.what.match
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: wedding feast
+
+<a id="fund-what-mill"></a>
+
+### fund.what.mill
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: mill
+
+<a id="fund-what-orchard"></a>
+
+### fund.what.orchard
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: orchard
+
+<a id="fund-what-roof"></a>
+
+### fund.what.roof
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: new roof
+
+<a id="fund-what-school"></a>
+
+### fund.what.school
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: school
+
+<a id="fund-what-shop"></a>
+
+### fund.what.shop
+
+Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
+
+- **options**: shop
 
 <a id="grave-near"></a>
 

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/deeds.schema.json",
+  "pack": "patron-v51",
+  "kind": "deeds",
+  "since": 51,
+  "description": "Fun across 5,000 turns, change 4: paying for the work of someone of the home country, a deed people talk of.",
+  "entries": [
+    { "id": "patron", "values": { "generosity": 1 }, "spreads": true,
+      "verbs": ["paid for", "paid for", "bankrolled", "showered gold on"],
+      "sizes": ["{what}", "all of {what}", "{what} twice over", "half the town's work"] }
+  ]
+}

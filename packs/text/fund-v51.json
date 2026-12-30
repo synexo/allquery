@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "fund-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Fun across 5,000 turns, change 4 (money that changes things): paying for the work of someone here ({who}, {what} their work, {price}).",
+  "entries": [
+    { "id": "fund.offer", "options": ["{who} is still short for the {what}: you could pay for it (fund, {price})."] },
+    { "id": "fund.none", "options": ["There is nobody's work here that wants paying for just now."] },
+    { "id": "fund.short", "options": ["Paying for {who}'s work would take {price}, more than you have."] },
+    { "id": "fund.done", "options": ["You pay {price} toward {who}'s work, and it goes on faster for it. {who} won't forget it."] },
+    { "id": "fund.what.mill", "options": ["mill"] },
+    { "id": "fund.what.roof", "options": ["new roof"] },
+    { "id": "fund.what.boat", "options": ["boat"] },
+    { "id": "fund.what.orchard", "options": ["orchard"] },
+    { "id": "fund.what.school", "options": ["school"] },
+    { "id": "fund.what.debt", "options": ["debt"] },
+    { "id": "fund.what.shop", "options": ["shop"] },
+    { "id": "fund.what.match", "options": ["wedding feast"] },
+    { "id": "fund.done.mill", "options": ["You pay {price} for millstones and a wright, and {who} has the wheel turning by evening."] },
+    { "id": "fund.done.roof", "options": ["You pay {price} for slates and a roofer, and {who}'s house is dry by nightfall."] },
+    { "id": "fund.done.boat", "options": ["You pay {price} for timber and pitch, and {who} works on the boat with a new will."] },
+    { "id": "fund.done.orchard", "options": ["You pay {price} for young trees and fencing, and {who} plants a whole row that day."] },
+    { "id": "fund.done.school", "options": ["You pay {price} for benches and a teacher's first wages, and {who} rings the bell for the first time."] },
+    { "id": "fund.done.debt", "options": ["You pay {price} toward what {who} owes, and they stand straighter for it."] },
+    { "id": "fund.done.shop", "options": ["You pay {price} for the first stock, and {who} opens the shutters for the first time."] },
+    { "id": "fund.done.match", "options": ["You pay {price} for the wedding feast, and {who}'s family will talk of it for years."] }
+  ]
+}

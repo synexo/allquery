@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "moves-on-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Fun across 5,000 turns, change 2 (a world that moves on): what the people of a town got done stays to be seen in its square ({who}), and word that a town further out has heard of the player ({town}, {dir}, {near}).",
+  "entries": [
+    { "id": "cast.mark.mill", "options": ["The mill {who} got turning again grinds the town's grain."] },
+    { "id": "cast.mark.roof", "options": ["{who}'s new roof stands out among the old ones."] },
+    { "id": "cast.mark.boat", "options": ["The boat {who} built is drawn up where everyone can see it."] },
+    { "id": "cast.mark.orchard", "options": ["Young trees stand in rows in the orchard {who} planted."] },
+    { "id": "cast.mark.school", "options": ["Children's voices come from the school {who} opened."] },
+    { "id": "cast.mark.debt", "options": ["{who} walks taller these days, free of debt at last."] },
+    { "id": "cast.mark.shop", "options": ["{who}'s new shop does a steady trade."] },
+    { "id": "cast.mark.match", "options": ["The house where {who}'s eldest lives with their new spouse has flowers at the door."] },
+    { "id": "circuit.grow", "options": ["Word comes down the road from {town}, to the {dir}, past {near}: people there have heard of you, and would be glad to see you."] }
+  ]
+}

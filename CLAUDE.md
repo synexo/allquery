@@ -1849,6 +1849,24 @@ Read it all before changing anything. When you learn something the next session 
 - **Easy prey** stops a trip once in `BEAST_GAP` turns unless worth it (`preyWorth`: the bounty's quarry, food when short);
   a journey's first step isn't back into the room the turn before came from.
 
+## How the world works (generator v51: fun across 5,000 turns, changes 2 to 5)
+
+- **A world that moves on** (`GROW_V` in systems/circuit.ts, `MARKS_V` in systems/cast.ts, `KIN_WORDS_V` in
+  systems/household.ts, `KNOWN_AIM_V` in systems/destiny.ts): every `GROW_TURNS` a town joined by road joins the home
+  country (`grow`, up to `GROW_MAX`, `GROW_CAST` of its people in the cast); a square shows the newest `MARKS` of what its
+  people got done (a pure read of their wants: `wantKind(c, id, round)`); the one you married calls your children yours,
+  and people you have talked with ask after your aim as people who know it (#453).
+- **Goals that never run out** (`PACE_V` in systems/destiny.ts, systems/chapters.ts): the road's steps met by the way before
+  it was aimed at come one at a time, `PACE_TURNS` apart (#454; a held step keeps the journal in sight, `held`). Once every destiny is reached,
+  chapters go round the destinies in the order they were fulfilled, each measured from where it stood when it opened
+  (`measure`, `NEED`); one not done in `CHAPTER_REST` turns rests. A chapter only names and counts what the player does
+  anyway. A new destiny needs a `measure`, a `NEED` and its `chapter.*` phrases.
+- **Money that changes things** (systems/patronage.ts, verb `fund`): pay for the work of someone of the home country here,
+  once a want, at `fundPrice` (grows by `FUND_STEP`), to `sink:largesse`; it helps the want two stages and is the `patron`
+  deed. Offered only among the other ways on, with the price three times over.
+- **Less repeated text** (`LORE_ECHO_V` in engine/game.ts, `SLING_SAID_V` in systems/society.ts): lore's and the cast's
+  words about a known place are said on a look or after a while away; slinging a weapon is said once a day a town.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2188,6 +2206,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A trade in the field: ply out of town, jobs that teach their skill, ranks as trials with a named master, pay by rank (version 51) | `tests/field51.test.ts` | you change how a trade is practised or ranked, or add a type of need |
 | Wealth as trade: where a crate sells and for how much more, what a run made, runs and buyers offered (version 51) | `tests/runs51.test.ts` | you change freight, or what a town pays for a good |
 | Richer fights: cover for a dodge, a thing thrown to spoil a big move, backing off without a blow (version 51) | `tests/ground51.test.ts` | you change how a fight's moves are answered, or add a biome a fight can happen in |
+| Fun across 5,000 turns: a home country that grows, finished work in the squares, kin who know you, chapters, paying for work (version 51) | `tests/fun5000.test.ts` | you change the circuit, the cast's wants, what a destiny counts after it is reached, or add a way to spend coin |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

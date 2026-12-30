@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "known-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Fun across 5,000 turns, change 2 (#453): the one you married and people you have talked with before ask after your aim as people who know it ({who}, {goal}, {next}).",
+  "entries": [
+    {
+      "id": "beat.asked.known",
+      "options": [
+        "{who} asks how it goes with what you set out to do, to {goal}. Next for you: {next}.",
+        "\"Still set on it?\" {who} asks, and listens to how far you have come. Next for you: {next}.",
+        "{who} has been keeping up with how you mean to {goal}, and wants the latest. Next for you: {next}."
+      ]
+    },
+    {
+      "id": "beat.asked.spouse",
+      "options": [
+        "{who} asks how your day went, and what is next on the way to {goal}. Next for you: {next}.",
+        "\"You'll get there,\" {who} says, as only someone who shares your house can. Next for you: {next}.",
+        "Over supper {who} asks what you mean to do next. Next for you: {next}."
+      ]
+    }
+  ]
+}

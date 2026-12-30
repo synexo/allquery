@@ -2,7 +2,7 @@
 
 # Deeds
 
-Kind `deeds`: 89 entries. [All kinds](README.md).
+Kind `deeds`: 90 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -28,6 +28,7 @@ Kind `deeds`: 89 entries. [All kinds](README.md).
 | `packs/deeds/v5-people.json` | v5 | 3 | Deeds of people (version 5): killing a ruler, claiming a throne, and taming an animal. |
 | `packs/deeds/v5.json` | v5 | 6 | Deeds of version 5: prayer, offerings, blasphemy, hacking, wishing and crossing portals. Gods weigh these as factions do. |
 | `packs/deeds/v51-decks.json` | v51 | 4 | Version 51, phase 3: deeds the scenes of the home country are told as. |
+| `packs/deeds/v51-patron.json` | v51 | 1 | Fun across 5,000 turns, change 4: paying for the work of someone of the home country, a deed people talk of. |
 | `packs/deeds/v51-scenes.json` | v51 | 1 | Version 51, phase 2: what a household's want carried through is told as. |
 | `packs/deeds/v6-bonds.json` | v6 | 3 | Deeds of breeding, summons and constructs (version 6). |
 | `packs/deeds/v6-finance.json` | v6 | 3 | Deeds of banks and black markets (version 6). |
@@ -111,6 +112,7 @@ Kind `deeds`: 89 entries. [All kinds](README.md).
 | [offer](deeds.md#offer) |  | v5 |
 | [open-home](deeds.md#open-home) |  | v5 |
 | [over-hunt](deeds.md#over-hunt) |  | v5 |
+| [patron](deeds.md#patron) |  | v51 |
 | [pay-fine](deeds.md#pay-fine) |  | v4 |
 | [pay-ransom](deeds.md#pay-ransom) |  | v47 |
 | [plant](deeds.md#plant) |  | v5 |
@@ -810,6 +812,17 @@ Since v5. Pack **core** (`packs/deeds/v5-making.json`).
 - **verbs**: hunted out, emptied the hills of
 - **sizes**: {what}
 - **spreads**: true
+
+<a id="patron"></a>
+
+### patron
+
+Since v51. Pack **patron-v51** (`packs/deeds/v51-patron.json`).
+
+- **values**: generosity 1
+- **spreads**: true
+- **verbs**: paid for, paid for, bankrolled, showered gold on
+- **sizes**: {what}, all of {what}, {what} twice over, half the town's work
 
 <a id="pay-fine"></a>
 

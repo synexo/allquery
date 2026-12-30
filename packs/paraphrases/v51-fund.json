@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "fund-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Fun across 5,000 turns: paraphrases for paying for someone's work.",
+  "entries": [
+    {
+      "id": "fund",
+      "verb": "fund",
+      "phrases": ["I'll cover the cost of it", "let me pay for their work", "put my money into the project", "help them out with coin", "be their patron"]
+    }
+  ]
+}

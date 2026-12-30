@@ -155,7 +155,7 @@ describe('version 35: destinies made possible', () => {
     expect(born).toMatch(/have a child/);
     expect(play(game, ['heir']).join(' ')).toMatch(/your heir/);
     expect(play(game, ['family']).join(' ')).toMatch(/Your heir is/);
-    expect(play(game, ['look']).join(' ')).toMatch(/is married to you; their child/);
+    expect(play(game, ['look']).join(' ')).toMatch(/is married to you; (?:their|your) child/);
     let grown = '';
     for (let d = 0; d <= GROW_DAYS && !grown; d++) { clock.advance(DAY); const t = play(game, ['wait']).join(' '); if (/come of age/.test(t)) grown = t; }
     expect(grown).toMatch(/come of age/);

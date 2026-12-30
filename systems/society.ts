@@ -110,6 +110,9 @@ export function breakLaw(c: GameContext, act: string, what = 'the law'): Line[] 
 export const FINE_V = 44, CURFEW_GRACE = 6;
 /** Version 48 (#149): the weapon is slung each time you come into town, not only the first time that day. */
 export const SLING_V = 48;
+/** Fun across 5,000 turns, change 5: slinging a weapon at a town's edge is said once a day in each town, and so is taking
+ * it in hand again (said 116 times each in a 5,000-turn run); the weapon is still slung each time. */
+export const SLING_SAID_V = 51;
 const phraseOf = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0];
 export function settleWay(c: GameContext, faction: string): Line[] {
   if (c.version < FINE_V) return [];
@@ -870,6 +873,13 @@ function weaponLaw(c: GameContext, once: (what: string) => boolean): Line[] {
   if (once('weapon-slung') || cameIn) {
     delete c.player.equipped!.wield;
     c.player.slung = o.id;
+    if (c.version >= SLING_SAID_V) {
+      const town = c.world.room(...c.pos()).settlement?.id ?? '', day = today(c), said = ((c.player as { slungSaid?: Record<string, number> }).slungSaid ??= {});
+      const quiet = said[town] === day;
+      said[town] = day;
+      (c.player as { slungQuiet?: boolean }).slungQuiet = quiet;
+      if (quiet) return [];
+    }
     return [{ t: 'event', s: fill(phraseOf(c, 'law.weapon.slung') ?? 'You sling {it}, as the law here asks.', { it: 'the ' + o.name }) }];
   }
   return once('weapon') ? breakLaw(c, 'bare-weapon', 'the weapon law') : [];
@@ -885,6 +895,7 @@ function unsling(c: GameContext): Line[] {
   const o = c.inventory().find((t) => t.id === id);
   if (!o || c.player.equipped?.wield) return [];
   (c.player.equipped ??= {}).wield = o.id;
+  if (c.version >= SLING_SAID_V && (c.player as { slungQuiet?: boolean }).slungQuiet) return [];
   return [{ t: 'dim', s: fill(phraseOf(c, 'law.weapon.drawn') ?? 'You take {it} in hand again.', { it: 'the ' + o.name }) }];
 }
 holsterHooks.push((c) => {
