@@ -1,0 +1,171 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "kin-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns, item 5: the family as people.",
+ "entries": [
+  {
+   "id": "kin.want.stars",
+   "options": [
+    "{child} wants to stay up and be shown the stars."
+   ]
+  },
+  {
+   "id": "kin.play.stars",
+   "options": [
+    "You sit out with {child} and name the stars you know, and make up names for the rest."
+   ]
+  },
+  {
+   "id": "kin.want.kite",
+   "options": [
+    "{child} has a kite with a broken spar and holds it out to you."
+   ]
+  },
+  {
+   "id": "kin.play.kite",
+   "options": [
+    "You mend the spar with {child} watching every knot, and the kite flies by evening."
+   ]
+  },
+  {
+   "id": "kin.want.song",
+   "options": [
+    "{child} has made up a song and wants you to hear all of it."
+   ]
+  },
+  {
+   "id": "kin.play.song",
+   "options": [
+    "You hear {child}'s song all the way through, twice, and learn the chorus."
+   ]
+  },
+  {
+   "id": "kin.want.whittle",
+   "options": [
+    "{child} wants to be shown how to whittle."
+   ]
+  },
+  {
+   "id": "kin.play.whittle",
+   "options": [
+    "You show {child} how to hold the knife away, and between you a little bird comes out of the wood."
+   ]
+  },
+  {
+   "id": "kin.want.fish",
+   "options": [
+    "{child} wants to go fishing, and has dug the worms already."
+   ]
+  },
+  {
+   "id": "kin.play.fish",
+   "options": [
+    "You take {child} down to the water, and they catch the only fish of the day."
+   ]
+  },
+  {
+   "id": "kin.want.story",
+   "options": [
+    "{child} wants the story of where you have been."
+   ]
+  },
+  {
+   "id": "kin.play.story",
+   "options": [
+    "You tell {child} of the road and what you saw on it, and leave out the worst parts."
+   ]
+  },
+  {
+   "id": "kin.away",
+   "options": [
+    "Your children are at home."
+   ]
+  },
+  {
+   "id": "kin.none",
+   "options": [
+    "None of your children is little any more."
+   ]
+  },
+  {
+   "id": "kin.done",
+   "options": [
+    "{child} is happy with the time you gave them today."
+   ]
+  },
+  {
+   "id": "kin.already",
+   "options": [
+    "{child} is already on the road with you."
+   ]
+  },
+  {
+   "id": "kin.nogrown",
+   "options": [
+    "None of your children is grown yet."
+   ]
+  },
+  {
+   "id": "kin.notyet",
+   "options": [
+    "{child} doesn't know you well enough yet to leave home with you."
+   ]
+  },
+  {
+   "id": "kin.offer",
+   "options": [
+    "{child} is grown now, and would come along with you for a few days if you asked."
+   ]
+  },
+  {
+   "id": "kin.along",
+   "options": [
+    "{child} packs a bag in no time: \"I'll come for {days} days, then I'm needed here.\""
+   ]
+  },
+  {
+   "id": "kin.talk",
+   "options": [
+    "In {town}, {child} gets talking with the people and comes back with word of {place}."
+   ]
+  },
+  {
+   "id": "kin.talk.none",
+   "options": [
+    "In {town}, {child} gets talking with the people, and makes a friend or two."
+   ]
+  },
+  {
+   "id": "kin.leave",
+   "options": [
+    "{child} turns for home: \"I'm needed there. Come back soon.\""
+   ]
+  },
+  {
+   "id": "kin.home",
+   "options": [
+    "{child} is home again, and tells the others all about the road."
+   ]
+  },
+  {
+   "id": "kin.heir.house",
+   "options": [
+    "Word from home: {child} has kept the house in good repair while you were away."
+   ]
+  },
+  {
+   "id": "kin.heir.sold",
+   "options": [
+    "Word from home: {child} sold the season's surplus and sent you a share."
+   ]
+  },
+  {
+   "id": "kin.heir.neighbour",
+   "options": [
+    "Word from home: {child} took in a neighbour's child whose parents are sick, and the street thinks the world of them for it."
+   ]
+  }
+ ]
+}

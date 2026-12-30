@@ -158,6 +158,9 @@ function phrase(c: GameContext, id: string, vars: Record<string, string>): strin
   return s.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
 }
 
+/** Toward a 10 over 5,000 turns, item 3: a reason besides a job to go on past a level's door (systems/delves.ts: a delve
+ * to this dungeon's hoard). A hook must only read. */
+export const pastDoorHooks: ((c: GameContext, rx: number, ry: number) => boolean)[] = [];
 readyHooks.push((c) => {
   if (c.version < KEY_DOOR_V) return null;
   const [x, y, z] = c.pos();
@@ -187,7 +190,7 @@ readyHooks.push((c) => {
     const out = safeOut(c);
     return out ? { cmd: out.cmd, keep: true, say: phrase(c, 'door.guarded.on', { cmd: out.cmd }) } : null;
   }
-  if (!want) return null;
+  if (!want && !pastDoorHooks.some((h) => h(c, rx, ry))) return null;
   const tag = c.world.kindDef(door.kind).lock?.key;
   const held = tag ? c.inventory().find((t) => t.tags.includes(tag)) : undefined;
   const step = (cell: string) => {

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "realm-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Toward a 10 over 5,000 turns: aid a realm in trouble, raise a great work, play with a child, take a grown child along.",
+  "entries": [
+    {
+      "id": "aid",
+      "words": [
+        "aid",
+        "aid the town",
+        "aid the realm",
+        "answer the call",
+        "help the realm",
+        "do my part"
+      ],
+      "args": "none",
+      "help": "aid (in a town of a realm in trouble where you hold a rank: do your part against the famine, flood, bandits, sickness or feud, a town a day)"
+    },
+    {
+      "id": "raise",
+      "words": [
+        "raise",
+        "put up",
+        "raise a",
+        "raise the"
+      ],
+      "args": "text",
+      "help": "raise <work> (in a town of your home country, pay to raise a well, a school, a granary, a bridge, a hall or a paved road that stays)"
+    },
+    {
+      "id": "kin",
+      "words": [
+        "play with",
+        "sit with",
+        "look after"
+      ],
+      "args": "text",
+      "help": "play with <child> (at home: give a child of yours the time they want)"
+    },
+    {
+      "id": "along",
+      "words": [
+        "take along",
+        "bring along"
+      ],
+      "args": "text",
+      "help": "take along <child> (at home: a grown child of yours comes with you on the road for a few days)"
+    }
+  ]
+}

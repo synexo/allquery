@@ -11,7 +11,9 @@ import type { Intent } from '../engine/grammar.js';
 import type { DirectionDef, TraitDef, VerbDef, SiteDef } from '../engine/types.js';
 import { an, cap, compass, distWord, fill, list, things } from '../engine/text.js';
 import { wayOn } from '../engine/guide.js';
-import { NEXT_V } from '../engine/next.js';
+import { NEXT_V, waited } from '../engine/next.js';
+/** Toward a 10 over 5,000 turns, item 6: a wait after a wait says nothing of its own. */
+export const WAITS_V = 51;
 import { GRAVE_V, ownGrave, phraseOf } from '../engine/life.js';
 import { checkPlayerText } from '../engine/moderation.js';
 import { ECHO_V, GRAMMAR_V, type ScopeItem } from '../engine/game.js';
@@ -456,7 +458,8 @@ export const coreSystem: System = {
       c.q('delta.write(room ' + c.key() + ' name)');
       return say('text', 'From now on, this place is ' + text + '.');
     },
-    wait: (c, i) => (c.version >= 3 && /^rest\b/i.test(i.raw.trim()) ? sleep(c, false) : say('text', 'Time passes.')),
+    // (toward a 10 over 5,000 turns, item 6: a run of waits is told as one, so a wait after a wait says nothing of its own)
+    wait: (c, i) => (c.version >= 3 && /^rest\b/i.test(i.raw.trim()) ? sleep(c, false) : c.version >= WAITS_V && waited(c) ? [] : say('text', 'Time passes.')),
     time: (c) => say('text', 'By the light, it is about ' + c.hour() + ':00, ' + c.phase() + '.'),
     where: (c) => {
       const [x, y, z] = c.pos(), R = c.world.regionOf(x, y);

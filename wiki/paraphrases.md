@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 215 entries. [All kinds](README.md).
+Kind `paraphrases`: 219 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -43,6 +43,7 @@ Kind `paraphrases`: 215 entries. [All kinds](README.md).
 | `packs/paraphrases/v51-ground.json` | v51 | 1 | Version 51: paraphrases for backing off from a fight. |
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
+| `packs/paraphrases/v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: paraphrases for aiding a realm and raising a great work. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
 | `packs/paraphrases/v51-story.json` | v51 | 1 | Version 51: paraphrases for the storyteller. |
 | `packs/paraphrases/v6-aging.json` | v6 | 1 | Paraphrases for aging (version 6). |
@@ -77,8 +78,10 @@ Kind `paraphrases`: 215 entries. [All kinds](README.md).
 | [adopt](paraphrases.md#adopt) |  | v35 |
 | [advance](paraphrases.md#advance) |  | v10 |
 | [age](paraphrases.md#age) |  | v6 |
+| [aid](paraphrases.md#aid) |  | v51 |
 | [alias](paraphrases.md#alias) |  | v4 |
 | [alms](paraphrases.md#alms) |  | v47 |
+| [along](paraphrases.md#along) |  | v51 |
 | [animate](paraphrases.md#animate) |  | v6 |
 | [apprentice](paraphrases.md#apprentice) |  | v47 |
 | [armies](paraphrases.md#armies) |  | v12 |
@@ -179,6 +182,7 @@ Kind `paraphrases`: 215 entries. [All kinds](README.md).
 | [judge](paraphrases.md#judge) |  | v47 |
 | [keep](paraphrases.md#keep) |  | v6 |
 | [key](paraphrases.md#key) |  | v13 |
+| [kin](paraphrases.md#kin) |  | v51 |
 | [laws](paraphrases.md#laws) |  | v4 |
 | [laws-v7](paraphrases.md#laws-v7) |  | v7 |
 | [legends](paraphrases.md#legends) |  | v5 |
@@ -215,6 +219,7 @@ Kind `paraphrases`: 215 entries. [All kinds](README.md).
 | [pvp](paraphrases.md#pvp) |  | v7 |
 | [quests](paraphrases.md#quests) |  | v4 |
 | [quit](paraphrases.md#quit) |  | v7 |
+| [raise](paraphrases.md#raise) |  | v51 |
 | [read](paraphrases.md#read) |  | v4 |
 | [recharge](paraphrases.md#recharge) |  | v6 |
 | [recipes](paraphrases.md#recipes) |  | v4 |
@@ -349,6 +354,15 @@ Since v6. Pack **core** (`packs/paraphrases/v6-aging.json`).
 - **verb**: [age](verbs.md#age)
 - **phrases**: how old is my character, what age am i now, how many years do i have left, tell me about my ancestors, how long did my parents live, am i getting old
 
+<a id="aid"></a>
+
+### aid
+
+Since v51. Pack **realm-v51** (`packs/paraphrases/v51-realm.json`).
+
+- **verb**: [aid](verbs.md#aid)
+- **phrases**: help them through the famine, do my bit for the realm, pitch in against the trouble, help the town hold out, stand by the realm in its need
+
 <a id="alias"></a>
 
 ### alias
@@ -366,6 +380,15 @@ Since v47. Pack **core** (`packs/paraphrases/v47-alms.json`).
 
 - **verb**: [alms](verbs.md#alms)
 - **phrases**: help the poor, give money to the poor, coin for the poor, share my coin with the poor, feed the hungry poor
+
+<a id="along"></a>
+
+### along
+
+Since v51. Pack **realm-v51** (`packs/paraphrases/v51-realm.json`).
+
+- **verb**: [along](verbs.md#along)
+- **phrases**: bring my grown child with me, have my son come with me, have my daughter come along, let my eldest travel with me, take my child on the road
 
 <a id="animate"></a>
 
@@ -1267,6 +1290,15 @@ Since v13. Pack **holdings** (`packs/paraphrases/v13-holdings.json`).
 - **verb**: [key](verbs.md#key)
 - **phrases**: let {person} live here too, {person} needs a key to my place, share this place with {person}, who has keys to my home, make {person} welcome in my home, my friend should be able to stay here, share my home with a friend
 
+<a id="kin"></a>
+
+### kin
+
+Since v51. Pack **realm-v51** (`packs/paraphrases/v51-realm.json`).
+
+- **verb**: [kin](verbs.md#kin)
+- **phrases**: spend the afternoon with my little one, give my child some of my time, do what the child wants, keep the little one company, see what my child wants to do
+
 <a id="laws"></a>
 
 ### laws
@@ -1590,6 +1622,15 @@ Since v7. Pack **core** (`packs/paraphrases/v7-fellowship.json`).
 
 - **verb**: [quit](verbs.md#quit)
 - **phrases**: leave my party, quit the guild, I want to go my own way, stop being in this group
+
+<a id="raise"></a>
+
+### raise
+
+Since v51. Pack **realm-v51** (`packs/paraphrases/v51-realm.json`).
+
+- **verb**: [raise](verbs.md#raise)
+- **phrases**: pay for a {topic} for the town, have a {topic} built here, give the town a {topic}, put my coin into a {topic}, build them a {topic}
 
 <a id="read"></a>
 

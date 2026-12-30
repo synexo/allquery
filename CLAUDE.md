@@ -1879,6 +1879,36 @@ Read it all before changing anything. When you learn something the next session 
 - **Ways round** (#455, `ROUND_ALL_V`): a journey going round a creature goes round each further one it would stop for
   when there is a way round them all, keeps them in `journey.also`, and says why it stops before the choice it leaves.
 
+## How the world works (generator v51: toward a 10 over 5,000 turns)
+
+- **Pacing a chosen road** (`PACE_V` in systems/destiny.ts): once any other destiny is reached, the aimed one's steps
+  come one at a time even when it was chosen with `destiny <name>` (tap play chooses the next road at each fulfilment).
+- **The realm in trouble** (systems/realm.ts, `REALM_TROUBLE_V`): `troubleOf(c, realm, span)` is pure (the `trouble`
+  stream by realm and `TROUBLE_DAYS` span). A player of rank there (or its ruler) is called on: `aid` once a town a day
+  until the need (grows with rank and troubles weathered) is met (`steward`, a form of `finish-need`, so service counts)
+  or the span ends (`neglect`, not spread). Nothing about the realm changes: the record is the player's own.
+- **Great works** (`WORKS_V`, `raise <work>`): once a town of the home country, a `works:<town>` prop, ready after
+  `RAISE_DAYS`, shown in the square, liked by the town's cast, the `endow` deed; aid counts twice where a work answers
+  the trouble (`WORKS[].answers`). Offered among the other ways on with its price twice over.
+- **Favours** (systems/favours.ts, `FAVOUR_V`): `helpedHooks` (systems/scenes.ts) tell of a scene's answer that helped one
+  of the cast at a cost (time, coin, strength); jobs done count too. The favour is returned `FAVOUR_MIN` to
+  `FAVOUR_MIN + FAVOUR_SPREAD` days later in their town, by the aim (coin once by key `faucet:favour`, likes, a meal).
+  Townsfolk only.
+- **Delves** (systems/delves.ts, `DEEP_V`): from `DEEP_START`, once in `DEEP_TURNS`, a town talks of the nearest dungeon
+  not delved (this region or the next, or one walked in within `DEEP_FAR`, so nothing new is pinned); it is learned,
+  walked to (`walkHooks`, `towardHooks`), and its mouth and levels lead down and along the level's own links to the
+  hoard (`readyHooks`); under `DEEP_BACK` of health, the way up. The guardian is fought as any creature.
+- **Wants** (systems/cast.ts `KINDS`): fourteen kinds; a new kind needs `cast.want.<k>.0-3`, `deck.want.<k>.0-2`,
+  `cast.mark.<k>`, `deck.beat.any.want.a.help.<k>.0-2`, `fund.what.<k>` and `fund.done.<k>` (packs/text/wants-v51.json).
+- **Kin** (systems/kin.ts, `FAMILY_V`): at home a child wants your time once in `KIN_DAYS` (`play with`, the `kin` verb),
+  the bond is kept on the player; a grown child with `KIN_BOND` comes along (`take along`, verb `along`) for `KIN_ALONG`
+  days as words only (never a follower: `led` would stop the turn's filler); a grown heir sends word every `HEIR_DAYS`
+  away (coin once by key, `faucet:kin`).
+- **Less said again**: a trap's sign down below from the surface is said on a look, with a reason to go down, or once in
+  `SIGN_AGAIN` turns (`SIGN_QUIET_V` in systems/society.ts); a wait after a wait says nothing (`WAITS_V` in systems/core.ts).
+- **News comes to you** (`NEWS_COMES_V` in systems/cast.ts): in a town of the home country, once in `NEWS_EVERY` turns,
+  word of a want that moved in another town is told here (`cast.news.from`), so the town isn't a journey for news.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2220,6 +2250,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Richer fights: cover for a dodge, a thing thrown to spoil a big move, backing off without a blow (version 51) | `tests/ground51.test.ts` | you change how a fight's moves are answered, or add a biome a fight can happen in |
 | Fun across 5,000 turns: a home country that grows, finished work in the squares, kin who know you, chapters, paying for work (version 51) | `tests/fun5000.test.ts` | you change the circuit, the cast's wants, what a destiny counts after it is reached, or add a way to spend coin |
 | The last slips of the 5,000-turn run: no way into a town shut against your sickness, refuel only with fuel, ways round every creature (version 51) | `tests/fixes5000.test.ts` | you add a rule that turns a player back at a room's edge, change what an empty vehicle says, or how a journey goes round creatures |
+| Toward a 10 over 5,000 turns: a chosen road paced, the realm's troubles, great works, favours, delves, more wants, kin, quieter waits and signs, news that comes (version 51) | `tests/stakes51.test.ts` | you change what a late game offers, a trouble, a work, a favour, a delve, a want's kind, the family, or what is said again |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

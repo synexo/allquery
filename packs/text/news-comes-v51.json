@@ -1,0 +1,15 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "news-comes-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns, item 7: news of the home country comes to you.",
+ "entries": [
+  {
+   "id": "cast.news.from",
+   "options": [
+    "Word comes from {town}: {news}"
+   ]
+  }
+ ]
+}

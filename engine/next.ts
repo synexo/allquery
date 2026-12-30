@@ -1207,6 +1207,12 @@ export function wander(c: GameContext): Offer | null {
     if (c.version >= SAFEST_V) {
       const worst = (k: string) => { const t = ex[k]!.to! as [number, number, number]; let w = 1; for (const h of riskHooks) { const r = h(c, t); if (r !== null && r < w) w = r; } return w; };
       ways = open.filter((k) => worst(k) >= LIKELY_LOSE);
+      // (toward a 10 over 5,000 turns, item 3: not "carefully" back into the room just fled while another warned way is
+      // open: a delve's last level kept a player between a bog lurker and a trap for a thousand turns, until thirst)
+      if (c.version >= FLED_WAY_V && c.player.fled && c.player.turn - c.player.fled[1] < FLED_WAY_TURNS) {
+        const left = ways.filter((k) => ex[k]!.to!.join(',') !== c.player.fled![0]);
+        if (left.length) ways = left;
+      }
       if (!ways.length) {
         const ph4 = phrase(c, hurt ? 'next.warned.rest' : 'next.warned.wait');
         if (!c.calendar.hazardAt(x, y, z) && parses(c, cmd)) return { cmd, keep: true, say: ph4 ? fill(ph4, { cmd }) : undefined };
@@ -1307,7 +1313,7 @@ export function wander(c: GameContext): Offer | null {
     // 30 was told "toward the way up you found" in one room and strolled the other way in the next, three rooms round)
     if (c.version >= UP_SEARCH_V) {
       const up = upStep(c), d = up && Object.keys(named).find((k) => named[k] === up), to = d && ex[d]?.to;
-      if (d && to && raw.includes(d) && !c.calendar.hazardAt(...to) && !unsafe(c, to as [number, number, number])) {
+      if (d && to && raw.includes(d) && !c.calendar.hazardAt(...to) && !unsafe(c, to as [number, number, number]) && !fledLately(c, to.join(','))) {
         // (a trap's sign on the way up is walked into on your guard, as the way past a warning is: warned, you most likely
         // see it in time)
         if (c.player.signs?.[to.join(',')]) { const ph = phrase(c, 'next.warned.go'); return { cmd: 'go ' + up, keep: true, say: ph ? fill(ph, { dir: up, cmd: 'go ' + up }) : undefined }; }
@@ -1378,6 +1384,9 @@ function upStep(c: GameContext): string | null {
 }
 
 /** The way back up toward daylight from below ground: up if it is here, else (v36) the shortest way to a way up, else the room you came from. */
+/** Toward a 10 over 5,000 turns: every way warned of, the room just fled is not the way taken carefully while another is. */
+export const FLED_WAY_V = 51, FLED_WAY_TURNS = 200;
+const fledLately = (c: GameContext, k: string) => c.version >= FLED_WAY_V && !!c.player.fled && c.player.fled[0] === k && c.player.turn - c.player.fled[1] < FLED_WAY_TURNS;
 export function backWay(c: GameContext): Offer | null {
   const ex = c.world.exits(...c.pos());
   if (c.version >= PERIL_V && c.pos()[2] < 0) {

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "realm-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Toward a 10 over 5,000 turns: paraphrases for aiding a realm and raising a great work.",
+  "entries": [
+    {
+      "id": "aid",
+      "verb": "aid",
+      "phrases": [
+        "help them through the famine",
+        "do my bit for the realm",
+        "pitch in against the trouble",
+        "help the town hold out",
+        "stand by the realm in its need"
+      ]
+    },
+    {
+      "id": "raise",
+      "verb": "raise",
+      "phrases": [
+        "pay for a {topic} for the town",
+        "have a {topic} built here",
+        "give the town a {topic}",
+        "put my coin into a {topic}",
+        "build them a {topic}"
+      ]
+    },
+    {
+      "id": "kin",
+      "verb": "kin",
+      "phrases": [
+        "spend the afternoon with my little one",
+        "give my child some of my time",
+        "do what the child wants",
+        "keep the little one company",
+        "see what my child wants to do"
+      ]
+    },
+    {
+      "id": "along",
+      "verb": "along",
+      "phrases": [
+        "bring my grown child with me",
+        "have my son come with me",
+        "have my daughter come along",
+        "let my eldest travel with me",
+        "take my child on the road"
+      ]
+    }
+  ]
+}

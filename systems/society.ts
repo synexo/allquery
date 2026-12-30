@@ -995,6 +995,14 @@ export const SIGN2_V = 29;
 /** Version 51 (#414): a sign for a trap since made safe or set off is forgotten (round 30 disarmed one and was then kept
  * out of its room as "warned of", going round three rooms below ground). */
 export const SIGN_GONE_V = 51;
+export const SIGN_QUIET_V = 51, SIGN_AGAIN = 300;
+/** A reason to go down from here: a job below in this region, or a delve whose way in this is. */
+function belowReason(c: GameContext, x: number, y: number): boolean {
+  const r = c.world.regionCoords(x, y).join(',');
+  if ((c.player.quests ?? []).some((q) => q.state === 'open' && q.target && Number(q.target.split(',')[2]) < 0 && c.world.regionCoords(...(q.target.split(',').map(Number) as [number, number])).join(',') === r)) return true;
+  const d = (c.player as { deep?: { now?: { x: number; y: number } } }).deep?.now;
+  return !!d && d.x === x && d.y === y;
+}
 function trapSigns(c: GameContext): Line[] {
   if (c.version < SIGN_V) return [];
   if (c.version >= SIGN_GONE_V && c.player.signs) for (const k of Object.keys(c.player.signs)) if (trapState(c, k)) delete c.player.signs[k];
@@ -1006,6 +1014,13 @@ function trapSigns(c: GameContext): Line[] {
     if (!e.to || e.blocked) continue;
     const to = e.to.join(',');
     if (trapAt(c, to) && !trapState(c, to) && !c.player.traps?.[to]) { ways.push(d); (c.player.signs ??= {})[to] = 1; }
+  }
+  // toward a 10 over 5,000 turns, item 6: from the surface, a sign down below is said on a look, when there is a reason to
+  // go down (a job or a delve below here), or once in SIGN_AGAIN turns; it still warns the offers off (`signs`)
+  if (c.version >= SIGN_QUIET_V && z >= 0 && ways.includes('d') && !belowReason(c, x, y)) {
+    const k = c.key(), said = ((c.player as { signSaid?: Record<string, number> }).signSaid ??= {}), t = c.player.turn ?? 0;
+    if (!(c as { looking?: boolean }).looking && t - (said[k] ?? -1e9) < SIGN_AGAIN) ways.splice(ways.indexOf('d'), 1);
+    else said[k] = t;
   }
   if (!ways.length) return [];
   if (c.version >= SIGN2_V) {
