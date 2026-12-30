@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1398 entries. [All kinds](README.md).
+Kind `phrases`: 1412 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -71,6 +71,7 @@ Kind `phrases`: 1398 entries. [All kinds](README.md).
 | `packs/text/journey-v47.json` | v47 | 10 | Version 47: travel as a journey (\#220, \#239). walk.journey, walk.journey.there: a long walk told in one line ({place}, {n} steps). walk.choice: a creature ahead with no way round ({dir}). walk.skirted and walk.blocked were never used (deprecated: journeys no longer plan round what nobody has seen). walk.choice.both: with a way round, face it first. walk.choice.round: one that would likely win, going round first. walk.meet: someone with a need on the way ({who}). walk.find: a find worth taking ({it}). walk.sight: a sight not seen before ({it}). |
 | `packs/text/keyway-v50.json` | v50 | 3 | Version 50 (\#256): the key to a level's locked door lies past something you would likely lose to ({door} the door, {key} its key, {cmd} the way out). |
 | `packs/text/kin-v48.json` | v48 | 1 | Version 48 (\#265): kin found again at the old home greet the player as family. |
+| `packs/text/landmarks-v51.json` | v51 | 14 | Version 51 (\#432, from \#262): what a landmark holds for a player now, said where it is offered. |
 | `packs/text/lead-v49.json` | v49 | 1 | Version 49 (\#305): a mount too tired to carry you is led on foot. |
 | `packs/text/leave-it-v50.json` | v50 | 1 | At a full hand, keeping on comes first, and taking a new job instead of one held is said with its cost (\#339). |
 | `packs/text/leave-v48.json` | v48 | 1 | Version 48 (\#146): a vehicle that can't go any further is left where it stands, and the journey goes on foot. |
@@ -1483,6 +1484,20 @@ Kind `phrases`: 1398 entries. [All kinds](README.md).
 | [trip.beast.leave](phrases.md#trip-beast-leave) |  | v51 |
 | [trip.beast.left](phrases.md#trip-beast-left) |  | v51 |
 | [trip.beast.still](phrases.md#trip-beast-still) |  | v51 |
+| [use.cabin](phrases.md#use-cabin) |  | v51 |
+| [use.here](phrases.md#use-here) |  | v51 |
+| [use.shrine](phrases.md#use-shrine) |  | v51 |
+| [use.sight](phrases.md#use-sight) |  | v51 |
+| [use.someone](phrases.md#use-someone) |  | v51 |
+| [use.spring](phrases.md#use-spring) |  | v51 |
+| [use.stones](phrases.md#use-stones) |  | v51 |
+| [use.stones.none](phrases.md#use-stones-none) |  | v51 |
+| [use.stones.read](phrases.md#use-stones-read) |  | v51 |
+| [use.there](phrases.md#use-there) |  | v51 |
+| [use.tower](phrases.md#use-tower) |  | v51 |
+| [use.tree](phrases.md#use-tree) |  | v51 |
+| [use.well](phrases.md#use-well) |  | v51 |
+| [use.well.news](phrases.md#use-well-news) |  | v51 |
 | [visit.collect.wait](phrases.md#visit-collect-wait) |  | v51 |
 | [visit.coming](phrases.md#visit-coming) |  | v51 |
 | [visit.coming.far](phrases.md#visit-coming-far) |  | v51 |
@@ -12254,6 +12269,118 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: The {it} is still beside the way. You could leave it be and go on (choose leave).
+
+<a id="use-cabin"></a>
+
+### use.cabin
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: something is still left in the cabin
+
+<a id="use-here"></a>
+
+### use.here
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: {what}. You could try: {cmd}.
+
+<a id="use-shrine"></a>
+
+### use.shrine
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: you have not prayed to {god} there today
+
+<a id="use-sight"></a>
+
+### use.sight
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: The way to {place} is to the {dir}, where {what}. You could try: {cmd}.
+
+<a id="use-someone"></a>
+
+### use.someone
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: a {who} keeps the place
+
+<a id="use-spring"></a>
+
+### use.spring
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: there is clear water to drink
+
+<a id="use-stones"></a>
+
+### use.stones
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: old words are cut into the stones
+
+<a id="use-stones-none"></a>
+
+### use.stones.none
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: Whatever else was cut here has worn away.
+
+<a id="use-stones-read"></a>
+
+### use.stones.read
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: Beside the marks, older words are cut, worn almost smooth. Made out slowly, they tell how, {years} years ago, {tale}.
+
+<a id="use-there"></a>
+
+### use.there
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: {place} lies to the {dir}, where {what}. You could try: {cmd}.
+
+<a id="use-tower"></a>
+
+### use.tower
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: you could climb for a view of the country
+
+<a id="use-tree"></a>
+
+### use.tree
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: you could climb the great tree for a view of the country
+
+<a id="use-well"></a>
+
+### use.well
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: folk who come for water trade the news
+
+<a id="use-well-news"></a>
+
+### use.well.news
+
+Since v51. Pack **core** (`packs/text/landmarks-v51.json`).
+
+- **options**: Folk come and go with buckets, and talk as they draw the water.
 
 <a id="visit-collect-wait"></a>
 

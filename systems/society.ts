@@ -14,6 +14,7 @@
  * they woke are drawn from the server's key. Without the key (an offline game)
  * there are no traps and the past stays dark.
  */
+import { markUsed, USE_V } from '../engine/landmarks.js';
 import { lawlessHere } from '../engine/regionals.js';
 import { byOrder, historyText, ruleSentence, rulerNow, rulesHere } from './throne.js';
 import type { System, Line } from '../engine/systems.js';
@@ -175,9 +176,12 @@ function news(c: GameContext): Line[] {
   if (!h.on) return say('Nobody here has news for you.');
   const out: Line[] = [];
   const board = c.roomThings(c.key()).some((o) => o.kind === 'notice board');
-  const someone = !!c.actorHere() || board || c.travellers.at(c.key(), c.clock.now()).length > 0;
+  // version 51 (#432): at a stone well, folk who come for water talk as they draw it
+  const well = c.version >= USE_V && h.rm.z === 0 && h.rm.site?.id === 'well';
+  const someone = !!c.actorHere() || board || well || c.travellers.at(c.key(), c.clock.now()).length > 0;
   if (!someone && !h.rm.settlement) return say('There is nobody out here to tell you news. Try a town, or someone on the road.');
   out.push({ t: 'title', s: 'News in ' + (h.rm.settlement?.name ?? c.world.regionName(h.rx, h.ry)) });
+  if (well) { markUsed(c, h.rm.x, h.rm.y, 'news'); const w = c.registry.get<{ id: string; options: string[] } & import('../engine/packs.js').Entry>('phrases', 'use.well.news')?.options[0]; if (w) out.push({ t: 'dim', s: w }); }
   // rumours of deeds, heard here by now; a courier in the room brings their home's news too
   const heard = rumoursAt(c, h.rx, h.ry).slice(0, 4);
   for (const t of c.travellers.at(c.key(), c.clock.now())) if (t.t.def.carries === 'news') {

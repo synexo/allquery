@@ -1786,6 +1786,16 @@ Read it all before changing anything. When you learn something the next session 
 - Names that are common words were fixed at v44 (`PLAIN_NAME_V`); round 30's replays showed no two people met sharing a
   name and no one sharing a god's name, so people's names were left as they are.
 
+## How the world works (generator v51: landmarks with a use)
+
+- **Gate**: `USE_V` (engine/landmarks.ts); games at v51. The system is systems/landmarks.ts, the pack packs/text/landmarks-v51.json.
+- `useAt(c, x, y)` says what a landmark holds for this player now (`useHooks`, which must only read): news at a stone well
+  (once a day; `news` works there with nobody about), water at a spring when thirsty, a god at a shrine not prayed to
+  today, old words on standing stones (a deep-history event nearest them, read once, teaching its place), something left
+  in a cabin's chest or satchel, someone at a camp or shrine, a climb up a tower or great tree. A sight (`lm:`) is offered
+  to walk to only when it holds something, and said with what (`use.sight`); a known one within `USE_NEAR` is one of the
+  other ways on. A new kind of site should get a use, or it is never walked to.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2120,6 +2130,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Journeys that stop only for real decisions, renown steps that name their song, tales told where unsung (version 51) | `tests/fun51.test.ts` | you change what stops a journey, what is contraband, or how a song or boast is chosen |
 | Below ground without going round: signs forgotten once a trap is dealt with, the way up kept (version 51) | `tests/below51.test.ts` | you change trap signs, or what a player below ground with nothing new is offered |
 | Names apart: neighbouring regions never nearly share a name, in new worlds only (version 51) | `tests/names51.test.ts` | you change how regions are named, or read a region's name without looking at it |
+| Landmarks with a use: news at a well, lore on standing stones, a cabin, a climb, sights offered only for what they hold (version 51) | `tests/landmarks51.test.ts` | you add a kind of site, or change when a sight is offered |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
