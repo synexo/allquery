@@ -83,8 +83,9 @@ describe('version 51, phase 3: the tap curator', () => {
 
   it('below ground, pressing on goes past empty passages to where there is something', async () => {
     // (lineage, 400 turns: from #299, calling on someone counts as seeing them, and the renown run no longer goes below
-    // in its first 300; lineage's first delve comes at 291)
-    const { lines } = await run('lineage', 400);
+    // in its first 300; lineage's first delve came at 291. From the fun push across 5,000 turns, visitors of other
+    // kinds keep lineage in town; skill's first delve comes at 142)
+    const { lines } = await run('skill', 300);
     expect(lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s)))).toBe(true);
   }, 300_000);
 });

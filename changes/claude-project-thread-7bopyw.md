@@ -1,4 +1,4 @@
-Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414.
+Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #398, #399, #400, #401, #402, #403, #405, #406, #407, #408, #409, #410, #411, #412, #413, #414, #450.
 
 - Everyone the player has talked to is remembered, not only the last forty, so "people you haven't met yet" never names
   someone already met (#398).
@@ -86,3 +86,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Fights use the ground and what you carry: dodging a charge with cover to hand (a tree, a boulder, a doorway) puts the
   cover between you and leaves the creature wider open; something small thrown as it gathers for a big move spoils it;
   and while it circles, backing off (`back off`) costs no free blow, which is the offer when badly hurt (part of #432).
+- Fun across 5,000 turns, change 1: visitors who set out now arrive after a destiny's road is shown (closes #450), errands
+  of one kind give way to another after three in a row, easy prey stops a trip once in a while, and a journey's first step
+  isn't back into the room just left.
