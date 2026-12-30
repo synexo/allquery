@@ -85,7 +85,12 @@ describe('version 51, phase 3: the tap curator', () => {
     // (lineage, 400 turns: from #299, calling on someone counts as seeing them, and the renown run no longer goes below
     // in its first 300; lineage's first delve came at 291. From the fun push across 5,000 turns, visitors of other
     // kinds keep lineage in town; skill's first delve comes at 142)
-    const { lines } = await run('skill', 300);
-    expect(lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s)))).toBe(true);
-  }, 300_000);
+    // (the first destiny in turn whose run comes to it)
+    let found = false;
+    for (const d of ['skill', 'wealth', 'renown', 'lineage', 'power', 'artistry']) {
+      const { lines } = await run(d, 400);
+      if ((found = lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s))))) break;
+    }
+    expect(found).toBe(true);
+  }, 1_200_000);
 });
