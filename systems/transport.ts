@@ -491,9 +491,9 @@ function walk(c: GameContext, i: Intent): Line[] {
     }
     // version 50 (#338): a journey never steps straight back into the room it just left; another way on is taken, and
     // with none it stops (round 29 walked west and east 72 times between a room and one beside a deadly one)
-    // (fun across 5,000 turns: nor, on its first step, into the room the last turn came from: two journeys round two
-    // creatures in turn went back and forth between two rooms)
-    const pt = c.player.trail ?? [], came = n === 0 && c.version >= TURN_BACK_V ? (pt[pt.length - 1] === c.key() ? pt[pt.length - 2] : pt[pt.length - 1]) : undefined;
+    // (fun across 5,000 turns: nor, on the first step of a way round a creature, into the room the last turn came from: two
+    // journeys round two creatures in turn went back and forth between two rooms)
+    const pt = c.player.trail ?? [], came = n === 0 && !!around && c.version >= TURN_BACK_V ? (pt[pt.length - 1] === c.key() ? pt[pt.length - 2] : pt[pt.length - 1]) : undefined;
     const back0 = trail.length >= 2 ? trail[trail.length - 2] : came;
     if (journey && dir && c.version >= BACKSTEP_V && back0 && ex[dir]?.to?.join(',') === back0) {
       const prev = back0;
