@@ -1972,7 +1972,8 @@ Read it all before changing anything. When you learn something the next session 
   way with the best odds is taken (`CORNER_V` in engine/next.ts); a journey stopped by the dark on its way out of a town
   sets aside others out of it for `DARK_OUT_TURNS` (`DARK_OUT_V` in systems/transport.ts); a delve's mouth offers no way
   down while its region below is parked (`MOUTH_PARK_V` in systems/delves.ts); a want held back from lets the rival in
-  only when the rival isn't the one you married.
+  only when the rival isn't the one you married; a stroll below that would only step back into a round just broken takes
+  another way, or goes back past a creature it fled from that it would beat.
 
 ## Adventurers and watch mode (no new generator version)
 

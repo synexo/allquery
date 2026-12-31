@@ -10,6 +10,12 @@
       "options": [
         "Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}."
       ]
+    },
+    {
+      "id": "next.face",
+      "options": [
+        "The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}."
+      ]
     }
   ]
 }

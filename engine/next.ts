@@ -1356,7 +1356,25 @@ export function wander(c: GameContext): Offer | null {
   const trail = c.player.trail ?? [];
   const last = (d: string) => trail.lastIndexOf(ex[d]!.to!.join(','));
   const oldest = Math.min(...open.map(last));
-  const pool = unseen.length ? unseen : open.filter((d) => last(d) === oldest);
+  let pool = unseen.length ? unseen : open.filter((d) => last(d) === oldest);
+  // (round 34: a round just broken isn't walked again because a way into it was gone longest ago: a mine's two rooms were
+  // stepped between sixty times, "gone round these rooms enough" in one and "the way you went longest ago" in the other)
+  if (c.version >= CORNER_V && !unseen.length) {
+    const back = trail[trail.length - 2];
+    const off = open.filter((d) => !intoRound(c, 'go ' + named[d]!) && ex[d]!.to!.join(',') !== back);
+    const boxed = pool.every((d) => intoRound(c, 'go ' + named[d]!) || ex[d]!.to!.join(',') === back);
+    if (off.length && boxed) pool = off.filter((d) => last(d) === Math.min(...off.map(last)));
+    // with no other way, the room fled from is gone back into when what is there is one you would beat: fled from at a
+    // tap, a clockwork hound held the only way out of two rooms of a mine
+    else if (boxed && c.player.fled) {
+      const fd = raw.find((d) => ex[d]!.to!.join(',') === c.player.fled![0] && !c.calendar.hazardAt(...ex[d]!.to!));
+      const odds = (t: [number, number, number]) => { let w = 1; for (const h of riskHooks) { const r = h(c, t); if (r !== null && r < w) w = r; } return w; };
+      if (fd && odds(ex[fd]!.to! as [number, number, number]) >= RISK) {
+        const cmd2 = 'go ' + named[fd]!;
+        return { cmd: cmd2, keep: true, to: named[fd], say: fill(phrase(c, 'next.face') ?? 'The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}.', { dir: named[fd]!, cmd: cmd2 }) };
+      }
+    }
+  }
   const roads = pool.filter((d) => { const t = ex[d]!.to!; return t[2] === 0 && !!c.world.places.roadAt(t[0], t[1]); });
   const from = roads.length ? roads : pool;
   const d = from[h32(c.player.id + ':' + c.player.turn) % from.length]!;
