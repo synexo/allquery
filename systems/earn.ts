@@ -23,7 +23,7 @@
  *   each region, likelier with survival skill. Drawn on the `forage` stream for
  *   the player, the region and the day; spawned once by key.
  */
-import { beset, drinkHooks, SIP_V } from './survival.js';
+import { beset, drinkHooks, isWounded, SIP_V } from './survival.js';
 import { gatherAt, gatherHere } from './wild.js';
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
@@ -66,7 +66,7 @@ const SLEW_LIMIT = 30;
 export interface BountyDef extends Entry { genres: string[]; people: string[]; word: string; notice: string; none: string; paid: string }
 export interface DealerDef extends Entry { genres: string[]; people: string[]; buys: string[]; margin: number }
 export interface ForageDef extends Entry { biomes?: string[]; genres?: string[]; finds: { kind: string; weight: number }[]; line: string }
-export interface Bounty { settlement: string; week: number; lair: string; creature: Resolved<CreatureDef>; x: number; y: number; reward: number }
+export interface Bounty { settlement: string; week: number; lair: string; creature: Resolved<CreatureDef>; x: number; y: number; reward: number; /** Round 34: the harder of a week's two. */ hard?: boolean }
 
 const on = (c: GameContext) => c.version >= EARN_V;
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
@@ -105,6 +105,60 @@ export function bountyOf(c: GameContext, s: Settlement, week: number): Bounty | 
   return b;
 }
 
+/** Round 34 (generator v51), danger with teeth: a town whose lairs near hold a kind more dangerous than this week's
+ * quarry posts a second, harder bounty on it (drawn on the `bounty` stream with its own purpose, so the first is
+ * unchanged), paying HARD_PER_DANGER more a step of the kind's danger. A player is told of the one they would beat at
+ * about even odds or better (FAIR_LOW to FAIR_HIGH) before a sure one. The harder quarry may lie further off (HARD_RANGE). The odds read only the player and the kind. */
+export const TEETH_V = 51, HARD_PER_DANGER = 6, HARD_RANGE = 2 * BOUNTY_RANGE, FAIR_LOW = 0.55, FAIR_HIGH = 0.8;
+const hardMemo = new WeakMap<object, Map<string, Bounty | null>>();
+export function hardBountyOf(c: GameContext, s: Settlement, week: number): Bounty | null {
+  const b = bountyOf(c, s, week);
+  if (!b) return null;
+  let m = hardMemo.get(c.world);
+  if (!m) hardMemo.set(c.world, (m = new Map()));
+  const key = s.id + '@' + week;
+  if (m.has(key)) return m.get(key)!;
+  const found: { lair: string; def: Resolved<CreatureDef>; x: number; y: number }[] = [];
+  for (let dy = -HARD_RANGE; dy <= HARD_RANGE; dy++) for (let dx = -HARD_RANGE; dx <= HARD_RANGE; dx++) {
+    const x = s.x + dx, y = s.y + dy;
+    if (!c.world.room(x, y, 0).exists) continue;
+    for (const L of c.creatures.lairsAt(x, y, 0)) {
+      if (!HOSTILE.has(L.def.behaviour) || L.def.danger <= b.creature.danger || L.id.endsWith('!eco')) continue;
+      found.push({ lair: L.id, def: L.def, x, y });
+    }
+  }
+  const h = found.length ? (() => {
+    const r = stream(c.world.S, 'bounty', s.id, 'hard:' + week);
+    const k = pick(r, [...new Set(found.map((o) => o.def.id))].sort());
+    const f = pick(r, found.filter((o) => o.def.id === k));
+    return { settlement: s.id, week, lair: f.lair, creature: f.def, x: f.x, y: f.y, reward: BOUNTY_BASE + (BOUNTY_PER_DANGER + HARD_PER_DANGER) * f.def.danger, hard: true };
+  })() : null;
+  m.set(key, h);
+  return h;
+}
+/** The chance the player as they are would beat a kind (read from the kind alone, never a creature's past). */
+const kindOdds = (c: GameContext, def: Resolved<CreatureDef>) => odds(c, { id: 'kind:' + def.id, def, hp: def.hp } as unknown as Creature) ?? 1;
+/** The week's bounties at a settlement: the first, then the harder one when there is one (round 34). */
+export function bountiesOf(c: GameContext, s: Settlement, week: number): Bounty[] {
+  const b = bountyOf(c, s, week);
+  if (!b) return [];
+  const h = c.version >= TEETH_V ? hardBountyOf(c, s, week) : null;
+  return h ? [b, h] : [b];
+}
+/** The bounty to tell this player of (round 34): one they would win at about even odds or better and not surely, the
+ * harder first; else one they would surely win; else the first, as before. */
+export function bountyFor(c: GameContext, s: Settlement, week: number): Bounty | null {
+  const all = bountiesOf(c, s, week);
+  if (all.length < 2) return all[0] ?? null;
+  const w = all.map((b) => kindOdds(c, b.creature));
+  const fair = [1, 0].find((i) => w[i]! >= FAIR_LOW && w[i]! <= FAIR_HIGH);
+  if (fair !== undefined) return all[fair]!;
+  const sure = [0, 1].find((i) => w[i]! > FAIR_HIGH);
+  return all[sure ?? 0]!;
+}
+/** A bounty by whether it is the harder one. */
+const bountyAs = (c: GameContext, s: Settlement, week: number, hard?: boolean) => (hard && c.version >= TEETH_V ? hardBountyOf(c, s, week) : bountyOf(c, s, week));
+
 /** Version 44 (round 17, #80): a bounty is met by any of the named kind killed near its lair (within twice a creature's
  * roam), on or after the bounty's week. Kills are kept on the player (`slain`), and the one that pays is used up. */
 export const QUARRY_V = 44, QUARRY_NEAR = 2 * ROAM_MAX;
@@ -119,7 +173,7 @@ function killFor(c: GameContext, b: Bounty): number {
 
 /** Version 36: the bounty a player was last told of, noted on them: its lair, and who pays it and where. */
 export const HUNT_V = 36;
-export interface Hunt { s: string; week: number; lair: string; word: string; x: number; y: number; at: string; who: string }
+export interface Hunt { s: string; week: number; lair: string; word: string; x: number; y: number; at: string; who: string; hard?: boolean }
 type Hunter = GameContext['player'] & { hunt?: Hunt };
 
 /** The bounty you were told of, while it can still be paid (this week or last): whether its quarry is dead, and
@@ -128,7 +182,7 @@ export function huntNow(c: GameContext): { h: Hunt; b: Bounty; killed: boolean; 
   const h = (c.player as Hunter).hunt;
   if (!h || c.version < HUNT_V || h.week < Math.floor(today(c) / 7) - 1) return null;
   const S = c.world.places.settlement(...c.world.regionCoords(...(h.at.split(',').map(Number) as [number, number])));
-  const b = S && S.id === h.s ? bountyOf(c, S, h.week) : null;
+  const b = S && S.id === h.s ? bountyAs(c, S, h.week, h.hard) : null;
   if (!b) return null;
   return { h, b, killed: killedFor(c, b), paid: !!c.store.paidOnce('faucet:bounty', playerAccount(c.player.id), whyOf(b)), alive: quarry(c, b) };
 }
@@ -141,7 +195,8 @@ export function bountyHere(c: GameContext): { b: Bounty; killed: boolean; paid: 
   const week = Math.floor(today(c) / 7);
   for (const w of [week, week - 1]) {
     if (w < 0) continue;
-    const b = bountyOf(c, P.s, w);
+    const h0 = (c.player as Hunter).hunt;
+    const b = c.version >= TEETH_V ? (h0 && h0.s === P.s.id && h0.week === w ? bountyAs(c, P.s, w, h0.hard) : bountyFor(c, P.s, w)) : bountyOf(c, P.s, w);
     if (!b) continue;
     const paid = !!c.store.paidOnce('faucet:bounty', playerAccount(c.player.id), whyOf(b)), killed = killedFor(c, b);
     if (w !== week && (paid || !killed)) continue;
@@ -369,7 +424,7 @@ function poster(c: GameContext): { a: Actor; B: Resolved<BountyDef>; s: Settleme
   return B && s ? { a, B, s } : null;
 }
 
-const whyOf = (b: Bounty) => 'bounty ' + b.settlement + ' week ' + b.week;
+const whyOf = (b: Bounty) => 'bounty ' + b.settlement + ' week ' + b.week + (b.hard ? ' hard' : '');
 const killedFor = (c: GameContext, b: Bounty) => c.version >= QUARRY_V ? killFor(c, b) >= 0 : ((c.player as Slayer).slew?.[b.lair] ?? -Infinity) >= b.week * 7;
 
 function bounties(c: GameContext): Line[] {
@@ -380,7 +435,7 @@ function bounties(c: GameContext): Line[] {
     : 'There is nobody here who pays bounties. Ask the elder of a settlement, or whoever keeps the peace there.');
   const { a, B, s } = P;
   const week = Math.floor(today(c) / 7);
-  const b = bountyOf(c, s, week);
+  const b = c.version >= TEETH_V ? bountyFor(c, s, week) : bountyOf(c, s, week);
   if (!b) return [{ t: 'npc', s: fill(B.none, { name: a.name }) }];
   const cur = localCurrency(c, a.genre);
   if (c.store.paidOnce('faucet:bounty', playerAccount(c.player.id), whyOf(b))) return [{ t: 'npc', s: a.name + ' says, "You\'ve had this week\'s ' + B.word + '. Come back next week."' }];
@@ -388,12 +443,13 @@ function bounties(c: GameContext): Line[] {
   const d = Math.max(Math.abs(b.x - px), Math.abs(b.y - py));
   const where = d === 0 ? 'right here' : distWord(d) + ' to the ' + compass(b.x - px, b.y - py);
   const out: Line[] = [{ t: 'npc', s: fill(B.notice, { name: a.name, quarry: an(b.creature.word), where, reward: money(b.reward, cur) }) }];
+  if (b.hard) out.push({ t: 'dim', s: phraseOf(c, 'bounty.hard') ?? 'It is the harder of this week\'s two bounties here.' });
   if (killedFor(c, b)) out.push({ t: 'dim', s: 'You have already killed it. Type collect bounty.' });
   else if (!c.creatures.individuals(b.lair, b.creature, c.clock.now()).length) out.push({ t: 'dim', s: 'It seems someone has already dealt with it. There will be another next week.' });
   else {
     out.push({ t: 'dim', s: c.version >= QUARRY_V ? fill(phraseOf(c, c.version >= BOUNTY_TIP_V ? 'bounty.any.51' : 'bounty.any') ?? 'Kill it, come back here and type collect bounty.', { creature: b.creature.word }) : 'Kill it, come back here and type collect bounty.' });
     // version 36: what you were told is noted on you, so travel can take you to the lair and back again
-    if (c.version >= HUNT_V) (c.player as Hunter).hunt = { s: s.id, week, lair: b.lair, word: b.creature.word, x: b.x, y: b.y, at: c.key(), who: a.name };
+    if (c.version >= HUNT_V) (c.player as Hunter).hunt = { s: s.id, week, lair: b.lair, word: b.creature.word, x: b.x, y: b.y, at: c.key(), who: a.name, ...(b.hard ? { hard: true } : {}) };
   }
   return out;
 }
@@ -405,11 +461,9 @@ function collect(c: GameContext): Line[] {
   const { a, B, s } = P;
   const week = Math.floor(today(c) / 7), acct = playerAccount(c.player.id), cur = localCurrency(c, a.genre);
   let open: Bounty | null = null;
-  for (const w of [week, week - 1]) {
-    if (w < 0) continue;
-    const b = bountyOf(c, s, w);
+  for (const w of [week, week - 1].filter((w) => w >= 0)) for (const b of c.version >= TEETH_V ? bountiesOf(c, s, w) : [bountyOf(c, s, w)]) {
     if (!b || c.store.paidOnce('faucet:bounty', acct, whyOf(b))) continue;
-    if (!killedFor(c, b)) { if (w === week) open = b; continue; }
+    if (!killedFor(c, b)) { if (w === week && !!b.hard === !!(c.player as Hunter).hunt?.hard) open = b; continue; }
     ensureLife(c);
     if (c.version >= QUARRY_V) (c.player as Slain).slain!.splice(killFor(c, b), 1);
     pay(c, 'faucet:bounty', acct, b.reward, cur, whyOf(b), 'world');
@@ -562,6 +616,13 @@ dangerHooks.push((c) => {
   p.sickTold = now;
   const cmd = 'rest';
   return { cmd, keep: true, soon: 100_000, say: fill(phraseOf(c, 'sick.pass') ?? 'You are sick with {ill}. It should pass on its own in {left}. You could try: {cmd}.', { ill: theWord(D.word), left: timeLeft(c, s.until), cmd }) };
+});
+// round 34 (danger with teeth): a wound still open, with no medicine carried, at a keeper who sells some you can pay for:
+// buy it (a healer's care for coin); systems/survival.ts then offers to use it
+readyHooks.push((c) => {
+  if (!isWounded(c) || !c.player.body || beset(c) || c.player.body.hp * 3 <= limits(c).hp) return null;
+  if (c.inventory().some((o) => o.tags.includes('medicine') && !!c.world.kindDef(o.kind).nourish?.heal)) return null;
+  return provision(c, (K, tags) => tags.includes('medicine') && !!K.nourish?.heal, 1, phraseOf(c, 'wound.sold') ?? 'Your wound is still open, and {who} sells {it} for {price}. You could try: {cmd}.');
 });
 /** Version 50 (#306): how often (turns) a sickness with no cure in reach is said to pass. */
 export const SICK_PASS_V = 50, SICK_TELL = 144;

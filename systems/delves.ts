@@ -33,7 +33,7 @@ export const PASS_ODDS = 0.8;
 /** The first turn a delve may be told of, the turns between, how near the dungeon must be, and the health to go and turn back. */
 export const DEEP_START = 500, DEEP_TURNS = 450, DEEP_RETRY = 60, DEEP_NEAR = 1, DEEP_FAR = 3, DEEP_FIT = 0.7, DEEP_BACK = 0.35;
 
-interface Deep { id: string; name: string; rx: number; ry: number; x: number; y: number; depth: number; turn: number; done?: boolean; back?: boolean }
+export interface Deep { id: string; name: string; rx: number; ry: number; x: number; y: number; depth: number; turn: number; done?: boolean; back?: boolean }
 interface DeepState { now?: Deep; last?: number; reached?: string[]; tried?: string[]; /** Version 51 (bugs33): the hoard reached, while something of it is left to take. */ loot?: { id: string; at: string; turn: number; picks?: number; lastPick?: number } }
 const st = (c: GameContext): DeepState => ((c.player as { deep?: DeepState }).deep ??= {});
 const phrase = (c: GameContext, id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
@@ -99,18 +99,36 @@ function tick(c: GameContext): Line[] {
   return [{ t: 'event', s: phrase(c, 'deep.told', { town: rm.settlement.name, name: best.name, dir: compass(best.x - x, best.y - y), depth: String(best.depth) }) }];
 }
 
+/** Round 34 (systems/spine.ts): a late spine hands its source to the delve (the dungeon it grows out of), reads what was
+ * reached or given up, and words the way there in its own terms (`deepSayHooks`: the delve's id and 'way' or 'down',
+ * or null to keep the delve's own words). */
+export function deepFor(c: GameContext, D: { id: string; name: string; rx: number; ry: number; x: number; y: number; depth: number }): void {
+  const s = st(c);
+  if (s.now?.id === D.id) { s.now.turn = c.player.turn ?? 0; return; }
+  s.now = { id: D.id, name: D.name, rx: D.rx, ry: D.ry, x: D.x, y: D.y, depth: D.depth, turn: c.player.turn ?? 0 };
+  c.learn(['dg:' + D.id]);
+}
+export const deepRecord = (c: GameContext): { now?: string; reached: string[]; tried: string[] } => { const s = st(c); return { now: s.now?.id, reached: s.reached ?? [], tried: s.tried ?? [] }; };
+/** A delve given up, opened again (the spine, once, a while later: the player may be stronger now). */
+export function deepRetry(c: GameContext, id: string): void { const s = st(c); if (s.tried) s.tried = s.tried.filter((x) => x !== id); }
+export const deepNow = (c: GameContext): Readonly<Deep> | undefined => st(c).now;
+export const deepSayHooks: ((c: GameContext, id: string, at: 'way' | 'down') => string | false | null)[] = [];
+/** The words for the way there or down, or false when the way there is not to be offered now (it would only be walked
+ * back from: the spine knows the mouth was just stood at with nothing to take the player down). */
+const deepSay = (c: GameContext, id: string, at: 'way' | 'down'): string | false | null => { for (const h of deepSayHooks) { const w = h(c, id, at); if (w !== null) return w; } return null; };
 // the dungeon told of, as somewhere a walk sets off for
 walkHooks.push((c) => { const d = st(c).now; return c.version >= DEEP_V && d && !d.back ? [{ name: d.name, at: d.x + ',' + d.y + ',0' }] : []; });
 // on the surface, the way to it, when nothing more pressing is on
 towardHooks.push((c): Offer | null => {
   const d = st(c).now, [x, y, z] = c.pos();
   if (c.version < DEEP_V || !d || d.back || z !== 0 || (x === d.x && y === d.y) || !fit(c, DEEP_FIT)) return null;
-  const cmd = 'travel to ' + d.name.toLowerCase();
-  return { cmd, to: d.name, say: phrase(c, 'deep.way', { name: d.name, dir: compass(d.x - x, d.y - y) }) + ' You could try: ' + cmd + '.' };
+  const cmd = 'travel to ' + d.name.toLowerCase(), said = deepSay(c, d.id, 'way');
+  if (said === false) return null;
+  return { cmd, to: d.name, say: (said || phrase(c, 'deep.way', { name: d.name, dir: compass(d.x - x, d.y - y) })) + ' You could try: ' + cmd + '.' };
 });
 /** A job leads instead: one only left to take home, or one whose place lies below in this region (the two would pull the
  * player up and down one stair: check 51f). */
-function jobFirst(c: GameContext): boolean {
+export function jobFirst(c: GameContext): boolean {
   const [x, y] = c.pos(), r = c.world.regionCoords(x, y).join(',');
   return (c.player.quests ?? []).some((q) => q.state === 'open' && (backHome(c, q) || (!!q.target && Number(q.target.split(',')[2]) < 0 && c.world.regionCoords(...(q.target.split(',').map(Number) as [number, number])).join(',') === r)));
 }
@@ -123,7 +141,7 @@ readyHooks.push((c): Offer | null => {
     if (d.back) { if (fit(c, DEEP_FIT)) delete d.back; return null; }
     if (!carriesLight(c)) return null;
     if (!fit(c, DEEP_FIT)) return null;
-    return { cmd: 'go down', keep: true, say: phrase(c, 'deep.down', { name: d.name, depth: String(d.depth) }) + ' You could try: go down.' };
+    return { cmd: 'go down', keep: true, say: (deepSay(c, d.id, 'down') || phrase(c, 'deep.down', { name: d.name, depth: String(d.depth) })) + ' You could try: go down.' };
   }
   const rm = c.world.room(x, y, z);
   if (rm.dungeon?.id !== d.id) return null;

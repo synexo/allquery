@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "spine-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "Round 34: rally a town against a threat that grows toward home, and take in those fleeing from it.",
+  "entries": [
+    {
+      "id": "rally",
+      "words": [
+        "rally",
+        "rally the town",
+        "rally the people",
+        "call out the town"
+      ],
+      "args": "none",
+      "help": "rally (in a town of your home country, while a threat grows toward it: ask its people to stand with you; how they lean toward you decides it, and a rank in the realm calls out its wardens)"
+    },
+    {
+      "id": "shelter",
+      "words": [
+        "shelter",
+        "shelter them",
+        "shelter the refugees",
+        "shelter those fleeing"
+      ],
+      "args": "none",
+      "help": "shelter (at home, when people flee a threat toward it: pay for bread and beds and take them in)"
+    }
+  ]
+}

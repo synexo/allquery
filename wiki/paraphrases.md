@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 219 entries. [All kinds](README.md).
+Kind `paraphrases`: 221 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -45,6 +45,7 @@ Kind `paraphrases`: 219 entries. [All kinds](README.md).
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
 | `packs/paraphrases/v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: paraphrases for aiding a realm and raising a great work. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
+| `packs/paraphrases/v51-spine.json` | v51 | 2 | Round 34: paraphrases for rallying a town and sheltering those who flee. |
 | `packs/paraphrases/v51-story.json` | v51 | 1 | Version 51: paraphrases for the storyteller. |
 | `packs/paraphrases/v6-aging.json` | v6 | 1 | Paraphrases for aging (version 6). |
 | `packs/paraphrases/v6-bonds.json` | v6 | 4 | Paraphrases for breeding, summons and constructs (version 6). |
@@ -220,6 +221,7 @@ Kind `paraphrases`: 219 entries. [All kinds](README.md).
 | [quests](paraphrases.md#quests) |  | v4 |
 | [quit](paraphrases.md#quit) |  | v7 |
 | [raise](paraphrases.md#raise) |  | v51 |
+| [rally](paraphrases.md#rally) |  | v51 |
 | [read](paraphrases.md#read) |  | v4 |
 | [recharge](paraphrases.md#recharge) |  | v6 |
 | [recipes](paraphrases.md#recipes) |  | v4 |
@@ -240,6 +242,7 @@ Kind `paraphrases`: 219 entries. [All kinds](README.md).
 | [search](paraphrases.md#search) |  | v4 |
 | [sell](paraphrases.md#sell) |  | v4 |
 | [set](paraphrases.md#set) |  | v4 |
+| [shelter](paraphrases.md#shelter) |  | v51 |
 | [shoot](paraphrases.md#shoot) |  | v4 |
 | [shout](paraphrases.md#shout) |  | v7 |
 | [sketch](paraphrases.md#sketch) |  | v47 |
@@ -1632,6 +1635,15 @@ Since v51. Pack **realm-v51** (`packs/paraphrases/v51-realm.json`).
 - **verb**: [raise](verbs.md#raise)
 - **phrases**: pay for a {topic} for the town, have a {topic} built here, give the town a {topic}, put my coin into a {topic}, build them a {topic}
 
+<a id="rally"></a>
+
+### rally
+
+Since v51. Pack **spine-v51** (`packs/paraphrases/v51-spine.json`).
+
+- **verb**: [rally](verbs.md#rally)
+- **phrases**: get the town to stand with me, ask the people here to help hold it back, gather everyone to watch the roads, call the town together against it, stir up the townsfolk to defend themselves
+
 <a id="read"></a>
 
 ### read
@@ -1811,6 +1823,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [set](verbs.md#set)
 - **phrases**: set a snare, lay a trap, set the {thing}, put down a snare, lay a snare here, rig a trap
+
+<a id="shelter"></a>
+
+### shelter
+
+Since v51. Pack **spine-v51** (`packs/paraphrases/v51-spine.json`).
+
+- **verb**: [shelter](verbs.md#shelter)
+- **phrases**: give the refugees a roof, find beds for the people fleeing, let the fleeing folk stay here, pay to feed and house them, look after the people who ran from it
 
 <a id="shoot"></a>
 

@@ -414,7 +414,9 @@ function disarm(c: GameContext): Line[] {
   if (T && trapState(c, k)) return say('The ' + T.word + ' here is ' + (trapState(c, k) === 'sprung' ? 'already sprung' : 'already made safe') + '.');
   if (!T || !c.player.traps?.[k]) return say('You find nothing here to disarm. Search first if you think there is something.');
   ensureLife(c);
-  const r = check(c.world.S, c.player.id, 'disarm:' + k, c.player.turn, skillLevel(c.registry, c.player, 'craft') + (stats(c).reflex ?? 2), T.notice + 4);
+  // round 34 (generator v51): a trap deeper down is harder to make safe (DISARM_HARD more, and a level's depth more)
+  const deep = c.version >= DISARM_V ? DISARM_HARD + (c.world.room(...c.pos()).dungeon?.level ?? 0) : 0;
+  const r = check(c.world.S, c.player.id, 'disarm:' + k, c.player.turn, skillLevel(c.registry, c.player, 'craft') + (stats(c).reflex ?? 2), T.notice + 4 + deep);
   practise(c.registry, c.player, 'craft');
   if (r.ok) {
     c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'disarmed' });
@@ -422,8 +424,11 @@ function disarm(c: GameContext): Line[] {
     return [{ t: 'text', s: T.disarmed }, ...journalAdd(c, 'trap', 'Disarmed ' + an(T.word) + '.')];
   }
   if (r.margin <= -4) { c.record({ op: 'set', id: 'trap@' + k, prop: 'state', value: 'sprung' }); if (c.version >= SIGN_GONE_V) delete c.player.signs?.[k]; return [{ t: 'text', s: 'Your hand slips. ' + T.sprung }, ...hurt(c, T.damage, T.word)]; }
-  return say('You can\'t work out how to make it safe. Try again.');
+  return say(c.version >= DISARM_V ? c.world.phrases('disarm.fail')[0] ?? 'You can\'t work out how to make it safe. Try again.' : 'You can\'t work out how to make it safe. Try again.');
 }
+/** Round 34 (generator v51), danger with teeth: disarming reads the player's craft and reflex (as before) against the
+ * trap and its depth, so it can fail, and a bad slip springs it. */
+export const DISARM_V = 51, DISARM_HARD = 3;
 
 // ---------------------------------------------------------------- snares
 

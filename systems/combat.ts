@@ -22,7 +22,7 @@ import { abilitiesOf, afterResist, check, practise, skillLevel } from '../engine
 import { realMsFor } from '../engine/clock.js';
 import { draw, pick } from '../engine/streams.js';
 import { cap, list, plural as wordsOf } from '../engine/text.js';
-import { v3 } from './survival.js';
+import { v3, closeWound, woundTaken, WOUND_V } from './survival.js';
 import { blowOdds, creatureSwing, groupRate, playerSwing, winRate, type Fighter } from '../engine/power.js';
 import { questKill } from './quests.js';
 import { like } from '../engine/opinion.js';
@@ -265,6 +265,9 @@ function useThing(c: GameContext, words: string[]): Line[] | null {
   if (!c.transfer(o.id, c.invKey, 'used')) return say('The ' + o.name + ' is gone.');
   const n = heal(c, K.nourish.heal + Math.floor(skillLevel(c.registry, c.player, 'healing') / 2));
   practise(c.registry, c.player, 'healing');
+  // (round 34: medicine closes a wound, and so is never "little" while one is open)
+  const shut = closeWound(c, 'cure');
+  if (shut.length) return [{ t: 'text', s: 'You use the ' + o.name + '.' + (n ? ' You feel better.' : '') }, ...shut];
   return say('You use the ' + o.name + '. ' + (n ? 'You feel better.' : 'It does little; you are not badly hurt.'));
 }
 
@@ -301,7 +304,7 @@ function useAbility(c: GameContext, i: Intent): Line[] {
   const out: Line[] = [{ t: 'text', s: A.text }];
   // spells (focus) are what a realm's no-magic law forbids
   if (pool === 'focus') { recordDeed(c, 'use-magic', A.word); out.push(...breakLaw(c, 'use-magic', 'the law against spells')); }
-  if (e.heal) { const n = heal(c, e.heal + Math.floor((stats(c)[A.stat] ?? 2) / 2)); out.push({ t: 'text', s: n ? 'You feel better.' : 'You were not hurt.' }); practise(c.registry, c.player, pool === 'focus' ? 'power' : 'healing'); }
+  if (e.heal) { const shut = closeWound(c, 'cure'); const n = heal(c, e.heal + Math.floor((stats(c)[A.stat] ?? 2) / 2)); out.push({ t: 'text', s: n ? 'You feel better.' : 'You were not hurt.' }, ...shut); practise(c.registry, c.player, pool === 'focus' ? 'power' : 'healing'); }
   if (e.grants) { (c.player.buffs ??= {})[e.grants] = c.player.turn + (e.turns ?? 10); practise(c.registry, c.player, 'power'); }
   if (k && e.damage) out.push(...strike(c, k, e.damage, e.type ?? 'kinetic', A.stat, pool === 'focus' ? 'power' : e.ranged ? 'ranged' : 'melee', 'ability:' + A.id, 1));
   return out;
@@ -406,6 +409,8 @@ function tick(c: GameContext): Line[] {
     if (c.version >= ARRIVE_V && !angry && linger === 0 && c.player.body && c.player.body.hp * 3 <= limits(c).hp) { spare.ids.push(k.id); continue; }
     out.push(...creatureHits(c, k, '', another));
   }
+  // round 34 (danger with teeth): blows that leave you a third hurt or worse leave a wound (systems/survival.ts)
+  if (attacks && c.version >= WOUND_V && !c.player.ended && !c.diedNow()) out.push(...woundTaken(c));
   return out;
 }
 
@@ -484,8 +489,12 @@ export function sizeUp(c: GameContext, k: Creature): string | null {
     const q = c.registry.get<PhraseDef>('phrases', 'hunt.quick')?.options[0];
     if (q) return q.replace(/\{It\}/g, 'The ' + k.def.word).replace(/\{it\}/g, 'it');
   }
-  return line + (k.def.behaviour === 'wary' ? ' ' + (c.registry.get<PhraseDef>('phrases', 'size.wary')?.options[0] ?? '') : '');
+  // round 34: with no weapon in hand, the size-up says so (the odds above are already of bare hands)
+  const bare = c.version >= BARE_V && !weaponFor(c, false)!.o && k.def.behaviour !== 'wary' ? ' ' + (c.world.phrases('size.bare')[0] ?? '') : '';
+  return line + (k.def.behaviour === 'wary' ? ' ' + (c.registry.get<PhraseDef>('phrases', 'size.wary')?.options[0] ?? '') : '') + bare;
 }
+/** Round 34 (generator v51), danger with teeth: a size-up says when you have no weapon in hand. */
+export const BARE_V = 51;
 
 // version 33: a creature that would stand and fight, and that the player would likely beat, is a next move, said with
 // how it would go (never wary prey, which runs, and never a tame one; never another player: those are not creatures)

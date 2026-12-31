@@ -1950,6 +1950,25 @@ Read it all before changing anything. When you learn something the next session 
   no child under `APPRENTICE_AGE` days is apprenticed; the way up below never starts into a room you would surely lose in
   (`UP_SAFE_V`); no mending rest is offered while hunger or thirst would cut it short (`MEND_FED_V`).
 
+## How the world works (generator v51: round 34, a late spine, danger with teeth, a welcome back)
+
+- **A late spine** (`SPINE_V`, systems/spine.ts, verbs `rally` and `shelter`): from a destiny fulfilled or `SPINE_START`, a
+  threat from an undelved dungeon in regions already walked (nothing new pinned) grows toward home by world days, in
+  stages told once a town (word, a town troubled, people fleeing home, home afraid, lost). `rally` reads the towns' lean
+  and the realm rank, `shelter` costs coin; the source goes to the delve (`deepFor` in systems/delves.ts), and the spine
+  is won when the hoard room holds nothing hostile, else lost (likes fall, `neglect`). The record is the player's only.
+- **Wounds** (`WOUND_V`, systems/survival.ts): a fight that leaves you a third hurt or worse leaves a wound; while it is
+  open rest mends only to two thirds (`woundCap`), and sleep, medicine or healing closes it (`closeWound`). The body mends
+  itself a point every `MEND_SELF` turns. On trips sure kills stop only for a quarry or needed food, fair fights once in
+  `FAIR_GAP` (`SURE_STOP_V`); towns post a harder bounty (`hardBountyOf`); disarms get harder with depth (`DISARM_V`).
+- **A break** (`AWAY_CARD_V`, systems/away.ts): `AWAY_MIN` world minutes or more between two acting turns, counted only
+  after ordinary play. Before the jobs' tick (`beforeJobsHooks` in systems/quests.ts) each job keeps the time it had left,
+  up to `HOLD_MAX` (its need's end is `ends`, read through `needAt`); the turn ends with a short card and one tap, which
+  reads only. Something new on the player's own record that runs out on the world clock should be held there too.
+- **The chooser** (`chooser` in tools/sim.ts, `npm run playtest -- --bot chooser`): a second tap-only bot that takes another
+  tap than the first half the time and is bored by a repeat, so options ranked second are played out. Run it beside the
+  tapper when a change is about choices.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2297,6 +2316,10 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Round 33's bugs: warned rings, led mounts, graves below, hoards, contested choosings, crownings after fights, apprentices of age | `tests/bugs33.test.ts` | you change these |
 | Fork test: branches per answer, replay checked, what differs | `tests/fork.test.ts` | you change the tapper, the sim's recording, or what a branch measures |
 | Blind scoring kit: neutral names, scrubbed headers, brief, key apart | `tests/blind.test.ts` | you change the transcript header or the scorer's brief |
+| A late spine: stages, rally, shelter, the source handed to the delve, lost or won (version 51) | `tests/spine51.test.ts` | you change the spine, delves or leans |
+| Wounds, sure kills passed by, harder bounties, bare hands, disarms that fail (version 51) | `tests/teeth51.test.ts` | you change mending, trip hunts, bounties or traps |
+| Sessions for real people: a card after a break, jobs that wait, no card without one (version 51) | `tests/away51.test.ts` | you add anything that runs out on the world clock, or change what a return says |
+| The chooser bot: other taps than the first, bored by repeats | `tests/chooser.test.ts` | you change the chooser or the tapper |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -1,0 +1,339 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "spine-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Round 34, game fix 3: a late spine, a threat out of a dungeon that grows toward the home country.",
+ "entries": [
+  {
+   "id": "spine.someone",
+   "options": [
+    "someone in the square"
+   ]
+  },
+  {
+   "id": "spine.what.blight",
+   "options": [
+    "a grey sickness"
+   ]
+  },
+  {
+   "id": "spine.what.host",
+   "options": [
+    "a host out of the dark"
+   ]
+  },
+  {
+   "id": "spine.what.star",
+   "options": [
+    "what the fallen star woke"
+   ]
+  },
+  {
+   "id": "spine.begin.blight",
+   "options": [
+    "{who} has news from the {dir}: a grey sickness is coming up out of {name}, {depth} levels deep, and the beasts near it have gone thin and wild. If nobody goes down to its heart, it will spread toward {home}."
+   ]
+  },
+  {
+   "id": "spine.begin.host",
+   "options": [
+    "{who} lowers their voice: something has been gathering in {name}, to the {dir}, {depth} levels down. Shapes come up at night and drive off the flocks, and folk say a host is mustering there that will come for {town} first."
+   ]
+  },
+  {
+   "id": "spine.begin.star",
+   "options": [
+    "{who} points {dir}: a star came down by {name} and broke the ground open into its depths, {depth} levels of dark. Since then things have been climbing out of the crack, and {town} is the nearest door they will knock at."
+   ]
+  },
+  {
+   "id": "spine.stage1.blight",
+   "options": [
+    "Word from {town}: the grey sickness has reached it. Two houses are shut and the well is roped off, and {who} says it will not stop there."
+   ]
+  },
+  {
+   "id": "spine.stage1.host",
+   "options": [
+    "Word from {town}: raiders out of {name} burned a barn on its edge and drove off the herd. Its people bar their doors at dusk now."
+   ]
+  },
+  {
+   "id": "spine.stage1.star",
+   "options": [
+    "Word from {town}: the ground shook there in the night, and something from the crack at {name} was seen in its lanes."
+   ]
+  },
+  {
+   "id": "spine.stage2",
+   "options": [
+    "Folk of {town} are on the road to {home} with what they could carry, {what} at their backs. {who} watches them come in and asks who will take them in."
+   ]
+  },
+  {
+   "id": "spine.stage3",
+   "options": [
+    "{home} is afraid. {who} has packed a cart and keeps it by the door, and everyone asks whether anyone will go down into {name} before {what} comes here."
+   ]
+  },
+  {
+   "id": "spine.choose",
+   "options": [
+    "You could {list}."
+   ]
+  },
+  {
+   "id": "spine.opt.rally",
+   "options": [
+    "rally the people of {here} (rally)"
+   ]
+  },
+  {
+   "id": "spine.opt.shelter",
+   "options": [
+    "take in those fleeing from {town}, for {price} of bread and beds (shelter)"
+   ]
+  },
+  {
+   "id": "spine.opt.go",
+   "options": [
+    "go to {name} and end it at its heart"
+   ]
+  },
+  {
+   "id": "spine.rally.warm",
+   "options": [
+    "The people of {here} stand with you: they will watch the roads and hold {what} back a while, and they will be there when you go."
+   ]
+  },
+  {
+   "id": "spine.rally.mixed",
+   "options": [
+    "It takes some talking, but enough of {here} come round to keep watch on the roads and see you off."
+   ]
+  },
+  {
+   "id": "spine.rally.no",
+   "options": [
+    "{here} hears you out and is not sure of you. Nobody here will stand with you, not this time."
+   ]
+  },
+  {
+   "id": "spine.rally.cool",
+   "options": [
+    "{here} hears you out and shuts its doors. They have not forgotten how you have been with them."
+   ]
+  },
+  {
+   "id": "spine.rally.realm",
+   "options": [
+    "As one of rank in {realm}, you call out its wardens: they ride to hold the roads from {name}, and {here} takes heart and stands with you."
+   ]
+  },
+  {
+   "id": "spine.rally.remember",
+   "options": [
+    "They remember you from the last hard time, and come all the quicker."
+   ]
+  },
+  {
+   "id": "spine.rally.done",
+   "options": [
+    "You have already rallied {here}."
+   ]
+  },
+  {
+   "id": "spine.rally.where",
+   "options": [
+    "Rally the people in a town of your home country."
+   ]
+  },
+  {
+   "id": "spine.none",
+   "options": [
+    "There is nothing here to stand against just now."
+   ]
+  },
+  {
+   "id": "spine.shelter.ok",
+   "options": [
+    "You pay for bread and beds ({price}), and the folk of {town} are taken in at {home}. Nobody in either town will forget who did it."
+   ]
+  },
+  {
+   "id": "spine.shelter.short",
+   "options": [
+    "Taking them in would cost {price}, more than you have."
+   ]
+  },
+  {
+   "id": "spine.shelter.where",
+   "options": [
+    "Those fleeing come to {home}; take them in there."
+   ]
+  },
+  {
+   "id": "spine.shelter.done",
+   "options": [
+    "Those fleeing are taken in already."
+   ]
+  },
+  {
+   "id": "spine.shelter.none",
+   "options": [
+    "Nobody here needs taking in."
+   ]
+  },
+  {
+   "id": "spine.sendoff",
+   "options": [
+    "Folk of {towns} have come out to see you off at {name}: they bind your wounds, fill your flask and press bread on you."
+   ]
+  },
+  {
+   "id": "spine.won.blight",
+   "options": [
+    "At the bottom of {name} the sickness had its source, and it is ended. Up above, the grey goes out of the air."
+   ]
+  },
+  {
+   "id": "spine.won.host",
+   "options": [
+    "The thing that mustered the host in {name} is dead, and what was left of the host scatters into the dark."
+   ]
+  },
+  {
+   "id": "spine.won.star",
+   "options": [
+    "The star's heart lies at the bottom of {name}, cold now. Nothing more will climb out of the crack."
+   ]
+  },
+  {
+   "id": "spine.stood",
+   "options": [
+    "Folk of {towns} stood with you, and every one of them will say so."
+   ]
+  },
+  {
+   "id": "spine.alone",
+   "options": [
+    "You did it with nobody beside you; {home} will hear of it all the same."
+   ]
+  },
+  {
+   "id": "spine.thanks",
+   "options": [
+    "In {here} they thank you for {name}: {who} takes your hand and won't let go of it."
+   ]
+  },
+  {
+   "id": "spine.mourn",
+   "options": [
+    "In {here} they still talk of {town} and of what came out of {name}, and they look at you as they do."
+   ]
+  },
+  {
+   "id": "spine.lost.blight",
+   "options": [
+    "The grey sickness had its way with the country round {town}. Houses stand empty there, and in {home} they say someone could have gone down into {name}."
+   ]
+  },
+  {
+   "id": "spine.lost.host",
+   "options": [
+    "The host out of {name} sacked {town} and went back into the dark with what it took. In {home} they say nobody stood against it."
+   ]
+  },
+  {
+   "id": "spine.lost.star",
+   "options": [
+    "The things from the crack at {name} came through {town} in the night. Half its people are gone to the hills, and {home} has not forgiven the quiet."
+   ]
+  },
+  {
+   "id": "spine.lost.sheltered",
+   "options": [
+    "At least the folk you took in at {home} are safe."
+   ]
+  },
+  {
+   "id": "spine.way",
+   "options": [
+    "{what} is coming out of {name}, to the {dir}: end it at its heart."
+   ]
+  },
+  {
+   "id": "spine.down",
+   "options": [
+    "The way down into {name} is here: {what} comes from {depth} levels below."
+   ]
+  },
+  {
+   "id": "spine.offer.go",
+   "options": [
+    "{what} grows out of {name}, to the {dir}, and {town} cannot hold for ever. Going down to end it would be the thing."
+   ]
+  },
+  {
+   "id": "spine.deed.blight",
+   "options": [
+    "the grey sickness out of {name}"
+   ]
+  },
+  {
+   "id": "spine.deed.host",
+   "options": [
+    "the host out of {name}"
+   ]
+  },
+  {
+   "id": "spine.deed.star",
+   "options": [
+    "what the fallen star woke in {name}"
+   ]
+  },
+  {
+   "id": "spine.deed.shelter",
+   "options": [
+    "the folk of {town}"
+   ]
+  },
+  {
+   "id": "spine.journal.won",
+   "options": [
+    "Went down into {name} and ended {what} at its heart."
+   ]
+  },
+  {
+   "id": "spine.journal.lost",
+   "options": [
+    "Let {what} out of {name} run its course; {town} paid for it."
+   ]
+  },
+  {
+   "id": "spine.far",
+   "options": [
+    "The way to the bottom of {name} is more than you can manage as you are, and you have turned back from it; {what} will have to be met in the towns now."
+   ]
+  },
+  {
+   "id": "spine.mourn.here",
+   "options": [
+    "In {here} the empty houses still stand where {what} came through, and {who} won't look you in the eye."
+   ]
+  },
+  {
+   "id": "spine.thanks.here",
+   "options": [
+    "In {here}, the town {what} came for first, {who} has the bells rung for you and won't hear of you paying for a thing."
+   ]
+  },
+  {
+   "id": "spine.again",
+   "options": [
+    "{who} catches your arm: they are still asking after {name} in {town}. You are not who you were when you turned back from it; it could be tried again."
+   ]
+  }
+ ]
+}

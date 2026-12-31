@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "teeth-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, round 34 (danger with teeth): a wound taken when a fight leaves you a third hurt or worse, which rest alone mends only to {cap} of {max}, closed by a night's sleep, medicine or a healer's care ({who}, {it}, {price}, {cmd}); fighting with no weapon in hand said in the size-up; a harder bounty that pays more ({reward}); a trap's disarm that can fail.",
+  "entries": [
+    {
+      "id": "wound.taken",
+      "options": [
+        "That one opened a wound. Until it is closed, rest will mend you only to {cap} of {max}: a night's sleep, medicine or a healer's care will close it."
+      ]
+    },
+    {
+      "id": "wound.health",
+      "options": [
+        "Health {hp} of {max}, and wounded: rest mends you only to {cap} until the wound is closed."
+      ]
+    },
+    {
+      "id": "wound.status",
+      "options": [
+        "You carry an open wound: rest mends you only to {cap} until sleep, medicine or a healer closes it."
+      ]
+    },
+    {
+      "id": "wound.mend",
+      "options": [
+        "You are badly hurt and wounded: health {hp} of {max}. Rest will mend you to {cap}. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "wound.dress",
+      "options": [
+        "Your wound is still open, and {it} would close it. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "wound.sleep",
+      "options": [
+        "Your wound is still open, and a night's sleep would close it. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "wound.sold",
+      "options": [
+        "Your wound is still open, and {who} sells {it} for {price}, which would close it. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "wound.closed.sleep",
+      "options": [
+        "Sleep has closed your wound."
+      ]
+    },
+    {
+      "id": "wound.closed.cure",
+      "options": [
+        "That closes your wound."
+      ]
+    },
+    {
+      "id": "size.bare",
+      "options": [
+        "You have no weapon in hand, and bare hands make it harder."
+      ]
+    },
+    {
+      "id": "note.bare",
+      "options": [
+        "with no weapon in hand"
+      ]
+    },
+    {
+      "id": "bounty.hard",
+      "options": [
+        "It is the harder of this week's two bounties here, and pays the more for it."
+      ]
+    },
+    {
+      "id": "disarm.fail",
+      "options": [
+        "You can't work out how to make it safe, not this deep. Try again, or leave it be."
+      ]
+    }
+  ]
+}

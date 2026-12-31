@@ -13,7 +13,7 @@ import type { Message } from '../engine/protocol.js';
 import { DESTINIES, stepsFor } from '../systems/destiny.js';
 import { playDestiny, type DestinyRun } from './destiny.js';
 
-export interface PlaytestJob { seed: string; destiny: string; botSeed: number; /** The storyteller on or off for an A/B run (typed after the destiny). */ story?: 'on' | 'off' }
+export interface PlaytestJob { seed: string; destiny: string; botSeed: number; /** The storyteller on or off for an A/B run (typed after the destiny). */ story?: 'on' | 'off'; /** Round 34: the bot that plays (the tapper unless named: `chooser`). */ bot?: string }
 
 /** The one world every playtest run plays in, every destiny and every round (Joseph, round 15). */
 export const PLAYTEST_SEED = 'playtest';
@@ -53,7 +53,7 @@ export function fold(lines: string[], keep = 60): string[] {
 /** Play one run and give its transcript and result. */
 export async function playtest(o: { registry: Registry; systems: System[]; job: PlaytestJob; turns: number }): Promise<{ run: DestinyRun; text: string; full: string }> {
   const body: string[] = [];
-  const run = await playDestiny({ registry: o.registry, systems: o.systems, seed: o.job.seed, destiny: o.job.destiny, botSeed: o.job.botSeed, turns: o.turns, ...(o.job.story ? { story: o.job.story } : {}),
+  const run = await playDestiny({ registry: o.registry, systems: o.systems, seed: o.job.seed, destiny: o.job.destiny, botSeed: o.job.botSeed, turns: o.turns, ...(o.job.story ? { story: o.job.story } : {}), ...(o.job.bot ? { bot: o.job.bot } : {}),
     record: (t, input, r, game) => {
       // where the turn ended, for the automatic checks (tools/runcheck.ts)
       const pos = (game as { player?: { pos?: number[] } } | undefined)?.player?.pos;
@@ -64,7 +64,7 @@ export async function playtest(o: { registry: Registry; systems: System[]; job: 
   const steps = goal.steps.map((s) => '  ' + s.word + ': ' + (run.marks[o.job.destiny]?.[s.id] !== undefined ? 'turn ' + run.marks[o.job.destiny]![s.id] : 'not reached'));
   const head = [
     'Playtest run: destiny ' + o.job.destiny + ' (' + goal.goal + '), world "' + o.job.seed + '", generator v' + run.version + ', ' + run.turns + ' turns.',
-    'The player only taps what the game suggests (a bot); the first command chooses the destiny.',
+    o.job.bot === 'chooser' ? 'The player only taps what the game suggests (a bot that takes another tap than the first half the time, and passes over a tap it took three times in its last ten turns); the first command chooses the destiny.' : 'The player only taps what the game suggests (a bot); the first command chooses the destiny.',
     'Destiny ' + (run.reached !== null ? 'fulfilled on turn ' + run.reached : 'not fulfilled') + '. Deaths: ' + run.deaths + '.',
     'Steps:', ...steps,
   ];
