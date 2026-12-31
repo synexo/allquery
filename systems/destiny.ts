@@ -1602,10 +1602,16 @@ const lastStep0 = (c: GameContext, id: DestinyId) => {
 };
 const purse = (c: GameContext) => worthIn(c, playerAccount(c.player.id), localCurrency(c));
 const say1 = (s: string): Line[] => [{ t: 'text', s }];
+/** Version 51 (bugs33, #7): a child is sent away to learn a trade only from APPRENTICE_AGE days old (a newborn was offered
+ * for an apprenticeship as the top tap the turn it was born). */
+export const APPRENTICE_AGE_V = 51, APPRENTICE_AGE = 7;
+const oldEnough = (c: GameContext, k: { born: number }) => c.version < APPRENTICE_AGE_V || today(c) - k.born >= APPRENTICE_AGE;
 function apprentice(c: GameContext, i: Intent): Line[] {
   if (c.version < COSTLY_V) return say1('There is nobody here to take an apprentice.');
   const h = (c.player as { household?: Household }).household;
-  const kids = (h?.children ?? []).filter((k) => !k.grown && !(k as { early?: number }).early);
+  const home = (h?.children ?? []).filter((k) => !k.grown && !(k as { early?: number }).early);
+  const kids = home.filter((k) => oldEnough(c, k));
+  if (!kids.length && home.length) return say1(phraseFill(c, 'costly.apprentice.young', { child: home.sort((a, b) => a.born - b.born)[0]!.name }));
   if (!kids.length) return say1('You have no child still at home to send away to learn a trade.');
   if (!h?.spouse || !atHome(c)) return say1('A child is sent off from home, with the one you married there to see them go.');
   const w = i.text.toLowerCase(), k = kids.find((x) => w.includes(x.name.toLowerCase())) ?? kids.sort((a, b) => a.born - b.born)[0]!;
@@ -1664,7 +1670,7 @@ function costly(c: GameContext, early: boolean): Offer | null {
   if (c.version < COSTLY_V) return null;
   const lastStep = (c: GameContext, id: DestinyId) => early ? aimOf(c) === id && me(c).reached?.[id] === undefined : lastStep0(c, id);
   if (lastStep(c, 'lineage') && atHome(c) && purse(c) >= FOSTER_COIN + 20) {
-    const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown && !(x as { early?: number }).early).sort((a, b) => a.born - b.born)[0];
+    const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown && !(x as { early?: number }).early && oldEnough(c, x)).sort((a, b) => a.born - b.born)[0];
     if (k) return { cmd: 'apprentice ' + k.name.toLowerCase(), keep: true, say: phraseFill(c, 'costly.apprentice.offer', { child: k.name, coin: money(FOSTER_COIN, localCurrency(c)) }) + ' You could try: apprentice ' + k.name.toLowerCase() + '.' };
   }
   if (lastStep(c, 'skill') && purse(c) >= MASTERCLASS_COIN + 20) {

@@ -17,9 +17,9 @@
 import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import { walkHooks } from '../engine/game.js';
-import { readyHooks, towardHooks, backWay, carriesLight, isParked, type Offer } from '../engine/next.js';
+import { readyHooks, towardHooks, nextHooks, backWay, carriesLight, isParked, foeHere, nearFell, offerToward, unsafe, call, failed, type Offer } from '../engine/next.js';
 import { compass, fill } from '../engine/text.js';
-import { limits } from '../engine/life.js';
+import { limits, ownGrave } from '../engine/life.js';
 import { HOSTILE } from '../engine/creatures.js';
 import { odds } from './combat.js';
 import { linkKey } from '../engine/dungeons.js';
@@ -34,7 +34,7 @@ export const PASS_ODDS = 0.8;
 export const DEEP_START = 500, DEEP_TURNS = 450, DEEP_RETRY = 60, DEEP_NEAR = 1, DEEP_FAR = 3, DEEP_FIT = 0.7, DEEP_BACK = 0.35;
 
 interface Deep { id: string; name: string; rx: number; ry: number; x: number; y: number; depth: number; turn: number; done?: boolean; back?: boolean }
-interface DeepState { now?: Deep; last?: number; reached?: string[]; tried?: string[] }
+interface DeepState { now?: Deep; last?: number; reached?: string[]; tried?: string[]; /** Version 51 (bugs33): the hoard reached, while something of it is left to take. */ loot?: { id: string; at: string; turn: number; picks?: number; lastPick?: number } }
 const st = (c: GameContext): DeepState => ((c.player as { deep?: DeepState }).deep ??= {});
 const phrase = (c: GameContext, id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
 const DIRWORD: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
@@ -74,6 +74,7 @@ function tick(c: GameContext): Line[] {
   const s = st(c), [x, y, z] = c.pos(), t = c.player.turn ?? 0, rm = c.world.room(x, y, z);
   if (s.now && rm.dungeon?.hoard && rm.dungeon.id === s.now.id) {
     (s.reached ??= []).push(s.now.id);
+    if (c.version >= HOARD_TAKE_V) s.loot = { id: s.now.id, at: c.key(), turn: t };
     const name = s.now.name;
     delete s.now; s.last = t;
     return [{ t: 'event', s: phrase(c, 'deep.reached', { name }) }];
@@ -149,6 +150,87 @@ readyHooks.push((c): Offer | null => {
   if ((x + dx) + ',' + (y + dy) !== L.hoard && c.creatures.creaturesAt(x + dx, y + dy, z, c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour) && (odds(c, k) ?? 0) < PASS_ODDS)) { giveUp(c); return null; }
   const cmd = 'go ' + DIRWORD[step];
   return { cmd, keep: true, say: phrase(c, L.hoard ? 'deep.hoard' : 'deep.stairs', { dir: DIRWORD[step]! }) + ' You could try: ' + cmd + '.' };
+});
+
+/** Version 51 (bugs33, #4): the hoard reached, what it holds is offered to take (what lies in its room, then its chest opened
+ * and what is in it), and below on its level, fit and with nothing at you, the way back to it, for HOARD_TURNS turns. A run reached
+ * the hoard in a fight, backed off badly hurt, mended and was led out: its star chart and torc were never offered. */
+export const HOARD_TAKE_V = 51, HOARD_TURNS = 200;
+/** Tries at a locked hoard chest's lock with a pick before it is left be. */
+export const HOARD_PICKS = 3;
+function hoardLeft(c: GameContext, l: { at: string; picks?: number }): { cmd: string } | null {
+  const at = l.at, here = c.roomThings(at), chest = here.find((o) => o.id === at + '#dt');
+  const loose = here.filter((o) => o.id.startsWith(at + '#dl.') && o.portable);
+  if (loose.length) return { cmd: 'take ' + call(c, loose[0]!) };
+  if (!chest || !c.contentsOf(chest).length) return null;
+  // (the chest opened first: a closed one refuses the take; a locked one, unlocked with its key or a pick, a few tries)
+  if (isLocked(c, chest)) {
+    const K = c.world.kindDef(chest.kind).lock, inv = c.inventory();
+    const can = !!K && (inv.some((t) => t.tags.includes(K.key)) || inv.some((t) => t.tags.includes('lockpick')) && (l.picks ?? 0) < HOARD_PICKS);
+    return can ? { cmd: 'unlock ' + call(c, chest) } : null;
+  }
+  return { cmd: (c.isOpen(chest) ? 'take all from ' : 'open ') + call(c, chest) };
+}
+readyHooks.push((c): Offer | null => {
+  const s = st(c), l = s.loot, [x, y, z] = c.pos();
+  if (c.version < HOARD_TAKE_V || !l) return null;
+  const [hx, hy, hz] = l.at.split(',').map(Number) as [number, number, number];
+  // (a try at the chest's lock just made counts toward the few it gets)
+  if (/^unlock /.test((c.player.recent ?? []).slice(-1)[0] ?? '') && c.key() === l.at && l.lastPick !== c.player.turn) { l.picks = (l.picks ?? 0) + 1; l.lastPick = c.player.turn; }
+  const left = hoardLeft(c, l);
+  const over = (c.player.turn ?? 0) - l.turn > HOARD_TURNS;
+  // (taken, out in the open again, or a while gone by: the hoard is done with)
+  if (!left || z === 0 || over || failed(c, left.cmd)) { delete s.loot; return null; }
+  if (z !== hz) return null;
+  if (foeHere(c) === 'on') return null;
+  if (c.key() === l.at) return { cmd: left.cmd, keep: true, say: phrase(c, 'deep.loot.take', { cmd: left.cmd }) };
+  const here = c.world.dungeons.at(x, y, z);
+  if (!here || here.D.id !== l.id || !fit(c, DEEP_FIT) || unsafe(c, [hx, hy, hz])) return null;
+  const step = along(c, here.L, z, x + ',' + y, hx + ',' + hy);
+  if (!step) return null;
+  const [dx, dy] = ({ n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] } as Record<string, [number, number]>)[step]!;
+  const to: [number, number, number] = [x + dx, y + dy, z];
+  if (c.calendar.hazardAt(...to) || unsafe(c, to)) return null;
+  const cmd = 'go ' + DIRWORD[step];
+  return { cmd, keep: true, say: phrase(c, 'deep.loot.way', { dir: DIRWORD[step]!, cmd }) };
+});
+
+/** Version 51 (bugs33, #3): your grave below ground in a dungeon, still holding what you carried, is offered the way back to,
+ * as one on the surface is (survival.ts, GRAVE_WAY_V): from within GRAVE_BELOW_NEAR rooms of its mouth, down the stairs
+ * and along each level's own links, only with a light, fit (GRAVE_FIT of your health), nothing at you, the place you fell
+ * left a while (nearFell), and no step (nor the grave's own room) into a fight you would likely lose (unsafe). A death on
+ * a barrow's third level left the whole pack there for good: the way back was offered only for a grave above ground. */
+export const GRAVE_BELOW_V = 51, GRAVE_BELOW_NEAR = 16, GRAVE_FIT = 0.7;
+nextHooks.push((c): Offer | null => {
+  const n = c.player.deaths ?? 0;
+  if (c.version < GRAVE_BELOW_V || !n || foeHere(c) === 'on') return null;
+  const at = c.store.spawn('grave:' + c.player.id + ':' + n)?.at;
+  if (!at || at === c.key()) return null;
+  const [gx, gy, gz] = at.split(',').map(Number) as [number, number, number];
+  if (gz >= 0) return null;
+  const g = c.roomThings(at).find((o) => ownGrave(c, o));
+  const dg = g && c.contentsOf(g).length ? c.world.dungeons.at(gx, gy, gz) : null;
+  if (!dg || !carriesLight(c) || !fit(c, GRAVE_FIT) || nearFell(c, gx, gy) || unsafe(c, [gx, gy, gz])) return null;
+  const [x, y, z] = c.pos(), D = dg.D, levels = String(-gz);
+  if (z === 0) {
+    if (Math.max(Math.abs(D.x - x), Math.abs(D.y - y)) > GRAVE_BELOW_NEAR) return null;
+    if (x === D.x && y === D.y) return { cmd: 'go down', keep: true, say: phrase(c, 'grave.below.down', { name: D.name, depth: levels, cmd: 'go down' }) };
+    // (by the dungeon's own place in the index, so a journey there is a journey)
+    const pl = c.world.places.near(x, y, 1).find((e) => e.id.startsWith('dg:') && e.x === D.x && e.y === D.y);
+    return offerToward(c, { id: pl?.id ?? 'dg:' + D.id, name: D.name, x: D.x, y: D.y, type: 'landmark' }, phrase(c, 'grave.below', { name: D.name, depth: levels }));
+  }
+  const here = c.world.dungeons.at(x, y, z);
+  if (!here || here.D.id !== D.id || z < gz) return null;
+  const cell = x + ',' + y, goal = z === gz ? gx + ',' + gy : here.L.down;
+  if (!goal) return null;
+  if (cell === goal) return { cmd: 'go down', keep: true, say: phrase(c, 'grave.below.on', { cmd: 'go down' }) };
+  const step = along(c, here.L, z, cell, goal);
+  if (!step) return null;
+  const [dx, dy] = ({ n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] } as Record<string, [number, number]>)[step]!;
+  const to: [number, number, number] = [x + dx, y + dy, z];
+  if (c.calendar.hazardAt(...to) || unsafe(c, to)) return null;
+  const cmd = 'go ' + DIRWORD[step];
+  return { cmd, keep: true, say: phrase(c, 'grave.below.on', { cmd }) };
 });
 
 export const delvesSystem: System = {

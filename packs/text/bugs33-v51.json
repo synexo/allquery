@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "bugs33-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, the bugs of the 5,000-turn run reviewed in round 33: a mount too tired to carry you is led on foot until it has rested, and says so when it can carry you again; a grave below ground is offered the way back down to; a hoard reached is offered to take; and a child too young is not sent away to learn a trade.",
+  "entries": [
+    {
+      "id": "ride.rested",
+      "options": [
+        "The {it} has rested on the way, and can carry you again."
+      ]
+    },
+    {
+      "id": "grave.below",
+      "options": [
+        "Your grave lies down in {name}, {depth} levels below, with what you carried."
+      ]
+    },
+    {
+      "id": "grave.below.down",
+      "options": [
+        "Your grave lies below, {depth} levels down in {name}, with what you carried. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "grave.below.on",
+      "options": [
+        "Your grave is this way, with what you carried. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "deep.loot.take",
+      "options": [
+        "The hoard is yours to take now. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "deep.loot.way",
+      "options": [
+        "The hoard's room lies to the {dir}, with things in it still to take. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "costly.apprentice.young",
+      "options": [
+        "{child} is too young yet to be sent away to learn a trade."
+      ]
+    }
+  ]
+}

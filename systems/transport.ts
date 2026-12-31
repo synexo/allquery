@@ -109,6 +109,28 @@ function outOf(o: Thing, c?: GameContext, T?: TransportDef): string {
   return fuelCarried(c, T).length ? 'The ' + o.name + ' is out of fuel. Type refuel to fill it from your pack.'
     : 'The ' + o.name + ' is out of fuel, and you carry nothing it runs on (' + anyOf([...new Set(T.feeds.map(fuelWord))]) + ').';
 }
+/** Version 51 (bugs33, #2): a mount too tired to carry you is led on foot until it has rested to LEAD_UNTIL of its
+ * strength. Led, it carries nothing and tires no more (a camel led on foot was spent again by every eight rooms, so it
+ * never got past 1 of 60, and "too tired to carry you" was said 255 times); the leading is said once, and so is its end. */
+export const LEAD_REST_V = 51, LEAD_UNTIL = 0.25;
+type Leads = { leading?: string };
+/** Whether the mount ridden is being led until it has rested (and the end of it, once rested). */
+function leadingNow(c: GameContext, r: { o: Thing; T: TransportDef }, end = true): boolean {
+  if (c.version < LEAD_REST_V || !r.o.tags.includes('mount') || !r.T.max) return false;
+  const p = c.player as Leads;
+  if (p.leading !== r.o.id) return false;
+  // (rested: the leading ends where travel says so, never silently on a step)
+  if (fuelOf(c, r.o, r.T) >= Math.max(r.T.cost, Math.ceil(r.T.max * LEAD_UNTIL))) { if (end) delete p.leading; return false; }
+  return true;
+}
+/** Starts leading the mount on foot; true when this is the start (say so then, and only then). */
+function startLeading(c: GameContext, r: { o: Thing }): boolean {
+  if (c.version < LEAD_REST_V) return true;
+  const p = c.player as Leads;
+  if (p.leading === r.o.id) return false;
+  p.leading = r.o.id;
+  return true;
+}
 const pending = new WeakMap<GameContext, string>();
 /**
  * Version 6: later systems that can keep a transport from going (a holed hull, broken sails) say why here,
@@ -165,10 +187,13 @@ function after(c: GameContext): Line[] {
     // version 45 (#185): a mount too tired to go on is said once in a while, not on every step it is led on
     // version 49 (#305): a mount ridden a step at a time tires as a ride does, by every eight rooms, not by every room
     // (round 28's camel was spent six turns after it was bought, on a journey's steps)
+    // (version 51, bugs33 #2: led on foot, the mount carries nothing and rests as you walk)
+    if (leadingNow(c, r, false)) return out;
     const pace = c.version >= MOUNT_PACE_V && r.o.tags.includes('mount');
     const step = pace ? ((c.player.tally ??= {}).rideSteps = ((c.player.tally.rideSteps ?? 0) + 1) % 8) : 0;
     if (pace && step !== 0) return out;
-    if (!burn(c, r.o, r.T, r.T.cost)) { if (c.version < BRIEF_V || !p.tired || p.tired[0] !== r.o.id || t - p.tired[1] >= BRIEF_TURNS) { out.push({ t: 'dim', s: outOf(r.o, c, r.T) }); p.tired = [r.o.id, t]; } }
+    if (!burn(c, r.o, r.T, r.T.cost)) { if (c.version >= LEAD_REST_V && r.o.tags.includes('mount')) { if (startLeading(c, r)) out.push({ t: 'dim', s: fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name }) }); return out; }
+      if (c.version < BRIEF_V || !p.tired || p.tired[0] !== r.o.id || t - p.tired[1] >= BRIEF_TURNS) { out.push({ t: 'dim', s: outOf(r.o, c, r.T) }); p.tired = [r.o.id, t]; } }
   }
   return out;
 }
@@ -312,8 +337,13 @@ function travel(c: GameContext, i: Intent): Line[] {
     return [{ t: 'event', s: said }, ...walk(c, i)];
   }
   if (why) return say('You can\'t: ' + why + '.');
+  // version 51 (bugs33 #2): led until it has rested: on foot, said once; rested, said once, and ridden again
+  const wasLed = c.version >= LEAD_REST_V && (c.player as Leads).leading === r.o.id;
+  if (leadingNow(c, r)) return walk(c, i);
+  const rested: Line[] = wasLed ? [{ t: 'dim', s: fill(c.world.phrases('ride.rested')[0] ?? 'The {it} has rested and can carry you again.', { it: r.o.name }) }] : [];
   // version 49 (#305): a mount too tired to carry you is led on foot meanwhile (it rests as time passes), never a refusal
   if (c.version >= MOUNT_PACE_V && r.o.tags.includes('mount') && !!r.T.max && fuelOf(c, r.o, r.T) < r.T.cost) {
+    if (!startLeading(c, r)) return walk(c, i);
     const said = fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name });
     return [{ t: 'dim', s: said }, ...walk(c, i)];
   }
@@ -322,14 +352,14 @@ function travel(c: GameContext, i: Intent): Line[] {
   // abandoned cabins and never slept in the house)
   if (c.version >= OWN_WAY_V && r.T.ability.some((a) => a !== 'water')) {
     const said = plain(i.text.replace(/^\s*to\s+/i, ''));
-    if (said && walkHooks.some((h) => h(c).some((w) => w.at !== c.key() && plain(w.name) === said))) return walk(c, i);
+    if (said && walkHooks.some((h) => h(c).some((w) => w.at !== c.key() && plain(w.name) === said))) return [...rested, ...walk(c, i)];
   }
   const words = i.text.toLowerCase().replace(/^to\s+/, '').split(/\s+/).filter((w) => w && !c.parser.filler.has(w));
   const all = destinations(c, r.T);
   const ride0 = words.length ? all.find((k) => words.every((w) => k.words.includes(w) || k.name.toLowerCase().includes(w))) : undefined;
   // version 47 (round 26, #169): riding, a trouble, a quarry or someone you are going back to (the walk's ways, not a
   // place you know) is gone to as on foot, the mount along with you; after a mount was bought every such tap was refused
-  if (!ride0 && c.version >= RIDE_WAY_V && words.length && r.T.ability.some((a) => a !== 'water')) return walk(c, i);
+  if (!ride0 && c.version >= RIDE_WAY_V && words.length && r.T.ability.some((a) => a !== 'water')) return [...rested, ...walk(c, i)];
   if (!all.length) return say(r.T.ability.some((a) => a !== 'water') ? 'You know of nowhere near enough to travel to. Find places, or ask people about them.' : 'A boat only takes you across water.');
   const e = ride0;
   if (!e) return say('You could travel to ' + list(all.slice(0, 5).map((k) => k.name)) + '.');
@@ -337,6 +367,7 @@ function travel(c: GameContext, i: Intent): Line[] {
   if (!burn(c, r.o, r.T, cost)) {
     // (second plan: a mount with too little left for the whole ride is led there on foot, as one too tired for a step is;
     // the refusal came 275 times in a 5,000-turn run, the camel tired and every travel turned down)
+    if (c.version >= LEAD_REST_V && r.o.tags.includes('mount')) return startLeading(c, r) ? [{ t: 'dim', s: fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name }) }, ...walk(c, i)] : walk(c, i);
     if (c.version >= LEAD_FAR_V && r.o.tags.includes('mount')) return [{ t: 'dim', s: fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name }) }, ...walk(c, i)];
     return say(outOf(r.o, c, r.T));
   }
@@ -348,7 +379,7 @@ function travel(c: GameContext, i: Intent): Line[] {
   const saved = c.version >= RIDE_NOW_V && !tally[seenKey] && e.d >= 4 ? fill(c.world.phrases('ride.saved')[0] ?? 'On foot that would have been {n} rooms of walking.', { n: String(e.d), it: r.o.name }) : undefined;
   if (saved) tally[seenKey] = 1;
   const how = r.T.ability.includes('space') ? 'The ' + r.o.name + ' lifts, arcs over the world and sets you down at ' : r.T.ability.includes('air') ? 'You fly high over the land and come down at ' : 'You ride hard and come to ';
-  return [{ t: 'text', s: how + e.name + '.' }, ...(saved ? [{ t: 'dim', s: saved } as Line] : []), ...journalAdd(c, 'travel', 'Travelled to ' + e.name + ' by ' + r.o.name + '.'), ...c.describe(true)];
+  return [...rested, { t: 'text', s: how + e.name + '.' }, ...(saved ? [{ t: 'dim', s: saved } as Line] : []), ...journalAdd(c, 'travel', 'Travelled to ' + e.name + ' by ' + r.o.name + '.'), ...c.describe(true)];
 }
 
 /** Version 28: how far a walk looks for places you know (cells), and the most steps one travel on foot takes. */

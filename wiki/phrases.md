@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1774 entries. [All kinds](README.md).
+Kind `phrases`: 1781 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -17,6 +17,7 @@ Kind `phrases`: 1774 entries. [All kinds](README.md).
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/bugpass-v51.json` | v51 | 8 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), the bounty's quarry here is the offer (\#403), and wealth counts toward the hundred besides after the mount (\#402), and a step into a warned room is said as going in on your guard (\#297), and a ware that would meet a job says so (\#413). |
+| `packs/text/bugs33-v51.json` | v51 | 7 | Version 51, the bugs of the 5,000-turn run reviewed in round 33: a mount too tired to carry you is led on foot until it has rested, and says so when it can carry you again; a grave below ground is offered the way back down to; a hoard reached is offered to take; and a child too young is not sent away to learn a trade. |
 | `packs/text/buy-v50.json` | v50 | 2 | Version 50 (\#351): a mount you bought is ridden, offered before a long journey on foot, and its first ride says what it saved. |
 | `packs/text/captive-v44.json` | v44 | 1 | Version 44 (round 17): a captive found while the guards are out. {who} is the captive, {them} the guards. |
 | `packs/text/cast-v47.json` | v47 | 6 | Version 47 (\#223): a region's cast speak of their ties to each other. \`.a\` is the first of the pair, \`.b\` the second; {other} is the other's name and role. |
@@ -478,6 +479,7 @@ Kind `phrases`: 1774 entries. [All kinds](README.md).
 | [circuit.work](phrases.md#circuit-work) |  | v51 |
 | [costly.apprentice](phrases.md#costly-apprentice) |  | v47 |
 | [costly.apprentice.offer](phrases.md#costly-apprentice-offer) |  | v47 |
+| [costly.apprentice.young](phrases.md#costly-apprentice-young) |  | v51 |
 | [costly.master](phrases.md#costly-master) |  | v47 |
 | [costly.master.offer](phrases.md#costly-master-offer) |  | v47 |
 | [costly.venture](phrases.md#costly-venture) |  | v47 |
@@ -1132,6 +1134,8 @@ Kind `phrases`: 1774 entries. [All kinds](README.md).
 | [deep.back](phrases.md#deep-back) |  | v51 |
 | [deep.down](phrases.md#deep-down) |  | v51 |
 | [deep.hoard](phrases.md#deep-hoard) |  | v51 |
+| [deep.loot.take](phrases.md#deep-loot-take) |  | v51 |
+| [deep.loot.way](phrases.md#deep-loot-way) |  | v51 |
 | [deep.on](phrases.md#deep-on) |  | v51 |
 | [deep.reached](phrases.md#deep-reached) |  | v51 |
 | [deep.stairs](phrases.md#deep-stairs) |  | v51 |
@@ -1270,6 +1274,9 @@ Kind `phrases`: 1774 entries. [All kinds](README.md).
 | [fund.what.school](phrases.md#fund-what-school) |  | v51 |
 | [fund.what.shop](phrases.md#fund-what-shop) |  | v51 |
 | [fund.what.well](phrases.md#fund-what-well) |  | v51 |
+| [grave.below](phrases.md#grave-below) |  | v51 |
+| [grave.below.down](phrases.md#grave-below-down) |  | v51 |
+| [grave.below.on](phrases.md#grave-below-on) |  | v51 |
 | [grave.near](phrases.md#grave-near) |  | v50 |
 | [grave.own](phrases.md#grave-own) |  | v44 |
 | [grave.yours](phrases.md#grave-yours) |  | v44 |
@@ -1565,6 +1572,7 @@ Kind `phrases`: 1774 entries. [All kinds](README.md).
 | [ride.here](phrases.md#ride-here) |  | v50 |
 | [ride.lead](phrases.md#ride-lead) |  | v49 |
 | [ride.leave](phrases.md#ride-leave) |  | v48 |
+| [ride.rested](phrases.md#ride-rested) |  | v51 |
 | [ride.saved](phrases.md#ride-saved) |  | v50 |
 | [ride.where](phrases.md#ride-where) |  | v48 |
 | [rival.close](phrases.md#rival-close) |  | v47 |
@@ -4457,6 +4465,14 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: {child} could be sent away to learn a trade for {coin}, and would come home grown, but you would not see them grow.
+
+<a id="costly-apprentice-young"></a>
+
+### costly.apprentice.young
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: {child} is too young yet to be sent away to learn a trade.
 
 <a id="costly-master"></a>
 
@@ -9690,6 +9706,22 @@ Since v51. Pack **delves-v51** (`packs/text/delves-v51.json`).
 
 - **options**: The hoard's room lies to the {dir}, and something will be guarding it.
 
+<a id="deep-loot-take"></a>
+
+### deep.loot.take
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: The hoard is yours to take now. You could try: {cmd}.
+
+<a id="deep-loot-way"></a>
+
+### deep.loot.way
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: The hoard's room lies to the {dir}, with things in it still to take. You could try: {cmd}.
+
 <a id="deep-on"></a>
 
 ### deep.on
@@ -10793,6 +10825,30 @@ Since v51. Pack **fund-v51** (`packs/text/fund-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: well
+
+<a id="grave-below"></a>
+
+### grave.below
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: Your grave lies down in {name}, {depth} levels below, with what you carried.
+
+<a id="grave-below-down"></a>
+
+### grave.below.down
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: Your grave lies below, {depth} levels down in {name}, with what you carried. You could try: {cmd}.
+
+<a id="grave-below-on"></a>
+
+### grave.below.on
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: Your grave is this way, with what you carried. You could try: {cmd}.
 
 <a id="grave-near"></a>
 
@@ -13153,6 +13209,14 @@ Since v49. Pack **lead-v49** (`packs/text/lead-v49.json`).
 Since v48. Pack **leave-v48** (`packs/text/leave-v48.json`).
 
 - **options**: The {it} can go no further ({why}), so you leave it here and go on foot.
+
+<a id="ride-rested"></a>
+
+### ride.rested
+
+Since v51. Pack **bugs33-v51** (`packs/text/bugs33-v51.json`).
+
+- **options**: The {it} has rested on the way, and can carry you again.
 
 <a id="ride-saved"></a>
 
