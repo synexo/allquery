@@ -132,3 +132,13 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   home town's people with their work.
 - The year's own scenes: harvest, winter fuel, sowing and the summer fair in their seasons, and a stranger and a lost
   child at any time.
+- Round 33, testing: a fork test (`npm run fork`) that plays each answer of a choice and reports what differs, and a blind
+  scoring kit (`npm run blind`) so runs are scored by a fresh reader who never sees an earlier score.
+- Round 33, consequences that land: help with a want can fail, paying earns less warmth and no favour, holding back lets
+  the rival take the want up, the rival's doings read what they think of you, a town's mood is said in its square and read
+  by canvassing, and judging your own spouse costs their regard or the town's.
+- Round 33, people who remember: quarrels and debts between neighbours are scenes you can step into, told as settled
+  afterwards; the grown heir's question has answers that shape their word; the one you married speaks of what happened.
+- Round 33's bugs: waiting for ever below when every way is warned of, a tired mount refusing for hundreds of turns, a
+  grave below never offered back, a hoard's chest never offered, elected the moment you stand, crowned mid fight, a
+  newborn offered for apprenticeship.

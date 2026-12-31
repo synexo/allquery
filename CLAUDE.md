@@ -1923,6 +1923,32 @@ Read it all before changing anything. When you learn something the next session 
   at home is for sleep.
 - **The year** (`YEAR_V` in systems/scenes.ts, `Deck.season`): a deck with `season` plays only then (packs/text/year-v51.json).
 
+## How the world works (generator v51: round 33, consequences that land and people who remember)
+
+- **Fresh scores** (`npm run blind`, tools/blind.ts): runs are copied as run-A, run-B with the round, commit and score taken
+  out, beside a `scorer.md` for a fresh scorer, with `key.json` kept in a folder apart. Score every pass this way, by a
+  session that didn't build the change and has never seen an earlier score: the builder's own scores were anchored.
+- **The fork test** (`npm run fork`, tools/fork.ts): finds turns offering two or more `choose` taps in the lineage playtest,
+  replays the run once per answer (checking every line up to the fork) and reports what differs: lines, opinions, deeds,
+  marks and purse, and what the answer itself changed before the bot's paths split. A choice that changes nothing a
+  player can see later is not a choice. Use `--jobs 1` while code is being edited.
+- **Consequences** (`CONSEQ_V` in systems/scenes.ts, `LEAN_V` and `leanOf` in systems/cast.ts): help with a want can fail
+  (`helpChance`, by craft), paying earns less warmth and no favour, holding back lets the rival take the want up
+  (`rivalIn`, `rivalWon`); the rival's doings read what they think of the player (`rivalDays`); a town's lean (its cast's
+  feeling) is said in its square (systems/sway.ts) and canvassing there brings two, one or none to the count; judging
+  your own spouse costs their regard or the town's (`KIN_JUDGE_V` in systems/destiny.ts). Show moods, never a rival's rank.
+- **People who remember**: a tie between two of the cast, spoken of, is a scene (`tieHooks`, `tie.<kind>` decks); once
+  chosen, castTalk tells it as settled once and never again (`tieDone`, flipped for the other of the pair). The grown
+  heir's question at the door has answers (`grownHooks`, deck `home.heir`), and the heir's word follows the road given
+  (`heirPath`, `HEIR_PATH_V` in systems/kin.ts). The one you married speaks once a day of the newest thing that happened
+  since (systems/sway.ts, from the player's own tallies). A new kind of tie needs its deck and `cast.<kind>.done.<word>`.
+- **Round 33's bugs** (packs/text/bugs33-v51.json): with every way warned of, a way left out only for a trap sign is taken
+  on your guard toward the way up (`WARNED_OUT_V`); a mount too tired to carry you is led until it has rested to
+  `LEAD_UNTIL`, and tires no more while led (`LEAD_REST_V`); a grave in a dungeon is offered the way back only when safe
+  (`GRAVE_BELOW_V`), and a hoard reached is offered to take (`HOARD_TAKE_V`); a stand keeps `seat`, the seat side's weight
+  against it, which the count reads (`SEAT_V`); no word of a choosing or a crowning while a foe is at you (`CROWN_WAIT_V`);
+  no child under `APPRENTICE_AGE` days is apprenticed.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2266,6 +2292,10 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The last slips of the 5,000-turn run: no way into a town shut against your sickness, refuel only with fuel, ways round every creature (version 51) | `tests/fixes5000.test.ts` | you add a rule that turns a player back at a room's edge, change what an empty vehicle says, or how a journey goes round creatures |
 | Toward a 10 over 5,000 turns: a chosen road paced, the realm's troubles, great works, favours, delves, more wants, kin, quieter waits and signs, news that comes (version 51) | `tests/stakes51.test.ts` | you change what a late game offers, a trouble, a work, a favour, a delve, a want's kind, the family, or what is said again |
 | Toward a 10, the second plan: ways to help, a ruler's troubles, the purse and size-ups said less, an heir who works, the year's scenes (version 51) | `tests/choices51.test.ts` | you change a want's door scene, a ruled realm, what is said again, the family or a seasonal deck |
+| Round 33: help that can fail, the rival stepping in, towns' leans, ties that end, the heir's question, a spouse who remembers (version 51) | `tests/round33.test.ts` | you change what a choice at a want, a tie, the heir's door or a judgement leads to, or what the family says |
+| Round 33's bugs: warned rings, led mounts, graves below, hoards, contested choosings, crownings after fights, apprentices of age | `tests/bugs33.test.ts` | you change these |
+| Fork test: branches per answer, replay checked, what differs | `tests/fork.test.ts` | you change the tapper, the sim's recording, or what a branch measures |
+| Blind scoring kit: neutral names, scrubbed headers, brief, key apart | `tests/blind.test.ts` | you change the transcript header or the scorer's brief |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

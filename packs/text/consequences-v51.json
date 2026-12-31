@@ -1,0 +1,400 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "consequences-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, round 33: consequences that land and people who remember. Help that can fail, a rival who steps in where you held back, ties between neighbours you can settle, the grown heir's question answered, a town's mood, the rival's manner, and a spouse who speaks of what happened.",
+  "entries": [
+    {
+      "id": "deck.beat.any.want.a.help.fail",
+      "options": [
+        "You give {who} an hour, but the work won't come right, and you leave it worse than you found it. {who} thanks you anyway, a little stiffly.",
+        "The hour goes badly: what you mend for {who} gives way before you've put the tools down. Neither of you says much."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.help.fail",
+      "options": [
+        "{who} found someone else to put right what you tried to mend. They nod to you, but they don't ask again."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.a",
+      "options": [
+        "{who} glances at you, as if you might be the one to settle it.",
+        "{who} lowers their voice, as if hoping you'll take it up."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.a.ask",
+      "options": [
+        "You could settle what's owed between {who} and {other} ({price}), try to talk them round, or keep out of it."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.a.settle",
+      "options": [
+        "You pay {price}, and the debt between {who} and {other} is settled. Both of them look at you differently now."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.a.talk",
+      "options": [
+        "You sit {who} and {other} down together, and by the end they've agreed terms they can both live with."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.a.talk.fail",
+      "options": [
+        "You try to talk {who} and {other} round, and it ends with both of them angrier than before, and a little angry with you."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.a.out",
+      "options": [
+        "You keep out of it. {who} looks away, and the matter between them stays where it was."
+      ]
+    },
+    {
+      "id": "deck.tie.debt.after.settle",
+      "options": [
+        "In {town} they still speak of how you paid what was owed between {who} and {other}."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.a",
+      "options": [
+        "{who} watches to see whose side you'll take.",
+        "{who} looks at you as though your word might count for something."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.a.ask",
+      "options": [
+        "You could back {who} for the seat, back {other}, or try to make peace between them."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.a.back",
+      "options": [
+        "You tell {who} you'd back them for the seat, and say it where people can hear. {other} hears too."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.a.other",
+      "options": [
+        "You tell {who}, kindly but plainly, that {other} is the better choice. {who} goes quiet."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.a.peace",
+      "options": [
+        "You get {who} and {other} to agree that whoever gets the seat, the other will have a say. Both shake on it."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.a.peace.fail",
+      "options": [
+        "You try to make peace between {who} and {other}. It goes badly, and each thinks you've taken the other's side."
+      ]
+    },
+    {
+      "id": "deck.tie.rival.after.peace",
+      "options": [
+        "In {town} they say {who} and {other} are working together since you made peace between them."
+      ]
+    },
+    {
+      "id": "deck.tie.envy.a",
+      "options": [
+        "{who} waits to hear what you think.",
+        "{who} looks at you, wanting you to say something."
+      ]
+    },
+    {
+      "id": "deck.tie.envy.a.ask",
+      "options": [
+        "You could tell {who} what they have is worth having, take {other}'s part, or keep out of it."
+      ]
+    },
+    {
+      "id": "deck.tie.envy.a.praise",
+      "options": [
+        "You tell {who} what they have is worth more than they think. They stand a little straighter. {other} hears of it and is less pleased."
+      ]
+    },
+    {
+      "id": "deck.tie.envy.a.warn",
+      "options": [
+        "You take {other}'s part, and tell {who} so. {who} won't meet your eye."
+      ]
+    },
+    {
+      "id": "deck.tie.envy.a.out",
+      "options": [
+        "You say nothing either way. {who} shrugs and turns back to their work."
+      ]
+    },
+    {
+      "id": "cast.debt.done.settle",
+      "options": [
+        "Since you settled what was owed, {other} and I are square. I won't forget it.",
+        "You paid what lay between {other} and me. We nod to each other in the street now."
+      ]
+    },
+    {
+      "id": "cast.debt.done.talk",
+      "options": [
+        "You got {other} and me talking. We've terms now, and we keep to them."
+      ]
+    },
+    {
+      "id": "cast.debt.done.talk.fail",
+      "options": [
+        "Since you stepped in, {other} and I don't speak at all."
+      ]
+    },
+    {
+      "id": "cast.debt.done.out",
+      "options": [
+        "{other} and I sorted it out ourselves in the end, no thanks to anyone."
+      ]
+    },
+    {
+      "id": "cast.rival.done.back",
+      "options": [
+        "You stood by me over the seat, and {other} knows it.",
+        "I haven't forgotten you backed me over the seat, whatever {other} says."
+      ]
+    },
+    {
+      "id": "cast.rival.done.other",
+      "options": [
+        "You took {other}'s side over the seat. I heard.",
+        "I know whose name you put forward for the seat, and it wasn't mine."
+      ]
+    },
+    {
+      "id": "cast.rival.done.peace",
+      "options": [
+        "{other} and I made our peace over the seat, thanks to you."
+      ]
+    },
+    {
+      "id": "cast.rival.done.peace.fail",
+      "options": [
+        "Since you tried to make peace, {other} and I are worse than before."
+      ]
+    },
+    {
+      "id": "cast.envy.done.praise",
+      "options": [
+        "You had a kind word for me when {other} and I were at odds. I haven't forgotten."
+      ]
+    },
+    {
+      "id": "cast.envy.done.warn",
+      "options": [
+        "You took {other}'s part when we were at odds. I won't forget that either."
+      ]
+    },
+    {
+      "id": "cast.envy.done.out",
+      "options": [
+        "{other} and I are still at odds, and you kept out of it."
+      ]
+    },
+    {
+      "id": "deck.home.heir.a",
+      "options": [
+        "{spouse} looks at you: this one is yours to answer."
+      ]
+    },
+    {
+      "id": "deck.home.heir.a.ask",
+      "options": [
+        "You could tell {child} to learn a trade, to go to court, to see the world, or to follow their heart."
+      ]
+    },
+    {
+      "id": "deck.home.heir.a.trade",
+      "options": [
+        "You tell {child} a trade is a life no one can take away. By morning they're at the workshops, asking questions."
+      ]
+    },
+    {
+      "id": "deck.home.heir.a.court",
+      "options": [
+        "You tell {child} to go where things are decided and learn how it's done. {spouse} looks proud and a little worried."
+      ]
+    },
+    {
+      "id": "deck.home.heir.a.road",
+      "options": [
+        "You tell {child} to go and see the world while they're young. {spouse} says nothing, then laughs and agrees."
+      ]
+    },
+    {
+      "id": "deck.home.heir.a.heart",
+      "options": [
+        "You tell {child} the life ahead is theirs to choose. {spouse} takes your hand."
+      ]
+    },
+    {
+      "id": "kin.heir.road",
+      "options": [
+        "Word comes from {child}, on the road: they write of {place}, and how to find it."
+      ]
+    },
+    {
+      "id": "kin.heir.road.none",
+      "options": [
+        "Word comes from {child}, on the road: they're well, and further off than ever."
+      ]
+    },
+    {
+      "id": "kin.heir.heart",
+      "options": [
+        "{child} has found what they love doing, and {spouse} writes to say how happy they are."
+      ]
+    },
+    {
+      "id": "canvass.warm",
+      "options": [
+        "{town} thinks well of you, and it shows: two will speak for you where one would have."
+      ]
+    },
+    {
+      "id": "canvass.cool",
+      "options": [
+        "{town} hears you out and promises nothing. They haven't forgotten how little you've done for them."
+      ]
+    },
+    {
+      "id": "judge.spouse.lose",
+      "options": [
+        "{spouse} says nothing at supper that night."
+      ]
+    },
+    {
+      "id": "judge.spouse.win",
+      "options": [
+        "The square goes quiet. People notice when a judge finds for their own."
+      ]
+    },
+    {
+      "id": "lean.warm",
+      "options": [
+        "Folk in {town} think well of you.",
+        "People in {town} greet you like one of their own."
+      ]
+    },
+    {
+      "id": "lean.cool",
+      "options": [
+        "Folk in {town} are cool toward you.",
+        "People in {town} look past you."
+      ]
+    },
+    {
+      "id": "lean.mixed",
+      "options": [
+        "Folk in {town} haven't made up their minds about you."
+      ]
+    },
+    {
+      "id": "lean.rival",
+      "options": [
+        "In {town} they speak well of {rival} these days, who helped where you didn't."
+      ]
+    },
+    {
+      "id": "sway.rival.friend",
+      "options": [
+        "{rival} nods to you these days, and leaves your neighbours to you."
+      ]
+    },
+    {
+      "id": "sway.rival.foe",
+      "options": [
+        "{rival} has stopped pretending to be friendly. They'll be busier among your neighbours now."
+      ]
+    },
+    {
+      "id": "sway.rival.even",
+      "options": [
+        "{rival} has gone back to minding their own business."
+      ]
+    },
+    {
+      "id": "sway.spouse.rule",
+      "options": [
+        "They're calling you ruler in the market. I never thought I'd hear it. Don't let it change you.",
+        "A crown. I keep looking at you to see if you look different."
+      ]
+    },
+    {
+      "id": "sway.spouse.death",
+      "options": [
+        "You came back to us. I sat up every night. Don't do that to me again.",
+        "When word came that you'd fallen, I didn't believe it. And then you walked in."
+      ]
+    },
+    {
+      "id": "sway.spouse.honour",
+      "options": [
+        "I heard what the court gave you. You'll be too grand for this house soon.",
+        "They've given you a rank. {child} told everyone in the square."
+      ]
+    },
+    {
+      "id": "sway.spouse.masterwork",
+      "options": [
+        "People are coming from other towns to see your work. I went myself and stood there a while."
+      ]
+    },
+    {
+      "id": "sway.spouse.endow",
+      "options": [
+        "What you raised will stand long after us. I like that."
+      ]
+    },
+    {
+      "id": "sway.spouse.trouble",
+      "options": [
+        "They say you saw the realm through the worst of it. I was frightened for you."
+      ]
+    },
+    {
+      "id": "sway.spouse.delve",
+      "options": [
+        "You went down there, didn't you. Into the dark. Tell me what you found, and then don't tell me again."
+      ]
+    },
+    {
+      "id": "sway.spouse.judge",
+      "options": [
+        "You've been judging other people's quarrels. I hope you're as fair at home."
+      ]
+    },
+    {
+      "id": "sway.spouse.slight",
+      "options": [
+        "You found against me in front of the whole square. I know you had to be fair. It still stings."
+      ]
+    },
+    {
+      "id": "sway.spouse.helped",
+      "options": [
+        "I still think of the day you helped me, before any of this. That's when I knew."
+      ]
+    },
+    {
+      "id": "deck.beat.any.want.after.later.rival",
+      "options": [
+        "While you kept to your own road, {rival} gave {who} the hand they needed. {who} speaks well of {rival} now.",
+        "{rival} was here while you were away, and did for {who} what you didn't. It's the talk of the square."
+      ]
+    }
+  ]
+}

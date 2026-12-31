@@ -34,15 +34,15 @@ import { realMsFor } from '../engine/clock.js';
 const DAY_MIN = 24 * 60;
 import { draw } from '../engine/streams.js';
 import { localCurrency, money, pay, playerAccount, worthIn } from '../engine/economy.js';
-import { like } from '../engine/opinion.js';
+import { like, opinion } from '../engine/opinion.js';
 import { recordDeed } from '../engine/rumours.js';
 import { cap, fill } from '../engine/text.js';
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn as circuitOf, type Circuit } from './circuit.js';
-import { soonerHooks, WOO_DAYS, type Household } from './household.js';
-import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, tiesOf } from './quests.js';
+import { grownHooks, soonerHooks, WOO_DAYS, type Household } from './household.js';
+import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, tiesOf, tieHooks, tieDone } from './quests.js';
 import { aimOf, costlyOffer, type DestinyId } from './destiny.js';
-import { practise } from '../engine/body.js';
+import { practise, skillLevel } from '../engine/body.js';
 import { led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, towardHooks, type Offer, PARITY_V, lastVerb, waited } from '../engine/next.js';
 import { awayNow, guestHere } from '../engine/game.js';
 import { ROOM_MINUTES } from './quests.js';
@@ -112,6 +112,8 @@ interface SceneState {
   trav?: Trav; met?: string[]; word?: Word[]; undercut?: { town: string; day: number; clear?: boolean }; actKey?: string; setbackKey?: string; costlyAt?: number;
   quarrels?: Record<string, string>; times?: Record<string, number>; sooner?: number; rivalAct?: Record<string, number>;
   coming?: Coming;
+  /** Round 33: wants the rival took up in each town because the player held back. */
+  rivalWon?: Record<string, number>;
 }
 
 const on = (c: GameContext) => c.version >= SCENES_V && !timelessTurn();
@@ -164,7 +166,7 @@ export function rivalPlan(c: GameContext, d: number): { target: string } | null 
 }
 function plan(c: GameContext, d: number): { target: string } | null {
   const C = circuitOf(c);
-  if (!on(c) || !C?.rival || draw(c.world.S, 'rival', c.player.id, 'day:' + d) >= RIVAL_DAYS) return null;
+  if (!on(c) || !C?.rival || draw(c.world.S, 'rival', c.player.id, 'day:' + d) >= rivalDays(c, C.rival)) return null;
   const now = c.clock.now(), sp = hh(c)?.spouse?.actor;
   const cands = C.cast.filter((id) => {
     if (id === C.rival || id === sp) return false;
@@ -172,6 +174,14 @@ function plan(c: GameContext, d: number): { target: string } | null {
     return !!n && !n.met && !n.failed && now < n.ends && !(c.player.quests ?? []).some((q) => q.actor === id && q.state === 'open');
   });
   return cands.length ? { target: cands[Math.floor(draw(c.world.S, 'rival', c.player.id, 'who:' + d) * cands.length)]! } : null;
+}
+/** Round 33, consequences that land: the rival reads what they think of the player. A rival who has come to like you
+ * leaves your neighbours to you more often; one you've crossed is about the home country more. Read only (a prop). */
+export const CONSEQ_V = 51, RIVAL_FRIEND = 20, RIVAL_FOE = -10;
+function rivalDays(c: GameContext, rival: string): number {
+  if (c.version < CONSEQ_V) return RIVAL_DAYS;
+  const o = opinion(c, rival);
+  return o >= RIVAL_FRIEND ? RIVAL_DAYS * 0.5 : o <= RIVAL_FOE ? Math.min(0.85, RIVAL_DAYS * 1.4) : RIVAL_DAYS;
 }
 // (the rival's doing counts only where the player wasn't: a job is taken while they are away, and found on coming back)
 const rivalTook = (c: GameContext, id: string) => on(c) && (st(c).taken?.[id] ?? -1e9) >= today(c) - 1;
@@ -306,6 +316,7 @@ function wordsFor(c: GameContext, I: Inst): Record<string, string> {
     spouse: sp ? firstName(sp.name) : co?.name ?? 'them', courted: co?.name ?? (sp ? firstName(sp.name) : 'them'), dear: sp ? firstName(sp.name) : co?.name ?? 'someone',
     other: other ? firstName(other.name) : 'someone', town2: ot?.name ?? 'another town', skill: skillWord(c, skill ?? 'trade'),
     here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? town?.name ?? 'town',
+    child: heirName(c) ?? 'your child', price: money(TIE_COIN, localCurrency(c)),
   };
 }
 /** Check 51d: home, once married, is the spouse's town. */
@@ -442,6 +453,13 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
   if ((e.like ?? 0) >= 2 && (e.turns || (e.coin ?? 0) < 0 || e.tire) && deckOf(I.deck)?.who === 'cast') for (const h of helpedHooks) h(c, I.who, actorAt(c, I.who)?.name ?? 'a neighbour', I.town);
   if (e.want) for (let i = 0; i < e.want; i++) helpCast(c, I.who, 'scene');
   if (e.rival && C?.rival) like(c, C.rival, e.rival);
+  // (round 33: the other of a pair the scene is about; the rival in where the player held back; the heir's road)
+  if (e.other && I.other) like(c, I.other, e.other);
+  if (e.rivalIn && C?.rival && c.version >= CONSEQ_V) {
+    (s.taken ??= {})[I.who] = today(c);
+    if (I.town) { const w = (s.rivalWon ??= {}); w[I.town] = (w[I.town] ?? 0) + 1; }
+  }
+  if (e.path) { const h = hh(c) as (Household & { heirPath?: string }) | undefined; if (h) h.heirPath = e.path; }
   if (e.spouse && sp) like(c, sp.actor, e.spouse);
   if (e.courted && co && !sp) like(c, co.id, e.courted);
   if (e.practise) practise(c.registry, c.player, e.practise[0] === 'trade' ? tradeSkill(c) : e.practise[0], e.practise[1]);
@@ -516,6 +534,8 @@ function aftermaths(c: GameContext, C: Circuit): Line[] {
       v = kept ? '.kept' : '.broken';
       like(c, I.who, kept ? 4 : -3);
     }
+    // (round 33: a want held back from was taken up by the rival, and the aftermath says so)
+    if (c.version >= CONSEQ_V && D.id === 'beat.any.want' && I.done.w === 'later' && C.rival) v = '.rival';
     if (I.later && I.done.ok) pay(c, 'faucet:scene', playerAccount(c.player.id), I.later, localCurrency(c), 'scene later ' + id);
     const base = D.role === 'piece' || D.role === 'setback' ? 'deck.' + D.role + '.' + D.d + '.after.' + I.done.w : 'deck.' + D.id + '.after.' + I.done.w;
     const pid = has(c, base + v) ? base + v : has(c, base) ? base : D.role === 'piece' && has(c, 'deck.piece.after.' + I.done.w) ? 'deck.piece.after.' + I.done.w : D.role === 'setback' ? 'deck.setback.after.' + I.done.w : '';
@@ -1040,7 +1060,8 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   const s = st(c), I = s.inst![id]!, D = deckOf(I.deck)!;
   const opt: DOpt | undefined = D.beats[I.beat]!.find((o) => o.w === word);
   if (!opt) { const ws = D.beats[I.beat]!.map((o) => o.w); return [{ t: 'suggest', s: phrase(c, 'scene.which', { list: ws.join(', ') }), opts: ws.map((o) => 'choose ' + o) }]; }
-  const ok = opt.chance === undefined || draw(c.world.S, 'scene', c.player.id, 'chance:' + id + ':' + word) < opt.chance;
+  const chance = c.version >= CONSEQ_V && I.deck === 'beat.any.want' && word === 'help' ? helpChance(c) : opt.chance;
+  const ok = chance === undefined || draw(c.world.S, 'scene', c.player.id, 'chance:' + id + ':' + word) < chance;
   const out: Line[] = [], f = wordsFor(c, I);
   const mid: Line[] = [];
   // (second plan: the want's kind as the scene showed it, before the help moves it on to the next want)
@@ -1066,6 +1087,50 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   if (a && a.id === I.who && !(circuitOf(c)?.met?.[a.id] === today(c)) && parsesNow(c, 'talk to ' + firstName(a.name).toLowerCase())) out.push({ t: 'suggest', s: phrase(c, 'deck.then.talk', { who: firstName(a.name) }), opts: ['talk to ' + firstName(a.name).toLowerCase()] });
   return out;
 }
+
+/** Round 33: the hour's help with a want can go wrong; the better the player's craft, the likelier it holds. */
+export const HELP_BASE = 0.7, HELP_SKILL = 0.05, HELP_MAX = 0.95;
+function helpChance(c: GameContext): number {
+  return Math.min(HELP_MAX, HELP_BASE + HELP_SKILL * skillLevel(c.registry, c.player, 'craft'));
+}
+/** What settling a debt between two of the cast costs (tie.debt's `settle`, its `coin`). */
+const TIE_COIN = 12;
+/** The grown child the heir's question is about: the heir, else the eldest grown. */
+function heirName(c: GameContext): string | undefined {
+  const h = hh(c), ks = (h?.children ?? []).filter((k) => k.grown);
+  return (ks.find((k) => k.name === h?.heir) ?? ks.sort((a, b) => a.born - b.born)[0])?.name.split(' ')[0];
+}
+/** Wants the rival took up in a town because the player held back (read by systems/sway.ts). */
+export const rivalWonIn = (c: GameContext, town: string) => st(c).rivalWon?.[town] ?? 0;
+const pairOf = (a: string, b: string) => 'tie:' + [a, b].sort().join('|');
+/** Round 33, people who remember: a tie between two of the cast, just spoken of, is a scene to step into (unless the one
+ * speaking has a need of their own to put, which comes first). Once chosen, the tie is told as settled. */
+function tieScene(c: GameContext, a: Actor, T: { other: string; kind: string }): Line[] {
+  if (!on(c) || c.version < CONSEQ_V || !circuitOf(c) || offeredNeed(c, a)) return [];
+  const D = deckOf('tie.' + T.kind);
+  if (!D) return [];
+  const s = st(c), id = pairOf(a.id, T.other), was = s.inst?.[id];
+  if (was && !(was.done?.w === 'left' && was.day !== today(c))) return [];
+  const I = begin(c, id, D, a.id, townOfId(c, a.id) ?? '', undefined, T.other);
+  s.pending = { kind: 'deck', at: c.key(), who: a.id, day: today(c), opts: [], inst: id, shown: c.player.turn ?? 0 };
+  return deckLines(c, id, I);
+}
+tieHooks.push(tieScene);
+// (told by either of the pair: a side taken is the other side from where the other stands)
+const FLIP: Record<string, string> = { back: 'other', other: 'back', praise: 'warn', warn: 'praise' };
+tieDone.push((c, a, other) => {
+  const I = st(c).inst?.[pairOf(a, other)];
+  if (!I?.done || I.done.w === 'left') return undefined;
+  return (I.who === a ? I.done.w : FLIP[I.done.w] ?? I.done.w) + (I.done.ok ? '' : '.fail');
+});
+/** Round 33: the grown child's question at the door, with answers (the heir's road, read by systems/kin.ts). */
+grownHooks.push((c) => {
+  const sp = hh(c)?.spouse, D = deckOf('home.heir');
+  if (!on(c) || c.version < CONSEQ_V || !sp || !D || st(c).inst?.['home.heir']) return [];
+  const s = st(c), I = begin(c, 'home.heir', D, sp.actor, '');
+  s.pending = { kind: 'deck', at: c.key(), who: sp.actor, day: today(c), opts: [], inst: 'home.heir', shown: c.player.turn ?? 0 };
+  return deckLines(c, 'home.heir', I);
+});
 
 /** Check 51f: a scene shown on the turn before is still answered, though the hour or the day has turned since (a want
  * shown at the courted one's door just before midnight, a trip's stop as dark comes on). Reads only. */

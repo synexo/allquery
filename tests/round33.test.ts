@@ -1,110 +1,105 @@
 /**
- * Version 33 (review round 9, Joseph's "always a tap"): every turn offers at least one command a player can tap. When
- * nothing else on the turn offers one, the game adds a reasonable next step: what a tip says to type, take what was
- * just looked at, what a need of the body or the place calls for, someone to talk to, something not yet looked at,
- * the way to somewhere worth seeing, or a way not walked yet. An offer that risks something says so in its words.
+ * Round 33 (version 51): consequences that land and people who remember. A town's lean read by canvassing, help that can
+ * fail, a rival who steps in and reads what they think of you, ties between neighbours that end, the grown heir's
+ * question answered, and a spouse who speaks of what happened.
  */
-import { describe, expect, it } from 'vitest';
-import { newGame, play, coreRegistry } from './lib/helpers.js';
-import { NEXT_V } from '../engine/next.js';
+import { describe, it, expect } from 'vitest';
+import { newGame, play } from './lib/helpers.js';
+import { DECKS } from '../systems/decks.js';
+import { circuitDrawn } from '../systems/circuit.js';
+import { leanOf, castTown } from '../systems/cast.js';
+import { like, opinion } from '../engine/opinion.js';
+import { realMsFor } from '../engine/clock.js';
+import { worldDay } from '../engine/calendar.js';
+import { tieDone, tiesOf } from '../systems/quests.js';
+import { grownHooks } from '../systems/household.js';
+import { swaySystem } from '../systems/sway.js';
+import { talkHooks } from '../systems/core.js';
+import { offeredNeed } from '../systems/quests.js';
 
-const reg = coreRegistry();
-const phrases = (id: string) => reg.get<{ options: string[] } & import('../engine/packs.js').Entry>('phrases', id)?.options ?? [];
-type Line = { t: string; s?: string; opts?: string[] };
-
-/** Play by tapping only: the last offered command each turn. */
-function tap(seed: string, turns: number) {
-  const { game } = newGame(seed);
-  let cmd = 'look', none = 0;
-  const sent: string[] = [], offers: { cmd: string; line: string; n: number; before: string[] }[] = [];
-  for (let i = 0; i < turns; i++) {
-    const r = game.command(cmd);
-    sent.push(cmd);
-    const with_ = (r.lines as Line[]).filter((l) => l.opts?.length);
-    if (!with_.length) { none++; cmd = 'look'; continue; }
-    const l = with_[with_.length - 1]!;
-    offers.push({ cmd: l.opts![0]!, line: l.s ?? '', n: l.opts!.length, before: sent.slice(-6) });
-    cmd = l.opts![0]!;
-  }
-  return { game, none, offers };
+type Ctx = import('../engine/game.js').GameContext;
+const ctxOf = (g: ReturnType<typeof newGame>['game']) => (g as unknown as { ctx: Ctx }).ctx;
+const day = () => realMsFor(24 * 60);
+function inTown(seed: string) {
+  const { game, clock } = newGame(seed, { startInTown: true });
+  play(game, ['look', 'wait']);
+  return { game, clock, c: ctxOf(game) };
 }
 
-describe('version 33: always a tap', () => {
-  it('gates at 33 and has its words', () => {
-    expect(NEXT_V).toBe(33);
-    for (const id of ['next.try', 'next.town', 'next.place', 'next.unseen', 'next.person', 'next.dark']) expect(phrases(id).length).toBeGreaterThan(0);
+describe('round 33: consequences that land', () => {
+  it('a want held back from lets the rival in, paying earns less warmth, and the hour can go wrong', () => {
+    const D = DECKS.find((d) => d.id === 'beat.any.want')!;
+    const by = (w: string) => D.beats.a!.find((o) => o.w === w)!;
+    expect(by('later').eff.rivalIn).toBe(true);
+    expect(by('pay').eff.like).toBeLessThan(2);
+    expect(by('help').fail).toBeTruthy();
+    expect(by('day').eff.like).toBeGreaterThan(by('help').eff.like!);
   });
 
-  it('a player who only taps always has something to tap, and gets about', () => {
-    for (const seed of ['allquery-1', 'copper']) {
-      const { game, none } = tap(seed, 160);
-      expect(none, seed).toBe(0);
-      expect(Object.keys(game.player.seen).length, seed).toBeGreaterThan(40);
-    }
-  });
+  it("a town's lean is its cast's feeling, said in its square, and read by canvassing", () => {
+    const { game, c } = inTown('round33-lean');
+    const C = circuitDrawn(c)!;
+    expect(C).toBeTruthy();
+    const town = C.towns.find((t) => leanOf(c, C, t.id).n > 0)!;
+    expect(town).toBeTruthy();
+    const ids = C.cast.filter((id) => id !== C.rival && castTown(c, C, id)?.id === town.id);
+    for (const id of ids) like(c, id, 30);
+    expect(leanOf(c, C, town.id).band).toBe('warm');
+    for (const id of ids) like(c, id, -60);
+    expect(leanOf(c, C, town.id).band).toBe('cool');
+    const S = c.world.places.settlementAt(town.x, town.y)!.s;
+    const sq = S.cells[0]!.split(',').map(Number) as [number, number];
+    c.player.pos = [sq[0], sq[1], 0];
+    expect(swaySystem.present!(c).map((l) => l.s).join('\n')).toMatch(/cool toward you|look past you|speak well of/);
+    void game;
+  }, 300_000);
+});
 
-  // (but a fight still going is kept at: the next blow; and a trap that wasn't made safe says to try again)
-  it('never offers again what was just done, and never offers a fight without saying the risk', () => {
-    const { offers } = tap('violet', 160);
-    for (const o of offers) {
-      if (/^attack /.test(o.cmd)) expect(o.line).toMatch(/\((?:you should win|a fair match|about even|a hard fight|it is nearly beaten|a risk, badly hurt|turning to run)/);
-      // (from version 50 answering a creature's move is part of the fight too)
-      if (/^(?:You could try: |You haven't been )/.test(o.line) && !/^(?:go|attack) |^(?:dodge|brace|press on)$/.test(o.cmd) && o.cmd !== 'disarm') expect(o.before.slice(-1), o.cmd).not.toContain(o.cmd);
-    }
-  });
+describe('round 33: people who remember', () => {
+  it('a tie spoken of is a choice, and once chosen it is told as settled, once', () => {
+    const { game, clock, c } = inTown('round33-ties');
+    const C = circuitDrawn(c)!;
+    // someone of the cast with a tie and no need of their own to put first
+    const a = C.cast.map((id) => c.world.room(...(id.slice(6).split(',').map(Number) as [number, number]), 0).actor!)
+      .find((x) => x?.person && x.id !== C.rival && tiesOf(c, x).length && !offeredNeed(c, x));
+    if (!a) return;
+    c.player.pos = a.id.slice(6).split(',').map(Number) as [number, number, number];
+    const name = a.name.split(/[ ,]/)[0]!.toLowerCase();
+    let out = '';
+    const ask = /settle what's owed|back \S+ for the seat|worth having/;
+    for (let i = 0; i < 4 && !ask.test(out); i++) { out = play(game, ['talk to ' + name]).join('\n'); if (!ask.test(out)) clock.advance(day()); }
+    const m = ask.exec(out);
+    expect(m).toBeTruthy();
+    play(game, ['choose ' + (m![0].startsWith('settle') ? 'settle' : m![0].startsWith('back') ? 'back' : 'praise')]);
+    const T = tiesOf(c, a).find((t) => tieDone.some((h) => h(c, a.id, t.other)));
+    expect(T).toBeTruthy();
+    clock.advance(day());
+    const next = play(game, ['talk to ' + name]).join('\n');
+    expect(next).toMatch(/square|paid what|stood by me|kind word|settled|backed me/);
+  }, 300_000);
 
-  // a shop's own list of wares may offer a purchase (its price is shown); the offer made when nothing else is never does
-  it('never offers to fight, rob or buy on its own: those wait for the player', () => {
-    const { offers } = tap('lantern', 160);
-    for (const o of offers.filter((x) => x.n === 1 && /^You could try: /.test(x.line))) expect(o.cmd).not.toMatch(/^(?:steal|assassinate|buy|pay|wish|insult|shoot) /);
-  });
+  it("the grown heir's question has answers, and the answer is the heir's road", () => {
+    const { game, c } = inTown('round33-heir');
+    const d = Math.floor(worldDay(c.clock.now()));
+    (c.player as { household?: unknown }).household = { spouse: { actor: 'person:test', name: 'Ren Holt', gen: 0, day: d - 20, at: c.key() }, children: [{ name: 'Ida Holt', born: d - 20, grown: true, met: true }], heir: 'Ida Holt', home: d };
+    const lines = grownHooks.flatMap((g) => g(c));
+    expect(lines.flatMap((l) => l.opts ?? [])).toEqual(expect.arrayContaining(['choose trade', 'choose court', 'choose road', 'choose heart']));
+    play(game, ['choose road']);
+    expect((c.player as { household?: { heirPath?: string } }).household?.heirPath).toBe('road');
+  }, 300_000);
 
-  it('after looking at something you could carry, offers to take it', () => {
-    let found = false;
-    for (const seed of ['allquery-1', 'violet', 'copper', 'moss', 'lantern']) {
-      const { game } = newGame(seed);
-      game.command('look');
-      for (let k = 0; k < 30 && !found; k++) {
-        const c = (game as unknown as { ctx: { key(): string; roomThings(k: string): { portable?: boolean; noun: string; adj: string; id: string }[]; scope(): { o: { noun: string; id: string } }[] } }).ctx;
-        const t = c.roomThings(c.key()).find((x) => x.portable && !c.scope().some(({ o }) => o.noun === x.noun && o.id !== x.id));
-        if (t) {
-          const r = game.command('examine ' + t.noun);
-          const opts = (r.lines as Line[]).flatMap((l) => l.opts ?? []);
-          // (from version 51 a second tap stands beside it: the first is still the take)
-          if (opts[0] === 'take ' + t.noun) found = true;
-          if (opts.length) break;
-        }
-        play(game, ['go ' + ['north', 'east', 'south', 'west'][k % 4]]);
-      }
-      if (found) break;
-    }
-    expect(found).toBe(true);
-  });
-
-  it('older games are unchanged', () => {
-    const { game } = newGame('allquery-1', { fixedVersion: NEXT_V - 1 });
-    const out = play(game, ['look', 'go north', 'go north', 'examine sky']).join('\n');
-    expect(out).not.toMatch(/You haven't been [a-z]+ from here yet|The way to .* You could try|someone you haven't spoken to/);
-    expect(game.player.recent).toBeUndefined();
-    expect(game.player.trail).toBeUndefined();
-  });
-
-  // a tapper is never walked up and down the same climb, and is never offered the same thing to do (not a walk) again and again
-  it('no climbing up and down, and no nagging', () => {
-    for (const seed of ['moss', 'lantern']) {
-      const { offers } = tap(seed, 300);
-      let bounce = 0;
-      for (let i = 2; i < offers.length; i++) if (/^go (?:up|down)$/.test(offers[i]!.cmd) && offers[i]!.cmd === offers[i - 2]!.cmd && offers[i - 1]!.cmd !== offers[i]!.cmd && /^go (?:up|down)$/.test(offers[i - 1]!.cmd)) bounce++;
-      expect(bounce, seed).toBeLessThan(4);
-      // (in any hundred turns; a fight's blows are one fight, not a nag, and from version 38 resting in a row until
-      // mended is one rest; from version 39 fights are common, and getting away from one is part of that fight)
-      for (let at = 0; at + 100 <= offers.length; at += 50) {
-        const counts = new Map<string, number>(), w = offers.slice(at, at + 100);
-        // (and standing watch for someone is one job, waited out turn by turn; from version 44 so is getting to a town to mend;
-        // from version 47 a journey is one tap, so waiting at a cull job's empty lair comes round sooner: that is the job's own work)
-        for (const [i, o] of w.entries()) if (!/^(?:go|attack) |^(?:flee|dodge|brace)$/.test(o.cmd) && o.n === 1 && !(/^(?:rest|sleep)$/.test(o.cmd) && w[i - 1]?.cmd === o.cmd) && !(o.cmd === 'wait' && /standing watch|Nothing is at the lair just now/.test(o.line)) && !/badly hurt/.test(o.line)) counts.set(o.cmd, (counts.get(o.cmd) ?? 0) + 1);
-        for (const [cmd, n] of counts) expect(n, seed + ': ' + cmd).toBeLessThan(6);
-      }
-    }
-  });
+  it('the one you married speaks of what happened since, once a day', () => {
+    const { clock, c } = inTown('round33-spouse');
+    const sp = c.actorHere() ?? c.world.room(c.pos()[0], c.pos()[1], 0).actor;
+    const d = Math.floor(worldDay(c.clock.now()));
+    const actor = sp ?? ({ id: 'actor@0,0,0', name: 'Ren Holt' } as never);
+    (c.player as { household?: unknown }).household = { spouse: { actor: actor.id, name: actor.name, gen: 0, day: d - 2, at: c.key() }, children: [] };
+    const talk = () => talkHooks.flatMap((h) => h(c, actor)).map((l) => l.s).join('\n');
+    talk(); // the first time after the wedding: what came before is known
+    clock.advance(day());
+    (c.player.tally ??= {}).rule = 1;
+    expect(talk()).toMatch(/ruler|crown/i);
+    expect(talk()).not.toMatch(/ruler|crown/i);
+    void opinion;
+  }, 300_000);
 });

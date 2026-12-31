@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1781 entries. [All kinds](README.md).
+Kind `phrases`: 1844 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -24,6 +24,7 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | `packs/text/chapters-v51.json` | v51 | 21 | Fun across 5,000 turns, change 3 (goals that never run out): chapters after every destiny is reached ({title} the chapter, {aim} what it asks, {n} how much, {left} how much is left, {skill} the trade kept). A title is picked by how many chapters of that kind came before. |
 | `packs/text/check51f-v51.json` | v51 | 4 | Version 51 (check 51f): someone on a long way to find the player is waited for, and the wait says how far off they are. A cull's quarry gone from its lair leaves tracks to follow. |
 | `packs/text/choice-v45.json` | v45 | 1 | Version 44 (playtest issue \#67): in a town, other kinds of next step offered beside the first ({cmd}: one or two commands joined by 'or'). |
+| `packs/text/consequences-v51.json` | v51 | 63 | Version 51, round 33: consequences that land and people who remember. Help that can fail, a rival who steps in where you held back, ties between neighbours you can settle, the grown heir's question answered, a town's mood, the rival's manner, and a spouse who speaks of what happened. |
 | `packs/text/core.json` | v1 | 7 | Reusable lines the text renderer picks from. {placeholders} are filled from real facts. |
 | `packs/text/count-v50.json` | v50 | 2 | After the house, wealth counts toward a mount and 100 besides, and names a town seen that sells one (\#351). |
 | `packs/text/court-work-v46.json` | v46 | 5 | Version 46 (round 22, issue 182): a player seeking power is told, after each job, how its realm's court sees them ({realm}, {n} jobs more), and pointed to work in the realm they serve ({who}). |
@@ -350,6 +351,7 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [bounty.here](phrases.md#bounty-here) |  | v51 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [canvass.again](phrases.md#canvass-again) |  | v51 |
+| [canvass.cool](phrases.md#canvass-cool) |  | v51 |
 | [canvass.done](phrases.md#canvass-done) |  | v51 |
 | [canvass.enough](phrases.md#canvass-enough) |  | v51 |
 | [canvass.full](phrases.md#canvass-full) |  | v51 |
@@ -359,13 +361,21 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [canvass.realm](phrases.md#canvass-realm) |  | v51 |
 | [canvass.square](phrases.md#canvass-square) |  | v51 |
 | [canvass.toward](phrases.md#canvass-toward) |  | v51 |
+| [canvass.warm](phrases.md#canvass-warm) |  | v51 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
 | [cast.by.rival](phrases.md#cast-by-rival) |  | v51 |
 | [cast.by.you](phrases.md#cast-by-you) |  | v51 |
 | [cast.debt.a](phrases.md#cast-debt-a) |  | v47 |
 | [cast.debt.b](phrases.md#cast-debt-b) |  | v47 |
+| [cast.debt.done.out](phrases.md#cast-debt-done-out) |  | v51 |
+| [cast.debt.done.settle](phrases.md#cast-debt-done-settle) |  | v51 |
+| [cast.debt.done.talk](phrases.md#cast-debt-done-talk) |  | v51 |
+| [cast.debt.done.talk.fail](phrases.md#cast-debt-done-talk-fail) |  | v51 |
 | [cast.envy.a](phrases.md#cast-envy-a) |  | v47 |
 | [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
+| [cast.envy.done.out](phrases.md#cast-envy-done-out) |  | v51 |
+| [cast.envy.done.praise](phrases.md#cast-envy-done-praise) |  | v51 |
+| [cast.envy.done.warn](phrases.md#cast-envy-done-warn) |  | v51 |
 | [cast.mark.boat](phrases.md#cast-mark-boat) |  | v51 |
 | [cast.mark.bounds](phrases.md#cast-mark-bounds) |  | v51 |
 | [cast.mark.debt](phrases.md#cast-mark-debt) |  | v51 |
@@ -385,6 +395,10 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [cast.remember.scene](phrases.md#cast-remember-scene) |  | v51 |
 | [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
 | [cast.rival.b](phrases.md#cast-rival-b) |  | v47 |
+| [cast.rival.done.back](phrases.md#cast-rival-done-back) |  | v51 |
+| [cast.rival.done.other](phrases.md#cast-rival-done-other) |  | v51 |
+| [cast.rival.done.peace](phrases.md#cast-rival-done-peace) |  | v51 |
+| [cast.rival.done.peace.fail](phrases.md#cast-rival-done-peace-fail) |  | v51 |
 | [cast.want.boat.0](phrases.md#cast-want-boat-0) |  | v51 |
 | [cast.want.boat.1](phrases.md#cast-want-boat-1) |  | v51 |
 | [cast.want.boat.2](phrases.md#cast-want-boat-2) |  | v51 |
@@ -579,6 +593,7 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [deck.beat.any.want.a.help.debt.0](phrases.md#deck-beat-any-want-a-help-debt-0) |  | v51 |
 | [deck.beat.any.want.a.help.debt.1](phrases.md#deck-beat-any-want-a-help-debt-1) |  | v51 |
 | [deck.beat.any.want.a.help.debt.2](phrases.md#deck-beat-any-want-a-help-debt-2) |  | v51 |
+| [deck.beat.any.want.a.help.fail](phrases.md#deck-beat-any-want-a-help-fail) |  | v51 |
 | [deck.beat.any.want.a.help.feast.0](phrases.md#deck-beat-any-want-a-help-feast-0) |  | v51 |
 | [deck.beat.any.want.a.help.feast.1](phrases.md#deck-beat-any-want-a-help-feast-1) |  | v51 |
 | [deck.beat.any.want.a.help.feast.2](phrases.md#deck-beat-any-want-a-help-feast-2) |  | v51 |
@@ -617,7 +632,9 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [deck.beat.any.want.after.day](phrases.md#deck-beat-any-want-after-day) |  | v51 |
 | [deck.beat.any.want.after.gift](phrases.md#deck-beat-any-want-after-gift) |  | v51 |
 | [deck.beat.any.want.after.help](phrases.md#deck-beat-any-want-after-help) |  | v51 |
+| [deck.beat.any.want.after.help.fail](phrases.md#deck-beat-any-want-after-help-fail) |  | v51 |
 | [deck.beat.any.want.after.later](phrases.md#deck-beat-any-want-after-later) |  | v51 |
+| [deck.beat.any.want.after.later.rival](phrases.md#deck-beat-any-want-after-later-rival) |  | v51 |
 | [deck.beat.any.want.after.pay](phrases.md#deck-beat-any-want-after-pay) |  | v51 |
 | [deck.beat.any.want.after.promise.broken](phrases.md#deck-beat-any-want-after-promise-broken) |  | v51 |
 | [deck.beat.any.want.after.promise.kept](phrases.md#deck-beat-any-want-after-promise-kept) |  | v51 |
@@ -810,6 +827,12 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [deck.costly.wait](phrases.md#deck-costly-wait) |  | v51 |
 | [deck.costly.wealth](phrases.md#deck-costly-wealth) |  | v51 |
 | [deck.elsewhere](phrases.md#deck-elsewhere) |  | v51 |
+| [deck.home.heir.a](phrases.md#deck-home-heir-a) |  | v51 |
+| [deck.home.heir.a.ask](phrases.md#deck-home-heir-a-ask) |  | v51 |
+| [deck.home.heir.a.court](phrases.md#deck-home-heir-a-court) |  | v51 |
+| [deck.home.heir.a.heart](phrases.md#deck-home-heir-a-heart) |  | v51 |
+| [deck.home.heir.a.road](phrases.md#deck-home-heir-a-road) |  | v51 |
+| [deck.home.heir.a.trade](phrases.md#deck-home-heir-a-trade) |  | v51 |
 | [deck.learned](phrases.md#deck-learned) |  | v51 |
 | [deck.piece.after.ask](phrases.md#deck-piece-after-ask) |  | v51 |
 | [deck.piece.artistry.after.sketch](phrases.md#deck-piece-artistry-after-sketch) |  | v51 |
@@ -967,6 +990,25 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [deck.site.retrieve.a](phrases.md#deck-site-retrieve-a) |  | v51 |
 | [deck.site.smuggle.a](phrases.md#deck-site-smuggle-a) |  | v51 |
 | [deck.then.talk](phrases.md#deck-then-talk) |  | v51 |
+| [deck.tie.debt.a](phrases.md#deck-tie-debt-a) |  | v51 |
+| [deck.tie.debt.a.ask](phrases.md#deck-tie-debt-a-ask) |  | v51 |
+| [deck.tie.debt.a.out](phrases.md#deck-tie-debt-a-out) |  | v51 |
+| [deck.tie.debt.a.settle](phrases.md#deck-tie-debt-a-settle) |  | v51 |
+| [deck.tie.debt.a.talk](phrases.md#deck-tie-debt-a-talk) |  | v51 |
+| [deck.tie.debt.a.talk.fail](phrases.md#deck-tie-debt-a-talk-fail) |  | v51 |
+| [deck.tie.debt.after.settle](phrases.md#deck-tie-debt-after-settle) |  | v51 |
+| [deck.tie.envy.a](phrases.md#deck-tie-envy-a) |  | v51 |
+| [deck.tie.envy.a.ask](phrases.md#deck-tie-envy-a-ask) |  | v51 |
+| [deck.tie.envy.a.out](phrases.md#deck-tie-envy-a-out) |  | v51 |
+| [deck.tie.envy.a.praise](phrases.md#deck-tie-envy-a-praise) |  | v51 |
+| [deck.tie.envy.a.warn](phrases.md#deck-tie-envy-a-warn) |  | v51 |
+| [deck.tie.rival.a](phrases.md#deck-tie-rival-a) |  | v51 |
+| [deck.tie.rival.a.ask](phrases.md#deck-tie-rival-a-ask) |  | v51 |
+| [deck.tie.rival.a.back](phrases.md#deck-tie-rival-a-back) |  | v51 |
+| [deck.tie.rival.a.other](phrases.md#deck-tie-rival-a-other) |  | v51 |
+| [deck.tie.rival.a.peace](phrases.md#deck-tie-rival-a-peace) |  | v51 |
+| [deck.tie.rival.a.peace.fail](phrases.md#deck-tie-rival-a-peace-fail) |  | v51 |
+| [deck.tie.rival.after.peace](phrases.md#deck-tie-rival-after-peace) |  | v51 |
 | [deck.visit.ask.a](phrases.md#deck-visit-ask-a) |  | v51 |
 | [deck.visit.ask.a.ask](phrases.md#deck-visit-ask-a-ask) |  | v51 |
 | [deck.visit.ask.a.decline](phrases.md#deck-visit-ask-a-decline) |  | v51 |
@@ -1371,14 +1413,19 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [judge.done](phrases.md#judge-done) |  | v47 |
 | [judge.none](phrases.md#judge-none) |  | v47 |
 | [judge.offer](phrases.md#judge-offer) |  | v47 |
+| [judge.spouse.lose](phrases.md#judge-spouse-lose) |  | v51 |
+| [judge.spouse.win](phrases.md#judge-spouse-win) |  | v51 |
 | [kin.along](phrases.md#kin-along) |  | v51 |
 | [kin.already](phrases.md#kin-already) |  | v51 |
 | [kin.away](phrases.md#kin-away) |  | v51 |
 | [kin.done](phrases.md#kin-done) |  | v51 |
+| [kin.heir.heart](phrases.md#kin-heir-heart) |  | v51 |
 | [kin.heir.house](phrases.md#kin-heir-house) |  | v51 |
 | [kin.heir.house.home](phrases.md#kin-heir-house-home) |  | v51 |
 | [kin.heir.neighbour](phrases.md#kin-heir-neighbour) |  | v51 |
 | [kin.heir.neighbour.home](phrases.md#kin-heir-neighbour-home) |  | v51 |
+| [kin.heir.road](phrases.md#kin-heir-road) |  | v51 |
+| [kin.heir.road.none](phrases.md#kin-heir-road-none) |  | v51 |
 | [kin.heir.sold](phrases.md#kin-heir-sold) |  | v51 |
 | [kin.heir.sold.home](phrases.md#kin-heir-sold-home) |  | v51 |
 | [kin.heir.work](phrases.md#kin-heir-work) |  | v51 |
@@ -1423,6 +1470,10 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [law.curfew.warn](phrases.md#law-curfew-warn) |  | v44 |
 | [law.weapon.drawn](phrases.md#law-weapon-drawn) |  | v44 |
 | [law.weapon.slung](phrases.md#law-weapon-slung) |  | v44 |
+| [lean.cool](phrases.md#lean-cool) |  | v51 |
+| [lean.mixed](phrases.md#lean-mixed) |  | v51 |
+| [lean.rival](phrases.md#lean-rival) |  | v51 |
+| [lean.warm](phrases.md#lean-warm) |  | v51 |
 | [looks.left](phrases.md#looks-left) |  | v23 |
 | [looks.mirror](phrases.md#looks-mirror) |  | v23 |
 | [looks.near](phrases.md#looks-near) |  | v23 |
@@ -1762,6 +1813,19 @@ Kind `phrases`: 1781 entries. [All kinds](README.md).
 | [study.rose](phrases.md#study-rose) |  | v47 |
 | [study.town](phrases.md#study-town) |  | v47 |
 | [study.work](phrases.md#study-work) |  | v47 |
+| [sway.rival.even](phrases.md#sway-rival-even) |  | v51 |
+| [sway.rival.foe](phrases.md#sway-rival-foe) |  | v51 |
+| [sway.rival.friend](phrases.md#sway-rival-friend) |  | v51 |
+| [sway.spouse.death](phrases.md#sway-spouse-death) |  | v51 |
+| [sway.spouse.delve](phrases.md#sway-spouse-delve) |  | v51 |
+| [sway.spouse.endow](phrases.md#sway-spouse-endow) |  | v51 |
+| [sway.spouse.helped](phrases.md#sway-spouse-helped) |  | v51 |
+| [sway.spouse.honour](phrases.md#sway-spouse-honour) |  | v51 |
+| [sway.spouse.judge](phrases.md#sway-spouse-judge) |  | v51 |
+| [sway.spouse.masterwork](phrases.md#sway-spouse-masterwork) |  | v51 |
+| [sway.spouse.rule](phrases.md#sway-spouse-rule) |  | v51 |
+| [sway.spouse.slight](phrases.md#sway-spouse-slight) |  | v51 |
+| [sway.spouse.trouble](phrases.md#sway-spouse-trouble) |  | v51 |
 | [tale.after](phrases.md#tale-after) |  | v47 |
 | [tale.coming](phrases.md#tale-coming) |  | v47 |
 | [tale.great](phrases.md#tale-great) |  | v47 |
@@ -3434,6 +3498,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: You have spoken in {town} already for this choosing.
 
+<a id="canvass-cool"></a>
+
+### canvass.cool
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {town} hears you out and promises nothing. They haven't forgotten how little you've done for them.
+
 <a id="canvass-done"></a>
 
 ### canvass.done
@@ -3506,6 +3578,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 
 - **options**: {town} has a say in the choosing in {realm}, and nobody there has heard you speak yet.
 
+<a id="canvass-warm"></a>
+
+### canvass.warm
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {town} thinks well of you, and it shows: two will speak for you where one would have.
+
 <a id="captive-away"></a>
 
 ### captive.away
@@ -3546,6 +3626,38 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} owes me, and has done since last season., If you see {other}, remind them what they owe me.
 
+<a id="cast-debt-done-out"></a>
+
+### cast.debt.done.out
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {other} and I sorted it out ourselves in the end, no thanks to anyone.
+
+<a id="cast-debt-done-settle"></a>
+
+### cast.debt.done.settle
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Since you settled what was owed, {other} and I are square. I won't forget it., You paid what lay between {other} and me. We nod to each other in the street now.
+
+<a id="cast-debt-done-talk"></a>
+
+### cast.debt.done.talk
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You got {other} and me talking. We've terms now, and we keep to them.
+
+<a id="cast-debt-done-talk-fail"></a>
+
+### cast.debt.done.talk.fail
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Since you stepped in, {other} and I don't speak at all.
+
 <a id="cast-envy-a"></a>
 
 ### cast.envy.a
@@ -3561,6 +3673,30 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} looks at my place like a hungry dog at a bone., {other} would have what's mine if they could, and I know it.
+
+<a id="cast-envy-done-out"></a>
+
+### cast.envy.done.out
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {other} and I are still at odds, and you kept out of it.
+
+<a id="cast-envy-done-praise"></a>
+
+### cast.envy.done.praise
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You had a kind word for me when {other} and I were at odds. I haven't forgotten.
+
+<a id="cast-envy-done-warn"></a>
+
+### cast.envy.done.warn
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You took {other}'s part when we were at odds. I won't forget that either.
 
 <a id="cast-mark-boat"></a>
 
@@ -3713,6 +3849,38 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} thinks the council seat is as good as theirs. We'll see., Everyone says {other} will get the post. Everyone hasn't asked me.
+
+<a id="cast-rival-done-back"></a>
+
+### cast.rival.done.back
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You stood by me over the seat, and {other} knows it., I haven't forgotten you backed me over the seat, whatever {other} says.
+
+<a id="cast-rival-done-other"></a>
+
+### cast.rival.done.other
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You took {other}'s side over the seat. I heard., I know whose name you put forward for the seat, and it wasn't mine.
+
+<a id="cast-rival-done-peace"></a>
+
+### cast.rival.done.peace
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {other} and I made our peace over the seat, thanks to you.
+
+<a id="cast-rival-done-peace-fail"></a>
+
+### cast.rival.done.peace.fail
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Since you tried to make peace, {other} and I are worse than before.
 
 <a id="cast-want-boat-0"></a>
 
@@ -5266,6 +5434,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 
 - **options**: You go with {who} to pay the last of it, and they walk home lighter., You stand beside {who} while they pay the last of it, and the one they owed shakes their hand.
 
+<a id="deck-beat-any-want-a-help-fail"></a>
+
+### deck.beat.any.want.a.help.fail
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You give {who} an hour, but the work won't come right, and you leave it worse than you found it. {who} thanks you anyway, a little stiffly., The hour goes badly: what you mend for {who} gives way before you've put the tools down. Neither of you says much.
+
 <a id="deck-beat-any-want-a-help-feast-0"></a>
 
 ### deck.beat.any.want.a.help.feast.0
@@ -5570,6 +5746,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} says the work is further along for your help, and shows you.
 
+<a id="deck-beat-any-want-after-help-fail"></a>
+
+### deck.beat.any.want.after.help.fail
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {who} found someone else to put right what you tried to mend. They nod to you, but they don't ask again.
+
 <a id="deck-beat-any-want-after-later"></a>
 
 ### deck.beat.any.want.after.later
@@ -5577,6 +5761,14 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: {who} is still at it, on their own.
+
+<a id="deck-beat-any-want-after-later-rival"></a>
+
+### deck.beat.any.want.after.later.rival
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: While you kept to your own road, {rival} gave {who} the hand they needed. {who} speaks well of {rival} now., {rival} was here while you were away, and did for {who} what you didn't. It's the talk of the square.
 
 <a id="deck-beat-any-want-after-pay"></a>
 
@@ -7114,6 +7306,54 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: The keepers of {town2} pay fairly; you know the way.
 
+<a id="deck-home-heir-a"></a>
+
+### deck.home.heir.a
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {spouse} looks at you: this one is yours to answer.
+
+<a id="deck-home-heir-a-ask"></a>
+
+### deck.home.heir.a.ask
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You could tell {child} to learn a trade, to go to court, to see the world, or to follow their heart.
+
+<a id="deck-home-heir-a-court"></a>
+
+### deck.home.heir.a.court
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {child} to go where things are decided and learn how it's done. {spouse} looks proud and a little worried.
+
+<a id="deck-home-heir-a-heart"></a>
+
+### deck.home.heir.a.heart
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {child} the life ahead is theirs to choose. {spouse} takes your hand.
+
+<a id="deck-home-heir-a-road"></a>
+
+### deck.home.heir.a.road
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {child} to go and see the world while they're young. {spouse} says nothing, then laughs and agrees.
+
+<a id="deck-home-heir-a-trade"></a>
+
+### deck.home.heir.a.trade
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {child} a trade is a life no one can take away. By morning they're at the workshops, asking questions.
+
 <a id="deck-learned"></a>
 
 ### deck.learned
@@ -8369,6 +8609,158 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: You could talk with {who} a while: talk to {who}.
+
+<a id="deck-tie-debt-a"></a>
+
+### deck.tie.debt.a
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {who} glances at you, as if you might be the one to settle it., {who} lowers their voice, as if hoping you'll take it up.
+
+<a id="deck-tie-debt-a-ask"></a>
+
+### deck.tie.debt.a.ask
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You could settle what's owed between {who} and {other} ({price}), try to talk them round, or keep out of it.
+
+<a id="deck-tie-debt-a-out"></a>
+
+### deck.tie.debt.a.out
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You keep out of it. {who} looks away, and the matter between them stays where it was.
+
+<a id="deck-tie-debt-a-settle"></a>
+
+### deck.tie.debt.a.settle
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You pay {price}, and the debt between {who} and {other} is settled. Both of them look at you differently now.
+
+<a id="deck-tie-debt-a-talk"></a>
+
+### deck.tie.debt.a.talk
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You sit {who} and {other} down together, and by the end they've agreed terms they can both live with.
+
+<a id="deck-tie-debt-a-talk-fail"></a>
+
+### deck.tie.debt.a.talk.fail
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You try to talk {who} and {other} round, and it ends with both of them angrier than before, and a little angry with you.
+
+<a id="deck-tie-debt-after-settle"></a>
+
+### deck.tie.debt.after.settle
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: In {town} they still speak of how you paid what was owed between {who} and {other}.
+
+<a id="deck-tie-envy-a"></a>
+
+### deck.tie.envy.a
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {who} waits to hear what you think., {who} looks at you, wanting you to say something.
+
+<a id="deck-tie-envy-a-ask"></a>
+
+### deck.tie.envy.a.ask
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You could tell {who} what they have is worth having, take {other}'s part, or keep out of it.
+
+<a id="deck-tie-envy-a-out"></a>
+
+### deck.tie.envy.a.out
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You say nothing either way. {who} shrugs and turns back to their work.
+
+<a id="deck-tie-envy-a-praise"></a>
+
+### deck.tie.envy.a.praise
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {who} what they have is worth more than they think. They stand a little straighter. {other} hears of it and is less pleased.
+
+<a id="deck-tie-envy-a-warn"></a>
+
+### deck.tie.envy.a.warn
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You take {other}'s part, and tell {who} so. {who} won't meet your eye.
+
+<a id="deck-tie-rival-a"></a>
+
+### deck.tie.rival.a
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {who} watches to see whose side you'll take., {who} looks at you as though your word might count for something.
+
+<a id="deck-tie-rival-a-ask"></a>
+
+### deck.tie.rival.a.ask
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You could back {who} for the seat, back {other}, or try to make peace between them.
+
+<a id="deck-tie-rival-a-back"></a>
+
+### deck.tie.rival.a.back
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {who} you'd back them for the seat, and say it where people can hear. {other} hears too.
+
+<a id="deck-tie-rival-a-other"></a>
+
+### deck.tie.rival.a.other
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You tell {who}, kindly but plainly, that {other} is the better choice. {who} goes quiet.
+
+<a id="deck-tie-rival-a-peace"></a>
+
+### deck.tie.rival.a.peace
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You get {who} and {other} to agree that whoever gets the seat, the other will have a say. Both shake on it.
+
+<a id="deck-tie-rival-a-peace-fail"></a>
+
+### deck.tie.rival.a.peace.fail
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You try to make peace between {who} and {other}. It goes badly, and each thinks you've taken the other's side.
+
+<a id="deck-tie-rival-after-peace"></a>
+
+### deck.tie.rival.after.peace
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: In {town} they say {who} and {other} are working together since you made peace between them.
 
 <a id="deck-visit-ask-a"></a>
 
@@ -11602,6 +11994,22 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 
 - **options**: As {title} of {realm}, you are asked to settle a quarrel between {a} and {b}.
 
+<a id="judge-spouse-lose"></a>
+
+### judge.spouse.lose
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {spouse} says nothing at supper that night.
+
+<a id="judge-spouse-win"></a>
+
+### judge.spouse.win
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: The square goes quiet. People notice when a judge finds for their own.
+
 <a id="kin-along"></a>
 
 ### kin.along
@@ -11634,6 +12042,14 @@ Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
 
 - **options**: {child} is happy with the time you gave them today.
 
+<a id="kin-heir-heart"></a>
+
+### kin.heir.heart
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {child} has found what they love doing, and {spouse} writes to say how happy they are.
+
 <a id="kin-heir-house"></a>
 
 ### kin.heir.house
@@ -11665,6 +12081,22 @@ Since v51. Pack **kin-v51** (`packs/text/kin-v51.json`).
 Since v51. Pack **growing-v51** (`packs/text/growing-v51.json`).
 
 - **options**: {child} has taken in a neighbour's child whose parents are sick, and asks you to say hello.
+
+<a id="kin-heir-road"></a>
+
+### kin.heir.road
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Word comes from {child}, on the road: they write of {place}, and how to find it.
+
+<a id="kin-heir-road-none"></a>
+
+### kin.heir.road.none
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Word comes from {child}, on the road: they're well, and further off than ever.
 
 <a id="kin-heir-sold"></a>
 
@@ -12017,6 +12449,38 @@ Since v44. Pack **core** (`packs/text/fines-v44.json`).
 Since v44. Pack **core** (`packs/text/fines-v44.json`).
 
 - **options**: You sling {it}, as the law here asks of blades and guns in town.
+
+<a id="lean-cool"></a>
+
+### lean.cool
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Folk in {town} are cool toward you., People in {town} look past you.
+
+<a id="lean-mixed"></a>
+
+### lean.mixed
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Folk in {town} haven't made up their minds about you.
+
+<a id="lean-rival"></a>
+
+### lean.rival
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: In {town} they speak well of {rival} these days, who helped where you didn't.
+
+<a id="lean-warm"></a>
+
+### lean.warm
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: Folk in {town} think well of you., People in {town} greet you like one of their own.
 
 <a id="looks-left"></a>
 
@@ -14729,6 +15193,110 @@ Since v47. Pack **core** (`packs/text/studies-v47.json`).
 Since v47. Pack **core** (`packs/text/studies-v47.json`).
 
 - **options**: You could work up your study of {about} here, and it would make a finer work for it.
+
+<a id="sway-rival-even"></a>
+
+### sway.rival.even
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {rival} has gone back to minding their own business.
+
+<a id="sway-rival-foe"></a>
+
+### sway.rival.foe
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {rival} has stopped pretending to be friendly. They'll be busier among your neighbours now.
+
+<a id="sway-rival-friend"></a>
+
+### sway.rival.friend
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: {rival} nods to you these days, and leaves your neighbours to you.
+
+<a id="sway-spouse-death"></a>
+
+### sway.spouse.death
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You came back to us. I sat up every night. Don't do that to me again., When word came that you'd fallen, I didn't believe it. And then you walked in.
+
+<a id="sway-spouse-delve"></a>
+
+### sway.spouse.delve
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You went down there, didn't you. Into the dark. Tell me what you found, and then don't tell me again.
+
+<a id="sway-spouse-endow"></a>
+
+### sway.spouse.endow
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: What you raised will stand long after us. I like that.
+
+<a id="sway-spouse-helped"></a>
+
+### sway.spouse.helped
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: I still think of the day you helped me, before any of this. That's when I knew.
+
+<a id="sway-spouse-honour"></a>
+
+### sway.spouse.honour
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: I heard what the court gave you. You'll be too grand for this house soon., They've given you a rank. {child} told everyone in the square.
+
+<a id="sway-spouse-judge"></a>
+
+### sway.spouse.judge
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You've been judging other people's quarrels. I hope you're as fair at home.
+
+<a id="sway-spouse-masterwork"></a>
+
+### sway.spouse.masterwork
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: People are coming from other towns to see your work. I went myself and stood there a while.
+
+<a id="sway-spouse-rule"></a>
+
+### sway.spouse.rule
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: They're calling you ruler in the market. I never thought I'd hear it. Don't let it change you., A crown. I keep looking at you to see if you look different.
+
+<a id="sway-spouse-slight"></a>
+
+### sway.spouse.slight
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: You found against me in front of the whole square. I know you had to be fair. It still stings.
+
+<a id="sway-spouse-trouble"></a>
+
+### sway.spouse.trouble
+
+Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
+
+- **options**: They say you saw the realm through the worst of it. I was frightened for you.
 
 <a id="tale-after"></a>
 
