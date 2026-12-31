@@ -1604,7 +1604,7 @@ const purse = (c: GameContext) => worthIn(c, playerAccount(c.player.id), localCu
 const say1 = (s: string): Line[] => [{ t: 'text', s }];
 /** Version 51 (bugs33, #7): a child is sent away to learn a trade only from APPRENTICE_AGE days old (a newborn was offered
  * for an apprenticeship as the top tap the turn it was born). */
-export const APPRENTICE_AGE_V = 51, APPRENTICE_AGE = 7;
+export const APPRENTICE_AGE_V = 51, APPRENTICE_AGE = 3;
 const oldEnough = (c: GameContext, k: { born: number }) => c.version < APPRENTICE_AGE_V || today(c) - k.born >= APPRENTICE_AGE;
 function apprentice(c: GameContext, i: Intent): Line[] {
   if (c.version < COSTLY_V) return say1('There is nobody here to take an apprentice.');

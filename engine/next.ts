@@ -1373,6 +1373,8 @@ function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
 
 /** Below ground in the dark: the step back toward where you came in (version 33). */
 /** The first step of the shortest way, below ground, to a room with a way up (a refused step here is left out). */
+/** Round 33 (generator v51): the way up never starts with a step into a room you would surely lose in. */
+export const UP_SAFE_V = 51;
 function upStep(c: GameContext): string | null {
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
   const start = c.pos(), seen = new Set([start.join(',')]);
@@ -1384,6 +1386,9 @@ function upStep(c: GameContext): string | null {
       for (const d of ['u', 'n', 's', 'e', 'w']) {
         const e = ex[d];
         if (!e?.to || e.blocked || (here && shutHere(c, d))) continue;
+        // (round 33: never a first step into a room where something would surely kill you; two deaths in a 5,000-turn run
+        // came of a round broken by "press on toward the way out" into a bear's and a bog lurker's room)
+        if (here && c.version >= UP_SAFE_V && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
         const first = here ? named[d]! : f.first;
         if (d === 'u') return first;
         const k = e.to.join(',');

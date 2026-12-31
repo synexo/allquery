@@ -103,7 +103,7 @@ describe('version 47 (#222): costly last choices for wealth and lineage', () => 
     const c = ctx(game);
     if (c.version < COSTLY_V) return;
     const day = worldDay(c.clock.now());
-    (c.player as { household?: unknown }).household = { spouse: { actor: 'actor:test', name: 'Mara', gen: 0, day, at: c.key() }, children: [{ name: 'Ama', born: day }], home: day };
+    (c.player as { household?: unknown }).household = { spouse: { actor: 'actor:test', name: 'Mara', gen: 0, day, at: c.key() }, children: [{ name: 'Ama', born: day - 7 }], home: day };
     pay(c, 'faucet:test', playerAccount(c.player.id), FOSTER_COIN * 2, localCurrency(c), 'test');
     expect(text(play(game, ['apprentice ama']))).toContain('send Ama off to learn a trade');
     clock.advance(realMsFor(2 * 1440));

@@ -142,3 +142,5 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Round 33's bugs: waiting for ever below when every way is warned of, a tired mount refusing for hundreds of turns, a
   grave below never offered back, a hoard's chest never offered, elected the moment you stand, crowned mid fight, a
   newborn offered for apprenticeship.
+- Round 33, after the blind score: the way up below never starts with a step into a room you would surely lose in, no rest
+  is offered to mend while hunger or thirst would cut it short, and a child may be apprenticed from three days old.

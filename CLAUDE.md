@@ -1947,7 +1947,8 @@ Read it all before changing anything. When you learn something the next session 
   `LEAD_UNTIL`, and tires no more while led (`LEAD_REST_V`); a grave in a dungeon is offered the way back only when safe
   (`GRAVE_BELOW_V`), and a hoard reached is offered to take (`HOARD_TAKE_V`); a stand keeps `seat`, the seat side's weight
   against it, which the count reads (`SEAT_V`); no word of a choosing or a crowning while a foe is at you (`CROWN_WAIT_V`);
-  no child under `APPRENTICE_AGE` days is apprenticed.
+  no child under `APPRENTICE_AGE` days is apprenticed; the way up below never starts into a room you would surely lose in
+  (`UP_SAFE_V`); no mending rest is offered while hunger or thirst would cut it short (`MEND_FED_V`).
 
 ## Adventurers and watch mode (no new generator version)
 
