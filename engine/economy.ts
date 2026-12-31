@@ -95,6 +95,18 @@ export function purseTold(c: GameContext, id = 'purse.told'): string {
   return ph.replace('{money}', money(n, cur));
 }
 
+/** Toward a 10, second plan, item 4: the purse after a payment is said only when it has moved by PURSE_MOVE (a tenth, at
+ * least PURSE_MIN coin) since it was last said, or PURSE_AGAIN turns have gone by (584 purse lines in a 5,000-turn run,
+ * in four currencies as the player crossed realms). Notes what it says on the player. */
+export const PURSE_QUIET_V = 51, PURSE_MOVE = 0.1, PURSE_MIN = 10, PURSE_AGAIN = 60;
+export function purseWorthSaying(c: GameContext): boolean {
+  if (c.version < PURSE_QUIET_V) return true;
+  const cur = localCurrency(c), n = worthIn(c, playerAccount(c.player.id), cur), t = c.player.turn ?? 0;
+  const p = c.player as { purseSaid?: { cur: string; n: number; t: number } }, was = p.purseSaid;
+  const say = !was || t - was.t >= PURSE_AGAIN || (was.cur === cur && Math.abs(n - was.n) >= Math.max(PURSE_MIN, was.n * PURSE_MOVE));
+  if (say) p.purseSaid = { cur, n, t };
+  return say;
+}
 /** Everything in a purse, in one currency: its own coin, and foreign coin as the changer would count it. Reads only. */
 export function worthIn(c: GameContext, acct: string, cur: string): number {
   let n = 0;

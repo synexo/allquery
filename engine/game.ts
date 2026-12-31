@@ -133,7 +133,7 @@ export function agree47(s: string): string {
 const TREES = new Set(['woods', 'forest', 'canopy']);
 import { NIGHT_V } from './art/daylight.js';
 import { clampBody, GRAVE_V, limits, ownGrave, REVIVE_V, stats as lifeStats } from './life.js';
-import { playerAccount, purseTold, PURSE_V } from './economy.js';
+import { playerAccount, purseTold, purseWorthSaying, PURSE_V } from './economy.js';
 import type { Peers } from './shared.js';
 
 export const SAVE_FORMAT = 'allquery-save/1';
@@ -1035,7 +1035,7 @@ export function createGame(save: Save, opts: GameOptions) {
       // version 30: a stat or the most health you hold never changes without a word
       if (self0 && player.body) out.push(...selfChanged(self0, selfNow(), out));
       // version 46 (round 17, #100): a purse that changed is said, as one sum (round 17 showed it on turn 13 and never again)
-      if (purse0 !== null && purse0 !== JSON.stringify(ctx.store.purse(playerAccount(player.id))) && !out.some((l) => /\ball told\b/.test(String(l.s ?? '')))) out.push({ t: 'dim', s: purseTold(ctx) });
+      if (purse0 !== null && purse0 !== JSON.stringify(ctx.store.purse(playerAccount(player.id))) && !out.some((l) => /\ball told\b/.test(String(l.s ?? ''))) && purseWorthSaying(ctx)) out.push({ t: 'dim', s: purseTold(ctx) });
       if (version >= 2) out.push(...guideAfter(ctx, p.verb, out));
       // version 42: nothing typed after a death in the same go is carried out, and no tap offered before it stands
       if (diedNow()) { staleBeforeDeath(out); break; }

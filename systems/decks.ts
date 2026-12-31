@@ -57,6 +57,8 @@ export interface Eff {
   /** The job done for the one the scene is with is handed over here (they came for it: systems/quests.ts `handInAway`). */
   handin?: boolean;
 }
+/** What paying for a want's next stage costs, in the local coin. */
+export const WANT_PAY = 8;
 export interface DOpt { w: string; eff: Eff; chance?: number; fail?: Eff; next?: string; cmd?: string }
 export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site' | 'climax';
 export interface Deck {
@@ -68,6 +70,8 @@ export interface Deck {
   once?: boolean;
   /** The aftermath is seen in another town of the home country (goods sold there), not where it was played. */
   elsewhere?: boolean;
+  /** Second plan, item 6: played only in these seasons, so the year brings setups of its own. */
+  season?: string[];
 }
 
 const piece = (d: DestinyId, w: string, eff: Eff): Deck => ({ id: 'piece.' + d, role: 'piece', d, who: 'cast', beats: { a: [{ w: 'ask', eff: { point: true, like: 2 } }, { w, eff }] } });
@@ -136,11 +140,21 @@ export const DECKS: Deck[] = [
     { w: 'help', eff: { sooner: 1, like: 2, turns: 2 } }, { w: 'pay', eff: { coin: -2, like: 2 } }, { w: 'thank', eff: { like: 1 } }] } },
   // (someone of the cast at their own door, at work on what they want: once at each stage of it)
   { id: 'beat.any.want', role: 'door', who: 'cast', beats: {
-    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, next: 'c' }, { w: 'how', eff: { like: 1 }, next: 'b' }, { w: 'later', eff: { like: -1 } }],
+    // (toward a 10 over 5,000 turns, item 1: real ways to help, each with its own cost, and saying no has a gain of its own:
+    // help an hour for their thanks, pay for what they need, give the whole day, or keep your strength for your own road)
+    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, next: 'c' }, { w: 'pay', eff: { coin: -WANT_PAY, want: 1, like: 2 } },
+      { w: 'day', eff: { turns: 6, tire: 14, want: 2, like: 5, practise: ['craft', 2] } }, { w: 'later', eff: { like: -1, tire: -8 } }],
     b: [{ w: 'promise', eff: { like: 2, promise: 'job' } }, { w: 'think', eff: { like: 1 } }],
     // (version 51, phase 3b: the hour's work done, something offered for it: coin, or more of their good will)
     c: [{ w: 'share', eff: { coin: 2 } }, { w: 'gift', eff: { like: 2 } }] } },
   { id: 'beat.any.favour', role: 'beat', who: 'cast', beats: { a: [{ w: 'carry', eff: { carry: true, like: 1 } }, { w: 'refuse', eff: { like: -1 } }] } },
+  // (toward a 10, second plan, item 6: the year's own setups, played once a town in their season, and two for any time)
+  { id: 'beat.any.harvest', role: 'beat', who: 'cast', season: ['autumn'], beats: { a: [{ w: 'reap', eff: { turns: 4, tire: 12, like: 4, coin: 3 } }, { w: 'buy', eff: { coin: -5, like: 2, want: 1 } }, { w: 'pass', eff: { like: -1 } }] } },
+  { id: 'beat.any.fuel', role: 'beat', who: 'cast', season: ['winter'], beats: { a: [{ w: 'chop', eff: { turns: 3, tire: 10, like: 4 } }, { w: 'give', eff: { coin: -4, like: 3 } }, { w: 'pass', eff: { like: -1 } }] } },
+  { id: 'beat.any.sowing', role: 'beat', who: 'cast', season: ['spring'], beats: { a: [{ w: 'sow', eff: { turns: 3, tire: 8, like: 3, sooner: 1 } }, { w: 'seed', eff: { coin: -4, like: 3, want: 1 } }, { w: 'pass', eff: { like: -1 } }] } },
+  { id: 'beat.any.fair', role: 'beat', who: 'cast', season: ['summer'], beats: { a: [{ w: 'compete', eff: { turns: 2, tire: 6, like: 2, deed: 'celebrate' }, chance: 0.5, fail: { turns: 2, like: 1 } }, { w: 'stall', eff: { coin: 6, turns: 3 } }, { w: 'watch', eff: { like: 1 } }] } },
+  { id: 'beat.any.stranger', role: 'beat', who: 'cast', beats: { a: [{ w: 'vouch', eff: { like: 2, learn: true } }, { w: 'warn', eff: { like: 1, rival: -1 } }, { w: 'keep', eff: { tire: -4 } }] } },
+  { id: 'beat.any.lost', role: 'beat', who: 'cast', beats: { a: [{ w: 'search', eff: { turns: 3, tire: 8, like: 5, deed: 'relief' }, chance: 0.6, fail: { turns: 3, like: 2 } }, { w: 'ask', eff: { like: 2, point: true } }, { w: 'pass', eff: { like: -1 } }] } },
   // ---- people come to the player who waits in a town of the home country (any destiny): work, trouble, news
   { id: 'visit.ask', role: 'visit', who: 'cast', beats: { a: [
     { w: 'go', eff: { self: true, like: 2 } }, { w: 'send', eff: { like: 1, promise: 'job' } }, { w: 'decline', eff: { like: -1 } }] } },

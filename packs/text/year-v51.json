@@ -1,0 +1,309 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "year-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns (second plan), item 6: the year's own scenes (harvest, winter fuel, sowing, the summer fair) and two for any time.",
+ "entries": [
+  {
+   "id": "deck.beat.any.harvest.a",
+   "options": [
+    "{who} is behind with the harvest on the slope above {town}, and rain is coming.",
+    "{who} has more grain standing than hands to bring it in before the weather turns."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.a.ask",
+   "options": [
+    "You could help bring it in (choose reap), buy a share of the grain to pay for hired hands (choose buy), or leave them to it (choose pass)."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.a.reap",
+   "options": [
+    "You work the rows beside {who} until the last sheaf is in, and they press a few coins on you."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.a.buy",
+   "options": [
+    "You pay for two hired hands, and the grain is in by dark."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.a.pass",
+   "options": [
+    "You leave {who} to the harvest."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.after.reap",
+   "options": [
+    "{who} says the grain you brought in will last them the winter."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.after.buy",
+   "options": [
+    "{who} says the hands you paid for saved the crop."
+   ]
+  },
+  {
+   "id": "deck.beat.any.harvest.after.pass",
+   "options": [
+    "{who} lost some of the harvest to the rain."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.a",
+   "options": [
+    "{who} has no wood laid by, and the frost has come early to {town}.",
+    "{who} is splitting logs in the cold, and the pile is still small."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.a.ask",
+   "options": [
+    "You could chop wood with them (choose chop), pay for a cart of logs (choose give), or leave them to it (choose pass)."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.a.chop",
+   "options": [
+    "You split logs with {who} until the woodpile reaches the eaves."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.a.give",
+   "options": [
+    "You pay for a cart of seasoned logs, and {who} has a fire that night."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.a.pass",
+   "options": [
+    "You leave {who} to the woodpile."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.after.chop",
+   "options": [
+    "{who}'s house was warm all through the cold, they say, thanks to you."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.after.give",
+   "options": [
+    "{who} still has some of the logs you bought."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fuel.after.pass",
+   "options": [
+    "{who} had a cold winter of it."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.a",
+   "options": [
+    "{who} is sowing the field outside {town} alone, and the season is getting on.",
+    "{who} has the ground turned but no seed left to sow it."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.a.ask",
+   "options": [
+    "You could sow with them (choose sow), buy them seed (choose seed), or leave them to it (choose pass)."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.a.sow",
+   "options": [
+    "You walk the furrows beside {who}, scattering seed until the field is done."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.a.seed",
+   "options": [
+    "You buy a sack of seed, and {who} has the field sown by evening."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.a.pass",
+   "options": [
+    "You leave {who} to the sowing."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.after.sow",
+   "options": [
+    "The field you sowed with {who} is green already."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.after.seed",
+   "options": [
+    "The seed you bought {who} has come up well."
+   ]
+  },
+  {
+   "id": "deck.beat.any.sowing.after.pass",
+   "options": [
+    "{who}'s field came up thin."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.a",
+   "options": [
+    "The summer fair has come to {town}, and {who} is getting up a contest of strength.",
+    "{who} says there's a fair in {town} today and a prize for the winner of the race."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.a.ask",
+   "options": [
+    "You could enter the contest (choose compete), keep a stall for the day (choose stall), or just watch (choose watch)."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.a.compete",
+   "options": [
+    "You win the contest to a roar from the crowd, and {who} lifts your arm."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.a.compete.fail",
+   "options": [
+    "You come a close second, and {who} says it was the best contest in years."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.a.stall",
+   "options": [
+    "You keep a stall all day and sell what you can."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.a.watch",
+   "options": [
+    "You watch the fair go by with {who}."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.after.compete",
+   "options": [
+    "People in {town} still talk of the day you won at the fair."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.after.stall",
+   "options": [
+    "{who} asks if you'll keep a stall again next summer."
+   ]
+  },
+  {
+   "id": "deck.beat.any.fair.after.watch",
+   "options": [
+    "{who} says you should enter next year."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.a",
+   "options": [
+    "A stranger has come to {town} asking for work, and {who} isn't sure whether to trust them.",
+    "{who} wants to know what you make of the stranger asking around {town}."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.a.ask",
+   "options": [
+    "You could speak for the stranger (choose vouch), warn {who} to be careful (choose warn), or keep out of it (choose keep)."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.a.vouch",
+   "options": [
+    "You talk with the stranger and vouch for them, and they tell you of a place nearby in thanks."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.a.warn",
+   "options": [
+    "You tell {who} to watch the stranger, and they thank you for the care."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.a.keep",
+   "options": [
+    "You keep out of it."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.after.vouch",
+   "options": [
+    "The stranger you spoke for has settled in {town} and works hard, {who} says."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.after.warn",
+   "options": [
+    "{who} says the stranger moved on."
+   ]
+  },
+  {
+   "id": "deck.beat.any.stranger.after.keep",
+   "options": [
+    "{who} has made up their own mind about the stranger."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.a",
+   "options": [
+    "{who}'s youngest wandered off from {town} this morning and hasn't come back.",
+    "{who} is calling a child's name at the edge of {town}, and the light is going."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.a.ask",
+   "options": [
+    "You ask round, and someone points you to where the child was seen."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.a.search",
+   "options": [
+    "You find the child asleep under a hedge and carry them home to {who}."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.a.search.fail",
+   "options": [
+    "You search until dark, and the child turns up on their own, hungry and sorry."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.a.pass",
+   "options": [
+    "You leave it to the town."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.after.search",
+   "options": [
+    "{who}'s child runs to meet you, the one you carried home."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.after.ask",
+   "options": [
+    "{who} says the child is safe, and thanks you for asking round."
+   ]
+  },
+  {
+   "id": "deck.beat.any.lost.after.pass",
+   "options": [
+    "{who}'s child came home in the end."
+   ]
+  }
+ ]
+}

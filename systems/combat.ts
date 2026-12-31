@@ -463,6 +463,16 @@ export const PACK_V = 37;
 /** Version 32: easy, wary prey is said to be quick to run; its 'here' line keeps no trees where there are none. */
 export const QUICK_V = 32;
 
+/** Toward a 10, second plan, item 4: the same size-up of a kind of creature not at you is said once in SIZE_AGAIN turns
+ * ("The wild boar looks easy prey for you", 409 times in a 5,000-turn run). Notes what it says on the player. */
+export const SIZE_QUIET_V = 51, SIZE_AGAIN = 150;
+function sizeSaidLately(c: GameContext, k: Creature, line: string): boolean {
+  if (c.version < SIZE_QUIET_V || c.store.prop(k.id, 'angry') === c.player.id || (c as { looking?: boolean }).looking) return false;
+  const m = ((c.player as { sizeSaid?: Record<string, [string, number]> }).sizeSaid ??= {}), t = c.player.turn ?? 0, was = m[k.def.id];
+  if (was && was[0] === line && t - was[1] < SIZE_AGAIN) return true;
+  m[k.def.id] = [line, t];
+  return false;
+}
 export function sizeUp(c: GameContext, k: Creature): string | null {
   const w = odds(c, k);
   if (w === null) return null;
@@ -661,7 +671,7 @@ function present(c: GameContext): Line[] {
         out.push({ t: 'npc', s: hereLine(c, ks[0]!.def.lines.here) + (ks.length > 1 ? ' There are ' + ks.length + ' ' + (c.version >= GRAMMAR_V ? ks[0]!.def.plural ?? wordsOf(ks[0]!.def.word) : plural(ks[0]!.def)) + '.' : '') });
         // version 26: the player can tell at a glance whether a fight is one they could win
         const size = c.version >= SIZE_V ? sizeUp(c, ks[0]!) : null;
-        if (size) out.push({ t: 'dim', s: size });
+        if (size && !sizeSaidLately(c, ks[0]!, size)) out.push({ t: 'dim', s: size });
       }
     }
   }

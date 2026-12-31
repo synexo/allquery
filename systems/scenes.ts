@@ -29,11 +29,11 @@ import type { Intent } from '../engine/grammar.js';
 import type { Actor } from '../engine/world.js';
 import { timelessTurn, walkHooks } from '../engine/game.js';
 import { nextHooks, stayHooks } from '../engine/next.js';
-import { worldDay } from '../engine/calendar.js';
+import { seasonOf, worldDay } from '../engine/calendar.js';
 import { realMsFor } from '../engine/clock.js';
 const DAY_MIN = 24 * 60;
 import { draw } from '../engine/streams.js';
-import { localCurrency, pay, playerAccount } from '../engine/economy.js';
+import { localCurrency, money, pay, playerAccount, worthIn } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { recordDeed } from '../engine/rumours.js';
 import { cap, fill } from '../engine/text.js';
@@ -47,7 +47,7 @@ import { led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, tow
 import { awayNow, guestHere } from '../engine/game.js';
 import { ROOM_MINUTES } from './quests.js';
 import { actNow, ACTS, homeTonight, pieceHooks, pieceWords, standingFor } from './acts.js';
-import { DECKS, deckOf, type Deck, type DOpt, type Eff } from './decks.js';
+import { DECKS, deckOf, WANT_PAY, type Deck, type DOpt, type Eff } from './decks.js';
 import { encounterHooks, resumeTravel } from './transport.js';
 import { combatSystem } from './combat.js';
 import { castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGES } from './cast.js';
@@ -336,7 +336,8 @@ function realCmds(c: GameContext, D: Deck, I: Inst): string[] {
 /** Decks that could be played with the player now (their destiny's, and any player's). */
 function decksFor(c: GameContext, role: Deck['role']): Deck[] {
   const d = aimOf(c), h = hh(c), wed = !!h?.spouse, kids = (h?.children ?? []).length > 0;
-  return DECKS.filter((D) => D.role === role && (!D.d || D.d === d) && !(D.married && !wed) && !(D.unmarried && wed) && !(D.childless && kids));
+  const season = seasonOf(c.registry, c.clock.now(), c.version)?.id;
+  return DECKS.filter((D) => D.role === role && (!D.d || D.d === d) && !(D.married && !wed) && !(D.unmarried && wed) && !(D.childless && kids) && (!D.season || (c.version >= YEAR_V && !!season && D.season.includes(season))));
 }
 /** Check 51d: a scene that comes round plays once a town (a second person there gets another), a `once` deck once in all. */
 function playedOut(c: GameContext, D: Deck, town: string): boolean {
@@ -409,14 +410,28 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   else setup = phrase(c, 'deck.' + D.id + '.' + I.beat, f, I.v);
   if (I.visit && I.beat === 'a') setup = phrase(c, 'deck.visit.lead', { ...f, here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? f.town! }, I.v) + ' ' + setup;
   const real = realCmds(c, D, I);
-  const opts = [...real, ...drawn(c, id + ':' + I.beat, D.beats[I.beat]!.map((o) => 'choose ' + o.w))];
-  const askId = 'deck.' + D.id + '.' + I.beat + '.ask';
+  const ways = I.deck === 'beat.any.want' && I.beat === 'a' && c.version >= WAYS_V;
+  const opts = [...real, ...(ways ? wantOrder(c, D.beats.a!.map((o) => o.w)) : drawn(c, id + ':' + I.beat, D.beats[I.beat]!.map((o) => 'choose ' + o.w)))];
+  if (ways) f.price = money(WANT_PAY, localCurrency(c));
+  const askId = 'deck.' + D.id + '.' + I.beat + '.ask' + (ways ? '.ways' : '');
   const ask = phrase(c, has(c, askId) ? askId : D.role === 'climax' ? 'deck.climax.ask' : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
   return [{ t: 'text', s: setup }, { t: 'suggest', s: ask, opts }];
 }
 /** Toward a 10 over 5,000 turns, item 2: told when an answer helped the one a scene is with at a cost of time, coin or
  * strength (systems/favours.ts remembers it, and the favour comes back days later). A hook must only note. */
 export const helpedHooks: ((c: GameContext, who: string, name: string, town: string) => void)[] = [];
+/** Toward a 10 over 5,000 turns, item 1: the ways to help with a want, the one that suits how the player stands first (tired:
+ * pay if the purse allows, else keep your strength; flush: pay; rested: the whole day; else an hour), so a player who
+ * only taps chooses differently as their day goes. */
+export const WAYS_V = 51;
+/** Second plan, item 6: decks of the year's own setups, played only in their season. */
+export const YEAR_V = 51;
+function wantOrder(c: GameContext, ws: string[]): string[] {
+  const b = c.player.body, tired = (b?.fatigue ?? 0) >= 55, worth = worthIn(c, playerAccount(c.player.id), localCurrency(c));
+  const t = c.player.turn ?? 0;
+  const first = tired ? (worth >= WANT_PAY * 3 ? 'pay' : 'later') : worth >= WANT_PAY * 25 && t % 3 === 0 ? 'pay' : (b?.fatigue ?? 0) < 20 && c.phase() === 'day' && t % 4 === 0 ? 'day' : 'help';
+  return [first, ...ws.filter((w) => w !== first)].filter((w) => w !== 'pay' || worth >= WANT_PAY).map((w) => 'choose ' + w);
+}
 /** Runs what an answer changes. Returns false when it couldn't be paid for. */
 function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean {
   const C = circuitOf(c), sp = hh(c)?.spouse, co = courtedOf(c), s = st(c);
@@ -425,7 +440,7 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
   if (e.later) I.later = e.later;
   if (e.like) { like(c, I.who, e.like); if (e.like >= 2) helpCast(c, I.who, 'scene'); }
   if ((e.like ?? 0) >= 2 && (e.turns || (e.coin ?? 0) < 0 || e.tire) && deckOf(I.deck)?.who === 'cast') for (const h of helpedHooks) h(c, I.who, actorAt(c, I.who)?.name ?? 'a neighbour', I.town);
-  if (e.want) helpCast(c, I.who, 'scene');
+  if (e.want) for (let i = 0; i < e.want; i++) helpCast(c, I.who, 'scene');
   if (e.rival && C?.rival) like(c, C.rival, e.rival);
   if (e.spouse && sp) like(c, sp.actor, e.spouse);
   if (e.courted && co && !sp) like(c, co.id, e.courted);
@@ -462,7 +477,7 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
     if (t) { c.player.aim = { name: t.name, at: t.x + ',' + t.y + ',0' } as typeof c.player.aim; out.push({ t: 'dim', s: phrase(c, 'deck.elsewhere', { town2: t.name }) }); }
   }
   if (e.clear && s.undercut) s.undercut.clear = true;
-  if (e.tire && c.player.body) c.player.body.fatigue = Math.min(100, c.player.body.fatigue + e.tire);
+  if (e.tire && c.player.body) c.player.body.fatigue = Math.max(0, Math.min(100, c.player.body.fatigue + e.tire));
   // (the storyteller, Part 3: an answer that takes time takes it out of you too, so helping is never free)
   if (e.turns && !e.tire && storyOn(c) && c.player.body) c.player.body.fatigue = Math.min(100, c.player.body.fatigue + HELP_TIRE * e.turns);
   return true;
@@ -1028,6 +1043,8 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   const ok = opt.chance === undefined || draw(c.world.S, 'scene', c.player.id, 'chance:' + id + ':' + word) < opt.chance;
   const out: Line[] = [], f = wordsFor(c, I);
   const mid: Line[] = [];
+  // (second plan: the want's kind as the scene showed it, before the help moves it on to the next want)
+  const kind0 = I.deck === 'beat.any.want' ? wantKind(c, I.who) : '';
   if (!run(c, id, I, ok ? opt.eff : opt.fail ?? {}, mid)) return [{ t: 'text', s: phrase(c, 'deck.poor', f) }];
   const pid = D.role === 'piece' ? (has(c, 'deck.piece.' + D.d + '.' + I.act + '.' + word) ? 'deck.piece.' + D.d + '.' + I.act + '.' + word : 'deck.piece.' + D.d + '.' + word)
     : D.role === 'setback' ? (has(c, 'deck.setback.' + D.d + '.' + I.act + '.' + word) ? 'deck.setback.' + D.d + '.' + I.act + '.' + word : 'deck.setback.' + D.d + '.' + word)
@@ -1035,8 +1052,9 @@ function deckChoose(c: GameContext, id: string, word: string): Line[] {
   // (check 51d: once there is a child, words that look forward to one have words of their own)
   const kid = c.version >= ONCE_TOWN_V && (hh(c)?.children ?? []).length > 0 && has(c, pid + '.kids');
   // (version 51: help with a want is told as that work, which the scene just named, in words that change from one time to the next)
-  const work = !kid && c.version >= PASSED_V && I.deck === 'beat.any.want' && word === 'help' && ok ? pid + '.' + wantKind(c, I.who) + '.' + (I.act ?? '0') : '';
-  out.push({ t: 'text', s: work && has(c, work) ? phrase(c, work, f, I.v + (c.player.turn ?? 0)) : phrase(c, kid ? pid + '.kids' : pid, f, I.v) }, ...mid);
+  const work = !kid && c.version >= PASSED_V && I.deck === 'beat.any.want' && (word === 'help' || (c.version >= WAYS_V && word === 'day')) && ok ? 'deck.' + D.id + '.' + I.beat + '.help.' + (c.version >= WAYS_V ? kind0 : wantKind(c, I.who)) + '.' + (I.act ?? '0') : '';
+  const paid = c.version >= WAYS_V && I.deck === 'beat.any.want' && word === 'pay' ? 'fund.done.' + kind0 : '';
+  out.push({ t: 'text', s: paid && has(c, paid) ? phrase(c, paid, { ...f, price: money(WANT_PAY, localCurrency(c)) }) : work && has(c, work) ? phrase(c, work, f, I.v + (c.player.turn ?? 0)) + (word === 'day' ? ' ' + phrase(c, 'deck.beat.any.want.a.day', f) : '') : phrase(c, kid ? pid + '.kids' : pid, f, I.v) }, ...mid);
   noteScene(c, id, word);
   // (a want's last stage helped through ends on what they offer for it; the stages before go on as before)
   const ends = opt.next === 'c' && I.deck === 'beat.any.want' && id.startsWith('want:') && wantStage(c, I.who) < STAGES && String(wantRound(c, I.who)) === id.split(':')[2];

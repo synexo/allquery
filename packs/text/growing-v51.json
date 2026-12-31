@@ -1,0 +1,111 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "growing-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns (second plan), item 5: children's wants that change as they grow, and an heir who works.",
+ "entries": [
+  {
+   "id": "kin.want.market",
+   "options": [
+    "{child} wants to go with you to the market and do the haggling."
+   ]
+  },
+  {
+   "id": "kin.play.market",
+   "options": [
+    "You let {child} haggle at the stalls, and they come away with a bargain and a grin."
+   ]
+  },
+  {
+   "id": "kin.want.trade",
+   "options": [
+    "{child} wants to be shown how your trade is done."
+   ]
+  },
+  {
+   "id": "kin.play.trade",
+   "options": [
+    "You show {child} the first things of your trade, and they take to it quicker than you did."
+   ]
+  },
+  {
+   "id": "kin.want.track",
+   "options": [
+    "{child} wants to learn to read tracks."
+   ]
+  },
+  {
+   "id": "kin.play.track",
+   "options": [
+    "You walk the edge of town with {child}, reading the ground, and they spot a fox's trail before you do."
+   ]
+  },
+  {
+   "id": "kin.want.letters",
+   "options": [
+    "{child} is struggling with their letters and asks for help."
+   ]
+  },
+  {
+   "id": "kin.play.letters",
+   "options": [
+    "You sit with {child} over their letters until the words come right."
+   ]
+  },
+  {
+   "id": "kin.want.swim",
+   "options": [
+    "{child} wants to be taught to swim."
+   ]
+  },
+  {
+   "id": "kin.play.swim",
+   "options": [
+    "You take {child} to the water and hold them up until they can float on their own."
+   ]
+  },
+  {
+   "id": "kin.want.quarrel",
+   "options": [
+    "{child} has fallen out with a friend and wants to talk it over."
+   ]
+  },
+  {
+   "id": "kin.play.quarrel",
+   "options": [
+    "You hear {child} out, and they go off to make it up with their friend."
+   ]
+  },
+  {
+   "id": "kin.heir.work",
+   "options": [
+    "Word from home: {child} has been helping the neighbours with their work while you were away."
+   ]
+  },
+  {
+   "id": "kin.heir.work.home",
+   "options": [
+    "{child} tells you they've been helping the neighbours with their work, and the street is glad of them."
+   ]
+  },
+  {
+   "id": "kin.heir.house.home",
+   "options": [
+    "{child} shows you the repairs they've made to the house."
+   ]
+  },
+  {
+   "id": "kin.heir.sold.home",
+   "options": [
+    "{child} sold the season's surplus and hands you a share."
+   ]
+  },
+  {
+   "id": "kin.heir.neighbour.home",
+   "options": [
+    "{child} has taken in a neighbour's child whose parents are sick, and asks you to say hello."
+   ]
+  }
+ ]
+}

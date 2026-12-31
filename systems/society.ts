@@ -996,6 +996,8 @@ export const SIGN2_V = 29;
  * out of its room as "warned of", going round three rooms below ground). */
 export const SIGN_GONE_V = 51;
 export const SIGN_QUIET_V = 51, SIGN_AGAIN = 300;
+/** Toward a 10, second plan, item 4: from the surface, the sign down below is said once a room (and on a look, or with a reason to go down). */
+export const SIGN_ONCE_V = 51;
 /** A reason to go down from here: a job below in this region, or a delve whose way in this is. */
 function belowReason(c: GameContext, x: number, y: number): boolean {
   const r = c.world.regionCoords(x, y).join(',');
@@ -1019,7 +1021,7 @@ function trapSigns(c: GameContext): Line[] {
   // go down (a job or a delve below here), or once in SIGN_AGAIN turns; it still warns the offers off (`signs`)
   if (c.version >= SIGN_QUIET_V && z >= 0 && ways.includes('d') && !belowReason(c, x, y)) {
     const k = c.key(), said = ((c.player as { signSaid?: Record<string, number> }).signSaid ??= {}), t = c.player.turn ?? 0;
-    if (!(c as { looking?: boolean }).looking && t - (said[k] ?? -1e9) < SIGN_AGAIN) ways.splice(ways.indexOf('d'), 1);
+    if (!(c as { looking?: boolean }).looking && (c.version >= SIGN_ONCE_V ? said[k] !== undefined : t - (said[k] ?? -1e9) < SIGN_AGAIN)) ways.splice(ways.indexOf('d'), 1);
     else said[k] = t;
   }
   if (!ways.length) return [];

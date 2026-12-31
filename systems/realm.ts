@@ -53,7 +53,7 @@ export const WORKS: { id: string; cost: number; answers: TroubleKind }[] = [
 ];
 
 interface Realmish { id: string; name: string; v: number }
-interface TroubleRec { need: number; done: number; met?: boolean; told?: boolean; failed?: boolean; aided: string[]; kind: TroubleKind; realm: string; name: string }
+interface TroubleRec { end?: number; need: number; done: number; met?: boolean; told?: boolean; failed?: boolean; aided: string[]; kind: TroubleKind; realm: string; name: string }
 interface RealmState { troubles?: Record<string, TroubleRec>; weathered?: number }
 const st = (c: GameContext): RealmState => ((c.player as { realmState?: RealmState }).realmState ??= {});
 const phrase = (c: GameContext, id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
@@ -72,21 +72,30 @@ function rankHeld(c: GameContext, realm: string): number {
 }
 /** The trouble a realm meets in a span, if any: a pure function of the seed, the realm and the span. */
 export function troubleOf(c: GameContext, realm: string, span: number): TroubleKind | null {
-  if (draw(c.world.S, 'trouble', realm + ':' + span, 'comes') >= TROUBLE_CHANCE) return null;
-  return KINDS[Math.floor(draw(c.world.S, 'trouble', realm + ':' + span, 'kind') * KINDS.length)]!;
+  // (toward a 10, second plan, item 2: a realm the player rules meets a trouble most of its shorter spans, its own draw)
+  const key = ruling(c, realm) ? 'ruled:' + realm + ':' + span : realm + ':' + span;
+  if (draw(c.world.S, 'trouble', key, 'comes') >= (ruling(c, realm) ? RULED_CHANCE : TROUBLE_CHANCE)) return null;
+  return KINDS[Math.floor(draw(c.world.S, 'trouble', key, 'kind') * KINDS.length)]!;
 }
+/** Toward a 10, second plan, item 2: ruling is the late game. A ruled realm's troubles come every RULED_DAYS days, most
+ * spans; and a great work raised in a town of the realm you rule is paid half from the treasury. */
+export const RULED_V = 51, RULED_DAYS = 2, RULED_CHANCE = 0.8;
+const ruling = (c: GameContext, realm: string) => c.version >= RULED_V && c.player.rules === realm;
+/** The span a realm's troubles are counted in, for this player (shorter where they rule). */
+const spanFor = (c: GameContext, realm: string, day: number) => Math.floor(day / (ruling(c, realm) ? RULED_DAYS : TROUBLE_DAYS));
 /** The realms the player holds a rank in. */
 const ranked = (c: GameContext) => Object.keys((c.player as { honours?: Record<string, number> }).honours ?? {}).concat(c.player.rules ? [c.player.rules] : []).filter((r, i, a) => a.indexOf(r) === i && rankHeld(c, r) > 0);
 
 /** The trouble the player is called on for now in a realm, made a record when first seen (the need fixed then). */
 function troubleNow(c: GameContext, realm: string): TroubleRec | null {
   if (c.version < REALM_TROUBLE_V || rankHeld(c, realm) <= 0) return null;
-  const span = spanOf(today(c)), kind = troubleOf(c, realm, span);
+  const span = spanFor(c, realm, today(c)), kind = troubleOf(c, realm, span);
   if (!kind) return null;
-  const s = st(c), key = realm + ':' + span, T = (s.troubles ??= {});
+  const s = st(c), key = (ruling(c, realm) ? 'ruled:' : '') + realm + ':' + span, T = (s.troubles ??= {});
   if (!T[key]) {
     const need = Math.min(NEED_MAX, NEED_BASE + NEED_RANK * rankHeld(c, realm) + NEED_GROW * (s.weathered ?? 0));
-    T[key] = { need, done: 0, aided: [], kind, realm, name: realmName(c, realm) };
+    const len = ruling(c, realm) ? RULED_DAYS : TROUBLE_DAYS;
+    T[key] = { need: ruling(c, realm) ? Math.min(need, NEED_BASE + 2 + (s.weathered ?? 0)) : need, done: 0, aided: [], kind, realm, name: realmName(c, realm), end: (span + 1) * len };
   }
   return T[key]!;
 }
@@ -109,13 +118,13 @@ function tick(c: GameContext): Line[] {
     if (T && !T.told) { T.told = true; out.push({ t: 'event', s: phrase(c, 'trouble.open.' + T.kind, { realm: T.name, need: String(T.need) }) }); }
   }
   for (const [key, T] of Object.entries(s.troubles ?? {})) {
-    const sp = Number(key.split(':').pop());
-    if (sp < span && !T.met && !T.failed) {
+    const sp = Number(key.split(':').pop()), over = T.end !== undefined ? today(c) >= T.end : sp < span;
+    if (over && !T.met && !T.failed) {
       T.failed = true;
       recordDeed(c, 'neglect', 'the ' + T.kind + ' in ' + T.name);
       out.push({ t: 'event', s: phrase(c, 'trouble.failed', { realm: T.name, what: phrase(c, 'trouble.word.' + T.kind, {}), done: String(T.done), need: String(T.need) }) });
     }
-    if (sp < span - 3) delete s.troubles![key];
+    if (T.end !== undefined ? today(c) >= T.end + 3 * TROUBLE_DAYS : sp < span - 3) delete s.troubles![key];
   }
   return out;
 }
@@ -155,7 +164,7 @@ function aid(c: GameContext): Line[] {
     s.weathered = (s.weathered ?? 0) + 1;
     recordDeed(c, 'finish-need', 'the ' + T.kind + ' in ' + T.name, undefined, 'steward');
     out.push({ t: 'event', s: phrase(c, 'trouble.met.' + T.kind, { realm: T.name }) }, ...journalAdd(c, 'trouble', 'Saw ' + T.name + ' through ' + phrase(c, 'trouble.word.' + T.kind, {}) + '.'));
-  } else out.push({ t: 'dim', s: phrase(c, 'trouble.left', { left: String(T.need - T.done), days: String(TROUBLE_DAYS - (today(c) % TROUBLE_DAYS)) }) });
+  } else out.push({ t: 'dim', s: phrase(c, 'trouble.left', { left: String(T.need - T.done), days: String(T.end !== undefined ? Math.max(1, T.end - today(c)) : TROUBLE_DAYS - (today(c) % TROUBLE_DAYS)) }) });
   return out;
 }
 
@@ -199,14 +208,14 @@ function raise(c: GameContext, text: string): Line[] {
   const w = text ? WORKS.find((x) => text.toLowerCase().includes(x.id)) : nextWork(c, town.id);
   if (!w) return [{ t: 'text', s: phrase(c, text ? 'works.unknown' : 'works.all', { town: town.name }) }];
   if (workIn(c, town.id, w.id)) return [{ t: 'text', s: phrase(c, 'works.have', { town: town.name, work: phrase(c, 'works.word.' + w.id, {}) }) }];
-  const cur = localCurrency(c);
-  if (worthIn(c, playerAccount(c.player.id), cur) < w.cost || !pay(c, playerAccount(c.player.id), 'sink:largesse', w.cost, cur, 'raise ' + w.id + ' ' + town.id)) return [{ t: 'text', s: phrase(c, 'works.short', { work: phrase(c, 'works.word.' + w.id, {}), price: money(w.cost, cur) }) }];
+  const cur = localCurrency(c), [tx, ty] = c.pos(), cost = ruling(c, realmAt(c, tx, ty).id) ? Math.ceil(w.cost / 2) : w.cost;
+  if (worthIn(c, playerAccount(c.player.id), cur) < cost || !pay(c, playerAccount(c.player.id), 'sink:largesse', cost, cur, 'raise ' + w.id + ' ' + town.id)) return [{ t: 'text', s: phrase(c, 'works.short', { work: phrase(c, 'works.word.' + w.id, {}), price: money(cost, cur) }) }];
   c.record({ op: 'set', id: 'works:' + town.id, prop: w.id, value: { by: c.player.id, day: today(c) } });
   const C = circuitDrawn(c)!;
   for (const id of C.cast) if (castTown(c, C, id)?.id === town.id) like(c, id, RAISE_LIKE);
   recordDeed(c, 'endow', phrase(c, 'works.word.' + w.id, {}) + ' for ' + town.name);
   c.player.turn += 1;
-  return [{ t: 'event', s: phrase(c, 'works.begun.' + w.id, { town: town.name, price: money(w.cost, cur), days: String(RAISE_DAYS) }) }, ...journalAdd(c, 'endow', 'Raised ' + phrase(c, 'works.word.' + w.id, {}) + ' for ' + town.name + '.')];
+  return [{ t: 'event', s: phrase(c, 'works.begun.' + w.id, { town: town.name, price: money(cost, cur), days: String(RAISE_DAYS) }) + (cost < w.cost ? ' ' + phrase(c, 'works.treasury', {}) : '') }, ...journalAdd(c, 'endow', 'Raised ' + phrase(c, 'works.word.' + w.id, {}) + ' for ' + town.name + '.')];
 }
 // the next great work this town lacks, among the other ways on, to a player with its price twice over
 poolHooks.push((c): (Offer | null)[] => {
