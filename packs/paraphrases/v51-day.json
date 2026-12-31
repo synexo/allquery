@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "day-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "The core loop: paraphrases for choosing what the day is for.",
+  "entries": [
+    {
+      "id": "plan",
+      "verb": "plan",
+      "phrases": [
+        "today I want to {topic}",
+        "let us make today about {topic}",
+        "I will spend the day on {topic}",
+        "make the day about {topic}",
+        "set today aside for {topic}"
+      ]
+    }
+  ]
+}

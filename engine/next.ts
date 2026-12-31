@@ -110,6 +110,10 @@ function halts(c: GameContext, cmd: string): boolean {
   return v;
 }
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 51 (the core loop, a day with a shape): true while something the player set out to do holds a kind of thing back
+ * (systems/day.ts: nobody comes to a wait while the day's place lies elsewhere). A hook must only read. */
+export const holdHooks: ((c: GameContext, what: string) => boolean)[] = [];
+export const held = (c: GameContext, what: string): boolean => holdHooks.some((h) => h(c, what));
 /** Version 47 (issue #213): a way to earn here and now (a day's work going, someone in town hiring), offered before
  * anything to look at or any sight to walk to, in the middle game (MIDDLE_TURNS on). Must read only. */
 export const EARN_V = 47;
@@ -1363,15 +1367,35 @@ export function wander(c: GameContext): Offer | null {
     const back = trail[trail.length - 2];
     const off = open.filter((d) => !intoRound(c, 'go ' + named[d]!) && ex[d]!.to!.join(',') !== back);
     const boxed = pool.every((d) => intoRound(c, 'go ' + named[d]!) || ex[d]!.to!.join(',') === back);
-    if (off.length && boxed) pool = off.filter((d) => last(d) === Math.min(...off.map(last)));
+    // (below ground the way up comes first, round or not: the round was broken toward it in the room before)
+    const upD = boxed && z < 0 ? (() => { const u = upStep(c); return u ? Object.keys(named).find((k) => named[k] === u) : undefined; })() : undefined;
+    if (upD && open.includes(upD)) pool = [upD];
+    else if (off.length && boxed) pool = off.filter((d) => last(d) === Math.min(...off.map(last)));
     // with no other way, the room fled from is gone back into when what is there is one you would beat: fled from at a
     // tap, a clockwork hound held the only way out of two rooms of a mine
-    else if (boxed && c.player.fled) {
-      const fd = raw.find((d) => ex[d]!.to!.join(',') === c.player.fled![0] && !c.calendar.hazardAt(...ex[d]!.to!));
+    else if (boxed && (c.player.fled || z < 0)) {
       const odds = (t: [number, number, number]) => { let w = 1; for (const h of riskHooks) { const r = h(c, t); if (r !== null && r < w) w = r; } return w; };
-      if (fd && odds(ex[fd]!.to! as [number, number, number]) >= RISK) {
+      // (below ground, every way on held by something that would likely win counts the same, fled from lately or not: the
+      // way up first, else the one with the best odds)
+      const held = raw.filter((d) => !open.includes(d) && !c.calendar.hazardAt(...ex[d]!.to!)).sort((a, b) => odds(ex[b]!.to! as [number, number, number]) - odds(ex[a]!.to! as [number, number, number]));
+      const fd = (upD && held.includes(upD) ? upD : undefined) ?? raw.find((d) => ex[d]!.to!.join(',') === c.player.fled?.[0] && !c.calendar.hazardAt(...ex[d]!.to!)) ?? (z < 0 ? held[0] : undefined);
+      const w = fd ? odds(ex[fd]!.to! as [number, number, number]) : 0;
+      if (fd && w >= RISK) {
         const cmd2 = 'go ' + named[fd]!;
         return { cmd: cmd2, keep: true, to: named[fd], say: fill(phrase(c, 'next.face') ?? 'The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}.', { dir: named[fd]!, cmd: cmd2 }) };
+      }
+      // (below ground, the way up held by something you fled from: walking the dead end to and fro clears nothing (a delve
+      // went 480 turns between two rooms of an undercity). Mend first; then past it, the lesser danger, once waited a while)
+      if (fd && z < 0) {
+        const k0 = c.key(), cn = ((c.player as { cornered?: { at: string; n: number; t?: number; hp?: number; flat?: boolean } }).cornered ??= { at: k0, n: 0 });
+        if (cn.at !== k0) { cn.at = k0; cn.n = 0; cn.hp = undefined; cn.flat = false; }
+        const hp = c.player.body?.hp ?? 0;
+        if (cn.t !== c.player.turn && ['wait', 'rest', 'sleep'].includes(lastVerb(c))) { cn.n++; cn.t = c.player.turn; cn.flat = cn.hp !== undefined && hp <= cn.hp; cn.hp = hp; }
+        // (mended as far as rest here will mend: a wound holds health at two thirds until it is slept off or seen to)
+        const mended = hp * 10 >= limits(c).hp * 9 || !!cn.flat;
+        if (!mended || cn.n < CORNER_WAITS || (w < DEADLY && cn.n < CORNER_LONG)) return { cmd: 'rest', keep: true, say: fill(phrase(c, 'next.cornered.rest') ?? 'The way back up is held, and this end goes nowhere. You could try: {cmd}.', { cmd: 'rest' }) };
+        const cmd2 = 'go ' + named[fd]!;
+        return { cmd: cmd2, keep: true, to: named[fd], say: fill(phrase(c, 'next.cornered') ?? 'Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.', { dir: named[fd]!, cmd: cmd2 }) };
       }
     }
   }
@@ -1409,7 +1433,7 @@ function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
 /** The first step of the shortest way, below ground, to a room with a way up (a refused step here is left out). */
 /** Round 33 (generator v51): the way up never starts with a step into a room you would surely lose in. */
 export const UP_SAFE_V = 51;
-function upStep(c: GameContext): string | null {
+export function upStep(c: GameContext): string | null {
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
   const start = c.pos(), seen = new Set([start.join(',')]);
   let frontier: { at: [number, number, number]; first: string }[] = [{ at: start, first: '' }];

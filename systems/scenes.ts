@@ -43,7 +43,7 @@ import { grownHooks, soonerHooks, WOO_DAYS, type Household } from './household.j
 import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, tiesOf, tieHooks, tieDone } from './quests.js';
 import { aimOf, costlyOffer, type DestinyId } from './destiny.js';
 import { practise, skillLevel } from '../engine/body.js';
-import { led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, towardHooks, type Offer, PARITY_V, lastVerb, waited } from '../engine/next.js';
+import { held, led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, towardHooks, type Offer, PARITY_V, lastVerb, waited } from '../engine/next.js';
 import { awayNow, guestHere } from '../engine/game.js';
 import { ROOM_MINUTES } from './quests.js';
 import { actNow, ACTS, homeTonight, pieceHooks, pieceWords, standingFor } from './acts.js';
@@ -837,6 +837,8 @@ const visitWait = (c: GameContext): Offer | null => {
     if (far) return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming.far', { who: nameOf(c, k.who), from: k.from || 'their home', time: minWords(c, Math.ceil(left / realMsFor(1))) }) + ' You could try: wait.' };
     return { cmd: 'wait', keep: true, about: 'visit:' + k.who, say: phrase(c, 'visit.coming', { who: nameOf(c, k.who) }) + ' You could try: wait.' };
   }
+  // (the core loop: while the day's place lies elsewhere, nobody new comes to a wait here)
+  if (held(c, 'visit')) return null;
   const C = circuitOf(c), v0 = C && on(c) ? visitorFor(c, C) : null, v = v0 && visitLet(c, v0) ? v0 : null;
   // (check 51d: walking with someone found, the one waiting for them may come for them here: led, only that visitor)
   if (!on(c) || !C || !v || (led(c) && !(c.version >= ONCE_TOWN_V && v.id.startsWith('collect:'))) || c.lightHere() === 'dark') return null;

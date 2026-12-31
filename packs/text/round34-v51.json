@@ -16,6 +16,12 @@
       "options": [
         "The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}."
       ]
+    },
+    {
+      "id": "next.cornered.rest",
+      "options": [
+        "The way back up is held by what you fled from, and this end goes nowhere. You could try: {cmd}."
+      ]
     }
   ]
 }

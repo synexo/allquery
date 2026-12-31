@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "day-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, the core loop: a day with a shape (the morning's choices, the day's way, the evening).",
+  "entries": [
+    {
+      "id": "day.morning",
+      "options": [
+        "Morning in {town}. The day is yours to shape."
+      ]
+    },
+    {
+      "id": "day.afternoon",
+      "options": [
+        "The afternoon is still young in {town}."
+      ]
+    },
+    {
+      "id": "day.card",
+      "options": [
+        "Today could hold {plans}. You could try: one of them."
+      ]
+    },
+    {
+      "id": "day.plan.help",
+      "options": [
+        "{who} in {town}, who has something waiting for you"
+      ]
+    },
+    {
+      "id": "day.plan.work",
+      "options": [
+        "a day's work with {who} in {town}"
+      ]
+    },
+    {
+      "id": "day.plan.visit",
+      "options": [
+        "a day in {town}, where people will come to you"
+      ]
+    },
+    {
+      "id": "day.plan.home",
+      "options": [
+        "a day at home with {who} in {town}"
+      ]
+    },
+    {
+      "id": "day.plan.delve",
+      "options": [
+        "the way down into {place}, which the towns talk of"
+      ]
+    },
+    {
+      "id": "day.plan.explore",
+      "options": [
+        "{place}, out past the home country, where {what}"
+      ]
+    },
+    {
+      "id": "day.pick",
+      "options": [
+        "You give the day to this: {plan}."
+      ]
+    },
+    {
+      "id": "day.way",
+      "options": [
+        "{plan}: that is what the day is for. You could try: {cmd}."
+      ]
+    },
+    {
+      "id": "day.already",
+      "options": [
+        "The day is already set on {plan}."
+      ]
+    },
+    {
+      "id": "day.none",
+      "options": [
+        "Nothing is planned for today yet. In the morning, in a town of your home country, the day's choices come."
+      ]
+    },
+    {
+      "id": "day.which",
+      "options": [
+        "Which way should the day go? You could try: {plans}."
+      ]
+    },
+    {
+      "id": "day.here.help",
+      "options": [
+        "Here in {place} is what the day was for. Whoever has been waiting for you is close."
+      ]
+    },
+    {
+      "id": "day.here.work",
+      "options": [
+        "Here in {place}, the day's work is waiting."
+      ]
+    },
+    {
+      "id": "day.here.visit",
+      "options": [
+        "Here in {place}, you can let the day come to you. Wait, and people will find you."
+      ]
+    },
+    {
+      "id": "day.here.home",
+      "options": [
+        "Home again, as the day was meant for."
+      ]
+    },
+    {
+      "id": "day.here.delve",
+      "options": [
+        "Here is {place}. The way down is close."
+      ]
+    },
+    {
+      "id": "day.here.explore",
+      "options": [
+        "Here is {place}, as you meant the day to bring you."
+      ]
+    },
+    {
+      "id": "day.done.help",
+      "options": [
+        "That is what the day was for, and it is done."
+      ]
+    },
+    {
+      "id": "day.done.work",
+      "options": [
+        "The day's work is done, as you planned it."
+      ]
+    },
+    {
+      "id": "day.done.visit",
+      "options": [
+        "The day in {place} has brought someone to you, as you hoped."
+      ]
+    },
+    {
+      "id": "day.done.home",
+      "options": [
+        "The day at home is as it should be."
+      ]
+    },
+    {
+      "id": "day.done.delve",
+      "options": [
+        "You are below at last, as the day was meant for."
+      ]
+    },
+    {
+      "id": "day.done.explore",
+      "options": [
+        "You have seen {place}, as you meant the day to."
+      ]
+    },
+    {
+      "id": "day.evening.done",
+      "options": [
+        "The day is drawing in, and it went as you set it: {plan}."
+      ]
+    },
+    {
+      "id": "day.evening.not",
+      "options": [
+        "The day is drawing in, and {plan} will have to wait for another."
+      ]
+    },
+    {
+      "id": "day.tomorrow",
+      "options": [
+        "Tomorrow could bring {plan}."
+      ]
+    }
+  ]
+}
