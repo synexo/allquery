@@ -47,7 +47,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { fineHooks, workHooks } from './society.js';
 import { greetHooks, talkHooks } from './core.js';
 import { FAME_V, FAMED, fameHere } from './identity.js';
-import { dangerHooks, nextHooks, readyHooks, offerToward, type Offer } from '../engine/next.js';
+import { dangerHooks, nextHooks, readyHooks, offerToward, foeHere, type Offer } from '../engine/next.js';
 import { creaturesHere, odds } from './combat.js';
 import { realMsFor } from '../engine/clock.js';
 import { walkHooks } from '../engine/game.js';
@@ -206,8 +206,11 @@ function standFor(c: GameContext, i: Intent): Line[] {
   const pledged = c.version >= RIVAL_V ? was?.pledged ?? 0 : 0;
   // version 51 (systems/acts.ts): and the towns canvassed for it
   const canvassed = c.version >= CANVASS_V ? (was as { canvassed?: string[] } | undefined)?.canvassed ?? [] : [];
-  const score = weightOf(c, R, H) + pledged + canvassed.length;
-  c.record({ op: 'set', id: 'throne:' + R.id, prop: key, value: { day: today(c), score, title, ...(pledged ? { pledged } : {}), ...(canvassed.length ? { canvassed } : {}) } satisfies Pledged & { canvassed?: string[] } });
+  const weight = weightOf(c, R, H), score = weight + pledged + canvassed.length;
+  // version 51 (bugs33, #5): the seat's side musters against the name as it first goes forward, so the count is won by what
+  // comes after (towns canvassed, pledges, more done before a stand again), not on the day the name goes forward
+  const seat = was?.seat ?? (c.version >= SEAT_V ? weight + SEAT_LEAD : undefined);
+  c.record({ op: 'set', id: 'throne:' + R.id, prop: key, value: { day: today(c), score, title, ...(pledged ? { pledged } : {}), ...(canvassed.length ? { canvassed } : {}), ...(seat !== undefined ? { seat } : {}) } satisfies Pledged & { canvassed?: string[] } });
   me(c).stood = { realm: R.id, k: nx.k };
   c.player.turn += 2;
   if (!again) recordDeed(c, 'stand', 'to be ' + title + ' of ' + R.name);
@@ -227,10 +230,15 @@ function standFor(c: GameContext, i: Intent): Line[] {
 export const RIVAL_V = 47, PLEDGE_COIN = 20, PLEDGE_MAX = 3;
 /** Version 51: towns canvassed for a choosing count in the stand (systems/acts.ts), and are kept when it is put forward again. */
 export const CANVASS_V = 51;
+/** Version 51 (bugs33, #5): a name put forward is met by the seat's side with its weight and SEAT_LEAD more (`seat` on the
+ * stand, read by the chronicle's count), so canvassing towns and pledging win a choosing, and standing alone seldom does. */
+export const SEAT_V = 51, SEAT_LEAD = 3;
+/** Version 51 (bugs33, #6): the count of a choosing, a crowning and a reign's end are told only with nothing at you. */
+export const CROWN_WAIT_V = 51;
 type Pledged = ThroneStand & { pledged?: number };
 /** Who holds the seat a choosing is against, and how the player's name stands beside it. */
 function rival(c: GameContext, R: Realm, k: number, score: number): { who: string; how: 'stronger' | 'close' | 'weaker' } {
-  const inc = c.chronicle.incumbentScore(R, k), r = rulerNow(c, R);
+  const inc = c.version >= SEAT_V ? c.chronicle.seatScore(R, k, c.store) : c.chronicle.incumbentScore(R, k), r = rulerNow(c, R);
   const who = r.vacant || r.player === c.player.id ? 'The court\'s own candidate' : cap(r.name) + ', who holds the seat,';
   // the count adds luck of 0 to CANDIDATE_LUCK to each name, and must beat the seat's weight
   return { who, how: score > inc ? 'stronger' : score + CANDIDATE_LUCK <= inc ? 'weaker' : 'close' };
@@ -372,6 +380,9 @@ function tick(c: GameContext): Line[] {
   if (!on(c)) return [];
   const p = me(c), out: Line[] = [];
   const realmById = (id: string) => { const [bx, by] = id.split(',').map(Number) as [number, number]; return c.world.society.realmAt(bx, by); };
+  // version 51 (bugs33, #6): with something at you, word of a choosing and a crowning wait until the fight is over (a run
+  // was chosen, crowned and told its destiny was fulfilled between two blows at a wild boar)
+  if (c.version >= CROWN_WAIT_V && foeHere(c) === 'on') return out;
   // a choosing the player stood in has been counted
   if (p.stood) {
     const R = realmById(p.stood.realm), E = c.chronicle.electionDay(R, p.stood.k);

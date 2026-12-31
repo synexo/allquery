@@ -1029,7 +1029,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
         // version 44 (#107): what was done since putting the name forward counts once it is put forward again
         if (nx && c.version >= RULE_V && campaignGain(c, R, H, nx.k) >= CAMPAIGN_GAIN) return { cmd: 'stand for election', keep: true, say: 'You stand better with ' + R.name + ' than when you put your name forward. Put it forward again, and what you have done since counts. You could try: stand for election.' };
       }
-      if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed) {
+      // (round 33: never to someone already married; a run was offered it 32 times as the first tap, and refused each time)
+      if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed && !(c.version >= WED_ONCE_V && (c.player as { household?: Household }).household?.spouse)) {
         const season = Math.floor(today(c) / 12);
         if (c.store.prop('throne:' + R.id, 'suit:' + r.n + ':' + c.player.id) !== season && !c.store.prop('throne:' + R.id, 'wed:' + r.n)) return { cmd: 'propose', keep: true, say: 'You have the rank to ask for the heir\'s hand. You could try: propose.' };
       }
@@ -1602,10 +1603,16 @@ const lastStep0 = (c: GameContext, id: DestinyId) => {
 };
 const purse = (c: GameContext) => worthIn(c, playerAccount(c.player.id), localCurrency(c));
 const say1 = (s: string): Line[] => [{ t: 'text', s }];
+/** Version 51 (bugs33, #7): a child is sent away to learn a trade only from APPRENTICE_AGE days old (a newborn was offered
+ * for an apprenticeship as the top tap the turn it was born). */
+export const APPRENTICE_AGE_V = 51, APPRENTICE_AGE = 3;
+const oldEnough = (c: GameContext, k: { born: number }) => c.version < APPRENTICE_AGE_V || today(c) - k.born >= APPRENTICE_AGE;
 function apprentice(c: GameContext, i: Intent): Line[] {
   if (c.version < COSTLY_V) return say1('There is nobody here to take an apprentice.');
   const h = (c.player as { household?: Household }).household;
-  const kids = (h?.children ?? []).filter((k) => !k.grown && !(k as { early?: number }).early);
+  const home = (h?.children ?? []).filter((k) => !k.grown && !(k as { early?: number }).early);
+  const kids = home.filter((k) => oldEnough(c, k));
+  if (!kids.length && home.length) return say1(phraseFill(c, 'costly.apprentice.young', { child: home.sort((a, b) => a.born - b.born)[0]!.name }));
   if (!kids.length) return say1('You have no child still at home to send away to learn a trade.');
   if (!h?.spouse || !atHome(c)) return say1('A child is sent off from home, with the one you married there to see them go.');
   const w = i.text.toLowerCase(), k = kids.find((x) => w.includes(x.name.toLowerCase())) ?? kids.sort((a, b) => a.born - b.born)[0]!;
@@ -1664,7 +1671,7 @@ function costly(c: GameContext, early: boolean): Offer | null {
   if (c.version < COSTLY_V) return null;
   const lastStep = (c: GameContext, id: DestinyId) => early ? aimOf(c) === id && me(c).reached?.[id] === undefined : lastStep0(c, id);
   if (lastStep(c, 'lineage') && atHome(c) && purse(c) >= FOSTER_COIN + 20) {
-    const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown && !(x as { early?: number }).early).sort((a, b) => a.born - b.born)[0];
+    const k = ((c.player as { household?: Household }).household?.children ?? []).filter((x) => !x.grown && !(x as { early?: number }).early && oldEnough(c, x)).sort((a, b) => a.born - b.born)[0];
     if (k) return { cmd: 'apprentice ' + k.name.toLowerCase(), keep: true, say: phraseFill(c, 'costly.apprentice.offer', { child: k.name, coin: money(FOSTER_COIN, localCurrency(c)) }) + ' You could try: apprentice ' + k.name.toLowerCase() + '.' };
   }
   if (lastStep(c, 'skill') && purse(c) >= MASTERCLASS_COIN + 20) {
@@ -1689,6 +1696,17 @@ export const JUDGE_V = 47, CASES = 4;
 export const COURT_TRUE_V = 47;
 interface Dispute { realm: string; title: string; realmName: string; a: Actor; b: Actor; n: number }
 const phraseFill = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
+/** Round 33: judging one's own spouse costs their regard (KIN_JUDGE), or the town's when they win. */
+export const KIN_JUDGE_V = 51, KIN_JUDGE = 6;
+/** Round 33: no offer to propose to a ruler's heir while married. */
+export const WED_ONCE_V = 51;
+function disputeFolk(c: GameContext): Actor[] {
+  const [x, y] = c.pos(), st = c.world.places.settlementAt(x, y)?.s;
+  if (!st) return [];
+  const reg = c.world.regionCoords(x, y).join(',');
+  return st.cells.map((k) => k.split(',').map(Number) as [number, number]).filter(([cx, cy]) => c.world.regionCoords(cx, cy).join(',') === reg)
+    .map(([cx, cy]) => c.world.room(cx, cy, 0).actor).filter((a): a is Actor => !!a?.person && (a.age ?? 18) >= 18);
+}
 function disputeHere(c: GameContext): Dispute | null {
   const [x, y, z] = c.pos();
   if (c.version < JUDGE_V || z !== 0 || c.phase() === 'night') return null;
@@ -1721,7 +1739,13 @@ function judge(c: GameContext, i: Intent): Line[] {
   like(c, win.id, 5); like(c, lose.id, -2);
   recordDeed(c, 'finish-need', firstName(win), undefined, 'judge');
   c.player.turn += 1;
-  return [{ t: 'event', s: phraseFill(c, 'judge.done', { win: firstName(win), lose: firstName(lose) }) }, ...journalAdd(c, 'judge', 'Settled a quarrel in ' + d.realmName + '.')];
+  // (round 33, consequences that land: judging your own spouse is no stranger's case. Against them, they feel it at home;
+  // for them, the town sees a judge who favours their own)
+  const sp = c.version >= KIN_JUDGE_V ? (c.player as { household?: Household }).household?.spouse : undefined;
+  const kin: Line[] = [];
+  if (sp && lose.id === sp.actor) { like(c, sp.actor, -KIN_JUDGE); ((c.player as { household?: Household & { slight?: number } }).household!).slight = today(c); kin.push({ t: 'dim', s: phraseFill(c, 'judge.spouse.lose', { spouse: firstName(lose) }) }); }
+  if (sp && win.id === sp.actor) { for (const a of disputeFolk(c)) if (a.id !== win.id) like(c, a.id, -1); kin.push({ t: 'dim', s: phraseFill(c, 'judge.spouse.win', { spouse: firstName(win) }) }); }
+  return [{ t: 'event', s: phraseFill(c, 'judge.done', { win: firstName(win), lose: firstName(lose) }) }, ...kin, ...journalAdd(c, 'judge', 'Settled a quarrel in ' + d.realmName + '.')];
 }
 /** The offer to settle today's quarrel, for anyone of rank in a town of their realm. */
 function judgeOffer(c: GameContext): Offer | null {

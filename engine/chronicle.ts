@@ -52,7 +52,7 @@ export const COUP_CHANCE = 0.2;
 export interface ThroneFell { day: number; by: string; how: string }
 export interface ThroneClaim { day: number; by: string; title: string }
 /** Generator v10 (props on `throne:<realm>`): a player standing in the choosing numbered k (`stand:<k>:<pid>`), and a player wed to the heir of reign n (`wed:<n>`). */
-export interface ThroneStand { day: number; score: number; title: string }
+export interface ThroneStand { day: number; score: number; title: string; /** Version 51 (bugs33): what the seat's side brings against this name, fixed when it first went forward. */ seat?: number }
 export interface ThroneWed { day: number; by: string }
 /** How a government chooses its ruler (the honours pack, generator v10). */
 export interface SuccessionDef { id: string; succession: 'heredity' | 'election' | 'council' | 'acclaim'; term?: number; [k: string]: unknown }
@@ -119,6 +119,14 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
   }
   /** Who the sitting ruler's side brings to choosing k: closed form. */
   const incumbentScore = (R: Realm, k: number) => INCUMBENT_BASE + int(stream(S, 'polity', R.id, 'incumbent:' + k), 0, INCUMBENT_SPREAD);
+  /** Version 51 (bugs33, #5): what the seat's side brings to choosing k against the names put forward: its own weight, or a
+   * stand's `seat` (the weight the name carried when it first went forward, and SEAT_LEAD more), whichever is more. Pure:
+   * the seed and the stand props. A name of great weight was chosen the moment it stood; now the count is won by what
+   * comes after (towns canvassed, pledges, more done before it). */
+  const seatAgainst = (R: Realm, k: number, stands: ThroneStand[]) => Math.max(incumbentScore(R, k), ...stands.map((st) => st.seat ?? 0));
+  /** The same, read from a realm's props (for the words that say how a name stands). */
+  const seatScore = (R: Realm, k: number, store: { propsOf(id: string): [string, unknown][] }) =>
+    seatAgainst(R, k, store.propsOf('throne:' + R.id).filter(([key]) => key.startsWith('stand:' + k + ':')).map(([, v]) => v as ThroneStand));
   /** A candidate's luck on the day. */
   const luck = (R: Realm, k: number, pid: string) => int(stream(S, 'polity', R.id, 'luck:' + k + ':' + pid), 0, CANDIDATE_LUCK);
   /** The name of whoever is heir to reign n (they are crowned as reign n + 1 unless a coup or a claim gets there first). */
@@ -140,7 +148,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
         const total = st.score + luck(R, k, pid);
         if (!best || total > best.total) best = { pid, title: st.title, total };
       }
-      if (best && best.total > incumbentScore(R, k)) out.push({ day: E, until: electionDay(R, k + 1), pid: best.pid, title: best.title, k });
+      if (best && best.total > seatAgainst(R, k, byK.get(k)!.map(([, st]) => st))) out.push({ day: E, until: electionDay(R, k + 1), pid: best.pid, title: best.title, k });
     }
     return out;
   }
@@ -364,7 +372,7 @@ export function createChronicle(S: number, reg: Registry, society: Society) {
     return store.log.filter((d) => d.op === 'history' && (d as { realm?: string }).realm === realm).map((d) => { const h = d as unknown as HistoryEntry; return { realm, day: Number(h.day), kind: h.kind, key: String(h.key), text: String(h.text) }; }).sort((a, b) => a.day - b.day);
   }
 
-  return { rulerOn, rulerAt, termDays, electionDay, nextElection, incumbentScore, heirName, successionOf, relation, warsOf, epidemicsAt, illness, fortune, events, worldTick, recorded, yearOf, outbreaksOf };
+  return { rulerOn, rulerAt, termDays, electionDay, nextElection, incumbentScore, seatScore, heirName, successionOf, relation, warsOf, epidemicsAt, illness, fortune, events, worldTick, recorded, yearOf, outbreaksOf };
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

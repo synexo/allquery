@@ -1175,6 +1175,9 @@ function parkBelow(c: GameContext, x: number, y: number): void {
 
 /** Version 50 (#307): ringed below by what you were warned of, the way up is said as a way out. */
 export const RINGED_V = 50;
+/** Version 51 (bugs33, #1): every way warned of and none safe to take, a way left out only for a trap's sign is the way on
+ * (toward the way up below ground), not a wait for ever. */
+export const WARNED_OUT_V = 51;
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
@@ -1212,6 +1215,17 @@ export function wander(c: GameContext): Offer | null {
       if (c.version >= FLED_WAY_V && c.player.fled && c.player.turn - c.player.fled[1] < FLED_WAY_TURNS) {
         const left = ways.filter((k) => ex[k]!.to!.join(',') !== c.player.fled![0]);
         if (left.length) ways = left;
+      }
+      // (bugs33, #1: a way left out only for a trap's sign counts too: a delve's third level kept a player waiting 293 turns
+      // between a signed snare, the way back, and a bear the other way; on your guard past the sign, toward the way up)
+      if (!ways.length && c.version >= WARNED_OUT_V) {
+        const signed = raw.filter((k) => !open.includes(k) && !c.calendar.hazardAt(...ex[k]!.to!) && worst(k) >= LIKELY_LOSE && !fledLately(c, ex[k]!.to!.join(',')));
+        if (signed.length) {
+          const up = z < 0 ? upStep(c) : null, upD = up ? Object.keys(named).find((k) => named[k] === up) : undefined;
+          ways = upD && signed.includes(upD) ? [upD] : signed;
+          // (led out, not on: the trouble below this region is set aside a while, so nothing pulls the player back down)
+          if (z < 0) parkBelow(c, x, y);
+        }
       }
       if (!ways.length) {
         const ph4 = phrase(c, hurt ? 'next.warned.rest' : 'next.warned.wait');
@@ -1359,6 +1373,8 @@ function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
 
 /** Below ground in the dark: the step back toward where you came in (version 33). */
 /** The first step of the shortest way, below ground, to a room with a way up (a refused step here is left out). */
+/** Round 33 (generator v51): the way up never starts with a step into a room you would surely lose in. */
+export const UP_SAFE_V = 51;
 function upStep(c: GameContext): string | null {
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
   const start = c.pos(), seen = new Set([start.join(',')]);
@@ -1370,6 +1386,9 @@ function upStep(c: GameContext): string | null {
       for (const d of ['u', 'n', 's', 'e', 'w']) {
         const e = ex[d];
         if (!e?.to || e.blocked || (here && shutHere(c, d))) continue;
+        // (round 33: never a first step into a room where something would surely kill you; two deaths in a 5,000-turn run
+        // came of a round broken by "press on toward the way out" into a bear's and a bog lurker's room)
+        if (here && c.version >= UP_SAFE_V && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
         const first = here ? named[d]! : f.first;
         if (d === 'u') return first;
         const k = e.to.join(',');

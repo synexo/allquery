@@ -456,6 +456,9 @@ dangerHooks.push((c) => {
   const ringed = c.version >= TRAP_OUT_V && b.hp * 2 <= lim.hp && warnedAround(c);
   if (b.hp * 3 <= lim.hp || ringed) m.mending = true; else if (b.hp * 3 >= lim.hp * 2) m.mending = false;
   if (!m.mending || c.calendar.hazardAt(...c.pos()) || b.thirst >= THIRST_AT || b.hunger >= NEED_MAX - 10) return null;
+  // (round 33: a rest that hunger or thirst would cut short at once mends nothing, so food and drink come first; a run
+  // rested 66 times in a row at 3 of 22, each rest stopped by hunger)
+  if (c.version >= MEND_FED_V && (b.hunger >= MEND_NEED || b.thirst >= MEND_NEED)) return null;
   if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
   // version 50: a house of yours within a journey is the place to mend (a night there heals you whole)
   const home = toHouse(c, 'mend');
@@ -527,6 +530,8 @@ export const REST_V = 44;
 /** Version 46 (round 21, #178): one rest mends until whole (at most MEND_ROUNDS rests' worth), stopping when hunger
  * or thirst reaches MEND_NEED. */
 export const MEND_V = 46, MEND_ROUNDS = 12, MEND_NEED = 75;
+/** Round 33 (generator v51): no rest offered to mend while hunger or thirst would cut it short at once. */
+export const MEND_FED_V = 51;
 const healthLine = (c: GameContext): Line => { const b = ensureLife(c), m = limits(c).hp; return { t: 'dim', s: 'Health ' + b.hp + ' of ' + m + (b.hp >= m ? ', whole again.' : '.') }; };
 
 /** Version 50 (purchases that change play): the nearest house of the player's (systems/homes.ts), to sleep and mend in. */

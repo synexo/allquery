@@ -28,6 +28,8 @@
     "samples": "tsx scripts/samples.ts",
     "destiny": "tsx scripts/destiny.ts",
     "playtest": "tsx scripts/playtest.ts",
+    "fork": "tsx scripts/fork.ts",
+    "blind": "tsx scripts/blind.ts",
     "tapstats": "tsx scripts/tapstats.ts",
     "story": "tsx scripts/story.ts",
     "review": "tsx scripts/review.ts",

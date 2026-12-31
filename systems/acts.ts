@@ -27,6 +27,7 @@ import type { Actor } from '../engine/world.js';
 import { personNow } from '../engine/generations.js';
 import { aimOf, costlyOffer, destinyState, DESTINIES, offerFor, stepsFor, sungActs, type DestinyId } from './destiny.js';
 import { circuitOf, inCircuit, type Circuit, type CircuitTown } from './circuit.js';
+import { leanOf, LEAN_V } from './cast.js';
 import { HOUSE_PRICE } from './society.js';
 import { rulerNow } from './throne.js';
 import { honourOf, rankIn, serviceIn, STAND_RANK } from './honours.js';
@@ -110,12 +111,15 @@ function canvass(c: GameContext): Line[] {
   const done = h.st.canvassed ?? [];
   if (done.includes(town.id)) return [{ t: 'text', s: phraseOf(c, 'canvass.again', { town: town.name }) }];
   if (done.length >= CANVASS_MAX) return [{ t: 'text', s: phraseOf(c, 'canvass.enough') }];
-  c.record({ op: 'set', id: 'throne:' + h.R.id, prop: h.key, value: { ...h.st, score: h.st.score + 1, canvassed: [...done, town.id] } satisfies Stand });
+  // (round 33, consequences that land: a town that thinks well of you brings two to the count, one that is cool none)
+  const C0 = circuitOf(c), band = c.version >= LEAN_V && C0 ? leanOf(c, C0, town.id).band : 'mixed';
+  const pts = band === 'warm' ? 2 : band === 'cool' ? 0 : 1;
+  c.record({ op: 'set', id: 'throne:' + h.R.id, prop: h.key, value: { ...h.st, score: h.st.score + pts, canvassed: [...done, town.id] } satisfies Stand });
   c.player.turn += CANVASS_TURNS;
   const a = c.actorHere();
   if (a?.person) like(c, a.id, 2);
   const left = CANVASS_MAX - done.length - 1;
-  return [{ t: 'event', s: phraseOf(c, 'canvass.done', { town: town.name, realm: h.R.name }) }, { t: 'dim', s: phraseOf(c, left ? 'canvass.left' : 'canvass.full', { n: String(left) }) }];
+  return [{ t: 'event', s: phraseOf(c, 'canvass.done', { town: town.name, realm: h.R.name }) }, ...(band !== 'mixed' ? [{ t: 'dim' as const, s: phraseOf(c, 'canvass.' + band, { town: town.name }) }] : []), { t: 'dim', s: phraseOf(c, left ? 'canvass.left' : 'canvass.full', { n: String(left) }) }];
 }
 function canvassOffer(c: GameContext): Offer | null {
   const C = circuitOf(c), h = standing(c);

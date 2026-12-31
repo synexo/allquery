@@ -23,6 +23,7 @@ import { cap, fill } from '../engine/text.js';
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn, waitHooks, type Circuit, type CircuitTown } from './circuit.js';
 import { greetHooks } from './core.js';
+import { opinion } from '../engine/opinion.js';
 
 export const CAST_V = 51;
 /** World days a want takes to move on a stage, at most; its last stage is done. */
@@ -49,6 +50,14 @@ export function castTown(c: GameContext, C: Circuit, id: string): CircuitTown | 
   return s ? C.towns.find((t) => t.id === s.id) : undefined;
 }
 
+/** Round 33 (generator v51), consequences that land: how a town of the home country leans toward the player, the mean of
+ * what its cast think of them (their own feeling and the news of deeds, as any welcome reads it). Pure: props only. */
+export const LEAN_V = 51, LEAN_WARM = 15, LEAN_COOL = -3;
+export function leanOf(c: GameContext, C: Circuit, town: string): { n: number; mean: number; band: 'warm' | 'cool' | 'mixed' } {
+  const ids = C.cast.filter((id) => id !== C.rival && castTown(c, C, id)?.id === town);
+  const mean = ids.length ? ids.reduce((a, id) => a + opinion(c, id), 0) / ids.length : 0;
+  return { n: ids.length, mean, band: mean >= LEAN_WARM ? 'warm' : mean <= LEAN_COOL ? 'cool' : 'mixed' };
+}
 /** How far someone's wants have come: a stage a day from when the first began, and a stage sooner for each help. One want
  *  takes STAGES + 1 of these (its last, done, lasts a day); then the next want begins, of another kind. */
 const wantFrom = (c: GameContext, id: string) => Math.floor(draw(c.world.S, 'curator', c.player.id, 'want-from:' + id) * 2 * WANT_DAYS);

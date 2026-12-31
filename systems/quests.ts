@@ -2399,11 +2399,28 @@ export function tiesOf(c: GameContext, a: Actor): { other: string; kind: string;
 // talking with one of the cast: once a world day, they speak of one of their ties, a different one each day
 function castTalk(c: GameContext, a: Actor): Line[] {
   if (c.version < CAST_V || !a.person || !inCast(c, a)) return [];
-  const ties = tiesOf(c, a);
-  if (!ties.length) return [];
+  const all = tiesOf(c, a);
+  if (!all.length) return [];
   const day = worldDay(c.clock.now()), said = (c.player.castSaid ??= {});
   if (said[a.id] === day) return [];
+  // (round 33, people who remember: a tie the player stepped into is told once as settled, then not spoken of again)
+  const ends = c.version >= TIE_END_V;
+  const settled = (T: { other: string }) => ends ? tieDone.map((h) => h(c, a.id, T.other)).find((x) => x) : undefined;
+  const told = ((c.player as { tieTold?: Record<string, number> }).tieTold ??= {});
+  const pk = (T: { other: string }) => [a.id, T.other].sort().join('|');
+  const close = ends ? all.find((T) => settled(T) && told[pk(T)] === undefined) : undefined;
+  const ties = ends ? all.filter((T) => !settled(T)) : all;
+  if (!close && !ties.length) return [];
   said[a.id] = day;
+  if (close) {
+    told[pk(close)] = day;
+    const [cx, cy] = xyz(close.other.slice('actor@'.length)), co = c.world.room(cx, cy, 0).actor;
+    const w = settled(close)!, base = 'cast.' + close.kind + '.done.';
+    const ph = c.registry.get<{ id: string; options: string[] }>('phrases', base + w)?.options ?? c.registry.get<{ id: string; options: string[] }>('phrases', base + w.replace('.fail', ''))?.options;
+    if (!co?.person || !ph) return [];
+    const nm = c.version >= 6 ? personNow(c, a).name : a.name;
+    return [{ t: 'npc', s: nm + ': "' + pick(stream(c.world.S, 'cast', a.id, 'done:' + day), ph).replaceAll('{other}', firstOf(c.version >= 6 ? personNow(c, co).name : co.name)) + '"' }];
+  }
   const T = ties[day % ties.length]!;
   const [ox, oy] = xyz(T.other.slice('actor@'.length));
   const o = c.world.room(ox, oy, 0).actor;
@@ -2412,8 +2429,15 @@ function castTalk(c: GameContext, a: Actor): Line[] {
   if (!ph) return [];
   const other = (c.version >= 6 ? personNow(c, o).name : o.name) + ' the ' + o.role;
   const name = c.version >= 6 ? personNow(c, a).name : a.name;
-  return [{ t: 'npc', s: name + ': "' + pick(stream(c.world.S, 'cast', a.id, 'say:' + day), ph).replaceAll('{other}', other) + '"' }];
+  return [{ t: 'npc', s: name + ': "' + pick(stream(c.world.S, 'cast', a.id, 'say:' + day), ph).replaceAll('{other}', other) + '"' }, ...(ends ? tieHooks.flatMap((h) => h(c, a, T)) : [])];
 }
+/** Round 33 (generator v51): a tie the player stepped into ends; systems/scenes.ts plays the choice (`tieHooks`, after the
+ * tie is spoken of) and says what was chosen (`tieDone`, the word, with `.fail` when it went wrong). Hooks must only read,
+ * except a tie hook beginning its own scene. */
+export const TIE_END_V = 51;
+export const tieHooks: ((c: GameContext, a: Actor, T: { other: string; kind: string; first: boolean }) => Line[])[] = [];
+export const tieDone: ((c: GameContext, a: string, other: string) => string | undefined)[] = [];
+const firstOf = (n: string) => n.split(/[ ,]/)[0]!;
 
 /** Version 47 (#221): a side prize. Captors who keep records (humanoid) have a ledger at their camp, naming who they sell
  * to in a town near; `rifle camp` takes it first (seen by the same chance as a quiet try). Brought home with the

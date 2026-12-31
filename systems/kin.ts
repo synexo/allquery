@@ -35,6 +35,9 @@ const WANTS = ['stars', 'kite', 'song', 'whittle', 'fish', 'story'];
 const WANTS_OLDER = ['market', 'trade', 'track', 'letters', 'swim', 'quarrel'];
 export const OLDER = 7, GROWING_V = 51;
 const DOINGS = ['house', 'sold', 'neighbour', 'work'];
+/** Round 33: the heir's road, given at the door (systems/scenes.ts, deck home.heir), is what they do HEIR_PATH of the time. */
+export const HEIR_PATH_V = 51, HEIR_PATH = 0.67;
+const PATH_DOING: Record<string, string> = { trade: 'sold', court: 'work', road: 'road', heart: 'heart' };
 
 interface KinState { bond?: Record<string, number>; played?: Record<string, number>; along?: { name: string; day: number; town?: string; met?: number }; heirDay?: number }
 const st = (c: GameContext): KinState => ((c.player as { kin?: KinState }).kin ??= {});
@@ -126,7 +129,22 @@ function tick(c: GameContext): Line[] {
   const away = !atHome(c) && d - (h.home ?? h.spouse!.day) >= HEIR_AWAY;
   if (heir && (away || (c.version >= GROWING_V && atHome(c))) && d - (s.heirDay ?? -1e9) >= HEIR_DAYS) {
     s.heirDay = d;
-    const what = DOINGS[Math.floor(draw(c.world.S, 'kin', c.player.id + ':heir:' + d, 'doing') * (c.version >= GROWING_V ? DOINGS.length : 3))]!;
+    let what = DOINGS[Math.floor(draw(c.world.S, 'kin', c.player.id + ':heir:' + d, 'doing') * (c.version >= GROWING_V ? DOINGS.length : 3))]!;
+    // (round 33: the road the heir was given at the door is the one they mostly keep to)
+    const path = (h as Household & { heirPath?: string }).heirPath;
+    if (path && c.version >= HEIR_PATH_V && draw(c.world.S, 'kin', c.player.id + ':heir:' + d, 'path') < HEIR_PATH) what = PATH_DOING[path] ?? what;
+    if (what === 'road' || what === 'heart') {
+      if (what === 'road') {
+        const [x, y] = c.pos(), k = c.player.known ?? {};
+        const p = c.world.places.near(x, y, 1).find((q) => (q.type === 'landmark' || q.type === 'settlement') && q.d > 2 && !k[q.id] && !c.player.seen[q.x + ',' + q.y + ',0']);
+        if (p) c.learn([p.id]);
+        out.push({ t: 'event', s: phrase(c, p ? 'kin.heir.road' : 'kin.heir.road.none', { child: first(heir.name), place: p?.name ?? '' }) });
+      } else {
+        like(c, h.spouse!.actor, 2);
+        out.push({ t: 'event', s: phrase(c, 'kin.heir.heart', { child: first(heir.name), spouse: first(h.spouse!.name) }) });
+      }
+      return out;
+    }
     if (what === 'work') {
       const C = circuitDrawn(c), sp = h.spouse!, home = c.world.places.settlementAt(...(sp.at.split(',').map(Number) as [number, number]))?.s.id;
       const who = C?.cast.find((id) => id !== C.rival && castTown(c, C, id)?.id === home);

@@ -53,6 +53,8 @@ export interface Household {
   wooed?: Record<string, { days: number; last: number; at?: string }>;
   children?: Child[];
   heir?: string;
+  /** Round 33: the road the grown heir was given at the door (trade, court, road, heart), read by systems/kin.ts. */
+  heirPath?: string;
   /** Version 44: word from home that waits for the player to come (a child born or come of age), by the child's name. */
   call?: { kind: 'born' | 'grown' | 'visit'; name: string };
   /** Version 45: the last day the player was at home. */
@@ -293,6 +295,8 @@ function wayWords(c: GameContext, spouse: string, call: NonNullable<Household['c
   return call.kind === 'visit' ? phrase(c, 'home.way.visit', { spouse }) : phrase(c, 'home.way', { spouse, child: call.name });
 }
 
+/** Round 33 (generator v51): the grown child's question at the door gets answers; systems/scenes.ts plays them. */
+export const grownHooks: ((c: GameContext) => Line[])[] = [];
 /** Version 44: home at last, with word waiting: the scene of meeting the child. */
 function cameHome(c: GameContext): Line[] {
   const h = me(c), s = spouse(c), call = h.call;
@@ -308,7 +312,7 @@ function cameHome(c: GameContext): Line[] {
   if (!k) return [];
   if (call.kind === 'grown') {
     k.met = true;
-    return [{ t: 'npc', s: phrase(c, 'home.scene.grown', { spouse: s.name, child: k.name }) }, ...journalAdd(c, 'home', 'Came home to ' + k.name + ', grown.')];
+    return [{ t: 'npc', s: phrase(c, 'home.scene.grown', { spouse: s.name, child: k.name }) }, ...journalAdd(c, 'home', 'Came home to ' + k.name + ', grown.'), ...grownHooks.flatMap((g) => g(c))];
   }
   return [{ t: 'npc', s: phrase(c, 'home.scene.born', { spouse: s.name, child: k.name }) }, ...journalAdd(c, 'home', 'Came home to meet ' + k.name + '.')];
 }

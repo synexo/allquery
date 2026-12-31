@@ -56,11 +56,17 @@ export interface Eff {
   self?: boolean;
   /** The job done for the one the scene is with is handed over here (they came for it: systems/quests.ts `handInAway`). */
   handin?: boolean;
+  /** Round 33, consequences: how the other of a pair the scene is about feels (a tie between two of the cast). */
+  other?: number;
+  /** Round 33: the rival steps in where the player held back (their need is taken, and the town remembers who helped). */
+  rivalIn?: boolean;
+  /** Round 33: what the grown heir is told to make of their life (read by systems/kin.ts). */
+  path?: string;
 }
 /** What paying for a want's next stage costs, in the local coin. */
 export const WANT_PAY = 8;
 export interface DOpt { w: string; eff: Eff; chance?: number; fail?: Eff; next?: string; cmd?: string }
-export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site' | 'climax';
+export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site' | 'climax' | 'tie' | 'home';
 export interface Deck {
   id: string; role: Role; d?: DestinyId;
   who: 'cast' | 'rival' | 'courted' | 'spouse';
@@ -142,11 +148,24 @@ export const DECKS: Deck[] = [
   { id: 'beat.any.want', role: 'door', who: 'cast', beats: {
     // (toward a 10 over 5,000 turns, item 1: real ways to help, each with its own cost, and saying no has a gain of its own:
     // help an hour for their thanks, pay for what they need, give the whole day, or keep your strength for your own road)
-    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, next: 'c' }, { w: 'pay', eff: { coin: -WANT_PAY, want: 1, like: 2 } },
-      { w: 'day', eff: { turns: 6, tire: 14, want: 2, like: 5, practise: ['craft', 2] } }, { w: 'later', eff: { like: -1, tire: -8 } }],
+    // (round 33, consequences that land: the hour's help can go wrong, its chance by the player's craft (`helpChance` in
+    // systems/scenes.ts); coin is not a hand, so paying earns less warmth and no favour; holding back lets the rival in)
+    a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, fail: { turns: 2, like: -1, practise: ['craft', 1] }, next: 'c' }, { w: 'pay', eff: { coin: -WANT_PAY, want: 1, like: 1 } },
+      { w: 'day', eff: { turns: 6, tire: 14, want: 2, like: 6, practise: ['craft', 2] } }, { w: 'later', eff: { like: -1, tire: -8, rivalIn: true } }],
     b: [{ w: 'promise', eff: { like: 2, promise: 'job' } }, { w: 'think', eff: { like: 1 } }],
     // (version 51, phase 3b: the hour's work done, something offered for it: coin, or more of their good will)
     c: [{ w: 'share', eff: { coin: 2 } }, { w: 'gift', eff: { like: 2 } }] } },
+  // round 33, people who remember: a tie between two of the cast, said in talk, is something the player can step into, and
+  // what they chose ends the tale (the tie is spoken of as settled from then on: castTalk in systems/quests.ts)
+  { id: 'tie.debt', role: 'tie', who: 'cast', beats: { a: [{ w: 'settle', eff: { coin: -12, like: 4, other: 4 } },
+    { w: 'talk', eff: { turns: 1, like: 2, other: 2 }, chance: 0.6, fail: { turns: 1, like: -1, other: -2 } }, { w: 'out', eff: { like: -1 } }] } },
+  { id: 'tie.rival', role: 'tie', who: 'cast', beats: { a: [{ w: 'back', eff: { like: 5, other: -3 } }, { w: 'other', eff: { like: -3, other: 5 } },
+    { w: 'peace', eff: { turns: 1, like: 2, other: 2 }, chance: 0.5, fail: { turns: 1, like: -1, other: -1 } }] } },
+  { id: 'tie.envy', role: 'tie', who: 'cast', beats: { a: [{ w: 'praise', eff: { like: 4, other: -1 } }, { w: 'warn', eff: { like: -2, other: 4 } }, { w: 'out', eff: { like: -1 } }] } },
+  // round 33: the grown child's question at the door ("what would you have them do with the life ahead") has answers, and
+  // the heir's word from then on follows the road they were given
+  { id: 'home.heir', role: 'home', who: 'spouse', once: true, beats: { a: [{ w: 'trade', eff: { path: 'trade', spouse: 2 } }, { w: 'court', eff: { path: 'court', spouse: 2 } },
+    { w: 'road', eff: { path: 'road', spouse: 1 } }, { w: 'heart', eff: { path: 'heart', spouse: 4 } }] } },
   { id: 'beat.any.favour', role: 'beat', who: 'cast', beats: { a: [{ w: 'carry', eff: { carry: true, like: 1 } }, { w: 'refuse', eff: { like: -1 } }] } },
   // (toward a 10, second plan, item 6: the year's own setups, played once a town in their season, and two for any time)
   { id: 'beat.any.harvest', role: 'beat', who: 'cast', season: ['autumn'], beats: { a: [{ w: 'reap', eff: { turns: 4, tire: 12, like: 4, coin: 3 } }, { w: 'buy', eff: { coin: -5, like: 2, want: 1 } }, { w: 'pass', eff: { like: -1 } }] } },
