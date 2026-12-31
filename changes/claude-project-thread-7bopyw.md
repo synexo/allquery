@@ -152,3 +152,5 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   prey no longer stop trips; towns post a harder bounty; fighting bare-handed is said; disarms can fail deeper down.
 - Round 34, a welcome back: after a break a short card says what happened and offers one way on, and jobs taken on wait.
 - Round 34, testing: a second tap-only bot, the chooser (`--bot chooser`), that doesn't always take the first tap.
+- Round 34's slips: no waiting for ever when cornered below, no going out into the dark again and again from a lit town,
+  no stair walked down and up for a delve set aside, and a spouse who is also the rival no longer takes up your work.

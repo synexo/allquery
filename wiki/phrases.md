@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1942 entries. [All kinds](README.md).
+Kind `phrases`: 1943 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -114,6 +114,7 @@ Kind `phrases`: 1942 entries. [All kinds](README.md).
 | `packs/text/ringed-v50.json` | v50 | 2 | Version 50 (\#307): a trouble below whose way in lies in a hazard ({who} what the way leads to, as "Hohall's trouble"), and the way up out of a level ringed by warnings. |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
+| `packs/text/round34-v51.json` | v51 | 1 | Version 51, round 34: cornered below between things that would likely win, the lesser danger is taken once mended. |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/ruled-v51.json` | v51 | 1 | Toward a 10 over 5,000 turns (second plan), item 2: a ruler's works paid half from the treasury. |
@@ -1591,6 +1592,7 @@ Kind `phrases`: 1942 entries. [All kinds](README.md).
 | [next.below.round](phrases.md#next-below-round) |  | v45 |
 | [next.below.stairs](phrases.md#next-below-stairs) |  | v45 |
 | [next.below.up](phrases.md#next-below-up) |  | v45 |
+| [next.cornered](phrases.md#next-cornered) |  | v51 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
 | [next.job](phrases.md#next-job) |  | v47 |
 | [next.journey.on](phrases.md#next-journey-on) |  | v48 |
@@ -13494,6 +13496,14 @@ Since v45. Pack **core** (`packs/text/why-v45.json`).
 Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: There is nothing new down here. You could try: {cmd}, back toward daylight.
+
+<a id="next-cornered"></a>
+
+### next.cornered
+
+Since v51. Pack **round34-v51** (`packs/text/round34-v51.json`).
+
+- **options**: Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.
 
 <a id="next-dark"></a>
 

@@ -708,6 +708,9 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (person && journey) person = false;
     if (person || beast || intoTown || darkNow) {
       if (far && !(nx === tx && ny === ty)) why = beast ? told('walk.stop.beast', { it: an(beast.def.word) }) : intoTown ? told('walk.stop.town', { town: rm.settlement!.name }) : darkNow ? told('walk.stop.dark') : told('walk.stop.person', { who: who!.name });
+      // (round 34: stopped by the dark on the way out of a town, the town is noted, so no other journey out of it is offered
+      // into the same night: a run went out and back seven times between a lit town and the dark)
+      if (darkNow && startTown && c.version >= DARK_OUT_V) (c.player as { darkOut?: { town: string; turn: number } }).darkOut = { town: startTown, turn: c.player.turn };
       break;
     }
   }
@@ -920,12 +923,18 @@ haltHooks.push((c, cmd) => {
   if (barred?.([tx, ty, 0])) return true;
   const dir = routeStep(c, tx, ty), next = dir ? c.world.exits(...c.pos())[dir]?.to : undefined;
   if (next && barred?.(next as [number, number, number])) return true;
+  // (round 34: out of a lit town into a night the dark just stopped a journey in, with no light of your own)
+  const out = (c.player as { darkOut?: { town: string; turn: number } }).darkOut;
+  if (c.version >= DARK_OUT_V && out && c.player.turn - out.turn < DARK_OUT_TURNS && c.lightHere(true) === 'dark' && c.lightHere() !== 'dark'
+    && c.world.room(c.pos()[0], c.pos()[1], 0).settlement?.id === out.town && c.world.room(tx, ty, 0).settlement?.id !== out.town) return true;
   if (!next || (next[0] === tx && next[1] === ty)) return false;
   return c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k));
 });
 /** #455 (version 51): a journey going round a creature goes round every one it would stop for when it can, keeps them
  * all out of its way (`journey.also`), and says why it stops before the choice it leaves. */
 export const ROUND_ALL_V = 51;
+/** Round 34: a journey stopped by the dark on its way out of a town sets aside the others out of it for DARK_OUT_TURNS. */
+export const DARK_OUT_V = 51, DARK_OUT_TURNS = 40;
 /** Version 51 (#412): a journey that didn't move and stopped with a choice says only the choice. */
 export const STOP_SAID_V = 51;
 

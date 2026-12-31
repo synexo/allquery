@@ -1968,6 +1968,11 @@ Read it all before changing anything. When you learn something the next session 
 - **The chooser** (`chooser` in tools/sim.ts, `npm run playtest -- --bot chooser`): a second tap-only bot that takes another
   tap than the first half the time and is bored by a repeat, so options ranked second are played out. Run it beside the
   tapper when a change is about choices.
+- **Slips of round 34**: cornered below between things that would likely win, once mended and after `CORNER_WAITS` waits the
+  way with the best odds is taken (`CORNER_V` in engine/next.ts); a journey stopped by the dark on its way out of a town
+  sets aside others out of it for `DARK_OUT_TURNS` (`DARK_OUT_V` in systems/transport.ts); a delve's mouth offers no way
+  down while its region below is parked (`MOUTH_PARK_V` in systems/delves.ts); a want held back from lets the rival in
+  only when the rival isn't the one you married.
 
 ## Adventurers and watch mode (no new generator version)
 

@@ -31,6 +31,8 @@ export const DEEP_V = 51;
 /** The odds at which a delve goes on past a lair: it would be beaten, and on the way out too. */
 export const PASS_ODDS = 0.8;
 /** The first turn a delve may be told of, the turns between, how near the dungeon must be, and the health to go and turn back. */
+/** Round 34: no way down at the mouth while the delve's region below is parked. */
+export const MOUTH_PARK_V = 51;
 export const DEEP_START = 500, DEEP_TURNS = 450, DEEP_RETRY = 60, DEEP_NEAR = 1, DEEP_FAR = 3, DEEP_FIT = 0.7, DEEP_BACK = 0.35;
 
 export interface Deep { id: string; name: string; rx: number; ry: number; x: number; y: number; depth: number; turn: number; done?: boolean; back?: boolean }
@@ -138,6 +140,9 @@ readyHooks.push((c): Offer | null => {
   if (c.version < DEEP_V || !d || jobFirst(c)) return null;
   if (z === 0) {
     if (x !== d.x || y !== d.y) return null;
+    // (round 34: gone round below and led out, the way down isn't offered again at once: a run went down and up one stair
+    // five times, between this offer and the way out of the round)
+    if (c.version >= MOUTH_PARK_V && isParked(c, 'below:' + d.rx + ',' + d.ry)) return null;
     if (d.back) { if (fit(c, DEEP_FIT)) delete d.back; return null; }
     if (!carriesLight(c)) return null;
     if (!fit(c, DEEP_FIT)) return null;

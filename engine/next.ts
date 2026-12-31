@@ -1178,6 +1178,8 @@ export const RINGED_V = 50;
 /** Version 51 (bugs33, #1): every way warned of and none safe to take, a way left out only for a trap's sign is the way on
  * (toward the way up below ground), not a wait for ever. */
 export const WARNED_OUT_V = 51;
+/** Round 34: cornered between things that would likely win, the lesser danger once mended and waited a while. */
+export const CORNER_V = 51, CORNER_WAITS = 6, CORNER_LONG = 30;
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
@@ -1225,6 +1227,20 @@ export function wander(c: GameContext): Offer | null {
           ways = upD && signed.includes(upD) ? [upD] : signed;
           // (led out, not on: the trouble below this region is set aside a while, so nothing pulls the player back down)
           if (z < 0) parkBelow(c, x, y);
+        }
+      }
+      // (round 34: cornered between things that would likely win, waiting clears nothing, since a lair never moves; mended,
+      // after CORNER_WAITS waits here the way with the best odds is taken, never one you would surely lose in until
+      // CORNER_LONG waits: a run waited 380 turns in a sea cave between drowned sailors and a crab's lair)
+      if (!ways.length && c.version >= CORNER_V) {
+        const k0 = c.key(), cn = ((c.player as { cornered?: { at: string; n: number; t?: number } }).cornered ??= { at: k0, n: 0 });
+        if (cn.at !== k0) { cn.at = k0; cn.n = 0; }
+        if (cn.t !== c.player.turn && ['wait', 'rest', 'sleep'].includes(lastVerb(c))) { cn.n++; cn.t = c.player.turn; }
+        const mended = (c.player.body?.hp ?? 0) * 10 >= limits(c).hp * 9;
+        const best = open.filter((k) => !c.calendar.hazardAt(...ex[k]!.to!)).sort((a, b) => worst(b) - worst(a))[0];
+        if (best && mended && cn.n >= CORNER_WAITS && (worst(best) >= DEADLY || cn.n >= CORNER_LONG)) {
+          const cmd2 = 'go ' + named[best]!;
+          if (parses(c, cmd2)) return { cmd: cmd2, keep: true, to: named[best], say: fill(phrase(c, 'next.cornered') ?? 'Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.', { dir: named[best]!, cmd: cmd2 }) };
         }
       }
       if (!ways.length) {

@@ -455,7 +455,8 @@ function run(c: GameContext, id: string, I: Inst, e: Eff, out: Line[]): boolean 
   if (e.rival && C?.rival) like(c, C.rival, e.rival);
   // (round 33: the other of a pair the scene is about; the rival in where the player held back; the heir's road)
   if (e.other && I.other) like(c, I.other, e.other);
-  if (e.rivalIn && C?.rival && c.version >= CONSEQ_V) {
+  // (round 34: never when the rival is the one you married, who would hardly be your rival in this)
+  if (e.rivalIn && C?.rival && c.version >= CONSEQ_V && C.rival !== sp?.actor) {
     (s.taken ??= {})[I.who] = today(c);
     if (I.town) { const w = (s.rivalWon ??= {}); w[I.town] = (w[I.town] ?? 0) + 1; }
   }
@@ -535,7 +536,7 @@ function aftermaths(c: GameContext, C: Circuit): Line[] {
       like(c, I.who, kept ? 4 : -3);
     }
     // (round 33: a want held back from was taken up by the rival, and the aftermath says so)
-    if (c.version >= CONSEQ_V && D.id === 'beat.any.want' && I.done.w === 'later' && C.rival) v = '.rival';
+    if (c.version >= CONSEQ_V && D.id === 'beat.any.want' && I.done.w === 'later' && C.rival && C.rival !== hh(c)?.spouse?.actor) v = '.rival';
     if (I.later && I.done.ok) pay(c, 'faucet:scene', playerAccount(c.player.id), I.later, localCurrency(c), 'scene later ' + id);
     const base = D.role === 'piece' || D.role === 'setback' ? 'deck.' + D.role + '.' + D.d + '.after.' + I.done.w : 'deck.' + D.id + '.after.' + I.done.w;
     const pid = has(c, base + v) ? base + v : has(c, base) ? base : D.role === 'piece' && has(c, 'deck.piece.after.' + I.done.w) ? 'deck.piece.after.' + I.done.w : D.role === 'setback' ? 'deck.setback.after.' + I.done.w : '';

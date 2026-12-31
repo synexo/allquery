@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/phrases.schema.json",
+  "pack": "round34-v51",
+  "kind": "phrases",
+  "since": 51,
+  "description": "Version 51, round 34: cornered below between things that would likely win, the lesser danger is taken once mended.",
+  "entries": [
+    {
+      "id": "next.cornered",
+      "options": [
+        "Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}."
+      ]
+    }
+  ]
+}
