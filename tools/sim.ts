@@ -738,7 +738,34 @@ const tapper: Bot = (s) => {
   return offers[offers.length - 1]![0]!;
 };
 
-export const BOTS: Record<string, Bot> = { tapper, explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver, adventurer };
+/**
+ * The chooser (round 34): never types, like the tapper, but doesn't always take the first tap. On a line with more than one
+ * tap it takes another than the first half the time, and it is bored by a repeat: a tap it took three times in its last
+ * ten turns is passed over while there is another. A line with one tap (a danger, a fight) is taken as the tapper takes
+ * it. It shows what the options the game ranks second lead to, which the tapper almost never plays out.
+ */
+const chooser: Bot = (s) => {
+  const offers = (s.last?.messages ?? []).flatMap((m) => (m.kind === 'text' && m.options?.length ? [m.options] : []));
+  if (!offers.length) return 'look';
+  const memo = s.memo as { took?: string[] };
+  const took = (memo.took ??= []);
+  const line = offers[offers.length - 1]!;
+  const bored = (cmd: string) => took.slice(-10).filter((x) => x === cmd).length >= 3;
+  let pick0 = line[0]!;
+  if (line.length > 1) {
+    const fresh = line.filter((x) => !bored(x));
+    const pool = fresh.length ? fresh : line;
+    pick0 = pool.length > 1 && s.r() < 0.5 ? pool[1 + Math.floor(s.r() * (pool.length - 1))]! : pool[0]!;
+  } else if (bored(pick0)) {
+    const all = offers.flat().filter((x) => !bored(x));
+    if (all.length && s.r() < 0.5) pick0 = pick(s.r, all);
+  }
+  took.push(pick0);
+  if (took.length > 20) took.shift();
+  return pick0;
+};
+
+export const BOTS: Record<string, Bot> = { tapper, chooser, explorer, hoarder, chaos, guided, talker, crafter, fighter, trader, quester, survivor, worker, thief, pilgrim, mage, settler, rider, courtier, engineer, banker, keeper, social, duellist, delver, adventurer };
 
 export interface SimOptions {
   registry: Registry;

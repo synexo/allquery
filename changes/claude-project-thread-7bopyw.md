@@ -146,3 +146,11 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   is offered to mend while hunger or thirst would cut it short, and a child may be apprenticed from three days old.
 - Round 33, second blind score: no offer to propose to a ruler's heir while married, and a famine's aid offered only when
   the grain can be paid for.
+- Round 34, a late spine: a threat from an undelved dungeon grows toward home by stages; rally the towns (their mood
+  decides), shelter home, or go down to its source and end it at the hoard; ignored, it ends in loss.
+- Round 34, danger with teeth: a bad fight leaves a wound that only sleep, medicine or healing closes; sure kills of easy
+  prey no longer stop trips; towns post a harder bounty; fighting bare-handed is said; disarms can fail deeper down.
+- Round 34, a welcome back: after a break a short card says what happened and offers one way on, and jobs taken on wait.
+- Round 34, testing: a second tap-only bot, the chooser (`--bot chooser`), that doesn't always take the first tap.
+- Round 34's slips: no waiting for ever when cornered below, no going out into the dark again and again from a lit town,
+  no stair walked down and up for a delve set aside, and a spouse who is also the rival no longer takes up your work.

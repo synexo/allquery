@@ -359,7 +359,7 @@ function gift(c: GameContext, q: QuestRecord, N: NeedDef): Line[] {
  * of its pay (paid from `faucet:quest` as before). Read from the player's own ranks only. */
 export const RANK_PAY_V = 47, RANK_PAY = 0.25;
 function complete(c: GameContext, q: QuestRecord, extra = 0, away = false): Line[] {
-  const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
+  const n = needOf(c, c.world.room(...xyz(q.home)).actor, needAt(c, q));
   q.state = 'done';
   const out: Line[] = [];
   const N = c.registry.require<NeedDef>('needs', q.need);
@@ -1301,7 +1301,7 @@ export function questKill(c: GameContext, lairId: string, k?: { def: { id: strin
       out.push({ t: 'hint', s: phraseOf(c, 'cull.done', { who }) });
       continue;
     }
-    const n = needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(c.clock.now(), q.until - 1));
+    const n = needOf(c, c.world.room(...xyz(q.home)).actor, needAt(c, q));
     if (!n || n.lair !== lairId) continue;
     const C = c.registry.require<CreatureDef>('creatures', q.creature!);
     if (c.creatures.individuals(lairId, C, c.clock.now()).length) continue;
@@ -1311,7 +1311,16 @@ export function questKill(c: GameContext, lairId: string, k?: { def: { id: strin
   return out;
 }
 
+/** Version 51 (systems/away.ts): run first in the jobs' tick, before any job is found run out, so a player back from a
+ * break has their deadlines moved first. A hook may change only the player's own records. */
+export const beforeJobsHooks: ((c: GameContext) => void)[] = [];
+/** The moment a job's need is read at: before it ends. A job kept open past its need's end while the player was away
+ * (`ends`, set by systems/away.ts) still reads the need it was taken on for. */
+function needAt(c: GameContext, q: QuestRecord): number {
+  return Math.min(c.clock.now(), ((q as QuestRecord & { ends?: number }).ends ?? q.until) - 1);
+}
 function tick(c: GameContext): Line[] {
+  for (const h of beforeJobsHooks) h(c);
   keepParks(c);
   if (!v3(c) || !c.player.quests?.length) return [];
   const out: Line[] = [];
@@ -1362,7 +1371,7 @@ function tick(c: GameContext): Line[] {
     if (q.type === 'lost-person' || q.type === 'rescue') {
       if (!q.following && q.target === c.key()) {
         // someone held at a lair comes away only once the lair is clear
-        const n = q.type === 'rescue' ? needOf(c, c.world.room(...xyz(q.home)).actor, Math.min(now, q.until - 1)) : null;
+        const n = q.type === 'rescue' ? needOf(c, c.world.room(...xyz(q.home)).actor, needAt(c, q)) : null;
         const C = q.creature ? c.registry.get<CreatureDef>('creatures', q.creature) : undefined;
         // version 44: held only while a guard is in the room; with them all out, the captive slips away with you
         const guarded = !!n?.lair && !!C && c.creatures.individuals(n.lair, C, now).length > 0;
@@ -1681,7 +1690,7 @@ export const WORD_V = 48;
 /** Version 50 (#308): a job's word after someone's name, without its article ("Naidai's parcel to smuggle", not
  * "Naidai's a parcel to smuggle"). */
 export const OWN_V = 50;
-function ownWord(c: GameContext, q: QuestRecord, N?: NeedDef): string {
+export function ownWord(c: GameContext, q: QuestRecord, N?: NeedDef): string {
   const w = jobWord(c, q, N);
   return c.version >= OWN_V ? w.replace(/^(?:an?|some|the) /, '') : w;
 }

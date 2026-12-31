@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 220 entries. [All kinds](README.md).
+Kind `verbs`: 222 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -47,6 +47,7 @@ Kind `verbs`: 220 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
 | `packs/grammar/verbs-v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: aid a realm in trouble, raise a great work, play with a child, take a grown child along. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
+| `packs/grammar/verbs-v51-spine.json` | v51 | 2 | Round 34: rally a town against a threat that grows toward home, and take in those fleeing from it. |
 | `packs/grammar/verbs-v51-story.json` | v51 | 1 | Version 51 (the storyteller design): turn the storyteller on or off, or ask whether it is on. Opt-in, like a destiny. |
 | `packs/grammar/verbs-v6-aging.json` | v6 | 1 | Verbs of aging and generations (version 6). |
 | `packs/grammar/verbs-v6-bonds.json` | v6 | 4 | Verbs of breeding, summons and constructs (version 6). |
@@ -224,6 +225,7 @@ Kind `verbs`: 220 entries. [All kinds](README.md).
 | [quests](verbs.md#quests) |  | v3 |
 | [quit](verbs.md#quit) |  | v7 |
 | [raise](verbs.md#raise) |  | v51 |
+| [rally](verbs.md#rally) |  | v51 |
 | [read](verbs.md#read) |  | v1 |
 | [recharge](verbs.md#recharge) |  | v6 |
 | [recipes](verbs.md#recipes) |  | v3 |
@@ -246,6 +248,7 @@ Kind `verbs`: 220 entries. [All kinds](README.md).
 | [seed](verbs.md#seed) |  | v1 |
 | [sell](verbs.md#sell) |  | v3 |
 | [set](verbs.md#set) |  | v4 |
+| [shelter](verbs.md#shelter) |  | v51 |
 | [shoot](verbs.md#shoot) |  | v3 |
 | [shout](verbs.md#shout) |  | v7 |
 | [sketch](verbs.md#sketch) |  | v47 |
@@ -2073,6 +2076,18 @@ Since v51. Pack **realm-v51** (`packs/grammar/verbs-v51-realm.json`).
 
 **Named by**: [raise (paraphrases)](paraphrases.md#raise)
 
+<a id="rally"></a>
+
+### rally
+
+Since v51. Pack **spine-v51** (`packs/grammar/verbs-v51-spine.json`).
+
+- **words**: rally, rally the town, rally the people, call out the town
+- **args**: none
+- **help**: rally (in a town of your home country, while a threat grows toward it: ask its people to stand with you; how they lean toward you decides it, and a rank in the realm calls out its wardens)
+
+**Named by**: [rally (paraphrases)](paraphrases.md#rally)
+
 <a id="read"></a>
 
 ### read
@@ -2334,6 +2349,18 @@ Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
 - **help**: set \<snare\>
 
 **Named by**: [set (paraphrases)](paraphrases.md#set)
+
+<a id="shelter"></a>
+
+### shelter
+
+Since v51. Pack **spine-v51** (`packs/grammar/verbs-v51-spine.json`).
+
+- **words**: shelter, shelter them, shelter the refugees, shelter those fleeing
+- **args**: none
+- **help**: shelter (at home, when people flee a threat toward it: pay for bread and beds and take them in)
+
+**Named by**: [shelter (paraphrases)](paraphrases.md#shelter)
 
 <a id="shoot"></a>
 

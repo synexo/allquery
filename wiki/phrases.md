@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1844 entries. [All kinds](README.md).
+Kind `phrases`: 1944 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -14,6 +14,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
+| `packs/text/away-v51.json` | v51 | 30 | Version 51, sessions for real people: a player back after a break gets a short card of what happened while they were away, and the jobs they hold have waited for them. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
 | `packs/text/bugpass-v51.json` | v51 | 8 | Version 51, the bug pass after the tap curator: a journey stops before a border whose guards would take something carried (\#407), a cure job ends when its asker is well again on their own (\#406), a keeper about to shut says so (\#412), the bounty's quarry here is the offer (\#403), and wealth counts toward the hundred besides after the mount (\#402), and a step into a warned room is said as going in on your guard (\#297), and a ware that would meet a job says so (\#413). |
@@ -113,6 +114,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | `packs/text/ringed-v50.json` | v50 | 2 | Version 50 (\#307): a trouble below whose way in lies in a hazard ({who} what the way leads to, as "Hohall's trouble"), and the way up out of a level ringed by warnings. |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
+| `packs/text/round34-v51.json` | v51 | 2 | Version 51, round 34: cornered below between things that would likely win, the lesser danger is taken once mended. |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/ruled-v51.json` | v51 | 1 | Toward a 10 over 5,000 turns (second plan), item 2: a ruler's works paid half from the treasury. |
@@ -127,6 +129,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | `packs/text/side-v47.json` | v47 | 5 | Version 47 (\#221): a side prize at a captors' camp, their ledger, and what comes of bringing it home. |
 | `packs/text/signs-v29.json` | v29 | 1 | Version 29: the sign of a trap one room before it, with the way named in words ({dir}: to the north, down below), now on the surface too, so a cave mouth with a trap just inside shows it before you climb down. |
 | `packs/text/situations-v47.json` | v47 | 17 | Version 47 (\#221): a captive held at a lair is a situation with more than one way in, each told and felt differently. |
+| `packs/text/spine-v51.json` | v51 | 55 | Round 34, game fix 3: a late spine, a threat out of a dungeon that grows toward the home country. |
 | `packs/text/stand-v44.json` | v44 | 3 | Version 44: what is said with an offer to fight on. fight.stand: turning to run would more likely kill than fighting on. fight.hurt.near and fight.hurt.risk: badly hurt, the fight still going (never that you should win). |
 | `packs/text/story-v51.json` | v51 | 27 | Version 51 (the storyteller design): the storyteller's words, and each act's climax. |
 | `packs/text/studies-v47.json` | v47 | 8 | Version 47 (round 27, \#260): field studies away from towns, and the way to a commission ({about} what is drawn, {level} craft now, {town} a town, {coin} the pay, {form} the work asked for). |
@@ -134,6 +137,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | `packs/text/take-v48.json` | v48 | 1 | Version 48 (\#252): the thing a job needs, lying in the room, is offered to take first ({thing} the thing, {for} who wants it, {cmd} the command). |
 | `packs/text/tales-v47.json` | v47 | 5 | Version 47 (round 27, \#258): tales of your deeds on their way ({deed} the deed in a few words, {region} where it was done, {when} when its song begins, {who} someone here, {town} this town, {coin} a round for the house). |
 | `packs/text/tales-v51.json` | v51 | 2 | Version 51 (\#408): renown's director offers a tale of a kind not sung of yet, here or in a town near where it isn't sung yet. |
+| `packs/text/teeth-v51.json` | v51 | 13 | Version 51, round 34 (danger with teeth): a wound taken when a fight leaves you a third hurt or worse, which rest alone mends only to {cap} of {max}, closed by a night's sleep, medicine or a healer's care ({who}, {it}, {price}, {cmd}); fighting with no weapon in hand said in the size-up; a harder bounty that pays more ({reward}); a trap's disarm that can fail. |
 | `packs/text/tell-v47.json` | v47 | 16 | Version 47: what a creature in a fight is about to do ({it} is 'The wolf', {the} is 'the wolf'). tell.\*: the move shown. answer.\*: how the answer went. note.\*: the note on the offer. |
 | `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
 | `packs/text/through-v50.json` | v50 | 2 | Version 50 (\#344): a long journey names the country it went through ({lands} one or two regions, {what} what it passed). |
@@ -336,6 +340,36 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [ask.smuggle-goods](phrases.md#ask-smuggle-goods) |  | v46 |
 | [ask.unknown](phrases.md#ask-unknown) |  | v1 |
 | [ask.waking](phrases.md#ask-waking) |  | v1 |
+| [away.choosing](phrases.md#away-choosing) |  | v51 |
+| [away.favour](phrases.md#away-favour) |  | v51 |
+| [away.head](phrases.md#away-head) |  | v51 |
+| [away.job](phrases.md#away-job) |  | v51 |
+| [away.jobs](phrases.md#away-jobs) |  | v51 |
+| [away.lost](phrases.md#away-lost) |  | v51 |
+| [away.more](phrases.md#away-more) |  | v51 |
+| [away.news](phrases.md#away-news) |  | v51 |
+| [away.news.others](phrases.md#away-news-others) |  | v51 |
+| [away.road](phrases.md#away-road) |  | v51 |
+| [away.tap](phrases.md#away-tap) |  | v51 |
+| [away.trouble](phrases.md#away-trouble) |  | v51 |
+| [away.try](phrases.md#away-try) |  | v51 |
+| [away.want.boat](phrases.md#away-want-boat) |  | v51 |
+| [away.want.bounds](phrases.md#away-want-bounds) |  | v51 |
+| [away.want.debt](phrases.md#away-want-debt) |  | v51 |
+| [away.want.feast](phrases.md#away-want-feast) |  | v51 |
+| [away.want.forge](phrases.md#away-want-forge) |  | v51 |
+| [away.want.healer](phrases.md#away-want-healer) |  | v51 |
+| [away.want.herd](phrases.md#away-want-herd) |  | v51 |
+| [away.want.match](phrases.md#away-want-match) |  | v51 |
+| [away.want.mill](phrases.md#away-want-mill) |  | v51 |
+| [away.want.orchard](phrases.md#away-want-orchard) |  | v51 |
+| [away.want.roof](phrases.md#away-want-roof) |  | v51 |
+| [away.want.school](phrases.md#away-want-school) |  | v51 |
+| [away.want.shop](phrases.md#away-want-shop) |  | v51 |
+| [away.want.well](phrases.md#away-want-well) |  | v51 |
+| [away.word.born](phrases.md#away-word-born) |  | v51 |
+| [away.word.grown](phrases.md#away-word-grown) |  | v51 |
+| [away.word.visit](phrases.md#away-word-visit) |  | v51 |
 | [back.give](phrases.md#back-give) |  | v43 |
 | [beat.asked](phrases.md#beat-asked) |  | v47 |
 | [beat.asked.known](phrases.md#beat-asked-known) |  | v51 |
@@ -348,6 +382,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [beat.spouse](phrases.md#beat-spouse) |  | v47 |
 | [bounty.any](phrases.md#bounty-any) |  | v44 |
 | [bounty.any.51](phrases.md#bounty-any-51) |  | v51 |
+| [bounty.hard](phrases.md#bounty-hard) |  | v51 |
 | [bounty.here](phrases.md#bounty-here) |  | v51 |
 | [brace.ready](phrases.md#brace-ready) |  | v47 |
 | [canvass.again](phrases.md#canvass-again) |  | v51 |
@@ -1195,6 +1230,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [destiny.scene.renown](phrases.md#destiny-scene-renown) |  | v45 |
 | [destiny.scene.skill](phrases.md#destiny-scene-skill) |  | v45 |
 | [destiny.scene.wealth](phrases.md#destiny-scene-wealth) |  | v45 |
+| [disarm.fail](phrases.md#disarm-fail) |  | v51 |
 | [dlg.costume.currency](phrases.md#dlg-costume-currency) |  | v2 |
 | [dlg.costume.faith](phrases.md#dlg-costume-faith) |  | v2 |
 | [dlg.costume.healer](phrases.md#dlg-costume-healer) |  | v2 |
@@ -1556,7 +1592,9 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [next.below.round](phrases.md#next-below-round) |  | v45 |
 | [next.below.stairs](phrases.md#next-below-stairs) |  | v45 |
 | [next.below.up](phrases.md#next-below-up) |  | v45 |
+| [next.cornered](phrases.md#next-cornered) |  | v51 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
+| [next.face](phrases.md#next-face) |  | v51 |
 | [next.job](phrases.md#next-job) |  | v47 |
 | [next.journey.on](phrases.md#next-journey-on) |  | v48 |
 | [next.longest](phrases.md#next-longest) |  | v45 |
@@ -1580,6 +1618,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [next.work.town](phrases.md#next-work-town) |  | v47 |
 | [note.back](phrases.md#note-back) |  | v51 |
 | [note.backoff](phrases.md#note-backoff) |  | v51 |
+| [note.bare](phrases.md#note-bare) |  | v51 |
 | [note.brace](phrases.md#note-brace) |  | v47 |
 | [note.cover](phrases.md#note-cover) |  | v51 |
 | [note.dodge](phrases.md#note-dodge) |  | v47 |
@@ -1794,6 +1833,7 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [situation.way.quiet](phrases.md#situation-way-quiet) |  | v47 |
 | [situation.way.ransom](phrases.md#situation-way-ransom) |  | v47 |
 | [situation.way.side](phrases.md#situation-way-side) |  | v47 |
+| [size.bare](phrases.md#size-bare) |  | v51 |
 | [size.deadly](phrases.md#size-deadly) |  | v26 |
 | [size.easy](phrases.md#size-easy) |  | v26 |
 | [size.fair](phrases.md#size-fair) |  | v26 |
@@ -1801,6 +1841,61 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [size.wary](phrases.md#size-wary) |  | v26 |
 | [sky.covered](phrases.md#sky-covered) |  | v30 |
 | [sleep.hurt](phrases.md#sleep-hurt) |  | v44 |
+| [spine.again](phrases.md#spine-again) |  | v51 |
+| [spine.alone](phrases.md#spine-alone) |  | v51 |
+| [spine.begin.blight](phrases.md#spine-begin-blight) |  | v51 |
+| [spine.begin.host](phrases.md#spine-begin-host) |  | v51 |
+| [spine.begin.star](phrases.md#spine-begin-star) |  | v51 |
+| [spine.choose](phrases.md#spine-choose) |  | v51 |
+| [spine.deed.blight](phrases.md#spine-deed-blight) |  | v51 |
+| [spine.deed.host](phrases.md#spine-deed-host) |  | v51 |
+| [spine.deed.shelter](phrases.md#spine-deed-shelter) |  | v51 |
+| [spine.deed.star](phrases.md#spine-deed-star) |  | v51 |
+| [spine.down](phrases.md#spine-down) |  | v51 |
+| [spine.far](phrases.md#spine-far) |  | v51 |
+| [spine.journal.lost](phrases.md#spine-journal-lost) |  | v51 |
+| [spine.journal.won](phrases.md#spine-journal-won) |  | v51 |
+| [spine.lost.blight](phrases.md#spine-lost-blight) |  | v51 |
+| [spine.lost.host](phrases.md#spine-lost-host) |  | v51 |
+| [spine.lost.sheltered](phrases.md#spine-lost-sheltered) |  | v51 |
+| [spine.lost.star](phrases.md#spine-lost-star) |  | v51 |
+| [spine.mourn](phrases.md#spine-mourn) |  | v51 |
+| [spine.mourn.here](phrases.md#spine-mourn-here) |  | v51 |
+| [spine.none](phrases.md#spine-none) |  | v51 |
+| [spine.offer.go](phrases.md#spine-offer-go) |  | v51 |
+| [spine.opt.go](phrases.md#spine-opt-go) |  | v51 |
+| [spine.opt.rally](phrases.md#spine-opt-rally) |  | v51 |
+| [spine.opt.shelter](phrases.md#spine-opt-shelter) |  | v51 |
+| [spine.rally.cool](phrases.md#spine-rally-cool) |  | v51 |
+| [spine.rally.done](phrases.md#spine-rally-done) |  | v51 |
+| [spine.rally.mixed](phrases.md#spine-rally-mixed) |  | v51 |
+| [spine.rally.no](phrases.md#spine-rally-no) |  | v51 |
+| [spine.rally.realm](phrases.md#spine-rally-realm) |  | v51 |
+| [spine.rally.remember](phrases.md#spine-rally-remember) |  | v51 |
+| [spine.rally.warm](phrases.md#spine-rally-warm) |  | v51 |
+| [spine.rally.where](phrases.md#spine-rally-where) |  | v51 |
+| [spine.sendoff](phrases.md#spine-sendoff) |  | v51 |
+| [spine.shelter.done](phrases.md#spine-shelter-done) |  | v51 |
+| [spine.shelter.none](phrases.md#spine-shelter-none) |  | v51 |
+| [spine.shelter.ok](phrases.md#spine-shelter-ok) |  | v51 |
+| [spine.shelter.short](phrases.md#spine-shelter-short) |  | v51 |
+| [spine.shelter.where](phrases.md#spine-shelter-where) |  | v51 |
+| [spine.someone](phrases.md#spine-someone) |  | v51 |
+| [spine.stage1.blight](phrases.md#spine-stage1-blight) |  | v51 |
+| [spine.stage1.host](phrases.md#spine-stage1-host) |  | v51 |
+| [spine.stage1.star](phrases.md#spine-stage1-star) |  | v51 |
+| [spine.stage2](phrases.md#spine-stage2) |  | v51 |
+| [spine.stage3](phrases.md#spine-stage3) |  | v51 |
+| [spine.stood](phrases.md#spine-stood) |  | v51 |
+| [spine.thanks](phrases.md#spine-thanks) |  | v51 |
+| [spine.thanks.here](phrases.md#spine-thanks-here) |  | v51 |
+| [spine.way](phrases.md#spine-way) |  | v51 |
+| [spine.what.blight](phrases.md#spine-what-blight) |  | v51 |
+| [spine.what.host](phrases.md#spine-what-host) |  | v51 |
+| [spine.what.star](phrases.md#spine-what-star) |  | v51 |
+| [spine.won.blight](phrases.md#spine-won-blight) |  | v51 |
+| [spine.won.host](phrases.md#spine-won-host) |  | v51 |
+| [spine.won.star](phrases.md#spine-won-star) |  | v51 |
 | [story.is.off](phrases.md#story-is-off) |  | v51 |
 | [story.is.on](phrases.md#story-is-on) |  | v51 |
 | [story.off](phrases.md#story-off) |  | v51 |
@@ -2005,10 +2100,19 @@ Kind `phrases`: 1844 entries. [All kinds](README.md).
 | [wound.bad.machine](phrases.md#wound-bad-machine) |  | v44 |
 | [wound.bad.spirit](phrases.md#wound-bad-spirit) |  | v44 |
 | [wound.bolt](phrases.md#wound-bolt) |  | v27 |
+| [wound.closed.cure](phrases.md#wound-closed-cure) |  | v51 |
+| [wound.closed.sleep](phrases.md#wound-closed-sleep) |  | v51 |
+| [wound.dress](phrases.md#wound-dress) |  | v51 |
+| [wound.health](phrases.md#wound-health) |  | v51 |
 | [wound.little](phrases.md#wound-little) |  | v27 |
+| [wound.mend](phrases.md#wound-mend) |  | v51 |
+| [wound.sleep](phrases.md#wound-sleep) |  | v51 |
+| [wound.sold](phrases.md#wound-sold) |  | v51 |
 | [wound.some](phrases.md#wound-some) |  | v27 |
 | [wound.some.machine](phrases.md#wound-some-machine) |  | v44 |
 | [wound.some.spirit](phrases.md#wound-some-spirit) |  | v44 |
+| [wound.status](phrases.md#wound-status) |  | v51 |
+| [wound.taken](phrases.md#wound-taken) |  | v51 |
 
 <a id="act-artistry-first"></a>
 
@@ -3378,6 +3482,246 @@ Since v1. Pack **core** (`packs/text/core.json`).
 
 - **options**: You are not the first to wake out there with nothing. You will not be the last., Everyone here woke up somewhere. Best not to dwell on it., I do not know who you are. Does it matter?
 
+<a id="away-choosing"></a>
+
+### away.choosing
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: The choosing in {realm} that you stood for comes in {days}.
+
+<a id="away-favour"></a>
+
+### away.favour
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} has not forgotten your help, and would like to see you.
+
+<a id="away-head"></a>
+
+### away.head
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: While you were away, {span} went by.
+
+<a id="away-job"></a>
+
+### away.job
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {job} ({left} left)
+
+<a id="away-jobs"></a>
+
+### away.jobs
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: The people who asked for your help have waited for you: {list}.
+
+<a id="away-lost"></a>
+
+### away.lost
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: Too late for {list}: they no longer need your help, and they feel let down.
+
+<a id="away-more"></a>
+
+### away.more
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {n} more
+
+<a id="away-news"></a>
+
+### away.news
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: In the home country, life went on: {list}.
+
+<a id="away-news-others"></a>
+
+### away.news.others
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {n} others saw their own work through
+
+<a id="away-road"></a>
+
+### away.road
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: Your road: {goal}, {done} of {all} steps. Next: {next}.
+
+<a id="away-tap"></a>
+
+### away.tap
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: To pick up where you left off: {what}
+
+<a id="away-trouble"></a>
+
+### away.trouble
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {realm} still calls on those of rank over {what}: {done} of {need} days of help given so far.
+
+<a id="away-try"></a>
+
+### away.try
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: you could try {cmd}.
+
+<a id="away-want-boat"></a>
+
+### away.want.boat
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} launched the boat
+
+<a id="away-want-bounds"></a>
+
+### away.want.bounds
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} settled the bounds with the neighbours
+
+<a id="away-want-debt"></a>
+
+### away.want.debt
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} paid off the last of a debt
+
+<a id="away-want-feast"></a>
+
+### away.want.feast
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} gave the feast
+
+<a id="away-want-forge"></a>
+
+### away.want.forge
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} set up the forge
+
+<a id="away-want-healer"></a>
+
+### away.want.healer
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} brought a healer to town
+
+<a id="away-want-herd"></a>
+
+### away.want.herd
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} brought the herd home
+
+<a id="away-want-match"></a>
+
+### away.want.match
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} saw their eldest wed
+
+<a id="away-want-mill"></a>
+
+### away.want.mill
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} got the mill turning again
+
+<a id="away-want-orchard"></a>
+
+### away.want.orchard
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} planted the orchard
+
+<a id="away-want-roof"></a>
+
+### away.want.roof
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} put a new roof on
+
+<a id="away-want-school"></a>
+
+### away.want.school
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} opened the school
+
+<a id="away-want-shop"></a>
+
+### away.want.shop
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} opened a new shop
+
+<a id="away-want-well"></a>
+
+### away.want.well
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {who} of {town} dug the new well
+
+<a id="away-word-born"></a>
+
+### away.word.born
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: Word came from home: {name} has been born, and {spouse} waits for you to come.
+
+<a id="away-word-grown"></a>
+
+### away.word.grown
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: Word came from home: {name} has come of age and waits for you there.
+
+<a id="away-word-visit"></a>
+
+### away.word.visit
+
+Since v51. Pack **away-v51** (`packs/text/away-v51.json`).
+
+- **options**: {spouse} sent word: come home when you can.
+
 <a id="back-give"></a>
 
 ### back.give
@@ -3473,6 +3817,14 @@ Since v44. Pack **core** (`packs/text/quarry-v44.json`).
 Since v51. Pack **check51f-v51** (`packs/text/check51f-v51.json`).
 
 - **options**: Kill it, or any {creature} near where it lairs, then come back here to collect what is owed.
+
+<a id="bounty-hard"></a>
+
+### bounty.hard
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: It is the harder of this week's two bounties here, and pays the more for it.
 
 <a id="bounty-here"></a>
 
@@ -10250,6 +10602,14 @@ Since v45. Pack **core** (`packs/text/road-v45.json`).
 
 - **options**: You weigh your purse in your hand and laugh out loud. A roof of your own, a way to travel and coin to spare: nobody can send you hungry from a door again., You think of the day you had nothing but what you carried. That day is a long road behind you now.
 
+<a id="disarm-fail"></a>
+
+### disarm.fail
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: You can't work out how to make it safe, not this deep. Try again, or leave it be.
+
 <a id="dlg-costume-currency"></a>
 
 ### dlg.costume.currency
@@ -13138,6 +13498,14 @@ Since v45. Pack **core** (`packs/text/why-v45.json`).
 
 - **options**: There is nothing new down here. You could try: {cmd}, back toward daylight.
 
+<a id="next-cornered"></a>
+
+### next.cornered
+
+Since v51. Pack **round34-v51** (`packs/text/round34-v51.json`).
+
+- **options**: Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.
+
 <a id="next-dark"></a>
 
 ### next.dark
@@ -13145,6 +13513,14 @@ Since v45. Pack **core** (`packs/text/why-v45.json`).
 Since v33. Pack **core** (`packs/text/next-v33.json`).
 
 - **options**: Without a light there is little to do down here but go back the way you came. You could try: {cmd}.
+
+<a id="next-face"></a>
+
+### next.face
+
+Since v51. Pack **round34-v51** (`packs/text/round34-v51.json`).
+
+- **options**: The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}.
 
 <a id="next-job"></a>
 
@@ -13329,6 +13705,14 @@ Since v51. Pack **finish-v51** (`packs/text/finish-v51.json`).
 Since v51. Pack **core** (`packs/text/ground-v51.json`).
 
 - **options**: you are badly hurt, and it is circling: you can get clear without a blow
+
+<a id="note-bare"></a>
+
+### note.bare
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: with no weapon in hand
 
 <a id="note-brace"></a>
 
@@ -15042,6 +15426,14 @@ Since v47. Pack **situation-side** (`packs/text/side-v47.json`).
 
 - **options**: go through the {them}'s things first (they may see you)
 
+<a id="size-bare"></a>
+
+### size.bare
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: You have no weapon in hand, and bare hands make it harder.
+
 <a id="size-deadly"></a>
 
 ### size.deadly
@@ -15097,6 +15489,446 @@ Since v30. Pack **core** (`packs/text/fit-v30.json`).
 Since v44. Pack **core** (`packs/text/rest-v44.json`).
 
 - **options**: You wake rested, though still badly hurt.
+
+<a id="spine-again"></a>
+
+### spine.again
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {who} catches your arm: they are still asking after {name} in {town}. You are not who you were when you turned back from it; it could be tried again.
+
+<a id="spine-alone"></a>
+
+### spine.alone
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: You did it with nobody beside you; {home} will hear of it all the same.
+
+<a id="spine-begin-blight"></a>
+
+### spine.begin.blight
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {who} has news from the {dir}: a grey sickness is coming up out of {name}, {depth} levels deep, and the beasts near it have gone thin and wild. If nobody goes down to its heart, it will spread toward {home}.
+
+<a id="spine-begin-host"></a>
+
+### spine.begin.host
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {who} lowers their voice: something has been gathering in {name}, to the {dir}, {depth} levels down. Shapes come up at night and drive off the flocks, and folk say a host is mustering there that will come for {town} first.
+
+<a id="spine-begin-star"></a>
+
+### spine.begin.star
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {who} points {dir}: a star came down by {name} and broke the ground open into its depths, {depth} levels of dark. Since then things have been climbing out of the crack, and {town} is the nearest door they will knock at.
+
+<a id="spine-choose"></a>
+
+### spine.choose
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: You could {list}.
+
+<a id="spine-deed-blight"></a>
+
+### spine.deed.blight
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: the grey sickness out of {name}
+
+<a id="spine-deed-host"></a>
+
+### spine.deed.host
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: the host out of {name}
+
+<a id="spine-deed-shelter"></a>
+
+### spine.deed.shelter
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: the folk of {town}
+
+<a id="spine-deed-star"></a>
+
+### spine.deed.star
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: what the fallen star woke in {name}
+
+<a id="spine-down"></a>
+
+### spine.down
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The way down into {name} is here: {what} comes from {depth} levels below.
+
+<a id="spine-far"></a>
+
+### spine.far
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The way to the bottom of {name} is more than you can manage as you are, and you have turned back from it; {what} will have to be met in the towns now.
+
+<a id="spine-journal-lost"></a>
+
+### spine.journal.lost
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Let {what} out of {name} run its course; {town} paid for it.
+
+<a id="spine-journal-won"></a>
+
+### spine.journal.won
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Went down into {name} and ended {what} at its heart.
+
+<a id="spine-lost-blight"></a>
+
+### spine.lost.blight
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The grey sickness had its way with the country round {town}. Houses stand empty there, and in {home} they say someone could have gone down into {name}.
+
+<a id="spine-lost-host"></a>
+
+### spine.lost.host
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The host out of {name} sacked {town} and went back into the dark with what it took. In {home} they say nobody stood against it.
+
+<a id="spine-lost-sheltered"></a>
+
+### spine.lost.sheltered
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: At least the folk you took in at {home} are safe.
+
+<a id="spine-lost-star"></a>
+
+### spine.lost.star
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The things from the crack at {name} came through {town} in the night. Half its people are gone to the hills, and {home} has not forgiven the quiet.
+
+<a id="spine-mourn"></a>
+
+### spine.mourn
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: In {here} they still talk of {town} and of what came out of {name}, and they look at you as they do.
+
+<a id="spine-mourn-here"></a>
+
+### spine.mourn.here
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: In {here} the empty houses still stand where {what} came through, and {who} won't look you in the eye.
+
+<a id="spine-none"></a>
+
+### spine.none
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: There is nothing here to stand against just now.
+
+<a id="spine-offer-go"></a>
+
+### spine.offer.go
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {what} grows out of {name}, to the {dir}, and {town} cannot hold for ever. Going down to end it would be the thing.
+
+<a id="spine-opt-go"></a>
+
+### spine.opt.go
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: go to {name} and end it at its heart
+
+<a id="spine-opt-rally"></a>
+
+### spine.opt.rally
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: rally the people of {here} (rally)
+
+<a id="spine-opt-shelter"></a>
+
+### spine.opt.shelter
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: take in those fleeing from {town}, for {price} of bread and beds (shelter)
+
+<a id="spine-rally-cool"></a>
+
+### spine.rally.cool
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {here} hears you out and shuts its doors. They have not forgotten how you have been with them.
+
+<a id="spine-rally-done"></a>
+
+### spine.rally.done
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: You have already rallied {here}.
+
+<a id="spine-rally-mixed"></a>
+
+### spine.rally.mixed
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: It takes some talking, but enough of {here} come round to keep watch on the roads and see you off.
+
+<a id="spine-rally-no"></a>
+
+### spine.rally.no
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {here} hears you out and is not sure of you. Nobody here will stand with you, not this time.
+
+<a id="spine-rally-realm"></a>
+
+### spine.rally.realm
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: As one of rank in {realm}, you call out its wardens: they ride to hold the roads from {name}, and {here} takes heart and stands with you.
+
+<a id="spine-rally-remember"></a>
+
+### spine.rally.remember
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: They remember you from the last hard time, and come all the quicker.
+
+<a id="spine-rally-warm"></a>
+
+### spine.rally.warm
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The people of {here} stand with you: they will watch the roads and hold {what} back a while, and they will be there when you go.
+
+<a id="spine-rally-where"></a>
+
+### spine.rally.where
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Rally the people in a town of your home country.
+
+<a id="spine-sendoff"></a>
+
+### spine.sendoff
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Folk of {towns} have come out to see you off at {name}: they bind your wounds, fill your flask and press bread on you.
+
+<a id="spine-shelter-done"></a>
+
+### spine.shelter.done
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Those fleeing are taken in already.
+
+<a id="spine-shelter-none"></a>
+
+### spine.shelter.none
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Nobody here needs taking in.
+
+<a id="spine-shelter-ok"></a>
+
+### spine.shelter.ok
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: You pay for bread and beds ({price}), and the folk of {town} are taken in at {home}. Nobody in either town will forget who did it.
+
+<a id="spine-shelter-short"></a>
+
+### spine.shelter.short
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Taking them in would cost {price}, more than you have.
+
+<a id="spine-shelter-where"></a>
+
+### spine.shelter.where
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Those fleeing come to {home}; take them in there.
+
+<a id="spine-someone"></a>
+
+### spine.someone
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: someone in the square
+
+<a id="spine-stage1-blight"></a>
+
+### spine.stage1.blight
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Word from {town}: the grey sickness has reached it. Two houses are shut and the well is roped off, and {who} says it will not stop there.
+
+<a id="spine-stage1-host"></a>
+
+### spine.stage1.host
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Word from {town}: raiders out of {name} burned a barn on its edge and drove off the herd. Its people bar their doors at dusk now.
+
+<a id="spine-stage1-star"></a>
+
+### spine.stage1.star
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Word from {town}: the ground shook there in the night, and something from the crack at {name} was seen in its lanes.
+
+<a id="spine-stage2"></a>
+
+### spine.stage2
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Folk of {town} are on the road to {home} with what they could carry, {what} at their backs. {who} watches them come in and asks who will take them in.
+
+<a id="spine-stage3"></a>
+
+### spine.stage3
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {home} is afraid. {who} has packed a cart and keeps it by the door, and everyone asks whether anyone will go down into {name} before {what} comes here.
+
+<a id="spine-stood"></a>
+
+### spine.stood
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: Folk of {towns} stood with you, and every one of them will say so.
+
+<a id="spine-thanks"></a>
+
+### spine.thanks
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: In {here} they thank you for {name}: {who} takes your hand and won't let go of it.
+
+<a id="spine-thanks-here"></a>
+
+### spine.thanks.here
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: In {here}, the town {what} came for first, {who} has the bells rung for you and won't hear of you paying for a thing.
+
+<a id="spine-way"></a>
+
+### spine.way
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: {what} is coming out of {name}, to the {dir}: end it at its heart.
+
+<a id="spine-what-blight"></a>
+
+### spine.what.blight
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: a grey sickness
+
+<a id="spine-what-host"></a>
+
+### spine.what.host
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: a host out of the dark
+
+<a id="spine-what-star"></a>
+
+### spine.what.star
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: what the fallen star woke
+
+<a id="spine-won-blight"></a>
+
+### spine.won.blight
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: At the bottom of {name} the sickness had its source, and it is ended. Up above, the grey goes out of the air.
+
+<a id="spine-won-host"></a>
+
+### spine.won.host
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The thing that mustered the host in {name} is dead, and what was left of the host scatters into the dark.
+
+<a id="spine-won-star"></a>
+
+### spine.won.star
+
+Since v51. Pack **spine-v51** (`packs/text/spine-v51.json`).
+
+- **options**: The star's heart lies at the bottom of {name}, cold now. Nothing more will climb out of the crack.
 
 <a id="story-is-off"></a>
 
@@ -16730,6 +17562,38 @@ Since v27. Pack **core** (`packs/text/fight-v27.json`).
 
 - **options**: It is gone to the {dir}.
 
+<a id="wound-closed-cure"></a>
+
+### wound.closed.cure
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: That closes your wound.
+
+<a id="wound-closed-sleep"></a>
+
+### wound.closed.sleep
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: Sleep has closed your wound.
+
+<a id="wound-dress"></a>
+
+### wound.dress
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: Your wound is still open, and {it} would close it. You could try: {cmd}.
+
+<a id="wound-health"></a>
+
+### wound.health
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: Health {hp} of {max}, and wounded: rest mends you only to {cap} until the wound is closed.
+
 <a id="wound-little"></a>
 
 ### wound.little
@@ -16737,6 +17601,30 @@ Since v27. Pack **core** (`packs/text/fight-v27.json`).
 Since v27. Pack **core** (`packs/text/fight-v27.json`).
 
 - **options**: {it} hardly seems to feel it., {it} shakes it off.
+
+<a id="wound-mend"></a>
+
+### wound.mend
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: You are badly hurt and wounded: health {hp} of {max}. Rest will mend you to {cap}. You could try: {cmd}.
+
+<a id="wound-sleep"></a>
+
+### wound.sleep
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: Your wound is still open, and a night's sleep would close it. You could try: {cmd}.
+
+<a id="wound-sold"></a>
+
+### wound.sold
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: Your wound is still open, and {who} sells {it} for {price}, which would close it. You could try: {cmd}.
 
 <a id="wound-some"></a>
 
@@ -16761,3 +17649,19 @@ Since v44. Pack **core** (`packs/text/shown-v44.json`).
 Since v44. Pack **core** (`packs/text/shown-v44.json`).
 
 - **options**: {it} wavers., {it} is fainter now.
+
+<a id="wound-status"></a>
+
+### wound.status
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: You carry an open wound: rest mends you only to {cap} until sleep, medicine or a healer closes it.
+
+<a id="wound-taken"></a>
+
+### wound.taken
+
+Since v51. Pack **teeth-v51** (`packs/text/teeth-v51.json`).
+
+- **options**: That one opened a wound. Until it is closed, rest will mend you only to {cap} of {max}: a night's sleep, medicine or a healer's care will close it.

@@ -33,7 +33,7 @@ import type { KindDef } from '../engine/types.js';
 import { BRIEF_TURNS, BRIEF_V, crossHooks, moveHooks, placeHooks, WALK_V, wayFor, walkHooks } from '../engine/game.js';
 /** Version 51: places a walk can go to beyond its reach (`placeHooks`). */
 export const PLACES_V = 51;
-import { ensureLife, journalAdd, protections } from '../engine/life.js';
+import { ensureLife, journalAdd, limits, protections } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
 import { realMsFor } from '../engine/clock.js';
@@ -48,6 +48,7 @@ import { ANCHOR_V, BUSY, farFromAnchor, needOf, swapFor } from './quests.js';
 /** Version 36: a person a walk stopped for doesn't stop another for this many turns (a world day). */
 export const PASS_V = 36, PASS_TURNS = 144;
 import { odds, sizeUp } from './combat.js';
+import { isWounded } from './survival.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
@@ -707,6 +708,9 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (person && journey) person = false;
     if (person || beast || intoTown || darkNow) {
       if (far && !(nx === tx && ny === ty)) why = beast ? told('walk.stop.beast', { it: an(beast.def.word) }) : intoTown ? told('walk.stop.town', { town: rm.settlement!.name }) : darkNow ? told('walk.stop.dark') : told('walk.stop.person', { who: who!.name });
+      // (round 34: stopped by the dark on the way out of a town, the town is noted, so no other journey out of it is offered
+      // into the same night: a run went out and back seven times between a lit town and the dark)
+      if (darkNow && startTown && c.version >= DARK_OUT_V) (c.player as { darkOut?: { town: string; turn: number } }).darkOut = { town: startTown, turn: c.player.turn };
       break;
     }
   }
@@ -780,6 +784,14 @@ function walk(c: GameContext, i: Intent): Line[] {
 export const BEAST_GAP_V = 51, BEAST_GAP = 120;
 /** Toward a 10, second plan, item 3: easy prey worth a stop only to the hungry or foodless, and otherwise once in BEAST_GAP_51. */
 export const PREY_V = 51, BEAST_GAP_51 = 300;
+/** Round 34 (generator v51), danger with teeth: a sure kill (odds SURE_W or more) beside the way stops a trip only for the
+ * bounty's quarry, or for food needed and then once in BEAST_GAP_51 turns; a fight worth having (FAIR_W to SURE_W) stops
+ * it once in FAIR_GAP turns, the hunt offered first while you are fit for it (most of your health, no open wound). */
+export const SURE_STOP_V = 51, SURE_W = 0.9, FAIR_W = 0.55, FAIR_GAP = 60;
+const fitFor = (c: GameContext): boolean => {
+  const b = c.player.body;
+  return !!b && b.hp * 5 >= limits(c).hp * 4 && !isWounded(c);
+};
 /** Second plan: a mount without enough for a whole ride is led on foot, never a refusal. */
 export const LEAD_FAR_V = 51;
 export const HUNT_TAP_V = 51, TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
@@ -806,7 +818,15 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     // (fun across 5,000 turns: easy prey stops a trip once in BEAST_GAP turns, unless it is worth the stop; between, the
     // road brings someone else, a traveller)
     const pl = c.player as { beastAt?: number };
-    if (c.version >= BEAST_GAP_V && !storyOn(c) && w >= 0.7 && (c.player.turn ?? 0) - (pl.beastAt ?? -1e9) < (c.version >= PREY_V ? BEAST_GAP_51 : BEAST_GAP) && !preyWorth(c, k)) continue;
+    const since = (c.player.turn ?? 0) - (pl.beastAt ?? -1e9);
+    // (round 34, danger with teeth: a sure kill stops a trip only for the bounty's quarry, or for food someone needs and
+    // then once in BEAST_GAP_51 turns; the gap or the need alone was a boar hunt every 50 turns)
+    const quarry = (c.player as { hunt?: { word: string } }).hunt?.word === k.def.word;
+    if (c.version >= SURE_STOP_V && !storyOn(c) && w >= SURE_W && !quarry && !(preyWorth(c, k) && since >= BEAST_GAP_51)) continue;
+    if (c.version >= BEAST_GAP_V && !storyOn(c) && w >= 0.7 && since < (c.version >= PREY_V ? BEAST_GAP_51 : BEAST_GAP) && !preyWorth(c, k)) continue;
+    // (round 34: a fight worth having, about even or better and not sure, comes once in FAIR_GAP turns)
+    const worth = c.version >= SURE_STOP_V && !storyOn(c) && w >= FAIR_W && w < SURE_W;
+    if (worth && since < FAIR_GAP && !quarry) continue;
     if (c.version >= BEAST_GAP_V) pl.beastAt = c.player.turn ?? 0;
     if (storyOn(c)) noteBeat(c, 'beast', w >= 0.7 && !lets(c, 'build', 'beast') ? 'choice' : 'build');
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
@@ -815,7 +835,7 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     const hunt = c.version >= HUNT_TAP_V ? 'choose hunt' : 'go ' + dir, leave = 'choose leave';
     encounterHooks.beside?.(c, onward, k.def.word, k.id, d);
     lines.push(w < 0.3 ? { t: 'suggest', s: told('trip.beast.leave', { place, it: k.def.word }), opts: [leave] }
-      : { t: 'suggest', s: told('trip.beast.choice', { place, dir, it: k.def.word }), opts: w >= 0.7 ? [hunt, leave] : [leave, hunt] });
+      : { t: 'suggest', s: told('trip.beast.choice', { place, dir, it: k.def.word }), opts: w >= 0.7 || worth && fitFor(c) ? [hunt, leave] : [leave, hunt] });
     return lines;
   }
   if (storyOn(c) && !lets(c, 'choice', 'traveller')) return [];
@@ -903,12 +923,18 @@ haltHooks.push((c, cmd) => {
   if (barred?.([tx, ty, 0])) return true;
   const dir = routeStep(c, tx, ty), next = dir ? c.world.exits(...c.pos())[dir]?.to : undefined;
   if (next && barred?.(next as [number, number, number])) return true;
+  // (round 34: out of a lit town into a night the dark just stopped a journey in, with no light of your own)
+  const out = (c.player as { darkOut?: { town: string; turn: number } }).darkOut;
+  if (c.version >= DARK_OUT_V && out && c.player.turn - out.turn < DARK_OUT_TURNS && c.lightHere(true) === 'dark' && c.lightHere() !== 'dark'
+    && c.world.room(c.pos()[0], c.pos()[1], 0).settlement?.id === out.town && c.world.room(tx, ty, 0).settlement?.id !== out.town) return true;
   if (!next || (next[0] === tx && next[1] === ty)) return false;
   return c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k));
 });
 /** #455 (version 51): a journey going round a creature goes round every one it would stop for when it can, keeps them
  * all out of its way (`journey.also`), and says why it stops before the choice it leaves. */
 export const ROUND_ALL_V = 51;
+/** Round 34: a journey stopped by the dark on its way out of a town sets aside the others out of it for DARK_OUT_TURNS. */
+export const DARK_OUT_V = 51, DARK_OUT_TURNS = 40;
 /** Version 51 (#412): a journey that didn't move and stopped with a choice says only the choice. */
 export const STOP_SAID_V = 51;
 

@@ -1178,6 +1178,8 @@ export const RINGED_V = 50;
 /** Version 51 (bugs33, #1): every way warned of and none safe to take, a way left out only for a trap's sign is the way on
  * (toward the way up below ground), not a wait for ever. */
 export const WARNED_OUT_V = 51;
+/** Round 34: cornered between things that would likely win, the lesser danger once mended and waited a while. */
+export const CORNER_V = 51, CORNER_WAITS = 6, CORNER_LONG = 30;
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
@@ -1225,6 +1227,20 @@ export function wander(c: GameContext): Offer | null {
           ways = upD && signed.includes(upD) ? [upD] : signed;
           // (led out, not on: the trouble below this region is set aside a while, so nothing pulls the player back down)
           if (z < 0) parkBelow(c, x, y);
+        }
+      }
+      // (round 34: cornered between things that would likely win, waiting clears nothing, since a lair never moves; mended,
+      // after CORNER_WAITS waits here the way with the best odds is taken, never one you would surely lose in until
+      // CORNER_LONG waits: a run waited 380 turns in a sea cave between drowned sailors and a crab's lair)
+      if (!ways.length && c.version >= CORNER_V) {
+        const k0 = c.key(), cn = ((c.player as { cornered?: { at: string; n: number; t?: number } }).cornered ??= { at: k0, n: 0 });
+        if (cn.at !== k0) { cn.at = k0; cn.n = 0; }
+        if (cn.t !== c.player.turn && ['wait', 'rest', 'sleep'].includes(lastVerb(c))) { cn.n++; cn.t = c.player.turn; }
+        const mended = (c.player.body?.hp ?? 0) * 10 >= limits(c).hp * 9;
+        const best = open.filter((k) => !c.calendar.hazardAt(...ex[k]!.to!)).sort((a, b) => worst(b) - worst(a))[0];
+        if (best && mended && cn.n >= CORNER_WAITS && (worst(best) >= DEADLY || cn.n >= CORNER_LONG)) {
+          const cmd2 = 'go ' + named[best]!;
+          if (parses(c, cmd2)) return { cmd: cmd2, keep: true, to: named[best], say: fill(phrase(c, 'next.cornered') ?? 'Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.', { dir: named[best]!, cmd: cmd2 }) };
         }
       }
       if (!ways.length) {
@@ -1340,7 +1356,25 @@ export function wander(c: GameContext): Offer | null {
   const trail = c.player.trail ?? [];
   const last = (d: string) => trail.lastIndexOf(ex[d]!.to!.join(','));
   const oldest = Math.min(...open.map(last));
-  const pool = unseen.length ? unseen : open.filter((d) => last(d) === oldest);
+  let pool = unseen.length ? unseen : open.filter((d) => last(d) === oldest);
+  // (round 34: a round just broken isn't walked again because a way into it was gone longest ago: a mine's two rooms were
+  // stepped between sixty times, "gone round these rooms enough" in one and "the way you went longest ago" in the other)
+  if (c.version >= CORNER_V && !unseen.length) {
+    const back = trail[trail.length - 2];
+    const off = open.filter((d) => !intoRound(c, 'go ' + named[d]!) && ex[d]!.to!.join(',') !== back);
+    const boxed = pool.every((d) => intoRound(c, 'go ' + named[d]!) || ex[d]!.to!.join(',') === back);
+    if (off.length && boxed) pool = off.filter((d) => last(d) === Math.min(...off.map(last)));
+    // with no other way, the room fled from is gone back into when what is there is one you would beat: fled from at a
+    // tap, a clockwork hound held the only way out of two rooms of a mine
+    else if (boxed && c.player.fled) {
+      const fd = raw.find((d) => ex[d]!.to!.join(',') === c.player.fled![0] && !c.calendar.hazardAt(...ex[d]!.to!));
+      const odds = (t: [number, number, number]) => { let w = 1; for (const h of riskHooks) { const r = h(c, t); if (r !== null && r < w) w = r; } return w; };
+      if (fd && odds(ex[fd]!.to! as [number, number, number]) >= RISK) {
+        const cmd2 = 'go ' + named[fd]!;
+        return { cmd: cmd2, keep: true, to: named[fd], say: fill(phrase(c, 'next.face') ?? 'The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}.', { dir: named[fd]!, cmd: cmd2 }) };
+      }
+    }
+  }
   const roads = pool.filter((d) => { const t = ex[d]!.to!; return t[2] === 0 && !!c.world.places.roadAt(t[0], t[1]); });
   const from = roads.length ? roads : pool;
   const d = from[h32(c.player.id + ':' + c.player.turn) % from.length]!;

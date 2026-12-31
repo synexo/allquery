@@ -30,6 +30,30 @@ import { worldMinutes } from '../engine/clock.js';
 
 const say = (s: string, t: Line['t'] = 'text'): Line[] => [{ t, s }];
 export const v3 = (c: GameContext) => c.version >= 3;
+
+/** Round 34 (generator v51), danger with teeth: a fight that leaves you a third hurt or worse leaves a wound (`wound` on
+ * the body: the turn it was taken; a new body on waking from death has none). While it is open, rest and the body's own
+ * mending go only to WOUND_TOP of your health, and food heals no further; a night's sleep, medicine used or eaten, or a
+ * healing ability closes it. Said in the health line and the mend offer. Player state only. The body's own mending
+ * comes a point every MEND_SELF turns. */
+export const WOUND_V = 51, WOUND_TOP = 2 / 3, MEND_SELF = 10;
+type Wounded = { wound?: number };
+export const isWounded = (c: GameContext): boolean => c.version >= WOUND_V && (c.player.body as Wounded | undefined)?.wound !== undefined;
+/** The most health rest mends you to now: all of it, or (wounded) WOUND_TOP of it. */
+export const woundCap = (c: GameContext): number => { const m = limits(c).hp; return isWounded(c) ? Math.ceil(m * WOUND_TOP) : m; };
+/** Called after blows in a fight: badly hurt, and not wounded yet, a wound is taken and said. */
+export function woundTaken(c: GameContext): Line[] {
+  const b = c.player.body as (NonNullable<typeof c.player.body> & Wounded) | undefined, lim = limits(c);
+  if (c.version < WOUND_V || !b || c.player.ended || b.hp <= 0 || b.hp * 3 > lim.hp || b.wound !== undefined) return [];
+  b.wound = c.player.turn ?? 0;
+  return [{ t: 'event', s: fill(phraseOf(c, 'wound.taken') ?? 'That one opened a wound.', { cap: String(woundCap(c)), max: String(lim.hp) }) }];
+}
+/** Closes an open wound (sleep, or a cure: medicine or a healing ability), saying so. */
+export function closeWound(c: GameContext, how: 'sleep' | 'cure'): Line[] {
+  if (!isWounded(c)) return [];
+  delete (c.player.body as Wounded).wound;
+  return [{ t: 'text', s: phraseOf(c, 'wound.closed.' + how) ?? 'Your wound is closed.' }];
+}
 /** Version 46 (#101). Kept here, not in town.ts (which re-exports it), so survival.ts never imports town.ts: that
  * cycle left finance.ts's sellHooks uninitialised when survival loaded first.
  * Version 46 (#101): a lasting thing worth SAVE_MIN or more, seen in a shop and not yet affordable, is remembered
@@ -123,7 +147,8 @@ function tick(c: GameContext): Line[] {
   b.stamina = Math.min(lim.stamina, b.stamina + 1);
   if (t % 2 === 0) b.focus = Math.min(lim.focus, b.focus + 1);
   const ok = b.hunger < 70 && b.thirst < 70 && b.fatigue < 80 && b.cold < 50;
-  if (ok && t % 5 === 0) heal(c, 1);
+  // (round 34: from v51 the body mends itself a point every MEND_SELF turns, not every five, so a hard fight is felt)
+  if (ok && t % (c.version >= WOUND_V ? MEND_SELF : 5) === 0 && b.hp < woundCap(c)) heal(c, 1);
   out.push(...warn(c, 'hunger', b.hunger, ['You are getting hungry.', 'You are starving. You need to eat soon.']));
   out.push(...warn(c, 'thirst', b.thirst, ['Your mouth is dry. You need water.', 'Your thirst is desperate. Find water.']));
   out.push(...warn(c, 'fatigue', b.fatigue, ['You are tired. Rest or sleep would help.', 'You are exhausted and stumbling.']));
@@ -196,10 +221,13 @@ export function eat(c: GameContext, i: Intent): Line[] {
   if (drunk) { b.thirst = Math.max(0, b.thirst - K.nourish!.thirst!); practise(c.registry, c.player, 'survival'); return say('You drink the ' + o.name.replace(/^full /, '') + ' dry.'); }
   b.hunger = Math.max(0, b.hunger - (K.nourish?.hunger ?? 20));
   if (K.nourish?.thirst) b.thirst = Math.max(0, b.thirst - K.nourish.thirst);
-  const healed = K.nourish?.heal ? heal(c, K.nourish.heal) : 0;
+  // (round 34: medicine closes a wound; other food mends no further than an open wound lets rest)
+  const closed = o.tags.includes('medicine') ? closeWound(c, 'cure') : [];
+  const healed = K.nourish?.heal ? heal(c, isWounded(c) ? Math.max(0, Math.min(K.nourish.heal, woundCap(c) - b.hp)) : K.nourish.heal) : 0;
   practise(c.registry, c.player, 'survival');
   const cured = c.version >= 4 ? takeCure(c, o.tags) : null;
-  return say('You eat the ' + o.name + '.' + (healed ? ' You feel stronger for it.' : '') + (b.hunger < 20 ? ' You are full.' : '') + (cured ? ' ' + cured : ''));
+  const ate = say('You eat the ' + o.name + '.' + (healed ? ' You feel stronger for it.' : '') + (b.hunger < 20 ? ' You are full.' : '') + (cured ? ' ' + cured : ''));
+  return closed.length ? [...ate, ...closed] : ate;
 }
 
 /** Is there water to drink in this room (the biome, a site, a well or a pump)? Reads only. */
@@ -465,7 +493,10 @@ dangerHooks.push((c) => {
   if (home) return { ...home, soon: b.hp * 4 };
   // version 39: something that fights lives within reach of here, and a town is near: mend there
   if (c.version >= WILDS_V && exposed(c)) { const o = townToMend(c); if (o) return { ...o, soon: b.hp * 4 }; }
-  const cmd = b.fatigue >= 25 ? 'sleep' : 'rest';
+  // (round 34: wounded, medicine carried is the mend: it heals and closes the wound; the offer says rest's limit)
+  const med = isWounded(c) ? medicineCarried(c) : undefined;
+  const cmd = med ? 'use ' + call(c, med) : b.fatigue >= 25 ? 'sleep' : 'rest';
+  if (isWounded(c)) return { cmd, keep: true, soon: b.hp * 4, say: fill(phraseOf(c, 'wound.mend') ?? 'You are badly hurt and wounded: health {hp} of {max}. You could try: {cmd}.', { hp: String(b.hp), max: String(lim.hp), cap: String(woundCap(c)), cmd }) };
   // version 44 (round 17, #98): the offer says how hurt, so "badly hurt" can be weighed
   const ph = c.version >= REST_V ? fill(phraseOf(c, 'mend.health') ?? 'You are badly hurt: health {hp} of {max}. You could try: {cmd}, and mend.', { hp: String(b.hp), max: String(lim.hp), cmd }) : (c.world.phrases('mend')[0] ?? 'You are badly hurt. You could try: {cmd}, and mend.').replace('{cmd}', cmd);
   return { cmd, keep: true, say: ph, ...(c.version >= DIRE_V ? { soon: b.hp * 4 } : {}) };
@@ -532,7 +563,12 @@ export const REST_V = 44;
 export const MEND_V = 46, MEND_ROUNDS = 12, MEND_NEED = 75;
 /** Round 33 (generator v51): no rest offered to mend while hunger or thirst would cut it short at once. */
 export const MEND_FED_V = 51;
-const healthLine = (c: GameContext): Line => { const b = ensureLife(c), m = limits(c).hp; return { t: 'dim', s: 'Health ' + b.hp + ' of ' + m + (b.hp >= m ? ', whole again.' : '.') }; };
+const healthLine = (c: GameContext): Line => {
+  const b = ensureLife(c), m = limits(c).hp;
+  // (round 34: an open wound is said, with how far rest will mend you)
+  if (isWounded(c) && b.hp < m) return { t: 'dim', s: fill(phraseOf(c, 'wound.health') ?? 'Health {hp} of {max}, and wounded.', { hp: String(b.hp), max: String(m), cap: String(woundCap(c)) }) };
+  return { t: 'dim', s: 'Health ' + b.hp + ' of ' + m + (b.hp >= m ? ', whole again.' : '.') };
+};
 
 /** Version 50 (purchases that change play): the nearest house of the player's (systems/homes.ts), to sleep and mend in. */
 export const houseHooks: ((c: GameContext) => { at: string; town: string; d: number } | null)[] = [];
@@ -572,6 +608,8 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
     const home = atHouse(c);
     if (home) b.hp = lim.hp;
     const out: Line[] = [{ t: 'text', s: home ? phraseOf(c, 'house.slept') ?? 'You sleep in your own bed.' : 'You sleep' + (outdoors ? ' rough, under the open sky' : '') + '.' }];
+    // (round 34: a night's sleep closes a wound)
+    out.push(...closeWound(c, 'sleep'));
     const dream = (c.version >= 4 ? pastDream(c) : null) ?? dreamOf(c);
     if (dream) out.push({ t: 'dim', s: dream });
     // version 44 (round 17, #98): waking says how you are, and doesn't call a badly hurt body only rested
@@ -581,23 +619,25 @@ export function sleep(c: GameContext, deep: boolean): Line[] {
   }
   // version 46 (round 21, #178): hurt, one rest mends until whole, at most MEND_ROUNDS rests' worth, each costing its
   // hunger and thirst, and stops early when either grows pressing; the health is said once at the end
-  if (c.version >= MEND_V && b.hp < lim.hp) {
+  // (round 34: an open wound lets rest mend only to woundCap; at it, a rest only rests)
+  const top = woundCap(c);
+  if (c.version >= MEND_V && b.hp < top) {
     let n = 0;
-    while (n < MEND_ROUNDS && b.hp < lim.hp && b.hunger < MEND_NEED && b.thirst < MEND_NEED) {
+    while (n < MEND_ROUNDS && b.hp < top && b.hunger < MEND_NEED && b.thirst < MEND_NEED) {
       b.fatigue = Math.max(0, b.fatigue - 15);
       b.stamina = Math.min(lim.stamina, b.stamina + 4);
       heal(c, 1);
       c.player.turn += 2;
       if (++n % 3 === 0) { b.hunger = Math.min(NEED_MAX, b.hunger + 1); b.thirst = Math.min(NEED_MAX, b.thirst + 1); }
     }
-    const why = b.hp >= lim.hp ? null : b.thirst >= MEND_NEED ? 'rest.thirst' : b.hunger >= MEND_NEED ? 'rest.hunger' : null;
+    const why = b.hp >= top ? null : b.thirst >= MEND_NEED ? 'rest.thirst' : b.hunger >= MEND_NEED ? 'rest.hunger' : null;
     const out: Line[] = [{ t: 'text', s: n > 1 ? phraseOf(c, 'rest.long') ?? 'You rest a good while.' : 'You rest a while.' }];
     if (why) out.push({ t: 'dim', s: phraseOf(c, why) ?? 'You stop resting.' });
     return [...out, healthLine(c)];
   }
   b.fatigue = Math.max(0, b.fatigue - 15);
   b.stamina = Math.min(lim.stamina, b.stamina + 4);
-  heal(c, 1);
+  if (b.hp < top) heal(c, 1);
   c.player.turn += 2;
   if (c.version >= REST_V) return [{ t: 'text', s: 'You rest a while.' }, healthLine(c)];
   return say('You rest a while.');
@@ -632,6 +672,8 @@ export function status(c: GameContext): Line[] {
     out.push({ t: 'text', s: 'You are ' + word + ', ' + calling + '.' + face + vows });
   } else out.push({ t: 'text', s: 'You are ' + ((O as { word?: string })?.word ?? 'nobody in particular') + ', a ' + ((Ro as { word?: string })?.word ?? 'drifter') + '.' + vows });
   out.push({ t: 'text', s: 'Health ' + b.hp + ' of ' + lim.hp + ', stamina ' + b.stamina + ' of ' + lim.stamina + ', focus ' + b.focus + ' of ' + lim.focus + '.' });
+  // (round 34: an open wound, and how far rest will mend you until it is closed)
+  if (isWounded(c)) out.push({ t: 'text', s: fill(phraseOf(c, 'wound.status') ?? 'You carry an open wound.', { cap: String(woundCap(c)) }) });
   const needs = [needWord(b.hunger, ['fed', 'peckish', 'hungry', 'starving']), needWord(b.thirst, ['watered', 'thirsty', 'parched', 'desperate for water']), needWord(b.fatigue, ['fresh', 'weary', 'tired', 'exhausted'])];
   if (b.cold >= 30) needs.push(b.cold >= 60 ? 'freezing' : 'cold');
   out.push({ t: 'text', s: cap(list(needs)) + '.' });
@@ -706,6 +748,23 @@ readyHooks.push((c) => {
   if (!dry) return null;
   const cmd = 'fill ' + call(c, dry);
   return { cmd, say: (c.world.phrases('kit.fill')[0] ?? 'You could try: {cmd}.').replace('{it}', 'the ' + (c.version >= KIT_NAME_V ? unstated(c, dry) : dry.name)).replace('{cmd}', cmd) };
+});
+
+/** Round 34: medicine carried that `use` would take (it heals and closes a wound), never what a job waits for. */
+function medicineCarried(c: GameContext): Thing | undefined {
+  return c.inventory().find((o) => o.tags.includes('medicine') && !!c.world.kindDef(o.kind).nourish?.heal && spare(c, o));
+}
+// round 34 (danger with teeth): a wound still open once rest has done what it can: medicine carried, else a night's
+// sleep when tired enough for one (a shop's medicine is offered by systems/earn.ts)
+readyHooks.push((c) => {
+  if (!isWounded(c) || !c.player.body || c.player.ended || beset(c) || c.calendar.hazardAt(...c.pos())) return null;
+  const b = c.player.body;
+  if (b.hp * 3 <= limits(c).hp) return null;
+  const med = medicineCarried(c);
+  if (med) { const cmd = 'use ' + call(c, med); return { cmd, say: fill(phraseOf(c, 'wound.dress') ?? 'You could try: {cmd}.', { it: 'the ' + med.name, cmd }) }; }
+  if (b.fatigue < 25 || failed(c, 'sleep') || c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) return null;
+  if (vowed(c, 'sleep-out') && !sheltered(c)) return null;
+  return { cmd: 'sleep', say: fill(phraseOf(c, 'wound.sleep') ?? 'You could try: {cmd}.', { cmd: 'sleep' }) };
 });
 
 // version 44 (round 17, #94): standing at your own grave with things still in it, take them back

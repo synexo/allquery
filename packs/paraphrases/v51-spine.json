@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "spine-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "Round 34: paraphrases for rallying a town and sheltering those who flee.",
+  "entries": [
+    {
+      "id": "rally",
+      "verb": "rally",
+      "phrases": [
+        "get the town to stand with me",
+        "ask the people here to help hold it back",
+        "gather everyone to watch the roads",
+        "call the town together against it",
+        "stir up the townsfolk to defend themselves"
+      ]
+    },
+    {
+      "id": "shelter",
+      "verb": "shelter",
+      "phrases": [
+        "give the refugees a roof",
+        "find beds for the people fleeing",
+        "let the fleeing folk stay here",
+        "pay to feed and house them",
+        "look after the people who ran from it"
+      ]
+    }
+  ]
+}
