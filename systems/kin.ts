@@ -25,11 +25,16 @@ import { localCurrency, pay, playerAccount } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { journalAdd } from '../engine/life.js';
 import type { Household, Child } from './household.js';
+import { circuitDrawn } from './circuit.js';
+import { castTown, helpCast } from './cast.js';
 
 export const FAMILY_V = 51;
 export const KIN_DAYS = 2, KIN_TURNS = 2, KIN_EASE = 8, KIN_BOND = 2, KIN_ALONG = 3, HEIR_DAYS = 4, HEIR_AWAY = 2, HEIR_COIN = 10;
 const WANTS = ['stars', 'kite', 'song', 'whittle', 'fish', 'story'];
-const DOINGS = ['house', 'sold', 'neighbour'];
+/** Second plan, item 5: what an older child wants (from OLDER days old), so their wants change as they grow. */
+const WANTS_OLDER = ['market', 'trade', 'track', 'letters', 'swim', 'quarrel'];
+export const OLDER = 7, GROWING_V = 51;
+const DOINGS = ['house', 'sold', 'neighbour', 'work'];
 
 interface KinState { bond?: Record<string, number>; played?: Record<string, number>; along?: { name: string; day: number; town?: string; met?: number }; heirDay?: number }
 const st = (c: GameContext): KinState => ((c.player as { kin?: KinState }).kin ??= {});
@@ -40,7 +45,7 @@ const first = (n: string) => n.split(' ')[0] ?? n;
 const atHome = (c: GameContext) => { const s = hh(c)?.spouse; return !!s && c.key() === s.at; };
 
 /** What a child wants of the player now, by child and span. */
-const wantOf = (c: GameContext, k: Child) => WANTS[Math.floor(draw(c.world.S, 'kin', c.player.id + ':' + k.name + ':' + Math.floor(today(c) / KIN_DAYS), 'want') * WANTS.length)]!;
+const wantOf = (c: GameContext, k: Child) => { const L = c.version >= GROWING_V && today(c) - k.born >= OLDER ? WANTS_OLDER : WANTS; return L[Math.floor(draw(c.world.S, 'kin', c.player.id + ':' + k.name + ':' + Math.floor(today(c) / KIN_DAYS), 'want') * L.length)]!; };
 /** A child at home wanting the player's time, if any (one not played with in this span). */
 function wanting(c: GameContext): Child | null {
   if (c.version < FAMILY_V || !atHome(c)) return null;
@@ -88,10 +93,12 @@ function takeAlong(c: GameContext, text: string): Line[] {
 
 // at home: a child who wants your time, then a grown child who would come along
 readyHooks.push((c): Offer | null => {
+  // (by day: an evening at home is for sleep, and the night counted)
+  if (c.version >= GROWING_V && (c.phase() === 'dusk' || c.phase() === 'night')) return null;
   const k = wanting(c);
   if (k) return { cmd: 'play with ' + first(k.name).toLowerCase(), say: phrase(c, 'kin.want.' + wantOf(c, k), { child: first(k.name) }) + ' You could try: play with ' + first(k.name).toLowerCase() + '.' };
   const g = willing(c);
-  if (g && c.phase() !== 'night') return { cmd: 'take along ' + first(g.name).toLowerCase(), say: phrase(c, 'kin.offer', { child: first(g.name) }) + ' You could try: take along ' + first(g.name).toLowerCase() + '.' };
+  if (g) return { cmd: 'take along ' + first(g.name).toLowerCase(), say: phrase(c, 'kin.offer', { child: first(g.name) }) + ' You could try: take along ' + first(g.name).toLowerCase() + '.' };
   return null;
 });
 
@@ -113,16 +120,25 @@ function tick(c: GameContext): Line[] {
       }
     }
   }
-  // the heir at home while the player is away
+  // the heir at home while the player is away; second plan, item 5: and told at home too, since a lineage player is rarely
+  // two days away (the heir never sent word in a 5,000-turn run), and the heir takes on work for the home town's people
   const heir = (h.children ?? []).find((k) => k.name === h.heir && k.grown);
-  if (heir && !atHome(c) && d - (h.home ?? h.spouse!.day) >= HEIR_AWAY && d - (s.heirDay ?? -1e9) >= HEIR_DAYS) {
+  const away = !atHome(c) && d - (h.home ?? h.spouse!.day) >= HEIR_AWAY;
+  if (heir && (away || (c.version >= GROWING_V && atHome(c))) && d - (s.heirDay ?? -1e9) >= HEIR_DAYS) {
     s.heirDay = d;
-    const what = DOINGS[Math.floor(draw(c.world.S, 'kin', c.player.id + ':heir:' + d, 'doing') * DOINGS.length)]!;
+    const what = DOINGS[Math.floor(draw(c.world.S, 'kin', c.player.id + ':heir:' + d, 'doing') * (c.version >= GROWING_V ? DOINGS.length : 3))]!;
+    if (what === 'work') {
+      const C = circuitDrawn(c), sp = h.spouse!, home = c.world.places.settlementAt(...(sp.at.split(',').map(Number) as [number, number]))?.s.id;
+      const who = C?.cast.find((id) => id !== C.rival && castTown(c, C, id)?.id === home);
+      if (who) { helpCast(c, who, 'heir'); like(c, who, 2); }
+      out.push({ t: 'event', s: phrase(c, away ? 'kin.heir.work' : 'kin.heir.work.home', { child: first(heir.name) }) });
+      return out;
+    }
     if (what === 'sold') {
       const key = 'heir ' + c.player.id + ' ' + d;
       if (!c.store.paidOnce('faucet:kin', playerAccount(c.player.id), key)) pay(c, 'faucet:kin', playerAccount(c.player.id), HEIR_COIN, localCurrency(c), key);
     }
-    out.push({ t: 'event', s: phrase(c, 'kin.heir.' + what, { child: first(heir.name) }) });
+    out.push({ t: 'event', s: phrase(c, 'kin.heir.' + what + (away ? '' : '.home'), { child: first(heir.name) }) || phrase(c, 'kin.heir.' + what, { child: first(heir.name) }) });
   }
   return out;
 }

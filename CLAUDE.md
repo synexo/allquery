@@ -1909,6 +1909,20 @@ Read it all before changing anything. When you learn something the next session 
 - **News comes to you** (`NEWS_COMES_V` in systems/cast.ts): in a town of the home country, once in `NEWS_EVERY` turns,
   word of a want that moved in another town is told here (`cast.news.from`), so the town isn't a journey for news.
 
+## How the world works (generator v51: toward a 10 over 5,000 turns, the second plan)
+
+- **Ways to help** (`WAYS_V`, `wantOrder` in systems/scenes.ts; `WANT_PAY` in systems/decks.ts): a want at its door offers
+  help (an hour), pay, day (`want: 2`, tiring) and later (rest); the one that suits how the player stands comes first, so
+  tap play varies. `Eff.want` helps that many stages (`helpCast` still caps two a day); `Eff.tire` can rest (never below 0).
+- **Ruling** (`RULED_V`, `RULED_DAYS`, `RULED_CHANCE` in systems/realm.ts): a realm the player rules draws its troubles on
+  `ruled:<realm>:<span>`; a trouble keeps its own `end` day; works in a ruled realm cost half (`works.treasury`).
+- **Prey and delves** (`PREY_V`, `BEAST_GAP_51` in systems/transport.ts; `PASS_ODDS` in systems/delves.ts).
+- **Repeats** (`PURSE_QUIET_V`, `purseWorthSaying` in engine/economy.ts; `SIGN_ONCE_V` in systems/society.ts; `NEWS_STAY_V`
+  in systems/circuit.ts; `SIZE_QUIET_V`, `SIZE_AGAIN` in systems/combat.ts).
+- **Family** (`GROWING_V`, `OLDER`, `WANTS_OLDER` in systems/kin.ts): kin offers stand aside at dusk and night, so an evening
+  at home is for sleep.
+- **The year** (`YEAR_V` in systems/scenes.ts, `Deck.season`): a deck with `season` plays only then (packs/text/year-v51.json).
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2251,6 +2265,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Fun across 5,000 turns: a home country that grows, finished work in the squares, kin who know you, chapters, paying for work (version 51) | `tests/fun5000.test.ts` | you change the circuit, the cast's wants, what a destiny counts after it is reached, or add a way to spend coin |
 | The last slips of the 5,000-turn run: no way into a town shut against your sickness, refuel only with fuel, ways round every creature (version 51) | `tests/fixes5000.test.ts` | you add a rule that turns a player back at a room's edge, change what an empty vehicle says, or how a journey goes round creatures |
 | Toward a 10 over 5,000 turns: a chosen road paced, the realm's troubles, great works, favours, delves, more wants, kin, quieter waits and signs, news that comes (version 51) | `tests/stakes51.test.ts` | you change what a late game offers, a trouble, a work, a favour, a delve, a want's kind, the family, or what is said again |
+| Toward a 10, the second plan: ways to help, a ruler's troubles, the purse and size-ups said less, an heir who works, the year's scenes (version 51) | `tests/choices51.test.ts` | you change a want's door scene, a ruled realm, what is said again, the family or a seasonal deck |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

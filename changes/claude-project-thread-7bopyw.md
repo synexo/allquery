@@ -118,3 +118,17 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   down, or once in a while; a wait after a wait says nothing of its own.
 - News that comes to you (item 7): word of the home country's people's wants in other towns comes to the town you are
   in, so it isn't a journey across the country to hear it.
+
+- Toward a 10 over 5,000 turns, the second plan. Real ways to help with a want at its door: an hour's help, paying for what they need, the whole day (twice as far, and
+  tiring) or keeping your strength for your own road. The one that suits how you stand is offered first.
+- Ruling is the late game: a realm you rule meets a trouble most of its two-day spans, and a great work raised in a town
+  you rule is paid half from the treasury.
+- Fights worth having: easy prey stops a trip only for the hungry or someone carrying no food, else once in 300 turns;
+  a delve goes on past a lair you would surely beat.
+- The last repeats: the purse is said again only when it moved a tenth or a while has passed; a trap's sign below is
+  said once a room from the surface; news no longer sends you to a town (it comes to you); a creature's size-up is said
+  once in a while.
+- The family: an older child wants other things; a grown heir tells you what they did when you are home, and helps the
+  home town's people with their work.
+- The year's own scenes: harvest, winter fuel, sowing and the summer fair in their seasons, and a stranger and a lost
+  child at any time.

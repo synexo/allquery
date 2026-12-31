@@ -1,0 +1,15 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "ruled-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns (second plan), item 2: a ruler's works paid half from the treasury.",
+ "entries": [
+  {
+   "id": "works.treasury",
+   "options": [
+    "The other half comes from the realm's treasury, since the realm is yours to rule."
+   ]
+  }
+ ]
+}

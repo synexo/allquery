@@ -1,0 +1,33 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "ways-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Toward a 10 over 5,000 turns (second plan), item 1: ways to help with a want, each with its own cost.",
+ "entries": [
+  {
+   "id": "deck.beat.any.want.a.ask.ways",
+   "options": [
+    "You could lend a hand for an hour (choose help), pay for what they need, {price} (choose pay), give them the whole day (choose day), or keep your strength for your own road (choose later)."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.a.day",
+   "options": [
+    "You keep at it with {who} until the light goes, and get twice as far as either of you hoped."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.after.pay",
+   "options": [
+    "{who} says what you paid for is in place, and pays you back in thanks every time you pass."
+   ]
+  },
+  {
+   "id": "deck.beat.any.want.after.day",
+   "options": [
+    "{who} still talks of the day you gave them, and the work shows it."
+   ]
+  }
+ ]
+}

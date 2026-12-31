@@ -197,10 +197,12 @@ function waitsIn(c: GameContext, C: Circuit, t: CircuitTown): { who: string; wor
     if (work) return { who: first(a), work };
     if ((C.met?.[id] ?? -1) !== today && !best) best = { who: first(a), work };
   }
-  if (c.version >= NEWS_V) for (const h of waitHooks) { const who = h(c, t); if (who) return { who, work: false, news: true }; }
+  if (c.version >= NEWS_V && c.version < NEWS_STAY_V) for (const h of waitHooks) { const who = h(c, t); if (who) return { who, work: false, news: true }; }
   return best;
 }
 const WAITS_V = 51, PHASE2_V = 51, NEWS_V = 51;
+/** Toward a 10, second plan, item 4: news no longer sends the player to a town, since it comes to them (cast.ts). */
+const NEWS_STAY_V = 51;
 
 /** The circuit town not stood in longest (never first), from here. Reads only. */
 function nextTown(c: GameContext): Offer | null {

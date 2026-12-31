@@ -334,7 +334,12 @@ function travel(c: GameContext, i: Intent): Line[] {
   const e = ride0;
   if (!e) return say('You could travel to ' + list(all.slice(0, 5).map((k) => k.name)) + '.');
   const cost = r.T.cost * Math.max(1, Math.ceil(e.d / 8));
-  if (!burn(c, r.o, r.T, cost)) return say(outOf(r.o, c, r.T));
+  if (!burn(c, r.o, r.T, cost)) {
+    // (second plan: a mount with too little left for the whole ride is led there on foot, as one too tired for a step is;
+    // the refusal came 275 times in a 5,000-turn run, the camel tired and every travel turned down)
+    if (c.version >= LEAD_FAR_V && r.o.tags.includes('mount')) return [{ t: 'dim', s: fill(c.world.phrases('ride.lead')[0] ?? 'The {it} is too tired to carry you, so you lead it on foot.', { it: r.o.name }) }, ...walk(c, i)];
+    return say(outOf(r.o, c, r.T));
+  }
   c.player.pos = [e.x, e.y, 0];
   c.player.seen[c.key()] = 1;
   c.player.turn += Math.max(1, Math.ceil(e.d / 8));
@@ -742,6 +747,10 @@ function walk(c: GameContext, i: Intent): Line[] {
  * within ARRIVE_SPAN turns, is set aside for a while. */
 /** Fun across 5,000 turns, change 1: a stop for easy prey on a trip at most once in BEAST_GAP turns, unless worth it. */
 export const BEAST_GAP_V = 51, BEAST_GAP = 120;
+/** Toward a 10, second plan, item 3: easy prey worth a stop only to the hungry or foodless, and otherwise once in BEAST_GAP_51. */
+export const PREY_V = 51, BEAST_GAP_51 = 300;
+/** Second plan: a mount without enough for a whole ride is led on foot, never a refusal. */
+export const LEAD_FAR_V = 51;
 export const HUNT_TAP_V = 51, TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
 const STEP_NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 /** An encounter here, on a trip (reads the world; the traveller's problem is a scene: systems/scenes.ts). */
@@ -766,7 +775,7 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     // (fun across 5,000 turns: easy prey stops a trip once in BEAST_GAP turns, unless it is worth the stop; between, the
     // road brings someone else, a traveller)
     const pl = c.player as { beastAt?: number };
-    if (c.version >= BEAST_GAP_V && !storyOn(c) && w >= 0.7 && (c.player.turn ?? 0) - (pl.beastAt ?? -1e9) < BEAST_GAP && !preyWorth(c, k)) continue;
+    if (c.version >= BEAST_GAP_V && !storyOn(c) && w >= 0.7 && (c.player.turn ?? 0) - (pl.beastAt ?? -1e9) < (c.version >= PREY_V ? BEAST_GAP_51 : BEAST_GAP) && !preyWorth(c, k)) continue;
     if (c.version >= BEAST_GAP_V) pl.beastAt = c.player.turn ?? 0;
     if (storyOn(c)) noteBeat(c, 'beast', w >= 0.7 && !lets(c, 'build', 'beast') ? 'choice' : 'build');
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
@@ -789,6 +798,9 @@ function preyWorth(c: GameContext, k: Creature): boolean {
   const hunt = (c.player as { hunt?: { word: string } }).hunt;
   if (hunt && hunt.word === k.def.word) return true;
   const b = c.player.body, food = (k.def.yields ?? []).some((y) => /meat|fish|egg|fruit|honey/.test(y));
+  // (toward a 10, second plan, item 3: food is worth the stop only to someone hungry or carrying none: with "fewer than
+  // two" every boar on the way was worth it, and the late game was 88 boar hunts in 2,000 turns)
+  if (c.version >= PREY_V) return !!b && food && (b.hunger >= 40 || !c.inventory().some((o) => o.tags.includes('food')));
   return !!b && food && (b.hunger >= 40 || c.inventory().filter((o) => o.tags.includes('food')).length < 2);
 }
 /** The storyteller: a kill worth a stop on a trip (reads only): food for someone hungry or short of it, or the bounty

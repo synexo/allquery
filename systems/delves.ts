@@ -21,12 +21,15 @@ import { readyHooks, towardHooks, backWay, carriesLight, isParked, type Offer } 
 import { compass, fill } from '../engine/text.js';
 import { limits } from '../engine/life.js';
 import { HOSTILE } from '../engine/creatures.js';
+import { odds } from './combat.js';
 import { linkKey } from '../engine/dungeons.js';
 import { isLocked } from './gear.js';
 import { pastDoorHooks } from './dungeons.js';
 import { backHome } from './quests.js';
 
 export const DEEP_V = 51;
+/** The odds at which a delve goes on past a lair: it would be beaten, and on the way out too. */
+export const PASS_ODDS = 0.8;
 /** The first turn a delve may be told of, the turns between, how near the dungeon must be, and the health to go and turn back. */
 export const DEEP_START = 500, DEEP_TURNS = 450, DEEP_RETRY = 60, DEEP_NEAR = 1, DEEP_FAR = 3, DEEP_FIT = 0.7, DEEP_BACK = 0.35;
 
@@ -142,7 +145,8 @@ readyHooks.push((c): Offer | null => {
   // (never on past a lair that would fight, short of the hoard itself: what is passed on the way in must be passed again on
   // the way out, and a bog lurker passed so kept a player between it and the hoard's guardians until thirst)
   const [dx, dy] = ({ n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0] } as Record<string, [number, number]>)[step]!;
-  if ((x + dx) + ',' + (y + dy) !== L.hoard && c.creatures.creaturesAt(x + dx, y + dy, z, c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour))) { giveUp(c); return null; }
+  // (second plan, item 3: a lair the player would surely beat is gone on past; the fight is part of the delve)
+  if ((x + dx) + ',' + (y + dy) !== L.hoard && c.creatures.creaturesAt(x + dx, y + dy, z, c.clock.now()).some((k) => HOSTILE.has(k.def.behaviour) && (odds(c, k) ?? 0) < PASS_ODDS)) { giveUp(c); return null; }
   const cmd = 'go ' + DIRWORD[step];
   return { cmd, keep: true, say: phrase(c, L.hoard ? 'deep.hoard' : 'deep.stairs', { dir: DIRWORD[step]! }) + ' You could try: ' + cmd + '.' };
 });
