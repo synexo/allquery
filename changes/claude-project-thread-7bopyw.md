@@ -144,3 +144,5 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   newborn offered for apprenticeship.
 - Round 33, after the blind score: the way up below never starts with a step into a room you would surely lose in, no rest
   is offered to mend while hunger or thirst would cut it short, and a child may be apprenticed from three days old.
+- Round 33, second blind score: no offer to propose to a ruler's heir while married, and a famine's aid offered only when
+  the grain can be paid for.

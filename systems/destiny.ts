@@ -1029,7 +1029,8 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
         // version 44 (#107): what was done since putting the name forward counts once it is put forward again
         if (nx && c.version >= RULE_V && campaignGain(c, R, H, nx.k) >= CAMPAIGN_GAIN) return { cmd: 'stand for election', keep: true, say: 'You stand better with ' + R.name + ' than when you put your name forward. Put it forward again, and what you have done since counts. You could try: stand for election.' };
       }
-      if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed) {
+      // (round 33: never to someone already married; a run was offered it 32 times as the first tap, and refused each time)
+      if (H.succession === 'heredity' && rank >= PROPOSE_RANK && !r.vacant && !(c.player as { wed?: unknown }).wed && !(c.version >= WED_ONCE_V && (c.player as { household?: Household }).household?.spouse)) {
         const season = Math.floor(today(c) / 12);
         if (c.store.prop('throne:' + R.id, 'suit:' + r.n + ':' + c.player.id) !== season && !c.store.prop('throne:' + R.id, 'wed:' + r.n)) return { cmd: 'propose', keep: true, say: 'You have the rank to ask for the heir\'s hand. You could try: propose.' };
       }
@@ -1697,6 +1698,8 @@ interface Dispute { realm: string; title: string; realmName: string; a: Actor; b
 const phraseFill = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
 /** Round 33: judging one's own spouse costs their regard (KIN_JUDGE), or the town's when they win. */
 export const KIN_JUDGE_V = 51, KIN_JUDGE = 6;
+/** Round 33: no offer to propose to a ruler's heir while married. */
+export const WED_ONCE_V = 51;
 function disputeFolk(c: GameContext): Actor[] {
   const [x, y] = c.pos(), st = c.world.places.settlementAt(x, y)?.s;
   if (!st) return [];

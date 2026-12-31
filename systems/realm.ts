@@ -140,6 +140,8 @@ function aidHere(c: GameContext): { T: TroubleRec; town: string; twice: boolean 
   const twice = WORKS.some((w) => w.answers === T.kind && standing(c, rm.settlement!.id, w.id));
   return { T, town: rm.settlement.name, twice };
 }
+/** Round 33 (generator v51): a famine's aid is offered only when the grain can be paid for. */
+export const AID_PAY_V = 51;
 function aid(c: GameContext): Line[] {
   if (c.version < REALM_TROUBLE_V) return [{ t: 'text', s: 'Nobody here needs that kind of help.' }];
   const h = aidHere(c);
@@ -173,6 +175,8 @@ function aid(c: GameContext): Line[] {
 readyHooks.push((c): Offer | null => {
   const h = aidHere(c);
   if (!h) return null;
+  // (round 33: grain for a famine is offered only when it can be paid for; a run was offered it 47 times it couldn't)
+  if (c.version >= AID_PAY_V && h.T.kind === 'famine' && worthIn(c, playerAccount(c.player.id), localCurrency(c)) < FAMINE_COIN * Math.max(1, rankHeld(c, h.T.realm))) return null;
   return { cmd: 'aid', keep: true, say: phrase(c, 'trouble.offer.' + h.T.kind, { town: h.town, left: String(h.T.need - h.T.done) }) + ' You could try: aid.' };
 });
 // with a trouble open and this town done for the day, the next town of that realm the player knows in the home country
