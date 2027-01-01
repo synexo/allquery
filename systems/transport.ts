@@ -36,7 +36,7 @@ export const PLACES_V = 51;
 import { ensureLife, journalAdd, limits, protections } from '../engine/life.js';
 import { selfTags } from '../engine/body.js';
 import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
-import { realMsFor } from '../engine/clock.js';
+import { realMsFor, worldMinutes } from '../engine/clock.js';
 import { cap, fill, list } from '../engine/text.js';
 import { v5 } from '../engine/powerplay.js';
 import { buyHooks } from './town.js';
@@ -490,7 +490,7 @@ function walk(c: GameContext, i: Intent): Line[] {
   const journey = c.version >= JOURNEY_V;
   // (version 51: a trip that already stopped once for something on its way keeps that, so going on goes the rest of the way)
   const was = c.player.journey, kept = c.version >= TRIP_V && was?.to === t.at && was.stopped === t.at && c.player.turn - was.turn <= JOURNEY_KEEP;
-  if (journey) c.player.journey = { to: t.at, avoid: was?.to === t.at ? was.avoid : '', turn: c.player.turn, name: t.name, ...(kept ? { stopped: t.at } : {}) };
+  if (journey) c.player.journey = { to: t.at, avoid: was?.to === t.at ? was.avoid : '', turn: c.player.turn, name: t.name, ...(kept ? { stopped: t.at, ...(was?.stops ? { stops: was.stops } : {}) } : {}) };
   // the tap that carries the journey on after a stop
   const onward = 'travel to ' + t.name.toLowerCase();
   // version 50 (#351): on foot beside a mount or land vehicle of your own that can go, before a long journey, riding it comes first
@@ -505,9 +505,13 @@ function walk(c: GameContext, i: Intent): Line[] {
   // version 51 (phase 3 of the tap curator): a trip stops at most once for something on its way; going on after the stop
   // goes the rest of the way (a creature in the way, or at you, still stops it: that is safety, not an encounter)
   const trip = journey && c.version >= TRIP_V;
-  const stopped = trip && c.player.journey?.stopped === t.at;
+  // (the core loop, item 4: between two towns of the home country a journey is one tap, with nothing to stop for but
+  // safety; an expedition out past it may stop twice, for what is drawn from the country it crosses)
+  const homeRoad = trip && c.version >= HOME_ROAD_V && homeRoadHooks.some((h) => h(c, x0, y0, tx, ty));
+  const most = c.version >= HOME_ROAD_V ? Math.max(1, ...tripStopHooks.map((h) => h(c, t.at))) : 1;
+  const stopped = trip && (homeRoad || c.player.journey?.stopped === t.at && (c.version < HOME_ROAD_V || (c.player.journey?.stops ?? 1) >= most));
   const d0 = Math.max(Math.abs(tx - x0), Math.abs(ty - y0));
-  const markStop = () => { if (trip && c.player.journey) c.player.journey.stopped = t.at; if (trip) { const tl = (c.player.tally ??= {}); tl['trip-stop'] = (tl['trip-stop'] ?? 0) + 1; } };
+  const markStop = () => { if (trip && c.player.journey) { c.player.journey.stopped = t.at; if (c.version >= HOME_ROAD_V) c.player.journey.stops = (c.player.journey.stops ?? 0) + 1; } if (trip) { const tl = (c.player.tally ??= {}); tl['trip-stop'] = (tl['trip-stop'] ?? 0) + 1; } };
   if (trip && !stopped && d0 >= TRIP_MIN) { const tl = (c.player.tally ??= {}); tl['trip'] = (tl['trip'] ?? 0) + 1; }
   // version 51 (#394): a journey that would run out of steps a few rooms short of its place, or on ground that hurts, goes
   // on (at most END_STEPS more): round 30 stopped "to get its bearings" close by the goal and in a killing wind
@@ -585,7 +589,7 @@ function walk(c: GameContext, i: Intent): Line[] {
       if (journey) {
         const key = next.join(','), name = dname;
         const also = c.version >= ROUND_ALL_V && around ? [...roundKeys] : [];
-        c.player.journey = { to: t.at, avoid: key, turn: c.player.turn, name: t.name, ...(trip ? { stopped: t.at } : {}), ...(also.length ? { also } : {}) };
+        c.player.journey = { to: t.at, avoid: key, turn: c.player.turn, name: t.name, ...(trip ? { stopped: t.at } : {}), ...(also.length ? { also } : {}), ...(c.player.journey?.stops ? { stops: c.player.journey.stops } : {}) };
         let round = routeStep(c, tx, ty, (r) => r.join(',') === key || also.includes(r.join(',')));
         // version 49 (#298): no way round a creature in the very room the journey is going to (its lair, the quarry), and
         // none whose first step is into its room; with no way round from something that would likely win, no tap into it
@@ -732,7 +736,8 @@ function walk(c: GameContext, i: Intent): Line[] {
     if (c.version >= STOP_SAID_V && kept.some((l) => l.t === 'suggest' && l.opts?.length)) return kept;
     return [{ t: 'text', s: why || told('walk.stop.lost', { place: t.name }) || 'The way on isn\'t clear from here.' }, ...kept];
   }
-  const head = journey && went.length > 6 && (c.version < AROUND_V || moved)
+  const head = homeRoad && there && went.length > 2 ? fill(told('walk.home.' + partOfDay(c)) || 'You spend the day on the road to {place}.', { place: String(('arrive' in t && t.arrive) || t.name) })
+    : journey && went.length > 6 && (c.version < AROUND_V || moved)
     ? fill(told(there ? 'walk.journey.there' : 'walk.journey') || 'You walk a long way toward {place}.', { place: String(('arrive' in t && t.arrive) || t.name), n: String(went.length) })
     : 'You walk ' + path + (there ? ' and come to ' + (('arrive' in t && t.arrive) || t.name) + '.' : ', on your way to ' + t.name + '.');
   // version 31: a walk cut short says why
@@ -777,6 +782,17 @@ function walk(c: GameContext, i: Intent): Line[] {
   return [{ t: 'dim', s: head }, ...(log ? [{ t: 'dim', s: log } as Line] : []), ...told2, ...desc];
 }
 
+/** The core loop, item 4 (expeditions, not trips): a journey between two places a hook calls the home country's goes in one
+ * tap, told as the part of the day spent on the road, stopping only for safety; a journey a hook gives more stops to (an
+ * expedition) may stop that many times for what it meets. Hooks must only read, and are pushed by systems loaded later
+ * (transport.ts never imports the circuit: it would change the order every hook runs in). */
+export const HOME_ROAD_V = 51;
+export const homeRoadHooks: ((c: GameContext, x0: number, y0: number, tx: number, ty: number) => boolean)[] = [];
+export const tripStopHooks: ((c: GameContext, at: string) => number)[] = [];
+function partOfDay(c: GameContext): string {
+  const h = Math.floor(worldMinutes(c.clock.now()) / 60) % 24, ph = c.phase();
+  return ph === 'night' ? 'night' : ph === 'dusk' ? 'evening' : h < 12 ? 'morning' : 'afternoon';
+}
 /** Version 51 (phase 3 of the tap curator): a trip of TRIP_MIN rooms or more stops at most once for an encounter drawn
  * from what lies on its way, once TRIP_AT rooms are behind it; a journey that keeps ending at the same place, three times
  * within ARRIVE_SPAN turns, is set aside for a while. */

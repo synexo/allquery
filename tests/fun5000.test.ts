@@ -55,13 +55,14 @@ describe('version 51: fun across 5,000 turns', () => {
     expect(C.towns.length).toBe(m);
   });
 
+  // (the core loop, item 2: a want can come to nothing, and what it left is to be seen there too)
   it('what the people of a town got done stays to be seen in its square', () => {
     const { game, c, C } = inTown('fun5000-marks');
     (c.player as { cast?: { start?: number } }).cast!.start = today(c) - 12;
     const home = C.towns[0]!;
     c.player.pos = [home.x, home.y, 0];
     const out = play(game, ['look']).join(' ');
-    expect(out).toMatch(/grinds the town's grain|new roof stands out|drawn up where everyone|Young trees stand|Children's voices|free of debt|steady trade|flowers at the door/);
+    expect(out).toMatch(/grinds the town's grain|new roof stands out|drawn up where everyone|Young trees stand|Children's voices|free of debt|steady trade|flowers at the door|stands idle|tarpaulin flaps|wreck of|Dead saplings|stands shuttered|stranger's cattle|boards across|crosses the street|sour well|forge is cold|make faces|empty field|stands empty|wall now runs/);
   });
 
   it('paying for someone\'s work moves it on, and costs more the next time', () => {

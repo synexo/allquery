@@ -1,0 +1,159 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "asks-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Version 51, the core loop: a scene's answers named one by one, so an answer left out (unaffordable, nobody to fetch) isn't offered in words.",
+ "entries": [
+  {
+   "id": "deck.arc.turn.a.opt.properly",
+   "options": [
+    "urge {who} to do it properly and put {price} toward it (choose properly)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.a.opt.makedo",
+   "options": [
+    "tell them to make do (choose makedo)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.a.opt.fetch",
+   "options": [
+    "go and fetch {other}, who knows this kind of work (choose fetch)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.ask.lead",
+   "options": [
+    "As things stand, it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.opt.stay",
+   "options": [
+    "stay and see it through with {who} (choose stay)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.opt.lend",
+   "options": [
+    "lend {price} for what they need (choose lend)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.opt.leave",
+   "options": [
+    "leave them to it (choose leave)"
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.opt.mend",
+   "options": [
+    "get up on the roof and mend it yourself (choose mend)"
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.opt.pay",
+   "options": [
+    "pay {price} for a roofer (choose pay)"
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.opt.leave",
+   "options": [
+    "leave it for now (choose leave)"
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.opt.raise",
+   "options": [
+    "raise the wage (choose raise)"
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.opt.talk",
+   "options": [
+    "talk it over and see if they'll stay as they are (choose talk)"
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.opt.refuse",
+   "options": [
+    "refuse (choose refuse)"
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.opt.cut",
+   "options": [
+    "cut your prices to match (choose cut)"
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.opt.firm",
+   "options": [
+    "hold firm and wait them out (choose firm)"
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.opt.outdo",
+   "options": [
+    "spend {price} on better stock and outdo them (choose outdo)"
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.opt.watch",
+   "options": [
+    "sit up and watch for the thief tonight (choose watch)"
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.opt.lock",
+   "options": [
+    "pay {price} for a proper lock and bolts (choose lock)"
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.opt.shrug",
+   "options": [
+    "shrug it off (choose shrug)"
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.opt.search",
+   "options": [
+    "search the town for them, which will take a while (choose search)"
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.opt.word",
+   "options": [
+    "leave word at the inn and take what news there is home (choose word)"
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.opt.home",
+   "options": [
+    "give it up and go home (choose home)"
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.opt.buy",
+   "options": [
+    "buy a bale of their cloth for {price} to sell back home (choose buy)"
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.opt.trade",
+   "options": [
+    "offer your own trade for a few hours at a stall (choose trade)"
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.opt.learn",
+   "options": [
+    "just listen to the traders' talk of the roads (choose learn)"
+   ]
+  }
+ ]
+}

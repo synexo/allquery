@@ -626,6 +626,7 @@ export function toEmployer(c: GameContext): Offer | null {
   const l = hireWay(c, c.actorHere());
   return l?.opts?.[0] ? { cmd: l.opts[0], say: l.s } : null;
 }
+
 /** The nearest person in this town for whom `want` holds, and the way there. */
 function towardPerson(c: GameContext, want: (a: Actor) => boolean, why: (a: Actor) => string): Offer | null {
   const [x, y, z] = c.pos();

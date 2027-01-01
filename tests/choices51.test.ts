@@ -20,7 +20,9 @@ describe('second plan: choices, rule, repeats, family, the year', () => {
     for (const o of D.beats.a!) expect(Object.keys(o.eff).length).toBeGreaterThan(0);
     const pay = D.beats.a!.find((o) => o.w === 'pay')!, day = D.beats.a!.find((o) => o.w === 'day')!;
     expect(pay.eff.coin).toBeLessThan(0);
-    expect(day.eff.want).toBe(2);
+    // (the core loop, item 2: the whole day moves the want on a stage, as any answer does, and makes its ending likelier)
+    expect(day.eff.want).toBe(1);
+    expect(day.eff.arc).toBeGreaterThan(0);
   });
 
   it('the year brings scenes of its own, each in its season', () => {

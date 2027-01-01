@@ -62,11 +62,18 @@ export interface Eff {
   rivalIn?: boolean;
   /** Round 33: what the grown heir is told to make of their life (read by systems/kin.ts). */
   path?: string;
+  /** The core loop, item 2 (people with storylines): how much likelier the one the scene is with is to see their present
+   *  want through (systems/cast.ts `arcMod`); it can fail, and its ending changes the town. */
+  arc?: number;
+  /** The core loop, item 3 (a holding of your own): what an answer does to the player's holding (systems/holding.ts). */
+  hold?: string;
+  /** The core loop, item 4: the expedition this scene ends is done (systems/expedition.ts). */
+  exped?: boolean;
 }
 /** What paying for a want's next stage costs, in the local coin. */
 export const WANT_PAY = 8;
 export interface DOpt { w: string; eff: Eff; chance?: number; fail?: Eff; next?: string; cmd?: string }
-export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site' | 'climax' | 'tie' | 'home';
+export type Role = 'piece' | 'setback' | 'costly' | 'beat' | 'rival' | 'door' | 'visit' | 'site' | 'climax' | 'tie' | 'home' | 'holding' | 'expedition';
 export interface Deck {
   id: string; role: Role; d?: DestinyId;
   who: 'cast' | 'rival' | 'courted' | 'spouse';
@@ -151,7 +158,7 @@ export const DECKS: Deck[] = [
     // (round 33, consequences that land: the hour's help can go wrong, its chance by the player's craft (`helpChance` in
     // systems/scenes.ts); coin is not a hand, so paying earns less warmth and no favour; holding back lets the rival in)
     a: [{ w: 'help', eff: { turns: 2, want: 1, like: 3, practise: ['craft', 1] }, fail: { turns: 2, like: -1, practise: ['craft', 1] }, next: 'c' }, { w: 'pay', eff: { coin: -WANT_PAY, want: 1, like: 1 } },
-      { w: 'day', eff: { turns: 6, tire: 14, want: 2, like: 6, practise: ['craft', 2] } }, { w: 'later', eff: { like: -1, tire: -8, rivalIn: true } }],
+      { w: 'day', eff: { turns: 6, tire: 14, want: 1, arc: 0.1, like: 6, practise: ['craft', 2] } }, { w: 'later', eff: { like: -1, tire: -8, rivalIn: true } }],
     b: [{ w: 'promise', eff: { like: 2, promise: 'job' } }, { w: 'think', eff: { like: 1 } }],
     // (version 51, phase 3b: the hour's work done, something offered for it: coin, or more of their good will)
     c: [{ w: 'share', eff: { coin: 2 } }, { w: 'gift', eff: { like: 2 } }] } },
@@ -166,6 +173,36 @@ export const DECKS: Deck[] = [
   // the heir's word from then on follows the road they were given
   { id: 'home.heir', role: 'home', who: 'spouse', once: true, beats: { a: [{ w: 'trade', eff: { path: 'trade', spouse: 2 } }, { w: 'court', eff: { path: 'court', spouse: 2 } },
     { w: 'road', eff: { path: 'road', spouse: 1 } }, { w: 'heart', eff: { path: 'heart', spouse: 4 } }] } },
+  // the core loop, item 2 (people with storylines): a want's middle is its turning point and its last stage its crisis,
+  // each a choice of its own that makes the ending likelier or not (the ending can fail: systems/cast.ts `arcResult`)
+  { id: 'arc.turn', role: 'door', who: 'cast', beats: { a: [
+    { w: 'properly', eff: { coin: -12, arc: 0.15, like: 2 } }, { w: 'makedo', eff: { arc: -0.1, want: 1, like: 1 } },
+    { w: 'fetch', eff: { turns: 1, arc: 0.1, like: 2, other: 2 } }] } },
+  { id: 'arc.crisis', role: 'door', who: 'cast', beats: { a: [
+    { w: 'stay', eff: { turns: 3, tire: 12, arc: 0.2, like: 3, practise: ['craft', 1] } }, { w: 'lend', eff: { coin: -12, arc: 0.12, like: 2 } },
+    { w: 'leave', eff: { arc: -0.05, like: -1, tire: -6 } }] } },
+  // the core loop, item 3: a holding's problems, each a scene at the holding with the hand, the one married or a neighbour
+  // (systems/holding.ts: `hold` says what the answer does to the holding; left unanswered, each costs it for a while)
+  { id: 'holding.leak', role: 'holding', who: 'cast', beats: { a: [
+    { w: 'mend', eff: { turns: 2, tire: 8, practise: ['craft', 1], hold: 'fixed', like: 1 } }, { w: 'pay', eff: { coin: -12, hold: 'fixed', like: 1 } },
+    { w: 'leave', eff: { hold: 'leak' } }] } },
+  { id: 'holding.hand', role: 'holding', who: 'cast', beats: { a: [
+    { w: 'raise', eff: { like: 4, hold: 'raise' } }, { w: 'talk', chance: 0.5, eff: { turns: 1, like: 2, hold: 'talked' }, fail: { turns: 1, like: -2, hold: 'refuse' } },
+    { w: 'refuse', eff: { like: -4, hold: 'refuse' } }] } },
+  { id: 'holding.rival', role: 'holding', who: 'cast', beats: { a: [
+    { w: 'cut', eff: { hold: 'cut', like: 1 } }, { w: 'firm', eff: { hold: 'hold', rival: 1 } },
+    { w: 'outdo', eff: { coin: -12, practise: ['trade', 2], turns: 2, hold: 'outdo', rival: -2 } }] } },
+  { id: 'holding.thief', role: 'holding', who: 'cast', beats: { a: [
+    { w: 'watch', chance: 0.6, eff: { turns: 3, tire: 14, hold: 'caught', like: 2 }, fail: { turns: 3, tire: 14, hold: 'lost' } },
+    { w: 'lock', eff: { coin: -12, hold: 'lock' } }, { w: 'shrug', eff: { hold: 'lost' } }] } },
+  // the core loop, item 4: an expedition's end, in the town past the home country it went to (played with the one who sent
+  // the player, who is told of it back home: the aftermath is seen in a town of the home country)
+  { id: 'expedition.lost', role: 'expedition', who: 'cast', elsewhere: true, beats: { a: [
+    { w: 'search', chance: 0.7, eff: { turns: 3, tire: 10, like: 6, deed: 'kindness', exped: true }, fail: { turns: 3, tire: 10, like: 1, exped: true } },
+    { w: 'word', eff: { turns: 1, like: 3, exped: true } }, { w: 'home', eff: { like: -2, exped: true } }] } },
+  { id: 'expedition.market', role: 'expedition', who: 'cast', elsewhere: true, beats: { a: [
+    { w: 'buy', eff: { coin: -12, later: 24, exped: true } }, { w: 'trade', eff: { practise: ['trade', 2], coin: 4, turns: 2, exped: true } },
+    { w: 'learn', eff: { learn: true, like: 2, exped: true } }] } },
   { id: 'beat.any.favour', role: 'beat', who: 'cast', beats: { a: [{ w: 'carry', eff: { carry: true, like: 1 } }, { w: 'refuse', eff: { like: -1 } }] } },
   // (toward a 10, second plan, item 6: the year's own setups, played once a town in their season, and two for any time)
   { id: 'beat.any.harvest', role: 'beat', who: 'cast', season: ['autumn'], beats: { a: [{ w: 'reap', eff: { turns: 4, tire: 12, like: 4, coin: 3 } }, { w: 'buy', eff: { coin: -5, like: 2, want: 1 } }, { w: 'pass', eff: { like: -1 } }] } },

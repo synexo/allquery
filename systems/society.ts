@@ -229,13 +229,18 @@ export const HIRE_V = 36;
 export const HIRED_V = 49;
 /** Would this person give the player a day's work now: a trade by the day, at work, not set against them, and the
  * player not too tired for it. The same test the offer to work here makes. */
-function wouldHire(c: GameContext, a: Actor): boolean {
+export function wouldHire(c: GameContext, a: Actor): boolean {
   const J = a.person ? c.registry.all<JobDef>('jobs').find((j) => j.people.includes(a.person!)) : undefined;
   return !!J && whereabouts(c.registry, a.person!, c.phase()) === 'work' && opinion(c, a.id) > -25 && ensureLife(c).fatigue + J.fatigue <= NEED_MAX;
 }
 
+/** Version 51: no employer is pointed to while the one here would hire (`hireWay`). */
+export const HERE_HIRES_V = 51;
 export function hireWay(c: GameContext, not: Actor | null): Line | null {
   if (c.version < WAY_ON_V || c.player.workedOn === today(c)) return null;
+  // (version 51: nobody is pointed to next door while someone here would take the player on: two employers next door to
+  // each other sent a player who had passed over working here back and forth between them)
+  if (c.version >= HERE_HIRES_V && not && wouldHire(c, not)) return null;
   const [x, y, z] = c.pos(), st = z === 0 && c.world.room(x, y, z).settlement ? c.world.places.settlementAt(x, y)?.s : undefined;
   if (!st) return null;
   const jobs = c.registry.all<JobDef>('jobs');

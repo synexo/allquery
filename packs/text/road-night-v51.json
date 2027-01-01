@@ -1,0 +1,15 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "road-night-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Version 51, the core loop: the road between home towns at night.",
+ "entries": [
+  {
+   "id": "walk.home.night",
+   "options": [
+    "You spend part of the night on the road to {place}, and come to it in the dark."
+   ]
+  }
+ ]
+}
