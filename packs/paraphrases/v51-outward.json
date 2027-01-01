@@ -1,0 +1,31 @@
+{
+ "$schema": "../../schemas/paraphrases.schema.json",
+ "pack": "outward-v51",
+ "kind": "paraphrases",
+ "since": 51,
+ "description": "Round 36: paraphrases for heading back up out of the depths, and more for heading on.",
+ "entries": [
+  {
+   "id": "outward",
+   "verb": "outward",
+   "phrases": [
+    "climb back to the surface",
+    "make for daylight again",
+    "climb out of the depths",
+    "get back up to daylight",
+    "up and out of the depths"
+   ]
+  },
+  {
+   "id": "onward-head",
+   "verb": "onward",
+   "phrases": [
+    "head on through",
+    "keep heading on",
+    "head onward from here",
+    "head on ahead",
+    "head on and see what turns up"
+   ]
+  }
+ ]
+}

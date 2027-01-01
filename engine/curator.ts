@@ -36,6 +36,8 @@ export const REAL = 20;
 export const WAY = 30;
 /** An alternative shown this often lately, and never taken, gives way to another (`player.alts`). */
 export const ALT_SHOWN = 3, ALT_WINDOW = 40;
+/** Round 36: `head back` is only ever a second tap. */
+export const FIRST_OUT_V = 51;
 
 /** How the turn's offer was made (engine/next.ts sets it as it decides). */
 /** True while a step is being worked out for pressing on (systems/onward.ts): the step itself is wanted then. */
@@ -73,6 +75,8 @@ export function stake(c: GameContext, o: Offer): number {
   if (USEFUL.has(v)) return 45 + keep;
   if (v === 'wares' || v === 'unload' || v === 'load' || v === 'ride' || v === 'mount') return 40 + keep;
   if (v === 'rest' || v === 'sleep') return (hurt(c) ? 50 : 22) + keep;
+  // (round 36: hurt below ground, the way back up is always worth offering beside pressing on, however often it was shown)
+  if (cmd === 'head back') return 60;
   // (phase 3b: waiting for someone to come comes after a day's work, before a walk away)
   // (check 51d: before a trip away that is pressed too, since two visitors a stay put it off a turn or two at most)
   if (v === 'wait') return (o.about === 'visit' || o.about?.startsWith('visit:')) && c.version >= HERE_V ? 71 : o.keep ? 75 : 10;
@@ -169,7 +173,8 @@ export function curate(c: GameContext, last: Intent | null, out: Line[], mode: M
   // stakes first: filler that spoke last gives way to something worth doing (never inside a decision)
   const top = mainOffers[0]!;
   if (!decision && mode !== 'direct' && mode !== 'hook' && stake(c, top) < REAL) {
-    const best = alternatives().find((o) => stake(c, o) >= WAY && (acceptable(c, o) || others.includes(o)));
+    // (round 36: heading back up is a second choice beside pressing on, never the turn's own offer in its place)
+    const best = alternatives().find((o) => stake(c, o) >= WAY && !(c.version >= FIRST_OUT_V && o.cmd === 'head back') && (acceptable(c, o) || others.includes(o)));
     if (best) {
       const old = main.opts!.filter((x) => x !== best.cmd);
       main.opts = [best.cmd, ...old.slice(0, TAPS - 1)];

@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 224 entries. [All kinds](README.md).
+Kind `verbs`: 225 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -47,6 +47,7 @@ Kind `verbs`: 224 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v51-holding.json` | v51 | 1 | The core loop, item 3: a holding of your own. |
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
+| `packs/grammar/verbs-v51-outward.json` | v51 | 1 | Round 36: head back, the way up and out from below ground in one tap. |
 | `packs/grammar/verbs-v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: aid a realm in trouble, raise a great work, play with a child, take a grown child along. |
 | `packs/grammar/verbs-v51-scenes.json` | v51 | 1 | Version 51, phase 2: choose answers a scene that is playing where you stand. |
 | `packs/grammar/verbs-v51-spine.json` | v51 | 2 | Round 34: rally a town against a threat that grows toward home, and take in those fleeing from it. |
@@ -212,6 +213,7 @@ Kind `verbs`: 224 entries. [All kinds](README.md).
 | [offer](verbs.md#offer) |  | v5 |
 | [onward](verbs.md#onward) |  | v51 |
 | [open](verbs.md#open) |  | v1 |
+| [outward](verbs.md#outward) |  | v51 |
 | [pay](verbs.md#pay) |  | v4 |
 | [petition](verbs.md#petition) |  | v7 |
 | [plan](verbs.md#plan) |  | v51 |
@@ -1886,7 +1888,7 @@ Since v51. Pack **onward-v51** (`packs/grammar/verbs-v51-onward.json`).
 - **args**: none
 - **help**: press on (take the way the game shows, step after step, until there is something to do or see)
 
-**Named by**: [onward (paraphrases)](paraphrases.md#onward)
+**Named by**: [onward (paraphrases)](paraphrases.md#onward), [onward-head (paraphrases)](paraphrases.md#onward-head)
 
 <a id="open"></a>
 
@@ -1899,6 +1901,18 @@ Since v1. Pack **core** (`packs/grammar/verbs.json`).
 - **help**: open \<thing\>
 
 **Named by**: [open (paraphrases)](paraphrases.md#open)
+
+<a id="outward"></a>
+
+### outward
+
+Since v51. Pack **outward-v51** (`packs/grammar/verbs-v51-outward.json`).
+
+- **words**: head back, climb out, make for daylight
+- **args**: none
+- **help**: head back (below ground: the way up, level by level, to daylight)
+
+**Named by**: [outward (paraphrases)](paraphrases.md#outward)
 
 <a id="pay"></a>
 

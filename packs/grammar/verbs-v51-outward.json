@@ -1,0 +1,19 @@
+{
+ "$schema": "../../schemas/verbs.schema.json",
+ "pack": "outward-v51",
+ "kind": "verbs",
+ "since": 51,
+ "description": "Round 36: head back, the way up and out from below ground in one tap.",
+ "entries": [
+  {
+   "id": "outward",
+   "words": [
+    "head back",
+    "climb out",
+    "make for daylight"
+   ],
+   "args": "none",
+   "help": "head back (below ground: the way up, level by level, to daylight)"
+  }
+ ]
+}

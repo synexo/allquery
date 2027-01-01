@@ -2015,6 +2015,17 @@ Read it all before changing anything. When you learn something the next session 
   who it is with; `effHooks` carry an answer's own effects to that system. Use these, not edits to scenes.ts, for a new
   kind of scene a system owns.
 
+## How the world works (generator v51: round 36's slips, fights weighed as they come and a way back up)
+
+- **The first blow** (`FIRST_BLOW_V`, `blowLikely` and `blowMax` in systems/combat.ts): the odds of something that would
+  fall on you and isn't at you yet are of the fight after the blow it would likely strike as you come in, so routes, press
+  on and size-ups keep out of a room where that blow turns the fight. After a dodge, a big move shown that would land full
+  hard enough to leave you a third hurt or worse is dodged again (`answerFor`), never struck into.
+- **Heading back** (`OUT_V`, verb `outward`, `head back`, systems/onward.ts): below ground, the way up level by level to
+  daylight in one tap, stopping as press on does; offered among the other ways on (`outOffer`, a pool hook), never as the
+  turn's own offer. A verb's words that share a word with another verb's paraphrases can push it out of the intent test's
+  top three: add paraphrases for the other verb (a new entry with the same `verb`) rather than change locked ones.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2368,6 +2379,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | The chooser bot: other taps than the first, bored by repeats | `tests/chooser.test.ts` | you change the chooser or the tapper |
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
+| Round 36's slips: the first blow weighed, no strike into a big move badly hurt, heading back up (version 51) | `tests/round36.test.ts` | you change how a fight's odds or its answers are worked out, or what is offered below ground |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

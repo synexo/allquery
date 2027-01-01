@@ -1,0 +1,45 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "outward-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Round 36: heading back up from below ground.",
+ "entries": [
+  {
+   "id": "out.above",
+   "options": [
+    "You are not below ground."
+   ]
+  },
+  {
+   "id": "out.none",
+   "options": [
+    "You can see no way up from here."
+   ]
+  },
+  {
+   "id": "out.daylight",
+   "options": [
+    "You make your way back up and out into the open."
+   ]
+  },
+  {
+   "id": "out.partway",
+   "options": [
+    "You make your way back toward the way up."
+   ]
+  },
+  {
+   "id": "menu.outward",
+   "options": [
+    "the way up and out"
+   ]
+  },
+  {
+   "id": "menu.head",
+   "options": [
+    "the way up and out"
+   ]
+  }
+ ]
+}
