@@ -32,13 +32,17 @@ export const EXPEDITION_V = 51;
 export const EXP_DAYS = 5, EXP_LAPSE = 4;
 /** How far the town an expedition goes to may lie (rooms), and the stops its journey may make on the way. */
 export const EXP_NEAR = 8, EXP_FAR = 40, EXP_STOPS = 2;
+/** Content round, step 2 (Joseph: travel should reach new kinds of place): expeditions come every WIDE_DAYS days, and go
+ * first to a town of a genre not yet met (the genres of towns the player has stood in, `genresMet`), up to WIDE_FAR rooms
+ * out (WIDE_RAD regions searched). */
+export const WIDE_V = 51, WIDE_DAYS = 3, WIDE_FAR = 72, WIDE_RAD = 4;
 const KINDS = ['lost', 'market'] as const;
 type ExpKind = (typeof KINDS)[number];
 interface Exp { id: string; kind: ExpKind; to: { name: string; at: string; town: string }; asker: string; kin: number; day: number; done?: boolean; reached?: number }
 
 const on = (c: GameContext) => c.version >= EXPEDITION_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
-const P = (c: GameContext) => c.player as { expedition?: Exp; expeditions?: number };
+const P = (c: GameContext) => c.player as { expedition?: Exp; expeditions?: number; genresMet?: string[] };
 const raw = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options;
 const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o = raw(c, id); return o ? cap(fill(o[n % o.length]!, f)) : ''; };
 const first = (s: string) => s.split(/[ ,]/)[0]!;
@@ -64,7 +68,13 @@ const words = (c: GameContext, E: Exp) => {
 /** A new expedition, once in EXP_DAYS: a town past the home country, and someone of it with a reason to send you. */
 function post(c: GameContext, C: Circuit): Exp | null {
   const [x, y] = c.pos(), d = today(c);
-  const towns = c.world.places.near(x, y, 2).filter((e) => e.type === 'settlement' && e.d >= EXP_NEAR && e.d <= EXP_FAR && !inHome(c, C, e.x, e.y) && !inCircuit(c, e.x, e.y) && c.world.room(e.x, e.y, 0).exists && !c.calendar.hazardAt(e.x, e.y, 0));
+  const wide = c.version >= WIDE_V;
+  const all = c.world.places.near(x, y, wide ? WIDE_RAD : 2).filter((e) => e.type === 'settlement' && e.d >= EXP_NEAR && e.d <= (wide ? WIDE_FAR : EXP_FAR) && !inHome(c, C, e.x, e.y) && !inCircuit(c, e.x, e.y) && c.world.room(e.x, e.y, 0).exists && !c.calendar.hazardAt(e.x, e.y, 0));
+  // (content round, step 2: a town of a genre not yet met comes first, further out if need be; with none, one within the
+  // old reach as before)
+  const met = new Set(P(c).genresMet ?? []);
+  const fresh = wide ? all.filter((e) => { const g = townOf(c, e.x, e.y)?.genre; return !!g && !met.has(g); }) : [];
+  const towns = fresh.length ? fresh : all.filter((e) => e.d <= EXP_FAR);
   if (!towns.length) return null;
   const sp = (c.player as { household?: { spouse?: { actor: string } } }).household?.spouse?.actor;
   const askers = C.cast.filter((id) => id !== C.rival && id !== sp && castTown(c, C, id) && actorAt(c, id));
@@ -84,8 +94,10 @@ function tick(c: GameContext): Line[] {
   const p = P(c), E = p.expedition, d = today(c), [x, y] = c.pos();
   // arriving in the town an expedition went to is noted
   if (E && !E.done && E.reached === undefined && townOf(c, x, y)?.id === E.to.town) E.reached = c.player.turn ?? 0;
+  // (the genres of towns stood in, so the next expedition can go somewhere new)
+  if (c.version >= WIDE_V) { const g = townOf(c, x, y)?.genre; const m = (p.genresMet ??= []); if (g && !m.includes(g)) m.push(g); }
   if (E && !E.done && d - E.day <= EXP_LAPSE) return [];
-  if (E && d - E.day < EXP_DAYS) return [];
+  if (E && d - E.day < (c.version >= WIDE_V ? WIDE_DAYS : EXP_DAYS)) return [];
   // (posted only in a town of the home country, where someone could ask)
   if (!inHome(c, C, x, y)) return [];
   const N = post(c, C);

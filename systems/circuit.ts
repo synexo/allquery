@@ -48,6 +48,8 @@ export const EXPEDITION_AFTER = 300, EXPEDITION_GAP = 400;
  * road to one of the home country joins it, a little further out each time (GROW_STEP rooms), with GROW_CAST of its people
  * among the cast. */
 export const GROW_V = 51, GROW_TURNS = 600, GROW_MAX = 6, GROW_STEP = 6, GROW_CAST = 3;
+/** Content round, step 2: the home country grows first toward a town of a genre it doesn't have. */
+export const NEW_GENRE_V = 51;
 
 export interface CircuitTown { id: string; name: string; x: number; y: number; /** Fun across 5,000 turns: the turn it joined, for a town that joined later. */ grown?: number }
 export interface Circuit {
@@ -355,6 +357,13 @@ function grow(c: GameContext, C: Circuit): Line[] {
   const P = c.world.places, home = C.towns[0]!, reach = CIRCUIT_REACH + GROW_STEP * (n + 1);
   const joined = C.towns.map((w) => P.settlementAt(w.x, w.y)?.s).filter((w): w is NonNullable<typeof w> => !!w);
   const near = P.near(home.x, home.y, 3).filter((e) => e.type === 'settlement' && e.d > 0 && e.d <= reach).sort((a, b) => a.d - b.d);
+  // (content round, step 2: a town of a genre the home country doesn't have yet comes first, so the home country grows
+  // into new kinds of place: a 5,000-turn run walked 42 regions and met 4 of the 15 genres)
+  if (c.version >= NEW_GENRE_V) {
+    const has = new Set(joined.map((j) => j.genre));
+    const fresh = (e: { x: number; y: number }) => { const g = P.settlementAt(e.x, e.y)?.s.genre; return g && !has.has(g) ? 0 : 1; };
+    near.sort((a, b) => fresh(a) - fresh(b) || a.d - b.d);
+  }
   for (const e of near) {
     if (C.towns.some((w) => w.x === e.x && w.y === e.y)) continue;
     const s = P.settlementAt(e.x, e.y)?.s;
