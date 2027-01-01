@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 2220 entries. [All kinds](README.md).
+Kind `phrases`: 2221 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -117,6 +117,7 @@ Kind `phrases`: 2220 entries. [All kinds](README.md).
 | `packs/text/revive-v42.json` | v42 | 1 | Version 42: a walk that ends in death says only that it set out ({place} is where it was going); the rest is the death and where you wake. |
 | `packs/text/ride-v48.json` | v48 | 1 | Version 48 (\#169): on mounting, the place it could take you first ({place}: where the game is showing the way, else the nearest place it can ride to; {cmd}: the travel). |
 | `packs/text/ringed-v50.json` | v50 | 2 | Version 50 (\#307): a trouble below whose way in lies in a hazard ({who} what the way leads to, as "Hohall's trouble"), and the way up out of a level ringed by warnings. |
+| `packs/text/road-night-v51.json` | v51 | 1 | Version 51, the core loop: the road between home towns at night. |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
 | `packs/text/round34-v51.json` | v51 | 3 | Version 51, round 34: cornered below between things that would likely win, the lesser danger is taken once mended. |
@@ -2326,6 +2327,7 @@ Kind `phrases`: 2220 entries. [All kinds](README.md).
 | [walk.home.afternoon](phrases.md#walk-home-afternoon) |  | v51 |
 | [walk.home.evening](phrases.md#walk-home-evening) |  | v51 |
 | [walk.home.morning](phrases.md#walk-home-morning) |  | v51 |
+| [walk.home.night](phrases.md#walk-home-night) |  | v51 |
 | [walk.journey](phrases.md#walk-journey) |  | v47 |
 | [walk.journey.there](phrases.md#walk-journey-there) |  | v47 |
 | [walk.meet](phrases.md#walk-meet) |  | v47 |
@@ -19610,6 +19612,14 @@ Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
 Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
 
 - **options**: You spend the morning on the road to {place}, and come to it.
+
+<a id="walk-home-night"></a>
+
+### walk.home.night
+
+Since v51. Pack **road-night-v51** (`packs/text/road-night-v51.json`).
+
+- **options**: You spend part of the night on the road to {place}, and come to it in the dark.
 
 <a id="walk-journey"></a>
 

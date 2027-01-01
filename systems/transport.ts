@@ -790,8 +790,8 @@ export const HOME_ROAD_V = 51;
 export const homeRoadHooks: ((c: GameContext, x0: number, y0: number, tx: number, ty: number) => boolean)[] = [];
 export const tripStopHooks: ((c: GameContext, at: string) => number)[] = [];
 function partOfDay(c: GameContext): string {
-  const h = Math.floor(worldMinutes(c.clock.now()) / 60) % 24;
-  return h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  const h = Math.floor(worldMinutes(c.clock.now()) / 60) % 24, ph = c.phase();
+  return ph === 'night' ? 'night' : ph === 'dusk' ? 'evening' : h < 12 ? 'morning' : 'afternoon';
 }
 /** Version 51 (phase 3 of the tap curator): a trip of TRIP_MIN rooms or more stops at most once for an encounter drawn
  * from what lies on its way, once TRIP_AT rooms are behind it; a journey that keeps ending at the same place, three times

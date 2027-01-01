@@ -767,6 +767,8 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
   return null;
 }
 
+/** Version 51: at home at night the spouse's want doesn't send the player out to its next door. */
+export const HOME_NIGHT_V = 51;
 /** Version 51: the minutes someone takes to walk from where they live to the player (ROOM_MINUTES a room, as a job's way). */
 function tripMin(c: GameContext, id: string): number {
   const [ax, ay] = roomOf(id).split(',').map(Number) as [number, number], [x, y] = c.pos();
@@ -1339,6 +1341,8 @@ nextHooks.unshift((c) => {
   if (!sp || !w || w.done !== undefined || wantWaits(c, w)) return null;
   const wp = wantPlace(c, w, sp);
   if (!wp || wp.at === c.key()) return null;
+  // (the core loop's check: at home at night, the night is for home, not for the want's next door)
+  if (c.version >= HOME_NIGHT_V && c.phase() === 'night' && c.key() === sp.at) return null;
   const a = actorAt(c, wp.who);
   const name = w.step === 1 ? 'the square of home' : a ? firstName(a.name) + "'s door" : '';
   if (!name) return null;
