@@ -130,13 +130,13 @@ describe('version 44: a trade you can follow, and a destiny that ends well', () 
       game.player.pos = [cells[0]![0], cells[0]![1], 0];
       const b = c.player.body!;
       b.fatigue = 91 - (jobAt(cells[0]!).fatigue as number); b.thirst = 0; b.hunger = 0;
-      const away = hireWay(c, c.actorHere())?.opts?.[0];
-      if (!away) continue;
       // the employer here would refuse (too tiring), and the next one is no less tiring: no way offered there and back
       expect(toEmployer(c)).toBeNull();
-      // rested, the way to the next employer is offered as before
+      // rested, from version 51 the one here would take the player on, so nobody is pointed to next door either
+      // (two employers next door to each other sent a tapper back and forth between them)
       b.fatigue = 0;
-      expect(toEmployer(c)?.cmd).toBe(away);
+      expect(hireWay(c, c.actorHere())).toBeNull();
+      expect(toEmployer(c)).toBeNull();
       return;
     }
     throw new Error('no town with two employers at work');
