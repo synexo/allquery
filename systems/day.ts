@@ -50,8 +50,8 @@ export const LATELY = 400;
 /** How far a sight past the home country may lie (regions, as a stroll looks). */
 export const OUT_RAD = 2;
 
-export type PlanKind = 'help' | 'work' | 'visit' | 'home' | 'explore' | 'delve';
-interface Plan { kind: PlanKind; label: string; cmd: string; to: string; at: string; town?: string }
+export type PlanKind = 'help' | 'work' | 'visit' | 'home' | 'explore' | 'delve' | 'holding' | 'expedition';
+export interface Plan { kind: PlanKind; label: string; cmd: string; to: string; at: string; town?: string }
 interface DayState { day: number; half: 0 | 1 | 2; doneTurn?: number; got?: string[]; missed?: string; plans: Plan[]; pick?: number; reached?: number; done?: boolean; lapsed?: boolean; press?: number; pressTurn?: number; evening?: boolean; card?: number }
 interface Kept { kind: PlanKind; at: string; day: number; done: boolean }
 
@@ -121,8 +121,13 @@ function candidates(c: GameContext, C: Circuit): Plan[] {
     out.push({ kind: 'explore', label: phrase(c, 'day.plan.explore', { place: e.name, what: use.what }), to: e.name, at: e.x + ',' + e.y + ',0', cmd: 'travel to ' + e.name.toLowerCase() });
     break;
   }
+  // (the core loop, items 3 and 4: a day on the player's holding, an expedition out past the home country)
+  for (const h of dayHooks) { const p = h(c); if (p && p.town !== here) out.push(p); }
   return out;
 }
+/** The core loop, items 3 and 4: a plan another system offers for the day (it needs `day.plan.<kind>`, `day.here.<kind>`
+ * and `day.done.<kind>` phrases). A hook must only read. */
+export const dayHooks: ((c: GameContext) => Plan | null)[] = [];
 
 /** The novelty budget: plans of a kind picked lately, and places stood in lately, come later; with home stale, the way out first. */
 export function ordered<T extends { kind: string; at: string }>(c: GameContext, ps: T[]): T[] {

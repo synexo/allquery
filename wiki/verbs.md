@@ -2,7 +2,7 @@
 
 # Verbs
 
-Kind `verbs`: 223 entries. [All kinds](README.md).
+Kind `verbs`: 224 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -44,6 +44,7 @@ Kind `verbs`: 223 entries. [All kinds](README.md).
 | `packs/grammar/verbs-v51-field.json` | v51 | 1 | Version 51 (\#432): practise your trade out in the country, once a day in each region. |
 | `packs/grammar/verbs-v51-fund.json` | v51 | 1 | Fun across 5,000 turns, change 4: pay for the work of someone of the home country who is here. |
 | `packs/grammar/verbs-v51-ground.json` | v51 | 1 | Version 51 (\#432): back off from a fight while the creature circles or is left open, without a free blow. |
+| `packs/grammar/verbs-v51-holding.json` | v51 | 1 | The core loop, item 3: a holding of your own. |
 | `packs/grammar/verbs-v51-meet.json` | v51 | 1 | Version 51, phase 3 of the tap curator: call on someone nearby walks to them and has a word with them, in one go. |
 | `packs/grammar/verbs-v51-onward.json` | v51 | 1 | Version 51, phase 2 of the tap curator: press on takes the steps the game would offer, one after another, until there is something to do. |
 | `packs/grammar/verbs-v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: aid a realm in trouble, raise a great work, play with a child, take a grown child along. |
@@ -174,6 +175,7 @@ Kind `verbs`: 223 entries. [All kinds](README.md).
 | [hints](verbs.md#hints) |  | v2 |
 | [hire](verbs.md#hire) |  | v5 |
 | [history](verbs.md#history) |  | v4 |
+| [holding](verbs.md#holding) |  | v51 |
 | [holidays](verbs.md#holidays) |  | v5 |
 | [home](verbs.md#home) |  | v4 |
 | [homerules](verbs.md#homerules) |  | v5 |
@@ -1453,6 +1455,18 @@ Since v4. Pack **core** (`packs/grammar/verbs-v4.json`).
 - **help**: history
 
 **Named by**: [history (paraphrases)](paraphrases.md#history)
+
+<a id="holding"></a>
+
+### holding
+
+Since v51. Pack **holding-v51** (`packs/grammar/verbs-v51-holding.json`).
+
+- **words**: holding, my holding, start a holding, start holding, improve holding, improve my holding, build up holding, expand holding, grow holding
+- **args**: text
+- **help**: holding (how your holding stands); start a holding, improve holding (standing at your house, or at home once married, in a town of your home country)
+
+**Named by**: [holding (paraphrases)](paraphrases.md#holding)
 
 <a id="holidays"></a>
 

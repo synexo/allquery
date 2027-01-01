@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/paraphrases.schema.json",
+  "pack": "holding-v51",
+  "kind": "paraphrases",
+  "since": 51,
+  "description": "The core loop, item 3: paraphrases for a holding of your own.",
+  "entries": [
+    {
+      "id": "holding",
+      "verb": "holding",
+      "phrases": [
+        "how is my holding doing",
+        "set up a holding behind the house",
+        "put money into my holding",
+        "make the holding bigger",
+        "what does my holding bring in"
+      ]
+    }
+  ]
+}

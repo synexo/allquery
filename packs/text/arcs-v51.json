@@ -1,0 +1,562 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "arcs-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Version 51, the core loop, item 2: people with storylines (a want's turning point, its crisis, and an ending that can fail).",
+ "entries": [
+  {
+   "id": "arc.thing.mill",
+   "options": [
+    "the mill"
+   ]
+  },
+  {
+   "id": "arc.turn.mill",
+   "options": [
+    "{who} can line the mill race with dressed stone, which costs, or make do with timber, which {rival} swears will hold a year or two."
+   ]
+  },
+  {
+   "id": "arc.crisis.mill",
+   "options": [
+    "The day the mill is to turn, the wheel jams on its first turn, and {who} is waist deep in the race trying to free it."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.mill",
+   "options": [
+    "{who}'s mill never turned: the wheel cracked on its first day, and the town still sends its grain away."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.mill",
+   "options": [
+    "The mill {who} tried to get turning stands idle by its race."
+   ]
+  },
+  {
+   "id": "arc.thing.roof",
+   "options": [
+    "the new roof"
+   ]
+  },
+  {
+   "id": "arc.turn.roof",
+   "options": [
+    "{who} can have proper slate brought from the quarry, which costs, or thatch with reeds from the river, which leak in time."
+   ]
+  },
+  {
+   "id": "arc.crisis.roof",
+   "options": [
+    "A storm is coming over the hills, and {who}'s roof is still open along one side."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.roof",
+   "options": [
+    "{who}'s new roof let the storm in, and they are back under a tarpaulin."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.roof",
+   "options": [
+    "A tarpaulin flaps on {who}'s roof."
+   ]
+  },
+  {
+   "id": "arc.thing.boat",
+   "options": [
+    "the boat"
+   ]
+  },
+  {
+   "id": "arc.turn.boat",
+   "options": [
+    "{who} can buy seasoned oak for the keel, which costs, or use the green timber on hand, which may warp."
+   ]
+  },
+  {
+   "id": "arc.crisis.boat",
+   "options": [
+    "The new boat is ready to launch, but a seam in the keel has sprung, and {who} is caulking it by lamplight."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.boat",
+   "options": [
+    "{who}'s boat sprang its seams at the launching, and lies half sunk by the shore."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.boat",
+   "options": [
+    "The wreck of {who}'s boat lies half in the water."
+   ]
+  },
+  {
+   "id": "arc.thing.orchard",
+   "options": [
+    "the orchard"
+   ]
+  },
+  {
+   "id": "arc.turn.orchard",
+   "options": [
+    "{who} can buy good young trees from a nursery, which costs, or take cuttings from the old ones, which may not take."
+   ]
+  },
+  {
+   "id": "arc.crisis.orchard",
+   "options": [
+    "A late frost is coming, and {who}'s young trees won't live through it uncovered."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.orchard",
+   "options": [
+    "{who}'s young trees died in the frost, every one."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.orchard",
+   "options": [
+    "Dead saplings stand in rows where {who} planted an orchard."
+   ]
+  },
+  {
+   "id": "arc.thing.school",
+   "options": [
+    "the school"
+   ]
+  },
+  {
+   "id": "arc.turn.school",
+   "options": [
+    "{who} can buy slates and books for the children, which costs, or teach from whatever is at hand and hope the children stay."
+   ]
+  },
+  {
+   "id": "arc.crisis.school",
+   "options": [
+    "The school is to open tomorrow, and half the parents in {town} say they need their children in the fields instead."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.school",
+   "options": [
+    "{who}'s school closed within a month, and the children went back to the fields."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.school",
+   "options": [
+    "The school {who} opened stands shuttered."
+   ]
+  },
+  {
+   "id": "arc.thing.debt",
+   "options": [
+    "the debt"
+   ]
+  },
+  {
+   "id": "arc.turn.debt",
+   "options": [
+    "{who} can pay the lender off with a fair loan from the temple, which costs, or hold the lender off with promises a while longer."
+   ]
+  },
+  {
+   "id": "arc.crisis.debt",
+   "options": [
+    "The lender has come to {town} a day early, and {who} is a little short."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.debt",
+   "options": [
+    "{who} couldn't pay in the end, and the lender took their best field."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.debt",
+   "options": [
+    "A stranger's cattle graze what was {who}'s best field."
+   ]
+  },
+  {
+   "id": "arc.thing.shop",
+   "options": [
+    "the shop"
+   ]
+  },
+  {
+   "id": "arc.turn.shop",
+   "options": [
+    "{who} can fit the shop out properly with shelves and a counter, which costs, or open with trestles and see how trade goes."
+   ]
+  },
+  {
+   "id": "arc.crisis.shop",
+   "options": [
+    "{who}'s shop opens today, and the first cart of stock hasn't come."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.shop",
+   "options": [
+    "{who}'s shop put its shutters up for good before the season was out."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.shop",
+   "options": [
+    "{who}'s shop has boards across its windows."
+   ]
+  },
+  {
+   "id": "arc.thing.match",
+   "options": [
+    "the match"
+   ]
+  },
+  {
+   "id": "arc.turn.match",
+   "options": [
+    "{who} can give the young couple a proper wedding, which costs, or have a quiet one and hope neither family takes offence."
+   ]
+  },
+  {
+   "id": "arc.crisis.match",
+   "options": [
+    "On the morning of the wedding, the two families are arguing over the dowry in the street."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.match",
+   "options": [
+    "{who}'s match fell through, and the two families no longer speak."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.match",
+   "options": [
+    "{who}'s family crosses the street rather than pass the other house."
+   ]
+  },
+  {
+   "id": "arc.thing.well",
+   "options": [
+    "the new well"
+   ]
+  },
+  {
+   "id": "arc.turn.well",
+   "options": [
+    "{who} can line the new well with cut stone, which costs, or leave it bare and hope the clay holds."
+   ]
+  },
+  {
+   "id": "arc.crisis.well",
+   "options": [
+    "The new well has filled, but the water is cloudy, and {who} is afraid it will sour like the old one."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.well",
+   "options": [
+    "{who}'s new well soured like the old one, and the street carries water from the river again."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.well",
+   "options": [
+    "A sour well stands capped with boards by {who}'s door."
+   ]
+  },
+  {
+   "id": "arc.thing.forge",
+   "options": [
+    "the forge"
+   ]
+  },
+  {
+   "id": "arc.turn.forge",
+   "options": [
+    "{who} can buy a true anvil, which costs, or make do with a block of scrap iron that may crack."
+   ]
+  },
+  {
+   "id": "arc.crisis.forge",
+   "options": [
+    "{who}'s first big order is due at dusk, and the forge fire keeps dying."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.forge",
+   "options": [
+    "{who}'s anvil cracked, and the forge stands cold."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.forge",
+   "options": [
+    "{who}'s forge is cold, the cracked anvil left outside."
+   ]
+  },
+  {
+   "id": "arc.thing.feast",
+   "options": [
+    "the feast"
+   ]
+  },
+  {
+   "id": "arc.turn.feast",
+   "options": [
+    "{who} can buy enough for everyone, which costs, or stretch what there is and hope nobody notices."
+   ]
+  },
+  {
+   "id": "arc.crisis.feast",
+   "options": [
+    "The feast is tonight, and half the meat has gone off in the heat."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.feast",
+   "options": [
+    "{who}'s feast went wrong: half the town went home hungry, and the other half went home ill."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.feast",
+   "options": [
+    "People still make faces when {who}'s feast comes up."
+   ]
+  },
+  {
+   "id": "arc.thing.herd",
+   "options": [
+    "the herd"
+   ]
+  },
+  {
+   "id": "arc.turn.herd",
+   "options": [
+    "{who} can buy hay for the winter now, which costs, or trust to grazing and a mild season."
+   ]
+  },
+  {
+   "id": "arc.crisis.herd",
+   "options": [
+    "{who}'s first calf is coming tonight, and it's coming the wrong way round."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.herd",
+   "options": [
+    "{who} lost the calf and a heifer, and sold the other to cover it."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.herd",
+   "options": [
+    "{who}'s new fence stands around an empty field."
+   ]
+  },
+  {
+   "id": "arc.thing.healer",
+   "options": [
+    "the healer's room"
+   ]
+  },
+  {
+   "id": "arc.turn.healer",
+   "options": [
+    "{who} can pay the healer's way here up front, which costs, or promise payment once the healer has settled in."
+   ]
+  },
+  {
+   "id": "arc.crisis.healer",
+   "options": [
+    "The healer's cart has broken an axle on the road a mile out of {town}, and it will be dark soon."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.healer",
+   "options": [
+    "The healer {who} sent for never came, and the room stands empty."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.healer",
+   "options": [
+    "The room {who} made ready for a healer stands empty."
+   ]
+  },
+  {
+   "id": "arc.thing.bounds",
+   "options": [
+    "the bounds"
+   ]
+  },
+  {
+   "id": "arc.turn.bounds",
+   "options": [
+    "{who} can have a clerk write the bounds down properly, which costs, or trust to both families' memories."
+   ]
+  },
+  {
+   "id": "arc.crisis.bounds",
+   "options": [
+    "On the day the bounds are to be walked, the neighbour has turned up with a cousin and a temper."
+   ]
+  },
+  {
+   "id": "cast.arc.lost.bounds",
+   "options": [
+    "{who}'s quarrel over the bounds ended in blows, and it's worse than before."
+   ]
+  },
+  {
+   "id": "cast.mark.lost.bounds",
+   "options": [
+    "A wall now runs between {who}'s field and the neighbour's."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.a.ask",
+   "options": [
+    "You could urge {who} to do it properly and put {price} toward it (choose properly), tell them to make do (choose makedo), or go and fetch {other}, who knows this kind of work (choose fetch)."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.a.properly",
+   "options": [
+    "You put {price} toward {thing} and talk {who} into doing it right. It will take longer, but it will last.",
+    "{who} takes your coin with a long look, and sends for the good stuff."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.a.makedo",
+   "options": [
+    "You tell {who} to make do, and the work goes ahead faster. Neither of you mentions the weak spot.",
+    "{who} shrugs and makes do. It goes up quickly, and you both try not to look at the corner they cut."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.a.fetch",
+   "options": [
+    "You go and find {other}, who knows this kind of work, and bring them round. Between the three of you, {thing} looks a good deal likelier.",
+    "{other} comes back with you, grumbling, and sets to work beside {who} as if they had never been asked."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.ask",
+   "options": [
+    "As things stand, it looks {odds}. You could stay and see it through with {who} (choose stay), lend {price} for what they need (choose lend), or leave them to it (choose leave)."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.stay",
+   "options": [
+    "You roll up your sleeves and stay with {who} until it's done, whatever it takes. It takes most of the day.",
+    "You stay. By the end of it you are both filthy and tired, and {who} can't stop thanking you."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.lend",
+   "options": [
+    "You lend {who} {price} for what they need, and leave them with a fighting chance.",
+    "You press {price} into {who}'s hand. It buys what the day needs, if not the hands."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.a.leave",
+   "options": [
+    "You tell {who} you can't stay. They nod, and turn back to it alone.",
+    "You leave {who} to it. Looking back from the corner, you see them still at it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.after.properly",
+   "options": [
+    "{who} says the good stuff you paid for is in {thing} now, and it shows."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.after.makedo",
+   "options": [
+    "{who} says {thing} is coming on fast, and knocks on wood as they say it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.after.fetch",
+   "options": [
+    "{who} and {other} have been working together since you brought them round."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.after.stay",
+   "options": [
+    "{who} still talks about the day you stayed."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.after.lend",
+   "options": [
+    "{who} says your coin kept {thing} going when nothing else would."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.after.leave",
+   "options": [
+    "{who} nods to you, a little coolly."
+   ]
+  },
+  {
+   "id": "arc.odds.good",
+   "options": [
+    "likely to hold"
+   ]
+  },
+  {
+   "id": "arc.odds.even",
+   "options": [
+    "as though it could go either way"
+   ]
+  },
+  {
+   "id": "arc.odds.poor",
+   "options": [
+    "as though it could easily come to nothing"
+   ]
+  },
+  {
+   "id": "cast.arc.you.won",
+   "options": [
+    "People say your part in it made the difference.",
+    "{who} makes sure everyone knows you had a hand in it."
+   ]
+  },
+  {
+   "id": "cast.arc.you.lost",
+   "options": [
+    "{who} doesn't blame you. You did what you could."
+   ]
+  },
+  {
+   "id": "cast.arc.after.won",
+   "options": [
+    "{who} is full of plans after seeing {last} through."
+   ]
+  },
+  {
+   "id": "cast.arc.after.lost",
+   "options": [
+    "{who} is trying again at something new, since {last} came to nothing."
+   ]
+  }
+ ]
+}

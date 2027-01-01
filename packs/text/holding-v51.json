@@ -1,0 +1,538 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "holding-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Version 51, the core loop, item 3: a holding of your own (its steps, its income, its problems).",
+ "entries": [
+  {
+   "id": "holding.level.1",
+   "options": [
+    "a garden and a shed"
+   ]
+  },
+  {
+   "id": "holding.level.2",
+   "options": [
+    "a workshop"
+   ]
+  },
+  {
+   "id": "holding.level.3",
+   "options": [
+    "a stall in the square"
+   ]
+  },
+  {
+   "id": "holding.built.1",
+   "options": [
+    "You pay {price} and mark out a garden behind the house in {town}, with a shed at the end of it. It will bring in a little each day."
+   ]
+  },
+  {
+   "id": "holding.built.2",
+   "options": [
+    "You pay {price}, and the shed in {town} becomes a workshop, with a bench, tools and a door that locks."
+   ]
+  },
+  {
+   "id": "holding.built.3",
+   "options": [
+    "You pay {price} for a stall in the square of {town}, and what the workshop makes is sold there now."
+   ]
+  },
+  {
+   "id": "holding.journal.1",
+   "options": [
+    "Started a holding in {town}: a garden and a shed."
+   ]
+  },
+  {
+   "id": "holding.journal.2",
+   "options": [
+    "Built a workshop on my holding in {town}."
+   ]
+  },
+  {
+   "id": "holding.journal.3",
+   "options": [
+    "Took a stall in the square of {town} for my holding."
+   ]
+  },
+  {
+   "id": "holding.hired",
+   "options": [
+    "{who} agrees to work your holding in {town} for a wage."
+   ]
+  },
+  {
+   "id": "holding.quit",
+   "options": [
+    "{who} has left your holding in {town}, tired of how things were."
+   ]
+  },
+  {
+   "id": "holding.income",
+   "options": [
+    "Your holding brought in {coin} over {days} while you were away.",
+    "You take what the holding made over {days}: {coin}."
+   ]
+  },
+  {
+   "id": "holding.nothing",
+   "options": [
+    "Your holding brought in nothing while you were away; the wage and the trouble ate it all."
+   ]
+  },
+  {
+   "id": "holding.here.1",
+   "options": [
+    "Behind the house is your garden, with the shed at the end of it."
+   ]
+  },
+  {
+   "id": "holding.here.2",
+   "options": [
+    "Behind the house is your holding: the garden, and the workshop where the shed was."
+   ]
+  },
+  {
+   "id": "holding.here.2.hand",
+   "options": [
+    "Behind the house is your holding, and {who} is at the bench in the workshop."
+   ]
+  },
+  {
+   "id": "holding.here.3",
+   "options": [
+    "Behind the house is your holding, and what it makes goes to your stall in the square."
+   ]
+  },
+  {
+   "id": "holding.here.3.hand",
+   "options": [
+    "Behind the house is your holding; {who} is in the workshop, and what it makes goes to your stall in the square."
+   ]
+  },
+  {
+   "id": "holding.here.1.hand",
+   "options": [
+    "Behind the house is your garden, with the shed at the end of it."
+   ]
+  },
+  {
+   "id": "holding.family",
+   "options": [
+    "{spouse} has a row of beans in the garden."
+   ]
+  },
+  {
+   "id": "holding.family.kids",
+   "options": [
+    "The children have worn a path between the house and the shed."
+   ]
+  },
+  {
+   "id": "holding.none",
+   "options": [
+    "You have no holding. You could start one at a house of yours in your home country, or at home once married."
+   ]
+  },
+  {
+   "id": "holding.none.base",
+   "options": [
+    "You have no holding yet. You could start one at your home in {town} for {price} (start a holding, standing there)."
+   ]
+  },
+  {
+   "id": "holding.status",
+   "options": [
+    "Your holding in {town} is {what}, and brings in {coin} a day as things stand."
+   ]
+  },
+  {
+   "id": "holding.status.hand",
+   "options": [
+    "{who} works it for you."
+   ]
+  },
+  {
+   "id": "holding.status.problem.leak",
+   "options": [
+    "The roof is leaking."
+   ]
+  },
+  {
+   "id": "holding.status.problem.hand",
+   "options": [
+    "{who} wants a word about the wage."
+   ]
+  },
+  {
+   "id": "holding.status.problem.rival",
+   "options": [
+    "The rival is undercutting you."
+   ]
+  },
+  {
+   "id": "holding.status.problem.thief",
+   "options": [
+    "Things have been going missing."
+   ]
+  },
+  {
+   "id": "holding.status.next",
+   "options": [
+    "Next would be {next}, for {price}."
+   ]
+  },
+  {
+   "id": "holding.there",
+   "options": [
+    "You would have to be at your home in {town} to do that."
+   ]
+  },
+  {
+   "id": "holding.full",
+   "options": [
+    "Your holding in {town} is as big as it can be."
+   ]
+  },
+  {
+   "id": "holding.poor",
+   "options": [
+    "{what} would cost {price}, and you don't have it."
+   ]
+  },
+  {
+   "id": "holding.offer.start",
+   "options": [
+    "You could start a holding here: {what} behind the house, for {price}, bringing in {coin} a day. You could try: start a holding."
+   ]
+  },
+  {
+   "id": "holding.offer.grow",
+   "options": [
+    "Your holding could grow into {what}, for {price}, bringing in {coin} a day. You could try: improve holding."
+   ]
+  },
+  {
+   "id": "holding.word.leak",
+   "options": [
+    "Word comes from {town}: the roof of your holding is leaking."
+   ]
+  },
+  {
+   "id": "holding.word.hand",
+   "options": [
+    "Word comes from {town}: {who} wants a word with you about the wage."
+   ]
+  },
+  {
+   "id": "holding.word.rival",
+   "options": [
+    "Word comes from {town}: the rival has started undercutting your stall."
+   ]
+  },
+  {
+   "id": "holding.word.thief",
+   "options": [
+    "Word comes from {town}: things have been going missing from your holding at night."
+   ]
+  },
+  {
+   "id": "holding.lapse.leak",
+   "options": [
+    "Nobody saw to the leak at your holding in {town}, and the rain has spoiled some of the stock."
+   ]
+  },
+  {
+   "id": "holding.lapse.hand",
+   "options": [
+    "Nobody answered your hand in {town} about the wage, and it rankles."
+   ]
+  },
+  {
+   "id": "holding.lapse.rival",
+   "options": [
+    "With nobody to answer the rival, your stall in {town} lost custom."
+   ]
+  },
+  {
+   "id": "holding.lapse.thief",
+   "options": [
+    "More went missing from your holding in {town} before anyone did anything."
+   ]
+  },
+  {
+   "id": "holding.why.leak",
+   "options": [
+    "the roof is leaking"
+   ]
+  },
+  {
+   "id": "holding.why.hand",
+   "options": [
+    "your hand wants a word"
+   ]
+  },
+  {
+   "id": "holding.why.rival",
+   "options": [
+    "the rival is undercutting you"
+   ]
+  },
+  {
+   "id": "holding.why.thief",
+   "options": [
+    "things are going missing"
+   ]
+  },
+  {
+   "id": "holding.why.income",
+   "options": [
+    "there is income to collect"
+   ]
+  },
+  {
+   "id": "holding.why.grow",
+   "options": [
+    "it could grow into {what}"
+   ]
+  },
+  {
+   "id": "day.plan.holding",
+   "options": [
+    "your holding in {town}, where {why}"
+   ]
+  },
+  {
+   "id": "day.here.holding",
+   "options": [
+    "Here is your holding, as you meant the day to bring you."
+   ]
+  },
+  {
+   "id": "day.done.holding",
+   "options": [
+    "You have seen to your holding, as the day was meant for."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a",
+   "options": [
+    "Water is dripping through the roof of your holding onto the stock, and {who} is moving things out of the way."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.ask",
+   "options": [
+    "You could get up on the roof and mend it yourself (choose mend), pay {price} for a roofer (choose pay), or leave it for now (choose leave)."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.mend",
+   "options": [
+    "You spend a couple of hours on the roof with tar and new boards. It holds."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.pay",
+   "options": [
+    "You pay {price}, and a roofer from the town has it sound by evening."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.a.leave",
+   "options": [
+    "You leave it. {who} puts a bucket under the worst of it."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.after.mend",
+   "options": [
+    "{who} says your patch on the roof held through the last rain."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.after.pay",
+   "options": [
+    "{who} says the roofer did a good job."
+   ]
+  },
+  {
+   "id": "deck.holding.leak.after.leave",
+   "options": [
+    "{who} says the stock is still drying out."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a",
+   "options": [
+    "{who} puts down their tools and says, a little awkwardly, that the wage for working your holding isn't enough."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.ask",
+   "options": [
+    "You could raise the wage (choose raise), talk it over and see if they'll stay as they are (choose talk), or refuse (choose refuse)."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.raise",
+   "options": [
+    "You raise the wage. {who} looks relieved, and goes back to work whistling."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.talk",
+   "options": [
+    "You talk it through with {who}, and they agree to stay as they are for now."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.talk.fail",
+   "options": [
+    "You talk it over, but {who} goes back to work tight lipped."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.a.refuse",
+   "options": [
+    "You say the wage stays as it is. {who} says nothing, which says plenty."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.after.raise",
+   "options": [
+    "{who} says the extra makes a difference at home."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.after.talk",
+   "options": [
+    "{who} seems settled at your holding."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.after.talk.fail",
+   "options": [
+    "{who} is still cool with you about the wage."
+   ]
+  },
+  {
+   "id": "deck.holding.hand.after.refuse",
+   "options": [
+    "{who} hardly looks up when you pass."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a",
+   "options": [
+    "{rival} has set up beside your stall, selling the same things for less, and {who} says trade has fallen off."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.ask",
+   "options": [
+    "You could cut your prices to match (choose cut), hold firm and wait them out (choose firm), or spend {price} on better stock and outdo them (choose outdo)."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.cut",
+   "options": [
+    "You cut your prices. You make less on each sale, but the customers stay."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.firm",
+   "options": [
+    "You hold your prices. Some customers drift to {rival}'s stall."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.a.outdo",
+   "options": [
+    "You spend {price} on better stock and an afternoon setting it out. People stop at your stall to look."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.after.cut",
+   "options": [
+    "{who} says the stall is busy, if not rich."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.after.firm",
+   "options": [
+    "{who} says some of the old customers have come back."
+   ]
+  },
+  {
+   "id": "deck.holding.rival.after.outdo",
+   "options": [
+    "{who} says people come to your stall for the good stuff now."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a",
+   "options": [
+    "{who} says things have been going missing from your holding at night: tools, a sack of seed, some of the stock."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.ask",
+   "options": [
+    "You could sit up and watch for the thief tonight (choose watch), pay {price} for a proper lock and bolts (choose lock), or shrug it off (choose shrug)."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.watch",
+   "options": [
+    "You sit up in the dark of the shed, and near midnight catch a lad from the town with a sack. He gives it all back, red faced."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.watch.fail",
+   "options": [
+    "You sit up half the night, and nobody comes. In the morning, another sack is gone."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.lock",
+   "options": [
+    "You pay {price} for a good lock and bolts, and fit them yourself."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.a.shrug",
+   "options": [
+    "You shrug. Some of it will turn up, and some won't."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.after.watch",
+   "options": [
+    "{who} says nothing has gone missing since you caught the lad."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.after.watch.fail",
+   "options": [
+    "{who} says they are still missing things now and then."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.after.lock",
+   "options": [
+    "{who} says the new lock has done the trick."
+   ]
+  },
+  {
+   "id": "deck.holding.thief.after.shrug",
+   "options": [
+    "{who} says a few things turned up in the hedge."
+   ]
+  }
+ ]
+}

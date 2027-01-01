@@ -1,0 +1,220 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "expedition-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "Version 51, the core loop, item 4: expeditions, not trips (the road between home towns, and a reason to go further).",
+ "entries": [
+  {
+   "id": "exp.kin.0",
+   "options": [
+    "brother"
+   ]
+  },
+  {
+   "id": "exp.kin.1",
+   "options": [
+    "sister"
+   ]
+  },
+  {
+   "id": "exp.kin.2",
+   "options": [
+    "cousin"
+   ]
+  },
+  {
+   "id": "exp.kin.3",
+   "options": [
+    "son"
+   ]
+  },
+  {
+   "id": "exp.kin.4",
+   "options": [
+    "daughter"
+   ]
+  },
+  {
+   "id": "exp.posted.lost",
+   "options": [
+    "{who} takes you aside: their {kin} went to {place}, out past the home country, to find work, and hasn't written since. {who} would be grateful for any word."
+   ]
+  },
+  {
+   "id": "exp.posted.market",
+   "options": [
+    "{who} says traders back from {place}, out past the home country, tell of a market there that pays well for goods from these parts."
+   ]
+  },
+  {
+   "id": "exp.why.lost",
+   "options": [
+    "{who}'s {kin} went and hasn't written"
+   ]
+  },
+  {
+   "id": "exp.why.market",
+   "options": [
+    "the market is said to pay well"
+   ]
+  },
+  {
+   "id": "day.plan.expedition",
+   "options": [
+    "an expedition to {place}, out past the home country: {why}"
+   ]
+  },
+  {
+   "id": "day.here.expedition",
+   "options": [
+    "Here is {place}, at the end of the road you set out on."
+   ]
+  },
+  {
+   "id": "day.done.expedition",
+   "options": [
+    "You have come to {place}, as you meant the day to bring you."
+   ]
+  },
+  {
+   "id": "exp.journal.lost",
+   "options": [
+    "Went to {place} to find word of {who}'s {kin}."
+   ]
+  },
+  {
+   "id": "exp.journal.market",
+   "options": [
+    "Went to the market at {place}."
+   ]
+  },
+  {
+   "id": "walk.home.morning",
+   "options": [
+    "You spend the morning on the road to {place}, and come to it."
+   ]
+  },
+  {
+   "id": "walk.home.afternoon",
+   "options": [
+    "You spend the afternoon on the road to {place}, and come to it."
+   ]
+  },
+  {
+   "id": "walk.home.evening",
+   "options": [
+    "You spend the evening on the road to {place}, and come to it as the light goes."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a",
+   "options": [
+    "You ask around {here} after {who}'s {kin}. The innkeeper remembers them: they took work somewhere in the town, then stopped coming in."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.ask",
+   "options": [
+    "You could search the town for them, which will take a while (choose search), leave word at the inn and take what news there is home (choose word), or give it up and go home (choose home)."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.search",
+   "options": [
+    "You go from yard to yard until you find {who}'s {kin}, thin and owed a month's wages. You see them paid, and they promise to write home that night.",
+    "It takes the rest of the day, but you find {who}'s {kin} working at a tannery, and they weep to hear from home."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.search.fail",
+   "options": [
+    "You search until dark, but nobody can say where {who}'s {kin} went. All you can take home is what the innkeeper told you."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.word",
+   "options": [
+    "You leave word at the inn, and a coin for the innkeeper to pass it on, and set off home with what news there is."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.a.home",
+   "options": [
+    "You decide there's nothing more to be done here."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.after.search",
+   "options": [
+    "{who} has had a letter from their {kin}, the first in months, and tells everyone it was your doing."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.after.search.fail",
+   "options": [
+    "{who} thanks you for trying, and asks you to keep an ear open."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.after.word",
+   "options": [
+    "{who} says word came back through the inn: their {kin} is alive and well."
+   ]
+  },
+  {
+   "id": "deck.expedition.lost.after.home",
+   "options": [
+    "{who} asks, a little sadly, whether you ever heard anything."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a",
+   "options": [
+    "The market at {here} is loud and crowded, and the traders are glad to hear where you're from."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.ask",
+   "options": [
+    "You could buy a bale of their cloth for {price} to sell back home (choose buy), offer your own trade for a few hours at a stall (choose trade), or just listen to the traders' talk of the roads (choose learn)."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.buy",
+   "options": [
+    "You pay {price} for a bale of good cloth, and strap it on for the road home."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.trade",
+   "options": [
+    "You take a corner of a stall and work at your trade for a few hours. You go away with a little coin and a few new tricks."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.a.learn",
+   "options": [
+    "You spend an hour among the traders, and come away knowing the roads around here a good deal better."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.after.buy",
+   "options": [
+    "{who} helps you sell the cloth you brought back from the market, and it fetches twice what you paid."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.after.trade",
+   "options": [
+    "{who} wants to hear all about the market you went to."
+   ]
+  },
+  {
+   "id": "deck.expedition.market.after.learn",
+   "options": [
+    "{who} listens to what you heard on the roads, and says you should go again."
+   ]
+  }
+ ]
+}

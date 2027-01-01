@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "holding-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "The core loop, item 3: a holding of your own.",
+  "entries": [
+    {
+      "id": "holding",
+      "words": [
+        "holding",
+        "my holding",
+        "start a holding",
+        "start holding",
+        "improve holding",
+        "improve my holding",
+        "build up holding",
+        "expand holding",
+        "grow holding"
+      ],
+      "args": "text",
+      "help": "holding (how your holding stands); start a holding, improve holding (standing at your house, or at home once married, in a town of your home country)"
+    }
+  ]
+}

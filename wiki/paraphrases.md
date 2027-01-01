@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 222 entries. [All kinds](README.md).
+Kind `paraphrases`: 223 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -42,6 +42,7 @@ Kind `paraphrases`: 222 entries. [All kinds](README.md).
 | `packs/paraphrases/v51-field.json` | v51 | 1 | Version 51: paraphrases for practising a trade in the field. |
 | `packs/paraphrases/v51-fund.json` | v51 | 1 | Fun across 5,000 turns: paraphrases for paying for someone's work. |
 | `packs/paraphrases/v51-ground.json` | v51 | 1 | Version 51: paraphrases for backing off from a fight. |
+| `packs/paraphrases/v51-holding.json` | v51 | 1 | The core loop, item 3: paraphrases for a holding of your own. |
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
 | `packs/paraphrases/v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: paraphrases for aiding a realm and raising a great work. |
@@ -169,6 +170,7 @@ Kind `paraphrases`: 222 entries. [All kinds](README.md).
 | [hints](paraphrases.md#hints) |  | v4 |
 | [hire](paraphrases.md#hire) |  | v5 |
 | [history](paraphrases.md#history) |  | v4 |
+| [holding](paraphrases.md#holding) |  | v51 |
 | [holidays](paraphrases.md#holidays) |  | v5 |
 | [home](paraphrases.md#home) |  | v4 |
 | [homerules](paraphrases.md#homerules) |  | v5 |
@@ -1159,6 +1161,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [history](verbs.md#history)
 - **phrases**: what happened here, tell me the history, read the chronicle, the history of this realm, what are the old stories, past events of the kingdom, recent history
+
+<a id="holding"></a>
+
+### holding
+
+Since v51. Pack **holding-v51** (`packs/paraphrases/v51-holding.json`).
+
+- **verb**: [holding](verbs.md#holding)
+- **phrases**: how is my holding doing, set up a holding behind the house, put money into my holding, make the holding bigger, what does my holding bring in
 
 <a id="holidays"></a>
 

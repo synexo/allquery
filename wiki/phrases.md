@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1981 entries. [All kinds](README.md).
+Kind `phrases`: 2195 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -11,6 +11,7 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | `packs/text/aim-v25.json` | v25 | 2 | Version 25: something to do and fair warning. A person with nothing to ask of a newcomer points them to a neighbour who has a trouble ({who}, {where}), and a trap shows a sign one room before it ({dir}). |
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/aims-v48.json` | v48 | 1 | Version 48 (\#251): after a journey stopped for something on the way and it was seen to, the journey goes on ({place}: where it was headed; {cmd}: the travel). |
+| `packs/text/arcs-v51.json` | v51 | 91 | Version 51, the core loop, item 2: people with storylines (a want's turning point, its crisis, and an ending that can fail). |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
@@ -48,6 +49,7 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | `packs/text/due-v48.json` | v48 | 1 | Version 48 (\#176): the one a job is for is out until later ({who} them, {when} when they are back). |
 | `packs/text/earn-v47.json` | v47 | 3 | Version 47 (\#213): a day's work going here, offered before a sight ({who}: who hires), or in a town you know ({town}, {dir}, {cmd}); someone near with a job ({who}). |
 | `packs/text/empty-v50.json` | v50 | 4 | Version 50 (\#221): a captive found with the captors out is a choice: go now, or go through their things first ({who} the captive, {them} the captors). |
+| `packs/text/expedition-v51.json` | v51 | 35 | Version 51, the core loop, item 4: expeditions, not trips (the road between home towns, and a reason to go further). |
 | `packs/text/face-v50.json` | v50 | 1 | Version 50 (\#348): come into the room of a creature a journey stopped for, to face it ({it} the creature, {cmd} the attack). |
 | `packs/text/family-v50.json` | v50 | 4 | A married player whose aim is a household keeps near home: far jobs say so, and the director's piece is a family aim (round 29, lineage after the wedding). |
 | `packs/text/favours-v51.json` | v51 | 8 | Toward a 10 over 5,000 turns, item 2: favours returned days later. |
@@ -74,6 +76,7 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | `packs/text/handback-v50.json` | v50 | 1 | Version 50 (\#355): a parcel or letter carried for a job that ends unfinished goes back to the one who gave it ({thing} it, {who} them). |
 | `packs/text/harder-v37.json` | v37 | 1 | Version 37 (round 13): with nothing to drink, food that quenches thirst is offered to eat, and says so ({it} is the food, {cmd} the command). |
 | `packs/text/here-v44.json` | v44 | 3 | Version 44 (round 16 and 17 playtests): words with whoever is here. {who} is the one who asked for a job, {name} a shopkeeper. |
+| `packs/text/holding-v51.json` | v51 | 88 | Version 51, the core loop, item 3: a holding of your own (its steps, its income, its problems). |
 | `packs/text/hotend-v50.json` | v50 | 1 | Version 50 (\#311): a journey to a sight stops short of it while its room hurts. |
 | `packs/text/house-v50.json` | v50 | 4 | Version 50: a house of yours is a place to sleep and mend, offered when you need one, and its first visit is told. |
 | `packs/text/household-v44.json` | v44 | 6 | Version 44 (round 17): word from home when a child is born or comes of age, the way home, and the scene of meeting them there ({spouse} the one who keeps the home, {child} the child). |
@@ -279,6 +282,51 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [answer.full](phrases.md#answer-full) |  | v47 |
 | [answer.open](phrases.md#answer-open) |  | v47 |
 | [answer.thrown](phrases.md#answer-thrown) |  | v51 |
+| [arc.crisis.boat](phrases.md#arc-crisis-boat) |  | v51 |
+| [arc.crisis.bounds](phrases.md#arc-crisis-bounds) |  | v51 |
+| [arc.crisis.debt](phrases.md#arc-crisis-debt) |  | v51 |
+| [arc.crisis.feast](phrases.md#arc-crisis-feast) |  | v51 |
+| [arc.crisis.forge](phrases.md#arc-crisis-forge) |  | v51 |
+| [arc.crisis.healer](phrases.md#arc-crisis-healer) |  | v51 |
+| [arc.crisis.herd](phrases.md#arc-crisis-herd) |  | v51 |
+| [arc.crisis.match](phrases.md#arc-crisis-match) |  | v51 |
+| [arc.crisis.mill](phrases.md#arc-crisis-mill) |  | v51 |
+| [arc.crisis.orchard](phrases.md#arc-crisis-orchard) |  | v51 |
+| [arc.crisis.roof](phrases.md#arc-crisis-roof) |  | v51 |
+| [arc.crisis.school](phrases.md#arc-crisis-school) |  | v51 |
+| [arc.crisis.shop](phrases.md#arc-crisis-shop) |  | v51 |
+| [arc.crisis.well](phrases.md#arc-crisis-well) |  | v51 |
+| [arc.odds.even](phrases.md#arc-odds-even) |  | v51 |
+| [arc.odds.good](phrases.md#arc-odds-good) |  | v51 |
+| [arc.odds.poor](phrases.md#arc-odds-poor) |  | v51 |
+| [arc.thing.boat](phrases.md#arc-thing-boat) |  | v51 |
+| [arc.thing.bounds](phrases.md#arc-thing-bounds) |  | v51 |
+| [arc.thing.debt](phrases.md#arc-thing-debt) |  | v51 |
+| [arc.thing.feast](phrases.md#arc-thing-feast) |  | v51 |
+| [arc.thing.forge](phrases.md#arc-thing-forge) |  | v51 |
+| [arc.thing.healer](phrases.md#arc-thing-healer) |  | v51 |
+| [arc.thing.herd](phrases.md#arc-thing-herd) |  | v51 |
+| [arc.thing.match](phrases.md#arc-thing-match) |  | v51 |
+| [arc.thing.mill](phrases.md#arc-thing-mill) |  | v51 |
+| [arc.thing.orchard](phrases.md#arc-thing-orchard) |  | v51 |
+| [arc.thing.roof](phrases.md#arc-thing-roof) |  | v51 |
+| [arc.thing.school](phrases.md#arc-thing-school) |  | v51 |
+| [arc.thing.shop](phrases.md#arc-thing-shop) |  | v51 |
+| [arc.thing.well](phrases.md#arc-thing-well) |  | v51 |
+| [arc.turn.boat](phrases.md#arc-turn-boat) |  | v51 |
+| [arc.turn.bounds](phrases.md#arc-turn-bounds) |  | v51 |
+| [arc.turn.debt](phrases.md#arc-turn-debt) |  | v51 |
+| [arc.turn.feast](phrases.md#arc-turn-feast) |  | v51 |
+| [arc.turn.forge](phrases.md#arc-turn-forge) |  | v51 |
+| [arc.turn.healer](phrases.md#arc-turn-healer) |  | v51 |
+| [arc.turn.herd](phrases.md#arc-turn-herd) |  | v51 |
+| [arc.turn.match](phrases.md#arc-turn-match) |  | v51 |
+| [arc.turn.mill](phrases.md#arc-turn-mill) |  | v51 |
+| [arc.turn.orchard](phrases.md#arc-turn-orchard) |  | v51 |
+| [arc.turn.roof](phrases.md#arc-turn-roof) |  | v51 |
+| [arc.turn.school](phrases.md#arc-turn-school) |  | v51 |
+| [arc.turn.shop](phrases.md#arc-turn-shop) |  | v51 |
+| [arc.turn.well](phrases.md#arc-turn-well) |  | v51 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
 | [art.choose](phrases.md#art-choose) |  | v46 |
@@ -399,6 +447,24 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [canvass.toward](phrases.md#canvass-toward) |  | v51 |
 | [canvass.warm](phrases.md#canvass-warm) |  | v51 |
 | [captive.away](phrases.md#captive-away) |  | v44 |
+| [cast.arc.after.lost](phrases.md#cast-arc-after-lost) |  | v51 |
+| [cast.arc.after.won](phrases.md#cast-arc-after-won) |  | v51 |
+| [cast.arc.lost.boat](phrases.md#cast-arc-lost-boat) |  | v51 |
+| [cast.arc.lost.bounds](phrases.md#cast-arc-lost-bounds) |  | v51 |
+| [cast.arc.lost.debt](phrases.md#cast-arc-lost-debt) |  | v51 |
+| [cast.arc.lost.feast](phrases.md#cast-arc-lost-feast) |  | v51 |
+| [cast.arc.lost.forge](phrases.md#cast-arc-lost-forge) |  | v51 |
+| [cast.arc.lost.healer](phrases.md#cast-arc-lost-healer) |  | v51 |
+| [cast.arc.lost.herd](phrases.md#cast-arc-lost-herd) |  | v51 |
+| [cast.arc.lost.match](phrases.md#cast-arc-lost-match) |  | v51 |
+| [cast.arc.lost.mill](phrases.md#cast-arc-lost-mill) |  | v51 |
+| [cast.arc.lost.orchard](phrases.md#cast-arc-lost-orchard) |  | v51 |
+| [cast.arc.lost.roof](phrases.md#cast-arc-lost-roof) |  | v51 |
+| [cast.arc.lost.school](phrases.md#cast-arc-lost-school) |  | v51 |
+| [cast.arc.lost.shop](phrases.md#cast-arc-lost-shop) |  | v51 |
+| [cast.arc.lost.well](phrases.md#cast-arc-lost-well) |  | v51 |
+| [cast.arc.you.lost](phrases.md#cast-arc-you-lost) |  | v51 |
+| [cast.arc.you.won](phrases.md#cast-arc-you-won) |  | v51 |
 | [cast.by.rival](phrases.md#cast-by-rival) |  | v51 |
 | [cast.by.you](phrases.md#cast-by-you) |  | v51 |
 | [cast.debt.a](phrases.md#cast-debt-a) |  | v47 |
@@ -419,6 +485,20 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [cast.mark.forge](phrases.md#cast-mark-forge) |  | v51 |
 | [cast.mark.healer](phrases.md#cast-mark-healer) |  | v51 |
 | [cast.mark.herd](phrases.md#cast-mark-herd) |  | v51 |
+| [cast.mark.lost.boat](phrases.md#cast-mark-lost-boat) |  | v51 |
+| [cast.mark.lost.bounds](phrases.md#cast-mark-lost-bounds) |  | v51 |
+| [cast.mark.lost.debt](phrases.md#cast-mark-lost-debt) |  | v51 |
+| [cast.mark.lost.feast](phrases.md#cast-mark-lost-feast) |  | v51 |
+| [cast.mark.lost.forge](phrases.md#cast-mark-lost-forge) |  | v51 |
+| [cast.mark.lost.healer](phrases.md#cast-mark-lost-healer) |  | v51 |
+| [cast.mark.lost.herd](phrases.md#cast-mark-lost-herd) |  | v51 |
+| [cast.mark.lost.match](phrases.md#cast-mark-lost-match) |  | v51 |
+| [cast.mark.lost.mill](phrases.md#cast-mark-lost-mill) |  | v51 |
+| [cast.mark.lost.orchard](phrases.md#cast-mark-lost-orchard) |  | v51 |
+| [cast.mark.lost.roof](phrases.md#cast-mark-lost-roof) |  | v51 |
+| [cast.mark.lost.school](phrases.md#cast-mark-lost-school) |  | v51 |
+| [cast.mark.lost.shop](phrases.md#cast-mark-lost-shop) |  | v51 |
+| [cast.mark.lost.well](phrases.md#cast-mark-lost-well) |  | v51 |
 | [cast.mark.match](phrases.md#cast-mark-match) |  | v51 |
 | [cast.mark.mill](phrases.md#cast-mark-mill) |  | v51 |
 | [cast.mark.orchard](phrases.md#cast-mark-orchard) |  | v51 |
@@ -564,8 +644,10 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [day.already](phrases.md#day-already) |  | v51 |
 | [day.card](phrases.md#day-card) |  | v51 |
 | [day.done.delve](phrases.md#day-done-delve) |  | v51 |
+| [day.done.expedition](phrases.md#day-done-expedition) |  | v51 |
 | [day.done.explore](phrases.md#day-done-explore) |  | v51 |
 | [day.done.help](phrases.md#day-done-help) |  | v51 |
+| [day.done.holding](phrases.md#day-done-holding) |  | v51 |
 | [day.done.home](phrases.md#day-done-home) |  | v51 |
 | [day.done.visit](phrases.md#day-done-visit) |  | v51 |
 | [day.done.work](phrases.md#day-done-work) |  | v51 |
@@ -575,8 +657,10 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [day.evening.left](phrases.md#day-evening-left) |  | v51 |
 | [day.evening.not](phrases.md#day-evening-not) |  | v51 |
 | [day.here.delve](phrases.md#day-here-delve) |  | v51 |
+| [day.here.expedition](phrases.md#day-here-expedition) |  | v51 |
 | [day.here.explore](phrases.md#day-here-explore) |  | v51 |
 | [day.here.help](phrases.md#day-here-help) |  | v51 |
+| [day.here.holding](phrases.md#day-here-holding) |  | v51 |
 | [day.here.home](phrases.md#day-here-home) |  | v51 |
 | [day.here.visit](phrases.md#day-here-visit) |  | v51 |
 | [day.here.work](phrases.md#day-here-work) |  | v51 |
@@ -587,8 +671,10 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [day.none](phrases.md#day-none) |  | v51 |
 | [day.pick](phrases.md#day-pick) |  | v51 |
 | [day.plan.delve](phrases.md#day-plan-delve) |  | v51 |
+| [day.plan.expedition](phrases.md#day-plan-expedition) |  | v51 |
 | [day.plan.explore](phrases.md#day-plan-explore) |  | v51 |
 | [day.plan.help](phrases.md#day-plan-help) |  | v51 |
+| [day.plan.holding](phrases.md#day-plan-holding) |  | v51 |
 | [day.plan.home](phrases.md#day-plan-home) |  | v51 |
 | [day.plan.visit](phrases.md#day-plan-visit) |  | v51 |
 | [day.plan.work](phrases.md#day-plan-work) |  | v51 |
@@ -597,6 +683,20 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [day.which](phrases.md#day-which) |  | v51 |
 | [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
+| [deck.arc.crisis.a.ask](phrases.md#deck-arc-crisis-a-ask) |  | v51 |
+| [deck.arc.crisis.a.leave](phrases.md#deck-arc-crisis-a-leave) |  | v51 |
+| [deck.arc.crisis.a.lend](phrases.md#deck-arc-crisis-a-lend) |  | v51 |
+| [deck.arc.crisis.a.stay](phrases.md#deck-arc-crisis-a-stay) |  | v51 |
+| [deck.arc.crisis.after.leave](phrases.md#deck-arc-crisis-after-leave) |  | v51 |
+| [deck.arc.crisis.after.lend](phrases.md#deck-arc-crisis-after-lend) |  | v51 |
+| [deck.arc.crisis.after.stay](phrases.md#deck-arc-crisis-after-stay) |  | v51 |
+| [deck.arc.turn.a.ask](phrases.md#deck-arc-turn-a-ask) |  | v51 |
+| [deck.arc.turn.a.fetch](phrases.md#deck-arc-turn-a-fetch) |  | v51 |
+| [deck.arc.turn.a.makedo](phrases.md#deck-arc-turn-a-makedo) |  | v51 |
+| [deck.arc.turn.a.properly](phrases.md#deck-arc-turn-a-properly) |  | v51 |
+| [deck.arc.turn.after.fetch](phrases.md#deck-arc-turn-after-fetch) |  | v51 |
+| [deck.arc.turn.after.makedo](phrases.md#deck-arc-turn-after-makedo) |  | v51 |
+| [deck.arc.turn.after.properly](phrases.md#deck-arc-turn-after-properly) |  | v51 |
 | [deck.beat.any.fair.a](phrases.md#deck-beat-any-fair-a) |  | v51 |
 | [deck.beat.any.fair.a.ask](phrases.md#deck-beat-any-fair-a-ask) |  | v51 |
 | [deck.beat.any.fair.a.compete](phrases.md#deck-beat-any-fair-a-compete) |  | v51 |
@@ -899,6 +999,60 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [deck.costly.wait](phrases.md#deck-costly-wait) |  | v51 |
 | [deck.costly.wealth](phrases.md#deck-costly-wealth) |  | v51 |
 | [deck.elsewhere](phrases.md#deck-elsewhere) |  | v51 |
+| [deck.expedition.lost.a](phrases.md#deck-expedition-lost-a) |  | v51 |
+| [deck.expedition.lost.a.ask](phrases.md#deck-expedition-lost-a-ask) |  | v51 |
+| [deck.expedition.lost.a.home](phrases.md#deck-expedition-lost-a-home) |  | v51 |
+| [deck.expedition.lost.a.search](phrases.md#deck-expedition-lost-a-search) |  | v51 |
+| [deck.expedition.lost.a.search.fail](phrases.md#deck-expedition-lost-a-search-fail) |  | v51 |
+| [deck.expedition.lost.a.word](phrases.md#deck-expedition-lost-a-word) |  | v51 |
+| [deck.expedition.lost.after.home](phrases.md#deck-expedition-lost-after-home) |  | v51 |
+| [deck.expedition.lost.after.search](phrases.md#deck-expedition-lost-after-search) |  | v51 |
+| [deck.expedition.lost.after.search.fail](phrases.md#deck-expedition-lost-after-search-fail) |  | v51 |
+| [deck.expedition.lost.after.word](phrases.md#deck-expedition-lost-after-word) |  | v51 |
+| [deck.expedition.market.a](phrases.md#deck-expedition-market-a) |  | v51 |
+| [deck.expedition.market.a.ask](phrases.md#deck-expedition-market-a-ask) |  | v51 |
+| [deck.expedition.market.a.buy](phrases.md#deck-expedition-market-a-buy) |  | v51 |
+| [deck.expedition.market.a.learn](phrases.md#deck-expedition-market-a-learn) |  | v51 |
+| [deck.expedition.market.a.trade](phrases.md#deck-expedition-market-a-trade) |  | v51 |
+| [deck.expedition.market.after.buy](phrases.md#deck-expedition-market-after-buy) |  | v51 |
+| [deck.expedition.market.after.learn](phrases.md#deck-expedition-market-after-learn) |  | v51 |
+| [deck.expedition.market.after.trade](phrases.md#deck-expedition-market-after-trade) |  | v51 |
+| [deck.holding.hand.a](phrases.md#deck-holding-hand-a) |  | v51 |
+| [deck.holding.hand.a.ask](phrases.md#deck-holding-hand-a-ask) |  | v51 |
+| [deck.holding.hand.a.raise](phrases.md#deck-holding-hand-a-raise) |  | v51 |
+| [deck.holding.hand.a.refuse](phrases.md#deck-holding-hand-a-refuse) |  | v51 |
+| [deck.holding.hand.a.talk](phrases.md#deck-holding-hand-a-talk) |  | v51 |
+| [deck.holding.hand.a.talk.fail](phrases.md#deck-holding-hand-a-talk-fail) |  | v51 |
+| [deck.holding.hand.after.raise](phrases.md#deck-holding-hand-after-raise) |  | v51 |
+| [deck.holding.hand.after.refuse](phrases.md#deck-holding-hand-after-refuse) |  | v51 |
+| [deck.holding.hand.after.talk](phrases.md#deck-holding-hand-after-talk) |  | v51 |
+| [deck.holding.hand.after.talk.fail](phrases.md#deck-holding-hand-after-talk-fail) |  | v51 |
+| [deck.holding.leak.a](phrases.md#deck-holding-leak-a) |  | v51 |
+| [deck.holding.leak.a.ask](phrases.md#deck-holding-leak-a-ask) |  | v51 |
+| [deck.holding.leak.a.leave](phrases.md#deck-holding-leak-a-leave) |  | v51 |
+| [deck.holding.leak.a.mend](phrases.md#deck-holding-leak-a-mend) |  | v51 |
+| [deck.holding.leak.a.pay](phrases.md#deck-holding-leak-a-pay) |  | v51 |
+| [deck.holding.leak.after.leave](phrases.md#deck-holding-leak-after-leave) |  | v51 |
+| [deck.holding.leak.after.mend](phrases.md#deck-holding-leak-after-mend) |  | v51 |
+| [deck.holding.leak.after.pay](phrases.md#deck-holding-leak-after-pay) |  | v51 |
+| [deck.holding.rival.a](phrases.md#deck-holding-rival-a) |  | v51 |
+| [deck.holding.rival.a.ask](phrases.md#deck-holding-rival-a-ask) |  | v51 |
+| [deck.holding.rival.a.cut](phrases.md#deck-holding-rival-a-cut) |  | v51 |
+| [deck.holding.rival.a.firm](phrases.md#deck-holding-rival-a-firm) |  | v51 |
+| [deck.holding.rival.a.outdo](phrases.md#deck-holding-rival-a-outdo) |  | v51 |
+| [deck.holding.rival.after.cut](phrases.md#deck-holding-rival-after-cut) |  | v51 |
+| [deck.holding.rival.after.firm](phrases.md#deck-holding-rival-after-firm) |  | v51 |
+| [deck.holding.rival.after.outdo](phrases.md#deck-holding-rival-after-outdo) |  | v51 |
+| [deck.holding.thief.a](phrases.md#deck-holding-thief-a) |  | v51 |
+| [deck.holding.thief.a.ask](phrases.md#deck-holding-thief-a-ask) |  | v51 |
+| [deck.holding.thief.a.lock](phrases.md#deck-holding-thief-a-lock) |  | v51 |
+| [deck.holding.thief.a.shrug](phrases.md#deck-holding-thief-a-shrug) |  | v51 |
+| [deck.holding.thief.a.watch](phrases.md#deck-holding-thief-a-watch) |  | v51 |
+| [deck.holding.thief.a.watch.fail](phrases.md#deck-holding-thief-a-watch-fail) |  | v51 |
+| [deck.holding.thief.after.lock](phrases.md#deck-holding-thief-after-lock) |  | v51 |
+| [deck.holding.thief.after.shrug](phrases.md#deck-holding-thief-after-shrug) |  | v51 |
+| [deck.holding.thief.after.watch](phrases.md#deck-holding-thief-after-watch) |  | v51 |
+| [deck.holding.thief.after.watch.fail](phrases.md#deck-holding-thief-after-watch-fail) |  | v51 |
 | [deck.home.heir.a](phrases.md#deck-home-heir-a) |  | v51 |
 | [deck.home.heir.a.ask](phrases.md#deck-home-heir-a-ask) |  | v51 |
 | [deck.home.heir.a.court](phrases.md#deck-home-heir-a-court) |  | v51 |
@@ -1302,6 +1456,17 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [empty.scene](phrases.md#empty-scene) |  | v50 |
 | [empty.way.go](phrases.md#empty-way-go) |  | v50 |
 | [empty.way.side](phrases.md#empty-way-side) |  | v50 |
+| [exp.journal.lost](phrases.md#exp-journal-lost) |  | v51 |
+| [exp.journal.market](phrases.md#exp-journal-market) |  | v51 |
+| [exp.kin.0](phrases.md#exp-kin-0) |  | v51 |
+| [exp.kin.1](phrases.md#exp-kin-1) |  | v51 |
+| [exp.kin.2](phrases.md#exp-kin-2) |  | v51 |
+| [exp.kin.3](phrases.md#exp-kin-3) |  | v51 |
+| [exp.kin.4](phrases.md#exp-kin-4) |  | v51 |
+| [exp.posted.lost](phrases.md#exp-posted-lost) |  | v51 |
+| [exp.posted.market](phrases.md#exp-posted-market) |  | v51 |
+| [exp.why.lost](phrases.md#exp-why-lost) |  | v51 |
+| [exp.why.market](phrases.md#exp-why-market) |  | v51 |
 | [fame.greet](phrases.md#fame-greet) |  | v47 |
 | [fame.price](phrases.md#fame-price) |  | v47 |
 | [favour.coin](phrases.md#favour-coin) |  | v51 |
@@ -1403,6 +1568,55 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [guards.come](phrases.md#guards-come) |  | v47 |
 | [guards.offer](phrases.md#guards-offer) |  | v47 |
 | [guide.back](phrases.md#guide-back) |  | v5 |
+| [holding.built.1](phrases.md#holding-built-1) |  | v51 |
+| [holding.built.2](phrases.md#holding-built-2) |  | v51 |
+| [holding.built.3](phrases.md#holding-built-3) |  | v51 |
+| [holding.family](phrases.md#holding-family) |  | v51 |
+| [holding.family.kids](phrases.md#holding-family-kids) |  | v51 |
+| [holding.full](phrases.md#holding-full) |  | v51 |
+| [holding.here.1](phrases.md#holding-here-1) |  | v51 |
+| [holding.here.1.hand](phrases.md#holding-here-1-hand) |  | v51 |
+| [holding.here.2](phrases.md#holding-here-2) |  | v51 |
+| [holding.here.2.hand](phrases.md#holding-here-2-hand) |  | v51 |
+| [holding.here.3](phrases.md#holding-here-3) |  | v51 |
+| [holding.here.3.hand](phrases.md#holding-here-3-hand) |  | v51 |
+| [holding.hired](phrases.md#holding-hired) |  | v51 |
+| [holding.income](phrases.md#holding-income) |  | v51 |
+| [holding.journal.1](phrases.md#holding-journal-1) |  | v51 |
+| [holding.journal.2](phrases.md#holding-journal-2) |  | v51 |
+| [holding.journal.3](phrases.md#holding-journal-3) |  | v51 |
+| [holding.lapse.hand](phrases.md#holding-lapse-hand) |  | v51 |
+| [holding.lapse.leak](phrases.md#holding-lapse-leak) |  | v51 |
+| [holding.lapse.rival](phrases.md#holding-lapse-rival) |  | v51 |
+| [holding.lapse.thief](phrases.md#holding-lapse-thief) |  | v51 |
+| [holding.level.1](phrases.md#holding-level-1) |  | v51 |
+| [holding.level.2](phrases.md#holding-level-2) |  | v51 |
+| [holding.level.3](phrases.md#holding-level-3) |  | v51 |
+| [holding.none](phrases.md#holding-none) |  | v51 |
+| [holding.none.base](phrases.md#holding-none-base) |  | v51 |
+| [holding.nothing](phrases.md#holding-nothing) |  | v51 |
+| [holding.offer.grow](phrases.md#holding-offer-grow) |  | v51 |
+| [holding.offer.start](phrases.md#holding-offer-start) |  | v51 |
+| [holding.poor](phrases.md#holding-poor) |  | v51 |
+| [holding.quit](phrases.md#holding-quit) |  | v51 |
+| [holding.status](phrases.md#holding-status) |  | v51 |
+| [holding.status.hand](phrases.md#holding-status-hand) |  | v51 |
+| [holding.status.next](phrases.md#holding-status-next) |  | v51 |
+| [holding.status.problem.hand](phrases.md#holding-status-problem-hand) |  | v51 |
+| [holding.status.problem.leak](phrases.md#holding-status-problem-leak) |  | v51 |
+| [holding.status.problem.rival](phrases.md#holding-status-problem-rival) |  | v51 |
+| [holding.status.problem.thief](phrases.md#holding-status-problem-thief) |  | v51 |
+| [holding.there](phrases.md#holding-there) |  | v51 |
+| [holding.why.grow](phrases.md#holding-why-grow) |  | v51 |
+| [holding.why.hand](phrases.md#holding-why-hand) |  | v51 |
+| [holding.why.income](phrases.md#holding-why-income) |  | v51 |
+| [holding.why.leak](phrases.md#holding-why-leak) |  | v51 |
+| [holding.why.rival](phrases.md#holding-why-rival) |  | v51 |
+| [holding.why.thief](phrases.md#holding-why-thief) |  | v51 |
+| [holding.word.hand](phrases.md#holding-word-hand) |  | v51 |
+| [holding.word.leak](phrases.md#holding-word-leak) |  | v51 |
+| [holding.word.rival](phrases.md#holding-word-rival) |  | v51 |
+| [holding.word.thief](phrases.md#holding-word-thief) |  | v51 |
 | [home.call.born](phrases.md#home-call-born) |  | v44 |
 | [home.call.grown](phrases.md#home-call-grown) |  | v44 |
 | [home.due](phrases.md#home-due) |  | v45 |
@@ -2083,6 +2297,9 @@ Kind `phrases`: 1981 entries. [All kinds](README.md).
 | [walk.faced](phrases.md#walk-faced) |  | v50 |
 | [walk.fell](phrases.md#walk-fell) |  | v42 |
 | [walk.find](phrases.md#walk-find) |  | v47 |
+| [walk.home.afternoon](phrases.md#walk-home-afternoon) |  | v51 |
+| [walk.home.evening](phrases.md#walk-home-evening) |  | v51 |
+| [walk.home.morning](phrases.md#walk-home-morning) |  | v51 |
 | [walk.journey](phrases.md#walk-journey) |  | v47 |
 | [walk.journey.there](phrases.md#walk-journey-there) |  | v47 |
 | [walk.meet](phrases.md#walk-meet) |  | v47 |
@@ -3023,6 +3240,366 @@ Since v47. Pack **core** (`packs/text/tell-v47.json`).
 Since v51. Pack **core** (`packs/text/ground-v51.json`).
 
 - **options**: Your throw catches {the} as it gathers itself, and it comes on wild and off balance. It is open.
+
+<a id="arc-crisis-boat"></a>
+
+### arc.crisis.boat
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The new boat is ready to launch, but a seam in the keel has sprung, and {who} is caulking it by lamplight.
+
+<a id="arc-crisis-bounds"></a>
+
+### arc.crisis.bounds
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: On the day the bounds are to be walked, the neighbour has turned up with a cousin and a temper.
+
+<a id="arc-crisis-debt"></a>
+
+### arc.crisis.debt
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The lender has come to {town} a day early, and {who} is a little short.
+
+<a id="arc-crisis-feast"></a>
+
+### arc.crisis.feast
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The feast is tonight, and half the meat has gone off in the heat.
+
+<a id="arc-crisis-forge"></a>
+
+### arc.crisis.forge
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s first big order is due at dusk, and the forge fire keeps dying.
+
+<a id="arc-crisis-healer"></a>
+
+### arc.crisis.healer
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The healer's cart has broken an axle on the road a mile out of {town}, and it will be dark soon.
+
+<a id="arc-crisis-herd"></a>
+
+### arc.crisis.herd
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s first calf is coming tonight, and it's coming the wrong way round.
+
+<a id="arc-crisis-match"></a>
+
+### arc.crisis.match
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: On the morning of the wedding, the two families are arguing over the dowry in the street.
+
+<a id="arc-crisis-mill"></a>
+
+### arc.crisis.mill
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The day the mill is to turn, the wheel jams on its first turn, and {who} is waist deep in the race trying to free it.
+
+<a id="arc-crisis-orchard"></a>
+
+### arc.crisis.orchard
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: A late frost is coming, and {who}'s young trees won't live through it uncovered.
+
+<a id="arc-crisis-roof"></a>
+
+### arc.crisis.roof
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: A storm is coming over the hills, and {who}'s roof is still open along one side.
+
+<a id="arc-crisis-school"></a>
+
+### arc.crisis.school
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The school is to open tomorrow, and half the parents in {town} say they need their children in the fields instead.
+
+<a id="arc-crisis-shop"></a>
+
+### arc.crisis.shop
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s shop opens today, and the first cart of stock hasn't come.
+
+<a id="arc-crisis-well"></a>
+
+### arc.crisis.well
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The new well has filled, but the water is cloudy, and {who} is afraid it will sour like the old one.
+
+<a id="arc-odds-even"></a>
+
+### arc.odds.even
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: as though it could go either way
+
+<a id="arc-odds-good"></a>
+
+### arc.odds.good
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: likely to hold
+
+<a id="arc-odds-poor"></a>
+
+### arc.odds.poor
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: as though it could easily come to nothing
+
+<a id="arc-thing-boat"></a>
+
+### arc.thing.boat
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the boat
+
+<a id="arc-thing-bounds"></a>
+
+### arc.thing.bounds
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the bounds
+
+<a id="arc-thing-debt"></a>
+
+### arc.thing.debt
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the debt
+
+<a id="arc-thing-feast"></a>
+
+### arc.thing.feast
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the feast
+
+<a id="arc-thing-forge"></a>
+
+### arc.thing.forge
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the forge
+
+<a id="arc-thing-healer"></a>
+
+### arc.thing.healer
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the healer's room
+
+<a id="arc-thing-herd"></a>
+
+### arc.thing.herd
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the herd
+
+<a id="arc-thing-match"></a>
+
+### arc.thing.match
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the match
+
+<a id="arc-thing-mill"></a>
+
+### arc.thing.mill
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the mill
+
+<a id="arc-thing-orchard"></a>
+
+### arc.thing.orchard
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the orchard
+
+<a id="arc-thing-roof"></a>
+
+### arc.thing.roof
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the new roof
+
+<a id="arc-thing-school"></a>
+
+### arc.thing.school
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the school
+
+<a id="arc-thing-shop"></a>
+
+### arc.thing.shop
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the shop
+
+<a id="arc-thing-well"></a>
+
+### arc.thing.well
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: the new well
+
+<a id="arc-turn-boat"></a>
+
+### arc.turn.boat
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can buy seasoned oak for the keel, which costs, or use the green timber on hand, which may warp.
+
+<a id="arc-turn-bounds"></a>
+
+### arc.turn.bounds
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can have a clerk write the bounds down properly, which costs, or trust to both families' memories.
+
+<a id="arc-turn-debt"></a>
+
+### arc.turn.debt
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can pay the lender off with a fair loan from the temple, which costs, or hold the lender off with promises a while longer.
+
+<a id="arc-turn-feast"></a>
+
+### arc.turn.feast
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can buy enough for everyone, which costs, or stretch what there is and hope nobody notices.
+
+<a id="arc-turn-forge"></a>
+
+### arc.turn.forge
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can buy a true anvil, which costs, or make do with a block of scrap iron that may crack.
+
+<a id="arc-turn-healer"></a>
+
+### arc.turn.healer
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can pay the healer's way here up front, which costs, or promise payment once the healer has settled in.
+
+<a id="arc-turn-herd"></a>
+
+### arc.turn.herd
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can buy hay for the winter now, which costs, or trust to grazing and a mild season.
+
+<a id="arc-turn-match"></a>
+
+### arc.turn.match
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can give the young couple a proper wedding, which costs, or have a quiet one and hope neither family takes offence.
+
+<a id="arc-turn-mill"></a>
+
+### arc.turn.mill
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can line the mill race with dressed stone, which costs, or make do with timber, which {rival} swears will hold a year or two.
+
+<a id="arc-turn-orchard"></a>
+
+### arc.turn.orchard
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can buy good young trees from a nursery, which costs, or take cuttings from the old ones, which may not take.
+
+<a id="arc-turn-roof"></a>
+
+### arc.turn.roof
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can have proper slate brought from the quarry, which costs, or thatch with reeds from the river, which leak in time.
+
+<a id="arc-turn-school"></a>
+
+### arc.turn.school
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can buy slates and books for the children, which costs, or teach from whatever is at hand and hope the children stay.
+
+<a id="arc-turn-shop"></a>
+
+### arc.turn.shop
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can fit the shop out properly with shelves and a counter, which costs, or open with trestles and see how trade goes.
+
+<a id="arc-turn-well"></a>
+
+### arc.turn.well
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} can line the new well with cut stone, which costs, or leave it bare and hope the clay holds.
 
 <a id="arrive-give"></a>
 
@@ -3984,6 +4561,150 @@ Since v44. Pack **core** (`packs/text/captive-v44.json`).
 
 - **options**: You find {who}, bound, with the {them} out. "Quick, before they come back!" They come with you.
 
+<a id="cast-arc-after-lost"></a>
+
+### cast.arc.after.lost
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} is trying again at something new, since {last} came to nothing.
+
+<a id="cast-arc-after-won"></a>
+
+### cast.arc.after.won
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} is full of plans after seeing {last} through.
+
+<a id="cast-arc-lost-boat"></a>
+
+### cast.arc.lost.boat
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s boat sprang its seams at the launching, and lies half sunk by the shore.
+
+<a id="cast-arc-lost-bounds"></a>
+
+### cast.arc.lost.bounds
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s quarrel over the bounds ended in blows, and it's worse than before.
+
+<a id="cast-arc-lost-debt"></a>
+
+### cast.arc.lost.debt
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} couldn't pay in the end, and the lender took their best field.
+
+<a id="cast-arc-lost-feast"></a>
+
+### cast.arc.lost.feast
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s feast went wrong: half the town went home hungry, and the other half went home ill.
+
+<a id="cast-arc-lost-forge"></a>
+
+### cast.arc.lost.forge
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s anvil cracked, and the forge stands cold.
+
+<a id="cast-arc-lost-healer"></a>
+
+### cast.arc.lost.healer
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The healer {who} sent for never came, and the room stands empty.
+
+<a id="cast-arc-lost-herd"></a>
+
+### cast.arc.lost.herd
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} lost the calf and a heifer, and sold the other to cover it.
+
+<a id="cast-arc-lost-match"></a>
+
+### cast.arc.lost.match
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s match fell through, and the two families no longer speak.
+
+<a id="cast-arc-lost-mill"></a>
+
+### cast.arc.lost.mill
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s mill never turned: the wheel cracked on its first day, and the town still sends its grain away.
+
+<a id="cast-arc-lost-orchard"></a>
+
+### cast.arc.lost.orchard
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s young trees died in the frost, every one.
+
+<a id="cast-arc-lost-roof"></a>
+
+### cast.arc.lost.roof
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s new roof let the storm in, and they are back under a tarpaulin.
+
+<a id="cast-arc-lost-school"></a>
+
+### cast.arc.lost.school
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s school closed within a month, and the children went back to the fields.
+
+<a id="cast-arc-lost-shop"></a>
+
+### cast.arc.lost.shop
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s shop put its shutters up for good before the season was out.
+
+<a id="cast-arc-lost-well"></a>
+
+### cast.arc.lost.well
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s new well soured like the old one, and the street carries water from the river again.
+
+<a id="cast-arc-you-lost"></a>
+
+### cast.arc.you.lost
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} doesn't blame you. You did what you could.
+
+<a id="cast-arc-you-won"></a>
+
+### cast.arc.you.won
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: People say your part in it made the difference., {who} makes sure everyone knows you had a hand in it.
+
 <a id="cast-by-rival"></a>
 
 ### cast.by.rival
@@ -4143,6 +4864,118 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: {who}'s herd grazes the common, and there is milk for the street.
+
+<a id="cast-mark-lost-boat"></a>
+
+### cast.mark.lost.boat
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The wreck of {who}'s boat lies half in the water.
+
+<a id="cast-mark-lost-bounds"></a>
+
+### cast.mark.lost.bounds
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: A wall now runs between {who}'s field and the neighbour's.
+
+<a id="cast-mark-lost-debt"></a>
+
+### cast.mark.lost.debt
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: A stranger's cattle graze what was {who}'s best field.
+
+<a id="cast-mark-lost-feast"></a>
+
+### cast.mark.lost.feast
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: People still make faces when {who}'s feast comes up.
+
+<a id="cast-mark-lost-forge"></a>
+
+### cast.mark.lost.forge
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s forge is cold, the cracked anvil left outside.
+
+<a id="cast-mark-lost-healer"></a>
+
+### cast.mark.lost.healer
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The room {who} made ready for a healer stands empty.
+
+<a id="cast-mark-lost-herd"></a>
+
+### cast.mark.lost.herd
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s new fence stands around an empty field.
+
+<a id="cast-mark-lost-match"></a>
+
+### cast.mark.lost.match
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s family crosses the street rather than pass the other house.
+
+<a id="cast-mark-lost-mill"></a>
+
+### cast.mark.lost.mill
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The mill {who} tried to get turning stands idle by its race.
+
+<a id="cast-mark-lost-orchard"></a>
+
+### cast.mark.lost.orchard
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: Dead saplings stand in rows where {who} planted an orchard.
+
+<a id="cast-mark-lost-roof"></a>
+
+### cast.mark.lost.roof
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: A tarpaulin flaps on {who}'s roof.
+
+<a id="cast-mark-lost-school"></a>
+
+### cast.mark.lost.school
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: The school {who} opened stands shuttered.
+
+<a id="cast-mark-lost-shop"></a>
+
+### cast.mark.lost.shop
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who}'s shop has boards across its windows.
+
+<a id="cast-mark-lost-well"></a>
+
+### cast.mark.lost.well
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: A sour well stands capped with boards by {who}'s door.
 
 <a id="cast-mark-match"></a>
 
@@ -5304,6 +6137,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: You are below at last, as the day was meant for.
 
+<a id="day-done-expedition"></a>
+
+### day.done.expedition
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You have come to {place}, as you meant the day to bring you.
+
 <a id="day-done-explore"></a>
 
 ### day.done.explore
@@ -5319,6 +6160,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: That is what the day was for, and it is done.
+
+<a id="day-done-holding"></a>
+
+### day.done.holding
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You have seen to your holding, as the day was meant for.
 
 <a id="day-done-home"></a>
 
@@ -5392,6 +6241,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: Here is {place}. The way down is close.
 
+<a id="day-here-expedition"></a>
+
+### day.here.expedition
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: Here is {place}, at the end of the road you set out on.
+
 <a id="day-here-explore"></a>
 
 ### day.here.explore
@@ -5407,6 +6264,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: Here in {place} is what the day was for. Whoever has been waiting for you is close.
+
+<a id="day-here-holding"></a>
+
+### day.here.holding
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Here is your holding, as you meant the day to bring you.
 
 <a id="day-here-home"></a>
 
@@ -5488,6 +6353,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: the way down into {place}, which the towns talk of
 
+<a id="day-plan-expedition"></a>
+
+### day.plan.expedition
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: an expedition to {place}, out past the home country: {why}
+
 <a id="day-plan-explore"></a>
 
 ### day.plan.explore
@@ -5503,6 +6376,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: {who} in {town}, who has something waiting for you
+
+<a id="day-plan-holding"></a>
+
+### day.plan.holding
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: your holding in {town}, where {why}
 
 <a id="day-plan-home"></a>
 
@@ -5567,6 +6448,118 @@ Since v46. Pack **core** (`packs/text/woke-v46.json`).
 Since v44. Pack **core** (`packs/text/grave-v44.json`).
 
 - **options**: Your skill at {skill} falls to {n}.
+
+<a id="deck-arc-crisis-a-ask"></a>
+
+### deck.arc.crisis.a.ask
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: As things stand, it looks {odds}. You could stay and see it through with {who} (choose stay), lend {price} for what they need (choose lend), or leave them to it (choose leave).
+
+<a id="deck-arc-crisis-a-leave"></a>
+
+### deck.arc.crisis.a.leave
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You tell {who} you can't stay. They nod, and turn back to it alone., You leave {who} to it. Looking back from the corner, you see them still at it.
+
+<a id="deck-arc-crisis-a-lend"></a>
+
+### deck.arc.crisis.a.lend
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You lend {who} {price} for what they need, and leave them with a fighting chance., You press {price} into {who}'s hand. It buys what the day needs, if not the hands.
+
+<a id="deck-arc-crisis-a-stay"></a>
+
+### deck.arc.crisis.a.stay
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You roll up your sleeves and stay with {who} until it's done, whatever it takes. It takes most of the day., You stay. By the end of it you are both filthy and tired, and {who} can't stop thanking you.
+
+<a id="deck-arc-crisis-after-leave"></a>
+
+### deck.arc.crisis.after.leave
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} nods to you, a little coolly.
+
+<a id="deck-arc-crisis-after-lend"></a>
+
+### deck.arc.crisis.after.lend
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} says your coin kept {thing} going when nothing else would.
+
+<a id="deck-arc-crisis-after-stay"></a>
+
+### deck.arc.crisis.after.stay
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} still talks about the day you stayed.
+
+<a id="deck-arc-turn-a-ask"></a>
+
+### deck.arc.turn.a.ask
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You could urge {who} to do it properly and put {price} toward it (choose properly), tell them to make do (choose makedo), or go and fetch {other}, who knows this kind of work (choose fetch).
+
+<a id="deck-arc-turn-a-fetch"></a>
+
+### deck.arc.turn.a.fetch
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You go and find {other}, who knows this kind of work, and bring them round. Between the three of you, {thing} looks a good deal likelier., {other} comes back with you, grumbling, and sets to work beside {who} as if they had never been asked.
+
+<a id="deck-arc-turn-a-makedo"></a>
+
+### deck.arc.turn.a.makedo
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You tell {who} to make do, and the work goes ahead faster. Neither of you mentions the weak spot., {who} shrugs and makes do. It goes up quickly, and you both try not to look at the corner they cut.
+
+<a id="deck-arc-turn-a-properly"></a>
+
+### deck.arc.turn.a.properly
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: You put {price} toward {thing} and talk {who} into doing it right. It will take longer, but it will last., {who} takes your coin with a long look, and sends for the good stuff.
+
+<a id="deck-arc-turn-after-fetch"></a>
+
+### deck.arc.turn.after.fetch
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} and {other} have been working together since you brought them round.
+
+<a id="deck-arc-turn-after-makedo"></a>
+
+### deck.arc.turn.after.makedo
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} says {thing} is coming on fast, and knocks on wood as they say it.
+
+<a id="deck-arc-turn-after-properly"></a>
+
+### deck.arc.turn.after.properly
+
+Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
+
+- **options**: {who} says the good stuff you paid for is in {thing} now, and it shows.
 
 <a id="deck-beat-any-fair-a"></a>
 
@@ -7983,6 +8976,438 @@ Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 Since v51. Pack **decks-v51** (`packs/text/decks-v51.json`).
 
 - **options**: The keepers of {town2} pay fairly; you know the way.
+
+<a id="deck-expedition-lost-a"></a>
+
+### deck.expedition.lost.a
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You ask around {here} after {who}'s {kin}. The innkeeper remembers them: they took work somewhere in the town, then stopped coming in.
+
+<a id="deck-expedition-lost-a-ask"></a>
+
+### deck.expedition.lost.a.ask
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You could search the town for them, which will take a while (choose search), leave word at the inn and take what news there is home (choose word), or give it up and go home (choose home).
+
+<a id="deck-expedition-lost-a-home"></a>
+
+### deck.expedition.lost.a.home
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You decide there's nothing more to be done here.
+
+<a id="deck-expedition-lost-a-search"></a>
+
+### deck.expedition.lost.a.search
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You go from yard to yard until you find {who}'s {kin}, thin and owed a month's wages. You see them paid, and they promise to write home that night., It takes the rest of the day, but you find {who}'s {kin} working at a tannery, and they weep to hear from home.
+
+<a id="deck-expedition-lost-a-search-fail"></a>
+
+### deck.expedition.lost.a.search.fail
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You search until dark, but nobody can say where {who}'s {kin} went. All you can take home is what the innkeeper told you.
+
+<a id="deck-expedition-lost-a-word"></a>
+
+### deck.expedition.lost.a.word
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You leave word at the inn, and a coin for the innkeeper to pass it on, and set off home with what news there is.
+
+<a id="deck-expedition-lost-after-home"></a>
+
+### deck.expedition.lost.after.home
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} asks, a little sadly, whether you ever heard anything.
+
+<a id="deck-expedition-lost-after-search"></a>
+
+### deck.expedition.lost.after.search
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} has had a letter from their {kin}, the first in months, and tells everyone it was your doing.
+
+<a id="deck-expedition-lost-after-search-fail"></a>
+
+### deck.expedition.lost.after.search.fail
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} thanks you for trying, and asks you to keep an ear open.
+
+<a id="deck-expedition-lost-after-word"></a>
+
+### deck.expedition.lost.after.word
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} says word came back through the inn: their {kin} is alive and well.
+
+<a id="deck-expedition-market-a"></a>
+
+### deck.expedition.market.a
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: The market at {here} is loud and crowded, and the traders are glad to hear where you're from.
+
+<a id="deck-expedition-market-a-ask"></a>
+
+### deck.expedition.market.a.ask
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You could buy a bale of their cloth for {price} to sell back home (choose buy), offer your own trade for a few hours at a stall (choose trade), or just listen to the traders' talk of the roads (choose learn).
+
+<a id="deck-expedition-market-a-buy"></a>
+
+### deck.expedition.market.a.buy
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You pay {price} for a bale of good cloth, and strap it on for the road home.
+
+<a id="deck-expedition-market-a-learn"></a>
+
+### deck.expedition.market.a.learn
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You spend an hour among the traders, and come away knowing the roads around here a good deal better.
+
+<a id="deck-expedition-market-a-trade"></a>
+
+### deck.expedition.market.a.trade
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You take a corner of a stall and work at your trade for a few hours. You go away with a little coin and a few new tricks.
+
+<a id="deck-expedition-market-after-buy"></a>
+
+### deck.expedition.market.after.buy
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} helps you sell the cloth you brought back from the market, and it fetches twice what you paid.
+
+<a id="deck-expedition-market-after-learn"></a>
+
+### deck.expedition.market.after.learn
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} listens to what you heard on the roads, and says you should go again.
+
+<a id="deck-expedition-market-after-trade"></a>
+
+### deck.expedition.market.after.trade
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} wants to hear all about the market you went to.
+
+<a id="deck-holding-hand-a"></a>
+
+### deck.holding.hand.a
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} puts down their tools and says, a little awkwardly, that the wage for working your holding isn't enough.
+
+<a id="deck-holding-hand-a-ask"></a>
+
+### deck.holding.hand.a.ask
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You could raise the wage (choose raise), talk it over and see if they'll stay as they are (choose talk), or refuse (choose refuse).
+
+<a id="deck-holding-hand-a-raise"></a>
+
+### deck.holding.hand.a.raise
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You raise the wage. {who} looks relieved, and goes back to work whistling.
+
+<a id="deck-holding-hand-a-refuse"></a>
+
+### deck.holding.hand.a.refuse
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You say the wage stays as it is. {who} says nothing, which says plenty.
+
+<a id="deck-holding-hand-a-talk"></a>
+
+### deck.holding.hand.a.talk
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You talk it through with {who}, and they agree to stay as they are for now.
+
+<a id="deck-holding-hand-a-talk-fail"></a>
+
+### deck.holding.hand.a.talk.fail
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You talk it over, but {who} goes back to work tight lipped.
+
+<a id="deck-holding-hand-after-raise"></a>
+
+### deck.holding.hand.after.raise
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says the extra makes a difference at home.
+
+<a id="deck-holding-hand-after-refuse"></a>
+
+### deck.holding.hand.after.refuse
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} hardly looks up when you pass.
+
+<a id="deck-holding-hand-after-talk"></a>
+
+### deck.holding.hand.after.talk
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} seems settled at your holding.
+
+<a id="deck-holding-hand-after-talk-fail"></a>
+
+### deck.holding.hand.after.talk.fail
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} is still cool with you about the wage.
+
+<a id="deck-holding-leak-a"></a>
+
+### deck.holding.leak.a
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Water is dripping through the roof of your holding onto the stock, and {who} is moving things out of the way.
+
+<a id="deck-holding-leak-a-ask"></a>
+
+### deck.holding.leak.a.ask
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You could get up on the roof and mend it yourself (choose mend), pay {price} for a roofer (choose pay), or leave it for now (choose leave).
+
+<a id="deck-holding-leak-a-leave"></a>
+
+### deck.holding.leak.a.leave
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You leave it. {who} puts a bucket under the worst of it.
+
+<a id="deck-holding-leak-a-mend"></a>
+
+### deck.holding.leak.a.mend
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You spend a couple of hours on the roof with tar and new boards. It holds.
+
+<a id="deck-holding-leak-a-pay"></a>
+
+### deck.holding.leak.a.pay
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You pay {price}, and a roofer from the town has it sound by evening.
+
+<a id="deck-holding-leak-after-leave"></a>
+
+### deck.holding.leak.after.leave
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says the stock is still drying out.
+
+<a id="deck-holding-leak-after-mend"></a>
+
+### deck.holding.leak.after.mend
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says your patch on the roof held through the last rain.
+
+<a id="deck-holding-leak-after-pay"></a>
+
+### deck.holding.leak.after.pay
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says the roofer did a good job.
+
+<a id="deck-holding-rival-a"></a>
+
+### deck.holding.rival.a
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {rival} has set up beside your stall, selling the same things for less, and {who} says trade has fallen off.
+
+<a id="deck-holding-rival-a-ask"></a>
+
+### deck.holding.rival.a.ask
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You could cut your prices to match (choose cut), hold firm and wait them out (choose firm), or spend {price} on better stock and outdo them (choose outdo).
+
+<a id="deck-holding-rival-a-cut"></a>
+
+### deck.holding.rival.a.cut
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You cut your prices. You make less on each sale, but the customers stay.
+
+<a id="deck-holding-rival-a-firm"></a>
+
+### deck.holding.rival.a.firm
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You hold your prices. Some customers drift to {rival}'s stall.
+
+<a id="deck-holding-rival-a-outdo"></a>
+
+### deck.holding.rival.a.outdo
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You spend {price} on better stock and an afternoon setting it out. People stop at your stall to look.
+
+<a id="deck-holding-rival-after-cut"></a>
+
+### deck.holding.rival.after.cut
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says the stall is busy, if not rich.
+
+<a id="deck-holding-rival-after-firm"></a>
+
+### deck.holding.rival.after.firm
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says some of the old customers have come back.
+
+<a id="deck-holding-rival-after-outdo"></a>
+
+### deck.holding.rival.after.outdo
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says people come to your stall for the good stuff now.
+
+<a id="deck-holding-thief-a"></a>
+
+### deck.holding.thief.a
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says things have been going missing from your holding at night: tools, a sack of seed, some of the stock.
+
+<a id="deck-holding-thief-a-ask"></a>
+
+### deck.holding.thief.a.ask
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You could sit up and watch for the thief tonight (choose watch), pay {price} for a proper lock and bolts (choose lock), or shrug it off (choose shrug).
+
+<a id="deck-holding-thief-a-lock"></a>
+
+### deck.holding.thief.a.lock
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You pay {price} for a good lock and bolts, and fit them yourself.
+
+<a id="deck-holding-thief-a-shrug"></a>
+
+### deck.holding.thief.a.shrug
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You shrug. Some of it will turn up, and some won't.
+
+<a id="deck-holding-thief-a-watch"></a>
+
+### deck.holding.thief.a.watch
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You sit up in the dark of the shed, and near midnight catch a lad from the town with a sack. He gives it all back, red faced.
+
+<a id="deck-holding-thief-a-watch-fail"></a>
+
+### deck.holding.thief.a.watch.fail
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You sit up half the night, and nobody comes. In the morning, another sack is gone.
+
+<a id="deck-holding-thief-after-lock"></a>
+
+### deck.holding.thief.after.lock
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says the new lock has done the trick.
+
+<a id="deck-holding-thief-after-shrug"></a>
+
+### deck.holding.thief.after.shrug
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says a few things turned up in the hedge.
+
+<a id="deck-holding-thief-after-watch"></a>
+
+### deck.holding.thief.after.watch
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says nothing has gone missing since you caught the lad.
+
+<a id="deck-holding-thief-after-watch-fail"></a>
+
+### deck.holding.thief.after.watch.fail
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} says they are still missing things now and then.
 
 <a id="deck-home-heir-a"></a>
 
@@ -11208,6 +12633,94 @@ Since v50. Pack **empty-camp** (`packs/text/empty-v50.json`).
 
 - **options**: go through the {them}'s things first, which takes a while
 
+<a id="exp-journal-lost"></a>
+
+### exp.journal.lost
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: Went to {place} to find word of {who}'s {kin}.
+
+<a id="exp-journal-market"></a>
+
+### exp.journal.market
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: Went to the market at {place}.
+
+<a id="exp-kin-0"></a>
+
+### exp.kin.0
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: brother
+
+<a id="exp-kin-1"></a>
+
+### exp.kin.1
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: sister
+
+<a id="exp-kin-2"></a>
+
+### exp.kin.2
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: cousin
+
+<a id="exp-kin-3"></a>
+
+### exp.kin.3
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: son
+
+<a id="exp-kin-4"></a>
+
+### exp.kin.4
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: daughter
+
+<a id="exp-posted-lost"></a>
+
+### exp.posted.lost
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} takes you aside: their {kin} went to {place}, out past the home country, to find work, and hasn't written since. {who} would be grateful for any word.
+
+<a id="exp-posted-market"></a>
+
+### exp.posted.market
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who} says traders back from {place}, out past the home country, tell of a market there that pays well for goods from these parts.
+
+<a id="exp-why-lost"></a>
+
+### exp.why.lost
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: {who}'s {kin} went and hasn't written
+
+<a id="exp-why-market"></a>
+
+### exp.why.market
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: the market is said to pay well
+
 <a id="fame-greet"></a>
 
 ### fame.greet
@@ -12015,6 +13528,398 @@ Since v47. Pack **core** (`packs/text/destiny-v47.json`).
 Since v5. Pack **core** (`packs/text/guide-v5.json`).
 
 - **options**: There was writing on the {thing} you passed, {dist} to the {dir}. Head back that way to find it.
+
+<a id="holding-built-1"></a>
+
+### holding.built.1
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You pay {price} and mark out a garden behind the house in {town}, with a shed at the end of it. It will bring in a little each day.
+
+<a id="holding-built-2"></a>
+
+### holding.built.2
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You pay {price}, and the shed in {town} becomes a workshop, with a bench, tools and a door that locks.
+
+<a id="holding-built-3"></a>
+
+### holding.built.3
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You pay {price} for a stall in the square of {town}, and what the workshop makes is sold there now.
+
+<a id="holding-family"></a>
+
+### holding.family
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {spouse} has a row of beans in the garden.
+
+<a id="holding-family-kids"></a>
+
+### holding.family.kids
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: The children have worn a path between the house and the shed.
+
+<a id="holding-full"></a>
+
+### holding.full
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Your holding in {town} is as big as it can be.
+
+<a id="holding-here-1"></a>
+
+### holding.here.1
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Behind the house is your garden, with the shed at the end of it.
+
+<a id="holding-here-1-hand"></a>
+
+### holding.here.1.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Behind the house is your garden, with the shed at the end of it.
+
+<a id="holding-here-2"></a>
+
+### holding.here.2
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Behind the house is your holding: the garden, and the workshop where the shed was.
+
+<a id="holding-here-2-hand"></a>
+
+### holding.here.2.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Behind the house is your holding, and {who} is at the bench in the workshop.
+
+<a id="holding-here-3"></a>
+
+### holding.here.3
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Behind the house is your holding, and what it makes goes to your stall in the square.
+
+<a id="holding-here-3-hand"></a>
+
+### holding.here.3.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Behind the house is your holding; {who} is in the workshop, and what it makes goes to your stall in the square.
+
+<a id="holding-hired"></a>
+
+### holding.hired
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} agrees to work your holding in {town} for a wage.
+
+<a id="holding-income"></a>
+
+### holding.income
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Your holding brought in {coin} over {days} while you were away., You take what the holding made over {days}: {coin}.
+
+<a id="holding-journal-1"></a>
+
+### holding.journal.1
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Started a holding in {town}: a garden and a shed.
+
+<a id="holding-journal-2"></a>
+
+### holding.journal.2
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Built a workshop on my holding in {town}.
+
+<a id="holding-journal-3"></a>
+
+### holding.journal.3
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Took a stall in the square of {town} for my holding.
+
+<a id="holding-lapse-hand"></a>
+
+### holding.lapse.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Nobody answered your hand in {town} about the wage, and it rankles.
+
+<a id="holding-lapse-leak"></a>
+
+### holding.lapse.leak
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Nobody saw to the leak at your holding in {town}, and the rain has spoiled some of the stock.
+
+<a id="holding-lapse-rival"></a>
+
+### holding.lapse.rival
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: With nobody to answer the rival, your stall in {town} lost custom.
+
+<a id="holding-lapse-thief"></a>
+
+### holding.lapse.thief
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: More went missing from your holding in {town} before anyone did anything.
+
+<a id="holding-level-1"></a>
+
+### holding.level.1
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: a garden and a shed
+
+<a id="holding-level-2"></a>
+
+### holding.level.2
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: a workshop
+
+<a id="holding-level-3"></a>
+
+### holding.level.3
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: a stall in the square
+
+<a id="holding-none"></a>
+
+### holding.none
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You have no holding. You could start one at a house of yours in your home country, or at home once married.
+
+<a id="holding-none-base"></a>
+
+### holding.none.base
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You have no holding yet. You could start one at your home in {town} for {price} (start a holding, standing there).
+
+<a id="holding-nothing"></a>
+
+### holding.nothing
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Your holding brought in nothing while you were away; the wage and the trouble ate it all.
+
+<a id="holding-offer-grow"></a>
+
+### holding.offer.grow
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Your holding could grow into {what}, for {price}, bringing in {coin} a day. You could try: improve holding.
+
+<a id="holding-offer-start"></a>
+
+### holding.offer.start
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You could start a holding here: {what} behind the house, for {price}, bringing in {coin} a day. You could try: start a holding.
+
+<a id="holding-poor"></a>
+
+### holding.poor
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {what} would cost {price}, and you don't have it.
+
+<a id="holding-quit"></a>
+
+### holding.quit
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} has left your holding in {town}, tired of how things were.
+
+<a id="holding-status"></a>
+
+### holding.status
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Your holding in {town} is {what}, and brings in {coin} a day as things stand.
+
+<a id="holding-status-hand"></a>
+
+### holding.status.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} works it for you.
+
+<a id="holding-status-next"></a>
+
+### holding.status.next
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Next would be {next}, for {price}.
+
+<a id="holding-status-problem-hand"></a>
+
+### holding.status.problem.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: {who} wants a word about the wage.
+
+<a id="holding-status-problem-leak"></a>
+
+### holding.status.problem.leak
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: The roof is leaking.
+
+<a id="holding-status-problem-rival"></a>
+
+### holding.status.problem.rival
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: The rival is undercutting you.
+
+<a id="holding-status-problem-thief"></a>
+
+### holding.status.problem.thief
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Things have been going missing.
+
+<a id="holding-there"></a>
+
+### holding.there
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: You would have to be at your home in {town} to do that.
+
+<a id="holding-why-grow"></a>
+
+### holding.why.grow
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: it could grow into {what}
+
+<a id="holding-why-hand"></a>
+
+### holding.why.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: your hand wants a word
+
+<a id="holding-why-income"></a>
+
+### holding.why.income
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: there is income to collect
+
+<a id="holding-why-leak"></a>
+
+### holding.why.leak
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: the roof is leaking
+
+<a id="holding-why-rival"></a>
+
+### holding.why.rival
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: the rival is undercutting you
+
+<a id="holding-why-thief"></a>
+
+### holding.why.thief
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: things are going missing
+
+<a id="holding-word-hand"></a>
+
+### holding.word.hand
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Word comes from {town}: {who} wants a word with you about the wage.
+
+<a id="holding-word-leak"></a>
+
+### holding.word.leak
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Word comes from {town}: the roof of your holding is leaking.
+
+<a id="holding-word-rival"></a>
+
+### holding.word.rival
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Word comes from {town}: the rival has started undercutting your stall.
+
+<a id="holding-word-thief"></a>
+
+### holding.word.thief
+
+Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
+
+- **options**: Word comes from {town}: things have been going missing from your holding at night.
 
 <a id="home-call-born"></a>
 
@@ -17455,6 +19360,30 @@ Since v42. Pack **core** (`packs/text/revive-v42.json`).
 Since v47. Pack **core** (`packs/text/journey-v47.json`).
 
 - **options**: You spot {it} by the way.
+
+<a id="walk-home-afternoon"></a>
+
+### walk.home.afternoon
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You spend the afternoon on the road to {place}, and come to it.
+
+<a id="walk-home-evening"></a>
+
+### walk.home.evening
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You spend the evening on the road to {place}, and come to it as the light goes.
+
+<a id="walk-home-morning"></a>
+
+### walk.home.morning
+
+Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
+
+- **options**: You spend the morning on the road to {place}, and come to it.
 
 <a id="walk-journey"></a>
 
