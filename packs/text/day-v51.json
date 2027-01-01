@@ -184,6 +184,42 @@
       "options": [
         "There is still plenty of the day left in {town}."
       ]
+    },
+    {
+      "id": "day.morning.out",
+      "options": [
+        "Morning comes up over the home country. The day is yours to shape."
+      ]
+    },
+    {
+      "id": "day.afternoon.out",
+      "options": [
+        "The afternoon is still young."
+      ]
+    },
+    {
+      "id": "day.later.out",
+      "options": [
+        "There is still plenty of the day left."
+      ]
+    },
+    {
+      "id": "day.evening.done.2",
+      "options": [
+        "Evening comes on. Today you saw to {plan}."
+      ]
+    },
+    {
+      "id": "day.evening.done.3",
+      "options": [
+        "The light goes out of the day, and it was not wasted: {plan}."
+      ]
+    },
+    {
+      "id": "day.evening.left",
+      "options": [
+        "{plan} will have to wait for another day."
+      ]
     }
   ]
 }

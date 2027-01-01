@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1975 entries. [All kinds](README.md).
+Kind `phrases`: 1981 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -34,7 +34,7 @@ Kind `phrases`: 1975 entries. [All kinds](README.md).
 | `packs/text/cure-town-v50.json` | v50 | 1 | Version 50 (\#157): a cure job asked for when no cure is carried, sold in a shop seen, or sold in a town known nearby ({left} the time it has left). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
-| `packs/text/day-v51.json` | v51 | 30 | Version 51, the core loop: a day with a shape (the morning's choices, the day's way, the evening). |
+| `packs/text/day-v51.json` | v51 | 36 | Version 51, the core loop: a day with a shape (the morning's choices, the day's way, the evening). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/decks-v51.json` | v51 | 584 | Version 51, phase 3 of the tap curator: the words of every scene deck (set pieces, setbacks, dear ways, scenes that come round, the rival's doings), travellers on the road, the cast's wants and their news. |
 | `packs/text/delves-v51.json` | v51 | 8 | Toward a 10 over 5,000 turns, item 3: the story sends you below. |
@@ -560,6 +560,7 @@ Kind `phrases`: 1975 entries. [All kinds](README.md).
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
 | [day.afternoon](phrases.md#day-afternoon) |  | v51 |
+| [day.afternoon.out](phrases.md#day-afternoon-out) |  | v51 |
 | [day.already](phrases.md#day-already) |  | v51 |
 | [day.card](phrases.md#day-card) |  | v51 |
 | [day.done.delve](phrases.md#day-done-delve) |  | v51 |
@@ -569,6 +570,9 @@ Kind `phrases`: 1975 entries. [All kinds](README.md).
 | [day.done.visit](phrases.md#day-done-visit) |  | v51 |
 | [day.done.work](phrases.md#day-done-work) |  | v51 |
 | [day.evening.done](phrases.md#day-evening-done) |  | v51 |
+| [day.evening.done.2](phrases.md#day-evening-done-2) |  | v51 |
+| [day.evening.done.3](phrases.md#day-evening-done-3) |  | v51 |
+| [day.evening.left](phrases.md#day-evening-left) |  | v51 |
 | [day.evening.not](phrases.md#day-evening-not) |  | v51 |
 | [day.here.delve](phrases.md#day-here-delve) |  | v51 |
 | [day.here.explore](phrases.md#day-here-explore) |  | v51 |
@@ -577,7 +581,9 @@ Kind `phrases`: 1975 entries. [All kinds](README.md).
 | [day.here.visit](phrases.md#day-here-visit) |  | v51 |
 | [day.here.work](phrases.md#day-here-work) |  | v51 |
 | [day.later](phrases.md#day-later) |  | v51 |
+| [day.later.out](phrases.md#day-later-out) |  | v51 |
 | [day.morning](phrases.md#day-morning) |  | v51 |
+| [day.morning.out](phrases.md#day-morning-out) |  | v51 |
 | [day.none](phrases.md#day-none) |  | v51 |
 | [day.pick](phrases.md#day-pick) |  | v51 |
 | [day.plan.delve](phrases.md#day-plan-delve) |  | v51 |
@@ -5266,6 +5272,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: The afternoon is still young in {town}.
 
+<a id="day-afternoon-out"></a>
+
+### day.afternoon.out
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The afternoon is still young.
+
 <a id="day-already"></a>
 
 ### day.already
@@ -5338,6 +5352,30 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: The day is drawing in, and it went as you set it: {plan}.
 
+<a id="day-evening-done-2"></a>
+
+### day.evening.done.2
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Evening comes on. Today you saw to {plan}.
+
+<a id="day-evening-done-3"></a>
+
+### day.evening.done.3
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The light goes out of the day, and it was not wasted: {plan}.
+
+<a id="day-evening-left"></a>
+
+### day.evening.left
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: {plan} will have to wait for another day.
+
 <a id="day-evening-not"></a>
 
 ### day.evening.not
@@ -5402,6 +5440,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: There is still plenty of the day left in {town}.
 
+<a id="day-later-out"></a>
+
+### day.later.out
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: There is still plenty of the day left.
+
 <a id="day-morning"></a>
 
 ### day.morning
@@ -5409,6 +5455,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: Morning in {town}. The day is yours to shape.
+
+<a id="day-morning-out"></a>
+
+### day.morning.out
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Morning comes up over the home country. The day is yours to shape.
 
 <a id="day-none"></a>
 

@@ -1989,6 +1989,7 @@ Read it all before changing anything. When you learn something the next session 
   plan needs a `day.plan.<kind>`, `day.here.<kind>` and `day.done.<kind>` phrase.
 - **Cornered below** (engine/next.ts `wander`): a dead end whose only way on is held by something that would likely win
   is rested in until mended (or as mended as rest will make it), then left by the way with the best odds, not walked to and fro.
+  The search for the way up keeps out of such a room for `UP_SAFE_DEPTH` rooms, not only on its first step.
 
 ## Adventurers and watch mode (no new generator version)
 

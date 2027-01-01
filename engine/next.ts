@@ -1189,6 +1189,8 @@ export const RINGED_V = 50;
 export const WARNED_OUT_V = 51;
 /** Round 34: cornered between things that would likely win, the lesser danger once mended and waited a while. */
 export const CORNER_V = 51, CORNER_WAITS = 6, CORNER_LONG = 30;
+/** Round 35: how many rooms on the search for the way up keeps out of a room where something would surely kill you. */
+export const UP_SAFE_DEPTH = 4;
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
@@ -1442,16 +1444,20 @@ export function upStep(c: GameContext): string | null {
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
   const start = c.pos(), seen = new Set([start.join(',')]);
   let frontier: { at: [number, number, number]; first: string }[] = [{ at: start, first: '' }];
-  for (let n = 0; frontier.length && n < 2000;) {
+  for (let n = 0, lvl = 0; frontier.length && n < 2000; lvl++) {
     const next: typeof frontier = [];
     for (const f of frontier) {
       const ex = c.world.exits(...f.at), here = f.first === '';
+      // (round 35: nor a step a few rooms on into one: a first step round it led back into the room it came from, and the
+      // way out said south in one room and north in the next, four times over)
+      const near = c.version >= CORNER_V && lvl > 0 && lvl <= UP_SAFE_DEPTH;
       for (const d of ['u', 'n', 's', 'e', 'w']) {
         const e = ex[d];
         if (!e?.to || e.blocked || (here && shutHere(c, d))) continue;
         // (round 33: never a first step into a room where something would surely kill you; two deaths in a 5,000-turn run
         // came of a round broken by "press on toward the way out" into a bear's and a bog lurker's room)
-        if (here && c.version >= UP_SAFE_V && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
+        if ((here || near) && c.version >= UP_SAFE_V && d !== 'u' && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
+        if (here && c.version >= UP_SAFE_V && d === 'u' && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
         const first = here ? named[d]! : f.first;
         if (d === 'u') return first;
         const k = e.to.join(',');

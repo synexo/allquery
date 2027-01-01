@@ -144,7 +144,9 @@ function card(c: GameContext, half: 0 | 1 | 2): Line[] {
   P(c).dayPlan = { day: today(c), half, plans: ps, card: turnNow(c), got: same ? was!.got : [], evening: same ? was!.evening : false };
   if (ps.length < 2) return [];
   const opts = ps.map((p) => 'plan ' + p.kind);
-  const lead = phrase(c, !half ? 'day.morning' : hour(c) >= AFTERNOON ? 'day.afternoon' : 'day.later', { town: townAt(c, ...(c.pos().slice(0, 2) as [number, number]))?.name ?? '' });
+  const tn = townAt(c, ...(c.pos().slice(0, 2) as [number, number]))?.name;
+  // (out of town the morning is said without one: "The afternoon is still young in ." three times in a run)
+  const lead = phrase(c, (!half ? 'day.morning' : hour(c) >= AFTERNOON ? 'day.afternoon' : 'day.later') + (tn ? '' : '.out'), { town: tn ?? '' });
   return [{ t: 'event', s: lead }, { t: 'suggest', s: phrase(c, 'day.card', { plans: list(ps.map((p) => p.label + ' (plan ' + p.kind + ')')) }), opts }];
 }
 
@@ -179,7 +181,10 @@ function tick(c: GameContext): Line[] {
     s.evening = true;
     const q = s.pick !== undefined ? s.plans[s.pick] : undefined, C = circuitOf(c), got = s.got ?? [];
     const next = C && z === 0 ? ordered(c, candidates(c, C).filter((x) => x.at !== q?.at))[0] : undefined;
-    const said = got.length ? phrase(c, 'day.evening.done', { plan: list(got) }) : q ? phrase(c, 'day.evening.not', { plan: q.label }) : '';
+    // (said in a few ways, by the day, and what was picked last and not done said too: the same words closed every day)
+    const left = q && !s.done && !got.includes(q.label) ? q.label : undefined, v = ['', '.2', '.3'][today(c) % 3]!;
+    const said = got.length ? phrase(c, 'day.evening.done' + v, { plan: list(got) }) + (left ? ' ' + cap(phrase(c, 'day.evening.left', { plan: left })) : '')
+      : q ? phrase(c, 'day.evening.not', { plan: q.label }) : '';
     if (said) out.push({ t: 'event', s: said + (next ? ' ' + phrase(c, 'day.tomorrow', { plan: next.label }) : '') });
   }
   return out;
