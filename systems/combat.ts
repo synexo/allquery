@@ -444,6 +444,9 @@ export function odds(c: GameContext, k: Creature): number | null {
   if (!b || k.def.behaviour === 'tame') return null;
   const st = stats(c), wpn = weaponFor(c, false)!;
   const f: Fighter = { body: st.body ?? 2, reflex: st.reflex ?? 2, hp: b.hp, melee: skillLevel(c.registry, c.player, 'melee'), weapon: wpn.w, armour: resistOf(c) };
+  // round 36: something that would fall on you, not at you yet, strikes first as you come in ("comes at you!"), so the
+  // odds are of the fight after that blow (a cave spider was "no match for you" at 9 of 25, and killed in three turns)
+  if (c.version >= FIRST_BLOW_V && HOSTILE.has(k.def.behaviour) && c.store.prop(k.id, 'angry') !== c.player.id) f.hp = Math.max(1, f.hp - blowLikely(c, k));
   // version 40: what is left of the creature's health, not a fresh one of its kind (round 15: a wolf nearly dead was
   // "too much for you" the turn after "you should win", and the player fled a fight that was won)
   const live = (o: Creature) => (c.version >= FLOW_V ? { ...o.def, hp: Math.max(1, o.hp ?? o.def.hp) } : o.def);
@@ -457,6 +460,20 @@ export function odds(c: GameContext, k: Creature): number | null {
   // drones each "no match for you", weighed one after another from full health, killed in a turn)
   if (c.version >= STAND_V) return groupRate(c.world.S, f, [live(k), ...rest.map(live)], 40);
   return rest.reduce((w, o) => w * winRate(c.world.S, f, live(o), 40), one());
+}
+/** Round 36 (generator v51): the odds of something not yet at you count the blow it strikes first as you come in; a
+ * strike back after a dodge waits while a big move shown would land hard enough to leave you badly hurt. */
+export const FIRST_BLOW_V = 51;
+/** The most one blow of this creature could do to the player as they stand (half again when it is a big move that lands
+ * full). The same arithmetic as `creatureSwing`, at its best roll. */
+export function blowMax(c: GameContext, k: Creature, full: boolean): number {
+  const raw = 2 + Math.floor((k.def.attack * 3) / 4), d = afterResist(raw, k.def.damage, resistOf(c));
+  return full ? Math.ceil(d * 1.5) : d;
+}
+/** The blow a creature would likely strike first, rounded: its chance of each amount, weighed (`blowOdds`). */
+export function blowLikely(c: GameContext, k: Creature): number {
+  const st = stats(c);
+  return Math.round(blowOdds(k.def, st.reflex ?? 2, resistOf(c)).reduce((s, p, d) => s + p * d, 0));
 }
 /** Version 40: badly hurt, a fight is kept at only while it would likely still be won. */
 export const HOLD_ON = 0.75;
@@ -791,7 +808,10 @@ export function answerFor(c: GameContext, k: Creature): { cmd: string; note: str
   const m = moveOf(c, k, c.player.turn + 1);
   // version 51: one answer readied, the next turn is a blow struck (dodging or bracing turn after turn only wears you down)
   // (but after a brace, a big move shown is still dodged: round 30 struck back into an aimed bite and died of it)
-  if (c.version >= STRIKE_BACK_V) { const l = lastVerb(c); if (l === 'dodge' || (l === 'brace' && !BIG.has(m))) return { cmd: 'attack ' + k.def.word, note: c.world.phrases(l === 'dodge' ? 'note.open' : 'note.back')[0] ?? 'strike back while you can' }; }
+  // (round 36: and not after a dodge either, when a big move shown would land hard enough to leave you a third hurt or
+  // worse: a bog lurker and a cave spider were struck back at, open, as they sprang, and each landed full and killed)
+  const hard = BIG.has(m) && c.version >= FIRST_BLOW_V && !!c.player.body && (c.player.body.hp - blowMax(c, k, true)) * 3 <= limits(c).hp;
+  if (c.version >= STRIKE_BACK_V && !hard) { const l = lastVerb(c); if (l === 'dodge' || (l === 'brace' && !BIG.has(m))) return { cmd: 'attack ' + k.def.word, note: c.world.phrases(l === 'dodge' ? 'note.open' : 'note.back')[0] ?? 'strike back while you can' }; }
   const cv = c.version >= GROUND_V ? coverHere(c) : null;
   if (BIG.has(m)) return { cmd: 'dodge', note: (c.world.phrases(cv ? 'note.cover' : 'note.dodge')[0] ?? 'it is about to {move}').replace('{move}', m).replace('{cover}', cv ?? '') };
   // version 51 (#432): badly hurt, while it circles, you can get clear without a blow

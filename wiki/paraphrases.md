@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 223 entries. [All kinds](README.md).
+Kind `paraphrases`: 225 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -45,6 +45,7 @@ Kind `paraphrases`: 223 entries. [All kinds](README.md).
 | `packs/paraphrases/v51-holding.json` | v51 | 1 | The core loop, item 3: paraphrases for a holding of your own. |
 | `packs/paraphrases/v51-meet.json` | v51 | 1 | Version 51: paraphrases for calling on someone in town. |
 | `packs/paraphrases/v51-onward.json` | v51 | 1 | Version 51: paraphrases for pressing on. |
+| `packs/paraphrases/v51-outward.json` | v51 | 2 | Round 36: paraphrases for heading back up out of the depths, and more for heading on. |
 | `packs/paraphrases/v51-realm.json` | v51 | 4 | Toward a 10 over 5,000 turns: paraphrases for aiding a realm and raising a great work. |
 | `packs/paraphrases/v51-scenes.json` | v51 | 1 | Version 51: paraphrases for answering a scene. |
 | `packs/paraphrases/v51-spine.json` | v51 | 2 | Round 34: paraphrases for rallying a town and sheltering those who flee. |
@@ -207,7 +208,9 @@ Kind `paraphrases`: 223 entries. [All kinds](README.md).
 | [news](paraphrases.md#news) |  | v4 |
 | [offer](paraphrases.md#offer) |  | v5 |
 | [onward](paraphrases.md#onward) |  | v51 |
+| [onward-head](paraphrases.md#onward-head) |  | v51 |
 | [open](paraphrases.md#open) |  | v4 |
+| [outward](paraphrases.md#outward) |  | v51 |
 | [pay](paraphrases.md#pay) |  | v4 |
 | [petition](paraphrases.md#petition) |  | v7 |
 | [plan](paraphrases.md#plan) |  | v51 |
@@ -1495,6 +1498,15 @@ Since v51. Pack **onward-v51** (`packs/paraphrases/v51-onward.json`).
 - **verb**: [onward](verbs.md#onward)
 - **phrases**: keep walking that way, carry on along the way, head on until something turns up, walk on for a while, go on until there is something to see
 
+<a id="onward-head"></a>
+
+### onward-head
+
+Since v51. Pack **outward-v51** (`packs/paraphrases/v51-outward.json`).
+
+- **verb**: [onward](verbs.md#onward)
+- **phrases**: head on through, keep heading on, head onward from here, head on ahead, head on and see what turns up
+
 <a id="open"></a>
 
 ### open
@@ -1503,6 +1515,15 @@ Since v4. Pack **core** (`packs/paraphrases/core.json`).
 
 - **verb**: [open](verbs.md#open)
 - **phrases**: open up the {thing}, pry open the {thing}, unseal the {thing}, lift the lid of the {thing}, crack open the {thing}, open that {thing}, unfasten the {thing}, swing open the {thing}
+
+<a id="outward"></a>
+
+### outward
+
+Since v51. Pack **outward-v51** (`packs/paraphrases/v51-outward.json`).
+
+- **verb**: [outward](verbs.md#outward)
+- **phrases**: climb back to the surface, make for daylight again, climb out of the depths, get back up to daylight, up and out of the depths
 
 <a id="pay"></a>
 

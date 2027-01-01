@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 2221 entries. [All kinds](README.md).
+Kind `phrases`: 2227 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -107,6 +107,7 @@ Kind `phrases`: 2221 entries. [All kinds](README.md).
 | `packs/text/news-comes-v51.json` | v51 | 1 | Toward a 10 over 5,000 turns, item 7: news of the home country comes to you. |
 | `packs/text/next-v33.json` | v33 | 7 | Version 33 (review round 9): the line that offers a next move, so there is always one to tap. |
 | `packs/text/night-v24.json` | v24 | 1 | Version 24: what a dark room says. You see dim shapes, and you are told where a light can be had. |
+| `packs/text/outward-v51.json` | v51 | 6 | Round 36: heading back up from below ground. |
 | `packs/text/past-v48.json` | v48 | 1 | Version 48 (\#158): the only way along a level to a job goes past something that would fight ({trouble} whose, {where} where it lies, {cmd} the step). |
 | `packs/text/purse-v46.json` | v46 | 2 | Version 46: the purse as one sum in the coin of where you stand, other coin counted at the changer's rate. purse.told: after a turn that changed it ({money}). purse.status: in status ({money}, {coins}: the largest kinds held). |
 | `packs/text/quarry-v44.json` | v44 | 1 | Version 44: a bounty is met by any of the named kind killed near its lair. bounty.any: how to meet one ({creature}). |
@@ -1823,6 +1824,7 @@ Kind `phrases`: 2221 entries. [All kinds](README.md).
 | [menu.gather](phrases.md#menu-gather) |  | v48 |
 | [menu.give](phrases.md#menu-give) |  | v48 |
 | [menu.go](phrases.md#menu-go) |  | v48 |
+| [menu.head](phrases.md#menu-head) |  | v51 |
 | [menu.inventory](phrases.md#menu-inventory) |  | v51 |
 | [menu.journal](phrases.md#menu-journal) |  | v51 |
 | [menu.judge](phrases.md#menu-judge) |  | v48 |
@@ -1833,6 +1835,7 @@ Kind `phrases`: 2221 entries. [All kinds](README.md).
 | [menu.map](phrases.md#menu-map) |  | v51 |
 | [menu.news](phrases.md#menu-news) |  | v51 |
 | [menu.or](phrases.md#menu-or) |  | v48 |
+| [menu.outward](phrases.md#menu-outward) |  | v51 |
 | [menu.ply](phrases.md#menu-ply) |  | v51 |
 | [menu.pray](phrases.md#menu-pray) |  | v48 |
 | [menu.quests](phrases.md#menu-quests) |  | v48 |
@@ -1907,8 +1910,12 @@ Kind `phrases`: 2221 entries. [All kinds](README.md).
 | [onward.delve](phrases.md#onward-delve) |  | v51 |
 | [onward.offer](phrases.md#onward-offer) |  | v51 |
 | [onward.warned](phrases.md#onward-warned) |  | v51 |
+| [out.above](phrases.md#out-above) |  | v51 |
 | [out.again](phrases.md#out-again) |  | v47 |
+| [out.daylight](phrases.md#out-daylight) |  | v51 |
 | [out.hazard](phrases.md#out-hazard) |  | v36 |
+| [out.none](phrases.md#out-none) |  | v51 |
+| [out.partway](phrases.md#out-partway) |  | v51 |
 | [outlawed.bring](phrases.md#outlawed-bring) |  | v45 |
 | [outlawed.drink](phrases.md#outlawed-drink) |  | v45 |
 | [outlawed.holy](phrases.md#outlawed-holy) |  | v45 |
@@ -15581,6 +15588,14 @@ Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: somewhere new
 
+<a id="menu-head"></a>
+
+### menu.head
+
+Since v51. Pack **outward-v51** (`packs/text/outward-v51.json`).
+
+- **options**: the way up and out
+
 <a id="menu-inventory"></a>
 
 ### menu.inventory
@@ -15660,6 +15675,14 @@ Since v51. Pack **curator-v51** (`packs/text/curator-v51.json`).
 Since v48. Pack **core** (`packs/text/menu-v48.json`).
 
 - **options**: Other ways on: {cmd}.
+
+<a id="menu-outward"></a>
+
+### menu.outward
+
+Since v51. Pack **outward-v51** (`packs/text/outward-v51.json`).
+
+- **options**: the way up and out
 
 <a id="menu-ply"></a>
 
@@ -16253,6 +16276,14 @@ Since v51. Pack **bugpass-v51** (`packs/text/bugpass-v51.json`).
 
 - **options**: That way is the one you were warned of: you would go in on your guard.
 
+<a id="out-above"></a>
+
+### out.above
+
+Since v51. Pack **outward-v51** (`packs/text/outward-v51.json`).
+
+- **options**: You are not below ground.
+
 <a id="out-again"></a>
 
 ### out.again
@@ -16261,6 +16292,14 @@ Since v47. Pack **core** (`packs/text/shut-v47.json`).
 
 - **options**: {it} here will kill you if you stay. The way {shut} won't let you through, so go {dir}, out of it.
 
+<a id="out-daylight"></a>
+
+### out.daylight
+
+Since v51. Pack **outward-v51** (`packs/text/outward-v51.json`).
+
+- **options**: You make your way back up and out into the open.
+
 <a id="out-hazard"></a>
 
 ### out.hazard
@@ -16268,6 +16307,22 @@ Since v47. Pack **core** (`packs/text/shut-v47.json`).
 Since v36. Pack **core** (`packs/text/safe-v36.json`).
 
 - **options**: {it} here will kill you if you stay. You could try: go {dir}, out of it.
+
+<a id="out-none"></a>
+
+### out.none
+
+Since v51. Pack **outward-v51** (`packs/text/outward-v51.json`).
+
+- **options**: You can see no way up from here.
+
+<a id="out-partway"></a>
+
+### out.partway
+
+Since v51. Pack **outward-v51** (`packs/text/outward-v51.json`).
+
+- **options**: You make your way back toward the way up.
 
 <a id="outlawed-bring"></a>
 

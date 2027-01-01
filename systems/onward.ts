@@ -16,7 +16,7 @@ import type { Intent } from '../engine/grammar.js';
 import { coreSystem } from './core.js';
 import { backHome } from './quests.js';
 import { armedTrapAt } from './society.js';
-import { foeHere, noteDone, offerNext, shutWay, unsafe, untouched, TRAIL } from '../engine/next.js';
+import { foeHere, noteDone, offerNext, poolHooks, shutWay, unsafe, untouched, TRAIL } from '../engine/next.js';
 import { worth } from '../engine/economy.js';
 import { probing, ONWARD_V, type Onward } from '../engine/curator.js';
 import { routeStep } from '../engine/route.js';
@@ -49,14 +49,14 @@ const holds = (c: GameContext, k: [number, number, number], below: boolean, targ
   const ex = c.world.exits(...k);
   return below ? !!ex.d?.to && !ex.d.blocked : false;
 };
-function delvePath(c: GameContext): string[] | null {
+function delvePath(c: GameContext, out = false): string[] | null {
   const [x0, y0, z0] = c.pos();
   if (z0 >= 0) return null;
   const jobs = (c.player.quests ?? []).filter((q) => q.state === 'open' && q.target);
   const deeper = jobs.find((q) => Number(q.target!.split(',')[2]) < z0);
   const here = jobs.find((q) => Number(q.target!.split(',')[2]) === z0)?.target;
   const o = (c.player as { onward?: Onward }).onward;
-  const homeward = (c.player.quests ?? []).some((q) => q.state === 'open' && backHome(c, q)) || !!o?.up && o.from === c.key();
+  const homeward = out || (c.player.quests ?? []).some((q) => q.state === 'open' && backHome(c, q)) || !!o?.up && o.from === c.key();
   if (homeward && c.world.exits(x0, y0, z0).u?.to && !c.world.exits(x0, y0, z0).u!.blocked) return ['u'];
   const start = c.key(), prev = new Map<string, [string, string]>([[start, ['', '']]]), q: [number, number, number][] = [c.pos()];
   const seen = c.player.seen;
@@ -140,6 +140,44 @@ function onward(c: GameContext): Line[] {
   const path = runs.length > 1 ? runs.slice(0, -1).join(', ') + ' and ' + runs[runs.length - 1] : runs[0]!;
   return [{ t: 'dim', s: 'You press on, ' + path + '.' }, ...happened, ...c.describe(false)];
 }
+/** Round 36 (generator v51): below ground, heading back is a real second choice beside pressing on deeper: the way up,
+ * level by level, to daylight, in one tap (round 36's blind scorers: the second tap below ground was nearly always a
+ * lesson). Each step is an ordinary move; it stops as pressing on does (a foe, a sign, anything said). */
+export const OUT_V = 51;
+function headBack(c: GameContext): Line[] {
+  if (c.version < OUT_V || c.pos()[2] >= 0) return [{ t: 'text', s: c.world.phrases('out.above')[0] ?? 'You are not below ground.' }];
+  const went: string[] = [], seen = new Set([c.key()]), happened: Line[] = [];
+  let path: string[] | null = null, at = 0;
+  for (let n = 0; n < ONWARD_STEPS && c.pos()[2] < 0; n++) {
+    if (n > 0 && foeHere(c)) break;
+    if (!path || at >= path.length) { path = delvePath(c, true); at = 0; }
+    const d = path?.[at++];
+    if (!d) break;
+    const ex = c.world.exits(...c.pos())[d];
+    if (n > 0 && ex?.to && (seen.has(ex.to.join(',')) || warned(c, ex.to.join(',')))) break;
+    const before = c.key(), res = c.move(d, true);
+    if (c.diedNow()) return [...happened, ...res];
+    if (c.key() === before) { if (!went.length) return res; happened.push(...res.slice(1)); break; }
+    went.push(NAMES[d]!);
+    seen.add(c.key());
+    noteDone(c, 'go ' + NAMES[d]);
+    const trail = (c.player.trail ??= []); trail.push(c.key()); if (trail.length > TRAIL) trail.shift();
+    happened.push(...res.slice(1));
+    if (res.slice(1).some((l) => l.t !== 'dim' && !(l.t === 'text' && !l.opts?.length))) break;
+  }
+  if (!went.length) return [{ t: 'text', s: c.world.phrases('out.none')[0] ?? 'You can see no way up from here.' }];
+  const head = c.pos()[2] >= 0 ? c.world.phrases('out.daylight')[0] ?? 'You make your way back up to daylight.' : c.world.phrases('out.partway')[0] ?? 'You make your way back toward the way up.';
+  return [{ t: 'dim', s: head }, ...happened, ...c.describe(false)];
+}
+/** The offer to head back, below ground: only when the way up can be found, nothing is at you and the turn's own offer
+ * isn't already the way up (systems' pool of other ways on, so it is a second tap, never the first). */
+export function outOffer(c: GameContext): { cmd: string; note: string } | null {
+  if (c.version < OUT_V || c.pos()[2] >= 0 || foeHere(c)) return null;
+  const o = (c.player as { onward?: Onward }).onward;
+  if (o?.up || (c.player.quests ?? []).some((q) => q.state === 'open' && backHome(c, q))) return null;
+  if (!c.world.exits(...c.pos()).u?.to && !delvePath(c, true)?.length) return null;
+  return { cmd: 'head back', note: c.world.phrases('menu.outward')[0] ?? 'the way up and out' };
+}
 export const SIGN_STOP_V = 51;
 const warned = (c: GameContext, key: string) => armedTrapAt(c, key) && !c.player.traps?.[key];
 const NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
@@ -184,5 +222,8 @@ function meet(c: GameContext, i: Intent): Line[] {
 export const onwardSystem: System = {
   id: 'onward',
   description: 'Pressing on (version 51): the steps the game would offer, one after another, in one tap, until there is something to do.',
-  actions: { onward: (c) => onward(c), meet: (c, i) => meet(c, i) },
+  actions: { onward: (c) => onward(c), meet: (c, i) => meet(c, i), outward: (c) => headBack(c) },
 };
+
+// round 36: below ground, the way up and out is one of the other ways on
+poolHooks.push((c) => [outOffer(c)]);

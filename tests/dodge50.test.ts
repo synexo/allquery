@@ -42,6 +42,8 @@ function tapsAtSpring(seed: string, fixedVersion?: number): string[] | null {
     if (!c.player.told || !['spring', 'charge', 'aim'].includes(moveOf(c, k, c.player.told[1]))) continue;
     // (not where the ground itself would kill sooner, whose way out rightly comes first)
     if (ensureLife(c).hp * 3 <= limits(c).hp || c.calendar.hazardAt(...c.pos())) continue;
+    // (round 36: and only while whole: bitten this turn, getting clear is a fair second choice beside the dodge)
+    if (ensureLife(c).hp < limits(c).hp) continue;
     // (and only while the fight, all that is in the room counted, is going the player's way)
     const now = c.creatures.creaturesAt(...c.pos(), c.clock.now()).find((o) => o.id === k.id);
     if (!now || (odds(c, now) ?? 0) < 0.5) continue;

@@ -87,8 +87,10 @@ describe('version 51, phase 3: the tap curator', () => {
     // kinds keep lineage in town; skill's first delve comes at 142)
     // (the first destiny in turn whose run comes to it)
     let found = false;
-    for (const d of ['skill', 'wealth', 'renown', 'lineage', 'power', 'artistry']) {
-      const { lines } = await run(d, 400);
+    // (round 36: the odds count the blow something strikes as you come in, so a delve goes round rooms it used to press
+    // into, and the first delve past empty passages comes later: power's at about 800, renown's at about 1,000)
+    for (const d of ['power', 'renown']) {
+      const { lines } = await run(d, 1100);
       if ((found = lines.some((l) => l.cmd === 'press on' && l.out.some((s) => /^You go on past \d+ empty passages?/.test(s))))) break;
     }
     expect(found).toBe(true);

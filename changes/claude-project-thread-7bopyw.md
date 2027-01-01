@@ -163,3 +163,7 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   it. A holding of your own grows from a garden to a workshop with a hired hand to a stall in the square, costs coin,
   brings in coin each day and has problems to answer. Between towns of the home country a journey is one tap; now and
   then someone sends you to a town past it, with two stops on the way and a scene at the end.
+- Round 36's slips: the odds of something not yet at you are of the fight after the blow it would likely strike as you
+  come in, so a delve no longer presses on into such a room badly hurt; after a dodge, a big move shown that would leave
+  you badly hurt is dodged again rather than struck into (two deaths in round 36); and below ground `head back` takes the
+  way up and out in one tap, offered beside pressing on in place of a lesson.
