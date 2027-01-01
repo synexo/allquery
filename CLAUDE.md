@@ -2026,6 +2026,12 @@ Read it all before changing anything. When you learn something the next session 
   turn's own offer. A verb's words that share a word with another verb's paraphrases can push it out of the intent test's
   top three: add paraphrases for the other verb (a new entry with the same `verb`) rather than change locked ones.
 
+## How the world works (generator v51: the content and travel round)
+
+- **Travellers on the road** (`ROAD_MEET_V`, `ROAD_MEET` in systems/scenes.ts; `TAKE_TURNS_V` in systems/transport.ts): a
+  traveller within `ROAD_MEET` rooms is met on a trip, and after a beast stopped one the next stop looks for a traveller
+  first (`player.lastStop`), so beasts and travellers take turns.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2380,6 +2386,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
 | Round 36's slips: the first blow weighed, no strike into a big move badly hurt, heading back up (version 51) | `tests/round36.test.ts` | you change how a fight's odds or its answers are worked out, or what is offered below ground |
+| The content and travel round: travellers met on the road (version 51) | `tests/content1.test.ts` | you change who stops a trip |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
