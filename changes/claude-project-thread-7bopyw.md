@@ -170,3 +170,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Content and travel round, step 1: a traveller on the road within eight rooms is met on a trip, not only one within
   two, and after a beast stopped a trip the next stop looks for a traveller first. A 5,000-turn lineage run met 27
   travellers to 50 beasts (about 10 to 62 before).
+- Content and travel round, step 2: expeditions come every three days and go first to a town of a genre not yet met, up
+  to 72 rooms out, and the home country grows first toward a town of a genre it lacks. A 5,000-turn lineage run stood in
+  towns of 13 genres (8 before) and walked 57 regions (42), with no deaths.
