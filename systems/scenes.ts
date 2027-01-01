@@ -582,13 +582,16 @@ function aftermaths(c: GameContext, C: Circuit): Line[] {
 const PROBLEMS = ['lame', 'lost', 'thirst', 'news'];
 /** A traveller on the road near the way, met on a journey: their problem is a scene (drawn by the traveller and their
  * trip, so the same for anyone who meets them). Lines to stop the journey on, or none. */
+/** Content round, step 1 (generator v51): a traveller on the road within ROAD_MEET rooms comes your way and is met (within
+ * two rooms, a 5,000-turn run met ten travellers and sixty-two beasts). */
+export const ROAD_MEET_V = 51, ROAD_MEET = 8;
 export function meetTraveller(c: GameContext, onward: string, place: string): Line[] {
   if (!on(c)) return [];
   const [x, y] = c.pos(), now = c.clock.now(), s = st(c);
   const near = c.travellers.near(x, y, now).filter(({ w }) => {
     if (w.phase !== 'out' && w.phase !== 'back' && w.phase !== 'robbed') return false;
     const [ax, ay] = w.at.split(',').map(Number) as [number, number];
-    return Math.max(Math.abs(ax - x), Math.abs(ay - y)) <= 2;
+    return Math.max(Math.abs(ax - x), Math.abs(ay - y)) <= (c.version >= ROAD_MEET_V ? ROAD_MEET : 2);
   }).filter(({ t, w }) => !(s.met ?? []).includes(t.id + ':' + w.journey.epoch));
   const m = near[0];
   if (!m) return [];

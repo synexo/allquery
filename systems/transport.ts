@@ -812,6 +812,8 @@ const fitFor = (c: GameContext): boolean => {
 export const LEAD_FAR_V = 51;
 export const HUNT_TAP_V = 51, TRIP_V = 51, TRIP_MIN = 6, TRIP_AT = 3, ARRIVE_SPAN = 60, ARRIVE_REST = 30;
 const STEP_NAMES: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
+/** Content round, step 1: after a beast stopped a trip, a traveller is looked for first at the next stop. */
+export const TAKE_TURNS_V = 51;
 /** An encounter here, on a trip (reads the world; the traveller's problem is a scene: systems/scenes.ts). */
 function encounter(c: GameContext, onward: string, place: string, tx: number, ty: number): Line[] {
   const [x, y, z] = c.pos(), now = c.clock.now();
@@ -819,6 +821,12 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
   const told = (id: string, f: Record<string, string>) => fill(c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '', f);
   // a creature that would fight, in a room beside the way and not the way on: hunt it, or leave it be
   // (check 51f: never in the dark with no light of your own, where it couldn't be seen)
+  // (content round, step 1: after a beast, the road's next stop is a traveller when one comes, so the two take turns)
+  const last = (c.player as { lastStop?: string }).lastStop;
+  if (c.version >= TAKE_TURNS_V && last === 'beast' && !(storyOn(c) && !lets(c, 'choice', 'traveller'))) {
+    const met = encounterHooks.meet?.(c, onward, place) ?? [];
+    if (met.length) { (c.player as { lastStop?: string }).lastStop = 'traveller'; if (storyOn(c)) noteBeat(c, 'traveller', 'choice'); return met; }
+  }
   for (const d of c.version >= DARK_STOP_V && c.lightHere() === 'dark' ? [] : ['n', 's', 'e', 'w']) {
     const to = ex[d]?.to;
     if (!to || ex[d]!.blocked || c.calendar.hazardAt(to[0], to[1], to[2])) continue;
@@ -844,6 +852,7 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
     const worth = c.version >= SURE_STOP_V && !storyOn(c) && w >= FAIR_W && w < SURE_W;
     if (worth && since < FAIR_GAP && !quarry) continue;
     if (c.version >= BEAST_GAP_V) pl.beastAt = c.player.turn ?? 0;
+    if (c.version >= TAKE_TURNS_V) (c.player as { lastStop?: string }).lastStop = 'beast';
     if (storyOn(c)) noteBeat(c, 'beast', w >= 0.7 && !lets(c, 'build', 'beast') ? 'choice' : 'build');
     const lines: Line[] = [{ t: 'text', s: told('trip.beast', { it: cap(an(k.def.word)), dir }) }];
     const sz = sizeUp(c, k); if (sz) lines.push({ t: 'text', s: sz });
@@ -856,7 +865,7 @@ function encounter(c: GameContext, onward: string, place: string, tx: number, ty
   }
   if (storyOn(c) && !lets(c, 'choice', 'traveller')) return [];
   const met = encounterHooks.meet?.(c, onward, place) ?? [];
-  if (met.length) noteBeat(c, 'traveller', 'choice');
+  if (met.length) { noteBeat(c, 'traveller', 'choice'); if (c.version >= TAKE_TURNS_V) (c.player as { lastStop?: string }).lastStop = 'traveller'; }
   return met;
 }
 /** Fun across 5,000 turns: easy prey worth a stop between the gaps (reads only): the bounty's quarry, or food for someone

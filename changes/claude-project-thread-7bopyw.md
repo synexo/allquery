@@ -167,3 +167,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   come in, so a delve no longer presses on into such a room badly hurt; after a dodge, a big move shown that would leave
   you badly hurt is dodged again rather than struck into (two deaths in round 36); and below ground `head back` takes the
   way up and out in one tap, offered beside pressing on in place of a lesson.
+- Content and travel round, step 1: a traveller on the road within eight rooms is met on a trip, not only one within
+  two, and after a beast stopped a trip the next stop looks for a traveller first. A 5,000-turn lineage run met 27
+  travellers to 50 beasts (about 10 to 62 before).
