@@ -37,6 +37,7 @@ import { localCurrency, money, pay, playerAccount, worthIn } from '../engine/eco
 import { like, opinion } from '../engine/opinion.js';
 import { recordDeed } from '../engine/rumours.js';
 import { cap, fill } from '../engine/text.js';
+const orList = (w: string[]) => (w.length <= 1 ? w[0] ?? '' : w.slice(0, -1).join(', ') + ', or ' + w[w.length - 1]);
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn as circuitOf, type Circuit } from './circuit.js';
 import { grownHooks, soonerHooks, WOO_DAYS, type Household } from './household.js';
@@ -431,10 +432,23 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   if (I.visit && I.beat === 'a') setup = phrase(c, 'deck.visit.lead', { ...f, here: c.world.places.settlementAt(...(c.pos().slice(0, 2) as [number, number]))?.s.name ?? f.town! }, I.v) + ' ' + setup;
   const real = realCmds(c, D, I);
   const ways = I.deck === 'beat.any.want' && I.beat === 'a' && c.version >= WAYS_V;
-  const opts = [...real, ...(ways ? wantOrder(c, D.beats.a!.map((o) => o.w)) : drawn(c, id + ':' + I.beat, D.beats[I.beat]!.map((o) => 'choose ' + o.w)))];
+  // (the core loop, item 2: an answer that costs coin is offered only when it can be paid, and last unless the purse is
+  // comfortable; fetching a neighbour only when there is one to fetch)
+  let words = D.beats[I.beat]!;
+  if (c.version >= ARC_V && (D.id.startsWith('arc.') || D.role === 'holding' || D.role === 'expedition')) {
+    const worth = worthIn(c, playerAccount(c.player.id), localCurrency(c));
+    words = words.filter((o) => !(o.eff.coin && o.eff.coin < 0 && worth < -o.eff.coin) && !(o.w === 'fetch' && !I.other));
+    const dear = (o: DOpt) => !!o.eff.coin && o.eff.coin < 0 && worth < -o.eff.coin * 4;
+    words = [...words.filter((o) => !dear(o)), ...words.filter(dear)];
+  }
+  const opts = [...real, ...(ways ? wantOrder(c, D.beats.a!.map((o) => o.w)) : drawn(c, id + ':' + I.beat, words.map((o) => 'choose ' + o.w)))];
   if (ways) f.price = money(WANT_PAY, localCurrency(c));
   const askId = 'deck.' + D.id + '.' + I.beat + '.ask' + (ways ? '.ways' : '');
-  const ask = phrase(c, has(c, askId) ? askId : D.role === 'climax' ? 'deck.climax.ask' : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
+  // (the core loop: where some answers are left out, the ask names only those offered, in the order offered)
+  const clauses = words.map((o) => 'deck.' + D.id + '.' + I.beat + '.opt.' + o.w);
+  const built = words !== D.beats[I.beat] && clauses.length && clauses.every((k) => has(c, k))
+    ? (has(c, askId + '.lead') ? phrase(c, askId + '.lead', f) + ' ' : '') + 'You could ' + orList(clauses.map((k) => fill(options(c, k)![0]!, f))) + '.' : '';
+  const ask = built || phrase(c, has(c, askId) ? askId : D.role === 'climax' ? 'deck.climax.ask' : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
   return [{ t: 'text', s: setup }, { t: 'suggest', s: ask, opts }];
 }
 /** The core loop, items 3 and 4: scenes another system places where the player stands (a holding's trouble, an expedition's

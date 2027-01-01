@@ -1991,6 +1991,30 @@ Read it all before changing anything. When you learn something the next session 
   is rested in until mended (or as mended as rest will make it), then left by the way with the best odds, not walked to and fro.
   The search for the way up keeps out of such a room for `UP_SAFE_DEPTH` rooms, not only on its first step.
 
+## How the world works (generator v51: the core loop, storylines, a holding and expeditions)
+
+- **Storylines** (`ARC_V` in systems/cast.ts, decks `arc.turn` and `arc.crisis` in systems/decks.ts): a want's middle stage is a
+  turning point (do it properly, make do, fetch a neighbour) and its last stage a crisis (stay, lend, leave), each `arc` effect
+  pulling on how likely it is to be seen through (`arcMod`, `arcChance`: ARC_BASE plus the player's helps and answers). The
+  ending is drawn once its last stage is reached (`arcResult`, the `arc` stream) and can fail; a trade's want seen through
+  makes its town's wares cheaper (a price hook, TRADE_KINDS), any other warms its people (once, in the tick); a lost one
+  leaves a mark of its own (`cast.mark.lost.<kind>`), and the next want is told as following from how the last ended. One
+  answer moves a want on one stage at most, and a crisis comes ARC_GAP turns after its turning point. A new want kind needs
+  `arc.thing`, `arc.turn`, `arc.crisis`, `cast.arc.lost` and `cast.mark.lost` phrases (packs/text/arcs-v51.json).
+- **A holding** (systems/holding.ts, verb `holding`): at a house of the player's in a town of the home country, else the home
+  of the one married: a garden, a workshop with a hand from the town's cast, a stall (HOLD_COST, HOLD_INCOME). Income is
+  collected there (`faucet:holding`, once a day by key, HOLD_DAYS at most); problems (leak, hand, rival, thief) come now and
+  then and are decks `holding.*` whose answers' `hold` effect says what they do (`effHooks` in systems/scenes.ts); left
+  unanswered PROBLEM_LAPSE days, each costs the holding for a while. The record is the player's own.
+- **Expeditions** (systems/expedition.ts): between towns of the home country a journey is one tap, told as the part of the day
+  spent on the road, stopping only for safety (`homeRoadHooks` in systems/transport.ts). Once in EXP_DAYS days (days with a
+  shape on) someone sends the player to a town past it (`lost`, `market`), offered on the day's card (`dayHooks` in
+  systems/day.ts); its journey may stop EXP_STOPS times (`tripStopHooks`), and in that town its end is a deck
+  `expedition.*`, told back home (the aftermath is `elsewhere`).
+- **Placed scenes** (`placeScenes` in systems/scenes.ts): a system puts a scene where the player stands by naming a deck and
+  who it is with; `effHooks` carry an answer's own effects to that system. Use these, not edits to scenes.ts, for a new
+  kind of scene a system owns.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2343,6 +2367,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Sessions for real people: a card after a break, jobs that wait, no card without one (version 51) | `tests/away51.test.ts` | you add anything that runs out on the world clock, or change what a return says |
 | The chooser bot: other taps than the first, bored by repeats | `tests/chooser.test.ts` | you change the chooser or the tapper |
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
+| Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

@@ -158,3 +158,8 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   hold; the one picked leads the day, visitors hold off while its place lies elsewhere, and the evening says how it went)
   and a novelty budget (the day's choices in the order of what was picked and seen least lately, the way out first when
   home has little new). A dead end below held by something that would likely win is rested in and then left, not paced.
+- The core loop, items 2 to 4: a want's middle is a turning point and its last stage a crisis, with choices that make its
+  ending likelier; the ending can fail, changes the town (cheaper wares or warmer people), and the next want follows from
+  it. A holding of your own grows from a garden to a workshop with a hired hand to a stall in the square, costs coin,
+  brings in coin each day and has problems to answer. Between towns of the home country a journey is one tap; now and
+  then someone sends you to a town past it, with two stops on the way and a scene at the end.

@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 2195 entries. [All kinds](README.md).
+Kind `phrases`: 2220 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -15,6 +15,7 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
+| `packs/text/asks-v51.json` | v51 | 25 | Version 51, the core loop: a scene's answers named one by one, so an answer left out (unaffordable, nobody to fetch) isn't offered in words. |
 | `packs/text/away-v51.json` | v51 | 30 | Version 51, sessions for real people: a player back after a break gets a short card of what happened while they were away, and the jobs they hold have waited for them. |
 | `packs/text/beats-v49.json` | v49 | 2 | Version 49 (round 28 \#319, step 2): a beat that acts offers someone near with work, said with what it brings the destiny aimed at (power or renown) ({who} the one with the work). |
 | `packs/text/brief-v45.json` | v45 | 1 | Version 45 (\#185): words for fewer repeats. Tired or hurt beside something that would fight, the way to rest next door ({cmd}, {rest}: rest or sleep, {who}: the creature here). |
@@ -684,8 +685,12 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
 | [deck.arc.crisis.a.ask](phrases.md#deck-arc-crisis-a-ask) |  | v51 |
+| [deck.arc.crisis.a.ask.lead](phrases.md#deck-arc-crisis-a-ask-lead) |  | v51 |
 | [deck.arc.crisis.a.leave](phrases.md#deck-arc-crisis-a-leave) |  | v51 |
 | [deck.arc.crisis.a.lend](phrases.md#deck-arc-crisis-a-lend) |  | v51 |
+| [deck.arc.crisis.a.opt.leave](phrases.md#deck-arc-crisis-a-opt-leave) |  | v51 |
+| [deck.arc.crisis.a.opt.lend](phrases.md#deck-arc-crisis-a-opt-lend) |  | v51 |
+| [deck.arc.crisis.a.opt.stay](phrases.md#deck-arc-crisis-a-opt-stay) |  | v51 |
 | [deck.arc.crisis.a.stay](phrases.md#deck-arc-crisis-a-stay) |  | v51 |
 | [deck.arc.crisis.after.leave](phrases.md#deck-arc-crisis-after-leave) |  | v51 |
 | [deck.arc.crisis.after.lend](phrases.md#deck-arc-crisis-after-lend) |  | v51 |
@@ -693,6 +698,9 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [deck.arc.turn.a.ask](phrases.md#deck-arc-turn-a-ask) |  | v51 |
 | [deck.arc.turn.a.fetch](phrases.md#deck-arc-turn-a-fetch) |  | v51 |
 | [deck.arc.turn.a.makedo](phrases.md#deck-arc-turn-a-makedo) |  | v51 |
+| [deck.arc.turn.a.opt.fetch](phrases.md#deck-arc-turn-a-opt-fetch) |  | v51 |
+| [deck.arc.turn.a.opt.makedo](phrases.md#deck-arc-turn-a-opt-makedo) |  | v51 |
+| [deck.arc.turn.a.opt.properly](phrases.md#deck-arc-turn-a-opt-properly) |  | v51 |
 | [deck.arc.turn.a.properly](phrases.md#deck-arc-turn-a-properly) |  | v51 |
 | [deck.arc.turn.after.fetch](phrases.md#deck-arc-turn-after-fetch) |  | v51 |
 | [deck.arc.turn.after.makedo](phrases.md#deck-arc-turn-after-makedo) |  | v51 |
@@ -1002,6 +1010,9 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [deck.expedition.lost.a](phrases.md#deck-expedition-lost-a) |  | v51 |
 | [deck.expedition.lost.a.ask](phrases.md#deck-expedition-lost-a-ask) |  | v51 |
 | [deck.expedition.lost.a.home](phrases.md#deck-expedition-lost-a-home) |  | v51 |
+| [deck.expedition.lost.a.opt.home](phrases.md#deck-expedition-lost-a-opt-home) |  | v51 |
+| [deck.expedition.lost.a.opt.search](phrases.md#deck-expedition-lost-a-opt-search) |  | v51 |
+| [deck.expedition.lost.a.opt.word](phrases.md#deck-expedition-lost-a-opt-word) |  | v51 |
 | [deck.expedition.lost.a.search](phrases.md#deck-expedition-lost-a-search) |  | v51 |
 | [deck.expedition.lost.a.search.fail](phrases.md#deck-expedition-lost-a-search-fail) |  | v51 |
 | [deck.expedition.lost.a.word](phrases.md#deck-expedition-lost-a-word) |  | v51 |
@@ -1013,12 +1024,18 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [deck.expedition.market.a.ask](phrases.md#deck-expedition-market-a-ask) |  | v51 |
 | [deck.expedition.market.a.buy](phrases.md#deck-expedition-market-a-buy) |  | v51 |
 | [deck.expedition.market.a.learn](phrases.md#deck-expedition-market-a-learn) |  | v51 |
+| [deck.expedition.market.a.opt.buy](phrases.md#deck-expedition-market-a-opt-buy) |  | v51 |
+| [deck.expedition.market.a.opt.learn](phrases.md#deck-expedition-market-a-opt-learn) |  | v51 |
+| [deck.expedition.market.a.opt.trade](phrases.md#deck-expedition-market-a-opt-trade) |  | v51 |
 | [deck.expedition.market.a.trade](phrases.md#deck-expedition-market-a-trade) |  | v51 |
 | [deck.expedition.market.after.buy](phrases.md#deck-expedition-market-after-buy) |  | v51 |
 | [deck.expedition.market.after.learn](phrases.md#deck-expedition-market-after-learn) |  | v51 |
 | [deck.expedition.market.after.trade](phrases.md#deck-expedition-market-after-trade) |  | v51 |
 | [deck.holding.hand.a](phrases.md#deck-holding-hand-a) |  | v51 |
 | [deck.holding.hand.a.ask](phrases.md#deck-holding-hand-a-ask) |  | v51 |
+| [deck.holding.hand.a.opt.raise](phrases.md#deck-holding-hand-a-opt-raise) |  | v51 |
+| [deck.holding.hand.a.opt.refuse](phrases.md#deck-holding-hand-a-opt-refuse) |  | v51 |
+| [deck.holding.hand.a.opt.talk](phrases.md#deck-holding-hand-a-opt-talk) |  | v51 |
 | [deck.holding.hand.a.raise](phrases.md#deck-holding-hand-a-raise) |  | v51 |
 | [deck.holding.hand.a.refuse](phrases.md#deck-holding-hand-a-refuse) |  | v51 |
 | [deck.holding.hand.a.talk](phrases.md#deck-holding-hand-a-talk) |  | v51 |
@@ -1031,6 +1048,9 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [deck.holding.leak.a.ask](phrases.md#deck-holding-leak-a-ask) |  | v51 |
 | [deck.holding.leak.a.leave](phrases.md#deck-holding-leak-a-leave) |  | v51 |
 | [deck.holding.leak.a.mend](phrases.md#deck-holding-leak-a-mend) |  | v51 |
+| [deck.holding.leak.a.opt.leave](phrases.md#deck-holding-leak-a-opt-leave) |  | v51 |
+| [deck.holding.leak.a.opt.mend](phrases.md#deck-holding-leak-a-opt-mend) |  | v51 |
+| [deck.holding.leak.a.opt.pay](phrases.md#deck-holding-leak-a-opt-pay) |  | v51 |
 | [deck.holding.leak.a.pay](phrases.md#deck-holding-leak-a-pay) |  | v51 |
 | [deck.holding.leak.after.leave](phrases.md#deck-holding-leak-after-leave) |  | v51 |
 | [deck.holding.leak.after.mend](phrases.md#deck-holding-leak-after-mend) |  | v51 |
@@ -1039,6 +1059,9 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [deck.holding.rival.a.ask](phrases.md#deck-holding-rival-a-ask) |  | v51 |
 | [deck.holding.rival.a.cut](phrases.md#deck-holding-rival-a-cut) |  | v51 |
 | [deck.holding.rival.a.firm](phrases.md#deck-holding-rival-a-firm) |  | v51 |
+| [deck.holding.rival.a.opt.cut](phrases.md#deck-holding-rival-a-opt-cut) |  | v51 |
+| [deck.holding.rival.a.opt.firm](phrases.md#deck-holding-rival-a-opt-firm) |  | v51 |
+| [deck.holding.rival.a.opt.outdo](phrases.md#deck-holding-rival-a-opt-outdo) |  | v51 |
 | [deck.holding.rival.a.outdo](phrases.md#deck-holding-rival-a-outdo) |  | v51 |
 | [deck.holding.rival.after.cut](phrases.md#deck-holding-rival-after-cut) |  | v51 |
 | [deck.holding.rival.after.firm](phrases.md#deck-holding-rival-after-firm) |  | v51 |
@@ -1046,6 +1069,9 @@ Kind `phrases`: 2195 entries. [All kinds](README.md).
 | [deck.holding.thief.a](phrases.md#deck-holding-thief-a) |  | v51 |
 | [deck.holding.thief.a.ask](phrases.md#deck-holding-thief-a-ask) |  | v51 |
 | [deck.holding.thief.a.lock](phrases.md#deck-holding-thief-a-lock) |  | v51 |
+| [deck.holding.thief.a.opt.lock](phrases.md#deck-holding-thief-a-opt-lock) |  | v51 |
+| [deck.holding.thief.a.opt.shrug](phrases.md#deck-holding-thief-a-opt-shrug) |  | v51 |
+| [deck.holding.thief.a.opt.watch](phrases.md#deck-holding-thief-a-opt-watch) |  | v51 |
 | [deck.holding.thief.a.shrug](phrases.md#deck-holding-thief-a-shrug) |  | v51 |
 | [deck.holding.thief.a.watch](phrases.md#deck-holding-thief-a-watch) |  | v51 |
 | [deck.holding.thief.a.watch.fail](phrases.md#deck-holding-thief-a-watch-fail) |  | v51 |
@@ -6457,6 +6483,14 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: As things stand, it looks {odds}. You could stay and see it through with {who} (choose stay), lend {price} for what they need (choose lend), or leave them to it (choose leave).
 
+<a id="deck-arc-crisis-a-ask-lead"></a>
+
+### deck.arc.crisis.a.ask.lead
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: As things stand, it looks {odds}.
+
 <a id="deck-arc-crisis-a-leave"></a>
 
 ### deck.arc.crisis.a.leave
@@ -6472,6 +6506,30 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: You lend {who} {price} for what they need, and leave them with a fighting chance., You press {price} into {who}'s hand. It buys what the day needs, if not the hands.
+
+<a id="deck-arc-crisis-a-opt-leave"></a>
+
+### deck.arc.crisis.a.opt.leave
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: leave them to it (choose leave)
+
+<a id="deck-arc-crisis-a-opt-lend"></a>
+
+### deck.arc.crisis.a.opt.lend
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: lend {price} for what they need (choose lend)
+
+<a id="deck-arc-crisis-a-opt-stay"></a>
+
+### deck.arc.crisis.a.opt.stay
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: stay and see it through with {who} (choose stay)
 
 <a id="deck-arc-crisis-a-stay"></a>
 
@@ -6528,6 +6586,30 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: You tell {who} to make do, and the work goes ahead faster. Neither of you mentions the weak spot., {who} shrugs and makes do. It goes up quickly, and you both try not to look at the corner they cut.
+
+<a id="deck-arc-turn-a-opt-fetch"></a>
+
+### deck.arc.turn.a.opt.fetch
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: go and fetch {other}, who knows this kind of work (choose fetch)
+
+<a id="deck-arc-turn-a-opt-makedo"></a>
+
+### deck.arc.turn.a.opt.makedo
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: tell them to make do (choose makedo)
+
+<a id="deck-arc-turn-a-opt-properly"></a>
+
+### deck.arc.turn.a.opt.properly
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: urge {who} to do it properly and put {price} toward it (choose properly)
 
 <a id="deck-arc-turn-a-properly"></a>
 
@@ -9001,6 +9083,30 @@ Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
 
 - **options**: You decide there's nothing more to be done here.
 
+<a id="deck-expedition-lost-a-opt-home"></a>
+
+### deck.expedition.lost.a.opt.home
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: give it up and go home (choose home)
+
+<a id="deck-expedition-lost-a-opt-search"></a>
+
+### deck.expedition.lost.a.opt.search
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: search the town for them, which will take a while (choose search)
+
+<a id="deck-expedition-lost-a-opt-word"></a>
+
+### deck.expedition.lost.a.opt.word
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: leave word at the inn and take what news there is home (choose word)
+
 <a id="deck-expedition-lost-a-search"></a>
 
 ### deck.expedition.lost.a.search
@@ -9089,6 +9195,30 @@ Since v51. Pack **expedition-v51** (`packs/text/expedition-v51.json`).
 
 - **options**: You spend an hour among the traders, and come away knowing the roads around here a good deal better.
 
+<a id="deck-expedition-market-a-opt-buy"></a>
+
+### deck.expedition.market.a.opt.buy
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: buy a bale of their cloth for {price} to sell back home (choose buy)
+
+<a id="deck-expedition-market-a-opt-learn"></a>
+
+### deck.expedition.market.a.opt.learn
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: just listen to the traders' talk of the roads (choose learn)
+
+<a id="deck-expedition-market-a-opt-trade"></a>
+
+### deck.expedition.market.a.opt.trade
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: offer your own trade for a few hours at a stall (choose trade)
+
 <a id="deck-expedition-market-a-trade"></a>
 
 ### deck.expedition.market.a.trade
@@ -9136,6 +9266,30 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: You could raise the wage (choose raise), talk it over and see if they'll stay as they are (choose talk), or refuse (choose refuse).
+
+<a id="deck-holding-hand-a-opt-raise"></a>
+
+### deck.holding.hand.a.opt.raise
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: raise the wage (choose raise)
+
+<a id="deck-holding-hand-a-opt-refuse"></a>
+
+### deck.holding.hand.a.opt.refuse
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: refuse (choose refuse)
+
+<a id="deck-holding-hand-a-opt-talk"></a>
+
+### deck.holding.hand.a.opt.talk
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: talk it over and see if they'll stay as they are (choose talk)
 
 <a id="deck-holding-hand-a-raise"></a>
 
@@ -9233,6 +9387,30 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: You spend a couple of hours on the roof with tar and new boards. It holds.
 
+<a id="deck-holding-leak-a-opt-leave"></a>
+
+### deck.holding.leak.a.opt.leave
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: leave it for now (choose leave)
+
+<a id="deck-holding-leak-a-opt-mend"></a>
+
+### deck.holding.leak.a.opt.mend
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: get up on the roof and mend it yourself (choose mend)
+
+<a id="deck-holding-leak-a-opt-pay"></a>
+
+### deck.holding.leak.a.opt.pay
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: pay {price} for a roofer (choose pay)
+
 <a id="deck-holding-leak-a-pay"></a>
 
 ### deck.holding.leak.a.pay
@@ -9297,6 +9475,30 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: You hold your prices. Some customers drift to {rival}'s stall.
 
+<a id="deck-holding-rival-a-opt-cut"></a>
+
+### deck.holding.rival.a.opt.cut
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: cut your prices to match (choose cut)
+
+<a id="deck-holding-rival-a-opt-firm"></a>
+
+### deck.holding.rival.a.opt.firm
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: hold firm and wait them out (choose firm)
+
+<a id="deck-holding-rival-a-opt-outdo"></a>
+
+### deck.holding.rival.a.opt.outdo
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: spend {price} on better stock and outdo them (choose outdo)
+
 <a id="deck-holding-rival-a-outdo"></a>
 
 ### deck.holding.rival.a.outdo
@@ -9352,6 +9554,30 @@ Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 Since v51. Pack **holding-v51** (`packs/text/holding-v51.json`).
 
 - **options**: You pay {price} for a good lock and bolts, and fit them yourself.
+
+<a id="deck-holding-thief-a-opt-lock"></a>
+
+### deck.holding.thief.a.opt.lock
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: pay {price} for a proper lock and bolts (choose lock)
+
+<a id="deck-holding-thief-a-opt-shrug"></a>
+
+### deck.holding.thief.a.opt.shrug
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: shrug it off (choose shrug)
+
+<a id="deck-holding-thief-a-opt-watch"></a>
+
+### deck.holding.thief.a.opt.watch
+
+Since v51. Pack **asks-v51** (`packs/text/asks-v51.json`).
+
+- **options**: sit up and watch for the thief tonight (choose watch)
 
 <a id="deck-holding-thief-a-shrug"></a>
 
