@@ -178,6 +178,12 @@
       "options": [
         "Tomorrow could bring {plan}."
       ]
+    },
+    {
+      "id": "day.later",
+      "options": [
+        "There is still plenty of the day left in {town}."
+      ]
     }
   ]
 }

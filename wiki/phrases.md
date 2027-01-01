@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1974 entries. [All kinds](README.md).
+Kind `phrases`: 1975 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -34,7 +34,7 @@ Kind `phrases`: 1974 entries. [All kinds](README.md).
 | `packs/text/cure-town-v50.json` | v50 | 1 | Version 50 (\#157): a cure job asked for when no cure is carried, sold in a shop seen, or sold in a town known nearby ({left} the time it has left). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
-| `packs/text/day-v51.json` | v51 | 29 | Version 51, the core loop: a day with a shape (the morning's choices, the day's way, the evening). |
+| `packs/text/day-v51.json` | v51 | 30 | Version 51, the core loop: a day with a shape (the morning's choices, the day's way, the evening). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/decks-v51.json` | v51 | 584 | Version 51, phase 3 of the tap curator: the words of every scene deck (set pieces, setbacks, dear ways, scenes that come round, the rival's doings), travellers on the road, the cast's wants and their news. |
 | `packs/text/delves-v51.json` | v51 | 8 | Toward a 10 over 5,000 turns, item 3: the story sends you below. |
@@ -576,6 +576,7 @@ Kind `phrases`: 1974 entries. [All kinds](README.md).
 | [day.here.home](phrases.md#day-here-home) |  | v51 |
 | [day.here.visit](phrases.md#day-here-visit) |  | v51 |
 | [day.here.work](phrases.md#day-here-work) |  | v51 |
+| [day.later](phrases.md#day-later) |  | v51 |
 | [day.morning](phrases.md#day-morning) |  | v51 |
 | [day.none](phrases.md#day-none) |  | v51 |
 | [day.pick](phrases.md#day-pick) |  | v51 |
@@ -5392,6 +5393,14 @@ Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
 
 - **options**: Here in {place}, the day's work is waiting.
+
+<a id="day-later"></a>
+
+### day.later
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: There is still plenty of the day left in {town}.
 
 <a id="day-morning"></a>
 

@@ -24,7 +24,7 @@ import type { System, Line } from '../engine/systems.js';
 import type { GameContext } from '../engine/game.js';
 import type { Intent } from '../engine/grammar.js';
 import { placeHooks } from '../engine/game.js';
-import { readyHooks, holdHooks, acceptable, foeHere, lastVerb, type Offer } from '../engine/next.js';
+import { readyHooks, holdHooks, cardHooks, acceptable, foeHere, lastVerb, type Offer } from '../engine/next.js';
 import { worldDay } from '../engine/calendar.js';
 import { worldMinutes } from '../engine/clock.js';
 import { cap, fill, list } from '../engine/text.js';
@@ -41,6 +41,8 @@ export const DAY_START = 1500;
 export const DAY_FROM = 6, AFTERNOON = 12, DAY_UNTIL = 16;
 /** Times the way to the day's place is offered before the day lets it go. */
 export const PLAN_PRESS = 10;
+/** Cards a day at most (the morning's, then one each time a plan is done), and the turns between a plan done and the next card. */
+export const CARDS = 3, CARD_GAP = 4;
 /** Novelty: the days of plans weighed, the scenes looked back over, and the share seen before at which home is stale. */
 export const DAYS_KEPT = 8, STALE_LOOK = 12, STALE_AT = 0.6;
 /** A place stood in within this many turns counts as seen lately. */
@@ -50,7 +52,7 @@ export const OUT_RAD = 2;
 
 export type PlanKind = 'help' | 'work' | 'visit' | 'home' | 'explore' | 'delve';
 interface Plan { kind: PlanKind; label: string; cmd: string; to: string; at: string; town?: string }
-interface DayState { day: number; half: 0 | 1; plans: Plan[]; pick?: number; reached?: number; done?: boolean; lapsed?: boolean; press?: number; pressTurn?: number; evening?: boolean; card?: number }
+interface DayState { day: number; half: 0 | 1 | 2; doneTurn?: number; got?: string[]; missed?: string; plans: Plan[]; pick?: number; reached?: number; done?: boolean; lapsed?: boolean; press?: number; pressTurn?: number; evening?: boolean; card?: number }
 interface Kept { kind: PlanKind; at: string; day: number; done: boolean }
 
 const raw = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '';
@@ -134,14 +136,15 @@ export function ordered<T extends { kind: string; at: string }>(c: GameContext, 
   return ps.map((p, i) => [p, score(p, i)] as const).sort((a, b) => a[1] - b[1]).map(([p]) => p);
 }
 
-function card(c: GameContext, half: 0 | 1): Line[] {
+function card(c: GameContext, half: 0 | 1 | 2): Line[] {
   const C = circuitOf(c);
   if (!C) return [];
   const ps = ordered(c, candidates(c, C).filter((p) => acceptable(c, { cmd: p.cmd }))).slice(0, 3);
-  P(c).dayPlan = { day: today(c), half, plans: ps, card: turnNow(c) };
+  const was = P(c).dayPlan, same = was?.day === today(c);
+  P(c).dayPlan = { day: today(c), half, plans: ps, card: turnNow(c), got: same ? was!.got : [], evening: same ? was!.evening : false };
   if (ps.length < 2) return [];
   const opts = ps.map((p) => 'plan ' + p.kind);
-  const lead = phrase(c, half ? 'day.afternoon' : 'day.morning', { town: townAt(c, ...(c.pos().slice(0, 2) as [number, number]))?.name ?? '' });
+  const lead = phrase(c, !half ? 'day.morning' : hour(c) >= AFTERNOON ? 'day.afternoon' : 'day.later', { town: townAt(c, ...(c.pos().slice(0, 2) as [number, number]))?.name ?? '' });
   return [{ t: 'event', s: lead }, { t: 'suggest', s: phrase(c, 'day.card', { plans: list(ps.map((p) => p.label + ' (plan ' + p.kind + ')')) }), opts }];
 }
 
@@ -153,7 +156,7 @@ function keep(c: GameContext, p: Plan, done: boolean): void {
 
 function tick(c: GameContext): Line[] {
   if (!dayOn(c)) return [];
-  const s = P(c).dayPlan, [, , z] = c.pos(), h = hour(c), ph = c.phase(), t = turnNow(c);
+  const s = P(c).dayPlan, [, , z] = c.pos(), ph = c.phase(), t = turnNow(c);
   const out: Line[] = [];
   // the day's plan: reached, done, or let go
   const p = dayPlan(c);
@@ -167,24 +170,33 @@ function tick(c: GameContext): Line[] {
         : p.kind === 'work' ? v === 'work'
           : p.kind === 'home' ? ['choose', 'kin', 'along', 'sleep', 'rest', 'talk'].includes(v)
             : p.kind === 'delve' ? z < 0 : true;
-      if (did) { s.done = true; keep(c, p, true); out.push({ t: 'event', s: phrase(c, 'day.done.' + p.kind, { place: p.to }) }); }
+      if (did) { s.done = true; s.doneTurn = t; (s.got ??= []).push(p.label); keep(c, p, true); out.push({ t: 'event', s: phrase(c, 'day.done.' + p.kind, { place: p.to }) }); }
     }
-    if (!s.done && s.reached === undefined && (s.press ?? 0) >= PLAN_PRESS) { s.lapsed = true; keep(c, p, false); }
+    if (!s.done && s.reached === undefined && (s.press ?? 0) >= PLAN_PRESS) { s.lapsed = true; s.doneTurn = t; keep(c, p, false); }
   }
   // the evening: how the day went, and what the next could hold
-  if (s && s.day === today(c) && s.pick !== undefined && !s.evening && (ph === 'dusk' || ph === 'night')) {
+  if (s && s.day === today(c) && (s.pick !== undefined || s.got?.length) && !s.evening && (ph === 'dusk' || ph === 'night')) {
     s.evening = true;
-    const q = s.plans[s.pick]!, C = circuitOf(c);
-    const next = C && z === 0 ? ordered(c, candidates(c, C).filter((x) => x.at !== q.at))[0] : undefined;
-    out.push({ t: 'event', s: phrase(c, s.done ? 'day.evening.done' : 'day.evening.not', { plan: q.label }) + (next ? ' ' + phrase(c, 'day.tomorrow', { plan: next.label }) : '') });
+    const q = s.pick !== undefined ? s.plans[s.pick] : undefined, C = circuitOf(c), got = s.got ?? [];
+    const next = C && z === 0 ? ordered(c, candidates(c, C).filter((x) => x.at !== q?.at))[0] : undefined;
+    const said = got.length ? phrase(c, 'day.evening.done', { plan: list(got) }) : q ? phrase(c, 'day.evening.not', { plan: q.label }) : '';
+    if (said) out.push({ t: 'event', s: said + (next ? ' ' + phrase(c, 'day.tomorrow', { plan: next.label }) : '') });
   }
-  // a morning card (or an afternoon one once the morning's plan is done), in the home country, by day, above ground
-  const [x, y] = c.pos();
-  if (z !== 0 || foeHere(c) || c.lightHere() === 'dark' || ph === 'dusk' || ph === 'night' || h < DAY_FROM || h >= DAY_UNTIL || !inCircuit(c, x, y)) return out;
-  if (!s || s.day !== today(c)) return [...out, ...card(c, 0)];
-  if (s.half === 0 && h >= AFTERNOON && (s.done || s.lapsed || (s.pick === undefined && s.card !== undefined && t - s.card > 2))) return [...out, ...card(c, 1)];
   return out;
 }
+
+/** A morning card (or an afternoon one once the morning's plan is done), in the home country, by day, above ground: asked
+ * by the turn's offer only when no line of the turn puts a choice already (engine/next.ts `cardHooks`). */
+function dayCard(c: GameContext): Line[] | null {
+  if (!dayOn(c)) return null;
+  const s = P(c).dayPlan, [x, y, z] = c.pos(), h = hour(c), ph = c.phase(), t = turnNow(c);
+  if (z !== 0 || foeHere(c) || c.lightHere() === 'dark' || ph === 'dusk' || ph === 'night' || h < DAY_FROM || h >= DAY_UNTIL || !inCircuit(c, x, y)) return null;
+  if (!s || s.day !== today(c)) return card(c, 0);
+  // (once the day's plan is done, or let go, what is left of the day is offered too: up to CARDS a day)
+  if (s.half < CARDS - 1 && (s.done || s.lapsed || (s.pick === undefined && s.card !== undefined && t - s.card > 2 && h >= AFTERNOON)) && t - (s.doneTurn ?? s.card ?? 0) >= CARD_GAP) return card(c, (s.half + 1) as 1 | 2);
+  return null;
+}
+cardHooks.push(dayCard);
 
 function plan(c: GameContext, i: Intent): Line[] {
   const s = P(c).dayPlan, word = (i.text ?? '').toLowerCase().trim().split(/\s+/)[0] ?? '';

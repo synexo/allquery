@@ -114,6 +114,9 @@ export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
  * (systems/day.ts: nobody comes to a wait while the day's place lies elsewhere). A hook must only read. */
 export const holdHooks: ((c: GameContext, what: string) => boolean)[] = [];
 export const held = (c: GameContext, what: string): boolean => holdHooks.some((h) => h(c, what));
+/** Version 51 (the core loop): lines that put a choice of their own to the turn (systems/day.ts: the morning's choices),
+ * asked only when nothing is pressing and no line of the turn already offers a choice, so they never push a decision off. */
+export const cardHooks: ((c: GameContext) => Line[] | null)[] = [];
 /** Version 47 (issue #213): a way to earn here and now (a day's work going, someone in town hiring), offered before
  * anything to look at or any sight to walk to, in the middle game (MIDDLE_TURNS on). Must read only. */
 export const EARN_V = 47;
@@ -538,6 +541,8 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
       return;
     }
   }
+  // (the core loop: a card of the day's choices, when no line of the turn offers one already and nothing is at you)
+  if (!wary && !out.some((l) => l.opts?.length)) for (const h of cardHooks) { const ls = h(c); if (ls?.length) { out.push(...ls); turn = { mode: 'lines', first: null }; return; } }
   // version 49 (#319): an aim the run has drifted from comes before what the systems offer this turn
   if (c.version >= DIRECT_V && !foe && direct(c, out)) { turn = { mode: 'direct', first: null }; return; }
   if (out.some((l) => l.opts?.length)) { turn = { mode: 'lines', first: null }; return; }
