@@ -1975,6 +1975,22 @@ Read it all before changing anything. When you learn something the next session 
   only when the rival isn't the one you married; a stroll below that would only step back into a round just broken takes
   another way, or goes back past a creature it fled from that it would beat.
 
+## How the world works (generator v51: the core loop, a day with a shape and a novelty budget)
+
+- **A day with a shape** (`DAY_V`, systems/day.ts, verb `plan`): from a destiny fulfilled or `DAY_START`, each morning in the
+  home country (and an afternoon once the morning's plan is done) offers two or three things the day could hold, drawn from
+  what the world has: one of the cast with something waiting (`waitHooks`), a day's work (`workInCircuit`), a day in a town
+  where people will come, a day at home, the delve the towns talk of (`deepNow`), a sight with a use past the home country.
+  The one picked is a ready hook (first) until its place is reached; meanwhile `holdHooks` (engine/next.ts) keep a new
+  visitor from coming to a wait elsewhere (`held(c, 'visit')` in scenes' visit wait). The place's own decision is the day's;
+  the evening says how it went and what the next could hold. The record is the player's only (`player.dayPlan`, `player.days`).
+- **The novelty budget** (`ordered`, `staleness`): kinds of plan picked lately and places they led to come later; when
+  `STALE_AT` of the last `STALE_LOOK` scenes were setups seen before, the way out (explore, delve) comes first. A new kind of
+  plan needs a `day.plan.<kind>`, `day.here.<kind>` and `day.done.<kind>` phrase.
+- **Cornered below** (engine/next.ts `wander`): a dead end whose only way on is held by something that would likely win
+  is rested in until mended (or as mended as rest will make it), then left by the way with the best odds, not walked to and fro.
+  The search for the way up keeps out of such a room for `UP_SAFE_DEPTH` rooms, not only on its first step.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2326,6 +2342,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Wounds, sure kills passed by, harder bounties, bare hands, disarms that fail (version 51) | `tests/teeth51.test.ts` | you change mending, trip hunts, bounties or traps |
 | Sessions for real people: a card after a break, jobs that wait, no card without one (version 51) | `tests/away51.test.ts` | you add anything that runs out on the world clock, or change what a return says |
 | The chooser bot: other taps than the first, bored by repeats | `tests/chooser.test.ts` | you change the chooser or the tapper |
+| A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

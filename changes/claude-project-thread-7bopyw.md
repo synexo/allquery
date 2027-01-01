@@ -154,3 +154,7 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Round 34, testing: a second tap-only bot, the chooser (`--bot chooser`), that doesn't always take the first tap.
 - Round 34's slips: no waiting for ever when cornered below, no going out into the dark again and again from a lit town,
   no stair walked down and up for a delve set aside, and a spouse who is also the rival no longer takes up your work.
+- The core loop, items 1 and 5: a day with a shape (each morning in the home country, two or three things the day could
+  hold; the one picked leads the day, visitors hold off while its place lies elsewhere, and the evening says how it went)
+  and a novelty budget (the day's choices in the order of what was picked and seen least lately, the way out first when
+  home has little new). A dead end below held by something that would likely win is rested in and then left, not paced.

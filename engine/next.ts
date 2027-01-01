@@ -110,6 +110,13 @@ function halts(c: GameContext, cmd: string): boolean {
   return v;
 }
 export const readyHooks: ((c: GameContext) => Offer | null)[] = [];
+/** Version 51 (the core loop, a day with a shape): true while something the player set out to do holds a kind of thing back
+ * (systems/day.ts: nobody comes to a wait while the day's place lies elsewhere). A hook must only read. */
+export const holdHooks: ((c: GameContext, what: string) => boolean)[] = [];
+export const held = (c: GameContext, what: string): boolean => holdHooks.some((h) => h(c, what));
+/** Version 51 (the core loop): lines that put a choice of their own to the turn (systems/day.ts: the morning's choices),
+ * asked only when nothing is pressing and no line of the turn already offers a choice, so they never push a decision off. */
+export const cardHooks: ((c: GameContext) => Line[] | null)[] = [];
 /** Version 47 (issue #213): a way to earn here and now (a day's work going, someone in town hiring), offered before
  * anything to look at or any sight to walk to, in the middle game (MIDDLE_TURNS on). Must read only. */
 export const EARN_V = 47;
@@ -534,6 +541,8 @@ function offer(c: GameContext, last: Intent | null, out: Line[]): void {
       return;
     }
   }
+  // (the core loop: a card of the day's choices, when no line of the turn offers one already and nothing is at you)
+  if (!wary && !out.some((l) => l.opts?.length)) for (const h of cardHooks) { const ls = h(c); if (ls?.length) { out.push(...ls); turn = { mode: 'lines', first: null }; return; } }
   // version 49 (#319): an aim the run has drifted from comes before what the systems offer this turn
   if (c.version >= DIRECT_V && !foe && direct(c, out)) { turn = { mode: 'direct', first: null }; return; }
   if (out.some((l) => l.opts?.length)) { turn = { mode: 'lines', first: null }; return; }
@@ -1180,6 +1189,8 @@ export const RINGED_V = 50;
 export const WARNED_OUT_V = 51;
 /** Round 34: cornered between things that would likely win, the lesser danger once mended and waited a while. */
 export const CORNER_V = 51, CORNER_WAITS = 6, CORNER_LONG = 30;
+/** Round 35: how many rooms on the search for the way up keeps out of a room where something would surely kill you. */
+export const UP_SAFE_DEPTH = 4;
 /** Step 5: a way to a place not yet seen (a road first), else any open way; picked by the player's own hash. */
 export function wander(c: GameContext): Offer | null {
   const out = outOfRound(c, true);
@@ -1363,15 +1374,35 @@ export function wander(c: GameContext): Offer | null {
     const back = trail[trail.length - 2];
     const off = open.filter((d) => !intoRound(c, 'go ' + named[d]!) && ex[d]!.to!.join(',') !== back);
     const boxed = pool.every((d) => intoRound(c, 'go ' + named[d]!) || ex[d]!.to!.join(',') === back);
-    if (off.length && boxed) pool = off.filter((d) => last(d) === Math.min(...off.map(last)));
+    // (below ground the way up comes first, round or not: the round was broken toward it in the room before)
+    const upD = boxed && z < 0 ? (() => { const u = upStep(c); return u ? Object.keys(named).find((k) => named[k] === u) : undefined; })() : undefined;
+    if (upD && open.includes(upD)) pool = [upD];
+    else if (off.length && boxed) pool = off.filter((d) => last(d) === Math.min(...off.map(last)));
     // with no other way, the room fled from is gone back into when what is there is one you would beat: fled from at a
     // tap, a clockwork hound held the only way out of two rooms of a mine
-    else if (boxed && c.player.fled) {
-      const fd = raw.find((d) => ex[d]!.to!.join(',') === c.player.fled![0] && !c.calendar.hazardAt(...ex[d]!.to!));
+    else if (boxed && (c.player.fled || z < 0)) {
       const odds = (t: [number, number, number]) => { let w = 1; for (const h of riskHooks) { const r = h(c, t); if (r !== null && r < w) w = r; } return w; };
-      if (fd && odds(ex[fd]!.to! as [number, number, number]) >= RISK) {
+      // (below ground, every way on held by something that would likely win counts the same, fled from lately or not: the
+      // way up first, else the one with the best odds)
+      const held = raw.filter((d) => !open.includes(d) && !c.calendar.hazardAt(...ex[d]!.to!)).sort((a, b) => odds(ex[b]!.to! as [number, number, number]) - odds(ex[a]!.to! as [number, number, number]));
+      const fd = (upD && held.includes(upD) ? upD : undefined) ?? raw.find((d) => ex[d]!.to!.join(',') === c.player.fled?.[0] && !c.calendar.hazardAt(...ex[d]!.to!)) ?? (z < 0 ? held[0] : undefined);
+      const w = fd ? odds(ex[fd]!.to! as [number, number, number]) : 0;
+      if (fd && w >= RISK) {
         const cmd2 = 'go ' + named[fd]!;
         return { cmd: cmd2, keep: true, to: named[fd], say: fill(phrase(c, 'next.face') ?? 'The only way on is back {dir}, past what you fled from, and you should win. You could try: {cmd}.', { dir: named[fd]!, cmd: cmd2 }) };
+      }
+      // (below ground, the way up held by something you fled from: walking the dead end to and fro clears nothing (a delve
+      // went 480 turns between two rooms of an undercity). Mend first; then past it, the lesser danger, once waited a while)
+      if (fd && z < 0) {
+        const k0 = c.key(), cn = ((c.player as { cornered?: { at: string; n: number; t?: number; hp?: number; flat?: boolean } }).cornered ??= { at: k0, n: 0 });
+        if (cn.at !== k0) { cn.at = k0; cn.n = 0; cn.hp = undefined; cn.flat = false; }
+        const hp = c.player.body?.hp ?? 0;
+        if (cn.t !== c.player.turn && ['wait', 'rest', 'sleep'].includes(lastVerb(c))) { cn.n++; cn.t = c.player.turn; cn.flat = cn.hp !== undefined && hp <= cn.hp; cn.hp = hp; }
+        // (mended as far as rest here will mend: a wound holds health at two thirds until it is slept off or seen to)
+        const mended = hp * 10 >= limits(c).hp * 9 || !!cn.flat;
+        if (!mended || cn.n < CORNER_WAITS || (w < DEADLY && cn.n < CORNER_LONG)) return { cmd: 'rest', keep: true, say: fill(phrase(c, 'next.cornered.rest') ?? 'The way back up is held, and this end goes nowhere. You could try: {cmd}.', { cmd: 'rest' }) };
+        const cmd2 = 'go ' + named[fd]!;
+        return { cmd: cmd2, keep: true, to: named[fd], say: fill(phrase(c, 'next.cornered') ?? 'Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.', { dir: named[fd]!, cmd: cmd2 }) };
       }
     }
   }
@@ -1409,20 +1440,24 @@ function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
 /** The first step of the shortest way, below ground, to a room with a way up (a refused step here is left out). */
 /** Round 33 (generator v51): the way up never starts with a step into a room you would surely lose in. */
 export const UP_SAFE_V = 51;
-function upStep(c: GameContext): string | null {
+export function upStep(c: GameContext): string | null {
   const named: Record<string, string> = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
   const start = c.pos(), seen = new Set([start.join(',')]);
   let frontier: { at: [number, number, number]; first: string }[] = [{ at: start, first: '' }];
-  for (let n = 0; frontier.length && n < 2000;) {
+  for (let n = 0, lvl = 0; frontier.length && n < 2000; lvl++) {
     const next: typeof frontier = [];
     for (const f of frontier) {
       const ex = c.world.exits(...f.at), here = f.first === '';
+      // (round 35: nor a step a few rooms on into one: a first step round it led back into the room it came from, and the
+      // way out said south in one room and north in the next, four times over)
+      const near = c.version >= CORNER_V && lvl > 0 && lvl <= UP_SAFE_DEPTH;
       for (const d of ['u', 'n', 's', 'e', 'w']) {
         const e = ex[d];
         if (!e?.to || e.blocked || (here && shutHere(c, d))) continue;
         // (round 33: never a first step into a room where something would surely kill you; two deaths in a 5,000-turn run
         // came of a round broken by "press on toward the way out" into a bear's and a bog lurker's room)
-        if (here && c.version >= UP_SAFE_V && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
+        if ((here || near) && c.version >= UP_SAFE_V && d !== 'u' && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
+        if (here && c.version >= UP_SAFE_V && d === 'u' && unsafe(c, e.to as [number, number, number], DEADLY)) continue;
         const first = here ? named[d]! : f.first;
         if (d === 'u') return first;
         const k = e.to.join(',');

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/verbs.schema.json",
+  "pack": "day-v51",
+  "kind": "verbs",
+  "since": 51,
+  "description": "The core loop: choose what the day is for.",
+  "entries": [
+    {
+      "id": "plan",
+      "words": [
+        "plan",
+        "plan the day for",
+        "spend the day on",
+        "give the day to"
+      ],
+      "args": "text",
+      "help": "plan <choice> (in the morning, in a town of your home country: choose what the day is for from the ones offered)"
+    }
+  ]
+}

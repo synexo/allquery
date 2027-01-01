@@ -2,7 +2,7 @@
 
 # Paraphrases
 
-Kind `paraphrases`: 221 entries. [All kinds](README.md).
+Kind `paraphrases`: 222 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -38,6 +38,7 @@ Kind `paraphrases`: 221 entries. [All kinds](README.md).
 | `packs/paraphrases/v5-people.json` | v5 | 12 | Paraphrases for the verbs of people (version 5). |
 | `packs/paraphrases/v5.json` | v5 | 11 | Paraphrases for version 5 verbs, so the advisor understands everyday wording. |
 | `packs/paraphrases/v51-canvass.json` | v51 | 1 | Version 51: paraphrases for canvassing a town before a choosing. |
+| `packs/paraphrases/v51-day.json` | v51 | 1 | The core loop: paraphrases for choosing what the day is for. |
 | `packs/paraphrases/v51-field.json` | v51 | 1 | Version 51: paraphrases for practising a trade in the field. |
 | `packs/paraphrases/v51-fund.json` | v51 | 1 | Fun across 5,000 turns: paraphrases for paying for someone's work. |
 | `packs/paraphrases/v51-ground.json` | v51 | 1 | Version 51: paraphrases for backing off from a fight. |
@@ -207,6 +208,7 @@ Kind `paraphrases`: 221 entries. [All kinds](README.md).
 | [open](paraphrases.md#open) |  | v4 |
 | [pay](paraphrases.md#pay) |  | v4 |
 | [petition](paraphrases.md#petition) |  | v7 |
+| [plan](paraphrases.md#plan) |  | v51 |
 | [plant](paraphrases.md#plant) |  | v5 |
 | [pledge](paraphrases.md#pledge) |  | v47 |
 | [ply](paraphrases.md#ply) |  | v51 |
@@ -1508,6 +1510,15 @@ Since v7. Pack **core** (`packs/paraphrases/v7-fellowship.json`).
 
 - **verb**: [petition](verbs.md#petition)
 - **phrases**: ask the court for a pardon, petition for a guild charter, appeal to the ruler, plead my case to the court
+
+<a id="plan"></a>
+
+### plan
+
+Since v51. Pack **day-v51** (`packs/paraphrases/v51-day.json`).
+
+- **verb**: [plan](verbs.md#plan)
+- **phrases**: today I want to {topic}, let us make today about {topic}, I will spend the day on {topic}, make the day about {topic}, set today aside for {topic}
 
 <a id="plant"></a>
 

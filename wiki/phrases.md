@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 1944 entries. [All kinds](README.md).
+Kind `phrases`: 1981 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -34,6 +34,7 @@ Kind `phrases`: 1944 entries. [All kinds](README.md).
 | `packs/text/cure-town-v50.json` | v50 | 1 | Version 50 (\#157): a cure job asked for when no cure is carried, sold in a shop seen, or sold in a town known nearby ({left} the time it has left). |
 | `packs/text/cure-v47.json` | v47 | 2 | Version 47: sick, with the cure sold in a town seen before. sick.way ({ill}, {town}), sick.way.who for a keeper outside a town ({ill}, {who}); the step that follows is said after it. |
 | `packs/text/dark-job-v48.json` | v48 | 1 | Version 48 (\#166): a trouble down in the dark, and a light sold here ({who} the keeper, {it} the light, {price} its price, {for} whose trouble, {cmd} the command). |
+| `packs/text/day-v51.json` | v51 | 36 | Version 51, the core loop: a day with a shape (the morning's choices, the day's way, the evening). |
 | `packs/text/deadlines-v44.json` | v44 | 2 | Version 44 (round 17): a warning a day before jobs run out. {who} names the askers, {job} what the nearest is about, {left} how long it has, {first} who asked for the nearest and {where} where it lies. |
 | `packs/text/decks-v51.json` | v51 | 584 | Version 51, phase 3 of the tap curator: the words of every scene deck (set pieces, setbacks, dear ways, scenes that come round, the rival's doings), travellers on the road, the cast's wants and their news. |
 | `packs/text/delves-v51.json` | v51 | 8 | Toward a 10 over 5,000 turns, item 3: the story sends you below. |
@@ -114,7 +115,7 @@ Kind `phrases`: 1944 entries. [All kinds](README.md).
 | `packs/text/ringed-v50.json` | v50 | 2 | Version 50 (\#307): a trouble below whose way in lies in a hazard ({who} what the way leads to, as "Hohall's trouble"), and the way up out of a level ringed by warnings. |
 | `packs/text/road-v45.json` | v45 | 11 | Version 45 (\#150): a fulfilled destiny is a scene (the moment, how the world takes it) and opens a road: the destiny the player's deeds have gone furthest along, named with its next step ({name}, {goal}, {done}, {n}, {next}); the others are named to choose instead ({list}). |
 | `packs/text/roles-v47.json` | v47 | 9 | Version 47 (round 27, \#266): roles in world events ({what} the disaster, sickness or feast, {town} this town, {who} someone here). |
-| `packs/text/round34-v51.json` | v51 | 2 | Version 51, round 34: cornered below between things that would likely win, the lesser danger is taken once mended. |
+| `packs/text/round34-v51.json` | v51 | 3 | Version 51, round 34: cornered below between things that would likely win, the lesser danger is taken once mended. |
 | `packs/text/route-v45.json` | v45 | 4 | Version 44 (playtest issues \#61, \#63, \#65): the way to a place is one route, kept and followed. A walk that has tried three times without getting nearer to {place} says so and is left for now; a step that leads away from where a place lies says why ({place}, {step} the way the route goes, {why} what it goes round). |
 | `packs/text/rule-v44.json` | v44 | 20 | Version 44 (round 17, \#107): ruling. {title} is the ruler's title, {realm} the realm, {town} a town, {word} the body that chooses, {days} when, {cost} what granting a petition costs. |
 | `packs/text/ruled-v51.json` | v51 | 1 | Toward a 10 over 5,000 turns (second plan), item 2: a ruler's works paid half from the treasury. |
@@ -558,6 +559,42 @@ Kind `phrases`: 1944 entries. [All kinds](README.md).
 | [cull.tracks.on](phrases.md#cull-tracks-on) |  | v51 |
 | [dark.shapes](phrases.md#dark-shapes) |  | v24 |
 | [dark.town](phrases.md#dark-town) |  | v28 |
+| [day.afternoon](phrases.md#day-afternoon) |  | v51 |
+| [day.afternoon.out](phrases.md#day-afternoon-out) |  | v51 |
+| [day.already](phrases.md#day-already) |  | v51 |
+| [day.card](phrases.md#day-card) |  | v51 |
+| [day.done.delve](phrases.md#day-done-delve) |  | v51 |
+| [day.done.explore](phrases.md#day-done-explore) |  | v51 |
+| [day.done.help](phrases.md#day-done-help) |  | v51 |
+| [day.done.home](phrases.md#day-done-home) |  | v51 |
+| [day.done.visit](phrases.md#day-done-visit) |  | v51 |
+| [day.done.work](phrases.md#day-done-work) |  | v51 |
+| [day.evening.done](phrases.md#day-evening-done) |  | v51 |
+| [day.evening.done.2](phrases.md#day-evening-done-2) |  | v51 |
+| [day.evening.done.3](phrases.md#day-evening-done-3) |  | v51 |
+| [day.evening.left](phrases.md#day-evening-left) |  | v51 |
+| [day.evening.not](phrases.md#day-evening-not) |  | v51 |
+| [day.here.delve](phrases.md#day-here-delve) |  | v51 |
+| [day.here.explore](phrases.md#day-here-explore) |  | v51 |
+| [day.here.help](phrases.md#day-here-help) |  | v51 |
+| [day.here.home](phrases.md#day-here-home) |  | v51 |
+| [day.here.visit](phrases.md#day-here-visit) |  | v51 |
+| [day.here.work](phrases.md#day-here-work) |  | v51 |
+| [day.later](phrases.md#day-later) |  | v51 |
+| [day.later.out](phrases.md#day-later-out) |  | v51 |
+| [day.morning](phrases.md#day-morning) |  | v51 |
+| [day.morning.out](phrases.md#day-morning-out) |  | v51 |
+| [day.none](phrases.md#day-none) |  | v51 |
+| [day.pick](phrases.md#day-pick) |  | v51 |
+| [day.plan.delve](phrases.md#day-plan-delve) |  | v51 |
+| [day.plan.explore](phrases.md#day-plan-explore) |  | v51 |
+| [day.plan.help](phrases.md#day-plan-help) |  | v51 |
+| [day.plan.home](phrases.md#day-plan-home) |  | v51 |
+| [day.plan.visit](phrases.md#day-plan-visit) |  | v51 |
+| [day.plan.work](phrases.md#day-plan-work) |  | v51 |
+| [day.tomorrow](phrases.md#day-tomorrow) |  | v51 |
+| [day.way](phrases.md#day-way) |  | v51 |
+| [day.which](phrases.md#day-which) |  | v51 |
 | [death.elsewhere](phrases.md#death-elsewhere) |  | v46 |
 | [death.skill](phrases.md#death-skill) |  | v44 |
 | [deck.beat.any.fair.a](phrases.md#deck-beat-any-fair-a) |  | v51 |
@@ -1593,6 +1630,7 @@ Kind `phrases`: 1944 entries. [All kinds](README.md).
 | [next.below.stairs](phrases.md#next-below-stairs) |  | v45 |
 | [next.below.up](phrases.md#next-below-up) |  | v45 |
 | [next.cornered](phrases.md#next-cornered) |  | v51 |
+| [next.cornered.rest](phrases.md#next-cornered-rest) |  | v51 |
 | [next.dark](phrases.md#next-dark) |  | v33 |
 | [next.face](phrases.md#next-face) |  | v51 |
 | [next.job](phrases.md#next-job) |  | v47 |
@@ -5225,6 +5263,294 @@ Since v24. Pack **core** (`packs/text/night-v24.json`).
 Since v28. Pack **core** (`packs/text/walk-v28.json`).
 
 - **options**: You could try: travel to {town}, where the streets are lit.
+
+<a id="day-afternoon"></a>
+
+### day.afternoon
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The afternoon is still young in {town}.
+
+<a id="day-afternoon-out"></a>
+
+### day.afternoon.out
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The afternoon is still young.
+
+<a id="day-already"></a>
+
+### day.already
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The day is already set on {plan}.
+
+<a id="day-card"></a>
+
+### day.card
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Today could hold {plans}. You could try: one of them.
+
+<a id="day-done-delve"></a>
+
+### day.done.delve
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: You are below at last, as the day was meant for.
+
+<a id="day-done-explore"></a>
+
+### day.done.explore
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: You have seen {place}, as you meant the day to.
+
+<a id="day-done-help"></a>
+
+### day.done.help
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: That is what the day was for, and it is done.
+
+<a id="day-done-home"></a>
+
+### day.done.home
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The day at home is as it should be.
+
+<a id="day-done-visit"></a>
+
+### day.done.visit
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The day in {place} has brought someone to you, as you hoped.
+
+<a id="day-done-work"></a>
+
+### day.done.work
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The day's work is done, as you planned it.
+
+<a id="day-evening-done"></a>
+
+### day.evening.done
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The day is drawing in, and it went as you set it: {plan}.
+
+<a id="day-evening-done-2"></a>
+
+### day.evening.done.2
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Evening comes on. Today you saw to {plan}.
+
+<a id="day-evening-done-3"></a>
+
+### day.evening.done.3
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The light goes out of the day, and it was not wasted: {plan}.
+
+<a id="day-evening-left"></a>
+
+### day.evening.left
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: {plan} will have to wait for another day.
+
+<a id="day-evening-not"></a>
+
+### day.evening.not
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: The day is drawing in, and {plan} will have to wait for another.
+
+<a id="day-here-delve"></a>
+
+### day.here.delve
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Here is {place}. The way down is close.
+
+<a id="day-here-explore"></a>
+
+### day.here.explore
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Here is {place}, as you meant the day to bring you.
+
+<a id="day-here-help"></a>
+
+### day.here.help
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Here in {place} is what the day was for. Whoever has been waiting for you is close.
+
+<a id="day-here-home"></a>
+
+### day.here.home
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Home again, as the day was meant for.
+
+<a id="day-here-visit"></a>
+
+### day.here.visit
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Here in {place}, you can let the day come to you. Wait, and people will find you.
+
+<a id="day-here-work"></a>
+
+### day.here.work
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Here in {place}, the day's work is waiting.
+
+<a id="day-later"></a>
+
+### day.later
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: There is still plenty of the day left in {town}.
+
+<a id="day-later-out"></a>
+
+### day.later.out
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: There is still plenty of the day left.
+
+<a id="day-morning"></a>
+
+### day.morning
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Morning in {town}. The day is yours to shape.
+
+<a id="day-morning-out"></a>
+
+### day.morning.out
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Morning comes up over the home country. The day is yours to shape.
+
+<a id="day-none"></a>
+
+### day.none
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Nothing is planned for today yet. In the morning, in a town of your home country, the day's choices come.
+
+<a id="day-pick"></a>
+
+### day.pick
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: You give the day to this: {plan}.
+
+<a id="day-plan-delve"></a>
+
+### day.plan.delve
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: the way down into {place}, which the towns talk of
+
+<a id="day-plan-explore"></a>
+
+### day.plan.explore
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: {place}, out past the home country, where {what}
+
+<a id="day-plan-help"></a>
+
+### day.plan.help
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: {who} in {town}, who has something waiting for you
+
+<a id="day-plan-home"></a>
+
+### day.plan.home
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: a day at home with {who} in {town}
+
+<a id="day-plan-visit"></a>
+
+### day.plan.visit
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: a day in {town}, where people will come to you
+
+<a id="day-plan-work"></a>
+
+### day.plan.work
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: a day's work with {who} in {town}
+
+<a id="day-tomorrow"></a>
+
+### day.tomorrow
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Tomorrow could bring {plan}.
+
+<a id="day-way"></a>
+
+### day.way
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: {plan}: that is what the day is for. You could try: {cmd}.
+
+<a id="day-which"></a>
+
+### day.which
+
+Since v51. Pack **day-v51** (`packs/text/day-v51.json`).
+
+- **options**: Which way should the day go? You could try: {plans}.
 
 <a id="death-elsewhere"></a>
 
@@ -13505,6 +13831,14 @@ Since v45. Pack **core** (`packs/text/why-v45.json`).
 Since v51. Pack **round34-v51** (`packs/text/round34-v51.json`).
 
 - **options**: Waiting will not clear the way. The way {dir} is the lesser danger. You could try: {cmd}.
+
+<a id="next-cornered-rest"></a>
+
+### next.cornered.rest
+
+Since v51. Pack **round34-v51** (`packs/text/round34-v51.json`).
+
+- **options**: The way back up is held by what you fled from, and this end goes nowhere. You could try: {cmd}.
 
 <a id="next-dark"></a>
 
