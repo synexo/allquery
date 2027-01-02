@@ -317,4 +317,37 @@ export const DECKS: Deck[] = [
   { id: 'rival.skill', role: 'rival', d: 'skill', who: 'cast', beats: { a: [
     { w: 'better', eff: { practise: ['trade', 2], turns: 3 } }, { w: 'cheaper', eff: { coin: 2, rival: -1 } }, { w: 'leave', eff: { rival: 1 } }] } },
 ];
+/** The content round, step 4 (Joseph: ties between the cast about forty times over): twelve kinds of tie, each with ten
+ * scenes. A scene's answers are always to back the one who spoke of it, to back the other, and a third of its own, one of
+ * five kinds: `mend` (try to bring them round, which can fail), `pay` (put coin to it), `hands` (a day's help), `nudge` (a
+ * word that eases it a little) or `out` (keep out of it). The first scene of the three first kinds is the one above. */
+type TieWay = 'mend' | 'pay' | 'hands' | 'nudge' | 'out';
+const TIE_WAYS: Record<TieWay, Omit<DOpt, 'w'>> = {
+  mend: { chance: 0.5, eff: { turns: 1, like: 2, other: 2 }, fail: { turns: 1, like: -1, other: -1 } },
+  pay: { eff: { coin: -12, like: 4, other: 4 } },
+  hands: { eff: { turns: 2, tire: 8, like: 3, other: 3 } },
+  nudge: { eff: { like: 1, other: 1 } },
+  out: { eff: { like: -1 } },
+};
+export const TIE_KINDS_51 = ['rival', 'debt', 'envy', 'feud', 'fondness', 'mentor', 'partners', 'lent', 'secret', 'slight', 'kin', 'wager'];
+/** For each kind, the third answer of scenes 1 to 10 (an empty first entry: that scene is the one above). */
+export const TIE_THIRDS: Record<string, [string, TieWay][]> = {
+  rival: [['', 'out'], ['share', 'mend'], ['race', 'hands'], ['toast', 'pay'], ['umpire', 'mend'], ['yield', 'nudge'], ['vote', 'mend'], ['joint', 'hands'], ['feast', 'pay'], ['aside', 'out']],
+  debt: [['', 'out'], ['terms', 'mend'], ['labour', 'hands'], ['cover', 'pay'], ['remind', 'nudge'], ['aside', 'out'], ['barter', 'mend'], ['split', 'pay'], ['harvest', 'hands'], ['letter', 'nudge']],
+  envy: [['', 'out'], ['share', 'nudge'], ['teach', 'hands'], ['gift', 'pay'], ['laugh', 'mend'], ['aside', 'out'], ['credit', 'nudge'], ['match', 'mend'], ['assist', 'hands'], ['toast', 'pay']],
+  feud: [['mend', 'mend'], ['elders', 'nudge'], ['feast', 'pay'], ['wall', 'hands'], ['truce', 'mend'], ['aside', 'out'], ['tale', 'nudge'], ['gift', 'pay'], ['stones', 'hands'], ['vow', 'mend']],
+  fondness: [['word', 'nudge'], ['dance', 'mend'], ['flowers', 'pay'], ['errand', 'hands'], ['aside', 'out'], ['letter', 'nudge'], ['walk', 'mend'], ['supper', 'pay'], ['garden', 'hands'], ['tease', 'nudge']],
+  mentor: [['mend', 'mend'], ['tools', 'pay'], ['workshop', 'hands'], ['praise', 'nudge'], ['aside', 'out'], ['trial', 'mend'], ['fee', 'pay'], ['lesson', 'hands'], ['memory', 'nudge'], ['apology', 'mend']],
+  partners: [['books', 'mend'], ['stock', 'pay'], ['shift', 'hands'], ['split', 'mend'], ['aside', 'out'], ['buyout', 'pay'], ['ledger', 'nudge'], ['sign', 'mend'], ['cart', 'hands'], ['counsel', 'nudge']],
+  lent: [['query', 'nudge'], ['replace', 'pay'], ['fetch', 'hands'], ['trade', 'mend'], ['aside', 'out'], ['mend', 'hands'], ['deadline', 'mend'], ['buy', 'pay'], ['remind', 'nudge'], ['swap', 'mend']],
+  secret: [['keep', 'out'], ['hush', 'pay'], ['confess', 'mend'], ['warn', 'nudge'], ['aside', 'out'], ['bury', 'hands'], ['truth', 'mend'], ['silence', 'pay'], ['hint', 'nudge'], ['swear', 'mend']],
+  slight: [['apology', 'mend'], ['laugh', 'nudge'], ['amends', 'pay'], ['aside', 'out'], ['repair', 'hands'], ['toast', 'pay'], ['retell', 'nudge'], ['meet', 'mend'], ['favour', 'hands'], ['forget', 'mend']],
+  kin: [['visit', 'mend'], ['letter', 'nudge'], ['feast', 'pay'], ['grave', 'hands'], ['aside', 'out'], ['heirloom', 'mend'], ['roof', 'hands'], ['gift', 'pay'], ['story', 'nudge'], ['table', 'mend']],
+  wager: [['call', 'mend'], ['stake', 'pay'], ['race', 'hands'], ['judge', 'nudge'], ['aside', 'out'], ['double', 'pay'], ['proof', 'mend'], ['settle', 'nudge'], ['contest', 'hands'], ['void', 'mend']],
+};
+for (const [k, thirds] of Object.entries(TIE_THIRDS)) thirds.forEach(([w, way], i) => {
+  if (!w) return;
+  const id = 'tie.' + k + (i ? '.v' + (i + 1) : '');
+  DECKS.push({ id, role: 'tie', who: 'cast', beats: { a: [{ w: 'back', eff: { like: 5, other: -3 } }, { w: 'other', eff: { like: -3, other: 5 } }, { w, ...TIE_WAYS[way] }] } });
+});
 export const deckOf = (id: string) => DECKS.find((d) => d.id === id);

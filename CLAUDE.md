@@ -2040,6 +2040,11 @@ Read it all before changing anything. When you learn something the next session 
   from ten, on the `arc` stream by the person, round and stage; a variant's setup is `<deck>.<kind>`, its ask is built from
   its clauses (crises with an `.a.ask.lead`), and a crisis's ending echoes it (`arc.end.<won|lost>.vN.<kind>`). A new variant
   needs a setup for every kind and both endings; a new kind of want needs one for every variant (tests/content1.test.ts).
+- **Ties** (`TIES_V`, `tieKinds`, `tieVariant` in systems/quests.ts; `TIE_KINDS_51`, `TIE_THIRDS` in systems/decks.ts,
+  packs/text/ties2-v51.json): in worlds begun at v51 (no delta with `gv` below it) a pair of the cast is tied by one of
+  twelve kinds, drawn on `tie51`, and meets one of its kind's ten scenes (`tiescene`). A scene's answers are `back`,
+  `other` and a third of one of five ways (`TIE_WAYS`). A new kind needs `cast.<k>.a/.b`, ten scenes and a done line for
+  every answer word (tests/content1.test.ts).
 - **Power at home** (`HOME_COURT_V`, `homeRealm` in systems/destiny.ts): with a home country, the first rank is sought in the
   realm it lies in, never at a court far off on an errand.
 - **Its checks** (`HELD_WAY_V`, `TRIP_LOOP_V` in engine/next.ts, `OWN_WORDS_V` in engine/curator.ts): the way to stairs keeps out
@@ -2401,7 +2406,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
 | Round 36's slips: the first blow weighed, no strike into a big move badly hurt, heading back up (version 51) | `tests/round36.test.ts` | you change how a fight's odds or its answers are worked out, or what is offered below ground |
-| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
+| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten, twelve kinds of tie (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

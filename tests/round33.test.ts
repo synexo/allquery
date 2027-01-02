@@ -65,17 +65,26 @@ describe('round 33: people who remember', () => {
     if (!a) return;
     c.player.pos = a.id.slice(6).split(',').map(Number) as [number, number, number];
     const name = a.name.split(/[ ,]/)[0]!.toLowerCase();
-    let out = '';
-    const ask = /settle what's owed|back \S+ for the seat|worth having/;
-    for (let i = 0; i < 4 && !ask.test(out); i++) { out = play(game, ['talk to ' + name]).join('\n'); if (!ask.test(out)) clock.advance(day()); }
-    const m = ask.exec(out);
-    expect(m).toBeTruthy();
-    play(game, ['choose ' + (m![0].startsWith('settle') ? 'settle' : m![0].startsWith('back') ? 'back' : 'praise')]);
+    // (the content round, step 4: twelve kinds of tie and ten scenes each: the scene is found by its answers, not its words)
+    let out: string[] = [];
+    const tap = (ls: string[]) => ls.join('\n').match(/\(choose (back|settle|praise)\)|back \S+ for the seat|settle what's owed|worth having/);
+    let lines: { s?: string; opts?: string[] }[] = [];
+    for (let i = 0; i < 4; i++) {
+      lines = game.command('talk to ' + name).lines as { s?: string; opts?: string[] }[];
+      out = lines.map((l) => String(l.s ?? ''));
+      if (lines.some((l) => l.opts?.some((o) => /^choose (back|settle|praise)$/.test(o)))) break;
+      clock.advance(day());
+    }
+    const opt = lines.flatMap((l) => l.opts ?? []).find((o) => /^choose (back|settle|praise)$/.test(o));
+    expect(opt ?? tap(out)).toBeTruthy();
+    play(game, [opt!]);
     const T = tiesOf(c, a).find((t) => tieDone.some((h) => h(c, a.id, t.other)));
     expect(T).toBeTruthy();
+    const w = tieDone.map((h) => h(c, a.id, T!.other)).find((x) => x)!;
+    const said = (c.registry.get<{ id: string; options: string[] }>('phrases', 'cast.' + T!.kind + '.done.' + w)?.options ?? []).map((o) => o.split('{other}')[0]!.slice(0, 20));
     clock.advance(day());
     const next = play(game, ['talk to ' + name]).join('\n');
-    expect(next).toMatch(/square|paid what|stood by me|kind word|settled|backed me/);
+    expect(said.some((x) => next.includes(x)), next).toBe(true);
   }, 300_000);
 
   it("the grown heir's question has answers, and the answer is the heir's road", () => {

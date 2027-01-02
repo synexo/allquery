@@ -41,7 +41,7 @@ const orList = (w: string[]) => (w.length <= 1 ? w[0] ?? '' : w.slice(0, -1).joi
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn as circuitOf, type Circuit } from './circuit.js';
 import { grownHooks, soonerHooks, WOO_DAYS, type Household } from './household.js';
-import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, tiesOf, tieHooks, tieDone } from './quests.js';
+import { handInAble, handInAway, needOf, offeredNeed, takenHooks, takenWords, tiesOf, tieHooks, tieDone, tieVariant } from './quests.js';
 import { aimOf, costlyOffer, type DestinyId } from './destiny.js';
 import { practise, skillLevel } from '../engine/body.js';
 import { held, led, nextHooks as nextOffers, readyHooks as readyOffers, parsesNow, towardHooks, type Offer, PARITY_V, lastVerb, waited } from '../engine/next.js';
@@ -1186,7 +1186,7 @@ const pairOf = (a: string, b: string) => 'tie:' + [a, b].sort().join('|');
  * speaking has a need of their own to put, which comes first). Once chosen, the tie is told as settled. */
 function tieScene(c: GameContext, a: Actor, T: { other: string; kind: string }): Line[] {
   if (!on(c) || c.version < CONSEQ_V || !circuitOf(c) || offeredNeed(c, a)) return [];
-  const D = deckOf('tie.' + T.kind);
+  const D = deckOf('tie.' + T.kind + tieVariant(c, a.id, T.other, T.kind)) ?? deckOf('tie.' + T.kind);
   if (!D) return [];
   const s = st(c), id = pairOf(a.id, T.other), was = s.inst?.[id];
   if (was && !(was.done?.w === 'left' && was.day !== today(c))) return [];

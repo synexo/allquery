@@ -3,6 +3,7 @@
  * (within two rooms, a 5,000-turn run met about ten travellers to sixty-two beasts), and after a beast the next stop is a
  * traveller when one comes, so the two take turns. Step 2: expeditions go first to a town of a genre not yet met.
  * Step 3: a want's turning point and crisis are drawn from ten each, with setups and endings for every kind of want.
+ * Step 4: twelve kinds of tie between the cast, each with ten scenes.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
@@ -12,7 +13,8 @@ import { TAKE_TURNS_V } from '../systems/transport.js';
 import { circuitOf, NEW_GENRE_V } from '../systems/circuit.js';
 import { expeditionOf, WIDE_V } from '../systems/expedition.js';
 import { DAY_START } from '../systems/day.js';
-import { DECKS } from '../systems/decks.js';
+import { DECKS, TIE_KINDS_51 } from '../systems/decks.js';
+import { tieKinds, tieVariant, TIES_V } from '../systems/quests.js';
 import { arcVariant, ARC_MORE_V, KINDS } from '../systems/cast.js';
 import { coreRegistry } from './lib/helpers.js';
 import { HOME_COURT_V } from '../systems/destiny.js';
@@ -109,4 +111,41 @@ describe('content round, step 3: storylines about ten times over', () => {
 
 describe('content round, the first check', () => {
   it('gates at the open version', () => { for (const v of [HOME_COURT_V, HELD_WAY_V, TRIP_LOOP_V, OWN_WORDS_V]) expect(v).toBe(51); });
+});
+
+describe('content round, step 4: ties between the cast, about forty times over', () => {
+  const R = coreRegistry();
+  const has = (id: string) => !!R.get('phrases', id);
+  const ties = DECKS.filter((D) => D.role === 'tie');
+  it('twelve kinds, ten scenes each, in worlds begun at the open version', () => {
+    expect(TIES_V).toBe(51);
+    expect(TIE_KINDS_51.length).toBe(12);
+    for (const k of TIE_KINDS_51) expect(ties.filter((D) => D.id === 'tie.' + k || D.id.startsWith('tie.' + k + '.v')).length, k).toBe(10);
+  });
+  it('every scene has its words, and every kind its talk and how it ended', () => {
+    for (const D of ties) {
+      for (const p of ['.a', '.a.ask']) expect(has('deck.' + D.id + p), D.id + p).toBe(true);
+      for (const o of D.beats.a!) {
+        for (const p of ['.a.' + o.w, '.after.' + o.w]) if (!(D.id === 'tie.rival' || D.id === 'tie.debt' || D.id === 'tie.envy')) expect(has('deck.' + D.id + p), D.id + p).toBe(true);
+        if (o.chance !== undefined && D.id.includes('.v')) expect(has('deck.' + D.id + '.a.' + o.w + '.fail'), D.id).toBe(true);
+        const k = D.id.split('.')[1]!;
+        expect(has('cast.' + k + '.done.' + o.w), k + ' ' + o.w).toBe(true);
+      }
+    }
+    for (const k of TIE_KINDS_51) for (const s of ['a', 'b']) expect(has('cast.' + k + '.' + s), k + s).toBe(true);
+  });
+  it('a pair meets one scene of its tie, the same each time, and a world begun before keeps the first three kinds', () => {
+    const { game } = newGame('ties-fresh', { startInTown: true });
+    play(game, ['look']);
+    const c = ctxOf(game), seen = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      const v = tieVariant(c, 'actor@' + i + ',0,0', 'actor@0,' + i + ',0', 'feud');
+      expect(tieVariant(c, 'actor@0,' + i + ',0', 'actor@' + i + ',0,0', 'feud')).toBe(v);
+      seen.add(v);
+    }
+    expect(seen.size).toBeGreaterThan(6);
+    expect(tieKinds(c)).toEqual(TIE_KINDS_51);
+    const old = newGame('ties-old', { startInTown: true, fixedVersion: 50 });
+    expect(tieKinds(ctxOf(old.game))).toEqual(['rival', 'debt', 'envy']);
+  });
 });
