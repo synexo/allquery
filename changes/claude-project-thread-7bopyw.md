@@ -201,3 +201,12 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - The content round's second check: a journey whose first step has something in it is still offered when there is a way
   round it, and stops with the choice of going round or facing it (a lost child was led 170 turns away from home while a
   shore crab beside the way kept the journey home from being offered; `ROUND_HALT_V` in systems/transport.ts).
+- Fun recovery: from the second step of the content round on, a 5,000-turn run never reached the power destiny, so the
+  last 2,800 turns had nothing to climb toward. The home realm frowned on generosity and heard of every kind act in the
+  town scenes; its view sat at -10 however many bounties came in. What a faction holds against one kind of deed now
+  pulls its view down at most two (`GRUDGE_V` in engine/rumours.ts), and the court's word on standing is said once a
+  world day, not after every job (it was said 187 times).
+  A married player seeks rank first in a realm of the home country that chooses its rulers: the home realm's throne
+  passed by birth, so a run took three ranks there and could go no further. With both, two 5,000-turn lineage runs
+  reach the power destiny and rule from turn 3133, all six destinies in each. Scorers are now also asked what the fun
+  would be if they played it themselves (`PLAYED_Q` in tools/blind.ts).

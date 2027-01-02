@@ -138,15 +138,23 @@ export function rumoursAt(c: GameContext, rx: number, ry: number, now = c.clock.
 /** How one faction sees a player from the deeds it has heard of in a region: a number, about -10 to 10. */
 export function standingWith(c: GameContext, weights: Record<string, number>, rx: number, ry: number, pid = c.player.id, now = c.clock.now()): number {
   let s = 0;
+  // version 51 (fun recovery): what a faction holds against one kind of deed goes only GRUDGE deep, so a realm that
+  // frowns on kindness can still be won over by deeds it values (a run's kind acts in town sank its home realm's view to
+  // -10 for good, and the power road never opened)
+  const grudge = c.version >= GRUDGE_V ? new Map<string, number>() : null;
   for (const r of rumoursAt(c, rx, ry, now)) {
     if (r.deed.who !== pid) continue;
     if (pid === c.player.id && identityHooks.recognised && !identityHooks.recognised(c, r.deed, rx, ry)) continue;
     let v = 0;
     for (const [k, n] of Object.entries(r.def.values)) v += (weights[k] ?? 0) * n;
-    s += v * (1 + 0.25 * r.swell);
+    v *= 1 + 0.25 * r.swell;
+    if (grudge && v < 0) { const had = grudge.get(r.deed.act) ?? 0, now2 = Math.max(-GRUDGE, had + v); grudge.set(r.deed.act, now2); v = now2 - had; }
+    s += v;
   }
   return Math.max(-10, Math.min(10, Math.round(s * 10) / 10));
 }
+/** Version 51: how far what a faction holds against one kind of deed can pull its view of a player down. */
+export const GRUDGE_V = 51, GRUDGE = 2;
 
 /** Standing with every faction a region cares about, with a little rubbing off from friends and enemies. */
 export function standings(c: GameContext, rx: number, ry: number, pid = c.player.id): { id: string; name: string; standing: number; line: string }[] {

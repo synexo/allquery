@@ -774,6 +774,13 @@ function homeRealm(c: GameContext): ReturnType<GameContext['world']['society']['
   const T = C?.towns.find((t) => t.id === C.home) ?? C?.towns[0];
   if (!T) return undefined;
   const R = c.world.society.realmOf(...c.world.regionCoords(T.x, T.y));
+  // (fun recovery: a realm whose throne passes by birth can't be ruled by someone already married, so a realm of the home
+  // country that chooses its rulers comes first for them; a run took three ranks at home and then had nowhere to go)
+  const wed = !!(c.player as { household?: Household }).household?.spouse || !!(c.player as { wed?: unknown }).wed;
+  if (wed && C) for (const t of [T, ...C.towns]) {
+    const Q = c.world.society.realmOf(...c.world.regionCoords(t.x, t.y)), H = Q.v >= 5 ? honourOf(c, Q) : undefined;
+    if (H && H.succession !== 'heredity') return Q;
+  }
   return R.v >= 5 && honourOf(c, R) ? R : undefined;
 }
 /** Version 51: the way to mend standing with a court that wants better of the player: a bounty, in a realm that values

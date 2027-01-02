@@ -2060,8 +2060,12 @@ Read it all before changing anything. When you learn something the next session 
   cousins as fit the room and the like, one of them (the `kin:<like>` stream). A cousin copies its like's numbers (danger,
   hp, attack, defence, behaviour, range, group, resist, boss, z), so the world is as dangerous as before. A new creature
   that should add variety, not numbers, is a cousin; give it a part of its own.
+- **Grudges** (`GRUDGE_V`, `GRUDGE` in engine/rumours.ts, fun recovery): in `standingWith`, what a faction holds against one
+  kind of deed (by `act`) pulls its view down at most `GRUDGE`; what it values is not capped. A new deed that players do
+  often should be weighed with this in mind: a realm's dislike of it must never lock a destiny shut.
 - **Power at home** (`HOME_COURT_V`, `homeRealm` in systems/destiny.ts): with a home country, the first rank is sought in the
-  realm it lies in, never at a court far off on an errand.
+  realm it lies in, never at a court far off on an errand. A married player seeks it first in a realm of the home
+  country whose throne is chosen, not passed by birth, so the road can still lead to ruling.
 - **Its checks** (`HELD_WAY_V`, `TRIP_LOOP_V` in engine/next.ts, `OWN_WORDS_V` in engine/curator.ts): the way to stairs keeps out
   of unsafe rooms; four journeys between two places in turn within `TRIP_LOOP_TURNS` set both aside for the day; whether a
   pressed-on step leads out is read from the offer's own words, never from its "Or you could" alternatives; a job once found
@@ -2412,6 +2416,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Toward a 10, the second plan: ways to help, a ruler's troubles, the purse and size-ups said less, an heir who works, the year's scenes (version 51) | `tests/choices51.test.ts` | you change a want's door scene, a ruled realm, what is said again, the family or a seasonal deck |
 | Round 33: help that can fail, the rival stepping in, towns' leans, ties that end, the heir's question, a spouse who remembers (version 51) | `tests/round33.test.ts` | you change what a choice at a want, a tie, the heir's door or a judgement leads to, or what the family says |
 | Round 33's bugs: warned rings, led mounts, graves below, hoards, contested choosings, crownings after fights, apprentices of age | `tests/bugs33.test.ts` | you change these |
+| Fun recovery: a grudge that goes only so deep, the court's word once a day (version 51) | `tests/recovery51.test.ts` | you change how a realm or faction weighs deeds, or what a court says about standing |
 | Fork test: branches per answer, replay checked, what differs | `tests/fork.test.ts` | you change the tapper, the sim's recording, or what a branch measures |
 | Blind scoring kit: neutral names, scrubbed headers, brief, key apart | `tests/blind.test.ts` | you change the transcript header or the scorer's brief |
 | A late spine: stages, rally, shelter, the source handed to the delve, lost or won (version 51) | `tests/spine51.test.ts` | you change the spine, delves or leans |

@@ -33,7 +33,7 @@ import { cap, compass, distWord, fill, list, plural } from '../engine/text.js';
 import { localCurrency, money, pay, playerAccount, worth, worthIn } from '../engine/economy.js';
 import { like } from '../engine/opinion.js';
 import { v3 } from './survival.js';
-import { recordDeed, FORM_V, deedsOf, standings } from '../engine/rumours.js';
+import { recordDeed, FORM_V, deedsOf, standings, GRUDGE_V } from '../engine/rumours.js';
 import { REGION_SIZE } from '../engine/world.js';
 /** Version 44: the form a finished need is told in (packs/deeds/v44-forms.json), and whether it names the one it was for. */
 export const DEED_FORMS: Record<string, { form: string; who?: boolean }> = { 'lost-person': { form: 'find-lost', who: true }, rescue: { form: 'rescue', who: true }, escort: { form: 'escort', who: true }, guard: { form: 'keep-watch' } };
@@ -598,7 +598,13 @@ function courtLine(c: GameContext): Line[] {
   const short = next.service - serviceTo(c, R, H.serves);
   if (short <= 0) {
     // version 51: where the realm thinks well of a bounty brought in, the court's word says so, as the way to mend it
-    if (standingWith(c, R) < next.standing) return [{ t: 'dim', s: phraseOf(c, c.version >= MEND_V && bountyWorth(c, R) > 0 ? 'court.standing.mend' : 'court.standing', { realm: R.name }) }];
+    if (standingWith(c, R) < next.standing) {
+      // (fun recovery, v51: said once a world day, not after every job: a run heard it 187 times)
+      const day = Math.floor(worldDay(c.clock.now())), p = c.player as { courtSaid?: number };
+      if (c.version >= GRUDGE_V && p.courtSaid === day) return [];
+      p.courtSaid = day;
+      return [{ t: 'dim', s: phraseOf(c, c.version >= MEND_V && bountyWorth(c, R) > 0 ? 'court.standing.mend' : 'court.standing', { realm: R.name }) }];
+    }
     return [{ t: 'dim', s: phraseOf(c, 'court.ready', { realm: R.name }) }];
   }
   if (!w) return [];
