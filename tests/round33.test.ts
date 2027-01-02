@@ -81,7 +81,7 @@ describe('round 33: people who remember', () => {
     const T = tiesOf(c, a).find((t) => tieDone.some((h) => h(c, a.id, t.other)));
     expect(T).toBeTruthy();
     const w = tieDone.map((h) => h(c, a.id, T!.other)).find((x) => x)!;
-    const said = (c.registry.get<{ options: string[] }>('phrases', 'cast.' + T!.kind + '.done.' + w)?.options ?? []).map((o) => o.split('{other}')[0]!.slice(0, 20));
+    const said = (c.registry.get<{ id: string; options: string[] }>('phrases', 'cast.' + T!.kind + '.done.' + w)?.options ?? []).map((o) => o.split('{other}')[0]!.slice(0, 20));
     clock.advance(day());
     const next = play(game, ['talk to ' + name]).join('\n');
     expect(said.some((x) => next.includes(x)), next).toBe(true);
