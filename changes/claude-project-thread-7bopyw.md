@@ -181,3 +181,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   rooms of a sea cave for 410 turns); four journeys between the same two places in turn are set aside for the day; a
   visitor's turning point names the neighbour it brings in; press on no longer climbs out when only an alternative beside
   it said "the way up".
+- Content and travel round, step 4: ties between the cast come in twelve kinds (rival, debt, envy, feud, fondness,
+  mentor, partners, lent, secret, slight, kin, wager), each with ten scenes of its own: 117 new scenes and 1,192 lines.
+  Worlds begun before keep their three kinds, since their ties may have been spoken of.

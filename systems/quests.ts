@@ -13,6 +13,7 @@
  * run out, and that is remembered too.
  */
 import { WILDS_V } from '../engine/creatures.js';
+import { TIE_KINDS_51, TIE_THIRDS } from './decks.js';
 import { backWay, call, DIRE_V, earnHooks, readyHooks, type Offer, failed, EARN_V, isParked, LED_V, MIDDLE_V, unsafe, NEXT_V, TIDY_V, TRAVEL_V, WHY_V, nextHooks, offerToward, promisedHooks, STAIRS_BELOW_V, lastVerb, DEADLY } from '../engine/next.js';
 import { personNow } from '../engine/generations.js';
 import { powerHooks } from '../engine/powers.js';
@@ -2399,11 +2400,28 @@ export function inCast(c: GameContext, a: Actor): boolean {
 function castChance(c: GameContext, a: Actor, p: number): number {
   return inCast(c, a) ? Math.max(p, Math.min(CAST_MAX, p * CAST_BOOST)) : p * CAST_DAMP;
 }
+/** The content round, step 4 (generator v51): twelve kinds of tie, drawn on their own stream, in worlds begun at v51 or
+ * later (an older world's ties may have been spoken of already, so they keep the first three). */
+export const TIES_V = 51;
+const freshTies = new WeakMap<object, boolean>();
+export function tieKinds(c: GameContext): string[] {
+  if (c.version < TIES_V) return TIES;
+  let f = freshTies.get(c.world);
+  if (f === undefined) { f = !c.store.log.some((d) => (d.gv ?? 0) < TIES_V); freshTies.set(c.world, f); }
+  return f ? TIE_KINDS_51 : TIES;
+}
+/** Which of a tie's ten scenes a pair meets (pure: by the pair, on the `cast` stream); '' for the first. */
+export function tieVariant(c: GameContext, a: string, b: string, kind: string): string {
+  if (c.version < TIES_V || tieKinds(c) === TIES) return '';
+  const n = int(stream(c.world.S, 'cast', [a, b].sort().join('|'), 'tiescene'), 1, 10);
+  return n === 1 || !TIE_THIRDS[kind]?.[n - 1]?.[0] ? '' : '.v' + n;
+}
 /** The ties of one of a region's cast: to the next in the cast and to the one before, each of a kind drawn per pair. */
 export function tiesOf(c: GameContext, a: Actor): { other: string; kind: string; first: boolean }[] {
   const [rx, ry] = regionOfActor(c, a), ids = castOf(c, rx, ry), i = ids.indexOf(a.id);
   if (i < 0 || ids.length < 2) return [];
-  const pair = (j: number, k: number) => ({ kind: TIES[int(stream(c.world.S, 'cast', ids[j]! + '|' + ids[k]!, 'tie'), 0, TIES.length - 1)]! });
+  const kinds = tieKinds(c);
+  const pair = (j: number, k: number) => ({ kind: kinds[int(stream(c.world.S, 'cast', ids[j]! + '|' + ids[k]!, kinds === TIES ? 'tie' : 'tie51'), 0, kinds.length - 1)]! });
   const n = ids.length, out: { other: string; kind: string; first: boolean }[] = [];
   out.push({ other: ids[(i + 1) % n]!, first: true, ...pair(i, (i + 1) % n) });
   if (n > 2) out.push({ other: ids[(i + n - 1) % n]!, first: false, ...pair((i + n - 1) % n, i) });

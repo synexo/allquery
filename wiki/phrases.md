@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 2916 entries. [All kinds](README.md).
+Kind `phrases`: 4108 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -150,6 +150,7 @@ Kind `phrases`: 2916 entries. [All kinds](README.md).
 | `packs/text/terms-v49.json` | v49 | 12 | Version 48 (\#221): terms carried to someone, as a situation ({who} them, {asker} who sent you, {chance} the chance in words, {price} money). |
 | `packs/text/through-v50.json` | v50 | 2 | Version 50 (\#344): a long journey names the country it went through ({lands} one or two regions, {what} what it passed). |
 | `packs/text/tidy-v41.json` | v41 | 1 | Version 41 (round 16): someone asks for help while the player already has a full hand of jobs ({n} is how many are open). |
+| `packs/text/ties2-v51.json` | v51 | 1192 | The content round, step 4: twelve kinds of tie between the cast, each with ten scenes, and what the cast say of them. |
 | `packs/text/tight-v50.json` | v50 | 1 | Version 50 (\#345): a job with time enough for the way there and back, but none to spare beside the jobs already taken on ({left} the time it has left). |
 | `packs/text/torch-v50.json` | v50 | 1 | Version 50 (\#350): after dark with no light, in a town with no lit street to go on to, the night is waited out. |
 | `packs/text/trade-v46.json` | v46 | 2 | Version 46: why a shopkeeper won't deal with the player. trade.refused.own: their own ill feeling ({name}). trade.refused.word: word of the player's deeds has reached them ({name}). |
@@ -977,15 +978,108 @@ Kind `phrases`: 2916 entries. [All kinds](README.md).
 | [cast.by.you](phrases.md#cast-by-you) |  | v51 |
 | [cast.debt.a](phrases.md#cast-debt-a) |  | v47 |
 | [cast.debt.b](phrases.md#cast-debt-b) |  | v47 |
+| [cast.debt.done.aside](phrases.md#cast-debt-done-aside) |  | v51 |
+| [cast.debt.done.back](phrases.md#cast-debt-done-back) |  | v51 |
+| [cast.debt.done.barter](phrases.md#cast-debt-done-barter) |  | v51 |
+| [cast.debt.done.barter.fail](phrases.md#cast-debt-done-barter-fail) |  | v51 |
+| [cast.debt.done.cover](phrases.md#cast-debt-done-cover) |  | v51 |
+| [cast.debt.done.harvest](phrases.md#cast-debt-done-harvest) |  | v51 |
+| [cast.debt.done.labour](phrases.md#cast-debt-done-labour) |  | v51 |
+| [cast.debt.done.letter](phrases.md#cast-debt-done-letter) |  | v51 |
+| [cast.debt.done.other](phrases.md#cast-debt-done-other) |  | v51 |
 | [cast.debt.done.out](phrases.md#cast-debt-done-out) |  | v51 |
+| [cast.debt.done.remind](phrases.md#cast-debt-done-remind) |  | v51 |
 | [cast.debt.done.settle](phrases.md#cast-debt-done-settle) |  | v51 |
+| [cast.debt.done.split](phrases.md#cast-debt-done-split) |  | v51 |
 | [cast.debt.done.talk](phrases.md#cast-debt-done-talk) |  | v51 |
 | [cast.debt.done.talk.fail](phrases.md#cast-debt-done-talk-fail) |  | v51 |
+| [cast.debt.done.terms](phrases.md#cast-debt-done-terms) |  | v51 |
+| [cast.debt.done.terms.fail](phrases.md#cast-debt-done-terms-fail) |  | v51 |
 | [cast.envy.a](phrases.md#cast-envy-a) |  | v47 |
 | [cast.envy.b](phrases.md#cast-envy-b) |  | v47 |
+| [cast.envy.done.aside](phrases.md#cast-envy-done-aside) |  | v51 |
+| [cast.envy.done.assist](phrases.md#cast-envy-done-assist) |  | v51 |
+| [cast.envy.done.back](phrases.md#cast-envy-done-back) |  | v51 |
+| [cast.envy.done.credit](phrases.md#cast-envy-done-credit) |  | v51 |
+| [cast.envy.done.gift](phrases.md#cast-envy-done-gift) |  | v51 |
+| [cast.envy.done.laugh](phrases.md#cast-envy-done-laugh) |  | v51 |
+| [cast.envy.done.laugh.fail](phrases.md#cast-envy-done-laugh-fail) |  | v51 |
+| [cast.envy.done.match](phrases.md#cast-envy-done-match) |  | v51 |
+| [cast.envy.done.match.fail](phrases.md#cast-envy-done-match-fail) |  | v51 |
+| [cast.envy.done.other](phrases.md#cast-envy-done-other) |  | v51 |
 | [cast.envy.done.out](phrases.md#cast-envy-done-out) |  | v51 |
 | [cast.envy.done.praise](phrases.md#cast-envy-done-praise) |  | v51 |
+| [cast.envy.done.share](phrases.md#cast-envy-done-share) |  | v51 |
+| [cast.envy.done.teach](phrases.md#cast-envy-done-teach) |  | v51 |
+| [cast.envy.done.toast](phrases.md#cast-envy-done-toast) |  | v51 |
 | [cast.envy.done.warn](phrases.md#cast-envy-done-warn) |  | v51 |
+| [cast.feud.a](phrases.md#cast-feud-a) |  | v51 |
+| [cast.feud.b](phrases.md#cast-feud-b) |  | v51 |
+| [cast.feud.done.aside](phrases.md#cast-feud-done-aside) |  | v51 |
+| [cast.feud.done.back](phrases.md#cast-feud-done-back) |  | v51 |
+| [cast.feud.done.elders](phrases.md#cast-feud-done-elders) |  | v51 |
+| [cast.feud.done.feast](phrases.md#cast-feud-done-feast) |  | v51 |
+| [cast.feud.done.gift](phrases.md#cast-feud-done-gift) |  | v51 |
+| [cast.feud.done.mend](phrases.md#cast-feud-done-mend) |  | v51 |
+| [cast.feud.done.mend.fail](phrases.md#cast-feud-done-mend-fail) |  | v51 |
+| [cast.feud.done.other](phrases.md#cast-feud-done-other) |  | v51 |
+| [cast.feud.done.stones](phrases.md#cast-feud-done-stones) |  | v51 |
+| [cast.feud.done.tale](phrases.md#cast-feud-done-tale) |  | v51 |
+| [cast.feud.done.truce](phrases.md#cast-feud-done-truce) |  | v51 |
+| [cast.feud.done.truce.fail](phrases.md#cast-feud-done-truce-fail) |  | v51 |
+| [cast.feud.done.vow](phrases.md#cast-feud-done-vow) |  | v51 |
+| [cast.feud.done.vow.fail](phrases.md#cast-feud-done-vow-fail) |  | v51 |
+| [cast.feud.done.wall](phrases.md#cast-feud-done-wall) |  | v51 |
+| [cast.fondness.a](phrases.md#cast-fondness-a) |  | v51 |
+| [cast.fondness.b](phrases.md#cast-fondness-b) |  | v51 |
+| [cast.fondness.done.aside](phrases.md#cast-fondness-done-aside) |  | v51 |
+| [cast.fondness.done.back](phrases.md#cast-fondness-done-back) |  | v51 |
+| [cast.fondness.done.dance](phrases.md#cast-fondness-done-dance) |  | v51 |
+| [cast.fondness.done.dance.fail](phrases.md#cast-fondness-done-dance-fail) |  | v51 |
+| [cast.fondness.done.errand](phrases.md#cast-fondness-done-errand) |  | v51 |
+| [cast.fondness.done.flowers](phrases.md#cast-fondness-done-flowers) |  | v51 |
+| [cast.fondness.done.garden](phrases.md#cast-fondness-done-garden) |  | v51 |
+| [cast.fondness.done.letter](phrases.md#cast-fondness-done-letter) |  | v51 |
+| [cast.fondness.done.other](phrases.md#cast-fondness-done-other) |  | v51 |
+| [cast.fondness.done.supper](phrases.md#cast-fondness-done-supper) |  | v51 |
+| [cast.fondness.done.tease](phrases.md#cast-fondness-done-tease) |  | v51 |
+| [cast.fondness.done.walk](phrases.md#cast-fondness-done-walk) |  | v51 |
+| [cast.fondness.done.walk.fail](phrases.md#cast-fondness-done-walk-fail) |  | v51 |
+| [cast.fondness.done.word](phrases.md#cast-fondness-done-word) |  | v51 |
+| [cast.kin.a](phrases.md#cast-kin-a) |  | v51 |
+| [cast.kin.b](phrases.md#cast-kin-b) |  | v51 |
+| [cast.kin.done.aside](phrases.md#cast-kin-done-aside) |  | v51 |
+| [cast.kin.done.back](phrases.md#cast-kin-done-back) |  | v51 |
+| [cast.kin.done.feast](phrases.md#cast-kin-done-feast) |  | v51 |
+| [cast.kin.done.gift](phrases.md#cast-kin-done-gift) |  | v51 |
+| [cast.kin.done.grave](phrases.md#cast-kin-done-grave) |  | v51 |
+| [cast.kin.done.heirloom](phrases.md#cast-kin-done-heirloom) |  | v51 |
+| [cast.kin.done.heirloom.fail](phrases.md#cast-kin-done-heirloom-fail) |  | v51 |
+| [cast.kin.done.letter](phrases.md#cast-kin-done-letter) |  | v51 |
+| [cast.kin.done.other](phrases.md#cast-kin-done-other) |  | v51 |
+| [cast.kin.done.roof](phrases.md#cast-kin-done-roof) |  | v51 |
+| [cast.kin.done.story](phrases.md#cast-kin-done-story) |  | v51 |
+| [cast.kin.done.table](phrases.md#cast-kin-done-table) |  | v51 |
+| [cast.kin.done.table.fail](phrases.md#cast-kin-done-table-fail) |  | v51 |
+| [cast.kin.done.visit](phrases.md#cast-kin-done-visit) |  | v51 |
+| [cast.kin.done.visit.fail](phrases.md#cast-kin-done-visit-fail) |  | v51 |
+| [cast.lent.a](phrases.md#cast-lent-a) |  | v51 |
+| [cast.lent.b](phrases.md#cast-lent-b) |  | v51 |
+| [cast.lent.done.aside](phrases.md#cast-lent-done-aside) |  | v51 |
+| [cast.lent.done.back](phrases.md#cast-lent-done-back) |  | v51 |
+| [cast.lent.done.buy](phrases.md#cast-lent-done-buy) |  | v51 |
+| [cast.lent.done.deadline](phrases.md#cast-lent-done-deadline) |  | v51 |
+| [cast.lent.done.deadline.fail](phrases.md#cast-lent-done-deadline-fail) |  | v51 |
+| [cast.lent.done.fetch](phrases.md#cast-lent-done-fetch) |  | v51 |
+| [cast.lent.done.mend](phrases.md#cast-lent-done-mend) |  | v51 |
+| [cast.lent.done.other](phrases.md#cast-lent-done-other) |  | v51 |
+| [cast.lent.done.query](phrases.md#cast-lent-done-query) |  | v51 |
+| [cast.lent.done.remind](phrases.md#cast-lent-done-remind) |  | v51 |
+| [cast.lent.done.replace](phrases.md#cast-lent-done-replace) |  | v51 |
+| [cast.lent.done.swap](phrases.md#cast-lent-done-swap) |  | v51 |
+| [cast.lent.done.swap.fail](phrases.md#cast-lent-done-swap-fail) |  | v51 |
+| [cast.lent.done.trade](phrases.md#cast-lent-done-trade) |  | v51 |
+| [cast.lent.done.trade.fail](phrases.md#cast-lent-done-trade-fail) |  | v51 |
 | [cast.mark.boat](phrases.md#cast-mark-boat) |  | v51 |
 | [cast.mark.bounds](phrases.md#cast-mark-bounds) |  | v51 |
 | [cast.mark.debt](phrases.md#cast-mark-debt) |  | v51 |
@@ -1014,15 +1108,112 @@ Kind `phrases`: 2916 entries. [All kinds](README.md).
 | [cast.mark.school](phrases.md#cast-mark-school) |  | v51 |
 | [cast.mark.shop](phrases.md#cast-mark-shop) |  | v51 |
 | [cast.mark.well](phrases.md#cast-mark-well) |  | v51 |
+| [cast.mentor.a](phrases.md#cast-mentor-a) |  | v51 |
+| [cast.mentor.b](phrases.md#cast-mentor-b) |  | v51 |
+| [cast.mentor.done.apology](phrases.md#cast-mentor-done-apology) |  | v51 |
+| [cast.mentor.done.apology.fail](phrases.md#cast-mentor-done-apology-fail) |  | v51 |
+| [cast.mentor.done.aside](phrases.md#cast-mentor-done-aside) |  | v51 |
+| [cast.mentor.done.back](phrases.md#cast-mentor-done-back) |  | v51 |
+| [cast.mentor.done.fee](phrases.md#cast-mentor-done-fee) |  | v51 |
+| [cast.mentor.done.lesson](phrases.md#cast-mentor-done-lesson) |  | v51 |
+| [cast.mentor.done.memory](phrases.md#cast-mentor-done-memory) |  | v51 |
+| [cast.mentor.done.mend](phrases.md#cast-mentor-done-mend) |  | v51 |
+| [cast.mentor.done.mend.fail](phrases.md#cast-mentor-done-mend-fail) |  | v51 |
+| [cast.mentor.done.other](phrases.md#cast-mentor-done-other) |  | v51 |
+| [cast.mentor.done.praise](phrases.md#cast-mentor-done-praise) |  | v51 |
+| [cast.mentor.done.tools](phrases.md#cast-mentor-done-tools) |  | v51 |
+| [cast.mentor.done.trial](phrases.md#cast-mentor-done-trial) |  | v51 |
+| [cast.mentor.done.trial.fail](phrases.md#cast-mentor-done-trial-fail) |  | v51 |
+| [cast.mentor.done.workshop](phrases.md#cast-mentor-done-workshop) |  | v51 |
 | [cast.news.from](phrases.md#cast-news-from) |  | v51 |
+| [cast.partners.a](phrases.md#cast-partners-a) |  | v51 |
+| [cast.partners.b](phrases.md#cast-partners-b) |  | v51 |
+| [cast.partners.done.aside](phrases.md#cast-partners-done-aside) |  | v51 |
+| [cast.partners.done.back](phrases.md#cast-partners-done-back) |  | v51 |
+| [cast.partners.done.books](phrases.md#cast-partners-done-books) |  | v51 |
+| [cast.partners.done.books.fail](phrases.md#cast-partners-done-books-fail) |  | v51 |
+| [cast.partners.done.buyout](phrases.md#cast-partners-done-buyout) |  | v51 |
+| [cast.partners.done.cart](phrases.md#cast-partners-done-cart) |  | v51 |
+| [cast.partners.done.counsel](phrases.md#cast-partners-done-counsel) |  | v51 |
+| [cast.partners.done.ledger](phrases.md#cast-partners-done-ledger) |  | v51 |
+| [cast.partners.done.other](phrases.md#cast-partners-done-other) |  | v51 |
+| [cast.partners.done.shift](phrases.md#cast-partners-done-shift) |  | v51 |
+| [cast.partners.done.sign](phrases.md#cast-partners-done-sign) |  | v51 |
+| [cast.partners.done.sign.fail](phrases.md#cast-partners-done-sign-fail) |  | v51 |
+| [cast.partners.done.split](phrases.md#cast-partners-done-split) |  | v51 |
+| [cast.partners.done.split.fail](phrases.md#cast-partners-done-split-fail) |  | v51 |
+| [cast.partners.done.stock](phrases.md#cast-partners-done-stock) |  | v51 |
 | [cast.remember.job](phrases.md#cast-remember-job) |  | v51 |
 | [cast.remember.scene](phrases.md#cast-remember-scene) |  | v51 |
 | [cast.rival.a](phrases.md#cast-rival-a) |  | v47 |
 | [cast.rival.b](phrases.md#cast-rival-b) |  | v47 |
+| [cast.rival.done.aside](phrases.md#cast-rival-done-aside) |  | v51 |
 | [cast.rival.done.back](phrases.md#cast-rival-done-back) |  | v51 |
+| [cast.rival.done.feast](phrases.md#cast-rival-done-feast) |  | v51 |
+| [cast.rival.done.joint](phrases.md#cast-rival-done-joint) |  | v51 |
 | [cast.rival.done.other](phrases.md#cast-rival-done-other) |  | v51 |
 | [cast.rival.done.peace](phrases.md#cast-rival-done-peace) |  | v51 |
 | [cast.rival.done.peace.fail](phrases.md#cast-rival-done-peace-fail) |  | v51 |
+| [cast.rival.done.race](phrases.md#cast-rival-done-race) |  | v51 |
+| [cast.rival.done.share](phrases.md#cast-rival-done-share) |  | v51 |
+| [cast.rival.done.share.fail](phrases.md#cast-rival-done-share-fail) |  | v51 |
+| [cast.rival.done.toast](phrases.md#cast-rival-done-toast) |  | v51 |
+| [cast.rival.done.umpire](phrases.md#cast-rival-done-umpire) |  | v51 |
+| [cast.rival.done.umpire.fail](phrases.md#cast-rival-done-umpire-fail) |  | v51 |
+| [cast.rival.done.vote](phrases.md#cast-rival-done-vote) |  | v51 |
+| [cast.rival.done.vote.fail](phrases.md#cast-rival-done-vote-fail) |  | v51 |
+| [cast.rival.done.yield](phrases.md#cast-rival-done-yield) |  | v51 |
+| [cast.secret.a](phrases.md#cast-secret-a) |  | v51 |
+| [cast.secret.b](phrases.md#cast-secret-b) |  | v51 |
+| [cast.secret.done.aside](phrases.md#cast-secret-done-aside) |  | v51 |
+| [cast.secret.done.back](phrases.md#cast-secret-done-back) |  | v51 |
+| [cast.secret.done.bury](phrases.md#cast-secret-done-bury) |  | v51 |
+| [cast.secret.done.confess](phrases.md#cast-secret-done-confess) |  | v51 |
+| [cast.secret.done.confess.fail](phrases.md#cast-secret-done-confess-fail) |  | v51 |
+| [cast.secret.done.hint](phrases.md#cast-secret-done-hint) |  | v51 |
+| [cast.secret.done.hush](phrases.md#cast-secret-done-hush) |  | v51 |
+| [cast.secret.done.keep](phrases.md#cast-secret-done-keep) |  | v51 |
+| [cast.secret.done.other](phrases.md#cast-secret-done-other) |  | v51 |
+| [cast.secret.done.silence](phrases.md#cast-secret-done-silence) |  | v51 |
+| [cast.secret.done.swear](phrases.md#cast-secret-done-swear) |  | v51 |
+| [cast.secret.done.swear.fail](phrases.md#cast-secret-done-swear-fail) |  | v51 |
+| [cast.secret.done.truth](phrases.md#cast-secret-done-truth) |  | v51 |
+| [cast.secret.done.truth.fail](phrases.md#cast-secret-done-truth-fail) |  | v51 |
+| [cast.secret.done.warn](phrases.md#cast-secret-done-warn) |  | v51 |
+| [cast.slight.a](phrases.md#cast-slight-a) |  | v51 |
+| [cast.slight.b](phrases.md#cast-slight-b) |  | v51 |
+| [cast.slight.done.amends](phrases.md#cast-slight-done-amends) |  | v51 |
+| [cast.slight.done.apology](phrases.md#cast-slight-done-apology) |  | v51 |
+| [cast.slight.done.apology.fail](phrases.md#cast-slight-done-apology-fail) |  | v51 |
+| [cast.slight.done.aside](phrases.md#cast-slight-done-aside) |  | v51 |
+| [cast.slight.done.back](phrases.md#cast-slight-done-back) |  | v51 |
+| [cast.slight.done.favour](phrases.md#cast-slight-done-favour) |  | v51 |
+| [cast.slight.done.forget](phrases.md#cast-slight-done-forget) |  | v51 |
+| [cast.slight.done.forget.fail](phrases.md#cast-slight-done-forget-fail) |  | v51 |
+| [cast.slight.done.laugh](phrases.md#cast-slight-done-laugh) |  | v51 |
+| [cast.slight.done.meet](phrases.md#cast-slight-done-meet) |  | v51 |
+| [cast.slight.done.meet.fail](phrases.md#cast-slight-done-meet-fail) |  | v51 |
+| [cast.slight.done.other](phrases.md#cast-slight-done-other) |  | v51 |
+| [cast.slight.done.repair](phrases.md#cast-slight-done-repair) |  | v51 |
+| [cast.slight.done.retell](phrases.md#cast-slight-done-retell) |  | v51 |
+| [cast.slight.done.toast](phrases.md#cast-slight-done-toast) |  | v51 |
+| [cast.wager.a](phrases.md#cast-wager-a) |  | v51 |
+| [cast.wager.b](phrases.md#cast-wager-b) |  | v51 |
+| [cast.wager.done.aside](phrases.md#cast-wager-done-aside) |  | v51 |
+| [cast.wager.done.back](phrases.md#cast-wager-done-back) |  | v51 |
+| [cast.wager.done.call](phrases.md#cast-wager-done-call) |  | v51 |
+| [cast.wager.done.call.fail](phrases.md#cast-wager-done-call-fail) |  | v51 |
+| [cast.wager.done.contest](phrases.md#cast-wager-done-contest) |  | v51 |
+| [cast.wager.done.double](phrases.md#cast-wager-done-double) |  | v51 |
+| [cast.wager.done.judge](phrases.md#cast-wager-done-judge) |  | v51 |
+| [cast.wager.done.other](phrases.md#cast-wager-done-other) |  | v51 |
+| [cast.wager.done.proof](phrases.md#cast-wager-done-proof) |  | v51 |
+| [cast.wager.done.proof.fail](phrases.md#cast-wager-done-proof-fail) |  | v51 |
+| [cast.wager.done.race](phrases.md#cast-wager-done-race) |  | v51 |
+| [cast.wager.done.settle](phrases.md#cast-wager-done-settle) |  | v51 |
+| [cast.wager.done.stake](phrases.md#cast-wager-done-stake) |  | v51 |
+| [cast.wager.done.void](phrases.md#cast-wager-done-void) |  | v51 |
+| [cast.wager.done.void.fail](phrases.md#cast-wager-done-void-fail) |  | v51 |
 | [cast.want.boat.0](phrases.md#cast-want-boat-0) |  | v51 |
 | [cast.want.boat.1](phrases.md#cast-want-boat-1) |  | v51 |
 | [cast.want.boat.2](phrases.md#cast-want-boat-2) |  | v51 |
@@ -1941,11 +2132,677 @@ Kind `phrases`: 2916 entries. [All kinds](README.md).
 | [deck.tie.debt.a.talk](phrases.md#deck-tie-debt-a-talk) |  | v51 |
 | [deck.tie.debt.a.talk.fail](phrases.md#deck-tie-debt-a-talk-fail) |  | v51 |
 | [deck.tie.debt.after.settle](phrases.md#deck-tie-debt-after-settle) |  | v51 |
+| [deck.tie.debt.v10.a](phrases.md#deck-tie-debt-v10-a) |  | v51 |
+| [deck.tie.debt.v10.a.ask](phrases.md#deck-tie-debt-v10-a-ask) |  | v51 |
+| [deck.tie.debt.v10.a.back](phrases.md#deck-tie-debt-v10-a-back) |  | v51 |
+| [deck.tie.debt.v10.a.letter](phrases.md#deck-tie-debt-v10-a-letter) |  | v51 |
+| [deck.tie.debt.v10.a.other](phrases.md#deck-tie-debt-v10-a-other) |  | v51 |
+| [deck.tie.debt.v10.after.back](phrases.md#deck-tie-debt-v10-after-back) |  | v51 |
+| [deck.tie.debt.v10.after.letter](phrases.md#deck-tie-debt-v10-after-letter) |  | v51 |
+| [deck.tie.debt.v10.after.other](phrases.md#deck-tie-debt-v10-after-other) |  | v51 |
+| [deck.tie.debt.v2.a](phrases.md#deck-tie-debt-v2-a) |  | v51 |
+| [deck.tie.debt.v2.a.ask](phrases.md#deck-tie-debt-v2-a-ask) |  | v51 |
+| [deck.tie.debt.v2.a.back](phrases.md#deck-tie-debt-v2-a-back) |  | v51 |
+| [deck.tie.debt.v2.a.other](phrases.md#deck-tie-debt-v2-a-other) |  | v51 |
+| [deck.tie.debt.v2.a.terms](phrases.md#deck-tie-debt-v2-a-terms) |  | v51 |
+| [deck.tie.debt.v2.a.terms.fail](phrases.md#deck-tie-debt-v2-a-terms-fail) |  | v51 |
+| [deck.tie.debt.v2.after.back](phrases.md#deck-tie-debt-v2-after-back) |  | v51 |
+| [deck.tie.debt.v2.after.other](phrases.md#deck-tie-debt-v2-after-other) |  | v51 |
+| [deck.tie.debt.v2.after.terms](phrases.md#deck-tie-debt-v2-after-terms) |  | v51 |
+| [deck.tie.debt.v2.after.terms.fail](phrases.md#deck-tie-debt-v2-after-terms-fail) |  | v51 |
+| [deck.tie.debt.v3.a](phrases.md#deck-tie-debt-v3-a) |  | v51 |
+| [deck.tie.debt.v3.a.ask](phrases.md#deck-tie-debt-v3-a-ask) |  | v51 |
+| [deck.tie.debt.v3.a.back](phrases.md#deck-tie-debt-v3-a-back) |  | v51 |
+| [deck.tie.debt.v3.a.labour](phrases.md#deck-tie-debt-v3-a-labour) |  | v51 |
+| [deck.tie.debt.v3.a.other](phrases.md#deck-tie-debt-v3-a-other) |  | v51 |
+| [deck.tie.debt.v3.after.back](phrases.md#deck-tie-debt-v3-after-back) |  | v51 |
+| [deck.tie.debt.v3.after.labour](phrases.md#deck-tie-debt-v3-after-labour) |  | v51 |
+| [deck.tie.debt.v3.after.other](phrases.md#deck-tie-debt-v3-after-other) |  | v51 |
+| [deck.tie.debt.v4.a](phrases.md#deck-tie-debt-v4-a) |  | v51 |
+| [deck.tie.debt.v4.a.ask](phrases.md#deck-tie-debt-v4-a-ask) |  | v51 |
+| [deck.tie.debt.v4.a.back](phrases.md#deck-tie-debt-v4-a-back) |  | v51 |
+| [deck.tie.debt.v4.a.cover](phrases.md#deck-tie-debt-v4-a-cover) |  | v51 |
+| [deck.tie.debt.v4.a.other](phrases.md#deck-tie-debt-v4-a-other) |  | v51 |
+| [deck.tie.debt.v4.after.back](phrases.md#deck-tie-debt-v4-after-back) |  | v51 |
+| [deck.tie.debt.v4.after.cover](phrases.md#deck-tie-debt-v4-after-cover) |  | v51 |
+| [deck.tie.debt.v4.after.other](phrases.md#deck-tie-debt-v4-after-other) |  | v51 |
+| [deck.tie.debt.v5.a](phrases.md#deck-tie-debt-v5-a) |  | v51 |
+| [deck.tie.debt.v5.a.ask](phrases.md#deck-tie-debt-v5-a-ask) |  | v51 |
+| [deck.tie.debt.v5.a.back](phrases.md#deck-tie-debt-v5-a-back) |  | v51 |
+| [deck.tie.debt.v5.a.other](phrases.md#deck-tie-debt-v5-a-other) |  | v51 |
+| [deck.tie.debt.v5.a.remind](phrases.md#deck-tie-debt-v5-a-remind) |  | v51 |
+| [deck.tie.debt.v5.after.back](phrases.md#deck-tie-debt-v5-after-back) |  | v51 |
+| [deck.tie.debt.v5.after.other](phrases.md#deck-tie-debt-v5-after-other) |  | v51 |
+| [deck.tie.debt.v5.after.remind](phrases.md#deck-tie-debt-v5-after-remind) |  | v51 |
+| [deck.tie.debt.v6.a](phrases.md#deck-tie-debt-v6-a) |  | v51 |
+| [deck.tie.debt.v6.a.aside](phrases.md#deck-tie-debt-v6-a-aside) |  | v51 |
+| [deck.tie.debt.v6.a.ask](phrases.md#deck-tie-debt-v6-a-ask) |  | v51 |
+| [deck.tie.debt.v6.a.back](phrases.md#deck-tie-debt-v6-a-back) |  | v51 |
+| [deck.tie.debt.v6.a.other](phrases.md#deck-tie-debt-v6-a-other) |  | v51 |
+| [deck.tie.debt.v6.after.aside](phrases.md#deck-tie-debt-v6-after-aside) |  | v51 |
+| [deck.tie.debt.v6.after.back](phrases.md#deck-tie-debt-v6-after-back) |  | v51 |
+| [deck.tie.debt.v6.after.other](phrases.md#deck-tie-debt-v6-after-other) |  | v51 |
+| [deck.tie.debt.v7.a](phrases.md#deck-tie-debt-v7-a) |  | v51 |
+| [deck.tie.debt.v7.a.ask](phrases.md#deck-tie-debt-v7-a-ask) |  | v51 |
+| [deck.tie.debt.v7.a.back](phrases.md#deck-tie-debt-v7-a-back) |  | v51 |
+| [deck.tie.debt.v7.a.barter](phrases.md#deck-tie-debt-v7-a-barter) |  | v51 |
+| [deck.tie.debt.v7.a.barter.fail](phrases.md#deck-tie-debt-v7-a-barter-fail) |  | v51 |
+| [deck.tie.debt.v7.a.other](phrases.md#deck-tie-debt-v7-a-other) |  | v51 |
+| [deck.tie.debt.v7.after.back](phrases.md#deck-tie-debt-v7-after-back) |  | v51 |
+| [deck.tie.debt.v7.after.barter](phrases.md#deck-tie-debt-v7-after-barter) |  | v51 |
+| [deck.tie.debt.v7.after.barter.fail](phrases.md#deck-tie-debt-v7-after-barter-fail) |  | v51 |
+| [deck.tie.debt.v7.after.other](phrases.md#deck-tie-debt-v7-after-other) |  | v51 |
+| [deck.tie.debt.v8.a](phrases.md#deck-tie-debt-v8-a) |  | v51 |
+| [deck.tie.debt.v8.a.ask](phrases.md#deck-tie-debt-v8-a-ask) |  | v51 |
+| [deck.tie.debt.v8.a.back](phrases.md#deck-tie-debt-v8-a-back) |  | v51 |
+| [deck.tie.debt.v8.a.other](phrases.md#deck-tie-debt-v8-a-other) |  | v51 |
+| [deck.tie.debt.v8.a.split](phrases.md#deck-tie-debt-v8-a-split) |  | v51 |
+| [deck.tie.debt.v8.after.back](phrases.md#deck-tie-debt-v8-after-back) |  | v51 |
+| [deck.tie.debt.v8.after.other](phrases.md#deck-tie-debt-v8-after-other) |  | v51 |
+| [deck.tie.debt.v8.after.split](phrases.md#deck-tie-debt-v8-after-split) |  | v51 |
+| [deck.tie.debt.v9.a](phrases.md#deck-tie-debt-v9-a) |  | v51 |
+| [deck.tie.debt.v9.a.ask](phrases.md#deck-tie-debt-v9-a-ask) |  | v51 |
+| [deck.tie.debt.v9.a.back](phrases.md#deck-tie-debt-v9-a-back) |  | v51 |
+| [deck.tie.debt.v9.a.harvest](phrases.md#deck-tie-debt-v9-a-harvest) |  | v51 |
+| [deck.tie.debt.v9.a.other](phrases.md#deck-tie-debt-v9-a-other) |  | v51 |
+| [deck.tie.debt.v9.after.back](phrases.md#deck-tie-debt-v9-after-back) |  | v51 |
+| [deck.tie.debt.v9.after.harvest](phrases.md#deck-tie-debt-v9-after-harvest) |  | v51 |
+| [deck.tie.debt.v9.after.other](phrases.md#deck-tie-debt-v9-after-other) |  | v51 |
 | [deck.tie.envy.a](phrases.md#deck-tie-envy-a) |  | v51 |
 | [deck.tie.envy.a.ask](phrases.md#deck-tie-envy-a-ask) |  | v51 |
 | [deck.tie.envy.a.out](phrases.md#deck-tie-envy-a-out) |  | v51 |
 | [deck.tie.envy.a.praise](phrases.md#deck-tie-envy-a-praise) |  | v51 |
 | [deck.tie.envy.a.warn](phrases.md#deck-tie-envy-a-warn) |  | v51 |
+| [deck.tie.envy.v10.a](phrases.md#deck-tie-envy-v10-a) |  | v51 |
+| [deck.tie.envy.v10.a.ask](phrases.md#deck-tie-envy-v10-a-ask) |  | v51 |
+| [deck.tie.envy.v10.a.back](phrases.md#deck-tie-envy-v10-a-back) |  | v51 |
+| [deck.tie.envy.v10.a.other](phrases.md#deck-tie-envy-v10-a-other) |  | v51 |
+| [deck.tie.envy.v10.a.toast](phrases.md#deck-tie-envy-v10-a-toast) |  | v51 |
+| [deck.tie.envy.v10.after.back](phrases.md#deck-tie-envy-v10-after-back) |  | v51 |
+| [deck.tie.envy.v10.after.other](phrases.md#deck-tie-envy-v10-after-other) |  | v51 |
+| [deck.tie.envy.v10.after.toast](phrases.md#deck-tie-envy-v10-after-toast) |  | v51 |
+| [deck.tie.envy.v2.a](phrases.md#deck-tie-envy-v2-a) |  | v51 |
+| [deck.tie.envy.v2.a.ask](phrases.md#deck-tie-envy-v2-a-ask) |  | v51 |
+| [deck.tie.envy.v2.a.back](phrases.md#deck-tie-envy-v2-a-back) |  | v51 |
+| [deck.tie.envy.v2.a.other](phrases.md#deck-tie-envy-v2-a-other) |  | v51 |
+| [deck.tie.envy.v2.a.share](phrases.md#deck-tie-envy-v2-a-share) |  | v51 |
+| [deck.tie.envy.v2.after.back](phrases.md#deck-tie-envy-v2-after-back) |  | v51 |
+| [deck.tie.envy.v2.after.other](phrases.md#deck-tie-envy-v2-after-other) |  | v51 |
+| [deck.tie.envy.v2.after.share](phrases.md#deck-tie-envy-v2-after-share) |  | v51 |
+| [deck.tie.envy.v3.a](phrases.md#deck-tie-envy-v3-a) |  | v51 |
+| [deck.tie.envy.v3.a.ask](phrases.md#deck-tie-envy-v3-a-ask) |  | v51 |
+| [deck.tie.envy.v3.a.back](phrases.md#deck-tie-envy-v3-a-back) |  | v51 |
+| [deck.tie.envy.v3.a.other](phrases.md#deck-tie-envy-v3-a-other) |  | v51 |
+| [deck.tie.envy.v3.a.teach](phrases.md#deck-tie-envy-v3-a-teach) |  | v51 |
+| [deck.tie.envy.v3.after.back](phrases.md#deck-tie-envy-v3-after-back) |  | v51 |
+| [deck.tie.envy.v3.after.other](phrases.md#deck-tie-envy-v3-after-other) |  | v51 |
+| [deck.tie.envy.v3.after.teach](phrases.md#deck-tie-envy-v3-after-teach) |  | v51 |
+| [deck.tie.envy.v4.a](phrases.md#deck-tie-envy-v4-a) |  | v51 |
+| [deck.tie.envy.v4.a.ask](phrases.md#deck-tie-envy-v4-a-ask) |  | v51 |
+| [deck.tie.envy.v4.a.back](phrases.md#deck-tie-envy-v4-a-back) |  | v51 |
+| [deck.tie.envy.v4.a.gift](phrases.md#deck-tie-envy-v4-a-gift) |  | v51 |
+| [deck.tie.envy.v4.a.other](phrases.md#deck-tie-envy-v4-a-other) |  | v51 |
+| [deck.tie.envy.v4.after.back](phrases.md#deck-tie-envy-v4-after-back) |  | v51 |
+| [deck.tie.envy.v4.after.gift](phrases.md#deck-tie-envy-v4-after-gift) |  | v51 |
+| [deck.tie.envy.v4.after.other](phrases.md#deck-tie-envy-v4-after-other) |  | v51 |
+| [deck.tie.envy.v5.a](phrases.md#deck-tie-envy-v5-a) |  | v51 |
+| [deck.tie.envy.v5.a.ask](phrases.md#deck-tie-envy-v5-a-ask) |  | v51 |
+| [deck.tie.envy.v5.a.back](phrases.md#deck-tie-envy-v5-a-back) |  | v51 |
+| [deck.tie.envy.v5.a.laugh](phrases.md#deck-tie-envy-v5-a-laugh) |  | v51 |
+| [deck.tie.envy.v5.a.laugh.fail](phrases.md#deck-tie-envy-v5-a-laugh-fail) |  | v51 |
+| [deck.tie.envy.v5.a.other](phrases.md#deck-tie-envy-v5-a-other) |  | v51 |
+| [deck.tie.envy.v5.after.back](phrases.md#deck-tie-envy-v5-after-back) |  | v51 |
+| [deck.tie.envy.v5.after.laugh](phrases.md#deck-tie-envy-v5-after-laugh) |  | v51 |
+| [deck.tie.envy.v5.after.laugh.fail](phrases.md#deck-tie-envy-v5-after-laugh-fail) |  | v51 |
+| [deck.tie.envy.v5.after.other](phrases.md#deck-tie-envy-v5-after-other) |  | v51 |
+| [deck.tie.envy.v6.a](phrases.md#deck-tie-envy-v6-a) |  | v51 |
+| [deck.tie.envy.v6.a.aside](phrases.md#deck-tie-envy-v6-a-aside) |  | v51 |
+| [deck.tie.envy.v6.a.ask](phrases.md#deck-tie-envy-v6-a-ask) |  | v51 |
+| [deck.tie.envy.v6.a.back](phrases.md#deck-tie-envy-v6-a-back) |  | v51 |
+| [deck.tie.envy.v6.a.other](phrases.md#deck-tie-envy-v6-a-other) |  | v51 |
+| [deck.tie.envy.v6.after.aside](phrases.md#deck-tie-envy-v6-after-aside) |  | v51 |
+| [deck.tie.envy.v6.after.back](phrases.md#deck-tie-envy-v6-after-back) |  | v51 |
+| [deck.tie.envy.v6.after.other](phrases.md#deck-tie-envy-v6-after-other) |  | v51 |
+| [deck.tie.envy.v7.a](phrases.md#deck-tie-envy-v7-a) |  | v51 |
+| [deck.tie.envy.v7.a.ask](phrases.md#deck-tie-envy-v7-a-ask) |  | v51 |
+| [deck.tie.envy.v7.a.back](phrases.md#deck-tie-envy-v7-a-back) |  | v51 |
+| [deck.tie.envy.v7.a.credit](phrases.md#deck-tie-envy-v7-a-credit) |  | v51 |
+| [deck.tie.envy.v7.a.other](phrases.md#deck-tie-envy-v7-a-other) |  | v51 |
+| [deck.tie.envy.v7.after.back](phrases.md#deck-tie-envy-v7-after-back) |  | v51 |
+| [deck.tie.envy.v7.after.credit](phrases.md#deck-tie-envy-v7-after-credit) |  | v51 |
+| [deck.tie.envy.v7.after.other](phrases.md#deck-tie-envy-v7-after-other) |  | v51 |
+| [deck.tie.envy.v8.a](phrases.md#deck-tie-envy-v8-a) |  | v51 |
+| [deck.tie.envy.v8.a.ask](phrases.md#deck-tie-envy-v8-a-ask) |  | v51 |
+| [deck.tie.envy.v8.a.back](phrases.md#deck-tie-envy-v8-a-back) |  | v51 |
+| [deck.tie.envy.v8.a.match](phrases.md#deck-tie-envy-v8-a-match) |  | v51 |
+| [deck.tie.envy.v8.a.match.fail](phrases.md#deck-tie-envy-v8-a-match-fail) |  | v51 |
+| [deck.tie.envy.v8.a.other](phrases.md#deck-tie-envy-v8-a-other) |  | v51 |
+| [deck.tie.envy.v8.after.back](phrases.md#deck-tie-envy-v8-after-back) |  | v51 |
+| [deck.tie.envy.v8.after.match](phrases.md#deck-tie-envy-v8-after-match) |  | v51 |
+| [deck.tie.envy.v8.after.match.fail](phrases.md#deck-tie-envy-v8-after-match-fail) |  | v51 |
+| [deck.tie.envy.v8.after.other](phrases.md#deck-tie-envy-v8-after-other) |  | v51 |
+| [deck.tie.envy.v9.a](phrases.md#deck-tie-envy-v9-a) |  | v51 |
+| [deck.tie.envy.v9.a.ask](phrases.md#deck-tie-envy-v9-a-ask) |  | v51 |
+| [deck.tie.envy.v9.a.assist](phrases.md#deck-tie-envy-v9-a-assist) |  | v51 |
+| [deck.tie.envy.v9.a.back](phrases.md#deck-tie-envy-v9-a-back) |  | v51 |
+| [deck.tie.envy.v9.a.other](phrases.md#deck-tie-envy-v9-a-other) |  | v51 |
+| [deck.tie.envy.v9.after.assist](phrases.md#deck-tie-envy-v9-after-assist) |  | v51 |
+| [deck.tie.envy.v9.after.back](phrases.md#deck-tie-envy-v9-after-back) |  | v51 |
+| [deck.tie.envy.v9.after.other](phrases.md#deck-tie-envy-v9-after-other) |  | v51 |
+| [deck.tie.feud.a](phrases.md#deck-tie-feud-a) |  | v51 |
+| [deck.tie.feud.a.ask](phrases.md#deck-tie-feud-a-ask) |  | v51 |
+| [deck.tie.feud.a.back](phrases.md#deck-tie-feud-a-back) |  | v51 |
+| [deck.tie.feud.a.mend](phrases.md#deck-tie-feud-a-mend) |  | v51 |
+| [deck.tie.feud.a.mend.fail](phrases.md#deck-tie-feud-a-mend-fail) |  | v51 |
+| [deck.tie.feud.a.other](phrases.md#deck-tie-feud-a-other) |  | v51 |
+| [deck.tie.feud.after.back](phrases.md#deck-tie-feud-after-back) |  | v51 |
+| [deck.tie.feud.after.mend](phrases.md#deck-tie-feud-after-mend) |  | v51 |
+| [deck.tie.feud.after.mend.fail](phrases.md#deck-tie-feud-after-mend-fail) |  | v51 |
+| [deck.tie.feud.after.other](phrases.md#deck-tie-feud-after-other) |  | v51 |
+| [deck.tie.feud.v10.a](phrases.md#deck-tie-feud-v10-a) |  | v51 |
+| [deck.tie.feud.v10.a.ask](phrases.md#deck-tie-feud-v10-a-ask) |  | v51 |
+| [deck.tie.feud.v10.a.back](phrases.md#deck-tie-feud-v10-a-back) |  | v51 |
+| [deck.tie.feud.v10.a.other](phrases.md#deck-tie-feud-v10-a-other) |  | v51 |
+| [deck.tie.feud.v10.a.vow](phrases.md#deck-tie-feud-v10-a-vow) |  | v51 |
+| [deck.tie.feud.v10.a.vow.fail](phrases.md#deck-tie-feud-v10-a-vow-fail) |  | v51 |
+| [deck.tie.feud.v10.after.back](phrases.md#deck-tie-feud-v10-after-back) |  | v51 |
+| [deck.tie.feud.v10.after.other](phrases.md#deck-tie-feud-v10-after-other) |  | v51 |
+| [deck.tie.feud.v10.after.vow](phrases.md#deck-tie-feud-v10-after-vow) |  | v51 |
+| [deck.tie.feud.v10.after.vow.fail](phrases.md#deck-tie-feud-v10-after-vow-fail) |  | v51 |
+| [deck.tie.feud.v2.a](phrases.md#deck-tie-feud-v2-a) |  | v51 |
+| [deck.tie.feud.v2.a.ask](phrases.md#deck-tie-feud-v2-a-ask) |  | v51 |
+| [deck.tie.feud.v2.a.back](phrases.md#deck-tie-feud-v2-a-back) |  | v51 |
+| [deck.tie.feud.v2.a.elders](phrases.md#deck-tie-feud-v2-a-elders) |  | v51 |
+| [deck.tie.feud.v2.a.other](phrases.md#deck-tie-feud-v2-a-other) |  | v51 |
+| [deck.tie.feud.v2.after.back](phrases.md#deck-tie-feud-v2-after-back) |  | v51 |
+| [deck.tie.feud.v2.after.elders](phrases.md#deck-tie-feud-v2-after-elders) |  | v51 |
+| [deck.tie.feud.v2.after.other](phrases.md#deck-tie-feud-v2-after-other) |  | v51 |
+| [deck.tie.feud.v3.a](phrases.md#deck-tie-feud-v3-a) |  | v51 |
+| [deck.tie.feud.v3.a.ask](phrases.md#deck-tie-feud-v3-a-ask) |  | v51 |
+| [deck.tie.feud.v3.a.back](phrases.md#deck-tie-feud-v3-a-back) |  | v51 |
+| [deck.tie.feud.v3.a.feast](phrases.md#deck-tie-feud-v3-a-feast) |  | v51 |
+| [deck.tie.feud.v3.a.other](phrases.md#deck-tie-feud-v3-a-other) |  | v51 |
+| [deck.tie.feud.v3.after.back](phrases.md#deck-tie-feud-v3-after-back) |  | v51 |
+| [deck.tie.feud.v3.after.feast](phrases.md#deck-tie-feud-v3-after-feast) |  | v51 |
+| [deck.tie.feud.v3.after.other](phrases.md#deck-tie-feud-v3-after-other) |  | v51 |
+| [deck.tie.feud.v4.a](phrases.md#deck-tie-feud-v4-a) |  | v51 |
+| [deck.tie.feud.v4.a.ask](phrases.md#deck-tie-feud-v4-a-ask) |  | v51 |
+| [deck.tie.feud.v4.a.back](phrases.md#deck-tie-feud-v4-a-back) |  | v51 |
+| [deck.tie.feud.v4.a.other](phrases.md#deck-tie-feud-v4-a-other) |  | v51 |
+| [deck.tie.feud.v4.a.wall](phrases.md#deck-tie-feud-v4-a-wall) |  | v51 |
+| [deck.tie.feud.v4.after.back](phrases.md#deck-tie-feud-v4-after-back) |  | v51 |
+| [deck.tie.feud.v4.after.other](phrases.md#deck-tie-feud-v4-after-other) |  | v51 |
+| [deck.tie.feud.v4.after.wall](phrases.md#deck-tie-feud-v4-after-wall) |  | v51 |
+| [deck.tie.feud.v5.a](phrases.md#deck-tie-feud-v5-a) |  | v51 |
+| [deck.tie.feud.v5.a.ask](phrases.md#deck-tie-feud-v5-a-ask) |  | v51 |
+| [deck.tie.feud.v5.a.back](phrases.md#deck-tie-feud-v5-a-back) |  | v51 |
+| [deck.tie.feud.v5.a.other](phrases.md#deck-tie-feud-v5-a-other) |  | v51 |
+| [deck.tie.feud.v5.a.truce](phrases.md#deck-tie-feud-v5-a-truce) |  | v51 |
+| [deck.tie.feud.v5.a.truce.fail](phrases.md#deck-tie-feud-v5-a-truce-fail) |  | v51 |
+| [deck.tie.feud.v5.after.back](phrases.md#deck-tie-feud-v5-after-back) |  | v51 |
+| [deck.tie.feud.v5.after.other](phrases.md#deck-tie-feud-v5-after-other) |  | v51 |
+| [deck.tie.feud.v5.after.truce](phrases.md#deck-tie-feud-v5-after-truce) |  | v51 |
+| [deck.tie.feud.v5.after.truce.fail](phrases.md#deck-tie-feud-v5-after-truce-fail) |  | v51 |
+| [deck.tie.feud.v6.a](phrases.md#deck-tie-feud-v6-a) |  | v51 |
+| [deck.tie.feud.v6.a.aside](phrases.md#deck-tie-feud-v6-a-aside) |  | v51 |
+| [deck.tie.feud.v6.a.ask](phrases.md#deck-tie-feud-v6-a-ask) |  | v51 |
+| [deck.tie.feud.v6.a.back](phrases.md#deck-tie-feud-v6-a-back) |  | v51 |
+| [deck.tie.feud.v6.a.other](phrases.md#deck-tie-feud-v6-a-other) |  | v51 |
+| [deck.tie.feud.v6.after.aside](phrases.md#deck-tie-feud-v6-after-aside) |  | v51 |
+| [deck.tie.feud.v6.after.back](phrases.md#deck-tie-feud-v6-after-back) |  | v51 |
+| [deck.tie.feud.v6.after.other](phrases.md#deck-tie-feud-v6-after-other) |  | v51 |
+| [deck.tie.feud.v7.a](phrases.md#deck-tie-feud-v7-a) |  | v51 |
+| [deck.tie.feud.v7.a.ask](phrases.md#deck-tie-feud-v7-a-ask) |  | v51 |
+| [deck.tie.feud.v7.a.back](phrases.md#deck-tie-feud-v7-a-back) |  | v51 |
+| [deck.tie.feud.v7.a.other](phrases.md#deck-tie-feud-v7-a-other) |  | v51 |
+| [deck.tie.feud.v7.a.tale](phrases.md#deck-tie-feud-v7-a-tale) |  | v51 |
+| [deck.tie.feud.v7.after.back](phrases.md#deck-tie-feud-v7-after-back) |  | v51 |
+| [deck.tie.feud.v7.after.other](phrases.md#deck-tie-feud-v7-after-other) |  | v51 |
+| [deck.tie.feud.v7.after.tale](phrases.md#deck-tie-feud-v7-after-tale) |  | v51 |
+| [deck.tie.feud.v8.a](phrases.md#deck-tie-feud-v8-a) |  | v51 |
+| [deck.tie.feud.v8.a.ask](phrases.md#deck-tie-feud-v8-a-ask) |  | v51 |
+| [deck.tie.feud.v8.a.back](phrases.md#deck-tie-feud-v8-a-back) |  | v51 |
+| [deck.tie.feud.v8.a.gift](phrases.md#deck-tie-feud-v8-a-gift) |  | v51 |
+| [deck.tie.feud.v8.a.other](phrases.md#deck-tie-feud-v8-a-other) |  | v51 |
+| [deck.tie.feud.v8.after.back](phrases.md#deck-tie-feud-v8-after-back) |  | v51 |
+| [deck.tie.feud.v8.after.gift](phrases.md#deck-tie-feud-v8-after-gift) |  | v51 |
+| [deck.tie.feud.v8.after.other](phrases.md#deck-tie-feud-v8-after-other) |  | v51 |
+| [deck.tie.feud.v9.a](phrases.md#deck-tie-feud-v9-a) |  | v51 |
+| [deck.tie.feud.v9.a.ask](phrases.md#deck-tie-feud-v9-a-ask) |  | v51 |
+| [deck.tie.feud.v9.a.back](phrases.md#deck-tie-feud-v9-a-back) |  | v51 |
+| [deck.tie.feud.v9.a.other](phrases.md#deck-tie-feud-v9-a-other) |  | v51 |
+| [deck.tie.feud.v9.a.stones](phrases.md#deck-tie-feud-v9-a-stones) |  | v51 |
+| [deck.tie.feud.v9.after.back](phrases.md#deck-tie-feud-v9-after-back) |  | v51 |
+| [deck.tie.feud.v9.after.other](phrases.md#deck-tie-feud-v9-after-other) |  | v51 |
+| [deck.tie.feud.v9.after.stones](phrases.md#deck-tie-feud-v9-after-stones) |  | v51 |
+| [deck.tie.fondness.a](phrases.md#deck-tie-fondness-a) |  | v51 |
+| [deck.tie.fondness.a.ask](phrases.md#deck-tie-fondness-a-ask) |  | v51 |
+| [deck.tie.fondness.a.back](phrases.md#deck-tie-fondness-a-back) |  | v51 |
+| [deck.tie.fondness.a.other](phrases.md#deck-tie-fondness-a-other) |  | v51 |
+| [deck.tie.fondness.a.word](phrases.md#deck-tie-fondness-a-word) |  | v51 |
+| [deck.tie.fondness.after.back](phrases.md#deck-tie-fondness-after-back) |  | v51 |
+| [deck.tie.fondness.after.other](phrases.md#deck-tie-fondness-after-other) |  | v51 |
+| [deck.tie.fondness.after.word](phrases.md#deck-tie-fondness-after-word) |  | v51 |
+| [deck.tie.fondness.v10.a](phrases.md#deck-tie-fondness-v10-a) |  | v51 |
+| [deck.tie.fondness.v10.a.ask](phrases.md#deck-tie-fondness-v10-a-ask) |  | v51 |
+| [deck.tie.fondness.v10.a.back](phrases.md#deck-tie-fondness-v10-a-back) |  | v51 |
+| [deck.tie.fondness.v10.a.other](phrases.md#deck-tie-fondness-v10-a-other) |  | v51 |
+| [deck.tie.fondness.v10.a.tease](phrases.md#deck-tie-fondness-v10-a-tease) |  | v51 |
+| [deck.tie.fondness.v10.after.back](phrases.md#deck-tie-fondness-v10-after-back) |  | v51 |
+| [deck.tie.fondness.v10.after.other](phrases.md#deck-tie-fondness-v10-after-other) |  | v51 |
+| [deck.tie.fondness.v10.after.tease](phrases.md#deck-tie-fondness-v10-after-tease) |  | v51 |
+| [deck.tie.fondness.v2.a](phrases.md#deck-tie-fondness-v2-a) |  | v51 |
+| [deck.tie.fondness.v2.a.ask](phrases.md#deck-tie-fondness-v2-a-ask) |  | v51 |
+| [deck.tie.fondness.v2.a.back](phrases.md#deck-tie-fondness-v2-a-back) |  | v51 |
+| [deck.tie.fondness.v2.a.dance](phrases.md#deck-tie-fondness-v2-a-dance) |  | v51 |
+| [deck.tie.fondness.v2.a.dance.fail](phrases.md#deck-tie-fondness-v2-a-dance-fail) |  | v51 |
+| [deck.tie.fondness.v2.a.other](phrases.md#deck-tie-fondness-v2-a-other) |  | v51 |
+| [deck.tie.fondness.v2.after.back](phrases.md#deck-tie-fondness-v2-after-back) |  | v51 |
+| [deck.tie.fondness.v2.after.dance](phrases.md#deck-tie-fondness-v2-after-dance) |  | v51 |
+| [deck.tie.fondness.v2.after.dance.fail](phrases.md#deck-tie-fondness-v2-after-dance-fail) |  | v51 |
+| [deck.tie.fondness.v2.after.other](phrases.md#deck-tie-fondness-v2-after-other) |  | v51 |
+| [deck.tie.fondness.v3.a](phrases.md#deck-tie-fondness-v3-a) |  | v51 |
+| [deck.tie.fondness.v3.a.ask](phrases.md#deck-tie-fondness-v3-a-ask) |  | v51 |
+| [deck.tie.fondness.v3.a.back](phrases.md#deck-tie-fondness-v3-a-back) |  | v51 |
+| [deck.tie.fondness.v3.a.flowers](phrases.md#deck-tie-fondness-v3-a-flowers) |  | v51 |
+| [deck.tie.fondness.v3.a.other](phrases.md#deck-tie-fondness-v3-a-other) |  | v51 |
+| [deck.tie.fondness.v3.after.back](phrases.md#deck-tie-fondness-v3-after-back) |  | v51 |
+| [deck.tie.fondness.v3.after.flowers](phrases.md#deck-tie-fondness-v3-after-flowers) |  | v51 |
+| [deck.tie.fondness.v3.after.other](phrases.md#deck-tie-fondness-v3-after-other) |  | v51 |
+| [deck.tie.fondness.v4.a](phrases.md#deck-tie-fondness-v4-a) |  | v51 |
+| [deck.tie.fondness.v4.a.ask](phrases.md#deck-tie-fondness-v4-a-ask) |  | v51 |
+| [deck.tie.fondness.v4.a.back](phrases.md#deck-tie-fondness-v4-a-back) |  | v51 |
+| [deck.tie.fondness.v4.a.errand](phrases.md#deck-tie-fondness-v4-a-errand) |  | v51 |
+| [deck.tie.fondness.v4.a.other](phrases.md#deck-tie-fondness-v4-a-other) |  | v51 |
+| [deck.tie.fondness.v4.after.back](phrases.md#deck-tie-fondness-v4-after-back) |  | v51 |
+| [deck.tie.fondness.v4.after.errand](phrases.md#deck-tie-fondness-v4-after-errand) |  | v51 |
+| [deck.tie.fondness.v4.after.other](phrases.md#deck-tie-fondness-v4-after-other) |  | v51 |
+| [deck.tie.fondness.v5.a](phrases.md#deck-tie-fondness-v5-a) |  | v51 |
+| [deck.tie.fondness.v5.a.aside](phrases.md#deck-tie-fondness-v5-a-aside) |  | v51 |
+| [deck.tie.fondness.v5.a.ask](phrases.md#deck-tie-fondness-v5-a-ask) |  | v51 |
+| [deck.tie.fondness.v5.a.back](phrases.md#deck-tie-fondness-v5-a-back) |  | v51 |
+| [deck.tie.fondness.v5.a.other](phrases.md#deck-tie-fondness-v5-a-other) |  | v51 |
+| [deck.tie.fondness.v5.after.aside](phrases.md#deck-tie-fondness-v5-after-aside) |  | v51 |
+| [deck.tie.fondness.v5.after.back](phrases.md#deck-tie-fondness-v5-after-back) |  | v51 |
+| [deck.tie.fondness.v5.after.other](phrases.md#deck-tie-fondness-v5-after-other) |  | v51 |
+| [deck.tie.fondness.v6.a](phrases.md#deck-tie-fondness-v6-a) |  | v51 |
+| [deck.tie.fondness.v6.a.ask](phrases.md#deck-tie-fondness-v6-a-ask) |  | v51 |
+| [deck.tie.fondness.v6.a.back](phrases.md#deck-tie-fondness-v6-a-back) |  | v51 |
+| [deck.tie.fondness.v6.a.letter](phrases.md#deck-tie-fondness-v6-a-letter) |  | v51 |
+| [deck.tie.fondness.v6.a.other](phrases.md#deck-tie-fondness-v6-a-other) |  | v51 |
+| [deck.tie.fondness.v6.after.back](phrases.md#deck-tie-fondness-v6-after-back) |  | v51 |
+| [deck.tie.fondness.v6.after.letter](phrases.md#deck-tie-fondness-v6-after-letter) |  | v51 |
+| [deck.tie.fondness.v6.after.other](phrases.md#deck-tie-fondness-v6-after-other) |  | v51 |
+| [deck.tie.fondness.v7.a](phrases.md#deck-tie-fondness-v7-a) |  | v51 |
+| [deck.tie.fondness.v7.a.ask](phrases.md#deck-tie-fondness-v7-a-ask) |  | v51 |
+| [deck.tie.fondness.v7.a.back](phrases.md#deck-tie-fondness-v7-a-back) |  | v51 |
+| [deck.tie.fondness.v7.a.other](phrases.md#deck-tie-fondness-v7-a-other) |  | v51 |
+| [deck.tie.fondness.v7.a.walk](phrases.md#deck-tie-fondness-v7-a-walk) |  | v51 |
+| [deck.tie.fondness.v7.a.walk.fail](phrases.md#deck-tie-fondness-v7-a-walk-fail) |  | v51 |
+| [deck.tie.fondness.v7.after.back](phrases.md#deck-tie-fondness-v7-after-back) |  | v51 |
+| [deck.tie.fondness.v7.after.other](phrases.md#deck-tie-fondness-v7-after-other) |  | v51 |
+| [deck.tie.fondness.v7.after.walk](phrases.md#deck-tie-fondness-v7-after-walk) |  | v51 |
+| [deck.tie.fondness.v7.after.walk.fail](phrases.md#deck-tie-fondness-v7-after-walk-fail) |  | v51 |
+| [deck.tie.fondness.v8.a](phrases.md#deck-tie-fondness-v8-a) |  | v51 |
+| [deck.tie.fondness.v8.a.ask](phrases.md#deck-tie-fondness-v8-a-ask) |  | v51 |
+| [deck.tie.fondness.v8.a.back](phrases.md#deck-tie-fondness-v8-a-back) |  | v51 |
+| [deck.tie.fondness.v8.a.other](phrases.md#deck-tie-fondness-v8-a-other) |  | v51 |
+| [deck.tie.fondness.v8.a.supper](phrases.md#deck-tie-fondness-v8-a-supper) |  | v51 |
+| [deck.tie.fondness.v8.after.back](phrases.md#deck-tie-fondness-v8-after-back) |  | v51 |
+| [deck.tie.fondness.v8.after.other](phrases.md#deck-tie-fondness-v8-after-other) |  | v51 |
+| [deck.tie.fondness.v8.after.supper](phrases.md#deck-tie-fondness-v8-after-supper) |  | v51 |
+| [deck.tie.fondness.v9.a](phrases.md#deck-tie-fondness-v9-a) |  | v51 |
+| [deck.tie.fondness.v9.a.ask](phrases.md#deck-tie-fondness-v9-a-ask) |  | v51 |
+| [deck.tie.fondness.v9.a.back](phrases.md#deck-tie-fondness-v9-a-back) |  | v51 |
+| [deck.tie.fondness.v9.a.garden](phrases.md#deck-tie-fondness-v9-a-garden) |  | v51 |
+| [deck.tie.fondness.v9.a.other](phrases.md#deck-tie-fondness-v9-a-other) |  | v51 |
+| [deck.tie.fondness.v9.after.back](phrases.md#deck-tie-fondness-v9-after-back) |  | v51 |
+| [deck.tie.fondness.v9.after.garden](phrases.md#deck-tie-fondness-v9-after-garden) |  | v51 |
+| [deck.tie.fondness.v9.after.other](phrases.md#deck-tie-fondness-v9-after-other) |  | v51 |
+| [deck.tie.kin.a](phrases.md#deck-tie-kin-a) |  | v51 |
+| [deck.tie.kin.a.ask](phrases.md#deck-tie-kin-a-ask) |  | v51 |
+| [deck.tie.kin.a.back](phrases.md#deck-tie-kin-a-back) |  | v51 |
+| [deck.tie.kin.a.other](phrases.md#deck-tie-kin-a-other) |  | v51 |
+| [deck.tie.kin.a.visit](phrases.md#deck-tie-kin-a-visit) |  | v51 |
+| [deck.tie.kin.a.visit.fail](phrases.md#deck-tie-kin-a-visit-fail) |  | v51 |
+| [deck.tie.kin.after.back](phrases.md#deck-tie-kin-after-back) |  | v51 |
+| [deck.tie.kin.after.other](phrases.md#deck-tie-kin-after-other) |  | v51 |
+| [deck.tie.kin.after.visit](phrases.md#deck-tie-kin-after-visit) |  | v51 |
+| [deck.tie.kin.after.visit.fail](phrases.md#deck-tie-kin-after-visit-fail) |  | v51 |
+| [deck.tie.kin.v10.a](phrases.md#deck-tie-kin-v10-a) |  | v51 |
+| [deck.tie.kin.v10.a.ask](phrases.md#deck-tie-kin-v10-a-ask) |  | v51 |
+| [deck.tie.kin.v10.a.back](phrases.md#deck-tie-kin-v10-a-back) |  | v51 |
+| [deck.tie.kin.v10.a.other](phrases.md#deck-tie-kin-v10-a-other) |  | v51 |
+| [deck.tie.kin.v10.a.table](phrases.md#deck-tie-kin-v10-a-table) |  | v51 |
+| [deck.tie.kin.v10.a.table.fail](phrases.md#deck-tie-kin-v10-a-table-fail) |  | v51 |
+| [deck.tie.kin.v10.after.back](phrases.md#deck-tie-kin-v10-after-back) |  | v51 |
+| [deck.tie.kin.v10.after.other](phrases.md#deck-tie-kin-v10-after-other) |  | v51 |
+| [deck.tie.kin.v10.after.table](phrases.md#deck-tie-kin-v10-after-table) |  | v51 |
+| [deck.tie.kin.v10.after.table.fail](phrases.md#deck-tie-kin-v10-after-table-fail) |  | v51 |
+| [deck.tie.kin.v2.a](phrases.md#deck-tie-kin-v2-a) |  | v51 |
+| [deck.tie.kin.v2.a.ask](phrases.md#deck-tie-kin-v2-a-ask) |  | v51 |
+| [deck.tie.kin.v2.a.back](phrases.md#deck-tie-kin-v2-a-back) |  | v51 |
+| [deck.tie.kin.v2.a.letter](phrases.md#deck-tie-kin-v2-a-letter) |  | v51 |
+| [deck.tie.kin.v2.a.other](phrases.md#deck-tie-kin-v2-a-other) |  | v51 |
+| [deck.tie.kin.v2.after.back](phrases.md#deck-tie-kin-v2-after-back) |  | v51 |
+| [deck.tie.kin.v2.after.letter](phrases.md#deck-tie-kin-v2-after-letter) |  | v51 |
+| [deck.tie.kin.v2.after.other](phrases.md#deck-tie-kin-v2-after-other) |  | v51 |
+| [deck.tie.kin.v3.a](phrases.md#deck-tie-kin-v3-a) |  | v51 |
+| [deck.tie.kin.v3.a.ask](phrases.md#deck-tie-kin-v3-a-ask) |  | v51 |
+| [deck.tie.kin.v3.a.back](phrases.md#deck-tie-kin-v3-a-back) |  | v51 |
+| [deck.tie.kin.v3.a.feast](phrases.md#deck-tie-kin-v3-a-feast) |  | v51 |
+| [deck.tie.kin.v3.a.other](phrases.md#deck-tie-kin-v3-a-other) |  | v51 |
+| [deck.tie.kin.v3.after.back](phrases.md#deck-tie-kin-v3-after-back) |  | v51 |
+| [deck.tie.kin.v3.after.feast](phrases.md#deck-tie-kin-v3-after-feast) |  | v51 |
+| [deck.tie.kin.v3.after.other](phrases.md#deck-tie-kin-v3-after-other) |  | v51 |
+| [deck.tie.kin.v4.a](phrases.md#deck-tie-kin-v4-a) |  | v51 |
+| [deck.tie.kin.v4.a.ask](phrases.md#deck-tie-kin-v4-a-ask) |  | v51 |
+| [deck.tie.kin.v4.a.back](phrases.md#deck-tie-kin-v4-a-back) |  | v51 |
+| [deck.tie.kin.v4.a.grave](phrases.md#deck-tie-kin-v4-a-grave) |  | v51 |
+| [deck.tie.kin.v4.a.other](phrases.md#deck-tie-kin-v4-a-other) |  | v51 |
+| [deck.tie.kin.v4.after.back](phrases.md#deck-tie-kin-v4-after-back) |  | v51 |
+| [deck.tie.kin.v4.after.grave](phrases.md#deck-tie-kin-v4-after-grave) |  | v51 |
+| [deck.tie.kin.v4.after.other](phrases.md#deck-tie-kin-v4-after-other) |  | v51 |
+| [deck.tie.kin.v5.a](phrases.md#deck-tie-kin-v5-a) |  | v51 |
+| [deck.tie.kin.v5.a.aside](phrases.md#deck-tie-kin-v5-a-aside) |  | v51 |
+| [deck.tie.kin.v5.a.ask](phrases.md#deck-tie-kin-v5-a-ask) |  | v51 |
+| [deck.tie.kin.v5.a.back](phrases.md#deck-tie-kin-v5-a-back) |  | v51 |
+| [deck.tie.kin.v5.a.other](phrases.md#deck-tie-kin-v5-a-other) |  | v51 |
+| [deck.tie.kin.v5.after.aside](phrases.md#deck-tie-kin-v5-after-aside) |  | v51 |
+| [deck.tie.kin.v5.after.back](phrases.md#deck-tie-kin-v5-after-back) |  | v51 |
+| [deck.tie.kin.v5.after.other](phrases.md#deck-tie-kin-v5-after-other) |  | v51 |
+| [deck.tie.kin.v6.a](phrases.md#deck-tie-kin-v6-a) |  | v51 |
+| [deck.tie.kin.v6.a.ask](phrases.md#deck-tie-kin-v6-a-ask) |  | v51 |
+| [deck.tie.kin.v6.a.back](phrases.md#deck-tie-kin-v6-a-back) |  | v51 |
+| [deck.tie.kin.v6.a.heirloom](phrases.md#deck-tie-kin-v6-a-heirloom) |  | v51 |
+| [deck.tie.kin.v6.a.heirloom.fail](phrases.md#deck-tie-kin-v6-a-heirloom-fail) |  | v51 |
+| [deck.tie.kin.v6.a.other](phrases.md#deck-tie-kin-v6-a-other) |  | v51 |
+| [deck.tie.kin.v6.after.back](phrases.md#deck-tie-kin-v6-after-back) |  | v51 |
+| [deck.tie.kin.v6.after.heirloom](phrases.md#deck-tie-kin-v6-after-heirloom) |  | v51 |
+| [deck.tie.kin.v6.after.heirloom.fail](phrases.md#deck-tie-kin-v6-after-heirloom-fail) |  | v51 |
+| [deck.tie.kin.v6.after.other](phrases.md#deck-tie-kin-v6-after-other) |  | v51 |
+| [deck.tie.kin.v7.a](phrases.md#deck-tie-kin-v7-a) |  | v51 |
+| [deck.tie.kin.v7.a.ask](phrases.md#deck-tie-kin-v7-a-ask) |  | v51 |
+| [deck.tie.kin.v7.a.back](phrases.md#deck-tie-kin-v7-a-back) |  | v51 |
+| [deck.tie.kin.v7.a.other](phrases.md#deck-tie-kin-v7-a-other) |  | v51 |
+| [deck.tie.kin.v7.a.roof](phrases.md#deck-tie-kin-v7-a-roof) |  | v51 |
+| [deck.tie.kin.v7.after.back](phrases.md#deck-tie-kin-v7-after-back) |  | v51 |
+| [deck.tie.kin.v7.after.other](phrases.md#deck-tie-kin-v7-after-other) |  | v51 |
+| [deck.tie.kin.v7.after.roof](phrases.md#deck-tie-kin-v7-after-roof) |  | v51 |
+| [deck.tie.kin.v8.a](phrases.md#deck-tie-kin-v8-a) |  | v51 |
+| [deck.tie.kin.v8.a.ask](phrases.md#deck-tie-kin-v8-a-ask) |  | v51 |
+| [deck.tie.kin.v8.a.back](phrases.md#deck-tie-kin-v8-a-back) |  | v51 |
+| [deck.tie.kin.v8.a.gift](phrases.md#deck-tie-kin-v8-a-gift) |  | v51 |
+| [deck.tie.kin.v8.a.other](phrases.md#deck-tie-kin-v8-a-other) |  | v51 |
+| [deck.tie.kin.v8.after.back](phrases.md#deck-tie-kin-v8-after-back) |  | v51 |
+| [deck.tie.kin.v8.after.gift](phrases.md#deck-tie-kin-v8-after-gift) |  | v51 |
+| [deck.tie.kin.v8.after.other](phrases.md#deck-tie-kin-v8-after-other) |  | v51 |
+| [deck.tie.kin.v9.a](phrases.md#deck-tie-kin-v9-a) |  | v51 |
+| [deck.tie.kin.v9.a.ask](phrases.md#deck-tie-kin-v9-a-ask) |  | v51 |
+| [deck.tie.kin.v9.a.back](phrases.md#deck-tie-kin-v9-a-back) |  | v51 |
+| [deck.tie.kin.v9.a.other](phrases.md#deck-tie-kin-v9-a-other) |  | v51 |
+| [deck.tie.kin.v9.a.story](phrases.md#deck-tie-kin-v9-a-story) |  | v51 |
+| [deck.tie.kin.v9.after.back](phrases.md#deck-tie-kin-v9-after-back) |  | v51 |
+| [deck.tie.kin.v9.after.other](phrases.md#deck-tie-kin-v9-after-other) |  | v51 |
+| [deck.tie.kin.v9.after.story](phrases.md#deck-tie-kin-v9-after-story) |  | v51 |
+| [deck.tie.lent.a](phrases.md#deck-tie-lent-a) |  | v51 |
+| [deck.tie.lent.a.ask](phrases.md#deck-tie-lent-a-ask) |  | v51 |
+| [deck.tie.lent.a.back](phrases.md#deck-tie-lent-a-back) |  | v51 |
+| [deck.tie.lent.a.other](phrases.md#deck-tie-lent-a-other) |  | v51 |
+| [deck.tie.lent.a.query](phrases.md#deck-tie-lent-a-query) |  | v51 |
+| [deck.tie.lent.after.back](phrases.md#deck-tie-lent-after-back) |  | v51 |
+| [deck.tie.lent.after.other](phrases.md#deck-tie-lent-after-other) |  | v51 |
+| [deck.tie.lent.after.query](phrases.md#deck-tie-lent-after-query) |  | v51 |
+| [deck.tie.lent.v10.a](phrases.md#deck-tie-lent-v10-a) |  | v51 |
+| [deck.tie.lent.v10.a.ask](phrases.md#deck-tie-lent-v10-a-ask) |  | v51 |
+| [deck.tie.lent.v10.a.back](phrases.md#deck-tie-lent-v10-a-back) |  | v51 |
+| [deck.tie.lent.v10.a.other](phrases.md#deck-tie-lent-v10-a-other) |  | v51 |
+| [deck.tie.lent.v10.a.swap](phrases.md#deck-tie-lent-v10-a-swap) |  | v51 |
+| [deck.tie.lent.v10.a.swap.fail](phrases.md#deck-tie-lent-v10-a-swap-fail) |  | v51 |
+| [deck.tie.lent.v10.after.back](phrases.md#deck-tie-lent-v10-after-back) |  | v51 |
+| [deck.tie.lent.v10.after.other](phrases.md#deck-tie-lent-v10-after-other) |  | v51 |
+| [deck.tie.lent.v10.after.swap](phrases.md#deck-tie-lent-v10-after-swap) |  | v51 |
+| [deck.tie.lent.v10.after.swap.fail](phrases.md#deck-tie-lent-v10-after-swap-fail) |  | v51 |
+| [deck.tie.lent.v2.a](phrases.md#deck-tie-lent-v2-a) |  | v51 |
+| [deck.tie.lent.v2.a.ask](phrases.md#deck-tie-lent-v2-a-ask) |  | v51 |
+| [deck.tie.lent.v2.a.back](phrases.md#deck-tie-lent-v2-a-back) |  | v51 |
+| [deck.tie.lent.v2.a.other](phrases.md#deck-tie-lent-v2-a-other) |  | v51 |
+| [deck.tie.lent.v2.a.replace](phrases.md#deck-tie-lent-v2-a-replace) |  | v51 |
+| [deck.tie.lent.v2.after.back](phrases.md#deck-tie-lent-v2-after-back) |  | v51 |
+| [deck.tie.lent.v2.after.other](phrases.md#deck-tie-lent-v2-after-other) |  | v51 |
+| [deck.tie.lent.v2.after.replace](phrases.md#deck-tie-lent-v2-after-replace) |  | v51 |
+| [deck.tie.lent.v3.a](phrases.md#deck-tie-lent-v3-a) |  | v51 |
+| [deck.tie.lent.v3.a.ask](phrases.md#deck-tie-lent-v3-a-ask) |  | v51 |
+| [deck.tie.lent.v3.a.back](phrases.md#deck-tie-lent-v3-a-back) |  | v51 |
+| [deck.tie.lent.v3.a.fetch](phrases.md#deck-tie-lent-v3-a-fetch) |  | v51 |
+| [deck.tie.lent.v3.a.other](phrases.md#deck-tie-lent-v3-a-other) |  | v51 |
+| [deck.tie.lent.v3.after.back](phrases.md#deck-tie-lent-v3-after-back) |  | v51 |
+| [deck.tie.lent.v3.after.fetch](phrases.md#deck-tie-lent-v3-after-fetch) |  | v51 |
+| [deck.tie.lent.v3.after.other](phrases.md#deck-tie-lent-v3-after-other) |  | v51 |
+| [deck.tie.lent.v4.a](phrases.md#deck-tie-lent-v4-a) |  | v51 |
+| [deck.tie.lent.v4.a.ask](phrases.md#deck-tie-lent-v4-a-ask) |  | v51 |
+| [deck.tie.lent.v4.a.back](phrases.md#deck-tie-lent-v4-a-back) |  | v51 |
+| [deck.tie.lent.v4.a.other](phrases.md#deck-tie-lent-v4-a-other) |  | v51 |
+| [deck.tie.lent.v4.a.trade](phrases.md#deck-tie-lent-v4-a-trade) |  | v51 |
+| [deck.tie.lent.v4.a.trade.fail](phrases.md#deck-tie-lent-v4-a-trade-fail) |  | v51 |
+| [deck.tie.lent.v4.after.back](phrases.md#deck-tie-lent-v4-after-back) |  | v51 |
+| [deck.tie.lent.v4.after.other](phrases.md#deck-tie-lent-v4-after-other) |  | v51 |
+| [deck.tie.lent.v4.after.trade](phrases.md#deck-tie-lent-v4-after-trade) |  | v51 |
+| [deck.tie.lent.v4.after.trade.fail](phrases.md#deck-tie-lent-v4-after-trade-fail) |  | v51 |
+| [deck.tie.lent.v5.a](phrases.md#deck-tie-lent-v5-a) |  | v51 |
+| [deck.tie.lent.v5.a.aside](phrases.md#deck-tie-lent-v5-a-aside) |  | v51 |
+| [deck.tie.lent.v5.a.ask](phrases.md#deck-tie-lent-v5-a-ask) |  | v51 |
+| [deck.tie.lent.v5.a.back](phrases.md#deck-tie-lent-v5-a-back) |  | v51 |
+| [deck.tie.lent.v5.a.other](phrases.md#deck-tie-lent-v5-a-other) |  | v51 |
+| [deck.tie.lent.v5.after.aside](phrases.md#deck-tie-lent-v5-after-aside) |  | v51 |
+| [deck.tie.lent.v5.after.back](phrases.md#deck-tie-lent-v5-after-back) |  | v51 |
+| [deck.tie.lent.v5.after.other](phrases.md#deck-tie-lent-v5-after-other) |  | v51 |
+| [deck.tie.lent.v6.a](phrases.md#deck-tie-lent-v6-a) |  | v51 |
+| [deck.tie.lent.v6.a.ask](phrases.md#deck-tie-lent-v6-a-ask) |  | v51 |
+| [deck.tie.lent.v6.a.back](phrases.md#deck-tie-lent-v6-a-back) |  | v51 |
+| [deck.tie.lent.v6.a.mend](phrases.md#deck-tie-lent-v6-a-mend) |  | v51 |
+| [deck.tie.lent.v6.a.other](phrases.md#deck-tie-lent-v6-a-other) |  | v51 |
+| [deck.tie.lent.v6.after.back](phrases.md#deck-tie-lent-v6-after-back) |  | v51 |
+| [deck.tie.lent.v6.after.mend](phrases.md#deck-tie-lent-v6-after-mend) |  | v51 |
+| [deck.tie.lent.v6.after.other](phrases.md#deck-tie-lent-v6-after-other) |  | v51 |
+| [deck.tie.lent.v7.a](phrases.md#deck-tie-lent-v7-a) |  | v51 |
+| [deck.tie.lent.v7.a.ask](phrases.md#deck-tie-lent-v7-a-ask) |  | v51 |
+| [deck.tie.lent.v7.a.back](phrases.md#deck-tie-lent-v7-a-back) |  | v51 |
+| [deck.tie.lent.v7.a.deadline](phrases.md#deck-tie-lent-v7-a-deadline) |  | v51 |
+| [deck.tie.lent.v7.a.deadline.fail](phrases.md#deck-tie-lent-v7-a-deadline-fail) |  | v51 |
+| [deck.tie.lent.v7.a.other](phrases.md#deck-tie-lent-v7-a-other) |  | v51 |
+| [deck.tie.lent.v7.after.back](phrases.md#deck-tie-lent-v7-after-back) |  | v51 |
+| [deck.tie.lent.v7.after.deadline](phrases.md#deck-tie-lent-v7-after-deadline) |  | v51 |
+| [deck.tie.lent.v7.after.deadline.fail](phrases.md#deck-tie-lent-v7-after-deadline-fail) |  | v51 |
+| [deck.tie.lent.v7.after.other](phrases.md#deck-tie-lent-v7-after-other) |  | v51 |
+| [deck.tie.lent.v8.a](phrases.md#deck-tie-lent-v8-a) |  | v51 |
+| [deck.tie.lent.v8.a.ask](phrases.md#deck-tie-lent-v8-a-ask) |  | v51 |
+| [deck.tie.lent.v8.a.back](phrases.md#deck-tie-lent-v8-a-back) |  | v51 |
+| [deck.tie.lent.v8.a.buy](phrases.md#deck-tie-lent-v8-a-buy) |  | v51 |
+| [deck.tie.lent.v8.a.other](phrases.md#deck-tie-lent-v8-a-other) |  | v51 |
+| [deck.tie.lent.v8.after.back](phrases.md#deck-tie-lent-v8-after-back) |  | v51 |
+| [deck.tie.lent.v8.after.buy](phrases.md#deck-tie-lent-v8-after-buy) |  | v51 |
+| [deck.tie.lent.v8.after.other](phrases.md#deck-tie-lent-v8-after-other) |  | v51 |
+| [deck.tie.lent.v9.a](phrases.md#deck-tie-lent-v9-a) |  | v51 |
+| [deck.tie.lent.v9.a.ask](phrases.md#deck-tie-lent-v9-a-ask) |  | v51 |
+| [deck.tie.lent.v9.a.back](phrases.md#deck-tie-lent-v9-a-back) |  | v51 |
+| [deck.tie.lent.v9.a.other](phrases.md#deck-tie-lent-v9-a-other) |  | v51 |
+| [deck.tie.lent.v9.a.remind](phrases.md#deck-tie-lent-v9-a-remind) |  | v51 |
+| [deck.tie.lent.v9.after.back](phrases.md#deck-tie-lent-v9-after-back) |  | v51 |
+| [deck.tie.lent.v9.after.other](phrases.md#deck-tie-lent-v9-after-other) |  | v51 |
+| [deck.tie.lent.v9.after.remind](phrases.md#deck-tie-lent-v9-after-remind) |  | v51 |
+| [deck.tie.mentor.a](phrases.md#deck-tie-mentor-a) |  | v51 |
+| [deck.tie.mentor.a.ask](phrases.md#deck-tie-mentor-a-ask) |  | v51 |
+| [deck.tie.mentor.a.back](phrases.md#deck-tie-mentor-a-back) |  | v51 |
+| [deck.tie.mentor.a.mend](phrases.md#deck-tie-mentor-a-mend) |  | v51 |
+| [deck.tie.mentor.a.mend.fail](phrases.md#deck-tie-mentor-a-mend-fail) |  | v51 |
+| [deck.tie.mentor.a.other](phrases.md#deck-tie-mentor-a-other) |  | v51 |
+| [deck.tie.mentor.after.back](phrases.md#deck-tie-mentor-after-back) |  | v51 |
+| [deck.tie.mentor.after.mend](phrases.md#deck-tie-mentor-after-mend) |  | v51 |
+| [deck.tie.mentor.after.mend.fail](phrases.md#deck-tie-mentor-after-mend-fail) |  | v51 |
+| [deck.tie.mentor.after.other](phrases.md#deck-tie-mentor-after-other) |  | v51 |
+| [deck.tie.mentor.v10.a](phrases.md#deck-tie-mentor-v10-a) |  | v51 |
+| [deck.tie.mentor.v10.a.apology](phrases.md#deck-tie-mentor-v10-a-apology) |  | v51 |
+| [deck.tie.mentor.v10.a.apology.fail](phrases.md#deck-tie-mentor-v10-a-apology-fail) |  | v51 |
+| [deck.tie.mentor.v10.a.ask](phrases.md#deck-tie-mentor-v10-a-ask) |  | v51 |
+| [deck.tie.mentor.v10.a.back](phrases.md#deck-tie-mentor-v10-a-back) |  | v51 |
+| [deck.tie.mentor.v10.a.other](phrases.md#deck-tie-mentor-v10-a-other) |  | v51 |
+| [deck.tie.mentor.v10.after.apology](phrases.md#deck-tie-mentor-v10-after-apology) |  | v51 |
+| [deck.tie.mentor.v10.after.apology.fail](phrases.md#deck-tie-mentor-v10-after-apology-fail) |  | v51 |
+| [deck.tie.mentor.v10.after.back](phrases.md#deck-tie-mentor-v10-after-back) |  | v51 |
+| [deck.tie.mentor.v10.after.other](phrases.md#deck-tie-mentor-v10-after-other) |  | v51 |
+| [deck.tie.mentor.v2.a](phrases.md#deck-tie-mentor-v2-a) |  | v51 |
+| [deck.tie.mentor.v2.a.ask](phrases.md#deck-tie-mentor-v2-a-ask) |  | v51 |
+| [deck.tie.mentor.v2.a.back](phrases.md#deck-tie-mentor-v2-a-back) |  | v51 |
+| [deck.tie.mentor.v2.a.other](phrases.md#deck-tie-mentor-v2-a-other) |  | v51 |
+| [deck.tie.mentor.v2.a.tools](phrases.md#deck-tie-mentor-v2-a-tools) |  | v51 |
+| [deck.tie.mentor.v2.after.back](phrases.md#deck-tie-mentor-v2-after-back) |  | v51 |
+| [deck.tie.mentor.v2.after.other](phrases.md#deck-tie-mentor-v2-after-other) |  | v51 |
+| [deck.tie.mentor.v2.after.tools](phrases.md#deck-tie-mentor-v2-after-tools) |  | v51 |
+| [deck.tie.mentor.v3.a](phrases.md#deck-tie-mentor-v3-a) |  | v51 |
+| [deck.tie.mentor.v3.a.ask](phrases.md#deck-tie-mentor-v3-a-ask) |  | v51 |
+| [deck.tie.mentor.v3.a.back](phrases.md#deck-tie-mentor-v3-a-back) |  | v51 |
+| [deck.tie.mentor.v3.a.other](phrases.md#deck-tie-mentor-v3-a-other) |  | v51 |
+| [deck.tie.mentor.v3.a.workshop](phrases.md#deck-tie-mentor-v3-a-workshop) |  | v51 |
+| [deck.tie.mentor.v3.after.back](phrases.md#deck-tie-mentor-v3-after-back) |  | v51 |
+| [deck.tie.mentor.v3.after.other](phrases.md#deck-tie-mentor-v3-after-other) |  | v51 |
+| [deck.tie.mentor.v3.after.workshop](phrases.md#deck-tie-mentor-v3-after-workshop) |  | v51 |
+| [deck.tie.mentor.v4.a](phrases.md#deck-tie-mentor-v4-a) |  | v51 |
+| [deck.tie.mentor.v4.a.ask](phrases.md#deck-tie-mentor-v4-a-ask) |  | v51 |
+| [deck.tie.mentor.v4.a.back](phrases.md#deck-tie-mentor-v4-a-back) |  | v51 |
+| [deck.tie.mentor.v4.a.other](phrases.md#deck-tie-mentor-v4-a-other) |  | v51 |
+| [deck.tie.mentor.v4.a.praise](phrases.md#deck-tie-mentor-v4-a-praise) |  | v51 |
+| [deck.tie.mentor.v4.after.back](phrases.md#deck-tie-mentor-v4-after-back) |  | v51 |
+| [deck.tie.mentor.v4.after.other](phrases.md#deck-tie-mentor-v4-after-other) |  | v51 |
+| [deck.tie.mentor.v4.after.praise](phrases.md#deck-tie-mentor-v4-after-praise) |  | v51 |
+| [deck.tie.mentor.v5.a](phrases.md#deck-tie-mentor-v5-a) |  | v51 |
+| [deck.tie.mentor.v5.a.aside](phrases.md#deck-tie-mentor-v5-a-aside) |  | v51 |
+| [deck.tie.mentor.v5.a.ask](phrases.md#deck-tie-mentor-v5-a-ask) |  | v51 |
+| [deck.tie.mentor.v5.a.back](phrases.md#deck-tie-mentor-v5-a-back) |  | v51 |
+| [deck.tie.mentor.v5.a.other](phrases.md#deck-tie-mentor-v5-a-other) |  | v51 |
+| [deck.tie.mentor.v5.after.aside](phrases.md#deck-tie-mentor-v5-after-aside) |  | v51 |
+| [deck.tie.mentor.v5.after.back](phrases.md#deck-tie-mentor-v5-after-back) |  | v51 |
+| [deck.tie.mentor.v5.after.other](phrases.md#deck-tie-mentor-v5-after-other) |  | v51 |
+| [deck.tie.mentor.v6.a](phrases.md#deck-tie-mentor-v6-a) |  | v51 |
+| [deck.tie.mentor.v6.a.ask](phrases.md#deck-tie-mentor-v6-a-ask) |  | v51 |
+| [deck.tie.mentor.v6.a.back](phrases.md#deck-tie-mentor-v6-a-back) |  | v51 |
+| [deck.tie.mentor.v6.a.other](phrases.md#deck-tie-mentor-v6-a-other) |  | v51 |
+| [deck.tie.mentor.v6.a.trial](phrases.md#deck-tie-mentor-v6-a-trial) |  | v51 |
+| [deck.tie.mentor.v6.a.trial.fail](phrases.md#deck-tie-mentor-v6-a-trial-fail) |  | v51 |
+| [deck.tie.mentor.v6.after.back](phrases.md#deck-tie-mentor-v6-after-back) |  | v51 |
+| [deck.tie.mentor.v6.after.other](phrases.md#deck-tie-mentor-v6-after-other) |  | v51 |
+| [deck.tie.mentor.v6.after.trial](phrases.md#deck-tie-mentor-v6-after-trial) |  | v51 |
+| [deck.tie.mentor.v6.after.trial.fail](phrases.md#deck-tie-mentor-v6-after-trial-fail) |  | v51 |
+| [deck.tie.mentor.v7.a](phrases.md#deck-tie-mentor-v7-a) |  | v51 |
+| [deck.tie.mentor.v7.a.ask](phrases.md#deck-tie-mentor-v7-a-ask) |  | v51 |
+| [deck.tie.mentor.v7.a.back](phrases.md#deck-tie-mentor-v7-a-back) |  | v51 |
+| [deck.tie.mentor.v7.a.fee](phrases.md#deck-tie-mentor-v7-a-fee) |  | v51 |
+| [deck.tie.mentor.v7.a.other](phrases.md#deck-tie-mentor-v7-a-other) |  | v51 |
+| [deck.tie.mentor.v7.after.back](phrases.md#deck-tie-mentor-v7-after-back) |  | v51 |
+| [deck.tie.mentor.v7.after.fee](phrases.md#deck-tie-mentor-v7-after-fee) |  | v51 |
+| [deck.tie.mentor.v7.after.other](phrases.md#deck-tie-mentor-v7-after-other) |  | v51 |
+| [deck.tie.mentor.v8.a](phrases.md#deck-tie-mentor-v8-a) |  | v51 |
+| [deck.tie.mentor.v8.a.ask](phrases.md#deck-tie-mentor-v8-a-ask) |  | v51 |
+| [deck.tie.mentor.v8.a.back](phrases.md#deck-tie-mentor-v8-a-back) |  | v51 |
+| [deck.tie.mentor.v8.a.lesson](phrases.md#deck-tie-mentor-v8-a-lesson) |  | v51 |
+| [deck.tie.mentor.v8.a.other](phrases.md#deck-tie-mentor-v8-a-other) |  | v51 |
+| [deck.tie.mentor.v8.after.back](phrases.md#deck-tie-mentor-v8-after-back) |  | v51 |
+| [deck.tie.mentor.v8.after.lesson](phrases.md#deck-tie-mentor-v8-after-lesson) |  | v51 |
+| [deck.tie.mentor.v8.after.other](phrases.md#deck-tie-mentor-v8-after-other) |  | v51 |
+| [deck.tie.mentor.v9.a](phrases.md#deck-tie-mentor-v9-a) |  | v51 |
+| [deck.tie.mentor.v9.a.ask](phrases.md#deck-tie-mentor-v9-a-ask) |  | v51 |
+| [deck.tie.mentor.v9.a.back](phrases.md#deck-tie-mentor-v9-a-back) |  | v51 |
+| [deck.tie.mentor.v9.a.memory](phrases.md#deck-tie-mentor-v9-a-memory) |  | v51 |
+| [deck.tie.mentor.v9.a.other](phrases.md#deck-tie-mentor-v9-a-other) |  | v51 |
+| [deck.tie.mentor.v9.after.back](phrases.md#deck-tie-mentor-v9-after-back) |  | v51 |
+| [deck.tie.mentor.v9.after.memory](phrases.md#deck-tie-mentor-v9-after-memory) |  | v51 |
+| [deck.tie.mentor.v9.after.other](phrases.md#deck-tie-mentor-v9-after-other) |  | v51 |
+| [deck.tie.partners.a](phrases.md#deck-tie-partners-a) |  | v51 |
+| [deck.tie.partners.a.ask](phrases.md#deck-tie-partners-a-ask) |  | v51 |
+| [deck.tie.partners.a.back](phrases.md#deck-tie-partners-a-back) |  | v51 |
+| [deck.tie.partners.a.books](phrases.md#deck-tie-partners-a-books) |  | v51 |
+| [deck.tie.partners.a.books.fail](phrases.md#deck-tie-partners-a-books-fail) |  | v51 |
+| [deck.tie.partners.a.other](phrases.md#deck-tie-partners-a-other) |  | v51 |
+| [deck.tie.partners.after.back](phrases.md#deck-tie-partners-after-back) |  | v51 |
+| [deck.tie.partners.after.books](phrases.md#deck-tie-partners-after-books) |  | v51 |
+| [deck.tie.partners.after.books.fail](phrases.md#deck-tie-partners-after-books-fail) |  | v51 |
+| [deck.tie.partners.after.other](phrases.md#deck-tie-partners-after-other) |  | v51 |
+| [deck.tie.partners.v10.a](phrases.md#deck-tie-partners-v10-a) |  | v51 |
+| [deck.tie.partners.v10.a.ask](phrases.md#deck-tie-partners-v10-a-ask) |  | v51 |
+| [deck.tie.partners.v10.a.back](phrases.md#deck-tie-partners-v10-a-back) |  | v51 |
+| [deck.tie.partners.v10.a.counsel](phrases.md#deck-tie-partners-v10-a-counsel) |  | v51 |
+| [deck.tie.partners.v10.a.other](phrases.md#deck-tie-partners-v10-a-other) |  | v51 |
+| [deck.tie.partners.v10.after.back](phrases.md#deck-tie-partners-v10-after-back) |  | v51 |
+| [deck.tie.partners.v10.after.counsel](phrases.md#deck-tie-partners-v10-after-counsel) |  | v51 |
+| [deck.tie.partners.v10.after.other](phrases.md#deck-tie-partners-v10-after-other) |  | v51 |
+| [deck.tie.partners.v2.a](phrases.md#deck-tie-partners-v2-a) |  | v51 |
+| [deck.tie.partners.v2.a.ask](phrases.md#deck-tie-partners-v2-a-ask) |  | v51 |
+| [deck.tie.partners.v2.a.back](phrases.md#deck-tie-partners-v2-a-back) |  | v51 |
+| [deck.tie.partners.v2.a.other](phrases.md#deck-tie-partners-v2-a-other) |  | v51 |
+| [deck.tie.partners.v2.a.stock](phrases.md#deck-tie-partners-v2-a-stock) |  | v51 |
+| [deck.tie.partners.v2.after.back](phrases.md#deck-tie-partners-v2-after-back) |  | v51 |
+| [deck.tie.partners.v2.after.other](phrases.md#deck-tie-partners-v2-after-other) |  | v51 |
+| [deck.tie.partners.v2.after.stock](phrases.md#deck-tie-partners-v2-after-stock) |  | v51 |
+| [deck.tie.partners.v3.a](phrases.md#deck-tie-partners-v3-a) |  | v51 |
+| [deck.tie.partners.v3.a.ask](phrases.md#deck-tie-partners-v3-a-ask) |  | v51 |
+| [deck.tie.partners.v3.a.back](phrases.md#deck-tie-partners-v3-a-back) |  | v51 |
+| [deck.tie.partners.v3.a.other](phrases.md#deck-tie-partners-v3-a-other) |  | v51 |
+| [deck.tie.partners.v3.a.shift](phrases.md#deck-tie-partners-v3-a-shift) |  | v51 |
+| [deck.tie.partners.v3.after.back](phrases.md#deck-tie-partners-v3-after-back) |  | v51 |
+| [deck.tie.partners.v3.after.other](phrases.md#deck-tie-partners-v3-after-other) |  | v51 |
+| [deck.tie.partners.v3.after.shift](phrases.md#deck-tie-partners-v3-after-shift) |  | v51 |
+| [deck.tie.partners.v4.a](phrases.md#deck-tie-partners-v4-a) |  | v51 |
+| [deck.tie.partners.v4.a.ask](phrases.md#deck-tie-partners-v4-a-ask) |  | v51 |
+| [deck.tie.partners.v4.a.back](phrases.md#deck-tie-partners-v4-a-back) |  | v51 |
+| [deck.tie.partners.v4.a.other](phrases.md#deck-tie-partners-v4-a-other) |  | v51 |
+| [deck.tie.partners.v4.a.split](phrases.md#deck-tie-partners-v4-a-split) |  | v51 |
+| [deck.tie.partners.v4.a.split.fail](phrases.md#deck-tie-partners-v4-a-split-fail) |  | v51 |
+| [deck.tie.partners.v4.after.back](phrases.md#deck-tie-partners-v4-after-back) |  | v51 |
+| [deck.tie.partners.v4.after.other](phrases.md#deck-tie-partners-v4-after-other) |  | v51 |
+| [deck.tie.partners.v4.after.split](phrases.md#deck-tie-partners-v4-after-split) |  | v51 |
+| [deck.tie.partners.v4.after.split.fail](phrases.md#deck-tie-partners-v4-after-split-fail) |  | v51 |
+| [deck.tie.partners.v5.a](phrases.md#deck-tie-partners-v5-a) |  | v51 |
+| [deck.tie.partners.v5.a.aside](phrases.md#deck-tie-partners-v5-a-aside) |  | v51 |
+| [deck.tie.partners.v5.a.ask](phrases.md#deck-tie-partners-v5-a-ask) |  | v51 |
+| [deck.tie.partners.v5.a.back](phrases.md#deck-tie-partners-v5-a-back) |  | v51 |
+| [deck.tie.partners.v5.a.other](phrases.md#deck-tie-partners-v5-a-other) |  | v51 |
+| [deck.tie.partners.v5.after.aside](phrases.md#deck-tie-partners-v5-after-aside) |  | v51 |
+| [deck.tie.partners.v5.after.back](phrases.md#deck-tie-partners-v5-after-back) |  | v51 |
+| [deck.tie.partners.v5.after.other](phrases.md#deck-tie-partners-v5-after-other) |  | v51 |
+| [deck.tie.partners.v6.a](phrases.md#deck-tie-partners-v6-a) |  | v51 |
+| [deck.tie.partners.v6.a.ask](phrases.md#deck-tie-partners-v6-a-ask) |  | v51 |
+| [deck.tie.partners.v6.a.back](phrases.md#deck-tie-partners-v6-a-back) |  | v51 |
+| [deck.tie.partners.v6.a.buyout](phrases.md#deck-tie-partners-v6-a-buyout) |  | v51 |
+| [deck.tie.partners.v6.a.other](phrases.md#deck-tie-partners-v6-a-other) |  | v51 |
+| [deck.tie.partners.v6.after.back](phrases.md#deck-tie-partners-v6-after-back) |  | v51 |
+| [deck.tie.partners.v6.after.buyout](phrases.md#deck-tie-partners-v6-after-buyout) |  | v51 |
+| [deck.tie.partners.v6.after.other](phrases.md#deck-tie-partners-v6-after-other) |  | v51 |
+| [deck.tie.partners.v7.a](phrases.md#deck-tie-partners-v7-a) |  | v51 |
+| [deck.tie.partners.v7.a.ask](phrases.md#deck-tie-partners-v7-a-ask) |  | v51 |
+| [deck.tie.partners.v7.a.back](phrases.md#deck-tie-partners-v7-a-back) |  | v51 |
+| [deck.tie.partners.v7.a.ledger](phrases.md#deck-tie-partners-v7-a-ledger) |  | v51 |
+| [deck.tie.partners.v7.a.other](phrases.md#deck-tie-partners-v7-a-other) |  | v51 |
+| [deck.tie.partners.v7.after.back](phrases.md#deck-tie-partners-v7-after-back) |  | v51 |
+| [deck.tie.partners.v7.after.ledger](phrases.md#deck-tie-partners-v7-after-ledger) |  | v51 |
+| [deck.tie.partners.v7.after.other](phrases.md#deck-tie-partners-v7-after-other) |  | v51 |
+| [deck.tie.partners.v8.a](phrases.md#deck-tie-partners-v8-a) |  | v51 |
+| [deck.tie.partners.v8.a.ask](phrases.md#deck-tie-partners-v8-a-ask) |  | v51 |
+| [deck.tie.partners.v8.a.back](phrases.md#deck-tie-partners-v8-a-back) |  | v51 |
+| [deck.tie.partners.v8.a.other](phrases.md#deck-tie-partners-v8-a-other) |  | v51 |
+| [deck.tie.partners.v8.a.sign](phrases.md#deck-tie-partners-v8-a-sign) |  | v51 |
+| [deck.tie.partners.v8.a.sign.fail](phrases.md#deck-tie-partners-v8-a-sign-fail) |  | v51 |
+| [deck.tie.partners.v8.after.back](phrases.md#deck-tie-partners-v8-after-back) |  | v51 |
+| [deck.tie.partners.v8.after.other](phrases.md#deck-tie-partners-v8-after-other) |  | v51 |
+| [deck.tie.partners.v8.after.sign](phrases.md#deck-tie-partners-v8-after-sign) |  | v51 |
+| [deck.tie.partners.v8.after.sign.fail](phrases.md#deck-tie-partners-v8-after-sign-fail) |  | v51 |
+| [deck.tie.partners.v9.a](phrases.md#deck-tie-partners-v9-a) |  | v51 |
+| [deck.tie.partners.v9.a.ask](phrases.md#deck-tie-partners-v9-a-ask) |  | v51 |
+| [deck.tie.partners.v9.a.back](phrases.md#deck-tie-partners-v9-a-back) |  | v51 |
+| [deck.tie.partners.v9.a.cart](phrases.md#deck-tie-partners-v9-a-cart) |  | v51 |
+| [deck.tie.partners.v9.a.other](phrases.md#deck-tie-partners-v9-a-other) |  | v51 |
+| [deck.tie.partners.v9.after.back](phrases.md#deck-tie-partners-v9-after-back) |  | v51 |
+| [deck.tie.partners.v9.after.cart](phrases.md#deck-tie-partners-v9-after-cart) |  | v51 |
+| [deck.tie.partners.v9.after.other](phrases.md#deck-tie-partners-v9-after-other) |  | v51 |
 | [deck.tie.rival.a](phrases.md#deck-tie-rival-a) |  | v51 |
 | [deck.tie.rival.a.ask](phrases.md#deck-tie-rival-a-ask) |  | v51 |
 | [deck.tie.rival.a.back](phrases.md#deck-tie-rival-a-back) |  | v51 |
@@ -1953,6 +2810,342 @@ Kind `phrases`: 2916 entries. [All kinds](README.md).
 | [deck.tie.rival.a.peace](phrases.md#deck-tie-rival-a-peace) |  | v51 |
 | [deck.tie.rival.a.peace.fail](phrases.md#deck-tie-rival-a-peace-fail) |  | v51 |
 | [deck.tie.rival.after.peace](phrases.md#deck-tie-rival-after-peace) |  | v51 |
+| [deck.tie.rival.v10.a](phrases.md#deck-tie-rival-v10-a) |  | v51 |
+| [deck.tie.rival.v10.a.aside](phrases.md#deck-tie-rival-v10-a-aside) |  | v51 |
+| [deck.tie.rival.v10.a.ask](phrases.md#deck-tie-rival-v10-a-ask) |  | v51 |
+| [deck.tie.rival.v10.a.back](phrases.md#deck-tie-rival-v10-a-back) |  | v51 |
+| [deck.tie.rival.v10.a.other](phrases.md#deck-tie-rival-v10-a-other) |  | v51 |
+| [deck.tie.rival.v10.after.aside](phrases.md#deck-tie-rival-v10-after-aside) |  | v51 |
+| [deck.tie.rival.v10.after.back](phrases.md#deck-tie-rival-v10-after-back) |  | v51 |
+| [deck.tie.rival.v10.after.other](phrases.md#deck-tie-rival-v10-after-other) |  | v51 |
+| [deck.tie.rival.v2.a](phrases.md#deck-tie-rival-v2-a) |  | v51 |
+| [deck.tie.rival.v2.a.ask](phrases.md#deck-tie-rival-v2-a-ask) |  | v51 |
+| [deck.tie.rival.v2.a.back](phrases.md#deck-tie-rival-v2-a-back) |  | v51 |
+| [deck.tie.rival.v2.a.other](phrases.md#deck-tie-rival-v2-a-other) |  | v51 |
+| [deck.tie.rival.v2.a.share](phrases.md#deck-tie-rival-v2-a-share) |  | v51 |
+| [deck.tie.rival.v2.a.share.fail](phrases.md#deck-tie-rival-v2-a-share-fail) |  | v51 |
+| [deck.tie.rival.v2.after.back](phrases.md#deck-tie-rival-v2-after-back) |  | v51 |
+| [deck.tie.rival.v2.after.other](phrases.md#deck-tie-rival-v2-after-other) |  | v51 |
+| [deck.tie.rival.v2.after.share](phrases.md#deck-tie-rival-v2-after-share) |  | v51 |
+| [deck.tie.rival.v2.after.share.fail](phrases.md#deck-tie-rival-v2-after-share-fail) |  | v51 |
+| [deck.tie.rival.v3.a](phrases.md#deck-tie-rival-v3-a) |  | v51 |
+| [deck.tie.rival.v3.a.ask](phrases.md#deck-tie-rival-v3-a-ask) |  | v51 |
+| [deck.tie.rival.v3.a.back](phrases.md#deck-tie-rival-v3-a-back) |  | v51 |
+| [deck.tie.rival.v3.a.other](phrases.md#deck-tie-rival-v3-a-other) |  | v51 |
+| [deck.tie.rival.v3.a.race](phrases.md#deck-tie-rival-v3-a-race) |  | v51 |
+| [deck.tie.rival.v3.after.back](phrases.md#deck-tie-rival-v3-after-back) |  | v51 |
+| [deck.tie.rival.v3.after.other](phrases.md#deck-tie-rival-v3-after-other) |  | v51 |
+| [deck.tie.rival.v3.after.race](phrases.md#deck-tie-rival-v3-after-race) |  | v51 |
+| [deck.tie.rival.v4.a](phrases.md#deck-tie-rival-v4-a) |  | v51 |
+| [deck.tie.rival.v4.a.ask](phrases.md#deck-tie-rival-v4-a-ask) |  | v51 |
+| [deck.tie.rival.v4.a.back](phrases.md#deck-tie-rival-v4-a-back) |  | v51 |
+| [deck.tie.rival.v4.a.other](phrases.md#deck-tie-rival-v4-a-other) |  | v51 |
+| [deck.tie.rival.v4.a.toast](phrases.md#deck-tie-rival-v4-a-toast) |  | v51 |
+| [deck.tie.rival.v4.after.back](phrases.md#deck-tie-rival-v4-after-back) |  | v51 |
+| [deck.tie.rival.v4.after.other](phrases.md#deck-tie-rival-v4-after-other) |  | v51 |
+| [deck.tie.rival.v4.after.toast](phrases.md#deck-tie-rival-v4-after-toast) |  | v51 |
+| [deck.tie.rival.v5.a](phrases.md#deck-tie-rival-v5-a) |  | v51 |
+| [deck.tie.rival.v5.a.ask](phrases.md#deck-tie-rival-v5-a-ask) |  | v51 |
+| [deck.tie.rival.v5.a.back](phrases.md#deck-tie-rival-v5-a-back) |  | v51 |
+| [deck.tie.rival.v5.a.other](phrases.md#deck-tie-rival-v5-a-other) |  | v51 |
+| [deck.tie.rival.v5.a.umpire](phrases.md#deck-tie-rival-v5-a-umpire) |  | v51 |
+| [deck.tie.rival.v5.a.umpire.fail](phrases.md#deck-tie-rival-v5-a-umpire-fail) |  | v51 |
+| [deck.tie.rival.v5.after.back](phrases.md#deck-tie-rival-v5-after-back) |  | v51 |
+| [deck.tie.rival.v5.after.other](phrases.md#deck-tie-rival-v5-after-other) |  | v51 |
+| [deck.tie.rival.v5.after.umpire](phrases.md#deck-tie-rival-v5-after-umpire) |  | v51 |
+| [deck.tie.rival.v5.after.umpire.fail](phrases.md#deck-tie-rival-v5-after-umpire-fail) |  | v51 |
+| [deck.tie.rival.v6.a](phrases.md#deck-tie-rival-v6-a) |  | v51 |
+| [deck.tie.rival.v6.a.ask](phrases.md#deck-tie-rival-v6-a-ask) |  | v51 |
+| [deck.tie.rival.v6.a.back](phrases.md#deck-tie-rival-v6-a-back) |  | v51 |
+| [deck.tie.rival.v6.a.other](phrases.md#deck-tie-rival-v6-a-other) |  | v51 |
+| [deck.tie.rival.v6.a.yield](phrases.md#deck-tie-rival-v6-a-yield) |  | v51 |
+| [deck.tie.rival.v6.after.back](phrases.md#deck-tie-rival-v6-after-back) |  | v51 |
+| [deck.tie.rival.v6.after.other](phrases.md#deck-tie-rival-v6-after-other) |  | v51 |
+| [deck.tie.rival.v6.after.yield](phrases.md#deck-tie-rival-v6-after-yield) |  | v51 |
+| [deck.tie.rival.v7.a](phrases.md#deck-tie-rival-v7-a) |  | v51 |
+| [deck.tie.rival.v7.a.ask](phrases.md#deck-tie-rival-v7-a-ask) |  | v51 |
+| [deck.tie.rival.v7.a.back](phrases.md#deck-tie-rival-v7-a-back) |  | v51 |
+| [deck.tie.rival.v7.a.other](phrases.md#deck-tie-rival-v7-a-other) |  | v51 |
+| [deck.tie.rival.v7.a.vote](phrases.md#deck-tie-rival-v7-a-vote) |  | v51 |
+| [deck.tie.rival.v7.a.vote.fail](phrases.md#deck-tie-rival-v7-a-vote-fail) |  | v51 |
+| [deck.tie.rival.v7.after.back](phrases.md#deck-tie-rival-v7-after-back) |  | v51 |
+| [deck.tie.rival.v7.after.other](phrases.md#deck-tie-rival-v7-after-other) |  | v51 |
+| [deck.tie.rival.v7.after.vote](phrases.md#deck-tie-rival-v7-after-vote) |  | v51 |
+| [deck.tie.rival.v7.after.vote.fail](phrases.md#deck-tie-rival-v7-after-vote-fail) |  | v51 |
+| [deck.tie.rival.v8.a](phrases.md#deck-tie-rival-v8-a) |  | v51 |
+| [deck.tie.rival.v8.a.ask](phrases.md#deck-tie-rival-v8-a-ask) |  | v51 |
+| [deck.tie.rival.v8.a.back](phrases.md#deck-tie-rival-v8-a-back) |  | v51 |
+| [deck.tie.rival.v8.a.joint](phrases.md#deck-tie-rival-v8-a-joint) |  | v51 |
+| [deck.tie.rival.v8.a.other](phrases.md#deck-tie-rival-v8-a-other) |  | v51 |
+| [deck.tie.rival.v8.after.back](phrases.md#deck-tie-rival-v8-after-back) |  | v51 |
+| [deck.tie.rival.v8.after.joint](phrases.md#deck-tie-rival-v8-after-joint) |  | v51 |
+| [deck.tie.rival.v8.after.other](phrases.md#deck-tie-rival-v8-after-other) |  | v51 |
+| [deck.tie.rival.v9.a](phrases.md#deck-tie-rival-v9-a) |  | v51 |
+| [deck.tie.rival.v9.a.ask](phrases.md#deck-tie-rival-v9-a-ask) |  | v51 |
+| [deck.tie.rival.v9.a.back](phrases.md#deck-tie-rival-v9-a-back) |  | v51 |
+| [deck.tie.rival.v9.a.feast](phrases.md#deck-tie-rival-v9-a-feast) |  | v51 |
+| [deck.tie.rival.v9.a.other](phrases.md#deck-tie-rival-v9-a-other) |  | v51 |
+| [deck.tie.rival.v9.after.back](phrases.md#deck-tie-rival-v9-after-back) |  | v51 |
+| [deck.tie.rival.v9.after.feast](phrases.md#deck-tie-rival-v9-after-feast) |  | v51 |
+| [deck.tie.rival.v9.after.other](phrases.md#deck-tie-rival-v9-after-other) |  | v51 |
+| [deck.tie.secret.a](phrases.md#deck-tie-secret-a) |  | v51 |
+| [deck.tie.secret.a.ask](phrases.md#deck-tie-secret-a-ask) |  | v51 |
+| [deck.tie.secret.a.back](phrases.md#deck-tie-secret-a-back) |  | v51 |
+| [deck.tie.secret.a.keep](phrases.md#deck-tie-secret-a-keep) |  | v51 |
+| [deck.tie.secret.a.other](phrases.md#deck-tie-secret-a-other) |  | v51 |
+| [deck.tie.secret.after.back](phrases.md#deck-tie-secret-after-back) |  | v51 |
+| [deck.tie.secret.after.keep](phrases.md#deck-tie-secret-after-keep) |  | v51 |
+| [deck.tie.secret.after.other](phrases.md#deck-tie-secret-after-other) |  | v51 |
+| [deck.tie.secret.v10.a](phrases.md#deck-tie-secret-v10-a) |  | v51 |
+| [deck.tie.secret.v10.a.ask](phrases.md#deck-tie-secret-v10-a-ask) |  | v51 |
+| [deck.tie.secret.v10.a.back](phrases.md#deck-tie-secret-v10-a-back) |  | v51 |
+| [deck.tie.secret.v10.a.other](phrases.md#deck-tie-secret-v10-a-other) |  | v51 |
+| [deck.tie.secret.v10.a.swear](phrases.md#deck-tie-secret-v10-a-swear) |  | v51 |
+| [deck.tie.secret.v10.a.swear.fail](phrases.md#deck-tie-secret-v10-a-swear-fail) |  | v51 |
+| [deck.tie.secret.v10.after.back](phrases.md#deck-tie-secret-v10-after-back) |  | v51 |
+| [deck.tie.secret.v10.after.other](phrases.md#deck-tie-secret-v10-after-other) |  | v51 |
+| [deck.tie.secret.v10.after.swear](phrases.md#deck-tie-secret-v10-after-swear) |  | v51 |
+| [deck.tie.secret.v10.after.swear.fail](phrases.md#deck-tie-secret-v10-after-swear-fail) |  | v51 |
+| [deck.tie.secret.v2.a](phrases.md#deck-tie-secret-v2-a) |  | v51 |
+| [deck.tie.secret.v2.a.ask](phrases.md#deck-tie-secret-v2-a-ask) |  | v51 |
+| [deck.tie.secret.v2.a.back](phrases.md#deck-tie-secret-v2-a-back) |  | v51 |
+| [deck.tie.secret.v2.a.hush](phrases.md#deck-tie-secret-v2-a-hush) |  | v51 |
+| [deck.tie.secret.v2.a.other](phrases.md#deck-tie-secret-v2-a-other) |  | v51 |
+| [deck.tie.secret.v2.after.back](phrases.md#deck-tie-secret-v2-after-back) |  | v51 |
+| [deck.tie.secret.v2.after.hush](phrases.md#deck-tie-secret-v2-after-hush) |  | v51 |
+| [deck.tie.secret.v2.after.other](phrases.md#deck-tie-secret-v2-after-other) |  | v51 |
+| [deck.tie.secret.v3.a](phrases.md#deck-tie-secret-v3-a) |  | v51 |
+| [deck.tie.secret.v3.a.ask](phrases.md#deck-tie-secret-v3-a-ask) |  | v51 |
+| [deck.tie.secret.v3.a.back](phrases.md#deck-tie-secret-v3-a-back) |  | v51 |
+| [deck.tie.secret.v3.a.confess](phrases.md#deck-tie-secret-v3-a-confess) |  | v51 |
+| [deck.tie.secret.v3.a.confess.fail](phrases.md#deck-tie-secret-v3-a-confess-fail) |  | v51 |
+| [deck.tie.secret.v3.a.other](phrases.md#deck-tie-secret-v3-a-other) |  | v51 |
+| [deck.tie.secret.v3.after.back](phrases.md#deck-tie-secret-v3-after-back) |  | v51 |
+| [deck.tie.secret.v3.after.confess](phrases.md#deck-tie-secret-v3-after-confess) |  | v51 |
+| [deck.tie.secret.v3.after.confess.fail](phrases.md#deck-tie-secret-v3-after-confess-fail) |  | v51 |
+| [deck.tie.secret.v3.after.other](phrases.md#deck-tie-secret-v3-after-other) |  | v51 |
+| [deck.tie.secret.v4.a](phrases.md#deck-tie-secret-v4-a) |  | v51 |
+| [deck.tie.secret.v4.a.ask](phrases.md#deck-tie-secret-v4-a-ask) |  | v51 |
+| [deck.tie.secret.v4.a.back](phrases.md#deck-tie-secret-v4-a-back) |  | v51 |
+| [deck.tie.secret.v4.a.other](phrases.md#deck-tie-secret-v4-a-other) |  | v51 |
+| [deck.tie.secret.v4.a.warn](phrases.md#deck-tie-secret-v4-a-warn) |  | v51 |
+| [deck.tie.secret.v4.after.back](phrases.md#deck-tie-secret-v4-after-back) |  | v51 |
+| [deck.tie.secret.v4.after.other](phrases.md#deck-tie-secret-v4-after-other) |  | v51 |
+| [deck.tie.secret.v4.after.warn](phrases.md#deck-tie-secret-v4-after-warn) |  | v51 |
+| [deck.tie.secret.v5.a](phrases.md#deck-tie-secret-v5-a) |  | v51 |
+| [deck.tie.secret.v5.a.aside](phrases.md#deck-tie-secret-v5-a-aside) |  | v51 |
+| [deck.tie.secret.v5.a.ask](phrases.md#deck-tie-secret-v5-a-ask) |  | v51 |
+| [deck.tie.secret.v5.a.back](phrases.md#deck-tie-secret-v5-a-back) |  | v51 |
+| [deck.tie.secret.v5.a.other](phrases.md#deck-tie-secret-v5-a-other) |  | v51 |
+| [deck.tie.secret.v5.after.aside](phrases.md#deck-tie-secret-v5-after-aside) |  | v51 |
+| [deck.tie.secret.v5.after.back](phrases.md#deck-tie-secret-v5-after-back) |  | v51 |
+| [deck.tie.secret.v5.after.other](phrases.md#deck-tie-secret-v5-after-other) |  | v51 |
+| [deck.tie.secret.v6.a](phrases.md#deck-tie-secret-v6-a) |  | v51 |
+| [deck.tie.secret.v6.a.ask](phrases.md#deck-tie-secret-v6-a-ask) |  | v51 |
+| [deck.tie.secret.v6.a.back](phrases.md#deck-tie-secret-v6-a-back) |  | v51 |
+| [deck.tie.secret.v6.a.bury](phrases.md#deck-tie-secret-v6-a-bury) |  | v51 |
+| [deck.tie.secret.v6.a.other](phrases.md#deck-tie-secret-v6-a-other) |  | v51 |
+| [deck.tie.secret.v6.after.back](phrases.md#deck-tie-secret-v6-after-back) |  | v51 |
+| [deck.tie.secret.v6.after.bury](phrases.md#deck-tie-secret-v6-after-bury) |  | v51 |
+| [deck.tie.secret.v6.after.other](phrases.md#deck-tie-secret-v6-after-other) |  | v51 |
+| [deck.tie.secret.v7.a](phrases.md#deck-tie-secret-v7-a) |  | v51 |
+| [deck.tie.secret.v7.a.ask](phrases.md#deck-tie-secret-v7-a-ask) |  | v51 |
+| [deck.tie.secret.v7.a.back](phrases.md#deck-tie-secret-v7-a-back) |  | v51 |
+| [deck.tie.secret.v7.a.other](phrases.md#deck-tie-secret-v7-a-other) |  | v51 |
+| [deck.tie.secret.v7.a.truth](phrases.md#deck-tie-secret-v7-a-truth) |  | v51 |
+| [deck.tie.secret.v7.a.truth.fail](phrases.md#deck-tie-secret-v7-a-truth-fail) |  | v51 |
+| [deck.tie.secret.v7.after.back](phrases.md#deck-tie-secret-v7-after-back) |  | v51 |
+| [deck.tie.secret.v7.after.other](phrases.md#deck-tie-secret-v7-after-other) |  | v51 |
+| [deck.tie.secret.v7.after.truth](phrases.md#deck-tie-secret-v7-after-truth) |  | v51 |
+| [deck.tie.secret.v7.after.truth.fail](phrases.md#deck-tie-secret-v7-after-truth-fail) |  | v51 |
+| [deck.tie.secret.v8.a](phrases.md#deck-tie-secret-v8-a) |  | v51 |
+| [deck.tie.secret.v8.a.ask](phrases.md#deck-tie-secret-v8-a-ask) |  | v51 |
+| [deck.tie.secret.v8.a.back](phrases.md#deck-tie-secret-v8-a-back) |  | v51 |
+| [deck.tie.secret.v8.a.other](phrases.md#deck-tie-secret-v8-a-other) |  | v51 |
+| [deck.tie.secret.v8.a.silence](phrases.md#deck-tie-secret-v8-a-silence) |  | v51 |
+| [deck.tie.secret.v8.after.back](phrases.md#deck-tie-secret-v8-after-back) |  | v51 |
+| [deck.tie.secret.v8.after.other](phrases.md#deck-tie-secret-v8-after-other) |  | v51 |
+| [deck.tie.secret.v8.after.silence](phrases.md#deck-tie-secret-v8-after-silence) |  | v51 |
+| [deck.tie.secret.v9.a](phrases.md#deck-tie-secret-v9-a) |  | v51 |
+| [deck.tie.secret.v9.a.ask](phrases.md#deck-tie-secret-v9-a-ask) |  | v51 |
+| [deck.tie.secret.v9.a.back](phrases.md#deck-tie-secret-v9-a-back) |  | v51 |
+| [deck.tie.secret.v9.a.hint](phrases.md#deck-tie-secret-v9-a-hint) |  | v51 |
+| [deck.tie.secret.v9.a.other](phrases.md#deck-tie-secret-v9-a-other) |  | v51 |
+| [deck.tie.secret.v9.after.back](phrases.md#deck-tie-secret-v9-after-back) |  | v51 |
+| [deck.tie.secret.v9.after.hint](phrases.md#deck-tie-secret-v9-after-hint) |  | v51 |
+| [deck.tie.secret.v9.after.other](phrases.md#deck-tie-secret-v9-after-other) |  | v51 |
+| [deck.tie.slight.a](phrases.md#deck-tie-slight-a) |  | v51 |
+| [deck.tie.slight.a.apology](phrases.md#deck-tie-slight-a-apology) |  | v51 |
+| [deck.tie.slight.a.apology.fail](phrases.md#deck-tie-slight-a-apology-fail) |  | v51 |
+| [deck.tie.slight.a.ask](phrases.md#deck-tie-slight-a-ask) |  | v51 |
+| [deck.tie.slight.a.back](phrases.md#deck-tie-slight-a-back) |  | v51 |
+| [deck.tie.slight.a.other](phrases.md#deck-tie-slight-a-other) |  | v51 |
+| [deck.tie.slight.after.apology](phrases.md#deck-tie-slight-after-apology) |  | v51 |
+| [deck.tie.slight.after.apology.fail](phrases.md#deck-tie-slight-after-apology-fail) |  | v51 |
+| [deck.tie.slight.after.back](phrases.md#deck-tie-slight-after-back) |  | v51 |
+| [deck.tie.slight.after.other](phrases.md#deck-tie-slight-after-other) |  | v51 |
+| [deck.tie.slight.v10.a](phrases.md#deck-tie-slight-v10-a) |  | v51 |
+| [deck.tie.slight.v10.a.ask](phrases.md#deck-tie-slight-v10-a-ask) |  | v51 |
+| [deck.tie.slight.v10.a.back](phrases.md#deck-tie-slight-v10-a-back) |  | v51 |
+| [deck.tie.slight.v10.a.forget](phrases.md#deck-tie-slight-v10-a-forget) |  | v51 |
+| [deck.tie.slight.v10.a.forget.fail](phrases.md#deck-tie-slight-v10-a-forget-fail) |  | v51 |
+| [deck.tie.slight.v10.a.other](phrases.md#deck-tie-slight-v10-a-other) |  | v51 |
+| [deck.tie.slight.v10.after.back](phrases.md#deck-tie-slight-v10-after-back) |  | v51 |
+| [deck.tie.slight.v10.after.forget](phrases.md#deck-tie-slight-v10-after-forget) |  | v51 |
+| [deck.tie.slight.v10.after.forget.fail](phrases.md#deck-tie-slight-v10-after-forget-fail) |  | v51 |
+| [deck.tie.slight.v10.after.other](phrases.md#deck-tie-slight-v10-after-other) |  | v51 |
+| [deck.tie.slight.v2.a](phrases.md#deck-tie-slight-v2-a) |  | v51 |
+| [deck.tie.slight.v2.a.ask](phrases.md#deck-tie-slight-v2-a-ask) |  | v51 |
+| [deck.tie.slight.v2.a.back](phrases.md#deck-tie-slight-v2-a-back) |  | v51 |
+| [deck.tie.slight.v2.a.laugh](phrases.md#deck-tie-slight-v2-a-laugh) |  | v51 |
+| [deck.tie.slight.v2.a.other](phrases.md#deck-tie-slight-v2-a-other) |  | v51 |
+| [deck.tie.slight.v2.after.back](phrases.md#deck-tie-slight-v2-after-back) |  | v51 |
+| [deck.tie.slight.v2.after.laugh](phrases.md#deck-tie-slight-v2-after-laugh) |  | v51 |
+| [deck.tie.slight.v2.after.other](phrases.md#deck-tie-slight-v2-after-other) |  | v51 |
+| [deck.tie.slight.v3.a](phrases.md#deck-tie-slight-v3-a) |  | v51 |
+| [deck.tie.slight.v3.a.amends](phrases.md#deck-tie-slight-v3-a-amends) |  | v51 |
+| [deck.tie.slight.v3.a.ask](phrases.md#deck-tie-slight-v3-a-ask) |  | v51 |
+| [deck.tie.slight.v3.a.back](phrases.md#deck-tie-slight-v3-a-back) |  | v51 |
+| [deck.tie.slight.v3.a.other](phrases.md#deck-tie-slight-v3-a-other) |  | v51 |
+| [deck.tie.slight.v3.after.amends](phrases.md#deck-tie-slight-v3-after-amends) |  | v51 |
+| [deck.tie.slight.v3.after.back](phrases.md#deck-tie-slight-v3-after-back) |  | v51 |
+| [deck.tie.slight.v3.after.other](phrases.md#deck-tie-slight-v3-after-other) |  | v51 |
+| [deck.tie.slight.v4.a](phrases.md#deck-tie-slight-v4-a) |  | v51 |
+| [deck.tie.slight.v4.a.aside](phrases.md#deck-tie-slight-v4-a-aside) |  | v51 |
+| [deck.tie.slight.v4.a.ask](phrases.md#deck-tie-slight-v4-a-ask) |  | v51 |
+| [deck.tie.slight.v4.a.back](phrases.md#deck-tie-slight-v4-a-back) |  | v51 |
+| [deck.tie.slight.v4.a.other](phrases.md#deck-tie-slight-v4-a-other) |  | v51 |
+| [deck.tie.slight.v4.after.aside](phrases.md#deck-tie-slight-v4-after-aside) |  | v51 |
+| [deck.tie.slight.v4.after.back](phrases.md#deck-tie-slight-v4-after-back) |  | v51 |
+| [deck.tie.slight.v4.after.other](phrases.md#deck-tie-slight-v4-after-other) |  | v51 |
+| [deck.tie.slight.v5.a](phrases.md#deck-tie-slight-v5-a) |  | v51 |
+| [deck.tie.slight.v5.a.ask](phrases.md#deck-tie-slight-v5-a-ask) |  | v51 |
+| [deck.tie.slight.v5.a.back](phrases.md#deck-tie-slight-v5-a-back) |  | v51 |
+| [deck.tie.slight.v5.a.other](phrases.md#deck-tie-slight-v5-a-other) |  | v51 |
+| [deck.tie.slight.v5.a.repair](phrases.md#deck-tie-slight-v5-a-repair) |  | v51 |
+| [deck.tie.slight.v5.after.back](phrases.md#deck-tie-slight-v5-after-back) |  | v51 |
+| [deck.tie.slight.v5.after.other](phrases.md#deck-tie-slight-v5-after-other) |  | v51 |
+| [deck.tie.slight.v5.after.repair](phrases.md#deck-tie-slight-v5-after-repair) |  | v51 |
+| [deck.tie.slight.v6.a](phrases.md#deck-tie-slight-v6-a) |  | v51 |
+| [deck.tie.slight.v6.a.ask](phrases.md#deck-tie-slight-v6-a-ask) |  | v51 |
+| [deck.tie.slight.v6.a.back](phrases.md#deck-tie-slight-v6-a-back) |  | v51 |
+| [deck.tie.slight.v6.a.other](phrases.md#deck-tie-slight-v6-a-other) |  | v51 |
+| [deck.tie.slight.v6.a.toast](phrases.md#deck-tie-slight-v6-a-toast) |  | v51 |
+| [deck.tie.slight.v6.after.back](phrases.md#deck-tie-slight-v6-after-back) |  | v51 |
+| [deck.tie.slight.v6.after.other](phrases.md#deck-tie-slight-v6-after-other) |  | v51 |
+| [deck.tie.slight.v6.after.toast](phrases.md#deck-tie-slight-v6-after-toast) |  | v51 |
+| [deck.tie.slight.v7.a](phrases.md#deck-tie-slight-v7-a) |  | v51 |
+| [deck.tie.slight.v7.a.ask](phrases.md#deck-tie-slight-v7-a-ask) |  | v51 |
+| [deck.tie.slight.v7.a.back](phrases.md#deck-tie-slight-v7-a-back) |  | v51 |
+| [deck.tie.slight.v7.a.other](phrases.md#deck-tie-slight-v7-a-other) |  | v51 |
+| [deck.tie.slight.v7.a.retell](phrases.md#deck-tie-slight-v7-a-retell) |  | v51 |
+| [deck.tie.slight.v7.after.back](phrases.md#deck-tie-slight-v7-after-back) |  | v51 |
+| [deck.tie.slight.v7.after.other](phrases.md#deck-tie-slight-v7-after-other) |  | v51 |
+| [deck.tie.slight.v7.after.retell](phrases.md#deck-tie-slight-v7-after-retell) |  | v51 |
+| [deck.tie.slight.v8.a](phrases.md#deck-tie-slight-v8-a) |  | v51 |
+| [deck.tie.slight.v8.a.ask](phrases.md#deck-tie-slight-v8-a-ask) |  | v51 |
+| [deck.tie.slight.v8.a.back](phrases.md#deck-tie-slight-v8-a-back) |  | v51 |
+| [deck.tie.slight.v8.a.meet](phrases.md#deck-tie-slight-v8-a-meet) |  | v51 |
+| [deck.tie.slight.v8.a.meet.fail](phrases.md#deck-tie-slight-v8-a-meet-fail) |  | v51 |
+| [deck.tie.slight.v8.a.other](phrases.md#deck-tie-slight-v8-a-other) |  | v51 |
+| [deck.tie.slight.v8.after.back](phrases.md#deck-tie-slight-v8-after-back) |  | v51 |
+| [deck.tie.slight.v8.after.meet](phrases.md#deck-tie-slight-v8-after-meet) |  | v51 |
+| [deck.tie.slight.v8.after.meet.fail](phrases.md#deck-tie-slight-v8-after-meet-fail) |  | v51 |
+| [deck.tie.slight.v8.after.other](phrases.md#deck-tie-slight-v8-after-other) |  | v51 |
+| [deck.tie.slight.v9.a](phrases.md#deck-tie-slight-v9-a) |  | v51 |
+| [deck.tie.slight.v9.a.ask](phrases.md#deck-tie-slight-v9-a-ask) |  | v51 |
+| [deck.tie.slight.v9.a.back](phrases.md#deck-tie-slight-v9-a-back) |  | v51 |
+| [deck.tie.slight.v9.a.favour](phrases.md#deck-tie-slight-v9-a-favour) |  | v51 |
+| [deck.tie.slight.v9.a.other](phrases.md#deck-tie-slight-v9-a-other) |  | v51 |
+| [deck.tie.slight.v9.after.back](phrases.md#deck-tie-slight-v9-after-back) |  | v51 |
+| [deck.tie.slight.v9.after.favour](phrases.md#deck-tie-slight-v9-after-favour) |  | v51 |
+| [deck.tie.slight.v9.after.other](phrases.md#deck-tie-slight-v9-after-other) |  | v51 |
+| [deck.tie.wager.a](phrases.md#deck-tie-wager-a) |  | v51 |
+| [deck.tie.wager.a.ask](phrases.md#deck-tie-wager-a-ask) |  | v51 |
+| [deck.tie.wager.a.back](phrases.md#deck-tie-wager-a-back) |  | v51 |
+| [deck.tie.wager.a.call](phrases.md#deck-tie-wager-a-call) |  | v51 |
+| [deck.tie.wager.a.call.fail](phrases.md#deck-tie-wager-a-call-fail) |  | v51 |
+| [deck.tie.wager.a.other](phrases.md#deck-tie-wager-a-other) |  | v51 |
+| [deck.tie.wager.after.back](phrases.md#deck-tie-wager-after-back) |  | v51 |
+| [deck.tie.wager.after.call](phrases.md#deck-tie-wager-after-call) |  | v51 |
+| [deck.tie.wager.after.call.fail](phrases.md#deck-tie-wager-after-call-fail) |  | v51 |
+| [deck.tie.wager.after.other](phrases.md#deck-tie-wager-after-other) |  | v51 |
+| [deck.tie.wager.v10.a](phrases.md#deck-tie-wager-v10-a) |  | v51 |
+| [deck.tie.wager.v10.a.ask](phrases.md#deck-tie-wager-v10-a-ask) |  | v51 |
+| [deck.tie.wager.v10.a.back](phrases.md#deck-tie-wager-v10-a-back) |  | v51 |
+| [deck.tie.wager.v10.a.other](phrases.md#deck-tie-wager-v10-a-other) |  | v51 |
+| [deck.tie.wager.v10.a.void](phrases.md#deck-tie-wager-v10-a-void) |  | v51 |
+| [deck.tie.wager.v10.a.void.fail](phrases.md#deck-tie-wager-v10-a-void-fail) |  | v51 |
+| [deck.tie.wager.v10.after.back](phrases.md#deck-tie-wager-v10-after-back) |  | v51 |
+| [deck.tie.wager.v10.after.other](phrases.md#deck-tie-wager-v10-after-other) |  | v51 |
+| [deck.tie.wager.v10.after.void](phrases.md#deck-tie-wager-v10-after-void) |  | v51 |
+| [deck.tie.wager.v10.after.void.fail](phrases.md#deck-tie-wager-v10-after-void-fail) |  | v51 |
+| [deck.tie.wager.v2.a](phrases.md#deck-tie-wager-v2-a) |  | v51 |
+| [deck.tie.wager.v2.a.ask](phrases.md#deck-tie-wager-v2-a-ask) |  | v51 |
+| [deck.tie.wager.v2.a.back](phrases.md#deck-tie-wager-v2-a-back) |  | v51 |
+| [deck.tie.wager.v2.a.other](phrases.md#deck-tie-wager-v2-a-other) |  | v51 |
+| [deck.tie.wager.v2.a.stake](phrases.md#deck-tie-wager-v2-a-stake) |  | v51 |
+| [deck.tie.wager.v2.after.back](phrases.md#deck-tie-wager-v2-after-back) |  | v51 |
+| [deck.tie.wager.v2.after.other](phrases.md#deck-tie-wager-v2-after-other) |  | v51 |
+| [deck.tie.wager.v2.after.stake](phrases.md#deck-tie-wager-v2-after-stake) |  | v51 |
+| [deck.tie.wager.v3.a](phrases.md#deck-tie-wager-v3-a) |  | v51 |
+| [deck.tie.wager.v3.a.ask](phrases.md#deck-tie-wager-v3-a-ask) |  | v51 |
+| [deck.tie.wager.v3.a.back](phrases.md#deck-tie-wager-v3-a-back) |  | v51 |
+| [deck.tie.wager.v3.a.other](phrases.md#deck-tie-wager-v3-a-other) |  | v51 |
+| [deck.tie.wager.v3.a.race](phrases.md#deck-tie-wager-v3-a-race) |  | v51 |
+| [deck.tie.wager.v3.after.back](phrases.md#deck-tie-wager-v3-after-back) |  | v51 |
+| [deck.tie.wager.v3.after.other](phrases.md#deck-tie-wager-v3-after-other) |  | v51 |
+| [deck.tie.wager.v3.after.race](phrases.md#deck-tie-wager-v3-after-race) |  | v51 |
+| [deck.tie.wager.v4.a](phrases.md#deck-tie-wager-v4-a) |  | v51 |
+| [deck.tie.wager.v4.a.ask](phrases.md#deck-tie-wager-v4-a-ask) |  | v51 |
+| [deck.tie.wager.v4.a.back](phrases.md#deck-tie-wager-v4-a-back) |  | v51 |
+| [deck.tie.wager.v4.a.judge](phrases.md#deck-tie-wager-v4-a-judge) |  | v51 |
+| [deck.tie.wager.v4.a.other](phrases.md#deck-tie-wager-v4-a-other) |  | v51 |
+| [deck.tie.wager.v4.after.back](phrases.md#deck-tie-wager-v4-after-back) |  | v51 |
+| [deck.tie.wager.v4.after.judge](phrases.md#deck-tie-wager-v4-after-judge) |  | v51 |
+| [deck.tie.wager.v4.after.other](phrases.md#deck-tie-wager-v4-after-other) |  | v51 |
+| [deck.tie.wager.v5.a](phrases.md#deck-tie-wager-v5-a) |  | v51 |
+| [deck.tie.wager.v5.a.aside](phrases.md#deck-tie-wager-v5-a-aside) |  | v51 |
+| [deck.tie.wager.v5.a.ask](phrases.md#deck-tie-wager-v5-a-ask) |  | v51 |
+| [deck.tie.wager.v5.a.back](phrases.md#deck-tie-wager-v5-a-back) |  | v51 |
+| [deck.tie.wager.v5.a.other](phrases.md#deck-tie-wager-v5-a-other) |  | v51 |
+| [deck.tie.wager.v5.after.aside](phrases.md#deck-tie-wager-v5-after-aside) |  | v51 |
+| [deck.tie.wager.v5.after.back](phrases.md#deck-tie-wager-v5-after-back) |  | v51 |
+| [deck.tie.wager.v5.after.other](phrases.md#deck-tie-wager-v5-after-other) |  | v51 |
+| [deck.tie.wager.v6.a](phrases.md#deck-tie-wager-v6-a) |  | v51 |
+| [deck.tie.wager.v6.a.ask](phrases.md#deck-tie-wager-v6-a-ask) |  | v51 |
+| [deck.tie.wager.v6.a.back](phrases.md#deck-tie-wager-v6-a-back) |  | v51 |
+| [deck.tie.wager.v6.a.double](phrases.md#deck-tie-wager-v6-a-double) |  | v51 |
+| [deck.tie.wager.v6.a.other](phrases.md#deck-tie-wager-v6-a-other) |  | v51 |
+| [deck.tie.wager.v6.after.back](phrases.md#deck-tie-wager-v6-after-back) |  | v51 |
+| [deck.tie.wager.v6.after.double](phrases.md#deck-tie-wager-v6-after-double) |  | v51 |
+| [deck.tie.wager.v6.after.other](phrases.md#deck-tie-wager-v6-after-other) |  | v51 |
+| [deck.tie.wager.v7.a](phrases.md#deck-tie-wager-v7-a) |  | v51 |
+| [deck.tie.wager.v7.a.ask](phrases.md#deck-tie-wager-v7-a-ask) |  | v51 |
+| [deck.tie.wager.v7.a.back](phrases.md#deck-tie-wager-v7-a-back) |  | v51 |
+| [deck.tie.wager.v7.a.other](phrases.md#deck-tie-wager-v7-a-other) |  | v51 |
+| [deck.tie.wager.v7.a.proof](phrases.md#deck-tie-wager-v7-a-proof) |  | v51 |
+| [deck.tie.wager.v7.a.proof.fail](phrases.md#deck-tie-wager-v7-a-proof-fail) |  | v51 |
+| [deck.tie.wager.v7.after.back](phrases.md#deck-tie-wager-v7-after-back) |  | v51 |
+| [deck.tie.wager.v7.after.other](phrases.md#deck-tie-wager-v7-after-other) |  | v51 |
+| [deck.tie.wager.v7.after.proof](phrases.md#deck-tie-wager-v7-after-proof) |  | v51 |
+| [deck.tie.wager.v7.after.proof.fail](phrases.md#deck-tie-wager-v7-after-proof-fail) |  | v51 |
+| [deck.tie.wager.v8.a](phrases.md#deck-tie-wager-v8-a) |  | v51 |
+| [deck.tie.wager.v8.a.ask](phrases.md#deck-tie-wager-v8-a-ask) |  | v51 |
+| [deck.tie.wager.v8.a.back](phrases.md#deck-tie-wager-v8-a-back) |  | v51 |
+| [deck.tie.wager.v8.a.other](phrases.md#deck-tie-wager-v8-a-other) |  | v51 |
+| [deck.tie.wager.v8.a.settle](phrases.md#deck-tie-wager-v8-a-settle) |  | v51 |
+| [deck.tie.wager.v8.after.back](phrases.md#deck-tie-wager-v8-after-back) |  | v51 |
+| [deck.tie.wager.v8.after.other](phrases.md#deck-tie-wager-v8-after-other) |  | v51 |
+| [deck.tie.wager.v8.after.settle](phrases.md#deck-tie-wager-v8-after-settle) |  | v51 |
+| [deck.tie.wager.v9.a](phrases.md#deck-tie-wager-v9-a) |  | v51 |
+| [deck.tie.wager.v9.a.ask](phrases.md#deck-tie-wager-v9-a-ask) |  | v51 |
+| [deck.tie.wager.v9.a.back](phrases.md#deck-tie-wager-v9-a-back) |  | v51 |
+| [deck.tie.wager.v9.a.contest](phrases.md#deck-tie-wager-v9-a-contest) |  | v51 |
+| [deck.tie.wager.v9.a.other](phrases.md#deck-tie-wager-v9-a-other) |  | v51 |
+| [deck.tie.wager.v9.after.back](phrases.md#deck-tie-wager-v9-after-back) |  | v51 |
+| [deck.tie.wager.v9.after.contest](phrases.md#deck-tie-wager-v9-after-contest) |  | v51 |
+| [deck.tie.wager.v9.after.other](phrases.md#deck-tie-wager-v9-after-other) |  | v51 |
 | [deck.visit.ask.a](phrases.md#deck-visit-ask-a) |  | v51 |
 | [deck.visit.ask.a.ask](phrases.md#deck-visit-ask-a-ask) |  | v51 |
 | [deck.visit.ask.a.decline](phrases.md#deck-visit-ask-a-decline) |  | v51 |
@@ -9494,6 +10687,78 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} owes me, and has done since last season., If you see {other}, remind them what they owe me.
 
+<a id="cast-debt-done-aside"></a>
+
+### cast.debt.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of the matter between {other} and me. We sorted it ourselves.
+
+<a id="cast-debt-done-back"></a>
+
+### cast.debt.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stood up for me when {other} pressed for the money. I have not forgotten it.
+
+<a id="cast-debt-done-barter"></a>
+
+### cast.debt.done.barter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} paid me in honey and kindling, thanks to you. Better than nothing.
+
+<a id="cast-debt-done-barter-fail"></a>
+
+### cast.debt.done.barter.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to trade it out in goods, but {other} and I could not agree on any.
+
+<a id="cast-debt-done-cover"></a>
+
+### cast.debt.done.cover
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid toward what was owed to {other}. That was kind, and {other} thinks so too.
+
+<a id="cast-debt-done-harvest"></a>
+
+### cast.debt.done.harvest
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You brought in {other}'s harvest for me. My back and I both thank you.
+
+<a id="cast-debt-done-labour"></a>
+
+### cast.debt.done.labour
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You worked off part of what I owed {other}. I owe you a day now.
+
+<a id="cast-debt-done-letter"></a>
+
+### cast.debt.done.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You wrote the note between {other} and me so kindly that I keep a copy.
+
+<a id="cast-debt-done-other"></a>
+
+### cast.debt.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You told me to pay {other} what I owed. I did, and I still feel it.
+
 <a id="cast-debt-done-out"></a>
 
 ### cast.debt.done.out
@@ -9502,6 +10767,14 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: {other} and I sorted it out ourselves in the end, no thanks to anyone.
 
+<a id="cast-debt-done-remind"></a>
+
+### cast.debt.done.remind
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A word from you, and {other} remembered. No one had to be shamed.
+
 <a id="cast-debt-done-settle"></a>
 
 ### cast.debt.done.settle
@@ -9509,6 +10782,14 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: Since you settled what was owed, {other} and I are square. I won't forget it., You paid what lay between {other} and me. We nod to each other in the street now.
+
+<a id="cast-debt-done-split"></a>
+
+### cast.debt.done.split
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You carried half of it, and {other} and I carried the rest. The fence still stands.
 
 <a id="cast-debt-done-talk"></a>
 
@@ -9526,6 +10807,22 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: Since you stepped in, {other} and I don't speak at all.
 
+<a id="cast-debt-done-terms"></a>
+
+### cast.debt.done.terms
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You set terms between {other} and me, and it is nearly all paid now.
+
+<a id="cast-debt-done-terms-fail"></a>
+
+### cast.debt.done.terms.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your terms pleased nobody. {other} and I are still at it.
+
 <a id="cast-envy-a"></a>
 
 ### cast.envy.a
@@ -9541,6 +10838,86 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} looks at my place like a hungry dog at a bone., {other} would have what's mine if they could, and I know it.
+
+<a id="cast-envy-done-aside"></a>
+
+### cast.envy.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of it when I grumbled about {other}. Fair enough.
+
+<a id="cast-envy-done-assist"></a>
+
+### cast.envy.done.assist
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You helped me set my place to rights. {other} says it looks as good as theirs.
+
+<a id="cast-envy-done-back"></a>
+
+### cast.envy.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You told me I had nothing to envy in {other}. I think of it when I feel small.
+
+<a id="cast-envy-done-credit"></a>
+
+### cast.envy.done.credit
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You made sure I got my due beside {other}. That was all I wanted.
+
+<a id="cast-envy-done-gift"></a>
+
+### cast.envy.done.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You helped me to something as fine as {other}'s. I stopped looking over the fence.
+
+<a id="cast-envy-done-laugh"></a>
+
+### cast.envy.done.laugh
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You had {other} and me laughing together. Hard to envy someone you laugh with.
+
+<a id="cast-envy-done-laugh-fail"></a>
+
+### cast.envy.done.laugh.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your joke about {other} fell flat, and I felt worse, not better.
+
+<a id="cast-envy-done-match"></a>
+
+### cast.envy.done.match
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I trade tricks now, since you put us side by side.
+
+<a id="cast-envy-done-match-fail"></a>
+
+### cast.envy.done.match.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to put {other} and me side by side. It did not take.
+
+<a id="cast-envy-done-other"></a>
+
+### cast.envy.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You said {other} was simply better. It stung, but perhaps you were right.
 
 <a id="cast-envy-done-out"></a>
 
@@ -9558,6 +10935,30 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: You had a kind word for me when {other} and I were at odds. I haven't forgotten.
 
+<a id="cast-envy-done-share"></a>
+
+### cast.envy.done.share
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} shared what they had because of a word of yours. I envy them less now.
+
+<a id="cast-envy-done-teach"></a>
+
+### cast.envy.done.teach
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sat with us while {other} taught me. I owe my better work to that day.
+
+<a id="cast-envy-done-toast"></a>
+
+### cast.envy.done.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You toasted {other} and me both. I stopped minding the ribbon after that.
+
 <a id="cast-envy-done-warn"></a>
 
 ### cast.envy.done.warn
@@ -9565,6 +10966,542 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: You took {other}'s part when we were at odds. I won't forget that either.
+
+<a id="cast-feud-a"></a>
+
+### cast.feud.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: My family and {other}'s have not spoken in three lifetimes. I could not even tell you why., You will not see me at {other}'s door. My grandparents would turn in their graves.
+
+<a id="cast-feud-b"></a>
+
+### cast.feud.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s family wronged mine long before either of us was born, or so I was always told., The feud with {other}'s family is older than the church bell. I was raised on it.
+
+<a id="cast-feud-done-aside"></a>
+
+### cast.feud.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of the business between {other}'s family and mine. Wise, I suppose.
+
+<a id="cast-feud-done-back"></a>
+
+### cast.feud.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took my family's part against {other}'s. My elders still speak well of you.
+
+<a id="cast-feud-done-elders"></a>
+
+### cast.feud.done.elders
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A word of yours to the old folk, and now they barely grumble about {other}'s family.
+
+<a id="cast-feud-done-feast"></a>
+
+### cast.feud.done.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s family and mine ate at one table because of you. It still seems strange.
+
+<a id="cast-feud-done-gift"></a>
+
+### cast.feud.done.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The gift you helped send to {other}'s house was the first in a hundred years.
+
+<a id="cast-feud-done-mend"></a>
+
+### cast.feud.done.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me talking. Our families are still stiff, but we two are not.
+
+<a id="cast-feud-done-mend-fail"></a>
+
+### cast.feud.done.mend.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to bring {other} and me round, and it went badly. Perhaps another year.
+
+<a id="cast-feud-done-other"></a>
+
+### cast.feud.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took the side of {other}'s family over mine. My people have not forgotten.
+
+<a id="cast-feud-done-stones"></a>
+
+### cast.feud.done.stones
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You set the stones back with {other} and me. We blame the frost now, not each other.
+
+<a id="cast-feud-done-tale"></a>
+
+### cast.feud.done.tale
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Now everyone tells the feud your way, and {other} and I both laugh at it.
+
+<a id="cast-feud-done-truce"></a>
+
+### cast.feud.done.truce
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your truce over the goose held. {other}'s family and mine trade plums now.
+
+<a id="cast-feud-done-truce-fail"></a>
+
+### cast.feud.done.truce.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your truce came to nothing, and the feud with {other}'s family goes on.
+
+<a id="cast-feud-done-vow"></a>
+
+### cast.feud.done.vow
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Thanks to you I buy from {other} now, and nobody has fallen down dead of it.
+
+<a id="cast-feud-done-vow-fail"></a>
+
+### cast.feud.done.vow.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to break the old vow between {other}'s family and mine. It held.
+
+<a id="cast-feud-done-wall"></a>
+
+### cast.feud.done.wall
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I rebuilt that wall with you. First thing our families ever did together.
+
+<a id="cast-fondness-a"></a>
+
+### cast.fondness.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I've always liked {other}, though I'd never know how to say so., {other} has a way of making the day brighter. Don't tell them I said that.
+
+<a id="cast-fondness-b"></a>
+
+### cast.fondness.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} goes quiet whenever I come by. I hope it's nothing I said, for I'd miss our talks., {other} always saves me a seat and never says a word about it. I've started saving one back.
+
+<a id="cast-fondness-done-aside"></a>
+
+### cast.fondness.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You left it to me to find my own way to {other}. I found it, slowly.
+
+<a id="cast-fondness-done-back"></a>
+
+### cast.fondness.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You gave me the push I needed with {other}, and I'm glad of it every day., Because of you I spoke up to {other} at last. It went better than I ever feared.
+
+<a id="cast-fondness-done-dance"></a>
+
+### cast.fondness.done.dance
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I still think of that slow tune you asked for, and dancing it with {other}.
+
+<a id="cast-fondness-done-dance-fail"></a>
+
+### cast.fondness.done.dance.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That dance with {other} never happened. I don't blame you, but I do think of it.
+
+<a id="cast-fondness-done-errand"></a>
+
+### cast.fondness.done.errand
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That day we hauled wood, you and {other} and I. It was the start of something good.
+
+<a id="cast-fondness-done-flowers"></a>
+
+### cast.fondness.done.flowers
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} kept the flowers you helped me buy until the last petal fell.
+
+<a id="cast-fondness-done-garden"></a>
+
+### cast.fondness.done.garden
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s garden is lovely now, and I'm asked round to sit in it. Thank you for that day.
+
+<a id="cast-fondness-done-letter"></a>
+
+### cast.fondness.done.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I still write to each other, all because you thought of a letter.
+
+<a id="cast-fondness-done-other"></a>
+
+### cast.fondness.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You told me to give {other} room. You were right, though I didn't like hearing it., You took {other}'s part and told me to go gently. We're easier with each other now.
+
+<a id="cast-fondness-done-supper"></a>
+
+### cast.fondness.done.supper
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That supper with {other} at the inn is the best evening I can remember.
+
+<a id="cast-fondness-done-tease"></a>
+
+### cast.fondness.done.tease
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You made a joke of the teasing and it lost its sting. {other} and I laugh about it now.
+
+<a id="cast-fondness-done-walk"></a>
+
+### cast.fondness.done.walk
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I walk the river path side by side now. You started that.
+
+<a id="cast-fondness-done-walk-fail"></a>
+
+### cast.fondness.done.walk.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That walk with {other} was a quiet one. We still take different paths, more's the pity.
+
+<a id="cast-fondness-done-word"></a>
+
+### cast.fondness.done.word
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put in a kind word with {other} for me. They smile at me now when I pass.
+
+<a id="cast-kin-a"></a>
+
+### cast.kin.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} is my own cousin, and we haven't spoken in three years. I couldn't even tell you now how it started., {other} and I are kin, though you'd never know it from the way we pass in the street.
+
+<a id="cast-kin-b"></a>
+
+### cast.kin.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I know {other} is family. It doesn't make them any easier to talk to., {other} stopped speaking to me after our aunt's funeral, and I've been too stubborn to break the silence.
+
+<a id="cast-kin-done-aside"></a>
+
+### cast.kin.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of it between {other} and me. Family things are best left to family, maybe.
+
+<a id="cast-kin-done-back"></a>
+
+### cast.kin.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took my side against {other}. Family or not, I was grateful.
+
+<a id="cast-kin-done-feast"></a>
+
+### cast.kin.done.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid for the family supper, and {other} sat beside me by the end of it.
+
+<a id="cast-kin-done-gift"></a>
+
+### cast.kin.done.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You gave {other} a gift in my name. It opened a door I'd shut.
+
+<a id="cast-kin-done-grave"></a>
+
+### cast.kin.done.grave
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tended the family grave when {other} and I couldn't agree. We go up there together now.
+
+<a id="cast-kin-done-heirloom"></a>
+
+### cast.kin.done.heirloom
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me to share the old clock. It's a joke between us now.
+
+<a id="cast-kin-done-heirloom-fail"></a>
+
+### cast.kin.done.heirloom.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to get {other} and me to share the old clock. We weren't ready.
+
+<a id="cast-kin-done-letter"></a>
+
+### cast.kin.done.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me writing to each other again. It started with one line.
+
+<a id="cast-kin-done-other"></a>
+
+### cast.kin.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sided with {other} over me. Well, they are family too, I suppose.
+
+<a id="cast-kin-done-roof"></a>
+
+### cast.kin.done.roof
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mended the family roof, and {other} and I passed slates to each other. I still think of that.
+
+<a id="cast-kin-done-story"></a>
+
+### cast.kin.done.story
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You reminded {other} and me of the part of the family story we both agree on. We tell it together now.
+
+<a id="cast-kin-done-table"></a>
+
+### cast.kin.done.table
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sat {other} and me down at one table. It was easier than I feared.
+
+<a id="cast-kin-done-table-fail"></a>
+
+### cast.kin.done.table.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to sit {other} and me down together. We were too proud that day.
+
+<a id="cast-kin-done-visit"></a>
+
+### cast.kin.done.visit
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walked me to {other}'s door. We talk now, because of that.
+
+<a id="cast-kin-done-visit-fail"></a>
+
+### cast.kin.done.visit.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to bring {other} and me under one roof for a visit. It was too soon, but thank you.
+
+<a id="cast-lent-a"></a>
+
+### cast.lent.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I lent {other} my good ladder in the spring, and I've not seen it since., {other} still has my best knife. I only lent it for a week, and that was last year.
+
+<a id="cast-lent-b"></a>
+
+### cast.lent.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} keeps on about that ladder. I'll bring it back when I'm done with it., {other} lent me a book years ago and acts as if I ran off with it.
+
+<a id="cast-lent-done-aside"></a>
+
+### cast.lent.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walked on when {other} and I were at it in the lane. We calmed down in the end.
+
+<a id="cast-lent-done-back"></a>
+
+### cast.lent.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took my side with {other} over what was lent. I was glad of it.
+
+<a id="cast-lent-done-buy"></a>
+
+### cast.lent.done.buy
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid toward a second saw. Now {other} and I each have one and lend them freely.
+
+<a id="cast-lent-done-deadline"></a>
+
+### cast.lent.done.deadline
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You set a day and held {other} and me to it. It was the end of the matter.
+
+<a id="cast-lent-done-deadline-fail"></a>
+
+### cast.lent.done.deadline.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to set a day for {other} and me. We never agreed, and it still sits there.
+
+<a id="cast-lent-done-fetch"></a>
+
+### cast.lent.done.fetch
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You dug that cart out of the mud for {other} and me. We still talk about it.
+
+<a id="cast-lent-done-mend"></a>
+
+### cast.lent.done.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mended that ladder so well that {other} and I forgot who broke it.
+
+<a id="cast-lent-done-other"></a>
+
+### cast.lent.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took {other}'s side over what was lent. I didn't like it, but I've let it go.
+
+<a id="cast-lent-done-query"></a>
+
+### cast.lent.done.query
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You asked {other} and me about it so gently that we sorted it out that same day.
+
+<a id="cast-lent-done-remind"></a>
+
+### cast.lent.done.remind
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You only mentioned the long nights, and that lantern came back from {other}'s the next day.
+
+<a id="cast-lent-done-replace"></a>
+
+### cast.lent.done.replace
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid toward a new knife, and {other} and I stopped asking who lost the old one.
+
+<a id="cast-lent-done-swap"></a>
+
+### cast.lent.done.swap
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You handed the pot and the rake over at once, and {other} and I both laughed.
+
+<a id="cast-lent-done-swap-fail"></a>
+
+### cast.lent.done.swap.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your swap in the lane came to nothing. {other} and I each still hold what isn't ours.
+
+<a id="cast-lent-done-trade"></a>
+
+### cast.lent.done.trade
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I swapped books, like you said. I like the one I got.
+
+<a id="cast-lent-done-trade-fail"></a>
+
+### cast.lent.done.trade.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That swap you suggested never happened. {other} and I still argue over that book.
 
 <a id="cast-mark-boat"></a>
 
@@ -9790,6 +11727,142 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 
 - **options**: The well {who} dug draws sweet water for the street.
 
+<a id="cast-mentor-a"></a>
+
+### cast.mentor.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I taught {other} everything they know, and now they act as if they learned it alone., {other} learned the trade at my bench. You'd never know it to hear them now.
+
+<a id="cast-mentor-b"></a>
+
+### cast.mentor.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} taught me my trade, and never once let me try it my own way., I owe {other} my craft, but I couldn't work under their eye any longer.
+
+<a id="cast-mentor-done-apology"></a>
+
+### cast.mentor.done.apology
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I both said sorry at once, by the well, because of you.
+
+<a id="cast-mentor-done-apology-fail"></a>
+
+### cast.mentor.done.apology.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Neither {other} nor I would say sorry first. You tried, and I thank you for it.
+
+<a id="cast-mentor-done-aside"></a>
+
+### cast.mentor.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of it with {other}, and left me to find my own words. I did, in the end.
+
+<a id="cast-mentor-done-back"></a>
+
+### cast.mentor.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stood by me against {other}. I haven't forgotten that., You took my part with {other}, and I hold my head higher for it.
+
+<a id="cast-mentor-done-fee"></a>
+
+### cast.mentor.done.fee
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid toward that old fee between {other} and me. It doesn't come up any more.
+
+<a id="cast-mentor-done-lesson"></a>
+
+### cast.mentor.done.lesson
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I teach the apprentice together now, since that day at the bench with you.
+
+<a id="cast-mentor-done-memory"></a>
+
+### cast.mentor.done.memory
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You left that old piece where {other} would find it. We talked for hours after.
+
+<a id="cast-mentor-done-mend"></a>
+
+### cast.mentor.done.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I share a bench again, since you sat us down with that pot of tea.
+
+<a id="cast-mentor-done-mend-fail"></a>
+
+### cast.mentor.done.mend.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That tea with {other} went badly. I don't blame you, but we still don't talk.
+
+<a id="cast-mentor-done-other"></a>
+
+### cast.mentor.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You told me {other} had a point. It stung, but you were right., You took {other}'s side over mine. I've come round to it, mostly.
+
+<a id="cast-mentor-done-praise"></a>
+
+### cast.mentor.done.praise
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You said good work has two pairs of hands behind it. {other} and I remember that.
+
+<a id="cast-mentor-done-tools"></a>
+
+### cast.mentor.done.tools
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I each have a set of tools now, thanks to you, and nothing left to quarrel over.
+
+<a id="cast-mentor-done-trial"></a>
+
+### cast.mentor.done.trial
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your trial in the square settled it with {other}. We both learned something that day.
+
+<a id="cast-mentor-done-trial-fail"></a>
+
+### cast.mentor.done.trial.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: That trial in the square proved nothing, and {other} still thinks they were right.
+
+<a id="cast-mentor-done-workshop"></a>
+
+### cast.mentor.done.workshop
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The old workshop still stands, and {other} and I both helped you save it.
+
 <a id="cast-news-from"></a>
 
 ### cast.news.from
@@ -9797,6 +11870,142 @@ Since v51. Pack **wants-v51** (`packs/text/wants-v51.json`).
 Since v51. Pack **news-comes-v51** (`packs/text/news-comes-v51.json`).
 
 - **options**: Word comes from {town}: {news}
+
+<a id="cast-partners-a"></a>
+
+### cast.partners.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I run the stall together, and we can't agree on a single thing about it., I'd change the whole way we work the field tomorrow. {other} won't hear of it.
+
+<a id="cast-partners-b"></a>
+
+### cast.partners.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} thinks they run our stall alone. I do half the work, and more., {other} wants to change everything about the boat. It works fine as it is.
+
+<a id="cast-partners-done-aside"></a>
+
+### cast.partners.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of it when {other} and I quarrelled. We sorted it out ourselves.
+
+<a id="cast-partners-done-back"></a>
+
+### cast.partners.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stood by me against {other} over the stall. It runs my way now, and runs well., You took my side with {other}. We still work together, but they listen more.
+
+<a id="cast-partners-done-books"></a>
+
+### cast.partners.done.books
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You found where the sums went wrong. {other} and I keep the books together now.
+
+<a id="cast-partners-done-books-fail"></a>
+
+### cast.partners.done.books.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Those books never did add up, and {other} and I still argue over them.
+
+<a id="cast-partners-done-buyout"></a>
+
+### cast.partners.done.buyout
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your coin closed the deal between {other} and me. It was time, and we part as friends.
+
+<a id="cast-partners-done-cart"></a>
+
+### cast.partners.done.cart
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mended our cart and took the load to market. {other} and I still owe you for that.
+
+<a id="cast-partners-done-counsel"></a>
+
+### cast.partners.done.counsel
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You told {other} and me to sleep on it. By harvest we knew what we wanted.
+
+<a id="cast-partners-done-ledger"></a>
+
+### cast.partners.done.ledger
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I both sign the ledger every night now. It was your idea, and it works.
+
+<a id="cast-partners-done-other"></a>
+
+### cast.partners.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took {other}'s side over mine. I grumbled, but the business is better for it.
+
+<a id="cast-partners-done-shift"></a>
+
+### cast.partners.done.shift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took that early tide for us. {other} and I share the tides fairly now.
+
+<a id="cast-partners-done-sign"></a>
+
+### cast.partners.done.sign
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The new sign on our stall was your idea. {other} and I both like it.
+
+<a id="cast-partners-done-sign-fail"></a>
+
+### cast.partners.done.sign.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Our sign is still half painted. {other} and I never agreed on a name.
+
+<a id="cast-partners-done-split"></a>
+
+### cast.partners.done.split
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: We split the work and not the field, like you said. {other} and I are better for it.
+
+<a id="cast-partners-done-split-fail"></a>
+
+### cast.partners.done.split.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to help {other} and me divide the work. We're still arguing over every row.
+
+<a id="cast-partners-done-stock"></a>
+
+### cast.partners.done.stock
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your coin stocked the stall for the fair, and {other} and I did very well.
 
 <a id="cast-remember-job"></a>
 
@@ -9830,6 +12039,14 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 
 - **options**: {other} thinks the council seat is as good as theirs. We'll see., Everyone says {other} will get the post. Everyone hasn't asked me.
 
+<a id="cast-rival-done-aside"></a>
+
+### cast.rival.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of it with {other} and me. Just as well, perhaps.
+
 <a id="cast-rival-done-back"></a>
 
 ### cast.rival.done.back
@@ -9837,6 +12054,22 @@ Since v47. Pack **cast** (`packs/text/cast-v47.json`).
 Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: You stood by me over the seat, and {other} knows it., I haven't forgotten you backed me over the seat, whatever {other} says.
+
+<a id="cast-rival-done-feast"></a>
+
+### cast.rival.done.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid for the supper {other} and I cooked together. Best midsummer in years.
+
+<a id="cast-rival-done-joint"></a>
+
+### cast.rival.done.joint
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I built that bridge together in the end. I cross it every day.
 
 <a id="cast-rival-done-other"></a>
 
@@ -9861,6 +12094,486 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: Since you tried to make peace, {other} and I are worse than before.
+
+<a id="cast-rival-done-race"></a>
+
+### cast.rival.done.race
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I lost the bell rope race to {other}, but it was fair, and you kept it so.
+
+<a id="cast-rival-done-share"></a>
+
+### cast.rival.done.share
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I share the corner stall now, and I sell more than I did fighting for it.
+
+<a id="cast-rival-done-share-fail"></a>
+
+### cast.rival.done.share.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to split the stall between {other} and me. It stood empty that week, and I have not forgotten.
+
+<a id="cast-rival-done-toast"></a>
+
+### cast.rival.done.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You bought the round that ended it. {other} and I still sit together at the inn.
+
+<a id="cast-rival-done-umpire"></a>
+
+### cast.rival.done.umpire
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You weighed the fish fairly. I can live with losing to {other} on the scales.
+
+<a id="cast-rival-done-umpire-fail"></a>
+
+### cast.rival.done.umpire.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Those scales of yours stuck. {other} and I both still think we won.
+
+<a id="cast-rival-done-vote"></a>
+
+### cast.rival.done.vote
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The town counted beans, and I lost to {other}. A fair count is a fair count.
+
+<a id="cast-rival-done-vote-fail"></a>
+
+### cast.rival.done.vote.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your bean count was spoiled, and {other} and I are still cross about that sign.
+
+<a id="cast-rival-done-yield"></a>
+
+### cast.rival.done.yield
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You asked if one of us could give way. Neither did, but {other} and I speak kindly now.
+
+<a id="cast-secret-a"></a>
+
+### cast.secret.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: I know something about {other} that nobody else in town does. It's small, but it isn't mine to tell., {other} has a secret, and I'm the only one who knows it. It's harmless, but I do wonder if I should keep it.
+
+<a id="cast-secret-b"></a>
+
+### cast.secret.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} knows a thing about me I'd rather the town never heard. It's nothing bad, only a little embarrassing., I told {other} something once, in a weak moment, and I still worry about it every market day.
+
+<a id="cast-secret-done-aside"></a>
+
+### cast.secret.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You left {other} and me to sort out that secret ourselves. We're still sorting.
+
+<a id="cast-secret-done-back"></a>
+
+### cast.secret.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stood by me when {other} and I were at odds over that old secret. I haven't forgotten.
+
+<a id="cast-secret-done-bury"></a>
+
+### cast.secret.done.bury
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spent a whole day helping put that old business with {other} out of sight. It's buried now, in more ways than one.
+
+<a id="cast-secret-done-confess"></a>
+
+### cast.secret.done.confess
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got it all said between {other} and me, out in the open. I feel lighter for it.
+
+<a id="cast-secret-done-confess-fail"></a>
+
+### cast.secret.done.confess.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to get it owned up between {other} and me, and it only made us both prickly. Still, you meant well.
+
+<a id="cast-secret-done-hint"></a>
+
+### cast.secret.done.hint
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You dropped a hint in the right ear, and the secret between {other} and me stayed safe.
+
+<a id="cast-secret-done-hush"></a>
+
+### cast.secret.done.hush
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid to keep that little story about {other} quiet. It's still quiet, I'm glad to say.
+
+<a id="cast-secret-done-keep"></a>
+
+### cast.secret.done.keep
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of that business between {other} and me, and the secret stayed where it was. Perhaps that was best.
+
+<a id="cast-secret-done-other"></a>
+
+### cast.secret.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took {other}'s side over that secret. Well, it's done now, and I'll live.
+
+<a id="cast-secret-done-silence"></a>
+
+### cast.secret.done.silence
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid for a supper and a little silence between {other} and me. Money well spent, I think.
+
+<a id="cast-secret-done-swear"></a>
+
+### cast.secret.done.swear
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You had {other} and me swear to tell it one way, and we've kept our word.
+
+<a id="cast-secret-done-swear-fail"></a>
+
+### cast.secret.done.swear.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to have {other} and me swear on it, and neither of us would. It left a sour taste.
+
+<a id="cast-secret-done-truth"></a>
+
+### cast.secret.done.truth
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got the truth told, and {other} and I are easier for it.
+
+<a id="cast-secret-done-truth-fail"></a>
+
+### cast.secret.done.truth.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to get the truth out between {other} and me, and it came out crooked. We're both still a little sore.
+
+<a id="cast-secret-done-warn"></a>
+
+### cast.secret.done.warn
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You gave a word of warning in time, and {other} spoke up first. It helped, a little.
+
+<a id="cast-slight-a"></a>
+
+### cast.slight.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} said something about me at a harvest supper years ago. I've not forgotten it, and I doubt I will., Ask {other} what they once said about me in front of the whole street. They'll pretend not to remember.
+
+<a id="cast-slight-b"></a>
+
+### cast.slight.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} has never forgiven a thing I said once. I meant it as a joke, mostly., I slighted {other} long ago without meaning much by it, and we've both been cool ever since.
+
+<a id="cast-slight-done-amends"></a>
+
+### cast.slight.done.amends
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You paid toward setting things right between {other} and me. That old slight feels smaller now.
+
+<a id="cast-slight-done-apology"></a>
+
+### cast.slight.done.apology
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got an apology out of {other} at last. It was long overdue.
+
+<a id="cast-slight-done-apology-fail"></a>
+
+### cast.slight.done.apology.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to get {other} and me to make our peace with a sorry, and it went sideways. Kind of you to try.
+
+<a id="cast-slight-done-aside"></a>
+
+### cast.slight.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of that old quarrel between {other} and me. Fair enough.
+
+<a id="cast-slight-done-back"></a>
+
+### cast.slight.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stood by me over that old slight of {other}'s. I'll not forget it.
+
+<a id="cast-slight-done-favour"></a>
+
+### cast.slight.done.favour
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You did {other} a good turn in my name, and it went a long way.
+
+<a id="cast-slight-done-forget"></a>
+
+### cast.slight.done.forget
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me to agree to forget it. Mostly we have.
+
+<a id="cast-slight-done-forget-fail"></a>
+
+### cast.slight.done.forget.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You asked {other} and me to let it go, and neither of us could. Perhaps one day.
+
+<a id="cast-slight-done-laugh"></a>
+
+### cast.slight.done.laugh
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You made {other} and me laugh about that old business. It doesn't sting the way it did.
+
+<a id="cast-slight-done-meet"></a>
+
+### cast.slight.done.meet
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me to sit down together. We talked it through at last.
+
+<a id="cast-slight-done-meet-fail"></a>
+
+### cast.slight.done.meet.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to sit {other} and me down together, and we only stirred it up again. Not your fault.
+
+<a id="cast-slight-done-other"></a>
+
+### cast.slight.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You took {other}'s part over that old slight. I suppose someone had to.
+
+<a id="cast-slight-done-repair"></a>
+
+### cast.slight.done.repair
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spent a day mending what was spoiled between {other} and me. I think of it whenever I pass.
+
+<a id="cast-slight-done-retell"></a>
+
+### cast.slight.done.retell
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You told that old story of {other}'s and mine so it came out funny. People laugh with us now, not at us.
+
+<a id="cast-slight-done-toast"></a>
+
+### cast.slight.done.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stood a round, and {other} raised it to me. The old slight is drowned.
+
+<a id="cast-wager-a"></a>
+
+### cast.wager.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} and I have a wager running, and {other} says they won. They did not., I bet {other} a good cheese, and now we can't even agree what the bet was.
+
+<a id="cast-wager-b"></a>
+
+### cast.wager.b
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} lost our wager fair and square, and won't pay up., I won a bet with {other} last market day. Ask {other} and you'll hear a different tale.
+
+<a id="cast-wager-done-aside"></a>
+
+### cast.wager.done.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You kept out of the wager between {other} and me. It's still not settled.
+
+<a id="cast-wager-done-back"></a>
+
+### cast.wager.done.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You said I won my wager with {other}. I knew I had.
+
+<a id="cast-wager-done-call"></a>
+
+### cast.wager.done.call
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me to call our wager a draw. We shared the winnings.
+
+<a id="cast-wager-done-call-fail"></a>
+
+### cast.wager.done.call.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to get {other} and me to call it a draw. We're still arguing, but thank you.
+
+<a id="cast-wager-done-contest"></a>
+
+### cast.wager.done.contest
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You turned that bet between {other} and me into a contest for everyone. We both lost and didn't mind.
+
+<a id="cast-wager-done-double"></a>
+
+### cast.wager.done.double
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put coin in the pot between {other} and me. We both enjoyed the wait.
+
+<a id="cast-wager-done-judge"></a>
+
+### cast.wager.done.judge
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sent {other} and me to have it weighed properly. It settled things.
+
+<a id="cast-wager-done-other"></a>
+
+### cast.wager.done.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You said {other} won our wager. I still think you were wrong, but I paid.
+
+<a id="cast-wager-done-proof"></a>
+
+### cast.wager.done.proof
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You asked for proof, and that settled it between {other} and me once and for all.
+
+<a id="cast-wager-done-proof-fail"></a>
+
+### cast.wager.done.proof.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to settle things between {other} and me with proof, and it only muddled them.
+
+<a id="cast-wager-done-race"></a>
+
+### cast.wager.done.race
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ran a fair race for {other} and me. Nobody can argue with the result now.
+
+<a id="cast-wager-done-settle"></a>
+
+### cast.wager.done.settle
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You found a way to settle things between {other} and me. We shared the prize in the end.
+
+<a id="cast-wager-done-stake"></a>
+
+### cast.wager.done.stake
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You made up the stake between {other} and me. That was handsome of you.
+
+<a id="cast-wager-done-void"></a>
+
+### cast.wager.done.void
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You got {other} and me to call off our wager. Best thing for it.
+
+<a id="cast-wager-done-void-fail"></a>
+
+### cast.wager.done.void.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tried to get {other} and me to call off our wager. Neither of us would.
 
 <a id="cast-want-boat-0"></a>
 
@@ -17206,6 +19919,614 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: In {town} they still speak of how you paid what was owed between {who} and {other}.
 
+<a id="deck-tie-debt-v10-a"></a>
+
+### deck.tie.debt.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} wants the debt {who} owes written down and signed, and {who} takes it as a slur on their word., {who} owes {other} for a winter's lamp oil, and {other} has asked for a note in writing. {who} is hurt by it.
+
+<a id="deck-tie-debt-v10-a-ask"></a>
+
+### deck.tie.debt.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s word is enough (choose back), say a note is only sensible (choose other), or help them write a kind note that reads as a friendship more than a debt (choose letter).
+
+<a id="deck-tie-debt-v10-a-back"></a>
+
+### deck.tie.debt.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s word has always been good. {other} lets it go, but keeps a note of their own., You side with {who}, and {other} says they only wanted it clear.
+
+<a id="deck-tie-debt-v10-a-letter"></a>
+
+### deck.tie.debt.v10.a.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You write it out for them: what was lent, with thanks, and when it will come back. {who} reads it twice, smiles, and signs., You help them word it warmly, more thanks than debt. {who} signs it and {other} pins it by the door.
+
+<a id="deck-tie-debt-v10-a-other"></a>
+
+### deck.tie.debt.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say a note hurts nobody. {who} signs it with a very hard stroke of the pen., You back {other}, and {who} signs and says they will remember who asked.
+
+<a id="deck-tie-debt-v10-after-back"></a>
+
+### deck.tie.debt.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {other} that {who}'s word was enough.
+
+<a id="deck-tie-debt-v10-after-letter"></a>
+
+### deck.tie.debt.v10.after.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the note between {who} and {other} is the kindest debt they ever saw written, and that you wrote it.
+
+<a id="deck-tie-debt-v10-after-other"></a>
+
+### deck.tie.debt.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you had {who} sign a note for {other}.
+
+<a id="deck-tie-debt-v2-a"></a>
+
+### deck.tie.debt.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} owes {other} for a sack of seed, and today {other} asked for all of it at once, in front of the whole square., {other} wants the seed money {who} owes, all of it, today. {who} says they can pay a little each week.
+
+<a id="deck-tie-debt-v2-a-ask"></a>
+
+### deck.tie.debt.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} should pay by the week (choose back), say {other} is owed it now (choose other), or try to settle a fair pace of paying between them (choose terms).
+
+<a id="deck-tie-debt-v2-a-back"></a>
+
+### deck.tie.debt.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say a little each week is fair. {other} sighs and agrees, but does not look at you., You side with {who}, and {other} says they will wait, though they are not pleased.
+
+<a id="deck-tie-debt-v2-a-other"></a>
+
+### deck.tie.debt.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say a debt is a debt. {who} empties their purse and walks off poorer and cross., You agree {other} is owed it now. {who} pays what they have and leaves without a word.
+
+<a id="deck-tie-debt-v2-a-terms"></a>
+
+### deck.tie.debt.v2.a.terms
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit them down and count it out: a third now, a third at the new moon, a third at harvest. They shake on it., You work out a pace they can both live with, and {other} writes it on the back of a seed packet. Both seem relieved.
+
+<a id="deck-tie-debt-v2-a-terms-fail"></a>
+
+### deck.tie.debt.v2.a.terms.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to set terms, but {other} wants more now and {who} wants more time, and both end up annoyed with you., You count out a plan, but neither likes it. {who} and {other} go off still owing and owed, and both a little put out with you.
+
+<a id="deck-tie-debt-v2-after-back"></a>
+
+### deck.tie.debt.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you let {who} pay {other} by the week.
+
+<a id="deck-tie-debt-v2-after-other"></a>
+
+### deck.tie.debt.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {who} pay {other} all at once.
+
+<a id="deck-tie-debt-v2-after-terms"></a>
+
+### deck.tie.debt.v2.after.terms
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the terms you set between {who} and {other}, written on a seed packet.
+
+<a id="deck-tie-debt-v2-after-terms-fail"></a>
+
+### deck.tie.debt.v2.after.terms.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say your terms for the seed money pleased nobody.
+
+<a id="deck-tie-debt-v3-a"></a>
+
+### deck.tie.debt.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} owes {other} a week of work on a fence, and today {other} stood by the half built fence and asked where they were., {other} lent {who} a plough last spring for a week of work in return, and the fence it was meant for is still half built.
+
+<a id="deck-tie-debt-v3-a-ask"></a>
+
+### deck.tie.debt.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} has done enough already (choose back), say {other} is owed the full week (choose other), or give a day's work on the fence yourself toward the debt (choose labour).
+
+<a id="deck-tie-debt-v3-a-back"></a>
+
+### deck.tie.debt.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} has done their share. {other} grumbles and finishes the fence alone., You side with {who}, and {other} says they should have known.
+
+<a id="deck-tie-debt-v3-a-labour"></a>
+
+### deck.tie.debt.v3.a.labour
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day setting posts beside {who}, and by evening {other} counts the debt as paid., You give a long day at the fence, and {other} says that with your hands it comes to a week. {who} thanks you warmly.
+
+<a id="deck-tie-debt-v3-a-other"></a>
+
+### deck.tie.debt.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} is owed the week. {who} picks up the mallet, glaring at you., You back {other}, and {who} spends the afternoon at the fence with a sour face.
+
+<a id="deck-tie-debt-v3-after-back"></a>
+
+### deck.tie.debt.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {other} the fence was done enough.
+
+<a id="deck-tie-debt-v3-after-labour"></a>
+
+### deck.tie.debt.v3.after.labour
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still point to {other}'s fence and say you set half the posts.
+
+<a id="deck-tie-debt-v3-after-other"></a>
+
+### deck.tie.debt.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you sent {who} back to finish {other}'s fence.
+
+<a id="deck-tie-debt-v4-a"></a>
+
+### deck.tie.debt.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} took a cart of firewood from {who} in the winter and has not paid, and today {who} saw the smoke from {other}'s chimney., {who} sold {other} a cart of firewood on trust, and the money has not come. {other} says the wood was damp.
+
+<a id="deck-tie-debt-v4-a-ask"></a>
+
+### deck.tie.debt.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {other} should pay in full (choose back), agree the wood was damp (choose other), or put {price} toward the firewood yourself (choose cover).
+
+<a id="deck-tie-debt-v4-a-back"></a>
+
+### deck.tie.debt.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say wood is wood and {other} should pay. {other} pays, slowly, and will not meet your eye., You side with {who}. {other} counts out the coin and says they will buy elsewhere.
+
+<a id="deck-tie-debt-v4-a-cover"></a>
+
+### deck.tie.debt.v4.a.cover
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} toward the wood, and {who} calls it square. {other} goes red and says they will pay you back one day., Your {price} covers the firewood. {who} is paid, {other} is spared, and both thank you.
+
+<a id="deck-tie-debt-v4-a-other"></a>
+
+### deck.tie.debt.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You agree the wood was damp. {who} says you know nothing of wood and goes home., You side with {other}, and {who} says they will never sell on trust again.
+
+<a id="deck-tie-debt-v4-after-back"></a>
+
+### deck.tie.debt.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {other} pay {who} for the firewood.
+
+<a id="deck-tie-debt-v4-after-cover"></a>
+
+### deck.tie.debt.v4.after.cover
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you paid for {other}'s firewood and set {who}'s mind at rest.
+
+<a id="deck-tie-debt-v4-after-other"></a>
+
+### deck.tie.debt.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you took {other}'s side about the damp firewood.
+
+<a id="deck-tie-debt-v5-a"></a>
+
+### deck.tie.debt.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} lent {other} some coin at the winter fair, and {other} seems to have forgotten it. {who} will not ask again., {other} borrowed from {who} at the winter fair and has not spoken of it since, and {who} is too proud to bring it up.
+
+<a id="deck-tie-debt-v5-a-ask"></a>
+
+### deck.tie.debt.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {other} plainly that they owe (choose back), say it was likely meant as a gift (choose other), or drop a gentle word that might jog {other}'s memory (choose remind).
+
+<a id="deck-tie-debt-v5-a-back"></a>
+
+### deck.tie.debt.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {other} straight. They pay, red faced, and {who} is pleased, though {other} avoids you after., You speak for {who}, and {other} pays that evening with a cool nod to you.
+
+<a id="deck-tie-debt-v5-a-other"></a>
+
+### deck.tie.debt.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it sounded like a gift. {other} agrees at once, and {who} says nothing, which says plenty., You side with {other}, and {who} decides never to lend again.
+
+<a id="deck-tie-debt-v5-a-remind"></a>
+
+### deck.tie.debt.v5.a.remind
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mention to {other} how cold the winter fair was, and how kind {who} was that day. {other} goes quiet, then promises to pay at the next market., You speak of the fair in passing, and {other} slaps their forehead. It will be paid soon, and nobody had to say it aloud.
+
+<a id="deck-tie-debt-v5-after-back"></a>
+
+### deck.tie.debt.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {other} to their face about the debt to {who}.
+
+<a id="deck-tie-debt-v5-after-other"></a>
+
+### deck.tie.debt.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you called {who}'s loan a gift, and {other} never paid it.
+
+<a id="deck-tie-debt-v5-after-remind"></a>
+
+### deck.tie.debt.v5.after.remind
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say a word of yours reminded {other} of what was owed to {who}, and no one was shamed by it.
+
+<a id="deck-tie-debt-v6-a"></a>
+
+### deck.tie.debt.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} are arguing in the square over what is owed for a mended roof, and a crowd is gathering., {other} mended {who}'s roof, and now they cannot agree on the sum. Their voices carry across the square.
+
+<a id="deck-tie-debt-v6-a-aside"></a>
+
+### deck.tie.debt.v6.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walk on. By evening they have settled it between them, and neither thinks of you one way or the other., You keep out of it. The crowd drifts off, the sum is agreed somehow, and your name never comes into it.
+
+<a id="deck-tie-debt-v6-a-ask"></a>
+
+### deck.tie.debt.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s sum is the fair one (choose back), say {other}'s is (choose other), or keep out of it and walk on (choose aside).
+
+<a id="deck-tie-debt-v6-a-back"></a>
+
+### deck.tie.debt.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s sum is fair. {other} takes it and says they will not climb that roof again., You side with {who}, and {other} accepts the smaller sum with a shrug you don't like.
+
+<a id="deck-tie-debt-v6-a-other"></a>
+
+### deck.tie.debt.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s sum is fair. {who} pays it and says roofs cost less in other towns., You back {other}, and {who} pays with a thump of coin on the table.
+
+<a id="deck-tie-debt-v6-after-aside"></a>
+
+### deck.tie.debt.v6.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of the quarrel over the roof.
+
+<a id="deck-tie-debt-v6-after-back"></a>
+
+### deck.tie.debt.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you got {who} a fair price for the roof.
+
+<a id="deck-tie-debt-v6-after-other"></a>
+
+### deck.tie.debt.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you got {other} a fair price for the roof.
+
+<a id="deck-tie-debt-v7-a"></a>
+
+### deck.tie.debt.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} owes {who} for a winter's milk, but has no coin this season, only a cellar of good cheese., {who} is owed for the milk {other} took all winter. {other} has no coin, and offers cheese, which {who} says is not money.
+
+<a id="deck-tie-debt-v7-a-ask"></a>
+
+### deck.tie.debt.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} may wait for coin (choose back), say cheese is as good as coin (choose other), or try to have it paid in goods {who} can really use (choose barter).
+
+<a id="deck-tie-debt-v7-a-back"></a>
+
+### deck.tie.debt.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say coin is owed and coin it will be. {other} says they will pay when they can, and it sounds like a long time., You back {who}, and {other} goes home to wonder where the coin will come from.
+
+<a id="deck-tie-debt-v7-a-barter"></a>
+
+### deck.tie.debt.v7.a.barter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ask what {who} needs, and it turns out {other}'s cellar has jars of honey too. Honey, cheese and a mended gate settle it., You go through what {other} has and find what {who} can use. The debt is paid in honey and kindling, and both are content.
+
+<a id="deck-tie-debt-v7-a-barter-fail"></a>
+
+### deck.tie.debt.v7.a.barter.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to trade it out in goods, but {who} wants none of them and {other} won't part with the honey. Both are short with you., You list what {other} could give, but {who} turns down all of it. They leave with the debt still there and a little cross with you.
+
+<a id="deck-tie-debt-v7-a-other"></a>
+
+### deck.tie.debt.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say good cheese is as good as coin. {who} takes a wheel and says it is not the same., You side with {other}, and {who} goes off with an armful of cheese and a frown.
+
+<a id="deck-tie-debt-v7-after-back"></a>
+
+### deck.tie.debt.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {other} wait for coin to pay {who}.
+
+<a id="deck-tie-debt-v7-after-barter"></a>
+
+### deck.tie.debt.v7.after.barter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you settled {other}'s milk debt with honey and kindling.
+
+<a id="deck-tie-debt-v7-after-barter-fail"></a>
+
+### deck.tie.debt.v7.after.barter.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say your barter over the milk debt came to nothing.
+
+<a id="deck-tie-debt-v7-after-other"></a>
+
+### deck.tie.debt.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you let {other} pay {who} in cheese.
+
+<a id="deck-tie-debt-v8-a"></a>
+
+### deck.tie.debt.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A fence between their gardens blew down, and {who} says {other} owes for it, while {other} says it is the other way round., {who} and {other} each think the other owes for the fallen fence, and the carpenter wants paying today.
+
+<a id="deck-tie-debt-v8-a-ask"></a>
+
+### deck.tie.debt.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {other} owes for the fence (choose back), say {who} does (choose other), or put {price} toward half of it so each carries a share (choose split).
+
+<a id="deck-tie-debt-v8-a-back"></a>
+
+### deck.tie.debt.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the fence was {other}'s to keep. {other} pays the carpenter with a hard look at you., You side with {who}, and {other} pays, saying the wind is no one's fault.
+
+<a id="deck-tie-debt-v8-a-other"></a>
+
+### deck.tie.debt.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the fence was {who}'s. {who} pays and says you never liked them., You back {other}, and {who} pays the carpenter, muttering.
+
+<a id="deck-tie-debt-v8-a-split"></a>
+
+### deck.tie.debt.v8.a.split
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} toward the fence, and {who} and {other} split the rest between them. The carpenter is happy and so are they., Your {price} takes half the weight off, and the two share the other half. They stand by the new fence together.
+
+<a id="deck-tie-debt-v8-after-back"></a>
+
+### deck.tie.debt.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {other} pay for the fallen fence.
+
+<a id="deck-tie-debt-v8-after-other"></a>
+
+### deck.tie.debt.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {who} pay for the fallen fence.
+
+<a id="deck-tie-debt-v8-after-split"></a>
+
+### deck.tie.debt.v8.after.split
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say the new fence between {who} and {other} is partly yours.
+
+<a id="deck-tie-debt-v9-a"></a>
+
+### deck.tie.debt.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} promised {other} help with the harvest to pay off a loan, but hurt their back lifting sacks, and the field is waiting., {who} owes {other} three days at the harvest, and today {who} can barely bend. {other} says a promise is a promise.
+
+<a id="deck-tie-debt-v9-a-ask"></a>
+
+### deck.tie.debt.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} should rest and pay later (choose back), say {who} should keep the promise (choose other), or give a day in the field yourself (choose harvest).
+
+<a id="deck-tie-debt-v9-a-back"></a>
+
+### deck.tie.debt.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} must rest. {other} brings the harvest in alone and is short with you after., You side with {who}, and {other} says they will need two more hands next year.
+
+<a id="deck-tie-debt-v9-a-harvest"></a>
+
+### deck.tie.debt.v9.a.harvest
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day cutting and binding beside {other}. By dusk the field is in, and {other} says {who} owes nothing more., You give a long day in the field. {other} counts it against the loan, and {who} sends you a loaf in thanks.
+
+<a id="deck-tie-debt-v9-a-other"></a>
+
+### deck.tie.debt.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say a promise is a promise. {who} goes out to the field, wincing, and does not thank you., You back {other}, and {who} limps along the rows all day.
+
+<a id="deck-tie-debt-v9-after-back"></a>
+
+### deck.tie.debt.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you let {who} off the harvest when their back was bad.
+
+<a id="deck-tie-debt-v9-after-harvest"></a>
+
+### deck.tie.debt.v9.after.harvest
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you brought in {other}'s harvest to pay {who}'s debt.
+
+<a id="deck-tie-debt-v9-after-other"></a>
+
+### deck.tie.debt.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you sent {who} out to {other}'s field with a bad back.
+
 <a id="deck-tie-envy-a"></a>
 
 ### deck.tie.envy.a
@@ -17245,6 +20566,4726 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: You take {other}'s part, and tell {who} so. {who} won't meet your eye.
+
+<a id="deck-tie-envy-v10-a"></a>
+
+### deck.tie.envy.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} was named the town's best neighbour at the fair today, and {who}, who has helped just as many, went home early., The ribbon for best neighbour went to {other} this morning, and {who} says it should have gone to them.
+
+<a id="deck-tie-envy-v10-a-ask"></a>
+
+### deck.tie.envy.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the ribbon should have been {who}'s (choose back), say {other} earned it (choose other), or put {price} toward a round at the inn to toast them both (choose toast).
+
+<a id="deck-tie-envy-v10-a-back"></a>
+
+### deck.tie.envy.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} has helped just as many. {who} is warmed by it, and {other} looks at the ribbon less proudly., You speak for {who}, and {other} says they never asked for the ribbon.
+
+<a id="deck-tie-envy-v10-a-other"></a>
+
+### deck.tie.envy.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} earned it fairly. {who} says some help is louder than others., You back {other}, and {who} stays home from the inn that night.
+
+<a id="deck-tie-envy-v10-a-toast"></a>
+
+### deck.tie.envy.v10.a.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your {price} buys a round, and you toast the town's two best neighbours. {who} and {other} clink cups, and the ribbon matters less., You pay {price} for a round and name them both. The inn cheers for each, and {who} ends the night beside {other}.
+
+<a id="deck-tie-envy-v10-after-back"></a>
+
+### deck.tie.envy.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told everyone the best neighbour ribbon was {who}'s by right.
+
+<a id="deck-tie-envy-v10-after-other"></a>
+
+### deck.tie.envy.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you said {other} earned the best neighbour ribbon.
+
+<a id="deck-tie-envy-v10-after-toast"></a>
+
+### deck.tie.envy.v10.after.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the round you bought for the two best neighbours, {who} and {other}.
+
+<a id="deck-tie-envy-v2-a"></a>
+
+### deck.tie.envy.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s roses were praised by everyone at the well today, and {who} went home and looked at their own bare bushes for an hour., The whole street stops to admire {other}'s garden, and {who}, two doors down, has started pulling the curtains.
+
+<a id="deck-tie-envy-v2-a-ask"></a>
+
+### deck.tie.envy.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} their garden has its own charm (choose back), tell {who} to learn from {other} (choose other), or suggest {other} might share a few cuttings (choose share).
+
+<a id="deck-tie-envy-v2-a-back"></a>
+
+### deck.tie.envy.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} their garden has a wild charm of its own. {who} feels better, and {other} wonders what you meant., You praise {who}'s garden, and {who} stands taller. {other} hears of it and raises an eyebrow.
+
+<a id="deck-tie-envy-v2-a-other"></a>
+
+### deck.tie.envy.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} could learn a lot from {other}. {who} takes it as a slap and goes inside., You side with {other}, and {who} says some people are just lucky.
+
+<a id="deck-tie-envy-v2-a-share"></a>
+
+### deck.tie.envy.v2.a.share
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mention to {other} that a few cuttings would go far. The next morning there is a bundle of roses on {who}'s step., You say how fine it would be if the roses spread down the street. {other} sends cuttings, and {who} plants them that day.
+
+<a id="deck-tie-envy-v2-after-back"></a>
+
+### deck.tie.envy.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you praised {who}'s garden over {other}'s roses.
+
+<a id="deck-tie-envy-v2-after-other"></a>
+
+### deck.tie.envy.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} to learn from {other}'s garden.
+
+<a id="deck-tie-envy-v2-after-share"></a>
+
+### deck.tie.envy.v2.after.share
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other}'s roses now grow in {who}'s garden too, and that a word of yours began it.
+
+<a id="deck-tie-envy-v3-a"></a>
+
+### deck.tie.envy.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s cloth sold out again at the market, and {who}, whose loom stands idle, says it is nothing but a trick., {who} watches the buyers go straight past their cloth to {other}'s, and says {other} must cheat somehow.
+
+<a id="deck-tie-envy-v3-a-ask"></a>
+
+### deck.tie.envy.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s cloth is just as good (choose back), say {other}'s skill is real (choose other), or spend a day at the looms with them both so {other} can show the way (choose teach).
+
+<a id="deck-tie-envy-v3-a-back"></a>
+
+### deck.tie.envy.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s cloth is every bit as fine. {who} is cheered, and {other} is puzzled you could think so., You side with {who}, and {other} quietly takes their cloth to another market.
+
+<a id="deck-tie-envy-v3-a-other"></a>
+
+### deck.tie.envy.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} simply has the skill. {who} says nothing and shuts the workshop door., You back {other}, and {who} tells you that you know nothing of weaving.
+
+<a id="deck-tie-envy-v3-a-teach"></a>
+
+### deck.tie.envy.v3.a.teach
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit at the looms all day while {other} shows a trick with the shuttle. By evening {who}'s cloth is tighter, and {who} says thank you to both., You spend the day between the two looms, fetching thread and asking questions. {other} teaches, {who} learns, and the envy eases.
+
+<a id="deck-tie-envy-v3-after-back"></a>
+
+### deck.tie.envy.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you praised {who}'s cloth over {other}'s.
+
+<a id="deck-tie-envy-v3-after-other"></a>
+
+### deck.tie.envy.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} that {other} was simply the better weaver.
+
+<a id="deck-tie-envy-v3-after-teach"></a>
+
+### deck.tie.envy.v3.after.teach
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the day you sat at the looms while {other} taught {who} the shuttle.
+
+<a id="deck-tie-envy-v4-a"></a>
+
+### deck.tie.envy.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} painted their door a bright new blue, and {who}, whose door is grey and peeling, cannot stop talking about it., {who} says {other}'s blue door is showing off, and walks the long way round so as not to see it.
+
+<a id="deck-tie-envy-v4-a-ask"></a>
+
+### deck.tie.envy.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say a bright door is vain (choose back), say {other} earned a bright door (choose other), or put {price} toward new paint for {who}'s door too (choose gift).
+
+<a id="deck-tie-envy-v4-a-back"></a>
+
+### deck.tie.envy.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You agree the door is a bit much. {who} is pleased, and {other} hears and wonders why you care., You side with {who}, and {other} says a door is a door.
+
+<a id="deck-tie-envy-v4-a-gift"></a>
+
+### deck.tie.envy.v4.a.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward paint, and by the weekend {who}'s door is a deep green. {who} stops walking the long way round., Your {price} buys a pot of red for {who}'s door. The street now has two bright doors, and {who} and {other} admire each other's.
+
+<a id="deck-tie-envy-v4-a-other"></a>
+
+### deck.tie.envy.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} worked hard for that door. {who} goes quiet and walks off., You back {other}, and {who} says not everyone has coin to spare.
+
+<a id="deck-tie-envy-v4-after-back"></a>
+
+### deck.tie.envy.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you called {other}'s blue door vain.
+
+<a id="deck-tie-envy-v4-after-gift"></a>
+
+### deck.tie.envy.v4.after.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who}'s bright door was your gift, and now the street has two.
+
+<a id="deck-tie-envy-v4-after-other"></a>
+
+### deck.tie.envy.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} that {other} had earned the blue door.
+
+<a id="deck-tie-envy-v5-a"></a>
+
+### deck.tie.envy.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} sang at the inn last night and the whole room stood, while {who} sat in the corner and left before the end., The whole town is humming the song {other} sang at the inn, and {who} says it was not even in tune.
+
+<a id="deck-tie-envy-v5-a-ask"></a>
+
+### deck.tie.envy.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree the song was not in tune (choose back), say it was a fine song (choose other), or try to turn it into a laugh they can share (choose laugh).
+
+<a id="deck-tie-envy-v5-a-back"></a>
+
+### deck.tie.envy.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You agree it was a little sharp. {who} cheers up, and {other} hears of it and stops humming., You side with {who}, and {other} says they will not sing at the inn again.
+
+<a id="deck-tie-envy-v5-a-laugh"></a>
+
+### deck.tie.envy.v5.a.laugh
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You remind them both of the night the fiddler fell off the bench, and soon {who} is laughing and {other} is laughing at {who} laughing., You start humming the song badly on purpose. {who} snorts, {other} joins in, and by the end the two are trading verses.
+
+<a id="deck-tie-envy-v5-a-laugh-fail"></a>
+
+### deck.tie.envy.v5.a.laugh.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to make a joke of it, but {who} thinks you are laughing at them and {other} thinks you are mocking the song. Both go quiet with you., You hum the song badly for a laugh, but it falls flat. {who} and {other} both leave the table a little put out.
+
+<a id="deck-tie-envy-v5-a-other"></a>
+
+### deck.tie.envy.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it was the finest song you have heard in a while. {who} says nothing and goes home., You back {other}, and {who} says some people only like a loud voice.
+
+<a id="deck-tie-envy-v5-after-back"></a>
+
+### deck.tie.envy.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you agreed with {who} that {other}'s song was out of tune.
+
+<a id="deck-tie-envy-v5-after-laugh"></a>
+
+### deck.tie.envy.v5.after.laugh
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still tell of the night you had {who} and {other} laughing over the song together.
+
+<a id="deck-tie-envy-v5-after-laugh-fail"></a>
+
+### deck.tie.envy.v5.after.laugh.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still wince at the joke you made about {other}'s song.
+
+<a id="deck-tie-envy-v5-after-other"></a>
+
+### deck.tie.envy.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you praised {other}'s song when {who} would not.
+
+<a id="deck-tie-envy-v6-a"></a>
+
+### deck.tie.envy.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Rain fell on {other}'s field and missed {who}'s again, and {who} says {other} has more luck than anyone deserves., {who} stands at the edge of a dry field looking at {other}'s green one, and says some people are born lucky.
+
+<a id="deck-tie-envy-v6-a-aside"></a>
+
+### deck.tie.envy.v6.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say nothing about luck. The rain comes to both fields in time, and neither remembers you were there., You keep out of it. {who} grumbles on, {other} keeps working, and your name stays out of it.
+
+<a id="deck-tie-envy-v6-a-ask"></a>
+
+### deck.tie.envy.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree {other} has all the luck (choose back), say {other} works the field harder (choose other), or keep out of it (choose aside).
+
+<a id="deck-tie-envy-v6-a-back"></a>
+
+### deck.tie.envy.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You agree {other} has had the luck of it. {who} nods, and {other} hears and takes it badly., You side with {who}, and {other} says luck has nothing to do with it.
+
+<a id="deck-tie-envy-v6-a-other"></a>
+
+### deck.tie.envy.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} ditches and waters more. {who} says you have never farmed and walks off., You back {other}, and {who} stops talking to you about the weather.
+
+<a id="deck-tie-envy-v6-after-aside"></a>
+
+### deck.tie.envy.v6.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of {who}'s talk about {other}'s luck.
+
+<a id="deck-tie-envy-v6-after-back"></a>
+
+### deck.tie.envy.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you agreed {other} was the luckiest farmer there.
+
+<a id="deck-tie-envy-v6-after-other"></a>
+
+### deck.tie.envy.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} that {other} simply worked harder.
+
+<a id="deck-tie-envy-v7-a"></a>
+
+### deck.tie.envy.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The new lamp by the bridge was praised as {other}'s work today, though {who} forged half of it. Nobody thanked {who}., Everyone calls the bridge lamp {other}'s, and {who}, who bent the iron for it, says nothing and looks sour.
+
+<a id="deck-tie-envy-v7-a-ask"></a>
+
+### deck.tie.envy.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell everyone {who} did most of it (choose back), say {other} made the lamp what it is (choose other), or drop a word that {who} had a hand in it too (choose credit).
+
+<a id="deck-tie-envy-v7-a-back"></a>
+
+### deck.tie.envy.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the square {who} did most of the work. {who} glows, and {other} feels slighted., You speak for {who}, and {other} says they never claimed it all.
+
+<a id="deck-tie-envy-v7-a-credit"></a>
+
+### deck.tie.envy.v7.a.credit
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say how fine the iron is, and that {who} bent it. {other} says so too, and {who} stands a little straighter., You mention {who}'s ironwork as you pass the lamp. Folk start saying it is a lamp of two hands, and {who} is content.
+
+<a id="deck-tie-envy-v7-a-other"></a>
+
+### deck.tie.envy.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the lamp is {other}'s design through and through. {who} goes back to the forge alone., You side with {other}, and {who} says they will not help with the next one.
+
+<a id="deck-tie-envy-v7-after-back"></a>
+
+### deck.tie.envy.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you gave {who} the credit for the bridge lamp.
+
+<a id="deck-tie-envy-v7-after-credit"></a>
+
+### deck.tie.envy.v7.after.credit
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they call the bridge lamp the work of {who} and {other} both, and say you were the one who said so.
+
+<a id="deck-tie-envy-v7-after-other"></a>
+
+### deck.tie.envy.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you gave {other} the credit for the bridge lamp.
+
+<a id="deck-tie-envy-v8-a"></a>
+
+### deck.tie.envy.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s bread sells out by sunrise every morning, and {who}'s loaves sit on the shelf till noon. {who} says {other} must use a secret., There is a line at {other}'s oven every dawn, and {who} stands in their own doorway watching it.
+
+<a id="deck-tie-envy-v8-a-ask"></a>
+
+### deck.tie.envy.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s bread is just as good (choose back), say {other}'s is simply better (choose other), or try to bring them round to bake side by side and trade a trick each (choose match).
+
+<a id="deck-tie-envy-v8-a-back"></a>
+
+### deck.tie.envy.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s bread is every bit as good. {who} brightens, and {other} says taste is taste., You side with {who}, and {other} gives you a long look over the counter.
+
+<a id="deck-tie-envy-v8-a-match"></a>
+
+### deck.tie.envy.v8.a.match
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You get them to bake one morning in the same oven. {other} shares how long the dough rests, {who} shares a seed mix, and both sell out., You talk them into trading a trick each. {who}'s loaves rise higher the next day, and {other} likes {who}'s crust enough to copy it.
+
+<a id="deck-tie-envy-v8-a-match-fail"></a>
+
+### deck.tie.envy.v8.a.match.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to get them baking side by side, but {other} won't share and {who} says they never asked. Both are cool with you after., You suggest they trade a trick each, but each thinks the other would get the better of it. They go back to their ovens, both a little put out.
+
+<a id="deck-tie-envy-v8-a-other"></a>
+
+### deck.tie.envy.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s loaves are better. {who} says you have a poor tongue., You back {other}, and {who} shuts the shop early.
+
+<a id="deck-tie-envy-v8-after-back"></a>
+
+### deck.tie.envy.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you praised {who}'s bread over {other}'s.
+
+<a id="deck-tie-envy-v8-after-match"></a>
+
+### deck.tie.envy.v8.after.match
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} trade baking tricks since the morning you put them at one oven.
+
+<a id="deck-tie-envy-v8-after-match-fail"></a>
+
+### deck.tie.envy.v8.after.match.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say your plan to have {who} and {other} bake side by side fell flat.
+
+<a id="deck-tie-envy-v8-after-other"></a>
+
+### deck.tie.envy.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} that {other}'s bread was simply better.
+
+<a id="deck-tie-envy-v9-a"></a>
+
+### deck.tie.envy.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The whole street praises {other}'s neat house and swept step, and {who}, whose yard is a muddle, says {other} has too much time., {who} says {other}'s house is so tidy it must be for show, and keeps their own shutters closed.
+
+<a id="deck-tie-envy-v9-a-ask"></a>
+
+### deck.tie.envy.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say a tidy house is no great thing (choose back), say {other} keeps it well (choose other), or spend a day helping {who} set their own yard in order (choose assist).
+
+<a id="deck-tie-envy-v9-a-assist"></a>
+
+### deck.tie.envy.v9.a.assist
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day with {who} stacking wood and clearing the yard. By evening it is as neat as any, and {who} opens the shutters., You work beside {who} from morning to dusk. The yard is clear, and {other} stops by to say how well it looks.
+
+<a id="deck-tie-envy-v9-a-back"></a>
+
+### deck.tie.envy.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say a tidy house is no great thing. {who} smiles, and {other} hears and sweeps their step a little harder., You side with {who}, and {other} wonders what they did to you.
+
+<a id="deck-tie-envy-v9-a-other"></a>
+
+### deck.tie.envy.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} keeps a fine house. {who} says not everyone has the time., You back {other}, and {who} closes the shutters a little more firmly.
+
+<a id="deck-tie-envy-v9-after-assist"></a>
+
+### deck.tie.envy.v9.after.assist
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who}'s yard is as neat as {other}'s now, since the day you helped.
+
+<a id="deck-tie-envy-v9-after-back"></a>
+
+### deck.tie.envy.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} a tidy house was no great thing.
+
+<a id="deck-tie-envy-v9-after-other"></a>
+
+### deck.tie.envy.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you praised {other}'s house to {who}.
+
+<a id="deck-tie-feud-a"></a>
+
+### deck.tie.feud.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Their families have not shared a table in three lifetimes, and today {who} and {other} reached the well at the same moment. Neither will draw first., {who} and {other} stand on either side of the well, buckets in hand, as their grandparents did, and neither will step forward.
+
+<a id="deck-tie-feud-a-ask"></a>
+
+### deck.tie.feud.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could let {who} draw first (choose back), let {other} draw first (choose other), or try to have them draw together and talk a little (choose mend).
+
+<a id="deck-tie-feud-a-back"></a>
+
+### deck.tie.feud.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s bucket and draw it. {other} waits, stiff, and goes without a look at you., You nod {who} forward. {other} says that is how it always goes.
+
+<a id="deck-tie-feud-a-mend"></a>
+
+### deck.tie.feud.a.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You hold the rope while both buckets go down. They stand close for the first time in years, and {other} asks after {who}'s mother., You start them talking about the rain while the buckets fill. It is a few words only, but they walk back up the lane side by side.
+
+<a id="deck-tie-feud-a-mend-fail"></a>
+
+### deck.tie.feud.a.mend.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to have them draw together, but each says the other stepped first. They go off with half full buckets, a little cross with you too., You hold the rope for both, but it tangles and each blames the other's family. They leave, and neither is pleased with you.
+
+<a id="deck-tie-feud-a-other"></a>
+
+### deck.tie.feud.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You draw for {other} first. {who} sets the bucket down and goes home dry., You wave {other} to the well. {who} says their family will not forget it.
+
+<a id="deck-tie-feud-after-back"></a>
+
+### deck.tie.feud.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you let {who}'s family draw first at the well.
+
+<a id="deck-tie-feud-after-mend"></a>
+
+### deck.tie.feud.after.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} spoke at the well the day you held the rope for both.
+
+<a id="deck-tie-feud-after-mend-fail"></a>
+
+### deck.tie.feud.after.mend.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say the rope tangled when you tried to make peace at the well.
+
+<a id="deck-tie-feud-after-other"></a>
+
+### deck.tie.feud.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you let {other}'s family draw first at the well.
+
+<a id="deck-tie-feud-v10-a"></a>
+
+### deck.tie.feud.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Long ago both families swore never to trade with each other, and today {who} needs the very nails only {other} sells., {who} stands outside {other}'s shop, needing nails, held back by a vow their great grandparents made.
+
+<a id="deck-tie-feud-v10-a-ask"></a>
+
+### deck.tie.feud.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could buy the nails for {who} so the vow stays whole (choose back), tell {who} the vow is foolish (choose other), or ask them both to set the old vow down (choose vow).
+
+<a id="deck-tie-feud-v10-a-back"></a>
+
+### deck.tie.feud.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You go in and buy the nails for {who}. {who} is grateful, and {other} knows exactly who they are for., You fetch the nails yourself. {who} keeps the vow, and {other} watches you through the window.
+
+<a id="deck-tie-feud-v10-a-other"></a>
+
+### deck.tie.feud.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} the vow is foolish. {who} says it is their family's and not yours., You side with {other}, and {who} goes home without any nails.
+
+<a id="deck-tie-feud-v10-a-vow"></a>
+
+### deck.tie.feud.v10.a.vow
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You bring {who} into the shop and ask whether a vow from long ago should bind them. {other} sells the nails, and {who} pays and says thank you., You ask both of them what the vow is for now. Neither can say, and {who} leaves with the nails and a nod to {other}.
+
+<a id="deck-tie-feud-v10-a-vow-fail"></a>
+
+### deck.tie.feud.v10.a.vow.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ask them to set the vow down, but {other} says it is not theirs to break and {who} agrees. Both are stiff with you., You try to talk them past the old vow, but it only makes them both dig in. They part, a little put out with you.
+
+<a id="deck-tie-feud-v10-after-back"></a>
+
+### deck.tie.feud.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you fetched nails for {who} so the old vow stayed whole.
+
+<a id="deck-tie-feud-v10-after-other"></a>
+
+### deck.tie.feud.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you called {who}'s family vow foolish.
+
+<a id="deck-tie-feud-v10-after-vow"></a>
+
+### deck.tie.feud.v10.after.vow
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you were there when {who} first bought from {other}'s shop.
+
+<a id="deck-tie-feud-v10-after-vow-fail"></a>
+
+### deck.tie.feud.v10.after.vow.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you tried to break the old vow and it held.
+
+<a id="deck-tie-feud-v2-a"></a>
+
+### deck.tie.feud.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} get along well enough, but their grandparents still speak against each other's families at every market., The old folk of both families sat on the same bench today by mistake, and {who} and {other} had to lead them apart.
+
+<a id="deck-tie-feud-v2-a-ask"></a>
+
+### deck.tie.feud.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell the old folk {who}'s family has been wronged (choose back), say {other}'s family has (choose other), or drop a quiet word to the elders that the young ones would like it ended (choose elders).
+
+<a id="deck-tie-feud-v2-a-back"></a>
+
+### deck.tie.feud.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take the side of {who}'s elders. They are pleased, and {other}'s grandparents turn their backs on you., You side with {who}'s family, and {other} says you have made the old ones worse.
+
+<a id="deck-tie-feud-v2-a-elders"></a>
+
+### deck.tie.feud.v2.a.elders
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit a while with the old folk and say how well the grandchildren get on. They grumble, but the next market they share the bench., You mention to both grandparents that {who} and {other} would like it laid to rest. The old ones say nothing, which is new.
+
+<a id="deck-tie-feud-v2-a-other"></a>
+
+### deck.tie.feud.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}'s elders. {who}'s grandparents say you are a stranger and know nothing., You back {other}'s family, and {who} sighs that it will be another year of this.
+
+<a id="deck-tie-feud-v2-after-back"></a>
+
+### deck.tie.feud.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you took the part of {who}'s elders.
+
+<a id="deck-tie-feud-v2-after-elders"></a>
+
+### deck.tie.feud.v2.after.elders
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the old folk of both families share a bench now, since a word of yours.
+
+<a id="deck-tie-feud-v2-after-other"></a>
+
+### deck.tie.feud.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you took the part of {other}'s elders.
+
+<a id="deck-tie-feud-v3-a"></a>
+
+### deck.tie.feud.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The harvest feast is in two days, and {who}'s family and {other}'s family each say they will not sit at the same table as the other., {who} and {other} are arguing over the feast tables, each wanting their family as far from the other as the square allows.
+
+<a id="deck-tie-feud-v3-a-ask"></a>
+
+### deck.tie.feud.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could give {who}'s family the better table (choose back), give {other}'s family the better table (choose other), or put {price} toward one long table for everyone (choose feast).
+
+<a id="deck-tie-feud-v3-a-back"></a>
+
+### deck.tie.feud.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You give {who}'s family the table by the fire. {other}'s family eat at the far end, muttering., You seat {who}'s kin in the best place, and {other} says you have chosen a side.
+
+<a id="deck-tie-feud-v3-a-feast"></a>
+
+### deck.tie.feud.v3.a.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your {price} buys planks for one long table down the square. The two families sit at opposite ends, but it is the same table, and that is something., You pay {price} for one long table. Halfway through the feast, {who} passes the bread all the way to {other}.
+
+<a id="deck-tie-feud-v3-a-other"></a>
+
+### deck.tie.feud.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You give {other}'s family the table by the fire. {who}'s kin say they will eat at home next year., You side with {other}, and {who}'s family sit in the cold at the far end.
+
+<a id="deck-tie-feud-v3-after-back"></a>
+
+### deck.tie.feud.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you gave {who}'s family the best seat at the feast.
+
+<a id="deck-tie-feud-v3-after-feast"></a>
+
+### deck.tie.feud.v3.after.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the long table you paid for, where {who}'s kin and {other}'s kin ate together.
+
+<a id="deck-tie-feud-v3-after-other"></a>
+
+### deck.tie.feud.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you gave {other}'s family the best seat at the feast.
+
+<a id="deck-tie-feud-v4-a"></a>
+
+### deck.tie.feud.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The old stone wall between their families' fields has fallen in the night, and {who} and {other} each say the other must rebuild it., Half the wall between the two families' fields lies in the grass, and {who} and {other} stand on either side of the gap.
+
+<a id="deck-tie-feud-v4-a-ask"></a>
+
+### deck.tie.feud.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {other}'s family should rebuild it (choose back), say {who}'s should (choose other), or give a day's help to rebuild it with them both (choose wall).
+
+<a id="deck-tie-feud-v4-a-back"></a>
+
+### deck.tie.feud.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s side let it fall. {other} builds it back alone, cold to you all day., You side with {who}, and {other} hauls the stones back with a set jaw.
+
+<a id="deck-tie-feud-v4-a-other"></a>
+
+### deck.tie.feud.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it was {who}'s to keep. {who} lifts the stones and does not thank you., You back {other}, and {who} rebuilds it in a temper.
+
+<a id="deck-tie-feud-v4-a-wall"></a>
+
+### deck.tie.feud.v4.a.wall
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You work from morning to dusk, passing stones to {who} on one side and {other} on the other. The wall is up, and they share your water jug., You give the day to the wall, and the two of them end up lifting the big stones together. It is the first work their families have shared.
+
+<a id="deck-tie-feud-v4-after-back"></a>
+
+### deck.tie.feud.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {other}'s family rebuild the fallen wall.
+
+<a id="deck-tie-feud-v4-after-other"></a>
+
+### deck.tie.feud.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you made {who}'s family rebuild the fallen wall.
+
+<a id="deck-tie-feud-v4-after-wall"></a>
+
+### deck.tie.feud.v4.after.wall
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the wall between the two families was rebuilt by {who}, {other} and you together.
+
+<a id="deck-tie-feud-v5-a"></a>
+
+### deck.tie.feud.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The feud began long ago over a goose that wandered off, and today one of {other}'s geese wandered into {who}'s yard., A goose from {other}'s flock is sitting in {who}'s yard, and both families remember exactly how this started.
+
+<a id="deck-tie-feud-v5-a-ask"></a>
+
+### deck.tie.feud.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the goose should stay where it went (choose back), say it must go home at once (choose other), or propose a truce over the goose before it becomes another story (choose truce).
+
+<a id="deck-tie-feud-v5-a-back"></a>
+
+### deck.tie.feud.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say a goose goes where it likes. {who}'s family laughs, and {other}'s family counts one goose short., You side with {who}, and {other} says this is exactly how the feud began.
+
+<a id="deck-tie-feud-v5-a-other"></a>
+
+### deck.tie.feud.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You carry the goose home to {other}. {who} says you have taken that family's side for good., You back {other}, and {who}'s family close their gate hard.
+
+<a id="deck-tie-feud-v5-a-truce"></a>
+
+### deck.tie.feud.v5.a.truce
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You bring both families to the yard and say this goose could end it instead of feed it. They agree to return it with a bowl of plums, and it is the first gift in years., You propose the goose go home with a word of peace. {who} carries it over, {other} thanks them, and both families laugh a little.
+
+<a id="deck-tie-feud-v5-a-truce-fail"></a>
+
+### deck.tie.feud.v5.a.truce.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You propose a truce, but each family says the other must speak first. The goose goes home and the feud goes on, and both are short with you., You try for a truce over the goose, but old words come up and it gets worse. {who} and {other} both go off a little put out with you.
+
+<a id="deck-tie-feud-v5-after-back"></a>
+
+### deck.tie.feud.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you let {who}'s family keep {other}'s goose.
+
+<a id="deck-tie-feud-v5-after-other"></a>
+
+### deck.tie.feud.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you carried the goose back to {other} and left {who}'s family cross.
+
+<a id="deck-tie-feud-v5-after-truce"></a>
+
+### deck.tie.feud.v5.after.truce
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still tell of the goose that ended a feud, and of you who made the truce.
+
+<a id="deck-tie-feud-v5-after-truce-fail"></a>
+
+### deck.tie.feud.v5.after.truce.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say your truce over the goose came to nothing.
+
+<a id="deck-tie-feud-v6-a"></a>
+
+### deck.tie.feud.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: There is a wedding in {who}'s family, and nobody knows whether to ask {other}'s family. {who} asks what you think., {other} heard there is a wedding in {who}'s family and no invitation has come. The town is talking of little else.
+
+<a id="deck-tie-feud-v6-a-aside"></a>
+
+### deck.tie.feud.v6.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it is not your place. The wedding comes and goes, and neither family thinks of you one way or the other., You keep out of it. {who} decides alone, and your name never comes into the matter.
+
+<a id="deck-tie-feud-v6-a-ask"></a>
+
+### deck.tie.feud.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} owes {other}'s family nothing (choose back), say they should be asked (choose other), or keep out of it (choose aside).
+
+<a id="deck-tie-feud-v6-a-back"></a>
+
+### deck.tie.feud.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say nobody has to ask the other family. {who} is relieved, and {other} hears of it and is stung., You side with {who}, and {other}'s family spend the wedding day indoors.
+
+<a id="deck-tie-feud-v6-a-other"></a>
+
+### deck.tie.feud.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say they should be asked. {who} says you do not know the history and stops speaking to you., You back {other}, and {who} says they will not be told by a stranger.
+
+<a id="deck-tie-feud-v6-after-aside"></a>
+
+### deck.tie.feud.v6.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of the business of {who}'s wedding.
+
+<a id="deck-tie-feud-v6-after-back"></a>
+
+### deck.tie.feud.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} the other family need not be asked.
+
+<a id="deck-tie-feud-v6-after-other"></a>
+
+### deck.tie.feud.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} to ask {other}'s family to the wedding.
+
+<a id="deck-tie-feud-v7-a"></a>
+
+### deck.tie.feud.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: At the inn tonight {who} told the old story of the feud, with {other}'s family as the villains, and {other} walked out., Each family tells the story of the feud the other way round, and tonight {who} and {other} nearly came to shouting over it.
+
+<a id="deck-tie-feud-v7-a-ask"></a>
+
+### deck.tie.feud.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s telling sounds right (choose back), say {other}'s does (choose other), or tell the story yourself in a way that leaves both families a little at fault (choose tale).
+
+<a id="deck-tie-feud-v7-a-back"></a>
+
+### deck.tie.feud.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You nod along to {who}'s telling. {who} is glad of you, and {other} hears of it by morning., You side with {who}'s version, and {other} says strangers believe anything.
+
+<a id="deck-tie-feud-v7-a-other"></a>
+
+### deck.tie.feud.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s version makes more sense. {who} says you were not there and neither was anyone living., You back {other}'s telling, and {who} leaves the inn early.
+
+<a id="deck-tie-feud-v7-a-tale"></a>
+
+### deck.tie.feud.v7.a.tale
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell it your way: a foggy night, two tired people and a gate left open. Both families laugh despite themselves., You tell the tale so both sides look a little foolish. {who} grins, {other} grins back, and the inn calls for another.
+
+<a id="deck-tie-feud-v7-after-back"></a>
+
+### deck.tie.feud.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you believed {who}'s telling of the feud.
+
+<a id="deck-tie-feud-v7-after-other"></a>
+
+### deck.tie.feud.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you believed {other}'s telling of the feud.
+
+<a id="deck-tie-feud-v7-after-tale"></a>
+
+### deck.tie.feud.v7.after.tale
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they tell the feud your way now, with both families a little foolish.
+
+<a id="deck-tie-feud-v8-a"></a>
+
+### deck.tie.feud.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A baby was born in {other}'s family, and {who}'s family has sent nothing, as is the old way between them., {other}'s house has a new baby, and {who} would send a gift but fears what the rest of the family would say.
+
+<a id="deck-tie-feud-v8-a-ask"></a>
+
+### deck.tie.feud.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} owes that family nothing (choose back), say {who}'s family should be ashamed (choose other), or put {price} toward a small gift sent from {who}'s house (choose gift).
+
+<a id="deck-tie-feud-v8-a-back"></a>
+
+### deck.tie.feud.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the old way is the old way. {who} is relieved, and {other}'s family notice the silence., You side with {who}, and {other} says they expected nothing anyway.
+
+<a id="deck-tie-feud-v8-a-gift"></a>
+
+### deck.tie.feud.v8.a.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your {price} buys a soft blanket, sent with {who}'s name on it. {other}'s family keep it, and a jar of jam comes back., You put {price} toward a little gift from {who}'s house. {other} comes by the next day to say thank you, the first visit in years.
+
+<a id="deck-tie-feud-v8-a-other"></a>
+
+### deck.tie.feud.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s family should be ashamed. {who} goes red and stays away from you., You back {other}, and {who} says they did not ask to be lectured.
+
+<a id="deck-tie-feud-v8-after-back"></a>
+
+### deck.tie.feud.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you told {who} the old way between the families was right.
+
+<a id="deck-tie-feud-v8-after-gift"></a>
+
+### deck.tie.feud.v8.after.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the blanket on {other}'s baby came from {who}'s house, and you helped send it.
+
+<a id="deck-tie-feud-v8-after-other"></a>
+
+### deck.tie.feud.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you shamed {who}'s family over {other}'s new baby.
+
+<a id="deck-tie-feud-v9-a"></a>
+
+### deck.tie.feud.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The frost has shifted the boundary stones between the two families' land, and each says the other moved them., {who} found the boundary stone a stride closer to their house this morning, and says {other}'s family must have moved it.
+
+<a id="deck-tie-feud-v9-a-ask"></a>
+
+### deck.tie.feud.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {other}'s family moved the stones (choose back), say {who}'s did (choose other), or give a day's help setting all the stones back with them both (choose stones).
+
+<a id="deck-tie-feud-v9-a-back"></a>
+
+### deck.tie.feud.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the stones were moved, not heaved. {other} is hurt, and their family talk of little else., You side with {who}, and {other} says it was the frost and everyone knows it.
+
+<a id="deck-tie-feud-v9-a-other"></a>
+
+### deck.tie.feud.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s side moved them. {who} tells you to go and look at the frost yourself., You back {other}, and {who}'s family stop saying good morning to you.
+
+<a id="deck-tie-feud-v9-a-stones"></a>
+
+### deck.tie.feud.v9.a.stones
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day with a rope and the old map, and the three of you dig each stone back into its true place. Both agree the frost did it., You work beside {who} and {other} all day, setting the stones true. By evening they are arguing about the weather instead.
+
+<a id="deck-tie-feud-v9-after-back"></a>
+
+### deck.tie.feud.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you blamed {other}'s family for the moved stones.
+
+<a id="deck-tie-feud-v9-after-other"></a>
+
+### deck.tie.feud.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you blamed {who}'s family for the moved stones.
+
+<a id="deck-tie-feud-v9-after-stones"></a>
+
+### deck.tie.feud.v9.after.stones
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the boundary stones were set true by you, {who} and {other} in one day.
+
+<a id="deck-tie-fondness-a"></a>
+
+### deck.tie.fondness.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} has baked a loaf for {other} and has stood at {other}'s door three times today without knocking., {who} keeps glancing at {other}'s door, a wrapped loaf going cold in their hands.
+
+<a id="deck-tie-fondness-a-ask"></a>
+
+### deck.tie.fondness.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could walk {who} to the door and knock (choose back), tell {who} that {other} likes to be left in peace of an evening (choose other), or drop a kind word about {who} the next time you see {other} (choose word).
+
+<a id="deck-tie-fondness-a-back"></a>
+
+### deck.tie.fondness.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walk {who} to the door and knock for them. {other} takes the loaf with a wide smile., You stand beside {who} while they knock. {other} opens the door and looks glad to see them.
+
+<a id="deck-tie-fondness-a-other"></a>
+
+### deck.tie.fondness.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} keeps their evenings quiet. {who} sighs and saves the loaf for another day., You say {other} likes a quiet evening at home. {who} nods and takes the loaf to market in the morning.
+
+<a id="deck-tie-fondness-a-word"></a>
+
+### deck.tie.fondness.a.word
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {other} that {who} makes the best bread in the street. {other} looks thoughtful, then pleased., You mention to {other} how kind {who} has been to you. {other} says they had noticed that too.
+
+<a id="deck-tie-fondness-after-back"></a>
+
+### deck.tie.fondness.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you knocked on {other}'s door for {who}, and now the two of them share bread.
+
+<a id="deck-tie-fondness-after-other"></a>
+
+### deck.tie.fondness.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to let {other} be of an evening, and {who} bakes for the market still.
+
+<a id="deck-tie-fondness-after-word"></a>
+
+### deck.tie.fondness.after.word
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say a kind word from you sets {other} smiling whenever {who} goes by.
+
+<a id="deck-tie-fondness-v10-a"></a>
+
+### deck.tie.fondness.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The street has noticed how {who} goes pink around {other}, and the teasing has started to sting., Neighbours have begun to tease {who} about {other}, and {who} is ready to stop speaking to {other} just to end it.
+
+<a id="deck-tie-fondness-v10-a-ask"></a>
+
+### deck.tie.fondness.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell the neighbours to leave {who} be (choose back), tell {who} that {other} finds the teasing rather sweet (choose other), or make a light joke of it yourself so it loses its bite (choose tease).
+
+<a id="deck-tie-fondness-v10-a-back"></a>
+
+### deck.tie.fondness.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the neighbours to leave {who} alone. They mumble and stop, and {who} breathes easier., You stand up for {who} in the lane. The teasing stops, and {who} says thank you quietly.
+
+<a id="deck-tie-fondness-v10-a-other"></a>
+
+### deck.tie.fondness.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} doesn't mind the talk at all. {who} goes pink again, but smiles this time., You say {other} finds it all rather sweet. {who} stops avoiding {other} and says good morning again.
+
+<a id="deck-tie-fondness-v10-a-tease"></a>
+
+### deck.tie.fondness.v10.a.tease
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You make a joke so silly that the whole street laughs, {who} and {other} too. After that the teasing has no sting., You tease the neighbours back, kindly. Everyone laughs, and {who} and {other} laugh loudest.
+
+<a id="deck-tie-fondness-v10-after-back"></a>
+
+### deck.tie.fondness.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you stood up for {who} when the street teased them about {other}.
+
+<a id="deck-tie-fondness-v10-after-other"></a>
+
+### deck.tie.fondness.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} that {other} didn't mind the talk, and the two speak freely now.
+
+<a id="deck-tie-fondness-v10-after-tease"></a>
+
+### deck.tie.fondness.v10.after.tease
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still laugh at the joke you made when the street teased {who} about {other}.
+
+<a id="deck-tie-fondness-v2-a"></a>
+
+### deck.tie.fondness.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The harvest dance is tonight. {who} hopes to dance with {other}, but {other} has said they would rather play the fiddle., Lanterns are going up for the harvest dance. {who} hopes to dance with {other}, who has already tuned the fiddle to play all night.
+
+<a id="deck-tie-fondness-v2-a-ask"></a>
+
+### deck.tie.fondness.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} find the nerve to ask (choose back), tell {who} to let {other} play and simply listen (choose other), or ask the band for a slow tune that needs no fiddle so both can join in (choose dance).
+
+<a id="deck-tie-fondness-v2-a-back"></a>
+
+### deck.tie.fondness.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You help {who} find the words. {who} asks, and {other} sets the fiddle down for one dance., With your help {who} asks {other} to dance. {other} laughs and says yes to just the one.
+
+<a id="deck-tie-fondness-v2-a-dance"></a>
+
+### deck.tie.fondness.v2.a.dance
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ask the band for a slow air with no fiddle in it. {other} and {who} dance it together, a little shy., You talk the band into a tune {other} needn't play. {who} and {other} end up dancing side by side.
+
+<a id="deck-tie-fondness-v2-a-dance-fail"></a>
+
+### deck.tie.fondness.v2.a.dance.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ask for a slow air, but the band strikes up a reel instead. {who} and {other} both sit it out, a little put out., Your plan gets muddled and the band stops for a rest. {other} picks up the fiddle again and {who} goes home early.
+
+<a id="deck-tie-fondness-v2-a-other"></a>
+
+### deck.tie.fondness.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} how much {other} loves to play. {who} sits by the band all evening, tapping along., You suggest {who} enjoy the music. Late in the night {other} plays a tune that seems meant for {who} alone.
+
+<a id="deck-tie-fondness-v2-after-back"></a>
+
+### deck.tie.fondness.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} put the fiddle down for {who}, because you gave {who} the nerve to ask.
+
+<a id="deck-tie-fondness-v2-after-dance"></a>
+
+### deck.tie.fondness.v2.after.dance
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still speak of the slow air you asked for, and how {who} and {other} danced to it.
+
+<a id="deck-tie-fondness-v2-after-dance-fail"></a>
+
+### deck.tie.fondness.v2.after.dance.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say your slow tune turned into a reel, and {who} and {other} both went home early.
+
+<a id="deck-tie-fondness-v2-after-other"></a>
+
+### deck.tie.fondness.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you let {other} play, and {who} listened by the band all night.
+
+<a id="deck-tie-fondness-v3-a"></a>
+
+### deck.tie.fondness.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} has picked out a posy at the flower stall for {other} but can't quite afford it., {who} lingers at the flower stall, counting coins for a posy meant for {other}.
+
+<a id="deck-tie-fondness-v3-a-ask"></a>
+
+### deck.tie.fondness.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} gather wild flowers instead (choose back), tell {who} that {other} would rather have a visit than flowers (choose other), or put {price} toward the posy (choose flowers).
+
+<a id="deck-tie-fondness-v3-a-back"></a>
+
+### deck.tie.fondness.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You help {who} gather a bunch of wild flowers from the lane. {other} puts them in a jug and thanks {who} warmly., You and {who} pick wild flowers by the wall. {other} says they are nicer than anything from a stall.
+
+<a id="deck-tie-fondness-v3-a-flowers"></a>
+
+### deck.tie.fondness.v3.a.flowers
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward the posy. {who} carries it to {other}, who sets it in a jug by the window., You hand over {price} at the stall. {other} is delighted with the flowers and asks who chose them.
+
+<a id="deck-tie-fondness-v3-a-other"></a>
+
+### deck.tie.fondness.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} likes company more than gifts. {who} calls round with empty hands and stays for tea., You say {other} would rather see {who} than any flower. {who} goes to visit, and stays the afternoon.
+
+<a id="deck-tie-fondness-v3-after-back"></a>
+
+### deck.tie.fondness.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} picked wild flowers for {other} with your help, and {other} kept them by the window.
+
+<a id="deck-tie-fondness-v3-after-flowers"></a>
+
+### deck.tie.fondness.v3.after.flowers
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped buy the posy {who} gave {other}, and {other} still talks of it.
+
+<a id="deck-tie-fondness-v3-after-other"></a>
+
+### deck.tie.fondness.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to visit {other} with empty hands, and it did very well.
+
+<a id="deck-tie-fondness-v4-a"></a>
+
+### deck.tie.fondness.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} has a cart of firewood to stack before the rain, and {who} keeps offering to help and then losing their nerve., {who} wants to help {other} stack the winter wood but worries it would seem too forward.
+
+<a id="deck-tie-fondness-v4-a-ask"></a>
+
+### deck.tie.fondness.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} to just go and help (choose back), tell {who} that {other} is proud of managing alone (choose other), or spend the day hauling wood with them both (choose errand).
+
+<a id="deck-tie-fondness-v4-a-back"></a>
+
+### deck.tie.fondness.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} to go on over. {who} and {other} have the wood stacked by noon, chatting the whole time., You send {who} across with a pair of gloves. {other} is glad of the help and says so.
+
+<a id="deck-tie-fondness-v4-a-errand"></a>
+
+### deck.tie.fondness.v4.a.errand
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day hauling wood with them. By dusk {who} and {other} are laughing over the crooked stack., You work beside them both all day. {other} thanks you, and asks {who} to come by again.
+
+<a id="deck-tie-fondness-v4-a-other"></a>
+
+### deck.tie.fondness.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} likes to manage alone. {who} leaves a flask of tea on the step instead., You say {other} is proud of doing it alone. {who} waves from the gate, and {other} waves back.
+
+<a id="deck-tie-fondness-v4-after-back"></a>
+
+### deck.tie.fondness.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to help {other} with the wood, and the two have been friends since.
+
+<a id="deck-tie-fondness-v4-after-errand"></a>
+
+### deck.tie.fondness.v4.after.errand
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still laugh about the crooked woodpile you stacked with {who} and {other}.
+
+<a id="deck-tie-fondness-v4-after-other"></a>
+
+### deck.tie.fondness.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to let {other} manage, and {who} left tea on the step instead.
+
+<a id="deck-tie-fondness-v5-a"></a>
+
+### deck.tie.fondness.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} asks you to carry a note to {other}, then snatches it back, then asks again., {who} has written {other} a note and wants you to decide whether it should be sent.
+
+<a id="deck-tie-fondness-v5-a-aside"></a>
+
+### deck.tie.fondness.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it isn't your place. {who} nods, and later you see them walking to {other}'s door with the note., You leave the choice with {who}. The note stays in a pocket for now, but {who} seems calmer.
+
+<a id="deck-tie-fondness-v5-a-ask"></a>
+
+### deck.tie.fondness.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could carry the note to {other} for {who} (choose back), tell {who} that {other} would rather hear it face to face (choose other), or say this is for {who} to decide alone (choose aside).
+
+<a id="deck-tie-fondness-v5-a-back"></a>
+
+### deck.tie.fondness.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You carry the note to {other}. {other} reads it twice and sends back a reply before supper., You take the note across. {other} smiles at it and asks you to say thank you to {who}.
+
+<a id="deck-tie-fondness-v5-a-other"></a>
+
+### deck.tie.fondness.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} likes plain talk better than notes. {who} tucks the note away and goes to say it aloud., You say {other} would rather hear it in person. {who} takes a deep breath and goes.
+
+<a id="deck-tie-fondness-v5-after-aside"></a>
+
+### deck.tie.fondness.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you left {who} to deal with {other} in their own time, and they did.
+
+<a id="deck-tie-fondness-v5-after-back"></a>
+
+### deck.tie.fondness.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you carried a note from {who} to {other}, and a reply came back the same day.
+
+<a id="deck-tie-fondness-v5-after-other"></a>
+
+### deck.tie.fondness.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to speak to {other} face to face, and {who} did.
+
+<a id="deck-tie-fondness-v6-a"></a>
+
+### deck.tie.fondness.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} is going to work at the coast for a season, and {who} has said nothing about it at all., {other} leaves for the coast tomorrow. {who} has been very quiet about it all week.
+
+<a id="deck-tie-fondness-v6-a-ask"></a>
+
+### deck.tie.fondness.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could urge {who} to say a proper farewell (choose back), tell {who} that {other} has enough on their mind before the trip (choose other), or suggest {who} send a letter along the road after them (choose letter).
+
+<a id="deck-tie-fondness-v6-a-back"></a>
+
+### deck.tie.fondness.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You urge {who} to go and say goodbye. {other} is touched, and promises to come back by the harvest., You walk {who} to the coach. {other} leans out to wave until the road bends.
+
+<a id="deck-tie-fondness-v6-a-letter"></a>
+
+### deck.tie.fondness.v6.a.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest a letter. {who} writes one that night, and {other} writes back within the month., You help {who} find the first line of a letter. {other} answers with a long one of their own.
+
+<a id="deck-tie-fondness-v6-a-other"></a>
+
+### deck.tie.fondness.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} is busy with packing. {who} leaves it be, and {other} leaves with a light heart., You say {other} has a lot to do before the trip. {who} waits, and greets {other} warmly on the return.
+
+<a id="deck-tie-fondness-v6-after-back"></a>
+
+### deck.tie.fondness.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to bid {other} farewell, and {other} came back by the harvest.
+
+<a id="deck-tie-fondness-v6-after-letter"></a>
+
+### deck.tie.fondness.v6.after.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say letters go back and forth between {who} and {other}, all because of you.
+
+<a id="deck-tie-fondness-v6-after-other"></a>
+
+### deck.tie.fondness.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to let {other} pack in peace, and the welcome home was all the warmer.
+
+<a id="deck-tie-fondness-v7-a"></a>
+
+### deck.tie.fondness.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} both walk the river path each evening, always a few steps apart, never together., Each evening {who} and {other} walk the same river path the same way and pretend not to notice each other.
+
+<a id="deck-tie-fondness-v7-a-ask"></a>
+
+### deck.tie.fondness.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} to catch up and walk alongside (choose back), tell {who} that {other} walks to be alone with their thoughts (choose other), or fall in with them both and get a talk started (choose walk).
+
+<a id="deck-tie-fondness-v7-a-back"></a>
+
+### deck.tie.fondness.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} to catch up. {who} does, and by the bridge they are walking in step., You give {who} a nudge along the path. {other} slows down, and they walk on together.
+
+<a id="deck-tie-fondness-v7-a-other"></a>
+
+### deck.tie.fondness.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} walks to think. {who} keeps a few steps back, and {other} nods to them at the bridge., You say {other} likes the quiet of the path. {who} lets them be, and they share a wave at the end.
+
+<a id="deck-tie-fondness-v7-a-walk"></a>
+
+### deck.tie.fondness.v7.a.walk
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You fall in between them and start a talk about the herons. By the bridge they are talking to each other, not you., You walk along with them both and ask about the river. Soon {who} and {other} are swapping stories.
+
+<a id="deck-tie-fondness-v7-a-walk-fail"></a>
+
+### deck.tie.fondness.v7.a.walk.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You fall in with them, but the talk runs dry. {who} and {other} walk home by different paths, both a little awkward., You try to start a talk, but nobody knows what to say. {other} turns back early and {who} goes quiet.
+
+<a id="deck-tie-fondness-v7-after-back"></a>
+
+### deck.tie.fondness.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} up the river path to walk with {other}, and they walk it together still.
+
+<a id="deck-tie-fondness-v7-after-other"></a>
+
+### deck.tie.fondness.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you let {other} walk alone with their thoughts, and {who} waves at the bridge each evening.
+
+<a id="deck-tie-fondness-v7-after-walk"></a>
+
+### deck.tie.fondness.v7.after.walk
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} walk the river path side by side since you fell in with them.
+
+<a id="deck-tie-fondness-v7-after-walk-fail"></a>
+
+### deck.tie.fondness.v7.after.walk.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say your walk with {who} and {other} ended in silence, and they keep apart on the path still.
+
+<a id="deck-tie-fondness-v8-a"></a>
+
+### deck.tie.fondness.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} wants to ask {other} to supper at the inn but worries about what it will cost., {who} has been saving for a supper at the inn with {other}, and is still a little short.
+
+<a id="deck-tie-fondness-v8-a-ask"></a>
+
+### deck.tie.fondness.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} cook something at home instead (choose back), tell {who} that {other} is happy with a walk and a chat (choose other), or put {price} toward the supper at the inn (choose supper).
+
+<a id="deck-tie-fondness-v8-a-back"></a>
+
+### deck.tie.fondness.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You help {who} cook a stew at home. {other} comes round and asks for a second bowl., You chop onions with {who} all afternoon. {other} arrives for supper and stays till late.
+
+<a id="deck-tie-fondness-v8-a-other"></a>
+
+### deck.tie.fondness.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} would be glad of a walk. They walk to the mill and back, talking all the way., You say {other} doesn't need a fancy supper. {who} asks {other} for a walk instead, and {other} says yes at once.
+
+<a id="deck-tie-fondness-v8-a-supper"></a>
+
+### deck.tie.fondness.v8.a.supper
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward the supper. {who} and {other} sit by the inn fire long after the plates are cleared., You pay {price} to the innkeeper. {who} and {other} have the corner table and the best pie in the house.
+
+<a id="deck-tie-fondness-v8-after-back"></a>
+
+### deck.tie.fondness.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} cook for {other}, and {other} still talks about that stew.
+
+<a id="deck-tie-fondness-v8-after-other"></a>
+
+### deck.tie.fondness.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} a walk would do, and {who} and {other} walk to the mill most evenings.
+
+<a id="deck-tie-fondness-v8-after-supper"></a>
+
+### deck.tie.fondness.v8.after.supper
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you paid toward a supper at the inn for {who} and {other}, and it was a fine one.
+
+<a id="deck-tie-fondness-v9-a"></a>
+
+### deck.tie.fondness.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s garden is overgrown after a wet month, and {who} keeps walking past it, wanting to help., {who} has a spade in hand and keeps pausing at {other}'s gate, where the weeds stand knee high.
+
+<a id="deck-tie-fondness-v9-a-ask"></a>
+
+### deck.tie.fondness.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} to knock and offer the spade (choose back), tell {who} that {other} leaves the garden wild for the bees (choose other), or spend the day weeding it with {who} (choose garden).
+
+<a id="deck-tie-fondness-v9-a-back"></a>
+
+### deck.tie.fondness.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} to knock. {other} opens the door, sees the spade and laughs with delight., You give {who} a push toward the gate. {other} is glad of the help and puts the kettle on.
+
+<a id="deck-tie-fondness-v9-a-garden"></a>
+
+### deck.tie.fondness.v9.a.garden
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day weeding with {who}. {other} comes home to a tidy garden and can hardly speak for thanks., You and {who} weed all day. {other} brings out lemonade and says {who} must come again.
+
+<a id="deck-tie-fondness-v9-a-other"></a>
+
+### deck.tie.fondness.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} leaves it wild for the bees. {who} plants a few seeds by the gate instead., You say {other} likes the garden wild. {who} brings {other} a pot of honey, and {other} is touched.
+
+<a id="deck-tie-fondness-v9-after-back"></a>
+
+### deck.tie.fondness.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to {other}'s gate with a spade, and the garden has been lovely since.
+
+<a id="deck-tie-fondness-v9-after-garden"></a>
+
+### deck.tie.fondness.v9.after.garden
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you and {who} weeded {other}'s garden in a day, and {other} has not forgotten it.
+
+<a id="deck-tie-fondness-v9-after-other"></a>
+
+### deck.tie.fondness.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to let {other}'s garden stay wild, and the bees are grateful.
+
+<a id="deck-tie-kin-a"></a>
+
+### deck.tie.kin.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} is back in town after a year away, and {who}, their own cousin, hasn't called. Each says it's the other's place to come first., {who} keeps glancing down the lane toward the house where {other} has just come home after a long year away. Neither cousin will be the first to knock.
+
+<a id="deck-tie-kin-a-ask"></a>
+
+### deck.tie.kin.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree {other} should call on {who} (choose back), agree {who} should call on {other} (choose other), or try walking {who} over for a visit yourself (choose visit).
+
+<a id="deck-tie-kin-a-back"></a>
+
+### deck.tie.kin.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and at last {other} knocks at the door. The visit is short but not unkind., You back {who}. {other} comes round with a basket of pears, and {who} puts the kettle on.
+
+<a id="deck-tie-kin-a-other"></a>
+
+### deck.tie.kin.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} goes round in a clean collar. They sit stiffly, but they sit., You tell {who} to go first. {who} does, grumbling, and stays longer than meant.
+
+<a id="deck-tie-kin-a-visit"></a>
+
+### deck.tie.kin.a.visit
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walk {who} over yourself and knock. {other} opens the door, and after a long moment both cousins laugh., You go with {who} to {other}'s door. The first words are awkward, the second pot of tea is not.
+
+<a id="deck-tie-kin-a-visit-fail"></a>
+
+### deck.tie.kin.a.visit.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walk {who} over, and {other} says it isn't a good time. Both cousins are a little put out, and so are you., The visit goes stiffly and ends early. {who} and {other} each blame you a little.
+
+<a id="deck-tie-kin-after-back"></a>
+
+### deck.tie.kin.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you made {other} call on {who} first.
+
+<a id="deck-tie-kin-after-other"></a>
+
+### deck.tie.kin.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} call on {other} first.
+
+<a id="deck-tie-kin-after-visit"></a>
+
+### deck.tie.kin.after.visit
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you walked {who} to {other}'s door, and the cousins talk again.
+
+<a id="deck-tie-kin-after-visit-fail"></a>
+
+### deck.tie.kin.after.visit.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to bring {who} and {other} together, and it was too soon.
+
+<a id="deck-tie-kin-v10-a"></a>
+
+### deck.tie.kin.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: At a young cousin's wedding, the family table has two empty seats side by side, one for {who} and one for {other}. Neither will sit down first., {who} is hovering at the edge of the wedding, because the bride has seated {who} right next to {other} at the family table.
+
+<a id="deck-tie-kin-v10-a-ask"></a>
+
+### deck.tie.kin.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could find {who} a seat at another table (choose back), ask {who} to sit where the bride has put them (choose other), or try to coax them both into their chairs together (choose table).
+
+<a id="deck-tie-kin-v10-a-back"></a>
+
+### deck.tie.kin.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and a chair is found by the window. {other} sits alone at the family table, looking lost., You back {who}. {who} sits with friends, and the family table has a gap.
+
+<a id="deck-tie-kin-v10-a-other"></a>
+
+### deck.tie.kin.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}. {who} sits down stiffly, and by the cake they've passed each other the salt., You tell {who} to sit where they were put. {who} does, and says three words to {other}, which is three more than last year.
+
+<a id="deck-tie-kin-v10-a-table"></a>
+
+### deck.tie.kin.v10.a.table
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pull out both chairs at once and say the bride is watching. They sit, and by the dancing they are laughing at an old uncle's jokes., You coax them down together. The family table is whole again, and the bride thanks you with a slice of cake.
+
+<a id="deck-tie-kin-v10-a-table-fail"></a>
+
+### deck.tie.kin.v10.a.table.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to sit them down together, and both stay standing out of pride. The bride notices, and everyone is a little put out., It goes badly. Neither will sit first, and {who} and {other} each think you took the other's part.
+
+<a id="deck-tie-kin-v10-after-back"></a>
+
+### deck.tie.kin.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you found {who} a seat away from {other} at the wedding.
+
+<a id="deck-tie-kin-v10-after-other"></a>
+
+### deck.tie.kin.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} sit by {other} at the wedding, and they passed the salt.
+
+<a id="deck-tie-kin-v10-after-table"></a>
+
+### deck.tie.kin.v10.after.table
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sat {who} and {other} down together at the wedding, and they laughed all evening.
+
+<a id="deck-tie-kin-v10-after-table-fail"></a>
+
+### deck.tie.kin.v10.after.table.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to seat {who} and {other} together at the wedding, and it didn't go well.
+
+<a id="deck-tie-kin-v2-a"></a>
+
+### deck.tie.kin.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A card for their old mother's birthday sits on the shop counter, and {who} and {other}, who haven't spoken since spring, each refuse to sign beneath the other's name., {who} has the birthday card for their mother in hand, and {other} is waiting to sign it too. Neither will put their name second.
+
+<a id="deck-tie-kin-v2-a-ask"></a>
+
+### deck.tie.kin.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could let {who} sign first (choose back), let {other} sign first (choose other), or suggest each write a line to the other inside it (choose letter).
+
+<a id="deck-tie-kin-v2-a-back"></a>
+
+### deck.tie.kin.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, who signs at the top in large letters. {other} signs below, small and stiff., You back {who}. The card goes off with {who}'s name first, and {other}'s squeezed beneath.
+
+<a id="deck-tie-kin-v2-a-letter"></a>
+
+### deck.tie.kin.v2.a.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest they each write a line to the other inside the card. {other} writes sorry, {who} writes the same, and their mother is delighted., A small idea: a line each, to each other. They read them over each other's shoulders and say nothing, which is more than they've said all year.
+
+<a id="deck-tie-kin-v2-a-other"></a>
+
+### deck.tie.kin.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who signs first. {who} adds a name at the bottom and leaves without a word., You let {other} go first. {who} signs too, eventually.
+
+<a id="deck-tie-kin-v2-after-back"></a>
+
+### deck.tie.kin.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who}'s name went first on the card, because you said so.
+
+<a id="deck-tie-kin-v2-after-letter"></a>
+
+### deck.tie.kin.v2.after.letter
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you got {who} and {other} writing to each other again, inside a birthday card.
+
+<a id="deck-tie-kin-v2-after-other"></a>
+
+### deck.tie.kin.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you let {other} sign first, and {who} signed after.
+
+<a id="deck-tie-kin-v3-a"></a>
+
+### deck.tie.kin.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: It's the day the family always held a supper in their grandmother's memory, and for three years there's been none. {who} says {other} should host, and {other} says it's {who}'s turn., {who} is sad that nobody has laid the family supper for their grandmother's day in three years, and sure it is {other}'s turn to host.
+
+<a id="deck-tie-kin-v3-a-ask"></a>
+
+### deck.tie.kin.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree it's {other}'s turn (choose back), agree it's {who}'s turn (choose other), or pay {price} to hold the supper at the inn, on neutral ground (choose feast).
+
+<a id="deck-tie-kin-v3-a-back"></a>
+
+### deck.tie.kin.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} lays a table at last. It's a quiet supper, but the old songs are sung., You back {who}. {other} hosts, grumbling, and the supper goes better than feared.
+
+<a id="deck-tie-kin-v3-a-feast"></a>
+
+### deck.tie.kin.v3.a.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} and the inn lays a long table. {who} and {other} sit at either end at first, and by the pudding they are side by side., You put {price} down for the supper at the inn. Neither has to host, both come, and their grandmother's name is toasted again.
+
+<a id="deck-tie-kin-v3-a-other"></a>
+
+### deck.tie.kin.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} cooks for the whole family. {other} brings the bread and stays till late., You tell {who} it's their turn. {who} hosts, and {other} comes, which is something.
+
+<a id="deck-tie-kin-v3-after-back"></a>
+
+### deck.tie.kin.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {other} host the family supper at last.
+
+<a id="deck-tie-kin-v3-after-feast"></a>
+
+### deck.tie.kin.v3.after.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the supper you paid for, where {who} and {other} ended up side by side.
+
+<a id="deck-tie-kin-v3-after-other"></a>
+
+### deck.tie.kin.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} host the family supper, and {other} came.
+
+<a id="deck-tie-kin-v4-a"></a>
+
+### deck.tie.kin.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The grave of their parents in the churchyard has gone to brambles. {who} says {other} lives nearer and should tend it, and {other} says {who} always promised to., {who} came back from the churchyard upset: the family grave is lost in brambles. {who} says {other} should have seen to it, and {other} says the same of {who}.
+
+<a id="deck-tie-kin-v4-a-ask"></a>
+
+### deck.tie.kin.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree {other} should tend it (choose back), agree {who} promised to (choose other), or spend a day clearing the grave yourself and planting it fresh (choose grave).
+
+<a id="deck-tie-kin-v4-a-back"></a>
+
+### deck.tie.kin.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} goes up with shears, grumbling. It's tidier by evening., You back {who}. {other} takes on the grave, and does it well.
+
+<a id="deck-tie-kin-v4-a-grave"></a>
+
+### deck.tie.kin.v4.a.grave
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend a long day cutting back brambles and planting primroses. {who} and {other} both come by at dusk, and stand there together for a while., A day's work with shears and trowel, and the grave is lovely again. {who} and {other} meet there by chance and nod to each other.
+
+<a id="deck-tie-kin-v4-a-other"></a>
+
+### deck.tie.kin.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} spends a cold morning on the brambles. {other} brings a flask of tea at noon., You tell {who} a promise is a promise. {who} clears the grave, and {other} comes to look.
+
+<a id="deck-tie-kin-v4-after-back"></a>
+
+### deck.tie.kin.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {other} tend the family grave.
+
+<a id="deck-tie-kin-v4-after-grave"></a>
+
+### deck.tie.kin.v4.after.grave
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the primroses on the family grave of {who} and {other} were planted by you.
+
+<a id="deck-tie-kin-v4-after-other"></a>
+
+### deck.tie.kin.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you held {who} to the promise about the family grave.
+
+<a id="deck-tie-kin-v5-a"></a>
+
+### deck.tie.kin.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} married into {who}'s family and has taken over the family bakery. {who} says the old rye loaf has gone wrong, and the two haven't spoken since the first batch., {who} is buying bread two streets away rather than at the family bakery, which {other} runs now, having married in. {who} says the rye isn't what it was.
+
+<a id="deck-tie-kin-v5-a-aside"></a>
+
+### deck.tie.kin.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You keep out of it. The bakery goes on, and {who} goes on buying bread two streets over., You stay out of family business. {who} and {other} keep to their own sides of the counter.
+
+<a id="deck-tie-kin-v5-a-ask"></a>
+
+### deck.tie.kin.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree the old loaf was better (choose back), say the new loaf is fine bread (choose other), or stay out of family business (choose aside).
+
+<a id="deck-tie-kin-v5-a-back"></a>
+
+### deck.tie.kin.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}. {other} digs out the old recipe card, a little hurt., You back {who}, and the old rye comes back. {other} admits it sells better.
+
+<a id="deck-tie-kin-v5-a-other"></a>
+
+### deck.tie.kin.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and the new loaf stays. {who} buys one anyway, and pretends not to like it., You tell {who} the new loaf is good bread. {who} huffs, and {other} gives you a roll for free.
+
+<a id="deck-tie-kin-v5-after-aside"></a>
+
+### deck.tie.kin.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of the business of the family bakery.
+
+<a id="deck-tie-kin-v5-after-back"></a>
+
+### deck.tie.kin.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} get the old rye back in {other}'s bakery.
+
+<a id="deck-tie-kin-v5-after-other"></a>
+
+### deck.tie.kin.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you stood by {other}'s new loaf.
+
+<a id="deck-tie-kin-v6-a"></a>
+
+### deck.tie.kin.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Their grandfather's old clock stands in {other}'s hall, and {who} says it was promised to them. The cousins haven't spoken since the will was read., {who} can hear their grandfather's clock chiming from {other}'s house across the lane, and is sure it was meant to come to {who}.
+
+<a id="deck-tie-kin-v6-a-ask"></a>
+
+### deck.tie.kin.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} claim the clock (choose back), say it belongs where it stands (choose other), or try to get them to share it, half a year in each house (choose heirloom).
+
+<a id="deck-tie-kin-v6-a-back"></a>
+
+### deck.tie.kin.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and the clock is carried across town on a handcart. {other} watches it go, and winds it one last time., You back {who}. {other} gives up the clock, with a long face.
+
+<a id="deck-tie-kin-v6-a-heirloom"></a>
+
+### deck.tie.kin.v6.a.heirloom
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk them round to sharing: half the year in each house. The clock moves at midsummer, and the cousins carry it together., You bring them to an agreement. The clock will go turn and turn about, and winding it becomes a family joke.
+
+<a id="deck-tie-kin-v6-a-heirloom-fail"></a>
+
+### deck.tie.kin.v6.a.heirloom.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest they share the clock, and each says half a clock is no clock. Both are a little put out, and the clock ticks on in {other}'s hall., The talk goes poorly. {who} and {other} argue about whose turn comes first, and blame you for the idea.
+
+<a id="deck-tie-kin-v6-a-other"></a>
+
+### deck.tie.kin.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and the clock stays in the hall. {who} stops by to hear it chime, from the gate., You tell {who} the clock belongs where it is. {who} goes home quiet, with nothing.
+
+<a id="deck-tie-kin-v6-after-back"></a>
+
+### deck.tie.kin.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} carry the old clock home.
+
+<a id="deck-tie-kin-v6-after-heirloom"></a>
+
+### deck.tie.kin.v6.after.heirloom
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the old clock goes back and forth between {who} and {other}, because of you.
+
+<a id="deck-tie-kin-v6-after-heirloom-fail"></a>
+
+### deck.tie.kin.v6.after.heirloom.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to get {who} and {other} to share the old clock, and it only made things worse.
+
+<a id="deck-tie-kin-v6-after-other"></a>
+
+### deck.tie.kin.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you let the old clock stay in {other}'s hall.
+
+<a id="deck-tie-kin-v7-a"></a>
+
+### deck.tie.kin.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} each own half the old family cottage, and the roof leaks right over the middle wall. Each says the leak is on the other's side., Rain is dripping through the roof of the old family cottage, right where {who}'s half meets {other}'s. Neither will climb up first.
+
+<a id="deck-tie-kin-v7-a-ask"></a>
+
+### deck.tie.kin.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree the leak is {other}'s to mend (choose back), agree it's {who}'s (choose other), or spend a day up on the roof fixing it yourself (choose roof).
+
+<a id="deck-tie-kin-v7-a-back"></a>
+
+### deck.tie.kin.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} hires a lad to patch it. The leak stops, and the grumbling nearly does., You back {who}. {other} climbs up with slates, muttering.
+
+<a id="deck-tie-kin-v7-a-other"></a>
+
+### deck.tie.kin.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} mends the roof. {other} holds the ladder, which is a start., You tell {who} it's their side. {who} patches it, and {other} says thank you, just about.
+
+<a id="deck-tie-kin-v7-a-roof"></a>
+
+### deck.tie.kin.v7.a.roof
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day on the roof, fitting new slates over the middle wall. {who} and {other} pass tools up to you and, by evening, to each other., A long day on the ladder, and the roof is sound. Both halves of the cottage are dry, and the two of them share the supper they make you.
+
+<a id="deck-tie-kin-v7-after-back"></a>
+
+### deck.tie.kin.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {other} mend the roof over {who}'s wall.
+
+<a id="deck-tie-kin-v7-after-other"></a>
+
+### deck.tie.kin.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} mend the roof, and {other} held the ladder.
+
+<a id="deck-tie-kin-v7-after-roof"></a>
+
+### deck.tie.kin.v7.after.roof
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you mended the family roof, and {who} and {other} passed you the slates.
+
+<a id="deck-tie-kin-v8-a"></a>
+
+### deck.tie.kin.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} has opened a little shop by the well, and every neighbour has been in except {who}, who is kin and hasn't spoken to {other} since spring., {who} walks the long way round to avoid the new shop by the well. It's {other}'s shop, and the two of them are kin who no longer speak.
+
+<a id="deck-tie-kin-v8-a-ask"></a>
+
+### deck.tie.kin.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree {other} should have asked {who} to the opening (choose back), tell {who} to go in and wish {other} well (choose other), or put {price} toward a gift for the shop, from {who} (choose gift).
+
+<a id="deck-tie-kin-v8-a-back"></a>
+
+### deck.tie.kin.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} comes round with a late invitation. {who} goes in the next day., You back {who}. {other} admits the invitation was never sent.
+
+<a id="deck-tie-kin-v8-a-gift"></a>
+
+### deck.tie.kin.v8.a.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} for a painted sign for the shop and say it's from {who}. {other} hangs it that afternoon and walks over to say thank you., You put {price} toward a brass bell for the shop door, from {who}. Every time it rings, {other} thinks of {who}.
+
+<a id="deck-tie-kin-v8-a-other"></a>
+
+### deck.tie.kin.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} goes in with a stiff good wish. {other} gives {who} a discount, which helps., You tell {who} to go in. {who} does, and stays to help stack a shelf.
+
+<a id="deck-tie-kin-v8-after-back"></a>
+
+### deck.tie.kin.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {other} ask {who} to the shop at last.
+
+<a id="deck-tie-kin-v8-after-gift"></a>
+
+### deck.tie.kin.v8.after.gift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the gift at {other}'s shop was from {who}, and you paid for it.
+
+<a id="deck-tie-kin-v8-after-other"></a>
+
+### deck.tie.kin.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} into {other}'s shop to wish them well.
+
+<a id="deck-tie-kin-v9-a"></a>
+
+### deck.tie.kin.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The town wants each family's story told at the harvest fire. {who} and {other}, cousins who no longer speak, tell their great grandparents' arrival two different ways., {who} is going over the family story for the harvest fire, and fuming that {other} tells it all wrong.
+
+<a id="deck-tie-kin-v9-a-ask"></a>
+
+### deck.tie.kin.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could ask for {who}'s telling at the fire (choose back), ask for {other}'s telling (choose other), or remind them of the part of the story they both agree on (choose story).
+
+<a id="deck-tie-kin-v9-a-back"></a>
+
+### deck.tie.kin.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, who tells it at the fire with a crossing in a storm. {other} mutters that it was a fine spring day., You back {who}. {other} listens from the back, arms folded.
+
+<a id="deck-tie-kin-v9-a-other"></a>
+
+### deck.tie.kin.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who tells it with a handcart and a lame mule. {who} says the mule was a horse., You take {other}'s part. {who} sits through it and says nothing until the end.
+
+<a id="deck-tie-kin-v9-a-story"></a>
+
+### deck.tie.kin.v9.a.story
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You remind them that in both tellings the great grandparents arrived hungry and were fed at this very fire. They tell that part together, and the fire crackles., A small reminder of the part they both agree on, the supper at the end. {who} starts the tale and {other} finishes it.
+
+<a id="deck-tie-kin-v9-after-back"></a>
+
+### deck.tie.kin.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they tell the family story {who}'s way, storm and all, and say you asked for it.
+
+<a id="deck-tie-kin-v9-after-other"></a>
+
+### deck.tie.kin.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they tell the family story {other}'s way, mule and all, because you asked for it.
+
+<a id="deck-tie-kin-v9-after-story"></a>
+
+### deck.tie.kin.v9.after.story
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} told the family story together at the harvest fire, thanks to you.
+
+<a id="deck-tie-lent-a"></a>
+
+### deck.tie.lent.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} have had words again over the ladder that went from one yard to the other last spring and never came back., The old ladder still leans against the wrong wall, and {who} and {other} have been at it again.
+
+<a id="deck-tie-lent-a-ask"></a>
+
+### deck.tie.lent.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over the ladder (choose back), take {other}'s side (choose other), or ask about it gently, as a neighbour would, with no blame in it (choose query).
+
+<a id="deck-tie-lent-a-back"></a>
+
+### deck.tie.lent.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. The ladder is settled as {who} wants, and {other} lets it go with a sigh., You side with {who}. {other} grumbles, but the ladder goes where {who} says it should.
+
+<a id="deck-tie-lent-a-other"></a>
+
+### deck.tie.lent.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. The ladder is settled as {other} wants, and {who} shrugs it off., You side with {other}. {who} frowns, but says no more about it.
+
+<a id="deck-tie-lent-a-query"></a>
+
+### deck.tie.lent.a.query
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ask about the ladder as if in passing. {who} and {other} talk it over, and it is back in its own yard by evening., You mention the ladder kindly to them both. They laugh at how long it has gone on and settle it there and then.
+
+<a id="deck-tie-lent-after-back"></a>
+
+### deck.tie.lent.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side over the ladder, and {other} let it go.
+
+<a id="deck-tie-lent-after-other"></a>
+
+### deck.tie.lent.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side over the ladder, and {who} let it go.
+
+<a id="deck-tie-lent-after-query"></a>
+
+### deck.tie.lent.after.query
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you asked about the ladder so kindly that {who} and {other} settled it at once.
+
+<a id="deck-tie-lent-v10-a"></a>
+
+### deck.tie.lent.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} each have something the other lent long ago, a pot one way and a rake the other, and neither will give theirs back first., A pot sits in one kitchen and a rake in the other shed, and {who} and {other} are each waiting for the other to move first.
+
+<a id="deck-tie-lent-v10-a-ask"></a>
+
+### deck.tie.lent.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {other} should give back first (choose back), say {who} should give back first (choose other), or stand in the lane and hand both over at the same moment (choose swap).
+
+<a id="deck-tie-lent-v10-a-back"></a>
+
+### deck.tie.lent.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} should go first. {other} brings the rake over, and {who} hands back the pot straight away., You back {who}. {other} gives in and returns their part first.
+
+<a id="deck-tie-lent-v10-a-other"></a>
+
+### deck.tie.lent.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} should go first. {who} carries the pot across, and {other} hands the rake back at once., You back {other}. {who} sighs and goes first.
+
+<a id="deck-tie-lent-v10-a-swap"></a>
+
+### deck.tie.lent.v10.a.swap
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stand in the lane and hand the pot and the rake across at the same moment. Both laugh at how simple it was., You take one thing in each hand and pass them over together. {who} and {other} shake on it.
+
+<a id="deck-tie-lent-v10-a-swap-fail"></a>
+
+### deck.tie.lent.v10.a.swap.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to hand them over at once, but one holds on a moment too long. Both walk off put out, and nothing is swapped., You stand in the lane, but only one of them comes out. Both are cross, and a little with you.
+
+<a id="deck-tie-lent-v10-after-back"></a>
+
+### deck.tie.lent.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {other} give back first, as {who} wanted.
+
+<a id="deck-tie-lent-v10-after-other"></a>
+
+### deck.tie.lent.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} give back first, as {other} wanted.
+
+<a id="deck-tie-lent-v10-after-swap"></a>
+
+### deck.tie.lent.v10.after.swap
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you swapped the pot and the rake in the lane for {who} and {other}, both at once.
+
+<a id="deck-tie-lent-v10-after-swap-fail"></a>
+
+### deck.tie.lent.v10.after.swap.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to swap the pot and the rake for {who} and {other}, and it fell through.
+
+<a id="deck-tie-lent-v2-a"></a>
+
+### deck.tie.lent.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The good knife that passed between {who} and {other} has gone missing altogether, and each says the other lost it., {who} and {other} have turned out every drawer looking for the lent knife, and each blames the other for losing it.
+
+<a id="deck-tie-lent-v2-a-ask"></a>
+
+### deck.tie.lent.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s word on who lost the knife (choose back), take {other}'s word (choose other), or put {price} toward a new knife so the matter can rest (choose replace).
+
+<a id="deck-tie-lent-v2-a-back"></a>
+
+### deck.tie.lent.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s word. {other} says they will look again, and keeps looking all afternoon., You back {who}. {other} says sorry, though they still can't think where it went.
+
+<a id="deck-tie-lent-v2-a-other"></a>
+
+### deck.tie.lent.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s word. {who} checks the kitchen once more, and finds nothing., You back {other}. {who} sighs and says it must have been their own fault.
+
+<a id="deck-tie-lent-v2-a-replace"></a>
+
+### deck.tie.lent.v2.a.replace
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward a new knife. The smith makes a fine one, and {who} and {other} stop asking who lost the old., You pay {price} at the smithy. The new knife is better than the old, and both are happy to share it.
+
+<a id="deck-tie-lent-v2-after-back"></a>
+
+### deck.tie.lent.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s word over {other}'s about the lost knife.
+
+<a id="deck-tie-lent-v2-after-other"></a>
+
+### deck.tie.lent.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s word over {who}'s about the lost knife.
+
+<a id="deck-tie-lent-v2-after-replace"></a>
+
+### deck.tie.lent.v2.after.replace
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you paid for a new knife so {who} and {other} could stop quarrelling over the old one.
+
+<a id="deck-tie-lent-v3-a"></a>
+
+### deck.tie.lent.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The lent cart is stuck in a muddy field at the edge of town, and {who} and {other} each say the other should fetch it., {who} and {other} stand at the gate arguing, while the cart that went between them sits axle deep in mud.
+
+<a id="deck-tie-lent-v3-a-ask"></a>
+
+### deck.tie.lent.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over who fetches it (choose back), take {other}'s side (choose other), or spend the day hauling it out of the mud yourself (choose fetch).
+
+<a id="deck-tie-lent-v3-a-back"></a>
+
+### deck.tie.lent.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. {other} pulls on boots and trudges out to the field., You back {who}. {other} sighs and goes to find a rope.
+
+<a id="deck-tie-lent-v3-a-fetch"></a>
+
+### deck.tie.lent.v3.a.fetch
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day digging the cart out of the mud. You roll it into town at dusk, and {who} and {other} both come to help you push the last stretch., You haul the cart free by the afternoon. {who} and {other} are so grateful they forget whose turn it was.
+
+<a id="deck-tie-lent-v3-a-other"></a>
+
+### deck.tie.lent.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. {who} grumbles and goes out into the mud., You back {other}. {who} rolls up their sleeves and heads for the field.
+
+<a id="deck-tie-lent-v3-after-back"></a>
+
+### deck.tie.lent.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {other} to fetch the cart from the mud on {who}'s word.
+
+<a id="deck-tie-lent-v3-after-fetch"></a>
+
+### deck.tie.lent.v3.after.fetch
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you dug the cart out of the mud for {who} and {other}.
+
+<a id="deck-tie-lent-v3-after-other"></a>
+
+### deck.tie.lent.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to fetch the cart from the mud on {other}'s word.
+
+<a id="deck-tie-lent-v4-a"></a>
+
+### deck.tie.lent.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} are arguing again over a borrowed book. It was meant to go back long ago, and now both are fond of it., A well thumbed book went from {who} to {other}, or the other way round, and neither will say it is finished with.
+
+<a id="deck-tie-lent-v4-a-ask"></a>
+
+### deck.tie.lent.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over the book (choose back), take {other}'s side (choose other), or suggest they trade it for another book so each has one to love (choose trade).
+
+<a id="deck-tie-lent-v4-a-back"></a>
+
+### deck.tie.lent.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. The book is settled as {who} wants, and {other} reads the last chapter first., You back {who}. {other} hands it over, a little reluctantly.
+
+<a id="deck-tie-lent-v4-a-other"></a>
+
+### deck.tie.lent.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. The book is settled as {other} wants, and {who} lets it be., You back {other}. {who} says they know the story by heart anyway.
+
+<a id="deck-tie-lent-v4-a-trade"></a>
+
+### deck.tie.lent.v4.a.trade
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest a trade. Each brings a book to swap, and both go home pleased with a new read., You talk them into a swap. {other} finds a book on the shelf that {who} has always wanted.
+
+<a id="deck-tie-lent-v4-a-trade-fail"></a>
+
+### deck.tie.lent.v4.a.trade.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest a trade, but neither thinks the other's book is as good. Both go home a little put out, with nothing settled., You try for a swap, but it turns into a new argument about whose books are better. Both are cross with you a little.
+
+<a id="deck-tie-lent-v4-after-back"></a>
+
+### deck.tie.lent.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side over the borrowed book, and {other} gave way.
+
+<a id="deck-tie-lent-v4-after-other"></a>
+
+### deck.tie.lent.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side over the borrowed book, and {who} gave way.
+
+<a id="deck-tie-lent-v4-after-trade"></a>
+
+### deck.tie.lent.v4.after.trade
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} and {other} swap books, and both were pleased.
+
+<a id="deck-tie-lent-v4-after-trade-fail"></a>
+
+### deck.tie.lent.v4.after.trade.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to have {who} and {other} swap books, and it only made things worse.
+
+<a id="deck-tie-lent-v5-a"></a>
+
+### deck.tie.lent.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} are arguing in the lane over a borrowed spade, and the neighbours have come out to watch., Voices are raised in the lane: {who} and {other} over a spade lent long ago, and half the street is listening.
+
+<a id="deck-tie-lent-v5-a-aside"></a>
+
+### deck.tie.lent.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You walk on. By the time you look back, the neighbours have gone in and the two are talking more quietly., You keep out of it. Later you hear they settled the spade over a cup of tea.
+
+<a id="deck-tie-lent-v5-a-ask"></a>
+
+### deck.tie.lent.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over the spade (choose back), take {other}'s side (choose other), or walk on and leave them to it (choose aside).
+
+<a id="deck-tie-lent-v5-a-back"></a>
+
+### deck.tie.lent.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. The spade is settled as {who} wants, and the neighbours go back inside., You back {who}. {other} huffs and the crowd drifts away.
+
+<a id="deck-tie-lent-v5-a-other"></a>
+
+### deck.tie.lent.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. The spade is settled as {other} wants, and {who} stomps home., You back {other}. {who} throws up their hands and lets it go.
+
+<a id="deck-tie-lent-v5-after-aside"></a>
+
+### deck.tie.lent.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you walked past {who} and {other} in the lane and let them settle the spade themselves.
+
+<a id="deck-tie-lent-v5-after-back"></a>
+
+### deck.tie.lent.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side over the spade in the lane.
+
+<a id="deck-tie-lent-v5-after-other"></a>
+
+### deck.tie.lent.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side over the spade in the lane.
+
+<a id="deck-tie-lent-v6-a"></a>
+
+### deck.tie.lent.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The lent ladder has come back with a broken rung, and {who} and {other} each say it was the other's doing., {who} and {other} stand over the ladder with its cracked rung, each saying it broke in the other's care.
+
+<a id="deck-tie-lent-v6-a-ask"></a>
+
+### deck.tie.lent.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s word on the broken rung (choose back), take {other}'s word (choose other), or spend the day mending the ladder yourself (choose mend).
+
+<a id="deck-tie-lent-v6-a-back"></a>
+
+### deck.tie.lent.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s word. {other} says they will see to the rung, and does, slowly., You back {who}. {other} grumbles and goes for the glue.
+
+<a id="deck-tie-lent-v6-a-mend"></a>
+
+### deck.tie.lent.v6.a.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day fitting a new rung. The ladder is sturdier than ever, and neither asks who broke it., You mend the ladder by the afternoon. {who} and {other} each climb it once to test it, and laugh.
+
+<a id="deck-tie-lent-v6-a-other"></a>
+
+### deck.tie.lent.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s word. {who} shrugs and says the ladder was old anyway., You back {other}. {who} says they will mend it themselves, then.
+
+<a id="deck-tie-lent-v6-after-back"></a>
+
+### deck.tie.lent.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s word about the broken rung, over {other}'s.
+
+<a id="deck-tie-lent-v6-after-mend"></a>
+
+### deck.tie.lent.v6.after.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you mended the ladder of {who} and {other} so well that nobody asks who broke it.
+
+<a id="deck-tie-lent-v6-after-other"></a>
+
+### deck.tie.lent.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s word about the broken rung, over {who}'s.
+
+<a id="deck-tie-lent-v7-a"></a>
+
+### deck.tie.lent.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The lent cart has been out of its own yard for a year now, and {who} and {other} can't agree when it should go back., {who} and {other} are at the gate again, one saying the cart must go back now and the other saying after the harvest.
+
+<a id="deck-tie-lent-v7-a-ask"></a>
+
+### deck.tie.lent.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side on when it should go back (choose back), take {other}'s side (choose other), or help them agree on a day and hold them both to it (choose deadline).
+
+<a id="deck-tie-lent-v7-a-back"></a>
+
+### deck.tie.lent.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. The cart goes back when {who} says, and {other} lets it be., You back {who}. {other} sighs and starts clearing the cart out.
+
+<a id="deck-tie-lent-v7-a-deadline"></a>
+
+### deck.tie.lent.v7.a.deadline
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You help them settle on the first day of the fair. On that day the cart rolls back, and both are glad it is done., You get them to name a day and shake on it. The cart is home that very day, as promised.
+
+<a id="deck-tie-lent-v7-a-deadline-fail"></a>
+
+### deck.tie.lent.v7.a.deadline.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to set a day, but they can't agree on one. Both leave a little put out, and the cart stays where it is., You name a day, but one of them says it won't do. The quarrel goes on, and both are short with you.
+
+<a id="deck-tie-lent-v7-a-other"></a>
+
+### deck.tie.lent.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. The cart goes back when {other} says, and {who} waits., You back {other}. {who} says they will hold {other} to it.
+
+<a id="deck-tie-lent-v7-after-back"></a>
+
+### deck.tie.lent.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side on when the cart should go back.
+
+<a id="deck-tie-lent-v7-after-deadline"></a>
+
+### deck.tie.lent.v7.after.deadline
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you set the day the cart went back between {who} and {other}, and it did.
+
+<a id="deck-tie-lent-v7-after-deadline-fail"></a>
+
+### deck.tie.lent.v7.after.deadline.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to set a day for the cart between {who} and {other}, and they never agreed.
+
+<a id="deck-tie-lent-v7-after-other"></a>
+
+### deck.tie.lent.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side on when the cart should go back.
+
+<a id="deck-tie-lent-v8-a"></a>
+
+### deck.tie.lent.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} have passed the same good saw back and forth so long that neither remembers whose it was., The good saw is in the wrong shed again, and {who} and {other} both say it is theirs.
+
+<a id="deck-tie-lent-v8-a-ask"></a>
+
+### deck.tie.lent.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the saw is {who}'s (choose back), say it is {other}'s (choose other), or put {price} toward a second saw so each has one (choose buy).
+
+<a id="deck-tie-lent-v8-a-back"></a>
+
+### deck.tie.lent.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the saw is {who}'s. {who} carries it home, and {other} says they will borrow it when needed., You back {who}. {other} hands the saw over with a grin.
+
+<a id="deck-tie-lent-v8-a-buy"></a>
+
+### deck.tie.lent.v8.a.buy
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward a second saw. Now each has their own, and they lend them to each other freely., You pay {price} at the smithy for a new saw. {who} and {other} each hang one in their shed, and the arguing stops.
+
+<a id="deck-tie-lent-v8-a-other"></a>
+
+### deck.tie.lent.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the saw is {other}'s. {other} hangs it in their shed, and {who} lets it be., You back {other}. {who} shrugs and says they will ask when they need it.
+
+<a id="deck-tie-lent-v8-after-back"></a>
+
+### deck.tie.lent.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you named the good saw {who}'s, over {other}'s claim.
+
+<a id="deck-tie-lent-v8-after-buy"></a>
+
+### deck.tie.lent.v8.after.buy
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you bought a second saw so {who} and {other} could each have one.
+
+<a id="deck-tie-lent-v8-after-other"></a>
+
+### deck.tie.lent.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you named the good saw {other}'s, over {who}'s claim.
+
+<a id="deck-tie-lent-v9-a"></a>
+
+### deck.tie.lent.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} disagree over whether a borrowed lantern was promised back before the long nights., The nights are drawing in, and {who} and {other} are arguing about a lantern and a promise neither remembers the same way.
+
+<a id="deck-tie-lent-v9-a-ask"></a>
+
+### deck.tie.lent.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s memory of the promise (choose back), take {other}'s memory of it (choose other), or mention the long nights coming, lightly, where both can hear (choose remind).
+
+<a id="deck-tie-lent-v9-a-back"></a>
+
+### deck.tie.lent.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s memory. {other} says they suppose that was the promise, and the lantern goes as {who} wants., You back {who}. {other} grumbles, but the lantern is settled.
+
+<a id="deck-tie-lent-v9-a-other"></a>
+
+### deck.tie.lent.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s memory. {who} says they must have misheard, and lets it go., You back {other}. {who} frowns, but gives way.
+
+<a id="deck-tie-lent-v9-a-remind"></a>
+
+### deck.tie.lent.v9.a.remind
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mention the long nights coming. The next evening the lantern is back in its own window, and nothing more is said., You remark on how dark it gets by supper. By morning the lantern has found its way home.
+
+<a id="deck-tie-lent-v9-after-back"></a>
+
+### deck.tie.lent.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s word about the lantern and the promise.
+
+<a id="deck-tie-lent-v9-after-other"></a>
+
+### deck.tie.lent.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s word about the lantern and the promise.
+
+<a id="deck-tie-lent-v9-after-remind"></a>
+
+### deck.tie.lent.v9.after.remind
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say one word from you about the long nights brought the lantern home between {who} and {other}.
+
+<a id="deck-tie-mentor-a"></a>
+
+### deck.tie.mentor.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} once shared a workbench, one teaching the other. Today they passed each other in the lane without a word., {who} and {other} worked a trade together as master and pupil, and now they cross the street to avoid each other.
+
+<a id="deck-tie-mentor-a-ask"></a>
+
+### deck.tie.mentor.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} they were in the right (choose back), tell {who} that {other} has a fair point (choose other), or try to get them talking again over a pot of tea (choose mend).
+
+<a id="deck-tie-mentor-a-back"></a>
+
+### deck.tie.mentor.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} they were in the right. {who} stands taller, and {other} hears of it by supper., You take {who}'s part plainly. {who} thanks you, though {other} looks hurt when you pass.
+
+<a id="deck-tie-mentor-a-mend"></a>
+
+### deck.tie.mentor.a.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit them both down with a pot of tea. By the second cup they are arguing about tools like old times, and smiling., You get them talking about their first job together. {who} and {other} end up laughing at the same memory.
+
+<a id="deck-tie-mentor-a-mend-fail"></a>
+
+### deck.tie.mentor.a.mend.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit them down together, but the old quarrel comes straight back. {who} and {other} leave by different doors, both a little put out., You try to get them talking, but every word lands wrong. Both thank you stiffly and go their own ways.
+
+<a id="deck-tie-mentor-a-other"></a>
+
+### deck.tie.mentor.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} has a fair point. {who} goes quiet, then says they will think on it., You say {other} was not wrong. {who} frowns, but does not argue.
+
+<a id="deck-tie-mentor-after-back"></a>
+
+### deck.tie.mentor.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you stood with {who} over the old quarrel with {other}.
+
+<a id="deck-tie-mentor-after-mend"></a>
+
+### deck.tie.mentor.after.mend
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} share a bench again since you sat them down with a pot of tea.
+
+<a id="deck-tie-mentor-after-mend-fail"></a>
+
+### deck.tie.mentor.after.mend.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say your pot of tea only stirred up the old quarrel between {who} and {other}.
+
+<a id="deck-tie-mentor-after-other"></a>
+
+### deck.tie.mentor.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} that {other} had a point, and {who} has been thinking on it since.
+
+<a id="deck-tie-mentor-v10-a"></a>
+
+### deck.tie.mentor.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} each wait for the other to say sorry for the words they had when the teaching ended., Years after the quarrel that ended their work together, {who} and {other} are each still waiting for an apology.
+
+<a id="deck-tie-mentor-v10-a-apology"></a>
+
+### deck.tie.mentor.v10.a.apology
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You bring them together by the well. They both say sorry at the same moment, then laugh about it., You set a time for them to meet. Both come, both say sorry, and both look lighter for it.
+
+<a id="deck-tie-mentor-v10-a-apology-fail"></a>
+
+### deck.tie.mentor.v10.a.apology.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You bring them together, but neither will say it first. They part stiffly, both a little put out with you., You set a time, but only one of them comes. Both are cross about it, and a little with you.
+
+<a id="deck-tie-mentor-v10-a-ask"></a>
+
+### deck.tie.mentor.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} that {other} should say sorry first (choose back), tell {who} to say sorry first (choose other), or bring them together so both can say it at once (choose apology).
+
+<a id="deck-tie-mentor-v10-a-back"></a>
+
+### deck.tie.mentor.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} the first sorry is {other}'s to say. {who} agrees, and waits a little more patiently., You take {who}'s side. {who} thanks you, and keeps waiting for {other} to come round.
+
+<a id="deck-tie-mentor-v10-a-other"></a>
+
+### deck.tie.mentor.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} to go first. {who} grumbles, but goes, and {other} is so surprised they say sorry too., You say {who} should say sorry first. {who} does, stiffly, and {other} softens.
+
+<a id="deck-tie-mentor-v10-after-apology"></a>
+
+### deck.tie.mentor.v10.after.apology
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} said sorry by the well at the same moment, because of you.
+
+<a id="deck-tie-mentor-v10-after-apology-fail"></a>
+
+### deck.tie.mentor.v10.after.apology.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you brought {who} and {other} together to say sorry, and neither would.
+
+<a id="deck-tie-mentor-v10-after-back"></a>
+
+### deck.tie.mentor.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to wait for {other}'s apology.
+
+<a id="deck-tie-mentor-v10-after-other"></a>
+
+### deck.tie.mentor.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} to say sorry to {other} first, and it worked.
+
+<a id="deck-tie-mentor-v2-a"></a>
+
+### deck.tie.mentor.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The workshop where {who} and {other} once worked as master and pupil has closed, and they are quarrelling over who keeps its good tools., {who} and {other} both lay claim to the old set of tools from the workshop where one taught the other.
+
+<a id="deck-tie-mentor-v2-a-ask"></a>
+
+### deck.tie.mentor.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the tools belong with {who} (choose back), say they belong with {other} (choose other), or put {price} toward a second set so each has one (choose tools).
+
+<a id="deck-tie-mentor-v2-a-back"></a>
+
+### deck.tie.mentor.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the tools belong with {who}. {who} carries them home, and {other} lets them go with a shrug., You side with {who} over the tools. {other} grumbles, but hands them across.
+
+<a id="deck-tie-mentor-v2-a-other"></a>
+
+### deck.tie.mentor.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the tools belong with {other}. {other} takes them, and {who} says at least they are in good hands., You side with {other}. {who} sighs and helps carry the box to {other}'s door.
+
+<a id="deck-tie-mentor-v2-a-tools"></a>
+
+### deck.tie.mentor.v2.a.tools
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward a second set. {who} and {other} each carry one home, and nod to each other at the door., You pay {price} for a new set of tools. Now both have a kit, and the quarrel has nothing left to stand on.
+
+<a id="deck-tie-mentor-v2-after-back"></a>
+
+### deck.tie.mentor.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave the old tools to {who}, and {other} still mentions it.
+
+<a id="deck-tie-mentor-v2-after-other"></a>
+
+### deck.tie.mentor.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave the old tools to {other}, and {who} took it well enough.
+
+<a id="deck-tie-mentor-v2-after-tools"></a>
+
+### deck.tie.mentor.v2.after.tools
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you paid for a second set of tools so {who} and {other} could each have one.
+
+<a id="deck-tie-mentor-v3-a"></a>
+
+### deck.tie.mentor.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A roof beam has cracked in the old workshop. {who} says it should be mended, and {other} says it should be left to fall., Rain is coming through the roof of the workshop where {who} and {other} learned together, and they can't agree whether to save it.
+
+<a id="deck-tie-mentor-v3-a-ask"></a>
+
+### deck.tie.mentor.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} argue for saving the roof (choose back), agree with {other} that it is time to let it go (choose other), or spend a day on the roof mending it yourself (choose workshop).
+
+<a id="deck-tie-mentor-v3-a-back"></a>
+
+### deck.tie.mentor.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You argue for saving it beside {who}. {other} shrugs and says they won't stand in the way., You take {who}'s side and the roof is to be mended. {other} keeps away, but doesn't object.
+
+<a id="deck-tie-mentor-v3-a-other"></a>
+
+### deck.tie.mentor.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You agree with {other} that the old place has had its day. {who} takes a last look inside and locks the door., You side with {other}. {who} is sad, but keeps the old door key on a string.
+
+<a id="deck-tie-mentor-v3-a-workshop"></a>
+
+### deck.tie.mentor.v3.a.workshop
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day up on the roof. By evening {who} and {other} have both come to hand you tiles, and the workshop is dry., You work on the roof from dawn. {other} comes by at noon with nails, and {who} with bread, and they stay to help.
+
+<a id="deck-tie-mentor-v3-after-back"></a>
+
+### deck.tie.mentor.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you stood with {who} to save the old workshop, though {other} wanted it let go.
+
+<a id="deck-tie-mentor-v3-after-other"></a>
+
+### deck.tie.mentor.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you agreed with {other} that the old workshop had had its day.
+
+<a id="deck-tie-mentor-v3-after-workshop"></a>
+
+### deck.tie.mentor.v3.after.workshop
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you mended the old workshop roof, and {who} and {other} both came to help.
+
+<a id="deck-tie-mentor-v4-a"></a>
+
+### deck.tie.mentor.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A buyer at the market asked who taught the best maker in town, and {who} and {other} both answered at once, not kindly., Someone praised a fine piece at the market, and {who} and {other} each said it was their own teaching behind it.
+
+<a id="deck-tie-mentor-v4-a-ask"></a>
+
+### deck.tie.mentor.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell the buyer {who} deserves the credit (choose back), tell the buyer {other} does (choose other), or say in passing that good work always has two pairs of hands behind it (choose praise).
+
+<a id="deck-tie-mentor-v4-a-back"></a>
+
+### deck.tie.mentor.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the buyer the credit is {who}'s. {who} beams, and {other} walks off to another stall., You give the credit to {who}. {other} says nothing, but the buyer takes note.
+
+<a id="deck-tie-mentor-v4-a-other"></a>
+
+### deck.tie.mentor.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the buyer the credit is {other}'s. {other} thanks you, and {who} goes back to work with a frown., You say {other} earned the praise. {who} shrugs and says the buyer will learn in time.
+
+<a id="deck-tie-mentor-v4-a-praise"></a>
+
+### deck.tie.mentor.v4.a.praise
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say good work always has two pairs of hands behind it. {who} and {other} look at each other, and neither argues., You praise the piece and everyone who taught it. {other} nods to {who}, and {who} nods back.
+
+<a id="deck-tie-mentor-v4-after-back"></a>
+
+### deck.tie.mentor.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave {who} the credit at the market, and {other} still grumbles about it.
+
+<a id="deck-tie-mentor-v4-after-other"></a>
+
+### deck.tie.mentor.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave {other} the credit at the market, over {who}.
+
+<a id="deck-tie-mentor-v4-after-praise"></a>
+
+### deck.tie.mentor.v4.after.praise
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told the market good work has two pairs of hands, and {who} and {other} agreed.
+
+<a id="deck-tie-mentor-v5-a"></a>
+
+### deck.tie.mentor.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} has asked you to carry a sharp message to {other} about the way the trade is done now., {who} wants you to tell {other} that the old ways were better. {other} is just across the square.
+
+<a id="deck-tie-mentor-v5-a-aside"></a>
+
+### deck.tie.mentor.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} you won't carry it. {who} grumbles, then says perhaps it is better left unsaid., You keep out of it. {who} folds the message away and doesn't send it, for today at least.
+
+<a id="deck-tie-mentor-v5-a-ask"></a>
+
+### deck.tie.mentor.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could carry the message to {other} for {who} (choose back), tell {who} that {other} is doing well enough their own way (choose other), or tell {who} this is between the two of them (choose aside).
+
+<a id="deck-tie-mentor-v5-a-back"></a>
+
+### deck.tie.mentor.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You carry the message across. {other} hears it out, then says they will think about it., You take the message to {other}. {other} looks stung, but thanks you for being plain.
+
+<a id="deck-tie-mentor-v5-a-other"></a>
+
+### deck.tie.mentor.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} that {other} is doing well their own way. {who} huffs, then admits the work is good., You say {other}'s way is working. {who} doesn't like it, but lets the message drop.
+
+<a id="deck-tie-mentor-v5-after-aside"></a>
+
+### deck.tie.mentor.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of the quarrel between {who} and {other}, and left them to it.
+
+<a id="deck-tie-mentor-v5-after-back"></a>
+
+### deck.tie.mentor.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you carried a sharp word from {who} to {other} about the old ways.
+
+<a id="deck-tie-mentor-v5-after-other"></a>
+
+### deck.tie.mentor.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} that {other} was doing fine their own way.
+
+<a id="deck-tie-mentor-v6-a"></a>
+
+### deck.tie.mentor.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} are arguing over a piece made in a new way. One says it is sound, the other that it will never hold., The street is waiting to see who is right about the new piece: {who} says one thing and {other} the opposite.
+
+<a id="deck-tie-mentor-v6-a-ask"></a>
+
+### deck.tie.mentor.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} is right about the piece (choose back), say {other} is right about it (choose other), or set up a fair trial of it in the square (choose trial).
+
+<a id="deck-tie-mentor-v6-a-back"></a>
+
+### deck.tie.mentor.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who} on the new piece. {who} is pleased, and {other} says time will tell., You take {who}'s word on it. {other} shakes their head, but lets it lie.
+
+<a id="deck-tie-mentor-v6-a-other"></a>
+
+### deck.tie.mentor.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other} on the new piece. {other} is pleased, and {who} goes off muttering., You take {other}'s word on it. {who} says you will both see in the end.
+
+<a id="deck-tie-mentor-v6-a-trial"></a>
+
+### deck.tie.mentor.v6.a.trial
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You set the piece on the square and let the town test it. The answer is plain to all, and {who} and {other} shake hands over it., You arrange a fair trial in the square. When it is done, the one who was wrong laughs and buys the other a drink.
+
+<a id="deck-tie-mentor-v6-a-trial-fail"></a>
+
+### deck.tie.mentor.v6.a.trial.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You set up a trial, but it rains and the test proves nothing. {who} and {other} both go home sure they were right, and a little sore., The trial goes muddled and the crowd can't agree. {who} and {other} each blame the other, and both are put out with you.
+
+<a id="deck-tie-mentor-v6-after-back"></a>
+
+### deck.tie.mentor.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side about the new piece, over {other}.
+
+<a id="deck-tie-mentor-v6-after-other"></a>
+
+### deck.tie.mentor.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side about the new piece, over {who}.
+
+<a id="deck-tie-mentor-v6-after-trial"></a>
+
+### deck.tie.mentor.v6.after.trial
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say your trial in the square settled it between {who} and {other}.
+
+<a id="deck-tie-mentor-v6-after-trial-fail"></a>
+
+### deck.tie.mentor.v6.after.trial.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say your trial in the rain proved nothing, and {who} and {other} still argue.
+
+<a id="deck-tie-mentor-v7-a"></a>
+
+### deck.tie.mentor.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: An old teaching fee has come up again between {who} and {other}, and they are raising their voices over it., {who} and {other} can't agree whether a fee was owed for the years one taught the other the trade.
+
+<a id="deck-tie-mentor-v7-a-ask"></a>
+
+### deck.tie.mentor.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over the old fee (choose back), take {other}'s side (choose other), or put {price} toward the fee yourself (choose fee).
+
+<a id="deck-tie-mentor-v7-a-back"></a>
+
+### deck.tie.mentor.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side over the fee. {who} nods firmly, and {other} goes quiet., You back {who} on the fee. {other} says it will be thought about, stiffly.
+
+<a id="deck-tie-mentor-v7-a-fee"></a>
+
+### deck.tie.mentor.v7.a.fee
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} on the table. It settles the old sum, and {who} and {other} both thank you, a little gruffly., You pay {price} toward the fee. {who} and {other} are both surprised, and the old sum stops coming up.
+
+<a id="deck-tie-mentor-v7-a-other"></a>
+
+### deck.tie.mentor.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side over the fee. {other} thanks you, and {who} says no more about it today., You back {other}. {who} throws up their hands but lets it drop.
+
+<a id="deck-tie-mentor-v7-after-back"></a>
+
+### deck.tie.mentor.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side over the old teaching fee with {other}.
+
+<a id="deck-tie-mentor-v7-after-fee"></a>
+
+### deck.tie.mentor.v7.after.fee
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you paid the old teaching fee between {who} and {other} out of your own purse.
+
+<a id="deck-tie-mentor-v7-after-other"></a>
+
+### deck.tie.mentor.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side over the old teaching fee with {who}.
+
+<a id="deck-tie-mentor-v8-a"></a>
+
+### deck.tie.mentor.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A young apprentice wants to learn the trade, and {who} and {other} each say the other would teach it wrong., {who} and {other} both want to teach the new apprentice, and neither will let the other near the bench.
+
+<a id="deck-tie-mentor-v8-a-ask"></a>
+
+### deck.tie.mentor.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the apprentice should learn from {who} (choose back), say the apprentice should learn from {other} (choose other), or spend the day at the bench with the apprentice and both of them (choose lesson).
+
+<a id="deck-tie-mentor-v8-a-back"></a>
+
+### deck.tie.mentor.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the apprentice should learn from {who}. {who} starts the lessons that very afternoon., You send the apprentice to {who}'s bench. {other} watches from the door, then goes.
+
+<a id="deck-tie-mentor-v8-a-lesson"></a>
+
+### deck.tie.mentor.v8.a.lesson
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day at the bench with all three. By evening {who} and {other} are teaching together, each the part they do best., You work beside them all day. The apprentice learns twice as much, and {who} and {other} find they still agree on the basics.
+
+<a id="deck-tie-mentor-v8-a-other"></a>
+
+### deck.tie.mentor.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say the apprentice should learn from {other}. {other} is delighted, and {who} wishes them luck, coolly., You send the apprentice to {other}. {who} says they will be glad to help if asked.
+
+<a id="deck-tie-mentor-v8-after-back"></a>
+
+### deck.tie.mentor.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent the new apprentice to {who}, not {other}.
+
+<a id="deck-tie-mentor-v8-after-lesson"></a>
+
+### deck.tie.mentor.v8.after.lesson
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} teach the apprentice together since your day at the bench.
+
+<a id="deck-tie-mentor-v8-after-other"></a>
+
+### deck.tie.mentor.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent the new apprentice to {other}, not {who}.
+
+<a id="deck-tie-mentor-v9-a"></a>
+
+### deck.tie.mentor.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} has found an old piece from the days of the shared bench, the first thing they and {other} ever made together., {who} turns over an old piece from the shared workshop and doesn't know whether to keep it or give it to {other}.
+
+<a id="deck-tie-mentor-v9-a-ask"></a>
+
+### deck.tie.mentor.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {who} to keep it as their own (choose back), tell {who} it should go to {other} (choose other), or leave it on the bench where {other} will see it, with no word said (choose memory).
+
+<a id="deck-tie-mentor-v9-a-back"></a>
+
+### deck.tie.mentor.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} to keep it. {who} sets it on a shelf at home, where it catches the light., You say it is {who}'s to keep. {who} holds it a long while, smiling.
+
+<a id="deck-tie-mentor-v9-a-memory"></a>
+
+### deck.tie.mentor.v9.a.memory
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You leave the piece on the bench. Next morning {other} is turning it over in their hands, and goes to find {who}., You set the old piece where {other} will find it. {other} brings it to {who}, and they talk a long while.
+
+<a id="deck-tie-mentor-v9-a-other"></a>
+
+### deck.tie.mentor.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it should go to {other}. {who} hesitates, then wraps it and sends it across., You tell {who} that {other} would treasure it. {other} sends back a short note of thanks.
+
+<a id="deck-tie-mentor-v9-after-back"></a>
+
+### deck.tie.mentor.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to keep the old piece from the days with {other}.
+
+<a id="deck-tie-mentor-v9-after-memory"></a>
+
+### deck.tie.mentor.v9.after.memory
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say an old piece left on a bench brought {who} and {other} to talk again, and you left it there.
+
+<a id="deck-tie-mentor-v9-after-other"></a>
+
+### deck.tie.mentor.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent the old piece to {other}, and {who} let it go.
+
+<a id="deck-tie-partners-a"></a>
+
+### deck.tie.partners.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The stall {who} and {other} keep together is a few coins short this week, and each says the other counted wrong., {who} and {other} are bent over the stall's takings, each sure the other's sums are the ones that are wrong.
+
+<a id="deck-tie-partners-a-ask"></a>
+
+### deck.tie.partners.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s count is the right one (choose back), say {other}'s count is the right one (choose other), or go through the books with them both, line by line (choose books).
+
+<a id="deck-tie-partners-a-back"></a>
+
+### deck.tie.partners.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}'s count. {other} counts again, finds the slip, and says sorry., You back {who}'s sums. {other} isn't pleased, but lets the matter drop.
+
+<a id="deck-tie-partners-a-books"></a>
+
+### deck.tie.partners.a.books
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You go through the books line by line. The missing coins turn up in a sum carried wrong, and they both laugh., You check every page with them. The slip was nobody's fault, and they close the stall on good terms.
+
+<a id="deck-tie-partners-a-books-fail"></a>
+
+### deck.tie.partners.a.books.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You go through the books, but the numbers won't add up either way. {who} and {other} close the stall early, both a little put out., You check every page, but the sums are a muddle. Both thank you shortly, and the matter stays open.
+
+<a id="deck-tie-partners-a-other"></a>
+
+### deck.tie.partners.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}'s count. {who} goes back over it and finds a sum carried wrong., You back {other}'s sums. {who} sighs and says they will be more careful.
+
+<a id="deck-tie-partners-after-back"></a>
+
+### deck.tie.partners.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {who}'s count when the stall came up short, over {other}'s.
+
+<a id="deck-tie-partners-after-books"></a>
+
+### deck.tie.partners.after.books
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you went through the stall's books with {who} and {other} and found the missing coins.
+
+<a id="deck-tie-partners-after-books-fail"></a>
+
+### deck.tie.partners.after.books.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you went through the stall's books with {who} and {other}, and it only made things worse.
+
+<a id="deck-tie-partners-after-other"></a>
+
+### deck.tie.partners.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {other}'s count when the stall came up short, over {who}'s.
+
+<a id="deck-tie-partners-v10-a"></a>
+
+### deck.tie.partners.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A farmer from the next valley has offered for the field {who} and {other} share. One wants to sell and one wants to keep it., {who} and {other} have an offer for their shared field and have argued about it for three days.
+
+<a id="deck-tie-partners-v10-a-ask"></a>
+
+### deck.tie.partners.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over the offer (choose back), take {other}'s side (choose other), or suggest they sleep on it and talk again after the harvest (choose counsel).
+
+<a id="deck-tie-partners-v10-a-back"></a>
+
+### deck.tie.partners.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. {other} goes along with it, though slowly., You back {who} over the offer. {other} says it will be done as {who} wishes.
+
+<a id="deck-tie-partners-v10-a-counsel"></a>
+
+### deck.tie.partners.v10.a.counsel
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest they wait until after the harvest. They agree, and by then they both know what they want., You tell them to sleep on it for a season. They do, and find the question has settled itself.
+
+<a id="deck-tie-partners-v10-a-other"></a>
+
+### deck.tie.partners.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. {who} gives way, and they tell the farmer their answer., You back {other}. {who} nods, and the matter is settled.
+
+<a id="deck-tie-partners-v10-after-back"></a>
+
+### deck.tie.partners.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s side over the offer for the field shared with {other}.
+
+<a id="deck-tie-partners-v10-after-counsel"></a>
+
+### deck.tie.partners.v10.after.counsel
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} and {other} to wait till harvest, and they were glad they did.
+
+<a id="deck-tie-partners-v10-after-other"></a>
+
+### deck.tie.partners.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s side over the offer for the field shared with {who}.
+
+<a id="deck-tie-partners-v2-a"></a>
+
+### deck.tie.partners.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} can't agree whether to buy extra stock for the stall before the fair., The fair is a week away. One of the partners wants more stock, the other says the stall can't afford it, and {who} and {other} have been at it all morning.
+
+<a id="deck-tie-partners-v2-a-ask"></a>
+
+### deck.tie.partners.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could back {who}'s plan for the fair (choose back), back {other}'s plan (choose other), or put {price} toward the fair stock yourself (choose stock).
+
+<a id="deck-tie-partners-v2-a-back"></a>
+
+### deck.tie.partners.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}'s plan. {other} goes along with it, and the fair goes well enough., You side with {who}. {other} shrugs and says the stall is in {who}'s hands this time.
+
+<a id="deck-tie-partners-v2-a-other"></a>
+
+### deck.tie.partners.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {other}'s plan. {who} agrees, with a sigh, and the stall does steady trade., You side with {other}. {who} says they will do it {other}'s way and see.
+
+<a id="deck-tie-partners-v2-a-stock"></a>
+
+### deck.tie.partners.v2.a.stock
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward the stock. The stall sells out at the fair, and {who} and {other} split the takings happily., You pay {price} for extra stock. The fair is busy, and the partners are too pleased to argue.
+
+<a id="deck-tie-partners-v2-after-back"></a>
+
+### deck.tie.partners.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {who}'s plan for the fair over {other}'s.
+
+<a id="deck-tie-partners-v2-after-other"></a>
+
+### deck.tie.partners.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {other}'s plan for the fair over {who}'s.
+
+<a id="deck-tie-partners-v2-after-stock"></a>
+
+### deck.tie.partners.v2.after.stock
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you paid toward the stock that {who} and {other} sold out at the fair.
+
+<a id="deck-tie-partners-v3-a"></a>
+
+### deck.tie.partners.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The boat {who} and {other} share needs hands on the early tide, and each says it is the other's turn., {who} and {other} share a fishing boat, and each says the other always takes the easy tides.
+
+<a id="deck-tie-partners-v3-a-ask"></a>
+
+### deck.tie.partners.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s word on whose turn it is (choose back), take {other}'s word (choose other), or take the early tide on the boat yourself (choose shift).
+
+<a id="deck-tie-partners-v3-a-back"></a>
+
+### deck.tie.partners.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s word. {other} goes out on the early tide, grumbling, and comes back with a fair catch., You back {who}. {other} pulls on boots and heads for the harbour in the dark.
+
+<a id="deck-tie-partners-v3-a-other"></a>
+
+### deck.tie.partners.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s word. {who} goes out on the early tide, and admits it was their turn after all., You back {other}. {who} grumbles but goes, and the catch is good.
+
+<a id="deck-tie-partners-v3-a-shift"></a>
+
+### deck.tie.partners.v3.a.shift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take the early tide yourself. You come back cold and tired with a good catch, and {who} and {other} both buy you breakfast., You go out on the boat at dawn. By the time you are back, {who} and {other} have drawn up a fair list of turns.
+
+<a id="deck-tie-partners-v3-after-back"></a>
+
+### deck.tie.partners.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {other} out on the early tide on {who}'s word.
+
+<a id="deck-tie-partners-v3-after-other"></a>
+
+### deck.tie.partners.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you sent {who} out on the early tide on {other}'s word.
+
+<a id="deck-tie-partners-v3-after-shift"></a>
+
+### deck.tie.partners.v3.after.shift
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took the early tide for {who} and {other}, and brought back a good catch.
+
+<a id="deck-tie-partners-v4-a"></a>
+
+### deck.tie.partners.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} have worked a field together for years, and now one of them wants it split down the middle., {who} and {other} are pacing out the field they share, arguing over where a line could be drawn.
+
+<a id="deck-tie-partners-v4-a-ask"></a>
+
+### deck.tie.partners.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could back {who}'s view of the field (choose back), back {other}'s view (choose other), or try to work out a fair way of dividing the work instead of the land (choose split).
+
+<a id="deck-tie-partners-v4-a-back"></a>
+
+### deck.tie.partners.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}. {other} goes along with it, though they walk the old field once more before sunset., You side with {who}. {other} says it will be done as {who} wants.
+
+<a id="deck-tie-partners-v4-a-other"></a>
+
+### deck.tie.partners.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {other}. {who} agrees to it, and they go back to work with little more said., You side with {other}. {who} shrugs and picks up the hoe.
+
+<a id="deck-tie-partners-v4-a-split"></a>
+
+### deck.tie.partners.v4.a.split
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest they split the work, not the land. {who} takes the ploughing and {other} the harvest, and the field stays whole., You sit them down and divide the tasks. By evening they have a plan, and the field is still one field.
+
+<a id="deck-tie-partners-v4-a-split-fail"></a>
+
+### deck.tie.partners.v4.a.split.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to divide the work, but every row becomes a new quarrel. {who} and {other} walk off at opposite ends of the field, both put out., You try to share out the tasks, but neither likes their half. Both leave the field early, a little put out with you.
+
+<a id="deck-tie-partners-v4-after-back"></a>
+
+### deck.tie.partners.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {who} over the field shared with {other}.
+
+<a id="deck-tie-partners-v4-after-other"></a>
+
+### deck.tie.partners.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {other} over the field shared with {who}.
+
+<a id="deck-tie-partners-v4-after-split"></a>
+
+### deck.tie.partners.v4.after.split
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} and {other} split the work instead of the field, and it stays whole.
+
+<a id="deck-tie-partners-v4-after-split-fail"></a>
+
+### deck.tie.partners.v4.after.split.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to share out the work in the field for {who} and {other}, and it ended in a quarrel.
+
+<a id="deck-tie-partners-v5-a"></a>
+
+### deck.tie.partners.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} are arguing at the stall over the price of the day's bread, loud enough for the whole square., Customers are drifting away from the stall as {who} and {other} argue over what to charge.
+
+<a id="deck-tie-partners-v5-a-aside"></a>
+
+### deck.tie.partners.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You step back and keep out of it. After a while they settle on a price between the two, as partners do., You leave them to it. By the time you have crossed the square, they are selling bread again.
+
+<a id="deck-tie-partners-v5-a-ask"></a>
+
+### deck.tie.partners.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s price is fair (choose back), say {other}'s price is fair (choose other), or step back and let them sort it out (choose aside).
+
+<a id="deck-tie-partners-v5-a-back"></a>
+
+### deck.tie.partners.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s price is fair. {other} chalks it on the board with a sniff., You back {who}'s price. {other} gives in, and the customers come back.
+
+<a id="deck-tie-partners-v5-a-other"></a>
+
+### deck.tie.partners.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s price is fair. {who} rubs out the old sign and writes the new one., You back {other}. {who} throws up their hands, but the bread sells.
+
+<a id="deck-tie-partners-v5-after-aside"></a>
+
+### deck.tie.partners.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you left {who} and {other} to settle the price of bread, and they did.
+
+<a id="deck-tie-partners-v5-after-back"></a>
+
+### deck.tie.partners.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {who}'s price for the bread over {other}'s.
+
+<a id="deck-tie-partners-v5-after-other"></a>
+
+### deck.tie.partners.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {other}'s price for the bread over {who}'s.
+
+<a id="deck-tie-partners-v6-a"></a>
+
+### deck.tie.partners.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} have talked of one buying the other out of the boat they share, but can't agree on what a half is worth., The boat {who} and {other} share has become a sore point, and they are haggling over what a half share would cost.
+
+<a id="deck-tie-partners-v6-a-ask"></a>
+
+### deck.tie.partners.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s price for a half is fair (choose back), say {other}'s price is fair (choose other), or put {price} toward closing the gap between them (choose buyout).
+
+<a id="deck-tie-partners-v6-a-back"></a>
+
+### deck.tie.partners.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s price is fair. {other} thinks about it overnight, and agrees in the morning., You back {who}'s figure. {other} says it is too much, but shakes on it all the same.
+
+<a id="deck-tie-partners-v6-a-buyout"></a>
+
+### deck.tie.partners.v6.a.buyout
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} toward the gap. The deal is struck, and {who} and {other} part as friends., You add {price} to close the price. Both shake hands, and the boat has one owner again.
+
+<a id="deck-tie-partners-v6-a-other"></a>
+
+### deck.tie.partners.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s price is fair. {who} thinks it low, but takes it., You back {other}'s figure. {who} grumbles and then agrees.
+
+<a id="deck-tie-partners-v6-after-back"></a>
+
+### deck.tie.partners.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {who}'s price for the boat, and {other} came round to it.
+
+<a id="deck-tie-partners-v6-after-buyout"></a>
+
+### deck.tie.partners.v6.after.buyout
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say your coin closed the deal between {who} and {other} over the boat.
+
+<a id="deck-tie-partners-v6-after-other"></a>
+
+### deck.tie.partners.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you backed {other}'s price for the boat, and {who} came round to it.
+
+<a id="deck-tie-partners-v7-a"></a>
+
+### deck.tie.partners.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} both want to keep the stall's ledger, and each thinks the other keeps it badly., The stall's ledger has gone back and forth between {who} and {other} three times this week.
+
+<a id="deck-tie-partners-v7-a-ask"></a>
+
+### deck.tie.partners.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} should keep the ledger (choose back), say {other} should keep it (choose other), or suggest they each sign the page at the close of every day (choose ledger).
+
+<a id="deck-tie-partners-v7-a-back"></a>
+
+### deck.tie.partners.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} should keep it. {who} tucks the ledger under an arm, and {other} lets it go., You back {who}. The ledger stays with {who}, neat as ever.
+
+<a id="deck-tie-partners-v7-a-ledger"></a>
+
+### deck.tie.partners.v7.a.ledger
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest a signature from each at the close of day. It becomes a habit, and the grumbling stops., You say both should sign every page. They try it, and find they trust the numbers more.
+
+<a id="deck-tie-partners-v7-a-other"></a>
+
+### deck.tie.partners.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} should keep it. {other} takes it home, and {who} says to keep it tidy., You back {other}. {who} hands the ledger over without a word.
+
+<a id="deck-tie-partners-v7-after-back"></a>
+
+### deck.tie.partners.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave the stall's ledger to {who}, not {other}.
+
+<a id="deck-tie-partners-v7-after-ledger"></a>
+
+### deck.tie.partners.v7.after.ledger
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} both sign their ledger every night since you suggested it.
+
+<a id="deck-tie-partners-v7-after-other"></a>
+
+### deck.tie.partners.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave the stall's ledger to {other}, not {who}.
+
+<a id="deck-tie-partners-v8-a"></a>
+
+### deck.tie.partners.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} are painting a new sign for the stall they share, and each wants their own name on it first., A fresh board is propped against the stall, and {who} and {other} are arguing over whose name goes at the top.
+
+<a id="deck-tie-partners-v8-a-ask"></a>
+
+### deck.tie.partners.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s name should go first (choose back), say {other}'s name should go first (choose other), or help them find a name for the stall that is neither of theirs (choose sign).
+
+<a id="deck-tie-partners-v8-a-back"></a>
+
+### deck.tie.partners.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who}'s name goes first. {other} paints it on, a little smaller than {who} would like., You back {who}. The sign goes up with {who}'s name on top.
+
+<a id="deck-tie-partners-v8-a-other"></a>
+
+### deck.tie.partners.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other}'s name goes first. {who} paints it, and adds a flourish of their own underneath., You back {other}. {who} sighs and hands over the brush.
+
+<a id="deck-tie-partners-v8-a-sign"></a>
+
+### deck.tie.partners.v8.a.sign
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You help them think up a name that is neither of theirs. They paint it together, and it suits the stall well., You suggest naming the stall for the old oak it stands under. Both like it, and paint it side by side.
+
+<a id="deck-tie-partners-v8-a-sign-fail"></a>
+
+### deck.tie.partners.v8.a.sign.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest new names, but they like none of them. The sign stays half painted, and both are a little put out., You try to find a name they both like, but it turns into a new quarrel. Both are cross, and a little with you.
+
+<a id="deck-tie-partners-v8-after-back"></a>
+
+### deck.tie.partners.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you put {who}'s name first on the stall sign, over {other}'s.
+
+<a id="deck-tie-partners-v8-after-other"></a>
+
+### deck.tie.partners.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you put {other}'s name first on the stall sign, over {who}'s.
+
+<a id="deck-tie-partners-v8-after-sign"></a>
+
+### deck.tie.partners.v8.after.sign
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave the stall of {who} and {other} its new name.
+
+<a id="deck-tie-partners-v8-after-sign-fail"></a>
+
+### deck.tie.partners.v8.after.sign.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to name the stall of {who} and {other}, and the sign is still half painted.
+
+<a id="deck-tie-partners-v9-a"></a>
+
+### deck.tie.partners.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The cart {who} and {other} share has lost a wheel on the way to market, and each says the other loaded it too heavy., {who} and {other} are standing by their broken cart at the roadside, each blaming the other for the load.
+
+<a id="deck-tie-partners-v9-a-ask"></a>
+
+### deck.tie.partners.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side over the load (choose back), take {other}'s side (choose other), or spend the day mending the wheel and carrying the load yourself (choose cart).
+
+<a id="deck-tie-partners-v9-a-back"></a>
+
+### deck.tie.partners.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {who}'s side. {other} unloads half the sacks, muttering, and the cart limps on., You back {who}. {other} says they will load it lighter next time.
+
+<a id="deck-tie-partners-v9-a-cart"></a>
+
+### deck.tie.partners.v9.a.cart
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day on the wheel and the load. By evening the cart is at market, and {who} and {other} are too busy selling to argue., You mend the wheel and help carry the sacks. They get to market late, but sell everything.
+
+<a id="deck-tie-partners-v9-a-other"></a>
+
+### deck.tie.partners.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You take {other}'s side. {who} admits the load was heavy and carries a sack on their back., You back {other}. {who} grumbles but lightens the load.
+
+<a id="deck-tie-partners-v9-after-back"></a>
+
+### deck.tie.partners.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you blamed {other} for the load when the cart broke, and {who} was glad of it.
+
+<a id="deck-tie-partners-v9-after-cart"></a>
+
+### deck.tie.partners.v9.after.cart
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you mended the cart of {who} and {other} and got their load to market.
+
+<a id="deck-tie-partners-v9-after-other"></a>
+
+### deck.tie.partners.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you blamed {who} for the load when the cart broke, and {other} was glad of it.
 
 <a id="deck-tie-rival-a"></a>
 
@@ -17301,6 +25342,2694 @@ Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 Since v51. Pack **consequences-v51** (`packs/text/consequences-v51.json`).
 
 - **options**: In {town} they say {who} and {other} are working together since you made peace between them.
+
+<a id="deck-tie-rival-v10-a"></a>
+
+### deck.tie.rival.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The empty shop by the square is for rent, and {who} and {other} are arguing at its door over who asked first., {who} and {other} both want the shopfront by the square, and today they stand at its door, neither giving way.
+
+<a id="deck-tie-rival-v10-a-aside"></a>
+
+### deck.tie.rival.v10.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You step back and leave it to the owner. The key goes to {other}, and neither of them thinks of you at all., You keep out of it. The owner draws lots, {who} wins, and neither counts it for or against you.
+
+<a id="deck-tie-rival-v10-a-ask"></a>
+
+### deck.tie.rival.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} asked first (choose back), say {other} did (choose other), or keep out of it and let the owner decide (choose aside).
+
+<a id="deck-tie-rival-v10-a-back"></a>
+
+### deck.tie.rival.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the owner {who} asked first, and the key goes to them. {other} says you were not even there., You speak for {who}, and the shop is theirs. {other} goes off to find another.
+
+<a id="deck-tie-rival-v10-a-other"></a>
+
+### deck.tie.rival.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} asked first, and the owner gives them the key. {who} walks away without looking back., You speak for {other}. {who} says they will remember it.
+
+<a id="deck-tie-rival-v10-after-aside"></a>
+
+### deck.tie.rival.v10.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of the quarrel over the shop, and nobody holds it against you.
+
+<a id="deck-tie-rival-v10-after-back"></a>
+
+### deck.tie.rival.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you got {who} the shop by the square.
+
+<a id="deck-tie-rival-v10-after-other"></a>
+
+### deck.tie.rival.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you got {other} the shop by the square.
+
+<a id="deck-tie-rival-v2-a"></a>
+
+### deck.tie.rival.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} both set up at dawn for the corner stall on the square, and neither will fold their cloth away., The corner stall on the square is free this week, and {who} and {other} both came to claim it before the bell.
+
+<a id="deck-tie-rival-v2-a-ask"></a>
+
+### deck.tie.rival.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the stall is {who}'s by right (choose back), say {other} came first (choose other), or try to have them share the week between them (choose share).
+
+<a id="deck-tie-rival-v2-a-back"></a>
+
+### deck.tie.rival.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the square the stall is {who}'s. {other} packs up with a long face and finds a spot by the well., You speak up for {who}, and {other} moves their cloth to a poorer corner, muttering.
+
+<a id="deck-tie-rival-v2-a-other"></a>
+
+### deck.tie.rival.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} was there first. {who} gathers their things and goes without a word., You side with {other}, and {who} walks off with their basket, cheeks red.
+
+<a id="deck-tie-rival-v2-a-share"></a>
+
+### deck.tie.rival.v2.a.share
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sketch the week in the dust: three days each, and the seventh for whoever sold least. After a while they both nod., You talk them into taking the stall in turns. {who} gets the mornings and {other} the afternoons, and both seem almost glad.
+
+<a id="deck-tie-rival-v2-a-share-fail"></a>
+
+### deck.tie.rival.v2.a.share.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to split the week, but each wants the market day, and they leave the stall empty rather than give it up., You offer them turns at the stall. {who} says it is an insult and {other} agrees, and both go off cross with you.
+
+<a id="deck-tie-rival-v2-after-back"></a>
+
+### deck.tie.rival.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you gave {who} the corner stall over {other}.
+
+<a id="deck-tie-rival-v2-after-other"></a>
+
+### deck.tie.rival.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the day you sent {who} away and gave {other} the corner stall.
+
+<a id="deck-tie-rival-v2-after-share"></a>
+
+### deck.tie.rival.v2.after.share
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} still share the corner stall the way you drew it in the dust.
+
+<a id="deck-tie-rival-v2-after-share-fail"></a>
+
+### deck.tie.rival.v2.after.share.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still laugh about the week the corner stall stood empty after you tried to split it.
+
+<a id="deck-tie-rival-v3-a"></a>
+
+### deck.tie.rival.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The bell rope snapped, and the council says the post of ringer goes to whoever mends it first. {who} and {other} are both at it., {who} and {other} both want to be bell ringer, and the council will give the post to whoever has a new rope up first.
+
+<a id="deck-tie-rival-v3-a-ask"></a>
+
+### deck.tie.rival.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} get the rope up first (choose back), help {other} instead (choose other), or spend the day hauling rope for whichever one falls behind so it stays a true race (choose race).
+
+<a id="deck-tie-rival-v3-a-back"></a>
+
+### deck.tie.rival.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the morning plaiting rope with {who}, and their rope goes up first. {other} takes it badly., With your help {who} hangs the rope by noon. {other} arrives an hour later and says nothing at all.
+
+<a id="deck-tie-rival-v3-a-other"></a>
+
+### deck.tie.rival.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You lend {other} your hands, and their rope rings the bell first. {who} throws down their half plaited rope., You work beside {other} and the bell rings out by noon. {who} hears it from the yard and goes inside.
+
+<a id="deck-tie-rival-v3-a-race"></a>
+
+### deck.tie.rival.v3.a.race
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You run between the two yards all day, lending a hand to whoever is behind. It comes down to a breath, and both agree the race was fair., You haul and plait for each in turn until both ropes are ready at the same hour. The council gives the post to {who}, and {other} shakes on it.
+
+<a id="deck-tie-rival-v3-after-back"></a>
+
+### deck.tie.rival.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say the bell rang for {who} because you worked their rope.
+
+<a id="deck-tie-rival-v3-after-other"></a>
+
+### deck.tie.rival.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say {other} rings the bell thanks to the day you worked beside them.
+
+<a id="deck-tie-rival-v3-after-race"></a>
+
+### deck.tie.rival.v3.after.race
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the race for the bell rope was the fairest they ever saw, and that you kept it so.
+
+<a id="deck-tie-rival-v4-a"></a>
+
+### deck.tie.rival.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The ribbon for the best loaf at the fair went to a stranger this morning, and {who} and {other} each say the other spoiled their chance., Neither {who} nor {other} won the fair's ribbon today, and each blames the other for crowding the judges' table.
+
+<a id="deck-tie-rival-v4-a-ask"></a>
+
+### deck.tie.rival.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree {other} crowded the table (choose back), agree {who} did (choose other), or put {price} toward a round at the inn to toast both loaves (choose toast).
+
+<a id="deck-tie-rival-v4-a-back"></a>
+
+### deck.tie.rival.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} did crowd the judges. {who} brightens, and {other} goes home early., You side with {who}, and {other} says the fair can keep its ribbons.
+
+<a id="deck-tie-rival-v4-a-other"></a>
+
+### deck.tie.rival.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say it was {who} who crowded the table. {other} nods hard and {who} stalks off., You agree with {other}, and {who} leaves the square with their loaf under one arm.
+
+<a id="deck-tie-rival-v4-a-toast"></a>
+
+### deck.tie.rival.v4.a.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} for a round and raise a cup to both loaves. By the second cup they are grumbling about the stranger together., Your {price} buys a round at the inn, and the room toasts {who} and {other} both. They end the night sharing a table.
+
+<a id="deck-tie-rival-v4-after-back"></a>
+
+### deck.tie.rival.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you took {who}'s side over the ribbon.
+
+<a id="deck-tie-rival-v4-after-other"></a>
+
+### deck.tie.rival.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you blamed {who} for the lost ribbon, and {other} thanked you for it.
+
+<a id="deck-tie-rival-v4-after-toast"></a>
+
+### deck.tie.rival.v4.after.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the round you bought to toast both loaves, and of {who} and {other} laughing at one table.
+
+<a id="deck-tie-rival-v5-a"></a>
+
+### deck.tie.rival.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: At the yearly fishing match {who} and {other} both claim the biggest catch, and the fish are already on the same slab., {who} and {other} each say their fish won the yearly match, and the whole quay is waiting for someone to decide.
+
+<a id="deck-tie-rival-v5-a-ask"></a>
+
+### deck.tie.rival.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could call {who}'s fish the bigger (choose back), call {other}'s the bigger (choose other), or weigh them both fairly in front of everyone (choose umpire).
+
+<a id="deck-tie-rival-v5-a-back"></a>
+
+### deck.tie.rival.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You point to {who}'s fish and the quay cheers. {other} wraps their catch and walks away., You call it for {who}. {other} says you need your eyes seen to.
+
+<a id="deck-tie-rival-v5-a-other"></a>
+
+### deck.tie.rival.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You name {other}'s fish the winner. {who} says the match is rigged and goes home., You call it for {other}, and {who} turns their back on the whole quay.
+
+<a id="deck-tie-rival-v5-a-umpire"></a>
+
+### deck.tie.rival.v5.a.umpire
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You borrow the grocer's scales and weigh both fish in front of the quay. {who} wins by a thumb's weight, and {other} takes it well., You measure both fish nose to tail with a cord. It is {other}'s by a hair, and {who} shrugs and buys them a drink.
+
+<a id="deck-tie-rival-v5-a-umpire-fail"></a>
+
+### deck.tie.rival.v5.a.umpire.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You weigh the fish, but the scales stick and both say you read them wrong. They leave arguing with you now as well., You try to measure both catches, but the cord slips and the quay laughs. {who} and {other} both go off sore.
+
+<a id="deck-tie-rival-v5-after-back"></a>
+
+### deck.tie.rival.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: On the quay in {town} they still say you called the fishing match for {who}.
+
+<a id="deck-tie-rival-v5-after-other"></a>
+
+### deck.tie.rival.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: On the quay in {town} they still say you gave {other} the fishing match.
+
+<a id="deck-tie-rival-v5-after-umpire"></a>
+
+### deck.tie.rival.v5.after.umpire
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: On the quay in {town} they still talk of the day you weighed both fish fair and square.
+
+<a id="deck-tie-rival-v5-after-umpire-fail"></a>
+
+### deck.tie.rival.v5.after.umpire.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: On the quay in {town} they still laugh about the scales that stuck when you tried to judge the fishing match.
+
+<a id="deck-tie-rival-v6-a"></a>
+
+### deck.tie.rival.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: There is one seat left on the council, and today {who} and {other} both put their names on the board., {who} and {other} both want the last council seat, and the names went up on the board this morning.
+
+<a id="deck-tie-rival-v6-a-ask"></a>
+
+### deck.tie.rival.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell everyone you want {who} on the council (choose back), say you want {other} (choose other), or quietly ask which of them could give way this once (choose yield).
+
+<a id="deck-tie-rival-v6-a-back"></a>
+
+### deck.tie.rival.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell the square you want {who} on the council. {other} hears it and frowns at the board., You speak for {who}. A few others follow, and {other} looks very alone by the board.
+
+<a id="deck-tie-rival-v6-a-other"></a>
+
+### deck.tie.rival.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} would do the council good. {who} hears and stops speaking to you for the day., You back {other}, and {who} rubs their name off the board with a sleeve.
+
+<a id="deck-tie-rival-v6-a-yield"></a>
+
+### deck.tie.rival.v6.a.yield
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You wonder aloud whether one of them might sit next year instead. Neither gives way, but they stop glaring at each other., You say there will be other seats. {other} laughs a little, and {who} says perhaps. The air is easier after.
+
+<a id="deck-tie-rival-v6-after-back"></a>
+
+### deck.tie.rival.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you were the first to speak for {who}'s council seat.
+
+<a id="deck-tie-rival-v6-after-other"></a>
+
+### deck.tie.rival.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you spoke for {other} when {who} wanted the council seat.
+
+<a id="deck-tie-rival-v6-after-yield"></a>
+
+### deck.tie.rival.v6.after.yield
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you asked who might give way over the council seat, and that it cooled things.
+
+<a id="deck-tie-rival-v7-a"></a>
+
+### deck.tie.rival.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The town will choose tonight whose painting goes on the new inn sign, and {who} and {other} each say theirs should., Both {who} and {other} have painted a board for the inn sign, and the innkeeper says the town must choose tonight.
+
+<a id="deck-tie-rival-v7-a-ask"></a>
+
+### deck.tie.rival.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could praise {who}'s board to all who ask (choose back), praise {other}'s (choose other), or try to have both boards shown and everyone vote by dropping a bean in a cup (choose vote).
+
+<a id="deck-tie-rival-v7-a-back"></a>
+
+### deck.tie.rival.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You praise {who}'s board all afternoon, and it goes up over the door. {other} takes their board home., You speak up for {who}'s painting, and the innkeeper hangs it. {other} won't come in for a drink.
+
+<a id="deck-tie-rival-v7-a-other"></a>
+
+### deck.tie.rival.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell everyone {other}'s board is the finer, and it is hung. {who} says you have no eye., You back {other}'s painting and it goes over the door. {who} puts their board in the woodshed.
+
+<a id="deck-tie-rival-v7-a-vote"></a>
+
+### deck.tie.rival.v7.a.vote
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You set out two cups and a bowl of beans. The whole inn votes, {other}'s board wins by three beans, and {who} accepts it with a nod., You have everyone drop a bean for the board they like. {who} wins, and {other} says a fair count is a fair count.
+
+<a id="deck-tie-rival-v7-a-vote-fail"></a>
+
+### deck.tie.rival.v7.a.vote.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You bring the cups and beans, but someone drops a handful in both and the count is spoiled. {who} and {other} both blame you., You try for a vote with beans, but half the inn won't take part and the count means nothing. Both painters leave cross with you.
+
+<a id="deck-tie-rival-v7-after-back"></a>
+
+### deck.tie.rival.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say {who}'s board hangs over the inn because you spoke for it.
+
+<a id="deck-tie-rival-v7-after-other"></a>
+
+### deck.tie.rival.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say {other}'s board hangs over the inn because you spoke for it.
+
+<a id="deck-tie-rival-v7-after-vote"></a>
+
+### deck.tie.rival.v7.after.vote
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still tell of the night you had the whole inn vote with beans.
+
+<a id="deck-tie-rival-v7-after-vote-fail"></a>
+
+### deck.tie.rival.v7.after.vote.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still joke about your spoiled bean count and the inn sign that nobody chose.
+
+<a id="deck-tie-rival-v8-a"></a>
+
+### deck.tie.rival.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The old footbridge over the stream is to be rebuilt, and {who} and {other} each say they alone should build it., {who} and {other} both turned up with timber for the new footbridge, and neither will let the other start.
+
+<a id="deck-tie-rival-v8-a-ask"></a>
+
+### deck.tie.rival.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} lay the first planks (choose back), help {other} instead (choose other), or spend the day helping them build it together (choose joint).
+
+<a id="deck-tie-rival-v8-a-back"></a>
+
+### deck.tie.rival.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You carry planks for {who} all day, and the bridge is theirs. {other} stacks their timber and walks off., You work with {who} and the first span goes down by dusk. {other} watches from the bank, arms folded.
+
+<a id="deck-tie-rival-v8-a-joint"></a>
+
+### deck.tie.rival.v8.a.joint
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You hold planks while {who} saws and {other} nails. By evening the bridge is up, and both stand on it at once., You spend the day between them, fetching and holding. The bridge is built of both their timber, and they cross it side by side.
+
+<a id="deck-tie-rival-v8-a-other"></a>
+
+### deck.tie.rival.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You work with {other}, and the bridge goes up their way. {who} says it will fall in the first flood., You side with {other} and carry their timber. {who} takes their own wood home.
+
+<a id="deck-tie-rival-v8-after-back"></a>
+
+### deck.tie.rival.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still call it {who}'s bridge, and say you helped build it.
+
+<a id="deck-tie-rival-v8-after-joint"></a>
+
+### deck.tie.rival.v8.after.joint
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the footbridge is half {who}'s and half {other}'s, and you held the planks.
+
+<a id="deck-tie-rival-v8-after-other"></a>
+
+### deck.tie.rival.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still call it {other}'s bridge, and say you helped build it.
+
+<a id="deck-tie-rival-v9-a"></a>
+
+### deck.tie.rival.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} each want to host the midsummer supper, and today both came to the square with a list of dishes., The midsummer supper needs a host, and {who} and {other} are each asking the town to pick them.
+
+<a id="deck-tie-rival-v9-a-ask"></a>
+
+### deck.tie.rival.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who} should host (choose back), say {other} should (choose other), or put {price} toward one long supper they both can host (choose feast).
+
+<a id="deck-tie-rival-v9-a-back"></a>
+
+### deck.tie.rival.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {who} should host, and the town agrees. {other} tears up their list of dishes., You back {who}, and the supper will be at their house. {other} says they may not come.
+
+<a id="deck-tie-rival-v9-a-feast"></a>
+
+### deck.tie.rival.v9.a.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Your {price} buys tables and lamps for the square. {who} cooks the first half of the supper and {other} the second, and neither dish is left over., You put {price} toward a supper on the square. {who} and {other} each bring their best dish, and the town praises both.
+
+<a id="deck-tie-rival-v9-a-other"></a>
+
+### deck.tie.rival.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say {other} should host, and the town goes along. {who} says their dishes were better anyway., You speak for {other}, and {who} goes home to put their pots away.
+
+<a id="deck-tie-rival-v9-after-back"></a>
+
+### deck.tie.rival.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say the midsummer supper was {who}'s because you said so.
+
+<a id="deck-tie-rival-v9-after-feast"></a>
+
+### deck.tie.rival.v9.after.feast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still speak of the midsummer supper you paid for, with {who} and {other} cooking side by side.
+
+<a id="deck-tie-rival-v9-after-other"></a>
+
+### deck.tie.rival.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say the midsummer supper was {other}'s because you said so.
+
+<a id="deck-tie-secret-a"></a>
+
+### deck.tie.secret.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} is telling the whole square that they made the new weathervane on the hall. {who} knows it was bought from a smith two towns over., {who} has just heard {other} boasting about the new weathervane on the hall again. {who} knows full well a smith two towns over made it.
+
+<a id="deck-tie-secret-a-ask"></a>
+
+### deck.tie.secret.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} set the story straight (choose back), let {other} keep the credit (choose other), or keep right out of it (choose keep).
+
+<a id="deck-tie-secret-a-back"></a>
+
+### deck.tie.secret.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}, and the real maker's name gets said, gently. {other} goes red but laughs it off in the end., You stand with {who}, and the true story comes out over a cup. {other} takes it better than anyone expected.
+
+<a id="deck-tie-secret-a-keep"></a>
+
+### deck.tie.secret.a.keep
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You keep well out of it. {who} says nothing either, and the weathervane turns in the wind as before., You stay out of it, and the story goes on as {other} tells it. {who} holds their tongue for now.
+
+<a id="deck-tie-secret-a-other"></a>
+
+### deck.tie.secret.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} lets the boast pass. {other} gives you a grateful nod., You tell {who} it does no harm, and the credit stays with {other}. {who} shrugs and lets it go.
+
+<a id="deck-tie-secret-after-back"></a>
+
+### deck.tie.secret.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still say you helped {who} give the true maker of the weathervane their due, and {other} took it well.
+
+<a id="deck-tie-secret-after-keep"></a>
+
+### deck.tie.secret.after.keep
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} nobody is sure who made the weathervane, and they say you were wise to stay out of it.
+
+<a id="deck-tie-secret-after-other"></a>
+
+### deck.tie.secret.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you let {other} keep the boast about the weathervane, and {who} has let it rest.
+
+<a id="deck-tie-secret-v10-a"></a>
+
+### deck.tie.secret.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A writer from the city is in town collecting old tales, and asking about the founder's pie. {who} knows {other} made up the founder's recipe as a child on a wet afternoon, and is itching to say so., The city writer wants the story of the founder's pie. {who} knows the founder never baked it at all, and that {other} dreamed it up as a child.
+
+<a id="deck-tie-secret-v10-a-ask"></a>
+
+### deck.tie.secret.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} tell the writer the real story (choose back), let {other}'s founder's pie keep its legend (choose other), or get them both to swear to tell the same tale and stop bickering over it (choose swear).
+
+<a id="deck-tie-secret-v10-a-back"></a>
+
+### deck.tie.secret.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}, and the writer gets the real story, which turns out to be a better one. {other} groans, then laughs., You side with {who}. The true tale goes in the writer's book, with {other}'s name in it as the child who dreamed it up.
+
+<a id="deck-tie-secret-v10-a-other"></a>
+
+### deck.tie.secret.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and the founder's pie keeps its legend. {who} sighs and eats a slice anyway., You tell {who} a legend is worth keeping. The writer goes away with the old tale, and {other} looks pleased.
+
+<a id="deck-tie-secret-v10-a-swear"></a>
+
+### deck.tie.secret.v10.a.swear
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You get them to shake on it and swear to tell one story, whatever the writer asks. They tell it together, and enjoy it more than either expected., You talk them round. They swear over a slice of the pie itself to tell it the same way, and the bickering stops.
+
+<a id="deck-tie-secret-v10-a-swear-fail"></a>
+
+### deck.tie.secret.v10.a.swear.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to get them to swear to one story, and each wants it told their own way. They both go off a little put out with you., Neither will swear to the other's version. The writer leaves confused, and {who} and {other} are short with you for a day.
+
+<a id="deck-tie-secret-v10-after-back"></a>
+
+### deck.tie.secret.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the writer's book has the true tale of the founder's pie, thanks to you and {who}.
+
+<a id="deck-tie-secret-v10-after-other"></a>
+
+### deck.tie.secret.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} the founder's pie keeps its legend, and they say you stood by {other} over it.
+
+<a id="deck-tie-secret-v10-after-swear"></a>
+
+### deck.tie.secret.v10.after.swear
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} tell the tale of the founder's pie together now, since you had them swear.
+
+<a id="deck-tie-secret-v10-after-swear-fail"></a>
+
+### deck.tie.secret.v10.after.swear.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to get {who} and {other} to agree on the founder's pie, and they still argue over it.
+
+<a id="deck-tie-secret-v2-a"></a>
+
+### deck.tie.secret.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} has spotted the painted sign of {other}'s old tea house, the one that failed in a month, hanging for sale on the junk stall. {other} is standing for the guild this week., On the junk stall hangs the sign from {other}'s failed tea house, and {who} thinks the guild ought to hear about it before the vote.
+
+<a id="deck-tie-secret-v2-a-ask"></a>
+
+### deck.tie.secret.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree the guild should hear of it (choose back), tell {who} an old failure is nobody's business (choose other), or buy the sign off the stall for {price} (choose hush).
+
+<a id="deck-tie-secret-v2-a-back"></a>
+
+### deck.tie.secret.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and the guild hears the tale of the tea house. {other} answers for it honestly, and some like them better for it., You back {who}. The old tea house comes up at the guild, and {other} owns it with a rueful smile.
+
+<a id="deck-tie-secret-v2-a-hush"></a>
+
+### deck.tie.secret.v2.a.hush
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} for the old sign and carry it off under your arm. {other} never has to see it in the square again., You buy the sign for {price}. {who} raises an eyebrow, and {other} thanks you without quite saying why.
+
+<a id="deck-tie-secret-v2-a-other"></a>
+
+### deck.tie.secret.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} an old failure is nobody's business. {who} grumbles, then agrees, and the sign stays a mystery to the town., You stand with {other}, and {who} lets the matter drop. The guild votes on the work {other} does now.
+
+<a id="deck-tie-secret-v2-after-back"></a>
+
+### deck.tie.secret.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} bring up {other}'s old tea house, and {other} came out of it well.
+
+<a id="deck-tie-secret-v2-after-hush"></a>
+
+### deck.tie.secret.v2.after.hush
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still wonder who bought that old painted sign off the junk stall.
+
+<a id="deck-tie-secret-v2-after-other"></a>
+
+### deck.tie.secret.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to let {other}'s old tea house be forgotten.
+
+<a id="deck-tie-secret-v3-a"></a>
+
+### deck.tie.secret.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other}'s jam has won the fair ribbon again, and {who} knows the recipe was copied from a book of {who}'s grandmother's. {who} has kept quiet for three summers., The fair ribbon for jam has gone to {other} once more. {who} alone knows the recipe came out of an old family book lent years ago.
+
+<a id="deck-tie-secret-v3-a-ask"></a>
+
+### deck.tie.secret.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} claim the recipe back (choose back), say a recipe belongs to whoever makes it best (choose other), or try to get {other} to own up kindly (choose confess).
+
+<a id="deck-tie-secret-v3-a-back"></a>
+
+### deck.tie.secret.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}, and the old book is brought out at the fair. {other} is sheepish, and the judges add {who}'s grandmother's name to the card., You stand with {who}. {other} admits where the recipe came from, a little stiffly.
+
+<a id="deck-tie-secret-v3-a-confess"></a>
+
+### deck.tie.secret.v3.a.confess
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit them down together, and {other} owns up before you have to ask. {who} laughs, and next summer the ribbon may go to them both., You bring it round gently. {other} confesses where the recipe came from, and {who} is touched to hear it said.
+
+<a id="deck-tie-secret-v3-a-confess-fail"></a>
+
+### deck.tie.secret.v3.a.confess.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to get {other} to own up, and {other} only bristles. {who} wishes you had left it, and both go home a little put out., Your kind words come out wrong. {other} feels caught out, {who} feels exposed, and neither thanks you.
+
+<a id="deck-tie-secret-v3-a-other"></a>
+
+### deck.tie.secret.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} the jam is {other}'s own work now, whatever book it began in. {who} lets it go, if not gladly., You side with {other}. {who} keeps the old book on its shelf and says no more.
+
+<a id="deck-tie-secret-v3-after-back"></a>
+
+### deck.tie.secret.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} win back the credit for that prize jam.
+
+<a id="deck-tie-secret-v3-after-confess"></a>
+
+### deck.tie.secret.v3.after.confess
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} owned up about the jam recipe, all thanks to you.
+
+<a id="deck-tie-secret-v3-after-confess-fail"></a>
+
+### deck.tie.secret.v3.after.confess.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to settle the matter of the jam recipe, and {who} and {other} still won't talk of it.
+
+<a id="deck-tie-secret-v3-after-other"></a>
+
+### deck.tie.secret.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} the jam was {other}'s own, and the ribbon stayed put.
+
+<a id="deck-tie-secret-v4-a"></a>
+
+### deck.tie.secret.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} has been put down to light the lamps on the night round, and {who} knows {other} has been afraid of the dark since childhood. {who} wants to tell the rota keeper, and {other} wants no one told., The night round has fallen to {other} this month. {who} knows {other} has always feared the dark, and can't decide whether to say so to the rota keeper.
+
+<a id="deck-tie-secret-v4-a-ask"></a>
+
+### deck.tie.secret.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} have a word with the rota keeper (choose back), let {other} take the round their own way (choose other), or quietly warn {other} so they can speak first (choose warn).
+
+<a id="deck-tie-secret-v4-a-back"></a>
+
+### deck.tie.secret.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You go with {who} to the rota keeper, who swaps {other} to the morning round without fuss. {other} is cross for a day, then relieved., You back {who}. {other} is moved to the dawn round, and pretends not to mind.
+
+<a id="deck-tie-secret-v4-a-other"></a>
+
+### deck.tie.secret.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who does the night round with a lamp held very high. {who} watches from a window until it is done., You tell {who} it is {other}'s choice. {other} gets through the round, white faced but proud.
+
+<a id="deck-tie-secret-v4-a-warn"></a>
+
+### deck.tie.secret.v4.a.warn
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You give {other} a quiet word, and {other} goes to the rota keeper first. {who} is glad it came from {other}'s own mouth., A word from you is enough. {other} asks for the morning round, and {who} never has to say a thing.
+
+<a id="deck-tie-secret-v4-after-back"></a>
+
+### deck.tie.secret.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} get {other} onto the morning round.
+
+<a id="deck-tie-secret-v4-after-other"></a>
+
+### deck.tie.secret.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} walked the night round with the lamp held high, and you backed them.
+
+<a id="deck-tie-secret-v4-after-warn"></a>
+
+### deck.tie.secret.v4.after.warn
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave {other} the nudge to speak up, and {who} was glad of it.
+
+<a id="deck-tie-secret-v5-a"></a>
+
+### deck.tie.secret.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A young shepherd has asked {other} to guide them up the high fell, the one {other} tells tales of climbing. {who} knows {other} turned back at the ridge and never reached the top., {other} has agreed to lead a young shepherd up the high fell. {who} knows the tales {other} tells of the summit stop short at the ridge.
+
+<a id="deck-tie-secret-v5-a-aside"></a>
+
+### deck.tie.secret.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You leave them to it. {who} says nothing, and the climb is put off to a drier week., You keep out. {who} holds their tongue, and the shepherd is still waiting for the weather to turn.
+
+<a id="deck-tie-secret-v5-a-ask"></a>
+
+### deck.tie.secret.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could back {who} in telling the shepherd the truth (choose back), trust {other} to find the way up (choose other), or stay out of it (choose aside).
+
+<a id="deck-tie-secret-v5-a-back"></a>
+
+### deck.tie.secret.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You stand with {who}. {other} admits the ridge was as far as they got, and the shepherd finds an older guide. {other} takes it with a sigh., You back {who}, and the truth about the ridge comes out. {other} is embarrassed, then offers to walk the lower path with the shepherd anyway.
+
+<a id="deck-tie-secret-v5-a-other"></a>
+
+### deck.tie.secret.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who leads the shepherd up and, this time, reaches the top. {who} hears of it and has to smile., You trust {other}. They go up together, and {other} makes the summit at last, with a story that is true this time.
+
+<a id="deck-tie-secret-v5-after-aside"></a>
+
+### deck.tie.secret.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept out of the matter of {other}'s climb.
+
+<a id="deck-tie-secret-v5-after-back"></a>
+
+### deck.tie.secret.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} tell the truth about {other}'s climb, and {other} took it well.
+
+<a id="deck-tie-secret-v5-after-other"></a>
+
+### deck.tie.secret.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} reached the top of the fell at last, because you trusted them.
+
+<a id="deck-tie-secret-v6-a"></a>
+
+### deck.tie.secret.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who}'s shed is still full of the cracked pots from {other}'s pottery, the one that failed two winters back. {who} wants the shed back, and {other} can't bear the town seeing them carted through the square., {who} has run out of patience with the cracked pots from {other}'s failed pottery, still stacked in {who}'s shed. {other} begs for them not to go through the square.
+
+<a id="deck-tie-secret-v6-a-ask"></a>
+
+### deck.tie.secret.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} sell the pots off at market (choose back), ask {who} to keep them a while longer (choose other), or spend a day quietly burying the cracked ones in the garden beds (choose bury).
+
+<a id="deck-tie-secret-v6-a-back"></a>
+
+### deck.tie.secret.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}, and the pots go on a trestle in the square. Some sell as planters, and {other} finds it hurts less than feared., You side with {who}. The pots are sold off cheaply, and {other} watches from the inn doorway.
+
+<a id="deck-tie-secret-v6-a-bury"></a>
+
+### deck.tie.secret.v6.a.bury
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day with a spade, sinking the cracked pots into the garden beds to drain them. By evening the shed is clear and nobody in the square is the wiser., A long day's digging, and the broken pots are under the beds where the beans will grow. {who} has the shed back and {other} can breathe again.
+
+<a id="deck-tie-secret-v6-a-other"></a>
+
+### deck.tie.secret.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} grumbles but leaves the shed as it is. {other} promises to deal with it by spring., You ask {who} to wait. The pots stay put, and {other} is quietly grateful.
+
+<a id="deck-tie-secret-v6-after-back"></a>
+
+### deck.tie.secret.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still buy planters from the trestle where you helped {who} sell {other}'s old pots.
+
+<a id="deck-tie-secret-v6-after-bury"></a>
+
+### deck.tie.secret.v6.after.bury
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who}'s beans are doing well this year, and only a few know why.
+
+<a id="deck-tie-secret-v6-after-other"></a>
+
+### deck.tie.secret.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who}'s shed is still full of something, and that you asked for it to stay that way.
+
+<a id="deck-tie-secret-v7-a"></a>
+
+### deck.tie.secret.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: Children are tossing their pennies into the well in the square for luck. {who} knows {other} made up the lucky well story years ago to sell cups of water at the fair, and can't bear to watch., {who} winces every time a child drops a penny in the lucky well. {who} knows {other} invented the luck years ago, to sell cups of water at a fair.
+
+<a id="deck-tie-secret-v7-a-ask"></a>
+
+### deck.tie.secret.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} tell the children it's only a story (choose back), let {other}'s harmless tale stand (choose other), or try to get {other} to tell the truth themselves (choose truth).
+
+<a id="deck-tie-secret-v7-a-back"></a>
+
+### deck.tie.secret.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}, and the children hear it is just a well. They look let down, and {other} looks at the ground., You side with {who}. The truth is told, and {other} buys the children sweets by way of sorry.
+
+<a id="deck-tie-secret-v7-a-other"></a>
+
+### deck.tie.secret.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and the pennies keep falling. {who} shakes their head but says nothing more., You tell {who} a bit of luck never hurt anyone. {other} winks at you across the square.
+
+<a id="deck-tie-secret-v7-a-truth"></a>
+
+### deck.tie.secret.v7.a.truth
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk {other} round, and at the fair {other} tells the whole tale as a joke on themselves. The pennies are fished out for the school, and {who} laughs hardest of all., You bring {other} to it gently. {other} owns the old story with a grin, and {who} is glad to hear it said.
+
+<a id="deck-tie-secret-v7-a-truth-fail"></a>
+
+### deck.tie.secret.v7.a.truth.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to get {other} to own up, and {other} says you and {who} are spoiling a good tale. Both walk off a little put out., It goes badly. {other} won't tell it, {who} is sorry it was raised, and the pennies keep falling.
+
+<a id="deck-tie-secret-v7-after-back"></a>
+
+### deck.tie.secret.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} tell the children the well was never lucky.
+
+<a id="deck-tie-secret-v7-after-other"></a>
+
+### deck.tie.secret.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} the children still throw pennies in the well, and they say you let {other}'s tale stand.
+
+<a id="deck-tie-secret-v7-after-truth"></a>
+
+### deck.tie.secret.v7.after.truth
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still laugh at the tale {other} told of the lucky well, and say it was your doing.
+
+<a id="deck-tie-secret-v7-after-truth-fail"></a>
+
+### deck.tie.secret.v7.after.truth.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to get {other} to own up about the lucky well, and it didn't take.
+
+<a id="deck-tie-secret-v8-a"></a>
+
+### deck.tie.secret.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} keeps dropping hints at the flower show that {who}'s prize roses are really grown by a hired lad from the next village. {who} did hire the lad, and wants the hints to stop., At the flower show {other} can't stop winking about who really grows {who}'s roses. {who} knows {other} has seen the hired lad at work, and is getting flustered.
+
+<a id="deck-tie-secret-v8-a-ask"></a>
+
+### deck.tie.secret.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {other} to let it drop (choose back), tell {who} to own up about the lad (choose other), or stand the pair of them a supper for {price} on the promise the matter is closed (choose silence).
+
+<a id="deck-tie-secret-v8-a-back"></a>
+
+### deck.tie.secret.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} agrees the hints were unkind. The roses are judged for what they are., You back {who}. {other} grumbles that it was only a joke, but the hints stop.
+
+<a id="deck-tie-secret-v8-a-other"></a>
+
+### deck.tie.secret.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} admits to the hired lad. The show gives the lad a ribbon too., You tell {who} to own up. {who} does, red in the face, and the town thinks none the worse of the roses.
+
+<a id="deck-tie-secret-v8-a-silence"></a>
+
+### deck.tie.secret.v8.a.silence
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} for a good supper at the inn for the two of them. By the pudding they've agreed the roses are nobody's business., You stand them supper for {price}. They argue over the soup and shake hands over the cheese, and the matter is closed.
+
+<a id="deck-tie-secret-v8-after-back"></a>
+
+### deck.tie.secret.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {other} to leave {who}'s roses be.
+
+<a id="deck-tie-secret-v8-after-other"></a>
+
+### deck.tie.secret.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} own up about the roses, and the hired lad got a ribbon too.
+
+<a id="deck-tie-secret-v8-after-silence"></a>
+
+### deck.tie.secret.v8.after.silence
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the supper you bought {who} and {other}, and nobody mentions roses.
+
+<a id="deck-tie-secret-v9-a"></a>
+
+### deck.tie.secret.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The mayor has offered {other} the honour of leading the summer parade on horseback. {who} knows {other} never learnt to ride, and {other} is too proud to say so., {other} has said yes to leading the summer parade on horseback, and {who} is the only one who knows {other} has never sat on a horse.
+
+<a id="deck-tie-secret-v9-a-ask"></a>
+
+### deck.tie.secret.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could help {who} have the honour passed to a rider (choose back), trust {other} to manage it somehow (choose other), or drop a hint to the mayor that the parade would go better on foot (choose hint).
+
+<a id="deck-tie-secret-v9-a-back"></a>
+
+### deck.tie.secret.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and the honour goes to the smith, who rides well. {other} is put out for a day and relieved for a week., You back {who}. {other} steps aside from the honour with a story about a bad knee.
+
+<a id="deck-tie-secret-v9-a-hint"></a>
+
+### deck.tie.secret.v9.a.hint
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You drop a word to the mayor about the narrow old road, and the parade goes on foot this year. {other} leads it proudly, and {who} gives you a nod., A small hint does it. The parade walks this summer, {other} at its head, and the secret stays a secret.
+
+<a id="deck-tie-secret-v9-a-other"></a>
+
+### deck.tie.secret.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who spends three evenings on an old pony behind the barn. On the day {other} rides, slowly but upright, and {who} cheers., You trust {other}. The ride is stiff and careful, and nobody but {who} knows how hard it was.
+
+<a id="deck-tie-secret-v9-after-back"></a>
+
+### deck.tie.secret.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you helped {who} pass the parade honour to a rider.
+
+<a id="deck-tie-secret-v9-after-hint"></a>
+
+### deck.tie.secret.v9.after.hint
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the parade walked this summer, and you had a hand in it.
+
+<a id="deck-tie-secret-v9-after-other"></a>
+
+### deck.tie.secret.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} rode at the head of the parade, and you backed them.
+
+<a id="deck-tie-slight-a"></a>
+
+### deck.tie.slight.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: At the church sale, {who}'s loaves are set out right beside {other}'s table. Years ago {other} said {who}'s bread could prop a door open, and {who} has never let it go., {who} has brought bread to the church sale, and {other} is at the very next table. {who} still remembers {other} saying that bread could prop a door open.
+
+<a id="deck-tie-slight-a-apology"></a>
+
+### deck.tie.slight.a.apology
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk it round, and {other} says sorry over the bread table. {who} cuts them a slice, and that is that., You bring them together, and {other} apologises for the old joke. {who} smiles for the first time all day.
+
+<a id="deck-tie-slight-a-apology-fail"></a>
+
+### deck.tie.slight.a.apology.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to coax an apology, and {other} says there's nothing to be sorry for. {who} is stung all over again, and both are cool with you., It comes out wrong. {other} won't apologise, {who} wishes you hadn't raised it, and the tables stay apart.
+
+<a id="deck-tie-slight-a-ask"></a>
+
+### deck.tie.slight.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could take {who}'s side and praise the loaves loudly (choose back), tell {who} it was only ever a joke (choose other), or try to get {other} to say sorry at last (choose apology).
+
+<a id="deck-tie-slight-a-back"></a>
+
+### deck.tie.slight.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You praise {who}'s loaves to anyone in earshot, and they sell out by noon. {other} has the grace to look sheepish., You stand by {who}. The bread sells well, and {other} buys a loaf without a word.
+
+<a id="deck-tie-slight-a-other"></a>
+
+### deck.tie.slight.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} it was a joke and a long time ago. {who} sniffs but lets {other} have the last word., You side with {other}. {who} says no more, and the two tables stay cool all afternoon.
+
+<a id="deck-tie-slight-after-apology"></a>
+
+### deck.tie.slight.after.apology
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} finally said sorry to {who}, with your help.
+
+<a id="deck-tie-slight-after-apology-fail"></a>
+
+### deck.tie.slight.after.apology.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to get {other} to say sorry to {who}, and it only stirred things up.
+
+<a id="deck-tie-slight-after-back"></a>
+
+### deck.tie.slight.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you praised {who}'s bread until {other} had to buy a loaf.
+
+<a id="deck-tie-slight-after-other"></a>
+
+### deck.tie.slight.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} that old joke of {other}'s was nothing.
+
+<a id="deck-tie-slight-v10-a"></a>
+
+### deck.tie.slight.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} is judging the cheeses at the fair, and {who} has entered one. Years ago {other} told the whole fair that {who}'s cheese had made the old judge ill, and {who} has never forgotten it., {who} has a cheese on the fair table and is glaring at the judge, who this year is {other}. It was {other} who once said {who}'s cheese made a judge ill.
+
+<a id="deck-tie-slight-v10-a-ask"></a>
+
+### deck.tie.slight.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could ask for another judge for {who}'s cheese (choose back), trust {other} to judge it fairly (choose other), or try to get them both to agree to forget the old words (choose forget).
+
+<a id="deck-tie-slight-v10-a-back"></a>
+
+### deck.tie.slight.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and the steward judges that cheese instead. It takes second place, and {who} is delighted., You back {who}. A new judge tastes the cheese, and {other} sulks a little.
+
+<a id="deck-tie-slight-v10-a-forget"></a>
+
+### deck.tie.slight.v10.a.forget
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk them round, and they shake hands over the cheese board and agree the old words are forgotten. {other} even asks for the recipe., You bring them together. They agree to forget it, and {who} cuts {other} a wedge.
+
+<a id="deck-tie-slight-v10-a-forget-fail"></a>
+
+### deck.tie.slight.v10.a.forget.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You ask them to forget it, and each remembers it differently. Both are a little put out, and the cheese goes unjudged until late., It goes wrong. The old words come up again, and {who} and {other} are short with you.
+
+<a id="deck-tie-slight-v10-a-other"></a>
+
+### deck.tie.slight.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You trust {other}, who judges fairly and gives the cheese a ribbon. {who} is startled into thanks., You side with {other}. The cheese is judged by {other} after all, and {who} waits with arms folded.
+
+<a id="deck-tie-slight-v10-after-back"></a>
+
+### deck.tie.slight.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you got a new judge for {who}'s cheese.
+
+<a id="deck-tie-slight-v10-after-forget"></a>
+
+### deck.tie.slight.v10.after.forget
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you got {who} and {other} to forget that business with the cheese.
+
+<a id="deck-tie-slight-v10-after-forget-fail"></a>
+
+### deck.tie.slight.v10.after.forget.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to get {who} and {other} to forget about the cheese, and neither could.
+
+<a id="deck-tie-slight-v10-after-other"></a>
+
+### deck.tie.slight.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you trusted {other} to judge {who}'s cheese, and it won a ribbon.
+
+<a id="deck-tie-slight-v2-a"></a>
+
+### deck.tie.slight.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The children in the square called {who} Sleepy today, the name {other} gave them after they dozed off at a town meeting years ago. {who} is still smarting., Someone shouted Sleepy across the market at {who} this morning. It's the name {other} gave {who} after a nap at a town meeting, and it still stings.
+
+<a id="deck-tie-slight-v2-a-ask"></a>
+
+### deck.tie.slight.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {other} it's time the name was dropped (choose back), tell {who} the name is fond, not unkind (choose other), or turn the whole thing into a joke they can both laugh at (choose laugh).
+
+<a id="deck-tie-slight-v2-a-back"></a>
+
+### deck.tie.slight.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} agrees to stop using the name. The children soon forget it., You back {who}. {other} says sorry for the nickname, a bit gruffly.
+
+<a id="deck-tie-slight-v2-a-laugh"></a>
+
+### deck.tie.slight.v2.a.laugh
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You say you'd doze through a town meeting too, if the speeches were as long as the last one. {who} and {other} both burst out laughing., A well placed joke about long meetings sets them both off. {who} laughs too, and the name loses its bite.
+
+<a id="deck-tie-slight-v2-a-other"></a>
+
+### deck.tie.slight.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} the name is fond, and {who} tries to believe it. {other} looks pleased., You side with {other}. {who} puts up with the name, and it sticks a while longer.
+
+<a id="deck-tie-slight-v2-after-back"></a>
+
+### deck.tie.slight.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} nobody calls {who} Sleepy any more, and they say you saw to that.
+
+<a id="deck-tie-slight-v2-after-laugh"></a>
+
+### deck.tie.slight.v2.after.laugh
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you made {who} and {other} laugh over that old nickname.
+
+<a id="deck-tie-slight-v2-after-other"></a>
+
+### deck.tie.slight.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still call {who} Sleepy, and say you told {who} it was kindly meant.
+
+<a id="deck-tie-slight-v3-a"></a>
+
+### deck.tie.slight.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} laughed about {who}'s broken jug again today, the good one {other} knocked off a shelf at a party years ago and never replaced. {who} went very quiet., The old story of {who}'s good jug came up at the inn, the one {other} broke at a party and laughed about. {other} laughed again, and {who} did not.
+
+<a id="deck-tie-slight-v3-a-amends"></a>
+
+### deck.tie.slight.v3.a.amends
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} for a fine jug from the potter and let {other} be the one to hand it over. {who} fills it with cider and pours them each a cup., The potter wraps a new jug for {price}. {other} hands it over, a little shy, and {who} is touched.
+
+<a id="deck-tie-slight-v3-a-ask"></a>
+
+### deck.tie.slight.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {other} it's no laughing matter (choose back), tell {who} a jug is only a jug (choose other), or put {price} toward a fine new jug from the potter (choose amends).
+
+<a id="deck-tie-slight-v3-a-back"></a>
+
+### deck.tie.slight.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} stops laughing. Later {other} admits it was a poor joke., You back {who}. {other} goes red and drops the subject for good.
+
+<a id="deck-tie-slight-v3-a-other"></a>
+
+### deck.tie.slight.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell {who} a jug is only a jug. {who} nods slowly, and {other} claps you on the back., You side with {other}. {who} lets it pass, but doesn't laugh.
+
+<a id="deck-tie-slight-v3-after-amends"></a>
+
+### deck.tie.slight.v3.after.amends
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} pours cider from the new jug {other} gave, and the old joke is done.
+
+<a id="deck-tie-slight-v3-after-back"></a>
+
+### deck.tie.slight.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {other} that broken jug of {who}'s was no joke.
+
+<a id="deck-tie-slight-v3-after-other"></a>
+
+### deck.tie.slight.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} a jug is only a jug.
+
+<a id="deck-tie-slight-v4-a"></a>
+
+### deck.tie.slight.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} is choosing the choir for midwinter, and once again {who} has been left out. Years ago {other} said {who} sang flat, and {who} has never forgiven it., The midwinter choir list is pinned on the hall door, and {who}'s name isn't on it. {other} chose it, the same {other} who once said {who} sang flat.
+
+<a id="deck-tie-slight-v4-a-aside"></a>
+
+### deck.tie.slight.v4.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You keep out of it. The choir sings without {who}, and the two of them nod coolly across the hall., You stay out of it, and nothing changes. {who} and {other} keep their distance as before.
+
+<a id="deck-tie-slight-v4-a-ask"></a>
+
+### deck.tie.slight.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could ask {other} to give {who} a place in the choir (choose back), agree with {other} that it's the leader's choice (choose other), or stay well out of it (choose aside).
+
+<a id="deck-tie-slight-v4-a-back"></a>
+
+### deck.tie.slight.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You speak up for {who}, and {other} gives in with a sigh. {who} sings at the back, a little flat, and very happy., You back {who}. {other} finds a place for one more voice.
+
+<a id="deck-tie-slight-v4-a-other"></a>
+
+### deck.tie.slight.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}. {who} listens to the choir from a pew, arms folded., You tell {who} the choir is {other}'s to choose. {who} says nothing, but the old slight sits between them.
+
+<a id="deck-tie-slight-v4-after-aside"></a>
+
+### deck.tie.slight.v4.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} still isn't in the choir, and you kept out of it.
+
+<a id="deck-tie-slight-v4-after-back"></a>
+
+### deck.tie.slight.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you got {who} a place in {other}'s choir.
+
+<a id="deck-tie-slight-v4-after-other"></a>
+
+### deck.tie.slight.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} the choir was {other}'s to choose.
+
+<a id="deck-tie-slight-v5-a"></a>
+
+### deck.tie.slight.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The fence between their yards blew down in the night. {other} told everyone years ago that {who}'s fence was a crooked mess, and now each says the other should mend it., {who} and {other} stand on either side of a fallen fence, arms folded. {other} once called that fence a crooked mess, and {who} hasn't forgotten.
+
+<a id="deck-tie-slight-v5-a-ask"></a>
+
+### deck.tie.slight.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could tell {other} to help put it back (choose back), tell {who} it's {who}'s fence to mend (choose other), or spend a day mending the fence yourself, straight as a ruler (choose repair).
+
+<a id="deck-tie-slight-v5-a-back"></a>
+
+### deck.tie.slight.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You back {who}, and {other} grudgingly holds the posts while {who} nails. It goes up a little crooked., You side with {who}. {other} comes out with a hammer, grumbling.
+
+<a id="deck-tie-slight-v5-a-other"></a>
+
+### deck.tie.slight.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} mends the fence alone, muttering all afternoon., You tell {who} it's their own fence. {who} puts it up, and {other} watches from the window.
+
+<a id="deck-tie-slight-v5-a-repair"></a>
+
+### deck.tie.slight.v5.a.repair
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day with post and hammer, and by dusk the fence stands straight as a ruler. {who} and {other} both come out to admire it., A day's hard work, and the fence is better than it ever was. {other} says it isn't crooked at all, and {who} almost smiles.
+
+<a id="deck-tie-slight-v5-after-back"></a>
+
+### deck.tie.slight.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you made {other} help {who} put the old fence back.
+
+<a id="deck-tie-slight-v5-after-other"></a>
+
+### deck.tie.slight.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you left {who} to mend the fence alone.
+
+<a id="deck-tie-slight-v5-after-repair"></a>
+
+### deck.tie.slight.v5.after.repair
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still admire the straight fence you built between {who} and {other}.
+
+<a id="deck-tie-slight-v6-a"></a>
+
+### deck.tie.slight.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: There's a wedding today, and {other} has been asked to give the toast. At the last wedding {other} joked about {who}'s goats in the toast, and {who} is dreading a second one., {who} is sitting very still at the wedding, because {other} is about to give the toast. Last time {other} made the whole hall laugh at {who}'s goats.
+
+<a id="deck-tie-slight-v6-a-ask"></a>
+
+### deck.tie.slight.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could ask {other} to keep {who} out of the toast (choose back), tell {who} a joke at a wedding is all in fun (choose other), or pay {price} for a round so the toast can be to the two of them together (choose toast).
+
+<a id="deck-tie-slight-v6-a-back"></a>
+
+### deck.tie.slight.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other}'s toast is short and kind. {who} raises a glass with relief., You back {who}. {other} leaves the goats out of it this time.
+
+<a id="deck-tie-slight-v6-a-other"></a>
+
+### deck.tie.slight.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, whose toast gets a big laugh. {who} laughs too, but only just., You tell {who} it's all in fun. The goats come up again, and {who} grits their teeth and smiles.
+
+<a id="deck-tie-slight-v6-a-toast"></a>
+
+### deck.tie.slight.v6.a.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} for a round, and {other} raises it to {who} and their old goats. The whole hall cheers, and {who} takes a bow., You put {price} behind the bar. {other} toasts {who} warmly, and for once the goats are a fond memory.
+
+<a id="deck-tie-slight-v6-after-back"></a>
+
+### deck.tie.slight.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you kept {who}'s goats out of {other}'s wedding toast.
+
+<a id="deck-tie-slight-v6-after-other"></a>
+
+### deck.tie.slight.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still laugh about {who}'s goats, and say you told {who} it was all in fun.
+
+<a id="deck-tie-slight-v6-after-toast"></a>
+
+### deck.tie.slight.v6.after.toast
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you bought the round that {other} raised to {who} at the wedding.
+
+<a id="deck-tie-slight-v7-a"></a>
+
+### deck.tie.slight.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: A newcomer at the inn has asked about the night {who} fell in the duck pond. {who} says {other} stepped aside on purpose, {other} says {who} tripped, and neither has let it go in ten years., Someone at the inn has brought up the duck pond again. {who} still says {other} stepped aside on purpose, and {other} still says {who} tripped over nothing.
+
+<a id="deck-tie-slight-v7-a-ask"></a>
+
+### deck.tie.slight.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say you believe {who} (choose back), say you believe {other} (choose other), or tell the story yourself so the duck is the villain (choose retell).
+
+<a id="deck-tie-slight-v7-a-back"></a>
+
+### deck.tie.slight.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}. {other} throws up their hands, and the newcomer decides {other} was a rascal that night., You back {who}, and {other} huffs into their cup.
+
+<a id="deck-tie-slight-v7-a-other"></a>
+
+### deck.tie.slight.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}. {who} goes red and insists it was not their fault, which only makes it funnier to everyone else., You take {other}'s part. {who} sulks in the corner for the rest of the evening.
+
+<a id="deck-tie-slight-v7-a-retell"></a>
+
+### deck.tie.slight.v7.a.retell
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You tell it so a very bold duck caused the whole thing. {who} and {other} both laugh, and the newcomer buys them a drink., In your telling the duck is the villain. {who} and {other} agree at last, and drink to the duck.
+
+<a id="deck-tie-slight-v7-after-back"></a>
+
+### deck.tie.slight.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {who}'s word about the duck pond.
+
+<a id="deck-tie-slight-v7-after-other"></a>
+
+### deck.tie.slight.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s word about the duck pond, and {who} still sulks about it.
+
+<a id="deck-tie-slight-v7-after-retell"></a>
+
+### deck.tie.slight.v7.after.retell
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they tell the duck pond story your way now, and blame the duck.
+
+<a id="deck-tie-slight-v8-a"></a>
+
+### deck.tie.slight.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: The fete committee can't start, because {who} won't sit at the same table as {other}. Twenty years ago {other} didn't ask {who} to a name day supper, and it still rankles., {who} is standing by the door of the committee room rather than sit near {other}. It all goes back to a name day supper twenty years ago that {who} wasn't asked to.
+
+<a id="deck-tie-slight-v8-a-ask"></a>
+
+### deck.tie.slight.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could ask the committee to seat {who} at the head (choose back), tell {who} to sit down and get on with it (choose other), or try to sit them down together and talk it out (choose meet).
+
+<a id="deck-tie-slight-v8-a-back"></a>
+
+### deck.tie.slight.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, who takes the head of the table with dignity. {other} sits at the far end, and the meeting goes on., You back {who}. The committee moves a chair, and {who} is soothed.
+
+<a id="deck-tie-slight-v8-a-meet"></a>
+
+### deck.tie.slight.v8.a.meet
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit them down after the meeting with a pot of tea. It turns out {other} sent the invitation and it went astray, and they both laugh at twenty wasted years., You talk it through with them both. {other} says they always meant to ask {who}, and {who} believes it.
+
+<a id="deck-tie-slight-v8-a-meet-fail"></a>
+
+### deck.tie.slight.v8.a.meet.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You sit them down together, and it only brings the old hurt back up. They both leave a little put out, and the committee meets without them., The talk goes poorly. {who} and {other} each think you took the other's side, and both are cool with you.
+
+<a id="deck-tie-slight-v8-a-other"></a>
+
+### deck.tie.slight.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}. {who} sits down stiffly, and the meeting is a quiet one., You tell {who} to get on with it. {who} does, but doesn't speak to {other} all evening.
+
+<a id="deck-tie-slight-v8-after-back"></a>
+
+### deck.tie.slight.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you gave {who} the head of the committee table.
+
+<a id="deck-tie-slight-v8-after-meet"></a>
+
+### deck.tie.slight.v8.after.meet
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you got {who} and {other} talking, and it was a lost invitation all along.
+
+<a id="deck-tie-slight-v8-after-meet-fail"></a>
+
+### deck.tie.slight.v8.after.meet.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to sit {who} and {other} down together, and it went badly.
+
+<a id="deck-tie-slight-v8-after-other"></a>
+
+### deck.tie.slight.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {who} to sit down near {other} and get on with it.
+
+<a id="deck-tie-slight-v9-a"></a>
+
+### deck.tie.slight.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} needs hands to bring the hay in before the rain. {who} won't come, because years ago {other} refused to help with {who}'s harvest and said {who} never helped anyone., Rain is coming and {other}'s hay is still in the field. {who} is sitting on the gate watching, remembering the year {other} wouldn't lift a fork for {who}.
+
+<a id="deck-tie-slight-v9-a-ask"></a>
+
+### deck.tie.slight.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree {other} had it coming (choose back), tell {who} to help and put the past behind them (choose other), or give a day's work in the hay field in {who}'s name (choose favour).
+
+<a id="deck-tie-slight-v9-a-back"></a>
+
+### deck.tie.slight.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}. {other} brings the hay in late and damp, and admits over the fence that {who} has a point., You back {who}. {other} struggles with the hay, and the old words are finally taken back.
+
+<a id="deck-tie-slight-v9-a-favour"></a>
+
+### deck.tie.slight.v9.a.favour
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day pitching hay and tell {other} it's from {who}. {other} walks over to {who}'s gate that evening to say thank you., A long day's work in the field, done in {who}'s name. {other} is so surprised that the old words are forgotten.
+
+<a id="deck-tie-slight-v9-a-other"></a>
+
+### deck.tie.slight.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} turns up with a pitchfork, scowling. By evening they are sharing a jug., You tell {who} to help. {who} does, grudgingly, and {other} says thank you.
+
+<a id="deck-tie-slight-v9-after-back"></a>
+
+### deck.tie.slight.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you told {other} they had it coming over the hay.
+
+<a id="deck-tie-slight-v9-after-favour"></a>
+
+### deck.tie.slight.v9.after.favour
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you brought {other}'s hay in for {who}'s sake, and it mended things.
+
+<a id="deck-tie-slight-v9-after-other"></a>
+
+### deck.tie.slight.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you got {who} out to help with {other}'s hay.
+
+<a id="deck-tie-wager-a"></a>
+
+### deck.tie.wager.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} bet {other} a goose that snow would fall before the winter fair. A few flakes came down last night and melted by morning, and now both say they've won., {who} is pointing at a damp patch on the step where snow lay for an hour last night, and saying the goose {other} bet on it is as good as won.
+
+<a id="deck-tie-wager-a-ask"></a>
+
+### deck.tie.wager.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say those flakes count as snow (choose back), say a few flakes don't make a snowfall (choose other), or try to get them to call it a draw and share the goose (choose call).
+
+<a id="deck-tie-wager-a-back"></a>
+
+### deck.tie.wager.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} hands over the goose with a groan. {who} roasts it and, in the end, asks {other} to supper., You back {who}. {other} pays the goose and swears to bet on rain next time.
+
+<a id="deck-tie-wager-a-call"></a>
+
+### deck.tie.wager.a.call
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk them into a draw, and they share the goose at a supper for two. By the end they've made a new bet on the thaw., You bring them round to calling it even. The goose feeds them both, and the argument is over.
+
+<a id="deck-tie-wager-a-call-fail"></a>
+
+### deck.tie.wager.a.call.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You suggest a draw, and each says that's as good as losing. Both are a little put out, and the goose is still alive and honking., It goes wrong. Neither will call it even, and both blame you for taking the other's side.
+
+<a id="deck-tie-wager-a-other"></a>
+
+### deck.tie.wager.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who says a few flakes are nothing. {who} pays up, muttering about the weather., You take {other}'s part. {who} hands over the goose, and insists it was snowing.
+
+<a id="deck-tie-wager-after-back"></a>
+
+### deck.tie.wager.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled the flakes were snow, and {who} won the goose from {other}.
+
+<a id="deck-tie-wager-after-call"></a>
+
+### deck.tie.wager.after.call
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} and {other} share the goose, and now they're betting on the thaw.
+
+<a id="deck-tie-wager-after-call-fail"></a>
+
+### deck.tie.wager.after.call.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to make {who} and {other} call it a draw, and the goose is still waiting.
+
+<a id="deck-tie-wager-after-other"></a>
+
+### deck.tie.wager.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled a few flakes were no snowfall, and {other} won the goose.
+
+<a id="deck-tie-wager-v10-a"></a>
+
+### deck.tie.wager.v10.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} made a wager late one night at the inn, and now neither can remember what it was about. {other} is sure {who} put up a goat, and {who} is sure no goat was mentioned., {other} has come to collect a goat that {who} bet one late night at the inn. {who} remembers the night, but not the goat.
+
+<a id="deck-tie-wager-v10-a-ask"></a>
+
+### deck.tie.wager.v10.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say there was never any goat (choose back), say a wager is a wager (choose other), or try to get them both to call the whole thing off (choose void).
+
+<a id="deck-tie-wager-v10-a-back"></a>
+
+### deck.tie.wager.v10.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} lets the goat go, with a sigh. They agree no more wagers after dark., You back {who}. {other} admits the goat may have been a dream.
+
+<a id="deck-tie-wager-v10-a-other"></a>
+
+### deck.tie.wager.v10.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} hands over the goat, still puzzled. It follows {who} home anyway., You take {other}'s part. The goat changes hands, and {who} swears off late nights at the inn.
+
+<a id="deck-tie-wager-v10-a-void"></a>
+
+### deck.tie.wager.v10.a.void
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk them into calling it off. They shake hands, and the goat, which never knew, goes on grazing., You bring them round. The wager is void, and they drink to it, early in the evening this time.
+
+<a id="deck-tie-wager-v10-a-void-fail"></a>
+
+### deck.tie.wager.v10.a.void.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You try to get it called off, and each says that would be giving in. Both are a little put out, and the goat is none the wiser., It goes badly. They argue about whether a wager can be called off at all, and blame you for starting it.
+
+<a id="deck-tie-wager-v10-after-back"></a>
+
+### deck.tie.wager.v10.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled there was never any goat in the wager of {who} and {other}.
+
+<a id="deck-tie-wager-v10-after-other"></a>
+
+### deck.tie.wager.v10.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you held {who} to the goat, and it followed {who} home anyway.
+
+<a id="deck-tie-wager-v10-after-void"></a>
+
+### deck.tie.wager.v10.after.void
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} and {other} call off their wager, and the goat never knew.
+
+<a id="deck-tie-wager-v10-after-void-fail"></a>
+
+### deck.tie.wager.v10.after.void.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you tried to get {who} and {other} to call off their wager, and they still argue about the goat.
+
+<a id="deck-tie-wager-v2-a"></a>
+
+### deck.tie.wager.v2.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} lost a wager on the boat race, and everyone agrees on that. But {who} says the stake was a barrel of cider, and {other} swears it was a jug., {who} has rolled an empty barrel to {other}'s door to be filled, as the boat race wager promised. {other} holds up a jug and says that was the bet.
+
+<a id="deck-tie-wager-v2-a-ask"></a>
+
+### deck.tie.wager.v2.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could agree it was a barrel (choose back), agree it was a jug (choose other), or pay {price} to make up the difference yourself (choose stake).
+
+<a id="deck-tie-wager-v2-a-back"></a>
+
+### deck.tie.wager.v2.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} rolls a full barrel up the street with a long face. {who} pours the first cup for {other}., You back {who}. The barrel is paid, and {other} vows never to bet on boats again.
+
+<a id="deck-tie-wager-v2-a-other"></a>
+
+### deck.tie.wager.v2.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who hands over a jug. {who} stares at it, then laughs., You take {other}'s part. {who} gets a jug of cider and a handshake.
+
+<a id="deck-tie-wager-v2-a-stake"></a>
+
+### deck.tie.wager.v2.a.stake
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You pay {price} to make up the difference between a jug and a barrel. {who} gets the barrel, {other} keeps their pride, and the whole street gets a cup., You put {price} toward it. The barrel is rolled out, and both toast you for ending it.
+
+<a id="deck-tie-wager-v2-after-back"></a>
+
+### deck.tie.wager.v2.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you held {other} to a barrel of cider over the boat race.
+
+<a id="deck-tie-wager-v2-after-other"></a>
+
+### deck.tie.wager.v2.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled the boat race wager was a jug, and {who} laughed in the end.
+
+<a id="deck-tie-wager-v2-after-stake"></a>
+
+### deck.tie.wager.v2.after.stake
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still talk of the barrel you made up for {who} and {other}, and the street's cup of cider.
+
+<a id="deck-tie-wager-v3-a"></a>
+
+### deck.tie.wager.v3.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} bet on who could carry a sack of grain to the mill fastest. {other} got there first, but {who} says {other} cut across the ford, which was never allowed., {who} is still dusting flour off and calling foul: {other} won their race to the mill by wading the ford instead of taking the bridge.
+
+<a id="deck-tie-wager-v3-a-ask"></a>
+
+### deck.tie.wager.v3.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the ford was cheating (choose back), say nobody forbade the ford (choose other), or spend the day marking out a fair course and running it again with them (choose race).
+
+<a id="deck-tie-wager-v3-a-back"></a>
+
+### deck.tie.wager.v3.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} grudgingly gives up the win. {who} is pleased enough to buy the bread., You back {who}. {other} admits the ford was a sly way round.
+
+<a id="deck-tie-wager-v3-a-other"></a>
+
+### deck.tie.wager.v3.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, who keeps the win. {who} grumbles that the ford is deeper than it looks., You take {other}'s part. {who} pays the forfeit and asks for a rematch.
+
+<a id="deck-tie-wager-v3-a-race"></a>
+
+### deck.tie.wager.v3.a.race
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day marking a fair course with stakes and twine, then run it beside them both. {who} wins by a nose, and {other} says it was fairly done., A long day's work setting a proper course, and a second race at dusk. {other} wins it fair, and {who} shakes on it.
+
+<a id="deck-tie-wager-v3-after-back"></a>
+
+### deck.tie.wager.v3.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled the ford was cheating, and {who} won the mill race.
+
+<a id="deck-tie-wager-v3-after-other"></a>
+
+### deck.tie.wager.v3.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you let {other} keep the mill race, ford and all.
+
+<a id="deck-tie-wager-v3-after-race"></a>
+
+### deck.tie.wager.v3.after.race
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still run the mill race on the course you marked out for {who} and {other}.
+
+<a id="deck-tie-wager-v4-a"></a>
+
+### deck.tie.wager.v4.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} have each grown a huge pumpkin and bet a week's eggs on whose is heavier. There's no scale big enough at home, and each says theirs is bigger by eye., Two enormous pumpkins sit side by side on the green, one {who}'s and one {other}'s, with a week's eggs riding on which is heavier.
+
+<a id="deck-tie-wager-v4-a-ask"></a>
+
+### deck.tie.wager.v4.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s looks heavier (choose back), say {other}'s looks heavier (choose other), or suggest they let the miller weigh them on the grain scale (choose judge).
+
+<a id="deck-tie-wager-v4-a-back"></a>
+
+### deck.tie.wager.v4.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} hands over a basket of eggs, still doubtful., You back {who}. {other} pays the eggs, and eyes the pumpkins all week.
+
+<a id="deck-tie-wager-v4-a-judge"></a>
+
+### deck.tie.wager.v4.a.judge
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You mention the miller's grain scale, and off they go with a barrow each. {other}'s wins by a pound, and {who} takes it well, having seen it weighed., A word about the grain scale is enough. The miller weighs both, and the loser pays without a grumble.
+
+<a id="deck-tie-wager-v4-a-other"></a>
+
+### deck.tie.wager.v4.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} pays the eggs with a sniff., You take {other}'s part. {who} says you need spectacles, but pays up.
+
+<a id="deck-tie-wager-v4-after-back"></a>
+
+### deck.tie.wager.v4.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you judged {who}'s pumpkin the heavier.
+
+<a id="deck-tie-wager-v4-after-judge"></a>
+
+### deck.tie.wager.v4.after.judge
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say the miller weighs every pumpkin now, since you sent {who} and {other} there.
+
+<a id="deck-tie-wager-v4-after-other"></a>
+
+### deck.tie.wager.v4.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you judged {other}'s pumpkin the heavier.
+
+<a id="deck-tie-wager-v5-a"></a>
+
+### deck.tie.wager.v5.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} bet {other} a silver spoon that the new bridge would be done by midsummer. It's midsummer, the bridge is finished but for one rail, and they're arguing over it on the bridge itself., {who} and {other} are blocking the new bridge, arguing whether one missing rail means it isn't finished. A silver spoon rides on the answer.
+
+<a id="deck-tie-wager-v5-a-aside"></a>
+
+### deck.tie.wager.v5.a.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You step round them and cross. Behind you they are still arguing, and the rail is still missing., You leave them to it. The wager stays unsettled, and the bridge gets its rail without any help from them.
+
+<a id="deck-tie-wager-v5-a-ask"></a>
+
+### deck.tie.wager.v5.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say the bridge is done (choose back), say one rail short is not done (choose other), or leave them to it and cross (choose aside).
+
+<a id="deck-tie-wager-v5-a-back"></a>
+
+### deck.tie.wager.v5.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} hands over the spoon with a sigh. The rail goes up the next week., You back {who}. {other} pays the spoon and complains about builders.
+
+<a id="deck-tie-wager-v5-a-other"></a>
+
+### deck.tie.wager.v5.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} gives up the spoon, glaring at the gap in the rail., You take {other}'s part. {who} pays, and goes off to nag the builders.
+
+<a id="deck-tie-wager-v5-after-aside"></a>
+
+### deck.tie.wager.v5.after.aside
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {who} and {other} still argue about the bridge wager, and you stepped round them.
+
+<a id="deck-tie-wager-v5-after-back"></a>
+
+### deck.tie.wager.v5.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled the bridge was done, and {who} won the spoon.
+
+<a id="deck-tie-wager-v5-after-other"></a>
+
+### deck.tie.wager.v5.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled the bridge was one rail short, and {other} won the spoon.
+
+<a id="deck-tie-wager-v6-a"></a>
+
+### deck.tie.wager.v6.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} bet {other} that the heron wouldn't come back to the mill pond this spring. {other} says they saw it at dawn, and {who} says nobody else did., {other} swears the heron was on the mill pond at first light, which would win their bet. {who} has been watching the pond all morning and seen nothing.
+
+<a id="deck-tie-wager-v6-a-ask"></a>
+
+### deck.tie.wager.v6.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say a heron nobody else saw doesn't count (choose back), take {other} at their word (choose other), or put {price} in the pot so it's double or nothing on the next sighting (choose double).
+
+<a id="deck-tie-wager-v6-a-back"></a>
+
+### deck.tie.wager.v6.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} pays up, insisting the heron was real. Everyone keeps an eye on the pond., You back {who}. {other} pays, and starts getting up at dawn with a witness.
+
+<a id="deck-tie-wager-v6-a-double"></a>
+
+### deck.tie.wager.v6.a.double
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You put {price} in the pot, and the whole town watches the pond. Three days later the heron is there for all to see, and {other} buys everyone a cup., With {price} in the pot, it's double or nothing. The heron comes back at noon on a market day, and even {who} cheers.
+
+<a id="deck-tie-wager-v6-a-other"></a>
+
+### deck.tie.wager.v6.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} pays, but looks at the pond every day after., You take {other} at their word. {who} pays, grumbling about early risers.
+
+<a id="deck-tie-wager-v6-after-back"></a>
+
+### deck.tie.wager.v6.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled against {other}'s heron, and the pond is watched every dawn.
+
+<a id="deck-tie-wager-v6-after-double"></a>
+
+### deck.tie.wager.v6.after.double
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you put coin in the heron pot, and the whole town saw it come back.
+
+<a id="deck-tie-wager-v6-after-other"></a>
+
+### deck.tie.wager.v6.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other} at their word about the heron.
+
+<a id="deck-tie-wager-v7-a"></a>
+
+### deck.tie.wager.v7.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {other} bet {who} that they could recite the whole town charter from memory. {other} says they did it last night in the empty hall, and {who} wants to know who heard it., {who} is not paying up. {other} claims to have recited the whole town charter alone in the hall, with nobody there to hear a word.
+
+<a id="deck-tie-wager-v7-a-ask"></a>
+
+### deck.tie.wager.v7.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say a recital with no one listening doesn't count (choose back), take {other}'s word for it (choose other), or try to get {other} to recite it again with {who} there to hear (choose proof).
+
+<a id="deck-tie-wager-v7-a-back"></a>
+
+### deck.tie.wager.v7.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}. {other} grumbles, pays the forfeit and starts practising again., You back {who}. {other} admits the last clause was a bit hazy anyway.
+
+<a id="deck-tie-wager-v7-a-other"></a>
+
+### deck.tie.wager.v7.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} pays up, still doubtful., You take {other}'s word. {who} pays, and asks to hear it one day anyway.
+
+<a id="deck-tie-wager-v7-a-proof"></a>
+
+### deck.tie.wager.v7.a.proof
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You talk them into a second recital, with {who} in the front row. {other} gets every word, and {who} leads the clapping., You bring them round to a proper hearing. {other} recites the charter in full, and {who} pays the wager gladly.
+
+<a id="deck-tie-wager-v7-a-proof-fail"></a>
+
+### deck.tie.wager.v7.a.proof.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You get them both to the hall, and {other} stumbles on the second page. {other} says you put them off, {who} says it proves nothing, and both go home put out., The second recital goes wrong. {other} loses the thread, and neither is pleased with you.
+
+<a id="deck-tie-wager-v7-after-back"></a>
+
+### deck.tie.wager.v7.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled that {other}'s recital with no one there didn't count.
+
+<a id="deck-tie-wager-v7-after-other"></a>
+
+### deck.tie.wager.v7.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you took {other}'s word about the charter.
+
+<a id="deck-tie-wager-v7-after-proof"></a>
+
+### deck.tie.wager.v7.after.proof
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say {other} recited the whole charter with {who} listening, and you set it up.
+
+<a id="deck-tie-wager-v7-after-proof-fail"></a>
+
+### deck.tie.wager.v7.after.proof.fail
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {other} recite the charter again for {who}, and it went wrong.
+
+<a id="deck-tie-wager-v8-a"></a>
+
+### deck.tie.wager.v8.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} bet a pie on who would catch the bigger fish. {who}'s weighed more, {other}'s was longer, and neither fish is left to settle it., {who} is holding up a fish bone and saying it came from the heaviest fish of the summer. {other} says theirs was longer, and a pie is riding on it.
+
+<a id="deck-tie-wager-v8-a-ask"></a>
+
+### deck.tie.wager.v8.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say weight is what counts (choose back), say length is what counts (choose other), or point out that a pie can be cut in two (choose settle).
+
+<a id="deck-tie-wager-v8-a-back"></a>
+
+### deck.tie.wager.v8.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} bakes the pie, a fine one. They eat it together, arguing about the next bet., You back {who}. {other} pays the pie and swears the fish was a whopper.
+
+<a id="deck-tie-wager-v8-a-other"></a>
+
+### deck.tie.wager.v8.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} bakes the pie, a little burnt on purpose., You take {other}'s part. {who} pays the pie and asks where {other} keeps their tape measure.
+
+<a id="deck-tie-wager-v8-a-settle"></a>
+
+### deck.tie.wager.v8.a.settle
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You point out that a pie cuts in two. They each bake half, which makes no sense, and eat the whole thing together., A small word about cutting pies in two, and they laugh. They share the pie and call it even.
+
+<a id="deck-tie-wager-v8-after-back"></a>
+
+### deck.tie.wager.v8.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled weight counts, and {who} won the pie.
+
+<a id="deck-tie-wager-v8-after-other"></a>
+
+### deck.tie.wager.v8.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you ruled length counts, and {other} won the pie.
+
+<a id="deck-tie-wager-v8-after-settle"></a>
+
+### deck.tie.wager.v8.after.settle
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you had {who} and {other} cut the pie in two.
+
+<a id="deck-tie-wager-v9-a"></a>
+
+### deck.tie.wager.v9.a
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: {who} and {other} bet a day's work on who could make the better scarecrow. Both scarecrows stand in the same field, and each says theirs scares more crows., {who} is counting crows on {other}'s scarecrow and none on {who}'s own, and calling the wager won. {other} is counting the other way.
+
+<a id="deck-tie-wager-v9-a-ask"></a>
+
+### deck.tie.wager.v9.a.ask
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You could say {who}'s looks fiercer (choose back), say {other}'s looks fiercer (choose other), or spend a day setting up a proper scarecrow contest for the whole street (choose contest).
+
+<a id="deck-tie-wager-v9-a-back"></a>
+
+### deck.tie.wager.v9.a.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {who}, and {other} gives a day's work digging {who}'s turnips. {other} says the crows don't agree., You back {who}. {other} pays the day's work, and adds a hat to their scarecrow for next time.
+
+<a id="deck-tie-wager-v9-a-contest"></a>
+
+### deck.tie.wager.v9.a.contest
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You spend the day setting up a scarecrow contest, with rules, a judge and a cake. Half the street enters, and {who} and {other} both lose to the baker, and laugh about it., A long day's work, and by evening the field is full of scarecrows. The wager is forgotten in the fun.
+
+<a id="deck-tie-wager-v9-a-other"></a>
+
+### deck.tie.wager.v9.a.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: You side with {other}, and {who} spends a day mending {other}'s fence., You take {other}'s part. {who} pays the day's work, and frowns at both scarecrows.
+
+<a id="deck-tie-wager-v9-after-back"></a>
+
+### deck.tie.wager.v9.after.back
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you judged {who}'s scarecrow the fiercer.
+
+<a id="deck-tie-wager-v9-after-contest"></a>
+
+### deck.tie.wager.v9.after.contest
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they still hold the scarecrow contest you started for {who} and {other}.
+
+<a id="deck-tie-wager-v9-after-other"></a>
+
+### deck.tie.wager.v9.after.other
+
+Since v51. Pack **ties2-v51** (`packs/text/ties2-v51.json`).
+
+- **options**: In {town} they say you judged {other}'s scarecrow the fiercer.
 
 <a id="deck-visit-ask-a"></a>
 
