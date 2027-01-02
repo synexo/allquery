@@ -50,6 +50,9 @@ export const LATELY = 400;
 /** How far a sight past the home country may lie (regions, as a stroll looks). */
 export const OUT_RAD = 2;
 
+/** Round 41: a day at home walks to the spouse's town by its name; `travel to home` could name another home (the home
+ * country's first town) and answer "You are already there" away from the spouse. */
+export const HOME_TOWN_V = 51;
 export type PlanKind = 'help' | 'work' | 'visit' | 'home' | 'explore' | 'delve' | 'holding' | 'expedition';
 export interface Plan { kind: PlanKind; label: string; cmd: string; to: string; at: string; town?: string }
 interface DayState { day: number; half: 0 | 1 | 2; doneTurn?: number; got?: string[]; missed?: string; plans: Plan[]; pick?: number; reached?: number; done?: boolean; lapsed?: boolean; press?: number; pressTurn?: number; evening?: boolean; card?: number }
@@ -107,7 +110,7 @@ function candidates(c: GameContext, C: Circuit): Plan[] {
   const sp = (c.player as { household?: { spouse?: { at: string; name: string } } }).household?.spouse;
   if (sp) {
     const [sx, sy] = sp.at.split(',').map(Number) as [number, number], st = townAt(c, sx, sy);
-    if (st && st.id !== here) out.push({ kind: 'home', label: phrase(c, 'day.plan.home', { who: sp.name.split(/[ ,]/)[0]!, town: st.name }), to: 'home', at: sp.at, town: st.id, cmd: 'travel to home' });
+    if (st && st.id !== here) out.push({ kind: 'home', label: phrase(c, 'day.plan.home', { who: sp.name.split(/[ ,]/)[0]!, town: st.name }), to: 'home', at: sp.at, town: st.id, cmd: c.version >= HOME_TOWN_V ? 'travel to ' + st.name.toLowerCase() : 'travel to home' });
   }
   // the delve the towns talk of
   const d = deepNow(c);

@@ -42,3 +42,14 @@ export function distWord(d: number): string {
 export function fill(s: string, vars: Record<string, string>): string {
   return s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? vars[k]! : m));
 }
+/** Version 51 (round 41's scorer): `fill`, where a thing put in that is plural ("the bounds") takes a plural verb after it,
+ * and a sentence begun by what was put in starts with a capital ("... on your word. The feast leaps ahead"). */
+const PLURAL_VERB: Record<string, string> = { is: 'are', has: 'have', was: 'were', goes: 'go', comes: 'come', stands: 'stand', shows: 'show', looks: 'look', leaps: 'leap', holds: 'hold', works: 'work' };
+export function fillTold(s: string, vars: Record<string, string>): string {
+  let t = s;
+  for (const [k, v] of Object.entries(vars)) {
+    if (!/^the \S+s$/.test(v) || /ss$/.test(v)) continue;
+    t = t.replace(new RegExp('\\{' + k + '\\} (' + Object.keys(PLURAL_VERB).join('|') + ')\\b', 'g'), (_m, w: string) => '{' + k + '} ' + PLURAL_VERB[w]);
+  }
+  return fill(t, vars).replace(/([.!?]["”’]? )([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase());
+}

@@ -19,7 +19,7 @@ import type { Actor } from '../engine/world.js';
 import { timelessTurn } from '../engine/game.js';
 import { worldDay } from '../engine/calendar.js';
 import { draw } from '../engine/streams.js';
-import { cap, fill } from '../engine/text.js';
+import { cap, fill, fillTold } from '../engine/text.js';
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn, waitHooks, type Circuit, type CircuitTown } from './circuit.js';
 import { greetHooks } from './core.js';
@@ -40,7 +40,7 @@ interface CastState { arcs?: Record<string, Record<number, Arc>>; start?: number
 const on = (c: GameContext) => c.version >= CAST_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const st = (c: GameContext): CastState => ((c.player as { cast?: CastState }).cast ??= {});
-const phrase = (c: GameContext, id: string, f: Record<string, string> = {}) => { const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options; return o ? cap(fill(o[0]!, f)) : ''; };
+const phrase = (c: GameContext, id: string, f: Record<string, string> = {}) => { const o = c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options; return o ? cap((c.version >= ARC_V ? fillTold : fill)(o[0]!, f)) : ''; };
 const firstName = (s: string) => s.split(/[ ,]/)[0]!;
 export const castActor = (c: GameContext, id: string): Actor | null => {
   const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];

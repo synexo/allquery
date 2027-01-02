@@ -2071,6 +2071,10 @@ Read it all before changing anything. When you learn something the next session 
   pressed-on step leads out is read from the offer's own words, never from its "Or you could" alternatives; a job once found
   out of reach (`stuck`) and no longer parked holds the way up and home below as any job below does (`DUE_HOME_V`, quests.ts).
 
+- **Round 41's slips** (`TOLD_V` in systems/scenes.ts, `HOME_TOWN_V` in systems/day.ts): a scene's or the cast's words fill
+  with `fillTold` (engine/text.ts): a thing that is plural takes a plural verb after it (`PLURAL_VERB`), and a sentence a
+  filled-in word begins starts with a capital. A new verb that follows `{thing}` in a phrase needs an entry there.
+
 ## Adventurers and watch mode (no new generator version)
 
 - **Adventurers** (`server/adventurers.ts`): a few characters the server plays in each shared world, ids under
@@ -2417,6 +2421,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | Round 33: help that can fail, the rival stepping in, towns' leans, ties that end, the heir's question, a spouse who remembers (version 51) | `tests/round33.test.ts` | you change what a choice at a want, a tie, the heir's door or a judgement leads to, or what the family says |
 | Round 33's bugs: warned rings, led mounts, graves below, hoards, contested choosings, crownings after fights, apprentices of age | `tests/bugs33.test.ts` | you change these |
 | Fun recovery: a grudge that goes only so deep, the court's word once a day (version 51) | `tests/recovery51.test.ts` | you change how a realm or faction weighs deeds, or what a court says about standing |
+| Round 41's slips: plural things and sentence starts in scenes, a day at home by town name, diagonal back and forth found | `tests/round41.test.ts` | you add a phrase with `{thing}`, or change what the automatic checks count as a move |
 | Fork test: branches per answer, replay checked, what differs | `tests/fork.test.ts` | you change the tapper, the sim's recording, or what a branch measures |
 | Blind scoring kit: neutral names, scrubbed headers, brief, key apart | `tests/blind.test.ts` | you change the transcript header or the scorer's brief |
 | A late spine: stages, rally, shelter, the source handed to the delve, lost or won (version 51) | `tests/spine51.test.ts` | you change the spine, delves or leans |

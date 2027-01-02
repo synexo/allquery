@@ -97,7 +97,7 @@ export function checkRun(turns: Turn[]): Finding[] {
   let i = 0;
   while (i + LOOP_TURNS <= turns.length) {
     const rooms = (a: number, b: number) => new Set(turns.slice(a, b).map((t) => t.at));
-    const moves = (a: number, b: number) => turns.slice(a, b).filter((t) => /^(go|travel|n|s|e|w|ne|nw|se|sw|u|d|north|south|east|west|up|down)\b/.test(t.cmd)).length;
+    const moves = (a: number, b: number) => turns.slice(a, b).filter((t) => /^(go|travel|press on|head back|n|s|e|w|ne|nw|se|sw|u|d|north|south|east|west|up|down)\b/.test(t.cmd)).length;
     if (rooms(i, i + LOOP_TURNS).size <= LOOP_ROOMS && rooms(i, i + LOOP_TURNS).size > 1 && moves(i, i + LOOP_TURNS) >= LOOP_TURNS / 2) {
       let j = i + LOOP_TURNS;
       while (j < turns.length && rooms(i, j + 1).size <= LOOP_ROOMS) j++;
@@ -128,7 +128,9 @@ export function checkRun(turns: Turn[]): Finding[] {
     const a = turns[k - 1]!.at, b = turns[k]!.at;
     // single steps only: a journey there and back again is 'back again'
     const pa = a.split(',').map(Number), pb = b.split(',').map(Number);
-    if (a === b || pa.reduce((n, x, i) => n + Math.abs(x - pb[i]!), 0) !== 1) continue;
+    // (round 41: a step on the diagonal, or press on going one room each way, counts too; a scorer found 430 turns of press on
+    // between two rooms a step apart on the diagonal that no check saw)
+    if (a === b || Math.max(...pa.map((x, i) => Math.abs(x - pb[i]!))) !== 1) continue;
     const pair = a < b ? a + ' / ' + b : b + ' / ' + a;
     (steps.get(pair) ?? steps.set(pair, []).get(pair)!).push(k);
   }
