@@ -376,11 +376,28 @@ export function trapAt(c: GameContext, key: string): Resolved<TrapDef> | null {
   if (!rm.exists || z < -1 && !rm.dungeon) return null;
   // version 8: traps lie thicker the deeper into a dungeon you go
   const deeper = rm.dungeon ? 1 + 0.5 * rm.dungeon.level : 1;
+  if (v >= TRAPS_V) return trapOf(c, rm.genre, key, v, deeper);
   for (const T of c.registry.at<TrapDef>('traps', v)) {
     if (rm.genre && !T.genres.includes(rm.genre)) continue;
     if (c.secrets.draw('trap:' + T.id, key, 'present') < T.chance * deeper) return T;
   }
   return null;
+}
+/** Version 51 (the content round, step 6): traps of any world (`genres: ["any"]`) and many more of each genre's own. Traps
+ *  lie as thick as before: whether one is here is drawn once, at the chance that one of the traps older than v51 that
+ *  fit would be, and which one it is is drawn apart among every trap that fits, weighed by its chance. */
+export const TRAPS_V = 51;
+function trapOf(c: GameContext, genre: string | undefined, key: string, v: number, deeper: number): Resolved<TrapDef> | null {
+  const all = c.registry.at<TrapDef>('traps', v);
+  let none = 1;
+  for (const T of all) if (T.since < TRAPS_V && (!genre || T.genres.includes(genre))) none *= 1 - Math.min(1, T.chance * deeper);
+  if (c.secrets!.draw('trap51', key, 'present') >= 1 - none) return null;
+  const fit = all.filter((T) => !genre || T.genres.includes(genre) || T.genres.includes('any'));
+  let sum = 0;
+  for (const T of fit) sum += T.chance;
+  let r = c.secrets!.draw('trap51', key, 'which') * sum;
+  for (const T of fit) { r -= T.chance; if (r < 0) return T; }
+  return fit[fit.length - 1] ?? null;
 }
 const trapState = (c: GameContext, key: string) => c.store.prop('trap@' + key, 'state') as 'sprung' | 'disarmed' | undefined;
 /** A trap that is still set in this room (computed from the key, like the trap: never shown, only weighed). */

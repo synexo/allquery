@@ -41,7 +41,7 @@ describe('a sign before a trap (version 25)', () => {
     for (let dx = -12; dx <= 12 && found < 3; dx++) for (let dy = -12; dy <= 12 && found < 3; dy++) {
       const k = (x + dx) + ',' + (y + dy) + ',-1';
       if (!trapAt(game.ctx, k)) continue;
-      for (const [d, from] of [['east', [x + dx - 1, y + dy]], ['west', [x + dx + 1, y + dy]], ['south', [x + dx, y + dy - 1]], ['north', [x + dx, y + dy + 1]]] as const) {
+      for (const [d, from] of [['east', [x + dx - 1, y + dy]], ['west', [x + dx + 1, y + dy]], ['north', [x + dx, y + dy - 1]], ['south', [x + dx, y + dy + 1]]] as const) {
         const fk = from[0] + ',' + from[1] + ',-1';
         const ex = game.world.exits(from[0], from[1], -1);
         if (!game.world.room(from[0], from[1], -1).exists || trapAt(game.ctx, fk) || !Object.values(ex).some((e) => e.to?.join(',') === k && !e.blocked)) continue;

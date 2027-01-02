@@ -3,7 +3,8 @@
  * (within two rooms, a 5,000-turn run met about ten travellers to sixty-two beasts), and after a beast the next stop is a
  * traveller when one comes, so the two take turns. Step 2: expeditions go first to a town of a genre not yet met.
  * Step 3: a want's turning point and crisis are drawn from ten each, with setups and endings for every kind of want.
- * Step 4: twelve kinds of tie between the cast, each with ten scenes. Step 5: forty cases to judge.
+ * Step 4: twelve kinds of tie between the cast, each with ten scenes. Step 5: forty cases to judge. Step 6: traps ten
+ * times over, as thick as before.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
@@ -20,6 +21,7 @@ import { coreRegistry } from './lib/helpers.js';
 import { CASES_51, CASES_V, HOME_COURT_V } from '../systems/destiny.js';
 import { HELD_WAY_V, TRIP_LOOP_V } from '../engine/next.js';
 import { OWN_WORDS_V } from '../engine/curator.js';
+import { trapAt, TRAPS_V } from '../systems/society.js';
 
 const ctxOf = (g: unknown) => (g as { ctx: GameContext }).ctx;
 function withTraveller(seed: string, off: number) {
@@ -156,5 +158,43 @@ describe('content round, step 5: judging cases, about ten times over', () => {
     expect(CASES_V).toBe(51);
     expect(CASES_51).toBe(40);
     for (let n = 0; n < CASES_51; n++) for (const id of ['judge.case.' + n, 'judge.case.' + n + '.for.a', 'judge.case.' + n + '.for.b']) expect(!!R.get('phrases', id), id).toBe(true);
+  });
+});
+
+describe('content round, step 6: traps, about ten times over', () => {
+  type T = { id: string; genres: string[]; since: number; chance: number; word: string; hidden: string; sprung: string; disarmed: string; line: string };
+  it('a hundred and twenty new traps, each of any world or of a genre that is drawn', () => {
+    const R = coreRegistry(), all = R.all('traps') as unknown as T[], genres = new Set(R.all('genres').map((g) => g.id));
+    expect(TRAPS_V).toBe(51);
+    const fresh = all.filter((t) => t.since === TRAPS_V);
+    expect(fresh.length).toBe(120);
+    expect(fresh.filter((t) => t.genres.includes('any')).length).toBeGreaterThanOrEqual(40);
+    for (const g of genres) expect(fresh.filter((t) => t.genres.includes(g)).length, g).toBeGreaterThanOrEqual(5);
+    for (const t of fresh) {
+      for (const g of t.genres) expect(g === 'any' || genres.has(g), t.id + ' ' + g).toBe(true);
+      for (const f of ['word', 'hidden', 'sprung', 'disarmed', 'line'] as const) expect(t[f].length, t.id + ' ' + f).toBeGreaterThan(3);
+    }
+  });
+
+  it('traps lie about as thick as before, and many kinds are met', () => {
+    const old = (coreRegistry().all('traps') as unknown as T[]).filter((t) => t.since < TRAPS_V);
+    let now = 0, before = 0;
+    const kinds = new Set<string>();
+    for (const seed of ['traps51-a', 'traps51-b', 'traps51-c']) {
+      const { game } = newGame(seed);
+      game.command('look');
+      const c = ctxOf(game), [x, y] = c.pos();
+      for (let dx = -14; dx <= 14; dx++) for (let dy = -14; dy <= 14; dy++) {
+        const rm = c.world.room(x + dx, y + dy, -1);
+        if (!rm.exists) continue;
+        const k = (x + dx) + ',' + (y + dy) + ',-1', t = trapAt(c, k);
+        if (t) { now++; kinds.add(t.id); }
+        if (old.some((o) => (!rm.genre || o.genres.includes(rm.genre)) && c.secrets!.draw('trap:' + o.id, k, 'present') < o.chance)) before++;
+      }
+    }
+    expect(before).toBeGreaterThan(20);
+    expect(now / before).toBeGreaterThan(0.75);
+    expect(now / before).toBeLessThan(1.33);
+    expect(kinds.size).toBeGreaterThan(12);
   });
 });
