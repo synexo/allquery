@@ -185,3 +185,7 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   mentor, partners, lent, secret, slight, kin, wager), each with ten scenes of its own: 117 new scenes and 1,192 lines.
   Worlds begun before keep their three kinds, since their ties may have been spoken of.
 - Content and travel round, step 5: forty quarrels to judge (36 new), each with a verdict of its own for either side.
+- The content round, step 6: traps ten times over. A hundred and twenty new traps (packs/traps/v51.json), forty-five that
+  can lie in any world's dark and five more of each genre's own. In regions drawn at v51 a trap is as likely to be in a
+  room as before, and which one it is is drawn among every trap that fits, so the dark holds far more kinds without more
+  harm (`TRAPS_V`, `trapOf` in systems/society.ts).

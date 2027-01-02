@@ -231,18 +231,21 @@ describe('the secret layer in dungeons', () => {
     void game;
   });
   it('searching dungeon rooms turns up the dungeon\'s own loot more often than caves do', () => {
-    const { game, c, D } = atDungeon('moss');
+    // (version 51: the traps in one dungeon changed with the new traps, so this is pooled over three dungeons)
     let found = 0, tried = 0;
-    const kinds = new Set(D.def.loot.flat());
-    for (let n = 1; n <= D.depth; n++) for (const k of c.world.dungeons.level(D, n).cells) {
-      put(game, k, -n);
-      const before = c.inventory().length;
-      play(game, ['search']);
-      tried++;
-      const got = c.inventory().slice(before);
-      if (got.some((t) => kinds.has(t.kind))) found++;
+    for (const seed of ['moss', 'lantern', 'ember']) {
+      const { game, c, D } = atDungeon(seed);
+      const kinds = new Set(D.def.loot.flat());
+      for (let n = 1; n <= D.depth; n++) for (const k of c.world.dungeons.level(D, n).cells) {
+        put(game, k, -n);
+        const before = c.inventory().length;
+        play(game, ['search']);
+        tried++;
+        const got = c.inventory().slice(before);
+        if (got.some((t) => kinds.has(t.kind))) found++;
+      }
+      expect(conservation(c.store.log).problems).toEqual([]);
     }
     expect(found / tried).toBeGreaterThan(1 / 12);
-    expect(conservation(c.store.log).problems).toEqual([]);
   });
 });

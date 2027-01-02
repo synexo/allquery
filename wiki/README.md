@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 7185 entries in 113 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 7305 entries in 113 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -68,7 +68,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 | [Dungeons](dungeons.md) | 10 | Dungeons (generator v8): one may lie under a region, themed by the genre of the land above. |
 | [Set pieces](setpieces.md) | 13 | Stage 3 set pieces: rare rooms that put the new systems in reach (a lock to pick, gear to wield, hides to work). |
 | [Hazards](hazards.md) | 6 | Hazard zones: each a field of its own noise where its genre or biome allows. |
-| [Traps](traps.md) | 13 | Traps and defences: hidden things that trigger by rule when you walk in. |
+| [Traps](traps.md) | 133 | Traps and defences: hidden things that trigger by rule when you walk in. |
 | [Weather](weather.md) | 24 | Weather: a function of region and world time (6-hour blocks), chosen by climate and genre. |
 | [Seasons](seasons.md) | 4 | The world year: four seasons of 12 world days each (a real day each). |
 | [Disasters](disasters.md) | 8 | Disasters (version 5): rare events scheduled from the seed, at most one per realm per season, each with a reach in regions and a length in days. |
