@@ -23,6 +23,8 @@ Score each run on four things out of 10, and count bugs.
 
 - **Fun** (would you keep playing?): 1-2 tedious, the same thing again and again; 5 some good moments between long dull
   stretches; 8 something worth reading most of the time, with surprises, danger and rewards; 10 hard to put down.
+  Then, beside it: "From what you've seen, if you played this yourself making the decisions, what do you think the fun
+  rating would be?"
 - **Clarity** (do you know what is going on and why?): 1-2 contradictions, garbled or missing things; 5 mostly readable,
   often unclear why; 8 almost every turn makes sense; 10 never confused.
 - **Progress** (getting somewhere?): 1-2 nothing marks the steps; 5 progress hard to see, long stalls; 8 steps come
@@ -32,6 +34,9 @@ Score each run on four things out of 10, and count bugs.
 - **Bugs per 1,000 turns**: distinct things the game does wrong (a contradiction, an offer that can't work, a wrong name
   or grammar slip, a loop it can't get out of), each counted once, divided by turns played, times 1,000.
 `;
+
+/** Joseph's question (Jan 2, 2027), asked after the fun score in every scored run from then on, word for word. */
+export const PLAYED_Q = "From what you've seen, if you played this yourself making the decisions, what do you think the fun rating would be?";
 
 /** Neutral names for n runs: run-A, run-B, ... (then run-AA, run-AB). */
 export function neutralName(i: number): string {
@@ -124,8 +129,10 @@ say so and label it BOT.
 
 1. For each run, a score on each part of the rubric below for each 1,000-turn stretch (turns 1 to 1,000, 1,001 to
    2,000, ...${o.turns ? '; ' + stretches(o.turns) : ''}), and for the run as a whole, each with a sentence on why.
-2. Which run is better, and why, in a short paragraph. Say how sure you are, and what would change your mind.
-3. Your findings, each labelled:
+2. For each run, after its fun scores, your answer to this question, as a number out of 10 with a sentence on why (the
+   fun score above stays as it is, so it can be compared with earlier rounds): "${PLAYED_Q}"
+3. Which run is better, and why, in a short paragraph. Say how sure you are, and what would change your mind.
+4. Your findings, each labelled:
    - **GAME**: something the game does wrong or dull (a bug, a repeat, a choice that leads nowhere, a dead stretch);
    - **BOT**: something that happened only because of how the tapper picks;
    - **SCORING**: something about these files or this brief that made scoring harder or may have biased you.
