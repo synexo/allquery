@@ -137,6 +137,8 @@ describe('version 51: the bug pass', () => {
         play(game, ['attack ' + C.def.word]);
       }
       if (c.creatures.creaturesAt(...c.pos(), c.clock.now()).some((x) => x.def.id === q!.creature)) continue;
+      // (version 51: only where the fight ended at the camp; a run that fell there wakes elsewhere, with nothing to free)
+      if (c.key() !== q.target) continue;
       freed.push(!!q.following);
     }
     return freed;

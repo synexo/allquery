@@ -189,3 +189,15 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   can lie in any world's dark and five more of each genre's own. In regions drawn at v51 a trap is as likely to be in a
   room as before, and which one it is is drawn among every trap that fits, so the dark holds far more kinds without more
   harm (`TRAPS_V`, `trapOf` in systems/society.ts).
+- The content round's second check: a toll an empty purse can't pay is waved through and no longer counts as a crime
+  (a run's realm hated the player from its first toll, and the power road stalled for 2,800 turns). A court that would
+  raise the player but for its people's opinion says a bounty would mend it, and the power road offers one where the
+  realm values it (`WAVED_V` in systems/finance.ts, `MEND_V` and `bountyWorth` in systems/quests.ts, `mendWay` in
+  systems/destiny.ts).
+- The content round, step 7: creatures in cousins. Fifty-seven new creatures (two for each beast every world shares, one
+  for each genre's own), each with its own picture. A cousin fights as the creature it is like and stands in for some of
+  its lairs in places drawn at v51, so there are as many creatures as before, of the same strength (`KIN_V`, `kinOf` in
+  engine/creatures.ts).
+- The content round's second check: a journey whose first step has something in it is still offered when there is a way
+  round it, and stops with the choice of going round or facing it (a lost child was led 170 turns away from home while a
+  shore crab beside the way kept the journey home from being offered; `ROUND_HALT_V` in systems/transport.ts).

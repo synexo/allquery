@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 4224 entries. [All kinds](README.md).
+Kind `phrases`: 4227 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -102,6 +102,7 @@ Kind `phrases`: 4224 entries. [All kinds](README.md).
 | `packs/text/masterworks-v51.json` | v51 | 15 | Version 51 (\#432, from \#318): a masterwork is rare and named in its form's own style. |
 | `packs/text/match-v50.json` | v50 | 2 | Version 50 (\#346): a need stated a moment ago that has since passed ({who}), and something offered for a fetch or a repair that has the right tags but won't do (coin, a tool kept for use, food for a repair) ({who} the one who asked, {thing} what was offered). |
 | `packs/text/mend-v46.json` | v46 | 3 | Version 46: one rest mends until whole. rest.long: a rest that went on for a while. rest.hunger, rest.thirst: why a rest stopped before you were whole. |
+| `packs/text/mend-v51.json` | v51 | 3 | The content round's second check: a toll an empty purse can't pay is waved through, and a court that wants better of the player says what would mend it. |
 | `packs/text/menu-v48.json` | v48 | 41 | Version 48 (playtest issue \#219): a few words on what each step offered beside the first is for ({place}: where a step leads; menu.at.\<kind\>: what kind of place a journey goes to, by the start of its aim: quest, set, lm, dg). |
 | `packs/text/middle-v45.json` | v45 | 1 | Version 44 (playtest issue \#85): in the middle game, a town where someone not yet met is in now ({place}, {who}: one of them, {dir}, {cmd}). |
 | `packs/text/moves-on-v51.json` | v51 | 9 | Fun across 5,000 turns, change 2 (a world that moves on): what the people of a town got done stays to be seen in its square ({who}), and word that a town further out has heard of the player ({town}, {dir}, {near}). |
@@ -1319,10 +1320,12 @@ Kind `phrases`: 4224 entries. [All kinds](README.md).
 | [court.back](phrases.md#court-back) |  | v47 |
 | [court.elsewhere](phrases.md#court-elsewhere) |  | v47 |
 | [court.far](phrases.md#court-far) |  | v44 |
+| [court.mend](phrases.md#court-mend) |  | v51 |
 | [court.more](phrases.md#court-more) |  | v46 |
 | [court.one](phrases.md#court-one) |  | v46 |
 | [court.ready](phrases.md#court-ready) |  | v46 |
 | [court.standing](phrases.md#court-standing) |  | v46 |
+| [court.standing.mend](phrases.md#court-standing-mend) |  | v51 |
 | [court.way](phrases.md#court-way) |  | v46 |
 | [court.work](phrases.md#court-work) |  | v46 |
 | [cover.boulder](phrases.md#cover-boulder) |  | v51 |
@@ -4233,6 +4236,7 @@ Kind `phrases`: 4224 entries. [All kinds](README.md).
 | [terms.way.talk](phrases.md#terms-way-talk) |  | v49 |
 | [throw.at](phrases.md#throw-at) |  | v51 |
 | [throw.not](phrases.md#throw-not) |  | v51 |
+| [toll.waved](phrases.md#toll-waved) |  | v51 |
 | [town.music](phrases.md#town-music) |  | v28 |
 | [trade.refused.own](phrases.md#trade-refused-own) |  | v46 |
 | [trade.refused.word](phrases.md#trade-refused-word) |  | v46 |
@@ -13524,6 +13528,14 @@ Since v44. Pack **core** (`packs/text/destiny-v44.json`).
 
 - **options**: The way to the court of {realm} isn't getting any shorter from here, so I'll stop pointing you there for now. Needs met nearby still count as service.
 
+<a id="court-mend"></a>
+
+### court.mend
+
+Since v51. Pack **mend-v51** (`packs/text/mend-v51.json`).
+
+- **options**: The people of {realm} would think better of you for a bounty brought in.
+
 <a id="court-more"></a>
 
 ### court.more
@@ -13555,6 +13567,14 @@ Since v46. Pack **core** (`packs/text/court-work-v46.json`).
 Since v46. Pack **core** (`packs/text/court-work-v46.json`).
 
 - **options**: You have done enough for {realm}; its court waits only for its people to think better of you.
+
+<a id="court-standing-mend"></a>
+
+### court.standing.mend
+
+Since v51. Pack **mend-v51** (`packs/text/mend-v51.json`).
+
+- **options**: You have done enough for {realm}; its court waits only for its people to think better of you. They think well of anyone who brings in a bounty.
 
 <a id="court-way"></a>
 
@@ -36835,6 +36855,14 @@ Since v51. Pack **core** (`packs/text/ground-v51.json`).
 Since v51. Pack **core** (`packs/text/ground-v51.json`).
 
 - **options**: That is no thing to throw in a fight.
+
+<a id="toll-waved"></a>
+
+### toll.waved
+
+Since v51. Pack **mend-v51** (`packs/text/mend-v51.json`).
+
+- **options**: The toll into {realm} is {toll}. The guard looks at your empty purse and waves you through.
 
 <a id="town-music"></a>
 

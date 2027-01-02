@@ -999,7 +999,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [hide](tags.md#hide), [large](tags.md#large), [metal](tags.md#metal)
 - **value**: 30
 
-**Named by**: [behemoth (creatures)](creatures.md#behemoth)
+**Named by**: [behemoth (creatures)](creatures.md#behemoth), [ruin-tusker (creatures)](creatures.md#ruin-tusker)
 
 <a id="berries"></a>
 
@@ -1081,7 +1081,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 9
 
-**Named by**: [void-raider (creatures)](creatures.md#void-raider), [derelict (dungeons)](dungeons.md#derelict), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
+**Named by**: [hull-scavenger (creatures)](creatures.md#hull-scavenger), [void-raider (creatures)](creatures.md#void-raider), [derelict (dungeons)](dungeons.md#derelict), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="blessed-draught"></a>
 
@@ -1121,7 +1121,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: From some animal, long dead., Sun and rain have cleaned it white.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small)
 
-**Named by**: [carving (artforms)](artforms.md#carving), [wendigo (creatures)](creatures.md#wendigo), [crypt (dungeons)](dungeons.md#crypt), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
+**Named by**: [carving (artforms)](artforms.md#carving), [barghest (creatures)](creatures.md#barghest), [hollow-walker (creatures)](creatures.md#hollow-walker), [wendigo (creatures)](creatures.md#wendigo), [crypt (dungeons)](dungeons.md#crypt), [hidden-strongbox (setpieces)](setpieces.md#hidden-strongbox), [hunters-camp (setpieces)](setpieces.md#hunters-camp), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
 
 <a id="book"></a>
 
@@ -1161,7 +1161,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: thirst 20
 - **value**: 1
 
-**Named by**: [goblin (creatures)](creatures.md#goblin), [pirates (provisions)](provisions.md#pirates)
+**Named by**: [goblin (creatures)](creatures.md#goblin), [hill-ogre (creatures)](creatures.md#hill-ogre), [pirates (provisions)](provisions.md#pirates)
 
 <a id="bottle-of-whiskey"></a>
 
@@ -1215,7 +1215,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A brass cog from some engine.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [tech](tags.md#tech)
 
-**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [foundry (dungeons)](dungeons.md#foundry), [mine (dungeons)](dungeons.md#mine), [works-litter (forage)](forage.md#works-litter), [steampunk (genres)](genres.md#steampunk), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
+**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [clockwork-lynx (creatures)](creatures.md#clockwork-lynx), [runaway-automaton (creatures)](creatures.md#runaway-automaton), [steam-harvester (creatures)](creatures.md#steam-harvester), [foundry (dungeons)](dungeons.md#foundry), [mine (dungeons)](dungeons.md#mine), [works-litter (forage)](forage.md#works-litter), [steampunk (genres)](genres.md#steampunk), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="brass-goggles"></a>
 
@@ -1677,7 +1677,7 @@ Since v5. Pack **core** (`packs/kinds/v5-creatures.json`).
 - **tags**: [remains](tags.md#remains), [small](tags.md#small), [brittle](tags.md#brittle)
 - **value**: 1
 
-**Named by**: [blight-beetle (creatures)](creatures.md#blight-beetle), [glow-roach (creatures)](creatures.md#glow-roach)
+**Named by**: [blight-beetle (creatures)](creatures.md#blight-beetle), [cinder-tick (creatures)](creatures.md#cinder-tick), [gall-weevil (creatures)](creatures.md#gall-weevil), [glow-roach (creatures)](creatures.md#glow-roach)
 
 <a id="chop-shop"></a>
 
@@ -2209,7 +2209,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
   - **type**: kinetic
   - **stat**: [body](stats.md#body)
 
-**Named by**: [goblin (creatures)](creatures.md#goblin), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
+**Named by**: [goblin (creatures)](creatures.md#goblin), [kobold (creatures)](creatures.md#kobold), [old-battlefield (setpieces)](setpieces.md#old-battlefield)
 
 <a id="crystal"></a>
 
@@ -2281,7 +2281,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **writing**: terminal
 - **value**: 4
 
-**Named by**: [rogue-drone (creatures)](creatures.md#rogue-drone), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [junk (forage)](forage.md#junk), [cyberpunk (genres)](genres.md#cyberpunk), [server-hall (setpieces)](setpieces.md#server-hall), [squatters-den (setpieces)](setpieces.md#squatters-den)
+**Named by**: [rogue-drone (creatures)](creatures.md#rogue-drone), [spy-rotor (creatures)](creatures.md#spy-rotor), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [junk (forage)](forage.md#junk), [cyberpunk (genres)](genres.md#cyberpunk), [server-hall (setpieces)](setpieces.md#server-hall), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="dazzle-vial"></a>
 
@@ -2420,7 +2420,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A gold doubloon, worn smooth by many hands.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [currency](tags.md#currency)
 
-**Named by**: [drowned-sailor (creatures)](creatures.md#drowned-sailor), [grotto (dungeons)](dungeons.md#grotto), [wreck-coast (forage)](forage.md#wreck-coast), [pirates (genres)](genres.md#pirates), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
+**Named by**: [barnacle-deckhand (creatures)](creatures.md#barnacle-deckhand), [drowned-sailor (creatures)](creatures.md#drowned-sailor), [grotto (dungeons)](dungeons.md#grotto), [wreck-coast (forage)](forage.md#wreck-coast), [pirates (genres)](genres.md#pirates), [smugglers-cache-room (setpieces)](setpieces.md#smugglers-cache-room)
 
 <a id="dragon-prow-wreck"></a>
 
@@ -2569,7 +2569,7 @@ Since v5. Pack **core** (`packs/kinds/v5-creatures.json`).
 - **tags**: [remains](tags.md#remains), [small](tags.md#small), [magic](tags.md#magic)
 - **value**: 4
 
-**Named by**: [black-dog (creatures)](creatures.md#black-dog), [restless-ghost (creatures)](creatures.md#restless-ghost)
+**Named by**: [barghest (creatures)](creatures.md#barghest), [black-dog (creatures)](creatures.md#black-dog), [mourning-shade (creatures)](creatures.md#mourning-shade), [restless-ghost (creatures)](creatures.md#restless-ghost)
 
 <a id="emberroot"></a>
 
@@ -2672,7 +2672,7 @@ Since v1. Pack **core** (`packs/kinds/core.json`).
 - **examine**: It is long and perfectly made., It lifts in the slightest breath of air.
 - **tags**: [animal](tags.md#animal), [small](tags.md#small), [light](tags.md#light)
 
-**Named by**: [mask (artforms)](artforms.md#mask), [play (artforms)](artforms.md#play), [crow (creatures)](creatures.md#crow), [harpy (creatures)](creatures.md#harpy)
+**Named by**: [mask (artforms)](artforms.md#mask), [play (artforms)](artforms.md#play), [crow (creatures)](creatures.md#crow), [grey-gull (creatures)](creatures.md#grey-gull), [harpy (creatures)](creatures.md#harpy), [magpie (creatures)](creatures.md#magpie), [siren (creatures)](creatures.md#siren), [swift-flock (creatures)](creatures.md#swift-flock)
 
 <a id="fever-draught"></a>
 
@@ -3209,7 +3209,7 @@ Since v4. Pack **core** (`packs/kinds/v4.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 25
 
-**Named by**: [barrow-king (creatures)](creatures.md#barrow-king), [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb)
+**Named by**: [barrow-king (creatures)](creatures.md#barrow-king), [barrow-wight (creatures)](creatures.md#barrow-wight), [kobold (creatures)](creatures.md#kobold), [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [mine (dungeons)](dungeons.md#mine), [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="gold-ring"></a>
 
@@ -3514,7 +3514,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 2
 - **mass**: true
 
-**Named by**: [boar (creatures)](creatures.md#boar), [bog-lurker (creatures)](creatures.md#bog-lurker), [deer (creatures)](creatures.md#deer), [goat (creatures)](creatures.md#goat), [ox (creatures)](creatures.md#ox), [jerkin (recipes)](recipes.md#jerkin), [hunters-camp (setpieces)](setpieces.md#hunters-camp)
+**Named by**: [badger (creatures)](creatures.md#badger), [boar (creatures)](creatures.md#boar), [bog-lurker (creatures)](creatures.md#bog-lurker), [bog-snapper (creatures)](creatures.md#bog-snapper), [cottontail (creatures)](creatures.md#cottontail), [deer (creatures)](creatures.md#deer), [dun-cow (creatures)](creatures.md#dun-cow), [dust-mole (creatures)](creatures.md#dust-mole), [giant-badger (creatures)](creatures.md#giant-badger), [giant-hyena (creatures)](creatures.md#giant-hyena), [gila-lizard (creatures)](creatures.md#gila-lizard), [goat (creatures)](creatures.md#goat), [grey-donkey (creatures)](creatures.md#grey-donkey), [hill-ogre (creatures)](creatures.md#hill-ogre), [horned-ram (creatures)](creatures.md#horned-ram), [muntjac (creatures)](creatures.md#muntjac), [ox (creatures)](creatures.md#ox), [rat-swarm (creatures)](creatures.md#rat-swarm), [razorback (creatures)](creatures.md#razorback), [red-stag (creatures)](creatures.md#red-stag), [restored-bison (creatures)](creatures.md#restored-bison), [rock-cony (creatures)](creatures.md#rock-cony), [salt-mantis (creatures)](creatures.md#salt-mantis), [toad-man (creatures)](creatures.md#toad-man), [yak (creatures)](creatures.md#yak), [jerkin (recipes)](recipes.md#jerkin), [hunters-camp (setpieces)](setpieces.md#hunters-camp)
 
 <a id="holo-billboard"></a>
 
@@ -3762,7 +3762,7 @@ Since v4. Pack **core** (`packs/kinds/v4.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small)
 - **value**: 30
 
-**Named by**: [barrow-king (creatures)](creatures.md#barrow-king), [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [tomb (dungeons)](dungeons.md#tomb)
+**Named by**: [barrow-king (creatures)](creatures.md#barrow-king), [barrow-wight (creatures)](creatures.md#barrow-wight), [white-stag (creatures)](creatures.md#white-stag), [crypt (dungeons)](dungeons.md#crypt), [grotto (dungeons)](dungeons.md#grotto), [tomb (dungeons)](dungeons.md#tomb)
 
 <a id="jump-pad"></a>
 
@@ -4277,7 +4277,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
   - **stat**: [reflex](stats.md#reflex)
 - **value**: 7
 
-**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [sewer (dungeons)](dungeons.md#sewer)
+**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [rogue-enforcer (creatures)](creatures.md#rogue-enforcer), [sewer (dungeons)](dungeons.md#sewer)
 
 <a id="moonmilk"></a>
 
@@ -4597,7 +4597,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [pelt](tags.md#pelt), [animal](tags.md#animal), [small](tags.md#small), [warm](tags.md#warm)
 - **value**: 4
 
-**Named by**: [bear (creatures)](creatures.md#bear), [great-elk (creatures)](creatures.md#great-elk), [rewilded-bear (creatures)](creatures.md#rewilded-bear), [sabre-cat (creatures)](creatures.md#sabre-cat), [wolf (creatures)](creatures.md#wolf), [fur-cloak (recipes)](recipes.md#fur-cloak), [hunters-camp (setpieces)](setpieces.md#hunters-camp)
+**Named by**: [bear (creatures)](creatures.md#bear), [great-elk (creatures)](creatures.md#great-elk), [lynx (creatures)](creatures.md#lynx), [rewilded-bear (creatures)](creatures.md#rewilded-bear), [sabre-cat (creatures)](creatures.md#sabre-cat), [white-stag (creatures)](creatures.md#white-stag), [wolf (creatures)](creatures.md#wolf), [fur-cloak (recipes)](recipes.md#fur-cloak), [hunters-camp (setpieces)](setpieces.md#hunters-camp)
 
 <a id="phrasebook"></a>
 
@@ -4794,7 +4794,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 6
 - **power**: [charge](sources.md#charge) 10
 
-**Named by**: [runaway-automaton (creatures)](creatures.md#runaway-automaton), [war-frame (creatures)](creatures.md#war-frame), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [robots (genres)](genres.md#robots), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
+**Named by**: [runaway-automaton (creatures)](creatures.md#runaway-automaton), [siege-walker (creatures)](creatures.md#siege-walker), [steam-harvester (creatures)](creatures.md#steam-harvester), [war-frame (creatures)](creatures.md#war-frame), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [robots (genres)](genres.md#robots), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="prayer-book"></a>
 
@@ -4822,7 +4822,7 @@ Since v4. Pack **core** (`packs/kinds/v4.json`).
 - **tags**: [metal](tags.md#metal), [hoard](tags.md#hoard), [small](tags.md#small), [tech](tags.md#tech)
 - **value**: 28
 
-**Named by**: [vault-horror (creatures)](creatures.md#vault-horror), [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [overseers-office (setpieces)](setpieces.md#overseers-office)
+**Named by**: [sump-mother (creatures)](creatures.md#sump-mother), [vault-horror (creatures)](creatures.md#vault-horror), [bunker (dungeons)](dungeons.md#bunker), [derelict (dungeons)](dungeons.md#derelict), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [vault (dungeons)](dungeons.md#vault), [overseers-office (setpieces)](setpieces.md#overseers-office)
 
 <a id="prefab-dome"></a>
 
@@ -4973,7 +4973,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 4
 - **value**: 6
 
-**Named by**: [mutant-brute (creatures)](creatures.md#mutant-brute), [bunker (dungeons)](dungeons.md#bunker), [nuclear-wastes (genres)](genres.md#nuclear-wastes)
+**Named by**: [ash-mauler (creatures)](creatures.md#ash-mauler), [mutant-brute (creatures)](creatures.md#mutant-brute), [bunker (dungeons)](dungeons.md#bunker), [nuclear-wastes (genres)](genres.md#nuclear-wastes)
 
 <a id="rad-suit"></a>
 
@@ -5060,7 +5060,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **nourish**: hunger 35
 - **value**: 3
 
-**Named by**: [raider (creatures)](creatures.md#raider), [squatters-den (setpieces)](setpieces.md#squatters-den)
+**Named by**: [raider (creatures)](creatures.md#raider), [road-reaver (creatures)](creatures.md#road-reaver), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="ration-dispenser"></a>
 
@@ -5087,7 +5087,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **value**: 2
 - **mass**: true
 
-**Named by**: [void-raider (creatures)](creatures.md#void-raider), [derelict (dungeons)](dungeons.md#derelict), [space-opera (genres)](genres.md#space-opera), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
+**Named by**: [hull-scavenger (creatures)](creatures.md#hull-scavenger), [void-raider (creatures)](creatures.md#void-raider), [derelict (dungeons)](dungeons.md#derelict), [space-opera (genres)](genres.md#space-opera), [escape-pod-bay (setpieces)](setpieces.md#escape-pod-bay)
 
 <a id="raw-meat"></a>
 
@@ -5103,7 +5103,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 1
 - **mass**: true
 
-**Named by**: [bear (creatures)](creatures.md#bear), [boar (creatures)](creatures.md#boar), [crab (creatures)](creatures.md#crab), [deer (creatures)](creatures.md#deer), [goat (creatures)](creatures.md#goat), [great-elk (creatures)](creatures.md#great-elk), [hare (creatures)](creatures.md#hare), [ox (creatures)](creatures.md#ox), [rad-rat (creatures)](creatures.md#rad-rat), [rewilded-bear (creatures)](creatures.md#rewilded-bear), [sabre-cat (creatures)](creatures.md#sabre-cat), [sea-serpent (creatures)](creatures.md#sea-serpent), [wolf (creatures)](creatures.md#wolf)
+**Named by**: [badger (creatures)](creatures.md#badger), [bear (creatures)](creatures.md#bear), [boar (creatures)](creatures.md#boar), [bog-snapper (creatures)](creatures.md#bog-snapper), [brine-wyrm (creatures)](creatures.md#brine-wyrm), [cottontail (creatures)](creatures.md#cottontail), [crab (creatures)](creatures.md#crab), [deer (creatures)](creatures.md#deer), [dun-cow (creatures)](creatures.md#dun-cow), [dust-mole (creatures)](creatures.md#dust-mole), [giant-badger (creatures)](creatures.md#giant-badger), [giant-hyena (creatures)](creatures.md#giant-hyena), [goat (creatures)](creatures.md#goat), [great-elk (creatures)](creatures.md#great-elk), [great-pike (creatures)](creatures.md#great-pike), [grey-donkey (creatures)](creatures.md#grey-donkey), [hare (creatures)](creatures.md#hare), [hermit-crab (creatures)](creatures.md#hermit-crab), [horned-ram (creatures)](creatures.md#horned-ram), [lynx (creatures)](creatures.md#lynx), [muntjac (creatures)](creatures.md#muntjac), [ox (creatures)](creatures.md#ox), [rad-rat (creatures)](creatures.md#rad-rat), [razorback (creatures)](creatures.md#razorback), [red-stag (creatures)](creatures.md#red-stag), [restored-bison (creatures)](creatures.md#restored-bison), [rewilded-bear (creatures)](creatures.md#rewilded-bear), [rock-cony (creatures)](creatures.md#rock-cony), [rock-lobster (creatures)](creatures.md#rock-lobster), [ruin-tusker (creatures)](creatures.md#ruin-tusker), [sabre-cat (creatures)](creatures.md#sabre-cat), [sea-serpent (creatures)](creatures.md#sea-serpent), [wolf (creatures)](creatures.md#wolf), [yak (creatures)](creatures.md#yak)
 
 <a id="reality-engine"></a>
 
@@ -5441,7 +5441,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: A piece of scrap metal. Someone could use it.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small)
 
-**Named by**: [bronze-bull (creatures)](creatures.md#bronze-bull), [ghoul (creatures)](creatures.md#ghoul), [mutant-brute (creatures)](creatures.md#mutant-brute), [raider (creatures)](creatures.md#raider), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [fallout (forage)](forage.md#fallout), [junk (forage)](forage.md#junk), [ruins (forage)](forage.md#ruins), [works-litter (forage)](forage.md#works-litter), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots)
+**Named by**: [ash-husk (creatures)](creatures.md#ash-husk), [ash-mauler (creatures)](creatures.md#ash-mauler), [brazen-ram (creatures)](creatures.md#brazen-ram), [bronze-bull (creatures)](creatures.md#bronze-bull), [ghoul (creatures)](creatures.md#ghoul), [mutant-brute (creatures)](creatures.md#mutant-brute), [raider (creatures)](creatures.md#raider), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [siege-walker (creatures)](creatures.md#siege-walker), [wire-mite (creatures)](creatures.md#wire-mite), [foundry (dungeons)](dungeons.md#foundry), [sewer (dungeons)](dungeons.md#sewer), [fallout (forage)](forage.md#fallout), [junk (forage)](forage.md#junk), [ruins (forage)](forage.md#ruins), [works-litter (forage)](forage.md#works-litter), [post-apocalypse (genres)](genres.md#post-apocalypse), [robots (genres)](genres.md#robots)
 
 <a id="scrap-heap"></a>
 
@@ -5584,7 +5584,7 @@ Since v5. Pack **core** (`packs/kinds/v5-creatures.json`).
 - **armour**: kinetic 2
 - **value**: 12
 
-**Named by**: [sea-serpent (creatures)](creatures.md#sea-serpent)
+**Named by**: [brine-wyrm (creatures)](creatures.md#brine-wyrm), [sea-serpent (creatures)](creatures.md#sea-serpent)
 
 <a id="servo"></a>
 
@@ -5597,7 +5597,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **examine**: A small servo motor, still in working order.
 - **tags**: [metal](tags.md#metal), [small](tags.md#small), [tech](tags.md#tech)
 
-**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [compliance-drone (creatures)](creatures.md#compliance-drone), [rogue-drone (creatures)](creatures.md#rogue-drone), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [foundry (dungeons)](dungeons.md#foundry), [robots (genres)](genres.md#robots), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
+**Named by**: [clockwork-hound (creatures)](creatures.md#clockwork-hound), [clockwork-lynx (creatures)](creatures.md#clockwork-lynx), [compliance-drone (creatures)](creatures.md#compliance-drone), [road-reaver (creatures)](creatures.md#road-reaver), [rogue-drone (creatures)](creatures.md#rogue-drone), [scrap-crawler (creatures)](creatures.md#scrap-crawler), [spy-rotor (creatures)](creatures.md#spy-rotor), [sump-mother (creatures)](creatures.md#sump-mother), [wellness-orb (creatures)](creatures.md#wellness-orb), [foundry (dungeons)](dungeons.md#foundry), [robots (genres)](genres.md#robots), [assembly-cradle (setpieces)](setpieces.md#assembly-cradle)
 
 <a id="shards"></a>
 
@@ -5610,7 +5610,7 @@ Since v2. Pack **core** (`packs/kinds/v2.json`).
 - **examine**: Broken pieces, sharp along every edge.
 - **tags**: [remains](tags.md#remains), [small](tags.md#small), [sharp](tags.md#sharp)
 
-**Named by**: [glass-scorpion (creatures)](creatures.md#glass-scorpion)
+**Named by**: [ash-husk (creatures)](creatures.md#ash-husk), [glass-scorpion (creatures)](creatures.md#glass-scorpion)
 
 <a id="sheaf-of-wheat"></a>
 
@@ -6153,7 +6153,7 @@ Since v5. Pack **core** (`packs/kinds/v5-genres.json`).
 - **nourish**: heal 10
 - **value**: 9
 
-**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [sewer (dungeons)](dungeons.md#sewer), [cyberpunk (genres)](genres.md#cyberpunk), [squatters-den (setpieces)](setpieces.md#squatters-den)
+**Named by**: [cyber-psycho (creatures)](creatures.md#cyber-psycho), [rogue-enforcer (creatures)](creatures.md#rogue-enforcer), [sewer (dungeons)](dungeons.md#sewer), [cyberpunk (genres)](genres.md#cyberpunk), [squatters-den (setpieces)](setpieces.md#squatters-den)
 
 <a id="stim-paste"></a>
 
@@ -6561,7 +6561,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [venom](tags.md#venom), [animal](tags.md#animal), [small](tags.md#small)
 - **value**: 5
 
-**Named by**: [cave-spider (creatures)](creatures.md#cave-spider), [glass-scorpion (creatures)](creatures.md#glass-scorpion), [rattler (creatures)](creatures.md#rattler), [serpent-man (creatures)](creatures.md#serpent-man), [xeno-stalker (creatures)](creatures.md#xeno-stalker)
+**Named by**: [acid-lurker (creatures)](creatures.md#acid-lurker), [cave-centipede (creatures)](creatures.md#cave-centipede), [cave-scorpion (creatures)](creatures.md#cave-scorpion), [cave-spider (creatures)](creatures.md#cave-spider), [cinder-tick (creatures)](creatures.md#cinder-tick), [gila-lizard (creatures)](creatures.md#gila-lizard), [glass-scorpion (creatures)](creatures.md#glass-scorpion), [rattler (creatures)](creatures.md#rattler), [salt-mantis (creatures)](creatures.md#salt-mantis), [serpent-man (creatures)](creatures.md#serpent-man), [toad-man (creatures)](creatures.md#toad-man), [xeno-stalker (creatures)](creatures.md#xeno-stalker)
 
 <a id="vertical-garden"></a>
 
@@ -6953,7 +6953,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **value**: 8
 - **mass**: true
 
-**Named by**: [wisp (creatures)](creatures.md#wisp)
+**Named by**: [corpse-candle (creatures)](creatures.md#corpse-candle), [wisp (creatures)](creatures.md#wisp)
 
 <a id="wool-mantle"></a>
 
@@ -7021,7 +7021,7 @@ Since v3. Pack **core** (`packs/kinds/v3.json`).
 - **tags**: [magic](tags.md#magic), [small](tags.md#small), [sharp](tags.md#sharp)
 - **value**: 30
 
-**Named by**: [wyvern (creatures)](creatures.md#wyvern)
+**Named by**: [ice-drake (creatures)](creatures.md#ice-drake), [wyvern (creatures)](creatures.md#wyvern)
 
 <a id="xeno-chitin"></a>
 
@@ -7035,4 +7035,4 @@ Since v5. Pack **core** (`packs/kinds/v5-creatures.json`).
 - **tags**: [hide](tags.md#hide), [hoard](tags.md#hoard)
 - **value**: 9
 
-**Named by**: [xeno-stalker (creatures)](creatures.md#xeno-stalker)
+**Named by**: [acid-lurker (creatures)](creatures.md#acid-lurker), [xeno-stalker (creatures)](creatures.md#xeno-stalker)

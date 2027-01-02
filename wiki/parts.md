@@ -2,7 +2,7 @@
 
 # Art parts
 
-Kind `parts`: 412 entries. [All kinds](README.md).
+Kind `parts`: 469 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -22,6 +22,7 @@ Kind `parts`: 412 entries. [All kinds](README.md).
 | `packs/parts/v5-people.json` | v5 | 8 | Pictures for people (version 5): disguises, translators, the seal of office, and the smoke of a realm in uproar. |
 | `packs/parts/v5-powers.json` | v5 | 15 | Pictures for the things of powers (version 5): wells, shrines, portals, books and charms. |
 | `packs/parts/v5.json` | v5 | 115 | Pictures for version 5: things, buildings, creatures, beasts and roofs of the twelve new genres. |
+| `packs/parts/v51-creatures.json` | v51 | 57 | The content round, step 7: a picture for each creature's new cousin. |
 | `packs/parts/v6-bonds.json` | v6 | 1 | Pictures for bound creatures (version 6). |
 | `packs/parts/v6-looks.json` | v6 | 2 | Pictures for looks (version 6): the mirror and the polished shield. |
 | `packs/parts/v6-machines.json` | v6 | 7 | Pictures for machines (version 6), and the glow of a powered network. |
@@ -67,8 +68,15 @@ Kind `parts`: 412 entries. [All kinds](README.md).
 | `body:coat` |  | v4 |
 | `body:rags` |  | v4 |
 | `body:robe` |  | v4 |
+| `creature:acid-lurker` |  | v51 |
+| `creature:ash-husk` |  | v51 |
+| `creature:ash-mauler` |  | v51 |
 | `creature:automaton` |  | v5 |
+| `creature:badger` |  | v51 |
+| `creature:barghest` |  | v51 |
+| `creature:barnacle-deckhand` |  | v51 |
 | `creature:barrow-king` |  | v33 |
+| `creature:barrow-wight` |  | v51 |
 | `creature:bats` |  | v4 |
 | `creature:bear` |  | v4 |
 | `creature:beetle` |  | v27 |
@@ -77,45 +85,95 @@ Kind `parts`: 412 entries. [All kinds](README.md).
 | `creature:black-dog` |  | v33 |
 | `creature:boar` |  | v4 |
 | `creature:bog-lurker` |  | v33 |
+| `creature:bog-snapper` |  | v51 |
+| `creature:brazen-ram` |  | v51 |
+| `creature:brine-wyrm` |  | v51 |
 | `creature:bull` |  | v5 |
+| `creature:cave-centipede` |  | v51 |
+| `creature:cave-scorpion` |  | v51 |
+| `creature:cinder-tick` |  | v51 |
+| `creature:clockwork-lynx` |  | v51 |
 | `creature:compliance-drone` |  | v33 |
+| `creature:corpse-candle` |  | v51 |
+| `creature:cottontail` |  | v51 |
 | `creature:crab` |  | v4 |
 | `creature:crawler` |  | v5 |
 | `creature:cyber-psycho` |  | v33 |
 | `creature:deer` |  | v27 |
 | `creature:drone` |  | v5 |
 | `creature:drowned-sailor` |  | v33 |
+| `creature:dun-cow` |  | v51 |
+| `creature:dust-mole` |  | v51 |
+| `creature:gall-weevil` |  | v51 |
 | `creature:ghost` |  | v5 |
 | `creature:ghoul` |  | v33 |
 | `creature:giant` |  | v4 |
+| `creature:giant-badger` |  | v51 |
+| `creature:giant-hyena` |  | v51 |
+| `creature:gila-lizard` |  | v51 |
 | `creature:glass-scorpion` |  | v33 |
 | `creature:glow-roach` |  | v33 |
 | `creature:goat` |  | v33 |
 | `creature:great-elk` |  | v33 |
+| `creature:great-pike` |  | v51 |
+| `creature:grey-donkey` |  | v51 |
+| `creature:grey-gull` |  | v51 |
 | `creature:hare` |  | v27 |
 | `creature:harpy` |  | v33 |
+| `creature:hermit-crab` |  | v51 |
+| `creature:hill-ogre` |  | v51 |
+| `creature:hollow-walker` |  | v51 |
+| `creature:horned-ram` |  | v51 |
 | `creature:hound` |  | v5 |
+| `creature:hull-scavenger` |  | v51 |
 | `creature:humanoid` |  | v4 |
+| `creature:ice-drake` |  | v51 |
+| `creature:kobold` |  | v51 |
+| `creature:lynx` |  | v51 |
+| `creature:magpie` |  | v51 |
+| `creature:mourning-shade` |  | v51 |
+| `creature:muntjac` |  | v51 |
 | `creature:mutant-brute` |  | v33 |
 | `creature:ox` |  | v33 |
 | `creature:quadruped` |  | v4 |
 | `creature:raider` |  | v33 |
 | `creature:rat` |  | v27 |
+| `creature:rat-swarm` |  | v51 |
 | `creature:rattler` |  | v33 |
+| `creature:razorback` |  | v51 |
+| `creature:red-stag` |  | v51 |
+| `creature:restored-bison` |  | v51 |
 | `creature:rewilded-bear` |  | v33 |
+| `creature:road-reaver` |  | v51 |
+| `creature:rock-cony` |  | v51 |
+| `creature:rock-lobster` |  | v51 |
+| `creature:rogue-enforcer` |  | v51 |
+| `creature:ruin-tusker` |  | v51 |
 | `creature:sabre-cat` |  | v33 |
+| `creature:salt-mantis` |  | v51 |
 | `creature:serpent` |  | v5 |
 | `creature:serpent-man` |  | v33 |
+| `creature:siege-walker` |  | v51 |
+| `creature:siren` |  | v51 |
 | `creature:small` |  | v4 |
 | `creature:spider` |  | v4 |
+| `creature:spy-rotor` |  | v51 |
+| `creature:steam-harvester` |  | v51 |
+| `creature:sump-mother` |  | v51 |
+| `creature:swift-flock` |  | v51 |
+| `creature:toad-man` |  | v51 |
 | `creature:vault-horror` |  | v33 |
 | `creature:void-raider` |  | v33 |
 | `creature:war-frame` |  | v33 |
+| `creature:wellness-orb` |  | v51 |
 | `creature:wendigo` |  | v5 |
+| `creature:white-stag` |  | v51 |
+| `creature:wire-mite` |  | v51 |
 | `creature:wisp` |  | v4 |
 | `creature:wolf` |  | v4 |
 | `creature:wyvern` |  | v4 |
 | `creature:xeno-stalker` |  | v33 |
+| `creature:yak` |  | v51 |
 | `fixture:anvil` |  | v4 |
 | `fixture:arch` |  | v5 |
 | `fixture:armoury` |  | v5 |
