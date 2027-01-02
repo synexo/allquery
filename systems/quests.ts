@@ -576,6 +576,16 @@ export function climbed(c: GameContext): string | undefined {
   const top = Object.entries(ranks).filter(([, r]) => r > 0).sort((a, b) => b[1] - a[1])[0];
   return top?.[0] ?? servedRealm(c);
 }
+/** The content round's second check (generator v51): a court whose people think too little of the player says what
+ *  would mend it, and the power road offers it (systems/destiny.ts): a bounty, in a realm that values one. */
+export const MEND_V = 51;
+/** What a bounty brought in is worth to a realm's government, by its weights (reads only). */
+export function bountyWorth(c: GameContext, R: { government: { weights: Record<string, number> } }): number {
+  const d = c.registry.get<{ id: string; values: Record<string, number> }>('deeds', 'bounty');
+  let v = 0;
+  for (const [k, n] of Object.entries(d?.values ?? {})) v += (R.government.weights[k] ?? 0) * n;
+  return v;
+}
 /** After a job done for a player seeking power: how many more like it this realm's court asks, or that it will hear them. */
 function courtLine(c: GameContext): Line[] {
   if (!seeksPower(c) || c.pos()[2] !== 0) return [];
@@ -587,7 +597,8 @@ function courtLine(c: GameContext): Line[] {
   if (!next) return [];
   const short = next.service - serviceTo(c, R, H.serves);
   if (short <= 0) {
-    if (standingWith(c, R) < next.standing) return [{ t: 'dim', s: phraseOf(c, 'court.standing', { realm: R.name }) }];
+    // version 51: where the realm thinks well of a bounty brought in, the court's word says so, as the way to mend it
+    if (standingWith(c, R) < next.standing) return [{ t: 'dim', s: phraseOf(c, c.version >= MEND_V && bountyWorth(c, R) > 0 ? 'court.standing.mend' : 'court.standing', { realm: R.name }) }];
     return [{ t: 'dim', s: phraseOf(c, 'court.ready', { realm: R.name }) }];
   }
   if (!w) return [];

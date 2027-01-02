@@ -45,7 +45,7 @@ import { courtHere, courtSpot, rulerNow } from './throne.js';
 import { formsLeft, heartOf, madeWorks, materialFor, WORKS_V, CHOOSE_V, workOffer, spoiledBy, WEATHER_V, PLAN_V, planWords } from './lore.js';
 import { canTrade, keepCoinHooks, shopOf, teaches, tenderFor, SKILL_FEE, TRAIN_FEE } from './town.js';
 import { ARRIVE_WORK_V, atWorkBy, hireWay, HOUSE_PRICE, playerIllness, type JobDef } from './society.js';
-import { needOf, takeableNeed, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue, jobPlaces } from './quests.js';
+import { needOf, takeableNeed, needNear, DEED_FORMS, climbed, backToRealm, anchorHooks, handInDue, jobPlaces, bountyWorth, MEND_V } from './quests.js';
 import { roleHere } from './events.js';
 import { forSale, WALK_REACH, type TransportDef } from './transport.js';
 import { plan } from './craft.js';
@@ -776,6 +776,19 @@ function homeRealm(c: GameContext): ReturnType<GameContext['world']['society']['
   const R = c.world.society.realmOf(...c.world.regionCoords(T.x, T.y));
   return R.v >= 5 && honourOf(c, R) ? R : undefined;
 }
+/** Version 51: the way to mend standing with a court that wants better of the player: a bounty, in a realm that values
+ *  one, said as the court's reason. Only for a realm whose service the next rank already has. */
+function mendWay(c: GameContext, realms: ReturnType<GameContext['world']['society']['realmOf']>[]): Offer | null {
+  if (c.version < MEND_V) return null;
+  for (const R of realms) {
+    const H = R.v >= 5 ? honourOf(c, R) : undefined;
+    const next = H?.ranks[rankIn(c, R)];
+    if (!H || !next || serviceIn(c, R, H) < next.service || courtStanding(c, R) >= next.standing || bountyWorth(c, R) <= 0) continue;
+    const o = bountyWay(c);
+    if (o) return { ...o, say: phraseOf(c, 'court.mend', { realm: R.name }) + ' ' + o.say };
+  }
+  return null;
+}
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
   // version 47 (#206): with someone walking with the player (an escort under way), the court waits until they are home
@@ -1088,6 +1101,9 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
         const spot = courtSpot(c, R), d = distTo(spot);
         if (!best || d < best.d) best = { aim: { realm: R.id, name: R.name, town: spot.town, x: spot.x, y: spot.y, rank: rankIn(c, R), best: d, tried: 0 }, why, d };
       }
+      // version 51: a court that would raise the player but for what its people think of them: a bounty, where the
+      // realm values one (a run's standing sat frozen below what its court asked for 2,800 turns, with nothing offered)
+      if (!best) { const m = mendWay(c, realms); if (m) return m; }
       // version 47 (#204): no court to seek yet: outside the realm climbed, the way back to it, where service counts
       if (!best) { const k = c.version >= BEATS_V ? climbed(c) : undefined; return k && Rh.id !== k ? backToRealm(c, k) : null; }
       (c.player as Courting).court = best.aim;

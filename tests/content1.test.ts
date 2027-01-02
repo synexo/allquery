@@ -22,6 +22,10 @@ import { CASES_51, CASES_V, HOME_COURT_V } from '../systems/destiny.js';
 import { HELD_WAY_V, TRIP_LOOP_V } from '../engine/next.js';
 import { OWN_WORDS_V } from '../engine/curator.js';
 import { trapAt, TRAPS_V } from '../systems/society.js';
+import { border, charterAt, WAVED_V } from '../systems/finance.js';
+import { bountyWorth, MEND_V } from '../systems/quests.js';
+import { pay, playerAccount } from '../engine/economy.js';
+import { deedsOf } from '../engine/rumours.js';
 
 const ctxOf = (g: unknown) => (g as { ctx: GameContext }).ctx;
 function withTraveller(seed: string, off: number) {
@@ -196,5 +200,38 @@ describe('content round, step 6: traps, about ten times over', () => {
     expect(now / before).toBeGreaterThan(0.75);
     expect(now / before).toBeLessThan(1.33);
     expect(kinds.size).toBeGreaterThan(12);
+  });
+});
+
+describe('content round, the second check', () => {
+  it('an empty purse at a toll is waved through, and no deed is told of it', () => {
+    expect(WAVED_V).toBe(51);
+    const { game } = newGame('toll-51');
+    game.command('look');
+    const c = ctxOf(game), [sx, sy] = c.world.start();
+    let spot: [number, number] | null = null;
+    for (let d = 0; d < 400 && !spot; d += 2) for (let dx = -d; dx <= d && !spot; dx += 2) for (const dy of [-d, d]) {
+      const x = sx + dx, y = sy + dy, h = c.world.places.settlementAt(x, y) ? charterAt(c, x, y) : null;
+      if (h && h.C.toll > 0) { spot = [x, y]; break; }
+    }
+    expect(spot).not.toBeNull();
+    game.player.pos = [spot![0], spot![1], 0];
+    const acct = playerAccount(game.player.id);
+    for (const [cur, n] of Object.entries(c.store.purse(acct))) if (n > 0) pay(c, acct, 'sink:upkeep', n, cur, 'emptied for the test');
+    const R = c.world.society.realmOf(...c.world.regionCoords(spot![0], spot![1]));
+    const from: [number, number, number] = [spot![0] - 4 * 4 * c.regionSize, spot![1], 0];
+    expect(c.world.society.realmOf(...c.world.regionCoords(from[0], from[1])).id).not.toBe(R.id);
+    expect(border(c, from).map((l) => l.s).join(' ')).toMatch(/waves you through/);
+    expect(deedsOf(c).some((d) => d.act === 'evade-tax')).toBe(false);
+  });
+
+  it('a court that wants better of the player says a bounty would mend it, where the realm values one', () => {
+    expect(MEND_V).toBe(51);
+    const gov = (weights: Record<string, number>) => ({ government: { weights } });
+    const { game } = newGame('mend-51');
+    const c = ctxOf(game);
+    expect(bountyWorth(c, gov({ lawfulness: 3, honesty: 1, generosity: -1 }))).toBeGreaterThan(0);
+    expect(bountyWorth(c, gov({ loyalty: 2, greed: 1, lawfulness: -1 }))).toBeLessThan(0);
+    for (const id of ['toll.waved', 'court.standing.mend', 'court.mend']) expect(!!coreRegistry().get('phrases', id), id).toBe(true);
   });
 });

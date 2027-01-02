@@ -213,6 +213,9 @@ function fence(c: GameContext, i: Intent): Line[] {
 }
 const an = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 
+/** Version 51: a toll the player can't pay is waved through, and no deed is told of it. */
+export const WAVED_V = 51;
+const phraseOf = (c: GameContext, id: string, fill: Record<string, string>) => Object.entries(fill).reduce((t, [k, v]) => t.split('{' + k + '}').join(v), c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options[0] ?? '');
 /** Crossing into another realm along a road: the toll, and maybe a search. */
 export function border(c: GameContext, from: [number, number, number]): Line[] {
   const [x, y, z] = c.pos();
@@ -229,6 +232,9 @@ export function border(c: GameContext, from: [number, number, number]): Line[] {
   const cur = to.R.currency, why = 'toll:' + to.R.id + ':' + today(c);
   if (to.C.toll > 0 && !c.store.paidOnce(playerAccount(c.player.id), 'sink:toll', why)) {
     if (pay(c, playerAccount(c.player.id), 'sink:toll', to.C.toll, cur, why)) out.push({ t: 'dim', s: 'At the border of ' + to.R.name + ' you pay a toll of ' + money(to.C.toll, cur) + '.' });
+    // version 51 (the content round's second check): an empty purse at a toll is waved through, never a crime the
+    // player didn't choose (a run was hated by the realm from its first toll, and its court never heard them)
+    else if (c.version >= WAVED_V) out.push({ t: 'dim', s: phraseOf(c, 'toll.waved', { realm: to.R.name, toll: money(to.C.toll, cur) }) });
     else { recordDeed(c, 'evade-tax', 'the toll into ' + to.R.name); out.push({ t: 'dim', s: 'The toll into ' + to.R.name + ' is ' + money(to.C.toll, cur) + ', and you slip past without it.' }); }
   }
   const banned = contrabandOf(c, to.R, to.C);

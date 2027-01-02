@@ -1,0 +1,12 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "mend-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "The content round's second check: a toll an empty purse can't pay is waved through, and a court that wants better of the player says what would mend it.",
+ "entries": [
+  { "id": "toll.waved", "options": ["The toll into {realm} is {toll}. The guard looks at your empty purse and waves you through."] },
+  { "id": "court.standing.mend", "options": ["You have done enough for {realm}; its court waits only for its people to think better of you. They think well of anyone who brings in a bounty."] },
+  { "id": "court.mend", "options": ["The people of {realm} would think better of you for a bounty brought in."] }
+ ]
+}
