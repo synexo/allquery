@@ -1709,6 +1709,9 @@ function costly(c: GameContext, early: boolean): Offer | null {
  * service to the realm and a deed people tell of. The quarrel and who is in it are drawn on the `polity` stream by town
  * and day, the same for anyone. Nothing about creatures or fights is read. */
 export const JUDGE_V = 47, CASES = 4;
+/** The content round, step 5 (Joseph: judging cases about ten times over): forty cases, each with a verdict of its own for
+ * either side (`judge.case.<n>.for.a` and `.b`). A new case needs all three lines. */
+export const CASES_V = 51, CASES_51 = 40;
 /** Version 47 (round 18, #154): a court summons only when the court itself would raise the player. */
 export const COURT_TRUE_V = 47;
 interface Dispute { realm: string; title: string; realmName: string; a: Actor; b: Actor; n: number }
@@ -1738,7 +1741,9 @@ function disputeHere(c: GameContext): Dispute | null {
   const key = st.id + ':' + today(c), i = int(stream(c.world.S, 'polity', key, 'quarrel-a'), 0, folk.length - 1);
   let j = int(stream(c.world.S, 'polity', key, 'quarrel-b'), 0, folk.length - 2);
   if (j >= i) j++;
-  return { realm: R.id, realmName: R.name, title: H.ranks[rank - 1]!.title, a: folk[i]!, b: folk[j]!, n: int(stream(c.world.S, 'polity', key, 'quarrel'), 0, CASES - 1) };
+  // (the content round, step 5: forty cases, drawn on their own stream so the day's case is new)
+  const n = c.version >= CASES_V ? int(stream(c.world.S, 'polity', key, 'quarrel51'), 0, CASES_51 - 1) : int(stream(c.world.S, 'polity', key, 'quarrel'), 0, CASES - 1);
+  return { realm: R.id, realmName: R.name, title: H.ranks[rank - 1]!.title, a: folk[i]!, b: folk[j]!, n };
 }
 const firstName = (a: Actor) => cap(a.name.split(/[ ,]/)[0]!);
 function judge(c: GameContext, i: Intent): Line[] {
@@ -1762,7 +1767,8 @@ function judge(c: GameContext, i: Intent): Line[] {
   const kin: Line[] = [];
   if (sp && lose.id === sp.actor) { like(c, sp.actor, -KIN_JUDGE); ((c.player as { household?: Household & { slight?: number } }).household!).slight = today(c); kin.push({ t: 'dim', s: phraseFill(c, 'judge.spouse.lose', { spouse: firstName(lose) }) }); }
   if (sp && win.id === sp.actor) { for (const a of disputeFolk(c)) if (a.id !== win.id) like(c, a.id, -1); kin.push({ t: 'dim', s: phraseFill(c, 'judge.spouse.win', { spouse: firstName(win) }) }); }
-  return [{ t: 'event', s: phraseFill(c, 'judge.done', { win: firstName(win), lose: firstName(lose) }) }, ...kin, ...journalAdd(c, 'judge', 'Settled a quarrel in ' + d.realmName + '.')];
+  const verdict = c.version >= CASES_V && c.registry.get('phrases', 'judge.case.' + d.n + '.for.' + pick) ? phraseFill(c, 'judge.case.' + d.n + '.for.' + pick, { a: A, b: B }) : phraseFill(c, 'judge.done', { win: firstName(win), lose: firstName(lose) });
+  return [{ t: 'event', s: verdict }, ...kin, ...journalAdd(c, 'judge', 'Settled a quarrel in ' + d.realmName + '.')];
 }
 /** The offer to settle today's quarrel, for anyone of rank in a town of their realm. */
 function judgeOffer(c: GameContext): Offer | null {
