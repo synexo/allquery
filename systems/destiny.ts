@@ -764,6 +764,18 @@ function campaignGain(c: GameContext, R: ReturnType<GameContext['world']['societ
   const now = weightOf(c, R, H, standing ?? standings(c, R.seat[0], R.seat[1]).find((f) => f.id === R.faction)?.standing ?? 0);
   return Math.max(0, now - (v.score ?? 0));
 }
+/** The content round's first check (generator v51): expeditions took a player far from home, where the power road opened
+ * at a court on an errand; ranks taken there held the destiny to a realm the home country's days never reach (no step for
+ * about 2,950 turns). With a home country, the first rank is sought in the realm it lies in, where its work counts. */
+export const HOME_COURT_V = 51;
+function homeRealm(c: GameContext): ReturnType<GameContext['world']['society']['realmOf']> | undefined {
+  if (c.version < HOME_COURT_V) return undefined;
+  const C = (c.player as { circuit?: { home: string; towns: { id: string; x: number; y: number }[] } }).circuit;
+  const T = C?.towns.find((t) => t.id === C.home) ?? C?.towns[0];
+  if (!T) return undefined;
+  const R = c.world.society.realmOf(...c.world.regionCoords(T.x, T.y));
+  return R.v >= 5 && honourOf(c, R) ? R : undefined;
+}
 /** Version 44: the way to the court being sought: one journey when it is far, a step when it is near. */
 function toCourt(c: GameContext, a: CourtAim, why: string): Offer | null {
   // version 47 (#206): with someone walking with the player (an escort under way), the court waits until they are home
@@ -1021,6 +1033,9 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       const H = honourOf(c, R);
       if (!H) return null;
       const rank = rankIn(c, R), next = H.ranks[rank], r = rulerNow(c, R);
+      // (the content round's first check: a first rank is taken at home, not at a court far off on an errand)
+      const home = homeRealm(c);
+      if (home && home.id !== R.id && rank === 0) return null;
       if (r.player === c.player.id || r.consort === c.player.id) return null;
       if (next && standingIn(c, R) >= next.standing && serviceIn(c, R, H) >= next.service && (!next.fee || tenderFor(c, next.fee, localCurrency(c)))) return { cmd: 'seek advancement', note: next.fee ? 'the fee is ' + next.fee : undefined, keep: true, say: 'The court would raise you to ' + next.title + ' now. You could try: seek advancement.' };
       const stood = (c.player as { stood?: { realm: string; k: number } }).stood;
@@ -1058,12 +1073,13 @@ const OFFERS: Record<DestinyId, (c: GameContext) => Offer | null> = {
       // their name for a choosing
       const tried = (c.player as Courting).courtsTried ?? {}, t = c.player.turn ?? 0;
       const ranks = (c.player as { honours?: Record<string, number> }).honours ?? {}, top = Math.max(0, ...Object.values(ranks));
-      const realms = top > 0 ? Object.keys(ranks).filter((id) => ranks[id] === top).map((id) => { const [bx, by] = id.split(',').map(Number) as [number, number]; return c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE); }) : H ? [Rh] : [];
+      const home = homeRealm(c);
+      const realms = top === 0 && home ? [home] : top > 0 ? Object.keys(ranks).filter((id) => ranks[id] === top).map((id) => { const [bx, by] = id.split(',').map(Number) as [number, number]; return c.world.society.realmOf(bx * REALM_SIZE, by * REALM_SIZE); }) : H ? [Rh] : [];
       let best: { aim: CourtAim; why: string; d: number } | null = null;
       const distTo = (p: { x: number; y: number }) => Math.abs(p.x - x) + Math.abs(p.y - y);
       for (const R of realms) {
         const HR = R.v >= 5 ? honourOf(c, R) : undefined;
-        if (!HR || R.id !== Rh.id && top === 0) continue;
+        if (!HR || R.id !== Rh.id && top === 0 && R.id !== home?.id) continue;
         // version 49: a court given up is sought again from a good deal nearer than where it was given up
         const far = c.version >= COURT_GAIN_V ? (c.player as Courting).courtFar?.[R.id] : undefined;
         if (tried[R.id] !== undefined && t - tried[R.id]! < COURT_RETRY && !(far !== undefined && distTo(courtSpot(c, R)) < far * COURT_NEARER)) continue;

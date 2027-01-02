@@ -51,7 +51,7 @@ import { actNow, ACTS, homeTonight, pieceHooks, pieceWords, standingFor } from '
 import { DECKS, deckOf, WANT_PAY, type Deck, type DOpt, type Eff } from './decks.js';
 import { encounterHooks, resumeTravel } from './transport.js';
 import { combatSystem } from './combat.js';
-import { arcChance, arcMod, arcResult, arcThing, ARC_V, castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGES } from './cast.js';
+import { arcChance, arcMod, arcResult, arcThing, arcVariant, noteCrisis, ARC_MORE_V, ARC_V, castTown, helpCast, waitingHooks, wantKind, wantRound, wantStage, STAGES } from './cast.js';
 import { waitHooks } from './circuit.js';
 import { sellFactorHooks } from './town.js';
 import { isDrink } from './survival.js';
@@ -437,16 +437,18 @@ function deckLines(c: GameContext, id: string, I: Inst): Line[] {
   let words = D.beats[I.beat]!;
   if (c.version >= ARC_V && (D.id.startsWith('arc.') || D.role === 'holding' || D.role === 'expedition')) {
     const worth = worthIn(c, playerAccount(c.player.id), localCurrency(c));
-    words = words.filter((o) => !(o.eff.coin && o.eff.coin < 0 && worth < -o.eff.coin) && !(o.w === 'fetch' && !I.other));
+    words = words.filter((o) => !(o.eff.coin && o.eff.coin < 0 && worth < -o.eff.coin) && !((o.w === 'fetch' || c.version >= ARC_MORE_V && o.eff.other !== undefined) && !I.other));
     const dear = (o: DOpt) => !!o.eff.coin && o.eff.coin < 0 && worth < -o.eff.coin * 4;
     words = [...words.filter((o) => !dear(o)), ...words.filter(dear)];
   }
+  // (the content round, step 3: never a scene left with nothing to answer)
+  if (c.version >= ARC_MORE_V && !words.length) { const free = D.beats[I.beat]!.filter((o) => !(o.eff.coin && o.eff.coin < 0)); words = free.length ? free : D.beats[I.beat]!; }
   const opts = [...real, ...(ways ? wantOrder(c, D.beats.a!.map((o) => o.w)) : drawn(c, id + ':' + I.beat, words.map((o) => 'choose ' + o.w)))];
   if (ways) f.price = money(WANT_PAY, localCurrency(c));
   const askId = 'deck.' + D.id + '.' + I.beat + '.ask' + (ways ? '.ways' : '');
   // (the core loop: where some answers are left out, the ask names only those offered, in the order offered)
   const clauses = words.map((o) => 'deck.' + D.id + '.' + I.beat + '.opt.' + o.w);
-  const built = words !== D.beats[I.beat] && clauses.length && clauses.every((k) => has(c, k))
+  const built = (words !== D.beats[I.beat] || c.version >= ARC_MORE_V && /^arc\.(?:turn|crisis)\.v/.test(D.id)) && clauses.length && clauses.every((k) => has(c, k))
     ? (has(c, askId + '.lead') ? phrase(c, askId + '.lead', f) + ' ' : '') + 'You could ' + orList(clauses.map((k) => fill(options(c, k)![0]!, f))) + '.' : '';
   const ask = built || phrase(c, has(c, askId) ? askId : D.role === 'climax' ? 'deck.climax.ask' : D.role === 'piece' ? 'deck.piece.' + D.d + '.ask' : D.role === 'setback' ? 'deck.setback.ask' : 'deck.costly.ask', { ...f, cmd: real[0] ?? '' });
   return [{ t: 'text', s: setup }, { t: 'suggest', s: ask, opts }];
@@ -681,7 +683,13 @@ function siteHere(c: GameContext): { id: string; actor: string } | null {
 /** The kind of errand a visit's deck is, for variety: the next stage of someone's want, or the deck itself. */
 const kindOf = (D: Deck) => (D.id === 'beat.any.want' ? 'want' : D.id);
 /** The core loop, item 2: the deck of someone's want at a stage (its turning point at the middle, its crisis at the last). */
-const wantDeck = (c: GameContext, n: number) => deckOf(c.version >= ARC_V && n === 1 ? 'arc.turn' : c.version >= ARC_V && n === 2 ? 'arc.crisis' : 'beat.any.want')!;
+const wantDeck = (c: GameContext, n: number, who?: string) => {
+  const base = c.version >= ARC_V && n === 1 ? 'arc.turn' : c.version >= ARC_V && n === 2 ? 'arc.crisis' : 'beat.any.want';
+  // (the content round, step 3: one of ten turning points and ten crises, drawn for this want)
+  const C = who && c.version >= ARC_MORE_V ? circuitOf(c) : null;
+  const v = C && who && base !== 'beat.any.want' ? arcVariant(c, who, wantRound(c, who), n, !!arcOther(c, C, who)) : '';
+  return deckOf(base + v) ?? deckOf(base)!;
+};
 /** A want's crisis comes a while after its turning point (ARC_GAP turns), so the two are not played back to back. */
 export const ARC_GAP = 12;
 function wantReady(c: GameContext, who: string, n: number): boolean {
@@ -741,14 +749,14 @@ function visitorFor(c: GameContext, C: Circuit, collectOnly = false): { id: stri
     const n = wantStage(c, who), k = 'want:' + who + ':' + wantRound(c, who) + ':' + n;
     // (variety: once the last visits were all wants, someone's beat or errand comes before their want's next stage)
     const wantFirst = !ranOut(c, 'want');
-    if (wantFirst && n < STAGES && !s.inst?.[k] && wantReady(c, who, n)) return { id: k, D: wantDeck(c, n), who, town: wt, act: String(n) };
+    if (wantFirst && n < STAGES && !s.inst?.[k] && wantReady(c, who, n)) return { id: k, D: wantDeck(c, n, who), who, town: wt, act: String(n) };
     const b = decksFor(c, 'beat').find((D) => D.id !== 'beat.any.favour' && !used(D, who) && !playedOut(c, D, town.id) && !ranOut(c, kindOf(D)));
     if (b) return { id: b.id + ':' + who, D: b, who, town: wt };
     const a = actorAt(c, who)!;
     const vs = decksFor(c, 'visit').filter((D) => D.id !== 'visit.collect' && D.id !== 'visit.court' && !s.inst?.[D.id + ':' + who + ':' + d] && (D.id === 'visit.ask' ? !!offeredNeed(c, a) : !playedOut(c, D, town.id)));
     const v = vs.find((D) => D.id === 'visit.ask' && !ranOut(c, D.id)) ?? vs.filter((D) => !ranOut(c, kindOf(D)))[pickOf(c, 'vdeck', who + d, Math.max(1, vs.filter((D) => !ranOut(c, kindOf(D))).length))] ?? vs[0];
     if (v) return { id: v.id + ':' + who + ':' + d, D: v, who, town: wt };
-    if (!wantFirst && n < STAGES && !s.inst?.[k] && wantReady(c, who, n)) return { id: k, D: wantDeck(c, n), who, town: wt, act: String(n) };
+    if (!wantFirst && n < STAGES && !s.inst?.[k] && wantReady(c, who, n)) return { id: k, D: wantDeck(c, n, who), who, town: wt, act: String(n) };
     return null;
   };
   // (variety: an errand of the kind the last visits all brought comes only when nobody here brings another kind)
@@ -821,7 +829,10 @@ function comingTick(c: GameContext): Line[] {
     // they have come, and find the player where they are in the town
     if (k.room !== c.key()) c.record({ op: 'set', id: k.room, prop: 'guest', value: null });
     c.record({ op: 'set', id: c.key(), prop: 'guest', value: { id: k.who, from: Math.min(now, k.at) - 1, until: Math.max(k.until, now + realMsFor(STAY_MIN)) } });
-    const D = deckOf(k.deck)!, I = begin(c, k.id, D, k.who, k.town, k.act);
+    const D = deckOf(k.deck)!, C0 = c.version >= ARC_MORE_V && D.id.startsWith('arc.') ? circuitOf(c) : null;
+    // (the content round, step 3: a visitor's turning point or crisis that brings in a neighbour has them named, as at the door)
+    if (C0 && D.id.startsWith('arc.crisis.')) noteCrisis(c, k.who, wantRound(c, k.who), D.id.slice('arc.crisis'.length));
+    const I = begin(c, k.id, D, k.who, k.town, k.act, C0 ? arcOther(c, C0, k.who) : undefined);
     I.visit = true; I.trip = k.m; I.at = c.key();
     if (k.job) I.job = k.job;
     s.visitAt = c.player.turn ?? 0;
@@ -1027,7 +1038,8 @@ function started(c: GameContext, p: Pending): string | null {
   if (id.startsWith('visit:')) {
     const v = visitorFor(c, C);
     if (!v || 'visit:' + v.id !== id) return null;
-    const I = begin(c, v.id, v.D, v.who, v.town, v.act, v.D.id === 'arc.turn' ? arcOther(c, C, v.who) : undefined);
+    if (v.D.id.startsWith('arc.crisis.')) noteCrisis(c, v.who, wantRound(c, v.who), v.D.id.slice('arc.crisis'.length));
+    const I = begin(c, v.id, v.D, v.who, v.town, v.act, v.D.id === 'arc.turn' || c.version >= ARC_MORE_V && v.D.id.startsWith('arc.') ? arcOther(c, C, v.who) : undefined);
     I.visit = true;
     if (v.job) I.job = v.job;
     s.visitAt = c.player.turn ?? 0;
@@ -1044,7 +1056,11 @@ function started(c: GameContext, p: Pending): string | null {
     for (const h of placeScenes) { const ps = h(c); const D = ps && 'place:' + ps.id === id ? deckOf(ps.deck) : undefined; if (ps && D) { begin(c, id, D, ps.who, ps.town, ps.act); return id; } }
     return null;
   }
-  if (id.startsWith('want:')) { const n = id.split(':').pop()!; begin(c, id, wantDeck(c, Number(n)), p.who, castTown(c, C, p.who)?.id ?? '', n, c.version >= ARC_V && n === '1' ? arcOther(c, C, p.who) : undefined); return id; }
+  if (id.startsWith('want:')) {
+    const n = id.split(':').pop()!, D = wantDeck(c, Number(n), p.who);
+    if (D.id.startsWith('arc.crisis.')) noteCrisis(c, p.who, wantRound(c, p.who), D.id.slice('arc.crisis'.length));
+    begin(c, id, D, p.who, castTown(c, C, p.who)?.id ?? '', n, c.version >= ARC_V && (n === '1' || c.version >= ARC_MORE_V && n === '2') ? arcOther(c, C, p.who) : undefined); return id;
+  }
   if (id.startsWith('rival.lineage:')) { begin(c, id, deckOf('rival.lineage')!, p.who, squareOf(c, ...(roomOf(p.who).split(',').map(Number) as [number, number]))?.id ?? '', undefined); (s.rivalAct ??= {})['rival.lineage'] = p.day; return id; }
   const dk = deckHere(c, C);
   if (!dk || dk.id !== id) return null;

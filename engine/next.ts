@@ -273,11 +273,27 @@ function noteLoop(c: GameContext): void {
     if (t12.length >= TIGHT_STEPS && new Set(t12).size <= 3) c.player.round = [[...new Set(t12)], now];
     else if (wide) c.player.round = [[...new Set(t30)], now];
   }
+  // (the content round: two journeys taken in turn, with a scene or two between them, went between a town and an empty lair
+  // at night four times running; journeys are counted apart from whatever is done between them)
+  if (c.version >= TRIP_LOOP_V) {
+    const last = (c.player.recent ?? []).slice(-1)[0] ?? '', tl = ((c.player as { trips?: [string, number][] }).trips ??= []), now = c.player.turn ?? 0;
+    if (/^travel to /.test(last) && tl[tl.length - 1]?.[1] !== now) { tl.push([last, now]); if (tl.length > 4) tl.shift(); }
+    const ts = tl.map((x) => x[0]);
+    if (tl.length === 4 && now - tl[0]![1] <= TRIP_LOOP_TURNS && two(ts)) {
+      const f = (c.player.failed ??= []);
+      for (const cmd of new Set(ts)) for (let i = 0; i < FAILS; i++) f.push([cmd, now]);
+      while (f.length > 40) f.shift();
+      tl.length = 0;
+    }
+  }
   if (!two(trail) || !two(cmds)) return;
   const f = (c.player.failed ??= []), now = c.player.turn ?? 0;
   for (const cmd of new Set(cmds)) for (let i = 0; i < FAILS; i++) f.push([cmd, now]);
   while (f.length > 40) f.shift();
 }
+/** The content round (generator v51): four journeys within `TRIP_LOOP_TURNS` turns that went between two places in turn
+ * set both aside for the day, whatever was done between them. */
+export const TRIP_LOOP_V = 51, TRIP_LOOP_TURNS = 24;
 /** Version 48: a tight round (`TIGHT_STEPS` steps among three rooms or fewer) is broken: for `TIGHT_TURNS` no step from
  * one of its rooms into another is offered. */
 export const TIGHT_V = 48, TIGHT_STEPS = 12, TIGHT_TURNS = 30, WIDE_ROOMS = 15, WIDE_TURNS = 40;
@@ -1415,6 +1431,8 @@ export function wander(c: GameContext): Offer | null {
   return { cmd, say: ph ? fill(ph, { dir: named[d]!, cmd }) : undefined };
 }
 
+/** The content round's first check (generator v51): the way to stairs keeps out of rooms left out as unsafe. */
+export const HELD_WAY_V = 51;
 /** The first step, over rooms already seen on this level, toward the nearest way down (or up) (version 33). */
 function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
   const [x0, y0, z] = c.pos(), start = x0 + ',' + y0;
@@ -1429,6 +1447,10 @@ function stairsWay(c: GameContext, v: 'u' | 'd' = 'd'): string | null {
       if (k === start && shutHere(c, d)) continue;
       const tk = t[0] + ',' + t[1];
       if (first.has(tk)) continue;
+      // (the content round's first check: never a way through a room you would be turned from. The way up from a sea cave
+      // led through a room with something that would likely win; the room before it took another way, and press on went
+      // between the two rooms that pointed to it for 410 turns)
+      if (c.version >= HELD_WAY_V && (c.calendar.hazardAt(...t) || unsafe(c, t as [number, number, number]))) continue;
       first.set(tk, k === start ? d : first.get(k)!);
       queue.push([t[0], t[1]]);
     }

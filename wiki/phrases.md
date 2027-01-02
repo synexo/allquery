@@ -2,7 +2,7 @@
 
 # Phrases
 
-Kind `phrases`: 2227 entries. [All kinds](README.md).
+Kind `phrases`: 2916 entries. [All kinds](README.md).
 
 ## Packs
 
@@ -12,6 +12,7 @@ Kind `phrases`: 2227 entries. [All kinds](README.md).
 | `packs/text/aim-v26.json` | v26 | 9 | Version 26: sizing up a creature ({it} is the creature, 'The deer'), from the same duel arithmetic a fight uses, and the first step toward someone a person points you to ({dir}, {who}), shown again in each place on the way ({where}), and the way to a trouble you took on ({for}) or, once what you found follows you, to their home. |
 | `packs/text/aims-v48.json` | v48 | 1 | Version 48 (\#251): after a journey stopped for something on the way and it was seen to, the journey goes on ({place}: where it was headed; {cmd}: the travel). |
 | `packs/text/arcs-v51.json` | v51 | 91 | Version 51, the core loop, item 2: people with storylines (a want's turning point, its crisis, and an ending that can fail). |
+| `packs/text/arcs2-v51.json` | v51 | 689 | The content round, step 3: nine more turning points and nine more crises for the cast's wants, each with its own answers, and setups and endings for every kind of want. |
 | `packs/text/art-v44.json` | v44 | 6 | Version 44 (\#109): works of art. {form} is a form of art, {things} what it could be made with, {level} and {need} the maker's craft and what a masterwork asks, {name} a masterwork's name, {by} its maker. |
 | `packs/text/aside-v47.json` | v47 | 1 | Version 47 (\#208): a step that turns aside from where a place lies says so ({dir}: the way the step goes). |
 | `packs/text/asks-v46.json` | v46 | 32 | Version 46 (round 24, issue 187): more wordings for each need, drawn by the asker so two people don't ask in the same words ({who}, {target}, {place}, {item}, {creature}, {where} as in the need's own ask), and lead-ins that name the asker's trade or town. |
@@ -298,7 +299,385 @@ Kind `phrases`: 2227 entries. [All kinds](README.md).
 | [arc.crisis.roof](phrases.md#arc-crisis-roof) |  | v51 |
 | [arc.crisis.school](phrases.md#arc-crisis-school) |  | v51 |
 | [arc.crisis.shop](phrases.md#arc-crisis-shop) |  | v51 |
+| [arc.crisis.v10.boat](phrases.md#arc-crisis-v10-boat) |  | v51 |
+| [arc.crisis.v10.bounds](phrases.md#arc-crisis-v10-bounds) |  | v51 |
+| [arc.crisis.v10.debt](phrases.md#arc-crisis-v10-debt) |  | v51 |
+| [arc.crisis.v10.feast](phrases.md#arc-crisis-v10-feast) |  | v51 |
+| [arc.crisis.v10.forge](phrases.md#arc-crisis-v10-forge) |  | v51 |
+| [arc.crisis.v10.healer](phrases.md#arc-crisis-v10-healer) |  | v51 |
+| [arc.crisis.v10.herd](phrases.md#arc-crisis-v10-herd) |  | v51 |
+| [arc.crisis.v10.match](phrases.md#arc-crisis-v10-match) |  | v51 |
+| [arc.crisis.v10.mill](phrases.md#arc-crisis-v10-mill) |  | v51 |
+| [arc.crisis.v10.orchard](phrases.md#arc-crisis-v10-orchard) |  | v51 |
+| [arc.crisis.v10.roof](phrases.md#arc-crisis-v10-roof) |  | v51 |
+| [arc.crisis.v10.school](phrases.md#arc-crisis-v10-school) |  | v51 |
+| [arc.crisis.v10.shop](phrases.md#arc-crisis-v10-shop) |  | v51 |
+| [arc.crisis.v10.well](phrases.md#arc-crisis-v10-well) |  | v51 |
+| [arc.crisis.v2.boat](phrases.md#arc-crisis-v2-boat) |  | v51 |
+| [arc.crisis.v2.bounds](phrases.md#arc-crisis-v2-bounds) |  | v51 |
+| [arc.crisis.v2.debt](phrases.md#arc-crisis-v2-debt) |  | v51 |
+| [arc.crisis.v2.feast](phrases.md#arc-crisis-v2-feast) |  | v51 |
+| [arc.crisis.v2.forge](phrases.md#arc-crisis-v2-forge) |  | v51 |
+| [arc.crisis.v2.healer](phrases.md#arc-crisis-v2-healer) |  | v51 |
+| [arc.crisis.v2.herd](phrases.md#arc-crisis-v2-herd) |  | v51 |
+| [arc.crisis.v2.match](phrases.md#arc-crisis-v2-match) |  | v51 |
+| [arc.crisis.v2.mill](phrases.md#arc-crisis-v2-mill) |  | v51 |
+| [arc.crisis.v2.orchard](phrases.md#arc-crisis-v2-orchard) |  | v51 |
+| [arc.crisis.v2.roof](phrases.md#arc-crisis-v2-roof) |  | v51 |
+| [arc.crisis.v2.school](phrases.md#arc-crisis-v2-school) |  | v51 |
+| [arc.crisis.v2.shop](phrases.md#arc-crisis-v2-shop) |  | v51 |
+| [arc.crisis.v2.well](phrases.md#arc-crisis-v2-well) |  | v51 |
+| [arc.crisis.v3.boat](phrases.md#arc-crisis-v3-boat) |  | v51 |
+| [arc.crisis.v3.bounds](phrases.md#arc-crisis-v3-bounds) |  | v51 |
+| [arc.crisis.v3.debt](phrases.md#arc-crisis-v3-debt) |  | v51 |
+| [arc.crisis.v3.feast](phrases.md#arc-crisis-v3-feast) |  | v51 |
+| [arc.crisis.v3.forge](phrases.md#arc-crisis-v3-forge) |  | v51 |
+| [arc.crisis.v3.healer](phrases.md#arc-crisis-v3-healer) |  | v51 |
+| [arc.crisis.v3.herd](phrases.md#arc-crisis-v3-herd) |  | v51 |
+| [arc.crisis.v3.match](phrases.md#arc-crisis-v3-match) |  | v51 |
+| [arc.crisis.v3.mill](phrases.md#arc-crisis-v3-mill) |  | v51 |
+| [arc.crisis.v3.orchard](phrases.md#arc-crisis-v3-orchard) |  | v51 |
+| [arc.crisis.v3.roof](phrases.md#arc-crisis-v3-roof) |  | v51 |
+| [arc.crisis.v3.school](phrases.md#arc-crisis-v3-school) |  | v51 |
+| [arc.crisis.v3.shop](phrases.md#arc-crisis-v3-shop) |  | v51 |
+| [arc.crisis.v3.well](phrases.md#arc-crisis-v3-well) |  | v51 |
+| [arc.crisis.v4.boat](phrases.md#arc-crisis-v4-boat) |  | v51 |
+| [arc.crisis.v4.bounds](phrases.md#arc-crisis-v4-bounds) |  | v51 |
+| [arc.crisis.v4.debt](phrases.md#arc-crisis-v4-debt) |  | v51 |
+| [arc.crisis.v4.feast](phrases.md#arc-crisis-v4-feast) |  | v51 |
+| [arc.crisis.v4.forge](phrases.md#arc-crisis-v4-forge) |  | v51 |
+| [arc.crisis.v4.healer](phrases.md#arc-crisis-v4-healer) |  | v51 |
+| [arc.crisis.v4.herd](phrases.md#arc-crisis-v4-herd) |  | v51 |
+| [arc.crisis.v4.match](phrases.md#arc-crisis-v4-match) |  | v51 |
+| [arc.crisis.v4.mill](phrases.md#arc-crisis-v4-mill) |  | v51 |
+| [arc.crisis.v4.orchard](phrases.md#arc-crisis-v4-orchard) |  | v51 |
+| [arc.crisis.v4.roof](phrases.md#arc-crisis-v4-roof) |  | v51 |
+| [arc.crisis.v4.school](phrases.md#arc-crisis-v4-school) |  | v51 |
+| [arc.crisis.v4.shop](phrases.md#arc-crisis-v4-shop) |  | v51 |
+| [arc.crisis.v4.well](phrases.md#arc-crisis-v4-well) |  | v51 |
+| [arc.crisis.v5.boat](phrases.md#arc-crisis-v5-boat) |  | v51 |
+| [arc.crisis.v5.bounds](phrases.md#arc-crisis-v5-bounds) |  | v51 |
+| [arc.crisis.v5.debt](phrases.md#arc-crisis-v5-debt) |  | v51 |
+| [arc.crisis.v5.feast](phrases.md#arc-crisis-v5-feast) |  | v51 |
+| [arc.crisis.v5.forge](phrases.md#arc-crisis-v5-forge) |  | v51 |
+| [arc.crisis.v5.healer](phrases.md#arc-crisis-v5-healer) |  | v51 |
+| [arc.crisis.v5.herd](phrases.md#arc-crisis-v5-herd) |  | v51 |
+| [arc.crisis.v5.match](phrases.md#arc-crisis-v5-match) |  | v51 |
+| [arc.crisis.v5.mill](phrases.md#arc-crisis-v5-mill) |  | v51 |
+| [arc.crisis.v5.orchard](phrases.md#arc-crisis-v5-orchard) |  | v51 |
+| [arc.crisis.v5.roof](phrases.md#arc-crisis-v5-roof) |  | v51 |
+| [arc.crisis.v5.school](phrases.md#arc-crisis-v5-school) |  | v51 |
+| [arc.crisis.v5.shop](phrases.md#arc-crisis-v5-shop) |  | v51 |
+| [arc.crisis.v5.well](phrases.md#arc-crisis-v5-well) |  | v51 |
+| [arc.crisis.v6.boat](phrases.md#arc-crisis-v6-boat) |  | v51 |
+| [arc.crisis.v6.bounds](phrases.md#arc-crisis-v6-bounds) |  | v51 |
+| [arc.crisis.v6.debt](phrases.md#arc-crisis-v6-debt) |  | v51 |
+| [arc.crisis.v6.feast](phrases.md#arc-crisis-v6-feast) |  | v51 |
+| [arc.crisis.v6.forge](phrases.md#arc-crisis-v6-forge) |  | v51 |
+| [arc.crisis.v6.healer](phrases.md#arc-crisis-v6-healer) |  | v51 |
+| [arc.crisis.v6.herd](phrases.md#arc-crisis-v6-herd) |  | v51 |
+| [arc.crisis.v6.match](phrases.md#arc-crisis-v6-match) |  | v51 |
+| [arc.crisis.v6.mill](phrases.md#arc-crisis-v6-mill) |  | v51 |
+| [arc.crisis.v6.orchard](phrases.md#arc-crisis-v6-orchard) |  | v51 |
+| [arc.crisis.v6.roof](phrases.md#arc-crisis-v6-roof) |  | v51 |
+| [arc.crisis.v6.school](phrases.md#arc-crisis-v6-school) |  | v51 |
+| [arc.crisis.v6.shop](phrases.md#arc-crisis-v6-shop) |  | v51 |
+| [arc.crisis.v6.well](phrases.md#arc-crisis-v6-well) |  | v51 |
+| [arc.crisis.v7.boat](phrases.md#arc-crisis-v7-boat) |  | v51 |
+| [arc.crisis.v7.bounds](phrases.md#arc-crisis-v7-bounds) |  | v51 |
+| [arc.crisis.v7.debt](phrases.md#arc-crisis-v7-debt) |  | v51 |
+| [arc.crisis.v7.feast](phrases.md#arc-crisis-v7-feast) |  | v51 |
+| [arc.crisis.v7.forge](phrases.md#arc-crisis-v7-forge) |  | v51 |
+| [arc.crisis.v7.healer](phrases.md#arc-crisis-v7-healer) |  | v51 |
+| [arc.crisis.v7.herd](phrases.md#arc-crisis-v7-herd) |  | v51 |
+| [arc.crisis.v7.match](phrases.md#arc-crisis-v7-match) |  | v51 |
+| [arc.crisis.v7.mill](phrases.md#arc-crisis-v7-mill) |  | v51 |
+| [arc.crisis.v7.orchard](phrases.md#arc-crisis-v7-orchard) |  | v51 |
+| [arc.crisis.v7.roof](phrases.md#arc-crisis-v7-roof) |  | v51 |
+| [arc.crisis.v7.school](phrases.md#arc-crisis-v7-school) |  | v51 |
+| [arc.crisis.v7.shop](phrases.md#arc-crisis-v7-shop) |  | v51 |
+| [arc.crisis.v7.well](phrases.md#arc-crisis-v7-well) |  | v51 |
+| [arc.crisis.v8.boat](phrases.md#arc-crisis-v8-boat) |  | v51 |
+| [arc.crisis.v8.bounds](phrases.md#arc-crisis-v8-bounds) |  | v51 |
+| [arc.crisis.v8.debt](phrases.md#arc-crisis-v8-debt) |  | v51 |
+| [arc.crisis.v8.feast](phrases.md#arc-crisis-v8-feast) |  | v51 |
+| [arc.crisis.v8.forge](phrases.md#arc-crisis-v8-forge) |  | v51 |
+| [arc.crisis.v8.healer](phrases.md#arc-crisis-v8-healer) |  | v51 |
+| [arc.crisis.v8.herd](phrases.md#arc-crisis-v8-herd) |  | v51 |
+| [arc.crisis.v8.match](phrases.md#arc-crisis-v8-match) |  | v51 |
+| [arc.crisis.v8.mill](phrases.md#arc-crisis-v8-mill) |  | v51 |
+| [arc.crisis.v8.orchard](phrases.md#arc-crisis-v8-orchard) |  | v51 |
+| [arc.crisis.v8.roof](phrases.md#arc-crisis-v8-roof) |  | v51 |
+| [arc.crisis.v8.school](phrases.md#arc-crisis-v8-school) |  | v51 |
+| [arc.crisis.v8.shop](phrases.md#arc-crisis-v8-shop) |  | v51 |
+| [arc.crisis.v8.well](phrases.md#arc-crisis-v8-well) |  | v51 |
+| [arc.crisis.v9.boat](phrases.md#arc-crisis-v9-boat) |  | v51 |
+| [arc.crisis.v9.bounds](phrases.md#arc-crisis-v9-bounds) |  | v51 |
+| [arc.crisis.v9.debt](phrases.md#arc-crisis-v9-debt) |  | v51 |
+| [arc.crisis.v9.feast](phrases.md#arc-crisis-v9-feast) |  | v51 |
+| [arc.crisis.v9.forge](phrases.md#arc-crisis-v9-forge) |  | v51 |
+| [arc.crisis.v9.healer](phrases.md#arc-crisis-v9-healer) |  | v51 |
+| [arc.crisis.v9.herd](phrases.md#arc-crisis-v9-herd) |  | v51 |
+| [arc.crisis.v9.match](phrases.md#arc-crisis-v9-match) |  | v51 |
+| [arc.crisis.v9.mill](phrases.md#arc-crisis-v9-mill) |  | v51 |
+| [arc.crisis.v9.orchard](phrases.md#arc-crisis-v9-orchard) |  | v51 |
+| [arc.crisis.v9.roof](phrases.md#arc-crisis-v9-roof) |  | v51 |
+| [arc.crisis.v9.school](phrases.md#arc-crisis-v9-school) |  | v51 |
+| [arc.crisis.v9.shop](phrases.md#arc-crisis-v9-shop) |  | v51 |
+| [arc.crisis.v9.well](phrases.md#arc-crisis-v9-well) |  | v51 |
 | [arc.crisis.well](phrases.md#arc-crisis-well) |  | v51 |
+| [arc.end.lost.v10.boat](phrases.md#arc-end-lost-v10-boat) |  | v51 |
+| [arc.end.lost.v10.bounds](phrases.md#arc-end-lost-v10-bounds) |  | v51 |
+| [arc.end.lost.v10.debt](phrases.md#arc-end-lost-v10-debt) |  | v51 |
+| [arc.end.lost.v10.feast](phrases.md#arc-end-lost-v10-feast) |  | v51 |
+| [arc.end.lost.v10.forge](phrases.md#arc-end-lost-v10-forge) |  | v51 |
+| [arc.end.lost.v10.healer](phrases.md#arc-end-lost-v10-healer) |  | v51 |
+| [arc.end.lost.v10.herd](phrases.md#arc-end-lost-v10-herd) |  | v51 |
+| [arc.end.lost.v10.match](phrases.md#arc-end-lost-v10-match) |  | v51 |
+| [arc.end.lost.v10.mill](phrases.md#arc-end-lost-v10-mill) |  | v51 |
+| [arc.end.lost.v10.orchard](phrases.md#arc-end-lost-v10-orchard) |  | v51 |
+| [arc.end.lost.v10.roof](phrases.md#arc-end-lost-v10-roof) |  | v51 |
+| [arc.end.lost.v10.school](phrases.md#arc-end-lost-v10-school) |  | v51 |
+| [arc.end.lost.v10.shop](phrases.md#arc-end-lost-v10-shop) |  | v51 |
+| [arc.end.lost.v10.well](phrases.md#arc-end-lost-v10-well) |  | v51 |
+| [arc.end.lost.v2.boat](phrases.md#arc-end-lost-v2-boat) |  | v51 |
+| [arc.end.lost.v2.bounds](phrases.md#arc-end-lost-v2-bounds) |  | v51 |
+| [arc.end.lost.v2.debt](phrases.md#arc-end-lost-v2-debt) |  | v51 |
+| [arc.end.lost.v2.feast](phrases.md#arc-end-lost-v2-feast) |  | v51 |
+| [arc.end.lost.v2.forge](phrases.md#arc-end-lost-v2-forge) |  | v51 |
+| [arc.end.lost.v2.healer](phrases.md#arc-end-lost-v2-healer) |  | v51 |
+| [arc.end.lost.v2.herd](phrases.md#arc-end-lost-v2-herd) |  | v51 |
+| [arc.end.lost.v2.match](phrases.md#arc-end-lost-v2-match) |  | v51 |
+| [arc.end.lost.v2.mill](phrases.md#arc-end-lost-v2-mill) |  | v51 |
+| [arc.end.lost.v2.orchard](phrases.md#arc-end-lost-v2-orchard) |  | v51 |
+| [arc.end.lost.v2.roof](phrases.md#arc-end-lost-v2-roof) |  | v51 |
+| [arc.end.lost.v2.school](phrases.md#arc-end-lost-v2-school) |  | v51 |
+| [arc.end.lost.v2.shop](phrases.md#arc-end-lost-v2-shop) |  | v51 |
+| [arc.end.lost.v2.well](phrases.md#arc-end-lost-v2-well) |  | v51 |
+| [arc.end.lost.v3.boat](phrases.md#arc-end-lost-v3-boat) |  | v51 |
+| [arc.end.lost.v3.bounds](phrases.md#arc-end-lost-v3-bounds) |  | v51 |
+| [arc.end.lost.v3.debt](phrases.md#arc-end-lost-v3-debt) |  | v51 |
+| [arc.end.lost.v3.feast](phrases.md#arc-end-lost-v3-feast) |  | v51 |
+| [arc.end.lost.v3.forge](phrases.md#arc-end-lost-v3-forge) |  | v51 |
+| [arc.end.lost.v3.healer](phrases.md#arc-end-lost-v3-healer) |  | v51 |
+| [arc.end.lost.v3.herd](phrases.md#arc-end-lost-v3-herd) |  | v51 |
+| [arc.end.lost.v3.match](phrases.md#arc-end-lost-v3-match) |  | v51 |
+| [arc.end.lost.v3.mill](phrases.md#arc-end-lost-v3-mill) |  | v51 |
+| [arc.end.lost.v3.orchard](phrases.md#arc-end-lost-v3-orchard) |  | v51 |
+| [arc.end.lost.v3.roof](phrases.md#arc-end-lost-v3-roof) |  | v51 |
+| [arc.end.lost.v3.school](phrases.md#arc-end-lost-v3-school) |  | v51 |
+| [arc.end.lost.v3.shop](phrases.md#arc-end-lost-v3-shop) |  | v51 |
+| [arc.end.lost.v3.well](phrases.md#arc-end-lost-v3-well) |  | v51 |
+| [arc.end.lost.v4.boat](phrases.md#arc-end-lost-v4-boat) |  | v51 |
+| [arc.end.lost.v4.bounds](phrases.md#arc-end-lost-v4-bounds) |  | v51 |
+| [arc.end.lost.v4.debt](phrases.md#arc-end-lost-v4-debt) |  | v51 |
+| [arc.end.lost.v4.feast](phrases.md#arc-end-lost-v4-feast) |  | v51 |
+| [arc.end.lost.v4.forge](phrases.md#arc-end-lost-v4-forge) |  | v51 |
+| [arc.end.lost.v4.healer](phrases.md#arc-end-lost-v4-healer) |  | v51 |
+| [arc.end.lost.v4.herd](phrases.md#arc-end-lost-v4-herd) |  | v51 |
+| [arc.end.lost.v4.match](phrases.md#arc-end-lost-v4-match) |  | v51 |
+| [arc.end.lost.v4.mill](phrases.md#arc-end-lost-v4-mill) |  | v51 |
+| [arc.end.lost.v4.orchard](phrases.md#arc-end-lost-v4-orchard) |  | v51 |
+| [arc.end.lost.v4.roof](phrases.md#arc-end-lost-v4-roof) |  | v51 |
+| [arc.end.lost.v4.school](phrases.md#arc-end-lost-v4-school) |  | v51 |
+| [arc.end.lost.v4.shop](phrases.md#arc-end-lost-v4-shop) |  | v51 |
+| [arc.end.lost.v4.well](phrases.md#arc-end-lost-v4-well) |  | v51 |
+| [arc.end.lost.v5.boat](phrases.md#arc-end-lost-v5-boat) |  | v51 |
+| [arc.end.lost.v5.bounds](phrases.md#arc-end-lost-v5-bounds) |  | v51 |
+| [arc.end.lost.v5.debt](phrases.md#arc-end-lost-v5-debt) |  | v51 |
+| [arc.end.lost.v5.feast](phrases.md#arc-end-lost-v5-feast) |  | v51 |
+| [arc.end.lost.v5.forge](phrases.md#arc-end-lost-v5-forge) |  | v51 |
+| [arc.end.lost.v5.healer](phrases.md#arc-end-lost-v5-healer) |  | v51 |
+| [arc.end.lost.v5.herd](phrases.md#arc-end-lost-v5-herd) |  | v51 |
+| [arc.end.lost.v5.match](phrases.md#arc-end-lost-v5-match) |  | v51 |
+| [arc.end.lost.v5.mill](phrases.md#arc-end-lost-v5-mill) |  | v51 |
+| [arc.end.lost.v5.orchard](phrases.md#arc-end-lost-v5-orchard) |  | v51 |
+| [arc.end.lost.v5.roof](phrases.md#arc-end-lost-v5-roof) |  | v51 |
+| [arc.end.lost.v5.school](phrases.md#arc-end-lost-v5-school) |  | v51 |
+| [arc.end.lost.v5.shop](phrases.md#arc-end-lost-v5-shop) |  | v51 |
+| [arc.end.lost.v5.well](phrases.md#arc-end-lost-v5-well) |  | v51 |
+| [arc.end.lost.v6.boat](phrases.md#arc-end-lost-v6-boat) |  | v51 |
+| [arc.end.lost.v6.bounds](phrases.md#arc-end-lost-v6-bounds) |  | v51 |
+| [arc.end.lost.v6.debt](phrases.md#arc-end-lost-v6-debt) |  | v51 |
+| [arc.end.lost.v6.feast](phrases.md#arc-end-lost-v6-feast) |  | v51 |
+| [arc.end.lost.v6.forge](phrases.md#arc-end-lost-v6-forge) |  | v51 |
+| [arc.end.lost.v6.healer](phrases.md#arc-end-lost-v6-healer) |  | v51 |
+| [arc.end.lost.v6.herd](phrases.md#arc-end-lost-v6-herd) |  | v51 |
+| [arc.end.lost.v6.match](phrases.md#arc-end-lost-v6-match) |  | v51 |
+| [arc.end.lost.v6.mill](phrases.md#arc-end-lost-v6-mill) |  | v51 |
+| [arc.end.lost.v6.orchard](phrases.md#arc-end-lost-v6-orchard) |  | v51 |
+| [arc.end.lost.v6.roof](phrases.md#arc-end-lost-v6-roof) |  | v51 |
+| [arc.end.lost.v6.school](phrases.md#arc-end-lost-v6-school) |  | v51 |
+| [arc.end.lost.v6.shop](phrases.md#arc-end-lost-v6-shop) |  | v51 |
+| [arc.end.lost.v6.well](phrases.md#arc-end-lost-v6-well) |  | v51 |
+| [arc.end.lost.v7.boat](phrases.md#arc-end-lost-v7-boat) |  | v51 |
+| [arc.end.lost.v7.bounds](phrases.md#arc-end-lost-v7-bounds) |  | v51 |
+| [arc.end.lost.v7.debt](phrases.md#arc-end-lost-v7-debt) |  | v51 |
+| [arc.end.lost.v7.feast](phrases.md#arc-end-lost-v7-feast) |  | v51 |
+| [arc.end.lost.v7.forge](phrases.md#arc-end-lost-v7-forge) |  | v51 |
+| [arc.end.lost.v7.healer](phrases.md#arc-end-lost-v7-healer) |  | v51 |
+| [arc.end.lost.v7.herd](phrases.md#arc-end-lost-v7-herd) |  | v51 |
+| [arc.end.lost.v7.match](phrases.md#arc-end-lost-v7-match) |  | v51 |
+| [arc.end.lost.v7.mill](phrases.md#arc-end-lost-v7-mill) |  | v51 |
+| [arc.end.lost.v7.orchard](phrases.md#arc-end-lost-v7-orchard) |  | v51 |
+| [arc.end.lost.v7.roof](phrases.md#arc-end-lost-v7-roof) |  | v51 |
+| [arc.end.lost.v7.school](phrases.md#arc-end-lost-v7-school) |  | v51 |
+| [arc.end.lost.v7.shop](phrases.md#arc-end-lost-v7-shop) |  | v51 |
+| [arc.end.lost.v7.well](phrases.md#arc-end-lost-v7-well) |  | v51 |
+| [arc.end.lost.v8.boat](phrases.md#arc-end-lost-v8-boat) |  | v51 |
+| [arc.end.lost.v8.bounds](phrases.md#arc-end-lost-v8-bounds) |  | v51 |
+| [arc.end.lost.v8.debt](phrases.md#arc-end-lost-v8-debt) |  | v51 |
+| [arc.end.lost.v8.feast](phrases.md#arc-end-lost-v8-feast) |  | v51 |
+| [arc.end.lost.v8.forge](phrases.md#arc-end-lost-v8-forge) |  | v51 |
+| [arc.end.lost.v8.healer](phrases.md#arc-end-lost-v8-healer) |  | v51 |
+| [arc.end.lost.v8.herd](phrases.md#arc-end-lost-v8-herd) |  | v51 |
+| [arc.end.lost.v8.match](phrases.md#arc-end-lost-v8-match) |  | v51 |
+| [arc.end.lost.v8.mill](phrases.md#arc-end-lost-v8-mill) |  | v51 |
+| [arc.end.lost.v8.orchard](phrases.md#arc-end-lost-v8-orchard) |  | v51 |
+| [arc.end.lost.v8.roof](phrases.md#arc-end-lost-v8-roof) |  | v51 |
+| [arc.end.lost.v8.school](phrases.md#arc-end-lost-v8-school) |  | v51 |
+| [arc.end.lost.v8.shop](phrases.md#arc-end-lost-v8-shop) |  | v51 |
+| [arc.end.lost.v8.well](phrases.md#arc-end-lost-v8-well) |  | v51 |
+| [arc.end.lost.v9.boat](phrases.md#arc-end-lost-v9-boat) |  | v51 |
+| [arc.end.lost.v9.bounds](phrases.md#arc-end-lost-v9-bounds) |  | v51 |
+| [arc.end.lost.v9.debt](phrases.md#arc-end-lost-v9-debt) |  | v51 |
+| [arc.end.lost.v9.feast](phrases.md#arc-end-lost-v9-feast) |  | v51 |
+| [arc.end.lost.v9.forge](phrases.md#arc-end-lost-v9-forge) |  | v51 |
+| [arc.end.lost.v9.healer](phrases.md#arc-end-lost-v9-healer) |  | v51 |
+| [arc.end.lost.v9.herd](phrases.md#arc-end-lost-v9-herd) |  | v51 |
+| [arc.end.lost.v9.match](phrases.md#arc-end-lost-v9-match) |  | v51 |
+| [arc.end.lost.v9.mill](phrases.md#arc-end-lost-v9-mill) |  | v51 |
+| [arc.end.lost.v9.orchard](phrases.md#arc-end-lost-v9-orchard) |  | v51 |
+| [arc.end.lost.v9.roof](phrases.md#arc-end-lost-v9-roof) |  | v51 |
+| [arc.end.lost.v9.school](phrases.md#arc-end-lost-v9-school) |  | v51 |
+| [arc.end.lost.v9.shop](phrases.md#arc-end-lost-v9-shop) |  | v51 |
+| [arc.end.lost.v9.well](phrases.md#arc-end-lost-v9-well) |  | v51 |
+| [arc.end.won.v10.boat](phrases.md#arc-end-won-v10-boat) |  | v51 |
+| [arc.end.won.v10.bounds](phrases.md#arc-end-won-v10-bounds) |  | v51 |
+| [arc.end.won.v10.debt](phrases.md#arc-end-won-v10-debt) |  | v51 |
+| [arc.end.won.v10.feast](phrases.md#arc-end-won-v10-feast) |  | v51 |
+| [arc.end.won.v10.forge](phrases.md#arc-end-won-v10-forge) |  | v51 |
+| [arc.end.won.v10.healer](phrases.md#arc-end-won-v10-healer) |  | v51 |
+| [arc.end.won.v10.herd](phrases.md#arc-end-won-v10-herd) |  | v51 |
+| [arc.end.won.v10.match](phrases.md#arc-end-won-v10-match) |  | v51 |
+| [arc.end.won.v10.mill](phrases.md#arc-end-won-v10-mill) |  | v51 |
+| [arc.end.won.v10.orchard](phrases.md#arc-end-won-v10-orchard) |  | v51 |
+| [arc.end.won.v10.roof](phrases.md#arc-end-won-v10-roof) |  | v51 |
+| [arc.end.won.v10.school](phrases.md#arc-end-won-v10-school) |  | v51 |
+| [arc.end.won.v10.shop](phrases.md#arc-end-won-v10-shop) |  | v51 |
+| [arc.end.won.v10.well](phrases.md#arc-end-won-v10-well) |  | v51 |
+| [arc.end.won.v2.boat](phrases.md#arc-end-won-v2-boat) |  | v51 |
+| [arc.end.won.v2.bounds](phrases.md#arc-end-won-v2-bounds) |  | v51 |
+| [arc.end.won.v2.debt](phrases.md#arc-end-won-v2-debt) |  | v51 |
+| [arc.end.won.v2.feast](phrases.md#arc-end-won-v2-feast) |  | v51 |
+| [arc.end.won.v2.forge](phrases.md#arc-end-won-v2-forge) |  | v51 |
+| [arc.end.won.v2.healer](phrases.md#arc-end-won-v2-healer) |  | v51 |
+| [arc.end.won.v2.herd](phrases.md#arc-end-won-v2-herd) |  | v51 |
+| [arc.end.won.v2.match](phrases.md#arc-end-won-v2-match) |  | v51 |
+| [arc.end.won.v2.mill](phrases.md#arc-end-won-v2-mill) |  | v51 |
+| [arc.end.won.v2.orchard](phrases.md#arc-end-won-v2-orchard) |  | v51 |
+| [arc.end.won.v2.roof](phrases.md#arc-end-won-v2-roof) |  | v51 |
+| [arc.end.won.v2.school](phrases.md#arc-end-won-v2-school) |  | v51 |
+| [arc.end.won.v2.shop](phrases.md#arc-end-won-v2-shop) |  | v51 |
+| [arc.end.won.v2.well](phrases.md#arc-end-won-v2-well) |  | v51 |
+| [arc.end.won.v3.boat](phrases.md#arc-end-won-v3-boat) |  | v51 |
+| [arc.end.won.v3.bounds](phrases.md#arc-end-won-v3-bounds) |  | v51 |
+| [arc.end.won.v3.debt](phrases.md#arc-end-won-v3-debt) |  | v51 |
+| [arc.end.won.v3.feast](phrases.md#arc-end-won-v3-feast) |  | v51 |
+| [arc.end.won.v3.forge](phrases.md#arc-end-won-v3-forge) |  | v51 |
+| [arc.end.won.v3.healer](phrases.md#arc-end-won-v3-healer) |  | v51 |
+| [arc.end.won.v3.herd](phrases.md#arc-end-won-v3-herd) |  | v51 |
+| [arc.end.won.v3.match](phrases.md#arc-end-won-v3-match) |  | v51 |
+| [arc.end.won.v3.mill](phrases.md#arc-end-won-v3-mill) |  | v51 |
+| [arc.end.won.v3.orchard](phrases.md#arc-end-won-v3-orchard) |  | v51 |
+| [arc.end.won.v3.roof](phrases.md#arc-end-won-v3-roof) |  | v51 |
+| [arc.end.won.v3.school](phrases.md#arc-end-won-v3-school) |  | v51 |
+| [arc.end.won.v3.shop](phrases.md#arc-end-won-v3-shop) |  | v51 |
+| [arc.end.won.v3.well](phrases.md#arc-end-won-v3-well) |  | v51 |
+| [arc.end.won.v4.boat](phrases.md#arc-end-won-v4-boat) |  | v51 |
+| [arc.end.won.v4.bounds](phrases.md#arc-end-won-v4-bounds) |  | v51 |
+| [arc.end.won.v4.debt](phrases.md#arc-end-won-v4-debt) |  | v51 |
+| [arc.end.won.v4.feast](phrases.md#arc-end-won-v4-feast) |  | v51 |
+| [arc.end.won.v4.forge](phrases.md#arc-end-won-v4-forge) |  | v51 |
+| [arc.end.won.v4.healer](phrases.md#arc-end-won-v4-healer) |  | v51 |
+| [arc.end.won.v4.herd](phrases.md#arc-end-won-v4-herd) |  | v51 |
+| [arc.end.won.v4.match](phrases.md#arc-end-won-v4-match) |  | v51 |
+| [arc.end.won.v4.mill](phrases.md#arc-end-won-v4-mill) |  | v51 |
+| [arc.end.won.v4.orchard](phrases.md#arc-end-won-v4-orchard) |  | v51 |
+| [arc.end.won.v4.roof](phrases.md#arc-end-won-v4-roof) |  | v51 |
+| [arc.end.won.v4.school](phrases.md#arc-end-won-v4-school) |  | v51 |
+| [arc.end.won.v4.shop](phrases.md#arc-end-won-v4-shop) |  | v51 |
+| [arc.end.won.v4.well](phrases.md#arc-end-won-v4-well) |  | v51 |
+| [arc.end.won.v5.boat](phrases.md#arc-end-won-v5-boat) |  | v51 |
+| [arc.end.won.v5.bounds](phrases.md#arc-end-won-v5-bounds) |  | v51 |
+| [arc.end.won.v5.debt](phrases.md#arc-end-won-v5-debt) |  | v51 |
+| [arc.end.won.v5.feast](phrases.md#arc-end-won-v5-feast) |  | v51 |
+| [arc.end.won.v5.forge](phrases.md#arc-end-won-v5-forge) |  | v51 |
+| [arc.end.won.v5.healer](phrases.md#arc-end-won-v5-healer) |  | v51 |
+| [arc.end.won.v5.herd](phrases.md#arc-end-won-v5-herd) |  | v51 |
+| [arc.end.won.v5.match](phrases.md#arc-end-won-v5-match) |  | v51 |
+| [arc.end.won.v5.mill](phrases.md#arc-end-won-v5-mill) |  | v51 |
+| [arc.end.won.v5.orchard](phrases.md#arc-end-won-v5-orchard) |  | v51 |
+| [arc.end.won.v5.roof](phrases.md#arc-end-won-v5-roof) |  | v51 |
+| [arc.end.won.v5.school](phrases.md#arc-end-won-v5-school) |  | v51 |
+| [arc.end.won.v5.shop](phrases.md#arc-end-won-v5-shop) |  | v51 |
+| [arc.end.won.v5.well](phrases.md#arc-end-won-v5-well) |  | v51 |
+| [arc.end.won.v6.boat](phrases.md#arc-end-won-v6-boat) |  | v51 |
+| [arc.end.won.v6.bounds](phrases.md#arc-end-won-v6-bounds) |  | v51 |
+| [arc.end.won.v6.debt](phrases.md#arc-end-won-v6-debt) |  | v51 |
+| [arc.end.won.v6.feast](phrases.md#arc-end-won-v6-feast) |  | v51 |
+| [arc.end.won.v6.forge](phrases.md#arc-end-won-v6-forge) |  | v51 |
+| [arc.end.won.v6.healer](phrases.md#arc-end-won-v6-healer) |  | v51 |
+| [arc.end.won.v6.herd](phrases.md#arc-end-won-v6-herd) |  | v51 |
+| [arc.end.won.v6.match](phrases.md#arc-end-won-v6-match) |  | v51 |
+| [arc.end.won.v6.mill](phrases.md#arc-end-won-v6-mill) |  | v51 |
+| [arc.end.won.v6.orchard](phrases.md#arc-end-won-v6-orchard) |  | v51 |
+| [arc.end.won.v6.roof](phrases.md#arc-end-won-v6-roof) |  | v51 |
+| [arc.end.won.v6.school](phrases.md#arc-end-won-v6-school) |  | v51 |
+| [arc.end.won.v6.shop](phrases.md#arc-end-won-v6-shop) |  | v51 |
+| [arc.end.won.v6.well](phrases.md#arc-end-won-v6-well) |  | v51 |
+| [arc.end.won.v7.boat](phrases.md#arc-end-won-v7-boat) |  | v51 |
+| [arc.end.won.v7.bounds](phrases.md#arc-end-won-v7-bounds) |  | v51 |
+| [arc.end.won.v7.debt](phrases.md#arc-end-won-v7-debt) |  | v51 |
+| [arc.end.won.v7.feast](phrases.md#arc-end-won-v7-feast) |  | v51 |
+| [arc.end.won.v7.forge](phrases.md#arc-end-won-v7-forge) |  | v51 |
+| [arc.end.won.v7.healer](phrases.md#arc-end-won-v7-healer) |  | v51 |
+| [arc.end.won.v7.herd](phrases.md#arc-end-won-v7-herd) |  | v51 |
+| [arc.end.won.v7.match](phrases.md#arc-end-won-v7-match) |  | v51 |
+| [arc.end.won.v7.mill](phrases.md#arc-end-won-v7-mill) |  | v51 |
+| [arc.end.won.v7.orchard](phrases.md#arc-end-won-v7-orchard) |  | v51 |
+| [arc.end.won.v7.roof](phrases.md#arc-end-won-v7-roof) |  | v51 |
+| [arc.end.won.v7.school](phrases.md#arc-end-won-v7-school) |  | v51 |
+| [arc.end.won.v7.shop](phrases.md#arc-end-won-v7-shop) |  | v51 |
+| [arc.end.won.v7.well](phrases.md#arc-end-won-v7-well) |  | v51 |
+| [arc.end.won.v8.boat](phrases.md#arc-end-won-v8-boat) |  | v51 |
+| [arc.end.won.v8.bounds](phrases.md#arc-end-won-v8-bounds) |  | v51 |
+| [arc.end.won.v8.debt](phrases.md#arc-end-won-v8-debt) |  | v51 |
+| [arc.end.won.v8.feast](phrases.md#arc-end-won-v8-feast) |  | v51 |
+| [arc.end.won.v8.forge](phrases.md#arc-end-won-v8-forge) |  | v51 |
+| [arc.end.won.v8.healer](phrases.md#arc-end-won-v8-healer) |  | v51 |
+| [arc.end.won.v8.herd](phrases.md#arc-end-won-v8-herd) |  | v51 |
+| [arc.end.won.v8.match](phrases.md#arc-end-won-v8-match) |  | v51 |
+| [arc.end.won.v8.mill](phrases.md#arc-end-won-v8-mill) |  | v51 |
+| [arc.end.won.v8.orchard](phrases.md#arc-end-won-v8-orchard) |  | v51 |
+| [arc.end.won.v8.roof](phrases.md#arc-end-won-v8-roof) |  | v51 |
+| [arc.end.won.v8.school](phrases.md#arc-end-won-v8-school) |  | v51 |
+| [arc.end.won.v8.shop](phrases.md#arc-end-won-v8-shop) |  | v51 |
+| [arc.end.won.v8.well](phrases.md#arc-end-won-v8-well) |  | v51 |
+| [arc.end.won.v9.boat](phrases.md#arc-end-won-v9-boat) |  | v51 |
+| [arc.end.won.v9.bounds](phrases.md#arc-end-won-v9-bounds) |  | v51 |
+| [arc.end.won.v9.debt](phrases.md#arc-end-won-v9-debt) |  | v51 |
+| [arc.end.won.v9.feast](phrases.md#arc-end-won-v9-feast) |  | v51 |
+| [arc.end.won.v9.forge](phrases.md#arc-end-won-v9-forge) |  | v51 |
+| [arc.end.won.v9.healer](phrases.md#arc-end-won-v9-healer) |  | v51 |
+| [arc.end.won.v9.herd](phrases.md#arc-end-won-v9-herd) |  | v51 |
+| [arc.end.won.v9.match](phrases.md#arc-end-won-v9-match) |  | v51 |
+| [arc.end.won.v9.mill](phrases.md#arc-end-won-v9-mill) |  | v51 |
+| [arc.end.won.v9.orchard](phrases.md#arc-end-won-v9-orchard) |  | v51 |
+| [arc.end.won.v9.roof](phrases.md#arc-end-won-v9-roof) |  | v51 |
+| [arc.end.won.v9.school](phrases.md#arc-end-won-v9-school) |  | v51 |
+| [arc.end.won.v9.shop](phrases.md#arc-end-won-v9-shop) |  | v51 |
+| [arc.end.won.v9.well](phrases.md#arc-end-won-v9-well) |  | v51 |
 | [arc.odds.even](phrases.md#arc-odds-even) |  | v51 |
 | [arc.odds.good](phrases.md#arc-odds-good) |  | v51 |
 | [arc.odds.poor](phrases.md#arc-odds-poor) |  | v51 |
@@ -329,6 +708,132 @@ Kind `phrases`: 2227 entries. [All kinds](README.md).
 | [arc.turn.roof](phrases.md#arc-turn-roof) |  | v51 |
 | [arc.turn.school](phrases.md#arc-turn-school) |  | v51 |
 | [arc.turn.shop](phrases.md#arc-turn-shop) |  | v51 |
+| [arc.turn.v10.boat](phrases.md#arc-turn-v10-boat) |  | v51 |
+| [arc.turn.v10.bounds](phrases.md#arc-turn-v10-bounds) |  | v51 |
+| [arc.turn.v10.debt](phrases.md#arc-turn-v10-debt) |  | v51 |
+| [arc.turn.v10.feast](phrases.md#arc-turn-v10-feast) |  | v51 |
+| [arc.turn.v10.forge](phrases.md#arc-turn-v10-forge) |  | v51 |
+| [arc.turn.v10.healer](phrases.md#arc-turn-v10-healer) |  | v51 |
+| [arc.turn.v10.herd](phrases.md#arc-turn-v10-herd) |  | v51 |
+| [arc.turn.v10.match](phrases.md#arc-turn-v10-match) |  | v51 |
+| [arc.turn.v10.mill](phrases.md#arc-turn-v10-mill) |  | v51 |
+| [arc.turn.v10.orchard](phrases.md#arc-turn-v10-orchard) |  | v51 |
+| [arc.turn.v10.roof](phrases.md#arc-turn-v10-roof) |  | v51 |
+| [arc.turn.v10.school](phrases.md#arc-turn-v10-school) |  | v51 |
+| [arc.turn.v10.shop](phrases.md#arc-turn-v10-shop) |  | v51 |
+| [arc.turn.v10.well](phrases.md#arc-turn-v10-well) |  | v51 |
+| [arc.turn.v2.boat](phrases.md#arc-turn-v2-boat) |  | v51 |
+| [arc.turn.v2.bounds](phrases.md#arc-turn-v2-bounds) |  | v51 |
+| [arc.turn.v2.debt](phrases.md#arc-turn-v2-debt) |  | v51 |
+| [arc.turn.v2.feast](phrases.md#arc-turn-v2-feast) |  | v51 |
+| [arc.turn.v2.forge](phrases.md#arc-turn-v2-forge) |  | v51 |
+| [arc.turn.v2.healer](phrases.md#arc-turn-v2-healer) |  | v51 |
+| [arc.turn.v2.herd](phrases.md#arc-turn-v2-herd) |  | v51 |
+| [arc.turn.v2.match](phrases.md#arc-turn-v2-match) |  | v51 |
+| [arc.turn.v2.mill](phrases.md#arc-turn-v2-mill) |  | v51 |
+| [arc.turn.v2.orchard](phrases.md#arc-turn-v2-orchard) |  | v51 |
+| [arc.turn.v2.roof](phrases.md#arc-turn-v2-roof) |  | v51 |
+| [arc.turn.v2.school](phrases.md#arc-turn-v2-school) |  | v51 |
+| [arc.turn.v2.shop](phrases.md#arc-turn-v2-shop) |  | v51 |
+| [arc.turn.v2.well](phrases.md#arc-turn-v2-well) |  | v51 |
+| [arc.turn.v3.boat](phrases.md#arc-turn-v3-boat) |  | v51 |
+| [arc.turn.v3.bounds](phrases.md#arc-turn-v3-bounds) |  | v51 |
+| [arc.turn.v3.debt](phrases.md#arc-turn-v3-debt) |  | v51 |
+| [arc.turn.v3.feast](phrases.md#arc-turn-v3-feast) |  | v51 |
+| [arc.turn.v3.forge](phrases.md#arc-turn-v3-forge) |  | v51 |
+| [arc.turn.v3.healer](phrases.md#arc-turn-v3-healer) |  | v51 |
+| [arc.turn.v3.herd](phrases.md#arc-turn-v3-herd) |  | v51 |
+| [arc.turn.v3.match](phrases.md#arc-turn-v3-match) |  | v51 |
+| [arc.turn.v3.mill](phrases.md#arc-turn-v3-mill) |  | v51 |
+| [arc.turn.v3.orchard](phrases.md#arc-turn-v3-orchard) |  | v51 |
+| [arc.turn.v3.roof](phrases.md#arc-turn-v3-roof) |  | v51 |
+| [arc.turn.v3.school](phrases.md#arc-turn-v3-school) |  | v51 |
+| [arc.turn.v3.shop](phrases.md#arc-turn-v3-shop) |  | v51 |
+| [arc.turn.v3.well](phrases.md#arc-turn-v3-well) |  | v51 |
+| [arc.turn.v4.boat](phrases.md#arc-turn-v4-boat) |  | v51 |
+| [arc.turn.v4.bounds](phrases.md#arc-turn-v4-bounds) |  | v51 |
+| [arc.turn.v4.debt](phrases.md#arc-turn-v4-debt) |  | v51 |
+| [arc.turn.v4.feast](phrases.md#arc-turn-v4-feast) |  | v51 |
+| [arc.turn.v4.forge](phrases.md#arc-turn-v4-forge) |  | v51 |
+| [arc.turn.v4.healer](phrases.md#arc-turn-v4-healer) |  | v51 |
+| [arc.turn.v4.herd](phrases.md#arc-turn-v4-herd) |  | v51 |
+| [arc.turn.v4.match](phrases.md#arc-turn-v4-match) |  | v51 |
+| [arc.turn.v4.mill](phrases.md#arc-turn-v4-mill) |  | v51 |
+| [arc.turn.v4.orchard](phrases.md#arc-turn-v4-orchard) |  | v51 |
+| [arc.turn.v4.roof](phrases.md#arc-turn-v4-roof) |  | v51 |
+| [arc.turn.v4.school](phrases.md#arc-turn-v4-school) |  | v51 |
+| [arc.turn.v4.shop](phrases.md#arc-turn-v4-shop) |  | v51 |
+| [arc.turn.v4.well](phrases.md#arc-turn-v4-well) |  | v51 |
+| [arc.turn.v5.boat](phrases.md#arc-turn-v5-boat) |  | v51 |
+| [arc.turn.v5.bounds](phrases.md#arc-turn-v5-bounds) |  | v51 |
+| [arc.turn.v5.debt](phrases.md#arc-turn-v5-debt) |  | v51 |
+| [arc.turn.v5.feast](phrases.md#arc-turn-v5-feast) |  | v51 |
+| [arc.turn.v5.forge](phrases.md#arc-turn-v5-forge) |  | v51 |
+| [arc.turn.v5.healer](phrases.md#arc-turn-v5-healer) |  | v51 |
+| [arc.turn.v5.herd](phrases.md#arc-turn-v5-herd) |  | v51 |
+| [arc.turn.v5.match](phrases.md#arc-turn-v5-match) |  | v51 |
+| [arc.turn.v5.mill](phrases.md#arc-turn-v5-mill) |  | v51 |
+| [arc.turn.v5.orchard](phrases.md#arc-turn-v5-orchard) |  | v51 |
+| [arc.turn.v5.roof](phrases.md#arc-turn-v5-roof) |  | v51 |
+| [arc.turn.v5.school](phrases.md#arc-turn-v5-school) |  | v51 |
+| [arc.turn.v5.shop](phrases.md#arc-turn-v5-shop) |  | v51 |
+| [arc.turn.v5.well](phrases.md#arc-turn-v5-well) |  | v51 |
+| [arc.turn.v6.boat](phrases.md#arc-turn-v6-boat) |  | v51 |
+| [arc.turn.v6.bounds](phrases.md#arc-turn-v6-bounds) |  | v51 |
+| [arc.turn.v6.debt](phrases.md#arc-turn-v6-debt) |  | v51 |
+| [arc.turn.v6.feast](phrases.md#arc-turn-v6-feast) |  | v51 |
+| [arc.turn.v6.forge](phrases.md#arc-turn-v6-forge) |  | v51 |
+| [arc.turn.v6.healer](phrases.md#arc-turn-v6-healer) |  | v51 |
+| [arc.turn.v6.herd](phrases.md#arc-turn-v6-herd) |  | v51 |
+| [arc.turn.v6.match](phrases.md#arc-turn-v6-match) |  | v51 |
+| [arc.turn.v6.mill](phrases.md#arc-turn-v6-mill) |  | v51 |
+| [arc.turn.v6.orchard](phrases.md#arc-turn-v6-orchard) |  | v51 |
+| [arc.turn.v6.roof](phrases.md#arc-turn-v6-roof) |  | v51 |
+| [arc.turn.v6.school](phrases.md#arc-turn-v6-school) |  | v51 |
+| [arc.turn.v6.shop](phrases.md#arc-turn-v6-shop) |  | v51 |
+| [arc.turn.v6.well](phrases.md#arc-turn-v6-well) |  | v51 |
+| [arc.turn.v7.boat](phrases.md#arc-turn-v7-boat) |  | v51 |
+| [arc.turn.v7.bounds](phrases.md#arc-turn-v7-bounds) |  | v51 |
+| [arc.turn.v7.debt](phrases.md#arc-turn-v7-debt) |  | v51 |
+| [arc.turn.v7.feast](phrases.md#arc-turn-v7-feast) |  | v51 |
+| [arc.turn.v7.forge](phrases.md#arc-turn-v7-forge) |  | v51 |
+| [arc.turn.v7.healer](phrases.md#arc-turn-v7-healer) |  | v51 |
+| [arc.turn.v7.herd](phrases.md#arc-turn-v7-herd) |  | v51 |
+| [arc.turn.v7.match](phrases.md#arc-turn-v7-match) |  | v51 |
+| [arc.turn.v7.mill](phrases.md#arc-turn-v7-mill) |  | v51 |
+| [arc.turn.v7.orchard](phrases.md#arc-turn-v7-orchard) |  | v51 |
+| [arc.turn.v7.roof](phrases.md#arc-turn-v7-roof) |  | v51 |
+| [arc.turn.v7.school](phrases.md#arc-turn-v7-school) |  | v51 |
+| [arc.turn.v7.shop](phrases.md#arc-turn-v7-shop) |  | v51 |
+| [arc.turn.v7.well](phrases.md#arc-turn-v7-well) |  | v51 |
+| [arc.turn.v8.boat](phrases.md#arc-turn-v8-boat) |  | v51 |
+| [arc.turn.v8.bounds](phrases.md#arc-turn-v8-bounds) |  | v51 |
+| [arc.turn.v8.debt](phrases.md#arc-turn-v8-debt) |  | v51 |
+| [arc.turn.v8.feast](phrases.md#arc-turn-v8-feast) |  | v51 |
+| [arc.turn.v8.forge](phrases.md#arc-turn-v8-forge) |  | v51 |
+| [arc.turn.v8.healer](phrases.md#arc-turn-v8-healer) |  | v51 |
+| [arc.turn.v8.herd](phrases.md#arc-turn-v8-herd) |  | v51 |
+| [arc.turn.v8.match](phrases.md#arc-turn-v8-match) |  | v51 |
+| [arc.turn.v8.mill](phrases.md#arc-turn-v8-mill) |  | v51 |
+| [arc.turn.v8.orchard](phrases.md#arc-turn-v8-orchard) |  | v51 |
+| [arc.turn.v8.roof](phrases.md#arc-turn-v8-roof) |  | v51 |
+| [arc.turn.v8.school](phrases.md#arc-turn-v8-school) |  | v51 |
+| [arc.turn.v8.shop](phrases.md#arc-turn-v8-shop) |  | v51 |
+| [arc.turn.v8.well](phrases.md#arc-turn-v8-well) |  | v51 |
+| [arc.turn.v9.boat](phrases.md#arc-turn-v9-boat) |  | v51 |
+| [arc.turn.v9.bounds](phrases.md#arc-turn-v9-bounds) |  | v51 |
+| [arc.turn.v9.debt](phrases.md#arc-turn-v9-debt) |  | v51 |
+| [arc.turn.v9.feast](phrases.md#arc-turn-v9-feast) |  | v51 |
+| [arc.turn.v9.forge](phrases.md#arc-turn-v9-forge) |  | v51 |
+| [arc.turn.v9.healer](phrases.md#arc-turn-v9-healer) |  | v51 |
+| [arc.turn.v9.herd](phrases.md#arc-turn-v9-herd) |  | v51 |
+| [arc.turn.v9.match](phrases.md#arc-turn-v9-match) |  | v51 |
+| [arc.turn.v9.mill](phrases.md#arc-turn-v9-mill) |  | v51 |
+| [arc.turn.v9.orchard](phrases.md#arc-turn-v9-orchard) |  | v51 |
+| [arc.turn.v9.roof](phrases.md#arc-turn-v9-roof) |  | v51 |
+| [arc.turn.v9.school](phrases.md#arc-turn-v9-school) |  | v51 |
+| [arc.turn.v9.shop](phrases.md#arc-turn-v9-shop) |  | v51 |
+| [arc.turn.v9.well](phrases.md#arc-turn-v9-well) |  | v51 |
 | [arc.turn.well](phrases.md#arc-turn-well) |  | v51 |
 | [arrive.give](phrases.md#arrive-give) |  | v28 |
 | [arrive.talk](phrases.md#arrive-talk) |  | v28 |
@@ -697,6 +1202,102 @@ Kind `phrases`: 2227 entries. [All kinds](README.md).
 | [deck.arc.crisis.after.leave](phrases.md#deck-arc-crisis-after-leave) |  | v51 |
 | [deck.arc.crisis.after.lend](phrases.md#deck-arc-crisis-after-lend) |  | v51 |
 | [deck.arc.crisis.after.stay](phrases.md#deck-arc-crisis-after-stay) |  | v51 |
+| [deck.arc.crisis.v10.a.ask.lead](phrases.md#deck-arc-crisis-v10-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v10.a.keep](phrases.md#deck-arc-crisis-v10-a-keep) |  | v51 |
+| [deck.arc.crisis.v10.a.match](phrases.md#deck-arc-crisis-v10-a-match) |  | v51 |
+| [deck.arc.crisis.v10.a.opt.keep](phrases.md#deck-arc-crisis-v10-a-opt-keep) |  | v51 |
+| [deck.arc.crisis.v10.a.opt.match](phrases.md#deck-arc-crisis-v10-a-opt-match) |  | v51 |
+| [deck.arc.crisis.v10.a.opt.sell](phrases.md#deck-arc-crisis-v10-a-opt-sell) |  | v51 |
+| [deck.arc.crisis.v10.a.sell](phrases.md#deck-arc-crisis-v10-a-sell) |  | v51 |
+| [deck.arc.crisis.v10.after.keep](phrases.md#deck-arc-crisis-v10-after-keep) |  | v51 |
+| [deck.arc.crisis.v10.after.match](phrases.md#deck-arc-crisis-v10-after-match) |  | v51 |
+| [deck.arc.crisis.v10.after.sell](phrases.md#deck-arc-crisis-v10-after-sell) |  | v51 |
+| [deck.arc.crisis.v2.a.ask.lead](phrases.md#deck-arc-crisis-v2-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v2.a.help](phrases.md#deck-arc-crisis-v2-a-help) |  | v51 |
+| [deck.arc.crisis.v2.a.opt.help](phrases.md#deck-arc-crisis-v2-a-opt-help) |  | v51 |
+| [deck.arc.crisis.v2.a.opt.rush](phrases.md#deck-arc-crisis-v2-a-opt-rush) |  | v51 |
+| [deck.arc.crisis.v2.a.opt.salvage](phrases.md#deck-arc-crisis-v2-a-opt-salvage) |  | v51 |
+| [deck.arc.crisis.v2.a.rush](phrases.md#deck-arc-crisis-v2-a-rush) |  | v51 |
+| [deck.arc.crisis.v2.a.salvage](phrases.md#deck-arc-crisis-v2-a-salvage) |  | v51 |
+| [deck.arc.crisis.v2.after.help](phrases.md#deck-arc-crisis-v2-after-help) |  | v51 |
+| [deck.arc.crisis.v2.after.rush](phrases.md#deck-arc-crisis-v2-after-rush) |  | v51 |
+| [deck.arc.crisis.v2.after.salvage](phrases.md#deck-arc-crisis-v2-after-salvage) |  | v51 |
+| [deck.arc.crisis.v3.a.ask.lead](phrases.md#deck-arc-crisis-v3-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v3.a.collect](phrases.md#deck-arc-crisis-v3-a-collect) |  | v51 |
+| [deck.arc.crisis.v3.a.collect.fail](phrases.md#deck-arc-crisis-v3-a-collect-fail) |  | v51 |
+| [deck.arc.crisis.v3.a.cover](phrases.md#deck-arc-crisis-v3-a-cover) |  | v51 |
+| [deck.arc.crisis.v3.a.opt.collect](phrases.md#deck-arc-crisis-v3-a-opt-collect) |  | v51 |
+| [deck.arc.crisis.v3.a.opt.cover](phrases.md#deck-arc-crisis-v3-a-opt-cover) |  | v51 |
+| [deck.arc.crisis.v3.a.opt.wait](phrases.md#deck-arc-crisis-v3-a-opt-wait) |  | v51 |
+| [deck.arc.crisis.v3.a.wait](phrases.md#deck-arc-crisis-v3-a-wait) |  | v51 |
+| [deck.arc.crisis.v3.after.collect](phrases.md#deck-arc-crisis-v3-after-collect) |  | v51 |
+| [deck.arc.crisis.v3.after.collect.fail](phrases.md#deck-arc-crisis-v3-after-collect-fail) |  | v51 |
+| [deck.arc.crisis.v3.after.cover](phrases.md#deck-arc-crisis-v3-after-cover) |  | v51 |
+| [deck.arc.crisis.v3.after.wait](phrases.md#deck-arc-crisis-v3-after-wait) |  | v51 |
+| [deck.arc.crisis.v4.a.ask.lead](phrases.md#deck-arc-crisis-v4-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v4.a.delay](phrases.md#deck-arc-crisis-v4-a-delay) |  | v51 |
+| [deck.arc.crisis.v4.a.nurse](phrases.md#deck-arc-crisis-v4-a-nurse) |  | v51 |
+| [deck.arc.crisis.v4.a.opt.delay](phrases.md#deck-arc-crisis-v4-a-opt-delay) |  | v51 |
+| [deck.arc.crisis.v4.a.opt.nurse](phrases.md#deck-arc-crisis-v4-a-opt-nurse) |  | v51 |
+| [deck.arc.crisis.v4.a.opt.stand](phrases.md#deck-arc-crisis-v4-a-opt-stand) |  | v51 |
+| [deck.arc.crisis.v4.a.stand](phrases.md#deck-arc-crisis-v4-a-stand) |  | v51 |
+| [deck.arc.crisis.v4.after.delay](phrases.md#deck-arc-crisis-v4-after-delay) |  | v51 |
+| [deck.arc.crisis.v4.after.nurse](phrases.md#deck-arc-crisis-v4-after-nurse) |  | v51 |
+| [deck.arc.crisis.v4.after.stand](phrases.md#deck-arc-crisis-v4-after-stand) |  | v51 |
+| [deck.arc.crisis.v5.a.around](phrases.md#deck-arc-crisis-v5-a-around) |  | v51 |
+| [deck.arc.crisis.v5.a.ask.lead](phrases.md#deck-arc-crisis-v5-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v5.a.fee](phrases.md#deck-arc-crisis-v5-a-fee) |  | v51 |
+| [deck.arc.crisis.v5.a.opt.around](phrases.md#deck-arc-crisis-v5-a-opt-around) |  | v51 |
+| [deck.arc.crisis.v5.a.opt.fee](phrases.md#deck-arc-crisis-v5-a-opt-fee) |  | v51 |
+| [deck.arc.crisis.v5.a.opt.plead](phrases.md#deck-arc-crisis-v5-a-opt-plead) |  | v51 |
+| [deck.arc.crisis.v5.a.plead](phrases.md#deck-arc-crisis-v5-a-plead) |  | v51 |
+| [deck.arc.crisis.v5.a.plead.fail](phrases.md#deck-arc-crisis-v5-a-plead-fail) |  | v51 |
+| [deck.arc.crisis.v5.after.around](phrases.md#deck-arc-crisis-v5-after-around) |  | v51 |
+| [deck.arc.crisis.v5.after.fee](phrases.md#deck-arc-crisis-v5-after-fee) |  | v51 |
+| [deck.arc.crisis.v5.after.plead](phrases.md#deck-arc-crisis-v5-after-plead) |  | v51 |
+| [deck.arc.crisis.v5.after.plead.fail](phrases.md#deck-arc-crisis-v5-after-plead-fail) |  | v51 |
+| [deck.arc.crisis.v6.a.ask.lead](phrases.md#deck-arc-crisis-v6-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v6.a.lash](phrases.md#deck-arc-crisis-v6-a-lash) |  | v51 |
+| [deck.arc.crisis.v6.a.opt.lash](phrases.md#deck-arc-crisis-v6-a-opt-lash) |  | v51 |
+| [deck.arc.crisis.v6.a.opt.shelter](phrases.md#deck-arc-crisis-v6-a-opt-shelter) |  | v51 |
+| [deck.arc.crisis.v6.a.opt.watch](phrases.md#deck-arc-crisis-v6-a-opt-watch) |  | v51 |
+| [deck.arc.crisis.v6.a.shelter](phrases.md#deck-arc-crisis-v6-a-shelter) |  | v51 |
+| [deck.arc.crisis.v6.a.watch](phrases.md#deck-arc-crisis-v6-a-watch) |  | v51 |
+| [deck.arc.crisis.v6.after.lash](phrases.md#deck-arc-crisis-v6-after-lash) |  | v51 |
+| [deck.arc.crisis.v6.after.shelter](phrases.md#deck-arc-crisis-v6-after-shelter) |  | v51 |
+| [deck.arc.crisis.v6.after.watch](phrases.md#deck-arc-crisis-v6-after-watch) |  | v51 |
+| [deck.arc.crisis.v7.a.ask.lead](phrases.md#deck-arc-crisis-v7-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v7.a.opt.quiet](phrases.md#deck-arc-crisis-v7-a-opt-quiet) |  | v51 |
+| [deck.arc.crisis.v7.a.opt.show](phrases.md#deck-arc-crisis-v7-a-opt-show) |  | v51 |
+| [deck.arc.crisis.v7.a.opt.speak](phrases.md#deck-arc-crisis-v7-a-opt-speak) |  | v51 |
+| [deck.arc.crisis.v7.a.quiet](phrases.md#deck-arc-crisis-v7-a-quiet) |  | v51 |
+| [deck.arc.crisis.v7.a.show](phrases.md#deck-arc-crisis-v7-a-show) |  | v51 |
+| [deck.arc.crisis.v7.a.speak](phrases.md#deck-arc-crisis-v7-a-speak) |  | v51 |
+| [deck.arc.crisis.v7.after.quiet](phrases.md#deck-arc-crisis-v7-after-quiet) |  | v51 |
+| [deck.arc.crisis.v7.after.show](phrases.md#deck-arc-crisis-v7-after-show) |  | v51 |
+| [deck.arc.crisis.v7.after.speak](phrases.md#deck-arc-crisis-v7-after-speak) |  | v51 |
+| [deck.arc.crisis.v8.a.ask.lead](phrases.md#deck-arc-crisis-v8-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v8.a.opt.ride](phrases.md#deck-arc-crisis-v8-a-opt-ride) |  | v51 |
+| [deck.arc.crisis.v8.a.opt.trade](phrases.md#deck-arc-crisis-v8-a-opt-trade) |  | v51 |
+| [deck.arc.crisis.v8.a.opt.without](phrases.md#deck-arc-crisis-v8-a-opt-without) |  | v51 |
+| [deck.arc.crisis.v8.a.ride](phrases.md#deck-arc-crisis-v8-a-ride) |  | v51 |
+| [deck.arc.crisis.v8.a.trade](phrases.md#deck-arc-crisis-v8-a-trade) |  | v51 |
+| [deck.arc.crisis.v8.a.without](phrases.md#deck-arc-crisis-v8-a-without) |  | v51 |
+| [deck.arc.crisis.v8.after.ride](phrases.md#deck-arc-crisis-v8-after-ride) |  | v51 |
+| [deck.arc.crisis.v8.after.trade](phrases.md#deck-arc-crisis-v8-after-trade) |  | v51 |
+| [deck.arc.crisis.v8.after.without](phrases.md#deck-arc-crisis-v8-after-without) |  | v51 |
+| [deck.arc.crisis.v9.a.ask.lead](phrases.md#deck-arc-crisis-v9-a-ask-lead) |  | v51 |
+| [deck.arc.crisis.v9.a.let](phrases.md#deck-arc-crisis-v9-a-let) |  | v51 |
+| [deck.arc.crisis.v9.a.opt.let](phrases.md#deck-arc-crisis-v9-a-opt-let) |  | v51 |
+| [deck.arc.crisis.v9.a.opt.stay](phrases.md#deck-arc-crisis-v9-a-opt-stay) |  | v51 |
+| [deck.arc.crisis.v9.a.opt.truth](phrases.md#deck-arc-crisis-v9-a-opt-truth) |  | v51 |
+| [deck.arc.crisis.v9.a.stay](phrases.md#deck-arc-crisis-v9-a-stay) |  | v51 |
+| [deck.arc.crisis.v9.a.truth](phrases.md#deck-arc-crisis-v9-a-truth) |  | v51 |
+| [deck.arc.crisis.v9.a.truth.fail](phrases.md#deck-arc-crisis-v9-a-truth-fail) |  | v51 |
+| [deck.arc.crisis.v9.after.let](phrases.md#deck-arc-crisis-v9-after-let) |  | v51 |
+| [deck.arc.crisis.v9.after.stay](phrases.md#deck-arc-crisis-v9-after-stay) |  | v51 |
+| [deck.arc.crisis.v9.after.truth](phrases.md#deck-arc-crisis-v9-after-truth) |  | v51 |
+| [deck.arc.crisis.v9.after.truth.fail](phrases.md#deck-arc-crisis-v9-after-truth-fail) |  | v51 |
 | [deck.arc.turn.a.ask](phrases.md#deck-arc-turn-a-ask) |  | v51 |
 | [deck.arc.turn.a.fetch](phrases.md#deck-arc-turn-a-fetch) |  | v51 |
 | [deck.arc.turn.a.makedo](phrases.md#deck-arc-turn-a-makedo) |  | v51 |
@@ -707,6 +1308,95 @@ Kind `phrases`: 2227 entries. [All kinds](README.md).
 | [deck.arc.turn.after.fetch](phrases.md#deck-arc-turn-after-fetch) |  | v51 |
 | [deck.arc.turn.after.makedo](phrases.md#deck-arc-turn-after-makedo) |  | v51 |
 | [deck.arc.turn.after.properly](phrases.md#deck-arc-turn-after-properly) |  | v51 |
+| [deck.arc.turn.v10.a.answer](phrases.md#deck-arc-turn-v10-a-answer) |  | v51 |
+| [deck.arc.turn.v10.a.ignore](phrases.md#deck-arc-turn-v10-a-ignore) |  | v51 |
+| [deck.arc.turn.v10.a.opt.answer](phrases.md#deck-arc-turn-v10-a-opt-answer) |  | v51 |
+| [deck.arc.turn.v10.a.opt.ignore](phrases.md#deck-arc-turn-v10-a-opt-ignore) |  | v51 |
+| [deck.arc.turn.v10.a.opt.prove](phrases.md#deck-arc-turn-v10-a-opt-prove) |  | v51 |
+| [deck.arc.turn.v10.a.prove](phrases.md#deck-arc-turn-v10-a-prove) |  | v51 |
+| [deck.arc.turn.v10.after.answer](phrases.md#deck-arc-turn-v10-after-answer) |  | v51 |
+| [deck.arc.turn.v10.after.ignore](phrases.md#deck-arc-turn-v10-after-ignore) |  | v51 |
+| [deck.arc.turn.v10.after.prove](phrases.md#deck-arc-turn-v10-after-prove) |  | v51 |
+| [deck.arc.turn.v2.a.back](phrases.md#deck-arc-turn-v2-a-back) |  | v51 |
+| [deck.arc.turn.v2.a.broker](phrases.md#deck-arc-turn-v2-a-broker) |  | v51 |
+| [deck.arc.turn.v2.a.broker.fail](phrases.md#deck-arc-turn-v2-a-broker-fail) |  | v51 |
+| [deck.arc.turn.v2.a.opt.back](phrases.md#deck-arc-turn-v2-a-opt-back) |  | v51 |
+| [deck.arc.turn.v2.a.opt.broker](phrases.md#deck-arc-turn-v2-a-opt-broker) |  | v51 |
+| [deck.arc.turn.v2.a.opt.side](phrases.md#deck-arc-turn-v2-a-opt-side) |  | v51 |
+| [deck.arc.turn.v2.a.side](phrases.md#deck-arc-turn-v2-a-side) |  | v51 |
+| [deck.arc.turn.v2.after.back](phrases.md#deck-arc-turn-v2-after-back) |  | v51 |
+| [deck.arc.turn.v2.after.broker](phrases.md#deck-arc-turn-v2-after-broker) |  | v51 |
+| [deck.arc.turn.v2.after.broker.fail](phrases.md#deck-arc-turn-v2-after-broker-fail) |  | v51 |
+| [deck.arc.turn.v2.after.side](phrases.md#deck-arc-turn-v2-after-side) |  | v51 |
+| [deck.arc.turn.v3.a.hire](phrases.md#deck-arc-turn-v3-a-hire) |  | v51 |
+| [deck.arc.turn.v3.a.opt.hire](phrases.md#deck-arc-turn-v3-a-opt-hire) |  | v51 |
+| [deck.arc.turn.v3.a.opt.rally](phrases.md#deck-arc-turn-v3-a-opt-rally) |  | v51 |
+| [deck.arc.turn.v3.a.opt.work](phrases.md#deck-arc-turn-v3-a-opt-work) |  | v51 |
+| [deck.arc.turn.v3.a.rally](phrases.md#deck-arc-turn-v3-a-rally) |  | v51 |
+| [deck.arc.turn.v3.a.rally.fail](phrases.md#deck-arc-turn-v3-a-rally-fail) |  | v51 |
+| [deck.arc.turn.v3.a.work](phrases.md#deck-arc-turn-v3-a-work) |  | v51 |
+| [deck.arc.turn.v3.after.hire](phrases.md#deck-arc-turn-v3-after-hire) |  | v51 |
+| [deck.arc.turn.v3.after.rally](phrases.md#deck-arc-turn-v3-after-rally) |  | v51 |
+| [deck.arc.turn.v3.after.rally.fail](phrases.md#deck-arc-turn-v3-after-rally-fail) |  | v51 |
+| [deck.arc.turn.v3.after.work](phrases.md#deck-arc-turn-v3-after-work) |  | v51 |
+| [deck.arc.turn.v4.a.cover](phrases.md#deck-arc-turn-v4-a-cover) |  | v51 |
+| [deck.arc.turn.v4.a.opt.cover](phrases.md#deck-arc-turn-v4-a-opt-cover) |  | v51 |
+| [deck.arc.turn.v4.a.opt.refuse](phrases.md#deck-arc-turn-v4-a-opt-refuse) |  | v51 |
+| [deck.arc.turn.v4.a.opt.take](phrases.md#deck-arc-turn-v4-a-opt-take) |  | v51 |
+| [deck.arc.turn.v4.a.refuse](phrases.md#deck-arc-turn-v4-a-refuse) |  | v51 |
+| [deck.arc.turn.v4.a.take](phrases.md#deck-arc-turn-v4-a-take) |  | v51 |
+| [deck.arc.turn.v4.after.cover](phrases.md#deck-arc-turn-v4-after-cover) |  | v51 |
+| [deck.arc.turn.v4.after.refuse](phrases.md#deck-arc-turn-v4-after-refuse) |  | v51 |
+| [deck.arc.turn.v4.after.take](phrases.md#deck-arc-turn-v4-after-take) |  | v51 |
+| [deck.arc.turn.v5.a.ask](phrases.md#deck-arc-turn-v5-a-ask) |  | v51 |
+| [deck.arc.turn.v5.a.bend](phrases.md#deck-arc-turn-v5-a-bend) |  | v51 |
+| [deck.arc.turn.v5.a.keep](phrases.md#deck-arc-turn-v5-a-keep) |  | v51 |
+| [deck.arc.turn.v5.a.opt.ask](phrases.md#deck-arc-turn-v5-a-opt-ask) |  | v51 |
+| [deck.arc.turn.v5.a.opt.bend](phrases.md#deck-arc-turn-v5-a-opt-bend) |  | v51 |
+| [deck.arc.turn.v5.a.opt.keep](phrases.md#deck-arc-turn-v5-a-opt-keep) |  | v51 |
+| [deck.arc.turn.v5.after.ask](phrases.md#deck-arc-turn-v5-after-ask) |  | v51 |
+| [deck.arc.turn.v5.after.bend](phrases.md#deck-arc-turn-v5-after-bend) |  | v51 |
+| [deck.arc.turn.v5.after.keep](phrases.md#deck-arc-turn-v5-after-keep) |  | v51 |
+| [deck.arc.turn.v6.a.opt.replace](phrases.md#deck-arc-turn-v6-a-opt-replace) |  | v51 |
+| [deck.arc.turn.v6.a.opt.search](phrases.md#deck-arc-turn-v6-a-opt-search) |  | v51 |
+| [deck.arc.turn.v6.a.opt.without](phrases.md#deck-arc-turn-v6-a-opt-without) |  | v51 |
+| [deck.arc.turn.v6.a.replace](phrases.md#deck-arc-turn-v6-a-replace) |  | v51 |
+| [deck.arc.turn.v6.a.search](phrases.md#deck-arc-turn-v6-a-search) |  | v51 |
+| [deck.arc.turn.v6.a.search.fail](phrases.md#deck-arc-turn-v6-a-search-fail) |  | v51 |
+| [deck.arc.turn.v6.a.without](phrases.md#deck-arc-turn-v6-a-without) |  | v51 |
+| [deck.arc.turn.v6.after.replace](phrases.md#deck-arc-turn-v6-after-replace) |  | v51 |
+| [deck.arc.turn.v6.after.search](phrases.md#deck-arc-turn-v6-after-search) |  | v51 |
+| [deck.arc.turn.v6.after.search.fail](phrases.md#deck-arc-turn-v6-after-search-fail) |  | v51 |
+| [deck.arc.turn.v6.after.without](phrases.md#deck-arc-turn-v6-after-without) |  | v51 |
+| [deck.arc.turn.v7.a.cheer](phrases.md#deck-arc-turn-v7-a-cheer) |  | v51 |
+| [deck.arc.turn.v7.a.opt.cheer](phrases.md#deck-arc-turn-v7-a-opt-cheer) |  | v51 |
+| [deck.arc.turn.v7.a.opt.rest](phrases.md#deck-arc-turn-v7-a-opt-rest) |  | v51 |
+| [deck.arc.turn.v7.a.opt.spell](phrases.md#deck-arc-turn-v7-a-opt-spell) |  | v51 |
+| [deck.arc.turn.v7.a.rest](phrases.md#deck-arc-turn-v7-a-rest) |  | v51 |
+| [deck.arc.turn.v7.a.spell](phrases.md#deck-arc-turn-v7-a-spell) |  | v51 |
+| [deck.arc.turn.v7.after.cheer](phrases.md#deck-arc-turn-v7-after-cheer) |  | v51 |
+| [deck.arc.turn.v7.after.rest](phrases.md#deck-arc-turn-v7-after-rest) |  | v51 |
+| [deck.arc.turn.v7.after.spell](phrases.md#deck-arc-turn-v7-after-spell) |  | v51 |
+| [deck.arc.turn.v8.a.fetch](phrases.md#deck-arc-turn-v8-a-fetch) |  | v51 |
+| [deck.arc.turn.v8.a.old](phrases.md#deck-arc-turn-v8-a-old) |  | v51 |
+| [deck.arc.turn.v8.a.opt.fetch](phrases.md#deck-arc-turn-v8-a-opt-fetch) |  | v51 |
+| [deck.arc.turn.v8.a.opt.old](phrases.md#deck-arc-turn-v8-a-opt-old) |  | v51 |
+| [deck.arc.turn.v8.a.opt.try](phrases.md#deck-arc-turn-v8-a-opt-try) |  | v51 |
+| [deck.arc.turn.v8.a.try](phrases.md#deck-arc-turn-v8-a-try) |  | v51 |
+| [deck.arc.turn.v8.a.try.fail](phrases.md#deck-arc-turn-v8-a-try-fail) |  | v51 |
+| [deck.arc.turn.v8.after.fetch](phrases.md#deck-arc-turn-v8-after-fetch) |  | v51 |
+| [deck.arc.turn.v8.after.old](phrases.md#deck-arc-turn-v8-after-old) |  | v51 |
+| [deck.arc.turn.v8.after.try](phrases.md#deck-arc-turn-v8-after-try) |  | v51 |
+| [deck.arc.turn.v8.after.try.fail](phrases.md#deck-arc-turn-v8-after-try-fail) |  | v51 |
+| [deck.arc.turn.v9.a.cover](phrases.md#deck-arc-turn-v9-a-cover) |  | v51 |
+| [deck.arc.turn.v9.a.opt.cover](phrases.md#deck-arc-turn-v9-a-opt-cover) |  | v51 |
+| [deck.arc.turn.v9.a.opt.rush](phrases.md#deck-arc-turn-v9-a-opt-rush) |  | v51 |
+| [deck.arc.turn.v9.a.opt.wait](phrases.md#deck-arc-turn-v9-a-opt-wait) |  | v51 |
+| [deck.arc.turn.v9.a.rush](phrases.md#deck-arc-turn-v9-a-rush) |  | v51 |
+| [deck.arc.turn.v9.a.wait](phrases.md#deck-arc-turn-v9-a-wait) |  | v51 |
+| [deck.arc.turn.v9.after.cover](phrases.md#deck-arc-turn-v9-after-cover) |  | v51 |
+| [deck.arc.turn.v9.after.rush](phrases.md#deck-arc-turn-v9-after-rush) |  | v51 |
+| [deck.arc.turn.v9.after.wait](phrases.md#deck-arc-turn-v9-after-wait) |  | v51 |
 | [deck.beat.any.fair.a](phrases.md#deck-beat-any-fair-a) |  | v51 |
 | [deck.beat.any.fair.a.ask](phrases.md#deck-beat-any-fair-a-ask) |  | v51 |
 | [deck.beat.any.fair.a.compete](phrases.md#deck-beat-any-fair-a-compete) |  | v51 |
@@ -3380,6 +4070,1014 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: {who}'s shop opens today, and the first cart of stock hasn't come.
 
+<a id="arc-crisis-v10-boat"></a>
+
+### arc.crisis.v10.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A trader from down the coast has offered to buy {who}'s boat before it is even launched, for the trader's own cargo.
+
+<a id="arc-crisis-v10-bounds"></a>
+
+### arc.crisis.v10.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The neighbour offers to buy {who}'s field outright, bounds and quarrel and all.
+
+<a id="arc-crisis-v10-debt"></a>
+
+### arc.crisis.v10.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A neighbour has offered to take {who}'s debt over, field and all, and let {who} work the field for a share.
+
+<a id="arc-crisis-v10-feast"></a>
+
+### arc.crisis.v10.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The innkeeper offers to take {who}'s feast over, tables and meat and all, and hold it at the inn for a fee at the door.
+
+<a id="arc-crisis-v10-forge"></a>
+
+### arc.crisis.v10.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A smith from the city has offered to buy {who}'s forge outright and run it as their own.
+
+<a id="arc-crisis-v10-healer"></a>
+
+### arc.crisis.v10.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A rich family up the valley offers to buy {who} out and keep the healer to work for them alone.
+
+<a id="arc-crisis-v10-herd"></a>
+
+### arc.crisis.v10.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A big farmer from across the valley has offered to buy {who}'s herd, heifers and calf together.
+
+<a id="arc-crisis-v10-match"></a>
+
+### arc.crisis.v10.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The head of the other family has offered {who} a purse to step back and let them arrange the wedding their own way.
+
+<a id="arc-crisis-v10-mill"></a>
+
+### arc.crisis.v10.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A grain merchant from the coast has offered {who} good coin for the mill, to run it for the merchant's own trade.
+
+<a id="arc-crisis-v10-orchard"></a>
+
+### arc.crisis.v10.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A landowner from the valley has offered to buy {who} out, slope, trees and all, to press the apples for cider.
+
+<a id="arc-crisis-v10-roof"></a>
+
+### arc.crisis.v10.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A builder from the next town has offered to buy {who}'s house as it stands, new roof and all, to let out to travellers.
+
+<a id="arc-crisis-v10-school"></a>
+
+### arc.crisis.v10.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The temple has offered to take {who}'s school over, room, teacher and all, and run it their own way.
+
+<a id="arc-crisis-v10-shop"></a>
+
+### arc.crisis.v10.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A merchant from the city has offered to buy {who}'s shop, stock and name, and run it as one of the merchant's own.
+
+<a id="arc-crisis-v10-well"></a>
+
+### arc.crisis.v10.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A carter has offered to buy the new well from {who}, and means to charge the street a copper a pail to use it.
+
+<a id="arc-crisis-v2-boat"></a>
+
+### arc.crisis.v2.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The boat has slipped from its blocks on the slope and lies on its side in the yard, with {who} straining at a rope to keep it from rolling.
+
+<a id="arc-crisis-v2-bounds"></a>
+
+### arc.crisis.v2.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The stubble fire on the neighbour's side has jumped the ditch, and it is running along the hedge toward the new boundary stakes.
+
+<a id="arc-crisis-v2-debt"></a>
+
+### arc.crisis.v2.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The barn where {who} kept the grain meant for the lender has caught fire, and smoke is rising over the yard.
+
+<a id="arc-crisis-v2-feast"></a>
+
+### arc.crisis.v2.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The roasting spit has tipped over into the fire, and {who} is trying to drag the feast's pig out of the coals.
+
+<a id="arc-crisis-v2-forge"></a>
+
+### arc.crisis.v2.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A spark from the forge has caught the thatch of the shed, and {who} is beating at the flames with a wet sack.
+
+<a id="arc-crisis-v2-healer"></a>
+
+### arc.crisis.v2.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The stovepipe in the healer's room has caught, and smoke is pouring from the window just as the healer's cart comes up the road.
+
+<a id="arc-crisis-v2-herd"></a>
+
+### arc.crisis.v2.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Lightning has set the hay rick alight, and {who}'s heifers are kicking at the byre door beside it.
+
+<a id="arc-crisis-v2-match"></a>
+
+### arc.crisis.v2.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: At the betrothal supper an old quarrel between the two families has flared up, and the benches are going over as the voices rise.
+
+<a id="arc-crisis-v2-mill"></a>
+
+### arc.crisis.v2.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mill's new sluice gate has given way under the weight of the water, and the race is flooding the yard while {who} struggles to close it.
+
+<a id="arc-crisis-v2-orchard"></a>
+
+### arc.crisis.v2.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A spark from the charcoal burners has caught the dry grass on the slope, and the fire is creeping toward {who}'s young trees.
+
+<a id="arc-crisis-v2-roof"></a>
+
+### arc.crisis.v2.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A rafter has given way under the weight of the new slates, and part of {who}'s roof has come down into the room below.
+
+<a id="arc-crisis-v2-school"></a>
+
+### arc.crisis.v2.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The stove in the school has set the chimney alight, and smoke is pouring out over the children's benches.
+
+<a id="arc-crisis-v2-shop"></a>
+
+### arc.crisis.v2.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A lamp has tipped over in {who}'s storeroom, and the new stock is smouldering on the shelves.
+
+<a id="arc-crisis-v2-well"></a>
+
+### arc.crisis.v2.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The windlass over the new well has given way, and the bucket and half the lining stones have gone down the shaft, with {who} staring after them.
+
+<a id="arc-crisis-v3-boat"></a>
+
+### arc.crisis.v3.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The boat wants only its sail, but the sailmaker won't cut cloth without coin, and {who}'s purse is empty.
+
+<a id="arc-crisis-v3-bounds"></a>
+
+### arc.crisis.v3.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mason wants paying before cutting the last of the new boundary stones, and {who} has nothing left.
+
+<a id="arc-crisis-v3-debt"></a>
+
+### arc.crisis.v3.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has the last payment counted, and it comes up short by a handful of coin with the lender due at noon.
+
+<a id="arc-crisis-v3-feast"></a>
+
+### arc.crisis.v3.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The feast is tomorrow, the brewer won't leave a barrel unpaid, and {who} has nothing left to pay with.
+
+<a id="arc-crisis-v3-forge"></a>
+
+### arc.crisis.v3.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge wants one last load of charcoal to finish its first big order, and {who} has nothing left to buy it with.
+
+<a id="arc-crisis-v3-healer"></a>
+
+### arc.crisis.v3.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer has come as far as the inn and won't go on until the season's wages are paid, and {who} is short.
+
+<a id="arc-crisis-v3-herd"></a>
+
+### arc.crisis.v3.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The herd needs its winter hay brought in, and {who} spent the last of their coin on the fence.
+
+<a id="arc-crisis-v3-match"></a>
+
+### arc.crisis.v3.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wedding is in two days, and {who} is short for the musicians and the last of the feast.
+
+<a id="arc-crisis-v3-mill"></a>
+
+### arc.crisis.v3.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wheel is hung and the stone is set, but the wright wants paying before fitting the gears, and {who} has nothing left.
+
+<a id="arc-crisis-v3-orchard"></a>
+
+### arc.crisis.v3.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The trees need a fence against the deer before winter, and {who} has spent every coin on the trees themselves.
+
+<a id="arc-crisis-v3-roof"></a>
+
+### arc.crisis.v3.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last row of slates is waiting at the quarry, but the quarry wants paying first, and {who} has run out of coin.
+
+<a id="arc-crisis-v3-school"></a>
+
+### arc.crisis.v3.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The teacher has come, but wants the term's pay before the first lesson, and {who} cannot find the last of it.
+
+<a id="arc-crisis-v3-shop"></a>
+
+### arc.crisis.v3.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The carter has brought the last load of stock, but won't unload it unpaid, and {who} has spent everything on the rest.
+
+<a id="arc-crisis-v3-well"></a>
+
+### arc.crisis.v3.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well wants only its last ring of stone and a cover, and {who} spent the last of their coin on rope.
+
+<a id="arc-crisis-v4-boat"></a>
+
+### arc.crisis.v4.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has cut their hand badly on the adze the week of the launching, and cannot grip a tool.
+
+<a id="arc-crisis-v4-bounds"></a>
+
+### arc.crisis.v4.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has turned an ankle in a ditch on the morning the bounds are to be walked.
+
+<a id="arc-crisis-v4-debt"></a>
+
+### arc.crisis.v4.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has fallen ill the day before the last payment, and the work that would have earned it is going undone.
+
+<a id="arc-crisis-v4-feast"></a>
+
+### arc.crisis.v4.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has burned both hands at the ovens on the morning of the feast, and the bread is only half made.
+
+<a id="arc-crisis-v4-forge"></a>
+
+### arc.crisis.v4.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has wrenched a shoulder at the anvil the day before the first big order is due, and cannot lift the hammer.
+
+<a id="arc-crisis-v4-healer"></a>
+
+### arc.crisis.v4.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has fallen from the ladder fixing the healer's shelves, the day before the healer arrives.
+
+<a id="arc-crisis-v4-herd"></a>
+
+### arc.crisis.v4.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has been laid up with a fever just as the heifers are due to calve.
+
+<a id="arc-crisis-v4-match"></a>
+
+### arc.crisis.v4.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has taken to bed with a fever on the eve of the wedding, and nobody else knows what was promised to whom.
+
+<a id="arc-crisis-v4-mill"></a>
+
+### arc.crisis.v4.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has hurt their back lifting the millstone, the day before the mill is to turn, and cannot get out of bed.
+
+<a id="arc-crisis-v4-orchard"></a>
+
+### arc.crisis.v4.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} is laid up with a fever in the very week the young trees must be watered or lost.
+
+<a id="arc-crisis-v4-roof"></a>
+
+### arc.crisis.v4.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has fallen from the ladder with the roof nearly done, and lies in bed with a twisted ankle.
+
+<a id="arc-crisis-v4-school"></a>
+
+### arc.crisis.v4.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} is down with a cough on the morning the school opens, and there is nobody to greet the children.
+
+<a id="arc-crisis-v4-shop"></a>
+
+### arc.crisis.v4.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has taken to bed with a fever in the shop's first week, and the shutters are still down.
+
+<a id="arc-crisis-v4-well"></a>
+
+### arc.crisis.v4.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has come down with a fever on the very day the well is to be lined, and its clay walls won't wait.
+
+<a id="arc-crisis-v5-boat"></a>
+
+### arc.crisis.v5.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The harbourmaster says {who}'s boat can't go down the town slip without a licence, and there is none to be had.
+
+<a id="arc-crisis-v5-bounds"></a>
+
+### arc.crisis.v5.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The manor's steward says the bounds can't be settled without the lord's leave, and the lord is away till autumn.
+
+<a id="arc-crisis-v5-debt"></a>
+
+### arc.crisis.v5.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The lender refuses to take the last payment in the town's coin, and wants it in silver of the realm.
+
+<a id="arc-crisis-v5-feast"></a>
+
+### arc.crisis.v5.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The reeve says the feast can't use the hall, since nobody asked leave, and the tables are already set.
+
+<a id="arc-crisis-v5-forge"></a>
+
+### arc.crisis.v5.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The smiths' guild from the market town has sent word that {who} may not sell a single nail without their mark.
+
+<a id="arc-crisis-v5-healer"></a>
+
+### arc.crisis.v5.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The apothecaries' guild in the market town says the healer may not practise in {who}'s room without their licence.
+
+<a id="arc-crisis-v5-herd"></a>
+
+### arc.crisis.v5.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The reeve says {who}'s herd may not graze the common at all until the other graziers agree to it.
+
+<a id="arc-crisis-v5-match"></a>
+
+### arc.crisis.v5.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The priest won't marry the couple until the other family's elders give their blessing, and the elders are dragging their feet.
+
+<a id="arc-crisis-v5-mill"></a>
+
+### arc.crisis.v5.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The reeve has stopped work on the mill, saying {who} never asked leave to take water from the river.
+
+<a id="arc-crisis-v5-orchard"></a>
+
+### arc.crisis.v5.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The manor's steward says the slope was never {who}'s to plant, and wants the trees pulled up unless the ground is paid for.
+
+<a id="arc-crisis-v5-roof"></a>
+
+### arc.crisis.v5.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The roofers' guild says {who}'s roof was never laid by one of their own, and won't let it be finished until it is.
+
+<a id="arc-crisis-v5-school"></a>
+
+### arc.crisis.v5.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The council says a school needs their leave to open, and they mean to think on it until after the harvest.
+
+<a id="arc-crisis-v5-shop"></a>
+
+### arc.crisis.v5.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The market wardens say {who}'s shop takes trade from the stalls, and won't let it open without their leave.
+
+<a id="arc-crisis-v5-well"></a>
+
+### arc.crisis.v5.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The reeve has stopped work on the new well until the council decides whose land it draws from.
+
+<a id="arc-crisis-v6-boat"></a>
+
+### arc.crisis.v6.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is blowing up tonight, and the new boat lies on the beach below the tide line, moored by a single rope.
+
+<a id="arc-crisis-v6-bounds"></a>
+
+### arc.crisis.v6.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the new boundary stakes are only pushed into soft ground and will go over in the wind.
+
+<a id="arc-crisis-v6-debt"></a>
+
+### arc.crisis.v6.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the stacked hay {who} means to sell for the last payment stands uncovered in the field.
+
+<a id="arc-crisis-v6-feast"></a>
+
+### arc.crisis.v6.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the awning over the feast's tables won't hold through it.
+
+<a id="arc-crisis-v6-forge"></a>
+
+### arc.crisis.v6.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is blowing in tonight, and the forge chimney is still green mortar that the rain will wash out.
+
+<a id="arc-crisis-v6-healer"></a>
+
+### arc.crisis.v6.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the healer's cart is stuck on the road with its jars and herbs open to the sky.
+
+<a id="arc-crisis-v6-herd"></a>
+
+### arc.crisis.v6.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the herd's byre has no door yet and only half a roof.
+
+<a id="arc-crisis-v6-match"></a>
+
+### arc.crisis.v6.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the wedding bower and the long tables are out in the square.
+
+<a id="arc-crisis-v6-mill"></a>
+
+### arc.crisis.v6.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming down the valley tonight, and the flood it brings could tear the new wheel from the mill.
+
+<a id="arc-crisis-v6-orchard"></a>
+
+### arc.crisis.v6.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and {who}'s young trees are staked so loosely the wind could tear them out by the roots.
+
+<a id="arc-crisis-v6-roof"></a>
+
+### arc.crisis.v6.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming over the hills tonight, and the ridge of {who}'s new roof is not yet fixed down.
+
+<a id="arc-crisis-v6-school"></a>
+
+### arc.crisis.v6.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the school's roof has a loose corner that could let the rain in on all the new books.
+
+<a id="arc-crisis-v6-shop"></a>
+
+### arc.crisis.v6.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the shop's sign and shutters are rattling loose, with the stock right behind them.
+
+<a id="arc-crisis-v6-well"></a>
+
+### arc.crisis.v6.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A storm is coming tonight, and the new well has no cover yet, so the water off the lane will pour straight in.
+
+<a id="arc-crisis-v7-boat"></a>
+
+### arc.crisis.v7.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The boat is launched, but the fishers of the town won't crew it, saying a first boat built by a landsman is bad luck.
+
+<a id="arc-crisis-v7-bounds"></a>
+
+### arc.crisis.v7.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Half the town is saying {who} has taken a strip that was never theirs, and won't look them in the eye.
+
+<a id="arc-crisis-v7-debt"></a>
+
+### arc.crisis.v7.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Word of the debt has gone round the town, and nobody will buy from {who} now, fearing they will never see their goods.
+
+<a id="arc-crisis-v7-feast"></a>
+
+### arc.crisis.v7.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Half the town says it won't come to {who}'s feast, since talk has it the meat came from a sick beast.
+
+<a id="arc-crisis-v7-forge"></a>
+
+### arc.crisis.v7.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town still sends away for its nails, saying the work of {who}'s forge is too new to trust.
+
+<a id="arc-crisis-v7-healer"></a>
+
+### arc.crisis.v7.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer is settled in the room, but the town won't go near, saying old remedies have always done well enough.
+
+<a id="arc-crisis-v7-herd"></a>
+
+### arc.crisis.v7.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town won't buy {who}'s milk, saying the herd grazes by the tannery and the milk must taste of it.
+
+<a id="arc-crisis-v7-match"></a>
+
+### arc.crisis.v7.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Half the town is whispering that the match is only for the dowry, and guests are sending word that they won't come.
+
+<a id="arc-crisis-v7-mill"></a>
+
+### arc.crisis.v7.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mill is turning, but the town keeps sending its grain away as before, saying a mill that stood idle so long can't be trusted.
+
+<a id="arc-crisis-v7-orchard"></a>
+
+### arc.crisis.v7.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The orchard has fruited at last, but nobody in town will buy the apples, saying nothing good ever grew on that slope.
+
+<a id="arc-crisis-v7-roof"></a>
+
+### arc.crisis.v7.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The neighbours say {who}'s new roof is so heavy it will bring the walls down, and they keep their children from playing beneath it.
+
+<a id="arc-crisis-v7-school"></a>
+
+### arc.crisis.v7.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The school is open, but the benches sit half empty, because parents say letters are no use on a farm.
+
+<a id="arc-crisis-v7-shop"></a>
+
+### arc.crisis.v7.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The shop is open, but the town still walks past to the market, saying a shop's prices can't be trusted.
+
+<a id="arc-crisis-v7-well"></a>
+
+### arc.crisis.v7.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well draws clear water, but the street still carries its pails to the river, muttering that a new well is bad luck.
+
+<a id="arc-crisis-v8-boat"></a>
+
+### arc.crisis.v8.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The boat needs one last thing, a mast of straight pine, and the nearest stand of it grows a long day up the valley.
+
+<a id="arc-crisis-v8-bounds"></a>
+
+### arc.crisis.v8.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The only record that settles the bounds is a deed kept at the abbey, a long day's ride off.
+
+<a id="arc-crisis-v8-debt"></a>
+
+### arc.crisis.v8.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The lender will take the last payment only in wool, and the nearest flock with any to sell is a long day's walk up the hills.
+
+<a id="arc-crisis-v8-feast"></a>
+
+### arc.crisis.v8.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The feast needs its salt and spice, and the only merchant with enough is in a market town a long day off.
+
+<a id="arc-crisis-v8-forge"></a>
+
+### arc.crisis.v8.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge wants a proper quench tub and good oil, and the only cooper who makes one is a long day's ride off.
+
+<a id="arc-crisis-v8-healer"></a>
+
+### arc.crisis.v8.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer says they can't work without good knives and a certain salve from the city, a long day's ride off.
+
+<a id="arc-crisis-v8-herd"></a>
+
+### arc.crisis.v8.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s calf is sickly and needs a drench from a cow doctor who lives a long day off.
+
+<a id="arc-crisis-v8-match"></a>
+
+### arc.crisis.v8.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The other family insists on a bridal cloth from the weavers of the next valley, a long day's ride off, before they will go on.
+
+<a id="arc-crisis-v8-mill"></a>
+
+### arc.crisis.v8.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mill needs one last iron gear to turn, and the only smith who makes them works in the next valley, a long day's walk away.
+
+<a id="arc-crisis-v8-orchard"></a>
+
+### arc.crisis.v8.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The trees are sick with a blight, and the only cure is a wash the herbalist makes a long day's walk away.
+
+<a id="arc-crisis-v8-roof"></a>
+
+### arc.crisis.v8.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The roof wants only its ridge tiles, and the one kiln that makes the right ones is in a town a long day's walk away.
+
+<a id="arc-crisis-v8-school"></a>
+
+### arc.crisis.v8.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The school has everything but a primer to teach from, and the only bookseller is in the city, a long day away.
+
+<a id="arc-crisis-v8-shop"></a>
+
+### arc.crisis.v8.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The shop's best line has sold out, and the only merchant who makes it is a long day's ride away.
+
+<a id="arc-crisis-v8-well"></a>
+
+### arc.crisis.v8.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well wants a proper pump, and the only pump maker {who} trusts lives a long day's walk away.
+
+<a id="arc-crisis-v9-boat"></a>
+
+### arc.crisis.v9.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has found worm in the boat's planks, and says they mean to break it up for firewood.
+
+<a id="arc-crisis-v9-bounds"></a>
+
+### arc.crisis.v9.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the neighbour can have the whole strip and the quarrel with it, and is walking away from the field.
+
+<a id="arc-crisis-v9-debt"></a>
+
+### arc.crisis.v9.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they cannot face the lender again, and mean to hand over the field and be done with it.
+
+<a id="arc-crisis-v9-feast"></a>
+
+### arc.crisis.v9.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} is sitting among the half laid tables, saying the feast was a fool's idea and they are done with it.
+
+<a id="arc-crisis-v9-forge"></a>
+
+### arc.crisis.v9.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has spoiled a third batch at the forge, and says they will sell the anvil for scrap.
+
+<a id="arc-crisis-v9-healer"></a>
+
+### arc.crisis.v9.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has waited three weeks and the healer still hasn't come, and {who} says they will let the room to a lodger.
+
+<a id="arc-crisis-v9-herd"></a>
+
+### arc.crisis.v9.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} stood over a sick heifer all night, and says this morning they will sell the whole herd and be done.
+
+<a id="arc-crisis-v9-match"></a>
+
+### arc.crisis.v9.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the two families will never get on, and means to call the whole match off.
+
+<a id="arc-crisis-v9-mill"></a>
+
+### arc.crisis.v9.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has watched the wheel jam for the third time this week, and says they mean to let the mill fall down after all.
+
+<a id="arc-crisis-v9-orchard"></a>
+
+### arc.crisis.v9.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has seen the blossom blacken for the second spring running, and says they mean to let the goats have the slope.
+
+<a id="arc-crisis-v9-roof"></a>
+
+### arc.crisis.v9.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has found another leak in the new roof, and says they mean to pull the whole thing down and live with the rain.
+
+<a id="arc-crisis-v9-school"></a>
+
+### arc.crisis.v9.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has watched the last pupils drift back to the fields, and says they mean to shut the school and be done.
+
+<a id="arc-crisis-v9-shop"></a>
+
+### arc.crisis.v9.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has counted a week's takings and found them less than the rent, and says they mean to put the shutters up for good.
+
+<a id="arc-crisis-v9-well"></a>
+
+### arc.crisis.v9.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The water in the new well is still cloudy after a week, and {who} says they will fill it in and be done with it.
+
 <a id="arc-crisis-well"></a>
 
 ### arc.crisis.well
@@ -3387,6 +5085,2022 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: The new well has filled, but the water is cloudy, and {who} is afraid it will sour like the old one.
+
+<a id="arc-end-lost-v10-boat"></a>
+
+### arc.end.lost.v10.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the boat to the trader, and it sails for the coast now, not for the town.
+
+<a id="arc-end-lost-v10-bounds"></a>
+
+### arc.end.lost.v10.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the field, bounds and quarrel together, and the neighbour ploughed the old stones under.
+
+<a id="arc-end-lost-v10-debt"></a>
+
+### arc.end.lost.v10.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} let the neighbour take the debt and the field, and works it now for a share.
+
+<a id="arc-end-lost-v10-feast"></a>
+
+### arc.end.lost.v10.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} let the inn take the feast, and only those who could pay at the door got a plate.
+
+<a id="arc-end-lost-v10-forge"></a>
+
+### arc.end.lost.v10.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the forge, and the city smith who runs it charges double for nails.
+
+<a id="arc-end-lost-v10-healer"></a>
+
+### arc.end.lost.v10.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold out, and the healer works for one rich family up the valley now.
+
+<a id="arc-end-lost-v10-herd"></a>
+
+### arc.end.lost.v10.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the herd across the valley, and the street buys its milk from far away now.
+
+<a id="arc-end-lost-v10-match"></a>
+
+### arc.end.lost.v10.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} took the purse and stepped back, and the wedding they had dreamed of giving was never theirs to give.
+
+<a id="arc-end-lost-v10-mill"></a>
+
+### arc.end.lost.v10.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the mill to the merchant, and it grinds for the coast now, not for the town.
+
+<a id="arc-end-lost-v10-orchard"></a>
+
+### arc.end.lost.v10.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the orchard to the landowner, and its apples go down to the valley as cider now.
+
+<a id="arc-end-lost-v10-roof"></a>
+
+### arc.end.lost.v10.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the house, new roof and all, and lodges with a cousin across the lane.
+
+<a id="arc-end-lost-v10-school"></a>
+
+### arc.end.lost.v10.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} let the temple have the school, and it teaches nothing {who} wanted it to.
+
+<a id="arc-end-lost-v10-shop"></a>
+
+### arc.end.lost.v10.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the shop to the merchant, and it carries a city name over the door now.
+
+<a id="arc-end-lost-v10-well"></a>
+
+### arc.end.lost.v10.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the new well, and the street pays a copper a pail to the carter who bought it.
+
+<a id="arc-end-lost-v2-boat"></a>
+
+### arc.end.lost.v2.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The boat rolled and stove in its side, and {who} never had the heart to mend it.
+
+<a id="arc-end-lost-v2-bounds"></a>
+
+### arc.end.lost.v2.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the hedge and the stakes along it, and nobody can agree where the bounds ran now.
+
+<a id="arc-end-lost-v2-debt"></a>
+
+### arc.end.lost.v2.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the grain, and the lender took {who}'s best field in its place.
+
+<a id="arc-end-lost-v2-feast"></a>
+
+### arc.end.lost.v2.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The pig never came out of the coals fit to eat, and {who}'s feast was bread and apologies.
+
+<a id="arc-end-lost-v2-forge"></a>
+
+### arc.end.lost.v2.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the forge shed and the bellows with it, and {who} has not lit another.
+
+<a id="arc-end-lost-v2-healer"></a>
+
+### arc.end.lost.v2.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the healer's room, and the healer turned the cart round and went back the way they came.
+
+<a id="arc-end-lost-v2-herd"></a>
+
+### arc.end.lost.v2.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the hay and the byre, and {who} sold the heifers before the winter.
+
+<a id="arc-end-lost-v2-match"></a>
+
+### arc.end.lost.v2.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The quarrel at the betrothal was never mended, and {who}'s match went with it.
+
+<a id="arc-end-lost-v2-mill"></a>
+
+### arc.end.lost.v2.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The flood took the sluice and half the yard with it, and {who}'s mill never turned after that.
+
+<a id="arc-end-lost-v2-orchard"></a>
+
+### arc.end.lost.v2.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the slope, and {who}'s young trees stand black and bare on it still.
+
+<a id="arc-end-lost-v2-roof"></a>
+
+### arc.end.lost.v2.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fallen rafter was never put back, and {who} lives in the one dry room of the house.
+
+<a id="arc-end-lost-v2-school"></a>
+
+### arc.end.lost.v2.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The chimney fire gutted the room, and {who}'s school never opened in it.
+
+<a id="arc-end-lost-v2-shop"></a>
+
+### arc.end.lost.v2.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire took the stock, and {who}'s shop never opened its doors.
+
+<a id="arc-end-lost-v2-well"></a>
+
+### arc.end.lost.v2.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well never recovered from the day the windlass gave way, and {who} has let the shaft fill with rubble.
+
+<a id="arc-end-lost-v3-boat"></a>
+
+### arc.end.lost.v3.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s boat never got its sail, and sits on the beach with a bare mast.
+
+<a id="arc-end-lost-v3-bounds"></a>
+
+### arc.end.lost.v3.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds never got their last stone, and the quarrel sits at that corner still.
+
+<a id="arc-end-lost-v3-debt"></a>
+
+### arc.end.lost.v3.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} came up short at noon, and the lender took the field for the last few coins.
+
+<a id="arc-end-lost-v3-feast"></a>
+
+### arc.end.lost.v3.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast was put off for want of ale, and it has been put off ever since.
+
+<a id="arc-end-lost-v3-forge"></a>
+
+### arc.end.lost.v3.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s forge went cold for want of charcoal, and the order went to another smith.
+
+<a id="arc-end-lost-v3-healer"></a>
+
+### arc.end.lost.v3.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer waited at the inn for wages that never came, and left in the morning.
+
+<a id="arc-end-lost-v3-herd"></a>
+
+### arc.end.lost.v3.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd went into the winter without hay, and came out of it too thin to keep.
+
+<a id="arc-end-lost-v3-match"></a>
+
+### arc.end.lost.v3.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s match was put off for want of coin, and the other family found a match elsewhere.
+
+<a id="arc-end-lost-v3-mill"></a>
+
+### arc.end.lost.v3.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mill stands with its wheel hung and no gears to turn it, and {who} cannot find the coin to finish.
+
+<a id="arc-end-lost-v3-orchard"></a>
+
+### arc.end.lost.v3.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The deer came before the fence did, and stripped {who}'s orchard to bare sticks.
+
+<a id="arc-end-lost-v3-roof"></a>
+
+### arc.end.lost.v3.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last slates stayed at the quarry, and {who}'s roof is still open along the top.
+
+<a id="arc-end-lost-v3-school"></a>
+
+### arc.end.lost.v3.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The teacher left unpaid, and {who}'s school stands locked with its benches stacked.
+
+<a id="arc-end-lost-v3-shop"></a>
+
+### arc.end.lost.v3.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The carter took the last load away again, and {who}'s shop opened half empty and soon closed.
+
+<a id="arc-end-lost-v3-well"></a>
+
+### arc.end.lost.v3.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s well stands without its last ring of stone, and its sides have begun to crumble in.
+
+<a id="arc-end-lost-v4-boat"></a>
+
+### arc.end.lost.v4.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s hand was slow to heal, and the boat dried out and cracked before it ever saw water.
+
+<a id="arc-end-lost-v4-bounds"></a>
+
+### arc.end.lost.v4.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds were walked without {who}, and the neighbour set the line where they pleased.
+
+<a id="arc-end-lost-v4-debt"></a>
+
+### arc.end.lost.v4.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last payment went unmade while {who} lay ill, and the lender took the field.
+
+<a id="arc-end-lost-v4-feast"></a>
+
+### arc.end.lost.v4.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast fell apart while their hands healed, and the flour went to the mice.
+
+<a id="arc-end-lost-v4-forge"></a>
+
+### arc.end.lost.v4.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s shoulder healed too slowly, and by then the forge had lost its first and only big order.
+
+<a id="arc-end-lost-v4-healer"></a>
+
+### arc.end.lost.v4.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was laid up while the healer's room stood unfinished, and the healer found another town.
+
+<a id="arc-end-lost-v4-herd"></a>
+
+### arc.end.lost.v4.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The calves came wrong while {who} lay ill, and the herd never recovered.
+
+<a id="arc-end-lost-v4-match"></a>
+
+### arc.end.lost.v4.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} lay ill while the promises between the families came unstitched, and the match fell through.
+
+<a id="arc-end-lost-v4-mill"></a>
+
+### arc.end.lost.v4.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was laid up too long, the mill's wheel rusted where it hung, and the grain goes away as before.
+
+<a id="arc-end-lost-v4-orchard"></a>
+
+### arc.end.lost.v4.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The young trees withered while {who} lay ill, and the slope is all grass again.
+
+<a id="arc-end-lost-v4-roof"></a>
+
+### arc.end.lost.v4.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} never climbed the ladder again, and the roof is half slate and half tarpaulin.
+
+<a id="arc-end-lost-v4-school"></a>
+
+### arc.end.lost.v4.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Nobody opened the school while {who} lay ill, and the parents stopped sending their children.
+
+<a id="arc-end-lost-v4-shop"></a>
+
+### arc.end.lost.v4.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The shutters stayed down while {who} lay ill, and the shop never found its trade.
+
+<a id="arc-end-lost-v4-well"></a>
+
+### arc.end.lost.v4.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well's clay walls slumped while {who} lay ill, and nobody has dug it out again.
+
+<a id="arc-end-lost-v5-boat"></a>
+
+### arc.end.lost.v5.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: No licence ever came, and {who}'s boat lies on its blocks in the yard still.
+
+<a id="arc-end-lost-v5-bounds"></a>
+
+### arc.end.lost.v5.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds were never settled, and the steward's paper sits on a shelf while the quarrel goes on.
+
+<a id="arc-end-lost-v5-debt"></a>
+
+### arc.end.lost.v5.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The lender would take nothing but silver, and when none could be found, took {who}'s field instead.
+
+<a id="arc-end-lost-v5-feast"></a>
+
+### arc.end.lost.v5.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The feast never got the hall, and {who} carried the tables home again one by one.
+
+<a id="arc-end-lost-v5-forge"></a>
+
+### arc.end.lost.v5.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge was never let sell a nail, and {who}'s hammer hangs on its hook.
+
+<a id="arc-end-lost-v5-healer"></a>
+
+### arc.end.lost.v5.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room was never licensed, and the healer had to move on.
+
+<a id="arc-end-lost-v5-herd"></a>
+
+### arc.end.lost.v5.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd was never let onto the common, and there was not grass enough for it at home.
+
+<a id="arc-end-lost-v5-match"></a>
+
+### arc.end.lost.v5.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The match never got the elders' blessing, and the couple still walk out together without a wedding.
+
+<a id="arc-end-lost-v5-mill"></a>
+
+### arc.end.lost.v5.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The reeve never gave leave for the water, and {who}'s mill stands dry beside the river.
+
+<a id="arc-end-lost-v5-orchard"></a>
+
+### arc.end.lost.v5.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The steward had the trees pulled up, and {who}'s slope is pasture once more.
+
+<a id="arc-end-lost-v5-roof"></a>
+
+### arc.end.lost.v5.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The guild never let the roof be finished, and {who} gave up arguing with them.
+
+<a id="arc-end-lost-v5-school"></a>
+
+### arc.end.lost.v5.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The council never gave its leave, and {who}'s school never opened.
+
+<a id="arc-end-lost-v5-shop"></a>
+
+### arc.end.lost.v5.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wardens never gave their leave, and {who}'s shop stayed shut.
+
+<a id="arc-end-lost-v5-well"></a>
+
+### arc.end.lost.v5.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well was never let be finished, and {who}'s shaft is boarded over by the reeve's order.
+
+<a id="arc-end-lost-v6-boat"></a>
+
+### arc.end.lost.v6.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm broke the rope in the night, and {who}'s boat was found on the rocks in the morning, beyond saving.
+
+<a id="arc-end-lost-v6-bounds"></a>
+
+### arc.end.lost.v6.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm flattened the boundary stakes, and {who} and the neighbour are back to arguing over the mud.
+
+<a id="arc-end-lost-v6-debt"></a>
+
+### arc.end.lost.v6.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm scattered the hay in the night, and {who} had nothing to pay the lender with.
+
+<a id="arc-end-lost-v6-feast"></a>
+
+### arc.end.lost.v6.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm tore down the awning and soaked the feast, and the town went home wet and hungry.
+
+<a id="arc-end-lost-v6-forge"></a>
+
+### arc.end.lost.v6.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm washed the forge chimney down into the hearth, and {who} left the bricks where they fell.
+
+<a id="arc-end-lost-v6-healer"></a>
+
+### arc.end.lost.v6.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's stores were ruined on the road, and the healer went back to the city to start again.
+
+<a id="arc-end-lost-v6-herd"></a>
+
+### arc.end.lost.v6.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm scattered {who}'s herd across three valleys, and not all of it came home.
+
+<a id="arc-end-lost-v6-match"></a>
+
+### arc.end.lost.v6.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The match was lost in the storm's muddle, and the two families fell out for good over who was to blame.
+
+<a id="arc-end-lost-v6-mill"></a>
+
+### arc.end.lost.v6.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm tore the wheel from {who}'s mill in the night, and it lies broken in the river still.
+
+<a id="arc-end-lost-v6-orchard"></a>
+
+### arc.end.lost.v6.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm tore {who}'s young trees out in the night, and they lay strewn down the slope in the morning.
+
+<a id="arc-end-lost-v6-roof"></a>
+
+### arc.end.lost.v6.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm lifted the ridge of {who}'s roof in the night, and half the slates lie smashed in the yard.
+
+<a id="arc-end-lost-v6-school"></a>
+
+### arc.end.lost.v6.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm soaked the school's books through in the night, and {who} could not afford to buy more.
+
+<a id="arc-end-lost-v6-shop"></a>
+
+### arc.end.lost.v6.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm tore the shutters off in the night, and the rain ruined {who}'s stock.
+
+<a id="arc-end-lost-v6-well"></a>
+
+### arc.end.lost.v6.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The storm washed the lane into the new well, and {who} has not had the heart to dig it clean.
+
+<a id="arc-end-lost-v7-boat"></a>
+
+### arc.end.lost.v7.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Nobody would crew {who}'s boat, and it lies tied up in the harbour, going green.
+
+<a id="arc-end-lost-v7-bounds"></a>
+
+### arc.end.lost.v7.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s bounds were never believed, and the new stones were quietly pulled up and left in the ditch.
+
+<a id="arc-end-lost-v7-debt"></a>
+
+### arc.end.lost.v7.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Nobody would trade with {who}, and the debt grew until the lender took the field.
+
+<a id="arc-end-lost-v7-feast"></a>
+
+### arc.end.lost.v7.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast stood empty, and the meat was given to the pigs.
+
+<a id="arc-end-lost-v7-forge"></a>
+
+### arc.end.lost.v7.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s forge found no buyers in the end, and its fire went out before the year was done.
+
+<a id="arc-end-lost-v7-healer"></a>
+
+### arc.end.lost.v7.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s healer sat alone in the room until they gave up and left, and it stands empty again.
+
+<a id="arc-end-lost-v7-herd"></a>
+
+### arc.end.lost.v7.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd found no buyers for its milk, and {who} sold it off before the pails could sour again.
+
+<a id="arc-end-lost-v7-match"></a>
+
+### arc.end.lost.v7.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s match was called off when the town stayed away, and neither family has forgiven the whispers.
+
+<a id="arc-end-lost-v7-mill"></a>
+
+### arc.end.lost.v7.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town never trusted the mill, and {who} closed its doors when the last of the grain went elsewhere.
+
+<a id="arc-end-lost-v7-orchard"></a>
+
+### arc.end.lost.v7.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Nobody ever bought the apples, and {who} let the orchard go wild.
+
+<a id="arc-end-lost-v7-roof"></a>
+
+### arc.end.lost.v7.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The neighbours talked until {who} had the new roof taken down again, and the old leaks came back.
+
+<a id="arc-end-lost-v7-school"></a>
+
+### arc.end.lost.v7.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The benches stayed empty, and {who} shut the school before the month was out.
+
+<a id="arc-end-lost-v7-shop"></a>
+
+### arc.end.lost.v7.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town kept walking past, and {who}'s shop put its shutters up before the season was out.
+
+<a id="arc-end-lost-v7-well"></a>
+
+### arc.end.lost.v7.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s new well stood unused until the rope rotted on the windlass.
+
+<a id="arc-end-lost-v8-boat"></a>
+
+### arc.end.lost.v8.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mast never came, and {who}'s boat rows where it should sail, when it goes out at all.
+
+<a id="arc-end-lost-v8-bounds"></a>
+
+### arc.end.lost.v8.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds were set without the abbey's deed, and neither family has accepted them since.
+
+<a id="arc-end-lost-v8-debt"></a>
+
+### arc.end.lost.v8.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wool never came, and the lender took {who}'s field for want of it.
+
+<a id="arc-end-lost-v8-feast"></a>
+
+### arc.end.lost.v8.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast went ahead unsalted and bland, and half of it was left on the plates.
+
+<a id="arc-end-lost-v8-forge"></a>
+
+### arc.end.lost.v8.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge never got what it needed from afar, and its work cracks in the cold.
+
+<a id="arc-end-lost-v8-healer"></a>
+
+### arc.end.lost.v8.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room never got what the healer needed, and the healer left for somewhere that had it.
+
+<a id="arc-end-lost-v8-herd"></a>
+
+### arc.end.lost.v8.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s calf failed before the drench could come, and the herd never grew past two heifers.
+
+<a id="arc-end-lost-v8-match"></a>
+
+### arc.end.lost.v8.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The match fell through for want of a cloth from far away, and the two families blame each other still.
+
+<a id="arc-end-lost-v8-mill"></a>
+
+### arc.end.lost.v8.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last gear never came, and the mill {who} built stands silent with a gap in its works.
+
+<a id="arc-end-lost-v8-orchard"></a>
+
+### arc.end.lost.v8.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wash never came, and the blight took {who}'s orchard tree by tree.
+
+<a id="arc-end-lost-v8-roof"></a>
+
+### arc.end.lost.v8.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The ridge tiles never came, and the rain still gets in along the top of {who}'s roof.
+
+<a id="arc-end-lost-v8-school"></a>
+
+### arc.end.lost.v8.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The primer never came, and {who}'s school taught from scraps until the children stopped coming.
+
+<a id="arc-end-lost-v8-shop"></a>
+
+### arc.end.lost.v8.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The shelves stayed empty of what sold, and {who}'s customers drifted back to the market.
+
+<a id="arc-end-lost-v8-well"></a>
+
+### arc.end.lost.v8.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well never got its pump, and the long haul up by bucket is one that few will make.
+
+<a id="arc-end-lost-v9-boat"></a>
+
+### arc.end.lost.v9.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} broke the boat up in the end, and its planks burned in the town's grates all winter.
+
+<a id="arc-end-lost-v9-bounds"></a>
+
+### arc.end.lost.v9.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} gave up the strip, and it lies between the two fields full of thistles, tended by nobody.
+
+<a id="arc-end-lost-v9-debt"></a>
+
+### arc.end.lost.v9.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} handed the field to the lender and has never spoken of it since.
+
+<a id="arc-end-lost-v9-feast"></a>
+
+### arc.end.lost.v9.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} gave up on the feast, and the borrowed tables went back to their owners unused.
+
+<a id="arc-end-lost-v9-forge"></a>
+
+### arc.end.lost.v9.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the anvil for scrap, and the forge is a woodshed now.
+
+<a id="arc-end-lost-v9-healer"></a>
+
+### arc.end.lost.v9.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} let the healer's room to a lodger, and the healer who came a week later found it taken.
+
+<a id="arc-end-lost-v9-herd"></a>
+
+### arc.end.lost.v9.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sold the herd at the next market, and the fence posts are rotting in the field.
+
+<a id="arc-end-lost-v9-match"></a>
+
+### arc.end.lost.v9.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} called the match off, and the two families no longer speak.
+
+<a id="arc-end-lost-v9-mill"></a>
+
+### arc.end.lost.v9.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} gave up on the mill in the end, and the race is filling with weeds again.
+
+<a id="arc-end-lost-v9-orchard"></a>
+
+### arc.end.lost.v9.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} gave the slope to the goats, and they have eaten what was left of the orchard.
+
+<a id="arc-end-lost-v9-roof"></a>
+
+### arc.end.lost.v9.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} pulled the roof down in a temper, and lives under a tarpaulin now.
+
+<a id="arc-end-lost-v9-school"></a>
+
+### arc.end.lost.v9.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} shut the school in the end, and the children went back to the fields.
+
+<a id="arc-end-lost-v9-shop"></a>
+
+### arc.end.lost.v9.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} put the shutters up for good, and the front room stands empty again.
+
+<a id="arc-end-lost-v9-well"></a>
+
+### arc.end.lost.v9.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} filled the new well in with their own spade, and the willows have the spot back.
+
+<a id="arc-end-won-v10-boat"></a>
+
+### arc.end.won.v10.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the boat, and fishes from it for the town instead of carrying a trader's cargo.
+
+<a id="arc-end-won-v10-bounds"></a>
+
+### arc.end.won.v10.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the field, and the bounds round it are marked and settled for good.
+
+<a id="arc-end-won-v10-debt"></a>
+
+### arc.end.won.v10.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the field and paid the debt themselves, and the field is theirs outright now.
+
+<a id="arc-end-won-v10-feast"></a>
+
+### arc.end.won.v10.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the feast in the town's own hands, and the doors stood open to everyone.
+
+<a id="arc-end-won-v10-forge"></a>
+
+### arc.end.won.v10.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the forge, and it rings from dawn under their own hand.
+
+<a id="arc-end-won-v10-healer"></a>
+
+### arc.end.won.v10.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the healer for the town, and the healer sees anyone who knocks.
+
+<a id="arc-end-won-v10-herd"></a>
+
+### arc.end.won.v10.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the herd, and it grazes the common under their own name.
+
+<a id="arc-end-won-v10-match"></a>
+
+### arc.end.won.v10.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the wedding in their own hands, and it was the day they had always pictured.
+
+<a id="arc-end-won-v10-mill"></a>
+
+### arc.end.won.v10.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the mill, and it grinds for the town at a fair price, not for a merchant on the coast.
+
+<a id="arc-end-won-v10-orchard"></a>
+
+### arc.end.won.v10.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the orchard, and the town eats its apples instead of the valley drinking them.
+
+<a id="arc-end-won-v10-roof"></a>
+
+### arc.end.won.v10.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the house and its new roof, and sleeps under it proudly.
+
+<a id="arc-end-won-v10-school"></a>
+
+### arc.end.won.v10.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the school, and it still teaches the children the way {who} meant it to.
+
+<a id="arc-end-won-v10-shop"></a>
+
+### arc.end.won.v10.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the shop, and it still carries {who}'s name over the door.
+
+<a id="arc-end-won-v10-well"></a>
+
+### arc.end.won.v10.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the new well, and it is still free to anyone with a pail.
+
+<a id="arc-end-won-v2-boat"></a>
+
+### arc.end.won.v2.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The boat was righted and set back on its blocks, and {who} launched it sound a month later.
+
+<a id="arc-end-won-v2-bounds"></a>
+
+### arc.end.won.v2.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds came through the fire with every stake standing, and the new stones went in on the old line.
+
+<a id="arc-end-won-v2-debt"></a>
+
+### arc.end.won.v2.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire was beaten out before it reached the grain, and {who} paid the lender with it the next week.
+
+<a id="arc-end-won-v2-feast"></a>
+
+### arc.end.won.v2.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast went on with the pig saved from the coals, and the crackling was the best anyone had tasted.
+
+<a id="arc-end-won-v2-forge"></a>
+
+### arc.end.won.v2.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s forge came through the fire with only a scorched door, and it rings every morning now.
+
+<a id="arc-end-won-v2-healer"></a>
+
+### arc.end.won.v2.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room came through the fire with one blackened wall, and the healer laughed and hung a bunch of sage over it.
+
+<a id="arc-end-won-v2-herd"></a>
+
+### arc.end.won.v2.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd came out of the fire without a singed hair, and grazes the common now.
+
+<a id="arc-end-won-v2-match"></a>
+
+### arc.end.won.v2.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s match outlived the quarrel at the betrothal, and the two families laugh about the broken benches now.
+
+<a id="arc-end-won-v2-mill"></a>
+
+### arc.end.won.v2.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s mill came through the flood with its sluice mended, and it has ground the town's grain ever since.
+
+<a id="arc-end-won-v2-orchard"></a>
+
+### arc.end.won.v2.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire was put out at the foot of the slope, and every one of {who}'s trees came through it green.
+
+<a id="arc-end-won-v2-roof"></a>
+
+### arc.end.won.v2.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s roof was mended where it fell, and it has stood sound over the room below ever since.
+
+<a id="arc-end-won-v2-school"></a>
+
+### arc.end.won.v2.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The chimney fire was put out before it spread, and {who}'s school opened the next week with the benches scrubbed clean.
+
+<a id="arc-end-won-v2-shop"></a>
+
+### arc.end.won.v2.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fire was smothered before it took hold, and {who}'s shop opened on time with what was saved.
+
+<a id="arc-end-won-v2-well"></a>
+
+### arc.end.won.v2.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well has a stronger windlass than the one that gave way, and the water comes up sweet and cold.
+
+<a id="arc-end-won-v3-boat"></a>
+
+### arc.end.won.v3.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s boat got its sail in the end, and it goes out with the fishing fleet every morning.
+
+<a id="arc-end-won-v3-bounds"></a>
+
+### arc.end.won.v3.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds have their last stone, and the mason cut both families' marks into it.
+
+<a id="arc-end-won-v3-debt"></a>
+
+### arc.end.won.v3.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} put the last coin into the lender's hand at noon, and owes nobody anything now.
+
+<a id="arc-end-won-v3-feast"></a>
+
+### arc.end.won.v3.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast had its ale after all, and the singing went on past midnight.
+
+<a id="arc-end-won-v3-forge"></a>
+
+### arc.end.won.v3.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s forge got its last load of charcoal, and the first big order went out on time.
+
+<a id="arc-end-won-v3-healer"></a>
+
+### arc.end.won.v3.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's wages were paid, and {who} walked them to the room with the whole street behind.
+
+<a id="arc-end-won-v3-herd"></a>
+
+### arc.end.won.v3.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd had its hay for the winter, and came out of it fat and glossy.
+
+<a id="arc-end-won-v3-match"></a>
+
+### arc.end.won.v3.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s match had its musicians after all, and the town danced until dawn.
+
+<a id="arc-end-won-v3-mill"></a>
+
+### arc.end.won.v3.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mill got its gears in the end, paid for to the last coin, and {who} grinds the town's grain there every week.
+
+<a id="arc-end-won-v3-orchard"></a>
+
+### arc.end.won.v3.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fence went up before the first snow, and {who}'s orchard came through the winter without a tree stripped.
+
+<a id="arc-end-won-v3-roof"></a>
+
+### arc.end.won.v3.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last slates came home paid for, and {who}'s roof has kept out every rain since.
+
+<a id="arc-end-won-v3-school"></a>
+
+### arc.end.won.v3.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The teacher was paid and stayed, and {who}'s school has rung with lessons every morning since.
+
+<a id="arc-end-won-v3-shop"></a>
+
+### arc.end.won.v3.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last load was paid for and carried in, and {who}'s shop has been well stocked ever since.
+
+<a id="arc-end-won-v3-well"></a>
+
+### arc.end.won.v3.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s well got its last ring of stone after all, and its cover is carved with the names of everyone who helped.
+
+<a id="arc-end-won-v4-boat"></a>
+
+### arc.end.won.v4.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s hand healed in time for the launching, and the boat took the water like a gull.
+
+<a id="arc-end-won-v4-bounds"></a>
+
+### arc.end.won.v4.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} limped the bounds with a stick, and both families stopped at every stone and agreed.
+
+<a id="arc-end-won-v4-debt"></a>
+
+### arc.end.won.v4.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was well enough to see the last payment made, and the lender went away satisfied.
+
+<a id="arc-end-won-v4-feast"></a>
+
+### arc.end.won.v4.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} watched the feast from a chair with both hands bandaged, and everyone came by to thank them.
+
+<a id="arc-end-won-v4-forge"></a>
+
+### arc.end.won.v4.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was back at the anvil before the order was late, and the forge has rung from dawn ever since.
+
+<a id="arc-end-won-v4-healer"></a>
+
+### arc.end.won.v4.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was the healer's first patient, and the room has been busy ever since.
+
+<a id="arc-end-won-v4-herd"></a>
+
+### arc.end.won.v4.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was up in time to see the calves come, and the herd has grown every spring since.
+
+<a id="arc-end-won-v4-match"></a>
+
+### arc.end.won.v4.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was well enough to see the couple wed, and wept happily through the whole of it.
+
+<a id="arc-end-won-v4-mill"></a>
+
+### arc.end.won.v4.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was back on their feet in time to see the mill turn, and the whole town came to watch the first flour fall.
+
+<a id="arc-end-won-v4-orchard"></a>
+
+### arc.end.won.v4.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was back among the trees before they wilted, and not one of them was lost.
+
+<a id="arc-end-won-v4-roof"></a>
+
+### arc.end.won.v4.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was up the ladder again before the month was out, and the roof was finished the week after.
+
+<a id="arc-end-won-v4-school"></a>
+
+### arc.end.won.v4.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was well by the week's end, and the children were waiting at the school door when they came.
+
+<a id="arc-end-won-v4-shop"></a>
+
+### arc.end.won.v4.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was well by market day, and the shop opened to a queue at the door.
+
+<a id="arc-end-won-v4-well"></a>
+
+### arc.end.won.v4.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was back on their feet to see the new well draw its first clear bucket, and drank it down in one go.
+
+<a id="arc-end-won-v5-boat"></a>
+
+### arc.end.won.v5.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The harbourmaster gave the licence at last, and {who}'s boat went down the town slip to cheers.
+
+<a id="arc-end-won-v5-bounds"></a>
+
+### arc.end.won.v5.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds were settled with the steward's leave at last, and the stones carry the manor's mark beside {who}'s.
+
+<a id="arc-end-won-v5-debt"></a>
+
+### arc.end.won.v5.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The lender took the last payment in the end, and {who} keeps the signed paper by the door.
+
+<a id="arc-end-won-v5-feast"></a>
+
+### arc.end.won.v5.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The feast was let have the hall in the end, and the reeve came to eat at it too.
+
+<a id="arc-end-won-v5-forge"></a>
+
+### arc.end.won.v5.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge won the guild round in the end, and its own mark is on every nail the town buys.
+
+<a id="arc-end-won-v5-healer"></a>
+
+### arc.end.won.v5.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room got its licence in the end, and it hangs framed by the door.
+
+<a id="arc-end-won-v5-herd"></a>
+
+### arc.end.won.v5.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd was let onto the common at last, and there is milk for the street.
+
+<a id="arc-end-won-v5-match"></a>
+
+### arc.end.won.v5.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s match got the elders' blessing in the end, and the couple were wed before the whole town.
+
+<a id="arc-end-won-v5-mill"></a>
+
+### arc.end.won.v5.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The reeve let the mill have its water at last, and {who}'s wheel has turned every day since.
+
+<a id="arc-end-won-v5-orchard"></a>
+
+### arc.end.won.v5.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The steward let the orchard stand, and {who}'s trees have blossomed on the slope every spring since.
+
+<a id="arc-end-won-v5-roof"></a>
+
+### arc.end.won.v5.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The guild let {who}'s roof be finished in the end, and even sent someone round to admire the work.
+
+<a id="arc-end-won-v5-school"></a>
+
+### arc.end.won.v5.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The council gave its leave before the harvest after all, and {who}'s school opened on time.
+
+<a id="arc-end-won-v5-shop"></a>
+
+### arc.end.won.v5.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wardens gave their leave in the end, and {who}'s shop and the stalls trade side by side.
+
+<a id="arc-end-won-v5-well"></a>
+
+### arc.end.won.v5.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well was let stand in the end, and {who} keeps the council's paper with its seal to prove it.
+
+<a id="arc-end-won-v6-boat"></a>
+
+### arc.end.won.v6.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s boat rode out the storm on its rope, and was afloat and whole in the morning.
+
+<a id="arc-end-won-v6-bounds"></a>
+
+### arc.end.won.v6.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds came through the storm with the stakes still standing, and the stones went in beside them the next week.
+
+<a id="arc-end-won-v6-debt"></a>
+
+### arc.end.won.v6.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s hay came through the storm dry, and its sale paid off the last of the debt.
+
+<a id="arc-end-won-v6-feast"></a>
+
+### arc.end.won.v6.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast came through the storm under a mended awning, and the rain only made it merrier.
+
+<a id="arc-end-won-v6-forge"></a>
+
+### arc.end.won.v6.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge chimney held through the storm, and the smoke has gone up straight from it ever since.
+
+<a id="arc-end-won-v6-healer"></a>
+
+### arc.end.won.v6.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room opened by noon the day after the storm, with every jar in it dry.
+
+<a id="arc-end-won-v6-herd"></a>
+
+### arc.end.won.v6.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd came through the storm snug in the byre, and there was milk in the morning.
+
+<a id="arc-end-won-v6-match"></a>
+
+### arc.end.won.v6.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The match was made under a bower the storm had battered, and the couple say it was the best luck they ever had.
+
+<a id="arc-end-won-v6-mill"></a>
+
+### arc.end.won.v6.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s mill stood through the night's flood with its wheel still on, and it turns every morning now.
+
+<a id="arc-end-won-v6-orchard"></a>
+
+### arc.end.won.v6.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s young trees stood through the night's storm on their stakes, and not one came out of the ground.
+
+<a id="arc-end-won-v6-roof"></a>
+
+### arc.end.won.v6.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s roof held through the night's storm without a slate lost, and they have slept dry under it since.
+
+<a id="arc-end-won-v6-school"></a>
+
+### arc.end.won.v6.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s school came through the storm dry, and not one book was spoiled.
+
+<a id="arc-end-won-v6-shop"></a>
+
+### arc.end.won.v6.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s shop came through the storm with its shutters on and its stock dry.
+
+<a id="arc-end-won-v6-well"></a>
+
+### arc.end.won.v6.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well came through the storm with its water clear, and the street fills its pails there now.
+
+<a id="arc-end-won-v7-boat"></a>
+
+### arc.end.won.v7.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The fishers came round to {who}'s boat, and it never goes out short of a crew now.
+
+<a id="arc-end-won-v7-bounds"></a>
+
+### arc.end.won.v7.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds won the town round, and the old folk nod at the new stones as they pass.
+
+<a id="arc-end-won-v7-debt"></a>
+
+### arc.end.won.v7.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town came round to {who} again, and the last of the debt was paid out of a good week's trade.
+
+<a id="arc-end-won-v7-feast"></a>
+
+### arc.end.won.v7.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The feast won the town round after all, and nobody went home hungry or ill.
+
+<a id="arc-end-won-v7-forge"></a>
+
+### arc.end.won.v7.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge won the town round, and people ask for its nails by name now.
+
+<a id="arc-end-won-v7-healer"></a>
+
+### arc.end.won.v7.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s healer won the town round, and nobody walks a day for a poultice now.
+
+<a id="arc-end-won-v7-herd"></a>
+
+### arc.end.won.v7.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s herd won the town round, and its milk has more buyers than it can serve.
+
+<a id="arc-end-won-v7-match"></a>
+
+### arc.end.won.v7.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} saw their eldest married in a full square after all, and nobody speaks of dowries now.
+
+<a id="arc-end-won-v7-mill"></a>
+
+### arc.end.won.v7.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The mill won the town round in the end, and nobody sends grain away now while {who} is grinding.
+
+<a id="arc-end-won-v7-orchard"></a>
+
+### arc.end.won.v7.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town came round to {who}'s apples, and there is a basket of them on every table in autumn.
+
+<a id="arc-end-won-v7-roof"></a>
+
+### arc.end.won.v7.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The neighbours came round to {who}'s roof, and the children play in its shade again.
+
+<a id="arc-end-won-v7-school"></a>
+
+### arc.end.won.v7.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The parents came round in the end, and {who}'s school is full every morning but market day.
+
+<a id="arc-end-won-v7-shop"></a>
+
+### arc.end.won.v7.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town found its way into {who}'s shop in the end, and trade is good.
+
+<a id="arc-end-won-v7-well"></a>
+
+### arc.end.won.v7.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well won the street round in the end, and nobody remembers being afraid of it.
+
+<a id="arc-end-won-v8-boat"></a>
+
+### arc.end.won.v8.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The pine mast came down the valley in time, and {who}'s boat sails the bay under it.
+
+<a id="arc-end-won-v8-bounds"></a>
+
+### arc.end.won.v8.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds were settled by the abbey's deed, and the neighbour shook hands on it.
+
+<a id="arc-end-won-v8-debt"></a>
+
+### arc.end.won.v8.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wool came down from the hills in time, and {who} is free of the lender for good.
+
+<a id="arc-end-won-v8-feast"></a>
+
+### arc.end.won.v8.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast had its salt and spice from far off, and people still talk of the sauce.
+
+<a id="arc-end-won-v8-forge"></a>
+
+### arc.end.won.v8.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s forge has its quench tub now, and the blades from it hold an edge like nothing else in the country.
+
+<a id="arc-end-won-v8-healer"></a>
+
+### arc.end.won.v8.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room has its knives and its salve, and the healer says it is as good as any in the city.
+
+<a id="arc-end-won-v8-herd"></a>
+
+### arc.end.won.v8.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s calf got its drench in time, and is the biggest beast in the herd now.
+
+<a id="arc-end-won-v8-match"></a>
+
+### arc.end.won.v8.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The match went ahead with its cloth from the next valley, and both families have brought it out for every wedding since.
+
+<a id="arc-end-won-v8-mill"></a>
+
+### arc.end.won.v8.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The last gear came in time, and {who}'s mill turns as sweetly as the old one ever did.
+
+<a id="arc-end-won-v8-orchard"></a>
+
+### arc.end.won.v8.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wash came in time, and {who}'s trees threw off the blight and fruited that same year.
+
+<a id="arc-end-won-v8-roof"></a>
+
+### arc.end.won.v8.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The ridge tiles came in time, and {who}'s roof is the neatest in the street.
+
+<a id="arc-end-won-v8-school"></a>
+
+### arc.end.won.v8.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The primer came in time, and the children of {who}'s school are reading from it now.
+
+<a id="arc-end-won-v8-shop"></a>
+
+### arc.end.won.v8.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new stock came in time, and {who}'s shelves have not stood empty since.
+
+<a id="arc-end-won-v8-well"></a>
+
+### arc.end.won.v8.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new well has its pump now, brought a long way, and it draws with a gurgle the children love.
+
+<a id="arc-end-won-v9-boat"></a>
+
+### arc.end.won.v9.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} cut the worm out plank by plank, and the boat has been sound at sea ever since.
+
+<a id="arc-end-won-v9-bounds"></a>
+
+### arc.end.won.v9.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} stayed with it, and the bounds are marked now with stones both families helped to set.
+
+<a id="arc-end-won-v9-debt"></a>
+
+### arc.end.won.v9.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} faced the lender one last time, and came home with the debt cleared.
+
+<a id="arc-end-won-v9-feast"></a>
+
+### arc.end.won.v9.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s feast went ahead after all, and {who} danced until the lamps ran dry.
+
+<a id="arc-end-won-v9-forge"></a>
+
+### arc.end.won.v9.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s forge got a good batch at last, and {who} keeps the spoiled ones by the door to laugh at.
+
+<a id="arc-end-won-v9-healer"></a>
+
+### arc.end.won.v9.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer came at last, late and sorry, and {who} has never been so glad to open a door.
+
+<a id="arc-end-won-v9-herd"></a>
+
+### arc.end.won.v9.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the herd after that night, and the heifer they sat up with is the best milker of them all.
+
+<a id="arc-end-won-v9-match"></a>
+
+### arc.end.won.v9.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} held on to the match, and the two families sit at one table every feast day now.
+
+<a id="arc-end-won-v9-mill"></a>
+
+### arc.end.won.v9.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} stayed with the mill through the worst of it, and the wheel that kept jamming now runs smooth.
+
+<a id="arc-end-won-v9-orchard"></a>
+
+### arc.end.won.v9.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept faith with the orchard, and the next spring the blossom stayed white.
+
+<a id="arc-end-won-v9-roof"></a>
+
+### arc.end.won.v9.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept at the roof until the last leak was found, and it has been dry as a bone ever since.
+
+<a id="arc-end-won-v9-school"></a>
+
+### arc.end.won.v9.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the school open, and one by one the pupils came back from the fields.
+
+<a id="arc-end-won-v9-shop"></a>
+
+### arc.end.won.v9.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} kept the shop open through the lean weeks, and trade picked up with the season.
+
+<a id="arc-end-won-v9-well"></a>
+
+### arc.end.won.v9.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who}'s new well cleared at last, and its water is the sweetest in town.
 
 <a id="arc-odds-even"></a>
 
@@ -3627,6 +7341,1014 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: {who} can fit the shop out properly with shelves and a counter, which costs, or open with trestles and see how trade goes.
+
+<a id="arc-turn-v10-boat"></a>
+
+### arc.turn.v10.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has been telling the whole harbour that {who}'s boat will sink the first time it meets a wave.
+
+<a id="arc-turn-v10-bounds"></a>
+
+### arc.turn.v10.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling everyone at the inn that {who} couldn't find their own field with a lantern, never mind its bounds.
+
+<a id="arc-turn-v10-debt"></a>
+
+### arc.turn.v10.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has been telling the tavern that {who} will never pay the lender a copper and ought to be ashamed.
+
+<a id="arc-turn-v10-feast"></a>
+
+### arc.turn.v10.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling the town that {who}'s feast will be three turnips and a song.
+
+<a id="arc-turn-v10-forge"></a>
+
+### arc.turn.v10.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} tells anyone who will listen that {who}'s forge will never make anything harder than butter.
+
+<a id="arc-turn-v10-healer"></a>
+
+### arc.turn.v10.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling the whole town that no healer worth the name would ever live in {who}'s poky room.
+
+<a id="arc-turn-v10-herd"></a>
+
+### arc.turn.v10.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling the town that {who}'s herd will be two thin heifers and a bad smell by spring.
+
+<a id="arc-turn-v10-match"></a>
+
+### arc.turn.v10.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling the town that {who}'s family isn't good enough for the match, and that the other side will see sense soon.
+
+<a id="arc-turn-v10-mill"></a>
+
+### arc.turn.v10.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has been telling everyone at the market that {who}'s mill will never turn, and people are starting to laugh about it.
+
+<a id="arc-turn-v10-orchard"></a>
+
+### arc.turn.v10.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling everyone that {who}'s orchard will be firewood before it gives a single apple.
+
+<a id="arc-turn-v10-roof"></a>
+
+### arc.turn.v10.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has been saying in the street that {who} cannot tell a rafter from a broom handle, and the roof will be on the ground by spring.
+
+<a id="arc-turn-v10-school"></a>
+
+### arc.turn.v10.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has been telling parents that {who}'s school will teach their children nothing but idleness.
+
+<a id="arc-turn-v10-shop"></a>
+
+### arc.turn.v10.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has been telling the town that {who}'s shop sells old stock at new prices.
+
+<a id="arc-turn-v10-well"></a>
+
+### arc.turn.v10.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} is telling everyone at the pump that {who} will dig clean through the world before finding a drop worth drinking.
+
+<a id="arc-turn-v2-boat"></a>
+
+### arc.turn.v2.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the boat built broad in the beam for carrying nets, and {other} says a narrow hull would be faster out to the fishing grounds.
+
+<a id="arc-turn-v2-bounds"></a>
+
+### arc.turn.v2.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the bounds walked from the old oak, but {other} swears the line always started at the ford.
+
+<a id="arc-turn-v2-debt"></a>
+
+### arc.turn.v2.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} means to pay the lender back a little each week, and {other} says it would be better to sell the old cart and pay half at once.
+
+<a id="arc-turn-v2-feast"></a>
+
+### arc.turn.v2.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the feast held in the hall, but {other} says it should be out on the green where everyone can come.
+
+<a id="arc-turn-v2-forge"></a>
+
+### arc.turn.v2.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the forge down by the river for the water, but {other} says it belongs up by the road where the carts pass.
+
+<a id="arc-turn-v2-healer"></a>
+
+### arc.turn.v2.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the healer's room by the square where it is easy to find, but {other} says a sick room wants quiet, out by the orchards.
+
+<a id="arc-turn-v2-herd"></a>
+
+### arc.turn.v2.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the heifers grazing the common, but {other} says they should be kept in the home field where they can be watched.
+
+<a id="arc-turn-v2-match"></a>
+
+### arc.turn.v2.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the young couple married in the square, but {other} says the other family will only agree to a wedding at their own hearth.
+
+<a id="arc-turn-v2-mill"></a>
+
+### arc.turn.v2.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the mill wheel hung on the east side where the race runs fastest, and {other} says it belongs on the west, where the old one turned.
+
+<a id="arc-turn-v2-orchard"></a>
+
+### arc.turn.v2.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the orchard planted in close rows to fit more trees, and {other} says they need room between them or they will choke each other.
+
+<a id="arc-turn-v2-roof"></a>
+
+### arc.turn.v2.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the new roof pitched steep so the rain runs off, and {other} says a low roof will stand the wind better.
+
+<a id="arc-turn-v2-school"></a>
+
+### arc.turn.v2.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the school to teach letters first, and {other} says the children should learn their sums before anything else.
+
+<a id="arc-turn-v2-shop"></a>
+
+### arc.turn.v2.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the shop to sell a little of everything, and {other} says it would do better keeping to one trade and doing it well.
+
+<a id="arc-turn-v2-well"></a>
+
+### arc.turn.v2.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} wants the new well dug by the willows, but {other} says water there will taste of roots and wants it dug up by the chapel instead.
+
+<a id="arc-turn-v3-boat"></a>
+
+### arc.turn.v3.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The keel is ready to be turned and set on its blocks, and it needs a whole crew to lift, where {who} has only themselves.
+
+<a id="arc-turn-v3-bounds"></a>
+
+### arc.turn.v3.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bounds run nearly two miles of hedge, and {who} needs more hands to cut back the brambles and find the stones before the walk.
+
+<a id="arc-turn-v3-debt"></a>
+
+### arc.turn.v3.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could clear a good part of the debt by bringing in a neighbour's hay for pay, but it is more than one pair of hands can cut before the rain.
+
+<a id="arc-turn-v3-feast"></a>
+
+### arc.turn.v3.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: There are forty loaves to bake and a hall to dress for the feast, and {who} has only their own two hands.
+
+<a id="arc-turn-v3-forge"></a>
+
+### arc.turn.v3.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The forge chimney has to go up before the frost, and {who} has nobody to carry brick and mix the mortar.
+
+<a id="arc-turn-v3-healer"></a>
+
+### arc.turn.v3.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The healer's room must be scrubbed, limewashed and shelved before the healer comes, and {who} cannot do it all alone.
+
+<a id="arc-turn-v3-herd"></a>
+
+### arc.turn.v3.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The herd's fence has half a mile still to go, and {who} cannot cut posts and dig holes alone before the heifers wander.
+
+<a id="arc-turn-v3-match"></a>
+
+### arc.turn.v3.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The wedding needs a hall cleared, a bower woven and a cake baked, and {who} has nobody to help but the nervous young couple.
+
+<a id="arc-turn-v3-mill"></a>
+
+### arc.turn.v3.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The new wheel has come on a cart, and it will take six pairs of arms to raise it into place, but {who} has only two.
+
+<a id="arc-turn-v3-orchard"></a>
+
+### arc.turn.v3.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The young trees have come bare rooted and must be in the ground before they dry out, and there are far more holes to dig than {who} can manage alone.
+
+<a id="arc-turn-v3-roof"></a>
+
+### arc.turn.v3.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The rafters must all go up at once before the ridge beam can be set, and {who} has nobody to hold the other end.
+
+<a id="arc-turn-v3-school"></a>
+
+### arc.turn.v3.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The room for the school needs clearing, scrubbing and benches made before the children come, and {who} has only an afternoon and two hands.
+
+<a id="arc-turn-v3-shop"></a>
+
+### arc.turn.v3.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The stock has come all at once, and it needs carrying in, sorting and shelving before the shop can open, far more than {who} can do alone.
+
+<a id="arc-turn-v3-well"></a>
+
+### arc.turn.v3.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The well shaft is deep enough now that every bucket of spoil must be hauled up by hand, and {who} cannot dig and haul at once.
+
+<a id="arc-turn-v4-boat"></a>
+
+### arc.turn.v4.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered {who} the loan of a shipwright's tools, if the boat carries {rival}'s goods down the coast for its first season.
+
+<a id="arc-turn-v4-bounds"></a>
+
+### arc.turn.v4.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers to stand witness for {who} when the bounds are walked, if {who} will give {rival} the corner by the spring.
+
+<a id="arc-turn-v4-debt"></a>
+
+### arc.turn.v4.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered to pay off {who}'s lender outright, if {who} works {rival}'s fields every harvest until it is paid back.
+
+<a id="arc-turn-v4-feast"></a>
+
+### arc.turn.v4.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers {who} a whole pig for the feast, so long as everyone is told it came from {rival}'s table.
+
+<a id="arc-turn-v4-forge"></a>
+
+### arc.turn.v4.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers {who} a good anvil for the forge, on condition that {rival} gets every nail it makes at half price for a year.
+
+<a id="arc-turn-v4-healer"></a>
+
+### arc.turn.v4.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers to pay the healer's first season for {who}, on condition that the healer always sees {rival}'s household first.
+
+<a id="arc-turn-v4-herd"></a>
+
+### arc.turn.v4.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers {who} a fine bull for the herd, on condition that {rival} takes the pick of every calf.
+
+<a id="arc-turn-v4-match"></a>
+
+### arc.turn.v4.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers to pay the dowry the other family is asking, so long as {rival} stands beside the couple at the wedding as their sponsor.
+
+<a id="arc-turn-v4-mill"></a>
+
+### arc.turn.v4.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered {who} a loan for the millstone, on condition the first season's milling goes to {rival} at half price.
+
+<a id="arc-turn-v4-orchard"></a>
+
+### arc.turn.v4.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered {who} a cartload of saplings for the orchard, if {rival} gets half the fruit of the first three harvests.
+
+<a id="arc-turn-v4-roof"></a>
+
+### arc.turn.v4.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered {who} a cartload of slates for the roof, and wants it known in town that {who} owes them for it.
+
+<a id="arc-turn-v4-school"></a>
+
+### arc.turn.v4.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered to pay the teacher's first wage, if the school takes {rival}'s name over the door.
+
+<a id="arc-turn-v4-shop"></a>
+
+### arc.turn.v4.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} has offered {who} a season's stock on credit, if the shop sells {rival}'s goods before anyone else's.
+
+<a id="arc-turn-v4-well"></a>
+
+### arc.turn.v4.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {rival} offers {who} the loan of a winch and two strong lads for the well, if {who} will let {rival} draw there before anyone else.
+
+<a id="arc-turn-v5-boat"></a>
+
+### arc.turn.v5.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could fasten the planks with nails and be done in a week, but boats here have always been pegged with oak trenails.
+
+<a id="arc-turn-v5-bounds"></a>
+
+### arc.turn.v5.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could have a surveyor from the city mark the bounds with a chain in a day, but in town the bounds have always been walked by the old folk.
+
+<a id="arc-turn-v5-debt"></a>
+
+### arc.turn.v5.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could sell the family's old wedding silver and clear the debt at once, but in town such things are never sold outside the family.
+
+<a id="arc-turn-v5-feast"></a>
+
+### arc.turn.v5.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could buy the feast's meat cheap from a drover on the road, but the town has always bought from its own butcher.
+
+<a id="arc-turn-v5-forge"></a>
+
+### arc.turn.v5.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could light the forge for the first time on a feast day and gain a week, but in town nobody lights a fire for work on a feast day.
+
+<a id="arc-turn-v5-healer"></a>
+
+### arc.turn.v5.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could fit the healer's room out with the benches from the old chapel, but nobody in town has ever moved anything out of the chapel.
+
+<a id="arc-turn-v5-herd"></a>
+
+### arc.turn.v5.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could graze the herd on the shrine meadow, where the grass is lush, but nobody in town has ever let a beast in there.
+
+<a id="arc-turn-v5-match"></a>
+
+### arc.turn.v5.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could skip the long betrothal the town always keeps and have the couple wed next week, before the other family changes its mind.
+
+<a id="arc-turn-v5-mill"></a>
+
+### arc.turn.v5.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could cut straight across the common to feed the mill race and save a month of digging, but nobody in town has ever dug across the common.
+
+<a id="arc-turn-v5-orchard"></a>
+
+### arc.turn.v5.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could burn off the gorse on the slope in an afternoon, but in town nobody lights a fire on the hill in the dry months.
+
+<a id="arc-turn-v5-roof"></a>
+
+### arc.turn.v5.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could nail the new slates straight onto the old battens and save a week, but in town a roof is always stripped to the rafters first.
+
+<a id="arc-turn-v5-school"></a>
+
+### arc.turn.v5.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could teach all the children together in one room and save a second teacher, but in town the little ones and the big ones have always been taught apart.
+
+<a id="arc-turn-v5-shop"></a>
+
+### arc.turn.v5.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could open the shop on the rest day, when the whole town is idle and looking for something to buy, but no shop in town has ever opened then.
+
+<a id="arc-turn-v5-well"></a>
+
+### arc.turn.v5.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} could line the well with bricks from the fallen chapel wall, which would be quick, but nobody in town has ever taken a stone from the chapel.
+
+<a id="arc-turn-v6-boat"></a>
+
+### arc.turn.v6.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The pot of pitch {who} had set aside for the boat's seams has gone missing from the shed, lid and all.
+
+<a id="arc-turn-v6-bounds"></a>
+
+### arc.turn.v6.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The old map of the bounds has gone from {who}'s chest, and the walk is in a week.
+
+<a id="arc-turn-v6-debt"></a>
+
+### arc.turn.v6.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The purse {who} had put by for the lender's next payment has gone from under the floorboard.
+
+<a id="arc-turn-v6-feast"></a>
+
+### arc.turn.v6.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The ale set by for the feast has gone from the cellar, barrels and all, three days before the tables go out.
+
+<a id="arc-turn-v6-forge"></a>
+
+### arc.turn.v6.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bellows leather and {who}'s best tongs have gone from the forge shed, and nobody saw who took them.
+
+<a id="arc-turn-v6-healer"></a>
+
+### arc.turn.v6.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bedding and the herb jars meant for the healer's room have gone from the cart shed, and nobody knows where.
+
+<a id="arc-turn-v6-herd"></a>
+
+### arc.turn.v6.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The salt lick and the milking pails have gone from the byre, and the heifers are bawling.
+
+<a id="arc-turn-v6-match"></a>
+
+### arc.turn.v6.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The rings and the embroidered cloth for the wedding have gone from {who}'s drawer, a week before the day.
+
+<a id="arc-turn-v6-mill"></a>
+
+### arc.turn.v6.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Someone has made off with the iron pins for the mill wheel overnight, and {who} is standing over the empty box.
+
+<a id="arc-turn-v6-orchard"></a>
+
+### arc.turn.v6.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The stakes and ties {who} had ready for the young trees have gone from the slope, and the saplings lean in the wind.
+
+<a id="arc-turn-v6-roof"></a>
+
+### arc.turn.v6.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The bundle of reeds {who} cut for the roof has gone from the yard overnight, leaving only a trail of loose stalks toward the lane.
+
+<a id="arc-turn-v6-school"></a>
+
+### arc.turn.v6.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The box of slates and chalk {who} bought for the school has gone from the room overnight.
+
+<a id="arc-turn-v6-shop"></a>
+
+### arc.turn.v6.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The scales and weights {who} bought for the shop have gone from the counter overnight.
+
+<a id="arc-turn-v6-well"></a>
+
+### arc.turn.v6.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The rope and the good bucket have gone from the well head overnight, and {who} is standing over the shaft with nothing to lower.
+
+<a id="arc-turn-v7-boat"></a>
+
+### arc.turn.v7.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} is sitting on an upturned crate beside the boat's bare ribs, saying they are no boatbuilder and never were.
+
+<a id="arc-turn-v7-bounds"></a>
+
+### arc.turn.v7.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has argued over the bounds so long that they say it is not worth the bad feeling any more.
+
+<a id="arc-turn-v7-debt"></a>
+
+### arc.turn.v7.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sits with the sums spread on the table, saying they will owe the lender until the day they die.
+
+<a id="arc-turn-v7-feast"></a>
+
+### arc.turn.v7.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} counted the people who say they will come to the feast and found fewer than a dozen, and wants to call it off.
+
+<a id="arc-turn-v7-forge"></a>
+
+### arc.turn.v7.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} burned a hand on the first try at the forge, and now says smithing is for other people.
+
+<a id="arc-turn-v7-healer"></a>
+
+### arc.turn.v7.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has had a letter from the healer saying they may not come after all, and has stopped sweeping the room.
+
+<a id="arc-turn-v7-herd"></a>
+
+### arc.turn.v7.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} was kicked by a heifer this morning, and says they were never meant to keep beasts.
+
+<a id="arc-turn-v7-match"></a>
+
+### arc.turn.v7.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} overheard the other family calling them grasping at the well, and says perhaps the match was a mistake.
+
+<a id="arc-turn-v7-mill"></a>
+
+### arc.turn.v7.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} sits on the mill step with the race half dug, saying it was foolish to think the old mill could ever turn again.
+
+<a id="arc-turn-v7-orchard"></a>
+
+### arc.turn.v7.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has found three of the young trees dead, and says the slope is no place for an orchard after all.
+
+<a id="arc-turn-v7-roof"></a>
+
+### arc.turn.v7.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} stands in the yard looking up at the bare rafters, saying they will never finish the roof before winter and should not have started.
+
+<a id="arc-turn-v7-school"></a>
+
+### arc.turn.v7.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has had three parents say no in one morning, and says nobody wants a school in this town after all.
+
+<a id="arc-turn-v7-shop"></a>
+
+### arc.turn.v7.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has stood behind the counter all week with hardly a customer, and says the town never wanted a shop after all.
+
+<a id="arc-turn-v7-well"></a>
+
+### arc.turn.v7.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} has dug for a week and struck only dry clay, and sits on the spoil heap saying the old well was good enough.
+
+<a id="arc-turn-v8-boat"></a>
+
+### arc.turn.v8.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A sailor off a passing ship tells {who} the boat would ride the swell better with a keel twice as deep, as they build them overseas.
+
+<a id="arc-turn-v8-bounds"></a>
+
+### arc.turn.v8.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A passing clerk tells {who} to settle the bounds by splitting the disputed strip down the middle and planting a hedge along it.
+
+<a id="arc-turn-v8-debt"></a>
+
+### arc.turn.v8.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A travelling clerk tells {who} the debt could be paid faster by pledging next year's crop to a merchant, as folk do in the cities.
+
+<a id="arc-turn-v8-feast"></a>
+
+### arc.turn.v8.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A traveller tells {who} to roast the feast's meat in a pit under the ground, the way they do it on the coast.
+
+<a id="arc-turn-v8-forge"></a>
+
+### arc.turn.v8.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A travelling tinker tells {who} the forge would draw twice as hot with a second flue, the way they build them in the south.
+
+<a id="arc-turn-v8-healer"></a>
+
+### arc.turn.v8.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A passing pedlar tells {who} to fit the healer's room with drying racks and a still instead of beds, the way hedge doctors work.
+
+<a id="arc-turn-v8-herd"></a>
+
+### arc.turn.v8.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A drover passing through tells {who} to let the herd run with the sheep on the hill, the way it's done up north.
+
+<a id="arc-turn-v8-match"></a>
+
+### arc.turn.v8.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A travelling musician tells {who} the two families would get on better after a supper together before the wedding, the way it is done in the hills.
+
+<a id="arc-turn-v8-mill"></a>
+
+### arc.turn.v8.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A miller passing through on the road tells {who} the wheel would turn better set lower in the race, the way they do it in the south.
+
+<a id="arc-turn-v8-orchard"></a>
+
+### arc.turn.v8.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A pedlar passing through tells {who} the trees would fruit years sooner grafted onto wild stock, as they do in the south.
+
+<a id="arc-turn-v8-roof"></a>
+
+### arc.turn.v8.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A thatcher passing through town looks at {who}'s roof and says it would shed rain twice as well laid in the northern style, with a raised ridge.
+
+<a id="arc-turn-v8-school"></a>
+
+### arc.turn.v8.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A travelling scholar tells {who} the children would learn faster reading aloud together than copying in silence, as they do in the cities.
+
+<a id="arc-turn-v8-shop"></a>
+
+### arc.turn.v8.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A pedlar passing through tells {who} to hang the goods out front on the street, where people can see them, as the city shops do.
+
+<a id="arc-turn-v8-well"></a>
+
+### arc.turn.v8.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A passing well sinker tells {who} to stop digging and bore for the water instead, with an iron rod and a great deal of patience.
+
+<a id="arc-turn-v9-boat"></a>
+
+### arc.turn.v9.boat
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A gale is coming in off the sea, and the boat's frame stands bare on the beach where the spray can reach it.
+
+<a id="arc-turn-v9-bounds"></a>
+
+### arc.turn.v9.bounds
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The river is rising with rain off the hills, and the low end of the bounds, with its old stones half dug out, will be under water by night.
+
+<a id="arc-turn-v9-debt"></a>
+
+### arc.turn.v9.debt
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is coming, and the hay {who} means to sell toward the debt lies cut in the field, still unturned.
+
+<a id="arc-turn-v9-feast"></a>
+
+### arc.turn.v9.feast
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is blowing in, and the feast's tables and the bread for tomorrow are set out under the open sky.
+
+<a id="arc-turn-v9-forge"></a>
+
+### arc.turn.v9.forge
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A gale is blowing up, and the forge roof is only half tiled, with the new hearth and the bellows open to the sky.
+
+<a id="arc-turn-v9-healer"></a>
+
+### arc.turn.v9.healer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is coming, and the healer's room has its window out and its new shelves stacked in the yard.
+
+<a id="arc-turn-v9-herd"></a>
+
+### arc.turn.v9.herd
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Snow is coming off the fells, and {who}'s herd is still out on the open common with no shelter built.
+
+<a id="arc-turn-v9-match"></a>
+
+### arc.turn.v9.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is on its way, and the wedding bower stands half woven in the open square, flowers and all.
+
+<a id="arc-turn-v9-mill"></a>
+
+### arc.turn.v9.mill
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is gathering over the hills, and the mill race lies open to it, its new banks still soft.
+
+<a id="arc-turn-v9-orchard"></a>
+
+### arc.turn.v9.orchard
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Hail is coming over the hills, and half of {who}'s young trees are still lying in the cart, waiting to be planted.
+
+<a id="arc-turn-v9-roof"></a>
+
+### arc.turn.v9.roof
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: A wet wind is getting up, and the new timbers for the roof lie bare and unpitched, soaking up whatever falls.
+
+<a id="arc-turn-v9-school"></a>
+
+### arc.turn.v9.school
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Winter is closing in, and the room for the school still has no glass in its windows and no wood for a fire.
+
+<a id="arc-turn-v9-shop"></a>
+
+### arc.turn.v9.shop
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is blowing in, and the shop's front still has no shutters, with the new stock stacked just inside.
+
+<a id="arc-turn-v9-well"></a>
+
+### arc.turn.v9.well
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Rain is coming hard off the hills, and {who}'s well shaft stands open, its loose sides ready to slump once they are soaked.
 
 <a id="arc-turn-well"></a>
 
@@ -6572,6 +11294,774 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: {who} still talks about the day you stayed.
 
+<a id="deck-arc-crisis-v10-a-ask-lead"></a>
+
+### deck.arc.crisis.v10.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: With the offer on the table, it looks {odds}.
+
+<a id="deck-arc-crisis-v10-a-keep"></a>
+
+### deck.arc.crisis.v10.a.keep
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} that {thing} is theirs and should stay so. They send the buyer away, a little poorer and a lot prouder., {who} takes your advice and turns the offer down. The buyer shrugs and says the offer stands, for now.
+
+<a id="deck-arc-crisis-v10-a-match"></a>
+
+### deck.arc.crisis.v10.a.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You put up {price}, enough for {who} to match what was offered and keep {thing} in their own hands., With your {price} added to what {who} has, they can match the offer themselves. The buyer goes off empty handed.
+
+<a id="deck-arc-crisis-v10-a-opt-keep"></a>
+
+### deck.arc.crisis.v10.a.opt.keep
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to keep it (choose keep)
+
+<a id="deck-arc-crisis-v10-a-opt-match"></a>
+
+### deck.arc.crisis.v10.a.opt.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: help them match the offer, {price} (choose match)
+
+<a id="deck-arc-crisis-v10-a-opt-sell"></a>
+
+### deck.arc.crisis.v10.a.opt.sell
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to sell (choose sell)
+
+<a id="deck-arc-crisis-v10-a-sell"></a>
+
+### deck.arc.crisis.v10.a.sell
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to take the money. They sign, and for the first time in months they look unworried., {who} sells on your word. {thing} will be finished by other hands, and {who} has coin in the purse.
+
+<a id="deck-arc-crisis-v10-after-keep"></a>
+
+### deck.arc.crisis.v10.after.keep
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they're glad they kept {thing}, whatever it brings.
+
+<a id="deck-arc-crisis-v10-after-match"></a>
+
+### deck.arc.crisis.v10.after.match
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says you helped them keep what was theirs, and they'll not forget it.
+
+<a id="deck-arc-crisis-v10-after-sell"></a>
+
+### deck.arc.crisis.v10.after.sell
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says selling was the right choice, though they still watch {thing} from across the street.
+
+<a id="deck-arc-crisis-v2-a-ask-lead"></a>
+
+### deck.arc.crisis.v2.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: It all hangs on the next hour, and it looks {odds}.
+
+<a id="deck-arc-crisis-v2-a-help"></a>
+
+### deck.arc.crisis.v2.a.help
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You run for {other}, and {other} brings half the street. Many hands make short work of it, and the damage is less than it looked., You fetch {other} and everyone they can raise. By the time you get back, a line of buckets is already forming.
+
+<a id="deck-arc-crisis-v2-a-opt-help"></a>
+
+### deck.arc.crisis.v2.a.opt.help
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: run for {other} and more hands (choose help)
+
+<a id="deck-arc-crisis-v2-a-opt-rush"></a>
+
+### deck.arc.crisis.v2.a.opt.rush
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: rush in to help (choose rush)
+
+<a id="deck-arc-crisis-v2-a-opt-salvage"></a>
+
+### deck.arc.crisis.v2.a.opt.salvage
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: save what can be saved (choose salvage)
+
+<a id="deck-arc-crisis-v2-a-rush"></a>
+
+### deck.arc.crisis.v2.a.rush
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You throw yourself at it beside {who}, beating and hauling until it is over. You come out singed and filthy, and the worst is past., You rush straight in. For a while it is smoke and shouting, then it is done, and {who} is hugging you.
+
+<a id="deck-arc-crisis-v2-a-salvage"></a>
+
+### deck.arc.crisis.v2.a.salvage
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You leave the worst of it and drag out everything that can still be saved. It isn't much, but it is enough to start again., You and {who} save what can be carried. What is left behind is lost, but what you saved matters most.
+
+<a id="deck-arc-crisis-v2-after-help"></a>
+
+### deck.arc.crisis.v2.after.help
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says half the street came that day, and they've been kinder to each other since.
+
+<a id="deck-arc-crisis-v2-after-rush"></a>
+
+### deck.arc.crisis.v2.after.rush
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they'll never forget you running in beside them.
+
+<a id="deck-arc-crisis-v2-after-salvage"></a>
+
+### deck.arc.crisis.v2.after.salvage
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says what you saved that day was the heart of {thing}.
+
+<a id="deck-arc-crisis-v3-a-ask-lead"></a>
+
+### deck.arc.crisis.v3.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: With the purse empty, it looks {odds}.
+
+<a id="deck-arc-crisis-v3-a-collect"></a>
+
+### deck.arc.crisis.v3.a.collect
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You go door to door with a hat. Coppers and the odd silver pile up until there is enough, and half the town feels {thing} is partly theirs., You go round the town, and people give what they can. It comes to just enough, and everyone who gave wants to see it finished.
+
+<a id="deck-arc-crisis-v3-a-collect-fail"></a>
+
+### deck.arc.crisis.v3.a.collect.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You go round the town, but it has been a lean season and the hat comes back light. It isn't enough., People are kind, but their purses are thin. You come back to {who} with far less than is needed.
+
+<a id="deck-arc-crisis-v3-a-cover"></a>
+
+### deck.arc.crisis.v3.a.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You put {price} on the table. {who} stares at it, then at you, and the last step can be taken., You cover the shortfall, {price}, and the work on {thing} can be finished.
+
+<a id="deck-arc-crisis-v3-a-opt-collect"></a>
+
+### deck.arc.crisis.v3.a.opt.collect
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: go round the town collecting (choose collect)
+
+<a id="deck-arc-crisis-v3-a-opt-cover"></a>
+
+### deck.arc.crisis.v3.a.opt.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: cover what is short, {price} (choose cover)
+
+<a id="deck-arc-crisis-v3-a-opt-wait"></a>
+
+### deck.arc.crisis.v3.a.opt.wait
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to wait until they have it (choose wait)
+
+<a id="deck-arc-crisis-v3-a-wait"></a>
+
+### deck.arc.crisis.v3.a.wait
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to stop and save until they have it. They hate it, but they agree., {who} lays down the tools until the money comes. It will be a long wait.
+
+<a id="deck-arc-crisis-v3-after-collect"></a>
+
+### deck.arc.crisis.v3.after.collect
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says people who gave still stop to ask after {thing}.
+
+<a id="deck-arc-crisis-v3-after-collect-fail"></a>
+
+### deck.arc.crisis.v3.after.collect.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the town couldn't spare it, and they don't blame anyone.
+
+<a id="deck-arc-crisis-v3-after-cover"></a>
+
+### deck.arc.crisis.v3.after.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they'll pay you back one day, and means it.
+
+<a id="deck-arc-crisis-v3-after-wait"></a>
+
+### deck.arc.crisis.v3.after.wait
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they are still putting coin aside, a little at a time.
+
+<a id="deck-arc-crisis-v4-a-ask-lead"></a>
+
+### deck.arc.crisis.v4.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: With {who} laid up, things look {odds}.
+
+<a id="deck-arc-crisis-v4-a-delay"></a>
+
+### deck.arc.crisis.v4.a.delay
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} that {thing} will keep and they must get well first. They argue, then sleep., {who} agrees to put it off until they are on their feet. It costs time, but nothing worse.
+
+<a id="deck-arc-crisis-v4-a-nurse"></a>
+
+### deck.arc.crisis.v4.a.nurse
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You sit up with {who}, with broth and cold cloths, until the worst has passed. They are weak, but on the mend., You look after {who} through a long day and night. By morning they can sit up and ask about {thing}.
+
+<a id="deck-arc-crisis-v4-a-opt-delay"></a>
+
+### deck.arc.crisis.v4.a.opt.delay
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to put it off (choose delay)
+
+<a id="deck-arc-crisis-v4-a-opt-nurse"></a>
+
+### deck.arc.crisis.v4.a.opt.nurse
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: nurse {who} (choose nurse)
+
+<a id="deck-arc-crisis-v4-a-opt-stand"></a>
+
+### deck.arc.crisis.v4.a.opt.stand
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: stand in and do the last of it yourself (choose stand)
+
+<a id="deck-arc-crisis-v4-a-stand"></a>
+
+### deck.arc.crisis.v4.a.stand
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You take {who}'s place and do the last of the work yourself, checking with them at their bedside as you go., While {who} lies abed, you finish what they cannot. They make you tell them every detail.
+
+<a id="deck-arc-crisis-v4-after-delay"></a>
+
+### deck.arc.crisis.v4.after.delay
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says putting it off was hard, but they're stronger for the rest.
+
+<a id="deck-arc-crisis-v4-after-nurse"></a>
+
+### deck.arc.crisis.v4.after.nurse
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they'd not have got up so soon without you.
+
+<a id="deck-arc-crisis-v4-after-stand"></a>
+
+### deck.arc.crisis.v4.after.stand
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says you did the last of it better than they would have.
+
+<a id="deck-arc-crisis-v5-a-around"></a>
+
+### deck.arc.crisis.v5.a.around
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You find an old right nobody remembered, and it lets {who} go on without asking anyone. Not everyone is pleased., You and {who} find a way that needs nobody's leave. It is within the rules, just, and it will be remembered.
+
+<a id="deck-arc-crisis-v5-a-ask-lead"></a>
+
+### deck.arc.crisis.v5.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: For now the answer is no, and it looks {odds}.
+
+<a id="deck-arc-crisis-v5-a-fee"></a>
+
+### deck.arc.crisis.v5.a.fee
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You pay the {price} they ask. The seal comes down on the paper, and the way is clear., You count out {price}. It seems a lot for a stamp, but the stamp is what was needed.
+
+<a id="deck-arc-crisis-v5-a-opt-around"></a>
+
+### deck.arc.crisis.v5.a.opt.around
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: find a way round them (choose around)
+
+<a id="deck-arc-crisis-v5-a-opt-fee"></a>
+
+### deck.arc.crisis.v5.a.opt.fee
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: pay the fee they ask, {price} (choose fee)
+
+<a id="deck-arc-crisis-v5-a-opt-plead"></a>
+
+### deck.arc.crisis.v5.a.opt.plead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: plead the case (choose plead)
+
+<a id="deck-arc-crisis-v5-a-plead"></a>
+
+### deck.arc.crisis.v5.a.plead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You stand up and speak for {who} and for {thing}. They confer, and in the end they let it go ahead., You plead {who}'s case plainly and well. Someone at the back says you are right, and that turns it.
+
+<a id="deck-arc-crisis-v5-a-plead-fail"></a>
+
+### deck.arc.crisis.v5.a.plead.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You make your case, but their minds were made up before you opened your mouth. The answer is still no., You plead as well as you can. They hear you out, thank you, and refuse again.
+
+<a id="deck-arc-crisis-v5-after-around"></a>
+
+### deck.arc.crisis.v5.after.around
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says some in town still grumble about how you got round them.
+
+<a id="deck-arc-crisis-v5-after-fee"></a>
+
+### deck.arc.crisis.v5.after.fee
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the fee was steep, but the paper hangs on the wall now.
+
+<a id="deck-arc-crisis-v5-after-plead"></a>
+
+### deck.arc.crisis.v5.after.plead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the way you spoke up that day changed their minds.
+
+<a id="deck-arc-crisis-v5-after-plead-fail"></a>
+
+### deck.arc.crisis.v5.after.plead.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the refusal still stings, though you did all anyone could.
+
+<a id="deck-arc-crisis-v6-a-ask-lead"></a>
+
+### deck.arc.crisis.v6.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: With the storm coming on, it looks {odds}.
+
+<a id="deck-arc-crisis-v6-a-lash"></a>
+
+### deck.arc.crisis.v6.a.lash
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You lash everything down as tight as rope allows and go in. All night you listen to the wind, and hope., You and {who} tie down what you can and leave it to the storm. It is in the weather's hands now.
+
+<a id="deck-arc-crisis-v6-a-opt-lash"></a>
+
+### deck.arc.crisis.v6.a.opt.lash
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: lash it down and go (choose lash)
+
+<a id="deck-arc-crisis-v6-a-opt-shelter"></a>
+
+### deck.arc.crisis.v6.a.opt.shelter
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: go and shelter (choose shelter)
+
+<a id="deck-arc-crisis-v6-a-opt-watch"></a>
+
+### deck.arc.crisis.v6.a.opt.watch
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: stand watch all night (choose watch)
+
+<a id="deck-arc-crisis-v6-a-shelter"></a>
+
+### deck.arc.crisis.v6.a.shelter
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} nothing is worth a broken neck, and you both go in. The storm does as it pleases., You take {who} indoors, and you sit out the storm together by the fire, not talking about it.
+
+<a id="deck-arc-crisis-v6-a-watch"></a>
+
+### deck.arc.crisis.v6.a.watch
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You stand watch with {who} through the whole wild night, mending each thing the wind tears loose. By dawn you are both grey with tiredness., You stay out all night in the storm, holding on where it matters. It is the longest night you can remember.
+
+<a id="deck-arc-crisis-v6-after-lash"></a>
+
+### deck.arc.crisis.v6.after.lash
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they lay awake all that night, listening to the ropes you tied.
+
+<a id="deck-arc-crisis-v6-after-shelter"></a>
+
+### deck.arc.crisis.v6.after.shelter
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says you were right to come in, whatever the storm did.
+
+<a id="deck-arc-crisis-v6-after-watch"></a>
+
+### deck.arc.crisis.v6.after.watch
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} still talks about the night you stood watch together.
+
+<a id="deck-arc-crisis-v7-a-ask-lead"></a>
+
+### deck.arc.crisis.v7.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: The town is talking against it, and it looks {odds}.
+
+<a id="deck-arc-crisis-v7-a-opt-quiet"></a>
+
+### deck.arc.crisis.v7.a.opt.quiet
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: keep out of it (choose quiet)
+
+<a id="deck-arc-crisis-v7-a-opt-show"></a>
+
+### deck.arc.crisis.v7.a.opt.show
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: show them, with your own hands (choose show)
+
+<a id="deck-arc-crisis-v7-a-opt-speak"></a>
+
+### deck.arc.crisis.v7.a.opt.speak
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: speak up for {who} (choose speak)
+
+<a id="deck-arc-crisis-v7-a-quiet"></a>
+
+### deck.arc.crisis.v7.a.quiet
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You keep out of it, and leave {who} to win the town round alone. It is their quarrel to settle., You stay out of the talk. {who} must make their own case, and they know it.
+
+<a id="deck-arc-crisis-v7-a-show"></a>
+
+### deck.arc.crisis.v7.a.show
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You go among the doubters and show them, with your own hands, what {thing} can be. A few come closer, then a few more., You don't argue. You show them with your own hands, and that does more than talk could.
+
+<a id="deck-arc-crisis-v7-a-speak"></a>
+
+### deck.arc.crisis.v7.a.speak
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You speak up for {who} in the square, and you speak well. Some faces soften, and a few people say they'll give it a chance., You tell the doubters what {who} has put into {thing}. It doesn't win them all, but it wins some.
+
+<a id="deck-arc-crisis-v7-after-quiet"></a>
+
+### deck.arc.crisis.v7.after.quiet
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they had to win the town round alone, and they don't hold it against you.
+
+<a id="deck-arc-crisis-v7-after-show"></a>
+
+### deck.arc.crisis.v7.after.show
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says what you showed them did more than any speech.
+
+<a id="deck-arc-crisis-v7-after-speak"></a>
+
+### deck.arc.crisis.v7.after.speak
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says people still mention the day you spoke up.
+
+<a id="deck-arc-crisis-v8-a-ask-lead"></a>
+
+### deck.arc.crisis.v8.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: Without that last piece, it looks {odds}.
+
+<a id="deck-arc-crisis-v8-a-opt-ride"></a>
+
+### deck.arc.crisis.v8.a.opt.ride
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: go and get it yourself, a long day on the road (choose ride)
+
+<a id="deck-arc-crisis-v8-a-opt-trade"></a>
+
+### deck.arc.crisis.v8.a.opt.trade
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: trade for it, {price} (choose trade)
+
+<a id="deck-arc-crisis-v8-a-opt-without"></a>
+
+### deck.arc.crisis.v8.a.opt.without
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: finish without it (choose without)
+
+<a id="deck-arc-crisis-v8-a-ride"></a>
+
+### deck.arc.crisis.v8.a.ride
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You set off before dawn and are back long after dark, saddle sore, with the last piece in your pack., It is a long day there and back, but you put the last piece into {who}'s hands before they go to bed.
+
+<a id="deck-arc-crisis-v8-a-trade"></a>
+
+### deck.arc.crisis.v8.a.trade
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You pay {price} to a trader who happens to have one, and the last piece arrives next morning., You trade for it, {price}, and a carter brings it the same afternoon.
+
+<a id="deck-arc-crisis-v8-a-without"></a>
+
+### deck.arc.crisis.v8.a.without
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to finish without it. They find something that nearly does, and hope it holds., {who} makes do with what is to hand. It isn't what was meant, but it may be enough.
+
+<a id="deck-arc-crisis-v8-after-ride"></a>
+
+### deck.arc.crisis.v8.after.ride
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they'll not forget you going all that way for them.
+
+<a id="deck-arc-crisis-v8-after-trade"></a>
+
+### deck.arc.crisis.v8.after.trade
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the piece you traded for fitted as if made for it.
+
+<a id="deck-arc-crisis-v8-after-without"></a>
+
+### deck.arc.crisis.v8.after.without
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they finished without it, and keep an eye on the gap.
+
+<a id="deck-arc-crisis-v9-a-ask-lead"></a>
+
+### deck.arc.crisis.v9.a.ask.lead
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} is close to giving up, and right now it looks {odds}.
+
+<a id="deck-arc-crisis-v9-a-let"></a>
+
+### deck.arc.crisis.v9.a.let
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} there's no shame in stopping. They weep a little, with relief., You let {who} put it down. It is their choice, and they make it.
+
+<a id="deck-arc-crisis-v9-a-opt-let"></a>
+
+### deck.arc.crisis.v9.a.opt.let
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: let {who} give up (choose let)
+
+<a id="deck-arc-crisis-v9-a-opt-stay"></a>
+
+### deck.arc.crisis.v9.a.opt.stay
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: stay with {who} through it (choose stay)
+
+<a id="deck-arc-crisis-v9-a-opt-truth"></a>
+
+### deck.arc.crisis.v9.a.opt.truth
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} a hard truth (choose truth)
+
+<a id="deck-arc-crisis-v9-a-stay"></a>
+
+### deck.arc.crisis.v9.a.stay
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You don't say much. You stay with {who} through the worst of the evening, and by the end they have decided to go on., You sit with {who} while they rage and weep. When they are done, they are still there, and so is {thing}.
+
+<a id="deck-arc-crisis-v9-a-truth"></a>
+
+### deck.arc.crisis.v9.a.truth
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} plainly that giving up now would waste everything already done. It hurts to hear, and it works., You tell {who} the hard truth, that nobody else will finish it. They are angry for a minute, then they nod.
+
+<a id="deck-arc-crisis-v9-a-truth-fail"></a>
+
+### deck.arc.crisis.v9.a.truth.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} a hard truth, and they take it badly. They turn away from you and from {thing}., You speak plainly, too plainly. {who} says you don't understand, and shuts the door.
+
+<a id="deck-arc-crisis-v9-after-let"></a>
+
+### deck.arc.crisis.v9.after.let
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they are at peace with stopping, mostly.
+
+<a id="deck-arc-crisis-v9-after-stay"></a>
+
+### deck.arc.crisis.v9.after.stay
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they'd have given up that night if you hadn't stayed.
+
+<a id="deck-arc-crisis-v9-after-truth"></a>
+
+### deck.arc.crisis.v9.after.truth
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says what you told them was hard to hear, and right.
+
+<a id="deck-arc-crisis-v9-after-truth-fail"></a>
+
+### deck.arc.crisis.v9.after.truth.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} is still cool with you after what you said that night.
+
 <a id="deck-arc-turn-a-ask"></a>
 
 ### deck.arc.turn.a.ask
@@ -6651,6 +12141,718 @@ Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 Since v51. Pack **arcs-v51** (`packs/text/arcs-v51.json`).
 
 - **options**: {who} says the good stuff you paid for is in {thing} now, and it shows.
+
+<a id="deck-arc-turn-v10-a-answer"></a>
+
+### deck.arc.turn.v10.a.answer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell the square, loud enough for {rival} to hear, that {who} has done more than {rival} ever managed. A few people laugh, and {rival} goes red., You answer {rival} in front of everyone. {rival} has a reply ready, but the crowd is on {who}'s side now.
+
+<a id="deck-arc-turn-v10-a-ignore"></a>
+
+### deck.arc.turn.v10.a.ignore
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to pay {rival} no mind. Talk is cheap, and {thing} will speak for itself., You let {rival}'s words pass. {who} grits their teeth and does the same.
+
+<a id="deck-arc-turn-v10-a-opt-answer"></a>
+
+### deck.arc.turn.v10.a.opt.answer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: answer {rival} in front of everyone (choose answer)
+
+<a id="deck-arc-turn-v10-a-opt-ignore"></a>
+
+### deck.arc.turn.v10.a.opt.ignore
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: let it go (choose ignore)
+
+<a id="deck-arc-turn-v10-a-opt-prove"></a>
+
+### deck.arc.turn.v10.a.opt.prove
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: help {who} show them, with a day of work (choose prove)
+
+<a id="deck-arc-turn-v10-a-prove"></a>
+
+### deck.arc.turn.v10.a.prove
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You and {who} work from dawn to dusk where everyone can see. By evening even {rival} has stopped talking., You spend a long day at {who}'s side, and by nightfall {thing} is so far on that the scoffers have nothing left to say.
+
+<a id="deck-arc-turn-v10-after-answer"></a>
+
+### deck.arc.turn.v10.after.answer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says {rival} has been quieter since you spoke up.
+
+<a id="deck-arc-turn-v10-after-ignore"></a>
+
+### deck.arc.turn.v10.after.ignore
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says {rival} still talks, but fewer people listen.
+
+<a id="deck-arc-turn-v10-after-prove"></a>
+
+### deck.arc.turn.v10.after.prove
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the day you worked beside them shut {rival} up better than any words.
+
+<a id="deck-arc-turn-v2-a-back"></a>
+
+### deck.arc.turn.v2.a.back
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You stand with {who}, and that ends the argument. The work on {thing} goes on {who}'s way., You take {who}'s part, and that settles it. The other side goes home grumbling, and {who} gets on with {thing}.
+
+<a id="deck-arc-turn-v2-a-broker"></a>
+
+### deck.arc.turn.v2.a.broker
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You sit the two of them down and talk it through until they find a way that takes a little from each. They shake on it, and {thing} is the better for it., It takes an hour and two cups of something strong, but {who} and {other} come round to one plan, and both seem pleased to have been asked.
+
+<a id="deck-arc-turn-v2-a-broker-fail"></a>
+
+### deck.arc.turn.v2.a.broker.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You try to find a middle way, but each thinks you have taken the other's side. {who} and {other} go off in separate directions, and the work stands still for a day., The more you talk, the hotter it gets. In the end {other} walks off, and {who} goes on alone, in a worse mood than before.
+
+<a id="deck-arc-turn-v2-a-opt-back"></a>
+
+### deck.arc.turn.v2.a.opt.back
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: back {who}'s way of doing it (choose back)
+
+<a id="deck-arc-turn-v2-a-opt-broker"></a>
+
+### deck.arc.turn.v2.a.opt.broker
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: try to bring the two of them round to one plan (choose broker)
+
+<a id="deck-arc-turn-v2-a-opt-side"></a>
+
+### deck.arc.turn.v2.a.opt.side
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: side with {other}, who may have the better of it (choose side)
+
+<a id="deck-arc-turn-v2-a-side"></a>
+
+### deck.arc.turn.v2.a.side
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who}, gently, that {other} has the right of it. {who} goes quiet for a while, then picks up the tools and does it {other}'s way., You side with {other}. {who} is stung, but by evening they admit the plan is sound, and the work on {thing} goes on.
+
+<a id="deck-arc-turn-v2-after-back"></a>
+
+### deck.arc.turn.v2.after.back
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the work on {thing} has gone well their way, whatever anyone else thought.
+
+<a id="deck-arc-turn-v2-after-broker"></a>
+
+### deck.arc.turn.v2.after.broker
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} and {other} are working side by side on {thing}, arguing only about small things now.
+
+<a id="deck-arc-turn-v2-after-broker-fail"></a>
+
+### deck.arc.turn.v2.after.broker.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} and {other} still aren't speaking, and {thing} has gone slowly since.
+
+<a id="deck-arc-turn-v2-after-side"></a>
+
+### deck.arc.turn.v2.after.side
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} admits that {other}'s way was the right one, and says so a little ruefully.
+
+<a id="deck-arc-turn-v3-a-hire"></a>
+
+### deck.arc.turn.v3.a.hire
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You put {price} in {who}'s hand, and by noon two hired hands are at work. {thing} comes on faster than {who} dared hope., You pay {price} for help, and a pair of strong workers turn up before breakfast. {who} can hardly keep up with them.
+
+<a id="deck-arc-turn-v3-a-opt-hire"></a>
+
+### deck.arc.turn.v3.a.opt.hire
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: pay {price} for hired help (choose hire)
+
+<a id="deck-arc-turn-v3-a-opt-rally"></a>
+
+### deck.arc.turn.v3.a.opt.rally
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: go round the neighbours and ask them to turn out (choose rally)
+
+<a id="deck-arc-turn-v3-a-opt-work"></a>
+
+### deck.arc.turn.v3.a.opt.work
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: lend your own hands for the day (choose work)
+
+<a id="deck-arc-turn-v3-a-rally"></a>
+
+### deck.arc.turn.v3.a.rally
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You knock on doors up and down the street, and half of them come out with tools. It turns into a day the town will talk about., You go round the neighbours one by one. By midday there are more hands on {thing} than {who} knows what to do with.
+
+<a id="deck-arc-turn-v3-a-rally-fail"></a>
+
+### deck.arc.turn.v3.a.rally.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You knock on every door, but it is market day and nobody can spare the time. You come back to {who} alone., The neighbours listen politely and find reasons to stay home. Only an old man comes, and he mostly gives advice.
+
+<a id="deck-arc-turn-v3-a-work"></a>
+
+### deck.arc.turn.v3.a.work
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You roll up your sleeves and work beside {who} from morning until the light goes. Your back aches, but {thing} is a good day further on., You spend the day fetching, carrying and holding things steady. By dusk {who} is grinning, and so, tired as you are, are you.
+
+<a id="deck-arc-turn-v3-after-hire"></a>
+
+### deck.arc.turn.v3.after.hire
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the hired hands were worth every coin, and {thing} shows it.
+
+<a id="deck-arc-turn-v3-after-rally"></a>
+
+### deck.arc.turn.v3.after.rally
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says half the street feels {thing} is theirs now, since the day they all turned out.
+
+<a id="deck-arc-turn-v3-after-rally-fail"></a>
+
+### deck.arc.turn.v3.after.rally.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says nobody came that day, and they haven't asked anyone since.
+
+<a id="deck-arc-turn-v3-after-work"></a>
+
+### deck.arc.turn.v3.after.work
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} still talks about the day you worked beside them on {thing}.
+
+<a id="deck-arc-turn-v4-a-cover"></a>
+
+### deck.arc.turn.v4.a.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You count out {price} for {who}, and {rival}'s offer is no longer needed. {who} tells {rival} so, with some pleasure., You put up {price} yourself. {who} is so grateful they can barely speak, and {rival} goes off to find someone else to help.
+
+<a id="deck-arc-turn-v4-a-opt-cover"></a>
+
+### deck.arc.turn.v4.a.opt.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: put up {price} yourself instead (choose cover)
+
+<a id="deck-arc-turn-v4-a-opt-refuse"></a>
+
+### deck.arc.turn.v4.a.opt.refuse
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to manage without {rival}'s help (choose refuse)
+
+<a id="deck-arc-turn-v4-a-opt-take"></a>
+
+### deck.arc.turn.v4.a.opt.take
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to take what {rival} offers (choose take)
+
+<a id="deck-arc-turn-v4-a-refuse"></a>
+
+### deck.arc.turn.v4.a.refuse
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} thanks {rival} and turns the offer down. The work will go slower, but it will be {who}'s own., You tell {who} that some help costs more than it gives. {who} nods, sends {rival} away, and gets on with what they have.
+
+<a id="deck-arc-turn-v4-a-take"></a>
+
+### deck.arc.turn.v4.a.take
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} takes {rival}'s offer, and the work on {thing} goes on at once. {rival} makes sure everyone in the square hears who made it possible., On your word, {who} shakes {rival}'s hand. The work goes on, though {who} looks as if they have swallowed something sour.
+
+<a id="deck-arc-turn-v4-after-cover"></a>
+
+### deck.arc.turn.v4.after.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they owe you, not {rival}, and that suits them far better.
+
+<a id="deck-arc-turn-v4-after-refuse"></a>
+
+### deck.arc.turn.v4.after.refuse
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says it has been slow going without {rival}'s money, but every part of {thing} is theirs.
+
+<a id="deck-arc-turn-v4-after-take"></a>
+
+### deck.arc.turn.v4.after.take
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says {rival} drops by to look at {thing} as though they own a share of it.
+
+<a id="deck-arc-turn-v5-a-ask"></a>
+
+### deck.arc.turn.v5.a.ask
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You go with {who} to ask the elders. After a long talk and a longer silence, they give their blessing, and the work goes on with it., You walk over with {who} and put the question to whoever decides. They think it over and allow it, if it is done with care, and {who} is glad to have asked.
+
+<a id="deck-arc-turn-v5-a-bend"></a>
+
+### deck.arc.turn.v5.a.bend
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to take the quicker way. It saves days, and a few old heads shake as they pass., {who} takes the shortcut on your word. {thing} leaps ahead, though someone has left a sharp note pinned to the door.
+
+<a id="deck-arc-turn-v5-a-keep"></a>
+
+### deck.arc.turn.v5.a.keep
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} the old way is the old way for a reason. It takes longer, but nobody in town has a word to say against it., {who} keeps to custom. It means more days of work, and more nods of approval from the doorways.
+
+<a id="deck-arc-turn-v5-a-opt-ask"></a>
+
+### deck.arc.turn.v5.a.opt.ask
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: go and ask whoever decides such things (choose ask)
+
+<a id="deck-arc-turn-v5-a-opt-bend"></a>
+
+### deck.arc.turn.v5.a.opt.bend
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: take the quicker way and let people talk (choose bend)
+
+<a id="deck-arc-turn-v5-a-opt-keep"></a>
+
+### deck.arc.turn.v5.a.opt.keep
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: keep to the way things are done here (choose keep)
+
+<a id="deck-arc-turn-v5-after-ask"></a>
+
+### deck.arc.turn.v5.after.ask
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says having the elders' blessing made everything easier after.
+
+<a id="deck-arc-turn-v5-after-bend"></a>
+
+### deck.arc.turn.v5.after.bend
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the quick way worked, though a few people still mention it.
+
+<a id="deck-arc-turn-v5-after-keep"></a>
+
+### deck.arc.turn.v5.after.keep
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says doing {thing} the proper way has won them friends they didn't know they had.
+
+<a id="deck-arc-turn-v6-a-opt-replace"></a>
+
+### deck.arc.turn.v6.a.opt.replace
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: pay {price} to replace what is gone (choose replace)
+
+<a id="deck-arc-turn-v6-a-opt-search"></a>
+
+### deck.arc.turn.v6.a.opt.search
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: help {who} look for what has gone missing (choose search)
+
+<a id="deck-arc-turn-v6-a-opt-without"></a>
+
+### deck.arc.turn.v6.a.opt.without
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to go on without it (choose without)
+
+<a id="deck-arc-turn-v6-a-replace"></a>
+
+### deck.arc.turn.v6.a.replace
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You pay {price} for new, and the work on {thing} goes on the same afternoon., You hand over {price}, and {who} comes back from the trader's with everything needed, and better than before.
+
+<a id="deck-arc-turn-v6-a-search"></a>
+
+### deck.arc.turn.v6.a.search
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You search the sheds and the ditches with {who}, and find it all under a tarpaulin behind the inn, where someone had moved it out of the rain., You ask around and follow the trail to a child who borrowed the lot for a game. Everything comes back, a little muddy.
+
+<a id="deck-arc-turn-v6-a-search-fail"></a>
+
+### deck.arc.turn.v6.a.search.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You look everywhere you can think of, and everywhere {who} can think of, and find nothing. The day is gone, and so are the things., You turn the town over until dusk, but whatever went missing stays missing. {who} thanks you anyway, tiredly.
+
+<a id="deck-arc-turn-v6-a-without"></a>
+
+### deck.arc.turn.v6.a.without
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} makes do without it, and the work goes on, slower and a little rougher., You tell {who} to manage with what is left. They grumble, then find a way, as people do.
+
+<a id="deck-arc-turn-v6-after-replace"></a>
+
+### deck.arc.turn.v6.after.replace
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the new things you paid for have made {thing} go easier.
+
+<a id="deck-arc-turn-v6-after-search"></a>
+
+### deck.arc.turn.v6.after.search
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} laughs about the day you found everything where nobody had thought to look.
+
+<a id="deck-arc-turn-v6-after-search-fail"></a>
+
+### deck.arc.turn.v6.after.search.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the missing things never turned up, and they still wonder where they went.
+
+<a id="deck-arc-turn-v6-after-without"></a>
+
+### deck.arc.turn.v6.after.without
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they managed without, though you can see where it shows.
+
+<a id="deck-arc-turn-v7-a-cheer"></a>
+
+### deck.arc.turn.v7.a.cheer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You sit with {who} and remind them why they started. By the end they are smiling, and picking up where they left off., You tell {who} how far {thing} has already come, and how many people are waiting on it. Something comes back into their face.
+
+<a id="deck-arc-turn-v7-a-opt-cheer"></a>
+
+### deck.arc.turn.v7.a.opt.cheer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: talk {who} round (choose cheer)
+
+<a id="deck-arc-turn-v7-a-opt-rest"></a>
+
+### deck.arc.turn.v7.a.opt.rest
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: tell {who} to stop for a while (choose rest)
+
+<a id="deck-arc-turn-v7-a-opt-spell"></a>
+
+### deck.arc.turn.v7.a.opt.spell
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: take over the work for a day so {who} can rest (choose spell)
+
+<a id="deck-arc-turn-v7-a-rest"></a>
+
+### deck.arc.turn.v7.a.rest
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to put it down for a few days. They look relieved, and the work can wait., {who} takes your advice and stops. {thing} stands still, but {who} sleeps better for it.
+
+<a id="deck-arc-turn-v7-a-spell"></a>
+
+### deck.arc.turn.v7.a.spell
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You send {who} home and do the day's work on {thing} yourself. When they come back next morning, rested, they hardly recognise it., You take the tools from {who} and work until dark. {who} sleeps the clock round and wakes ready to go on.
+
+<a id="deck-arc-turn-v7-after-cheer"></a>
+
+### deck.arc.turn.v7.after.cheer
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says your words carried them through the worst of it.
+
+<a id="deck-arc-turn-v7-after-rest"></a>
+
+### deck.arc.turn.v7.after.rest
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the rest did them good, though {thing} lost a little time.
+
+<a id="deck-arc-turn-v7-after-spell"></a>
+
+### deck.arc.turn.v7.after.spell
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the day you took over was the day {thing} turned the corner.
+
+<a id="deck-arc-turn-v8-a-fetch"></a>
+
+### deck.arc.turn.v8.a.fetch
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You bring {other}, who listens to the stranger, thinks, and takes the good half of the idea. {who} uses it, and {thing} is the better., {other} comes, looks, and says the idea is sound but wants one change. With it, the work goes better than before.
+
+<a id="deck-arc-turn-v8-a-old"></a>
+
+### deck.arc.turn.v8.a.old
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You thank the stranger and keep to the way {who} knows. It is slower, but nothing goes wrong., {who} keeps the old way. The stranger shrugs and goes on down the road.
+
+<a id="deck-arc-turn-v8-a-opt-fetch"></a>
+
+### deck.arc.turn.v8.a.opt.fetch
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: go and fetch {other}, who knows this kind of work, to judge it (choose fetch)
+
+<a id="deck-arc-turn-v8-a-opt-old"></a>
+
+### deck.arc.turn.v8.a.opt.old
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: keep to the old way (choose old)
+
+<a id="deck-arc-turn-v8-a-opt-try"></a>
+
+### deck.arc.turn.v8.a.opt.try
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: try the stranger's new way (choose try)
+
+<a id="deck-arc-turn-v8-a-try"></a>
+
+### deck.arc.turn.v8.a.try
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You and {who} try the stranger's way, and it works better than either of you expected. {thing} comes on in half the time., The new way is awkward at first, then suddenly easy. {who} can't stop talking about it.
+
+<a id="deck-arc-turn-v8-a-try-fail"></a>
+
+### deck.arc.turn.v8.a.try.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You try the new way, and by noon it is plain it doesn't suit. Most of the day goes into undoing it., The stranger's way looked clever, but it falls apart in your hands. {who} sighs and starts again the old way.
+
+<a id="deck-arc-turn-v8-after-fetch"></a>
+
+### deck.arc.turn.v8.after.fetch
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says {other} took the best of the stranger's idea, and it made all the difference.
+
+<a id="deck-arc-turn-v8-after-old"></a>
+
+### deck.arc.turn.v8.after.old
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the old way served them, as it always has.
+
+<a id="deck-arc-turn-v8-after-try"></a>
+
+### deck.arc.turn.v8.after.try
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says the stranger's way worked, and they'd like to thank them if they ever come back.
+
+<a id="deck-arc-turn-v8-after-try-fail"></a>
+
+### deck.arc.turn.v8.after.try.fail
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says they'll not take advice from passing strangers again.
+
+<a id="deck-arc-turn-v9-a-cover"></a>
+
+### deck.arc.turn.v9.a.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You and {who} get everything under cover as the first drops fall. The weather does its worst, and nothing comes to harm., You haul canvas and weigh it down with stones while the wind rises. By the time the rain comes in earnest, all is snug.
+
+<a id="deck-arc-turn-v9-a-opt-cover"></a>
+
+### deck.arc.turn.v9.a.opt.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: help cover and protect {thing} (choose cover)
+
+<a id="deck-arc-turn-v9-a-opt-rush"></a>
+
+### deck.arc.turn.v9.a.opt.rush
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: rush the work to beat the weather (choose rush)
+
+<a id="deck-arc-turn-v9-a-opt-wait"></a>
+
+### deck.arc.turn.v9.a.opt.wait
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: stop and wait it out (choose wait)
+
+<a id="deck-arc-turn-v9-a-rush"></a>
+
+### deck.arc.turn.v9.a.rush
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You work flat out with {who} against the clouds. You finish the exposed part just as the weather breaks, soaked and laughing., You race the weather all afternoon. It is rough work, but the worst of it is done before the rain comes.
+
+<a id="deck-arc-turn-v9-a-wait"></a>
+
+### deck.arc.turn.v9.a.wait
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: You tell {who} to down tools and go inside. The weather passes in a day, and the work starts again where it left off., {who} stops and waits it out by the fire. Some of it gets wet, but nothing that won't dry.
+
+<a id="deck-arc-turn-v9-after-cover"></a>
+
+### deck.arc.turn.v9.after.cover
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says {thing} came through the weather without a mark, thanks to you.
+
+<a id="deck-arc-turn-v9-after-rush"></a>
+
+### deck.arc.turn.v9.after.rush
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} still laughs about racing the rain with you.
+
+<a id="deck-arc-turn-v9-after-wait"></a>
+
+### deck.arc.turn.v9.after.wait
+
+Since v51. Pack **arcs2-v51** (`packs/text/arcs2-v51.json`).
+
+- **options**: {who} says waiting out the weather cost a day, but only a day.
 
 <a id="deck-beat-any-fair-a"></a>
 

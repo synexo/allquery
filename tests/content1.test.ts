@@ -2,6 +2,7 @@
  * The content and travel round, step 1 (generator v51): a traveller on the road within ROAD_MEET rooms is met on a trip
  * (within two rooms, a 5,000-turn run met about ten travellers to sixty-two beasts), and after a beast the next stop is a
  * traveller when one comes, so the two take turns. Step 2: expeditions go first to a town of a genre not yet met.
+ * Step 3: a want's turning point and crisis are drawn from ten each, with setups and endings for every kind of want.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
@@ -11,6 +12,12 @@ import { TAKE_TURNS_V } from '../systems/transport.js';
 import { circuitOf, NEW_GENRE_V } from '../systems/circuit.js';
 import { expeditionOf, WIDE_V } from '../systems/expedition.js';
 import { DAY_START } from '../systems/day.js';
+import { DECKS } from '../systems/decks.js';
+import { arcVariant, ARC_MORE_V, KINDS } from '../systems/cast.js';
+import { coreRegistry } from './lib/helpers.js';
+import { HOME_COURT_V } from '../systems/destiny.js';
+import { HELD_WAY_V, TRIP_LOOP_V } from '../engine/next.js';
+import { OWN_WORDS_V } from '../engine/curator.js';
 
 const ctxOf = (g: unknown) => (g as { ctx: GameContext }).ctx;
 function withTraveller(seed: string, off: number) {
@@ -61,4 +68,45 @@ describe('content round, step 2: travel that reaches new genres', () => {
     }
     expect(checked).toBeGreaterThan(0);
   });
+});
+
+describe('content round, step 3: storylines about ten times over', () => {
+  const variants = DECKS.filter((D) => /^arc\.(turn|crisis)\.v\d+$/.test(D.id));
+  const R = coreRegistry();
+  const has = (id: string) => !!R.get('phrases', id);
+  it('gates at the open version, and nine more turning points and nine more crises', () => {
+    expect(ARC_MORE_V).toBe(51);
+    expect(variants.filter((D) => D.id.startsWith('arc.turn.')).length).toBe(9);
+    expect(variants.filter((D) => D.id.startsWith('arc.crisis.')).length).toBe(9);
+  });
+  it('every variant has a setup for every kind of want, and every crisis both endings', () => {
+    for (const D of variants) for (const k of KINDS) {
+      expect(has(D.id + '.' + k), D.id + '.' + k).toBe(true);
+      if (D.id.startsWith('arc.crisis.')) for (const o of ['won', 'lost']) expect(has('arc.end.' + o + D.id.slice('arc.crisis'.length) + '.' + k), o + ' ' + D.id + ' ' + k).toBe(true);
+    }
+  });
+  it('every answer has its clause, its words and its aftermath, and does something', () => {
+    for (const D of variants) for (const o of D.beats.a!) {
+      for (const p of ['.a.opt.' + o.w, '.a.' + o.w, '.after.' + o.w]) expect(has('deck.' + D.id + p), D.id + p).toBe(true);
+      if (o.chance !== undefined) for (const p of ['.a.' + o.w + '.fail', '.after.' + o.w + '.fail']) expect(has('deck.' + D.id + p), D.id + p).toBe(true);
+      expect(Object.keys(o.eff).length, D.id + ' ' + o.w).toBeGreaterThan(0);
+      if (D.id.startsWith('arc.crisis.')) expect(has('deck.' + D.id + '.a.ask.lead'), D.id).toBe(true);
+    }
+  });
+  it('the variant is drawn for the want and the stage, and the same each time', () => {
+    const { game } = newGame('arc-variants', { startInTown: true });
+    play(game, ['look']);
+    const c = ctxOf(game), seen = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const v = arcVariant(c, 'person:test' + i, 0, 1 + (i % 2));
+      expect(arcVariant(c, 'person:test' + i, 0, 1 + (i % 2))).toBe(v);
+      seen.add(v);
+      expect(arcVariant(c, 'person:test' + i, 0, 3)).toBe('');
+    }
+    expect(seen.size).toBeGreaterThan(6);
+  });
+});
+
+describe('content round, the first check', () => {
+  it('gates at the open version', () => { for (const v of [HOME_COURT_V, HELD_WAY_V, TRIP_LOOP_V, OWN_WORDS_V]) expect(v).toBe(51); });
 });

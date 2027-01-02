@@ -1,0 +1,4204 @@
+{
+ "$schema": "../../schemas/phrases.schema.json",
+ "pack": "arcs2-v51",
+ "kind": "phrases",
+ "since": 51,
+ "description": "The content round, step 3: nine more turning points and nine more crises for the cast's wants, each with its own answers, and setups and endings for every kind of want.",
+ "entries": [
+  {
+   "id": "arc.turn.v2.mill",
+   "options": [
+    "{who} wants the mill wheel hung on the east side where the race runs fastest, and {other} says it belongs on the west, where the old one turned."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.mill",
+   "options": [
+    "The new wheel has come on a cart, and it will take six pairs of arms to raise it into place, but {who} has only two."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.mill",
+   "options": [
+    "{rival} has offered {who} a loan for the millstone, on condition the first season's milling goes to {rival} at half price."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.mill",
+   "options": [
+    "{who} could cut straight across the common to feed the mill race and save a month of digging, but nobody in town has ever dug across the common."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.mill",
+   "options": [
+    "Someone has made off with the iron pins for the mill wheel overnight, and {who} is standing over the empty box."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.mill",
+   "options": [
+    "{who} sits on the mill step with the race half dug, saying it was foolish to think the old mill could ever turn again."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.mill",
+   "options": [
+    "A miller passing through on the road tells {who} the wheel would turn better set lower in the race, the way they do it in the south."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.mill",
+   "options": [
+    "Rain is gathering over the hills, and the mill race lies open to it, its new banks still soft."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.mill",
+   "options": [
+    "{rival} has been telling everyone at the market that {who}'s mill will never turn, and people are starting to laugh about it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.mill",
+   "options": [
+    "The mill's new sluice gate has given way under the weight of the water, and the race is flooding the yard while {who} struggles to close it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.mill",
+   "options": [
+    "The wheel is hung and the stone is set, but the wright wants paying before fitting the gears, and {who} has nothing left."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.mill",
+   "options": [
+    "{who} has hurt their back lifting the millstone, the day before the mill is to turn, and cannot get out of bed."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.mill",
+   "options": [
+    "The reeve has stopped work on the mill, saying {who} never asked leave to take water from the river."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.mill",
+   "options": [
+    "A storm is coming down the valley tonight, and the flood it brings could tear the new wheel from the mill."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.mill",
+   "options": [
+    "The mill is turning, but the town keeps sending its grain away as before, saying a mill that stood idle so long can't be trusted."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.mill",
+   "options": [
+    "The mill needs one last iron gear to turn, and the only smith who makes them works in the next valley, a long day's walk away."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.mill",
+   "options": [
+    "{who} has watched the wheel jam for the third time this week, and says they mean to let the mill fall down after all."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.mill",
+   "options": [
+    "A grain merchant from the coast has offered {who} good coin for the mill, to run it for the merchant's own trade."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.mill",
+   "options": [
+    "{who}'s mill came through the flood with its sluice mended, and it has ground the town's grain ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.mill",
+   "options": [
+    "The mill got its gears in the end, paid for to the last coin, and {who} grinds the town's grain there every week."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.mill",
+   "options": [
+    "{who} was back on their feet in time to see the mill turn, and the whole town came to watch the first flour fall."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.mill",
+   "options": [
+    "The reeve let the mill have its water at last, and {who}'s wheel has turned every day since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.mill",
+   "options": [
+    "{who}'s mill stood through the night's flood with its wheel still on, and it turns every morning now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.mill",
+   "options": [
+    "The mill won the town round in the end, and nobody sends grain away now while {who} is grinding."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.mill",
+   "options": [
+    "The last gear came in time, and {who}'s mill turns as sweetly as the old one ever did."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.mill",
+   "options": [
+    "{who} stayed with the mill through the worst of it, and the wheel that kept jamming now runs smooth."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.mill",
+   "options": [
+    "{who} kept the mill, and it grinds for the town at a fair price, not for a merchant on the coast."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.mill",
+   "options": [
+    "The flood took the sluice and half the yard with it, and {who}'s mill never turned after that."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.mill",
+   "options": [
+    "The mill stands with its wheel hung and no gears to turn it, and {who} cannot find the coin to finish."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.mill",
+   "options": [
+    "{who} was laid up too long, the mill's wheel rusted where it hung, and the grain goes away as before."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.mill",
+   "options": [
+    "The reeve never gave leave for the water, and {who}'s mill stands dry beside the river."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.mill",
+   "options": [
+    "The storm tore the wheel from {who}'s mill in the night, and it lies broken in the river still."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.mill",
+   "options": [
+    "The town never trusted the mill, and {who} closed its doors when the last of the grain went elsewhere."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.mill",
+   "options": [
+    "The last gear never came, and the mill {who} built stands silent with a gap in its works."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.mill",
+   "options": [
+    "{who} gave up on the mill in the end, and the race is filling with weeds again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.mill",
+   "options": [
+    "{who} sold the mill to the merchant, and it grinds for the coast now, not for the town."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.roof",
+   "options": [
+    "{who} wants the new roof pitched steep so the rain runs off, and {other} says a low roof will stand the wind better."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.roof",
+   "options": [
+    "The rafters must all go up at once before the ridge beam can be set, and {who} has nobody to hold the other end."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.roof",
+   "options": [
+    "{rival} has offered {who} a cartload of slates for the roof, and wants it known in town that {who} owes them for it."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.roof",
+   "options": [
+    "{who} could nail the new slates straight onto the old battens and save a week, but in town a roof is always stripped to the rafters first."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.roof",
+   "options": [
+    "The bundle of reeds {who} cut for the roof has gone from the yard overnight, leaving only a trail of loose stalks toward the lane."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.roof",
+   "options": [
+    "{who} stands in the yard looking up at the bare rafters, saying they will never finish the roof before winter and should not have started."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.roof",
+   "options": [
+    "A thatcher passing through town looks at {who}'s roof and says it would shed rain twice as well laid in the northern style, with a raised ridge."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.roof",
+   "options": [
+    "A wet wind is getting up, and the new timbers for the roof lie bare and unpitched, soaking up whatever falls."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.roof",
+   "options": [
+    "{rival} has been saying in the street that {who} cannot tell a rafter from a broom handle, and the roof will be on the ground by spring."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.roof",
+   "options": [
+    "A rafter has given way under the weight of the new slates, and part of {who}'s roof has come down into the room below."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.roof",
+   "options": [
+    "The last row of slates is waiting at the quarry, but the quarry wants paying first, and {who} has run out of coin."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.roof",
+   "options": [
+    "{who} has fallen from the ladder with the roof nearly done, and lies in bed with a twisted ankle."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.roof",
+   "options": [
+    "The roofers' guild says {who}'s roof was never laid by one of their own, and won't let it be finished until it is."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.roof",
+   "options": [
+    "A storm is coming over the hills tonight, and the ridge of {who}'s new roof is not yet fixed down."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.roof",
+   "options": [
+    "The neighbours say {who}'s new roof is so heavy it will bring the walls down, and they keep their children from playing beneath it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.roof",
+   "options": [
+    "The roof wants only its ridge tiles, and the one kiln that makes the right ones is in a town a long day's walk away."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.roof",
+   "options": [
+    "{who} has found another leak in the new roof, and says they mean to pull the whole thing down and live with the rain."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.roof",
+   "options": [
+    "A builder from the next town has offered to buy {who}'s house as it stands, new roof and all, to let out to travellers."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.roof",
+   "options": [
+    "{who}'s roof was mended where it fell, and it has stood sound over the room below ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.roof",
+   "options": [
+    "The last slates came home paid for, and {who}'s roof has kept out every rain since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.roof",
+   "options": [
+    "{who} was up the ladder again before the month was out, and the roof was finished the week after."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.roof",
+   "options": [
+    "The guild let {who}'s roof be finished in the end, and even sent someone round to admire the work."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.roof",
+   "options": [
+    "{who}'s roof held through the night's storm without a slate lost, and they have slept dry under it since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.roof",
+   "options": [
+    "The neighbours came round to {who}'s roof, and the children play in its shade again."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.roof",
+   "options": [
+    "The ridge tiles came in time, and {who}'s roof is the neatest in the street."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.roof",
+   "options": [
+    "{who} kept at the roof until the last leak was found, and it has been dry as a bone ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.roof",
+   "options": [
+    "{who} kept the house and its new roof, and sleeps under it proudly."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.roof",
+   "options": [
+    "The fallen rafter was never put back, and {who} lives in the one dry room of the house."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.roof",
+   "options": [
+    "The last slates stayed at the quarry, and {who}'s roof is still open along the top."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.roof",
+   "options": [
+    "{who} never climbed the ladder again, and the roof is half slate and half tarpaulin."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.roof",
+   "options": [
+    "The guild never let the roof be finished, and {who} gave up arguing with them."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.roof",
+   "options": [
+    "The storm lifted the ridge of {who}'s roof in the night, and half the slates lie smashed in the yard."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.roof",
+   "options": [
+    "The neighbours talked until {who} had the new roof taken down again, and the old leaks came back."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.roof",
+   "options": [
+    "The ridge tiles never came, and the rain still gets in along the top of {who}'s roof."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.roof",
+   "options": [
+    "{who} pulled the roof down in a temper, and lives under a tarpaulin now."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.roof",
+   "options": [
+    "{who} sold the house, new roof and all, and lodges with a cousin across the lane."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.boat",
+   "options": [
+    "{who} wants the boat built broad in the beam for carrying nets, and {other} says a narrow hull would be faster out to the fishing grounds."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.boat",
+   "options": [
+    "The keel is ready to be turned and set on its blocks, and it needs a whole crew to lift, where {who} has only themselves."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.boat",
+   "options": [
+    "{rival} has offered {who} the loan of a shipwright's tools, if the boat carries {rival}'s goods down the coast for its first season."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.boat",
+   "options": [
+    "{who} could fasten the planks with nails and be done in a week, but boats here have always been pegged with oak trenails."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.boat",
+   "options": [
+    "The pot of pitch {who} had set aside for the boat's seams has gone missing from the shed, lid and all."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.boat",
+   "options": [
+    "{who} is sitting on an upturned crate beside the boat's bare ribs, saying they are no boatbuilder and never were."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.boat",
+   "options": [
+    "A sailor off a passing ship tells {who} the boat would ride the swell better with a keel twice as deep, as they build them overseas."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.boat",
+   "options": [
+    "A gale is coming in off the sea, and the boat's frame stands bare on the beach where the spray can reach it."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.boat",
+   "options": [
+    "{rival} has been telling the whole harbour that {who}'s boat will sink the first time it meets a wave."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.boat",
+   "options": [
+    "The boat has slipped from its blocks on the slope and lies on its side in the yard, with {who} straining at a rope to keep it from rolling."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.boat",
+   "options": [
+    "The boat wants only its sail, but the sailmaker won't cut cloth without coin, and {who}'s purse is empty."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.boat",
+   "options": [
+    "{who} has cut their hand badly on the adze the week of the launching, and cannot grip a tool."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.boat",
+   "options": [
+    "The harbourmaster says {who}'s boat can't go down the town slip without a licence, and there is none to be had."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.boat",
+   "options": [
+    "A storm is blowing up tonight, and the new boat lies on the beach below the tide line, moored by a single rope."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.boat",
+   "options": [
+    "The boat is launched, but the fishers of the town won't crew it, saying a first boat built by a landsman is bad luck."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.boat",
+   "options": [
+    "The boat needs one last thing, a mast of straight pine, and the nearest stand of it grows a long day up the valley."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.boat",
+   "options": [
+    "{who} has found worm in the boat's planks, and says they mean to break it up for firewood."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.boat",
+   "options": [
+    "A trader from down the coast has offered to buy {who}'s boat before it is even launched, for the trader's own cargo."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.boat",
+   "options": [
+    "The boat was righted and set back on its blocks, and {who} launched it sound a month later."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.boat",
+   "options": [
+    "{who}'s boat got its sail in the end, and it goes out with the fishing fleet every morning."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.boat",
+   "options": [
+    "{who}'s hand healed in time for the launching, and the boat took the water like a gull."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.boat",
+   "options": [
+    "The harbourmaster gave the licence at last, and {who}'s boat went down the town slip to cheers."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.boat",
+   "options": [
+    "{who}'s boat rode out the storm on its rope, and was afloat and whole in the morning."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.boat",
+   "options": [
+    "The fishers came round to {who}'s boat, and it never goes out short of a crew now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.boat",
+   "options": [
+    "The pine mast came down the valley in time, and {who}'s boat sails the bay under it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.boat",
+   "options": [
+    "{who} cut the worm out plank by plank, and the boat has been sound at sea ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.boat",
+   "options": [
+    "{who} kept the boat, and fishes from it for the town instead of carrying a trader's cargo."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.boat",
+   "options": [
+    "The boat rolled and stove in its side, and {who} never had the heart to mend it."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.boat",
+   "options": [
+    "{who}'s boat never got its sail, and sits on the beach with a bare mast."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.boat",
+   "options": [
+    "{who}'s hand was slow to heal, and the boat dried out and cracked before it ever saw water."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.boat",
+   "options": [
+    "No licence ever came, and {who}'s boat lies on its blocks in the yard still."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.boat",
+   "options": [
+    "The storm broke the rope in the night, and {who}'s boat was found on the rocks in the morning, beyond saving."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.boat",
+   "options": [
+    "Nobody would crew {who}'s boat, and it lies tied up in the harbour, going green."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.boat",
+   "options": [
+    "The mast never came, and {who}'s boat rows where it should sail, when it goes out at all."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.boat",
+   "options": [
+    "{who} broke the boat up in the end, and its planks burned in the town's grates all winter."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.boat",
+   "options": [
+    "{who} sold the boat to the trader, and it sails for the coast now, not for the town."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.orchard",
+   "options": [
+    "{who} wants the orchard planted in close rows to fit more trees, and {other} says they need room between them or they will choke each other."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.orchard",
+   "options": [
+    "The young trees have come bare rooted and must be in the ground before they dry out, and there are far more holes to dig than {who} can manage alone."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.orchard",
+   "options": [
+    "{rival} has offered {who} a cartload of saplings for the orchard, if {rival} gets half the fruit of the first three harvests."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.orchard",
+   "options": [
+    "{who} could burn off the gorse on the slope in an afternoon, but in town nobody lights a fire on the hill in the dry months."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.orchard",
+   "options": [
+    "The stakes and ties {who} had ready for the young trees have gone from the slope, and the saplings lean in the wind."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.orchard",
+   "options": [
+    "{who} has found three of the young trees dead, and says the slope is no place for an orchard after all."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.orchard",
+   "options": [
+    "A pedlar passing through tells {who} the trees would fruit years sooner grafted onto wild stock, as they do in the south."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.orchard",
+   "options": [
+    "Hail is coming over the hills, and half of {who}'s young trees are still lying in the cart, waiting to be planted."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.orchard",
+   "options": [
+    "{rival} is telling everyone that {who}'s orchard will be firewood before it gives a single apple."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.orchard",
+   "options": [
+    "A spark from the charcoal burners has caught the dry grass on the slope, and the fire is creeping toward {who}'s young trees."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.orchard",
+   "options": [
+    "The trees need a fence against the deer before winter, and {who} has spent every coin on the trees themselves."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.orchard",
+   "options": [
+    "{who} is laid up with a fever in the very week the young trees must be watered or lost."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.orchard",
+   "options": [
+    "The manor's steward says the slope was never {who}'s to plant, and wants the trees pulled up unless the ground is paid for."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.orchard",
+   "options": [
+    "A storm is coming tonight, and {who}'s young trees are staked so loosely the wind could tear them out by the roots."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.orchard",
+   "options": [
+    "The orchard has fruited at last, but nobody in town will buy the apples, saying nothing good ever grew on that slope."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.orchard",
+   "options": [
+    "The trees are sick with a blight, and the only cure is a wash the herbalist makes a long day's walk away."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.orchard",
+   "options": [
+    "{who} has seen the blossom blacken for the second spring running, and says they mean to let the goats have the slope."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.orchard",
+   "options": [
+    "A landowner from the valley has offered to buy {who} out, slope, trees and all, to press the apples for cider."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.orchard",
+   "options": [
+    "The fire was put out at the foot of the slope, and every one of {who}'s trees came through it green."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.orchard",
+   "options": [
+    "The fence went up before the first snow, and {who}'s orchard came through the winter without a tree stripped."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.orchard",
+   "options": [
+    "{who} was back among the trees before they wilted, and not one of them was lost."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.orchard",
+   "options": [
+    "The steward let the orchard stand, and {who}'s trees have blossomed on the slope every spring since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.orchard",
+   "options": [
+    "{who}'s young trees stood through the night's storm on their stakes, and not one came out of the ground."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.orchard",
+   "options": [
+    "The town came round to {who}'s apples, and there is a basket of them on every table in autumn."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.orchard",
+   "options": [
+    "The wash came in time, and {who}'s trees threw off the blight and fruited that same year."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.orchard",
+   "options": [
+    "{who} kept faith with the orchard, and the next spring the blossom stayed white."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.orchard",
+   "options": [
+    "{who} kept the orchard, and the town eats its apples instead of the valley drinking them."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.orchard",
+   "options": [
+    "The fire took the slope, and {who}'s young trees stand black and bare on it still."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.orchard",
+   "options": [
+    "The deer came before the fence did, and stripped {who}'s orchard to bare sticks."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.orchard",
+   "options": [
+    "The young trees withered while {who} lay ill, and the slope is all grass again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.orchard",
+   "options": [
+    "The steward had the trees pulled up, and {who}'s slope is pasture once more."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.orchard",
+   "options": [
+    "The storm tore {who}'s young trees out in the night, and they lay strewn down the slope in the morning."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.orchard",
+   "options": [
+    "Nobody ever bought the apples, and {who} let the orchard go wild."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.orchard",
+   "options": [
+    "The wash never came, and the blight took {who}'s orchard tree by tree."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.orchard",
+   "options": [
+    "{who} gave the slope to the goats, and they have eaten what was left of the orchard."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.orchard",
+   "options": [
+    "{who} sold the orchard to the landowner, and its apples go down to the valley as cider now."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.school",
+   "options": [
+    "{who} wants the school to teach letters first, and {other} says the children should learn their sums before anything else."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.school",
+   "options": [
+    "The room for the school needs clearing, scrubbing and benches made before the children come, and {who} has only an afternoon and two hands."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.school",
+   "options": [
+    "{rival} has offered to pay the teacher's first wage, if the school takes {rival}'s name over the door."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.school",
+   "options": [
+    "{who} could teach all the children together in one room and save a second teacher, but in town the little ones and the big ones have always been taught apart."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.school",
+   "options": [
+    "The box of slates and chalk {who} bought for the school has gone from the room overnight."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.school",
+   "options": [
+    "{who} has had three parents say no in one morning, and says nobody wants a school in this town after all."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.school",
+   "options": [
+    "A travelling scholar tells {who} the children would learn faster reading aloud together than copying in silence, as they do in the cities."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.school",
+   "options": [
+    "Winter is closing in, and the room for the school still has no glass in its windows and no wood for a fire."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.school",
+   "options": [
+    "{rival} has been telling parents that {who}'s school will teach their children nothing but idleness."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.school",
+   "options": [
+    "The stove in the school has set the chimney alight, and smoke is pouring out over the children's benches."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.school",
+   "options": [
+    "The teacher has come, but wants the term's pay before the first lesson, and {who} cannot find the last of it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.school",
+   "options": [
+    "{who} is down with a cough on the morning the school opens, and there is nobody to greet the children."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.school",
+   "options": [
+    "The council says a school needs their leave to open, and they mean to think on it until after the harvest."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.school",
+   "options": [
+    "A storm is coming tonight, and the school's roof has a loose corner that could let the rain in on all the new books."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.school",
+   "options": [
+    "The school is open, but the benches sit half empty, because parents say letters are no use on a farm."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.school",
+   "options": [
+    "The school has everything but a primer to teach from, and the only bookseller is in the city, a long day away."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.school",
+   "options": [
+    "{who} has watched the last pupils drift back to the fields, and says they mean to shut the school and be done."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.school",
+   "options": [
+    "The temple has offered to take {who}'s school over, room, teacher and all, and run it their own way."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.school",
+   "options": [
+    "The chimney fire was put out before it spread, and {who}'s school opened the next week with the benches scrubbed clean."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.school",
+   "options": [
+    "The teacher was paid and stayed, and {who}'s school has rung with lessons every morning since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.school",
+   "options": [
+    "{who} was well by the week's end, and the children were waiting at the school door when they came."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.school",
+   "options": [
+    "The council gave its leave before the harvest after all, and {who}'s school opened on time."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.school",
+   "options": [
+    "{who}'s school came through the storm dry, and not one book was spoiled."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.school",
+   "options": [
+    "The parents came round in the end, and {who}'s school is full every morning but market day."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.school",
+   "options": [
+    "The primer came in time, and the children of {who}'s school are reading from it now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.school",
+   "options": [
+    "{who} kept the school open, and one by one the pupils came back from the fields."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.school",
+   "options": [
+    "{who} kept the school, and it still teaches the children the way {who} meant it to."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.school",
+   "options": [
+    "The chimney fire gutted the room, and {who}'s school never opened in it."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.school",
+   "options": [
+    "The teacher left unpaid, and {who}'s school stands locked with its benches stacked."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.school",
+   "options": [
+    "Nobody opened the school while {who} lay ill, and the parents stopped sending their children."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.school",
+   "options": [
+    "The council never gave its leave, and {who}'s school never opened."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.school",
+   "options": [
+    "The storm soaked the school's books through in the night, and {who} could not afford to buy more."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.school",
+   "options": [
+    "The benches stayed empty, and {who} shut the school before the month was out."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.school",
+   "options": [
+    "The primer never came, and {who}'s school taught from scraps until the children stopped coming."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.school",
+   "options": [
+    "{who} shut the school in the end, and the children went back to the fields."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.school",
+   "options": [
+    "{who} let the temple have the school, and it teaches nothing {who} wanted it to."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.debt",
+   "options": [
+    "{who} means to pay the lender back a little each week, and {other} says it would be better to sell the old cart and pay half at once."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.debt",
+   "options": [
+    "{who} could clear a good part of the debt by bringing in a neighbour's hay for pay, but it is more than one pair of hands can cut before the rain."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.debt",
+   "options": [
+    "{rival} has offered to pay off {who}'s lender outright, if {who} works {rival}'s fields every harvest until it is paid back."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.debt",
+   "options": [
+    "{who} could sell the family's old wedding silver and clear the debt at once, but in town such things are never sold outside the family."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.debt",
+   "options": [
+    "The purse {who} had put by for the lender's next payment has gone from under the floorboard."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.debt",
+   "options": [
+    "{who} sits with the sums spread on the table, saying they will owe the lender until the day they die."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.debt",
+   "options": [
+    "A travelling clerk tells {who} the debt could be paid faster by pledging next year's crop to a merchant, as folk do in the cities."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.debt",
+   "options": [
+    "Rain is coming, and the hay {who} means to sell toward the debt lies cut in the field, still unturned."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.debt",
+   "options": [
+    "{rival} has been telling the tavern that {who} will never pay the lender a copper and ought to be ashamed."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.debt",
+   "options": [
+    "The barn where {who} kept the grain meant for the lender has caught fire, and smoke is rising over the yard."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.debt",
+   "options": [
+    "{who} has the last payment counted, and it comes up short by a handful of coin with the lender due at noon."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.debt",
+   "options": [
+    "{who} has fallen ill the day before the last payment, and the work that would have earned it is going undone."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.debt",
+   "options": [
+    "The lender refuses to take the last payment in the town's coin, and wants it in silver of the realm."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.debt",
+   "options": [
+    "A storm is coming tonight, and the stacked hay {who} means to sell for the last payment stands uncovered in the field."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.debt",
+   "options": [
+    "Word of the debt has gone round the town, and nobody will buy from {who} now, fearing they will never see their goods."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.debt",
+   "options": [
+    "The lender will take the last payment only in wool, and the nearest flock with any to sell is a long day's walk up the hills."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.debt",
+   "options": [
+    "{who} says they cannot face the lender again, and mean to hand over the field and be done with it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.debt",
+   "options": [
+    "A neighbour has offered to take {who}'s debt over, field and all, and let {who} work the field for a share."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.debt",
+   "options": [
+    "The fire was beaten out before it reached the grain, and {who} paid the lender with it the next week."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.debt",
+   "options": [
+    "{who} put the last coin into the lender's hand at noon, and owes nobody anything now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.debt",
+   "options": [
+    "{who} was well enough to see the last payment made, and the lender went away satisfied."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.debt",
+   "options": [
+    "The lender took the last payment in the end, and {who} keeps the signed paper by the door."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.debt",
+   "options": [
+    "{who}'s hay came through the storm dry, and its sale paid off the last of the debt."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.debt",
+   "options": [
+    "The town came round to {who} again, and the last of the debt was paid out of a good week's trade."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.debt",
+   "options": [
+    "The wool came down from the hills in time, and {who} is free of the lender for good."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.debt",
+   "options": [
+    "{who} faced the lender one last time, and came home with the debt cleared."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.debt",
+   "options": [
+    "{who} kept the field and paid the debt themselves, and the field is theirs outright now."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.debt",
+   "options": [
+    "The fire took the grain, and the lender took {who}'s best field in its place."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.debt",
+   "options": [
+    "{who} came up short at noon, and the lender took the field for the last few coins."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.debt",
+   "options": [
+    "The last payment went unmade while {who} lay ill, and the lender took the field."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.debt",
+   "options": [
+    "The lender would take nothing but silver, and when none could be found, took {who}'s field instead."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.debt",
+   "options": [
+    "The storm scattered the hay in the night, and {who} had nothing to pay the lender with."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.debt",
+   "options": [
+    "Nobody would trade with {who}, and the debt grew until the lender took the field."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.debt",
+   "options": [
+    "The wool never came, and the lender took {who}'s field for want of it."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.debt",
+   "options": [
+    "{who} handed the field to the lender and has never spoken of it since."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.debt",
+   "options": [
+    "{who} let the neighbour take the debt and the field, and works it now for a share."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.shop",
+   "options": [
+    "{who} wants the shop to sell a little of everything, and {other} says it would do better keeping to one trade and doing it well."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.shop",
+   "options": [
+    "The stock has come all at once, and it needs carrying in, sorting and shelving before the shop can open, far more than {who} can do alone."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.shop",
+   "options": [
+    "{rival} has offered {who} a season's stock on credit, if the shop sells {rival}'s goods before anyone else's."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.shop",
+   "options": [
+    "{who} could open the shop on the rest day, when the whole town is idle and looking for something to buy, but no shop in town has ever opened then."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.shop",
+   "options": [
+    "The scales and weights {who} bought for the shop have gone from the counter overnight."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.shop",
+   "options": [
+    "{who} has stood behind the counter all week with hardly a customer, and says the town never wanted a shop after all."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.shop",
+   "options": [
+    "A pedlar passing through tells {who} to hang the goods out front on the street, where people can see them, as the city shops do."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.shop",
+   "options": [
+    "Rain is blowing in, and the shop's front still has no shutters, with the new stock stacked just inside."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.shop",
+   "options": [
+    "{rival} has been telling the town that {who}'s shop sells old stock at new prices."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.shop",
+   "options": [
+    "A lamp has tipped over in {who}'s storeroom, and the new stock is smouldering on the shelves."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.shop",
+   "options": [
+    "The carter has brought the last load of stock, but won't unload it unpaid, and {who} has spent everything on the rest."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.shop",
+   "options": [
+    "{who} has taken to bed with a fever in the shop's first week, and the shutters are still down."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.shop",
+   "options": [
+    "The market wardens say {who}'s shop takes trade from the stalls, and won't let it open without their leave."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.shop",
+   "options": [
+    "A storm is coming tonight, and the shop's sign and shutters are rattling loose, with the stock right behind them."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.shop",
+   "options": [
+    "The shop is open, but the town still walks past to the market, saying a shop's prices can't be trusted."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.shop",
+   "options": [
+    "The shop's best line has sold out, and the only merchant who makes it is a long day's ride away."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.shop",
+   "options": [
+    "{who} has counted a week's takings and found them less than the rent, and says they mean to put the shutters up for good."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.shop",
+   "options": [
+    "A merchant from the city has offered to buy {who}'s shop, stock and name, and run it as one of the merchant's own."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.shop",
+   "options": [
+    "The fire was smothered before it took hold, and {who}'s shop opened on time with what was saved."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.shop",
+   "options": [
+    "The last load was paid for and carried in, and {who}'s shop has been well stocked ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.shop",
+   "options": [
+    "{who} was well by market day, and the shop opened to a queue at the door."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.shop",
+   "options": [
+    "The wardens gave their leave in the end, and {who}'s shop and the stalls trade side by side."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.shop",
+   "options": [
+    "{who}'s shop came through the storm with its shutters on and its stock dry."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.shop",
+   "options": [
+    "The town found its way into {who}'s shop in the end, and trade is good."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.shop",
+   "options": [
+    "The new stock came in time, and {who}'s shelves have not stood empty since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.shop",
+   "options": [
+    "{who} kept the shop open through the lean weeks, and trade picked up with the season."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.shop",
+   "options": [
+    "{who} kept the shop, and it still carries {who}'s name over the door."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.shop",
+   "options": [
+    "The fire took the stock, and {who}'s shop never opened its doors."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.shop",
+   "options": [
+    "The carter took the last load away again, and {who}'s shop opened half empty and soon closed."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.shop",
+   "options": [
+    "The shutters stayed down while {who} lay ill, and the shop never found its trade."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.shop",
+   "options": [
+    "The wardens never gave their leave, and {who}'s shop stayed shut."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.shop",
+   "options": [
+    "The storm tore the shutters off in the night, and the rain ruined {who}'s stock."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.shop",
+   "options": [
+    "The town kept walking past, and {who}'s shop put its shutters up before the season was out."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.shop",
+   "options": [
+    "The shelves stayed empty of what sold, and {who}'s customers drifted back to the market."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.shop",
+   "options": [
+    "{who} put the shutters up for good, and the front room stands empty again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.shop",
+   "options": [
+    "{who} sold the shop to the merchant, and it carries a city name over the door now."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.match",
+   "options": [
+    "{who} wants the young couple married in the square, but {other} says the other family will only agree to a wedding at their own hearth."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.match",
+   "options": [
+    "The wedding needs a hall cleared, a bower woven and a cake baked, and {who} has nobody to help but the nervous young couple."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.match",
+   "options": [
+    "{rival} offers to pay the dowry the other family is asking, so long as {rival} stands beside the couple at the wedding as their sponsor."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.match",
+   "options": [
+    "{who} could skip the long betrothal the town always keeps and have the couple wed next week, before the other family changes its mind."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.match",
+   "options": [
+    "The rings and the embroidered cloth for the wedding have gone from {who}'s drawer, a week before the day."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.match",
+   "options": [
+    "{who} overheard the other family calling them grasping at the well, and says perhaps the match was a mistake."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.match",
+   "options": [
+    "A travelling musician tells {who} the two families would get on better after a supper together before the wedding, the way it is done in the hills."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.match",
+   "options": [
+    "Rain is on its way, and the wedding bower stands half woven in the open square, flowers and all."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.match",
+   "options": [
+    "{rival} is telling the town that {who}'s family isn't good enough for the match, and that the other side will see sense soon."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.match",
+   "options": [
+    "At the betrothal supper an old quarrel between the two families has flared up, and the benches are going over as the voices rise."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.match",
+   "options": [
+    "The wedding is in two days, and {who} is short for the musicians and the last of the feast."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.match",
+   "options": [
+    "{who} has taken to bed with a fever on the eve of the wedding, and nobody else knows what was promised to whom."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.match",
+   "options": [
+    "The priest won't marry the couple until the other family's elders give their blessing, and the elders are dragging their feet."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.match",
+   "options": [
+    "A storm is coming tonight, and the wedding bower and the long tables are out in the square."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.match",
+   "options": [
+    "Half the town is whispering that the match is only for the dowry, and guests are sending word that they won't come."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.match",
+   "options": [
+    "The other family insists on a bridal cloth from the weavers of the next valley, a long day's ride off, before they will go on."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.match",
+   "options": [
+    "{who} says the two families will never get on, and means to call the whole match off."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.match",
+   "options": [
+    "The head of the other family has offered {who} a purse to step back and let them arrange the wedding their own way."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.match",
+   "options": [
+    "{who}'s match outlived the quarrel at the betrothal, and the two families laugh about the broken benches now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.match",
+   "options": [
+    "{who}'s match had its musicians after all, and the town danced until dawn."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.match",
+   "options": [
+    "{who} was well enough to see the couple wed, and wept happily through the whole of it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.match",
+   "options": [
+    "{who}'s match got the elders' blessing in the end, and the couple were wed before the whole town."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.match",
+   "options": [
+    "The match was made under a bower the storm had battered, and the couple say it was the best luck they ever had."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.match",
+   "options": [
+    "{who} saw their eldest married in a full square after all, and nobody speaks of dowries now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.match",
+   "options": [
+    "The match went ahead with its cloth from the next valley, and both families have brought it out for every wedding since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.match",
+   "options": [
+    "{who} held on to the match, and the two families sit at one table every feast day now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.match",
+   "options": [
+    "{who} kept the wedding in their own hands, and it was the day they had always pictured."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.match",
+   "options": [
+    "The quarrel at the betrothal was never mended, and {who}'s match went with it."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.match",
+   "options": [
+    "{who}'s match was put off for want of coin, and the other family found a match elsewhere."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.match",
+   "options": [
+    "{who} lay ill while the promises between the families came unstitched, and the match fell through."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.match",
+   "options": [
+    "The match never got the elders' blessing, and the couple still walk out together without a wedding."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.match",
+   "options": [
+    "The match was lost in the storm's muddle, and the two families fell out for good over who was to blame."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.match",
+   "options": [
+    "{who}'s match was called off when the town stayed away, and neither family has forgiven the whispers."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.match",
+   "options": [
+    "The match fell through for want of a cloth from far away, and the two families blame each other still."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.match",
+   "options": [
+    "{who} called the match off, and the two families no longer speak."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.match",
+   "options": [
+    "{who} took the purse and stepped back, and the wedding they had dreamed of giving was never theirs to give."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.well",
+   "options": [
+    "{who} wants the new well dug by the willows, but {other} says water there will taste of roots and wants it dug up by the chapel instead."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.well",
+   "options": [
+    "The well shaft is deep enough now that every bucket of spoil must be hauled up by hand, and {who} cannot dig and haul at once."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.well",
+   "options": [
+    "{rival} offers {who} the loan of a winch and two strong lads for the well, if {who} will let {rival} draw there before anyone else."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.well",
+   "options": [
+    "{who} could line the well with bricks from the fallen chapel wall, which would be quick, but nobody in town has ever taken a stone from the chapel."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.well",
+   "options": [
+    "The rope and the good bucket have gone from the well head overnight, and {who} is standing over the shaft with nothing to lower."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.well",
+   "options": [
+    "{who} has dug for a week and struck only dry clay, and sits on the spoil heap saying the old well was good enough."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.well",
+   "options": [
+    "A passing well sinker tells {who} to stop digging and bore for the water instead, with an iron rod and a great deal of patience."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.well",
+   "options": [
+    "Rain is coming hard off the hills, and {who}'s well shaft stands open, its loose sides ready to slump once they are soaked."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.well",
+   "options": [
+    "{rival} is telling everyone at the pump that {who} will dig clean through the world before finding a drop worth drinking."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.well",
+   "options": [
+    "The windlass over the new well has given way, and the bucket and half the lining stones have gone down the shaft, with {who} staring after them."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.well",
+   "options": [
+    "The new well wants only its last ring of stone and a cover, and {who} spent the last of their coin on rope."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.well",
+   "options": [
+    "{who} has come down with a fever on the very day the well is to be lined, and its clay walls won't wait."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.well",
+   "options": [
+    "The reeve has stopped work on the new well until the council decides whose land it draws from."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.well",
+   "options": [
+    "A storm is coming tonight, and the new well has no cover yet, so the water off the lane will pour straight in."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.well",
+   "options": [
+    "The new well draws clear water, but the street still carries its pails to the river, muttering that a new well is bad luck."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.well",
+   "options": [
+    "The new well wants a proper pump, and the only pump maker {who} trusts lives a long day's walk away."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.well",
+   "options": [
+    "The water in the new well is still cloudy after a week, and {who} says they will fill it in and be done with it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.well",
+   "options": [
+    "A carter has offered to buy the new well from {who}, and means to charge the street a copper a pail to use it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.well",
+   "options": [
+    "The new well has a stronger windlass than the one that gave way, and the water comes up sweet and cold."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.well",
+   "options": [
+    "{who}'s well got its last ring of stone after all, and its cover is carved with the names of everyone who helped."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.well",
+   "options": [
+    "{who} was back on their feet to see the new well draw its first clear bucket, and drank it down in one go."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.well",
+   "options": [
+    "The new well was let stand in the end, and {who} keeps the council's paper with its seal to prove it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.well",
+   "options": [
+    "The new well came through the storm with its water clear, and the street fills its pails there now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.well",
+   "options": [
+    "The new well won the street round in the end, and nobody remembers being afraid of it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.well",
+   "options": [
+    "The new well has its pump now, brought a long way, and it draws with a gurgle the children love."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.well",
+   "options": [
+    "{who}'s new well cleared at last, and its water is the sweetest in town."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.well",
+   "options": [
+    "{who} kept the new well, and it is still free to anyone with a pail."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.well",
+   "options": [
+    "The new well never recovered from the day the windlass gave way, and {who} has let the shaft fill with rubble."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.well",
+   "options": [
+    "{who}'s well stands without its last ring of stone, and its sides have begun to crumble in."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.well",
+   "options": [
+    "The new well's clay walls slumped while {who} lay ill, and nobody has dug it out again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.well",
+   "options": [
+    "The new well was never let be finished, and {who}'s shaft is boarded over by the reeve's order."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.well",
+   "options": [
+    "The storm washed the lane into the new well, and {who} has not had the heart to dig it clean."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.well",
+   "options": [
+    "{who}'s new well stood unused until the rope rotted on the windlass."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.well",
+   "options": [
+    "The new well never got its pump, and the long haul up by bucket is one that few will make."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.well",
+   "options": [
+    "{who} filled the new well in with their own spade, and the willows have the spot back."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.well",
+   "options": [
+    "{who} sold the new well, and the street pays a copper a pail to the carter who bought it."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.forge",
+   "options": [
+    "{who} wants the forge down by the river for the water, but {other} says it belongs up by the road where the carts pass."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.forge",
+   "options": [
+    "The forge chimney has to go up before the frost, and {who} has nobody to carry brick and mix the mortar."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.forge",
+   "options": [
+    "{rival} offers {who} a good anvil for the forge, on condition that {rival} gets every nail it makes at half price for a year."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.forge",
+   "options": [
+    "{who} could light the forge for the first time on a feast day and gain a week, but in town nobody lights a fire for work on a feast day."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.forge",
+   "options": [
+    "The bellows leather and {who}'s best tongs have gone from the forge shed, and nobody saw who took them."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.forge",
+   "options": [
+    "{who} burned a hand on the first try at the forge, and now says smithing is for other people."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.forge",
+   "options": [
+    "A travelling tinker tells {who} the forge would draw twice as hot with a second flue, the way they build them in the south."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.forge",
+   "options": [
+    "A gale is blowing up, and the forge roof is only half tiled, with the new hearth and the bellows open to the sky."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.forge",
+   "options": [
+    "{rival} tells anyone who will listen that {who}'s forge will never make anything harder than butter."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.forge",
+   "options": [
+    "A spark from the forge has caught the thatch of the shed, and {who} is beating at the flames with a wet sack."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.forge",
+   "options": [
+    "The forge wants one last load of charcoal to finish its first big order, and {who} has nothing left to buy it with."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.forge",
+   "options": [
+    "{who} has wrenched a shoulder at the anvil the day before the first big order is due, and cannot lift the hammer."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.forge",
+   "options": [
+    "The smiths' guild from the market town has sent word that {who} may not sell a single nail without their mark."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.forge",
+   "options": [
+    "A storm is blowing in tonight, and the forge chimney is still green mortar that the rain will wash out."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.forge",
+   "options": [
+    "The town still sends away for its nails, saying the work of {who}'s forge is too new to trust."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.forge",
+   "options": [
+    "The forge wants a proper quench tub and good oil, and the only cooper who makes one is a long day's ride off."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.forge",
+   "options": [
+    "{who} has spoiled a third batch at the forge, and says they will sell the anvil for scrap."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.forge",
+   "options": [
+    "A smith from the city has offered to buy {who}'s forge outright and run it as their own."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.forge",
+   "options": [
+    "{who}'s forge came through the fire with only a scorched door, and it rings every morning now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.forge",
+   "options": [
+    "{who}'s forge got its last load of charcoal, and the first big order went out on time."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.forge",
+   "options": [
+    "{who} was back at the anvil before the order was late, and the forge has rung from dawn ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.forge",
+   "options": [
+    "The forge won the guild round in the end, and its own mark is on every nail the town buys."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.forge",
+   "options": [
+    "The forge chimney held through the storm, and the smoke has gone up straight from it ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.forge",
+   "options": [
+    "The forge won the town round, and people ask for its nails by name now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.forge",
+   "options": [
+    "{who}'s forge has its quench tub now, and the blades from it hold an edge like nothing else in the country."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.forge",
+   "options": [
+    "{who}'s forge got a good batch at last, and {who} keeps the spoiled ones by the door to laugh at."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.forge",
+   "options": [
+    "{who} kept the forge, and it rings from dawn under their own hand."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.forge",
+   "options": [
+    "The fire took the forge shed and the bellows with it, and {who} has not lit another."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.forge",
+   "options": [
+    "{who}'s forge went cold for want of charcoal, and the order went to another smith."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.forge",
+   "options": [
+    "{who}'s shoulder healed too slowly, and by then the forge had lost its first and only big order."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.forge",
+   "options": [
+    "The forge was never let sell a nail, and {who}'s hammer hangs on its hook."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.forge",
+   "options": [
+    "The storm washed the forge chimney down into the hearth, and {who} left the bricks where they fell."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.forge",
+   "options": [
+    "{who}'s forge found no buyers in the end, and its fire went out before the year was done."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.forge",
+   "options": [
+    "The forge never got what it needed from afar, and its work cracks in the cold."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.forge",
+   "options": [
+    "{who} sold the anvil for scrap, and the forge is a woodshed now."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.forge",
+   "options": [
+    "{who} sold the forge, and the city smith who runs it charges double for nails."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.feast",
+   "options": [
+    "{who} wants the feast held in the hall, but {other} says it should be out on the green where everyone can come."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.feast",
+   "options": [
+    "There are forty loaves to bake and a hall to dress for the feast, and {who} has only their own two hands."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.feast",
+   "options": [
+    "{rival} offers {who} a whole pig for the feast, so long as everyone is told it came from {rival}'s table."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.feast",
+   "options": [
+    "{who} could buy the feast's meat cheap from a drover on the road, but the town has always bought from its own butcher."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.feast",
+   "options": [
+    "The ale set by for the feast has gone from the cellar, barrels and all, three days before the tables go out."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.feast",
+   "options": [
+    "{who} counted the people who say they will come to the feast and found fewer than a dozen, and wants to call it off."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.feast",
+   "options": [
+    "A traveller tells {who} to roast the feast's meat in a pit under the ground, the way they do it on the coast."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.feast",
+   "options": [
+    "Rain is blowing in, and the feast's tables and the bread for tomorrow are set out under the open sky."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.feast",
+   "options": [
+    "{rival} is telling the town that {who}'s feast will be three turnips and a song."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.feast",
+   "options": [
+    "The roasting spit has tipped over into the fire, and {who} is trying to drag the feast's pig out of the coals."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.feast",
+   "options": [
+    "The feast is tomorrow, the brewer won't leave a barrel unpaid, and {who} has nothing left to pay with."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.feast",
+   "options": [
+    "{who} has burned both hands at the ovens on the morning of the feast, and the bread is only half made."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.feast",
+   "options": [
+    "The reeve says the feast can't use the hall, since nobody asked leave, and the tables are already set."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.feast",
+   "options": [
+    "A storm is coming tonight, and the awning over the feast's tables won't hold through it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.feast",
+   "options": [
+    "Half the town says it won't come to {who}'s feast, since talk has it the meat came from a sick beast."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.feast",
+   "options": [
+    "The feast needs its salt and spice, and the only merchant with enough is in a market town a long day off."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.feast",
+   "options": [
+    "{who} is sitting among the half laid tables, saying the feast was a fool's idea and they are done with it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.feast",
+   "options": [
+    "The innkeeper offers to take {who}'s feast over, tables and meat and all, and hold it at the inn for a fee at the door."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.feast",
+   "options": [
+    "{who}'s feast went on with the pig saved from the coals, and the crackling was the best anyone had tasted."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.feast",
+   "options": [
+    "{who}'s feast had its ale after all, and the singing went on past midnight."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.feast",
+   "options": [
+    "{who} watched the feast from a chair with both hands bandaged, and everyone came by to thank them."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.feast",
+   "options": [
+    "The feast was let have the hall in the end, and the reeve came to eat at it too."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.feast",
+   "options": [
+    "{who}'s feast came through the storm under a mended awning, and the rain only made it merrier."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.feast",
+   "options": [
+    "The feast won the town round after all, and nobody went home hungry or ill."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.feast",
+   "options": [
+    "{who}'s feast had its salt and spice from far off, and people still talk of the sauce."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.feast",
+   "options": [
+    "{who}'s feast went ahead after all, and {who} danced until the lamps ran dry."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.feast",
+   "options": [
+    "{who} kept the feast in the town's own hands, and the doors stood open to everyone."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.feast",
+   "options": [
+    "The pig never came out of the coals fit to eat, and {who}'s feast was bread and apologies."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.feast",
+   "options": [
+    "{who}'s feast was put off for want of ale, and it has been put off ever since."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.feast",
+   "options": [
+    "{who}'s feast fell apart while their hands healed, and the flour went to the mice."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.feast",
+   "options": [
+    "The feast never got the hall, and {who} carried the tables home again one by one."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.feast",
+   "options": [
+    "The storm tore down the awning and soaked the feast, and the town went home wet and hungry."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.feast",
+   "options": [
+    "{who}'s feast stood empty, and the meat was given to the pigs."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.feast",
+   "options": [
+    "{who}'s feast went ahead unsalted and bland, and half of it was left on the plates."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.feast",
+   "options": [
+    "{who} gave up on the feast, and the borrowed tables went back to their owners unused."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.feast",
+   "options": [
+    "{who} let the inn take the feast, and only those who could pay at the door got a plate."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.herd",
+   "options": [
+    "{who} wants the heifers grazing the common, but {other} says they should be kept in the home field where they can be watched."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.herd",
+   "options": [
+    "The herd's fence has half a mile still to go, and {who} cannot cut posts and dig holes alone before the heifers wander."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.herd",
+   "options": [
+    "{rival} offers {who} a fine bull for the herd, on condition that {rival} takes the pick of every calf."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.herd",
+   "options": [
+    "{who} could graze the herd on the shrine meadow, where the grass is lush, but nobody in town has ever let a beast in there."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.herd",
+   "options": [
+    "The salt lick and the milking pails have gone from the byre, and the heifers are bawling."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.herd",
+   "options": [
+    "{who} was kicked by a heifer this morning, and says they were never meant to keep beasts."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.herd",
+   "options": [
+    "A drover passing through tells {who} to let the herd run with the sheep on the hill, the way it's done up north."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.herd",
+   "options": [
+    "Snow is coming off the fells, and {who}'s herd is still out on the open common with no shelter built."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.herd",
+   "options": [
+    "{rival} is telling the town that {who}'s herd will be two thin heifers and a bad smell by spring."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.herd",
+   "options": [
+    "Lightning has set the hay rick alight, and {who}'s heifers are kicking at the byre door beside it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.herd",
+   "options": [
+    "The herd needs its winter hay brought in, and {who} spent the last of their coin on the fence."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.herd",
+   "options": [
+    "{who} has been laid up with a fever just as the heifers are due to calve."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.herd",
+   "options": [
+    "The reeve says {who}'s herd may not graze the common at all until the other graziers agree to it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.herd",
+   "options": [
+    "A storm is coming tonight, and the herd's byre has no door yet and only half a roof."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.herd",
+   "options": [
+    "The town won't buy {who}'s milk, saying the herd grazes by the tannery and the milk must taste of it."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.herd",
+   "options": [
+    "{who}'s calf is sickly and needs a drench from a cow doctor who lives a long day off."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.herd",
+   "options": [
+    "{who} stood over a sick heifer all night, and says this morning they will sell the whole herd and be done."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.herd",
+   "options": [
+    "A big farmer from across the valley has offered to buy {who}'s herd, heifers and calf together."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.herd",
+   "options": [
+    "{who}'s herd came out of the fire without a singed hair, and grazes the common now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.herd",
+   "options": [
+    "{who}'s herd had its hay for the winter, and came out of it fat and glossy."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.herd",
+   "options": [
+    "{who} was up in time to see the calves come, and the herd has grown every spring since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.herd",
+   "options": [
+    "{who}'s herd was let onto the common at last, and there is milk for the street."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.herd",
+   "options": [
+    "{who}'s herd came through the storm snug in the byre, and there was milk in the morning."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.herd",
+   "options": [
+    "{who}'s herd won the town round, and its milk has more buyers than it can serve."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.herd",
+   "options": [
+    "{who}'s calf got its drench in time, and is the biggest beast in the herd now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.herd",
+   "options": [
+    "{who} kept the herd after that night, and the heifer they sat up with is the best milker of them all."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.herd",
+   "options": [
+    "{who} kept the herd, and it grazes the common under their own name."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.herd",
+   "options": [
+    "The fire took the hay and the byre, and {who} sold the heifers before the winter."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.herd",
+   "options": [
+    "{who}'s herd went into the winter without hay, and came out of it too thin to keep."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.herd",
+   "options": [
+    "The calves came wrong while {who} lay ill, and the herd never recovered."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.herd",
+   "options": [
+    "{who}'s herd was never let onto the common, and there was not grass enough for it at home."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.herd",
+   "options": [
+    "The storm scattered {who}'s herd across three valleys, and not all of it came home."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.herd",
+   "options": [
+    "{who}'s herd found no buyers for its milk, and {who} sold it off before the pails could sour again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.herd",
+   "options": [
+    "{who}'s calf failed before the drench could come, and the herd never grew past two heifers."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.herd",
+   "options": [
+    "{who} sold the herd at the next market, and the fence posts are rotting in the field."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.herd",
+   "options": [
+    "{who} sold the herd across the valley, and the street buys its milk from far away now."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.healer",
+   "options": [
+    "{who} wants the healer's room by the square where it is easy to find, but {other} says a sick room wants quiet, out by the orchards."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.healer",
+   "options": [
+    "The healer's room must be scrubbed, limewashed and shelved before the healer comes, and {who} cannot do it all alone."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.healer",
+   "options": [
+    "{rival} offers to pay the healer's first season for {who}, on condition that the healer always sees {rival}'s household first."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.healer",
+   "options": [
+    "{who} could fit the healer's room out with the benches from the old chapel, but nobody in town has ever moved anything out of the chapel."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.healer",
+   "options": [
+    "The bedding and the herb jars meant for the healer's room have gone from the cart shed, and nobody knows where."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.healer",
+   "options": [
+    "{who} has had a letter from the healer saying they may not come after all, and has stopped sweeping the room."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.healer",
+   "options": [
+    "A passing pedlar tells {who} to fit the healer's room with drying racks and a still instead of beds, the way hedge doctors work."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.healer",
+   "options": [
+    "Rain is coming, and the healer's room has its window out and its new shelves stacked in the yard."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.healer",
+   "options": [
+    "{rival} is telling the whole town that no healer worth the name would ever live in {who}'s poky room."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.healer",
+   "options": [
+    "The stovepipe in the healer's room has caught, and smoke is pouring from the window just as the healer's cart comes up the road."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.healer",
+   "options": [
+    "The healer has come as far as the inn and won't go on until the season's wages are paid, and {who} is short."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.healer",
+   "options": [
+    "{who} has fallen from the ladder fixing the healer's shelves, the day before the healer arrives."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.healer",
+   "options": [
+    "The apothecaries' guild in the market town says the healer may not practise in {who}'s room without their licence."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.healer",
+   "options": [
+    "A storm is coming tonight, and the healer's cart is stuck on the road with its jars and herbs open to the sky."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.healer",
+   "options": [
+    "The healer is settled in the room, but the town won't go near, saying old remedies have always done well enough."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.healer",
+   "options": [
+    "The healer says they can't work without good knives and a certain salve from the city, a long day's ride off."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.healer",
+   "options": [
+    "{who} has waited three weeks and the healer still hasn't come, and {who} says they will let the room to a lodger."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.healer",
+   "options": [
+    "A rich family up the valley offers to buy {who} out and keep the healer to work for them alone."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.healer",
+   "options": [
+    "The healer's room came through the fire with one blackened wall, and the healer laughed and hung a bunch of sage over it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.healer",
+   "options": [
+    "The healer's wages were paid, and {who} walked them to the room with the whole street behind."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.healer",
+   "options": [
+    "{who} was the healer's first patient, and the room has been busy ever since."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.healer",
+   "options": [
+    "The healer's room got its licence in the end, and it hangs framed by the door."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.healer",
+   "options": [
+    "The healer's room opened by noon the day after the storm, with every jar in it dry."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.healer",
+   "options": [
+    "{who}'s healer won the town round, and nobody walks a day for a poultice now."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.healer",
+   "options": [
+    "The healer's room has its knives and its salve, and the healer says it is as good as any in the city."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.healer",
+   "options": [
+    "The healer came at last, late and sorry, and {who} has never been so glad to open a door."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.healer",
+   "options": [
+    "{who} kept the healer for the town, and the healer sees anyone who knocks."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.healer",
+   "options": [
+    "The fire took the healer's room, and the healer turned the cart round and went back the way they came."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.healer",
+   "options": [
+    "The healer waited at the inn for wages that never came, and left in the morning."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.healer",
+   "options": [
+    "{who} was laid up while the healer's room stood unfinished, and the healer found another town."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.healer",
+   "options": [
+    "The healer's room was never licensed, and the healer had to move on."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.healer",
+   "options": [
+    "The healer's stores were ruined on the road, and the healer went back to the city to start again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.healer",
+   "options": [
+    "{who}'s healer sat alone in the room until they gave up and left, and it stands empty again."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.healer",
+   "options": [
+    "The healer's room never got what the healer needed, and the healer left for somewhere that had it."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.healer",
+   "options": [
+    "{who} let the healer's room to a lodger, and the healer who came a week later found it taken."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.healer",
+   "options": [
+    "{who} sold out, and the healer works for one rich family up the valley now."
+   ]
+  },
+  {
+   "id": "arc.turn.v2.bounds",
+   "options": [
+    "{who} wants the bounds walked from the old oak, but {other} swears the line always started at the ford."
+   ]
+  },
+  {
+   "id": "arc.turn.v3.bounds",
+   "options": [
+    "The bounds run nearly two miles of hedge, and {who} needs more hands to cut back the brambles and find the stones before the walk."
+   ]
+  },
+  {
+   "id": "arc.turn.v4.bounds",
+   "options": [
+    "{rival} offers to stand witness for {who} when the bounds are walked, if {who} will give {rival} the corner by the spring."
+   ]
+  },
+  {
+   "id": "arc.turn.v5.bounds",
+   "options": [
+    "{who} could have a surveyor from the city mark the bounds with a chain in a day, but in town the bounds have always been walked by the old folk."
+   ]
+  },
+  {
+   "id": "arc.turn.v6.bounds",
+   "options": [
+    "The old map of the bounds has gone from {who}'s chest, and the walk is in a week."
+   ]
+  },
+  {
+   "id": "arc.turn.v7.bounds",
+   "options": [
+    "{who} has argued over the bounds so long that they say it is not worth the bad feeling any more."
+   ]
+  },
+  {
+   "id": "arc.turn.v8.bounds",
+   "options": [
+    "A passing clerk tells {who} to settle the bounds by splitting the disputed strip down the middle and planting a hedge along it."
+   ]
+  },
+  {
+   "id": "arc.turn.v9.bounds",
+   "options": [
+    "The river is rising with rain off the hills, and the low end of the bounds, with its old stones half dug out, will be under water by night."
+   ]
+  },
+  {
+   "id": "arc.turn.v10.bounds",
+   "options": [
+    "{rival} is telling everyone at the inn that {who} couldn't find their own field with a lantern, never mind its bounds."
+   ]
+  },
+  {
+   "id": "arc.crisis.v2.bounds",
+   "options": [
+    "The stubble fire on the neighbour's side has jumped the ditch, and it is running along the hedge toward the new boundary stakes."
+   ]
+  },
+  {
+   "id": "arc.crisis.v3.bounds",
+   "options": [
+    "The mason wants paying before cutting the last of the new boundary stones, and {who} has nothing left."
+   ]
+  },
+  {
+   "id": "arc.crisis.v4.bounds",
+   "options": [
+    "{who} has turned an ankle in a ditch on the morning the bounds are to be walked."
+   ]
+  },
+  {
+   "id": "arc.crisis.v5.bounds",
+   "options": [
+    "The manor's steward says the bounds can't be settled without the lord's leave, and the lord is away till autumn."
+   ]
+  },
+  {
+   "id": "arc.crisis.v6.bounds",
+   "options": [
+    "A storm is coming tonight, and the new boundary stakes are only pushed into soft ground and will go over in the wind."
+   ]
+  },
+  {
+   "id": "arc.crisis.v7.bounds",
+   "options": [
+    "Half the town is saying {who} has taken a strip that was never theirs, and won't look them in the eye."
+   ]
+  },
+  {
+   "id": "arc.crisis.v8.bounds",
+   "options": [
+    "The only record that settles the bounds is a deed kept at the abbey, a long day's ride off."
+   ]
+  },
+  {
+   "id": "arc.crisis.v9.bounds",
+   "options": [
+    "{who} says the neighbour can have the whole strip and the quarrel with it, and is walking away from the field."
+   ]
+  },
+  {
+   "id": "arc.crisis.v10.bounds",
+   "options": [
+    "The neighbour offers to buy {who}'s field outright, bounds and quarrel and all."
+   ]
+  },
+  {
+   "id": "arc.end.won.v2.bounds",
+   "options": [
+    "The bounds came through the fire with every stake standing, and the new stones went in on the old line."
+   ]
+  },
+  {
+   "id": "arc.end.won.v3.bounds",
+   "options": [
+    "The bounds have their last stone, and the mason cut both families' marks into it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v4.bounds",
+   "options": [
+    "{who} limped the bounds with a stick, and both families stopped at every stone and agreed."
+   ]
+  },
+  {
+   "id": "arc.end.won.v5.bounds",
+   "options": [
+    "The bounds were settled with the steward's leave at last, and the stones carry the manor's mark beside {who}'s."
+   ]
+  },
+  {
+   "id": "arc.end.won.v6.bounds",
+   "options": [
+    "The bounds came through the storm with the stakes still standing, and the stones went in beside them the next week."
+   ]
+  },
+  {
+   "id": "arc.end.won.v7.bounds",
+   "options": [
+    "The bounds won the town round, and the old folk nod at the new stones as they pass."
+   ]
+  },
+  {
+   "id": "arc.end.won.v8.bounds",
+   "options": [
+    "The bounds were settled by the abbey's deed, and the neighbour shook hands on it."
+   ]
+  },
+  {
+   "id": "arc.end.won.v9.bounds",
+   "options": [
+    "{who} stayed with it, and the bounds are marked now with stones both families helped to set."
+   ]
+  },
+  {
+   "id": "arc.end.won.v10.bounds",
+   "options": [
+    "{who} kept the field, and the bounds round it are marked and settled for good."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v2.bounds",
+   "options": [
+    "The fire took the hedge and the stakes along it, and nobody can agree where the bounds ran now."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v3.bounds",
+   "options": [
+    "The bounds never got their last stone, and the quarrel sits at that corner still."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v4.bounds",
+   "options": [
+    "The bounds were walked without {who}, and the neighbour set the line where they pleased."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v5.bounds",
+   "options": [
+    "The bounds were never settled, and the steward's paper sits on a shelf while the quarrel goes on."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v6.bounds",
+   "options": [
+    "The storm flattened the boundary stakes, and {who} and the neighbour are back to arguing over the mud."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v7.bounds",
+   "options": [
+    "{who}'s bounds were never believed, and the new stones were quietly pulled up and left in the ditch."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v8.bounds",
+   "options": [
+    "The bounds were set without the abbey's deed, and neither family has accepted them since."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v9.bounds",
+   "options": [
+    "{who} gave up the strip, and it lies between the two fields full of thistles, tended by nobody."
+   ]
+  },
+  {
+   "id": "arc.end.lost.v10.bounds",
+   "options": [
+    "{who} sold the field, bounds and quarrel together, and the neighbour ploughed the old stones under."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.opt.back",
+   "options": [
+    "back {who}'s way of doing it (choose back)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.opt.side",
+   "options": [
+    "side with {other}, who may have the better of it (choose side)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.opt.broker",
+   "options": [
+    "try to bring the two of them round to one plan (choose broker)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.back",
+   "options": [
+    "You stand with {who}, and that ends the argument. The work on {thing} goes on {who}'s way.",
+    "You take {who}'s part, and that settles it. The other side goes home grumbling, and {who} gets on with {thing}."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.side",
+   "options": [
+    "You tell {who}, gently, that {other} has the right of it. {who} goes quiet for a while, then picks up the tools and does it {other}'s way.",
+    "You side with {other}. {who} is stung, but by evening they admit the plan is sound, and the work on {thing} goes on."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.broker",
+   "options": [
+    "You sit the two of them down and talk it through until they find a way that takes a little from each. They shake on it, and {thing} is the better for it.",
+    "It takes an hour and two cups of something strong, but {who} and {other} come round to one plan, and both seem pleased to have been asked."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.a.broker.fail",
+   "options": [
+    "You try to find a middle way, but each thinks you have taken the other's side. {who} and {other} go off in separate directions, and the work stands still for a day.",
+    "The more you talk, the hotter it gets. In the end {other} walks off, and {who} goes on alone, in a worse mood than before."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.after.back",
+   "options": [
+    "{who} says the work on {thing} has gone well their way, whatever anyone else thought."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.after.side",
+   "options": [
+    "{who} admits that {other}'s way was the right one, and says so a little ruefully."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.after.broker",
+   "options": [
+    "{who} and {other} are working side by side on {thing}, arguing only about small things now."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v2.after.broker.fail",
+   "options": [
+    "{who} and {other} still aren't speaking, and {thing} has gone slowly since."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.opt.work",
+   "options": [
+    "lend your own hands for the day (choose work)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.opt.hire",
+   "options": [
+    "pay {price} for hired help (choose hire)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.opt.rally",
+   "options": [
+    "go round the neighbours and ask them to turn out (choose rally)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.work",
+   "options": [
+    "You roll up your sleeves and work beside {who} from morning until the light goes. Your back aches, but {thing} is a good day further on.",
+    "You spend the day fetching, carrying and holding things steady. By dusk {who} is grinning, and so, tired as you are, are you."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.hire",
+   "options": [
+    "You put {price} in {who}'s hand, and by noon two hired hands are at work. {thing} comes on faster than {who} dared hope.",
+    "You pay {price} for help, and a pair of strong workers turn up before breakfast. {who} can hardly keep up with them."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.rally",
+   "options": [
+    "You knock on doors up and down the street, and half of them come out with tools. It turns into a day the town will talk about.",
+    "You go round the neighbours one by one. By midday there are more hands on {thing} than {who} knows what to do with."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.a.rally.fail",
+   "options": [
+    "You knock on every door, but it is market day and nobody can spare the time. You come back to {who} alone.",
+    "The neighbours listen politely and find reasons to stay home. Only an old man comes, and he mostly gives advice."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.after.work",
+   "options": [
+    "{who} still talks about the day you worked beside them on {thing}."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.after.hire",
+   "options": [
+    "{who} says the hired hands were worth every coin, and {thing} shows it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.after.rally",
+   "options": [
+    "{who} says half the street feels {thing} is theirs now, since the day they all turned out."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v3.after.rally.fail",
+   "options": [
+    "{who} says nobody came that day, and they haven't asked anyone since."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.a.opt.take",
+   "options": [
+    "tell {who} to take what {rival} offers (choose take)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.a.opt.refuse",
+   "options": [
+    "tell {who} to manage without {rival}'s help (choose refuse)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.a.opt.cover",
+   "options": [
+    "put up {price} yourself instead (choose cover)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.a.take",
+   "options": [
+    "{who} takes {rival}'s offer, and the work on {thing} goes on at once. {rival} makes sure everyone in the square hears who made it possible.",
+    "On your word, {who} shakes {rival}'s hand. The work goes on, though {who} looks as if they have swallowed something sour."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.a.refuse",
+   "options": [
+    "{who} thanks {rival} and turns the offer down. The work will go slower, but it will be {who}'s own.",
+    "You tell {who} that some help costs more than it gives. {who} nods, sends {rival} away, and gets on with what they have."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.a.cover",
+   "options": [
+    "You count out {price} for {who}, and {rival}'s offer is no longer needed. {who} tells {rival} so, with some pleasure.",
+    "You put up {price} yourself. {who} is so grateful they can barely speak, and {rival} goes off to find someone else to help."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.after.take",
+   "options": [
+    "{who} says {rival} drops by to look at {thing} as though they own a share of it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.after.refuse",
+   "options": [
+    "{who} says it has been slow going without {rival}'s money, but every part of {thing} is theirs."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v4.after.cover",
+   "options": [
+    "{who} says they owe you, not {rival}, and that suits them far better."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.a.opt.bend",
+   "options": [
+    "take the quicker way and let people talk (choose bend)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.a.opt.keep",
+   "options": [
+    "keep to the way things are done here (choose keep)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.a.opt.ask",
+   "options": [
+    "go and ask whoever decides such things (choose ask)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.a.bend",
+   "options": [
+    "You tell {who} to take the quicker way. It saves days, and a few old heads shake as they pass.",
+    "{who} takes the shortcut on your word. {thing} leaps ahead, though someone has left a sharp note pinned to the door."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.a.keep",
+   "options": [
+    "You tell {who} the old way is the old way for a reason. It takes longer, but nobody in town has a word to say against it.",
+    "{who} keeps to custom. It means more days of work, and more nods of approval from the doorways."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.a.ask",
+   "options": [
+    "You go with {who} to ask the elders. After a long talk and a longer silence, they give their blessing, and the work goes on with it.",
+    "You walk over with {who} and put the question to whoever decides. They think it over and allow it, if it is done with care, and {who} is glad to have asked."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.after.bend",
+   "options": [
+    "{who} says the quick way worked, though a few people still mention it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.after.keep",
+   "options": [
+    "{who} says doing {thing} the proper way has won them friends they didn't know they had."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v5.after.ask",
+   "options": [
+    "{who} says having the elders' blessing made everything easier after."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.opt.search",
+   "options": [
+    "help {who} look for what has gone missing (choose search)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.opt.replace",
+   "options": [
+    "pay {price} to replace what is gone (choose replace)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.opt.without",
+   "options": [
+    "tell {who} to go on without it (choose without)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.search",
+   "options": [
+    "You search the sheds and the ditches with {who}, and find it all under a tarpaulin behind the inn, where someone had moved it out of the rain.",
+    "You ask around and follow the trail to a child who borrowed the lot for a game. Everything comes back, a little muddy."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.replace",
+   "options": [
+    "You pay {price} for new, and the work on {thing} goes on the same afternoon.",
+    "You hand over {price}, and {who} comes back from the trader's with everything needed, and better than before."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.without",
+   "options": [
+    "{who} makes do without it, and the work goes on, slower and a little rougher.",
+    "You tell {who} to manage with what is left. They grumble, then find a way, as people do."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.a.search.fail",
+   "options": [
+    "You look everywhere you can think of, and everywhere {who} can think of, and find nothing. The day is gone, and so are the things.",
+    "You turn the town over until dusk, but whatever went missing stays missing. {who} thanks you anyway, tiredly."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.after.search",
+   "options": [
+    "{who} laughs about the day you found everything where nobody had thought to look."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.after.search.fail",
+   "options": [
+    "{who} says the missing things never turned up, and they still wonder where they went."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.after.replace",
+   "options": [
+    "{who} says the new things you paid for have made {thing} go easier."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v6.after.without",
+   "options": [
+    "{who} says they managed without, though you can see where it shows."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.a.opt.cheer",
+   "options": [
+    "talk {who} round (choose cheer)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.a.opt.spell",
+   "options": [
+    "take over the work for a day so {who} can rest (choose spell)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.a.opt.rest",
+   "options": [
+    "tell {who} to stop for a while (choose rest)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.a.cheer",
+   "options": [
+    "You sit with {who} and remind them why they started. By the end they are smiling, and picking up where they left off.",
+    "You tell {who} how far {thing} has already come, and how many people are waiting on it. Something comes back into their face."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.a.spell",
+   "options": [
+    "You send {who} home and do the day's work on {thing} yourself. When they come back next morning, rested, they hardly recognise it.",
+    "You take the tools from {who} and work until dark. {who} sleeps the clock round and wakes ready to go on."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.a.rest",
+   "options": [
+    "You tell {who} to put it down for a few days. They look relieved, and the work can wait.",
+    "{who} takes your advice and stops. {thing} stands still, but {who} sleeps better for it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.after.cheer",
+   "options": [
+    "{who} says your words carried them through the worst of it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.after.spell",
+   "options": [
+    "{who} says the day you took over was the day {thing} turned the corner."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v7.after.rest",
+   "options": [
+    "{who} says the rest did them good, though {thing} lost a little time."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.opt.try",
+   "options": [
+    "try the stranger's new way (choose try)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.opt.old",
+   "options": [
+    "keep to the old way (choose old)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.opt.fetch",
+   "options": [
+    "go and fetch {other}, who knows this kind of work, to judge it (choose fetch)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.try",
+   "options": [
+    "You and {who} try the stranger's way, and it works better than either of you expected. {thing} comes on in half the time.",
+    "The new way is awkward at first, then suddenly easy. {who} can't stop talking about it."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.old",
+   "options": [
+    "You thank the stranger and keep to the way {who} knows. It is slower, but nothing goes wrong.",
+    "{who} keeps the old way. The stranger shrugs and goes on down the road."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.fetch",
+   "options": [
+    "You bring {other}, who listens to the stranger, thinks, and takes the good half of the idea. {who} uses it, and {thing} is the better.",
+    "{other} comes, looks, and says the idea is sound but wants one change. With it, the work goes better than before."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.a.try.fail",
+   "options": [
+    "You try the new way, and by noon it is plain it doesn't suit. Most of the day goes into undoing it.",
+    "The stranger's way looked clever, but it falls apart in your hands. {who} sighs and starts again the old way."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.after.try",
+   "options": [
+    "{who} says the stranger's way worked, and they'd like to thank them if they ever come back."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.after.try.fail",
+   "options": [
+    "{who} says they'll not take advice from passing strangers again."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.after.old",
+   "options": [
+    "{who} says the old way served them, as it always has."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v8.after.fetch",
+   "options": [
+    "{who} says {other} took the best of the stranger's idea, and it made all the difference."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.a.opt.cover",
+   "options": [
+    "help cover and protect {thing} (choose cover)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.a.opt.rush",
+   "options": [
+    "rush the work to beat the weather (choose rush)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.a.opt.wait",
+   "options": [
+    "stop and wait it out (choose wait)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.a.cover",
+   "options": [
+    "You and {who} get everything under cover as the first drops fall. The weather does its worst, and nothing comes to harm.",
+    "You haul canvas and weigh it down with stones while the wind rises. By the time the rain comes in earnest, all is snug."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.a.rush",
+   "options": [
+    "You work flat out with {who} against the clouds. You finish the exposed part just as the weather breaks, soaked and laughing.",
+    "You race the weather all afternoon. It is rough work, but the worst of it is done before the rain comes."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.a.wait",
+   "options": [
+    "You tell {who} to down tools and go inside. The weather passes in a day, and the work starts again where it left off.",
+    "{who} stops and waits it out by the fire. Some of it gets wet, but nothing that won't dry."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.after.cover",
+   "options": [
+    "{who} says {thing} came through the weather without a mark, thanks to you."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.after.rush",
+   "options": [
+    "{who} still laughs about racing the rain with you."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v9.after.wait",
+   "options": [
+    "{who} says waiting out the weather cost a day, but only a day."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.a.opt.answer",
+   "options": [
+    "answer {rival} in front of everyone (choose answer)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.a.opt.ignore",
+   "options": [
+    "let it go (choose ignore)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.a.opt.prove",
+   "options": [
+    "help {who} show them, with a day of work (choose prove)"
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.a.answer",
+   "options": [
+    "You tell the square, loud enough for {rival} to hear, that {who} has done more than {rival} ever managed. A few people laugh, and {rival} goes red.",
+    "You answer {rival} in front of everyone. {rival} has a reply ready, but the crowd is on {who}'s side now."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.a.ignore",
+   "options": [
+    "You tell {who} to pay {rival} no mind. Talk is cheap, and {thing} will speak for itself.",
+    "You let {rival}'s words pass. {who} grits their teeth and does the same."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.a.prove",
+   "options": [
+    "You and {who} work from dawn to dusk where everyone can see. By evening even {rival} has stopped talking.",
+    "You spend a long day at {who}'s side, and by nightfall {thing} is so far on that the scoffers have nothing left to say."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.after.answer",
+   "options": [
+    "{who} says {rival} has been quieter since you spoke up."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.after.ignore",
+   "options": [
+    "{who} says {rival} still talks, but fewer people listen."
+   ]
+  },
+  {
+   "id": "deck.arc.turn.v10.after.prove",
+   "options": [
+    "{who} says the day you worked beside them shut {rival} up better than any words."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.opt.rush",
+   "options": [
+    "rush in to help (choose rush)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.opt.help",
+   "options": [
+    "run for {other} and more hands (choose help)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.opt.salvage",
+   "options": [
+    "save what can be saved (choose salvage)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.rush",
+   "options": [
+    "You throw yourself at it beside {who}, beating and hauling until it is over. You come out singed and filthy, and the worst is past.",
+    "You rush straight in. For a while it is smoke and shouting, then it is done, and {who} is hugging you."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.help",
+   "options": [
+    "You run for {other}, and {other} brings half the street. Many hands make short work of it, and the damage is less than it looked.",
+    "You fetch {other} and everyone they can raise. By the time you get back, a line of buckets is already forming."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.salvage",
+   "options": [
+    "You leave the worst of it and drag out everything that can still be saved. It isn't much, but it is enough to start again.",
+    "You and {who} save what can be carried. What is left behind is lost, but what you saved matters most."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.after.rush",
+   "options": [
+    "{who} says they'll never forget you running in beside them."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.after.help",
+   "options": [
+    "{who} says half the street came that day, and they've been kinder to each other since."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.after.salvage",
+   "options": [
+    "{who} says what you saved that day was the heart of {thing}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v2.a.ask.lead",
+   "options": [
+    "It all hangs on the next hour, and it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.opt.cover",
+   "options": [
+    "cover what is short, {price} (choose cover)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.opt.collect",
+   "options": [
+    "go round the town collecting (choose collect)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.opt.wait",
+   "options": [
+    "tell {who} to wait until they have it (choose wait)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.cover",
+   "options": [
+    "You put {price} on the table. {who} stares at it, then at you, and the last step can be taken.",
+    "You cover the shortfall, {price}, and the work on {thing} can be finished."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.collect",
+   "options": [
+    "You go door to door with a hat. Coppers and the odd silver pile up until there is enough, and half the town feels {thing} is partly theirs.",
+    "You go round the town, and people give what they can. It comes to just enough, and everyone who gave wants to see it finished."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.wait",
+   "options": [
+    "You tell {who} to stop and save until they have it. They hate it, but they agree.",
+    "{who} lays down the tools until the money comes. It will be a long wait."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.collect.fail",
+   "options": [
+    "You go round the town, but it has been a lean season and the hat comes back light. It isn't enough.",
+    "People are kind, but their purses are thin. You come back to {who} with far less than is needed."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.after.cover",
+   "options": [
+    "{who} says they'll pay you back one day, and means it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.after.collect",
+   "options": [
+    "{who} says people who gave still stop to ask after {thing}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.after.collect.fail",
+   "options": [
+    "{who} says the town couldn't spare it, and they don't blame anyone."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.after.wait",
+   "options": [
+    "{who} says they are still putting coin aside, a little at a time."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v3.a.ask.lead",
+   "options": [
+    "With the purse empty, it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.opt.nurse",
+   "options": [
+    "nurse {who} (choose nurse)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.opt.stand",
+   "options": [
+    "stand in and do the last of it yourself (choose stand)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.opt.delay",
+   "options": [
+    "tell {who} to put it off (choose delay)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.nurse",
+   "options": [
+    "You sit up with {who}, with broth and cold cloths, until the worst has passed. They are weak, but on the mend.",
+    "You look after {who} through a long day and night. By morning they can sit up and ask about {thing}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.stand",
+   "options": [
+    "You take {who}'s place and do the last of the work yourself, checking with them at their bedside as you go.",
+    "While {who} lies abed, you finish what they cannot. They make you tell them every detail."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.delay",
+   "options": [
+    "You tell {who} that {thing} will keep and they must get well first. They argue, then sleep.",
+    "{who} agrees to put it off until they are on their feet. It costs time, but nothing worse."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.after.nurse",
+   "options": [
+    "{who} says they'd not have got up so soon without you."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.after.stand",
+   "options": [
+    "{who} says you did the last of it better than they would have."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.after.delay",
+   "options": [
+    "{who} says putting it off was hard, but they're stronger for the rest."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v4.a.ask.lead",
+   "options": [
+    "With {who} laid up, things look {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.opt.plead",
+   "options": [
+    "plead the case (choose plead)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.opt.fee",
+   "options": [
+    "pay the fee they ask, {price} (choose fee)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.opt.around",
+   "options": [
+    "find a way round them (choose around)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.plead",
+   "options": [
+    "You stand up and speak for {who} and for {thing}. They confer, and in the end they let it go ahead.",
+    "You plead {who}'s case plainly and well. Someone at the back says you are right, and that turns it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.fee",
+   "options": [
+    "You pay the {price} they ask. The seal comes down on the paper, and the way is clear.",
+    "You count out {price}. It seems a lot for a stamp, but the stamp is what was needed."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.around",
+   "options": [
+    "You find an old right nobody remembered, and it lets {who} go on without asking anyone. Not everyone is pleased.",
+    "You and {who} find a way that needs nobody's leave. It is within the rules, just, and it will be remembered."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.plead.fail",
+   "options": [
+    "You make your case, but their minds were made up before you opened your mouth. The answer is still no.",
+    "You plead as well as you can. They hear you out, thank you, and refuse again."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.after.plead",
+   "options": [
+    "{who} says the way you spoke up that day changed their minds."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.after.plead.fail",
+   "options": [
+    "{who} says the refusal still stings, though you did all anyone could."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.after.fee",
+   "options": [
+    "{who} says the fee was steep, but the paper hangs on the wall now."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.after.around",
+   "options": [
+    "{who} says some in town still grumble about how you got round them."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v5.a.ask.lead",
+   "options": [
+    "For now the answer is no, and it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.opt.watch",
+   "options": [
+    "stand watch all night (choose watch)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.opt.lash",
+   "options": [
+    "lash it down and go (choose lash)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.opt.shelter",
+   "options": [
+    "go and shelter (choose shelter)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.watch",
+   "options": [
+    "You stand watch with {who} through the whole wild night, mending each thing the wind tears loose. By dawn you are both grey with tiredness.",
+    "You stay out all night in the storm, holding on where it matters. It is the longest night you can remember."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.lash",
+   "options": [
+    "You lash everything down as tight as rope allows and go in. All night you listen to the wind, and hope.",
+    "You and {who} tie down what you can and leave it to the storm. It is in the weather's hands now."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.shelter",
+   "options": [
+    "You tell {who} nothing is worth a broken neck, and you both go in. The storm does as it pleases.",
+    "You take {who} indoors, and you sit out the storm together by the fire, not talking about it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.after.watch",
+   "options": [
+    "{who} still talks about the night you stood watch together."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.after.lash",
+   "options": [
+    "{who} says they lay awake all that night, listening to the ropes you tied."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.after.shelter",
+   "options": [
+    "{who} says you were right to come in, whatever the storm did."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v6.a.ask.lead",
+   "options": [
+    "With the storm coming on, it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.opt.speak",
+   "options": [
+    "speak up for {who} (choose speak)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.opt.show",
+   "options": [
+    "show them, with your own hands (choose show)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.opt.quiet",
+   "options": [
+    "keep out of it (choose quiet)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.speak",
+   "options": [
+    "You speak up for {who} in the square, and you speak well. Some faces soften, and a few people say they'll give it a chance.",
+    "You tell the doubters what {who} has put into {thing}. It doesn't win them all, but it wins some."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.show",
+   "options": [
+    "You go among the doubters and show them, with your own hands, what {thing} can be. A few come closer, then a few more.",
+    "You don't argue. You show them with your own hands, and that does more than talk could."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.quiet",
+   "options": [
+    "You keep out of it, and leave {who} to win the town round alone. It is their quarrel to settle.",
+    "You stay out of the talk. {who} must make their own case, and they know it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.after.speak",
+   "options": [
+    "{who} says people still mention the day you spoke up."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.after.show",
+   "options": [
+    "{who} says what you showed them did more than any speech."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.after.quiet",
+   "options": [
+    "{who} says they had to win the town round alone, and they don't hold it against you."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v7.a.ask.lead",
+   "options": [
+    "The town is talking against it, and it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.opt.ride",
+   "options": [
+    "go and get it yourself, a long day on the road (choose ride)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.opt.trade",
+   "options": [
+    "trade for it, {price} (choose trade)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.opt.without",
+   "options": [
+    "finish without it (choose without)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.ride",
+   "options": [
+    "You set off before dawn and are back long after dark, saddle sore, with the last piece in your pack.",
+    "It is a long day there and back, but you put the last piece into {who}'s hands before they go to bed."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.trade",
+   "options": [
+    "You pay {price} to a trader who happens to have one, and the last piece arrives next morning.",
+    "You trade for it, {price}, and a carter brings it the same afternoon."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.without",
+   "options": [
+    "You tell {who} to finish without it. They find something that nearly does, and hope it holds.",
+    "{who} makes do with what is to hand. It isn't what was meant, but it may be enough."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.after.ride",
+   "options": [
+    "{who} says they'll not forget you going all that way for them."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.after.trade",
+   "options": [
+    "{who} says the piece you traded for fitted as if made for it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.after.without",
+   "options": [
+    "{who} says they finished without it, and keep an eye on the gap."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v8.a.ask.lead",
+   "options": [
+    "Without that last piece, it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.opt.stay",
+   "options": [
+    "stay with {who} through it (choose stay)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.opt.truth",
+   "options": [
+    "tell {who} a hard truth (choose truth)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.opt.let",
+   "options": [
+    "let {who} give up (choose let)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.stay",
+   "options": [
+    "You don't say much. You stay with {who} through the worst of the evening, and by the end they have decided to go on.",
+    "You sit with {who} while they rage and weep. When they are done, they are still there, and so is {thing}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.truth",
+   "options": [
+    "You tell {who} plainly that giving up now would waste everything already done. It hurts to hear, and it works.",
+    "You tell {who} the hard truth, that nobody else will finish it. They are angry for a minute, then they nod."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.let",
+   "options": [
+    "You tell {who} there's no shame in stopping. They weep a little, with relief.",
+    "You let {who} put it down. It is their choice, and they make it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.truth.fail",
+   "options": [
+    "You tell {who} a hard truth, and they take it badly. They turn away from you and from {thing}.",
+    "You speak plainly, too plainly. {who} says you don't understand, and shuts the door."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.after.stay",
+   "options": [
+    "{who} says they'd have given up that night if you hadn't stayed."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.after.truth",
+   "options": [
+    "{who} says what you told them was hard to hear, and right."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.after.truth.fail",
+   "options": [
+    "{who} is still cool with you after what you said that night."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.after.let",
+   "options": [
+    "{who} says they are at peace with stopping, mostly."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v9.a.ask.lead",
+   "options": [
+    "{who} is close to giving up, and right now it looks {odds}."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.opt.keep",
+   "options": [
+    "tell {who} to keep it (choose keep)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.opt.match",
+   "options": [
+    "help them match the offer, {price} (choose match)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.opt.sell",
+   "options": [
+    "tell {who} to sell (choose sell)"
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.keep",
+   "options": [
+    "You tell {who} that {thing} is theirs and should stay so. They send the buyer away, a little poorer and a lot prouder.",
+    "{who} takes your advice and turns the offer down. The buyer shrugs and says the offer stands, for now."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.match",
+   "options": [
+    "You put up {price}, enough for {who} to match what was offered and keep {thing} in their own hands.",
+    "With your {price} added to what {who} has, they can match the offer themselves. The buyer goes off empty handed."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.sell",
+   "options": [
+    "You tell {who} to take the money. They sign, and for the first time in months they look unworried.",
+    "{who} sells on your word. {thing} will be finished by other hands, and {who} has coin in the purse."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.after.keep",
+   "options": [
+    "{who} says they're glad they kept {thing}, whatever it brings."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.after.match",
+   "options": [
+    "{who} says you helped them keep what was theirs, and they'll not forget it."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.after.sell",
+   "options": [
+    "{who} says selling was the right choice, though they still watch {thing} from across the street."
+   ]
+  },
+  {
+   "id": "deck.arc.crisis.v10.a.ask.lead",
+   "options": [
+    "With the offer on the table, it looks {odds}."
+   ]
+  }
+ ]
+}
