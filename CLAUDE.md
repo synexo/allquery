@@ -2063,6 +2063,10 @@ Read it all before changing anything. When you learn something the next session 
 - **Grudges** (`GRUDGE_V`, `GRUDGE` in engine/rumours.ts, fun recovery): in `standingWith`, what a faction holds against one
   kind of deed (by `act`) pulls its view down at most `GRUDGE`; what it values is not capped. A new deed that players do
   often should be weighed with this in mind: a realm's dislike of it must never lock a destiny shut.
+- **Wordings** (`WORDS_V`, `wordings` and `wordingOf` in systems/cast.ts, packs/text/words-v51.json): a line said again and
+  again has more ways to say it in `<id>.more`, one drawn each telling (the `words` stream, by the line and the turn) in
+  cast.ts, holding.ts and scenes.ts (`said`). A `.more` wording keeps exactly the blanks of the line's first (the test
+  checks), and a line that comes up often in a long run should get one.
 - **Power at home** (`HOME_COURT_V`, `homeRealm` in systems/destiny.ts): with a home country, the first rank is sought in the
   realm it lies in, never at a court far off on an errand. A married player seeks it first in a realm of the home
   country whose throne is chosen, not passed by birth, so the road can still lead to ruling.
@@ -2431,7 +2435,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
 | Round 36's slips: the first blow weighed, no strike into a big move badly hurt, heading back up (version 51) | `tests/round36.test.ts` | you change how a fight's odds or its answers are worked out, or what is offered below ground |
-| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten, twelve kinds of tie, forty cases to judge, traps ten times over, creatures in cousins (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
+| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten, twelve kinds of tie, forty cases to judge, traps ten times over, creatures in cousins, more wordings for the lines said most (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

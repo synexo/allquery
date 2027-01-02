@@ -26,7 +26,7 @@ import { like, opinion } from '../engine/opinion.js';
 import { journalAdd } from '../engine/life.js';
 import { personNow } from '../engine/generations.js';
 import { circuitDrawn, type Circuit } from './circuit.js';
-import { castTown } from './cast.js';
+import { castTown, wordings, wordingOf, WORDS_V } from './cast.js';
 import { nearestHouse } from './homes.js';
 import { effHooks, placeScenes } from './scenes.js';
 import { dayHooks, dayOn, type Plan } from './day.js';
@@ -51,7 +51,11 @@ const on = (c: GameContext) => c.version >= HOLDING_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
 const P = (c: GameContext) => c.player as { holding?: Holding; household?: { spouse?: { actor: string; at: string; name: string }; children?: unknown[] } };
 const raw = (c: GameContext, id: string) => c.registry.get<{ id: string; options: string[] }>('phrases', id)?.options;
-const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => { const o = raw(c, id); return o ? cap(fill(o[n % o.length]!, f)) : ''; };
+const phrase = (c: GameContext, id: string, f: Record<string, string> = {}, n = 0) => {
+  // (the content round, step 9: a line with more ways to say it is said a fresh way each time)
+  if (c.version >= WORDS_V && n === 0 && raw(c, id + '.more')) { const w = wordings(c, id)!; return cap(fill(w[wordingOf(c, id, w.length)]!, f)); }
+  const o = raw(c, id); return o ? cap(fill(o[n % o.length]!, f)) : '';
+};
 const first = (s: string) => s.split(/[ ,]/)[0]!;
 const actorAt = (c: GameContext, id: string) => {
   const at = id.slice('actor@'.length).split(',').map(Number) as [number, number, number];

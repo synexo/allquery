@@ -215,3 +215,6 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
   (`fillTold` in engine/text.ts: "the bounds come on", "on your word. The feast leaps ahead"); a realm's trouble says
   "one more day", not "1 more days"; the automatic checks count press on and a step on the diagonal as a move, so press
   on going back and forth between two rooms is found.
+- The content round, step 9: more ways to say the 73 lines a long game says most (someone coming to find you, someone
+  on their way, the offer to wait in town, a visitor's opening, how a neighbour's plan looks, the holding, and the
+  townsfolk's news of their plans): 250 new wordings, one drawn each telling (`WORDS_V`, `wordings` in systems/cast.ts).

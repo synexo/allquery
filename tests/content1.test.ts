@@ -4,7 +4,8 @@
  * traveller when one comes, so the two take turns. Step 2: expeditions go first to a town of a genre not yet met.
  * Step 3: a want's turning point and crisis are drawn from ten each, with setups and endings for every kind of want.
  * Step 4: twelve kinds of tie between the cast, each with ten scenes. Step 5: forty cases to judge. Step 6: traps ten
- * times over, as thick as before. Step 7: creatures in cousins, as many as before, of the same strength.
+ * times over, as thick as before. Step 7: creatures in cousins, as many as before, of the same strength. Step 8: more ways
+ * to say the lines said most often.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
@@ -23,6 +24,7 @@ import { HELD_WAY_V, TRIP_LOOP_V } from '../engine/next.js';
 import { OWN_WORDS_V } from '../engine/curator.js';
 import { trapAt, TRAPS_V } from '../systems/society.js';
 import { KIN_V } from '../engine/creatures.js';
+import { wordings, WORDS_V } from '../systems/cast.js';
 import type { CreatureDef } from '../engine/types.js';
 import { border, charterAt, WAVED_V } from '../systems/finance.js';
 import { bountyWorth, MEND_V } from '../systems/quests.js';
@@ -278,5 +280,28 @@ describe('content round, step 7: creatures in cousins', () => {
     expect(cousins / lairs).toBeGreaterThan(0.2);
     expect(cousins / lairs).toBeLessThan(0.8);
     expect(kinds.size).toBeGreaterThan(15);
+  });
+});
+
+describe('content round, step 9: more ways to say the lines said most often', () => {
+  const R = coreRegistry(), all = R.all('phrases') as unknown as { id: string; options: string[]; since: number }[];
+  const holes = (t: string) => [...t.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+  it('each line said most often has more wordings, with the same blanks to fill', () => {
+    expect(WORDS_V).toBe(51);
+    for (const id of ['visit.setout.near', 'visit.coming', 'visit.wait', 'deck.visit.lead', 'arc.odds.even', 'cast.want.roof.0', 'holding.family.kids']) {
+      const more = all.find((p) => p.id === id + '.more');
+      expect(more, id).toBeDefined();
+      expect(more!.options.length, id).toBeGreaterThanOrEqual(3);
+    }
+    for (const m of all.filter((p) => p.id.endsWith('.more') && p.since === 51 && all.some((b) => b.id === p.id.slice(0, -5)))) {
+      const base = all.find((b) => b.id === m.id.slice(0, -5))!;
+      for (const o of m.options) expect(holes(o), m.id + ': ' + o).toBe(holes(base.options[0]!));
+    }
+  });
+
+  it('from v51 the wordings of a line are its own and its more', () => {
+    const { game } = newGame('words-51');
+    const c = ctxOf(game);
+    expect(wordings(c, 'visit.coming')!.length).toBe(all.find((p) => p.id === 'visit.coming')!.options.length + all.find((p) => p.id === 'visit.coming.more')!.options.length);
   });
 });
