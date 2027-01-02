@@ -29,13 +29,13 @@ import { priceHooks } from '../engine/economy.js';
 export const CAST_V = 51;
 /** World days a want takes to move on a stage, at most; its last stage is done. */
 export const WANT_DAYS = 1, STAGES = 3;
-const KINDS = ['mill', 'roof', 'boat', 'orchard', 'school', 'debt', 'shop', 'match',
+export const KINDS = ['mill', 'roof', 'boat', 'orchard', 'school', 'debt', 'shop', 'match',
   // toward a 10 over 5,000 turns, item 4: six more, so a town's scenes move on (packs/text/wants-v51.json)
   'well', 'forge', 'feast', 'herd', 'healer', 'bounds'];
 
 /** The core loop, item 2: each round of someone's wants is an arc, with the player's part in it (helps `h`, the turning
  *  point's and the crisis's pull `m`), how it ended (`o`) and whether its ending was applied to the town (`applied`). */
-interface Arc { h?: number; m?: number; o?: 'won' | 'lost'; applied?: boolean; you?: boolean }
+interface Arc { h?: number; m?: number; o?: 'won' | 'lost'; applied?: boolean; you?: boolean; cv?: string }
 interface CastState { arcs?: Record<string, Record<number, Arc>>; start?: number; heard?: Record<string, number>; helped?: Record<string, [string, number][]>; helps?: Record<string, number>; jobs?: string[]; town?: string; news?: number; newsAt?: number }
 const on = (c: GameContext) => c.version >= CAST_V && !timelessTurn();
 const today = (c: GameContext) => Math.floor(worldDay(c.clock.now()));
@@ -129,6 +129,26 @@ export function arcChance(c: GameContext, id: string, r = wantRound(c, id)): num
   return Math.max(ARC_MIN, Math.min(ARC_MAX, p));
 }
 /** How someone's want (round r) ended, once its last stage is reached (kept once known, so it never changes). */
+/** The content round, step 3 (Joseph: storylines about ten times over): which turning point (stage 1) or crisis (stage 2) a
+ * want meets: '' for the first of each, else '.v2' to '.v10', drawn on the `arc` stream by the person, the round and the
+ * stage, and only among those written for its kind. A variant that brings in a neighbour (`OTHER_VARIANTS`) needs one. */
+export const ARC_MORE_V = 51, ARC_VARIANTS = 10;
+const OTHER_VARIANTS = new Set(['arc.turn.v2', 'arc.turn.v8', 'arc.crisis.v2']);
+export function arcVariant(c: GameContext, id: string, r: number, stage: number, other = true): string {
+  if (c.version < ARC_MORE_V || (stage !== 1 && stage !== 2)) return '';
+  const base = stage === 1 ? 'arc.turn' : 'arc.crisis', kind = wantKind(c, id, r);
+  const n = 1 + Math.floor(draw(c.world.S, 'arc', c.player.id, id + ':' + r + ':variant:' + stage) * ARC_VARIANTS);
+  if (n === 1) return '';
+  const v = '.v' + n;
+  if ((OTHER_VARIANTS.has(base + v) && !other) || !c.registry.get('phrases', base + v + '.' + kind)) return '';
+  return v;
+}
+/** The crisis a want met, noted when its scene begins, so its ending can echo it. */
+export function noteCrisis(c: GameContext, id: string, r: number, v: string): void {
+  if (!v) return;
+  const A = (((st(c).arcs ??= {})[id] ??= {})[r] ??= {});
+  A.cv = v;
+}
 export function arcResult(c: GameContext, id: string, r: number): 'won' | 'lost' | undefined {
   if (c.version < ARC_V || wantProgress(c, id) < r * (STAGES + 1) + STAGES) return undefined;
   const A = st(c).arcs?.[id]?.[r];
@@ -181,7 +201,10 @@ function newsOf(c: GameContext, C: Circuit, id: string): string | null {
   // (the core loop, item 2: a want's ending can fail, and the next one is told as following from how the last ended)
   if (c.version >= ARC_V) {
     const r = wantRound(c, id), o = n === STAGES ? arcResult(c, id, r) : undefined, f = { who, thing: arcThing(c, kind) };
-    if (o) return phrase(c, o === 'won' ? 'cast.want.' + kind + '.3' : 'cast.arc.lost.' + kind, f) + (arcYours(c, id, r) ? ' ' + phrase(c, 'cast.arc.you.' + o, f) : by ? ' ' + by : '');
+    // (the content round, step 3: an ending that echoes the crisis it came through, where one is written)
+    const cv = o && c.version >= ARC_MORE_V ? st(c).arcs?.[id]?.[r]?.cv : undefined;
+    const endId = cv ? 'arc.end.' + o + cv + '.' + kind : '';
+    if (o) return phrase(c, endId && c.registry.get('phrases', endId) ? endId : o === 'won' ? 'cast.want.' + kind + '.3' : 'cast.arc.lost.' + kind, f) + (arcYours(c, id, r) ? ' ' + phrase(c, 'cast.arc.you.' + o, f) : by ? ' ' + by : '');
     const last = r > 0 && n === 0 ? arcResult(c, id, r - 1) : undefined;
     const lead = last ? phrase(c, 'cast.arc.after.' + last, { who, last: arcThing(c, wantKind(c, id, r - 1)) }) + ' ' : '';
     const line = phrase(c, 'cast.want.' + kind + '.' + n, { who });

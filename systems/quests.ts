@@ -1962,6 +1962,8 @@ nextHooks.push((c) => {
 /** Version 49 (#300): below ground with a job only left to be handed over or told at home, the way up is the offer, before
  * any stroll (round 28 went deeper with a pre-war chip in hand, and its hints swung between down and up). */
 export const UP_HOME_V = 49;
+/** The content round (generator v51): a job once found out of reach counts as a reason to stay below once it is no longer set aside. */
+export const DUE_HOME_V = 51;
 /** Check 51f: the way up and home waits while another job below in this region is gone down for. */
 export const BOTH_BELOW_V = 51;
 /** Version 50 (#354): a step along the level toward the way up says so. */
@@ -1976,7 +1978,9 @@ nextHooks.unshift((c) => {
   // level leading up and home with Sawfa's thing)
   if (c.version >= BOTH_BELOW_V && (q.until === undefined || q.until - c.clock.now() > realMsFor(1440))) {
     const [x, y] = c.pos(), reg = c.world.regionCoords(x, y).join(',');
-    if (mine(c).some((r) => r !== q && r.state === 'open' && !backHome(c, r) && !r.stuck && r.target && xyz(r.target)[2] < 0
+    // (the content round: a job once found out of reach, no longer set aside, is gone down for again, so it counts: the stair
+    // was gone down and up six times running, the surface leading down to it and the level leading up past it)
+    if (mine(c).some((r) => r !== q && r.state === 'open' && !backHome(c, r) && !(r.stuck && c.version < DUE_HOME_V) && r.target && xyz(r.target)[2] < 0
       && c.world.regionCoords(xyz(r.target)[0], xyz(r.target)[1]).join(',') === reg && !parked(c, r.target))) return null;
   }
   // version 50 (#354): a step along the level says it is the way to the way up, not just "up"

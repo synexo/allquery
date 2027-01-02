@@ -181,6 +181,63 @@ export const DECKS: Deck[] = [
   { id: 'arc.crisis', role: 'door', who: 'cast', beats: { a: [
     { w: 'stay', eff: { turns: 3, tire: 12, arc: 0.2, like: 3, practise: ['craft', 1] } }, { w: 'lend', eff: { coin: -12, arc: 0.12, like: 2 } },
     { w: 'leave', eff: { arc: -0.05, like: -1, tire: -6 } }] } },
+  // the content round, step 3 (Joseph: storylines about ten times over): nine more turning points and nine more crises, each
+  // with answers of its own; a want draws one of each by its round (systems/cast.ts `arcVariant`), and every kind of want has
+  // its own setup and endings for each (packs/text/arcs2-v51.json)
+  { id: 'arc.turn.v2', role: 'door', who: 'cast', beats: { a: [
+    { w: 'back', eff: { like: 2, other: -1, arc: 0.1 } }, { w: 'side', eff: { like: -1, other: 2, arc: 0.1 } },
+    { w: 'broker', chance: 0.6, eff: { turns: 1, arc: 0.2, like: 2, other: 2 }, fail: { turns: 1, like: -1, other: -1 } }] } },
+  { id: 'arc.turn.v3', role: 'door', who: 'cast', beats: { a: [
+    { w: 'work', eff: { turns: 2, tire: 10, arc: 0.15, like: 2, practise: ['craft', 1] } }, { w: 'hire', eff: { coin: -12, arc: 0.12, like: 1 } },
+    { w: 'rally', chance: 0.6, eff: { turns: 1, arc: 0.2, like: 2 }, fail: { turns: 1, like: -1 } }] } },
+  { id: 'arc.turn.v4', role: 'door', who: 'cast', beats: { a: [
+    { w: 'take', eff: { arc: 0.15, rival: 1, like: -1 } }, { w: 'refuse', eff: { arc: -0.05, like: 1 } },
+    { w: 'cover', eff: { coin: -12, arc: 0.1, like: 3 } }] } },
+  { id: 'arc.turn.v5', role: 'door', who: 'cast', beats: { a: [
+    { w: 'bend', eff: { arc: 0.15, like: -1 } }, { w: 'keep', eff: { arc: -0.05, like: 2 } },
+    { w: 'ask', eff: { turns: 1, arc: 0.05, like: 1 } }] } },
+  { id: 'arc.turn.v6', role: 'door', who: 'cast', beats: { a: [
+    { w: 'search', chance: 0.6, eff: { turns: 2, tire: 8, arc: 0.15, like: 2 }, fail: { turns: 2, tire: 8 } },
+    { w: 'replace', eff: { coin: -12, arc: 0.1, like: 1 } }, { w: 'without', eff: { arc: -0.1, want: 1 } }] } },
+  { id: 'arc.turn.v7', role: 'door', who: 'cast', beats: { a: [
+    { w: 'cheer', eff: { like: 3, arc: 0.1 } }, { w: 'spell', eff: { turns: 3, tire: 12, arc: 0.2, like: 2, practise: ['craft', 1] } },
+    { w: 'rest', eff: { arc: -0.05, like: 1 } }] } },
+  { id: 'arc.turn.v8', role: 'door', who: 'cast', beats: { a: [
+    { w: 'try', chance: 0.5, eff: { arc: 0.25, like: 2 }, fail: { arc: -0.1, like: -1 } }, { w: 'old', eff: { arc: 0.05, like: 1 } },
+    { w: 'fetch', eff: { turns: 1, arc: 0.1, like: 1, other: 2 } }] } },
+  { id: 'arc.turn.v9', role: 'door', who: 'cast', beats: { a: [
+    { w: 'cover', eff: { turns: 2, tire: 10, arc: 0.15, like: 2 } }, { w: 'rush', eff: { want: 1, arc: -0.1 } },
+    { w: 'wait', eff: { arc: 0.05 } }] } },
+  { id: 'arc.turn.v10', role: 'door', who: 'cast', beats: { a: [
+    { w: 'answer', eff: { rival: -1, arc: 0.05, like: 2 } }, { w: 'ignore', eff: { arc: 0.02 } },
+    { w: 'prove', eff: { turns: 2, tire: 8, practise: ['trade', 1], arc: 0.15, like: 1 } }] } },
+  { id: 'arc.crisis.v2', role: 'door', who: 'cast', beats: { a: [
+    { w: 'rush', eff: { turns: 2, tire: 14, arc: 0.2, like: 3, deed: 'kindness' } }, { w: 'help', eff: { turns: 1, arc: 0.12, like: 1, other: 2 } },
+    { w: 'salvage', eff: { arc: 0.05, like: 1 } }] } },
+  { id: 'arc.crisis.v3', role: 'door', who: 'cast', beats: { a: [
+    { w: 'cover', eff: { coin: -12, arc: 0.2, like: 2 } }, { w: 'collect', chance: 0.6, eff: { turns: 2, arc: 0.15, like: 2 }, fail: { turns: 2, like: -1 } },
+    { w: 'wait', eff: { arc: -0.1 } }] } },
+  { id: 'arc.crisis.v4', role: 'door', who: 'cast', beats: { a: [
+    { w: 'nurse', eff: { turns: 3, tire: 10, like: 4, arc: 0.1 } }, { w: 'stand', eff: { turns: 3, tire: 14, arc: 0.2, practise: ['craft', 1] } },
+    { w: 'delay', eff: { arc: -0.05, like: 1 } }] } },
+  { id: 'arc.crisis.v5', role: 'door', who: 'cast', beats: { a: [
+    { w: 'plead', chance: 0.5, eff: { turns: 1, arc: 0.2, like: 2 }, fail: { turns: 1, like: -1 } }, { w: 'fee', eff: { coin: -12, arc: 0.15 } },
+    { w: 'around', eff: { arc: 0.05, like: -1 } }] } },
+  { id: 'arc.crisis.v6', role: 'door', who: 'cast', beats: { a: [
+    { w: 'watch', eff: { turns: 3, tire: 14, arc: 0.2, like: 3 } }, { w: 'lash', eff: { turns: 1, arc: 0.08 } },
+    { w: 'shelter', eff: { arc: -0.1, tire: -6 } }] } },
+  { id: 'arc.crisis.v7', role: 'door', who: 'cast', beats: { a: [
+    { w: 'speak', eff: { like: 2, arc: 0.15 } }, { w: 'show', eff: { turns: 2, tire: 8, arc: 0.15, practise: ['craft', 1] } },
+    { w: 'quiet', eff: { arc: -0.05 } }] } },
+  { id: 'arc.crisis.v8', role: 'door', who: 'cast', beats: { a: [
+    { w: 'ride', eff: { turns: 4, tire: 16, arc: 0.25, like: 3 } }, { w: 'trade', eff: { coin: -12, arc: 0.15 } },
+    { w: 'without', eff: { arc: -0.1 } }] } },
+  { id: 'arc.crisis.v9', role: 'door', who: 'cast', beats: { a: [
+    { w: 'stay', eff: { turns: 2, like: 3, arc: 0.15 } }, { w: 'truth', chance: 0.5, eff: { arc: 0.25, like: 1 }, fail: { arc: -0.05, like: -2 } },
+    { w: 'let', eff: { arc: -0.2, like: 1 } }] } },
+  { id: 'arc.crisis.v10', role: 'door', who: 'cast', beats: { a: [
+    { w: 'keep', eff: { arc: 0.1, like: 1 } }, { w: 'match', eff: { coin: -12, arc: 0.2, like: 3 } },
+    { w: 'sell', eff: { arc: -0.2, like: 1 } }] } },
   // the core loop, item 3: a holding's problems, each a scene at the holding with the hand, the one married or a neighbour
   // (systems/holding.ts: `hold` says what the answer does to the holding; left unanswered, each costs it for a while)
   { id: 'holding.leak', role: 'holding', who: 'cast', beats: { a: [

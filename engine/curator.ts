@@ -279,7 +279,8 @@ export function pressOn(c: GameContext): void {
   if (!main || !m || !parsesNow(c, 'press on') || failed(c, 'press on') && !(c.version >= DELVE_STEP_V && c.pos()[2] < 0)) return;
   // (the step itself and where it leads, kept for the tap: the turn that offered it can't be worked out again exactly)
   // (below ground, a step offered toward the way out keeps to it: the delve then goes up, not on to the next thing)
-  const up = c.pos()[2] < 0 && typeof main.s === 'string' && /toward the way (?:out|up)|back toward daylight|the way up/.test(main.s);
+  // (only the offer's own words count: "Or you could: head back (the way up and out)" beside it sent a delve up the stairs)
+  const up = c.pos()[2] < 0 && typeof main.s === 'string' && /toward the way (?:out|up)|back toward daylight|the way up/.test(c.version >= OWN_WORDS_V ? main.s.replace(/\s*(?:Or you could|Other ways on):[^]*$/, '') : main.s);
   (c.player as { onward?: Onward }).onward = { dir: m[1]!, from: c.key(), turn: c.player.turn ?? 0, ...(at ? { at } : {}), ...(up ? { up } : {}), ...(led ? { led } : {}) };
   main.opts = ['press on', ...main.opts!.slice(1).filter((o) => o !== 'press on')];
   if (typeof main.s === 'string') {
@@ -288,6 +289,8 @@ export function pressOn(c: GameContext): void {
   }
 }
 
+/** The content round (generator v51): whether a step leads out is read from the offer's own words, not its alternatives. */
+export const OWN_WORDS_V = 51;
 /** The step pressing on was offered with (systems/onward.ts). */
 export interface Onward { dir: string; from: string; turn: number; at?: [number, number]; up?: boolean; led?: boolean }
 /** A line with alternatives added: into its own "Or you could" when it has one, else as a sentence of their own. */

@@ -173,3 +173,11 @@ Closes #117, #174, #240, #297, #299, #301, #304, #308, #341, #352, #394, #355, #
 - Content and travel round, step 2: expeditions come every three days and go first to a town of a genre not yet met, up
   to 72 rooms out, and the home country grows first toward a town of a genre it lacks. A 5,000-turn lineage run stood in
   towns of 13 genres (8 before) and walked 57 regions (42), with no deaths.
+- Content and travel round, step 3: a want's turning point and its crisis are each drawn from ten (nine new of each, with
+  their own answers), with setups for all fourteen kinds of want and endings that echo the crisis: 689 new lines.
+- With a home country, the power road's first rank is sought in the realm the home country lies in, not at a court far
+  off on an errand (a 5,000-turn run took ranks in a far realm and made no step toward ruling for about 2,950 turns).
+- Below ground the way to the stairs keeps out of rooms you would be turned from (a 5,000-turn run pressed on between two
+  rooms of a sea cave for 410 turns); four journeys between the same two places in turn are set aside for the day; a
+  visitor's turning point names the neighbour it brings in; press on no longer climbs out when only an alternative beside
+  it said "the way up".

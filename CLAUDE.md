@@ -2035,6 +2035,17 @@ Read it all before changing anything. When you learn something the next session 
   `WIDE_DAYS` days and go first to a town of a genre not yet met (`player.genresMet`, the genres of towns stood in), up to
   `WIDE_FAR` rooms out; the home country grows first toward a town of a genre it lacks. Genres cover large areas, so
   travel that stays near home meets few of them, and new-genre content is seen only where its genre is.
+- **Storylines** (`ARC_MORE_V`, `arcVariant` and `noteCrisis` in systems/cast.ts, decks `arc.turn.v2` to `.v10` and
+  `arc.crisis.v2` to `.v10` in systems/decks.ts, packs/text/arcs2-v51.json): a want's turning point and crisis are each drawn
+  from ten, on the `arc` stream by the person, round and stage; a variant's setup is `<deck>.<kind>`, its ask is built from
+  its clauses (crises with an `.a.ask.lead`), and a crisis's ending echoes it (`arc.end.<won|lost>.vN.<kind>`). A new variant
+  needs a setup for every kind and both endings; a new kind of want needs one for every variant (tests/content1.test.ts).
+- **Power at home** (`HOME_COURT_V`, `homeRealm` in systems/destiny.ts): with a home country, the first rank is sought in the
+  realm it lies in, never at a court far off on an errand.
+- **Its checks** (`HELD_WAY_V`, `TRIP_LOOP_V` in engine/next.ts, `OWN_WORDS_V` in engine/curator.ts): the way to stairs keeps out
+  of unsafe rooms; four journeys between two places in turn within `TRIP_LOOP_TURNS` set both aside for the day; whether a
+  pressed-on step leads out is read from the offer's own words, never from its "Or you could" alternatives; a job once found
+  out of reach (`stuck`) and no longer parked holds the way up and home below as any job below does (`DUE_HOME_V`, quests.ts).
 
 ## Adventurers and watch mode (no new generator version)
 
@@ -2390,7 +2401,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
 | Round 36's slips: the first blow weighed, no strike into a big move badly hurt, heading back up (version 51) | `tests/round36.test.ts` | you change how a fight's odds or its answers are worked out, or what is offered below ground |
-| The content and travel round: travellers met on the road, expeditions to new genres (version 51) | `tests/content1.test.ts` | you change who stops a trip, or where expeditions and the home country reach |
+| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |
