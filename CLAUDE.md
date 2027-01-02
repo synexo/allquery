@@ -2046,11 +2046,20 @@ Read it all before changing anything. When you learn something the next session 
   `other` and a third of one of five ways (`TIE_WAYS`). A new kind needs `cast.<k>.a/.b`, ten scenes and a done line for
   every answer word (tests/content1.test.ts).
 - **Judging** (`CASES_V`, `CASES_51` in systems/destiny.ts, packs/text/judge2-v51.json): forty cases, drawn on `quarrel51`,
+  each with a verdict of its own for either side (`judge.case.<n>.for.a` and `.b`); a new case needs all three lines.
 - **Traps** (`TRAPS_V`, `trapOf` in systems/society.ts, packs/traps/v51.json): in regions at v51 a trap's presence is drawn once
   (`trap51`), at the chance that one of the older traps that fit would be, so traps lie as thick as before; which one is
   drawn apart among every trap that fits, weighed by `chance`. `genres: ["any"]` fits every genre. A new trap adds
   variety, never density.
-  each with a verdict of its own for either side (`judge.case.<n>.for.a` and `.b`); a new case needs all three lines.
+- **Second check** (`WAVED_V` in systems/finance.ts, `MEND_V` in systems/quests.ts, `ROUND_HALT_V` in systems/transport.ts): an
+  empty purse at a toll is waved through with no deed; a court short only of standing says what would mend it (a bounty,
+  where `bountyWorth` is above 0) and the power road offers it; a journey whose first step has something in it is offered
+  when there is a way round (a halt hook may look with `routeStep` only if it puts the player's routes back).
+- **Creatures in cousins** (`KIN_V`, `kinOf` in engine/creatures.ts, packs/creatures/v51.json, packs/parts/v51-creatures.json):
+  a creature with `like` is never drawn by its own chance; in places drawn at v51 a lair of its like is, one time in as many
+  cousins as fit the room and the like, one of them (the `kin:<like>` stream). A cousin copies its like's numbers (danger,
+  hp, attack, defence, behaviour, range, group, resist, boss, z), so the world is as dangerous as before. A new creature
+  that should add variety, not numbers, is a cousin; give it a part of its own.
 - **Power at home** (`HOME_COURT_V`, `homeRealm` in systems/destiny.ts): with a home country, the first rank is sought in the
   realm it lies in, never at a court far off on an errand.
 - **Its checks** (`HELD_WAY_V`, `TRIP_LOOP_V` in engine/next.ts, `OWN_WORDS_V` in engine/curator.ts): the way to stairs keeps out
@@ -2412,7 +2421,7 @@ Everything runs with `npm test` (vitest) locally and in CI on Windows and Linux.
 | A day with a shape and a novelty budget: the morning's choices, the day's way, visitors held, the evening (version 51) | `tests/day51.test.ts` | you add a kind of plan, or change what a morning offers or how its choices are ordered |
 | Storylines that can fail, a holding that grows and pays, one tap between home towns, expeditions (version 51) | `tests/core51.test.ts` | you change a want's stages, a holding, the road between home towns, or add a placed scene |
 | Round 36's slips: the first blow weighed, no strike into a big move badly hurt, heading back up (version 51) | `tests/round36.test.ts` | you change how a fight's odds or its answers are worked out, or what is offered below ground |
-| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten, twelve kinds of tie, forty cases to judge, traps ten times over (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
+| The content and travel round: travellers met on the road, expeditions to new genres, storylines drawn from ten, twelve kinds of tie, forty cases to judge, traps ten times over, creatures in cousins (version 51) | `tests/content1.test.ts` | you change who stops a trip, where expeditions and the home country reach, or add a want kind or a storyline variant |
 | Playtest runs | `tests/playtest.test.ts` | you change how playtest runs are chosen or recorded |
 | Automatic checks over playtest runs | `tests/runcheck.test.ts` | you add a check or change the transcript format |
 | Sample review: the checks' helpers | `tests/review.test.ts` | you add or change a check in `tools/review.ts`, or one cried wolf |

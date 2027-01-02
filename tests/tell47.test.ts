@@ -18,7 +18,8 @@ function inFight(seed: string) {
   for (let d = 1; d < 60; d++) for (let dx = -d; dx <= d; dx++) for (const dy of [-d, d]) {
     const x = sx + dx, y = sy + dy;
     const k = c.creatures.creaturesAt(x, y, 0, c.clock.now()).find((o) => o.def.behaviour === 'predator');
-    if (!k) continue;
+    // (version 51: not on ground that hurts, whose way out rightly comes before any answer to a move)
+    if (!k || c.calendar.hazardAt(x, y, 0)) continue;
     game.player.pos = [x, y, 0]; game.player.seen[x + ',' + y + ',0'] = 1;
     c.record({ op: 'set', id: k.id, prop: 'angry', value: c.player.id });
     const b = ensureLife(c); b.hp = limits(c).hp; b.hunger = 0; b.thirst = 0; b.fatigue = 0;

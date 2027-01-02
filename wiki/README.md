@@ -2,7 +2,7 @@
 
 # Allquery content wiki
 
-Everything the game is made of: 7308 entries in 113 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
+Everything the game is made of: 7422 entries in 113 kinds, made from the packs (`packs/`) and their schemas. A page for each kind lists every entry with all its fields, links to the entries it names, and the entries that name it.
 
 This wiki is written by `npm run wiki` and checked by the tests, so it always matches the code. Never edit it by hand: change a pack, then run the command.
 
@@ -57,7 +57,7 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Creatures](creatures.md) | 47 | Creatures: things with needs (food, safety) and a behaviour. |
+| [Creatures](creatures.md) | 104 | Creatures: things with needs (food, safety) and a behaviour. |
 | [Natures of tamed and bred creatures (version 6)](natures.md) | 3 | Traits of tamed and bred creatures (version 6); read by systems/bonds.ts. |
 | [Food web](foodweb.md) | 11 | Who eats whom (version 5): a predator and its prey, by creature id or by a creature tag (tag:animal). |
 | [Biomes](biomes.md) | 26 | The terrain kinds of the first wilderness. |
@@ -163,5 +163,5 @@ What it leaves out on purpose: the secret layer (where caches, traps and lost ar
 
 | Kind | Entries | First pack says |
 | --- | --- | --- |
-| [Art parts](parts.md) | 412 | Part kits for procedural art (stage 4). |
+| [Art parts](parts.md) | 469 | Part kits for procedural art (stage 4). |
 | [Art palettes](palettes.md) | 114 | Palettes for procedural art (stage 4): a wash and accent per genre, a light-middle-dark ramp per material, a colour per biome for maps, how each weather is drawn, skin, hair and cloak tones for people |

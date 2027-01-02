@@ -4,7 +4,7 @@
  * traveller when one comes, so the two take turns. Step 2: expeditions go first to a town of a genre not yet met.
  * Step 3: a want's turning point and crisis are drawn from ten each, with setups and endings for every kind of want.
  * Step 4: twelve kinds of tie between the cast, each with ten scenes. Step 5: forty cases to judge. Step 6: traps ten
- * times over, as thick as before.
+ * times over, as thick as before. Step 7: creatures in cousins, as many as before, of the same strength.
  */
 import { describe, expect, it } from 'vitest';
 import { newGame, play } from './lib/helpers.js';
@@ -22,6 +22,8 @@ import { CASES_51, CASES_V, HOME_COURT_V } from '../systems/destiny.js';
 import { HELD_WAY_V, TRIP_LOOP_V } from '../engine/next.js';
 import { OWN_WORDS_V } from '../engine/curator.js';
 import { trapAt, TRAPS_V } from '../systems/society.js';
+import { KIN_V } from '../engine/creatures.js';
+import type { CreatureDef } from '../engine/types.js';
 import { border, charterAt, WAVED_V } from '../systems/finance.js';
 import { bountyWorth, MEND_V } from '../systems/quests.js';
 import { pay, playerAccount } from '../engine/economy.js';
@@ -233,5 +235,48 @@ describe('content round, the second check', () => {
     expect(bountyWorth(c, gov({ lawfulness: 3, honesty: 1, generosity: -1 }))).toBeGreaterThan(0);
     expect(bountyWorth(c, gov({ loyalty: 2, greed: 1, lawfulness: -1 }))).toBeLessThan(0);
     for (const id of ['toll.waved', 'court.standing.mend', 'court.mend']) expect(!!coreRegistry().get('phrases', id), id).toBe(true);
+  });
+});
+
+describe('content round, step 7: creatures in cousins', () => {
+  const R = coreRegistry(), all = R.all('creatures') as unknown as (CreatureDef & { since: number })[];
+  it('fifty-seven cousins, each fighting exactly as the creature it is like', () => {
+    expect(KIN_V).toBe(51);
+    const kin = all.filter((K) => K.like);
+    expect(kin.length).toBe(57);
+    for (const K of kin) {
+      const L = all.find((C) => C.id === K.like)!;
+      expect(L, K.id).toBeDefined();
+      expect(L.like, K.id).toBeUndefined();
+      for (const f of ['danger', 'hp', 'attack', 'defence', 'behaviour', 'range', 'boss', 'z'] as const) expect(K[f], K.id + ' ' + f).toEqual(L[f]);
+      expect(K.genres).toEqual(L.genres);
+      for (const b of K.biomes) expect(L.biomes, K.id).toContain(b);
+    }
+    // the beasts every world shares have two cousins each, each genre's own one each
+    for (const C of all.filter((x) => !x.like)) expect(kin.filter((K) => K.like === C.id).length, C.id).toBe(C.genres ? 1 : 2);
+  });
+
+  it('lairs stand where they stood, and many are a cousin', () => {
+    let lairs = 0, cousins = 0;
+    const kinds = new Set<string>();
+    for (const seed of ['kin51-a', 'kin51-b', 'kin51-c']) {
+      const { game } = newGame(seed);
+      game.command('look');
+      const c = ctxOf(game), [x, y] = c.pos();
+      for (let dx = -20; dx <= 20; dx++) for (let dy = -20; dy <= 20; dy++) for (const z of [0, -1]) {
+        for (const l of c.creatures.lairsAt(x + dx, y + dy, z)) {
+          lairs++; kinds.add(l.def.id);
+          if (!l.def.like) continue;
+          cousins++;
+          const rm = c.world.room(x + dx, y + dy, z), L = all.find((C) => C.id === l.def.like)!;
+          expect(L.biomes).toContain(rm.biome);
+          expect(l.id).toBe('cr@' + rm.key + ':' + l.def.id);
+        }
+      }
+    }
+    expect(lairs).toBeGreaterThan(100);
+    expect(cousins / lairs).toBeGreaterThan(0.2);
+    expect(cousins / lairs).toBeLessThan(0.8);
+    expect(kinds.size).toBeGreaterThan(15);
   });
 });

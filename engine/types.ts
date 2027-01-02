@@ -305,6 +305,9 @@ export interface CreatureDef extends Entry {
   /** Danger band 0 (harmless) to 5 (deadly). */
   danger: number;
   behaviour: 'wary' | 'territorial' | 'predator' | 'tame' | 'curious';
+  /** Version 51: a cousin of this creature (engine/creatures.ts `kinOf`): it fights as that one does and stands in for
+   *  some of its lairs in places drawn at v51, never drawn by its own chance. */
+  like?: string;
   hp: number;
   attack: number;
   damage: string;

@@ -45,6 +45,10 @@ export const COMMONS = 1.5;
  * fight (predators and territorial ones) on the `wilds` stream, so a fight is a common part of a day out; the lairs
  * drawn above stay as they were. */
 export const WILDS_V = 39;
+/** The content round, step 7 (generator v51): creatures come in cousins. A creature with `like` is never drawn by its own
+ *  chance; in a place drawn at v51 a lair of its like is, one time in as many cousins as fit the room and the like, one
+ *  of them instead (the `kin:<like>` stream), so as many creatures live as before, of the same strength. */
+export const KIN_V = 51;
 /** How many times a fighting creature's own chance the wilds draw adds. */
 export const WILDS = 6;
 
@@ -104,6 +108,21 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
   }
 
   function drawnAt(x: number, y: number, z: number, v: number): { id: string; def: Resolved<CreatureDef> }[] {
+    const got = drawnAt50(x, y, z, v);
+    if (v < KIN_V || !got.length) return got;
+    const rm = W.room(x, y, z), C = got[0]!.def, K = kinOf(C, rm.biome, rm.genre, rm.key, v);
+    return K === C ? got : [{ id: 'cr@' + rm.key + ':' + K.id, def: K }];
+  }
+  /** Version 51: the creature that lives in a lair drawn for `C`: C itself, or one of its cousins that fits the room. */
+  function kinOf(C: Resolved<CreatureDef>, biome: string, genre: string | undefined, key: string, v: number): Resolved<CreatureDef> {
+    if (C.like) return C;
+    const kin = reg.at<CreatureDef>('creatures', v).filter((K) => K.like === C.id && K.biomes.includes(biome) && (!K.genres || (genre !== undefined && K.genres.includes(genre))));
+    if (!kin.length) return C;
+    const i = int(stream(S, 'kin:' + C.id, key, 'kin'), 0, kin.length);
+    return i === 0 ? C : kin[i - 1]!;
+  }
+
+  function drawnAt50(x: number, y: number, z: number, v: number): { id: string; def: Resolved<CreatureDef> }[] {
     const R = { v };
     const rm = W.room(x, y, z);
     if (!rm.exists || rm.settlement || (z === 0 && rm.site)) return [];
@@ -114,7 +133,7 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     }
     const key = rm.key, danger = dangerAt(x, y, z), safe = W.lawAt(x, y) === 'sanctuary';
     for (const C of reg.at<CreatureDef>('creatures', R.v)) {
-      if ((C.z ?? 0) !== z || !C.biomes.includes(rm.biome)) continue;
+      if (C.like || (C.z ?? 0) !== z || !C.biomes.includes(rm.biome)) continue;
       if (C.genres && !(rm.genre && C.genres.includes(rm.genre))) continue;
       if (C.danger > danger) continue;
       if (safe && HOSTILE.has(C.behaviour)) continue;
@@ -122,14 +141,14 @@ export function createCreatures(W: World, reg: Registry, store: DeltaStore, cal:
     }
     // version 39: more of what fights, on a stream of its own (never in a sanctuary)
     if (R.v >= WILDS_V && !safe) for (const C of reg.at<CreatureDef>('creatures', R.v)) {
-      if (!HOSTILE.has(C.behaviour) || (C.z ?? 0) !== z || !C.biomes.includes(rm.biome) || C.danger > danger) continue;
+      if (C.like || !HOSTILE.has(C.behaviour) || (C.z ?? 0) !== z || !C.biomes.includes(rm.biome) || C.danger > danger) continue;
       if (C.genres && !(rm.genre && C.genres.includes(rm.genre))) continue;
       if (draw(S, 'wilds:' + C.id, key, 'lair') < C.chance * WILDS) return [{ id: 'cr@' + key + ':' + C.id, def: C }];
     }
     // version 27: gentle game (things that run or watch, never fight) is commoner, so there is something to hunt
     // within a walk of any town; drawn on a stream of its own, so the lairs above are untouched
     if (R.v >= COMMONS_V) for (const C of reg.at<CreatureDef>('creatures', R.v)) {
-      if (C.behaviour !== 'wary' && C.behaviour !== 'curious') continue;
+      if (C.like || C.behaviour !== 'wary' && C.behaviour !== 'curious') continue;
       if ((C.z ?? 0) !== z || !C.biomes.includes(rm.biome) || C.danger > danger) continue;
       if (C.genres && !(rm.genre && C.genres.includes(rm.genre))) continue;
       if (draw(S, 'commons:' + C.id, key, 'lair') < C.chance * COMMONS) return [{ id: 'cr@' + key + ':' + C.id, def: C }];

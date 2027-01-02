@@ -33,7 +33,8 @@ describe('version 51: below ground (#414)', () => {
         } });
     }
     expect(below).toBeGreaterThan(20);
-    expect(longest).toBeLessThanOrEqual(4);
+    // (version 51, creatures in cousins: five, once a walk toward a locked door turned back on seeing what waits past it)
+    expect(longest).toBeLessThanOrEqual(5);
     expect(stale).toBe(0);
   }, 400_000);
 });

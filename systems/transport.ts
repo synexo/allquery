@@ -953,8 +953,22 @@ haltHooks.push((c, cmd) => {
   if (c.version >= DARK_OUT_V && out && c.player.turn - out.turn < DARK_OUT_TURNS && c.lightHere(true) === 'dark' && c.lightHere() !== 'dark'
     && c.world.room(c.pos()[0], c.pos()[1], 0).settlement?.id === out.town && c.world.room(tx, ty, 0).settlement?.id !== out.town) return true;
   if (!next || (next[0] === tx && next[1] === ty)) return false;
-  return c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k));
+  if (!c.creatures.creaturesAt(next[0], next[1], next[2], c.clock.now()).some((k) => worthStopping(c, k))) return false;
+  // (the content round's second check, v51: with a way round what waits there, the journey is offered, and stops with the
+  // choice of going round it or facing it; a lost child was led 170 turns from home while a shore crab beside the way
+  // kept the journey home from ever being offered)
+  if (c.version >= ROUND_HALT_V) {
+    // (a look only: the routes kept on the player are put back as they were)
+    const keptRoutes = c.player.routes ? JSON.stringify(c.player.routes) : undefined;
+    const key = next.join(','), round = routeStep(c, tx, ty, (r) => r.join(',') === key), to = round ? c.world.exits(...c.pos())[round]?.to : undefined;
+    if (keptRoutes === undefined) delete c.player.routes; else c.player.routes = JSON.parse(keptRoutes);
+    if (to && to.join(',') !== key && !c.creatures.creaturesAt(to[0], to[1], to[2], c.clock.now()).some((k) => worthStopping(c, k))) return false;
+  }
+  return true;
 });
+/** The content round's second check (generator v51): a journey whose first step has something in it is still offered
+ *  when there is a way round it. */
+export const ROUND_HALT_V = 51;
 /** #455 (version 51): a journey going round a creature goes round every one it would stop for when it can, keeps them
  * all out of its way (`journey.also`), and says why it stops before the choice it leaves. */
 export const ROUND_ALL_V = 51;
